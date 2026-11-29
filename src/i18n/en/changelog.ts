@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Okno siedliska w osadzie: można w nim od razu zrekrutować jednostkę, obok karty stoi krótka opowieść o siedlisku (każde z 90 ma własną), przycisk „Zamknij” jest w środku okna, większy krzyżyk nie nachodzi na ozdobnik ramki, a napis „Zbudowane” zniknął. Krzyżyk i „Zamknij” tak samo wyglądają w oknach innych budynków.":
+    "The window of a dwelling in a settlement: its unit can be recruited right there, a short tale of the dwelling stands beside the card (each of the 90 has its own), the \"Close\" button is inside the window, the larger cross no longer overlaps the frame ornament, and the word \"Built\" is gone. The windows of other buildings got the same cross and \"Close\" button.",
   "Cel „Boss”: od początku widać tylko samo legowisko (z jego obrazem zamiast ciemnej dziury), a pola wokół trzeba odkryć jak resztę mapy.":
     "The \"Boss\" goal: only the lair itself is in sight from the start (with its picture instead of a dark hole), and the hexes around it have to be explored like the rest of the map.",
   "Ozdobniki ramek: romb na środku górnej krawędzi ma kolor klejnotów z narożników (czyli frakcji przy ekranie) i leży dokładnie na środku ramki, a z narożników zniknęły proste „ucięte” kawałki linii za zawijasami.":

@@ -22,6 +22,39 @@ const FOOT_H = 130;
 const needLevel = (tier: number): 1 | 2 => (tier >= 4 ? 2 : 1);
 const LOCK_TEXT = 'Zablokowane do poziomu koszar 2.';
 
+/** What can be done with a unit of the settlement's offer: build its dwelling, recruit it, or the reason why not. The barracks and the dwelling's window share it. */
+export function UnitControl({ state, s, faction, act, unitId, ico = 22 }: { state: GameState; s: Settlement; faction: TeamId; act: (a: Action) => void; unitId: string; ico?: number }) {
+  const r = recruitsOf(state, faction).find((x) => x.id === unitId)!;
+  const mayHire = mayRecruit(s, faction);
+  const gold = goldOf(state, faction);
+  const dust = resOf(state, faction).dust;
+  const garrison = s.garrison ?? [];
+  const fs = state.factions[faction];
+  const have = { gold, res: resOf(state, faction) };
+  const locked = r.tier >= 4 && s.buildings.barracks < 2;
+  const lockText = LOCK_TEXT;
+  if (hasUnit(state, faction, r.id)) {
+    const inGarrison = garrison.includes(r.id) || !(fs.supportsAlive.includes(r.id) || fs.supportsDead.includes(r.id));
+    return <b className="bk-state ok">{inGarrison ? 'W garnizonie' : 'W drużynie'}</b>;
+  }
+  if (needsDwelling(state, r) && dwellingOf(state, faction, r.tier) === undefined) {
+    const prevOk = r.tier === 2 || Boolean(dwellingOf(state, faction, r.tier - 1));
+    const price = DWELLING_COST[r.tier - 2];
+    return (
+      <button className="btn prim b" data-dwelling={r.id} disabled={!mayHire || locked || !prevOk || !canPay(state, faction, price)} title={locked ? lockText : !prevOk ? `Najpierw: siedlisko poziomu ${r.tier - 1}.` : 'Siedlisko jednej jednostki wyklucza drugą jednostkę tego poziomu do końca gry.'} onClick={(e) => { e.stopPropagation(); act({ type: 'kingdomDwelling', settlementId: s.id, unitId: r.id }); }}>
+        {DWELLING_NAMES[r.id]} <CostIcons cost={price} have={have} size={ico} light />
+      </button>
+    );
+  }
+  if (!dwellingReady(state, faction, r)) return <i className="bk-state no" data-excluded={r.id}>wybrano: {DWELLING_NAMES[dwellingOf(state, faction, r.tier)!]}</i>;
+  const cost = { gold: r.cost, ...(r.dust ? { dust: r.dust } : {}) };
+  return (
+    <button className="btn prim" data-recruit={r.id} disabled={!mayHire || locked || gold < r.cost || dust < (r.dust ?? 0)} title={locked ? lockText : undefined} onClick={(e) => { e.stopPropagation(); act({ type: 'kingdomRecruit', settlementId: s.id, unitId: r.id }); }}>
+      Rekrutuj <CostIcons cost={cost} have={have} size={ico} light />
+    </button>
+  );
+}
+
 export function BarracksScreen({ state, s, faction, act, footer, picture }: { state: GameState; s: Settlement; faction: TeamId; act: (a: Action) => void; footer?: ReactNode; /** The picture (path under assets) of the barracks of this level, for the badge on every card. */ picture?: (level: 1 | 2) => string }) {
   // The sizes follow the room: the shelf has two cards on top of each other at most (the first tier lies in two columns), the cards are as big as they can be.
   const box = useRef<HTMLDivElement>(null);
@@ -38,13 +71,8 @@ export function BarracksScreen({ state, s, faction, act, footer, picture }: { st
   const recruits = recruitsOf(state, faction);
   const tiers = [...new Set(recruits.map((r) => r.tier))];
   const mayHire = mayRecruit(s, faction);
-  const gold = goldOf(state, faction);
-  const dust = resOf(state, faction).dust;
-  const garrison = s.garrison ?? [];
-  const fs = state.factions[faction];
   const [pick, setPick] = useState<string>(recruits.find((r) => r.tier === 2)?.id ?? recruits[0].id);
   const sel = recruits.find((r) => r.id === pick) ?? recruits[0];
-  const have = { gold, res: resOf(state, faction) };
   const wide = room.w >= 760;
   // A low window (a phone held sideways) keeps only the animated unit on the right: the big card would not fit, and the shelf scrolls.
   const low = room.h < 480;
@@ -76,30 +104,6 @@ export function BarracksScreen({ state, s, faction, act, footer, picture }: { st
   };
   // The buttons under the cards grow with the cards.
   const ico = Math.round(Math.max(15, Math.min(26, cardW * 0.09)));
-  const control = (r: (typeof recruits)[number]) => {
-    const locked = r.tier >= 4 && s.buildings.barracks < 2;
-    const lockText = LOCK_TEXT;
-    if (hasUnit(state, faction, r.id)) {
-      const inGarrison = garrison.includes(r.id) || !(fs.supportsAlive.includes(r.id) || fs.supportsDead.includes(r.id));
-      return <b className="bk-state ok">{inGarrison ? 'W garnizonie' : 'W drużynie'}</b>;
-    }
-    if (needsDwelling(state, r) && dwellingOf(state, faction, r.tier) === undefined) {
-      const prevOk = r.tier === 2 || Boolean(dwellingOf(state, faction, r.tier - 1));
-      const price = DWELLING_COST[r.tier - 2];
-      return (
-        <button className="btn prim b" data-dwelling={r.id} disabled={!mayHire || locked || !prevOk || !canPay(state, faction, price)} title={locked ? lockText : !prevOk ? `Najpierw: siedlisko poziomu ${r.tier - 1}.` : 'Siedlisko jednej jednostki wyklucza drugą jednostkę tego poziomu do końca gry.'} onClick={(e) => { e.stopPropagation(); act({ type: 'kingdomDwelling', settlementId: s.id, unitId: r.id }); }}>
-          {DWELLING_NAMES[r.id]} <CostIcons cost={price} have={have} size={ico} light />
-        </button>
-      );
-    }
-    if (!dwellingReady(state, faction, r)) return <i className="bk-state no" data-excluded={r.id}>wybrano: {DWELLING_NAMES[dwellingOf(state, faction, r.tier)!]}</i>;
-    const cost = { gold: r.cost, ...(r.dust ? { dust: r.dust } : {}) };
-    return (
-      <button className="btn prim" data-recruit={r.id} disabled={!mayHire || locked || gold < r.cost || dust < (r.dust ?? 0)} title={locked ? lockText : undefined} onClick={(e) => { e.stopPropagation(); act({ type: 'kingdomRecruit', settlementId: s.id, unitId: r.id }); }}>
-        Rekrutuj <CostIcons cost={cost} have={have} size={ico} light />
-      </button>
-    );
-  };
 
   return (
     <div className="gf barracks-frame" data-panel="barracks">
@@ -138,7 +142,7 @@ export function BarracksScreen({ state, s, faction, act, footer, picture }: { st
           <UnitSprite unitId={sel.id} size={wide ? side - 14 : stage} height={stage} zoom={stage / 185} />
           {bigCard > 0 && <UnitCard unitId={sel.id} width={bigCard} digital />}
           {bigCard === 0 && <div className="bk-name">{UNITS[sel.id].name}</div>}
-          <div className="bk-ctl bk-ctl-side" style={{ width: bigCard > 0 ? bigCard + 2 : Math.min(side || room.w - 40, 280) }}>{control(sel)}</div>
+          <div className="bk-ctl bk-ctl-side" style={{ width: bigCard > 0 ? bigCard + 2 : Math.min(side || room.w - 40, 280) }}><UnitControl state={state} s={s} faction={faction} act={act} unitId={sel.id} ico={ico} /></div>
           <div className="bk-tier-line">{s.name} · poziom {sel.tier}{needsDwelling(state, sel) ? ` · ${DWELLING_NAMES[sel.id]}` : ''}</div>
           {footer && <div className="bk-footer">{footer}</div>}
         </div>

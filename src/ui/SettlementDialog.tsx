@@ -20,7 +20,8 @@ import { CostIcons, RESOURCE_ICON, ResourceStrip } from './resources';
 import { details } from './details';
 
 import { sfx } from './sfx';
-import { BarracksScreen } from './BarracksScreen';
+import { BarracksScreen, UnitControl } from './BarracksScreen';
+import { DWELLING_LORE } from '../content/dwellingLore';
 import { UnitCard } from './UnitCard';
 import { BuildingTree, COUNCIL, type ExtraNode } from './BuildingTree';
 
@@ -62,10 +63,10 @@ const buildingPicture = (landOf: FactionId, building: BuildingId, level: number)
 };
 
 /** A framed plate with what a building (or a dwelling) is: picture, name, what it does, an optional card, the cost and the button. */
-function DetailPlate({ id, picture, title, text, note, card, cost, action, modal = false, blocked = false, trailing }: { id: string; picture?: string; title: string; text: string; note?: string; card?: ReactNode; cost?: ReactNode; action?: ReactNode; modal?: boolean; blocked?: boolean; /** What sits at the right end of the frame (the treasury and the exit button of the tree page). */ trailing?: ReactNode }) {
+function DetailPlate({ id, picture, title, text, note, card, cost, action, lore, modal = false, blocked = false, trailing }: { id: string; picture?: string; title: string; text: string; note?: string; /** A story told beside the card in a window. */ lore?: string; card?: ReactNode; cost?: ReactNode; action?: ReactNode; modal?: boolean; blocked?: boolean; /** What sits at the right end of the frame (the treasury and the exit button of the tree page). */ trailing?: ReactNode }) {
   const body = (
     <>
-      {picture && !modal && <img className="td-pic" src={asset(picture)} alt="" />}
+      {picture && <img className="td-pic" src={asset(picture)} alt="" />}
       <div className="td-text">
         <div className="td-title">{title}</div>
         <div className="td-desc"><RuleText text={text} /></div>
@@ -75,7 +76,23 @@ function DetailPlate({ id, picture, title, text, note, card, cost, action, modal
       {(cost || action) && <div className="td-buy">{cost}{action}</div>}
     </>
   );
-  if (modal) return <div className="td-modal" data-tree-detail={id}>{body}</div>;
+  // In a window: the name and what it does on top; below, side by side, the story, the card and what can be done.
+  if (modal) {
+    return (
+      <div className="td-modal" data-tree-detail={id}>
+        <div className="td-text">
+          <div className="td-title">{title}</div>
+          <div className="td-desc"><RuleText text={text} /></div>
+          {note && <div className={`td-note ${blocked ? 'bad' : ''}`}>{note}</div>}
+        </div>
+        <div className="td-row">
+          {lore && <p className="td-lore" data-lore>{lore}</p>}
+          {card && <div className="td-card">{card}</div>}
+          {(cost || action) && <div className="td-buy">{cost}{action}</div>}
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="gf tree-detail" data-tree-detail={id}>
       <div className="gi slate tree-detail-in">{body}{trailing && <div className="td-trailing">{trailing}</div>}</div>
@@ -499,12 +516,13 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
     const prevOk = tier === 2 || Boolean(dwellingOf(state, faction, tier - 1));
     const price = DWELLING_COST[tier - 2];
     const note = built ? undefined : !mayHireHere ? 'Siedliska buduje się tylko w osadzie własnej frakcji.' : s.buildings.barracks < 1 ? 'Najpierw zbuduj Koszary.' : !prevOk ? `Najpierw zbuduj siedlisko poziomu ${tier - 1}.` : tier === 6 ? undefined : 'Zbudowanie tego siedliska wyklucza drugie siedlisko tego poziomu do końca gry.';
-    const action = built === unitId ? <b className="td-ok">Zbudowane</b> : built ? <i data-excluded={unitId} className="td-no">wybrano alternatywne siedlisko tego poziomu</i> : (
+    // The window of a standing dwelling recruits its unit (the same button as in the barracks).
+    const action = built === unitId ? (modal ? <UnitControl state={state} s={s} faction={faction} act={act} unitId={unitId} /> : <b className="td-ok">Zbudowane</b>) : built ? <i data-excluded={unitId} className="td-no">wybrano alternatywne siedlisko tego poziomu</i> : (
       <button className="btn prim" data-dwelling={unitId} disabled={!mayHireHere || s.buildings.barracks < 1 || !prevOk || !canPay(state, faction, price)} onClick={() => act({ type: 'kingdomDwelling', settlementId: s.id, unitId })}>Zbuduj</button>
     );
     return (
       <DetailPlate id={`dwelling-${unitId}`} modal={modal} picture={dwellingArt(unitId)} title={DWELLING_NAMES[unitId]} text={DWELLING_TEXTS[unitId]} note={note}
-        card={modal ? <UnitCard unitId={unitId} width={190} digital /> : undefined} cost={built ? undefined : <CostIcons cost={price} have={{ gold, res: resOf(state, faction) }} size={26} />} action={action} />
+        card={modal ? <UnitCard unitId={unitId} width={Math.round(Math.max(110, Math.min(190, (window.innerHeight - 210) / 1.36)))} digital /> : undefined} lore={DWELLING_LORE[unitId]} cost={built ? undefined : <CostIcons cost={price} have={{ gold, res: resOf(state, faction) }} size={26} />} action={action} />
     );
   };
   const sparkDetail = () => {
@@ -679,16 +697,18 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
         {modal && (
           <div className="settlement-modal" data-service>
             <div className="gf">
-              <button className="modal-x" aria-label="Zamknij" title="Zamknij" data-modal-close onClick={() => setModal(null)}>×</button>
+              <button className="modal-x" aria-label="Zamknij" title="Zamknij" data-modal-close onClick={() => setModal(null)}>
+                <svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><path d="M6.5 6.5 L17.5 17.5 M17.5 6.5 L6.5 17.5" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" /></svg>
+              </button>
               <div className="gi parch" style={{ padding: '14px 18px' }}>
               {modal.startsWith('dwelling-') ? dwellingDetail(dwellingOf(state, faction, Number(modal.slice(9))) ?? '', true) : (
                 <>
-                  <div style={{ fontWeight: 800, fontSize: 22, marginBottom: 8, paddingRight: 36 }}>{modalTitle}</div>
+                  <div style={{ fontWeight: 800, fontSize: 22, marginBottom: 8, paddingRight: 56 }}>{modalTitle}</div>
                   {panel(modal as BuildingId)}
                 </>
               )}
+              <div className="modal-foot"><button className="btn prim" data-enter onClick={() => setModal(null)} style={{ padding: '4px 24px', fontSize: 17 }}>Zamknij</button></div>
             </div></div>
-            <div style={{ textAlign: 'right' }}><button className="btn prim" data-enter onClick={() => setModal(null)} style={{ padding: '4px 24px', fontSize: 17 }}>Zamknij</button></div>
           </div>
         )}
       </Modal>

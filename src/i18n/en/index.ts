@@ -13,6 +13,7 @@ import './sands';
 import './swarm';
 import './tides';
 import './lore';
+import './dwellings';
 import './names';
 import './campaign';
 import './training';

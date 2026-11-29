@@ -1032,10 +1032,17 @@ button.skill-card:hover, button.skill-card:focus-visible { transform: translateY
 .td-modal .td-buy { flex-direction: column; color: #3A2508; }
 .settlement-actions { display: flex; flex-direction: column; gap: 8px; justify-content: flex-end; align-items: stretch; flex: none; margin-left: auto; }
 .settlement-actions.row { flex-direction: row; align-items: center; flex-wrap: wrap; }
-.modal-x { position: absolute; top: 14px; right: 16px; z-index: 3; width: 30px; height: 30px; padding: 0 0 3px; border-radius: 50%; border: 2px solid #E2B04A; background: linear-gradient(#7A2A33, #3E1218); color: #FFE9A8; font-size: 22px; line-height: 1; cursor: pointer; box-shadow: 0 0 0 1.5px #1E1204, 0 2px 4px rgba(0, 0, 0, 0.5); }
+.modal-x { position: absolute; top: 24px; right: 30px; z-index: 3; width: 36px; height: 36px; padding: 3px; border-radius: 50%; border: 2px solid #E2B04A; background: linear-gradient(#7A2A33, #3E1218); color: #FFE9A8; line-height: 0; cursor: pointer; box-shadow: 0 0 0 1.5px #1E1204, 0 2px 4px rgba(0, 0, 0, 0.5); }
 .modal-x:hover { filter: brightness(1.2); }
 .settlement-modal { display: flex; flex-direction: column; gap: 10px; width: min(760px, 94vw); color: #3A2508; }
-.settlement-modal .gi { max-height: calc(100dvh - 120px); overflow-y: auto; }
+.settlement-modal .gi { max-height: calc(100dvh - 60px); overflow-y: auto; }
+.modal-foot { display: flex; justify-content: flex-end; padding: 10px 26px 6px 0; }
+/* A dwelling's window: the story, the card and the recruiting side by side; on a narrow screen they stack. */
+.td-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 22px; width: 100%; }
+.td-lore { flex: 1 1 190px; max-width: 250px; margin: 0; font-size: 17px; font-style: italic; line-height: 1.45; color: #5A3E14; text-align: center; }
+.td-row .td-buy { flex: 1 1 150px; max-width: 250px; }
+.td-row .td-buy .bk-state { color: #3A2508; text-shadow: none; }
+@media (max-height: 560px) { .td-lore { font-size: 14px; line-height: 1.3; } .modal-x { top: 18px; right: 24px; width: 30px; height: 30px; } .modal-foot { padding: 2px 40px 2px 0; } .settlement-modal .gi { padding: 8px 18px !important; } .settlement-modal .td-modal { gap: 5px; padding-bottom: 0; } .settlement-modal .td-modal .td-title { font-size: 19px; } .settlement-modal .gi { max-height: calc(100dvh - 40px); } }
 /* The bottom bar: one ornate strip glued to the lower edge, like in Heroes III (dark wood, a gold rail with studs, corner ornaments). */
 .settlement-bar { position: relative; flex: none; z-index: 4; min-height: clamp(108px, 15vh, 140px); box-sizing: border-box; display: flex; align-items: center; gap: 16px; padding: 24px 10px 20px; color: #F4E3B8; font-size: 15px; line-height: 1.25;
   border-style: solid; border-width: 0 34px; border-image: url('/assets/ui/pasek_osady.webp') 0 70 fill / 0 34px stretch; filter: drop-shadow(0 -6px 12px rgba(0, 0, 0, 0.55)); }
