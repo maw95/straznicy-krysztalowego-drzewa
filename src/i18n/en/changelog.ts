@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Ozdobniki ramek: romb na środku górnej krawędzi ma kolor klejnotów z narożników (czyli frakcji przy ekranie) i leży dokładnie na środku ramki, a z narożników zniknęły proste „ucięte” kawałki linii za zawijasami.":
+    "Frame ornaments: the diamond in the middle of the top edge takes the colour of the corner gems (that is, of the faction at the screen) and sits exactly on the middle of the frame, and the straight \"cut-off\" bits of line past the corner flourishes are gone.",
   "Tłem mapy świata (i ekranu „Przekaż urządzenie”) jest teraz ostry, malowany krajobraz ziemi frakcji przy ekranie zamiast rozpikselowanego obrazu z zamkiem.":
     "The backdrop of the world map (and of the \"Pass the device\" screen) is now a crisp painted landscape of the land of the faction at the screen, instead of the pixelated picture with a castle.",
   "Ekran „Przekaż urządzenie” całkowicie zakrywa mapę: heksy i interfejs następnego gracza nie prześwitują, także w chwili pojawiania się ekranu.":

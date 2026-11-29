@@ -115,6 +115,7 @@ export const SVG_DEFS = `<linearGradient id="goldV" x1="0" y1="0" x2="0" y2="1">
 <linearGradient id="oGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4C4"/><stop offset="0.3" stop-color="#E9B94F"/><stop offset="0.62" stop-color="#9A6A18"/><stop offset="1" stop-color="#F2CF72"/></linearGradient>
 <linearGradient id="oGoldV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1B8"/><stop offset="0.45" stop-color="#D9A540"/><stop offset="1" stop-color="#7A520E"/></linearGradient>
 <linearGradient id="oGem" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2FCFF"/><stop offset="0.35" stop-color="#7FD3FF"/><stop offset="1" stop-color="#174A86"/></linearGradient>
+<linearGradient id="oCrestGem" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--gem-light, #F2FCFF)"/><stop offset="0.35" style="stop-color: var(--gem-mid, #7FD3FF)"/><stop offset="1" style="stop-color: var(--gem-dark, #174A86)"/></linearGradient>
 <linearGradient id="oGemDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5AB4EE"/><stop offset="1" stop-color="#0E2F5E"/></linearGradient>
 <g id="ornCorner">
 <path d="M8 38V8H38" fill="none" stroke="#1E1204" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -123,7 +124,7 @@ export const SVG_DEFS = `<linearGradient id="goldV" x1="0" y1="0" x2="0" y2="1">
 </g>
 <g id="ornCrest">
 <path d="M70 38L78 50 70 62 62 50Z" fill="url(#oGold)" stroke="#1E1204" stroke-width="1.3" stroke-linejoin="round"/>
-<path d="M70 42.5L74.5 50 70 57.5 65.5 50Z" fill="url(#oGem)" stroke="#0C2C52" stroke-width="0.8"/>
+<path d="M70 42.5L74.5 50 70 57.5 65.5 50Z" fill="url(#oCrestGem)" style="stroke: var(--gem-edge, #0C2C52)" stroke-width="0.8"/>
 <path d="M70 42.5L65.5 50H70Z" fill="#FFFFFF" opacity="0.6"/>
 </g>
 <linearGradient id="ribShade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0.15"/><stop offset="0.75" stop-color="#000" stop-opacity="0.35"/><stop offset="1" stop-color="#000" stop-opacity="0.6"/></linearGradient>

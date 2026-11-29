@@ -5099,7 +5099,7 @@
         "public/assets/ui/corner_gold_br.webp"
       ],
       "typ": "narożniki złotej ramki .gf (złote zdobienia z szafirem)",
-      "opis": "Oryginał 512x512 z przezroczystym tłem; w grze 112x112 w czterech wariantach (lustrzane odbicia, PIL), wyświetlane po 54 px. Którego z dwóch wariantów użyto: nieustalone (porównanie pikseli niejednoznaczne). Zastępuje narożniki SVG z .gf::after. Prompt zapisany w Scenario jako asset tekstowy.",
+      "opis": "Oryginał 512x512 z przezroczystym tłem; w grze 112x112 w czterech wariantach (lustrzane odbicia, PIL), wyświetlane po 54 px. Którego z dwóch wariantów użyto: nieustalone (porównanie pikseli niejednoznaczne). Zastępuje narożniki SVG z .gf::after. 29.11: lokalnie (PIL) odcięte proste odcinki ramki za zewnętrznymi zawijasami, które nie pasowały do ramki; wersje frakcji przemalowane na nowo. Prompt zapisany w Scenario jako asset tekstowy.",
       "scenario_asset": {
         "zadanie": "job_VoxjCMmJB2E6HwBQuqNZY1bs",
         "prompt": "asset_QbsSboofrTqYdfPHn6f3oWWq",

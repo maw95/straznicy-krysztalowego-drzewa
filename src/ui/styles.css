@@ -69,8 +69,19 @@ html[data-faction='sands'] .gf::after { background: url('/assets/ui/corner_sands
 html[data-faction='swarm'] .gf::after { background: url('/assets/ui/corner_swarm_tl.webp') left top / 54px 54px no-repeat, url('/assets/ui/corner_swarm_tr.webp') right top / 54px 54px no-repeat, url('/assets/ui/corner_swarm_bl.webp') left bottom / 54px 54px no-repeat, url('/assets/ui/corner_swarm_br.webp') right bottom / 54px 54px no-repeat; }
 html[data-faction='tides'] .gf::after { background: url('/assets/ui/corner_tides_tl.webp') left top / 54px 54px no-repeat, url('/assets/ui/corner_tides_tr.webp') right top / 54px 54px no-repeat, url('/assets/ui/corner_tides_bl.webp') left bottom / 54px 54px no-repeat, url('/assets/ui/corner_tides_br.webp') right bottom / 54px 54px no-repeat; }
 .gf.no-corners::after { display: none; }
-/* The crest's setting line (y=52 of 66) lands on the frame's top band. */
-.crest { position: absolute; left: 50%; top: -48px; width: 140px; height: 66px; margin-left: -70px; pointer-events: none; z-index: 3; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.5)); }
+/* The diamond of the crest takes the colour of the corner sapphires (the hues of scripts/assets/rogi_frakcji.py); outside a game it is blue. */
+html[data-faction='dawn'] { --gem-light: #EBFFF1; --gem-mid: #49F281; --gem-dark: #0C752F; --gem-edge: #07451C; }
+html[data-faction='horde'] { --gem-light: #FFE9EA; --gem-mid: #F23847; --gem-dark: #75010B; --gem-edge: #450106; }
+html[data-faction='herds'] { --gem-light: #FFF5EB; --gem-mid: #FFAC4D; --gem-dark: #814B0D; --gem-edge: #4C2C08; }
+html[data-faction='undead'] { --gem-light: #F4FFF8; --gem-mid: #95F2B4; --gem-dark: #3B754F; --gem-edge: #23452E; }
+html[data-faction='clans'] { --gem-light: #F8FBFF; --gem-mid: #C1DBFF; --gem-dark: #5C6E87; --gem-edge: #36414F; }
+html[data-faction='frost'] { --gem-light: #F3FDFF; --gem-mid: #94EDFF; --gem-dark: #438593; --gem-edge: #284E56; }
+html[data-faction='free'] { --gem-light: #FFF1E9; --gem-mid: #FE823B; --gem-dark: #7B2E01; --gem-edge: #481B01; }
+html[data-faction='sands'] { --gem-light: #FFFBEF; --gem-mid: #FFDB70; --gem-dark: #8D7327; --gem-edge: #534417; }
+html[data-faction='swarm'] { --gem-light: #FAFFED; --gem-mid: #C2E655; --gem-dark: #596F15; --gem-edge: #34410C; }
+html[data-faction='tides'] { --gem-light: #EBFFFC; --gem-mid: #49F2D6; --gem-dark: #0C7564; --gem-edge: #07453B; }
+/* The crest's setting line (y=52 of 66) lands on the frame's top band, its middle on the middle of the band. */
+.crest { position: absolute; left: 50%; top: -46px; width: 140px; height: 66px; margin-left: -70px; pointer-events: none; z-index: 3; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.5)); }
 
 /* Ribbons: a painted silk band with gold embroidery; the two swallowtail ends stay as they are, the middle stretches to the width. */
 .rib { position: relative; display: flex; align-items: center; justify-content: center; height: 56px; flex: none; box-sizing: border-box; border-style: solid; border-width: 0 36px; border-image: var(--rib-img) 0 130 fill / 0 36px stretch; filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.45)); }
@@ -386,7 +397,7 @@ html[data-faction='tides'] .prim:not(.r):not(.b) { background-image: url('/asset
   .act-btn span { font-size: 13px !important; }
   .setup-row { flex-direction: column; }
   .rib-text { font-size: 18px; }
-  .crest { width: 112px; height: 53px; margin-left: -56px; top: -38px; }
+  .crest { width: 112px; height: 53px; margin-left: -56px; top: -36.5px; }
   .items-float { right: 12px !important; bottom: 132px !important; position: fixed !important; }
 }
 
