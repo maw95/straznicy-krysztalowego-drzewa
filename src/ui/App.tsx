@@ -1360,7 +1360,8 @@ function Handoff({ state, playerId, note, onConfirm }: { state: GameState; playe
   const player = state.players.find((p) => p.id === playerId)!;
   const hero = Object.values(state.heroes).find((h) => h.playerId === playerId && h.alive) ?? Object.values(state.heroes).find((h) => h.playerId === playerId)!;
   return (
-    <div className="overlay slate" style={{ background: undefined }}>
+    // Opaque from the first frame: nothing of the map (the next player's secrets) may show through, not even while it fades in.
+    <div className="overlay slate handoff" data-handoff>
       <img src={asset('ui/landscape.jpg')} alt="" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.45 }} />
       <div style={{ position: 'absolute', inset: 0, boxShadow: 'inset 0 0 220px 80px rgba(4,8,10,0.92)' }} />
       {[-1, 1].map((d) => (

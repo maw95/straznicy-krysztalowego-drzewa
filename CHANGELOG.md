@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Ekran „Przekaż urządzenie” całkowicie zakrywa mapę: heksy i interfejs następnego gracza nie prześwitują, także w chwili pojawiania się ekranu.
 - Lista osad obok mapy pokazuje zamiast małych miniatur herby frakcji, na której ziemi stoi osada (przejęta osada Hordy ma herb Hordy).
 - Płynne przejścia ekranów są teraz zawsze włączone: przełącznik zniknął z menu i z Opcji w grze (nadal wyłącza je systemowe „ogranicz ruch”).
 - Na ekranie wyboru trybu gry „Trening” stoi na końcu.

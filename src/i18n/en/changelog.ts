@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Ekran „Przekaż urządzenie” całkowicie zakrywa mapę: heksy i interfejs następnego gracza nie prześwitują, także w chwili pojawiania się ekranu.":
+    "The \"Pass the device\" screen hides the map completely: the next player's hexes and interface no longer show through, not even while the screen appears.",
   "Lista osad obok mapy pokazuje zamiast małych miniatur herby frakcji, na której ziemi stoi osada (przejęta osada Hordy ma herb Hordy).":
     "The list of settlements beside the map shows, instead of tiny thumbnails, the crest of the faction whose land each stands on (a captured Horde settlement bears the Horde crest).",
   "Płynne przejścia ekranów są teraz zawsze włączone: przełącznik zniknął z menu i z Opcji w grze (nadal wyłącza je systemowe „ogranicz ruch”).":

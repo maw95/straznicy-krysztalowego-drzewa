@@ -1467,3 +1467,6 @@ html.no-motion .unfold { transition: none; }
   .out-text { gap: 3px; font-size: 14px; }
   .out-next { padding: 4px 22px; font-size: 16px; }
 }
+
+/* "Pass the device": a solid screen with no fade, so the map never shows through. */
+.overlay.handoff { background: #07100f; animation: none; }
