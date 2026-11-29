@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Po bitwie, razem z jej wynikiem, słychać fanfarę zwycięstwa albo dźwięk porażki z perspektywy osoby przy ekranie: gdy walczy jeden człowiek, wygrana lub przegrana (obojętnie, kto atakował), gdy dwóch ludzi walczy przy jednym ekranie, fanfara, online każdy słyszy swoją stronę, a walk samych botów nie słychać. Muzyka na ten czas cichnie.":
+    "After a battle, together with its result, a victory fanfare or the sound of defeat plays, heard from the side of the person at the screen: when one person fights, their win or loss (whoever attacked); when two people fight at one screen, the fanfare; online each player hears their own side; fights between bots are silent. The music falls quiet meanwhile.",
   "Walka ze strażnikami przy jednym ekranie: gdy ruszają się strażnicy, kolory interfejsu nie przeskakują już na frakcję pierwszego gracza.":
     "Guardian fights at one screen: while the guardians move, the interface colours no longer jump to the first player's faction.",
   "Ocena trudności walki na mapie („Łatwa”, „Wyrównana”, „Groźna”, „Niemożliwa”) jest teraz ostrożniejsza i bliższa prawdy. Gra rozgrywa walkę kilka razy, także z drobnymi błędami po twojej stronie i z innym szczęściem, nie zużywa twoich skarbów, a walkę, w której ginie bohater, liczy jako przegraną. „Łatwa” znaczy: wygrana za każdym razem i z zapasem Życia. Wcześniej jedna na trzy „łatwe” walki kończyła się w naszych próbach źle.":

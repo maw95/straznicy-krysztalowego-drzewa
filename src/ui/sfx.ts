@@ -95,6 +95,11 @@ class Effects {
     }
   }
 
+  /** Cuts a sound short (a fanfare whose window has been closed). */
+  stop(name: Sfx) {
+    for (const file of sfxFiles(name)) this.cache.get(file)?.pause();
+  }
+
   /** The attack or death sound of a unit; a unit without its own sounds gets `fallback` (when given). */
   unit(defId: string, kind: 'atak' | 'smierc', fallback?: Sfx) {
     if (!UNIT_SOUNDS.has(defId)) {

@@ -50,6 +50,7 @@ import { isTestRun, recordGame } from './journal';
 import { BattleSummary } from './BattleSummary';
 import { useEndHold } from './useEndHold';
 import { EliminationDialog, useEliminations } from './Elimination';
+import { battleSound } from './battleSound';
 import { roundWarning, roundWarningSound } from './roundWarning';
 import { Tutorial } from './Tutorial';
 import { Intro, introSeen } from './Intro';
@@ -139,8 +140,26 @@ export function App() {
   const aftermathOn = Boolean(game) && (Boolean(held) || summaryPending || eliminations.length > 0);
   const eliminationShown = !held && !summaryPending ? (eliminations[0] ?? null) : null;
   useEffect(() => {
-    if (eliminationShown) sfx.play('defeat');
+    if (!eliminationShown) return;
+    sfx.play('defeat');
+    return () => sfx.stop('defeat');
   }, [eliminationShown?.playerId, game?.setup.seed]);
+  // The battle that has just been fought on this screen (a loaded game shows its last result silently).
+  const battleWatch = useRef<{ game: GameState | null; ended: string | null }>({ game, ended: null });
+  if (battleWatch.current.game !== game) {
+    const was = battleWatch.current.game;
+    const fresh = was?.phase === 'battle' && game?.lastBattle && game.setup.seed === was.setup.seed && game.lastBattle.id !== was.lastBattle?.id;
+    battleWatch.current = { game, ended: fresh ? `${game.setup.seed}:${game.lastBattle!.id}` : battleWatch.current.ended };
+  }
+  // The result's fanfare (or the sound of defeat) when its window comes up; a player dropping out hears defeat in their own window instead.
+  const resultSound = game?.lastBattle && summaryPending && !held && !eliminations.length && battleWatch.current.ended === `${game.setup.seed}:${game.lastBattle.id}`
+    ? battleSound(game.lastBattle, new Set(game.players.filter((p) => atScreenRef.current(p)).map((p) => p.faction)))
+    : null;
+  useEffect(() => {
+    if (!resultSound) return;
+    sfx.play(resultSound);
+    return () => sfx.stop(resultSound);
+  }, [resultSound, game?.lastBattle?.id]);
   // The arena of the finished battle stays under those windows.
   const arenaKept = useRef<{ key: string; view: GameState } | null>(null);
   if (held && game?.lastBattle) arenaKept.current = { key: `${game.setup.seed}:${game.lastBattle.id}`, view: held.view };
@@ -196,11 +215,11 @@ export function App() {
   }, []);
   /** The faction whose settlement window is open (reported by the map): its music plays in the town. */
   const [townRace, setTownRace] = useState<FactionId | null>(null);
-  // The victory music waits for the end screen: not while the last battle is still shown. The battle's music stays with its result; the news of a
-  // player dropping out has the sound of defeat alone.
+  // The victory music waits for the end screen: not while the last battle is still shown. The battle's music lasts until its result; the fanfare of
+  // the result and the sound of a player dropping out are heard alone (with the effects off, the music goes on).
   const keptTheme = useRef<Theme>('menu');
   if (!aftermathOn) keptTheme.current = musicTheme(game, townRace);
-  const wantedTheme: Theme = game?.phase === 'over' && (held || reportPending) ? 'none' : eliminationShown ? 'none' : aftermathOn ? keptTheme.current : musicTheme(game, townRace);
+  const wantedTheme: Theme = game?.phase === 'over' && (held || reportPending) ? 'none' : eliminationShown || (resultSound && !sfx.muted && sfx.volume > 0) ? 'none' : aftermathOn ? keptTheme.current : musicTheme(game, townRace);
   // Crossing from one land to another must not make the music flicker: between the map and the land themes it waits a moment for the hero to settle.
   const [theme, setTheme] = useState<Theme>(wantedTheme);
   useEffect(() => {
@@ -387,7 +406,7 @@ export function App() {
   // While the computer moves the guardians (nobody's turn), the colours stay with who was fighting them.
   const guardiansMove = game?.phase === 'battle' && actor.kind === 'automaton' && keptRace.current !== null;
   if (!aftermathOn && !guardiansMove) keptRace.current = game && viewer ? raceOf(game, viewer) : null;
-  else if (game && aftermathSide) keptRace.current = raceOf(game, aftermathSide);
+  else if (aftermathOn && game && aftermathSide) keptRace.current = raceOf(game, aftermathSide);
   const slateRace = game ? keptRace.current : null;
   /** False until the first colours are set: the first look needs no melting. */
   const themeApplied = useRef(false);

@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Po bitwie, razem z jej wynikiem, słychać fanfarę zwycięstwa albo dźwięk porażki z perspektywy osoby przy ekranie: gdy walczy jeden człowiek, wygrana lub przegrana (obojętnie, kto atakował), gdy dwóch ludzi walczy przy jednym ekranie, fanfara, online każdy słyszy swoją stronę, a walk samych botów nie słychać. Muzyka na ten czas cichnie.
 - Walka ze strażnikami przy jednym ekranie: gdy ruszają się strażnicy, kolory interfejsu nie przeskakują już na frakcję pierwszego gracza.
 - Ocena trudności walki na mapie („Łatwa”, „Wyrównana”, „Groźna”, „Niemożliwa”) jest teraz ostrożniejsza i bliższa prawdy. Gra rozgrywa walkę kilka razy, także z drobnymi błędami po twojej stronie i z innym szczęściem, nie zużywa twoich skarbów, a walkę, w której ginie bohater, liczy jako przegraną. „Łatwa” znaczy: wygrana za każdym razem i z zapasem Życia. Wcześniej jedna na trzy „łatwe” walki kończyła się w naszych próbach źle.
 - Mroczna Horda ma nowe motywy muzyczne (na swojej ziemi i w osadzie), grane na zmianę: „Laments of the War” (Cethiel) i „Colossal Boss Battle Theme” (Matthew Pablo). „Defeat” zostaje przy rytuale u Drzewa.
