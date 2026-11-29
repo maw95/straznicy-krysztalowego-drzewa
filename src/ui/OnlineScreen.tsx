@@ -2,14 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 import { heroPool, MAX_PVP_PLAYERS, FACTION_NAMES, MAP_SIZE_NAMES, UNITS, type FactionId } from '../engine/data';
 import { CUSTOM_MAPS } from '../engine/customMaps';
 import { OBJECTIVES } from '../engine/objectives';
-import { SIDES_GOALS } from '../engine/teams';
+import { anyFactionGoal, assignSlots, ROLE_GOALS } from '../engine/teams';
 import { defaultCustom, resolveTier, TIERS } from '../engine/presets';
 import { blockReason, optionBlock, playersPerSide } from '../engine/blocks';
 import { currentUser, fetchRanking, OnlineSession, savedToken, signIn, signOut, type Invitation, type OnlineState, type PlayerOnline, type RankingRow, type RoomView, type TableConfig, type User } from '../online/api';
 import { useOnline } from '../online/useOnline';
 import { Logo, useCoverArt } from './Logo';
 import { asset, FACTION_RING, Frame, Portrait, Ribbon } from './common';
-import { BOARD_LEVELS, BOT_LEVEL_NAMES, BOT_LEVEL_TIPS, choice, LEVELS, openFactions, SEAT_TINT, SHAPE_NAMES, Tip } from './setupShared';
+import { BOARD_LEVELS, BOT_LEVEL_NAMES, BOT_LEVEL_TIPS, choice, LEVELS, openFactions, ROLE_NAMES, SEAT_TINT, SHAPE_NAMES, Tip } from './setupShared';
 import { NewGameWizard } from './NewGameWizard';
 import { BOT_LEVELS, type BotLevel, type Mode } from '../engine/types';
 
@@ -396,7 +396,11 @@ function RoomLobby({ session, room, me, online }: { session: OnlineSession; room
   const configure = (patch: Partial<TableConfig>) => session.send({ type: 'configure', table: { ...table, ...patch } });
   const updateSeat = (i: number, patch: Partial<TableConfig['seats'][number]>) => configure({ seats: table.seats.map((s, j) => (j === i ? { ...s, ...patch } : s)) });
   /** The factions a seat may take: Przymierze and Horda, and in a digital rivalry for the goals made for any number of sides all the others (the server checks the same). */
-  const offered: readonly FactionId[] = table.mode === 'pvp' && table.digital && table.tier !== 'adventure' && SIDES_GOALS.includes(table.objective ?? 'crystals') || (table.mode === 'arena' && table.digital) ? openFactions() : (['dawn', 'horde'] as const);
+  const offered: readonly FactionId[] = (table.mode === 'pvp' && table.digital && anyFactionGoal(table.objective ?? 'crystals', table.tier ?? 'adventure')) || (table.mode === 'arena' && table.digital) ? openFactions() : (['dawn', 'horde'] as const);
+  /** The goals with two roles: the role of each seat (a table of Przymierze and Horda keeps the faction as the side, any other the order of the factions; the server does the same). */
+  const roleGoal = table.mode === 'pvp' && table.digital && ROLE_GOALS.includes(table.objective ?? 'crystals') ? (table.objective ?? 'crystals') as 'crystals' | 'survival' : null;
+  const classicSeats = room.seats.every((s) => s.faction === 'dawn' || s.faction === 'horde');
+  const seatRoles = roleGoal ? (classicSeats ? room.seats.map((s) => s.faction) : assignSlots(room.seats.map((s) => s.faction as FactionId))) : [];
   /** The digital arena lets both players pick a faction (never the same one: picking the other seat's faction swaps the two). */
   const arenaPick = (i: number, faction: FactionId) => {
     const pool = (f: FactionId) => heroPool(f, table.seats.length)[0];
@@ -443,6 +447,7 @@ function RoomLobby({ session, room, me, online }: { session: OnlineSession; room
           return (
             <div key={i} className="well" style={{ padding: '6px 12px', display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap', background: SEAT_TINT[s.faction] }}>
               <img src={asset(`cards/crests/${s.faction}.png`)} alt="" title={FACTION_NAMES[s.faction]} style={{ width: 46, height: 46, objectFit: 'contain', flex: 'none' }} />
+              {roleGoal && (seatRoles[i] === 'dawn' || seatRoles[i] === 'horde') && <b className="lbl" data-seat-role={seatRoles[i]} style={{ minWidth: 130 }}>{ROLE_NAMES[roleGoal][seatRoles[i] as 'dawn' | 'horde']}</b>}
               {owner && !locked && (room.mode === 'pvp' || (room.mode === 'arena' && room.digital)) && (
                 <select value={s.faction} aria-label="Frakcja" onChange={(e) => room.mode === 'arena' ? arenaPick(i, e.target.value as FactionId) : updateSeat(i, { faction: e.target.value as FactionId, heroId: heroPool(e.target.value as FactionId, room.mode === 'pvp' && room.digital ? MAX_PVP_PLAYERS : room.seats.length).find((h) => !takenBy(h, i))! })}>
                   {offered.map((f) => <option key={f} value={f}>{FACTION_NAMES[f]}</option>)}

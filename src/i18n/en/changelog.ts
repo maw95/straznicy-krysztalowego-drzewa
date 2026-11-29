@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Gra online: cele „Kryształy do Drzewa” i „Przetrwanie” można grać przy stole dowolnymi dwiema frakcjami; przy każdym miejscu widać jego rolę (pierwsza frakcja przy stole ratuje Drzewo albo się broni).":
+    "Online play: the \"Crystals to the Tree\" and \"Survival\" goals can be played at a table by any two factions; every seat shows its role (the faction that comes first at the table saves the Tree or defends).",
   "Potyczka: cele „Kryształy do Drzewa” i „Przetrwanie” można grać dowolnymi dwiema frakcjami. Każda kolumna drużyny przy stole ma wybór herbu frakcji, a kolumny nazywają się teraz „Ratują Drzewo” i „Odprawiają rytuał” (kryształy) oraz „Obrońcy” i „Napastnicy” (przetrwanie).":
     "Skirmish: the \"Crystals to the Tree\" and \"Survival\" goals can be played by any two factions. Each team column at the table has a choice of faction crest, and the columns are now called \"Save the Tree\" and \"Perform the ritual\" (crystals) and \"Defenders\" and \"Attackers\" (survival).",
   "Kampanie od nowa: każda z pięciu frakcji ma własną kampanię z ośmiu scenariuszy (Korzenie Świtu, Głód Popiołu, Wielka Wędrówka, Ostatnia Kuźnia, Pieśń Głębin), od Wyprawy po Imperium, z kilkoma bohaterami frakcji i wrogami z różnych frakcji. Ekran kampanii pokazuje herby frakcji, a potem dwie kolumny: scenariusze i opowieść; kliknięty scenariusz pokazuje rozkazy (mapa, wstęp, cel, wróg, bohater). Bohaterowie zabierają do kolejnych scenariuszy doświadczenie, umiejętności, założone artefakty i czary (z limitem poziomu na rozdział), a trudność komputera wybiera się na ekranie kampanii. Stara kampania „Powrót Światła” została usunięta.":

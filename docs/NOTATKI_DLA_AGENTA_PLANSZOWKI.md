@@ -879,4 +879,4 @@ Połowa spotkań i obrońców neutralnych osad to pomocnicy jednej wolnej frakcj
 ## 27. Kryształy i Przetrwanie dowolnymi frakcjami (29.11.2026, decyzja autora, tylko wersja cyfrowa)
 
 - Cele „Kryształy do Drzewa” i „Przetrwanie” grają dokładnie dwie strony, ale dowolnych frakcji: pierwsza strona (slot `dawn`) zbiera kryształy / broni się, druga (slot `horde`) odprawia rytuał / atakuje falami. `checkSides` w `game.ts` sprawdza już tylko liczbę stron.
-- Kolumny przy stole: „Ratują Drzewo” / „Odprawiają rytuał” i „Obrońcy” / „Napastnicy”; każda kolumna wybiera herb frakcji. Gra online zostaje na razie przy parze Przymierze–Horda w tych celach (serwer sprawdza `SIDES_GOALS`).
+- Kolumny przy stole: „Ratują Drzewo” / „Odprawiają rytuał” i „Obrońcy” / „Napastnicy”; każda kolumna wybiera herb frakcji. Online tak samo (`ROLE_GOALS`, `anyFactionGoal` w `teams.ts`; serwer od commita 7815765): przy stole innych frakcji pierwszą rolę bierze frakcja, która siedzi pierwsza.

@@ -20,6 +20,15 @@ export const ALL_TEAM_IDS: readonly TeamId[] = ['dawn', 'horde', 'third', 'fourt
  */
 export const SIDES_GOALS: readonly string[] = ['control', 'conquest', 'relic'];
 
+/**
+ * The goals with two roles (the first side gathers the crystals / defends, the second performs the ritual / attacks in waves): exactly two sides, of any
+ * two factions. A table of other factions than Przymierze and Horda gives the first role to the faction that comes first at the table (`assignSlots`).
+ */
+export const ROLE_GOALS: readonly string[] = ['crystals', 'survival'];
+
+/** Whether a digital rivalry of this goal (and complexity level) offers every faction: the goals for any sides on the fuller levels, the role goals on all. */
+export const anyFactionGoal = (objective: string, tier: string): boolean => ROLE_GOALS.includes(objective) || (tier !== 'adventure' && SIDES_GOALS.includes(objective));
+
 /** The most sides in a game. */
 export const MAX_TEAMS = ALL_TEAM_IDS.length;
 
