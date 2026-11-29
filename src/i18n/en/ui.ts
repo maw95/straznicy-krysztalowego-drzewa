@@ -2,6 +2,9 @@
 import { register } from '../translate';
 
 register({
+  "Strzał katapulty (jeden na rundę): {0}": "Catapult shot (one a round): {0}",
+  "brama, wytrzyma jeszcze {0}": "the gate, it can take {0} more",
+  "mur": "the wall",
   "Liczba punktów ruchu do wykorzystania. W tej turze: {0} = {1}.": "Move points left to use. This turn: {0} = {1}.",
   "Skarby twojej frakcji: jednorazowe karty. Kliknij, żeby otworzyć skrzynię i którejś użyć.": "Your faction's treasures: single-use cards. Click to open the chest and use one.",
   "Runda {0} z {1}. Gdy minie ostatnia runda, gra się kończy i rozstrzyga ją cel gry.": "Round {0} of {1}. When the last round is over the game ends, and the goal of the game decides it.",
