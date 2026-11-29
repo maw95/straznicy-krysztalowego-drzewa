@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Trening: ikony poziomów na liście treningów nie mają już prostokątnych ramek.":
+    "Training: the level icons in the list of trainings no longer have rectangular frames.",
   "Rada Osady: drzewko budynków można przybliżać i oddalać (przyciski + i −, kółko myszy, na telefonie dwa palce) i przesuwać. Miniatury fosy i murów pokazują teraz środek budowli (schody przez fosę, bramę z wieżyczkami) zamiast cienkiego paska.":
     "Settlement Council: the building tree can be zoomed in and out (the + and − buttons, the mouse wheel, two fingers on a phone) and moved around. The thumbnails of the moat and the walls now show the middle of the structure (the steps over the moat, the gate with its towers) instead of a thin strip.",
   "Eliksir Odrodzenia (na mapie i w bitwie) otwiera na środku ekranu duże okno z kartami jednostek, które można wskrzesić: kliknięcie zaznacza kartę, „Gotowe” zatwierdza, a krzyżyk w rogu albo kliknięcie poza oknem je zamyka. Bohater wskrzeszony już raz jest na liście wyszarzony.":

@@ -43,7 +43,7 @@ export function TrainingScreen({ onStart, onBack }: { onStart: (setup: SetupOpti
             return (
               <button key={t.id} className="btn plate parch" data-training-card={t.id} data-state={won ? 'done' : 'open'} onClick={() => setTold(t)} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '12px 16px', textAlign: 'left' }}>
                 <b data-training-badge style={{ fontSize: 26, width: 46, textAlign: 'center', color: won ? '#2E7A32' : '#8A3B12' }}>{won ? '✓' : ROMAN[t.level]}</b>
-                <img src={asset(`ui/menu/${LEVEL_ICON[t.level]}.webp`)} alt="" style={{ width: 64, height: 64, objectFit: 'cover', borderRadius: 10, flex: 'none', boxShadow: '0 0 0 2px #B88A35' }} />
+                <img src={asset(`ui/menu/${LEVEL_ICON[t.level]}.webp`)} alt="" style={{ width: 64, height: 64, objectFit: 'contain', flex: 'none' }} />
                 <span style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 2 }}>
                   <b style={{ fontSize: 20 }}>{t.title}</b>
                   <span style={{ fontSize: 15 }}>{t.tagline}</span>

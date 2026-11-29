@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Trening: ikony poziomów na liście treningów nie mają już prostokątnych ramek.
 - Rada Osady: drzewko budynków można przybliżać i oddalać (przyciski + i −, kółko myszy, na telefonie dwa palce) i przesuwać. Miniatury fosy i murów pokazują teraz środek budowli (schody przez fosę, bramę z wieżyczkami) zamiast cienkiego paska.
 - Eliksir Odrodzenia (na mapie i w bitwie) otwiera na środku ekranu duże okno z kartami jednostek, które można wskrzesić: kliknięcie zaznacza kartę, „Gotowe” zatwierdza, a krzyżyk w rogu albo kliknięcie poza oknem je zamyka. Bohater wskrzeszony już raz jest na liście wyszarzony.
 
