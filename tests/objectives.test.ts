@@ -198,7 +198,7 @@ describe('objective survival (digital ruleset, coop)', () => {
   it('bots play it to the end, and the report shows the progress', () => {
     const s = playOut(survival({ seed: 4 }));
     expect(s.phase).toBe('over');
-    expect(OBJECTIVES.survival.progress(createGame(setup({ mode: 'coop' }, { ruleset: 'digital', objective: 'survival' }))).map((l) => l.label)).toEqual(['Przetrwane rundy', 'Fale Hordy']);
+    expect(OBJECTIVES.survival.progress(createGame(setup({ mode: 'coop' }, { ruleset: 'digital', objective: 'survival' }))).map((l) => l.label)).toEqual(['Przetrwane rundy', 'Fale napastników']);
   });
 });
 

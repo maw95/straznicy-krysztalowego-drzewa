@@ -65,7 +65,7 @@ const crystals: Objective = {
       state.ritual += 1;
       log(state, 'round', `Rytuał przy Drzewie trwa (${state.ritual}/${state.rules.ritualRounds}).`);
       if (state.ritual >= state.rules.ritualRounds) {
-        finish(state, 'horde', 'Mroczna Horda ukończyła rytuał przy Drzewie.');
+        finish(state, 'horde', `Rytuał przy Drzewie dobiegł końca: wygrywa ${FACTION_NAMES[raceOf(state, 'horde')]}.`);
         return true;
       }
     } else if (state.ritual) {
@@ -382,7 +382,7 @@ export function clearTree(state: GameState): void {
 const survival: Objective = {
   id: 'survival',
   name: 'Przetrwanie',
-  summary: 'Fale Hordy: co dwie rundy w bazie Hordy pojawia się kolejny bohater. Przymierze wygrywa, gdy przetrwa wyznaczoną liczbę rund, Horda, gdy polegną wszyscy jego bohaterowie.',
+  summary: 'Obrońcy i napastnicy: co dwie rundy w bazie napastników pojawia się kolejny bohater. Obrońcy wygrywają, gdy przetrwają wyznaczoną liczbę rund, napastnicy, gdy polegną wszyscy bohaterowie obrońców.',
   init(state) {
     state.survival = { rounds: Math.max(1, SURVIVAL.rounds[state.setup.mapSize] + Math.round(state.rules.survivalRoundsBonus ?? 0)), waves: 0 };
     clearTree(state);
@@ -394,21 +394,21 @@ const survival: Objective = {
     if (teamsOf(state).length > 2) return state.round >= s.rounds ? survivalVerdict(state) : false;
     const dawnAlive = Object.values(state.heroes).filter((h) => h.faction === 'dawn' && h.alive).length;
     if (state.round >= s.rounds) {
-      finish(state, 'dawn', `Przymierze przetrwało ${s.rounds} rund.`);
+      finish(state, 'dawn', `Obrońcy przetrwali ${s.rounds} rund: wygrywa ${FACTION_NAMES[raceOf(state, 'dawn')]}.`);
       return true;
     }
     if (state.round % SURVIVAL.waveEvery === 0) {
       const hordeAlive = Object.values(state.heroes).filter((h) => h.faction === 'horde' && h.alive).length;
       if (hordeAlive < dawnAlive + SURVIVAL.extra && spawnHordeHero(state)) {
         s.waves += 1;
-        log(state, 'round', `Fala Hordy (${s.waves}): do bazy Hordy przybywa kolejny bohater.`);
+        log(state, 'round', `Fala napastników (${s.waves}): do ich bazy przybywa kolejny bohater.`);
       }
     }
     return false;
   },
   onRoundLimit(state) {
     if (teamsOf(state).length > 2) survivalVerdict(state);
-    else finish(state, 'dawn', 'Przymierze przetrwało.');
+    else finish(state, 'dawn', `Obrońcy przetrwali: wygrywa ${FACTION_NAMES[raceOf(state, 'dawn')]}.`);
   },
   progress(state) {
     const s = state.survival!;
@@ -421,7 +421,7 @@ const survival: Objective = {
     }
     return [
       { label: 'Przetrwane rundy', value: `${Math.min(state.round - 1, s.rounds)} / ${s.rounds}`, tone: 'dawn' },
-      { label: 'Fale Hordy', value: `${s.waves}`, tone: 'horde' },
+      { label: 'Fale napastników', value: `${s.waves}`, tone: 'horde' },
     ];
   },
 };

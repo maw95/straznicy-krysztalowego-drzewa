@@ -917,6 +917,11 @@ register({
   "Zbierają kryształy": "Gather the crystals",
   "Bronią Drzewa": "Guard the Tree",
   "Przetrwają": "Hold out",
+  "Ratują Drzewo": "Save the Tree",
+  "Odprawiają rytuał": "Perform the ritual",
+  "Obrońcy": "Defenders",
+  "Napastnicy": "Attackers",
+  "Frakcja drużyny: {0}": "The team's faction: {0}",
   "Rozmiar niedostępny dla tego celu": "Size not available for this goal",
   "Niedostępny na wybranej wielkości mapy.": "Not available on the chosen map size.",
 });

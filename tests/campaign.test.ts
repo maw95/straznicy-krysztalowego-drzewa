@@ -43,8 +43,6 @@ describe.each(CAMPAIGNS)('campaign $id', (campaign) => {
       expect(FACTION_HEROES[campaign.faction]).toContain(scenario.hero);
       expect(PLAYABLE_IDS).toContain(scenario.enemy);
       expect(scenario.enemy).not.toBe(campaign.faction);
-      // The crystals are the story of Przymierze and Horda (game.ts, checkSides).
-      if (scenario.objective === 'crystals') expect([campaign.faction, scenario.enemy].sort()).toEqual(['dawn', 'horde']);
     });
 
     it('has a valid map of its own, registered for the engine and kept off the lists of the wizard', () => {

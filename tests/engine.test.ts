@@ -223,7 +223,7 @@ describe('objectives', () => {
     for (let i = 0; i < 20 && s.phase !== 'over'; i++) s = applyAction(s, { type: 'endTurn' });
     expect(s.phase).toBe('over');
     expect(s.winner).toBe('horde');
-    expect(s.endReason).toContain('rytuał');
+    expect(s.endReason).toContain('Rytuał');
     expect(s.round).toBe(DEFAULT_RULES.ritualRounds);
   });
 

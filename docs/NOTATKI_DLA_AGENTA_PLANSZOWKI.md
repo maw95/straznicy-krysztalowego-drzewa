@@ -875,3 +875,8 @@ Połowa spotkań i obrońców neutralnych osad to pomocnicy jednej wolnej frakcj
 - Duża jednostka stoi cała w strefie: ogon na kolumnie bliższej krawędzi, głowa o kolumnę dalej (ogon na najbardziej wewnętrznej kolumnie strefy nie ma głowy). W interfejsie klik w kolumnę wewnętrzną kładzie tam głowę, a ogon o kolumnę wstecz.
 - Arena klasyczna (wersja planszowa) bez zmian: jedna kolumna, garnizon i arena 6 na 6 dostają drugą jak dotąd.
 - Boty nadal ustawiają się od środka rzędu i od krawędzi, więc wyniki gier (golden) się nie zmieniły.
+
+## 27. Kryształy i Przetrwanie dowolnymi frakcjami (29.11.2026, decyzja autora, tylko wersja cyfrowa)
+
+- Cele „Kryształy do Drzewa” i „Przetrwanie” grają dokładnie dwie strony, ale dowolnych frakcji: pierwsza strona (slot `dawn`) zbiera kryształy / broni się, druga (slot `horde`) odprawia rytuał / atakuje falami. `checkSides` w `game.ts` sprawdza już tylko liczbę stron.
+- Kolumny przy stole: „Ratują Drzewo” / „Odprawiają rytuał” i „Obrońcy” / „Napastnicy”; każda kolumna wybiera herb frakcji. Gra online zostaje na razie przy parze Przymierze–Horda w tych celach (serwer sprawdza `SIDES_GOALS`).

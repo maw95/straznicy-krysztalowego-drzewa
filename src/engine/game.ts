@@ -125,8 +125,8 @@ function checkSides(setup: SetupOptions, rules: SetupOptions['rules']) {
   const n = teamsOf({ setup }).length;
   if (n < 2) throw new Error('Przy stole muszą być co najmniej dwie różne frakcje.');
   if (setup.mode === 'coop' && setup.seats.some((s) => s.faction !== 'dawn')) throw new Error('Kooperacja ma dwie strony: drużynę graczy i komputer.');
-  // The story of the crystals is about Przymierze and Horda: exactly those two sides.
-  if (objectiveOf({ rules }) === 'crystals' && (n > 2 || (raceOf({ setup }, 'dawn') !== 'dawn' || (n > 1 && raceOf({ setup }, 'horde') !== 'horde')))) throw new Error('Ta historia jest o Przymierzu i Hordzie: cel „Kryształy do Drzewa” wymaga tej pary.');
+  // The crystals have two roles (the first side gathers, the second performs the ritual): exactly two sides, of any factions.
+  if (objectiveOf({ rules }) === 'crystals' && n > 2) throw new Error('Cel „Kryształy do Drzewa” grają dokładnie dwie strony.');
   if (n > 2) {
     if (!isDigital(rules) || setup.mapShape !== 'rectangle') throw new Error('Trzy i cztery strony grają na prostokątnej mapie wersji cyfrowej.');
     if (SIZE_ORDER.indexOf(setup.mapSize) < SIZE_ORDER.indexOf(MAP_SIZE_FOR_TEAMS[n])) throw new Error('Ta mapa jest za mała dla tylu stron.');

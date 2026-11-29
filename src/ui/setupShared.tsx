@@ -100,8 +100,8 @@ export const BOT_LEVEL_TIPS: Record<BotLevel, string> = {
 
 /** The two columns of the goals where the sides have different tasks: what each side does (the Przymierze column first). */
 export const ROLE_NAMES: Record<'crystals' | 'survival', Record<'dawn' | 'horde', string>> = {
-  crystals: { dawn: 'Zbierają kryształy', horde: 'Bronią Drzewa' },
-  survival: { dawn: 'Przetrwają', horde: 'Fale Hordy' },
+  crystals: { dawn: 'Ratują Drzewo', horde: 'Odprawiają rytuał' },
+  survival: { dawn: 'Obrońcy', horde: 'Napastnicy' },
 };
 
 /** Approximate time at the table with one hero per side (simulated game length). */

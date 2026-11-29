@@ -81,9 +81,18 @@ describe('a table with races', () => {
     });
   }
 
-  it('the crystals goal needs Przymierze on the first side and Horda on the second', () => {
-    const crystals = table(['horde', 'dawn'], 'crystals', { mapShape: undefined, mapSize: 'short' });
-    expect(() => createGame(crystals)).toThrow(/Przymierzu i Hordzie/);
+  it('the crystals goal takes any two factions: the first gathers, the second performs the ritual', () => {
+    expect(() => createGame(table(['horde', 'dawn'], 'crystals', { mapShape: undefined, mapSize: 'short' }))).not.toThrow();
     expect(() => createGame(table(['dawn', 'horde'], 'crystals', { mapShape: undefined, mapSize: 'short' }))).not.toThrow();
+    const s = createGame(table(['clans', 'tides'], 'crystals', { mapShape: undefined, mapSize: 'short' }));
+    expect(raceOf(s, 'dawn')).toBe('clans');
+    expect(raceOf(s, 'horde')).toBe('tides');
+    expect(playOut(s, 8000).phase).toBe('over');
+  });
+
+  it('survival takes any two factions: the first defends, the second attacks in waves', () => {
+    const s = createGame(table(['herds', 'clans'], 'survival', { mapShape: undefined, mapSize: 'medium' }));
+    expect(raceOf(s, 'horde')).toBe('clans');
+    expect(playOut(s, 8000).phase).toBe('over');
   });
 });

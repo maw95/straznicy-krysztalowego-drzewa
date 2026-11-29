@@ -37,7 +37,7 @@ register({
   'Magiczny Pocisk': 'Magic Missile', 'Leczenie': 'Healing', 'Spowolnienie': 'Slow', 'Wizja': 'Vision', 'Kula Ognia': 'Fireball', 'Zryw': 'Surge', 'Przyspieszenie': 'Quicken', 'Grom': 'Thunder',
   'Tarcza': 'Shield', 'Natchnienie': 'Inspiration', 'Wrota': 'Portal',
   // goals and presets
-  'Punkty kontrolne': 'Control points', 'Przymierze {0} · Horda {1}': 'Covenant {0} · Horde {1}', 'Przewaga: {0}': 'Advantage: {0}', 'Przetrwanie': 'Survival', 'Fale Hordy': 'Horde waves',
+  'Punkty kontrolne': 'Control points', 'Przymierze {0} · Horda {1}': 'Covenant {0} · Horde {1}', 'Przewaga: {0}': 'Advantage: {0}', 'Przetrwanie': 'Survival', 'Fale Hordy': 'Horde waves', 'Fale napastników': 'Attackers\' waves',
   'Boss': 'Boss', 'Zadane rany': 'Wounds dealt', 'Artefakt': 'Artifact', 'Relikt': 'Relic', 'Bez osad': 'No settlements', 'Nieznana warstwa mechanik.': 'Unknown mechanics layer.',
   'Nieznany rodzaj bitew.': 'Unknown kind of battles.', 'Nieznana zasada remisu inicjatywy.': 'Unknown initiative tie rule.', 'Nieznana zasada „{0}”.': 'Unknown rule "{0}".',
   // artifacts

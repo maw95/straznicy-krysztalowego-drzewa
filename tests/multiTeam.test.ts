@@ -86,10 +86,10 @@ describe('the crystals goal', () => {
   it('belongs to Przymierza against Horda: more sides do not start', () => {
     const crystals = { objective: 'crystals' as const };
     expect(() => createGame({ ...game(2, crystals), mapShape: undefined, mapSize: 'short', rules: { ...DEFAULT_RULES, ...crystals } })).not.toThrow();
-    expect(() => createGame(game(3, crystals))).toThrow(/Przymierzu i Hordzie/);
+    expect(() => createGame(game(3, crystals))).toThrow(/dokładnie dwie strony/);
   });
   it('is the fallback of a goal the level cannot play, so three sides cannot start there either', () => {
-    expect(() => createGame(game(3, { objective: 'conquest', economy: false }))).toThrow(/Przymierzu i Hordzie/);
+    expect(() => createGame(game(3, { objective: 'conquest', economy: false }))).toThrow(/dokładnie dwie strony/);
   });
 });
 

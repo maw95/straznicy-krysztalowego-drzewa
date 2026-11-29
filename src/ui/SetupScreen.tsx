@@ -59,6 +59,8 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
   const [mode, setMode] = useState<Mode>('coop');
   const [, setCount] = useState(1);
   const [seats, setSeats] = useState<SeatDraft[]>(defaultSeats('coop', 1));
+  /** The goals with two roles (crystals, survival): the faction each role column plays (any two different factions; Przymierze and Horda at first). */
+  const [roleRace, setRoleRace] = useState<Record<'dawn' | 'horde', FactionId>>({ dawn: 'dawn', horde: 'horde' });
   const [mapSize, setMapSize] = useState<MapSize>('short');
   const [battleMode, setBattleMode] = useState<BattleMode>('arena');
   // The shuffle seed is no longer a menu choice: every game gets a fresh random one.
@@ -112,7 +114,7 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
   /** A new seat for `list`: a computer, of the first faction nobody plays yet (a coop seat plays Przymierze like the others), or of the faction given. */
   const seatFor = (list: SeatDraft[], side?: 'dawn' | 'horde', given?: FactionId): SeatDraft => {
     const used = list.map(raceAt);
-    const race: FactionId = given ?? side ?? (mode === 'pvp' ? offered.find((f) => !used.includes(f)) ?? offered[list.length % offered.length] : raceAt(list[0]));
+    const race: FactionId = given ?? (side ? roleRace[side] : undefined) ?? (mode === 'pvp' ? offered.find((f) => !used.includes(f)) ?? offered[list.length % offered.length] : raceAt(list[0]));
     const pool = heroPoolOf(race);
     const heroId = pool.find((h) => !list.some((x) => !x.randomRace && !x.randomHero && x.heroId === h)) ?? pool[0];
     const bots = list.filter((x) => x.controller === 'bot').length;
@@ -125,8 +127,23 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
   };
   /** The role columns: the seat goes over to the other side (its hero is drawn again there). */
   const swapRole = (i: number) => {
-    const race = raceAt(seats[i]) === 'dawn' ? 'horde' : 'dawn';
-    update(i, { race, faction: race, randomRace: false, randomHero: true, heroId: FACTION_HEROES[race].find((h) => !takenBy(h, i)) ?? FACTION_HEROES[race][0] });
+    const side = seats[i].faction === 'dawn' ? 'horde' : 'dawn';
+    const race = roleRace[side];
+    update(i, { race, faction: side, randomRace: false, randomHero: true, heroId: FACTION_HEROES[race].find((h) => !takenBy(h, i)) ?? FACTION_HEROES[race][0] });
+  };
+  /** A role column takes another faction (taking the other column's faction swaps the two): its seats get that faction and a hero of it. */
+  const pickRoleRace = (side: 'dawn' | 'horde', race: FactionId) => {
+    const other = side === 'dawn' ? 'horde' : 'dawn';
+    const next = { ...roleRace, [side]: race, ...(roleRace[other] === race ? { [other]: roleRace[side] } : {}) } as Record<'dawn' | 'horde', FactionId>;
+    setRoleRace(next);
+    const used: string[] = [];
+    setSeats(seats.map((x) => {
+      const col = x.faction === 'horde' ? 'horde' : 'dawn';
+      const r = next[col];
+      const heroId = heroPoolOf(r).find((h) => !used.includes(h)) ?? heroPoolOf(r)[0];
+      used.push(heroId);
+      return { ...x, race: r, randomRace: false, randomHero: true, heroId };
+    }));
   };
   /** The faction a seat takes. The arena has no mirror matches: taking the opponent's faction swaps the two. */
   const pickRace = (i: number, race: FactionId) => {
@@ -192,7 +209,8 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
     // The seats left to chance are drawn now.
     const drawn = resolveRandomSeats(seats, { offered, heroesOf: heroPoolOf, twoFactions: mode !== 'coop', maxFactions });
     // The story of the crystals plays Przymierze first and Horda second: a draw that put the Horde first moves its seats behind.
-    const ordered = mode === 'pvp' && r.objective === 'crystals' ? [...drawn].sort((a, b) => Number(raceAt(b) === 'dawn') - Number(raceAt(a) === 'dawn')) : drawn;
+    // With role columns the first column's seats go first, so that their faction takes the first role (seatTable gives the first faction the first slot).
+    const ordered = mode === 'pvp' && roleGoal ? [...drawn].sort((a, b) => Number(b.faction === 'dawn') - Number(a.faction === 'dawn')) : mode === 'pvp' && r.objective === 'crystals' ? [...drawn].sort((a, b) => Number(raceAt(b) === 'dawn') - Number(raceAt(a) === 'dawn')) : drawn;
     // A level stays only at the bots of a digital rivalry.
     const leveled = ordered.map(({ botLevel, ...x }) => (levelsAtBots && x.controller === 'bot' ? { ...x, botLevel: botLevel ?? 'normal' } : x));
     const finalTable = mode === 'pvp' ? seatTable(leveled) : drawn;
@@ -215,6 +233,7 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
     // A faction is drawn by default where the goal lets every faction play (the story of the crystals is Przymierze against Horda).
     const goalOf = resolveTier(t.tier, { objective: t.objective, shape: t.shape, customMapId: t.customMapId, growth: t.growth === true }).objective;
     setSeats(defaultSeats(t.mode, count, t.digital, SIDES_GOALS.includes(goalOf) && t.digital && t.mode !== 'arena'));
+    setRoleRace({ dawn: 'dawn', horde: 'horde' });
     setMapSize(t.mapSize);
     setLevel(t.level);
     setBattleMode(t.battleMode ?? preset.battleMode);
@@ -260,7 +279,7 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
             </Tip>
           )}
           {roleGoal && (
-            <Tip text={`Przejdź do drużyny: ${ROLE_NAMES[roleGoal][raceAt(s) === 'dawn' ? 'horde' : 'dawn']}`}>
+            <Tip text={`Przejdź do drużyny: ${ROLE_NAMES[roleGoal][s.faction === 'dawn' ? 'horde' : 'dawn']}`}>
               <button className="btn plate parch seat-swap" aria-label="Przejdź do drugiej drużyny" data-swap-seat={i} onClick={() => swapRole(i)}>⇄</button>
             </Tip>
           )}
@@ -516,7 +535,16 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
                 {(['dawn', 'horde'] as const).map((side) => (
                   <div key={side} className="role-col" data-role-col={side}>
                     <div className="lbl role-col-head">{ROLE_NAMES[roleGoal][side]}</div>
-                    {seats.map((s, i) => (raceAt(s) === side ? seatRow(s, i) : null))}
+                    <div className="seat-picks role-col-factions" role="group" aria-label="Frakcja drużyny" data-role-factions={side}>
+                      {openFactions().map((f) => (
+                        <Tip key={f} text={`Frakcja drużyny: ${FACTION_NAMES[f]}`}>
+                          <button className={`pick-btn ${roleRace[side] === f ? 'on' : ''}`} aria-label={`Frakcja: ${FACTION_NAMES[f]}`} aria-pressed={roleRace[side] === f} data-faction={f} {...details(() => <FactionDetails race={f} />)} onClick={() => pickRoleRace(side, f)}>
+                            <img src={asset(`cards/crests/${f}.png`)} alt="" />
+                          </button>
+                        </Tip>
+                      ))}
+                    </div>
+                    {seats.map((s, i) => ((s.faction === 'horde' ? 'horde' : 'dawn') === side ? seatRow(s, i) : null))}
                     {seats.length < maxSeats && (
                       <button className="btn plate parch seat-add" data-add-seat={side} onClick={() => addSeat(side)}><span className="plus">+</span> Dodaj gracza</button>
                     )}
