@@ -107,6 +107,8 @@ Uwagi z oglądania gry po pakiecie Stad, Klanu i Przypływów. Kolejność: tani
 
 ## 2a. Zastępcza grafika do wygenerowania (lista dla autora; reguła: każda zastępcza grafika ma tu dokładny opis)
 
+**Ikona celu „Artefakt” (29.11, poprawić po 16.12, gdy odnowi się pula kredytów Scenario):** cel Artefakt pokazuje teraz zastępczo ikonę przedmiotu `ikony/artefakty/blade2.webp`, której ramka różni się od ramek pozostałych celów gry. Do wygenerowania: `public/assets/ui/menu/artefakt.webp`, 256×256 z przezroczystym tłem, okrągły medalion z **taką samą ramką** jak ikony innych celów (jako obraz odniesienia dać `ui/menu/krysztaly.webp` albo `kontrola.webp`), w środku legendarny artefakt (np. świetlisty miecz). Potem podmienić ścieżkę w `OBJECTIVE_ICON` (`src/ui/NewGameWizard.tsx`) i dopisać plik do `assets.json`.
+
 **Wprowadzenie, obrazy slajdów (28.11, generować po 16.12, gdy odnowi się pula kredytów Scenario):** wprowadzenie ma teraz tylko fabułę, 6 slajdów (`src/ui/Intro.tsx`). Slajdy 03–06 pokazują zastępczo ilustracje kart, 01 i 02 mają stare obrazy, które autor uważa za brzydkie. Do wygenerowania: `public/assets/intro/<id>.jpg`, 1600×900 JPEG, kadr 16:9 bez tekstu, malowany styl kart gry (trochę żywsze kolory), ważne rzeczy w górnej połowie (na dole jest panel z tekstem):
 - `01-drzewo.jpg` — Kryształowe Drzewo na szczycie świata, liście z kryształu rozpraszają światło gwiazd na krainę;
 - `02-noc.jpg` — noc, Czarny Smok uderza w pień, trzy świecące kryształy wypadają z gałęzi;
