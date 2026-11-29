@@ -171,6 +171,19 @@ export function BattleView({ state: liveState, canAct: canActNow, onAction: send
   const [spellsOpen, setSpellsOpen] = useState(false);
   // Rzut Sztyletem: after the throw the Beduin may still walk.
   const moves = useMemo(() => (myTurn && active && !act!.moved && (!act!.attacked || act!.thrown) && !targeting && !spellNow ? reachableCells(state, active) : new Map<HexKey, number>()), [state, myTurn, active, act, targeting, spellNow]);
+  /**
+   * A large unit covers two hexes, so the lit reach shows every hex it can come to lie on: the heads it can walk to and the tails those heads
+   * allow. A hex only a tail reaches maps to the nearest head that puts the tail there (otherwise the last lit hex would be one short of
+   * what the unit can touch and attack).
+   */
+  const tailReach = useMemo(() => {
+    const out = new Map<HexKey, HexKey>();
+    if (!active || !moves.size || !isLarge(state, active)) return out;
+    const own = new Set(cellsOf(active));
+    for (const [head] of [...moves].sort((x, y) => x[1] - y[1])) for (const t of tailOptions(state.battle!, active, head)) if (!moves.has(t) && !own.has(t) && !out.has(t)) out.set(t, head);
+    return out;
+  }, [state, active, moves]);
+  const shownMoves = useMemo(() => (tailReach.size ? new Map([...moves, ...[...tailReach].map(([t, h]) => [t, moves.get(h)!] as [HexKey, number])]) : moves), [moves, tailReach]);
   /** Rzut Sztyletem is switched on: the targets are the enemies in sight that do not stand next to the Beduin. */
   const throwing = Boolean(useAbility && active && abilityOf(active) === 'daggerThrow' && !active.abilityUsed);
   const targets = useMemo(() => (myTurn && active && !act!.attacked && !act!.moveOnly && !act!.hop && !targeting && !freeAbility && !spellNow ? (throwing ? throwTargets(state, active) : attackTargets(state, active)) : []), [state, myTurn, active, act, targeting, spellNow, freeAbility, throwing]);
@@ -189,8 +202,20 @@ export function BattleView({ state: liveState, canAct: canActNow, onAction: send
     if (UNITS[active.defId].attackType !== 'melee') return [];
     // A large unit (target or attacker) lies on two cells: any cell of the attacker's footprint beside any cell of the target counts.
     const theirs = cellsOf(u);
-    return [...moves.keys()].filter((k) => footprintAt(state, active, k).some((m) => theirs.some((c) => distanceBetween(m, c) === 1)));
+    return [...moves.keys()].filter((k) => approachTailAt(k, theirs) !== undefined);
   };
+  /**
+   * The tail a large unit takes when it walks to `head` to hit a unit on `theirs`: the engine's own first tail when that footprint already
+   * touches the enemy, otherwise any other legal tail cell beside the enemy (the tail swings forward). Null for a small unit that can hit
+   * from the head, undefined when no footprint at `head` touches the enemy.
+   */
+  function approachTailAt(head: HexKey, theirs: HexKey[]): HexKey | null | undefined {
+    const touches = (m: HexKey) => theirs.some((c) => distanceBetween(m, c) === 1);
+    const first = footprintAt(state, active!, head);
+    if (first.some(touches)) return first[1] ?? null;
+    if (!isLarge(state, active!)) return undefined;
+    return tailOptions(b, active!, head).find(touches);
+  }
   /** The enemy about to be attacked this way and the cell the attack comes from (lit before the click). */
   const [approach, setApproach] = useState<{ targetId: string; cell: HexKey } | null>(null);
   /**
@@ -445,7 +470,8 @@ export function BattleView({ state: liveState, canAct: canActNow, onAction: send
       setUseAbility(false);
       setApproach(null);
       setStriking(true);
-      onAction({ type: 'battleMove', to: approach.cell });
+      const tail = approachTailAt(approach.cell, cellsOf(u));
+      onAction({ type: 'battleMove', to: approach.cell, ...(tail ? { tail } : {}) });
       return;
     }
     // A touch has no pointer to aim with: the first tap shows where the attack would come from, the second attacks. (A unit's card is under the
@@ -490,6 +516,8 @@ export function BattleView({ state: liveState, canAct: canActNow, onAction: send
     }
     if (hops.includes(k)) return onAction({ type: 'battleHop', to: k });
     if (moves.has(k)) onAction({ type: 'battleMove', to: k, ...(previewTail && hoverPreview === k ? { tail: previewTail } : {}) });
+    // A cell only the tail of a large unit can reach: the unit walks to the nearest head that puts its tail there.
+    else if (tailReach.has(k)) onAction({ type: 'battleMove', to: tailReach.get(k)!, tail: k });
   }
 
   /** Right click on a cell the active large unit can move to: show the next possible tail cell. */
@@ -524,11 +552,12 @@ export function BattleView({ state: liveState, canAct: canActNow, onAction: send
   }
 
   const living = livingUnits(b);
-  const hoverPreview = hover && active && moves.has(hover) ? hover : null;
+  const tailOnly = hover && !moves.has(hover) ? tailReach.get(hover) ?? null : null;
+  const hoverPreview = hover && active && moves.has(hover) ? hover : tailOnly;
   const tailChoices = hoverPreview && active && isLarge(state, active) ? tailOptions(b, active, hoverPreview) : [];
-  const previewTail = tailChoices.length ? tailChoices[tailPick % tailChoices.length] : null;
-  // A large unit walking up to attack: where its tail will lie (the first legal cell, which is what the engine takes when no tail is named).
-  const approachTail = approach && active && isLarge(state, active) ? footprintAt(state, active, approach.cell)[1] ?? null : null;
+  const previewTail = tailOnly ? hover : tailChoices.length ? tailChoices[tailPick % tailChoices.length] : null;
+  // A large unit walking up to attack: where its tail will lie (the tail the move names, see approachTailAt).
+  const approachTail = approach && active && isLarge(state, active) ? (approachTailAt(approach.cell, cellsOf(b.units[approach.targetId])) ?? null) : null;
   const breathPreview = useAbility && ab !== null && isBreath(ab) && active ? targets.map((t) => breathSecondTarget(state, active, t)).filter(Boolean) : [];
 
   /** The note over a unit under the pointer: the blow it would take, or why it cannot be shot. */
@@ -570,7 +599,7 @@ export function BattleView({ state: liveState, canAct: canActNow, onAction: send
           setHover={setHover}
           active={active}
           living={living}
-          moves={moves}
+          moves={shownMoves}
           hops={hops}
           targets={spellNow ? spellAims : targets}
           hoverPreview={hoverPreview}

@@ -190,7 +190,7 @@ Co rundę każda jednostka ma **jedną aktywację**, od najszybszej (przy remisi
 Cios zadaje tyle obrażeń, ile wynosi Atak. Nie ma kontrataków i nie ma rzutu kością. Strzelec strzela przez całą arenę, jeśli **przeszkoda** nie zasłania celu (jednostki nie zasłaniają strzału); gdy wróg stoi tuż obok, może atakować tylko jego. **Latający** przelatują nad przeszkodami. Przytrzymany **Ctrl** nad jednostką pokazuje, dokąd dojdzie (niebieskie pola) i kogo dosięgnie (czerwone). Strzelec po ruchu nie strzela, więc jego czerwone pola to tylko te, które trafi z miejsca, w którym stoi: bez pól zasłoniętych przeszkodą, a gdy obok stoi wróg, tylko pola sąsiednie.
 
 ### Duże jednostki
-Niektóre jednostki (na przykład smoki) są **duże i zajmują dwa heksy**: głowę i ogon. Ruch liczy się dla głowy, a ogon podąża. Gdy najedziesz na pole ruchu, przerywana ramka pokazuje, gdzie ułoży się ogon; **prawy przycisk myszy** zmienia jego pole (obraca jednostkę). Atak działa z któregokolwiek z dwóch pól. Przy rozstawieniu klika się pole ogona w kolumnie startowej.
+Niektóre jednostki (na przykład smoki) są **duże i zajmują dwa heksy**: głowę i ogon. Ruch liczy się dla głowy, a ogon podąża; podświetlony zasięg obejmuje też heksy, na które sięgnie tylko ogon (kliknięcie takiego heksu ustawia na nim ogon). Gdy najedziesz na pole ruchu, przerywana ramka pokazuje, gdzie ułoży się ogon; **prawy przycisk myszy** zmienia jego pole (obraca jednostkę). Atak działa z któregokolwiek z dwóch pól. Przy rozstawieniu klika się pole ogona w kolumnie startowej.
 
 ### Trupy
 Poległa jednostka zostaje na planszy jako trup, ale **nie zajmuje pola**: inne jednostki mogą po niej chodzić. Trup nie jest celem. Eliksir Odrodzenia podnosi jednostkę na tym samym polu.

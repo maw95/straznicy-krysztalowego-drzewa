@@ -362,11 +362,16 @@ export function attackTargets(state: GameState, u: BattleUnit, from: HexKey | nu
  */
 export function unitReach(state: GameState, u: BattleUnit): { walk: Set<HexKey>; hit: Set<HexKey> } {
   const b = state.battle!;
-  const walk = new Set<HexKey>(reachableCells(state, u).keys());
+  const heads = [...reachableCells(state, u).keys()];
   const hit = new Set<HexKey>();
-  if (!u.pos) return { walk, hit };
+  if (!u.pos) return { walk: new Set(heads), hit };
+  // A large unit may lie with its tail on any legal cell beside the head, so every such footprint counts (and its tails are walkable cells too).
+  const large = isLarge(state, u);
+  const footprints = heads.flatMap((k) => (large ? tailOptions(b, u, k).map((t) => ({ head: k, cells: [k, t] })) : [{ head: k, cells: [k] }]));
+  const own0 = new Set(cellsOf(u));
+  const walk = new Set<HexKey>([...heads, ...footprints.flatMap((f) => f.cells).filter((c) => !own0.has(c))]);
   const moves = canAttackAfterMove(state, u);
-  const stands = [{ head: u.pos, cells: cellsOf(u) }, ...(moves ? [...walk].map((k) => ({ head: k, cells: footprintAt(state, u, k) })) : [])];
+  const stands = [{ head: u.pos, cells: cellsOf(u) }, ...(moves ? footprints : [])];
   const ranged = UNITS[u.defId].attackType === 'ranged';
   const engaged = ranged && enemiesOf(b, u).some((e) => cellsOf(e).some((c) => cellsOf(u).some((m) => adjacent(m, c))));
   const obstacles = obstacleSet(b);

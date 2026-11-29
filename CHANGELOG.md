@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Zasięg ruchu dużych (dwuheksowych) jednostek pokazuje teraz wszystkie heksy, które jednostka może zająć, także te, na które sięgnie tylko jej ogon: ostatni niebieski heks stoi już tuż przy celu, który da się zaatakować. Kliknięcie heksu ogona ustawia jednostkę tak, żeby ogon na nim stanął.
 - Trening „Wyprawa” (gra o flagi) nie ma już strażników kryształów na mapie; grupy neutralnych zostają.
 - Lewy klik na jednostce nie otwiera już jej karty (także na portrecie bohatera na mapie w trybach bez rozwoju): kartę pokazuje prawy przycisk myszy albo przytrzymanie palca.
 - Ctrl nad strzelcem pokazuje teraz tylko to, co trafi z miejsca, w którym stoi (po ruchu nie strzela): pola za przeszkodami już się nie podświetlają, a przy wrogu obok czerwone są tylko sąsiednie pola.

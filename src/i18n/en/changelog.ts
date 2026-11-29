@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Zasięg ruchu dużych (dwuheksowych) jednostek pokazuje teraz wszystkie heksy, które jednostka może zająć, także te, na które sięgnie tylko jej ogon: ostatni niebieski heks stoi już tuż przy celu, który da się zaatakować. Kliknięcie heksu ogona ustawia jednostkę tak, żeby ogon na nim stanął.":
+    "The movement reach of large (two-hex) units now shows every hex the unit can come to lie on, including those only its tail reaches: the last blue hex is now right next to a target it can attack. Clicking a tail hex places the unit so that its tail lands there.",
   "Trening „Wyprawa” (gra o flagi) nie ma już strażników kryształów na mapie; grupy neutralnych zostają.":
     "The \"Expedition\" training (a game for the flags) no longer has crystal guardians on its map; the groups of neutrals stay.",
   "Lewy klik na jednostce nie otwiera już jej karty (także na portrecie bohatera na mapie w trybach bez rozwoju): kartę pokazuje prawy przycisk myszy albo przytrzymanie palca.":
