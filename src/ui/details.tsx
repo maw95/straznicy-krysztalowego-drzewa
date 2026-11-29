@@ -82,6 +82,7 @@ export function DetailsLayer() {
       candidate = null;
       if (!c) return;
       if (c.touch) {
+        window.clearTimeout(pressTimer);
         touchStart = { x: e.clientX, y: e.clientY };
         pressTimer = window.setTimeout(() => {
           hideHoverCard();
@@ -128,6 +129,13 @@ export function DetailsLayer() {
         pinned = false;
       }
     };
+    // A second finger means a gesture (zooming a map or the building tree), not a long press.
+    const onFingers = (e: TouchEvent) => {
+      if (e.touches.length < 2) return;
+      window.clearTimeout(pressTimer);
+      touchStart = null;
+    };
+    window.addEventListener('touchstart', onFingers, { passive: true });
     window.addEventListener('pointerdown', onDown);
     window.addEventListener('pointermove', onMove);
     window.addEventListener('pointerup', onTouchEnd);
@@ -137,6 +145,7 @@ export function DetailsLayer() {
     return () => {
       listeners.delete(fn);
       window.clearTimeout(pressTimer);
+      window.removeEventListener('touchstart', onFingers);
       window.removeEventListener('pointerdown', onDown);
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerup', onTouchEnd);

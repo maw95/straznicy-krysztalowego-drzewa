@@ -43,6 +43,8 @@ register({
   "Kraina Kryształowego Drzewa": "Land of the Crystal Tree",
   "Kryształ": "Crystal",
   "Przybliż mapę": "Zoom in",
+  "Przybliż drzewko": "Zoom in on the tree",
+  "Oddal drzewko": "Zoom out of the tree",
   "Oddal mapę": "Zoom out",
   "wybierz do 3 zakrytych pól (": "choose up to 3 hidden hexes (",
   "Koniec gry": "End of game",

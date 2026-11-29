@@ -14,6 +14,7 @@ import type { GameState } from '../engine/types';
 import { asset } from './common';
 import { CostIcons } from './resources';
 import { details } from './details';
+import { useZoomPan } from './useZoomPan';
 
 const NODE_W = 252;
 const NODE_H = 120;
@@ -22,6 +23,10 @@ const GAP_Y = 16;
 /** Two nodes of one choice stand further apart: the "lub" badge sits in the gap. */
 const GAP_CHOICE = 30;
 const RADIUS = 10;
+/** The closest the tree can be zoomed to: a tile this many times its drawn size. */
+const MAX_SCALE = 1.5;
+/** Room around the tree inside its scrolled view, so a lit or raised tile at the edge is not cut. */
+const EDGE = 6;
 /** The price on a tile: the icons are big, the numbers beside them as well (a price of four things may wrap to a second line). */
 const COST_ICON = 32;
 const COST_FONT = 20;
@@ -283,24 +288,30 @@ export function BuildingTree({ state, s, faction, order, picture, selected, onSe
       </button>
     );
   };
-  // The whole tree is scaled down to fit the field (the screen must not scroll): measured on the outer box, not on the window.
+  // The whole tree is scaled down to fit the field (the screen must not scroll): measured on the outer box, not on the window. It can then be zoomed in.
   const outer = useRef<HTMLDivElement>(null);
   const [fit, setFit] = useState(1);
   useEffect(() => {
     const el = outer.current;
     if (!el) return;
-    const measure = () => setFit(Math.min(1, (el.clientWidth - 28) / width, (el.clientHeight - 70) / height));
+    const measure = () => setFit(Math.min(1, (el.clientWidth - 28 - 2 * EDGE) / width, (el.clientHeight - 70 - 2 * EDGE) / height));
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
   }, [width, height]);
+  const view = useRef<HTMLDivElement>(null);
+  const zoomed = useRef<HTMLDivElement>(null);
+  const maxZoom = Math.max(1, MAX_SCALE / fit);
+  const { zoom, zoomTo } = useZoomPan(view, zoomed, maxZoom);
+  const scale = fit * zoom;
   const legend: Array<[string, string]> = [['built', 'w pełni rozbudowany'], ['upgrade', 'można ulepszyć'], ['open', 'można zbudować'], ['poor', 'brakuje surowców'], ['blocked', 'brakuje budynku'], ['excluded', 'zablokowany']];
   return (
     <div className="building-tree" data-building-tree ref={outer}>
-      <div style={{ display: 'flex', gap: 24, justifyContent: 'center', alignItems: 'flex-start' }}>
-      <div style={{ width: width * fit, height: height * fit, flex: 'none' }}>
-      <div style={{ position: 'relative', width, height, transform: `scale(${fit})`, transformOrigin: 'top left' }}>
+      <div className="tree-stage">
+      <div className={`tree-view ${zoom > 1 ? 'zoomed' : ''}`} data-tree-view ref={view}>
+      <div ref={zoomed} style={{ width: width * scale, height: height * scale, flex: 'none', margin: 'auto' }}>
+      <div style={{ position: 'relative', width, height, transform: `scale(${scale})`, transformOrigin: 'top left' }}>
         <svg width={width} height={height} style={{ position: 'absolute', inset: 0, pointerEvents: 'none', overflow: 'visible' }} aria-hidden="true">
           <defs>
             <linearGradient id="tree-line" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={width} y2="0">
@@ -319,6 +330,11 @@ export function BuildingTree({ state, s, faction, order, picture, selected, onSe
         {/* The Primal Spark stands in the free top right corner of the tree (nothing leads to it). */}
         {sparkAside && renderNode('spark', { x: colX(depth), y: 0 })}
       </div>
+      </div>
+      </div>
+      <div className="tree-zoom">
+        <button className="btn plate parch zoom-btn" aria-label="Przybliż drzewko" disabled={zoom >= maxZoom} onClick={() => zoomTo(zoom * 1.3)}>+</button>
+        <button className="btn plate parch zoom-btn" aria-label="Oddal drzewko" disabled={zoom <= 1} onClick={() => zoomTo(zoom / 1.3)}>−</button>
       </div>
       </div>
       <div className="tree-legend" data-tree-legend>
