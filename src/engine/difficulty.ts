@@ -1,7 +1,7 @@
 // How hard a fight on the map would be for the active hero. The fight is played out by the bots on copies of the game: once with the hero's side
 // playing its best and several times with it making the odd mistake, as a person does (the Normal bot's slips, ai/slips.ts), each time with other
 // luck. The hero's side uses no treasures (spending them is the player's choice; the enemy uses its own), and a fight that costs the hero's life is
-// not won. The result is put into four words.
+// not won. The result is put into four words; the tries stop as soon as the ones left could not change it.
 
 import { chooseAction } from './ai';
 import { applyActionInPlace, fightAt } from './game';
@@ -61,6 +61,18 @@ export function judgeFight(careful: Outcome, careless: Outcome[]): FightLevel {
   return 'impossible';
 }
 
+const PERFECT: Outcome = { won: true, kept: 1, heroKept: 1, theirs: 0 };
+const ROUT: Outcome = { won: false, kept: 0, heroKept: 0, theirs: 1 };
+
+/**
+ * The level when it no longer depends on the `left` careless tries still to be played, else null. A better try never makes the level worse, so it
+ * is enough to compare the level with all of them won without a scratch and with all of them lost.
+ */
+export function settledFight(careful: Outcome, careless: Outcome[], left: number): FightLevel | null {
+  const best = judgeFight(careful, [...careless, ...Array<Outcome>(left).fill(PERFECT)]);
+  return best === judgeFight(careful, [...careless, ...Array<Outcome>(left).fill(ROUT)]) ? best : null;
+}
+
 /**
  * One try, played on `s` (a game in which the fight has just started). `luck` (a careless try): another random state, and the attacker's player
  * plays as a Normal bot. Null when the fight could not be played.
@@ -99,6 +111,8 @@ export function fightDifficulty(state: GameState, to: HexKey): FightLevel | null
   if (!careful.won && careful.theirs >= 0.7) return 'impossible';
   const careless: Outcome[] = [];
   for (let i = 1; i <= FIGHT_JUDGE.careless; i++) {
+    const known = settledFight(careful, careless, FIGHT_JUDGE.careless - i + 1);
+    if (known) return known;
     const o = play(structuredClone(start), i);
     if (o) careless.push(o);
   }

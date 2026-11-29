@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Ocena trudności walki liczy się szybciej: próbne walki kończą się, gdy pozostałe nie mogłyby już zmienić wyniku. Same oceny się nie zmieniły.":
+    "The fight difficulty estimate is quicker: the trial fights stop once the remaining ones could no longer change the answer. The verdicts themselves are unchanged.",
   "Po bitwie, razem z jej wynikiem, słychać fanfarę zwycięstwa albo dźwięk porażki z perspektywy osoby przy ekranie: gdy walczy jeden człowiek, wygrana lub przegrana (obojętnie, kto atakował), gdy dwóch ludzi walczy przy jednym ekranie, fanfara, online każdy słyszy swoją stronę, a walk samych botów nie słychać. Muzyka na ten czas cichnie.":
     "After a battle, together with its result, a victory fanfare or the sound of defeat plays, heard from the side of the person at the screen: when one person fights, their win or loss (whoever attacked); when two people fight at one screen, the fanfare; online each player hears their own side; fights between bots are silent. The music falls quiet meanwhile.",
   "Walka ze strażnikami przy jednym ekranie: gdy ruszają się strażnicy, kolory interfejsu nie przeskakują już na frakcję pierwszego gracza.":

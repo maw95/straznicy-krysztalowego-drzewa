@@ -1,6 +1,6 @@
 // The difficulty of a fight on the map, in four words (backlog 15.15).
 import { describe, expect, it } from 'vitest';
-import { fightDifficulty, judgeFight, outcomeOf } from '../src/engine/difficulty';
+import { fightDifficulty, FIGHT_JUDGE, judgeFight, outcomeOf, settledFight, type Outcome } from '../src/engine/difficulty';
 import { legalHeroMoves } from '../src/engine/game';
 import { createGame } from '../src/engine/game';
 import { makeBattleUnit } from '../src/engine/battle';
@@ -45,6 +45,33 @@ describe('judgeFight', () => {
     expect(judgeFight(clean, [...six(lost).slice(3), ...six(clean).slice(3)])).toBe('dangerous');
     expect(judgeFight(outcomeOf(finished('horde', 0, 0, 0.2)), six(lost))).toBe('dangerous');
     expect(judgeFight(lost, six(lost))).toBe('impossible');
+  });
+});
+
+describe('settledFight', () => {
+  const tries: Outcome[] = [
+    { won: true, kept: 0.9, heroKept: 0.9, theirs: 0 },
+    { won: true, kept: 0.1, heroKept: 0.1, theirs: 0 },
+    { won: false, kept: 0, heroKept: 0, theirs: 0.2 },
+    { won: false, kept: 0, heroKept: 0, theirs: 0.5 },
+  ];
+  const n = FIGHT_JUDGE.careless;
+
+  it('stopping early gives the level that playing every try would give', () => {
+    for (const careful of tries) {
+      for (let code = 0; code < tries.length ** n; code++) {
+        const all = Array.from({ length: n }, (_, i) => tries[Math.floor(code / tries.length ** i) % tries.length]);
+        let level: string | null = null;
+        for (let played = 0; played < n && !level; played++) level = settledFight(careful, all.slice(0, played), n - played);
+        expect(level ?? judgeFight(careful, all)).toBe(judgeFight(careful, all));
+      }
+    }
+  });
+
+  it('knows a narrow defeat at once and a lost cause for a won fight after three failures', () => {
+    expect(settledFight(tries[2], [], n)).toBe('dangerous');
+    expect(settledFight(tries[0], [tries[3], tries[3], tries[3]], n - 3)).toBe('dangerous');
+    expect(settledFight(tries[0], [tries[0], tries[0], tries[0], tries[0], tries[0]], 1)).toBeNull();
   });
 });
 
