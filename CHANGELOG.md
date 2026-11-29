@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Ocena trudności walki pokazuje się teraz przy każdym przeciwniku na mapie (pod prawym przyciskiem myszy), także poza zasięgiem ruchu w tej turze.
 - Trening: przyciski w dymku prowadzenia („Wyłącz prowadzenie” i przeniesienie dymka w górę lub w dół) mają wygląd pasujący do gry.
 - Treningi są prostsze: nie ma w nich komputerowego przeciwnika (ani jego bohatera i stolicy), a w treningach z jednym kryształem do zaniesienia na mapie stoi tylko jeden strażnik kryształu.
 - Ocena trudności walki liczy się szybciej: próbne walki kończą się, gdy pozostałe nie mogłyby już zmienić wyniku. Same oceny się nie zmieniły.

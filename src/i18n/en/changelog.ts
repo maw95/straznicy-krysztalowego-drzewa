@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Ocena trudności walki pokazuje się teraz przy każdym przeciwniku na mapie (pod prawym przyciskiem myszy), także poza zasięgiem ruchu w tej turze.":
+    "The fight difficulty estimate now shows for every enemy on the map (under the right mouse button), also beyond this turn's reach.",
   "Trening: przyciski w dymku prowadzenia („Wyłącz prowadzenie” i przeniesienie dymka w górę lub w dół) mają wygląd pasujący do gry.":
     "Training: the buttons in the guidance bubble (\"Turn guidance off\" and moving the bubble up or down) now look like the rest of the game.",
   "Treningi są prostsze: nie ma w nich komputerowego przeciwnika (ani jego bohatera i stolicy), a w treningach z jednym kryształem do zaniesienia na mapie stoi tylko jeden strażnik kryształu.":

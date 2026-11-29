@@ -486,7 +486,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
                 const onPath = preview?.includes(t.key);
                 const crystal = t.revealed ? Object.values(state.crystals).find((c) => c.at === t.key) : undefined;
                 const picked = mapPicks?.picks.includes(t.key);
-                const tileDetails = details(() => <TileDetails state={state} k={t.key} hostile={Boolean(r?.hostile)} />);
+                const tileDetails = details(() => <TileDetails state={state} k={t.key} />);
                 const rim = picked || isSel ? 'linear-gradient(135deg,#F2FCFF,#9EE4FF 40%,#2A6FB0)' : 'linear-gradient(135deg,#FFF0B0 0%,#E2B04A 30%,#9A6A18 62%,#F0CF78 100%)';
                 return (
                   <button
@@ -910,14 +910,14 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
   );
 }
 
-/** Right button on a hex: the terrain, what lies there and who stands there. */
-function TileDetails({ state, k, hostile }: { state: GameState; k: HexKey; hostile: boolean }) {
+/** Right button on a hex: the terrain, what lies there and who stands there, and how a fight with them would go, near or far. */
+function TileDetails({ state, k }: { state: GameState; k: HexKey }) {
   const t = state.tiles[k];
   const crystal = t.revealed ? Object.values(state.crystals).find((c) => c.at === k) : undefined;
   const heroes = t.revealed ? heroesAt(state, k) : [];
   const cost = t.revealed ? TERRAIN_COST[t.terrain] : undefined;
   const note = (text: string) => <div style={{ fontSize: 15, lineHeight: 1.3 }}>{text}</div>;
-  const level = hostile && t.revealed ? fightLevelAt(state, k) : null;
+  const level = t.revealed ? foeLevelAt(state, k) : null;
   return (
     <div className="plate parch" style={{ width: 300, padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: 8 }}>
       <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
@@ -1003,11 +1003,22 @@ function tileName(state: GameState, t: GameState['tiles'][HexKey]): string {
   return TERRAIN_NAMES[t.terrain];
 }
 
+/** How a fight of the active hero with what stands on a hex would go, wherever the hex lies; null when there is nobody it could fight there. */
+function foeLevelAt(state: GameState, k: HexKey): FightLevel | null {
+  const hero = activeHero(state);
+  if (!hero) return null;
+  // The Horde of the crystals' story leaves the guardians alone: there is no fight to judge.
+  const crystal = Object.values(state.crystals).find((c) => c.at === k);
+  if (crystal?.guardian && hero.faction === 'horde' && !hordeMayFightGuardian(state, crystal.id)) return null;
+  return fightLevelAt(state, k);
+}
+
 /** What a hex holds that stands against the hero: guardians and enemy heroes (each shown as a red pill when a fight is announced). */
 function foesAt(state: GameState, k: HexKey): string[] {
   const crystal = Object.values(state.crystals).find((c) => c.at === k);
   const guards = crystal?.guardian ? (crystal.encounter ? crystal.encounter.map((id) => UNITS[id].name) : [UNITS[crystal.guardian].name]) : [];
-  return [...guards, ...heroesAt(state, k).map((h) => UNITS[h.id].name)];
+  const mine = activeHero(state)?.faction;
+  return [...guards, ...heroesAt(state, k).filter((h) => h.faction !== mine).map((h) => UNITS[h.id].name)];
 }
 
 /** The lines describing the hovered hex: terrain, contents, and whether the hero gets there this turn. A fight gets pills instead of lines. */
@@ -1017,10 +1028,10 @@ function tileLines(state: GameState, k: HexKey, reach: { cost: number; hostile: 
   let foes: string[] = [];
   let level: FightLevel | null = null;
   if (t.revealed) {
+    // A fight, near or far: how it would go (the bots play it out on copies of the game; level, artifacts and abilities count, treasures do not).
+    level = foeLevelAt(state, k);
     if (reach?.hostile) {
-      // A fight: who is there and how it would go (the bots play it out on copies of the game; level, artifacts and abilities count, treasures do not).
       foes = foesAt(state, k);
-      level = fightLevelAt(state, k);
     } else {
       const cost = TERRAIN_COST[t.terrain];
       lines.push(cost === null ? 'Nieprzechodnie' : `Koszt ruchu: ${cost}${cost === 2 ? ' (teren trudny)' : ''}`);
