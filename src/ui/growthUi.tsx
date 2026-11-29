@@ -1,7 +1,7 @@
 // Hero growth on the screen (digital ruleset, "Wyprawa"): the level and experience bar, the skills as cards with icons, the five
 // gear slots laid out like a hero's sheet (helmet on top, weapon - armour - shield, boots below), the hero sheet itself, and the notices that tell the player what just happened (experience gained, an artifact found).
 
-import { RuleText } from './markers';
+import { RuleText, StatText } from './markers';
 import { heroLabel } from '../engine/realm';
 import { useContext, useState } from 'react';
 import { abilityTextFor, FACTION_NAMES, raceOfHero, scaleText, UNITS, type FactionId } from '../engine/data';
@@ -36,8 +36,8 @@ function artifactDetails(art: ArtifactDef, scale: [number, number]) {
       <div style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 15, lineHeight: 1.3 }}>
         <b style={{ fontSize: 18 }}>{art.name}</b>
         <span style={{ color: '#6B4A22' }}>{SLOT_NAMES[art.slot]} · {RARITY_NAMES[art.rarity]}</span>
-        <span>{scaleText(art.text, scale[0], scale[1])}</span>
-        {set && <span style={{ color: '#6B4A22' }}>Zestaw: <b>{set.name}</b>. {set.bonusText}</span>}
+        <StatText text={scaleText(art.text, scale[0], scale[1])} />
+        {set && <span style={{ color: '#6B4A22' }}>Zestaw: <b>{set.name}</b>. <StatText text={set.bonusText} /></span>}
       </div>
     </div>
   );

@@ -917,4 +917,6 @@ register({
     "Fix: after laying the Snares before a battle, the Free Companies' trap markers on the arena are no longer drawn twice.",
   "Wybór kampanii pokazuje duży procent ukończenia (0%, 13%, 25%…) zamiast „0 z 8 scenariuszy”. Na ekranie kampanii trudność jest teraz na górze, nad scenariuszami: trzy duże przyciski Łatwy, Normalny i Trudny z zającem, wilkiem i niedźwiedziem, jak w Potyczce.":
     "The campaign choice shows a large completion percentage (0%, 13%, 25%…) instead of \"0 of 8 scenarios\". On the campaign screen the difficulty is now at the top, above the scenarios: three large Easy, Normal and Hard buttons with a rabbit, a wolf and a bear, as in Skirmish.",
+  "Poprawka: w oknie artefaktu (prawy przycisk myszy), w premii zestawu i przy wyborze artefaktu przed areną złoto ma znowu swój symbol zamiast „zł” (np. Kaftan Poborcy, Kapelusz Kupca, Buty Handlarza, Strój Kupca).":
+    "Fix: in the artifact window (right mouse button), in the set bonus and in the artifact choice before the arena, gold shows its symbol again instead of the word (e.g. Tax Collector's Coat, Merchant's Hat, Trader's Boots, Merchant's Outfit).",
 });

@@ -6,6 +6,8 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Poprawka: w oknie artefaktu (prawy przycisk myszy), w premii zestawu i przy wyborze artefaktu przed areną złoto ma znowu swój symbol zamiast „zł” (np. Kaftan Poborcy, Kapelusz Kupca, Buty Handlarza, Strój Kupca).
+
 ## 3.4.1 — 2026-11-29
 
 - Wybór kampanii pokazuje duży procent ukończenia (0%, 13%, 25%…) zamiast „0 z 8 scenariuszy”. Na ekranie kampanii trudność jest teraz na górze, nad scenariuszami: trzy duże przyciski Łatwy, Normalny i Trudny z zającem, wilkiem i niedźwiedziem, jak w Potyczce. (`60bc3db`)

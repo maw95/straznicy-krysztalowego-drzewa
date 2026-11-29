@@ -121,7 +121,7 @@ export function GearDialog({ state, faction, onPick }: { state: GameState; facti
               <ArtifactMedal art={a} size={72} />
               <b style={{ fontSize: 19 }}>{a.name}</b>
               <span style={{ fontSize: 14, color: '#6B4A22' }}>{SLOT_NAMES[a.slot]} · {RARITY_NAMES[a.rarity]}</span>
-              <span style={{ fontSize: 15, lineHeight: 1.3 }}>{a.text}</span>
+              <span style={{ fontSize: 15, lineHeight: 1.3 }}><RuleText text={a.text} /></span>
             </button>
           ))}
         </div>
