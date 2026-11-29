@@ -947,7 +947,7 @@ describe('the story campaign in the menu', () => {
     const { container } = render(<App />);
     const doc = container.ownerDocument;
     await click(doc, 'Nowa gra', 'Kampania');
-    expect(doc.querySelector('button[data-campaign="korzenie-switu"]')!.textContent).toContain('1 z 8');
+    expect(doc.querySelector('button[data-campaign="korzenie-switu"]')!.textContent).toContain('13%');
     await act(async () => fireEvent.click(doc.querySelector('button[data-campaign="korzenie-switu"]')!));
     expect(doc.querySelector('[data-scenario="zwiedly-lisc"]')!.getAttribute('data-state')).toBe('done');
     expect(doc.querySelector('[data-scenario="serce-korzenia"]')!.getAttribute('data-state')).toBe('open');

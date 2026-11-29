@@ -915,4 +915,6 @@ register({
     "The Free Companies at one screen: when two people play on the same computer, the laying of the hidden Snares is covered by a \"Pass the device\" screen, and your own Snares show on the arena only after clicking \"Peek at the Snares\" on your turn.",
   "Poprawka: po ustawieniu Sideł przed bitwą Wolnych Kompanii znaczniki pułapek na arenie nie rysują się już podwójnie.":
     "Fix: after laying the Snares before a battle, the Free Companies' trap markers on the arena are no longer drawn twice.",
+  "Wybór kampanii pokazuje duży procent ukończenia (0%, 13%, 25%…) zamiast „0 z 8 scenariuszy”. Na ekranie kampanii trudność jest teraz na górze, nad scenariuszami: trzy duże przyciski Łatwy, Normalny i Trudny z zającem, wilkiem i niedźwiedziem, jak w Potyczce.":
+    "The campaign choice shows a large completion percentage (0%, 13%, 25%…) instead of \"0 of 8 scenarios\". On the campaign screen the difficulty is now at the top, above the scenarios: three large Easy, Normal and Hard buttons with a rabbit, a wolf and a bear, as in Skirmish.",
 });

@@ -1497,6 +1497,7 @@ html.no-motion .unfold { transition: none; }
 .campaign-pick-faction { font-size: 14px; color: #E9DCC0; text-shadow: 0 1px 2px #000; }
 .campaign-pick-name { font-size: 21px; color: #F3D27A; text-shadow: 0 2px 3px #000; }
 .campaign-pick-progress { font-size: 13px; color: #CFC2A2; }
+.campaign-pick-percent { font-size: 34px; font-weight: 700; line-height: 1; color: #F6ECD2; text-shadow: 0 2px 4px #000; }
 .campaign-cols { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr); gap: 16px; align-items: start; }
 .campaign-list { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .campaign-list-head, .campaign-orders-head { font-size: 15px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
@@ -1505,7 +1506,7 @@ html.no-motion .unfold { transition: none; }
 .campaign-scenario:disabled { opacity: 0.5; cursor: default; }
 .campaign-scenario-no { font-size: 26px; width: 32px; text-align: center; flex: none; }
 .campaign-scenario-state { font-size: 13px; color: #CFC2A2; white-space: nowrap; }
-.campaign-level { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px; font-size: 15px; color: var(--muted); }
+.campaign-level { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
 .campaign-side { padding: 12px 14px; min-width: 0; }
 .campaign-about, .campaign-orders { display: flex; flex-direction: column; gap: 9px; }
 .campaign-about p, .campaign-orders p { margin: 0; line-height: 1.45; }

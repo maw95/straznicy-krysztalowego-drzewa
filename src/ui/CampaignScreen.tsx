@@ -12,8 +12,12 @@ import { ARTIFACT_BY_ID } from '../engine/sites';
 import type { GameState, HeroStart, SetupOptions } from '../engine/types';
 import { asset, Frame, landPicture, Ribbon } from './common';
 import { carryBefore, isOpen, readDone, readLevel, resetProgress, saveLevel } from './campaignProgress';
+import { LevelIcon, type LevelIconKind } from './LevelIcons';
 import { ScenarioMiniMap } from './ScenarioPicker';
 import { chip } from './setupShared';
+
+/** The animal of each campaign difficulty, as on the difficulty buttons of the new-game wizard. */
+const LEVEL_ANIMAL: Record<string, LevelIconKind> = { kids: 'rabbit', normal: 'wolf', hard: 'bear' };
 
 const newSeed = () => Math.floor(Math.random() * 1e6);
 
@@ -56,7 +60,8 @@ function CampaignPicks({ onPick, onBack }: { onPick: (c: Campaign) => void; onBa
                 <img src={asset(`cards/crests/${c.faction}.png`)} alt="" className="campaign-pick-crest" />
                 <span className="campaign-pick-faction">{FACTION_NAMES[c.faction]}</span>
                 <b className="campaign-pick-name">{c.name}</b>
-                <span className="campaign-pick-progress">{done === c.scenarios.length ? 'Ukończona' : `${done} z ${c.scenarios.length} scenariuszy`}</span>
+                <span className="campaign-pick-percent" data-campaign-percent>{`${Math.round((done / c.scenarios.length) * 100)}%`}</span>
+                {done === c.scenarios.length && <span className="campaign-pick-progress">Ukończona</span>}
               </button>
             );
           })}
@@ -88,6 +93,15 @@ function CampaignView({ campaign, onStart, onBack }: { campaign: Campaign; onSta
         </div>
         <div className="campaign-cols">
           <div className="campaign-list">
+            <div className="campaign-list-head">Trudność</div>
+            <div className="campaign-level" title="Komputer w kampanii: Łatwy daje mu słabszą grę, Trudny lepszą. Zmiana działa od następnego scenariusza.">
+              {CAMPAIGN_LEVELS.map((l) => (
+                <button key={l.level} className={`${chip(level === l.level)} size-btn level-btn`} aria-pressed={level === l.level} data-campaign-level={l.level} onClick={() => { setLevel(l.level); saveLevel(l.level); }}>
+                  <span className="level-btn-icon"><LevelIcon kind={LEVEL_ANIMAL[l.level]} size="100%" /></span>
+                  <span>{l.name}</span>
+                </button>
+              ))}
+            </div>
             <div className="campaign-list-head">Scenariusze</div>
             {campaign.scenarios.map((s, i) => {
               const open = isOpen(campaign, s, done);
@@ -103,12 +117,6 @@ function CampaignView({ campaign, onStart, onBack }: { campaign: Campaign; onSta
                 </button>
               );
             })}
-            <div className="campaign-level" title="Komputer w kampanii: Łatwy daje mu słabszą grę, Trudny lepszą. Zmiana działa od następnego scenariusza.">
-              <span>Trudność</span>
-              {CAMPAIGN_LEVELS.map((l) => (
-                <button key={l.level} className={chip(level === l.level)} aria-pressed={level === l.level} data-campaign-level={l.level} onClick={() => { setLevel(l.level); saveLevel(l.level); }}>{l.name}</button>
-              ))}
-            </div>
           </div>
           <div className="campaign-side well">
             {picked ? <Orders campaign={campaign} scenario={picked} onAbout={() => setPicked(null)} onGo={() => onStart(scenarioSetup(campaign, picked, newSeed(), carryBefore(campaign, picked), level))} /> : (
