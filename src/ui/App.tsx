@@ -33,7 +33,7 @@ import { withTransition } from './motion';
 import { animationWait, ATTACK_SHOW_MS, holdFor, resetAnimLock } from './animLock';
 import { scaledMs } from './animSpeed';
 import { DuelView } from './DuelView';
-import { Frame, Medal, Modal, FACTION_RING, Portrait, Ribbon, asset, teamFaction, useMedia } from './common';
+import { Frame, Medal, Modal, FACTION_RING, Portrait, Ribbon, asset, landPicture, teamFaction, useMedia } from './common';
 import { SetupScreen } from './SetupScreen';
 import { music, type Theme } from './music';
 import { AppChrome, CardDialog, ConfirmDialog, FoundTreasure, musicTheme, LeaveDialog, OptionsDialog, SkillDialog, TreasureDialog, VictoryEffects, type Confirmation } from './gameDialogs';
@@ -1362,7 +1362,7 @@ function Handoff({ state, playerId, note, onConfirm }: { state: GameState; playe
   return (
     // Opaque from the first frame: nothing of the map (the next player's secrets) may show through, not even while it fades in.
     <div className="overlay slate handoff" data-handoff>
-      <img src={asset('ui/landscape.jpg')} alt="" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.45 }} />
+      <img src={asset(landPicture(raceOf(state, player.faction)))} alt="" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.45 }} />
       <div style={{ position: 'absolute', inset: 0, boxShadow: 'inset 0 0 220px 80px rgba(4,8,10,0.92)' }} />
       {[-1, 1].map((d) => (
         <svg key={d} className="hide-mobile" aria-hidden="true" width="120" height="120" viewBox="0 0 60 60" style={{ position: 'absolute', top: -6, left: `calc(50% + ${d * 360}px - 48px)`, filter: 'drop-shadow(0 10px 14px rgba(0,0,0,0.7))' }}>

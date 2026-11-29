@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Tłem mapy świata (i ekranu „Przekaż urządzenie”) jest teraz ostry, malowany krajobraz ziemi frakcji przy ekranie zamiast rozpikselowanego obrazu z zamkiem.":
+    "The backdrop of the world map (and of the \"Pass the device\" screen) is now a crisp painted landscape of the land of the faction at the screen, instead of the pixelated picture with a castle.",
   "Ekran „Przekaż urządzenie” całkowicie zakrywa mapę: heksy i interfejs następnego gracza nie prześwitują, także w chwili pojawiania się ekranu.":
     "The \"Pass the device\" screen hides the map completely: the next player's hexes and interface no longer show through, not even while the screen appears.",
   "Lista osad obok mapy pokazuje zamiast małych miniatur herby frakcji, na której ziemi stoi osada (przejęta osada Hordy ma herb Hordy).":

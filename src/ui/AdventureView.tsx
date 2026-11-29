@@ -30,7 +30,7 @@ import { figureFor, FigureLayer, type Piece } from './FigureLayer';
 import { StatIcon, StatText, ThingIcon } from './markers';
 import { RoundTrack } from './RoundTrack';
 import { roundWarning, roundExplained } from './roundWarning';
-import { ACTIVE_FIGURE_RING, asset, COMPACT_QUERY, FACTION_RING, Frame, hasTileArt, Medal, Modal, Pips, Portrait, Ribbon, SIDE_RING, tileImage, useMedia } from './common';
+import { ACTIVE_FIGURE_RING, asset, COMPACT_QUERY, FACTION_RING, Frame, hasTileArt, landPicture, Medal, Modal, Pips, Portrait, Ribbon, SIDE_RING, tileImage, useMedia } from './common';
 
 interface Props {
   state: GameState;
@@ -461,8 +461,8 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
     <div className="screen slate screen-enter play">
       <div className="main-row play-row">
         <Frame crest className="grow map-frame" innerClass="" innerStyle={{ background: '#0B1416' }}>
-          {/* Small source image: a soft blur hides its pixels until a larger painting replaces it. */}
-          <img src={asset('ui/landscape.jpg')} alt="" style={{ position: 'absolute', inset: -8, width: 'calc(100% + 16px)', height: 'calc(100% + 16px)', objectFit: 'cover', opacity: 0.42, filter: 'blur(2.5px)' }} />
+          {/* The land of the faction at the screen, behind the map. A touch of blur keeps it in the background (and soft on very wide screens). */}
+          <img data-map-backdrop src={asset(landPicture(raceOf(state, viewer ?? 'dawn')))} alt="" style={{ position: 'absolute', inset: -4, width: 'calc(100% + 8px)', height: 'calc(100% + 8px)', objectFit: 'cover', opacity: 0.5, filter: 'blur(1px)' }} />
           <div style={{ position: 'absolute', inset: 0, boxShadow: 'inset 0 0 140px 50px rgba(4,10,12,0.85)' }} />
           {/* Phones: the round is in the bar below, so the map gets the whole frame. */}
           {/* The track lies over the map (which takes the whole frame): the board and the round label block the pointer, the space around them does not. */}

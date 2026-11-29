@@ -63,6 +63,9 @@ export const hasTileArt = (race: FactionId | undefined, name: string) => !!(race
  * Face of a map tile (one of the art variants, or `art`: the picture of a settlement or an object standing on it), or the back of its deck while hidden.
  * `race` is the faction of the tile's side: its own pictures, when it has them, replace the shared ones.
  */
+/** The painted landscape of a faction's land (the factions without one of their own show the Covenant's): the settlement screen and the backdrop of the map. */
+export const landPicture = (race: FactionId): string => `osady/land_${race === 'undead' || race === 'frost' || race === 'sands' || race === 'swarm' ? 'dawn' : race}.jpg`;
+
 export const tileImage = (t: Tile, art?: string, race?: FactionId) => {
   const own = race ? FACTION_TILE_ART[race] : undefined;
   if (!t.revealed) return asset(own?.back ? `tiles/back_${race}.jpg` : `tiles/back_${t.side === 'third' ? 'dawn' : t.side === 'fourth' ? 'horde' : t.side}.jpg`);
