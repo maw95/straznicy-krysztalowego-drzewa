@@ -6,6 +6,8 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Eliksir Odrodzenia (na mapie i w bitwie) otwiera na środku ekranu duże okno z kartami jednostek, które można wskrzesić: kliknięcie zaznacza kartę, „Gotowe” zatwierdza, a krzyżyk w rogu albo kliknięcie poza oknem je zamyka. Bohater wskrzeszony już raz jest na liście wyszarzony.
+
 ## 3.3.0 — 2026-11-27
 
 - Kreator nowej gry blokuje tylko połączenia celu z mapą, które według nowego pomiaru (400 gier na każde) są wyraźnie nierówne: na przykład Przetrwanie na małym i średnim trójkącie albo Artefakt na małym pierścieniu są wyszarzone. Inne są nierówne tylko przy jednym graczu na stronę (na przykład Podbój na małej mapie, Kryształy na ogromnych i gigantycznych wyspach): karta celu ma dopisek, a strona miejsc wstrzymuje start i jednym przyciskiem dodaje bota po każdej stronie. Kryształy na ogromnej i gigantycznej mapie oraz Przetrwanie na małej są znowu dostępne w pozostałych kształtach. Przy własnych ustawieniach gra tylko ostrzega. (`ca993ed`)

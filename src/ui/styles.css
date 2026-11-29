@@ -1437,3 +1437,23 @@ html.no-motion .unfold { transition: none; }
 .training-coach button { pointer-events: auto; }
 @media (max-width: 700px), (max-height: 520px) { .training-coach { font-size: 13px; padding: 4px 9px 5px; top: 4px; width: min(430px, 70vw); line-height: 1.25; } .training-coach-head { font-size: 14px; } .training-coach-rc { display: none; } .training-coach.low { bottom: 52px; } .training-coach-skip { margin-top: 3px; font-size: 12px; padding: 1px 8px; } }
 .training-coach-rc { margin-top: 5px; font-size: 14px; color: #6B4A22; font-style: italic; }
+
+/* The Elixir of Rebirth: the cards of the units that can come back. */
+.revive-frame { max-width: calc(100vw - 24px); }
+.revive-dialog { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 16px 28px 18px; }
+.revive-dialog h2 { margin: 0; padding: 0 40px; font-size: 26px; color: #F3D27A; text-align: center; }
+.revive-cards { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 18px; max-width: 1140px; }
+.revive-choice { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.revive-card { display: block; padding: 0; border: 0; border-radius: 12px; background: none; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s, filter 0.15s; }
+.revive-card:hover:not([aria-disabled]) { transform: translateY(-4px); filter: brightness(1.1); }
+.revive-card.on { transform: translateY(-4px); box-shadow: 0 0 0 4px #FFD75A, 0 0 26px 6px rgba(255, 205, 80, 0.75); }
+.revive-card[aria-disabled] { opacity: 0.45; filter: grayscale(1); cursor: default; }
+.revive-card:focus-visible { outline: 2px solid #F3D27A; outline-offset: 5px; }
+.revive-spent { font-size: 14px; color: #C9BFA6; }
+.revive-done { min-width: 180px; padding: 8px 24px; font-size: 20px; }
+@media (max-width: 900px), (max-height: 560px) {
+  .revive-dialog { gap: 8px; padding: 8px 14px 10px; }
+  .revive-dialog h2 { font-size: 19px; }
+  .revive-cards { gap: 10px; }
+  .revive-done { font-size: 17px; padding: 5px 18px; }
+}

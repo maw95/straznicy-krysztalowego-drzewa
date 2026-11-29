@@ -7,6 +7,7 @@ import { isDigital, type Action, type BattleUnit, type GameState } from '../engi
 import { itemArt } from './statScale';
 import { reserveOf } from './BattleSidePanel';
 import { Modal } from './common';
+import { ReviveDialog } from './ReviveDialog';
 import { ChestFrame, groupTreasures, TreasureButton, TreasureSlot } from './TreasureButton';
 import { SpellBookDialog, SpellButton } from './SpellBook';
 import { manaOf, type SpellId } from '../engine/magic';
@@ -55,6 +56,8 @@ interface Props {
 export function ItemsPanel({ state, side, active, targeting, setTargeting, freeAbility, ab, showItems, setShowItems, onAction, onShowCard, reset, magic }: Props) {
   const b = state.battle!;
   const deadOwn = Object.values(b.units).filter((u) => u.side === side && !u.alive && !u.swappedOut && !state.heroes[u.defId]?.revived);
+  // Heroes who already came back once stay in the revive window, greyed out.
+  const spentOwn = Object.values(b.units).filter((u) => u.side === side && !u.alive && !u.swappedOut && state.heroes[u.defId]?.revived);
   const reserve = reserveOf(state, side);
   const itemsAllowed = canUseBattleItem(state, side);
 
@@ -70,7 +73,7 @@ export function ItemsPanel({ state, side, active, targeting, setTargeting, freeA
 
   return (
     <div className="items-float" style={{ position: 'absolute', right: 300, bottom: 150, zIndex: 20, display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 6, maxWidth: 'calc(100vw - 24px)' }}>
-      {targeting && (
+      {targeting && targeting.kind !== 'ownDead' && (
         <div className="plate parch" style={{ padding: '6px 12px', display: 'flex', gap: 10, alignItems: 'center', fontSize: 15 }}>
           <b>{itemDef(state.items[targeting.itemId].kind, isDigital(state.rules)).name}:</b>
           {targeting.kind === 'horn' && !targeting.mode ? (
@@ -82,10 +85,6 @@ export function ItemsPanel({ state, side, active, targeting, setTargeting, freeA
             reserve.map((id) => (
               <button key={id} className="btn prim btn-tiny" onClick={() => { onAction({ type: 'battleItem', itemId: targeting.itemId, targetId: targeting.unitId!, hornMode: 'swap', reserveId: id }); reset(); }}>{UNITS[id].name}</button>
             ))
-          ) : targeting.kind === 'ownDead' ? (
-            deadOwn.map((u) => (
-              <button key={u.id} className="btn prim btn-tiny" onClick={() => { onAction({ type: 'battleItem', itemId: targeting.itemId, targetId: u.id }); reset(); }}>{UNITS[u.defId].name}</button>
-            ))
           ) : (
             <span>{targetHint(targeting)}</span>
           )}
@@ -96,6 +95,15 @@ export function ItemsPanel({ state, side, active, targeting, setTargeting, freeA
         </div>
       )}
       {freeAbility && <div className="plate parch" style={{ padding: '6px 12px', fontSize: 15 }}>{ab === 'giftOfLife' ? 'Wybierz sojusznika do uleczenia.' : ab === 'rhythm' ? 'Wybierz sojusznika, który ma przyspieszyć.' : ab === 'roar' ? `Wybierz wroga w zasięgu ${ABILITY.roarRange} pól.` : ab === 'viyGaze' ? `Wybierz wroga w zasięgu ${ABILITY.gazeRange} pól.` : ab === 'misleadLight' ? `Wybierz wroga w zasięgu ${ABILITY.misleadRange} pól.` : ab === 'stoneRune' ? 'Wybierz sojusznika, który dostanie runę kamienia.' : ab === 'temper' ? 'Wybierz sąsiedniego sojusznika do zahartowania.' : ab === 'beardChill' ? `Wybierz wroga w zasięgu ${ABILITY.beardRange} pól.` : ab === 'bellOfGlass' ? `Wybierz wroga ze szronem w zasięgu ${ABILITY.bellRange} pól.` : 'Wybierz wroga w zasięgu 4 pól.'}</div>}
+      <Modal open={targeting?.kind === 'ownDead'} onClose={reset}>
+        {targeting?.kind === 'ownDead' && (
+          <ReviveDialog
+            choices={[...deadOwn.map((u) => ({ id: u.id, unitId: u.defId })), ...spentOwn.map((u) => ({ id: u.id, unitId: u.defId, spent: true }))]}
+            onClose={reset}
+            onConfirm={(id) => { onAction({ type: 'battleItem', itemId: targeting.itemId, targetId: id }); reset(); }}
+          />
+        )}
+      </Modal>
       {magic && state.heroes[active.id] && (
         <Modal open={magic.open} onClose={() => magic.setOpen(false)}>
           {magic.open && <SpellBookDialog state={state} hero={state.heroes[active.id]} castable={magic.castable} onPick={(id) => { magic.setOpen(false); magic.onPick(id); }} onClose={() => magic.setOpen(false)} />}

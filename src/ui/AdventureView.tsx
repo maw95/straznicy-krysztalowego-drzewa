@@ -10,6 +10,7 @@ import { EnemyPill, FightPill } from './fightBadges';
 import type { FightLevel } from '../engine/difficulty';
 import { HeroGrowth, HeroSheet, PackDialog, XpIcon } from './growthUi';
 import { ChestFrame, groupTreasures, TreasureButton, TreasureSlot } from './TreasureButton';
+import { ReviveDialog } from './ReviveDialog';
 import { SettlementDialog } from './SettlementDialog';
 import { BUILDING_NAMES, chestPreview, garrisonAt, hasParent, hutPayable, KINGDOM, goldOf, incomeBreakdown, incomeOf, settlementAt } from '../engine/kingdom';
 import { ECONOMY, MINE_NAMES, OBJECT_NAMES, OBJECTS, objectReady, RESOURCE_NAMES, thingsText, type ResourceId } from '../engine/economy';
@@ -453,7 +454,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
         ...state.factions[viewer].supportsDead,
       ]
     : [];
-  // Heroes who already came back once cannot be revived again: the picker shows them greyed out with the reason.
+  // Heroes who already came back once cannot be revived again: the revive window shows them greyed out with the reason.
   const spentHeroes = viewer ? Object.values(state.heroes).filter((h) => h.faction === viewer && !h.alive && h.revived).map((h) => h.id) : [];
 
   return (
@@ -816,35 +817,6 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
             {state.ritual > 0 && <div style={{ color: '#F08A7A', fontWeight: 700 }}>Rytuał przy Drzewie: {state.ritual}/{state.rules.ritualRounds}</div>}
           </div>
 
-          {resPick && (
-            <div className="plate parch" style={{ padding: 8, display: 'flex', flexDirection: 'column', gap: 6 }}>
-              <b>Kogo wskrzesić?</b>
-              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                {deadUnits.map((id) => (
-                  <button
-                    key={id}
-                    className="btn btn-bare"
-                   
-                    title={UNITS[id].name}
-                    onClick={() => {
-                      // A hero comes back on a free hex next to the active hero; a support joins at once.
-                      if (state.heroes[id]) setRevive({ itemId: resPick, unitId: id });
-                      else onAction({ type: 'useMapItem', itemId: resPick, unitId: id });
-                      setResPick(null);
-                    }}
-                  >
-                    <Portrait unitId={id} size={44} />
-                  </button>
-                ))}
-                {spentHeroes.map((id) => (
-                  <button key={id} className="btn btn-bare" disabled style={{ opacity: 0.4, filter: 'grayscale(1)' }} title={`${UNITS[id].name}: już raz wrócił dzięki Eliksirowi Odrodzenia`}>
-                    <Portrait unitId={id} size={44} />
-                  </button>
-                ))}
-                <button className="btn plate parch" style={{ padding: '2px 8px' }} onClick={() => setResPick(null)}>Anuluj</button>
-              </div>
-            </div>
-          )}
           {revive && (
             <div className="plate parch" style={{ padding: 8, display: 'flex', flexDirection: 'column', gap: 6 }}>
               <b>Gdzie stanie {UNITS[revive.unitId].name}?</b>
@@ -889,6 +861,20 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
                 />
               );
             })}
+          />
+        )}
+      </Modal>
+      <Modal open={resPick !== null} onClose={() => setResPick(null)}>
+        {resPick && (
+          <ReviveDialog
+            choices={[...deadUnits.map((id) => ({ id, unitId: id })), ...spentHeroes.map((id) => ({ id, unitId: id, spent: true }))]}
+            onClose={() => setResPick(null)}
+            onConfirm={(id) => {
+              // A hero comes back on a free hex next to the active hero; a support joins at once.
+              if (state.heroes[id]) setRevive({ itemId: resPick, unitId: id });
+              else onAction({ type: 'useMapItem', itemId: resPick, unitId: id });
+              setResPick(null);
+            }}
           />
         )}
       </Modal>
