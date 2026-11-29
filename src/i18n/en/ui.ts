@@ -2,6 +2,7 @@
 import { register } from '../translate';
 
 register({
+  "rytuał przy Drzewie": "the ritual at the Tree",
   "{0} wypada z gry": "{0} is out of the game",
   "Bohater {0} poległ w walce. Zwycięzca: {1}.": "The hero {0} fell in battle. Winner: {1}.",
   "Bohater {0} poległ.": "The hero {0} has fallen.",

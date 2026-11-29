@@ -1785,7 +1785,7 @@
       "pliki": [
         "public/assets/music/ritual-defeat-loop.mp3"
       ],
-      "typ": "muzyka frakcji Mrocznej Hordy (ziemia i osada) oraz rytuału",
+      "typ": "muzyka rytuału przy Drzewie",
       "tytul": "Defeat (pętla)",
       "narzedzie": "gotowy utwór, przycięty i wyciszony lokalnie (docs/muzyka/README.txt)",
       "zrodlo": "tcarisland – https://opengameart.org/content/defeat",
@@ -1807,15 +1807,28 @@
       "licencja": "CC0"
     },
     {
-      "id": "muzyka/horde-victory-the-fallen",
+      "id": "muzyka/horde-laments-of-the-war",
       "pliki": [
-        "public/assets/music/horde-victory-the-fallen.mp3"
+        "public/assets/music/horde-laments-of-the-war.mp3"
       ],
-      "typ": "muzyka frakcji Mrocznej Hordy (ziemia i osada)",
-      "tytul": "The Fallen",
-      "narzedzie": "gotowy utwór, przycięty i wyciszony lokalnie (docs/muzyka/README.txt)",
-      "zrodlo": "Jonathan Shaw (InspectorJ) – https://opengameart.org/content/the-fallen-rpg-orchestral-essentials-defeated-music",
-      "data": "ustalone przez autora 2026-11-10",
+      "typ": "muzyka frakcji Mrocznej Hordy (ziemia i osada), pierwszy utwór",
+      "tytul": "Laments of the War",
+      "narzedzie": "gotowy utwór; lokalnie ffmpeg: ściszony o 7,7 dB, krótkie wejście i wyciszenie końca, 128 kb/s",
+      "zrodlo": "Cethiel – https://opengameart.org/content/laments-of-the-war",
+      "data": "wybór autora 2026-11-29",
+      "ai": "nie",
+      "licencja": "CC0"
+    },
+    {
+      "id": "muzyka/horde-colossus",
+      "pliki": [
+        "public/assets/music/horde-colossus.mp3"
+      ],
+      "typ": "muzyka frakcji Mrocznej Hordy (ziemia i osada), drugi utwór",
+      "tytul": "Colossal Boss Battle Theme (wersja bez chóru)",
+      "narzedzie": "gotowy utwór; lokalnie ffmpeg: ucięta cisza na końcu, ściszony o 6,8 dB, krótkie wejście i wyciszenie końca, 128 kb/s",
+      "zrodlo": "Matthew Pablo (www.matthewpablo.com) – https://opengameart.org/content/colossal-boss-battle-theme",
+      "data": "wybór autora 2026-11-29",
       "ai": "nie",
       "licencja": "CC BY 3.0 (wymaga podania autora)"
     },

@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Mroczna Horda ma nowe motywy muzyczne (na swojej ziemi i w osadzie), grane na zmianę: „Laments of the War” (Cethiel) i „Colossal Boss Battle Theme” (Matthew Pablo). „Defeat” zostaje przy rytuale u Drzewa.":
+    "The Dark Horde has new music (on its land and in its settlement), played in turn: \"Laments of the War\" (Cethiel) and \"Colossal Boss Battle Theme\" (Matthew Pablo). \"Defeat\" stays with the ritual at the Tree.",
   "Po przegranej walce wynik bitwy pokazuje się jeszcze na arenie, a gdy gracz wypada z gry (nie ma żywego bohatera i nic go nie przywróci), osobne okno mówi dlaczego i słychać dźwięk porażki. Kolory frakcji i ekran „Przekaż urządzenie” zmieniają się dopiero po zamknięciu tych okien; wcześniej ekran przekazania potrafił wyskoczyć przed wynikiem walki.":
     "After a lost fight the battle result still shows on the arena, and when a player drops out of the game (no living hero and nothing can bring one back), a separate window says why and the sound of defeat plays. The faction colours and the \"Pass the device\" screen change only after those windows are closed; before, the hand-over screen could pop up ahead of the battle result.",
   "Trening: ikony poziomów na liście treningów nie mają już prostokątnych ramek.":
