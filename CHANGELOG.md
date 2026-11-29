@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Trening: przyciski w dymku prowadzenia („Wyłącz prowadzenie” i przeniesienie dymka w górę lub w dół) mają wygląd pasujący do gry.
 - Treningi są prostsze: nie ma w nich komputerowego przeciwnika (ani jego bohatera i stolicy), a w treningach z jednym kryształem do zaniesienia na mapie stoi tylko jeden strażnik kryształu.
 - Ocena trudności walki liczy się szybciej: próbne walki kończą się, gdy pozostałe nie mogłyby już zmienić wyniku. Same oceny się nie zmieniły.
 - Po bitwie, razem z jej wynikiem, słychać fanfarę zwycięstwa albo dźwięk porażki z perspektywy osoby przy ekranie: gdy walczy jeden człowiek, wygrana lub przegrana (obojętnie, kto atakował), gdy dwóch ludzi walczy przy jednym ekranie, fanfara, online każdy słyszy swoją stronę, a walk samych botów nie słychać. Muzyka na ten czas cichnie.

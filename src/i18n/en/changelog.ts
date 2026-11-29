@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Trening: przyciski w dymku prowadzenia („Wyłącz prowadzenie” i przeniesienie dymka w górę lub w dół) mają wygląd pasujący do gry.":
+    "Training: the buttons in the guidance bubble (\"Turn guidance off\" and moving the bubble up or down) now look like the rest of the game.",
   "Treningi są prostsze: nie ma w nich komputerowego przeciwnika (ani jego bohatera i stolicy), a w treningach z jednym kryształem do zaniesienia na mapie stoi tylko jeden strażnik kryształu.":
     "The trainings are simpler: there is no computer opponent in them (neither its hero nor its capital), and in the trainings with one crystal to bring only one crystal guardian stands on the map.",
   "Ocena trudności walki liczy się szybciej: próbne walki kończą się, gdy pozostałe nie mogłyby już zmienić wyniku. Same oceny się nie zmieniły.":

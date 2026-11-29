@@ -1431,18 +1431,20 @@ html.no-motion .unfold { transition: none; }
 .training-coach { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 55; width: min(560px, 92vw); padding: 8px 14px 10px; font-size: 17px; line-height: 1.35; box-shadow: 0 0 0 3px #B88A35, 0 8px 22px rgba(0, 0, 0, 0.55); }
 .training-coach.low { top: auto; bottom: 70px; }
 .training-coach-body[data-shake="on"] { animation: coach-shake 0.35s; }
-.training-coach-move { margin-left: auto; }
+.training-coach-move { margin-left: auto; flex: none; width: 34px; height: 34px; padding: 0; border: 0; background: none; cursor: pointer; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5)); transition: transform 0.12s, filter 0.15s; }
+.training-coach-move:hover { transform: scale(1.1); filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5)) brightness(1.15); }
+.training-coach-move:focus-visible { outline: 2px solid #8A5A12; border-radius: 50%; }
 .training-coach-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; font-size: 19px; }
 .training-coach-count { font-size: 14px; color: #6B4A22; white-space: nowrap; }
 .training-coach-buttons { display: flex; gap: 10px; align-items: center; margin-top: 6px; }
 .training-coach-next { padding: 2px 16px; font-size: 16px; }
-.training-coach-skip { margin-top: 0; padding: 2px 10px; font-size: 14px; opacity: 0.75; }
+.training-coach-skip { padding: 3px 14px; font-size: 15px; font-weight: 700; }
 @keyframes coach-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
 @media (prefers-reduced-motion: reduce) { .training-coach-body[data-shake="on"] { animation: none; outline: 3px solid #C0392B; } }
 /* The bubble never blocks a click on the map under it; on a short screen (a phone held sideways) it is a few lines. */
 .training-coach { pointer-events: none; }
 .training-coach button { pointer-events: auto; }
-@media (max-width: 700px), (max-height: 520px) { .training-coach { font-size: 13px; padding: 4px 9px 5px; top: 4px; width: min(430px, 70vw); line-height: 1.25; } .training-coach-head { font-size: 14px; } .training-coach-rc { display: none; } .training-coach.low { bottom: 52px; } .training-coach-skip { margin-top: 3px; font-size: 12px; padding: 1px 8px; } }
+@media (max-width: 700px), (max-height: 520px) { .training-coach { font-size: 13px; padding: 4px 9px 5px; top: 4px; width: min(430px, 70vw); line-height: 1.25; } .training-coach-head { font-size: 14px; } .training-coach-rc { display: none; } .training-coach.low { bottom: 52px; } .training-coach-skip { margin-top: 3px; font-size: 12px; padding: 1px 8px; } .training-coach-move { width: 28px; height: 28px; } }
 .training-coach-rc { margin-top: 5px; font-size: 14px; color: #6B4A22; font-style: italic; }
 
 /* The Elixir of Rebirth: the cards of the units that can come back. */

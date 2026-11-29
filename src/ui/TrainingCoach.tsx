@@ -20,8 +20,14 @@ export function TrainingCoach({ training, index, shake, onSkip, onNext }: { trai
         <div className="training-coach-rc" data-coach-rc>{RIGHT_CLICK_RULE}</div>
         <div className="training-coach-buttons">
           {step?.ack && <button className="btn prim training-coach-next" data-coach-next onClick={onNext}>Dalej</button>}
-          {step && <button className="btn training-coach-skip" data-coach-skip onClick={onSkip}>Wyłącz prowadzenie</button>}
-          <button className="btn training-coach-skip training-coach-move" data-coach-move title={low ? 'Przenieś dymek na górę ekranu' : 'Przenieś dymek na dół ekranu'} onClick={() => setLow(!low)}>{low ? '▲' : '▼'}</button>
+          {step && <button className="btn plate parch training-coach-skip" data-coach-skip onClick={onSkip}>Wyłącz prowadzenie</button>}
+          <button className="training-coach-move" data-coach-move aria-label={low ? 'Przenieś dymek na górę ekranu' : 'Przenieś dymek na dół ekranu'} title={low ? 'Przenieś dymek na górę ekranu' : 'Przenieś dymek na dół ekranu'} onClick={() => setLow(!low)}>
+            <svg viewBox="0 0 40 40" width="100%" height="100%" aria-hidden="true">
+              <circle cx="20" cy="20" r="19" fill="url(#mRing)" stroke="#1E1204" strokeWidth="1.2" />
+              <circle cx="20" cy="20" r="15.2" fill="#241505" stroke="#1E1204" strokeWidth="1" />
+              <path d={low ? 'M12 24.5 L20 15.5 L28 24.5' : 'M12 16 L20 25 L28 16'} fill="none" stroke="#F3D27A" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
         </div>
       </div>
     </div>
