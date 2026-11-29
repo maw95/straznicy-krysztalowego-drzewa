@@ -95,7 +95,8 @@ export function bestTeam(scores: Partial<Record<TeamId, number>>, teams: readonl
 const TEAM_MARK: Partial<Record<TeamId, string>> = { third: ' (3)', fourth: ' (4)' };
 const teamShort = (state: GameState, t: TeamId) => `${FACTION_PACKS[raceOf(state, t)].short}${TEAM_MARK[t] ?? ''}`;
 const teamOf = (state: GameState, t: TeamId) => `${FACTION_PACKS[raceOf(state, t)].genitive}${TEAM_MARK[t] ?? ''}`;
-const scoreLine = (state: GameState, n: Record<TeamId, number>, sep: string) => teamsOf(state).map((t) => `${teamShort(state, t)} ${n[t]}`).join(sep);
+/** The score of the sides; a training has no computer player, so a side without a hero is not listed there. */
+const scoreLine = (state: GameState, n: Record<TeamId, number>, sep: string) => teamsOf(state).filter((t) => !state.setup.training || Object.values(state.heroes).some((h) => h.faction === t)).map((t) => `${teamShort(state, t)} ${n[t]}`).join(sep);
 
 // ------------------------------------------------------------------ control points
 

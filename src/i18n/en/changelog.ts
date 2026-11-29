@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Treningi są prostsze: nie ma w nich komputerowego przeciwnika (ani jego bohatera i stolicy), a w treningach z jednym kryształem do zaniesienia na mapie stoi tylko jeden strażnik kryształu.":
+    "The trainings are simpler: there is no computer opponent in them (neither its hero nor its capital), and in the trainings with one crystal to bring only one crystal guardian stands on the map.",
   "Ocena trudności walki liczy się szybciej: próbne walki kończą się, gdy pozostałe nie mogłyby już zmienić wyniku. Same oceny się nie zmieniły.":
     "The fight difficulty estimate is quicker: the trial fights stop once the remaining ones could no longer change the answer. The verdicts themselves are unchanged.",
   "Po bitwie, razem z jej wynikiem, słychać fanfarę zwycięstwa albo dźwięk porażki z perspektywy osoby przy ekranie: gdy walczy jeden człowiek, wygrana lub przegrana (obojętnie, kto atakował), gdy dwóch ludzi walczy przy jednym ekranie, fanfara, online każdy słyszy swoją stronę, a walk samych botów nie słychać. Muzyka na ten czas cichnie.":

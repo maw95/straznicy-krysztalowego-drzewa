@@ -4,7 +4,6 @@
 // (App.tsx `dispatch`). A step is done when its `done(state)` is true; the steps are done in order and a done step never opens again (`trainingIndex`).
 
 import { registerCustomMap, type CustomMap } from './customMaps';
-import { FACTION_HEROES } from './data';
 import { createGame, activeHero, currentActor, legalHeroMoves } from './game';
 import { mapNeighbors } from './map';
 import { heroTileCost, type SiteKind } from './sites';
@@ -12,7 +11,7 @@ import { controlHolder } from './objectives';
 import { dwellingOf, recruitsOf } from './kingdom';
 import { freeCommanders } from './realm';
 import { manaOf, maxMana } from './magic';
-import { shardsOf, shardTotal, sparkOwner } from './empire';
+import { shardTotal, sparkOwner } from './empire';
 import { distance, parseKey, type HexKey } from './hex';
 import { resolveTier, withRuleset, type Tier } from './presets';
 import { levelSettings, type RulesConfig, type Action, type GameState, type Level, type ObjectiveId, type SetupOptions } from './types';
@@ -206,7 +205,7 @@ const SPACER: Training = {
     RIGHT_CLICK_RULE,
   ],
   win: ['Kryształ jest przy Drzewie! Tak wygląda cała gra na poziomie Spacer. Gotowy na więcej? Spróbuj treningu „Przygoda”: tam walczy się już całymi drużynami na arenie.'],
-  lose: ['Tym razem się nie udało: strażnik albo Horda okazali się szybsi. To tylko trening: spróbuj jeszcze raz!'],
+  lose: ['Tym razem się nie udało: strażnik okazał się silniejszy albo zabrakło rund. To tylko trening: spróbuj jeszcze raz!'],
   steps: [
     STEP_RUCH,
     stepStrazy('Kryształu pilnuje strażnik: jego pole zostało dla ciebie odsłonięte. Idź podświetlonymi polami w jego stronę. Gdy skończą ci się punkty ruchu, kliknij „Zakończ turę”. Wejście na pole strażnika zaczyna pojedynek: potwierdź „Do walki!”.'),
@@ -245,7 +244,7 @@ const PRZYGODA: Training = {
     RIGHT_CLICK_RULE,
   ],
   win: ['Kryształ jest przy Drzewie! Tak wygląda cała gra: odkrywasz krainę, pokonujesz strażników i wracasz z łupem. Poznane zasady wystarczą, by zagrać Potyczkę na poziomie Przygoda.'],
-  lose: ['Tym razem się nie udało: strażnik albo Horda okazali się szybsi. To tylko trening: spróbuj jeszcze raz, a bitwy pójdą ci lepiej.'],
+  lose: ['Tym razem się nie udało: strażnik okazał się silniejszy albo zabrakło rund. To tylko trening: spróbuj jeszcze raz, a bitwy pójdą ci lepiej.'],
   steps: [
     STEP_RUCH,
     stepStrazy('Kryształu pilnuje strażnik: jego pole zostało dla ciebie odsłonięte. Idź podświetlonymi polami w jego stronę. Gdy skończą ci się punkty ruchu, kliknij „Zakończ turę”. Wejście na pole strażnika zaczyna bitwę: potwierdź „Do walki!”.'),
@@ -313,12 +312,12 @@ const WYPRAWA: Training = {
     RIGHT_CLICK_RULE,
   ],
   win: ['Flagi są twoje! Tak wygląda Wyprawa: bohater rośnie z każdą walką i każdym odwiedzonym miejscem, a cel gry wybierasz sam. W Potyczce na tym poziomie czekają też inne cele: Przetrwanie, Boss i Artefakt.'],
-  lose: ['Tym razem Horda utrzymała flagi dłużej. To tylko trening: spróbuj jeszcze raz!'],
+  lose: ['Tym razem nie udało się utrzymać flag na czas. To tylko trening: spróbuj jeszcze raz!'],
   steps: [
     {
       id: 'cel',
       title: 'Nowy cel: punkty kontrolne',
-      text: 'Na mapie stoją trzy flagi: punkty kontrolne. Wygrywa ten, kto przez kilka rund z rzędu utrzyma ich więcej niż przeciwnik (stan widać po prawej, w „Celach”). Zanim po nie ruszysz, poznaj rozwój bohatera.',
+      text: 'Na mapie stoją trzy flagi: punkty kontrolne. W zwykłej grze wygrywa ten, kto przez kilka rund z rzędu utrzyma ich więcej niż przeciwnik (stan widać po prawej, w „Celach”); w treningu przeciwnika nie ma. Zanim po nie ruszysz, poznaj rozwój bohatera.',
       ack: true,
       allow: () => false,
       done: (s) => s.phase === 'over',
@@ -368,7 +367,7 @@ const WYPRAWA: Training = {
     {
       id: 'utrzymaj',
       title: 'Utrzymaj przewagę',
-      text: 'Masz flagę! Środkowa liczy się podwójnie, więc najlepiej stanąć na niej (podświetlone pola prowadzą do niej). Potem zostań na fladze i kończ turę: wygrasz, gdy przez dwie rundy z rzędu będziesz mieć przewagę nad Hordą.',
+      text: 'Masz flagę! Środkowa liczy się podwójnie, więc najlepiej stanąć na niej (podświetlone pola prowadzą do niej). Potem zostań na fladze i kończ turę: wygrasz, gdy utrzymasz ją przez dwie rundy z rzędu.',
       target: (s) => (s.control && controlHolder(s, s.control.points[0]) !== 'dawn' ? stepTowards(s, s.control.points[0]) : null),
       allow: (a) => MAP_ACTIONS.includes(a.type) || anyBattle(a) || a.type === 'equipArtifact' || a.type === 'unequipArtifact',
       done: (s) => s.phase === 'over',
@@ -450,7 +449,7 @@ const OSADA: Training = {
     {
       id: 'przejecie',
       title: 'Wolna osada',
-      text: 'Na mapie jest też wolna osada. Pilnują jej neutralni, więc wejście zaczyna bitwę; po wygranej osada przechodzi na twoją stronę i co rundę daje +2 zł. Pilnuj swoich osad: Horda też może je zająć.',
+      text: 'Na mapie jest też wolna osada. Pilnują jej neutralni, więc wejście zaczyna bitwę; po wygranej osada przechodzi na twoją stronę i co rundę daje +2 zł. W zwykłej grze pilnuj swoich osad: przeciwnik też może je zająć.',
       target: (s) => stepTowards(s, unowned(s, 'settlement')),
       allow: (a) => mapPlay(a) || anyBattle(a),
       done: (s) => Object.values(s.kingdom?.settlements ?? {}).filter((x) => x.owner === 'dawn').length >= 2 || s.phase === 'over',
@@ -698,21 +697,13 @@ const IMPERIUM: Training = {
       done: (s) => !nearestShard(s) || s.phase === 'over',
     },
     {
-      id: 'odlamek-hordy',
-      title: 'Odłamek u Hordy',
-      text: 'Horda była szybsza i zabrała jeden Odłamek. Odbierzesz go, jeśli pokonasz jej bohatera: zwycięzca zabiera wszystkie Odłamki pokonanego. Pierwotną Iskrę wznosi tylko bohater, który niesie wszystkie Odłamki gry.',
-      ack: true,
-      allow: (a) => mapPlay(a) || anyBattle(a),
-      done: (s) => shardsOf(s, 'horde') === 0 || s.phase === 'over',
-    },
-    {
       id: 'iskra',
       title: 'Pierwotna Iskra',
       text: 'Masz wszystkie Odłamki! Wróć podświetlonymi polami do stolicy, wejdź do osady i w Radzie Osady wznieś Sanktuarium: ceną są wszystkie Odłamki, a odtąd każda jednostka Przymierza ma więcej Życia w każdej bitwie.',
       target: (s) => (capital(s) ? stepTowards(s, capital(s)!.at) : null),
       allow: (a) => mapPlay(a) || anyBattle(a),
       hint: (s) => (capital(s) && mine(s)?.pos === capital(s)!.at ? { type: 'kingdomBuild', settlementId: capital(s)!.id, building: 'spark' } : null),
-      // Done when the Iskra stands, or when the Horde took a shard (then nobody of the Przymierze carries them all and the step has nothing to do).
+      // Done when the Iskra stands, or when the hero lost a shard (then the step has nothing to do).
       done: (s) => Boolean(sparkOwner(s)) || (mainHero(s)?.shards ?? 0) < shardTotal(s) || s.phase === 'over',
     },
     stepStrazy('Teraz kryształ: jego strażnik czeka na odsłoniętym polu. Idź podświetlonymi polami i pokonaj go. Nowa jednostka pomoże ci w bitwie.', true),
@@ -735,7 +726,7 @@ for (const t of TRAININGS) registerCustomMap(t.map);
 
 export const trainingById = (id: string): Training | undefined => TRAININGS.find((t) => t.id === id);
 
-/** The set-up of a training game: the rules of its level on its own map, one crystal to bring, the Horde as the easiest bot. */
+/** The set-up of a training game: the rules of its level on its own map, one crystal to bring, and the player alone (no computer player). */
 export function trainingSetup(t: Training, pick = 1): SetupOptions {
   const seed = t.seeds ? t.seeds[Math.abs(pick) % t.seeds.length] : pick;
   const preset = levelSettings(t.difficulty, 'pvp');
@@ -745,10 +736,7 @@ export function trainingSetup(t: Training, pick = 1): SetupOptions {
     mapSize: 'short',
     battleMode: preset.battleMode,
     seed,
-    seats: [
-      { name: 'Gracz', faction: 'dawn', controller: 'human', heroId: t.hero },
-      { name: 'Horda', faction: 'horde', controller: 'bot', heroId: FACTION_HEROES.horde[seed % FACTION_HEROES.horde.length], botLevel: 'kids' },
-    ],
+    seats: [{ name: 'Gracz', faction: 'dawn', controller: 'human', heroId: t.hero }],
     // Two treasures from the start, so that the step about them has something to show.
     rules: { ...preset.rules, crystalsNeededDelta: -1, dawnStartTreasures: { resurrections: 0, others: 0, random: t.startTreasures ?? 2 }, ...(t.startXp ? { dawnStartXp: t.startXp } : {}), ...t.rules },
     seatLevels: true,

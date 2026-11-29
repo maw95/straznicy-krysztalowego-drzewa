@@ -92,6 +92,22 @@ export const bonusShare = (state: GameState, faction: TeamId): number => {
   return s && s.factions.includes(raceOf(state, faction)) ? s.share : 1;
 };
 
+/**
+ * A training: no crystal guardians beyond the ones its goal needs (the nearest to the player stay; the map is otherwise the one the seed gives), and the
+ * player sees where those crystals lie (the coach points the way to their guardians).
+ */
+function setUpTraining(state: GameState) {
+  if (objectiveOf(state) === 'crystals') {
+    const home = parseKey(homeOf(state, 'dawn'));
+    const spare = Object.values(state.crystals).filter((c) => !c.decoy).sort((a, b) => distance(home, parseKey(a.at)) - distance(home, parseKey(b.at))).slice(state.crystalsNeeded);
+    for (const c of spare) {
+      if (state.tiles[c.at]?.crystalId === c.id) state.tiles[c.at].crystalId = null;
+      delete state.crystals[c.id];
+    }
+  }
+  for (const c of Object.values(state.crystals)) if (!c.decoy && state.tiles[c.at]) seeHex(state, c.at, 'dawn');
+}
+
 export function crystalsFor(setup: SetupOptions): number {
   return setup.seats.filter((s) => s.faction === 'dawn').length >= 2 ? 3 : 2;
 }
@@ -214,12 +230,11 @@ export function createGame(setup: SetupOptions): GameState {
   for (const f of teams) revealAround(state, homeOf(state, f), 1, f);
   // The Tree is known from the start; where the goal has removed it, the middle hex lies hidden like the rest (unless the goal itself shows it).
   if (state.tiles[treeOf(state)].tree) seeHex(state, treeOf(state));
-  // A training shows where the crystals lie (its coach points the way to their guardians).
-  if (setup.training) for (const c of Object.values(state.crystals)) if (!c.decoy && state.tiles[c.at]) seeHex(state, c.at, 'dawn');
   state.rng = rng.state;
   placeSites(state);
   placeEncounters(state);
   if (state.rules.kingdom && state.rules.heroGrowth && setup.mode !== 'arena' && setup.battleMode === 'arena') initKingdom(state);
+  if (setup.training) setUpTraining(state);
   state.turnOrder = computeTurnOrder(state);
   state.turnIndex = 0;
   // The computer's start advantage of the highest difficulty (COMPUTER_HANDICAP): artifacts of rarity 1-2 for its main hero.

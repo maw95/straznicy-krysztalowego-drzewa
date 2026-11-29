@@ -462,8 +462,9 @@ export function initKingdom(state: GameState): void {
     k.settlements[id] = { id, at, land, name: nameBag[land].pop() ?? `${FACTION_NAMES[raceOf(state, land)]} ${Object.keys(k.settlements).length + 1}`, owner, buildings: empty(), bought: [], boughtEpoch: -1 };
     state.tiles[at].place = { kind: 'settlement', id };
   };
-  // The starting settlement stands on the base.
-  for (const t of Object.values(state.tiles)) if (t.home) add(`start-${t.home}`, t.key, t.home, t.home);
+  // The starting settlement stands on the base (a training has no computer player: its base stays empty ground).
+  const absent = (team: TeamId) => Boolean(state.setup.training) && !Object.values(state.heroes).some((h) => h.faction === team);
+  for (const t of Object.values(state.tiles)) if (t.home && !absent(t.home)) add(`start-${t.home}`, t.key, t.home, t.home);
 
   const homes = Object.values(state.tiles).filter((t) => t.home).map((t) => parseKey(t.key));
   const tree = Object.values(state.tiles).find((t) => t.tree);

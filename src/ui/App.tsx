@@ -1063,7 +1063,7 @@ export function App() {
       </button>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 17 }}>
         {game.control ? (
-          <>Punkty <b style={{ color: '#F3D27A' }}>{controlCounts(game).dawn}</b>:<b style={{ color: '#F08A7A' }}>{controlCounts(game).horde}</b></>
+          <>Punkty <b style={{ color: '#F3D27A' }}>{controlCounts(game).dawn}</b>{/* A training has no opponent to count for. */ !game.setup.training && <>:<b style={{ color: '#F08A7A' }}>{controlCounts(game).horde}</b></>}</>
         ) : game.survival ? (
           <>Przetrwane rundy <b style={{ color: '#F3D27A' }}>{Math.min(game.round - 1, game.survival.rounds)}/{game.survival.rounds}</b></>
         ) : objectiveOf(game) !== 'crystals' ? (
