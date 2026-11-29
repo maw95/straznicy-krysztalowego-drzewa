@@ -8,11 +8,11 @@ register({
   'Tan Żelaznobrody': 'Ironbeard the Thane', 'Matka Run': 'Rune Matron', 'Strażniczka Przełęczy': 'Warden of the Pass', 'Stary Górmistrz': 'Old Mountain-Master',
   'Wojownik Klanu': 'Clan Warrior', 'Kusznik Gór': 'Mountain Crossbowman', 'Kapłan Kuźni': 'Forge Priest',
   // units
-  'Krasnoludzki Tarczownik': 'Dwarven Shieldbearer', 'Kret z Brązu': 'Bronze Mole', 'Mosiężny Pająk': 'Brass Spider', 'Niedźwiedź w Zbroi': 'Armoured Bear', 'Kowal Bitewny': 'Battle Smith',
+  'Krasnoludzki Tarczownik': 'Dwarven Shieldbearer', 'Kret z Brązu': 'Bronze Mole', 'Mosiężny Pająk': 'Brass Spider', 'Opancerzony Niedźwiedź': 'Armoured Bear', 'Kowal Bitewny': 'Battle Smith',
   'Wartownik z Brązu': 'Bronze Sentinel', 'Kozioł Taranowy': 'Battering Goat', 'Pogromca Olbrzymów': 'Giant Slayer', 'Skarbnik': 'Skarbnik (Mine Spirit)', 'Gwardia Młota': 'Hammer Guard',
   'Armata Klanów': 'Clan Cannon', 'Kolos Kuźni': 'Forge Colossus',
   // genitives (dwelling texts)
-  'Niedźwiedzia w Zbroi': 'the Armoured Bear', 'Kowala Bitewnego': 'the Battle Smith', 'Wartownika z Brązu': 'the Bronze Sentinel', 'Kozła Taranowego': 'the Battering Goat', 'Pogromcy Olbrzymów': 'the Giant Slayer',
+  'Opancerzonego Niedźwiedzia': 'the Armoured Bear', 'Kowala Bitewnego': 'the Battle Smith', 'Wartownika z Brązu': 'the Bronze Sentinel', 'Kozła Taranowego': 'the Battering Goat', 'Pogromcy Olbrzymów': 'the Giant Slayer',
   'Skarbnika': 'the Skarbnik', 'Gwardii Młota': 'the Hammer Guard', 'Armaty Klanów': 'the Clan Cannon', 'Kolosa Kuźni': 'the Forge Colossus',
   // dwellings
   'Gawra Zbrojna': 'Armoured Den', 'Polowa Kuźnia': 'Field Forge', 'Warsztat Mechanizmów': 'Mechanism Workshop', 'Koźla Zagroda': 'Goat Pen', 'Sala Pogromców': 'Hall of Slayers', 'Stary Szyb': 'Old Shaft',

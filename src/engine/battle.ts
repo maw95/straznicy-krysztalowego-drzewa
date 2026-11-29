@@ -173,7 +173,7 @@ export const abilityNum = (u: BattleUnit, key: keyof typeof ABILITY_TIERS): numb
 export const resistsStatus = (state: GameState, u: BattleUnit, unboundToo: boolean): boolean =>
   Boolean(u.status.immune) || (abilityActive(state) && abilityOf(u) === 'hollow') || (unboundToo && Boolean(u.gear?.unbound));
 
-/** Whether poison does not work on the unit: whoever resists every status, the Niedźwiedź w Zbroi, and the Mangusta Faraona (Odporność na Jad: poison only). */
+/** Whether poison does not work on the unit: whoever resists every status, the Opancerzony Niedźwiedź, and the Mangusta Faraona (Odporność na Jad: poison only). */
 export const resistsPoison = (state: GameState, u: BattleUnit): boolean =>
   resistsStatus(state, u, false) || abilityOf(u) === 'bronzeQuills' || (abilityActive(state) && abilityOf(u) === 'venomImmune');
 

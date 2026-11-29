@@ -27,7 +27,7 @@ Dowódcy z karczmy: Wojownik Klanu (`clanWarrior`, wojownik, Twardy Łeb jak Twa
 | 1 | `shieldDwarf` | Krasnoludzki Tarczownik | 1 | 5 | 2 | 3 | chód | wręcz | Pawęż: pancerz 1 | — |
 | 1 | `bronzeMole` | Kret z Brązu | 1 | 4 | 2 | 4 | chód | wręcz | Podkop: zamiast ruchu wyłania się na dowolnym wolnym polu w zasięgu 4 | — |
 | 1 | `brassSpider` | Mosiężny Pająk | 1 | 4 | 2 | 3 | chód | dyst. | Ostrzał z Miejsca: +2 A, gdy w tej aktywacji się nie ruszał (pająk strzela z kusz na odnóżach) | — |
-| 2A | `armoredBear` | Niedźwiedź w Zbroi | 1 | 9 | 3 | 4 | chód | wręcz | Kolczuga: pancerz 1 (bez osłaniania, tego nie robi Prastary Niedźwiedź) | Gawra Zbrojna |
+| 2A | `armoredBear` | Opancerzony Niedźwiedź | 2 | 9 | 3 | 4 | chód | wręcz | Kolczuga: pancerz 1 (bez osłaniania, tego nie robi Prastary Niedźwiedź) | Gawra Zbrojna |
 | 2B | `battleSmith` | Kowal Bitewny | 1 | 6 | 2 | 3 | chód | wręcz | Hartowanie: raz na bitwę sąsiad +1 A do końca bitwy | Polowa Kuźnia |
 | 3A | `bronzeSentinel` | Wartownik z Brązu | 1 | 8 | 3 | 3 | chód | wręcz | Kolce Mechanizmu: atakujący wręcz traci 1 Ż; odporny na truciznę | Warsztat Mechanizmów |
 | 3B | `ramGoat` | Kozioł Taranowy | 1 | 7 | 3 | 5 | chód | wręcz | Taran (zatwierdzone 20.11; dawny Skok po Turniach to zdolność jeźdźca, usunięta): raz na bitwę, jeśli w tej aktywacji ruszył się o co najmniej 2 pola, cios wręcz zadaje +2 A, a trafiony traci następną aktywację (ogłuszenie jak Młot Przodków); bez odepchnięcia | Koźla Zagroda |

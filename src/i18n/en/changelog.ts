@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Niedźwiedź Żelaznego Klanu nazywa się teraz Opancerzony Niedźwiedź i jest duży: zajmuje dwa heksy (w próbach botów Klan z nim wygrywa tak samo często jak przedtem).":
+    "The Iron Clan's bear is now called the Armoured Bear and is large: it takes two hexes (in bot trials the Clan wins with it as often as before).",
   "Okno siedliska w osadzie: można w nim od razu zrekrutować jednostkę, obok karty stoi krótka opowieść o siedlisku (każde z 90 ma własną), przycisk „Zamknij” jest w środku okna, większy krzyżyk nie nachodzi na ozdobnik ramki, a napis „Zbudowane” zniknął. Krzyżyk i „Zamknij” tak samo wyglądają w oknach innych budynków.":
     "The window of a dwelling in a settlement: its unit can be recruited right there, a short tale of the dwelling stands beside the card (each of the 90 has its own), the \"Close\" button is inside the window, the larger cross no longer overlaps the frame ornament, and the word \"Built\" is gone. The windows of other buildings got the same cross and \"Close\" button.",
   "Cel „Boss”: od początku widać tylko samo legowisko (z jego obrazem zamiast ciemnej dziury), a pola wokół trzeba odkryć jak resztę mapy.":

@@ -69,7 +69,7 @@ Ryzyko: W = wysokie (wygląd może się mylić na ekranie), Ś = średnie, N = n
 | Ś | Hipogryf, Gryf (strażnik), Pegaz, Feniks (Przymierze), Wiwerna, Ptak Rok (Piaski) | skrzydlate zwierzęta 2-polowe | patrz Stada: Hipogryf → Łamignat; Ptak Rok zostaje (olbrzymi ptak) |
 | Ś | Smoki | Złoty Smok (Przymierze), Czarny Smok (Horda), Kościany Smok (Umarli, legenda), Wiwerna Cienia (Horda) | Kościany Smok: szkielet, nie czarny; Czarny Smok jest bohaterem; ok przy odmiennych paletach |
 | Ś | Kozy i kozły | Kozica Skalna, Baran Gromowładny, Satyrzy (Stada), Jeździec na Koźle (Klany) | zmiany w Klanach (nowa nazwa) rozwiązują kolizję |
-| Ś | Niedźwiedzie | Niedźwiedź w Zbroi (Klany), Prastary Niedźwiedź (Przymierze, bohater) | zbroja to wystarczy; rozważ Niedźwiedź w Zbroi → Niedźwiedź Jaskiniowy z Okuciami |
+| Ś | Niedźwiedzie | Opancerzony Niedźwiedź (Klany, dawniej „Niedźwiedź w Zbroi”), Prastary Niedźwiedź (Przymierze, bohater) | decyzja autora 29.11: nazwa „Opancerzony Niedźwiedź”, dwa heksy |
 | Ś | „Pusta zbroja / posąg” | Nawiedzona Zbroja (Umarli), Wartownik z Brązu (Klany), Rycerz Lodowej Zbroi (Szron), Kamienny Strażnik Grobowca (Piaski), Rafowy Golem (Przypływy), Rycerz Lodowej Gwardii (dowódca Szronu) | pięć „stojących strażników”: różne materiały (kość, brąz, lód, kamień, koral) i różne sylwetki (kopia, tarcza, młot, laska) |
 | Ś | Grzyby w Roju | Śniący Muchomor (bohater), Muchomor Gwardzista, Matka Grzybni, Grzybowy Wróżbita, Purchawka | pięć grzybów: Purchawka mała okrągła, Muchomor w tarczy z kapelusza, Matka Grzybni welon; zmienić Grzybowego Wróżbitę na Pszczelego Mędrca |
 | Ś | Skorupiaki w Przypływach | Krabolud Tarczownik, Homar Pancerny (oba pancerne rycerze), Żółw Skorupiak | Homar Pancerny → Langusta Korsarz lub Krewetka Strzelec |
