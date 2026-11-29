@@ -1018,7 +1018,7 @@ function tileLines(state: GameState, k: HexKey, reach: { cost: number; hostile: 
   let level: FightLevel | null = null;
   if (t.revealed) {
     if (reach?.hostile) {
-      // A fight: who is there and how it would go (the bots play it out on a copy of the game; level, artifacts, treasures and abilities count).
+      // A fight: who is there and how it would go (the bots play it out on copies of the game; level, artifacts and abilities count, treasures do not).
       foes = foesAt(state, k);
       level = fightLevelAt(state, k);
     } else {

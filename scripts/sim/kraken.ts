@@ -9,7 +9,7 @@ import { chooseAction } from '../../src/engine/ai';
 import { applyActionInPlace, createGame, fightAt } from '../../src/engine/game';
 import { neighborKeys } from '../../src/engine/hex';
 import { Rng } from '../../src/engine/rng';
-import { levelOfFight } from '../../src/engine/difficulty';
+import { judgeFight, outcomeOf } from '../../src/engine/difficulty';
 import { DEFAULT_RULES, type GameState } from '../../src/engine/types';
 
 const per = Number(process.argv[2] ?? 200);
@@ -53,7 +53,7 @@ function fight(seed: number, heroId: string, supports: number): { won: boolean; 
   const left = mine.reduce((a, u) => a + (u.alive ? Math.max(0, u.hp) : 0), 0);
   if (process.env.SIM_LOG) console.log(f.log.slice(-Number(process.env.SIM_LOG)).map((l: any) => l.text ?? JSON.stringify(l)).join('\n'));
   if (process.env.SIM_DEBUG) console.log(b.winner, actions, b.round, Object.values(b.units).map((u) => `${u.defId}:${u.hp}/${u.maxHp}${u.alive ? '' : 'x'}`).join(' '));
-  return { won: b.winner === 'dawn', kept: max ? left / max : 0, level: levelOfFight(b), actions };
+  return { won: b.winner === 'dawn', kept: max ? left / max : 0, level: judgeFight(outcomeOf(b), []), actions };
 }
 
 console.log(`${unit} + ${tentacles} macek (życie ${UNITS[unit].hp}, atak ${UNITS[unit].attack}), ${per} walk na bohatera`);

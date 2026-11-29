@@ -176,6 +176,8 @@ Poległy bohater wypada z gry do końca partii, chyba że wypije go z powrotem *
 ### Zasady podstawowe
 Wejście na pole wrogiego bohatera, strażnika albo grupy neutralnych rozpoczyna bitwę. Walka kosztuje tyle punktów ruchu, ile koszt terenu pola, a po wygranej bohater może iść dalej. Na arenie (bez mapy) każda strona wystawia **bohatera i dwóch pomocników** (na dużej arenie sześciu).
 
+**Ocena walki.** Po najechaniu na przeciwnika w zasięgu (i w oknie „Do walki!”) gra podpowiada, jak by poszło: **łatwa** (wygrana za każdym razem i z zapasem Życia), **wyrównana** (zwykle wygrana, ale drogo albo nie zawsze), **groźna** (zwykle przegrana, choć nie bez szans) albo **niemożliwa**. Ocena powstaje z kilku walk rozegranych przez boty, część z drobnymi błędami po twojej stronie. Nie zużywa twoich skarbów (mogą więc poprawić szanse), a walkę, w której ginie bohater, liczy jako przegraną. To nadal podpowiedź, nie obietnica.
+
 Arena to poziomo ułożone heksy, 13 kolumn na 9 rzędów, z przeszkodami, które blokują ruch i strzał (inne dla pola Przymierza i Hordy). Jednostka, której jest teraz kolej (a przy rozstawianiu wybrana jednostka), ma cienką złotą obwódkę wokół całej sylwetki.
 
 ### Rozstawienie

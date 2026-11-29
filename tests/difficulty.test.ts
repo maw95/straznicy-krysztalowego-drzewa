@@ -1,6 +1,6 @@
 // The difficulty of a fight on the map, in four words (backlog 15.15).
 import { describe, expect, it } from 'vitest';
-import { fightDifficulty, levelOfFight } from '../src/engine/difficulty';
+import { fightDifficulty, judgeFight, outcomeOf } from '../src/engine/difficulty';
 import { legalHeroMoves } from '../src/engine/game';
 import { createGame } from '../src/engine/game';
 import { makeBattleUnit } from '../src/engine/battle';
@@ -8,27 +8,43 @@ import { withRuleset } from '../src/engine/presets';
 import type { BattleState } from '../src/engine/types';
 import { playUntil, setup } from './helpers/engine';
 
-/** A finished fight: the Przymierze attacked, `mine` and `theirs` are the Życie left as a share of the maximum. */
-function finished(winner: BattleState['winner'], mine: number, theirs: number): BattleState {
+/** A finished fight: the Przymierze attacked with its hero and a support; the Życie left as a share of the maximum. */
+function finished(winner: BattleState['winner'], hero: number, support: number, theirs: number): BattleState {
   const a = makeBattleUnit('goldDragon', 'dawn');
+  const s = makeBattleUnit('pegasus', 'dawn');
   const d = makeBattleUnit('werewolfLord', 'horde');
-  a.hp = Math.round(a.maxHp * mine);
-  d.hp = Math.round(d.maxHp * theirs);
-  a.alive = a.hp > 0;
-  d.alive = d.hp > 0;
-  return { attacker: 'dawn', defender: 'horde', winner, units: { a, d } } as unknown as BattleState;
+  for (const [u, left] of [[a, hero], [s, support], [d, theirs]] as const) {
+    u.hp = Math.round(u.maxHp * left);
+    u.alive = u.hp > 0;
+  }
+  return { attacker: 'dawn', attackerHero: 'goldDragon', defender: 'horde', winner, units: { a, s, d } } as unknown as BattleState;
 }
 
-describe('levelOfFight', () => {
-  it('a won fight is easy when most of the life is left, else even', () => {
-    expect(levelOfFight(finished('dawn', 0.8, 0))).toBe('easy');
-    expect(levelOfFight(finished('dawn', 0.2, 0))).toBe('even');
+describe('judgeFight', () => {
+  const clean = outcomeOf(finished('dawn', 0.9, 0.8, 0));
+  const costly = outcomeOf(finished('dawn', 0.2, 0, 0));
+  const lost = outcomeOf(finished('horde', 0, 0, 0.8));
+  const six = (o: ReturnType<typeof outcomeOf>) => Array<ReturnType<typeof outcomeOf>>(6).fill(o);
+
+  it('easy: every try is won with most of the life left', () => {
+    expect(judgeFight(clean, six(clean))).toBe('easy');
   });
 
-  it('a lost fight: narrow is even, costly is dangerous, hopeless is impossible', () => {
-    expect(levelOfFight(finished('horde', 0, 0.2))).toBe('even');
-    expect(levelOfFight(finished('horde', 0, 0.5))).toBe('dangerous');
-    expect(levelOfFight(finished('horde', 0, 0.9))).toBe('impossible');
+  it('even: won, but dearly, or lost now and then to a mistake', () => {
+    expect(judgeFight(costly, six(costly))).toBe('even');
+    expect(judgeFight(clean, [...six(clean).slice(1), lost])).toBe('even');
+  });
+
+  it('a fight that costs the hero is not won, even when the side wins it', () => {
+    const pyrrhic = outcomeOf(finished('dawn', 0, 0.9, 0));
+    expect(pyrrhic.won).toBe(false);
+    expect(judgeFight(pyrrhic, six(pyrrhic))).toBe('dangerous');
+  });
+
+  it('dangerous: mostly lost, or lost narrowly; impossible: never won and far from it', () => {
+    expect(judgeFight(clean, [...six(lost).slice(3), ...six(clean).slice(3)])).toBe('dangerous');
+    expect(judgeFight(outcomeOf(finished('horde', 0, 0, 0.2)), six(lost))).toBe('dangerous');
+    expect(judgeFight(lost, six(lost))).toBe('impossible');
   });
 });
 

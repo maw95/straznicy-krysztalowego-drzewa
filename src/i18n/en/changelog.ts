@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Ocena trudności walki na mapie („Łatwa”, „Wyrównana”, „Groźna”, „Niemożliwa”) jest teraz ostrożniejsza i bliższa prawdy. Gra rozgrywa walkę kilka razy, także z drobnymi błędami po twojej stronie i z innym szczęściem, nie zużywa twoich skarbów, a walkę, w której ginie bohater, liczy jako przegraną. „Łatwa” znaczy: wygrana za każdym razem i z zapasem Życia. Wcześniej jedna na trzy „łatwe” walki kończyła się w naszych próbach źle.":
+    "The fight difficulty on the map (\"Easy\", \"Even\", \"Dangerous\", \"Impossible\") is now more careful and closer to the truth. The game plays the fight several times, also with small mistakes on your side and with other luck, does not spend your treasures, and counts a fight that costs your hero’s life as a defeat. \"Easy\" means: won every time with Health to spare. Before, one in three \"easy\" fights went badly in our trials.",
   "Mroczna Horda ma nowe motywy muzyczne (na swojej ziemi i w osadzie), grane na zmianę: „Laments of the War” (Cethiel) i „Colossal Boss Battle Theme” (Matthew Pablo). „Defeat” zostaje przy rytuale u Drzewa.":
     "The Dark Horde has new music (on its land and in its settlement), played in turn: \"Laments of the War\" (Cethiel) and \"Colossal Boss Battle Theme\" (Matthew Pablo). \"Defeat\" stays with the ritual at the Tree.",
   "Po przegranej walce wynik bitwy pokazuje się jeszcze na arenie, a gdy gracz wypada z gry (nie ma żywego bohatera i nic go nie przywróci), osobne okno mówi dlaczego i słychać dźwięk porażki. Kolory frakcji i ekran „Przekaż urządzenie” zmieniają się dopiero po zamknięciu tych okien; wcześniej ekran przekazania potrafił wyskoczyć przed wynikiem walki.":

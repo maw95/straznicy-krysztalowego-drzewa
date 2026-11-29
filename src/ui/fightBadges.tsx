@@ -6,17 +6,14 @@ import { activeHero } from '../engine/game';
 import type { HexKey } from '../engine/hex';
 import type { GameState } from '../engine/types';
 
-/** The judged difficulty of the fights already worked out (a fight is played through by the bots, a few ms: once per game state, hero and hex). */
-const FIGHT_LEVELS = new Map<string, FightLevel | null>();
+/** The judged difficulty of the fights already worked out (the bots play a fight through several times: once per game state and hex). */
+const FIGHT_LEVELS = new WeakMap<GameState, Map<HexKey, FightLevel | null>>();
 export function fightLevelAt(state: GameState, k: HexKey): FightLevel | null {
-  const hero = activeHero(state);
-  if (!hero) return null;
-  const key = `${state.setup.seed}|${state.actionCount}|${hero.id}|${k}`;
-  if (!FIGHT_LEVELS.has(key)) {
-    if (FIGHT_LEVELS.size > 200) FIGHT_LEVELS.clear();
-    FIGHT_LEVELS.set(key, fightDifficulty(state, k));
-  }
-  return FIGHT_LEVELS.get(key) ?? null;
+  if (!activeHero(state)) return null;
+  const known = FIGHT_LEVELS.get(state) ?? new Map<HexKey, FightLevel | null>();
+  FIGHT_LEVELS.set(state, known);
+  if (!known.has(k)) known.set(k, fightDifficulty(state, k));
+  return known.get(k) ?? null;
 }
 
 const LEVEL_COLORS: Record<FightLevel, { bg: string; border: string; text: string }> = {
@@ -48,5 +45,5 @@ export function EnemyPill({ name, size = 13 }: { name: string; size?: number }) 
 /** How the fight would go: green easy, yellow even, red dangerous, black impossible. */
 export function FightPill({ level, size = 13 }: { level: FightLevel; size?: number }) {
   const c = LEVEL_COLORS[level];
-  return <span data-pill="fight" data-level={level} title={`Trudność walki: ${FIGHT_LEVEL_NAMES[level]}`} style={{ ...PILL, fontSize: size, background: c.bg, borderColor: c.border, color: c.text }}>{LEVEL_TEXT[level]}</span>;
+  return <span data-pill="fight" data-level={level} title={`Trudność walki: ${FIGHT_LEVEL_NAMES[level]}. Ocena zakłada walkę bez skarbów; walka, w której ginie bohater, to przegrana.`} style={{ ...PILL, fontSize: size, background: c.bg, borderColor: c.border, color: c.text }}>{LEVEL_TEXT[level]}</span>;
 }

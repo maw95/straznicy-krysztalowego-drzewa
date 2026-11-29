@@ -176,6 +176,8 @@ A fallen hero is out of the game until the end of the match, unless the **Elixir
 ### Basic rules
 Stepping onto the tile of an enemy hero, a guardian or a group of neutrals starts a battle. A fight costs as many movement points as the terrain cost of the tile, and after a win the hero can walk on. On the arena (without a map) each side fields a **hero and two supports** (six units on the large arena).
 
+**Fight estimate.** Hovering over an enemy within reach (and in the "To battle!" window) the game says how it would go: **easy** (won every time, with Health to spare), **even** (usually won, but dearly or not always), **dangerous** (usually lost, though not hopeless) or **impossible**. The estimate comes from several fights played by bots, some with small mistakes on your side. It does not spend your treasures (so they may improve your odds), and counts a fight that costs your hero's life as a defeat. It is still a hint, not a promise.
+
 The arena is hexes laid out horizontally, 13 columns by 9 rows, with obstacles that block movement and shots (different ones for the Covenant's and the Horde's field). The unit whose turn it is (and, while deploying, the picked unit) has a thin golden outline round its whole silhouette.
 
 ### Placement
