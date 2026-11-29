@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Płynne przejścia ekranów są teraz zawsze włączone: przełącznik zniknął z menu i z Opcji w grze (nadal wyłącza je systemowe „ogranicz ruch”).
 - Na ekranie wyboru trybu gry „Trening” stoi na końcu.
 - Po treningu przycisk „Lista treningów” wraca do listy treningów, a nie do menu głównego.
 - Koniec z dymkami po najechaniu myszką: wyjaśnienia (cen, przycisków, celów, rundy, punktów ruchu, skarbów, opcji kreatora) i karty jednostek pokazuje przytrzymany prawy przycisk myszy, a na telefonie przytrzymany palec; okienko znika po puszczeniu przycisku (poprawia to też podpowiedź przy kształcie i wielkości mapy, która zostawała na ekranie).

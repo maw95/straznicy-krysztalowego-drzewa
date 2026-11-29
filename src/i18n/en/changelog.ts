@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Płynne przejścia ekranów są teraz zawsze włączone: przełącznik zniknął z menu i z Opcji w grze (nadal wyłącza je systemowe „ogranicz ruch”).":
+    "Smooth screen transitions are now always on: the switch is gone from the menu and from the in-game Options (the system's \"reduce motion\" still turns them off).",
   "Na ekranie wyboru trybu gry „Trening” stoi na końcu.":
     "On the game mode screen, \"Training\" now stands last.",
   "Po treningu przycisk „Lista treningów” wraca do listy treningów, a nie do menu głównego.":
