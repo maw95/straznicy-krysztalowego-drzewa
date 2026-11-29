@@ -6,7 +6,9 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
-- Wybór kampanii pokazuje duży procent ukończenia (0%, 13%, 25%…) zamiast „0 z 8 scenariuszy”. Na ekranie kampanii trudność jest teraz na górze, nad scenariuszami: trzy duże przyciski Łatwy, Normalny i Trudny z zającem, wilkiem i niedźwiedziem, jak w Potyczce.
+## 3.4.1 — 2026-11-29
+
+- Wybór kampanii pokazuje duży procent ukończenia (0%, 13%, 25%…) zamiast „0 z 8 scenariuszy”. Na ekranie kampanii trudność jest teraz na górze, nad scenariuszami: trzy duże przyciski Łatwy, Normalny i Trudny z zającem, wilkiem i niedźwiedziem, jak w Potyczce. (`60bc3db`)
 
 ## 3.4.0 — 2026-11-29
 
