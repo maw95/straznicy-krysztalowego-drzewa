@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Na arenie Mosiężny Pająk jest trochę większy, a Nietoperz Cienia trochę mniejszy.
 - Niedźwiedź Żelaznego Klanu nazywa się teraz Opancerzony Niedźwiedź i jest duży: zajmuje dwa heksy (w próbach botów Klan z nim wygrywa tak samo często jak przedtem).
 - Okno siedliska w osadzie: można w nim od razu zrekrutować jednostkę, obok karty stoi krótka opowieść o siedlisku (każde z 90 ma własną), przycisk „Zamknij” jest w środku okna, większy krzyżyk nie nachodzi na ozdobnik ramki, a napis „Zbudowane” zniknął. Krzyżyk i „Zamknij” tak samo wyglądają w oknach innych budynków.
 - Cel „Boss”: od początku widać tylko samo legowisko (z jego obrazem zamiast ciemnej dziury), a pola wokół trzeba odkryć jak resztę mapy.

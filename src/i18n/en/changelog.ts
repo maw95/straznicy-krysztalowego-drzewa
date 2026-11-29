@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Na arenie Mosiężny Pająk jest trochę większy, a Nietoperz Cienia trochę mniejszy.":
+    "On the arena the Brass Spider is a little larger and the Shadow Bat a little smaller.",
   "Niedźwiedź Żelaznego Klanu nazywa się teraz Opancerzony Niedźwiedź i jest duży: zajmuje dwa heksy (w próbach botów Klan z nim wygrywa tak samo często jak przedtem).":
     "The Iron Clan's bear is now called the Armoured Bear and is large: it takes two hexes (in bot trials the Clan wins with it as often as before).",
   "Okno siedliska w osadzie: można w nim od razu zrekrutować jednostkę, obok karty stoi krótka opowieść o siedlisku (każde z 90 ma własną), przycisk „Zamknij” jest w środku okna, większy krzyżyk nie nachodzi na ozdobnik ramki, a napis „Zbudowane” zniknął. Krzyżyk i „Zamknij” tak samo wyglądają w oknach innych budynków.":
