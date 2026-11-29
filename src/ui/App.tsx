@@ -384,7 +384,9 @@ export function App() {
   const keptRace = useRef<FactionId | null>(null);
   const attacker = game?.lastBattle && humans.some((p) => p.faction === game.lastBattle!.attacker) ? (game.lastBattle.attacker as TeamId) : null;
   const aftermathSide = eliminations[0]?.faction ?? attacker;
-  if (!aftermathOn) keptRace.current = game && viewer ? raceOf(game, viewer) : null;
+  // While the computer moves the guardians (nobody's turn), the colours stay with who was fighting them.
+  const guardiansMove = game?.phase === 'battle' && actor.kind === 'automaton' && keptRace.current !== null;
+  if (!aftermathOn && !guardiansMove) keptRace.current = game && viewer ? raceOf(game, viewer) : null;
   else if (game && aftermathSide) keptRace.current = raceOf(game, aftermathSide);
   const slateRace = game ? keptRace.current : null;
   /** False until the first colours are set: the first look needs no melting. */
