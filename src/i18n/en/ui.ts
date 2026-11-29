@@ -2,6 +2,12 @@
 import { register } from '../translate';
 
 register({
+  "{0} wypada z gry": "{0} is out of the game",
+  "Bohater {0} poległ w walce. Zwycięzca: {1}.": "The hero {0} fell in battle. Winner: {1}.",
+  "Bohater {0} poległ.": "The hero {0} has fallen.",
+  "Eliksir Odrodzenia przywraca każdego bohatera tylko raz, a ten już z niego skorzystał.": "The Elixir of Rebirth brings each hero back only once, and this one has already used it.",
+  "{0}: nie ma już żadnego żywego bohatera, więc nikt nie może wypić Eliksiru Odrodzenia.": "{0}: there is no living hero left, so nobody can drink the Elixir of Rebirth.",
+  "Pozostali gracze grają dalej.": "The other players play on.",
   "Punkty doświadczenia (PD)": "Experience points (XP)",
   "Rada stoi w każdej osadzie od początku i nic nie kosztuje. Z niej wychodzą wszystkie budynki.": "The council stands in every settlement from the start and costs nothing. Every building grows from it.",
   "Najwyższy poziom: nic więcej nie da się rozbudować.": "Highest level: nothing more to upgrade.",

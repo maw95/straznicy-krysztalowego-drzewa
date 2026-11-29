@@ -1464,3 +1464,14 @@ html.no-motion .unfold { transition: none; }
   .revive-cards { gap: 10px; }
   .revive-done { font-size: 17px; padding: 5px 18px; }
 }
+
+/* "X wypada z gry"; on a phone held sideways everything shrinks so that the button stays on screen. */
+.out-dialog { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding: 24px 28px; }
+.out-text { display: flex; flex-direction: column; gap: 8px; font-size: 18px; line-height: 1.35; }
+.out-next { padding: 8px 30px; font-size: 19px; }
+@media (max-height: 560px) {
+  .out-dialog { gap: 6px; padding: 10px 16px; }
+  .out-dialog .medal-ring { width: 64px !important; height: 64px !important; }
+  .out-text { gap: 3px; font-size: 14px; }
+  .out-next { padding: 4px 22px; font-size: 16px; }
+}

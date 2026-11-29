@@ -49,6 +49,7 @@ import { TesterDialog } from './TesterDialog';
 import { isTestRun, recordGame } from './journal';
 import { BattleSummary } from './BattleSummary';
 import { useEndHold } from './useEndHold';
+import { EliminationDialog, useEliminations } from './Elimination';
 import { roundWarning, roundWarningSound } from './roundWarning';
 import { Tutorial } from './Tutorial';
 import { Intro, introSeen } from './Intro';
@@ -130,12 +131,27 @@ export function App() {
   const [summary, setSummary] = useState<number | null>(null);
   // The finished battle stays on screen for a moment so the last death animation can be seen.
   const held = useEndHold(game);
+  // A person who has dropped out for good is told after the battle's result. Which seats are people at this screen is known further down.
+  const atScreenRef = useRef<(p: { id: string; controller: string }) => boolean>((p) => p.controller === 'human');
+  const { eliminations, dismissElimination } = useEliminations(game, (p) => atScreenRef.current(p));
+  const summaryPending = summary !== null && game?.lastBattle?.id === summary;
+  /** The battle is not left behind yet (its last blow, its result, the news of who dropped out): no new colours, no hand-over, the machines wait. */
+  const aftermathOn = Boolean(game) && (Boolean(held) || summaryPending || eliminations.length > 0);
+  const eliminationShown = !held && !summaryPending ? (eliminations[0] ?? null) : null;
+  useEffect(() => {
+    if (eliminationShown) sfx.play('defeat');
+  }, [eliminationShown?.playerId, game?.setup.seed]);
+  // The arena of the finished battle stays under those windows.
+  const arenaKept = useRef<{ key: string; view: GameState } | null>(null);
+  if (held && game?.lastBattle) arenaKept.current = { key: `${game.setup.seed}:${game.lastBattle.id}`, view: held.view };
+  const arenaShown = held?.view
+    ?? (game && game.phase !== 'battle' && (summaryPending || eliminations.length > 0) && arenaKept.current?.key === `${game.setup.seed}:${game.lastBattle?.id}` ? arenaKept.current.view : null);
   // A freshly found treasure, story pages and artifacts (filled further down) wait in line with the battle summary.
   const [found, setFound] = useState<ItemKind | null>(null);
   const [storyNews, setStoryNews] = useState<Array<Extract<LogEvent, { type: 'story' }>>>([]);
   const [artifactNews, setArtifactNews] = useState<Array<Extract<LogEvent, { type: 'artifact' }>>>([]);
-  // One window at a time: the battle result, then a found treasure, a story page, an artifact; only then the hero's offers and the end of the game.
-  const reportPending = (summary !== null && game?.lastBattle?.id === summary) || Boolean(found) || storyNews.length > 0 || artifactNews.length > 0;
+  // One window at a time: the battle result, who dropped out, then a found treasure, a story page, an artifact; only then the hero's offers and the end of the game.
+  const reportPending = summaryPending || eliminations.length > 0 || Boolean(found) || storyNews.length > 0 || artifactNews.length > 0;
   /**
    * The start screen: the online menu (or, logged out, the choice to log in or play without an account),
    * unless the player chose to play without an account; then the local setup screen, as before.
@@ -180,8 +196,11 @@ export function App() {
   }, []);
   /** The faction whose settlement window is open (reported by the map): its music plays in the town. */
   const [townRace, setTownRace] = useState<FactionId | null>(null);
-  // The victory music waits for the end screen: not while the last battle is still shown.
-  const wantedTheme = game?.phase === 'over' && (held || reportPending) ? 'none' : musicTheme(game, townRace);
+  // The victory music waits for the end screen: not while the last battle is still shown. The battle's music stays with its result; the news of a
+  // player dropping out has the sound of defeat alone.
+  const keptTheme = useRef<Theme>('menu');
+  if (!aftermathOn) keptTheme.current = musicTheme(game, townRace);
+  const wantedTheme: Theme = game?.phase === 'over' && (held || reportPending) ? 'none' : eliminationShown ? 'none' : aftermathOn ? keptTheme.current : musicTheme(game, townRace);
   // Crossing from one land to another must not make the music flicker: between the map and the land themes it waits a moment for the hero to settle.
   const [theme, setTheme] = useState<Theme>(wantedTheme);
   useEffect(() => {
@@ -349,18 +368,25 @@ export function App() {
 
   if (import.meta.env?.MODE === 'test') Object.assign(window, { __game: game, __history: history });
   const actor = game ? currentActor(game) : { kind: 'none' as const };
+  atScreenRef.current = atThisScreen;
   const humanTurn = actor.kind === 'human' && (isOnline ? mySeats.has(actor.playerId) : !autoplay);
   const humanTurnRef = useRef(humanTurn);
   humanTurnRef.current = humanTurn;
   const pvp = game?.setup.mode === 'pvp';
   const humans = game?.players.filter(atThisScreen) ?? [];
   // Hand-off screen only between human players of different factions, and never mid-battle.
-  const needsHandoff = Boolean(game && humanTurn && pvp && game.phase === 'adventure' && actor.kind === 'human' && actor.faction !== confirmedFaction && humans.some((p) => p.faction !== actor.faction));
+  const needsHandoff = Boolean(game && humanTurn && !aftermathOn && pvp && game.phase === 'adventure' && actor.kind === 'human' && actor.faction !== confirmedFaction && humans.some((p) => p.faction !== actor.faction));
   const viewer: TeamId | null = actor.kind === 'human' ? actor.faction : humans[0]?.faction ?? (game?.setup.mode === 'coop' ? 'dawn' : null);
 
   // Hidden information (the Free Companies' traps and veiled units): the screen shows what its viewers may see: online the seats of this browser, at one computer whoever acts now.
   // The slate panels take the colour of the faction at the screen (backlog 62a); outside a game (menu, setup) they stay the old green and blue.
-  const slateRace = game && viewer ? raceOf(game, viewer) : null;
+  // A finished battle has the colours of who dropped out in it, otherwise of who started it; the next player's come only once it is left behind.
+  const keptRace = useRef<FactionId | null>(null);
+  const attacker = game?.lastBattle && humans.some((p) => p.faction === game.lastBattle!.attacker) ? (game.lastBattle.attacker as TeamId) : null;
+  const aftermathSide = eliminations[0]?.faction ?? attacker;
+  if (!aftermathOn) keptRace.current = game && viewer ? raceOf(game, viewer) : null;
+  else if (game && aftermathSide) keptRace.current = raceOf(game, aftermathSide);
+  const slateRace = game ? keptRace.current : null;
   /** False until the first colours are set: the first look needs no melting. */
   const themeApplied = useRef(false);
   useEffect(() => {
@@ -389,7 +415,7 @@ export function App() {
     delete document.documentElement.dataset.faction;
   }, []);
   const viewers = useMemo<TeamId[] | null>(() => (isOnline ? humans.map((p) => p.faction) : viewer ? [viewer] : null), [isOnline, viewer, humans.map((p) => p.faction).join()]);
-  const battleSource = held ? held.view : game;
+  const battleSource = arenaShown ?? game;
   // Two people at one screen and one of them plays the Free Companies: even their own traps stay out of sight until "Podejrzyj" (the other player may be looking).
   const trapSecrecy = trapSecrecyOn(game, humans, isOnline);
   const battleShown = useMemo(() => {
@@ -405,7 +431,7 @@ export function App() {
   useEffect(() => { setPeekTraps(false); }, [peekKey]);
   // The deployment of a side with traps is covered until that side says the other player is not looking.
   const deployingSide = game?.battle?.stage === 'deploy' && actor.kind === 'human' ? game.battle.needsDeploy[0] : null;
-  const trapVeil = Boolean(game && trapSecrecy && humanTurn && actor.kind === 'human' && trapVeilFor(game, actor.faction) && trapsUncovered !== actor.faction);
+  const trapVeil = Boolean(game && !aftermathOn && trapSecrecy && humanTurn && actor.kind === 'human' && trapVeilFor(game, actor.faction) && trapsUncovered !== actor.faction);
   useEffect(() => { if (!deployingSide) setTrapsUncovered(null); }, [deployingSide]);
 
   // The latest state lives in a ref so every action is applied and recorded exactly once
@@ -466,7 +492,8 @@ export function App() {
 
   // Bots, the coop automaton and autoplay act on a timer.
   useEffect(() => {
-    if (!game || game.phase === 'over' || needsHandoff || isOnline) return;
+    // A result or the news of a player dropping out is being read: the machines wait for it to be closed.
+    if (!game || game.phase === 'over' || needsHandoff || summaryPending || eliminations.length > 0 || isOnline) return;
     const machine = actor.kind === 'bot' || actor.kind === 'automaton' || (actor.kind === 'human' && autoplay);
     if (!machine) return;
     let t = 0;
@@ -482,7 +509,7 @@ export function App() {
     };
     t = window.setTimeout(tick, SPEEDS[speed]);
     return () => window.clearTimeout(t);
-  }, [game, actor.kind, autoplay, speed, dispatch, needsHandoff, isOnline]);
+  }, [game, actor.kind, autoplay, speed, dispatch, needsHandoff, summaryPending, eliminations.length, isOnline]);
 
   // Levels 3 and 4, family mode: the autopilot runs the layers above walking and fighting for a child (kingdom.ts `autopilotAction`).
   useEffect(() => {
@@ -800,12 +827,13 @@ export function App() {
   // Autoplay closes the report windows (a battle summary, a found treasure, a story page, an artifact) by itself after a short while, one at a time;
   // windows that ask for a decision and the end of the game stay for the player.
   const autoClose: (() => void) | null = held || isOnline || !autoplay || !game || game.phase === 'over' ? null
-    : summary !== null && game.lastBattle?.id === summary ? () => setSummary(null)
+    : summaryPending ? () => setSummary(null)
+      : eliminations.length ? dismissElimination
         : found ? () => setFound(null)
           : storyNews.length ? () => setStoryNews((a) => a.slice(1))
             : artifactNews.length ? () => setArtifactNews((a) => a.slice(1))
               : null;
-  const autoCloseKey = autoClose ? `${summary !== null ? 's' : found ? 'f' : storyNews.length ? `n${storyNews.length}` : `a${artifactNews.length}`}` : '';
+  const autoCloseKey = autoClose ? `${summary !== null ? 's' : eliminations.length ? `e${eliminations.length}` : found ? 'f' : storyNews.length ? `n${storyNews.length}` : `a${artifactNews.length}`}` : '';
   useEffect(() => {
     if (!autoClose) return;
     const t = window.setTimeout(autoClose, scaledMs(2800));
@@ -830,6 +858,7 @@ export function App() {
         [showRules, () => setShowRules(false)],
         [showReport, () => setShowReport(false)],
         [summary, () => setSummary(null)],
+        [eliminations.length ? eliminations : null, dismissElimination],
         [showStats, () => setShowStats(false)],
         [showChangelog, () => setShowChangelog(false)],
         [showCredits, () => setShowCredits(false)],
@@ -840,7 +869,7 @@ export function App() {
       top?.[1]();
       return Boolean(top);
     },
-    anyOpen: Boolean(confirm || card || found || storyNews.length || artifactNews.length || showLog || showDebug || showRules || showReport || summary !== null || showStats || showChangelog || showCredits || showTesters || showChat),
+    anyOpen: Boolean(confirm || card || eliminations.length || found || storyNews.length || artifactNews.length || showLog || showDebug || showRules || showReport || summary !== null || showStats || showChangelog || showCredits || showTesters || showChat),
     undo,
     fastForward,
     humanAction,
@@ -1044,7 +1073,7 @@ export function App() {
   const coachIndex = trainingRun ? (trainIdx.current = trainingIndex(trainingRun, game, trainIdx.current)) : 0;
   const coachTarget = trainingRun && !coachOff && !held && humanTurn ? (trainingRun.steps[coachIndex]?.target?.(game) ?? null) : null;
   const summaryOpen = summary !== null && game.lastBattle?.id === summary;
-  const arenaPrep = !held && game.setup.mode === 'arena' && (game.phase === 'over' || (b && (b.stage === 'gear' || b.stage === 'spells' || b.stage === 'select' || b.stage === 'draft')));
+  const arenaPrep = !arenaShown && game.setup.mode === 'arena' && (game.phase === 'over' || (b && (b.stage === 'gear' || b.stage === 'spells' || b.stage === 'select' || b.stage === 'draft')));
 
   // 3D figures only exist in the board edition: the views below ask `figureFor` while they render.
   setFiguresEdition(!isDigital(game.rules));
@@ -1074,11 +1103,11 @@ export function App() {
           </Frame>
         )}
       </Modal>
-      {game.phase === 'battle' && b?.duel && b.stage !== 'select' && <DuelView state={game} canAct={humanTurn} onAction={dispatch} footer={footer} />}
+      {(arenaShown ? arenaShown.battle?.duel : game.phase === 'battle' && b?.duel && b.stage !== 'select') && <DuelView state={arenaShown ? battleShown : game} canAct={humanTurn && !arenaShown} onAction={dispatch} footer={footer} />}
       {arenaPrep ? (
         <ArenaPrep state={game} />
-      ) : held || (game.phase === 'battle' && b && !b.duel && b.stage !== 'select') ? (
-        <BattleView state={battleShown} attack={held?.attack ?? null} canAct={humanTurn && !held} onAction={dispatch} onShowCard={setCard} footer={footer} />
+      ) : (arenaShown && !arenaShown.battle?.duel) || (!arenaShown && game.phase === 'battle' && b && !b.duel && b.stage !== 'select') ? (
+        <BattleView state={battleShown} attack={held?.attack ?? null} canAct={humanTurn && !arenaShown} onAction={dispatch} onShowCard={setCard} footer={footer} />
       ) : (
         <AdventureView state={mapShown!} loot={lootFloats} mapFx={mapFxs} hintHex={hintNow?.hex ?? (coachTarget && 'hex' in coachTarget ? coachTarget.hex : null)} viewer={viewer} canAct={humanTurn && game.phase === 'adventure' && !steps.length && !reportPending} onAction={humanAction} onPath={walk} onShowCard={setCard} onSettlementRace={setTownRace} footer={adventureFooter} />
       )}
@@ -1116,14 +1145,14 @@ export function App() {
       {trainingRun && !coachOff && game.phase !== 'over' && !held && <TrainingCoach training={trainingRun} index={coachIndex} shake={coachShake} onSkip={() => setCoachOff(true)} onNext={() => { trainIdx.current = coachIndex + 1; setCoachShake((n) => n); setCoachTick((n) => n + 1); }} />}
       <VictoryEffects game={game} show={!held && !reportPending} />
       <RotatePrompt />
-      <FoundTreasure kind={found} open={Boolean(found) && !summary && !held} onClose={() => setFound(null)} />
+      <FoundTreasure kind={found} open={Boolean(found) && !summary && !held && !eliminations.length} onClose={() => setFound(null)} />
 
       <div className="xp-toasts" aria-live="polite">
         {xpNotes.map((n) => (
           <div key={n.key} className="xp-toast">{n.text.includes(' PD') ? <>{n.text.split(' PD')[0]}<XpIcon size={22} />{n.text.split(' PD').slice(1).join(' PD')}</> : <StatText text={n.text} />}</div>
         ))}
       </div>
-      <Modal open={storyNews.length > 0 && !summary && !held && !found} onClose={() => setStoryNews((a) => a.slice(1))}>
+      <Modal open={storyNews.length > 0 && !summary && !held && !eliminations.length && !found} onClose={() => setStoryNews((a) => a.slice(1))}>
         {storyNews[0] && (
           <Frame crest style={{ width: 'min(560px, 94vw)' }} innerStyle={{ padding: '22px 24px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}>
             {storyNews[0].title && <Ribbon style={{ width: 'min(420px, 90vw)' }}>{storyNews[0].title}</Ribbon>}
@@ -1132,7 +1161,7 @@ export function App() {
           </Frame>
         )}
       </Modal>
-      <Modal open={artifactNews.length > 0 && !summary && !held && !found} onClose={() => setArtifactNews((a) => a.slice(1))}>
+      <Modal open={artifactNews.length > 0 && !summary && !held && !eliminations.length && !found} onClose={() => setArtifactNews((a) => a.slice(1))}>
         {artifactNews[0] && (
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
             <Ribbon style={{ width: 'min(380px, 90vw)' }}>Artefakt!</Ribbon>
@@ -1173,7 +1202,11 @@ export function App() {
         {game.lastBattle && <BattleSummary report={game.lastBattle} name={(s) => sideName(game, s)} faction={(s) => teamFaction(game, s)} onClose={() => setSummary(null)} />}
       </Modal>
 
-      <Tutorial state={game} active={humanTurn && !needsHandoff && !summary && !confirm && !held && !trainingRun} />
+      <Modal open={eliminationShown !== null} onClose={dismissElimination}>
+        {eliminationShown && <EliminationDialog state={game} out={eliminationShown} onClose={dismissElimination} />}
+      </Modal>
+
+      <Tutorial state={game} active={humanTurn && !needsHandoff && !summary && !confirm && !held && !eliminations.length && !trainingRun} />
 
       <Modal open={showLog} onClose={() => setShowLog(false)}>
         <LogDialog entries={visibleLog} />
