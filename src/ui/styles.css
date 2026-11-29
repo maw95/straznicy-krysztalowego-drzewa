@@ -1488,3 +1488,32 @@ html.no-motion .unfold { transition: none; }
 
 /* "Pass the device": a solid screen with no fade, so the map never shows through. */
 .overlay.handoff { background: #07100f; animation: none; }
+
+/* ---------------------------------------------------------------- Story campaigns (CampaignScreen.tsx) */
+.campaign-picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.campaign-pick { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 16px 10px 14px; min-height: 250px; justify-content: flex-end; border: 2px solid #8A6A2E; border-radius: 10px; background-size: cover; background-position: center; color: #F6ECD2; cursor: pointer; font: inherit; text-align: center; box-shadow: inset 0 0 0 1px rgba(243,210,122,0.25), 0 4px 10px rgba(0,0,0,0.5); transition: transform 160ms ease, border-color 160ms ease; }
+.campaign-pick:hover, .campaign-pick:focus-visible { border-color: #F3D27A; transform: translateY(-2px); }
+.campaign-pick-crest { width: 96px; height: 96px; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.8)); margin-bottom: auto; }
+.campaign-pick-faction { font-size: 14px; color: #E9DCC0; text-shadow: 0 1px 2px #000; }
+.campaign-pick-name { font-size: 21px; color: #F3D27A; text-shadow: 0 2px 3px #000; }
+.campaign-pick-progress { font-size: 13px; color: #CFC2A2; }
+.campaign-cols { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr); gap: 16px; align-items: start; }
+.campaign-list { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.campaign-list-head, .campaign-orders-head { font-size: 15px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.campaign-scenario { display: flex; align-items: center; gap: 12px; padding: 9px 12px; text-align: left; font: inherit; color: #F6ECD2; background: rgba(20, 26, 22, 0.7); border: 1px solid rgba(243,210,122,0.3); border-radius: 8px; cursor: pointer; }
+.campaign-scenario.on { border-color: #F3D27A; background: rgba(60, 48, 20, 0.75); box-shadow: 0 0 0 1px #F3D27A inset; }
+.campaign-scenario:disabled { opacity: 0.5; cursor: default; }
+.campaign-scenario-no { font-size: 26px; width: 32px; text-align: center; flex: none; }
+.campaign-scenario-state { font-size: 13px; color: #CFC2A2; white-space: nowrap; }
+.campaign-level { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px; font-size: 15px; color: var(--muted); }
+.campaign-side { padding: 12px 14px; min-width: 0; }
+.campaign-about, .campaign-orders { display: flex; flex-direction: column; gap: 9px; }
+.campaign-about p, .campaign-orders p { margin: 0; line-height: 1.45; }
+.campaign-art { width: 100%; height: auto; aspect-ratio: 1280 / 600; object-fit: cover; border-radius: 8px; border: 1px solid rgba(243,210,122,0.45); }
+.campaign-tagline { font-size: 18px; font-style: italic; color: #F3D27A; text-align: center; }
+.campaign-chapter { font-size: 14px; color: var(--muted); text-align: center; text-transform: uppercase; letter-spacing: 0.08em; }
+.campaign-intro { font-size: 16px; }
+.campaign-orders svg { align-self: center; }
+.campaign-hero { display: flex; gap: 10px; align-items: flex-start; }
+.campaign-hero img { width: 52px; height: 52px; object-fit: cover; border-radius: 50%; border: 2px solid #8A6A2E; flex: none; }
+@media (max-width: 900px) { .campaign-cols { grid-template-columns: 1fr; } }

@@ -31,7 +31,7 @@ In your first game a short tutorial with hints appears; you can switch it off wi
 @words: menu, buttons, new game, campaign, roguelike run, load, credits, introduction, for testers, start screen, flag, language
 
 The main menu has two big buttons:
-- **New game:** the second page asks for the **mode**: skirmish, arena ([Game modes](#game-modes)), the **Campaign** (the story of the Dawn Covenant in four scenarios, [Campaign](#campaign)) or the **Roguelike Run** (eight arena battles in a row, one life, [Roguelike Run](#roguelike-run)). Skirmish and arena lead on to the game wizard (chapter [New game wizard](#new-game-wizard)); the Campaign and the Roguelike Run have screens of their own.
+- **New game:** the second page asks for the **mode**: skirmish, arena ([Game modes](#game-modes)), the **Campaign** (five faction campaigns of eight scenarios each, [Campaign](#campaign)) or the **Roguelike Run** (eight arena battles in a row, one life, [Roguelike Run](#roguelike-run)). Skirmish and arena lead on to the game wizard (chapter [New game wizard](#new-game-wizard)); the Campaign and the Roguelike Run have screens of their own.
 - **Load a game:** returns to a saved game: the last one (autosave), one saved under a name, or one from a file. A Roguelike Run in progress has an entry there, "Roguelike Run in progress", with a "Resume" button.
 
 At the bottom of the menu there is a small **Board version** link: it follows the same path (mode, place, wizard), but you play the board version ([New game wizard](#new-game-wizard)).
@@ -379,11 +379,15 @@ The arena is **one battle without a map**: two different factions of your choice
 **Arena 6 vs 6** (the option "Battle size" in the wizard) is a bigger battle: six units per side. It has its own online ranking. On the arena you can choose the computer's difficulty, also Very hard (a computer that makes no mistakes in its choices).
 
 ## Campaign
-@words: campaign, story, scenarios, return of the light, the first valley, griffin's cliff, the sunken ruins, shadow over the tree, history
+@words: campaign, story, scenarios, chapter, orders, hero carry-over, experience, roots of dawn, hunger of ash, the great migration, the last forge, song of the deep, history
 
-The **campaign "Return of the Light"** is the story of the Dawn Covenant in **four scenarios** on hand-drawn maps: **The First Valley**, **Griffin's Cliff**, **The Sunken Ruins** and **Shadow over the Tree**. Each scenario has its own rules level, goal, introduction, hints and story notes that open at important moments (after a round, on stepping onto a tile or defeating an opponent; the "Next" button closes the small window).
+Each of the five factions has **a campaign of its own of eight scenarios** on hand-drawn maps: **Roots of Dawn** (Dawn Alliance), **Hunger of Ash** (Dark Horde), **The Great Migration** (Wild Herd), **The Last Forge** (Iron Clan) and **Song of the Deep** (Brotherhood of the Tide). After clicking **Campaign** you choose a faction's crest, and then you see two columns: the scenarios on the left, the campaign's picture and story on the right.
 
-The scenarios unlock one after another: finishing one opens the next. Progress is saved in this browser. After a win the summary screen offers "Next scenario". You can save a scenario in progress (**Options → Save game**) and load it from "Load a game"; the save is labelled with the scenario's name.
+Clicking a scenario shows its **orders** on the right: the chapter, the map, the opening of the story, the goal, the rules level (a campaign goes from Expedition to Empire), the enemy faction and the hero you will play, together with what it brings from the earlier scenarios. The **Set out** button starts the game. During the game story notes open at important moments (after a round or on stepping onto a tile; the "Next" button closes the small window). In goals with two roles (crystals, survival) a scenario may give you the second role, for example the Horde's ritual at the Tree.
+
+**Heroes grow through the whole campaign.** Several heroes of the faction lead the campaign in turn, and each of them takes its **experience, skills, worn artifacts and spells** into the next scenarios (the backpack and the tavern commanders stay behind). Every chapter has a **level cap** a hero brings into the scenario, and a **floor**: a hero that joins later or has not fought for a while starts at least at the chapter's level, and you choose the missing skills at the start of the game. The enemy's hero starts with experience too, more in the later chapters.
+
+The scenarios unlock one after another: a win opens the next. You set the **difficulty** (Easy, Normal, Hard) under the list of scenarios; it applies from the next scenario. Progress and the heroes' growth are saved in this browser; **Start the campaign again** clears both. After a win the summary screen shows what the hero takes along and offers "Next scenario". You can save a scenario in progress (**Options → Save game**) and load it from "Load a game"; the save is labelled with the scenario's name.
 
 ## Roguelike Run
 @words: roguelike run, run of the day, roguelike, relics, eight battles, one life, black dragon, ranking of the day, mana crystal, mana spring, spare book, master's chest

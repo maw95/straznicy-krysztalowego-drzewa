@@ -117,6 +117,13 @@ Uwagi z oglądania gry po pakiecie Stad, Klanu i Przypływów. Kolejność: tani
 - `05-ludy.jpg` — trzy ludy w drodze: Wielki Tur ze Stadem na stepie, Żelazny Tan z krasnoludami u wylotu kopalni, Król Trytonów wychodzący z przypływu;
 - `06-drzewo-czeka.jpg` — przygasające Drzewo z daleka, kilka dróg prowadzących do niego przez krainę, o zmierzchu.
 
+**Obrazy kampanii (29.11, generować po 16.12, gdy odnowi się pula kredytów Scenario):** ekran kampanii (`src/ui/CampaignScreen.tsx`) pokazuje zastępczo krajobraz osady frakcji (`osady/land_<frakcja>.jpg`, 1280×600) jako tło przycisku kampanii i główny obraz kampanii. Do wygenerowania pięć obrazów kampanii `ui/kampanie/<id>.webp` (ok. 1280×600, malowane, klimat jak ilustracje kart, trochę żywsze kolory), potem podmienić `landPicture(c.faction)` w `CampaignScreen.tsx`:
+- `korzenie-switu` — Kryształowe Drzewo z liśćmi spadającymi wiosną, jego świecące korzenie biegną pod ziemią przez step, morze i góry; Prastary Niedźwiedź, Król Jednorożców i Złoty Smok u stóp pnia;
+- `glod-popiolu` — szara, zasypana popiołem kraina z dymiącymi wulkanami, Władca Wilkołaków, Ogr Żelazna Pięść i Czarny Smok patrzą z grzbietu na zielone doliny w oddali;
+- `wielka-wedrowka` — wielkie Stado (tury, żubry, antylopy, satyrowie z rogami) wędruje przez wyschnięty step ku dalekiemu źródłu na horyzoncie;
+- `ostatnia-kuznia` — wnętrze góry, ogromna przygasająca kuźnia z kowadłem, Tan Żelaznobrody, Matka Run i Strażniczka Przełęczy przy palenisku, mechanizmy z brązu w cieniu;
+- `piesn-glebin` — odsłonięte dno morza z wyschniętą rafą i perłami na piasku, Syrena Pieśniarka, Król Trytonów i Koralowy Żmij patrzą na cofnięte morze.
+
 **Karta „Trening” w menu trybów (28.11):** używa na razie obrazka `ikony/menu/kampania.webp`. Do wygenerowania: `ikony/menu/trening.webp`, ten sam format i styl co `kampania.webp`/`ekspedycja.webp` (malowana ikona karty menu: mały bohater uczący się chodzić po mapie, dłoń lub strzałka wskazująca pulsujące pole, ciepłe światło; bez tekstu).
 
 Zastępcze pliki powstają skryptem `make placeholders` (`scripts/placeholders.ts` + `.py`), są małe (kilka KB), podpisane nazwą jednostki w kolorze frakcji i wpisane do `assets.json` z `"placeholder": true`. Skrypt nie nadpisuje istniejących plików; po wymianie na grafikę docelową usuń wpis z manifestu.

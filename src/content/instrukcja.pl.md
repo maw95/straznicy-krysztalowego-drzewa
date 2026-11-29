@@ -31,7 +31,7 @@ W pierwszej partii pojawia się krótki samouczek z podpowiedziami; wyłączysz 
 @słowa: menu, przyciski, nowa gra, kampania, ekspedycja, wczytaj, autorzy, wprowadzenie, dla testerów, ekran startowy, flaga, język
 
 Menu główne ma dwa duże przyciski:
-- **Nowa gra:** druga strona pyta o **tryb**: potyczka, arena ([Tryby gry](#tryby-gry)), **Kampania** (historia Przymierza Świtu w czterech scenariuszach, [Kampania](#kampania)) albo **Ekspedycja** (osiem bitew na arenie pod rząd, jedno życie, [Ekspedycja](#ekspedycja)). Potyczka i arena prowadzą dalej do kreatora partii (rozdział [Kreator nowej gry](#kreator-nowej-gry)); Kampania i Ekspedycja mają własne ekrany.
+- **Nowa gra:** druga strona pyta o **tryb**: potyczka, arena ([Tryby gry](#tryby-gry)), **Kampania** (pięć kampanii frakcji po osiem scenariuszy, [Kampania](#kampania)) albo **Ekspedycja** (osiem bitew na arenie pod rząd, jedno życie, [Ekspedycja](#ekspedycja)). Potyczka i arena prowadzą dalej do kreatora partii (rozdział [Kreator nowej gry](#kreator-nowej-gry)); Kampania i Ekspedycja mają własne ekrany.
 - **Wczytaj grę:** wraca do zapisanej partii: ostatniej (autozapis), zapisanej pod nazwą albo z pliku. Wyprawa Ekspedycji w toku ma tam wpis „Ekspedycja w toku” z przyciskiem „Wznów”.
 
 U dołu menu jest mały link **Wersja planszowa**: prowadzi tą samą ścieżką (tryb, miejsce, kreator), ale gra się w wersji planszowej ([Kreator nowej gry](#kreator-nowej-gry)).
@@ -379,11 +379,15 @@ Arena to **jedna bitwa bez mapy**: dwie różne frakcje do wyboru (w wersji plan
 **Arena 6 na 6** (opcja „Wielkość bitwy” w kreatorze) to większa bitwa: sześć jednostek na stronę. Ma własny ranking online. Na arenie możesz wybrać trudność komputera, także Bardzo trudną (komputer bez błędów w wyborach).
 
 ## Kampania
-@słowa: kampania, fabuła, scenariusze, powrót światła, pierwsza dolina, gryfie urwisko, zatopione ruiny, cień nad drzewem, historia
+@słowa: kampania, fabuła, scenariusze, rozdział, rozkazy, przenoszenie bohatera, doświadczenie, korzenie świtu, głód popiołu, wielka wędrówka, ostatnia kuźnia, pieśń głębin, historia
 
-**Kampania „Powrót Światła”** to historia Przymierza Świtu w **czterech scenariuszach** na ręcznie rysowanych mapach: **Pierwsza dolina**, **Gryfie Urwisko**, **Zatopione Ruiny** i **Cień nad Drzewem**. Każdy scenariusz ma swój poziom zasad, cel, wstęp, wskazówki i notatki fabularne, które otwierają się w ważnych momentach (po rundzie, wejściu na pole albo pokonaniu przeciwnika; przycisk „Dalej” zamyka okienko).
+Każda z pięciu frakcji ma **własną kampanię z ośmiu scenariuszy** na ręcznie rysowanych mapach: **Korzenie Świtu** (Przymierze Świtu), **Głód Popiołu** (Mroczna Horda), **Wielka Wędrówka** (Dzikie Stado), **Ostatnia Kuźnia** (Żelazny Klan) i **Pieśń Głębin** (Bractwo Przypływu). Po kliknięciu **Kampania** wybierasz herb frakcji, a potem widzisz dwie kolumny: po lewej scenariusze, po prawej obraz i opowieść kampanii.
 
-Scenariusze odblokowują się po kolei: ukończenie jednego otwiera następny. Postęp zapisuje się w tej przeglądarce. Po wygranej ekran podsumowania proponuje „Następny scenariusz”. Rozgrywany scenariusz możesz zapisać (**Opcje → Zapisz grę**) i wczytać w menu „Wczytaj grę”; na liście zapis ma podpis z nazwą scenariusza.
+Kliknięcie scenariusza pokazuje po prawej jego **rozkazy**: rozdział, mapę, wstęp do historii, cel, poziom zasad (kampania przechodzi od Wyprawy do Imperium), wrogą frakcję i bohatera, którym zagrasz, razem z tym, co przynosi z poprzednich scenariuszy. Przycisk **Wyrusz** zaczyna grę. W trakcie gry notatki fabularne otwierają się w ważnych momentach (po rundzie albo wejściu na pole; przycisk „Dalej” zamyka okienko). W celach z dwiema rolami (kryształy, przetrwanie) scenariusz może dać ci drugą rolę, na przykład rytuał Hordy przy Drzewie.
+
+**Bohaterowie rosną przez całą kampanię.** Kampanię prowadzi kilku bohaterów frakcji na zmianę, a każdy z nich zabiera do kolejnych scenariuszy swoje **doświadczenie, umiejętności, założone artefakty i czary** (plecak i dowódcy z karczmy zostają). Każdy rozdział ma **limit poziomu**, z którym bohater wchodzi do scenariusza, i **próg**: bohater, który dołącza później albo dawno nie walczył, zaczyna przynajmniej od poziomu rozdziału, a brakujące umiejętności wybierasz na początku gry. Bohater wroga też zaczyna z doświadczeniem, coraz większym w dalszych rozdziałach.
+
+Scenariusze odblokowują się po kolei: wygrana otwiera następny. **Trudność** (Łatwy, Normalny, Trudny) ustawiasz pod listą scenariuszy; działa od następnego scenariusza. Postęp i rozwój bohaterów zapisują się w tej przeglądarce; **Zacznij kampanię od nowa** kasuje jedno i drugie. Po wygranej ekran podsumowania pokazuje, co bohater zabiera ze sobą, i proponuje „Następny scenariusz”. Rozgrywany scenariusz możesz zapisać (**Opcje → Zapisz grę**) i wczytać w menu „Wczytaj grę”; na liście zapis ma podpis z nazwą scenariusza.
 
 ## Ekspedycja
 @słowa: ekspedycja, wyprawa dnia, roguelike, relikwie, osiem bitew, jedno życie, boss, czarny smok, ranking dnia, kryształ many, źródło many, zapasowa księga, skrzynia mistrza

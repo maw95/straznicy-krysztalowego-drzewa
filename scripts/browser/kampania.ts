@@ -1,20 +1,26 @@
-// Click check of the story campaign: the menu card, the list of scenarios, the intro, and the first scenario's game with its opening story note.
-// Screenshots -> .tmp/kampania-<view>-<step>.png. Usage: npx tsx scripts/browser/kampania.ts
+// Click check of the story campaigns: the menu card, the five campaign buttons, a campaign's two columns (scenarios, story), the orders of the first
+// scenario and its game with the opening story note. Screenshots -> .tmp/kampania-<view>-<step>.png. Usage: npx tsx scripts/browser/kampania.ts [campaign id]
 import { openGame, type View } from './game';
 
-for (const view of ['desktop', 'malypoziomo'] as View[]) {
+const id = process.argv[2] ?? 'korzenie-switu';
+for (const view of (process.env.VIEWS?.split(',') ?? ['desktop', 'malypoziomo']) as View[]) {
   const game = await openGame('', { view, scale: view === 'desktop' ? 0.6 : 1 });
   const p = game.page;
   try {
     await p.waitForTimeout(800);
     await p.locator('[data-new-game]').click();
     await p.locator('[data-campaign-open]').click();
-    await p.locator('[data-campaign]').waitFor();
+    await p.locator('[data-campaigns]').waitFor();
+    console.log(view, 'campaigns:', await p.locator('.campaign-pick').count());
+    await p.screenshot({ path: `.tmp/kampania-${view}-wybor.png` });
+    await p.locator(`button[data-campaign="${id}"]`).click();
+    await p.locator('[data-campaign-about]').waitFor();
     console.log(view, 'scenarios:', await p.locator('[data-scenario]').count(), 'open:', await p.locator('[data-scenario][data-state="open"]').count());
     await p.screenshot({ path: `.tmp/kampania-${view}-lista.png` });
-    await p.locator('[data-scenario="pierwsza-dolina"]').click();
+    await p.locator('[data-scenario][data-state="open"]').first().click();
     await p.locator('[data-scenario-intro]').waitFor();
-    await p.screenshot({ path: `.tmp/kampania-${view}-wstep.png` });
+    await p.waitForTimeout(400);
+    await p.screenshot({ path: `.tmp/kampania-${view}-rozkazy.png` });
     await p.locator('[data-scenario-start]').click();
     await p.waitForTimeout(1500);
     const note = p.locator('[data-story]');

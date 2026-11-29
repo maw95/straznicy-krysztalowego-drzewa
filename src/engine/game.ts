@@ -62,19 +62,19 @@ import { generateMap, homeOf, mapNeighbors, revealAround, seeHex, tileCost, tree
 import { knowsHex } from './hidden';
 import { log, logFor, logPublic } from './log';
 import { unmaskId } from './hidden';
-import { applyHeroSkills, applyHeroType, applyMilestones, applySupportSkill, awardXp, chooseSkill, chooseTreasure, deployDepthOf, GROWTH, huntOf, moveBonus, scholarXp, scoutRadiusOf } from './growth';
+import { applyHeroSkills, applyHeroType, applyMilestones, applySupportSkill, awardXp, chooseSkill, chooseTreasure, deployDepthOf, GROWTH, huntOf, MAX_LEVEL, moveBonus, scholarXp, scoutRadiusOf, SKILL_EFFECT } from './growth';
 import { objectiveOf, OBJECTIVES } from './objectives';
 import { fireStory } from './story';
 import { ARENA_POOL, bestLevel, buildingLevel, collectIncome, isAutomaton, enterPlace, forgeLevel, garrisonAt, initKingdom, kingdomAction, supportSlots } from './kingdom';
 import { ECONOMY } from './economy';
 import { commanderFalls } from './realm';
-import { ARENA_SPELL_PICKS, ARENA_SPELL_POOL, battleSpell, mapSpell, regenMana, SPELL_VALUE, START_SPELLS, type SpellId } from './magic';
+import { ARENA_SPELL_PICKS, ARENA_SPELL_POOL, battleSpell, mapSpell, regenMana, SPELL_VALUE, SPELLS, START_SPELLS, type SpellId } from './magic';
 import { HERO_TYPES, specialtyOf } from './heroTypes';
 import { EMPIRE, FACTION_MECHANICS, hasSpark, loseShards, mechanicLevel, summedLevel } from './empire';
 import { applyGear, ARTIFACT_BY_ID, arenaGearOffer, gearOf, applySupportGear, ARTIFACT_ODDS, ARTIFACTS, captureGear, drawArtifact, equipArtifact, gearMoveBonus, gearReveal, giveArtifact, COMPUTER_ARTIFACT_ODDS, heroTileCost, passArtifact, passShards, placeSites, SHARDS_ID, unequipArtifact, visitSite } from './sites';
 import { Rng } from './rng';
 import { digitalRules } from './tuning';
-import { advantagedFaction, computerFaction, isDigital, type Action, type BattleReport, type BattleState, type GameState, type HeroState, type ItemInstance, type Player, type SetupOptions } from './types';
+import { advantagedFaction, computerFaction, isDigital, type Action, type BattleReport, type BattleState, type GameState, type HeroStart, type HeroState, type ItemInstance, type Player, type SetupOptions } from './types';
 
 export const other = (f: TeamId): TeamId => (f === 'dawn' ? 'horde' : 'dawn');
 
@@ -447,6 +447,27 @@ function addHero(state: GameState, heroId: string, faction: TeamId, playerId: st
   if (unused.includes(heroId)) unused.splice(unused.indexOf(heroId), 1);
   // Digital tuning (the easier levels): the Przymierza's heroes start with experience (a level up offers its skills as usual).
   if (faction === 'dawn' && state.rules.dawnStartXp && state.setup.mode !== 'arena') awardXp(state, state.heroes[heroId], state.rules.dawnStartXp);
+  const start = state.setup.heroStart?.[heroId];
+  if (start) applyHeroStart(state, state.heroes[heroId], start);
+}
+
+/**
+ * A hero that does not start fresh (SetupOptions.heroStart, the campaign): its skills (level 1 + skills), worn artifacts and spells, then the
+ * experience past that level, which offers the next skills right away. Only with hero growth; spells only where there is magic. Unknown ids are dropped.
+ */
+function applyHeroStart(state: GameState, hero: HeroState, start: HeroStart) {
+  if (!state.rules.heroGrowth) return;
+  const skills = (start.skills ?? []).filter((x) => x in SKILL_EFFECT).slice(0, MAX_LEVEL - 1);
+  if (skills.length) {
+    hero.skills = [...skills];
+    hero.level = 1 + skills.length;
+    hero.offer = undefined;
+    hero.xp = Math.max(hero.xp ?? 0, GROWTH.thresholds[skills.length - 1]);
+  }
+  for (const [slot, id] of Object.entries(start.gear ?? {})) if (id && ARTIFACT_BY_ID[id]?.slot === slot) (hero.gear ??= {})[slot as keyof NonNullable<HeroState['gear']>] = id;
+  if (state.rules.realm && start.spells?.length) hero.spells = [...new Set([...(hero.spells ?? START_SPELLS), ...start.spells.filter((x) => x in SPELLS)])];
+  const more = (start.xp ?? 0) - (hero.xp ?? 0);
+  if (more > 0) awardXp(state, hero, more);
 }
 
 /** Where the coop automaton's heroes come in the turn order: after every player's seat. */

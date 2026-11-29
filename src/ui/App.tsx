@@ -1,13 +1,13 @@
 import { assignSlots, raceOf, seatTable, sideName, teamsOf } from '../engine/teams';
 import { StatText } from './markers';
-import { scenarioOf } from '../engine/campaign';
+import { campaignWon, carryFrom, scenarioOf } from '../engine/campaign';
 import { CampaignOver } from './CampaignScreen';
 import { trainingAllows, trainingById, trainingIndex, trainingOf, trainingSetup } from '../engine/training';
 import { TrainingOver, WelcomeDialog } from './TrainingScreen';
 import { TrainingCoach } from './TrainingCoach';
 import { markTrained, markWelcomeSeen, welcomeSeen } from './trainingProgress';
 import { ExpeditionOver } from './ExpeditionScreen';
-import { markDone } from './campaignProgress';
+import { markDone, saveCarry } from './campaignProgress';
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { heroLabel } from '../engine/realm';
 import { chooseAction } from '../engine/ai';
@@ -766,7 +766,11 @@ export function App() {
   // A won scenario of the campaign opens the next one.
   useEffect(() => {
     const run = game ? scenarioOf(game.setup) : null;
-    if (game?.phase === 'over' && run && game.winner === 'dawn') markDone(run.campaign.id, run.scenario.id);
+    if (game && run && campaignWon(game)) {
+      markDone(run.campaign.id, run.scenario.id);
+      // The heroes' growth goes on into the next scenarios of the campaign.
+      saveCarry(run.campaign.id, run.scenario.id, carryFrom(game, run.campaign));
+    }
     const training = game ? trainingOf(game.setup) : null;
     if (game?.phase === 'over' && training && game.winner === 'dawn') markTrained(training.id);
   }, [game?.phase, game?.winner]);

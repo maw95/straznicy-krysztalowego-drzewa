@@ -236,6 +236,17 @@ export interface SeatSetup {
   botLevel?: BotLevel;
 }
 
+/** What a hero brings into a game (SetupOptions.heroStart): plain JSON, so a campaign keeps it between games. */
+export interface HeroStart {
+  /** Experience; with `skills` the hero is at level 1 + skills, and experience past that level offers the next skills at the start. */
+  xp?: number;
+  skills?: SkillId[];
+  /** Worn artifacts by slot (artifact ids). */
+  gear?: Partial<Record<Slot, string>>;
+  /** Spells known (level 5 and up; the starting spell is always known). */
+  spells?: SpellId[];
+}
+
 export interface SetupOptions {
   mode: Mode;
   /** Shape of the adventure map (digital ruleset): missing = the triangle of the board game. */
@@ -257,6 +268,11 @@ export interface SetupOptions {
   seatLevels?: boolean;
   /** A game of the story campaign (campaign.ts): which campaign and scenario it is. */
   campaign?: { id: string; scenario: string };
+  /**
+   * Heroes that do not start fresh (hero growth only): by hero id, the experience, skills, worn artifacts and spells they bring. The campaign carries a
+   * hero's growth from one scenario to the next this way, and gives the computer's heroes a head start; nothing else sets it.
+   */
+  heroStart?: Record<string, HeroStart>;
   /** A game of the training (training.ts): which one. The screen shows its coach; the rules do not know about it. */
   training?: { id: string };
   /** A game of the Expedition (expedition.ts): the stage (0-based), the seed of the run, the relics held and the date of a run of the day. */

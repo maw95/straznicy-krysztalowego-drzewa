@@ -1,28 +1,32 @@
-# Kampania fabularna
+# Kampanie fabularne
 
-Stan: 17.11.2026. Kampania „Powrót Światła” to cztery scenariusze Przymierza Świtu na ręcznie rysowanych mapach. Tryb Ekspedycja zostaje osobny.
+Stan: 29.11.2026. Każda z pięciu grywalnych frakcji ma własną kampanię z ośmiu scenariuszy (decyzja autora z 29.11: jedna kampania na frakcję, co najmniej 8 scenariuszy, rozwój bohatera przechodzi między scenariuszami). Stara kampania „Powrót Światła” (cztery scenariusze Świtu, w praktyce drugi trening) została usunięta. Tryb Ekspedycja zostaje osobny.
+
+| Frakcja | Kampania | Bohaterowie | Wrogowie |
+|---|---|---|---|
+| Przymierze Świtu | Korzenie Świtu | Prastary Niedźwiedź, Król Jednorożców, Złoty Smok | Horda, Stado, Przypływy, Klan |
+| Mroczna Horda | Głód Popiołu | Władca Wilkołaków, Ogr Żelazna Pięść, Czarny Smok | Świt, Przypływy, Klan, Stado |
+| Dzikie Stado | Wielka Wędrówka | Pędziwiatr, Satyr Rogogłos, Wielki Tur | Horda, Przypływy, Klan, Świt |
+| Żelazny Klan | Ostatnia Kuźnia | Strażniczka Przełęczy, Tan Żelaznobrody, Matka Run | Horda, Stado, Przypływy, Świt |
+| Bractwo Przypływu | Pieśń Głębin | Syrena Pieśniarka, Koralowy Żmij, Król Trytonów | Horda, Klan, Świt, Stado |
+
+Każda kampania idzie po drabinie poziomów: rozdziały 1–2 Wyprawa, 3–4 Osada, 5–6 Księstwo, 7 Królestwo, 8 Imperium (Relikt). Cele się zmieniają (artefakt, punkty kontrolne, przetrwanie, boss, podbój, Relikt; kryształy tylko w parze Świt–Horda, bo silnik tak wymaga: `checkSides` w `game.ts`). Dwa scenariusze Hordy dają graczowi drugą rolę celu (`second`: rytuał przy Drzewie, fale w przetrwaniu).
 
 ## Podejście
 
-- **Dane, nie kod.** Cały scenariusz to wpis w `src/engine/campaign.ts`: mapa (`CUSTOM_MAPS`), poziom zasad (`tier`), cel, wstęp, wskazówki, teksty zwycięstwa i porażki oraz notatki fabularne (wyzwalacze: runda, frakcja, wejście na pole, pokonanie).
-- **Silnik nie wie o kampanii.** `scenarioSetup` składa zwykłe `SetupOptions` (przez `resolveTier` i `withRuleset`) i dopisuje tylko znacznik `campaign: { id, scenario }`. Reguły i golden się nie zmieniają.
-- **Postęp w `localStorage`** (`src/ui/campaignProgress.ts`): ukończone scenariusze odblokowują kolejne. Nic nie trafia na serwer.
-- **Ekrany:** `CampaignScreen` (lista scenariuszy), `CampaignOver` (podsumowanie po wygranej lub przegranej, „Następny scenariusz”), karta „Kampania” w `SetupScreen`.
-- **Teksty** są szkicem napisanym przez AI do ręcznej redakcji przez autora; angielskie wersje w `src/i18n/en/campaign.ts`.
+- **Dane generowane z jednego źródła.** Treść (PL i EN obok siebie) i mapy są w `scripts/kampanie/<frakcja>.py`; `python3 scripts/kampanie/gen.py` sprawdza mapy (spójność lądu, jedna baza każdej strony, `*` = pole notatki „wejście”) i zapisuje `src/engine/campaigns/<frakcja>.ts` oraz cały `src/i18n/en/campaign.ts`. **Nie edytuj wygenerowanych plików ręcznie**: popraw `.py` i uruchom generator.
+- **Silnik prawie nie wie o kampanii.** `scenarioSetup` (`src/engine/campaign.ts`) składa zwykłe `SetupOptions` (rywalizacja, `seatLevels`, rasy przez `seatTable`, poziom przez `resolveTier`/`withRuleset`), dopisuje znacznik `campaign` i **`heroStart`**: jedyną nową opcję silnika (`applyHeroStart` w `game.ts`), która daje bohaterowi umiejętności, założone artefakty, czary i doświadczenie na start. Bez `heroStart` nic się nie zmienia (golden bez zmian).
+- **Rozwój bohatera między scenariuszami.** Po wygranej `carryFrom` zapisuje dla bohaterów frakcji gracza (bez dowódców z karczmy): PD, umiejętności, założone artefakty, czary. Przed scenariuszem `carryBefore` składa stan z wygranych wcześniejszych scenariuszy (każdy bohater osobno), a `heroStartFor` ogranicza go rozdziałem (`CHAPTER_GROWTH`): limit poziomu (nadmiar umiejętności i PD obcięty), próg PD (bohater, który dołącza później, wybiera brakujące umiejętności na starcie). Bohater wroga dostaje PD rozdziału. Plecak przepada, żeby nie gromadzić artefaktów bez końca.
+- **Postęp w `localStorage`** (`src/ui/campaignProgress.ts`): `skd-campaign` (wygrane), `skd-campaign-heroes` (rozwój po każdym wygranym scenariuszu), `skd-campaign-level` (trudność: Łatwy/Normalny/Trudny = poziom bota). Nic nie trafia na serwer.
+- **Ekrany:** `CampaignScreen` (przyciski z herbami → dwie kolumny: scenariusze i obraz z opisem; kliknięty scenariusz pokazuje po prawej „rozkazy”: mapę, wstęp, cel, poziom, wroga, bohatera z tym, co przynosi, i przycisk „Wyrusz”), `CampaignOver` (wynik, co bohater zabiera ze sobą, „Następny scenariusz”). Obraz kampanii to zastępczo krajobraz osady frakcji (lista do wygenerowania w BACKLOG 2a).
+- **Teksty** są szkicem napisanym przez AI do redakcji przez autora.
 
-## Jak dodać scenariusz
+## Jak dodać albo zmienić scenariusz
 
-1. Narysuj mapę w `customMaps.ts` z flagą `campaign` (mapa nie pojawia się wtedy na liście zwykłych map, jeśli ma być tylko fabularna).
-2. Dopisz obiekt do listy w `campaign.ts` (id, tytuł, mapa, `tier`, cel, teksty, notatki).
-3. Dopisz angielskie teksty w `src/i18n/en/campaign.ts` (`node scripts/i18n_extract.mjs --missing` pokazuje braki).
-4. `make check`; podgląd: `npx tsx scripts/browser/kampania.ts`.
-
-## Inne frakcje
-
-Scenariusz ma dziś zawsze gracza po stronie Świtu. Kampania innej frakcji wymaga pola `faction` w scenariuszu i własnej listy; reszta (postęp, ekrany) jest wspólna.
+1. Popraw lub dopisz scenariusz w `scripts/kampanie/<frakcja>.py` (cel, poziom, bohater, wróg, teksty PL/EN, mapa, notatki: `(runda albo '*', None albo 'me', tytuł, tekst)`).
+2. `python3 scripts/kampanie/gen.py` (wypisze błędy map).
+3. `make check` (testy kampanii grają każdy scenariusz botami do końca); podgląd: `npx tsx scripts/browser/kampania.ts [id kampanii]`.
 
 ## Ekspedycja (tryb roguelike)
 
 Osobny tryb (`src/engine/expedition.ts`, `src/ui/ExpeditionScreen.tsx`, `expeditionRun.ts`): osiem bitew na arenie 6 na 6 pod rząd, jedno życie. Zamiast 8–10 różnych map każdy etap ma innego przeciwnika (boss: Czarny Smok) i rosnące przewagi komputera (`ArenaHandicap`: mana, czary, artefakty), a po wygranej gracz wybiera jedną z trzech relikwii (`rules.arenaBoost`: więcej many, czar, artefakt). Ten sam ziarno daje tych samych przeciwników i oferty, na tym stoi „Wyprawa dnia” (ziarno z daty). Profil i wyprawa w toku w `localStorage` (odblokowywanie bohaterów po wyprawach), wynik dnia na serwerze (`POST/GET /daily`, serwer sprawdza datę i zakres, nie odtwarza gry). Pomiar: bot jako gracz wygrywa etapy w 67–88%.
-
-Pomysły na później: więcej relikwii (zdolności jednostek, premie do Życia), mapy z innymi przeszkodami, wyprawa innymi frakcjami.

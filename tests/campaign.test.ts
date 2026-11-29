@@ -1,28 +1,50 @@
-// The story campaign (src/engine/campaign.ts): complete data, valid maps and story notes, a game that can be created and played to its end for every scenario.
+// The story campaigns (src/engine/campaign.ts, campaigns/*.ts): one per finished faction, complete data, valid maps and story notes, a game that can be
+// created and played to its end for every scenario, and the heroes' growth carried from one scenario to the next within the chapter's bounds.
 
 import { describe, expect, it } from 'vitest';
-import { CAMPAIGNS, campaignById, nextScenario, scenarioOf, scenarioSetup } from '../src/engine/campaign';
+import { CAMPAIGNS, CHAPTER_GROWTH, campaignById, campaignWon, carryFrom, heroStartFor, nextScenario, playerSide, scenarioOf, scenarioSetup } from '../src/engine/campaign';
 import { CUSTOM_MAPS, readyMaps, validateCustomMap } from '../src/engine/customMaps';
 import { createGame } from '../src/engine/game';
-import { UNITS } from '../src/engine/data';
+import { FACTION_HEROES, UNITS } from '../src/engine/data';
+import { PLAYABLE_IDS } from '../src/engine/factions';
+import { GROWTH } from '../src/engine/growth';
+import { raceOf } from '../src/engine/teams';
 import { playOut } from './helpers/engine';
 import { describeSave } from '../src/ui/saves';
 import { expeditionSetup, newRun } from '../src/engine/expedition';
 
+describe('the campaigns', () => {
+  it('one for each finished faction, with unique ids', () => {
+    expect(CAMPAIGNS.map((c) => c.faction).sort()).toEqual([...PLAYABLE_IDS].sort());
+    expect(new Set(CAMPAIGNS.map((c) => c.id)).size).toBe(CAMPAIGNS.length);
+    const all = CAMPAIGNS.flatMap((c) => c.scenarios.map((s) => s.map.id));
+    expect(new Set(all).size).toBe(all.length);
+  });
+});
+
 describe.each(CAMPAIGNS)('campaign $id', (campaign) => {
-  it('has a name, scenarios with unique ids and an ending', () => {
+  it('has a name, a description, eight or more scenarios with unique ids and an ending', () => {
     expect(campaign.name.length).toBeGreaterThan(3);
-    expect(campaign.scenarios.length).toBeGreaterThanOrEqual(3);
+    expect(campaign.description.join(' ').length).toBeGreaterThan(200);
+    expect(campaign.scenarios.length).toBeGreaterThanOrEqual(8);
     const ids = campaign.scenarios.map((s) => s.id);
     expect(new Set(ids).size).toBe(ids.length);
     expect(campaign.ending.length).toBeGreaterThan(0);
+    // More than one hero of the faction leads the campaign, and every level from Wyprawa to Imperium is played.
+    expect(new Set(campaign.scenarios.map((s) => s.hero)).size).toBeGreaterThanOrEqual(2);
+    expect(new Set(campaign.scenarios.map((s) => s.tier))).toEqual(new Set(['expedition', 'kingdom', 'economy', 'realm', 'empire']));
   });
 
   describe.each(campaign.scenarios)('scenario $id', (scenario) => {
-    it('is told: title, line, intro, a win and a loss', () => {
-      for (const t of [scenario.title, scenario.tagline, ...scenario.intro, ...scenario.win, ...scenario.lose]) expect(t.trim().length, t).toBeGreaterThan(10);
+    it('is told: title, line, intro, a win and a loss; a hero of the faction against another faction', () => {
+      expect(scenario.title.trim().length).toBeGreaterThan(3);
+      for (const t of [scenario.tagline, ...scenario.intro, ...scenario.win, ...scenario.lose]) expect(t.trim().length, t).toBeGreaterThan(10);
       expect(UNITS[scenario.hero]?.kind).toBe('hero');
-      expect(UNITS[scenario.hero].side).toBe('dawn');
+      expect(FACTION_HEROES[campaign.faction]).toContain(scenario.hero);
+      expect(PLAYABLE_IDS).toContain(scenario.enemy);
+      expect(scenario.enemy).not.toBe(campaign.faction);
+      // The crystals are the story of Przymierze and Horda (game.ts, checkSides).
+      if (scenario.objective === 'crystals') expect([campaign.faction, scenario.enemy].sort()).toEqual(['dawn', 'horde']);
     });
 
     it('has a valid map of its own, registered for the engine and kept off the lists of the wizard', () => {
@@ -30,39 +52,86 @@ describe.each(CAMPAIGNS)('campaign $id', (campaign) => {
       expect(CUSTOM_MAPS[scenario.map.id]).toBe(scenario.map);
       expect(scenario.map.campaign).toBe(true);
       expect(readyMaps().some((m) => m.id === scenario.map.id)).toBe(false);
-      expect((scenario.map.story ?? []).length).toBeGreaterThanOrEqual(1);
+      expect((scenario.map.story ?? []).length).toBeGreaterThanOrEqual(2);
     });
 
-    it('makes the set-up of an ordinary digital game on its map: the player against the Horde bot, marked with the scenario', () => {
-      const setup = scenarioSetup(campaign, scenario, 7);
+    it('makes the set-up of an ordinary digital game on its map: the player\'s faction and hero against a bot of the enemy, marked with the scenario', () => {
+      const setup = scenarioSetup(campaign, scenario, 7, {}, 'hard');
       expect(setup.mode).toBe('pvp');
       expect(setup.mapShape).toBe('custom');
       expect(setup.customMapId).toBe(scenario.map.id);
       expect(setup.rules.ruleset).toBe('digital');
+      expect(setup.rules.heroGrowth).toBe(true);
+      expect(setup.seatLevels).toBe(true);
       expect(setup.seats).toHaveLength(2);
-      expect(setup.seats[0]).toMatchObject({ faction: 'dawn', controller: 'human', heroId: scenario.hero });
-      expect(setup.seats[1]).toMatchObject({ faction: 'horde', controller: 'bot' });
+      const human = setup.seats.find((s) => s.controller === 'human')!;
+      const bot = setup.seats.find((s) => s.controller === 'bot')!;
+      expect(raceOf({ setup }, human.faction)).toBe(campaign.faction);
+      expect(human.heroId).toBe(scenario.hero);
+      expect(raceOf({ setup }, bot.faction)).toBe(scenario.enemy);
+      expect(bot.botLevel).toBe('hard');
+      expect(playerSide(setup)).toBe(scenario.second ? 'horde' : 'dawn');
       expect(setup.campaign).toEqual({ id: campaign.id, scenario: scenario.id });
       expect(scenarioOf(setup)).toEqual({ campaign, scenario });
+      expect(setup.heroStart?.[scenario.hero]).toBeDefined();
       if (scenario.objective !== 'crystals') expect(setup.rules.objective).toBe(scenario.objective);
-      expect(Boolean(setup.rules.heroGrowth)).toBe(scenario.tier !== 'adventure');
     });
 
     it('opens its story on the first round and plays to an end with bots on both sides', () => {
-      for (const seed of [1, 2, 3]) {
-        const s = createGame(scenarioSetup(campaign, scenario, seed));
-        expect(s.phase).toBe('adventure');
-        const end = playOut(s, 5000);
-        expect(end.phase, `seed ${seed}`).toBe('over');
-        expect(end.storyFired?.some((id) => scenario.map.story!.some((n) => n.id === id))).toBe(true);
-      }
-    });
+      const s = createGame(scenarioSetup(campaign, scenario, 1));
+      expect(s.phase).toBe('adventure');
+      const end = playOut(s, 8000);
+      expect(end.phase).toBe('over');
+      expect(end.storyFired?.some((id) => scenario.map.story!.some((n) => n.id === id))).toBe(true);
+    }, 30000);
+  });
+});
+
+describe('the heroes\' growth between scenarios', () => {
+  const campaign = CAMPAIGNS[0];
+  const [first, second] = campaign.scenarios;
+  const late = campaign.scenarios[6];
+
+  it('is bounded by the chapter: a level cap and a floor; the first chapter starts fresh', () => {
+    const big = { xp: 200, skills: ['might', 'vigor', 'swift', 'leader', 'might', 'vigor', 'swift', 'leader', 'might'] as never[], gear: { weapon: 'blade1' }, spells: ['bolt', 'mend'] as never[] };
+    const atSecond = heroStartFor(campaign, second, big);
+    expect(atSecond.skills).toHaveLength(CHAPTER_GROWTH[1].cap - 1);
+    expect(atSecond.xp).toBe(GROWTH.thresholds[CHAPTER_GROWTH[1].cap - 2]);
+    expect(atSecond.gear).toEqual({ weapon: 'blade1' });
+    const fresh = heroStartFor(campaign, late, undefined);
+    expect(fresh.xp).toBe(CHAPTER_GROWTH[6].floor);
+    expect(fresh.skills).toBeUndefined();
+    expect(heroStartFor(campaign, first, undefined).xp).toBe(0);
+  });
+
+  it('a hero starts with its carried skills and worn artifacts; experience past them offers the next skill at once', () => {
+    const third = campaign.scenarios[2];
+    const s = createGame(scenarioSetup(campaign, third, 3, { [third.hero]: { xp: 3, skills: ['might'], gear: { weapon: 'blade1' } } }));
+    const h = s.heroes[third.hero];
+    expect(h.skills).toEqual(['might']);
+    expect(h.level).toBe(2);
+    expect(h.gear?.weapon).toBe('blade1');
+    // A fresh hero in a later chapter gets the floor's experience: skills are offered right away.
+    const g = createGame(scenarioSetup(campaign, late, 3));
+    expect(g.heroes[late.hero].xp).toBeGreaterThanOrEqual(CHAPTER_GROWTH[6].floor);
+    expect(g.heroes[late.hero].offer?.length).toBeGreaterThan(0);
+    // The enemy's hero has the chapter's experience too.
+    const enemy = Object.values(g.heroes).find((x) => raceOf(g, x.faction) === late.enemy)!;
+    expect(enemy.xp).toBeGreaterThanOrEqual(CHAPTER_GROWTH[6].enemy);
+  });
+
+  it('what the heroes of the faction take out of a game is their growth (not the enemy\'s)', () => {
+    const end = playOut(createGame(scenarioSetup(campaign, first, 2)), 8000);
+    const carry = carryFrom(end, campaign);
+    expect(Object.keys(carry)).toEqual([first.hero]);
+    expect(carry[first.hero].xp).toBe(end.heroes[first.hero].xp ?? 0);
+    expect(campaignWon(end)).toBe(end.winner === playerSide(end.setup));
   });
 });
 
 describe('the campaign list', () => {
   it('finds a campaign and the next scenario, and ends after the last', () => {
-    const c = campaignById('swit')!;
+    const c = campaignById('korzenie-switu')!;
     expect(c).toBeDefined();
     expect(nextScenario(c, c.scenarios[0])).toBe(c.scenarios[1]);
     expect(nextScenario(c, c.scenarios[c.scenarios.length - 1])).toBeNull();

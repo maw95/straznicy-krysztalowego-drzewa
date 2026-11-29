@@ -911,40 +911,55 @@ describe('the new-game wizard goes on by itself', () => {
 });
 
 describe('the story campaign in the menu', () => {
-  it('lists the scenarios (only the first is open), tells the story and starts the game of a scenario', async () => {
+  it('offers a campaign for every faction; a campaign lists its scenarios (only the first is open), shows the orders and starts the game', async () => {
     localStorage.removeItem('skd-campaign');
+    localStorage.removeItem('skd-campaign-heroes');
     window.history.replaceState(null, '', '/');
     vi.useFakeTimers();
     const { container } = render(<App />);
     const doc = container.ownerDocument;
     await click(doc, 'Nowa gra', 'Kampania');
+    expect(doc.querySelectorAll('.campaign-pick')).toHaveLength(5);
+    await act(async () => fireEvent.click(doc.querySelector('button[data-campaign="korzenie-switu"]')!));
+    expect(doc.querySelector('[data-campaign-about]')!.textContent).toContain('Prastary Niedźwiedź');
     const state = (id: string) => doc.querySelector(`[data-scenario="${id}"]`)!.getAttribute('data-state');
-    expect(state('pierwsza-dolina')).toBe('open');
-    expect(state('gryfie-urwisko')).toBe('locked');
-    expect((doc.querySelector('[data-scenario="gryfie-urwisko"]') as HTMLButtonElement).disabled).toBe(true);
-    await act(async () => fireEvent.click(doc.querySelector('[data-scenario="pierwsza-dolina"]')!));
-    expect(doc.querySelector('[data-scenario-intro]')!.textContent).toContain('Złoty Smok');
+    expect(state('zwiedly-lisc')).toBe('open');
+    expect(state('serce-korzenia')).toBe('locked');
+    expect((doc.querySelector('[data-scenario="serce-korzenia"]') as HTMLButtonElement).disabled).toBe(true);
+    await act(async () => fireEvent.click(doc.querySelector('[data-scenario="zwiedly-lisc"]')!));
+    expect(doc.querySelector('[data-scenario-intro]')!.textContent).toContain('Prastary Niedźwiedź');
+    expect(doc.querySelector('[data-campaign-hero="ancientBear"]')!.textContent).toContain('poziom 1');
+    await act(async () => fireEvent.click(doc.querySelector('[data-campaign-level="hard"]')!));
     await act(async () => fireEvent.click(doc.querySelector('[data-scenario-start]')!));
     const g = (window as any).__game;
-    expect(g.setup.campaign).toEqual({ id: 'swit', scenario: 'pierwsza-dolina' });
-    expect(g.setup.customMapId).toBe('kampania-pierwsza-dolina');
+    expect(g.setup.campaign).toEqual({ id: 'korzenie-switu', scenario: 'zwiedly-lisc' });
+    expect(g.setup.customMapId).toBe('kampania-korzenie-switu-1');
+    expect(g.setup.seats.find((s: { controller: string }) => s.controller === 'bot').botLevel).toBe('hard');
   });
 
-  it('opens the next scenario when one is won, and can start the campaign over', async () => {
-    const { markDone } = await import('../src/ui/campaignProgress');
+  it('opens the next scenario when one is won, shows what the hero brings, and can start the campaign over', async () => {
+    const { markDone, saveCarry } = await import('../src/ui/campaignProgress');
     localStorage.removeItem('skd-campaign');
-    markDone('swit', 'pierwsza-dolina');
+    markDone('korzenie-switu', 'zwiedly-lisc');
+    saveCarry('korzenie-switu', 'zwiedly-lisc', { ancientBear: { xp: 4, skills: ['might'], gear: { weapon: 'blade1' } } });
     window.history.replaceState(null, '', '/');
     vi.useFakeTimers();
     const { container } = render(<App />);
     const doc = container.ownerDocument;
     await click(doc, 'Nowa gra', 'Kampania');
-    expect(doc.querySelector('[data-scenario="pierwsza-dolina"]')!.getAttribute('data-state')).toBe('done');
-    expect(doc.querySelector('[data-scenario="gryfie-urwisko"]')!.getAttribute('data-state')).toBe('open');
-    expect(doc.querySelector('[data-scenario="zatopione-ruiny"]')!.getAttribute('data-state')).toBe('locked');
+    expect(doc.querySelector('button[data-campaign="korzenie-switu"]')!.textContent).toContain('1 z 8');
+    await act(async () => fireEvent.click(doc.querySelector('button[data-campaign="korzenie-switu"]')!));
+    expect(doc.querySelector('[data-scenario="zwiedly-lisc"]')!.getAttribute('data-state')).toBe('done');
+    expect(doc.querySelector('[data-scenario="serce-korzenia"]')!.getAttribute('data-state')).toBe('open');
+    expect(doc.querySelector('[data-scenario="plonaca-puszcza"]')!.getAttribute('data-state')).toBe('locked');
+    await act(async () => fireEvent.click(doc.querySelector('[data-scenario="serce-korzenia"]')!));
+    const hero = doc.querySelector('[data-campaign-hero="ancientBear"]')!.textContent!;
+    expect(hero).toContain('poziom 2');
+    expect(hero).toContain('Stalowy Miecz');
     await act(async () => fireEvent.click(doc.querySelector('[data-campaign-reset]')!));
-    expect(doc.querySelector('[data-scenario="gryfie-urwisko"]')!.getAttribute('data-state')).toBe('locked');
-    expect(localStorage.getItem('skd-campaign')).not.toContain('pierwsza-dolina');
+    expect(doc.querySelector('[data-scenario="serce-korzenia"]')!.getAttribute('data-state')).toBe('locked');
+    expect(localStorage.getItem('skd-campaign')).not.toContain('zwiedly-lisc');
+    expect(localStorage.getItem('skd-campaign-heroes')).not.toContain('ancientBear');
   });
 });
 
