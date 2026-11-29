@@ -355,22 +355,25 @@ export function attackTargets(state: GameState, u: BattleUnit, from: HexKey | nu
 }
 
 /**
- * What the unit can reach this turn, for the Ctrl-hover display: the cells it can walk to, and the other cells it could hit
- * from where it stands or from any of them (next to its head or, for a large unit, its tail; shooters: any cell in sight of the
- * head). It follows `attackTargets`, which counts the whole footprint.
+ * What the unit can reach this turn, for the Ctrl-hover display: the cells it can walk to, and the cells it could hit. A unit that may attack after
+ * moving hits from where it stands or from any of those cells (next to its head or, for a large unit, its tail), and only cells it cannot walk to are
+ * marked. A shooter that moves does not shoot, so it hits only from where it stands: every cell in sight of its head (walkable ones too), or, with an
+ * enemy next to it, only the cells around it. It follows `attackTargets`.
  */
 export function unitReach(state: GameState, u: BattleUnit): { walk: Set<HexKey>; hit: Set<HexKey> } {
   const b = state.battle!;
   const walk = new Set<HexKey>(reachableCells(state, u).keys());
   const hit = new Set<HexKey>();
   if (!u.pos) return { walk, hit };
-  const stands = [{ head: u.pos, cells: cellsOf(u) }, ...[...walk].map((k) => ({ head: k, cells: footprintAt(state, u, k) }))];
+  const moves = canAttackAfterMove(state, u);
+  const stands = [{ head: u.pos, cells: cellsOf(u) }, ...(moves ? [...walk].map((k) => ({ head: k, cells: footprintAt(state, u, k) })) : [])];
   const ranged = UNITS[u.defId].attackType === 'ranged';
+  const engaged = ranged && enemiesOf(b, u).some((e) => cellsOf(e).some((c) => cellsOf(u).some((m) => adjacent(m, c))));
   const obstacles = obstacleSet(b);
   const own = new Set(cellsOf(u));
   for (const c of layoutCells(b)) {
-    if (obstacles.has(c) || walk.has(c) || own.has(c)) continue;
-    if (stands.some((s) => s.cells.some((m) => adjacent(m, c)) || (ranged && hasLineOfSight(state, s.head, c)))) hit.add(c);
+    if (obstacles.has(c) || own.has(c) || (moves && walk.has(c))) continue;
+    if (stands.some((s) => s.cells.some((m) => adjacent(m, c)) || (ranged && !engaged && hasLineOfSight(state, s.head, c)))) hit.add(c);
   }
   return { walk, hit };
 }

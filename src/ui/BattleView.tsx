@@ -379,7 +379,7 @@ export function BattleView({ state: liveState, canAct: canActNow, onAction: send
   }, [onAction]);
 
   /** The reach of the unit under the cursor while Ctrl is held: the cells it can walk to, and the ones it can
-   *  hit from there (next to them for melee, any cell in sight for shooters). */
+   *  hit (melee: from any of those; shooters: only from where they stand, see unitReach). */
   const reachOf = ctrlHeld && hover ? livingUnits(b).find((u) => u.pos === hover) ?? null : null;
   const reach = useMemo(() => (reachOf?.pos ? unitReach(state, reachOf) : { walk: new Set<HexKey>(), hit: new Set<HexKey>() }), [reachOf, state]);
 

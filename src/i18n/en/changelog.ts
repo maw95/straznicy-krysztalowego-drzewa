@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Ctrl nad strzelcem pokazuje teraz tylko to, co trafi z miejsca, w którym stoi (po ruchu nie strzela): pola za przeszkodami już się nie podświetlają, a przy wrogu obok czerwone są tylko sąsiednie pola.":
+    "Ctrl over a shooter now shows only what it can hit from where it stands (it does not shoot after moving): cells behind obstacles no longer light up, and with an enemy beside it only the neighbouring cells are red.",
   "Na arenie Mosiężny Pająk jest trochę większy, a Nietoperz Cienia trochę mniejszy.":
     "On the arena the Brass Spider is a little larger and the Shadow Bat a little smaller.",
   "Niedźwiedź Żelaznego Klanu nazywa się teraz Opancerzony Niedźwiedź i jest duży: zajmuje dwa heksy (w próbach botów Klan z nim wygrywa tak samo często jak przedtem).":
