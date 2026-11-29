@@ -153,7 +153,7 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
   // A seat left to chance counts as the race of the first fixed seat here (the draw comes at the start), and more than four fixed factions cannot sit at one table.
   const fixedRaces = new Set(seats.filter((s) => !s.randomRace).map(raceAt));
   // A ready map (a scenario) has two bases: two factions at most.
-  const maxFactions = shape === 'custom' && tier !== 'adventure' ? 2 : MAX_TEAMS;
+  const maxFactions = shape === 'custom' ? 2 : MAX_TEAMS;
   const tooMany = mode === 'pvp' && fixedRaces.size > maxFactions;
   const anchor = raceAt(seats.find((s) => !s.randomRace) ?? seats[0]);
   const table = mode !== 'coop' && !tooMany ? seatTable(seats.map((s) => (s.randomRace ? { ...s, race: anchor } : s))) : seats;

@@ -6,7 +6,7 @@ import { MAP_SIZE_NAMES, type MapSize } from '../engine/data';
 import { CUSTOM_MAPS } from '../engine/customMaps';
 import { OBJECTIVES } from '../engine/objectives';
 import { TIERS } from '../engine/presets';
-import { SCENARIOS, scenarioName, type Scenario } from '../engine/scenarios';
+import { SCENARIOS, scenarioName, scenariosFor, type Scenario } from '../engine/scenarios';
 import { COMPACT_QUERY } from './common';
 import { chip, SIZE_CODES } from './setupShared';
 
@@ -44,9 +44,9 @@ export function ScenarioMiniMap({ mapId, width = 320 }: { mapId: string; width?:
   );
 }
 
-export function ScenarioPicker({ selected, tier, onSelect }: { selected: string | null; /** Only the scenarios of this complexity level are listed. */ tier: Scenario['tier']; onSelect: (id: string) => void }) {
+export function ScenarioPicker({ selected, tier, spacer = false, onSelect }: { selected: string | null; /** Only the scenarios of this complexity level are listed. */ tier: Scenario['tier']; /** Spacer, not Przygoda (both are the tier 'adventure'). */ spacer?: boolean; onSelect: (id: string) => void }) {
   const [size, setSize] = useState<MapSize | 'all'>('all');
-  const ofTier = SCENARIOS.filter((s) => s.tier === tier);
+  const ofTier = scenariosFor(tier, spacer);
   const sizes = [...new Set(ofTier.map((s) => s.mapSize))];
   const list = ofTier.filter((s) => size === 'all' || s.mapSize === size);
   const sc = SCENARIOS.find((s) => s.id === selected) ?? null;
@@ -88,7 +88,7 @@ export function ScenarioPicker({ selected, tier, onSelect }: { selected: string 
             <p>{sc.description}</p>
             <dl className="scenario-facts">
               <dt>Cel</dt><dd><b>{OBJECTIVES[sc.objective].name}.</b> {OBJECTIVES[sc.objective].summary}</dd>
-              <dt>Poziom</dt><dd>{TIERS[sc.tier].name}</dd>
+              <dt>Poziom</dt><dd>{sc.level === 'zero' ? 'Poziom I: Spacer' : TIERS[sc.tier].name}</dd>
               <dt>Mapa</dt><dd>{MAP_SIZE_NAMES[sc.mapSize]} ({SIZE_CODES[sc.mapSize]}) · dwie strony · {CUSTOM_MAPS[sc.mapId]?.summary}</dd>
             </dl>
           </>

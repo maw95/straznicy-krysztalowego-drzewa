@@ -10,7 +10,7 @@ import { readyMaps } from '../engine/customMaps';
 import { OBJECTIVES } from '../engine/objectives';
 import { defaultCustom } from '../engine/presets';
 import { optionBlock, playersNote } from '../engine/blocks';
-import { SCENARIO_BY_ID, SCENARIOS } from '../engine/scenarios';
+import { SCENARIO_BY_ID, scenariosFor } from '../engine/scenarios';
 import { ScenarioPicker } from './ScenarioPicker';
 import type { Level, MapShape, Mode, ObjectiveId } from '../engine/types';
 import type { TableConfig } from '../online/api';
@@ -73,8 +73,8 @@ const levelsAtBots = (d: Pick<Draft, 'digital' | 'mode'>) => d.digital && d.mode
 
 /** Whether this draft plays a ready scenario (only the digital Potyczka has them). */
 const readyScenario = (d: Pick<Draft, 'scenario' | 'digital' | 'mode'>) => d.scenario !== null && d.digital && d.mode === 'pvp';
-/** The ready scenarios of a complexity level (none for Spacer, Przygoda and the custom settings). */
-const scenariosOf = (tier: Tier) => SCENARIOS.filter((sc) => sc.tier === tier);
+/** The ready scenarios of a complexity level (Spacer and Przygoda share the tier 'adventure' and differ by the level; none for the custom settings). */
+const scenariosOf = (d: Pick<Draft, 'tier' | 'level'>) => scenariosFor(d.tier, d.level === 'zero');
 
 /** The pages this draft goes through, in order (the mode page only when no mode was chosen before the wizard). */
 function pagesOf(d: Draft, askMode: boolean, online = false): Page[] {
@@ -187,7 +187,8 @@ export function NewGameWizard({ online, onBack, onFinish, links, initial, mode: 
   const choose = (p: Partial<Draft>, advance = true) => {
     markPicked(p);
     // Another level leaves the scenario of the old one.
-    const next = { ...d, ...('tier' in p && !('scenario' in p) && d.scenario !== null && SCENARIO_BY_ID[d.scenario]?.tier !== p.tier ? { scenario: null, shape: d.shape === 'custom' ? ('triangle' as MapShape) : d.shape } : {}), ...p };
+    const leaves = 'tier' in p && !('scenario' in p) && d.scenario !== null && !scenariosOf({ tier: p.tier!, level: p.level ?? d.level }).some((sc) => sc.id === d.scenario);
+    const next = { ...d, ...(leaves ? { scenario: null, shape: d.shape === 'custom' ? ('triangle' as MapShape) : d.shape } : {}), ...p };
     // The custom page starts from what the level preset sets (the mode is not known yet: the mode-bound switches come on the players page).
     if (next.tier === 'custom' && !next.custom) next.custom = defaultCustom(next.level, next.mode);
     setD(next);
@@ -201,7 +202,7 @@ export function NewGameWizard({ online, onBack, onFinish, links, initial, mode: 
   const ready = d.shape === 'custom';
   const scenarioOn = readyScenario(d);
   /** The Potyczka of a level that has ready scenarios offers them beside the random map. */
-  const scenarioOffer = d.digital && d.mode === 'pvp' && d.tier !== 'adventure' && scenariosOf(d.tier).length > 0;
+  const scenarioOffer = d.digital && d.mode === 'pvp' && scenariosOf(d).length > 0;
   /** The goal the game will be played for (Spacer and Przygoda: the crystals). */
   const goalNow: ObjectiveId = d.digital && d.tier !== 'adventure' && d.mode !== 'arena' ? d.objective : 'crystals';
   /**
@@ -237,7 +238,7 @@ export function NewGameWizard({ online, onBack, onFinish, links, initial, mode: 
     const sc = readyScenario(dd) ? SCENARIO_BY_ID[dd.scenario!] : undefined;
     if (sc) {
       try { localStorage.setItem(EDITION_KEY, 'digital'); } catch { /* private mode */ }
-      return onFinish({ mode: dd.mode, digital: true, tier: sc.tier, objective: sc.objective, shape: 'custom', customMapId: sc.mapId, mapSize: sc.mapSize, level: 'normal', scenario: sc.id, seats: defaultHeroes(dd.mode, dd.count).map((seat) => ({ ...seat, bot: false })) });
+      return onFinish({ mode: dd.mode, digital: true, tier: sc.tier, objective: sc.objective, shape: 'custom', customMapId: sc.mapId, mapSize: sc.mapSize, level: sc.level === 'zero' ? 'zero' : 'normal', scenario: sc.id, seats: defaultHeroes(dd.mode, dd.count).map((seat) => ({ ...seat, bot: false })) });
     }
     const tier: Tier = !dd.digital || dd.mode === 'arena' ? 'adventure' : dd.tier;
     const table: TableConfig = {
@@ -269,7 +270,7 @@ export function NewGameWizard({ online, onBack, onFinish, links, initial, mode: 
   return (
     <Frame crest style={{ width: 'min(1100px, 96vw)', position: 'relative' }} innerClass="slate scroll" innerStyle={{ padding: '18px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}>
       {links}
-      <Ribbon style={{ width: 'min(520px, 90vw)', alignSelf: 'center' }}>{page === 'map' && !fullMap ? 'Jak duża mapa?' : page === 'players' && !online && !arena ? 'Trudność' : TITLES[page]}</Ribbon>
+      <Ribbon style={{ width: 'min(520px, 90vw)', alignSelf: 'center' }}>{page === 'map' && !fullMap && !scenarioOffer ? 'Jak duża mapa?' : page === 'players' && !online && !arena ? 'Trudność' : TITLES[page]}</Ribbon>
       <div style={{ fontSize: 14, color: 'var(--muted)', textAlign: 'center', marginTop: -6 }}>
         Krok {at + 1} z {pages.length}{d.digital ? '' : ' · wersja planszowa'}{online ? ' · stół online' : ''}
       </div>
@@ -313,20 +314,20 @@ export function NewGameWizard({ online, onBack, onFinish, links, initial, mode: 
 
       {page === 'map' && (
         <div data-wizard-page="map" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-          {fullMap && (
+          {(fullMap || scenarioOffer || scenarioOn) && (
             <>
               <div className="opt-grid compact">
                 <Card on={!scenarioOn && !ready} title="Losowa" text="Mapa zrobiona na nowo przy każdej partii, w wybranym kształcie i rozmiarze." img={pic(asset('ui/menu/losowa.webp'))} onClick={() => patch({ scenario: null, ...(ready ? { shape: 'triangle' as MapShape } : {}) })} />
-                {(scenarioOffer || scenarioOn) && <Card on={scenarioOn} title="Gotowy scenariusz" text="Ręcznie narysowana mapa z gotowym celem: wybierasz z listy scenariuszy tego poziomu." img={pic(asset('ui/menu/gotowa.webp'))} onClick={() => patch({ scenario: d.scenario ?? scenariosOf(d.tier)[0].id })} />}
+                {(scenarioOffer || scenarioOn) && <Card on={scenarioOn} title="Gotowy scenariusz" text="Ręcznie narysowana mapa z gotowym celem: wybierasz z listy scenariuszy tego poziomu." img={pic(asset('ui/menu/gotowa.webp'))} onClick={() => patch({ scenario: d.scenario ?? scenariosOf(d)[0].id })} />}
                 {/* A table made before the scenarios existed keeps its ready map. */}
                 {ready && !scenarioOn && <Card on title="Gotowa" text="Ręcznie narysowana mapa, zawsze taka sama, w jednym rozmiarze." img={pic(asset('ui/menu/gotowa.webp'))} onClick={() => undefined} />}
               </div>
               {scenarioOn || !ready ? (
                 <>
                   <Reveal open={scenarioOn}>
-                    <ScenarioPicker selected={d.scenario} tier={d.tier as Exclude<Tier, 'adventure' | 'custom'>} onSelect={(id) => patch({ scenario: id })} />
+                    <ScenarioPicker selected={d.scenario} tier={d.tier as Exclude<Tier, 'custom'>} spacer={d.level === 'zero'} onSelect={(id) => patch({ scenario: id })} />
                   </Reveal>
-                  <Reveal open={!scenarioOn}>
+                  <Reveal open={!scenarioOn && fullMap}>
                 <CentredChoice label="Wybierz kształt">
                   {(Object.keys(SHAPE_NAMES) as MapShape[]).filter((sh) => sh !== 'custom').map((sh) => (
                     <Tip key={sh} text={SHAPE_TIPS[sh]}>

@@ -5,11 +5,11 @@ import { chooseAction } from '../src/engine/ai';
 import { CUSTOM_MAPS, validateCustomMap } from '../src/engine/customMaps';
 import { applyActionInPlace, createGame } from '../src/engine/game';
 import { resolveTier, withRuleset } from '../src/engine/presets';
-import { SCENARIOS, type Scenario } from '../src/engine/scenarios';
+import { SCENARIOS, scenariosFor, type Scenario } from '../src/engine/scenarios';
 import { levelSettings, type SetupOptions } from '../src/engine/types';
 
 export function scenarioSetup(sc: Scenario, seed: number): SetupOptions {
-  const base = levelSettings('normal', 'pvp');
+  const base = levelSettings(sc.level === 'zero' ? 'zero' : 'normal', 'pvp');
   const r = resolveTier(sc.tier, { objective: sc.objective, shape: 'custom', customMapId: sc.mapId, growth: true });
   const setup: SetupOptions = {
     mode: 'pvp',
@@ -29,12 +29,25 @@ export function scenarioSetup(sc: Scenario, seed: number): SetupOptions {
 describe('ready scenarios', () => {
   it('have valid maps of their own, distinct ids and a description', () => {
     expect(new Set(SCENARIOS.map((s) => s.id)).size).toBe(SCENARIOS.length);
-    expect(SCENARIOS.length).toBeGreaterThanOrEqual(12);
+    expect(SCENARIOS.length).toBeGreaterThanOrEqual(40);
     for (const s of SCENARIOS) {
       const map = CUSTOM_MAPS[s.mapId];
       expect(map, s.id).toBeDefined();
       expect(() => validateCustomMap(map)).not.toThrow();
       expect(s.description.length).toBeGreaterThan(40);
+    }
+  });
+
+  it('offer at least five scenarios for every goal, and some for Spacer and for Przygoda', () => {
+    for (const o of ['crystals', 'control', 'survival', 'boss', 'artifact', 'conquest', 'relic'] as const) expect(SCENARIOS.filter((s) => s.objective === o).length, o).toBeGreaterThanOrEqual(5);
+    expect(scenariosFor('adventure', true).length).toBeGreaterThanOrEqual(3);
+    expect(scenariosFor('adventure', false).length).toBeGreaterThanOrEqual(3);
+    // Spacer and Przygoda play the crystals; conquest needs resources, the Relic the Empire.
+    for (const s of SCENARIOS) {
+      if (s.tier === 'adventure') expect(s.objective, s.id).toBe('crystals');
+      if (s.level === 'zero') expect(s.tier, s.id).toBe('adventure');
+      if (s.objective === 'conquest') expect(['economy', 'realm', 'empire'], s.id).toContain(s.tier);
+      if (s.objective === 'relic') expect(s.tier, s.id).toBe('empire');
     }
   });
 

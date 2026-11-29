@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "27 nowych gotowych scenariuszy: każdy cel ma ich teraz co najmniej pięć, a Spacer i Przygoda dostały pierwsze własne mapy (Łąka Świetlików, Strumyki, Ogród Dziadka Grzyba, Trzy Wzgórza, Stary Młyn, Kamienny Las). Gotowy scenariusz wybiera się teraz także na poziomach Spacer i Przygoda.":
+    "27 new ready scenarios: every goal now has at least five, and Walk and Adventure got their first maps of their own (Firefly Meadow, Brooks, Grandpa Mushroom's Garden, Three Hills, The Old Mill, Stone Forest). A ready scenario can now be picked at the Walk and Adventure levels too.",
   "Przed bitwą na arenie każda strona ustawia jednostki w dwóch skrajnych kolumnach zamiast jednej, bo coraz więcej jednostek zajmuje dwa heksy. Duża jednostka mieści się cała w tych kolumnach: kliknięcie zewnętrznej kolumny kładzie tam ogon, a wewnętrznej głowę. Umiejętność Taktyk dodaje kolejne kolumny jak dotąd.":
     "Before an arena battle each side places its units in its two outermost columns instead of one, as more and more units take two hexes. A large unit fits whole in these columns: a click on the outer column puts its tail there, on the inner column its head. The Tactician skill adds further columns as before.",
   "Zasięg ruchu dużych (dwuheksowych) jednostek pokazuje teraz wszystkie heksy, które jednostka może zająć, także te, na które sięgnie tylko jej ogon: ostatni niebieski heks stoi już tuż przy celu, który da się zaatakować. Kliknięcie heksu ogona ustawia jednostkę tak, żeby ogon na nim stanął.":

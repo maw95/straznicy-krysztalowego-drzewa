@@ -33,7 +33,8 @@ export const TIERS: Record<Tier, { name: string; summary: string }> = {
 
 /** The switches a tier sets, given what the player picked on the screen (the picks count where the tier leaves the choice open). */
 export function resolveTier(tier: Tier, picks: Switches): Switches {
-  if (tier === 'adventure') return { objective: 'crystals', shape: 'triangle', growth: false };
+  // Przygoda and Spacer play the triangle map, or the hand-drawn map of a ready scenario.
+  if (tier === 'adventure') return picks.shape === 'custom' && picks.customMapId ? { objective: 'crystals', shape: 'custom', customMapId: picks.customMapId, growth: false } : { objective: 'crystals', shape: 'triangle', growth: false };
   if (tier === 'expedition') return { ...picks, growth: true };
   if (tier === 'kingdom') return { ...picks, growth: true, kingdom: true };
   if (tier === 'economy') return { ...picks, growth: true, kingdom: true, economy: true };
