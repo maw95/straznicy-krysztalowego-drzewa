@@ -487,8 +487,8 @@ export function BattleView({ state: liveState, canAct: canActNow, onAction: send
       return;
     }
     if (deploySide) {
-      const own = Object.values(b.units).find((u) => u.side === deploySide && posOf(u) === k);
-      if (own && !picked) setPicked(own.id);
+      const own = deploy.unitOnCell(k);
+      if (own && !picked) setPicked(own);
       else placeAt(k);
       return;
     }

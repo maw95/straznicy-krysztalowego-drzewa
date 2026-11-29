@@ -868,3 +868,10 @@ Połowa spotkań i obrońców neutralnych osad to pomocnicy jednej wolnej frakcj
 - Progi zdolności (poziomy 3, 6, 9; `ABILITY_TIERS`): Srebrna Wilczyca i Mantykora Zmierzchu ich nie miały (stąd część różnicy): Wilcza Rodzina +2/+2/+3 A (Obława Piekielnego Ogara bez zmian), Zatruty Pazur Mantykory 3/3/4 aktywacje trucizny (Szczurołak bez zmian). Słabszy przyrost Słonecznego Blasku Smoka sprawdzony i odrzucony (bez wpływu).
 - Pary frakcji przesunęły się najwyżej o 2–3 pkt (w granicach błędu); Przymierze–Horda w Podboju 56% → 58%.
 - Obserwacja (poza zakresem): w partiach 1 na 1 na mapie Klan wygrywa z każdą frakcją 59–66% (także przed zmianą); zob. BACKLOG.
+
+## 26. Dwie kolumny startowe na arenie cyfrowej (29.11.2026, pomysł autora, tylko wersja cyfrowa)
+
+- Na szerokiej arenie (wersja cyfrowa, bez pojedynków) każda strona rozstawia się w **dwóch** skrajnych kolumnach (18 pól bez przeszkód; przeszkody i tak omijają kolumny 0, 1, 11, 12). `startDepth` w `battle.ts`: `deployDepth` strony (Taktyk, Zwinny Szyk) dodaje kolumny ponad te dwie.
+- Duża jednostka stoi cała w strefie: ogon na kolumnie bliższej krawędzi, głowa o kolumnę dalej (ogon na najbardziej wewnętrznej kolumnie strefy nie ma głowy). W interfejsie klik w kolumnę wewnętrzną kładzie tam głowę, a ogon o kolumnę wstecz.
+- Arena klasyczna (wersja planszowa) bez zmian: jedna kolumna, garnizon i arena 6 na 6 dostają drugą jak dotąd.
+- Boty nadal ustawiają się od środka rzędu i od krawędzi, więc wyniki gier (golden) się nie zmieniły.

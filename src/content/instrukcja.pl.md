@@ -181,7 +181,7 @@ Wejście na pole wrogiego bohatera, strażnika albo grupy neutralnych rozpoczyna
 Arena to poziomo ułożone heksy, 13 kolumn na 9 rzędów, z przeszkodami, które blokują ruch i strzał (inne dla pola Przymierza i Hordy). Jednostka, której jest teraz kolej (a przy rozstawianiu wybrana jednostka), ma cienką złotą obwódkę wokół całej sylwetki.
 
 ### Rozstawienie
-Najpierw obie strony ustawiają jednostki w swojej skrajnej kolumnie; zaczyna atakujący. Klikasz jednostkę, a potem wolne pole startowe; kliknięcie innej własnej jednostki (albo jej pola) zamienia je miejscami. Umiejętność Taktyk pozwala stanąć dalej.
+Najpierw obie strony ustawiają jednostki w swoich **dwóch skrajnych kolumnach** (złote pola); zaczyna atakujący. Klikasz jednostkę, a potem wolne pole startowe; kliknięcie innej własnej jednostki (albo jej pola) zamienia je miejscami. Umiejętność Taktyk pozwala stanąć dalej.
 
 ### Kolejność i aktywacja
 Co rundę każda jednostka ma **jedną aktywację**, od najszybszej (przy remisie pierwszy działa broniący się). W aktywacji jednostka **rusza się o tyle pól, ile wynosi Szybkość, i atakuje**. Ruch bez ataku kończy aktywację od razu. Jednostka walcząca wręcz zachowuje aktywację po ruchu tylko wtedy, gdy ruch doprowadził ją do wroga w zasięgu; klik w wroga to ruch i atak w jednym geście. **Strzelec** po ruchu nie strzela: strzela, stojąc w miejscu.
@@ -190,7 +190,7 @@ Co rundę każda jednostka ma **jedną aktywację**, od najszybszej (przy remisi
 Cios zadaje tyle obrażeń, ile wynosi Atak. Nie ma kontrataków i nie ma rzutu kością. Strzelec strzela przez całą arenę, jeśli **przeszkoda** nie zasłania celu (jednostki nie zasłaniają strzału); gdy wróg stoi tuż obok, może atakować tylko jego. **Latający** przelatują nad przeszkodami. Przytrzymany **Ctrl** nad jednostką pokazuje, dokąd dojdzie (niebieskie pola) i kogo dosięgnie (czerwone). Strzelec po ruchu nie strzela, więc jego czerwone pola to tylko te, które trafi z miejsca, w którym stoi: bez pól zasłoniętych przeszkodą, a gdy obok stoi wróg, tylko pola sąsiednie.
 
 ### Duże jednostki
-Niektóre jednostki (na przykład smoki) są **duże i zajmują dwa heksy**: głowę i ogon. Ruch liczy się dla głowy, a ogon podąża; podświetlony zasięg obejmuje też heksy, na które sięgnie tylko ogon (kliknięcie takiego heksu ustawia na nim ogon). Gdy najedziesz na pole ruchu, przerywana ramka pokazuje, gdzie ułoży się ogon; **prawy przycisk myszy** zmienia jego pole (obraca jednostkę). Atak działa z któregokolwiek z dwóch pól. Przy rozstawieniu klika się pole ogona w kolumnie startowej.
+Niektóre jednostki (na przykład smoki) są **duże i zajmują dwa heksy**: głowę i ogon. Ruch liczy się dla głowy, a ogon podąża; podświetlony zasięg obejmuje też heksy, na które sięgnie tylko ogon (kliknięcie takiego heksu ustawia na nim ogon). Gdy najedziesz na pole ruchu, przerywana ramka pokazuje, gdzie ułoży się ogon; **prawy przycisk myszy** zmienia jego pole (obraca jednostkę). Atak działa z któregokolwiek z dwóch pól. Przy rozstawieniu duża jednostka mieści się cała w dwóch kolumnach startowych: kliknięcie pola zewnętrznej kolumny kładzie tam ogon, a wewnętrznej głowę.
 
 ### Trupy
 Poległa jednostka zostaje na planszy jako trup, ale **nie zajmuje pola**: inne jednostki mogą po niej chodzić. Trup nie jest celem. Eliksir Odrodzenia podnosi jednostkę na tym samym polu.

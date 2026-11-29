@@ -17,7 +17,7 @@ register({
   'Pomocnicy': 'Helpers',
   'Zaczyna się bitwa. Wybierz dwóch pomocników: kliknij dwie karty, potem „Do bitwy!”. Każdy ma swój atak, życie i zdolność, a prawy klik na karcie pokaże więcej.': 'The battle begins. Pick two helpers: click two cards, then "To battle!". Each has its own attack, health and ability, and a right-click on a card shows more.',
   'Ustawienie wojska': 'Placing the army',
-  'Teraz ustaw wojsko: kliknij jednostkę, a potem złote pole w swojej kolumnie. Gdy będziesz gotowy, kliknij „Gotowe — do bitwy”.': 'Now place the army: click a unit, then a golden hex in your column. When you are ready, click "Ready — to battle".',
+  'Teraz ustaw wojsko: kliknij jednostkę, a potem złote pole w swoich kolumnach startowych. Gdy będziesz gotowy, kliknij „Gotowe — do bitwy”.': 'Now place the army: click a unit, then a golden hex in your start columns. When you are ready, click "Ready — to battle".',
   'Ruch i atak': 'Moving and striking',
   'Jednostki działają po kolei; kolejkę widać na dole. Gdy przychodzi twoja, podświetlone pola pokazują, dokąd może dojść: kliknij takie pole, żeby tam pójść, a potem kliknij wroga w zasięgu, żeby uderzyć. Przycisk „Koniec” kończy ruch jednostki, gdy nie ma już nic do zrobienia.': 'The units act in turn; the queue is at the bottom. When yours comes, the highlighted hexes show where it can go: click one to move there, then click an enemy in range to strike. The "End" button ends the unit\'s move when there is nothing left to do.',
   'Zdolności': 'Abilities',

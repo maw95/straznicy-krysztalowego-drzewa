@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Przed bitwą na arenie każda strona ustawia jednostki w dwóch skrajnych kolumnach zamiast jednej, bo coraz więcej jednostek zajmuje dwa heksy. Duża jednostka mieści się cała w tych kolumnach: kliknięcie zewnętrznej kolumny kładzie tam ogon, a wewnętrznej głowę. Umiejętność Taktyk dodaje kolejne kolumny jak dotąd.
 - Zasięg ruchu dużych (dwuheksowych) jednostek pokazuje teraz wszystkie heksy, które jednostka może zająć, także te, na które sięgnie tylko jej ogon: ostatni niebieski heks stoi już tuż przy celu, który da się zaatakować. Kliknięcie heksu ogona ustawia jednostkę tak, żeby ogon na nim stanął.
 - Trening „Wyprawa” (gra o flagi) nie ma już strażników kryształów na mapie; grupy neutralnych zostają.
 - Lewy klik na jednostce nie otwiera już jej karty (także na portrecie bohatera na mapie w trybach bez rozwoju): kartę pokazuje prawy przycisk myszy albo przytrzymanie palca.

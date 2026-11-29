@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import type { TeamId } from '../engine/data';
-import { ambushCells, buriesAtDeploy, deployCellOf, deployCells, mirageCandidates, mirageSlots, trapZone } from '../engine/battle';
+import { ambushCells, buriesAtDeploy, cellsOf, deployCellOf, deployCells, deployHeads, isLarge, mirageCandidates, mirageSlots, trapZone } from '../engine/battle';
 import type { HexKey } from '../engine/hex';
 import type { BattleState, BattleUnit, GameState } from '../engine/types';
 
@@ -48,11 +48,47 @@ export function useDeployment(b: BattleState, canAct: boolean, walk: Record<stri
   const trapCells = new Set<HexKey>(deploySide && trapMode ? trapZone(b, deploySide) : []);
   const posOf = (u: BattleUnit): HexKey | null => (deploySide && u.side === deploySide ? placing[u.id] ?? deployCellOf(u) : walk[u.id] ?? u.pos);
 
+  const large = (id: string) => Boolean(state && b.units[id] && isLarge(state, b.units[id]));
+  /** The head of a large unit whose deploy cell (tail) is `tail` (the start columns hold the whole unit). */
+  const headAt = (tail: HexKey): HexKey | undefined => (deploySide ? deployHeads(b, deploySide, tail)[0] : undefined);
+  /** The cells each unit of the deploying side covers in a placement: its deploy cell and, for a large one, its head. */
+  const coverOf = (pl: Record<string, HexKey>, id: string): HexKey[] => {
+    const at = pl[id];
+    if (!at) return [];
+    const head = large(id) ? headAt(at) : undefined;
+    return head ? [at, head] : [at];
+  };
+  /** Whether a placement can be sent: no two units share a hex, every large unit has room for its head. */
+  function fits(pl: Record<string, HexKey>): boolean {
+    const used = new Set<HexKey>(Object.values(b.units).filter((u) => u.side !== deploySide).flatMap(cellsOf));
+    for (const id of Object.keys(pl)) {
+      const cover = coverOf(pl, id);
+      if (large(id) && cover.length < 2) return false;
+      for (const c of cover) {
+        if (used.has(c)) return false;
+        used.add(c);
+      }
+    }
+    return true;
+  }
+  /** The own unit shown on a cell while deploying (a large unit on either of its hexes). */
+  const unitOnCell = (k: HexKey): string | undefined => Object.keys(placing).find((id) => coverOf(placing, id).includes(k));
+
   function placeAt(k: HexKey) {
     if (!picked || !deployable.has(k)) return;
-    const occupant = Object.keys(placing).find((id) => placing[id] === k);
-    const next = { ...placing, [picked]: k };
-    if (occupant && occupant !== picked) next[occupant] = placing[picked];
+    // A large unit lies on two hexes of the start columns: a click on the inner column puts its head there and its tail one column back.
+    let cell = k;
+    if (large(picked) && !headAt(k)) {
+      const tail = [...deployable].find((t) => headAt(t) === k);
+      if (!tail) return;
+      cell = tail;
+    }
+    const covered = large(picked) ? [cell, headAt(cell)!] : [cell];
+    const occupants = Object.keys(placing).filter((id) => id !== picked && coverOf(placing, id).some((c) => covered.includes(c)));
+    const next = { ...placing, [picked]: cell };
+    // One unit in the way swaps places with the picked one (when it fits there).
+    if (occupants.length === 1) next[occupants[0]] = placing[picked];
+    if (occupants.length > 1 || !fits(next)) return;
     setPlacing(next);
     setPicked(null);
   }
@@ -71,5 +107,5 @@ export function useDeployment(b: BattleState, canAct: boolean, walk: Record<stri
     setMirageChoice((c) => (c.includes(id) ? c.filter((x) => x !== id) : [...c, id].slice(-mirageSlotsNow)));
   }
 
-  return { mirageSlots: mirageSlotsNow, mirageChoice, mirageMode, setMirageMode, mirageAt, mirageChanged: mirageChoice.slice().sort().join() !== mirageNow.slice().sort().join(), deploySide, placing, picked, setPicked, deployable, posOf, placeAt, slots, traps, trapMode, setTrapMode, trapCells, trapAt };
+  return { mirageSlots: mirageSlotsNow, mirageChoice, mirageMode, setMirageMode, mirageAt, mirageChanged: mirageChoice.slice().sort().join() !== mirageNow.slice().sort().join(), deploySide, placing, picked, setPicked, deployable, posOf, placeAt, unitOnCell, slots, traps, trapMode, setTrapMode, trapCells, trapAt };
 }

@@ -13,7 +13,7 @@ export function activationHint(b: BattleState, o: { deploySide: TeamId | null; p
     if (!o.deploySide) return `${o.sideName ? o.sideName(b.needsDeploy[0]) : FACTION_NAMES[b.needsDeploy[0]]} ustawia jednostki…`;
     if (b.rearrange) return `Iskra: przestaw najwyżej ${FACTION_MECHANICS.sparkRearrange} jednostki (kliknij jednostkę, potem pole)`;
     if (o.mirageMode) return `Kliknij pomocnika, który dostanie miraż (${o.mirageSlots === 1 ? '1 miraż' : `najwyżej ${o.mirageSlots}`}), potem „Zatwierdź miraże”`;
-    return o.trapMode ? 'Kliknij pole swojej połowy, by położyć sidło' : o.picked ? 'Wskaż złote pole w swojej kolumnie' : 'Kliknij jednostkę, potem pole';
+    return o.trapMode ? 'Kliknij pole swojej połowy, by położyć sidło' : o.picked ? 'Wskaż złote pole w swoich kolumnach' : 'Kliknij jednostkę, potem pole';
   }
   if (!o.myTurn) return 'Ruch przeciwnika…';
   const act = b.activation!;

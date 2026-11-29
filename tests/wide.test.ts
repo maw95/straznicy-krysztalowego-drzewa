@@ -35,7 +35,7 @@ describe('wide arena', () => {
     const b = { layout: 'wide' as const, obstacles: [...obstacles], attacker: 'dawn' as const };
     for (const k of obstacles) expect([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]).toContain(wideCellOf(k).col);
     for (const col of [0, 1, 11, 12]) for (let row = 0; row < 9; row++) expect(obstacles.has(wideCell(col, row))).toBe(false);
-    expect(deployCells(b as never, 'dawn')).toHaveLength(9);
+    expect(deployCells(b as never, 'dawn')).toHaveLength(18);
     const free = layoutCells(b).filter((k) => !obstacles.has(k));
     const seen = new Set<HexKey>([free[0]]);
     const queue = [free[0]];

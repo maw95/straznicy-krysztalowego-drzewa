@@ -564,14 +564,20 @@ function beginFight(state: GameState) {
   beginRound(state, 1);
 }
 
-/** Cells a side may deploy on: its edge column, minus obstacles. */
+/**
+ * How many columns past its edge column a side deploys in: the digital arena gives every side two start columns (many units lie on two
+ * hexes), and `b.deployDepth` adds the extra ones (a Taktyk, the defenders of a settlement on the classic board).
+ */
+export const startDepth = (b: BattleState, side: Side): number => (b.deployDepth?.[side] ?? 0) + (b.layout === 'wide' && !b.duel ? 1 : 0);
+
+/** Cells a side may deploy on: its start columns, minus obstacles. */
 export function deployCells(b: BattleState, side: Side): HexKey[] {
   const wide = b.layout === 'wide';
   const attacking = side === b.attacker;
   const last = (wide ? WIDE_COLUMNS : ARENA_COLUMNS) - 1;
   const cells: HexKey[] = [];
-  // The edge column first, then the extra columns of a side whose hero is a Taktyk.
-  for (let d = 0; d <= (b.deployDepth?.[side] ?? 0); d++) {
+  // The edge column first, then the next ones (the second start column, the extra columns of a Taktyk).
+  for (let d = 0; d <= startDepth(b, side); d++) {
     const col = attacking ? d : last - d;
     cells.push(...(wide ? wideColumnCells(col) : columnCells(col)));
   }
@@ -594,7 +600,10 @@ export function deployHeads(b: BattleState, side: Side, k: HexKey): HexKey[] {
   if (b.layout === 'wide') {
     const h = parseKey(k);
     const head = key({ q: h.q + towards, r: h.r });
-    return WIDE_SET.has(head) && !b.obstacles.includes(head) ? [head] : [];
+    // The whole unit stands in the start columns: a tail on the innermost one has no head.
+    const col = WIDE_SET.has(head) ? wideCellOf(head).col : -1;
+    const inside = towards > 0 ? col <= startDepth(b, side) : col >= WIDE_COLUMNS - 1 - startDepth(b, side);
+    return WIDE_SET.has(head) && inside && !b.obstacles.includes(head) ? [head] : [];
   }
   const { col, half } = cellOf(k);
   return [half - 1, half + 1]
@@ -685,7 +694,7 @@ function deploy(state: GameState) {
     const taken = new Set<HexKey>();
     units.forEach((u, i) => {
       // The first cell nobody holds (with a second start column a large unit's head may lie on a cell of that column).
-      const k = cells.slice(i).find((c) => !taken.has(c)) ?? cells[i];
+      const k = cells.slice(i).find((c) => !taken.has(c) && (!isLarge(state, u) || deployHeads(b, side, c).some((h) => !taken.has(h)))) ?? cells.slice(i).find((c) => !taken.has(c)) ?? cells[i];
       if (isLarge(state, u)) {
         // Tail on the deploy cell, head one column towards the enemy (first free of the two).
         const head = deployHeads(b, side, k).find((c) => !taken.has(c));
@@ -1901,7 +1910,7 @@ const columnOf = (b: BattleState, k: HexKey): number => (b.layout === 'wide' ? w
 export function trapZone(b: BattleState, side: Side): HexKey[] {
   const last = (b.layout === 'wide' ? WIDE_COLUMNS : ARENA_COLUMNS) - 1;
   const middle = last / 2;
-  const depth = b.deployDepth?.[side] ?? 0;
+  const depth = startDepth(b, side);
   const attacking = side === b.attacker;
   return layoutCells(b).filter((k) => {
     const col = columnOf(b, k);

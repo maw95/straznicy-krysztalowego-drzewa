@@ -307,7 +307,8 @@ function startArena(state: GameState) {
   b.obstacles = arenaObstacles(arena, b.layout);
   // Six units a side do not fit the one start column of the board: both sides get a second one.
   if (state.rules.arenaSize === 6) {
-    b.deployDepth = { dawn: Math.max(1, b.deployDepth?.dawn ?? 0), horde: Math.max(1, b.deployDepth?.horde ?? 0) };
+    // (The wide arena has two start columns anyway.)
+    if (b.layout !== 'wide') b.deployDepth = { dawn: Math.max(1, b.deployDepth?.dawn ?? 0), horde: Math.max(1, b.deployDepth?.horde ?? 0) };
     // "Bardzo trudny": the computer's hero holds more mana (its extra spells come with its choice of spells).
     const hc = state.rules.arenaHandicap;
     for (const f of ['dawn', 'horde'] as TeamId[]) {
@@ -1160,7 +1161,8 @@ function startBattle(state: GameState, s: BattleStart) {
   if (held?.garrison?.length && (!b.duel || !defenderHero)) {
     addSupports(state, held.owner!, b.duel ? held.garrison.slice(0, 1) : [...held.garrison]);
     // More units than a start column holds: the defenders of a settlement get one column more.
-    if (!b.duel) (b.deployDepth ??= {})[held.owner!] = Math.max(1, b.deployDepth?.[held.owner!] ?? 0);
+    // (The wide arena has two start columns anyway.)
+    if (!b.duel && b.layout !== 'wide') (b.deployDepth ??= {})[held.owner!] = Math.max(1, b.deployDepth?.[held.owner!] ?? 0);
   }
   if (!b.needsSelection.length) startBattleFight(state);
 }

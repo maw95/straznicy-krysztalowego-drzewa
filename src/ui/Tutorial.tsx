@@ -125,7 +125,7 @@ const TIPS: Tip[] = [
   {
     id: 'deploy',
     title: 'Ustawienie wojsk',
-    text: 'Przed walką możesz ustawić swoje jednostki na złotych polach swojej skrajnej kolumny: kliknij jednostkę, potem pole (zajęte pole zamieni je miejscami). Atakujący ustawia się pierwszy.',
+    text: 'Przed walką możesz ustawić swoje jednostki na złotych polach swoich dwóch skrajnych kolumn: kliknij jednostkę, potem pole (zajęte pole zamieni je miejscami). Atakujący ustawia się pierwszy.',
     when: (s) => s.phase === 'battle' && s.battle?.stage === 'deploy',
   },
   {

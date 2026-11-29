@@ -181,7 +181,7 @@ Stepping onto the tile of an enemy hero, a guardian or a group of neutrals start
 The arena is hexes laid out horizontally, 13 columns by 9 rows, with obstacles that block movement and shots (different ones for the Covenant's and the Horde's field). The unit whose turn it is (and, while deploying, the picked unit) has a thin golden outline round its whole silhouette.
 
 ### Placement
-First both sides place their units in their outermost column; the attacker starts. You click a unit and then a free starting tile; a click on another of your units (or its tile) swaps the two. The Tactician skill lets you stand further forward.
+First both sides place their units in their **two outermost columns** (the gold tiles); the attacker starts. You click a unit and then a free starting tile; a click on another of your units (or its tile) swaps the two. The Tactician skill lets you stand further forward.
 
 ### Order and activation
 Every round each unit has **one activation**, from the fastest (on a tie the defender acts first). In an activation a unit **moves as many tiles as its Speed and attacks**. A move without an attack ends the activation at once. A melee unit keeps its activation after a move only if the move brought it to an enemy in reach; a click on an enemy is a move and an attack in one gesture. A **shooter** does not shoot after moving: it shoots standing still.
@@ -190,7 +190,7 @@ Every round each unit has **one activation**, from the fastest (on a tie the def
 A blow deals as much damage as the Attack. There are no counterattacks and no dice. A shooter shoots across the whole arena if no **obstacle** covers the target (units do not block a shot); when an enemy stands right next to it, it can attack only that one. **Flying** units fly over obstacles. Holding **Ctrl** over a unit shows where it can get to (blue cells) and whom it can reach (red). A shooter does not shoot after moving, so its red cells are only those it can hit from where it stands: no cells hidden by an obstacle, and with an enemy beside it only the neighbouring cells.
 
 ### Large units
-Some units (for example dragons) are **large and take two hexes**: the head and the tail. Movement is counted for the head, and the tail follows; the lit reach also covers the hexes only the tail can reach (clicking such a hex puts the tail there). When you hover over a movement tile, a dashed frame shows where the tail will lie; the **right mouse button** changes its tile (turns the unit). An attack works from either of the two tiles. During placement you click the tail's tile in the starting column.
+Some units (for example dragons) are **large and take two hexes**: the head and the tail. Movement is counted for the head, and the tail follows; the lit reach also covers the hexes only the tail can reach (clicking such a hex puts the tail there). When you hover over a movement tile, a dashed frame shows where the tail will lie; the **right mouse button** changes its tile (turns the unit). An attack works from either of the two tiles. During placement a large unit fits whole in the two start columns: a click on a tile of the outer column puts the tail there, of the inner column the head.
 
 ### Corpses
 A fallen unit stays on the board as a corpse, but **does not occupy the tile**: other units can walk over it. A corpse is not a target. The Elixir of Rebirth raises a unit on the same tile.
