@@ -93,17 +93,18 @@ export const bonusShare = (state: GameState, faction: TeamId): number => {
 };
 
 /**
- * A training: no crystal guardians beyond the ones its goal needs (the nearest to the player stay; the map is otherwise the one the seed gives), and the
- * player sees where those crystals lie (the coach points the way to their guardians).
+ * A training: no crystal guardians beyond the ones its goal needs (the nearest to the player stay; a goal without crystals has none; groups of
+ * neutrals and the map are the ones the seed gives), and the player sees where those crystals lie (the coach points the way to their guardians).
  */
 function setUpTraining(state: GameState) {
-  if (objectiveOf(state) === 'crystals') {
-    const home = parseKey(homeOf(state, 'dawn'));
-    const spare = Object.values(state.crystals).filter((c) => !c.decoy).sort((a, b) => distance(home, parseKey(a.at)) - distance(home, parseKey(b.at))).slice(state.crystalsNeeded);
-    for (const c of spare) {
-      if (state.tiles[c.at]?.crystalId === c.id) state.tiles[c.at].crystalId = null;
-      delete state.crystals[c.id];
-    }
+  const home = parseKey(homeOf(state, 'dawn'));
+  const crystalGoal = objectiveOf(state) === 'crystals';
+  // The map's crystal guardians; neutral groups (and the defenders of settlements) come with an encounter of their own.
+  const guardians = Object.values(state.crystals).filter((c) => !c.encounter && c.id !== 'boss');
+  const spare = guardians.sort((a, b) => distance(home, parseKey(a.at)) - distance(home, parseKey(b.at))).slice(crystalGoal ? state.crystalsNeeded : 0);
+  for (const c of spare) {
+    if (state.tiles[c.at]?.crystalId === c.id) state.tiles[c.at].crystalId = null;
+    delete state.crystals[c.id];
   }
   for (const c of Object.values(state.crystals)) if (!c.decoy && state.tiles[c.at]) seeHex(state, c.at, 'dawn');
 }

@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Trening „Wyprawa” (gra o flagi) nie ma już strażników kryształów na mapie; grupy neutralnych zostają.":
+    "The \"Expedition\" training (a game for the flags) no longer has crystal guardians on its map; the groups of neutrals stay.",
   "Lewy klik na jednostce nie otwiera już jej karty (także na portrecie bohatera na mapie w trybach bez rozwoju): kartę pokazuje prawy przycisk myszy albo przytrzymanie palca.":
     "A left click on a unit no longer opens its card (nor on the hero's portrait on the map in games without hero growth): the card is under the right mouse button or a long press.",
   "Ctrl nad strzelcem pokazuje teraz tylko to, co trafi z miejsca, w którym stoi (po ruchu nie strzela): pola za przeszkodami już się nie podświetlają, a przy wrogu obok czerwone są tylko sąsiednie pola.":
