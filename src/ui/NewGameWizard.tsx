@@ -329,7 +329,7 @@ export function NewGameWizard({ online, onBack, onFinish, links, initial, mode: 
                   <Reveal open={!scenarioOn}>
                 <CentredChoice label="Wybierz kształt">
                   {(Object.keys(SHAPE_NAMES) as MapShape[]).filter((sh) => sh !== 'custom').map((sh) => (
-                    <Tip key={sh} text={SHAPE_TIPS[sh]} rightClick>
+                    <Tip key={sh} text={SHAPE_TIPS[sh]}>
                       <button className={`${chip(d.shape === sh)} shape-btn`} aria-pressed={d.shape === sh} data-shape={sh} onClick={() => patch({ shape: sh })}>
                         <ShapeIcon shape={sh} width={92} />
                         <span>{SHAPE_NAMES[sh]}</span>
@@ -342,7 +342,7 @@ export function NewGameWizard({ online, onBack, onFinish, links, initial, mode: 
               ) : (
                 <CentredChoice label="Wybierz mapę">
                   {READY_MAPS().map((m) => (
-                    <Tip key={m.id} text={m.summary} rightClick><button className={`${chip(d.customMapId === m.id)} shape-btn`} aria-pressed={d.customMapId === m.id} data-map={m.id} onClick={() => patch({ customMapId: m.id })}>{m.name}</button></Tip>
+                    <Tip key={m.id} text={m.summary}><button className={`${chip(d.customMapId === m.id)} shape-btn`} aria-pressed={d.customMapId === m.id} data-map={m.id} onClick={() => patch({ customMapId: m.id })}>{m.name}</button></Tip>
                   ))}
                 </CentredChoice>
               )}
@@ -355,7 +355,7 @@ export function NewGameWizard({ online, onBack, onFinish, links, initial, mode: 
                 const off = d.digital && !goalAfterMap && hardBlock(goalNow, m);
                 return (
                   <span key={m} className="size-slot">
-                    <Tip text={mapTip(m)} rightClick>
+                    <Tip text={mapTip(m)}>
                       <button className={`${chip(d.mapSize === m)} size-btn map-size-btn`} aria-pressed={d.mapSize === m} data-size={m} disabled={off} onClick={() => patch({ mapSize: m })}>
                         <b className="size-code">{SIZE_CODES[m]}</b>
                         <span>{MAP_SIZE_NAMES[m]}</span>

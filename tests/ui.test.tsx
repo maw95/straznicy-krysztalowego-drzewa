@@ -66,7 +66,7 @@ describe('setup screen simplifications', () => {
     const btn = (t: string) => pick(container, t)!;
     // Single switches are tucked away under the "Własne ustawienia" level: their page comes right after the card.
     await newGame(container, 'Potyczka', 'Własne ustawienia');
-    const tip = (t: string) => btn(t).parentElement!.querySelector('[role="tooltip"]')?.textContent ?? '';
+    const tip = (t: string) => btn(t).parentElement!.getAttribute('title') ?? '';
     for (const t of ['Bez zdolności', 'Same Eliksiry Odrodzenia', 'Rezerwowy bohater po śmierci', 'Rzut kością']) expect(btn(t).getAttribute('aria-pressed')).toBe('false');
     for (const t of ['Osobna arena (3 na 3)', 'Na planszy głównej (pojedynek 1 na 1)', 'Bez zdolności', 'Same Eliksiry Odrodzenia', 'Rezerwowy bohater po śmierci', 'Rzut kością', 'Osady i złoto', 'Ruch 4', '60']) expect(tip(t).length).toBeGreaterThan(20);
     // The extra Horde hero belongs to the coop of the board edition: the digital game does not offer it.
@@ -74,7 +74,7 @@ describe('setup screen simplifications', () => {
     await click(container, 'Same Eliksiry Odrodzenia', 'Rzut kością');
     expect(btn('Same Eliksiry Odrodzenia').getAttribute('aria-pressed')).toBe('true');
     await click(container, 'Dalej →', 'Trójkąt');
-    // Every option explains itself in a hover tooltip next to its button (the map sizes on the map page, the levels on the players page).
+    // Every option explains itself under the right button (the map sizes on the map page, the levels on the players page).
     for (const t of ['Mała', 'Bardzo duża']) expect(tip(t).length).toBeGreaterThan(40);
     expect(tip('Mała')).toContain('limit 8 rund');
     expect(btn('Dodatkowy bohater Hordy')).toBeUndefined();
@@ -623,13 +623,13 @@ describe('arena through the UI', () => {
     expect([...doc.querySelectorAll('[data-wizard-page="tier"] .opt-card')].some((b) => b.getAttribute('aria-pressed') === 'true')).toBe(false);
     await click(doc, 'Przygoda');
     expect(pick(doc, 'Punkty kontrolne')).toBeUndefined();
-    // The map page explains its shapes and sizes only after a right click.
-    const sizeTip = pick(doc, 'Mała')!.closest('.tip')!;
-    expect(sizeTip.classList.contains('open')).toBe(false);
-    await act(async () => fireEvent.contextMenu(pick(doc, 'Mała')!));
-    expect(sizeTip.classList.contains('open')).toBe(true);
-    await act(async () => fireEvent.pointerDown(doc.body));
-    expect(sizeTip.classList.contains('open')).toBe(false);
+    // The map page explains its shapes and sizes while the right button is held, and no longer.
+    const hint = () => doc.querySelector('[data-hint-window]');
+    expect(hint()).toBeNull();
+    await act(async () => fireEvent.pointerDown(pick(doc, 'Mała')!, { button: 2, pointerType: 'mouse' }));
+    expect(hint()!.textContent).toContain('limit 8 rund');
+    await act(async () => fireEvent.pointerUp(window, { button: 2, pointerType: 'mouse' }));
+    expect(hint()).toBeNull();
     await click(doc, '← Wstecz', 'Wyprawa', 'Dalej →');
     expect(pick(doc, 'Punkty kontrolne')).toBeTruthy();
     // Nothing is lit on the goal page before a choice (there is no "Dalej" there).

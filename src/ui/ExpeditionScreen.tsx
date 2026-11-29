@@ -50,7 +50,7 @@ export function ExpeditionScreen({ onStart, onLoad, onBack }: { onStart: (setup:
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'center' }} data-expedition-heroes>
           {heroes.map((h) => (
             <button key={h} className="btn plate parch" aria-pressed={hero === h} data-hero={h} onClick={() => setHero(h)} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 14px', outline: hero === h ? '3px solid #9EE4FF' : undefined }}>
-              <Portrait unitId={h} size={44} preview={false} tip={false} />
+              <Portrait unitId={h} size={44} preview={false} />
               <b>{heroName(h)}</b>
             </button>
           ))}

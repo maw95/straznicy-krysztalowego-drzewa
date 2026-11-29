@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Koniec z dymkami po najechaniu myszką: wyjaśnienia (cen, przycisków, celów, rundy, punktów ruchu, skarbów, opcji kreatora) i karty jednostek pokazuje przytrzymany prawy przycisk myszy, a na telefonie przytrzymany palec; okienko znika po puszczeniu przycisku (poprawia to też podpowiedź przy kształcie i wielkości mapy, która zostawała na ekranie).":
+    "No more tooltips on hover: explanations (of prices, buttons, goals, the round, move points, treasures, wizard options) and unit cards show while the right mouse button is held, on a phone while a finger is held; the window goes away on release (this also fixes the hint of the map shape and size, which stayed on screen).",
   "Ocena trudności walki pokazuje się teraz przy każdym przeciwniku na mapie (pod prawym przyciskiem myszy), także poza zasięgiem ruchu w tej turze.":
     "The fight difficulty estimate now shows for every enemy on the map (under the right mouse button), also beyond this turn's reach.",
   "Trening: przyciski w dymku prowadzenia („Wyłącz prowadzenie” i przeniesienie dymka w górę lub w dół) mają wygląd pasujący do gry.":

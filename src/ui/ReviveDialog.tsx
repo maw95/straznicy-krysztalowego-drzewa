@@ -45,7 +45,7 @@ export function ReviveDialog({ choices, onConfirm, onClose }: { choices: ReviveC
                 aria-pressed={chosen?.id === c.id}
                 aria-disabled={c.spent || undefined}
                 onClick={() => !c.spent && setPicked(c.id)}
-                {...hoverCard(c.unitId, { tip: false })}
+                {...hoverCard(c.unitId)}
               >
                 <UnitCard unitId={c.unitId} width={width} />
               </button>

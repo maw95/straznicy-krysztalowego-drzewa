@@ -4,7 +4,7 @@
 // again: round 25 stands on socket 1. Near the limit the board and the sockets of the rounds still to play glow (roundWarning).
 
 import { asset } from './common';
-import { roundWarning } from './roundWarning';
+import { roundExplained, roundWarning } from './roundWarning';
 
 /** Image aspect (height / width) and socket centres of rounds 1..24, as fractions of the image. */
 const ASPECT = 0.9465;
@@ -35,7 +35,7 @@ export function RoundTrack({ round, limit, ritual, ritualRounds, size = 150 }: {
     <div
       role="img"
       aria-label={`Runda ${round} z ${limit}`}
-      title={`Runda ${round} z ${limit}${ritual ? ` · rytuał ${ritual}/${ritualRounds}` : ''}`}
+      title={`${roundExplained(round, limit)}${ritual ? ` · rytuał ${ritual}/${ritualRounds}` : ''}`}
       style={{ position: 'relative', width: size, height: h, flex: 'none', pointerEvents: 'none', filter: 'drop-shadow(0 6px 10px rgba(0,0,0,0.7))' }}
     >
       {warning && (

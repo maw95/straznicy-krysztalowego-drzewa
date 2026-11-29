@@ -675,18 +675,8 @@ button:not(:disabled), label, select:not(:disabled), input[type='checkbox']:not(
 .scroll::-webkit-scrollbar-thumb { background: linear-gradient(90deg, #c99a3c, #8e6214); border-radius: 5px; border: 2px solid #1e1204; }
 /* Main menu: the big tester button */
 .tester-btn { font-weight: 900; letter-spacing: 0.06em; box-shadow: 0 0 0 2px #1e1204, 0 0 20px 5px rgba(224, 80, 60, 0.5); }
-/* Setup screen: explanation that pops up under an option button */
+/* Setup screen: an option button with its explanation (shown under the right button). */
 .tip { position: relative; display: inline-flex; }
-.tip-pop {
-  position: absolute; left: 0; top: calc(100% + 8px); z-index: 30; width: max-content; max-width: min(340px, 80vw);
-  padding: 8px 12px; border-radius: 6px; pointer-events: none; opacity: 0; transform: translateY(-4px);
-  background: linear-gradient(180deg, #f6e9c6, #e6d3a3); color: #2b1a08; font-size: 15px; line-height: 1.35; font-weight: 500;
-  box-shadow: 0 0 0 1.5px #8a6420, 0 8px 18px rgba(0, 0, 0, 0.55);
-}
-.tip:hover .tip-pop, .tip:focus-within .tip-pop { opacity: 1; transform: none; transition: opacity 0.15s 0.25s, transform 0.15s 0.25s; }
-/* A tip that opens on a right click only (the map page); any click or key closes it. */
-.tip.tip-rc:hover .tip-pop, .tip.tip-rc:focus-within .tip-pop { opacity: 0; transform: translateY(-4px); transition: none; }
-.tip.tip-rc.open .tip-pop { opacity: 1; transform: none; transition: opacity 0.12s; }
 /* Main menu: the player's record */
 .home-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
 .home-foot-links { display: flex; gap: 14px; align-items: center; }

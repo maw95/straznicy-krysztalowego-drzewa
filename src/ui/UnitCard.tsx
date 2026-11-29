@@ -7,7 +7,7 @@ import { createContext, useContext, useState, type CSSProperties } from 'react';
 import { CARD_CROPS } from './cardCrops';
 import { abilityTextFor, battleStats, boardRangedBonus, DIGITAL_RANGED_BONUS, UNITS } from '../engine/data';
 import { abilityArt, artId, asset } from './common';
-import { StatIcon, StatText } from './markers';
+import { StatText } from './markers';
 import { abilityTextAt, milestoneTier } from '../engine/growth';
 import { HeroLevelsContext, useScales } from './statScale';
 
@@ -217,24 +217,6 @@ const DUEL_BLUE = '#8FD3F4';
 export const DigitalCardsContext = createContext(false);
 /** True in the arena: the factions' digital bonus (`FACTION_DIGITAL_BONUS`) is not on the cards there. */
 export const ArenaCardsContext = createContext<boolean | 3 | 6>(false);
-
-/** The small hover hint of a unit: its name and the three numbers the card shows (the card itself opens under the right mouse button). */
-export function UnitTip({ unitId }: { unitId: string }) {
-  const digital = useContext(DigitalCardsContext);
-  const [statScale, hpScale] = useScales();
-  const base = UNITS[unitId];
-  const inArena = useContext(ArenaCardsContext);
-  const stats = battleStats(unitId, digital, statScale, hpScale, inArena);
-  const bonus = base.attackType === 'ranged' ? (digital ? DIGITAL_RANGED_BONUS : boardRangedBonus(unitId)) * statScale : 0;
-  return (
-    <>
-      <b>{base.name}</b>
-      <span style={{ marginLeft: 8 }}>
-        <StatIcon stat="Ż" /> {stats.hp} · <StatIcon stat="A" /> {stats.attack + bonus} · <StatIcon stat="S" /> {stats.speed}
-      </span>
-    </>
-  );
-}
 
 export function UnitCard({ unitId, width = 300, hp, attack, speed, duel = false, digital: digitalProp }: { unitId: string; width?: number; hp?: number; attack?: number; speed?: number; duel?: boolean; /** The digital edition's Życie, Atak and Szybkość (where they differ from the printed card). */ digital?: boolean }) {
   const inDigitalGame = useContext(DigitalCardsContext);

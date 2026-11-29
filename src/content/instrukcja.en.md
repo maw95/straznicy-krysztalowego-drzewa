@@ -51,7 +51,7 @@ Before the wizard you choose the **mode** (the menu's second page: skirmish or a
 
 **Version:** you play the **digital** version by default (units in 2D graphics with animations, a hex arena, all complexity levels). The **board version** (a faithful board game: 3D figures, unchanged rules and four map sizes; no complexity levels and no goal choice) is a link on the menu's first page. The choice of the version holds for that game only.
 
-On every page a tooltip under the cursor (on a phone after a tap) explains what the choice does.
+On every page the right mouse button (a long press on a phone) explains what the choice does.
 
 ## Complexity levels
 @words: level, walk, adventure, run, settlement, principality, kingdom, empire, level I, level II, level III, level IV, level V, level VI, level VII, complexity, ladder
@@ -436,7 +436,7 @@ The game is also prepared for playing with a child (from age 5):
 | O | options |
 | Esc | close the window |
 
-**Mouse:** the left button selects and acts, the **right button held** shows details (on large units a right click turns the tail). **Phone:** the game works on a phone **in landscape** (in portrait it asks you to rotate). Tooltip descriptions show after a tap, and details after holding a finger. The buttons of the bottom bar and windows have enlarged touch areas.
+**Mouse:** the left button selects and acts, the **right button held** shows details and explanations (on large units a right click turns the tail). Merely hovering opens no tooltips. **Phone:** the game works on a phone **in landscape** (in portrait it asks you to rotate). Holding a finger shows details and explanations. The buttons of the bottom bar and windows have enlarged touch areas.
 
 ## Saves, options and language
 @words: save, save game, load, autosave, options, log, language, polish, english, flag, animations, music, full screen, installation, PWA, phone, bug report

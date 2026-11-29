@@ -202,6 +202,14 @@ export function ArenaBoard(p: Props) {
     const outline = (deploySide ? picked === u.id : active?.id === u.id && !p.acting) && u.alive ? ACTIVE_FIGURE_RING : null;
     return [{ key: u.id, defId: u.defId, x: a.x, y: a.y, flip, dead: !u.alive, blink, ring, outline, attack: p.attackNow && p.attackNow.unitId === u.id ? { key: p.attackNow.key, melee: b.units[p.attackNow.targetId] ? unitDistance(u, b.units[p.attackNow.targetId]) === 1 : false, towardX: cellCenter(b.units[p.attackNow.targetId]?.pos ?? b.units[p.attackNow.targetId]?.corpse ?? fp.head).x, towardY: cellCenter(b.units[p.attackNow.targetId]?.pos ?? b.units[p.attackNow.targetId]?.corpse ?? fp.head).y } : null, hit: hitIds.includes(u.id), snap: b.stage === 'deploy', path, rebirth: u.pos ? fxs.find((e) => e.kind === 'odrodzenie' && e.cell === u.pos)?.key : undefined }];
   });
+  /** What lies on a cell, in words: a charged field, the Swarm's mycelium, a trap this screen may know of. */
+  const groundHint = (k: HexKey): string | undefined => {
+    const lying = (b.ground ?? []).filter((g) => g.cell === k);
+    const trap = lying.find((g) => g.kind === 'trap');
+    if (trap || (b.stage === 'deploy' && deploy.traps.includes(k))) return !trap || trap.owner === (b.stage === 'deploy' ? deploySide : active?.side) ? 'Twoje sidła: wróg ich nie widzi, dopóki nie zadziałają' : 'Odsłonięte sidła wroga';
+    if ((b.fields ?? []).some((f) => f.cell === k)) return `Pole Naładowane: rani o ${ABILITY.chargedFieldDamage * scaleOf(state)} każdego, kto na nie wejdzie`;
+    return lying.some((g) => g.kind === 'claimed') ? 'Grzybnia Roju: jednostki Roju są na niej silniejsze' : undefined;
+  };
   return (
     <Frame crest className="grow arena-frame" innerClass="" innerStyle={{ background: '#14100A' }}>
       {/* On a wide screen the board does not fill the window: the picture goes on past its edges as mirror images of itself
@@ -295,6 +303,8 @@ export function ArenaBoard(p: Props) {
                     e.preventDefault();
                     p.onCellAlt(k);
                   }}
+                  // What lies on the cell (a charged field, mycelium, traps) explains itself under the right button.
+                  data-title={owner ? undefined : groundHint(k)}
                   onMouseEnter={() => setHover(k)}
                   onPointerMove={owner ? (e) => e.pointerType !== 'touch' && p.aimApproach(owner, { x: e.clientX, y: e.clientY, box: e.currentTarget.getBoundingClientRect() }, k) : undefined}
                   onMouseLeave={() => {
@@ -307,9 +317,7 @@ export function ArenaBoard(p: Props) {
               );
             })}
             {p.catapult.map((k) => (
-              <polygon key={`cat${k}`} data-catapult={k} points={hexPoints(k, 2)} fill={hover === k ? 'rgba(255,170,60,0.5)' : 'rgba(255,170,60,0.22)'} stroke="#FFAA3C" strokeWidth="3" strokeDasharray="7 4" className="cur-pointer" onMouseEnter={() => setHover(k)} onMouseLeave={() => setHover(null)} onClick={() => p.onCatapult(k)}>
-                <title>Strzał katapulty (jeden na rundę): {b.siege?.gate === k ? `brama, wytrzyma jeszcze ${b.siege.gateHp}` : b.siege?.towers.includes(k) ? 'wieżyczka' : 'mur'}</title>
-              </polygon>
+              <polygon key={`cat${k}`} data-catapult={k} points={hexPoints(k, 2)} fill={hover === k ? 'rgba(255,170,60,0.5)' : 'rgba(255,170,60,0.22)'} stroke="#FFAA3C" strokeWidth="3" strokeDasharray="7 4" className="cur-pointer" onMouseEnter={() => setHover(k)} onMouseLeave={() => setHover(null)} onClick={() => p.onCatapult(k)} data-title={`Strzał katapulty (jeden na rundę): ${b.siege?.gate === k ? `brama, wytrzyma jeszcze ${b.siege.gateHp}` : b.siege?.towers.includes(k) ? 'wieżyczka' : 'mur'}`} />
             ))}
             {active &&
               cellsOf(active).map((k) => <polygon key={`ac${k}`} points={hexPoints(k, 2)} fill="rgba(158,228,255,0.15)" stroke="#9EE4FF" strokeWidth="3" pointerEvents="none" />)}
@@ -319,7 +327,6 @@ export function ArenaBoard(p: Props) {
                 <g key={`cf${f.cell}`} className="charged-field" pointerEvents="none">
                   <polygon points={hexPoints(f.cell, 3)} fill="rgba(70,130,255,0.26)" stroke="#9EE4FF" strokeWidth="2.5" />
                   <polygon points={hexPoints(f.cell, 9)} fill="rgba(190,230,255,0.16)" stroke="none" />
-                  <title>{`Pole Naładowane: rani o ${ABILITY.chargedFieldDamage * scaleOf(state)} każdego, kto na nie wejdzie`}</title>
                 </g>
               );
             })}
@@ -329,7 +336,6 @@ export function ArenaBoard(p: Props) {
               return (
                 <g key={`myc${g.owner}${g.cell}`} data-mycelium={g.cell} pointerEvents="none">
                   <polygon points={hexPoints(g.cell, 6)} fill={own ? 'rgba(170,190,80,0.2)' : 'rgba(190,120,60,0.2)'} stroke={own ? 'rgba(200,220,110,0.55)' : 'rgba(220,150,90,0.55)'} strokeWidth="1.5" strokeDasharray="2 4" />
-                  <title>Grzybnia Roju: jednostki Roju są na niej silniejsze</title>
                 </g>
               );
             })}
@@ -338,7 +344,6 @@ export function ArenaBoard(p: Props) {
               <g key={`trap${k}`} data-trap={k} pointerEvents="none">
                 <polygon points={hexPoints(k, 4)} fill={own ? 'rgba(200,100,40,0.18)' : 'rgba(224,60,40,0.22)'} stroke={own ? '#D9803A' : '#E0503C'} strokeWidth={p.ployFrom === k ? 4 : 2} strokeDasharray="5 3" />
                 <image href={asset('markers/free_snare.png')} x={cellCenter(k).x - 23} y={cellCenter(k).y - 23} width="46" height="46" />
-                <title>{own ? 'Twoje sidła: wróg ich nie widzi, dopóki nie zadziałają' : 'Odsłonięte sidła wroga'}</title>
               </g>
             ))}
             {p.previewTail && <polygon points={hexPoints(p.previewTail, 3)} fill="rgba(158,228,255,0.2)" stroke="#9EE4FF" strokeWidth="2" strokeDasharray="5 4" pointerEvents="none" />}

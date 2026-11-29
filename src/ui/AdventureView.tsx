@@ -29,7 +29,7 @@ import { aimedCursor } from './cursors';
 import { figureFor, FigureLayer, type Piece } from './FigureLayer';
 import { StatIcon, StatText, ThingIcon } from './markers';
 import { RoundTrack } from './RoundTrack';
-import { roundWarning } from './roundWarning';
+import { roundWarning, roundExplained } from './roundWarning';
 import { ACTIVE_FIGURE_RING, asset, COMPACT_QUERY, FACTION_RING, Frame, hasTileArt, Medal, Modal, Pips, Portrait, Ribbon, SIDE_RING, tileImage, useMedia } from './common';
 
 interface Props {
@@ -691,7 +691,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
                 <div style={{ display: 'flex', gap: compact ? 8 : 12, alignItems: 'center' }}>
                   <img src={asset(`cards/crests/${raceOf(state, hero.faction)}.png`)} alt={FACTION_NAMES[raceOf(state, hero.faction)]} title={FACTION_NAMES[raceOf(state, hero.faction)]} style={{ height: compact ? 44 : 64, width: 'auto', flex: 'none' }} />
                   <button className="btn btn-bare" onClick={() => (state.rules.heroGrowth ? setSheet(true) : onShowCard(hero.id))} title={state.rules.heroGrowth ? 'Karta bohatera' : 'Pokaż kartę'} data-hero-portrait>
-                    <Portrait unitId={hero.id} size={compact ? 48 : 64} ring={FACTION_RING[raceOf(state, hero.faction)]} glow="0 0 0 2.5px #9EE4FF, 0 0 12px 3px rgba(158,228,255,0.5)" tip={false} />
+                    <Portrait unitId={hero.id} size={compact ? 48 : 64} ring={FACTION_RING[raceOf(state, hero.faction)]} glow="0 0 0 2.5px #9EE4FF, 0 0 12px 3px rgba(158,228,255,0.5)" />
                   </button>
                 </div>
                 {(() => {
@@ -728,7 +728,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
                     ))}
                   </div>
                 )}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 3, marginTop: 3, fontSize: 15 }} title={`Punkty ruchu w tej turze: ${moveBreakdown(state).map((p) => `${p.points > 0 && p.label !== 'podstawa' ? '+' : ''}${p.points} ${p.label}`).join(', ')} = ${moveAllowance(state)}.`}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 3, marginTop: 3, fontSize: 15 }} data-move-box title={`Liczba punktów ruchu do wykorzystania. W tej turze: ${moveBreakdown(state).map((p) => `${p.points > 0 && p.label !== 'podstawa' ? '+' : ''}${p.points} ${p.label}`).join(', ')} = ${moveAllowance(state)}.`}>
                   <Pips total={Math.max(state.rules.heroMovePoints, moveAllowance(state), state.movePoints)} left={state.movePoints} />
                   <span data-move>Ruch <b>{state.movePoints}/{Math.max(state.rules.heroMovePoints, moveAllowance(state), state.movePoints)}</b></span>
                   {hero.crystals.includes('artifact') && <span style={{ color: '#F3D27A' }} data-carrier-slow>· Artefakt spowalnia: −1 ruchu</span>}
@@ -745,7 +745,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
                 <span style={{ fontSize: 13, letterSpacing: 1, color: '#9FB3B0' }}>DRUGI BOHATER</span>
                 {mates.map((h) => (
                   <button key={h.id} className="btn btn-bare" data-hero-mate={h.id} title={`Karta bohatera: ${heroLabel(h)}${h.alive ? '' : ' (poległ)'}`} onClick={() => { setSheetId(h.id); if (state.rules.heroGrowth) setSheet(true); else onShowCard(h.id); }} style={{ display: 'flex', alignItems: 'center', gap: 8, opacity: h.alive ? 1 : 0.55 }}>
-                    <Portrait unitId={h.id} size={compact ? 40 : 48} ring={FACTION_RING[raceOf(state, h.faction)]} tip={false} />
+                    <Portrait unitId={h.id} size={compact ? 40 : 48} ring={FACTION_RING[raceOf(state, h.faction)]} />
                     <span style={{ fontWeight: 700, fontSize: 16, color: '#F3D27A' }}>{heroLabel(h)}</span>
                   </button>
                 ))}
@@ -798,7 +798,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
             );
           })()}
           {hero && state.rules.heroGrowth && <HeroGrowth hero={hero} compact={compact} onOpenPack={() => setPackOpen(true)} />}
-          <div className="well" style={{ padding: '8px 10px', display: 'flex', flexDirection: 'column', gap: 5, fontSize: 16 }}>
+          <div className="well" data-goals title={OBJECTIVES[objectiveOf(state)].summary} style={{ padding: '8px 10px', display: 'flex', flexDirection: 'column', gap: 5, fontSize: 16 }}>
             <div className="lbl">Cele</div>
             {objectiveOf(state) !== 'crystals' ? (
               OBJECTIVES[objectiveOf(state)].progress(state).map((l, i) => (
@@ -813,7 +813,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
             ) : (
               <div style={{ display: 'flex', justifyContent: 'space-between' }}><span>Kryształy przy Drzewie</span><b style={{ color: '#F3D27A' }}>{state.factions.dawn.delivered} / {state.crystalsNeeded}</b></div>
             )}
-            <div style={{ display: 'flex', justifyContent: 'space-between' }}><span>Runda</span><b style={{ color: warning?.color ?? '#F3D27A' }}>{state.round} / {state.roundLimit}</b></div>
+            <div data-round-row title={roundExplained(state.round, state.roundLimit)} style={{ display: 'flex', justifyContent: 'space-between' }}><span>Runda</span><b style={{ color: warning?.color ?? '#F3D27A' }}>{state.round} / {state.roundLimit}</b></div>
             {state.ritual > 0 && <div style={{ color: '#F08A7A', fontWeight: 700 }}>Rytuał przy Drzewie: {state.ritual}/{state.rules.ritualRounds}</div>}
           </div>
 

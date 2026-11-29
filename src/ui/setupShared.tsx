@@ -1,7 +1,6 @@
 // Pieces of the game setup shared by the local setup screen and the online room: level names and hints,
 // explanations, the faction tint of a seat, labelled rows, the option buttons and the heroes of a fresh table.
 
-import { useEffect, useState } from 'react';
 import { FACTION_HEROES, FACTION_NAMES, heroPool, MAP_VARIANTS, UNITS, type FactionId, type TeamId, type MapSize } from '../engine/data';
 import { FACTION_PACKS, PACK_IDS, PLAYABLE_IDS } from '../engine/factions';
 import { asset, Portrait } from './common';
@@ -115,33 +114,9 @@ export function mapTip(m: MapSize): string {
   return `${v.rows} rzędów (${(v.rows * (v.rows + 1)) / 2} pól) · kryształy do zebrania: 2 przy jednym bohaterze Przymierza, 3 przy dwóch · skarby: ${v.resurrections} × Eliksir Odrodzenia + ${v.otherTreasures} inne${start} · limit ${v.roundLimit} rund · ok. ${MAP_TIME[m]} minut przy stole.`;
 }
 
-/** A button with an explanation that appears on hover (or keyboard focus), or with `rightClick` only after a right click (a long press on a phone). */
-export function Tip({ text, children, rightClick = false }: { text: string; children: React.ReactNode; rightClick?: boolean }) {
-  const [open, setOpen] = useState(false);
-  useEffect(() => {
-    if (!open) return;
-    const close = () => setOpen(false);
-    document.addEventListener('pointerdown', close, true);
-    document.addEventListener('keydown', close, true);
-    return () => {
-      document.removeEventListener('pointerdown', close, true);
-      document.removeEventListener('keydown', close, true);
-    };
-  }, [open]);
-  if (rightClick) {
-    return (
-      <span className={`tip tip-rc${open ? ' open' : ''}`} onContextMenu={(e) => { e.preventDefault(); setOpen(true); }}>
-        {children}
-        <span className="tip-pop" role="tooltip">{text}</span>
-      </span>
-    );
-  }
-  return (
-    <span className="tip">
-      {children}
-      <span className="tip-pop" role="tooltip">{text}</span>
-    </span>
-  );
+/** A button with an explanation under the right mouse button (a long press on a phone). */
+export function Tip({ text, children }: { text: string; children: React.ReactNode }) {
+  return <span className="tip" title={text}>{children}</span>;
 }
 
 /** Seat background tinted by faction (seats) or side (the online table): green for Przymierze, burgundy for Horda, and amber and violet for the next two factions; the colours of SIDE_RING. */
@@ -321,7 +296,7 @@ export function FactionDetails({ race }: { race: FactionId }) {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
         {supports.map((id) => (
           <div key={id} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2, textAlign: 'center', fontSize: 12, lineHeight: 1.1, fontWeight: 700 }}>
-            <Portrait unitId={id} size={44} preview={false} tip={false} title={UNITS[id].name} />
+            <Portrait unitId={id} size={44} preview={false} title={UNITS[id].name} />
             {UNITS[id].name}
           </div>
         ))}

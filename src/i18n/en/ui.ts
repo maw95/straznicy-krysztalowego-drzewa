@@ -2,6 +2,9 @@
 import { register } from '../translate';
 
 register({
+  "Liczba punktów ruchu do wykorzystania. W tej turze: {0} = {1}.": "Move points left to use. This turn: {0} = {1}.",
+  "Skarby twojej frakcji: jednorazowe karty. Kliknij, żeby otworzyć skrzynię i którejś użyć.": "Your faction's treasures: single-use cards. Click to open the chest and use one.",
+  "Runda {0} z {1}. Gdy minie ostatnia runda, gra się kończy i rozstrzyga ją cel gry.": "Round {0} of {1}. When the last round is over the game ends, and the goal of the game decides it.",
   "rytuał przy Drzewie": "the ritual at the Tree",
   "{0} wypada z gry": "{0} is out of the game",
   "Bohater {0} poległ w walce. Zwycięzca: {1}.": "The hero {0} fell in battle. Winner: {1}.",

@@ -5,8 +5,7 @@
 import { StatText } from './markers';
 import { InstallHint } from './InstallHint';
 import { LanguageSwitch } from './LanguageSwitch';
-import { TouchTitles } from './TouchTitles';
-import { TitleBubbles } from './TitleBubbles';
+import { QuietTitles } from './QuietTitles';
 import { useEffect, useState, type ReactNode } from 'react';
 import { ITEMS, raceOfHero, UNITS, type FactionId, type ItemKind } from '../engine/data';
 import { activeHero, ritualFormed } from '../engine/game';
@@ -18,7 +17,6 @@ import { BOT_SPEEDS } from '../online/api';
 import { Frame, Modal, Ribbon, SvgDefs } from './common';
 import { DetailsLayer } from './details';
 import { FullscreenButton } from './fullscreen';
-import { HoverCardLayer } from './hover';
 import { SkillCard, XpBar } from './growthUi';
 import { factionTheme, music, type Theme } from './music';
 import { sfx } from './sfx';
@@ -65,8 +63,7 @@ export function AppChrome({ error, onDismissError, showRules, onCloseRules, show
         {music.muted ? '🔇' : '♪'}
       </button>
       <FullscreenButton />
-      <TouchTitles />
-      <TitleBubbles />
+      <QuietTitles />
       {showLang && <LanguageSwitch />}
       {error && (
         <div className="plate parch" role="alert" style={{ position: 'fixed', left: '50%', top: 18, transform: 'translateX(-50%)', padding: '8px 16px', zIndex: 80, fontWeight: 700, color: '#8A1A1A' }} onClick={onDismissError}>
@@ -76,7 +73,6 @@ export function AppChrome({ error, onDismissError, showRules, onCloseRules, show
       <Modal open={showRules} onClose={onCloseRules}>
         <RulesDialog onClose={onCloseRules} />
       </Modal>
-      <HoverCardLayer />
       <DetailsLayer />
     </>
   );

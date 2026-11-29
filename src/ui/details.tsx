@@ -2,9 +2,11 @@
 // a map hex shows a window with its details, and letting go hides it. A short right click (a touchpad's
 // two-finger click cannot be held) shows it only for that moment; on a touch screen holding a finger does
 // what holding the right button does. The browser's own menu never opens (main.tsx).
+// Nothing is explained by hovering. An element without details of its own shows what its `title` says (a price, an ability, the reason a button is
+// shut) in the same window; `QuietTitles` keeps the browser's own tooltip of those attributes from appearing.
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { hideHoverCard } from './hover';
+import { StatText } from './markers';
 
 /** A finger held this long (ms) opens the window. */
 const LONG_PRESS_MS = 450;
@@ -46,7 +48,23 @@ export function details(render: () => ReactNode, opts: { pin?: boolean } = {}) {
   };
 }
 
-/** Whether a details window is open (hover hints step aside meanwhile). */
+/** The hint of the nearest element from `el` up that has one: its `title` (or `data-title`, where the title has been moved). */
+function hintOf(el: Element | null): string | null {
+  for (let n = el; n; n = n.parentElement) {
+    const text = (n.getAttribute('title') ?? n.getAttribute('data-title'))?.trim();
+    if (text) return text;
+  }
+  return null;
+}
+
+/** The window of a plain hint. */
+const hintWindow = (text: string) => (
+  <div className="plate parch" data-hint-window style={{ padding: '8px 14px', fontSize: 16, lineHeight: 1.35, maxWidth: 'min(340px, 90vw)' }}>
+    <StatText text={text} />
+  </div>
+);
+
+/** Whether a details window is open. */
 export function useDetailsShown(): boolean {
   const [, tick] = useState(0);
   useEffect(() => {
@@ -78,21 +96,25 @@ export function DetailsLayer() {
         // The tap that closes a card on a touch screen must not also move a hero or attack.
         if (e.pointerType === 'touch') suppressClick = true;
       }
-      const c = candidate;
+      let c = candidate;
       candidate = null;
+      if (!c && ((e.pointerType === 'touch' && e.button === 0) || (e.pointerType !== 'touch' && e.button === 2))) {
+        // The element under the pointer, not the event's target: a shut button may keep the event from its parts.
+        const at = typeof document.elementFromPoint === 'function' ? document.elementFromPoint(e.clientX, e.clientY) : null;
+        const text = hintOf(at ?? (e.target as Element | null));
+        if (text) c = { render: () => hintWindow(text), touch: e.pointerType === 'touch', pin: true };
+      }
       if (!c) return;
       if (c.touch) {
         window.clearTimeout(pressTimer);
         touchStart = { x: e.clientX, y: e.clientY };
         pressTimer = window.setTimeout(() => {
-          hideHoverCard();
-          show({ content: c.render(), x: touchStart!.x, y: touchStart!.y });
+          show({ content: c!.render(), x: touchStart!.x, y: touchStart!.y });
           suppressClick = true;
-          pinned = c.pin;
+          pinned = c!.pin;
         }, LONG_PRESS_MS);
         return;
       }
-      hideHoverCard();
       show({ content: c.render(), x: e.clientX, y: e.clientY });
       if (rightUp) window.removeEventListener('pointerup', rightUp);
       const onUp = (up: PointerEvent) => {

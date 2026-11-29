@@ -17,7 +17,7 @@ function preloadChest() {
 export function TreasureButton({ count, onClick, open = false }: { count: number; onClick: () => void; open?: boolean }) {
   useEffect(preloadChest, []);
   return (
-    <button className={`treasure-btn ${open ? 'open' : ''}`} onClick={onClick} aria-label={`Skarby: ${count}`} aria-expanded={open} data-treasure-btn>
+    <button className={`treasure-btn ${open ? 'open' : ''}`} onClick={onClick} aria-label={`Skarby: ${count}`} aria-expanded={open} data-treasure-btn title="Skarby twojej frakcji: jednorazowe karty. Kliknij, żeby otworzyć skrzynię i którejś użyć.">
       <span className="treasure-icon">
         <img src={asset('ikony/mapa/treasure.webp')} alt="" width={60} height={60} />
         {count > 0 && <span className="treasure-badge" data-treasure-count>{count}</span>}

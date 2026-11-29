@@ -18,3 +18,6 @@ export function roundWarningSound(round: number, limit: number): 'clans_stun' | 
   const left = limit - round + 1;
   return left === WARN_ROUNDS ? 'clans_stun' : left === 1 ? 'defeat' : null;
 }
+
+/** What the round counter and the round track say under the right button. */
+export const roundExplained = (round: number, limit: number): string => `Runda ${round} z ${limit}. Gdy minie ostatnia runda, gra się kończy i rozstrzyga ją cel gry.`;

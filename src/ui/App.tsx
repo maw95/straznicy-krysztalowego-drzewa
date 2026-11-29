@@ -51,7 +51,7 @@ import { BattleSummary } from './BattleSummary';
 import { useEndHold } from './useEndHold';
 import { EliminationDialog, useEliminations } from './Elimination';
 import { battleSound } from './battleSound';
-import { roundWarning, roundWarningSound } from './roundWarning';
+import { roundWarning, roundWarningSound, roundExplained } from './roundWarning';
 import { Tutorial } from './Tutorial';
 import { Intro, introSeen } from './Intro';
 import { TitleScreen, titlePending } from './TitleScreen';
@@ -1061,7 +1061,7 @@ export function App() {
         <Medal fill="mGreen" glyph="gHourglass" size={28} />
         Zakończ turę
       </button>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 17 }}>
+      <div data-footer-goal title={OBJECTIVES[objectiveOf(game)].summary} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 17 }}>
         {game.control ? (
           <>Punkty <b style={{ color: '#F3D27A' }}>{controlCounts(game).dawn}</b>{/* A training has no opponent to count for. */ !game.setup.training && <>:<b style={{ color: '#F08A7A' }}>{controlCounts(game).horde}</b></>}</>
         ) : game.survival ? (
@@ -1072,7 +1072,7 @@ export function App() {
           <><img src={asset('ui/ico_krysztal.png')} alt="" style={{ width: 'min(32px, 94vw)' }} /> Kryształy <b style={{ color: '#F3D27A' }}>{game.factions.dawn.delivered}/{game.crystalsNeeded}</b></>
         )}
       </div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 17 }}>
+      <div data-footer-round title={roundExplained(game.round, game.roundLimit)} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 17 }}>
         <Medal fill="mGreen" glyph="gHourglass" size={32} /> Runda <b style={{ color: roundWarning(game.round, game.roundLimit)?.color ?? '#F3D27A' }}>{game.round}/{game.roundLimit}</b>
         {/* Phones have no round track on the map: the warning stands by this counter. */}
         {roundWarning(game.round, game.roundLimit) && <b className="show-mobile" style={{ color: roundWarning(game.round, game.roundLimit)!.color }}>{roundWarning(game.round, game.roundLimit)!.text}</b>}

@@ -51,7 +51,7 @@ Przed kreatorem wybierasz **tryb** (druga strona menu: potyczka albo arena) i **
 
 **Wersja:** domyślnie gra się w wersji **cyfrowej** (jednostki w grafice 2D z animacjami, heksowa arena, wszystkie poziomy złożoności). **Wersja planszowa** (wierna planszówka: figurki 3D, zasady bez zmian i cztery rozmiary mapy; bez poziomów złożoności i wyboru celu) to link na pierwszej stronie menu. Wybór wersji obowiązuje tylko dla tej partii.
 
-Na każdej stronie podpowiedź pod kursorem (na telefonie po dotknięciu) tłumaczy, co robi dany wybór.
+Na każdej stronie prawy przycisk myszy (na telefonie przytrzymanie palca) tłumaczy, co robi dany wybór.
 
 ## Poziomy złożoności
 @słowa: poziom, spacer, przygoda, wyprawa, osada, księstwo, królestwo, imperium, poziom I, poziom II, poziom III, poziom IV, poziom V, poziom VI, poziom VII, złożoność, drabinka
@@ -436,7 +436,7 @@ Gra jest przygotowana także do grania z dzieckiem (od 5 lat):
 | O | opcje |
 | Esc | zamknij okno |
 
-**Mysz:** lewy przycisk wybiera i wykonuje, **prawy przycisk przytrzymany** pokazuje szczegóły (na dużych jednostkach prawy klik obraca ogon). **Telefon:** gra działa na telefonie **poziomo** (w pionie pokazuje prośbę o obrócenie). Opisy z podpowiedzi pokazują się po dotknięciu, a szczegóły przytrzymaniem palca. Przyciski dolnego paska i okien mają powiększone pola dotyku.
+**Mysz:** lewy przycisk wybiera i wykonuje, **prawy przycisk przytrzymany** pokazuje szczegóły i wyjaśnienia (na dużych jednostkach prawy klik obraca ogon). Samo najechanie kursorem nie otwiera żadnych dymków. **Telefon:** gra działa na telefonie **poziomo** (w pionie pokazuje prośbę o obrócenie). Szczegóły i wyjaśnienia pokazuje przytrzymanie palca. Przyciski dolnego paska i okien mają powiększone pola dotyku.
 
 ## Zapisy, opcje i język
 @słowa: zapis, zapisz grę, wczytaj, autozapis, opcje, dziennik, język, polski, angielski, flaga, animacje, muzyka, pełny ekran, instalacja, PWA, telefon, zgłoszenie błędu
