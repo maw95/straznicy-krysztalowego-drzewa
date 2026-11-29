@@ -921,6 +921,8 @@ export function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
+  /** Where the menu opens when a game is left: the list of trainings when that is what was asked for. */
+  const [menuStart, setMenuStart] = useState<'training' | undefined>(undefined);
   /** "Nowa gra": online it also leaves the room (the game goes on for the others, a bot takes the seats). */
   const leaveGame = () => {
     // Leaving a battle of the run of the day ends the run (one life, one ranking result); an ordinary run keeps its battle to go back to.
@@ -934,7 +936,12 @@ export function App() {
     }
     if (isOnline) session!.send({ type: 'leaveRoom' });
     forgetSeen();
+    setMenuStart(undefined);
     setGame(null);
+  };
+  const leaveToTrainings = () => {
+    leaveGame();
+    setMenuStart('training');
   };
 
   if (!game) {
@@ -955,6 +962,7 @@ export function App() {
           />
         ) : (
         <SetupScreen
+          start={menuStart}
           session={Boolean(session)}
           online={session ? { label: '← Menu online', title: 'Wróć do menu gry online' } : { label: 'Zaloguj się, żeby grać ze znajomymi', title: 'Gra online i ranking wymagają konta' }}
           onOnline={(intent, preset) => {
@@ -1193,7 +1201,7 @@ export function App() {
       </Modal>
 
       <Modal open={game.phase === 'over' && !held && !reportPending}>
-        {campaignRun ? <CampaignOver state={game} onStart={start} onMenu={leaveGame} /> : trainingRun ? <TrainingOver state={game} onStart={start} onMenu={leaveGame} onList={leaveGame} /> : game.setup.expedition ? <ExpeditionOver state={game} onStart={start} onMenu={leaveGame} /> : <GameOver state={game} online={isOnline} rankingNote={rankingNote} onNew={leaveGame} onLog={() => setShowLog(true)} />}
+        {campaignRun ? <CampaignOver state={game} onStart={start} onMenu={leaveGame} /> : trainingRun ? <TrainingOver state={game} onStart={start} onMenu={leaveGame} onList={leaveToTrainings} /> : game.setup.expedition ? <ExpeditionOver state={game} onStart={start} onMenu={leaveGame} /> : <GameOver state={game} online={isOnline} rankingNote={rankingNote} onNew={leaveGame} onLog={() => setShowLog(true)} />}
       </Modal>
 
       <CardDialog card={card} onClose={() => setCard(null)} />

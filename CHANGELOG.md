@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Po treningu przycisk „Lista treningów” wraca do listy treningów, a nie do menu głównego.
 - Koniec z dymkami po najechaniu myszką: wyjaśnienia (cen, przycisków, celów, rundy, punktów ruchu, skarbów, opcji kreatora) i karty jednostek pokazuje przytrzymany prawy przycisk myszy, a na telefonie przytrzymany palec; okienko znika po puszczeniu przycisku (poprawia to też podpowiedź przy kształcie i wielkości mapy, która zostawała na ekranie).
 - Ocena trudności walki pokazuje się teraz przy każdym przeciwniku na mapie (pod prawym przyciskiem myszy), także poza zasięgiem ruchu w tej turze.
 - Trening: przyciski w dymku prowadzenia („Wyłącz prowadzenie” i przeniesienie dymka w górę lub w dół) mają wygląd pasujący do gry.

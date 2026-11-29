@@ -45,7 +45,7 @@ export const PLAYER_NAME_MAX = 16;
 /** The pages of the menu: the first choice, the mode, where to play, the new-game wizard, the saved games, the seats at the table. */
 type Step = 'home' | 'mode' | 'where' | 'wizard' | 'load' | 'table' | 'campaign' | 'expedition' | 'training';
 
-export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosave, onRules, onTesters, onStats, onIntro, onChangelog, onCredits }: { session: boolean; online: { label: string; title: string }; onOnline: (intent: 'new' | 'load', table?: { mode: Mode; digital: boolean }) => void; onStart: (s: SetupOptions) => void; onLoad: (s: SaveFile) => void; autosave: SaveFile | null; onRules: () => void; onTesters: () => void; onStats: () => void; onIntro: () => void; onChangelog: () => void; onCredits: () => void }) {
+export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosave, onRules, onTesters, onStats, onIntro, onChangelog, onCredits, start }: { /** The page the menu opens on (the list of trainings, after one of them); missing = the first page. */ start?: 'training'; session: boolean; online: { label: string; title: string }; onOnline: (intent: 'new' | 'load', table?: { mode: Mode; digital: boolean }) => void; onStart: (s: SetupOptions) => void; onLoad: (s: SaveFile) => void; autosave: SaveFile | null; onRules: () => void; onTesters: () => void; onStats: () => void; onIntro: () => void; onChangelog: () => void; onCredits: () => void }) {
   const cover = useCoverArt();
   // Both read and replay saved games: once per visit to the menu, not on every hover and keystroke.
   const stats = useMemo(journalStats, []);
@@ -64,7 +64,7 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
   const [battleMode, setBattleMode] = useState<BattleMode>('arena');
   // The shuffle seed is no longer a menu choice: every game gets a fresh random one.
   const [seed] = useState(() => Math.floor(Math.random() * 1e6));
-  const [step, setStepNow] = useState<Step>('home');
+  const [step, setStepNow] = useState<Step>(start ?? 'home');
   /** A change of the menu's page cross-fades. */
   const setStep = (s: Step) => withTransition(() => setStepNow(s));
   /** What the first page was clicked for: a new game or a saved one (both then ask where to play). */
