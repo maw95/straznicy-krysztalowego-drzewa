@@ -919,4 +919,6 @@ register({
     "The campaign choice shows a large completion percentage (0%, 13%, 25%…) instead of \"0 of 8 scenarios\". On the campaign screen the difficulty is now at the top, above the scenarios: three large Easy, Normal and Hard buttons with a rabbit, a wolf and a bear, as in Skirmish.",
   "Poprawka: w oknie artefaktu (prawy przycisk myszy), w premii zestawu i przy wyborze artefaktu przed areną złoto ma znowu swój symbol zamiast „zł” (np. Kaftan Poborcy, Kapelusz Kupca, Buty Handlarza, Strój Kupca).":
     "Fix: in the artifact window (right mouse button), in the set bonus and in the artifact choice before the arena, gold shows its symbol again instead of the word (e.g. Tax Collector's Coat, Merchant's Hat, Trader's Boots, Merchant's Outfit).",
+  "Okno osady: klejnoty w ozdobnej ramce dolnego paska (garnizon, złoto) mają kolor frakcji gracza, jak narożniki ramek, zamiast zawsze niebieskiego.":
+    "Settlement window: the gems in the ornate frame of the bottom bar (garrison, gold) take the player's faction colour, like the frame corners, instead of always being blue.",
 });

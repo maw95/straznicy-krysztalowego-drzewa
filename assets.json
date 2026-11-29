@@ -7398,6 +7398,29 @@
       "zrodlo": "public/assets/ui/corner_gold_*.webp"
     },
     {
+      "id": "ui/pasek_osady_frakcji_2026-11-29",
+      "pliki": [
+        "public/assets/ui/pasek_osady_dawn.webp",
+        "public/assets/ui/pasek_osady_horde.webp",
+        "public/assets/ui/pasek_osady_herds.webp",
+        "public/assets/ui/pasek_osady_undead.webp",
+        "public/assets/ui/pasek_osady_clans.webp",
+        "public/assets/ui/pasek_osady_frost.webp",
+        "public/assets/ui/pasek_osady_free.webp",
+        "public/assets/ui/pasek_osady_sands.webp",
+        "public/assets/ui/pasek_osady_swarm.webp",
+        "public/assets/ui/pasek_osady_tides.webp"
+      ],
+      "typ": "dolny pasek okna osady z klejnotami w kolorze frakcji",
+      "opis": "Przemalowanie niebieskich pikseli klejnotów i kryształków w pasek_osady.webp na odcienie narożników frakcji (te same co rogi_frakcji.py); złoto i drewno bez zmian.",
+      "narzedzie": "scripts/assets/pasek_osady_frakcji.py (PIL)",
+      "model": "brak (bez Scenario)",
+      "data": "2026-11-29",
+      "ai": false,
+      "licencja": "pochodna własnego paska ui/pasek_osady.webp",
+      "zrodlo": "public/assets/ui/pasek_osady.webp"
+    },
+    {
       "id": "ui/okladka_2026-11-23",
       "pliki": [
         "public/assets/ui/cover.jpg",

@@ -26,6 +26,7 @@ def recolour(im: Image.Image, hue: float, sat: float, val: float) -> Image.Image
     return im
 
 
-for fid, (hue, sat, val) in GEMS.items():
+if __name__ == '__main__':
+  for fid, (hue, sat, val) in GEMS.items():
     for pos in ('tl', 'tr', 'bl', 'br'):
-        recolour(Image.open(f'public/assets/ui/corner_gold_{pos}.webp'), hue, sat, val).save(f'public/assets/ui/corner_{fid}_{pos}.webp', quality=90, method=6)
+      recolour(Image.open(f'public/assets/ui/corner_gold_{pos}.webp'), hue, sat, val).save(f'public/assets/ui/corner_{fid}_{pos}.webp', quality=90, method=6)

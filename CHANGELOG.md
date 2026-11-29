@@ -6,7 +6,8 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
-- Poprawka: w oknie artefaktu (prawy przycisk myszy), w premii zestawu i przy wyborze artefaktu przed areną złoto ma znowu swój symbol zamiast „zł” (np. Kaftan Poborcy, Kapelusz Kupca, Buty Handlarza, Strój Kupca).
+- Okno osady: klejnoty w ozdobnej ramce dolnego paska (garnizon, złoto) mają kolor frakcji gracza, jak narożniki ramek, zamiast zawsze niebieskiego.
+- Poprawka: w oknie artefaktu (prawy przycisk myszy), w premii zestawu i przy wyborze artefaktu przed areną złoto ma znowu swój symbol zamiast „zł” (np. Kaftan Poborcy, Kapelusz Kupca, Buty Handlarza, Strój Kupca). (`845cde5`)
 
 ## 3.4.1 — 2026-11-29
 

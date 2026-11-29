@@ -1046,6 +1046,17 @@ button.skill-card:hover, button.skill-card:focus-visible { transform: translateY
 /* The bottom bar: one ornate strip glued to the lower edge, like in Heroes III (dark wood, a gold rail with studs, corner ornaments). */
 .settlement-bar { position: relative; flex: none; z-index: 4; min-height: clamp(108px, 15vh, 140px); box-sizing: border-box; display: flex; align-items: center; gap: 16px; padding: 24px 10px 20px; color: #F4E3B8; font-size: 15px; line-height: 1.25;
   border-style: solid; border-width: 0 34px; border-image: url('/assets/ui/pasek_osady.webp') 0 70 fill / 0 34px stretch; filter: drop-shadow(0 -6px 12px rgba(0, 0, 0, 0.55)); }
+/* The gems of the bar in the colour of the faction at the screen (scripts/assets/pasek_osady_frakcji.py); outside a faction they stay blue. */
+html[data-faction='dawn'] .settlement-bar { border-image-source: url('/assets/ui/pasek_osady_dawn.webp'); }
+html[data-faction='horde'] .settlement-bar { border-image-source: url('/assets/ui/pasek_osady_horde.webp'); }
+html[data-faction='herds'] .settlement-bar { border-image-source: url('/assets/ui/pasek_osady_herds.webp'); }
+html[data-faction='undead'] .settlement-bar { border-image-source: url('/assets/ui/pasek_osady_undead.webp'); }
+html[data-faction='clans'] .settlement-bar { border-image-source: url('/assets/ui/pasek_osady_clans.webp'); }
+html[data-faction='frost'] .settlement-bar { border-image-source: url('/assets/ui/pasek_osady_frost.webp'); }
+html[data-faction='free'] .settlement-bar { border-image-source: url('/assets/ui/pasek_osady_free.webp'); }
+html[data-faction='sands'] .settlement-bar { border-image-source: url('/assets/ui/pasek_osady_sands.webp'); }
+html[data-faction='swarm'] .settlement-bar { border-image-source: url('/assets/ui/pasek_osady_swarm.webp'); }
+html[data-faction='tides'] .settlement-bar { border-image-source: url('/assets/ui/pasek_osady_tides.webp'); }
 .settlement-bar b { color: #FFE9A8; }
 .settlement-bar > * { position: relative; z-index: 1; }
 .sb-sub { display: block; font-size: 13px; color: #BFA66F; }
