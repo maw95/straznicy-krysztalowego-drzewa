@@ -788,7 +788,8 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
                         el.scrollTo?.({ left: inner.offsetLeft + p.x + W / 2 - el.clientWidth / 2, top: inner.offsetTop + p.y + H / 2 - el.clientHeight / 2, behavior: 'smooth' });
                       }
                     }}>
-                      <img src={asset(`ikony/mapa/osada_${raceOf(state, viewer)}.webp`)} alt="" width={30} height={30} />
+                      {/* The crest of the land the settlement stands on: a conquered one keeps its own. */}
+                      <img src={asset(`cards/crests/${raceOf(state, x.land)}.png`)} alt={FACTION_NAMES[raceOf(state, x.land)]} data-settlement-crest={raceOf(state, x.land)} style={{ height: 32, width: 30, objectFit: 'contain' }} />
                       <span>{x.name}</span>
                       {(x.garrison?.length ?? 0) > 0 && <span className="settlement-garrison" title={`Garnizon: ${x.garrison!.length}`}>⚔ {x.garrison!.length}</span>}
                     </button>

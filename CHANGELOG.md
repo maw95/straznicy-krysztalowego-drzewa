@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Lista osad obok mapy pokazuje zamiast małych miniatur herby frakcji, na której ziemi stoi osada (przejęta osada Hordy ma herb Hordy).
 - Płynne przejścia ekranów są teraz zawsze włączone: przełącznik zniknął z menu i z Opcji w grze (nadal wyłącza je systemowe „ogranicz ruch”).
 - Na ekranie wyboru trybu gry „Trening” stoi na końcu.
 - Po treningu przycisk „Lista treningów” wraca do listy treningów, a nie do menu głównego.
