@@ -690,7 +690,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
               <div className="hero-ident" style={{ display: 'flex', flexDirection: 'column', gap: 3, flex: 'none', maxWidth: compact ? 100 : 170 }}>
                 <div style={{ display: 'flex', gap: compact ? 8 : 12, alignItems: 'center' }}>
                   <img src={asset(`cards/crests/${raceOf(state, hero.faction)}.png`)} alt={FACTION_NAMES[raceOf(state, hero.faction)]} title={FACTION_NAMES[raceOf(state, hero.faction)]} style={{ height: compact ? 44 : 64, width: 'auto', flex: 'none' }} />
-                  <button className="btn btn-bare" onClick={() => (state.rules.heroGrowth ? setSheet(true) : onShowCard(hero.id))} title={state.rules.heroGrowth ? 'Karta bohatera' : 'Pokaż kartę'} data-hero-portrait>
+                  <button className="btn btn-bare" onClick={() => state.rules.heroGrowth && setSheet(true)} title={state.rules.heroGrowth ? 'Karta bohatera' : undefined} data-hero-portrait>
                     <Portrait unitId={hero.id} size={compact ? 48 : 64} ring={FACTION_RING[raceOf(state, hero.faction)]} glow="0 0 0 2.5px #9EE4FF, 0 0 12px 3px rgba(158,228,255,0.5)" />
                   </button>
                 </div>
@@ -744,7 +744,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
               <div data-hero-mates style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
                 <span style={{ fontSize: 13, letterSpacing: 1, color: '#9FB3B0' }}>DRUGI BOHATER</span>
                 {mates.map((h) => (
-                  <button key={h.id} className="btn btn-bare" data-hero-mate={h.id} title={`Karta bohatera: ${heroLabel(h)}${h.alive ? '' : ' (poległ)'}`} onClick={() => { setSheetId(h.id); if (state.rules.heroGrowth) setSheet(true); else onShowCard(h.id); }} style={{ display: 'flex', alignItems: 'center', gap: 8, opacity: h.alive ? 1 : 0.55 }}>
+                  <button key={h.id} className="btn btn-bare" data-hero-mate={h.id} title={`Karta bohatera: ${heroLabel(h)}${h.alive ? '' : ' (poległ)'}`} onClick={() => { setSheetId(h.id); if (state.rules.heroGrowth) setSheet(true); }} style={{ display: 'flex', alignItems: 'center', gap: 8, opacity: h.alive ? 1 : 0.55 }}>
                     <Portrait unitId={h.id} size={compact ? 40 : 48} ring={FACTION_RING[raceOf(state, h.faction)]} />
                     <span style={{ fontWeight: 700, fontSize: 16, color: '#F3D27A' }}>{heroLabel(h)}</span>
                   </button>

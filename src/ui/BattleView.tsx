@@ -402,16 +402,13 @@ export function BattleView({ state: liveState, canAct: canActNow, onAction: send
   function clickUnit(u: BattleUnit): void {
     if (deploySide) {
       if (deploy.mirageMode) return u.side === deploySide ? deploy.mirageAt(u.id) : undefined;
-      if (u.side !== deploySide) onShowCard(u.defId);
+      if (u.side !== deploySide) return;
       // With a unit picked, a click on another of ours swaps the two (as a click on its hex does); on the picked one it lets go.
       else if (picked && picked !== u.id && posOf(u) && deploy.deployable.has(posOf(u)!)) placeAt(posOf(u)!);
       else setPicked(picked === u.id ? null : u.id);
       return;
     }
-    if (!myTurn || !active) {
-      onShowCard(u.defId);
-      return;
-    }
+    if (!myTurn || !active) return;
     if (spellNow) {
       if (!spellAims.some((t) => t.id === u.id)) return;
       sfx.play(SPELLS[spellNow].target === 'enemy' ? 'magic_attack' : 'magic_cast');
@@ -451,9 +448,9 @@ export function BattleView({ state: liveState, canAct: canActNow, onAction: send
       onAction({ type: 'battleMove', to: approach.cell });
       return;
     }
-    // A touch has no pointer to aim with: the first tap shows where the attack would come from, the second attacks.
-    if (approachCells(u).length) return aimApproach(u, null);
-    onShowCard(u.defId);
+    // A touch has no pointer to aim with: the first tap shows where the attack would come from, the second attacks. (A unit's card is under the
+    // right button, never under this click.)
+    if (approachCells(u).length) aimApproach(u, null);
   }
 
   function clickCell(k: HexKey): void {

@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Lewy klik na jednostce nie otwiera już jej karty (także na portrecie bohatera na mapie w trybach bez rozwoju): kartę pokazuje prawy przycisk myszy albo przytrzymanie palca.
 - Ctrl nad strzelcem pokazuje teraz tylko to, co trafi z miejsca, w którym stoi (po ruchu nie strzela): pola za przeszkodami już się nie podświetlają, a przy wrogu obok czerwone są tylko sąsiednie pola.
 - Na arenie Mosiężny Pająk jest trochę większy, a Nietoperz Cienia trochę mniejszy.
 - Niedźwiedź Żelaznego Klanu nazywa się teraz Opancerzony Niedźwiedź i jest duży: zajmuje dwa heksy (w próbach botów Klan z nim wygrywa tak samo często jak przedtem).
