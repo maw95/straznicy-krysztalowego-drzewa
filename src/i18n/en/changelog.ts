@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Na ekranie wyboru trybu gry „Trening” stoi na końcu.":
+    "On the game mode screen, \"Training\" now stands last.",
   "Po treningu przycisk „Lista treningów” wraca do listy treningów, a nie do menu głównego.":
     "After a training, the \"List of trainings\" button leads back to that list, not to the main menu.",
   "Koniec z dymkami po najechaniu myszką: wyjaśnienia (cen, przycisków, celów, rundy, punktów ruchu, skarbów, opcji kreatora) i karty jednostek pokazuje przytrzymany prawy przycisk myszy, a na telefonie przytrzymany palec; okienko znika po puszczeniu przycisku (poprawia to też podpowiedź przy kształcie i wielkości mapy, która zostawała na ekranie).":

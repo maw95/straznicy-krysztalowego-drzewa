@@ -411,15 +411,15 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
                   <span className="opt-card-title">Kampania</span>
                   <span className="opt-card-text">Historie frakcji opowiedziane w scenariuszach na ręcznie rysowanych mapach. Dziś: Przymierze Świtu; kampanie kolejnych frakcji w drodze.</span>
                 </button>
-                <button className="opt-card" data-training-open onClick={() => setStep('training')}>
-                  <span className="opt-card-img"><img src={asset('ikony/menu/kampania.webp')} alt="" /></span>
-                  <span className="opt-card-title">Trening</span>
-                  <span className="opt-card-text">Krótkie gry z prowadzeniem krok po kroku, po jednej na każdy poziom złożoności. Dobry początek, jeśli grasz pierwszy raz.</span>
-                </button>
                 <button className="opt-card" data-expedition-open onClick={() => setStep('expedition')}>
                   <span className="opt-card-img"><img src={asset('ikony/menu/ekspedycja.webp')} alt="" /></span>
                   <span className="opt-card-title">Ekspedycja</span>
                   <span className="opt-card-text">Osiem bitew na arenie pod rząd, jedno życie i relikwie po każdej wygranej. Jest też wyprawa dnia z rankingiem.</span>
+                </button>
+                <button className="opt-card" data-training-open onClick={() => setStep('training')}>
+                  <span className="opt-card-img"><img src={asset('ikony/menu/kampania.webp')} alt="" /></span>
+                  <span className="opt-card-title">Trening</span>
+                  <span className="opt-card-text">Krótkie gry z prowadzeniem krok po kroku, po jednej na każdy poziom złożoności. Dobry początek, jeśli grasz pierwszy raz.</span>
                 </button>
               </>
             )}
