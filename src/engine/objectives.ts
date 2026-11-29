@@ -10,7 +10,7 @@ import { hpScaleOf } from './battle';
 import { finish, finishDraw, heroesAt, ritualFormed, spawnHordeHero } from './game';
 import { distance, key, parseKey, triToHex, type HexKey } from './hex';
 import { log } from './log';
-import { homeOf, mapNeighbors, revealAround, tileCost, treeOf } from './map';
+import { homeOf, mapNeighbors, revealAround, tileCost, treeOf, seeHex } from './map';
 import { Rng } from './rng';
 import { isDigital, type GameState, type ObjectiveId } from './types';
 import { shardsOf, shardTotal, SPARK_NAMES, sparkOwner } from './empire';
@@ -449,7 +449,8 @@ const boss: Objective = {
     // The Kraken fights with its tentacles; they are fresh in every fight (only the head's wounds stay).
     state.crystals.boss = { id: 'boss', guardian, at, ...(guardian === 'kraken' ? { encounter: ['kraken', ...Array.from({ length: ENCOUNTERS.krakenTentacles }, () => 'tentacle')] } : {}) };
     state.boss = { at, guardian, hp, maxHp: hp, slain: null, hits: byTeam(teamsOf(state), () => 0) };
-    revealAround(state, at);
+    // Everybody knows where the Boss lairs; the land around it has to be explored like any other.
+    seeHex(state, at);
   },
   checkVictory(state) {
     const b = state.boss!;

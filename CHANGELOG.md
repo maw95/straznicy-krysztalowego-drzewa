@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Cel „Boss”: od początku widać tylko samo legowisko (z jego obrazem zamiast ciemnej dziury), a pola wokół trzeba odkryć jak resztę mapy.
 - Ozdobniki ramek: romb na środku górnej krawędzi ma kolor klejnotów z narożników (czyli frakcji przy ekranie) i leży dokładnie na środku ramki, a z narożników zniknęły proste „ucięte” kawałki linii za zawijasami.
 - Tłem mapy świata (i ekranu „Przekaż urządzenie”) jest teraz ostry, malowany krajobraz ziemi frakcji przy ekranie zamiast rozpikselowanego obrazu z zamkiem.
 - Ekran „Przekaż urządzenie” całkowicie zakrywa mapę: heksy i interfejs następnego gracza nie prześwitują, także w chwili pojawiania się ekranu.

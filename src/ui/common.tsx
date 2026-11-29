@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import type { FactionId, Side, TeamId } from '../engine/data';
+import { TERRAIN_VARIANTS, type FactionId, type Side, type TeamId } from '../engine/data';
 import type { Tile } from '../engine/types';
 import { raceOf } from '../engine/teams';
 import { SVG_DEFS } from './svgDefs';
@@ -71,7 +71,8 @@ export const tileImage = (t: Tile, art?: string, race?: FactionId) => {
   if (!t.revealed) return asset(own?.back ? `tiles/back_${race}.jpg` : `tiles/back_${t.side === 'third' ? 'dawn' : t.side === 'fourth' ? 'horde' : t.side}.jpg`);
   if (art) return asset(own?.[art] ? `tiles/${race}_${art}.jpg` : `tiles/${art}.jpg`);
   const n = own?.[t.terrain];
-  return asset(n ? `tiles/${race}_${t.terrain}_${((t.variant - 1) % n) + 1}.jpg` : `tiles/${t.terrain}_${t.variant}.jpg`);
+  // A tile turned into another terrain (a Boss's lair) keeps its old variant number, which the new terrain may not have.
+  return asset(n ? `tiles/${race}_${t.terrain}_${((t.variant - 1) % n) + 1}.jpg` : `tiles/${t.terrain}_${((t.variant - 1) % TERRAIN_VARIANTS[t.terrain]) + 1}.jpg`);
 };
 
 /** The colour of each side (also of the seats in the setup): green, red, amber and violet; the neutral creatures are blue. */
