@@ -3,6 +3,7 @@
 
 import { ABILITY, ITEM_EFFECT, supportTier, UNITS, type TeamId } from '../data';
 import { supportSlots } from '../kingdom';
+import { supportWorth } from '../supportWorth';
 import { ARTIFACT_BY_ID, type ArtifactDef } from '../sites';
 import {
   pushValue,
@@ -157,9 +158,6 @@ const AI_TUNING = {
   /** A blow that does not kill: damage counts this much more on a leader, plus the target's wounds. */
   leaderDamage: 1.3,
   woundWeight: 0.15,
-  /** Choosing supports: Atak weighs this much against Życie, and a shooter gets a bonus. */
-  supportAttackWeight: 1.5,
-  supportRangedBonus: 2,
   /** Wielki Eliksir Uzdrowienia: drunk by a unit missing at least this much Życie and down to half. */
   healMissing: 4,
   /** Tarcza Strażnika: raised by a hero down to this much Życie. */
@@ -178,7 +176,7 @@ export function chooseSupports(state: GameState, faction: TeamId): Action {
     // Spec: coop evil supports are chosen at random among the living.
     picked = pool.slice().sort((a, b) => hashPick(state, a) - hashPick(state, b)).slice(0, supportSlots(state, faction));
   } else {
-    const ranked = pool.slice().sort((a, b) => supportValue(b) - supportValue(a));
+    const ranked = pool.slice().sort((a, b) => supportWorth(b, faction) - supportWorth(a, faction));
     picked = ranked.slice(0, supportSlots(state, faction));
     // A bot of a lower level now and then leaves its best support at home and takes the next one (ai/slips.ts).
     if (ranked.length > picked.length && picked.length && slips(state, 'supports')) picked = [...picked.slice(1), ranked[picked.length]];
@@ -239,11 +237,6 @@ function hashPick(state: GameState, id: string): number {
   let h = state.rng ^ state.actionCount;
   for (const ch of id) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
   return h >>> 0;
-}
-
-function supportValue(id: string): number {
-  const d = UNITS[id];
-  return d.hp + d.attack * AI_TUNING.supportAttackWeight + (d.attackType === 'ranged' ? AI_TUNING.supportRangedBonus : 0);
 }
 
 /** Where `u`'s enemies stand, how far they reach next round and how hard they hit. */

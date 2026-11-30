@@ -5,6 +5,8 @@
 //       mechanic building, its other buildings, the building of the Iskra and every unit are worth: the win rate with it minus without it, on the same
 //       games (the faction then cannot build or recruit it: rules.unavailable; a starting support is also taken from the first team). Each of its three
 //       buildings is also played "as a gift" (its first level stands in the base from the start, free): what the effect is worth without the price.
+//   npx tsx scripts/sim/raport-frakcji.ts ab [games per faction = 1000]       every playable faction with today's choice of supports and with SIM_PICK's
+//       (potential | team | a JSON table) for that faction only, on the same games (backlog 105 C).
 // SIM_WORKERS=n: the number of processes (default 80% of the cores). SIM_OVERRIDE works (override.ts). Writes .tmp/raport-<faction|frakcje>.json.
 // `make raport-frakcji F=<faction> [GAMES=n]`, without F the table.
 
@@ -22,6 +24,25 @@ import { hasSpark } from '../../src/engine/empire';
 import { Rng } from '../../src/engine/rng';
 import { assignSlots, raceOf } from '../../src/engine/teams';
 import { DEFAULT_RULES, type GameState, type SetupOptions } from '../../src/engine/types';
+import { cardWorth, SUPPORT_WORTH } from '../../src/engine/supportWorth';
+import { UNIT_POTENTIAL } from '../../src/engine/unitPotential';
+import { readFileSync } from 'node:fs';
+
+/**
+ * `ab` mode: the bot's value of a support for faction `a` only (backlog 105 C). SIM_PICK: potential (unitPotential.ts), team (the measured
+ * contribution in a hero's team, .tmp/grupa.json from grupa.ts), or a JSON {"id": value} table.
+ */
+function altWorth(): (id: string) => number {
+  const pick = process.env.SIM_PICK ?? 'team';
+  if (pick === 'potential') return (id) => UNIT_POTENTIAL[id] ?? cardWorth(id) / 4;
+  if (pick === 'team') {
+    const gain: Record<string, number> = {};
+    for (const r of JSON.parse(readFileSync('.tmp/grupa.json', 'utf8')) as Array<{ context: string; id: string; gain: number }>) if (r.context === 'druzyna') gain[r.id] = r.gain;
+    return (id) => gain[id] ?? -1;
+  }
+  const table = JSON.parse(pick) as Record<string, number>;
+  return (id) => table[id] ?? cardWorth(id);
+}
 
 type Goal = 'control' | 'conquest' | 'relic' | 'boss' | 'artifact';
 /** SIM_GOALS and SIM_FACTIONS (comma separated) change the goals of the games and the factions of the table. Boss and Artifact: SIM_FACTIONS=dawn,horde. */
@@ -52,7 +73,7 @@ interface Outcome {
 }
 
 /** One game of faction `a` against faction `b`; `without` is taken from `a`; with `gift` that building's first level stands in its base from the start. */
-function play(a: FactionId, b: FactionId, k: number, without: string | null, gift: string | null): Outcome {
+function play(a: FactionId, b: FactionId, k: number, without: string | null, gift: string | null, variant = false): Outcome {
   const c = config(k);
   const races = c.second ? [b, a] : [a, b];
   const slots = assignSlots(races);
@@ -67,6 +88,7 @@ function play(a: FactionId, b: FactionId, k: number, without: string | null, gif
   };
   const s: GameState = createGame(setup);
   const team = slots[races.indexOf(a)];
+  if (variant) { const alt = altWorth(); SUPPORT_WORTH.value = (id, t) => (t === team ? alt(id) : cardWorth(id)); } else SUPPORT_WORTH.value = cardWorth;
   if (without) s.factions[team].supportsAlive = s.factions[team].supportsAlive.filter((id) => id !== without);
   if (gift) for (const x of Object.values(s.kingdom!.settlements)) if (x.owner === team) x.buildings[gift as BuildingId] = 1;
   for (let i = 0; i < 20000 && s.phase !== 'over'; i++) {
@@ -81,14 +103,14 @@ function play(a: FactionId, b: FactionId, k: number, without: string | null, gif
 }
 
 /** A block of games: the pairing, what is taken away and the game numbers [from, to). */
-interface Job { a: FactionId; b: FactionId; without: string | null; gift: string | null; from: number; to: number }
+interface Job { a: FactionId; b: FactionId; without: string | null; gift: string | null; from: number; to: number; variant?: boolean }
 interface Done extends Job { games: Array<Outcome | null>; error?: string }
 
 function work(job: Job): Done {
   const out: Done = { ...job, games: [] };
   for (let k = job.from; k < job.to; k++) {
     try {
-      out.games.push(play(job.a, job.b, k, job.without, job.gift));
+      out.games.push(play(job.a, job.b, k, job.without, job.gift, job.variant));
     } catch (e) {
       out.error ??= `${job.a} vs ${job.b}, gra ${k}${job.without ? `, bez ${job.without}` : ''}${job.gift ? `, z ${job.gift} w prezencie` : ''}: ${(e as Error).message}`;
       out.games.push(null);
@@ -219,7 +241,36 @@ async function faction(f: FactionId, games: number) {
   return done;
 }
 
+/** Every playable faction against the others, with today's choice of supports and with SIM_PICK's for that faction only; the same games. */
+async function ab(games: number, ids: FactionId[]) {
+  const t0 = Date.now();
+  const per = wholeBlocks(games / (ids.length - 1));
+  const jobs = ids.flatMap((a) => ids.filter((b) => b !== a).flatMap((b) => [...blocks(a, b, per), ...blocks(a, b, per).map((j) => ({ ...j, variant: true }))]));
+  const done = await run(jobs);
+  const wins = new Map<string, number>();
+  for (const d of done) for (const [i, g] of d.games.entries()) if (g) wins.set(`${d.variant ? 1 : 0}|${d.a}|${d.b}|${d.from + i}`, g.win);
+  console.log(`Wybór pomocników ${process.env.SIM_PICK ?? 'team'} dla jednej frakcji, ${per} gier na parę, ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+  for (const a of ids) {
+    const base: number[] = [], alt: number[] = [], diff: number[] = [];
+    for (const b of ids) for (let k = 0; k < per; k++) {
+      const x = wins.get(`0|${a}|${b}|${k}`), y = wins.get(`1|${a}|${b}|${k}`);
+      if (x === undefined || y === undefined) continue;
+      base.push(x); alt.push(y); diff.push(y - x);
+    }
+    const d = mean(diff);
+    console.log(`${name(a).slice(0, 10).padEnd(10)} dziś ${pct(base)}  nowy ${pct(alt)}  różnica ${d.m >= 0 ? '+' : ''}${d.m.toFixed(1)} ±${d.ci.toFixed(1)}`);
+  }
+  return done;
+}
+
 async function main() {
+  if (process.argv[2] === 'ab') {
+    const chosen = process.env.SIM_FACTIONS?.split(',') as FactionId[] | undefined;
+    const done = await ab(Number(process.argv[3] ?? 1000), [...(chosen ?? PLAYABLE_IDS)]);
+    const failed = done.reduce((n, d) => n + d.games.filter((g) => !g).length, 0);
+    if (failed) console.log(`Gry przerwane błędem: ${failed}: ${done.find((d) => d.error)?.error}`);
+    return;
+  }
   const args = process.argv.slice(2).filter((a) => !a.startsWith('--'));
   const f = PACK_IDS.find((id) => id === args[0]);
   if (args[0] && !f && Number.isNaN(Number(args[0]))) throw new Error(`Nie ma frakcji ${args[0]} (są: ${PACK_IDS.join(', ')}).`);

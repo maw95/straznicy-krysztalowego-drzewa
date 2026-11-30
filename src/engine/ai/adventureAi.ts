@@ -17,6 +17,7 @@ import { DRAFT_VALUE } from './battleAi';
 import { artifactCarrier, objectiveOf } from '../objectives';
 import type { Action, Crystal, GameState, HeroState } from '../types';
 import { slipPick, slips } from './slips';
+import { supportWorth } from '../supportWorth';
 
 /** The adventure bots' judgement in numbers (tuned with simulations; changing one changes the games). */
 const AI_TUNING = {
@@ -30,9 +31,6 @@ const AI_TUNING = {
   dangerTwoSteps: 2,
   /** Shooters count this much more in a team's attack (they hit from afar). */
   rangedAttack: 1.3,
-  /** Choosing the best supports: Atak weighs this much against Życie, and a shooter gets a bonus. */
-  supportAttackWeight: 1.5,
-  supportRangedBonus: 2,
   /** Share of the round limit after which the Przymierze stops waiting (isDesperate). */
   desperateAfter: 0.75,
   /** Przymierze: treasures within this many hexes are worth a detour (1 when desperate), at this extra cost. */
@@ -191,14 +189,12 @@ function stepToward(state: GameState, path: HexKey[]): Action {
  */
 export function teamStrength(state: GameState, f: TeamId, heroId: string): number {
   // In a duel on the board the heroes fight alone.
-  const supports = state.setup.battleMode === 'board' ? [] : state.factions[f].supportsAlive.slice().sort((a, b) => unitValue(b) - unitValue(a)).slice(0, supportSlots(state, f));
+  const supports = state.setup.battleMode === 'board' ? [] : state.factions[f].supportsAlive.slice().sort((a, b) => supportWorth(b, f) - supportWorth(a, f)).slice(0, supportSlots(state, f));
   const team = [heroId, ...supports];
   const hp = team.reduce((a, id) => a + UNITS[id].hp, 0);
   const atk = team.reduce((a, id) => a + UNITS[id].attack * (UNITS[id].attackType === 'ranged' ? AI_TUNING.rangedAttack : 1), 0);
   return hp * atk;
 }
-
-const unitValue = (id: string) => UNITS[id].hp + UNITS[id].attack * AI_TUNING.supportAttackWeight + (UNITS[id].attackType === 'ranged' ? AI_TUNING.supportRangedBonus : 0);
 
 /**
  * Player bots go after an enemy hero only with a clear edge: the defender acts first on
