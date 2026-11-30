@@ -88,6 +88,8 @@ register({
   "Kliknij podświetlone wolne pole obok swojego bohatera.": "Click the highlighted free hex next to your hero.",
   "Obok nie ma wolnego pola — przejdź gdzie indziej i spróbuj ponownie.": "There is no free hex nearby — go elsewhere and try again.",
   "Zakończ turę": "End turn",
+  "Rusza od następnej rundy.": "Moves from the next round.",
+  "Rusza we własnej turze, po „Zakończ turę”.": "Moves in a turn of its own, after \u201cEnd turn\u201d.",
   "Wspólne skarby frakcji{0}": "Faction's shared treasures{0}",
   "Brak skarbów.": "No treasures.",
   "Pokaż kartę skarbu": "Show treasure card",

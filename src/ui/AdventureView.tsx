@@ -629,12 +629,20 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
             return (
               <div data-hero-mates style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
                 <span style={{ fontSize: 13, letterSpacing: 1, color: '#9FB3B0' }}>DRUGI BOHATER</span>
-                {mates.map((h) => (
-                  <button key={h.id} className="btn btn-bare" data-hero-mate={h.id} title={`Karta bohatera: ${heroLabel(h)}${h.alive ? '' : ' (poległ)'}`} onClick={() => { setSheetId(h.id); if (state.rules.heroGrowth) setSheet(true); }} style={{ display: 'flex', alignItems: 'center', gap: 8, opacity: h.alive ? 1 : 0.55 }}>
-                    <Portrait unitId={h.id} size={compact ? 40 : 48} ring={FACTION_RING[raceOf(state, h.faction)]} />
-                    <span style={{ fontWeight: 700, fontSize: 16, color: '#F3D27A' }}>{heroLabel(h)}</span>
-                  </button>
-                ))}
+                {mates.map((h) => {
+                  // A mate is not picked by a click: it has its own turn (a commander right after the main hero), and a fresh hire waits for the next round.
+                  const at = state.turnOrder.indexOf(h.id);
+                  const when = !h.alive ? null : at < 0 ? 'Rusza od następnej rundy.' : at > state.turnIndex ? 'Rusza we własnej turze, po „Zakończ turę”.' : null;
+                  return (
+                    <button key={h.id} className="btn btn-bare" data-hero-mate={h.id} title={`Karta bohatera: ${heroLabel(h)}${h.alive ? '' : ' (poległ)'}`} onClick={() => { setSheetId(h.id); if (state.rules.heroGrowth) setSheet(true); }} style={{ display: 'flex', alignItems: 'center', gap: 8, opacity: h.alive ? 1 : 0.55, textAlign: 'left' }}>
+                      <Portrait unitId={h.id} size={compact ? 40 : 48} ring={FACTION_RING[raceOf(state, h.faction)]} />
+                      <span style={{ display: 'flex', flexDirection: 'column' }}>
+                        <span style={{ fontWeight: 700, fontSize: 16, color: '#F3D27A' }}>{heroLabel(h)}</span>
+                        {when && <i data-mate-when style={{ fontSize: 13, color: '#9FB3B0' }}>{when}</i>}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             );
           })()}

@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Pod imieniem dowódcy w panelu „Drugi bohater” widać, kiedy rusza: od następnej rundy (świeżo najęty) albo we własnej turze po „Zakończ turę”; dowódcy nie wybiera się kliknięciem.":
+    "Under the commander's name in the \u201cSecond hero\u201d panel you can see when it moves: from the next round (freshly hired) or in its own turn after \u201cEnd turn\u201d; a commander is not picked with a click.",
   "Płanetnik i Orzeł Stepowy Łowca dostali w karczmie po kilka własnych imion, więc dowódca nie nazywa się już „Płanetnik, Płanetnik”.":
     "The Planetnik and the Steppe Eagle Hunter got a few names of their own in the tavern, so a commander is no longer called \u201cPlanetnik, Planetnik\u201d.",
   "Instrukcja wyjaśnia, że siedlisko należy do całej frakcji: działa w każdej jej osadzie, także zdobytej później, a zwykłe budynki stawia się w każdej osadzie osobno.":
