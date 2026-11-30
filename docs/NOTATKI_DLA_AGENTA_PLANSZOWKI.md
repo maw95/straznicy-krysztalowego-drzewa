@@ -890,7 +890,7 @@ Połowa spotkań i obrońców neutralnych osad to pomocnicy jednej wolnej frakcj
 
 ## 29. Miejsce przy stole nie daje przywilejów (30.11.2026, backlog 105 A, zgoda autora, tylko wersja cyfrowa)
 
-- Dotyczy Potyczki dwóch stron w celach, w których strony grają tak samo: Kontrola, Podbój, Relikt, Boss, Artefakt (`evenRivalry` w `teams.ts`).
+- Dotyczy Potyczki dwóch stron w celach, w których strony grają tak samo: Kontrola, Podbój, Relikt, Boss, Artefakt (`evenRivalry` w `teams.ts`). Także scenariuszy kampanii z tymi celami (decyzja autora 30.11: zostawić; bot w miejscu gracza wygrywa 47,9% zamiast 43,9%).
 - **Strona bez żywych bohaterów przegrywa niezależnie od miejsca** (dotąd tylko pierwsza). Gdy ostatni bohaterowie obu stron padną w jednej bitwie, wygrywa zwycięzca bitwy, a przy remisie w bitwie druga strona (slot `horde`, jak w sekcji 0 „Śmierć bohaterów i koniec gry”).
 - **Pierwsza strona nie dostaje skarbów startowych mapy** (długa i większe mapy); usunięty też wpis strojenia, który dawał jej skarb w Kontroli na mapach krótkiej i średniej.
 - **Druga strona nie dostaje +1 PD za rundę** (`GROWTH.hordeRoundXp`; decyzja autora 30.11 po pomiarze, backlog 105 A2). Z premią pierwsza strona wygrywała w Kontroli, Podboju, Relikcie, Bossie i Artefakcie 47 / 40 / 37 / 48 / 47%, bez niej 49 / 54 / 52 / 52 / 54%.
