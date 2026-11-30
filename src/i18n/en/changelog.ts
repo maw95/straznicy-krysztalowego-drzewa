@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Podkop i odskok na pole, na którym kryje się niewidoczny wróg, odsłaniają go, zamiast kończyć się błędem.":
+    "A dig or a hop onto a cell where an unseen enemy hides now uncovers it instead of failing.",
   "Naprawione trzy błędy, które mogły zatrzymać bitwę: ruch dużej jednostki ogonem na ukrytego wroga odsłania go zamiast kończyć się błędem, miraż dużego sojusznika pojawia się tylko tam, gdzie się mieści, a Beduin pod sterami komputera nie próbuje rzutu sztyletem po ruchu w sąsiada.":
     "Fixed three bugs that could stall a battle: moving a large unit so that its tail would lie on a hidden enemy now uncovers it instead of failing, a large ally's mirage appears only where it fits, and a computer-led Bedouin no longer tries to throw a dagger at a neighbour after moving.",
   "Komputer wybiera cel dla Arkara i Strażniczki Przełęczy także pod kątem wroga stojącego za nim, którego cios też dosięgnie.":

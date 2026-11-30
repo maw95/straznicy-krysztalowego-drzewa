@@ -410,6 +410,18 @@ describe('Oznaczenie, Ukryty, rany, łup', () => {
     expect(at(done, 'drumElephant').pos).toBe(at(s, 'drumElephant').pos);
   });
 
+  it('a dig or a hop onto the cell of a veiled enemy uncovers it instead of failing', () => {
+    const s = turn(fight([['raccoonDogSpy', 'dawn', 6, 8], ['bronzeMole', 'horde', 7, 9, 99]], 1), 'bronzeMole');
+    at(s, 'raccoonDogSpy').status.veiled = true;
+    const dug = applyAction(s, { type: 'battleTeleport', to: at(s, 'raccoonDogSpy').pos! });
+    expect(at(dug, 'raccoonDogSpy').status.veiled).toBeUndefined();
+    expect(at(dug, 'bronzeMole').pos).toBe(at(s, 'bronzeMole').pos);
+    s.battle!.activation!.hop = 3;
+    const hopped = applyAction(s, { type: 'battleHop', to: at(s, 'raccoonDogSpy').pos! });
+    expect(at(hopped, 'raccoonDogSpy').status.veiled).toBeUndefined();
+    expect(at(hopped, 'bronzeMole').pos).toBe(at(s, 'bronzeMole').pos);
+  });
+
   it('Furia Ran: +1 A for every few missing Życie, at most +3', () => {
     const s = fight([['wolverine', 'dawn', 6, 8], BEAR], 1);
     const full = attackDamage(s, at(s, 'wolverine'), at(s, 'ancientBear'), false, 0);

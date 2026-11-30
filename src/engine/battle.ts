@@ -1391,23 +1391,22 @@ function recordRoll(state: GameState, att: BattleUnit, victim: BattleUnit, attac
 
 // ---------------------------------------------------------------- actions
 
+/** Ukryty: a unit that makes for the cell of a veiled enemy (it cannot see it) finds it there: the enemy is uncovered, and the move does not happen. */
+function uncoveredAt(state: GameState, u: BattleUnit, to: HexKey, range = Infinity): boolean {
+  const found = unitAt(state.battle!, to);
+  // The range of a hop or a dig counts from the nearer cell of a large unit, as in `hopCells`.
+  if (!found || !found.status.veiled || found.side === u.side || Math.min(...cellsOf(u).map((c) => distance(parseKey(c), parseKey(to)))) > range) return false;
+  unveil(state, found);
+  return true;
+}
+
 export function battleMove(state: GameState, to: HexKey, tail?: HexKey) {
   const b = state.battle!;
   const act = b.activation!;
   const u = b.units[act.unitId];
   if (act.moved || (act.attacked && !act.thrown)) throw new Error('Ta jednostka już się ruszyła.');
-  // Ukryty: a unit that walks into the cell of a veiled enemy finds it there: the Jenot is uncovered, and nobody moves.
-  const bumped = unitAt(b, to);
-  if (bumped && bumped.status.veiled && bumped.side !== u.side) {
-    unveil(state, bumped);
-    return;
-  }
-  // The same for the tail of a large unit: laid on a veiled enemy, it uncovers it, and nobody moves.
-  const underTail = tail && isLarge(state, u) ? unitAt(b, tail) : undefined;
-  if (underTail && underTail.status.veiled && underTail.side !== u.side) {
-    unveil(state, underTail);
-    return;
-  }
+  // The same for the tail of a large unit.
+  if (uncoveredAt(state, u, to) || (tail && isLarge(state, u) && uncoveredAt(state, u, tail))) return;
   const cells = reachableCells(state, u);
   let steps = cells.get(to);
   if (steps === undefined) {
@@ -1841,6 +1840,7 @@ export function battleHop(state: GameState, to: HexKey) {
   const act = b.activation!;
   const u = b.units[act.unitId];
   if (!act.hop) throw new Error('Odskok jest niedostępny.');
+  if (uncoveredAt(state, u, to, act.hop)) return;
   if (!hopCells(state, u, act.hop).includes(to)) throw new Error('Pole poza zasięgiem odskoku.');
   const before = neighboursOf(b, u);
   placeUnit(state, u, to);
@@ -1873,6 +1873,7 @@ export function battleTeleport(state: GameState, to: HexKey) {
   const b = state.battle!;
   const act = b.activation!;
   const u = b.units[act.unitId];
+  if (teleportCells(state, u).length && uncoveredAt(state, u, to, teleportRange(state, u))) return;
   if (!teleportCells(state, u).includes(to)) throw new Error('Pole poza zasięgiem teleportu.');
   const from = u.pos!;
   const ab = abilityOf(u);
