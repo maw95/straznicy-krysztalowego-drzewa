@@ -280,7 +280,7 @@ Remember defence: leave garrisons and build fortifications, especially in the go
 The level Kingdom adds a **commander** and **magic** to the Principality.
 
 ### Tavern and commander
-In a settlement you can build a **tavern** (5 gold and 3 wood). Each player hires **one commander** in it for 8 gold. There are three types to choose from: **warrior** (tough, fights in melee), **archer** (shoots from afar) and **sage** (hits weaker, but heals or weakens). The commander is a full hero: they have their own pawn and their own turn (right after the main hero), gain experience, choose skills and carry artifacts. In battle they take supports from the shared team.
+In a settlement you can build a **tavern** (5 gold and 3 wood). Each player hires **one commander** in it for 8 gold. There are three types to choose from: **warrior** (tough, fights in melee), **archer** (shoots from afar) and **sage** (hits weaker, but heals or weakens). The commander is a full hero: they have their own pawn and **share the turn with the main hero** (from the next round after hiring): click their portrait under “Second hero” or press **Tab** to lead them, and switch back the same way, in any order; each keeps their own move points, and “End turn” ends the turn of both. The commander gains experience, chooses skills and carries artifacts. In battle they take supports from the shared team.
 
 A fallen commander loses their artifacts (the winner takes them) but keeps their level and skills. From the next round you can **ransom them in the tavern** for 3 gold plus 2 gold per level of theirs, provided your main hero is alive. **The main hero's death is final**, but if the commander is alive you play on.
 
@@ -428,7 +428,8 @@ The game is also prepared for playing with a child (from age 5):
 
 | Key | Action |
 |---|---|
-| Space / E | end the turn (on the map) |
+| Space / E | end the turn (on the map; with a commander: the turn of both heroes) |
+| Tab | lead the other hero of the turn (main hero ↔ commander) |
 | Space | end the activation (in battle) |
 | U or Ctrl+Z | undo the last step on the map |
 | F | fast-forward the bots' moves |

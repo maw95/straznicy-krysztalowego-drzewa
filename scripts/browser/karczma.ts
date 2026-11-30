@@ -1,4 +1,4 @@
-// Click check of level 5: build a tavern, hire a commander, end the round and see the commander take its own turn.
+// Click check of level 5: build a tavern, hire a commander, end the round and hand the turn to the commander with Tab.
 // Screenshot of the tavern panel -> .tmp/karczma.png. Usage: npx tsx scripts/browser/karczma.ts
 import { openGame } from './game';
 
@@ -21,12 +21,12 @@ try {
   await p.locator('.settlement-modal [data-enter]').click();
   await p.waitForTimeout(400);
   await p.locator('.settlement-bar [data-enter]').click();
-  // End turns until another hero than the main one (the commander) is the active one.
+  // End turns until the commander shares the main hero's turn, then switch to it (Tab).
   const main = await p.locator('[data-hero-name]').first().innerText().catch(() => '');
   let label = '';
   for (let i = 0; i < 12; i++) {
     label = await p.locator('[data-hero-name]').first().innerText().catch(() => '');
-    if (label && label !== main) break;
+    if (label === main && (await p.locator('[data-switchable]').count())) break;
     await p.keyboard.press('e');
     await p.waitForTimeout(400);
     // "You still have move points": confirm.
@@ -34,7 +34,10 @@ try {
     if (await yes.count()) await yes.click({ force: true }).catch(() => undefined);
     await p.waitForTimeout(2500);
   }
-  console.log('active hero:', label);
+  await p.keyboard.press('Tab');
+  await p.waitForTimeout(600);
+  label = await p.locator('[data-hero-name]').first().innerText().catch(() => '');
+  console.log('active hero after Tab:', label);
   if (game.errors.length) console.log(game.errors.join('\n'));
 } finally {
   await game.close();

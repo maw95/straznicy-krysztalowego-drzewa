@@ -6,8 +6,8 @@ import { register } from '../translate';
 register({
   "Doświadczenie za wygraną walkę zależy od siły pokonanych: słabe stwory dają mniej, strażnik z eskortą ok. 3 PD jak dotąd, boss i silna drużyna wroga więcej. Okno przed walką mówi, ile PD da zwycięstwo.":
     "Experience for a won fight depends on the strength of the beaten side: weak beasts give less, a guardian with its escort about 3 XP as before, a boss and a strong enemy team more. The window before a fight says how much XP a win gives.",
-  "Pod imieniem dowódcy w panelu „Drugi bohater” widać, kiedy rusza: od następnej rundy (świeżo najęty) albo we własnej turze po „Zakończ turę”; dowódcy nie wybiera się kliknięciem.":
-    "Under the commander's name in the \u201cSecond hero\u201d panel you can see when it moves: from the next round (freshly hired) or in its own turn after \u201cEnd turn\u201d; a commander is not picked with a click.",
+  "Bohater główny i dowódca dzielą jedną turę: kliknięcie portretu pod „Drugi bohater” albo klawisz Tab przełącza między nimi w dowolnej chwili, każdy zachowuje swoje punkty ruchu, a „Zakończ turę” kończy turę obu (ostrzega, jeśli któryś mógłby jeszcze iść). Świeżo najęty dowódca rusza od następnej rundy; jego kartę otwiera prawy przycisk.":
+    "The main hero and the commander share one turn: clicking the portrait under \u201cSecond hero\u201d or pressing Tab switches between them at any moment, each keeps its own move points, and \u201cEnd turn\u201d ends the turn of both (it warns if either could still move). A freshly hired commander moves from the next round; the right button opens its card.",
   "Dowódcy z karczmy nie mają już osobnych imion: nazywają się tak jak ich karta (np. Turzy Zagończyk, Płanetnik), bez podwójnych nazw w rodzaju „Płanetnik, Płanetnik”.":
     "Tavern commanders no longer have names of their own: they are called like their card (e.g. Aurochs Scout, Planetnik), without double names such as \u201cPlanetnik, Planetnik\u201d.",
   "Instrukcja wyjaśnia, że siedlisko należy do całej frakcji: działa w każdej jej osadzie, także zdobytej później, a zwykłe budynki stawia się w każdej osadzie osobno.":

@@ -477,12 +477,61 @@ const AUTOMATON_SEAT = 100;
 export function computeTurnOrder(state: GameState): string[] {
   const heroes = Object.values(state.heroes);
   const seatOrder = (h: HeroState) => (h.playerId ? state.players.findIndex((p) => p.id === h.playerId) : AUTOMATON_SEAT);
-  const sides = teamsOf(state).map((t) => heroes.filter((h) => h.faction === t && h.alive).sort((a, b) => seatOrder(a) - seatOrder(b)));
-  if (state.setup.mode === 'coop') return sides.flat().map((h) => h.id);
+  // A commander plays right after its player's main hero (the player switches between them freely, `switchHero`), so the order is made of the
+  // other heroes; a fallen main hero whose commander lives keeps its place for the commander.
+  const commander = (h: HeroState) => heroes.find((c) => c.secondary && c.alive && c.playerId && c.playerId === h.playerId);
+  const sides = teamsOf(state).map((t) => heroes.filter((h) => h.faction === t && !h.secondary && (h.alive || commander(h))).sort((a, b) => seatOrder(a) - seatOrder(b)));
+  const order: HeroState[] = [];
+  if (state.setup.mode === 'coop') order.push(...sides.flat());
   // Turns alternate between the teams: the first hero of each, then the second of each, and so on.
-  const out: string[] = [];
-  for (let i = 0; i < Math.max(...sides.map((s) => s.length)); i++) for (const side of sides) if (side[i]) out.push(side[i].id);
+  else for (let i = 0; i < Math.max(...sides.map((s) => s.length)); i++) for (const side of sides) if (side[i]) order.push(side[i]);
+  return order.flatMap((h) => {
+    const c = commander(h);
+    return [...(h.alive ? [h.id] : []), ...(c ? [c.id] : [])];
+  });
+}
+
+/** The heroes the active hero's player may still hand the turn to: its main hero or commander right after it in the turn order. */
+export function switchTargets(state: GameState): HeroState[] {
+  const hero = activeHero(state);
+  if (!hero?.playerId || state.phase !== 'adventure') return [];
+  const out: HeroState[] = [];
+  for (let i = state.turnIndex + 1; i < state.turnOrder.length; i++) {
+    const h = state.heroes[state.turnOrder[i]];
+    // Only a main hero and its commander share a turn (a player leading two ordinary heroes, as on level 0, plays them one after another).
+    if (h?.playerId !== hero.playerId || !(h.secondary || hero.secondary)) break;
+    if (h.alive) out.push(h);
+  }
   return out;
+}
+
+/** The active hero's turn starts: unspent points it left when its player switched away, otherwise a fresh allowance (and the scout's look). */
+function startHeroTurn(state: GameState) {
+  const hero = activeHero(state);
+  if (hero?.turnMoves !== undefined) {
+    state.movePoints = hero.turnMoves;
+    state.turnBattleDone = Boolean(hero.turnBattle);
+    delete hero.turnMoves;
+    delete hero.turnBattle;
+    return;
+  }
+  state.movePoints = moveAllowance(state);
+  state.turnBattleDone = false;
+  scoutAround(state, hero ?? undefined);
+}
+
+function switchHero(state: GameState, heroId: string) {
+  if (state.phase !== 'adventure') throw new Error('Najpierw zakończ bitwę.');
+  const hero = activeHero(state)!;
+  if (hero.offer) throw new Error('Najpierw wybierz umiejętność.');
+  if (hero.treasurePick) throw new Error('Najpierw wybierz skarb.');
+  if (!switchTargets(state).some((h) => h.id === heroId)) throw new Error('Tego bohatera nie można teraz poprowadzić.');
+  hero.turnMoves = state.movePoints;
+  if (state.turnBattleDone) hero.turnBattle = true;
+  const at = state.turnOrder.indexOf(heroId);
+  state.turnOrder[at] = hero.id;
+  state.turnOrder[state.turnIndex] = heroId;
+  startHeroTurn(state);
 }
 
 // ------------------------------------------------------------------ queries
@@ -920,6 +969,14 @@ function endTurn(state: GameState) {
   // (One that took over a turn already spent on a battle waits for its own next turn.)
   const hero = activeHero(state);
   if (hero?.entering && !state.turnBattleDone) enterBoard(state, hero, hero.entering[0]);
+  // The turn ends for all the player's heroes: the ones it switched away from and the ones it did not lead yet lose this turn's moves.
+  const mates = switchTargets(state);
+  for (const h of mates) {
+    if (h.entering && !h.turnBattle) enterBoard(state, h, h.entering[0]);
+    delete h.turnMoves;
+    delete h.turnBattle;
+  }
+  if (mates.length) state.turnIndex = state.turnOrder.indexOf(mates[mates.length - 1].id);
   advanceTurn(state);
 }
 
@@ -939,9 +996,7 @@ function advanceTurn(state: GameState) {
       if (state.phase === 'over') return;
     }
   }
-  state.movePoints = moveAllowance(state);
-  state.turnBattleDone = false;
-  scoutAround(state, activeHero(state) ?? undefined);
+  startHeroTurn(state);
 }
 
 /** A hero with the skill Zwiadowca uncovers the hexes around itself at the start of its turn (and when it picks the skill). */
@@ -1578,6 +1633,9 @@ export function applyActionInPlace(state: GameState, action: Action): GameState 
       break;
     case 'endTurn':
       endTurn(state);
+      break;
+    case 'switchHero':
+      switchHero(state, action.heroId);
       break;
     case 'chooseSkill':
       if (state.phase !== 'adventure' || !activeHero(state)?.offer) throw new Error('Teraz nie wybiera się umiejętności.');

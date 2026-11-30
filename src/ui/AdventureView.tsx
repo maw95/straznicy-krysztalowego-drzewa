@@ -5,7 +5,7 @@ import { heroLabel } from '../engine/realm';
 import { shardsOf, shardTotal } from '../engine/empire';
 import { MAGIC, manaOf, maxMana, portalTarget, SPELLS } from '../engine/magic';
 import { FACTION_NAMES, itemDef, UNITS, type FactionId, type ItemKind, type TeamId } from '../engine/data';
-import { activeHero, heroesAt, hordeMayFightGuardian, isChildHero, legalHeroMoves, moveAllowance, moveBreakdown, reviveSpots, sneakMoves, gateMoves } from '../engine/game';
+import { activeHero, heroesAt, hordeMayFightGuardian, isChildHero, legalHeroMoves, moveAllowance, moveBreakdown, reviveSpots, sneakMoves, gateMoves, switchTargets } from '../engine/game';
 import { HeroGrowth, HeroSheet, PackDialog, XpIcon } from './growthUi';
 import { ChestFrame, groupTreasures, TreasureButton, TreasureSlot } from './TreasureButton';
 import { ReviveDialog } from './ReviveDialog';
@@ -630,11 +630,18 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
               <div data-hero-mates style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
                 <span style={{ fontSize: 13, letterSpacing: 1, color: '#9FB3B0' }}>DRUGI BOHATER</span>
                 {mates.map((h) => {
-                  // A mate is not picked by a click: it has its own turn (a commander right after the main hero), and a fresh hire waits for the next round.
-                  const at = state.turnOrder.indexOf(h.id);
-                  const when = !h.alive ? null : at < 0 ? 'Rusza od następnej rundy.' : at > state.turnIndex ? 'Rusza we własnej turze, po „Zakończ turę”.' : null;
+                  // The main hero and the commander share a turn: a click (or Tab) hands it to the other one; the right button shows the card.
+                  const switchable = canAct && switchTargets(state).some((x) => x.id === h.id);
+                  const card = () => { setSheetId(h.id); if (state.rules.heroGrowth) setSheet(true); };
+                  const when = switchable
+                    ? h.turnMoves === undefined ? 'Kliknij albo Tab: poprowadź (jeszcze się nie ruszał).' : `Kliknij albo Tab: poprowadź (ruch ${h.turnMoves}).`
+                    : h.alive && h.secondary && !state.turnOrder.includes(h.id) ? 'Rusza od następnej rundy.' : null;
                   return (
-                    <button key={h.id} className="btn btn-bare" data-hero-mate={h.id} title={`Karta bohatera: ${heroLabel(h)}${h.alive ? '' : ' (poległ)'}`} onClick={() => { setSheetId(h.id); if (state.rules.heroGrowth) setSheet(true); }} style={{ display: 'flex', alignItems: 'center', gap: 8, opacity: h.alive ? 1 : 0.55, textAlign: 'left' }}>
+                    <button key={h.id} className="btn btn-bare" data-hero-mate={h.id} data-switchable={switchable || undefined}
+                      title={switchable ? `Poprowadź: ${heroLabel(h)} (Tab). Prawy przycisk: karta bohatera.` : `Karta bohatera: ${heroLabel(h)}${h.alive ? '' : ' (poległ)'}`}
+                      onClick={() => (switchable ? onAction({ type: 'switchHero', heroId: h.id }) : card())}
+                      onContextMenu={(e) => { e.preventDefault(); card(); }}
+                      style={{ display: 'flex', alignItems: 'center', gap: 8, opacity: h.alive ? 1 : 0.55, textAlign: 'left' }}>
                       <Portrait unitId={h.id} size={compact ? 40 : 48} ring={FACTION_RING[raceOf(state, h.faction)]} />
                       <span style={{ display: 'flex', flexDirection: 'column' }}>
                         <span style={{ fontWeight: 700, fontSize: 16, color: '#F3D27A' }}>{heroLabel(h)}</span>

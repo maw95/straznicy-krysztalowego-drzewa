@@ -13,7 +13,7 @@ import { heroLabel } from '../engine/realm';
 import { chooseAction } from '../engine/ai';
 import { describeAction } from './hint';
 import { FACTION_NAMES, UNITS, type FactionId, type TeamId, type ItemKind } from '../engine/data';
-import { activeHero, applyAction, createGame, currentActor, legalHeroMoves } from '../engine/game';
+import { activeHero, applyAction, createGame, currentActor, legalHeroMoves, switchTargets } from '../engine/game';
 import { fogView, redactHidden } from '../engine/hidden';
 import { logVisibleTo } from '../engine/log';
 import { hideOwnTraps, trapSecrecyOn, trapVeilFor } from './trapVeil';
@@ -513,9 +513,17 @@ export function App() {
   const humanAction = useCallback(
     (a: Action) => {
       const g = gameRef.current;
-      if (g && a.type === 'endTurn' && g.movePoints > 0 && legalHeroMoves(g).some((m) => m.kind === 'move')) {
-        setConfirm({ text: `Masz jeszcze ${g.movePoints} punkt(y) ruchu. Zakończyć turę?`, yes: 'Zakończ turę', onYes: () => dispatch(a) });
-        return;
+      if (g && a.type === 'endTurn') {
+        // The turn ends for the main hero and the commander together: name every one of them that could still move.
+        const left = [
+          ...(g.movePoints > 0 && legalHeroMoves(g).some((m) => m.kind === 'move') ? [`${heroLabel(activeHero(g)!)}: ${g.movePoints}`] : []),
+          ...switchTargets(g).filter((h) => h.turnMoves !== 0).map((h) => (h.turnMoves === undefined ? `${heroLabel(h)}: jeszcze się nie ruszał` : `${heroLabel(h)}: ${h.turnMoves}`)),
+        ];
+        if (left.length) {
+          const text = switchTargets(g).length ? `Zostały punkty ruchu (${left.join('; ')}). Zakończyć turę obu bohaterów?` : `Masz jeszcze ${g.movePoints} punkt(y) ruchu. Zakończyć turę?`;
+          setConfirm({ text, yes: 'Zakończ turę', onYes: () => dispatch(a) });
+          return;
+        }
       }
       dispatch(a);
     },
@@ -780,6 +788,14 @@ export function App() {
       else if ((k === ' ' || k === 'e') && gameRef.current?.phase === 'adventure' && humanTurnRef.current) {
         e.preventDefault();
         ks.humanAction({ type: 'endTurn' });
+      }
+      // Tab: lead the other hero of the turn (the main hero or the commander).
+      else if (k === 'tab' && gameRef.current?.phase === 'adventure' && humanTurnRef.current) {
+        const next = switchTargets(gameRef.current)[0];
+        if (next) {
+          e.preventDefault();
+          ks.humanAction({ type: 'switchHero', heroId: next.id });
+        }
       }
     };
     window.addEventListener('keydown', onKey);

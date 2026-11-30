@@ -346,6 +346,9 @@ export interface HeroState {
   placeGoldPaid?: true;
   /** Level 5: a commander hired in a tavern (the player's second hero); `fallen` is the round it fell in (it can be ransomed later). */
   secondary?: true;
+  /** This turn: the move points and the battle flag a hero left when its player switched to another hero (`switchHero`); missing = it has not acted. */
+  turnMoves?: number;
+  turnBattle?: true;
   fallen?: number;
   /** Ostoja Wędrówek (the Herds): the round the hero last jumped between settlements (once a round). */
   refugeRound?: number;
@@ -837,6 +840,8 @@ export interface ControlState {
 export type Action =
   | { type: 'moveHero'; to: HexKey }
   | { type: 'endTurn' }
+  /** Level 5: hand the rest of the player's turn to another of its heroes (the commander or back); each keeps its unspent move points. */
+  | { type: 'switchHero'; heroId: string }
   | { type: 'chooseSkill'; skill: SkillId }
   | { type: 'chooseTreasure'; kind: ItemKind }
   /** The active hero's gear: put on an artifact from the backpack, take one off into the backpack, hand one to an ally on a neighbouring hex. */

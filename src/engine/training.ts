@@ -77,7 +77,7 @@ export const RIGHT_CLICK_RULE = 'Jeśli czegoś nie rozumiesz, kliknij to prawym
 
 const mine = (s: GameState) => activeHero(s);
 const inBattle = (s: GameState, stages: string[]) => s.phase === 'battle' && s.battle !== null && stages.includes(s.battle.stage);
-const MAP_ACTIONS: Action['type'][] = ['moveHero', 'endTurn'];
+const MAP_ACTIONS: Action['type'][] = ['moveHero', 'endTurn', 'switchHero'];
 /** The player's actions in a fight on the arena (moving, striking, abilities, treasures, ending the move). */
 /** What a player does on the map in the free steps: walking, ending the turn, the settlements and the gear. */
 const mapPlay = (a: Action): boolean => MAP_ACTIONS.includes(a.type) || a.type.startsWith('kingdom') || a.type === 'equipArtifact' || a.type === 'unequipArtifact';
@@ -613,7 +613,7 @@ const KROLESTWO: Training = {
     {
       id: 'dwoch',
       title: 'Dwóch bohaterów',
-      text: 'Dowódca to pełny bohater: ma własny pionek i własną turę, zaraz po bohaterze głównym (od następnej rundy). Zdobywa doświadczenie i nosi artefakty, a do bitwy bierze pomocników ze wspólnej drużyny. Śmierć bohatera głównego jest ostateczna, ale z żywym dowódcą grasz dalej.',
+      text: 'Dowódca to pełny bohater z własnym pionkiem; od następnej rundy dzieli turę z bohaterem głównym. Kliknij jego portret pod „Drugi bohater” albo naciśnij Tab, żeby nim poprowadzić, i wracaj tak samo: każdy zachowuje swoje punkty ruchu, a „Zakończ turę” kończy turę obu. Zdobywa doświadczenie i nosi artefakty, a do bitwy bierze pomocników ze wspólnej drużyny. Śmierć bohatera głównego jest ostateczna, ale z żywym dowódcą grasz dalej.',
       ack: true,
       allow: (a) => inSettlement(a),
       done: (s) => s.phase === 'over',
@@ -621,7 +621,7 @@ const KROLESTWO: Training = {
     {
       id: 'strazy',
       title: 'Strażnik kryształu',
-      text: 'Ruszaj głównym bohaterem po kryształ: jego strażnik czeka na odsłoniętym polu. Idź podświetlonymi polami i zacznij bitwę. Turę dowódcy możesz po prostu zakończyć albo poprowadzić go za sobą.',
+      text: 'Ruszaj głównym bohaterem po kryształ: jego strażnik czeka na odsłoniętym polu. Idź podświetlonymi polami i zacznij bitwę. Dowódcę możesz zostawić w osadzie albo poprowadzić go za sobą (Tab).',
       target: nextStep,
       allow: (a) => mapPlay(a) || anyBattle(a),
       done: (s) => s.phase !== 'adventure' || mine(s)?.crystals.length !== 0,

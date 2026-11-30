@@ -7,7 +7,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 ## W przygotowaniu
 
 - Doświadczenie za wygraną walkę zależy od siły pokonanych: słabe stwory dają mniej, strażnik z eskortą ok. 3 PD jak dotąd, boss i silna drużyna wroga więcej. Okno przed walką mówi, ile PD da zwycięstwo.
-- Pod imieniem dowódcy w panelu „Drugi bohater” widać, kiedy rusza: od następnej rundy (świeżo najęty) albo we własnej turze po „Zakończ turę”; dowódcy nie wybiera się kliknięciem.
+- Bohater główny i dowódca dzielą jedną turę: kliknięcie portretu pod „Drugi bohater” albo klawisz Tab przełącza między nimi w dowolnej chwili, każdy zachowuje swoje punkty ruchu, a „Zakończ turę” kończy turę obu (ostrzega, jeśli któryś mógłby jeszcze iść). Świeżo najęty dowódca rusza od następnej rundy; jego kartę otwiera prawy przycisk.
 - Dowódcy z karczmy nie mają już osobnych imion: nazywają się tak jak ich karta (np. Turzy Zagończyk, Płanetnik), bez podwójnych nazw w rodzaju „Płanetnik, Płanetnik”.
 - Instrukcja wyjaśnia, że siedlisko należy do całej frakcji: działa w każdej jej osadzie, także zdobytej później, a zwykłe budynki stawia się w każdej osadzie osobno.
 - Duża jednostka (np. Nosorożec Bojowy) po kliknięciu wroga ustawia się tak, jak pokazał podgląd, i od razu uderza; dotąd gra obracała ją ogonem do wroga, jednostka nie sięgała celu i jej aktywacja kończyła się bez ataku.

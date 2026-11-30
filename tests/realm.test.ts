@@ -1,7 +1,7 @@
 // Level 5 "Królestwo": the second hero. A commander is hired in a tavern, moves and fights as a hero of its player, and can be bought back when it falls.
 
 import { describe, expect, it } from 'vitest';
-import { activeHero, applyAction, createGame, computeTurnOrder } from '../src/engine/game';
+import { activeHero, applyAction, createGame, computeTurnOrder, switchTargets } from '../src/engine/game';
 import { buildingsOf, settlementAt } from '../src/engine/kingdom';
 import { COMMANDERS, commanderOf, freeCommanders, mayRansom, ransomPrice, REALM } from '../src/engine/realm';
 import { ARTIFACTS } from '../src/engine/sites';
@@ -22,6 +22,11 @@ const home = (s: GameState) => settlementAt(s, Object.values(s.tiles).find((t) =
 const pass = (s: GameState): GameState => {
   const h = activeHero(s)!;
   return applyAction(s, h.offer || h.treasurePick || s.kingdom?.chest ? chooseAction(s)! : { type: 'endTurn' });
+};
+/** Plays on until `id` leads: its player switches to it when it shares the turn with the active hero (a main hero and its commander). */
+const toHero = (s: GameState, id: string): GameState => {
+  while (activeHero(s)!.id !== id) s = switchTargets(s).some((h) => h.id === id) ? applyAction(s, { type: 'switchHero', heroId: id }) : pass(s);
+  return s;
 };
 const endRound = (s: GameState): GameState => {
   const round = s.round;
@@ -52,8 +57,8 @@ describe('level 5: the tavern and the commander', () => {
     s = endRound(s);
     expect(s.turnOrder).toContain('dawnHuntress');
     expect(computeTurnOrder(s).filter((id) => s.heroes[id].playerId === 'p1')).toHaveLength(2);
-    // Its turn comes and it is its player's to move.
-    while (activeHero(s)!.id !== 'dawnHuntress') s = pass(s);
+    // It plays right after its main hero, and its player may switch to it.
+    s = toHero(s, 'dawnHuntress');
     expect(activeHero(s)!.playerId).toBe('p1');
   });
 
@@ -67,13 +72,56 @@ describe('level 5: the tavern and the commander', () => {
   });
 });
 
+describe('level 5: one turn for the main hero and the commander', () => {
+  /** The round after hiring, with the main hero to move. */
+  const ready = (): GameState => {
+    let s = game();
+    s = applyAction(s, { type: 'kingdomHire', settlementId: home(s).id, unitId: COMMANDERS.dawn.warrior });
+    return toHero(endRound(s), 'goldDragon');
+  };
+
+  it('puts the commander right after its main hero, before the enemy', () => {
+    const s = ready();
+    const order = s.turnOrder;
+    expect(order.indexOf('dawnKnight')).toBe(order.indexOf('goldDragon') + 1);
+    expect(switchTargets(s).map((h) => h.id)).toEqual(['dawnKnight']);
+  });
+
+  it('switches back and forth, each hero keeping its unspent move points', () => {
+    let s = ready();
+    s.movePoints = 2;
+    s = applyAction(s, { type: 'switchHero', heroId: 'dawnKnight' });
+    expect(activeHero(s)!.id).toBe('dawnKnight');
+    const fresh = s.movePoints;
+    expect(fresh).toBeGreaterThan(0);
+    s.movePoints = fresh - 1;
+    s = applyAction(s, { type: 'switchHero', heroId: 'goldDragon' });
+    expect(activeHero(s)!.id).toBe('goldDragon');
+    expect(s.movePoints).toBe(2);
+    s = applyAction(s, { type: 'switchHero', heroId: 'dawnKnight' });
+    expect(s.movePoints).toBe(fresh - 1);
+  });
+
+  it('ends the turn of both heroes at once', () => {
+    let s = ready();
+    s = applyAction(s, { type: 'endTurn' });
+    expect(activeHero(s)!.faction).toBe('horde');
+    expect(s.heroes.goldDragon.turnMoves).toBeUndefined();
+  });
+
+  it('switches only to a hero of the same player that shares the turn', () => {
+    const s = ready();
+    expect(() => applyAction(s, { type: 'switchHero', heroId: 'werewolfLord' })).toThrow(/nie można/);
+  });
+});
+
 describe('level 5: a fallen commander', () => {
   /** A commander that has just fallen in a battle with the Horde's hero (the engine's own aftermath: the battle is set up and its units killed by hand). */
   const fallen = (): GameState => {
     let s = game();
     s = applyAction(s, { type: 'kingdomHire', settlementId: home(s).id, unitId: COMMANDERS.dawn.warrior });
     s = endRound(s);
-    while (activeHero(s)!.id !== 'dawnKnight') s = pass(s);
+    s = toHero(s, 'dawnKnight');
     const c = s.heroes.dawnKnight;
     c.gear = { [ARTIFACTS[0].slot]: ARTIFACTS[0].id };
     const foe = s.heroes.werewolfLord;

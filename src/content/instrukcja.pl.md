@@ -280,7 +280,7 @@ Pamiętaj o obronie: zostawiaj garnizony i buduj umocnienia, zwłaszcza w celu P
 Poziom Królestwo dodaje do Księstwa **dowódcę** i **magię**.
 
 ### Karczma i dowódca
-W osadzie można postawić **karczmę** (5 zł i 3 drewna). Każdy gracz najmuje w niej **jednego dowódcę** za 8 zł. Do wyboru są trzy typy: **wojownik** (twardy, walczy wręcz), **łucznik** (strzela z daleka) i **mędrzec** (słabiej bije, ale leczy albo osłabia). Dowódca jest pełnym bohaterem: ma własny pionek i własną turę (zaraz po bohaterze głównym), zdobywa doświadczenie, wybiera umiejętności i nosi artefakty. Do bitwy bierze pomocników ze wspólnej drużyny.
+W osadzie można postawić **karczmę** (5 zł i 3 drewna). Każdy gracz najmuje w niej **jednego dowódcę** za 8 zł. Do wyboru są trzy typy: **wojownik** (twardy, walczy wręcz), **łucznik** (strzela z daleka) i **mędrzec** (słabiej bije, ale leczy albo osłabia). Dowódca jest pełnym bohaterem: ma własny pionek i **dzieli turę z bohaterem głównym** (od następnej rundy po najęciu): kliknij jego portret pod „Drugi bohater” albo naciśnij **Tab**, żeby nim poprowadzić, i wracaj tak samo, w dowolnej kolejności; każdy zachowuje swoje punkty ruchu, a „Zakończ turę” kończy turę obu. Dowódca zdobywa doświadczenie, wybiera umiejętności i nosi artefakty. Do bitwy bierze pomocników ze wspólnej drużyny.
 
 Poległy dowódca traci artefakty (zabiera je zwycięzca), ale zachowuje poziom i umiejętności. Od następnej rundy możesz go **wykupić w karczmie** za 3 zł i 2 zł za każdy jego poziom, o ile żyje twój bohater główny. **Śmierć bohatera głównego jest ostateczna**, ale jeśli żyje dowódca, grasz dalej.
 
@@ -428,7 +428,8 @@ Gra jest przygotowana także do grania z dzieckiem (od 5 lat):
 
 | Klawisz | Działanie |
 |---|---|
-| Spacja / E | zakończ turę (na mapie) |
+| Spacja / E | zakończ turę (na mapie; z dowódcą: turę obu bohaterów) |
+| Tab | poprowadź drugiego bohatera tej tury (bohater główny ↔ dowódca) |
 | Spacja | zakończ aktywację (w bitwie) |
 | U lub Ctrl+Z | cofnij ostatni krok na mapie |
 | F | przewiń ruchy botów |
