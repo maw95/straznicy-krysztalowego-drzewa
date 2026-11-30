@@ -201,10 +201,6 @@ export function alliesOf(b: BattleState, u: BattleUnit): BattleUnit[] {
   return livingUnits(b).filter((o) => o.side === u.side && o.id !== u.id && !o.status.mirage);
 }
 
-export function activeUnit(b: BattleState): BattleUnit | null {
-  return b.activation ? b.units[b.activation.unitId] : null;
-}
-
 export function unitSpeed(u: BattleUnit): number {
   return battleStats(u.defId, u.digital, u.scale, u.hpScale, u.arena, u.bonusShare).speed + u.status.battleSpeedBonus + (u.status.auraSpeed ?? 0) - (u.status.auraChill ?? 0) - (u.status.frost ?? 0) * (u.status.frostSlow ?? 0);
 }

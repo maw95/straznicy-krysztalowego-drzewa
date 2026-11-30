@@ -3598,8 +3598,7 @@
         "public/assets/ikony/mapa/studnia.webp",
         "public/assets/ikony/mapa/skladnica.webp",
         "public/assets/ikony/mapa/odlamek.webp",
-        "public/assets/ikony/mapa/karczma.webp",
-        "public/assets/ikony/mapa/wieza_maga.webp"
+        "public/assets/ikony/mapa/karczma.webp"
       ],
       "typ": "ikony mapy: młyn, Studnia Wędrowców, Leśna składnica (poziom 4) oraz na zapas: Odłamek Pierwotnej Iskry (poziom 6), karczma i wieża maga (poziom 5)",
       "opis": "Jeden arkusz 1536x1024 z sześcioma medalami w siatce 3x2 na czarnym tle, referencja stylu: ikona tartaku; pocięty skryptem scripts/assets/arkusz.py (256 px, WebP z przezroczystością). Prompt: 'A sheet of six separate round medal icons for a fantasy strategy game map ... inside the same thick ornate golden ring as the reference icon': wiatrak z workami mąki, kamienna studnia z daszkiem, wiata z kłodami i workami rudy, świetlisty odłamek kryształu nad postumentem, karczma z szyldem kufla, wieża maga z runą i księgą.",
@@ -3715,7 +3714,7 @@
       "id": "poziomy4-6/ikony-i-wieze",
       "pliki": [
         "public/assets/ui/menu/podboj.webp", "public/assets/ui/menu/krolestwo.webp", "public/assets/ui/menu/imperium.webp", "public/assets/ui/menu/relikt.webp",
-        "public/assets/ikony/frakcje/blask_switu.webp", "public/assets/ikony/frakcje/zadza_krwi.webp", "public/assets/ikony/frakcje/garnizon.webp", "public/assets/ikony/frakcje/siedlisko.webp",
+        "public/assets/ikony/frakcje/garnizon.webp", "public/assets/ikony/frakcje/siedlisko.webp",
         "public/assets/osady/dawn_magic2.webp", "public/assets/osady/horde_magic2.webp"
       ],
       "typ": "karty kreatora (cel Podbój, poziom Królestwo, poziom Imperium, cel Relikt), ikony mechanik frakcji, garnizonu i siedliska, rozbudowana wieża maga obu frakcji",
@@ -4883,14 +4882,7 @@
     },
     {
       "id": "ikony/drzewko-frakcji",
-      "pliki": [
-        "public/assets/ikony/drzewko/dawn_1.webp",
-        "public/assets/ikony/drzewko/dawn_2.webp",
-        "public/assets/ikony/drzewko/dawn_3.webp",
-        "public/assets/ikony/drzewko/horde_1.webp",
-        "public/assets/ikony/drzewko/horde_2.webp",
-        "public/assets/ikony/drzewko/horde_3.webp"
-      ],
+      "pliki": [],
       "typ": "ikony trzech stopni drzewka frakcji (Ciepły Świt, Dwa Promienie, Złoty Poranek; Zapach Krwi, Szał Bitewny, Uczta Zwycięzców), 96 px",
       "prompt": "A strict 3 by 2 grid of 6 round fantasy upgrade icons with thin gold rings on pure black: top row green and gold (warm sunrise over a tree; two crossing golden sunrays; golden morning sun with a crown of light); bottom row dark red and iron (wolf-like nostril sniffing a red trail; roaring orc with war paint; feast table with goblet and roasted boar under a red banner).",
       "scenario_asset": "asset_hZoUi8KffreQVV53kyZgh6nA",

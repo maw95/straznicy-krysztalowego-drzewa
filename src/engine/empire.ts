@@ -6,7 +6,7 @@
 
 import { raceOf } from './teams';
 import { byPack, FACTION_PACKS } from './factions';
-import { ABILITY, FACTION_NAMES, UNITS, type FactionId, type TeamId } from './data';
+import { FACTION_NAMES, UNITS, type FactionId, type TeamId } from './data';
 import { distance, parseKey, type HexKey } from './hex';
 import { log } from './log';
 import type { BuildingId } from './kingdom';
@@ -119,19 +119,6 @@ export const FACTION_MECHANICS = {
   pearlDustEvery: 4,
   /** Latarnia Morska: the radius (hexes) round a settlement with the lighthouse that is revealed at the start of every round, by level. */
   lighthouseRadius: [3, 5],
-};
-export const MECHANIC_NAMES: Record<FactionId, string> = byPack((p) => p.mechanic.name);
-export const MECHANIC_TEXTS: Record<FactionId, string> = {
-  dawn: `Na początku każdej rundy bitwy najciężej ranna jednostka Przymierza odzyskuje ${FACTION_MECHANICS.dawnHeal} Ż.`,
-  horde: `Gdy w bitwie ginie wróg Hordy, wszystkie jej jednostki dostają +${FACTION_MECHANICS.hordeAttack} A do końca bitwy (raz na bitwę).`,
-  clans: `Jednostka Klanu, która stoi obok co najmniej ${FACTION_MECHANICS.shieldMates[0]} sojuszników, ma −${FACTION_MECHANICS.shieldArmor} obrażeń z każdego ciosu; kolejne poziomy Sali Tarcz osłabiają ten warunek, a w szyku nie da się jej odepchnąć i kto uderza ją wręcz, traci Ż.`,
-  undead: `Na końcu każdej rundy bitwy poległy pomocnik Umarłych wstaje na arenie (jego najtańszy; bohaterowie nie wstają); liczba wstań i Ż, z którym wracają, rosną z poziomem Kurhanu.`,
-  frost: `Każdy cios jednostki Dworu nakłada na cel 1 szron; przy ${FACTION_MECHANICS.frostThreshold[0]} szronach cel zamarza (traci następną aktywację, szron znika). Kolejne poziomy Pałacu Szronu skracają próg, a zamrożony kruszeje i traci Szybkość.`,
-  free: `Przed bitwą Kompania kładzie na swojej połowie ukryte pułapki (${FACTION_MECHANICS.trapCount[0]} na pierwszym poziomie Warsztatu Sideł, więcej na kolejnych); wróg, który wejdzie na pułapkę, dostaje ${ABILITY.trapDamage} obrażeń i kończy ruch, a od trzeciego poziomu nie rusza się też do końca następnej aktywacji. Pułapek wroga nie widać, dopóki nie zadziałają.`,
-  herds: `Jednostka Stada, która przed atakiem wręcz przebiegła co najmniej ${FACTION_MECHANICS.herdsRun} pola, odpycha cel o 1 pole; cel, który w coś uderzy, dostaje obrażenia.`,
-  tides: `Raz na bitwę jednostka Bractwa przed swoją aktywacją zamienia się miejscami z sojusznikiem w zasięgu ${FACTION_MECHANICS.tideRange} pól (ranny cofa się, świeży wchodzi). Kolejne poziomy Świątyni Pływów: zamiana raz na rundę, pancerz do końca rundy dla tego, kto wszedł na miejsce rannego, i +${FACTION_MECHANICS.tideHeal} Ż dla obu po zamianie.`,
-  swarm: `Pola rozstawienia Roju i pola, na których zginęła jakakolwiek jednostka, porasta grzybnia; jednostka Roju na grzybni ma +${FACTION_MECHANICS.myceliumAttack} A. Kolejne poziomy Serca Grzybni: grzybnia także na polach, z których Rój atakował, trucizna dla wroga, który skończy ruch na grzybni, i +${FACTION_MECHANICS.myceliumHeal} Ż dla jednostki Roju na grzybni na początku jej aktywacji.`,
-  sands: `Na początku bitwy Cesarstwo stawia na swojej połowie ${FACTION_MECHANICS.mirageCount[0]} miraż: atrapę jednej ze swoich jednostek (nie bohatera), której wróg nie odróżni od prawdziwej. Atak w miraż przepada, a miraż znika; nie atakuje. Kolejne poziomy Pałacu Mirażu dają drugi miraż, zamianę miejsc jednostki z jej mirażem (raz na bitwę) i oślepianie tego, kto rozbił miraż.`,
 };
 
 /** The best level of the faction's mechanic building (Kapliczka Świtu, Jama Krwi) among the settlements it holds: 0 means it has no Blask Świtu or Żądza Krwi at all. */

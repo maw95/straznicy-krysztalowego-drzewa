@@ -4,7 +4,7 @@
 // slow, root...) stay where they are until `golden.test.ts` can watch a mechanical refactor. The Dzikie Stado use the push with a collision, the resistance to being moved, the bonus for the target's state and the taunt (docs/frakcje/herds.md).
 
 import { distance, key, line, parseKey, type HexKey } from './hex';
-import { abilityActive, abilityOf, battleFx, cellsOf, dealDamage, fitsAt, formationAnchored, freeCellNear, inLayout, nearestFreeCell, placeUnit, pushCell, scaleOf, stepOnFields, unitAt, unitDistance } from './battle';
+import { abilityActive, abilityOf, battleFx, cellsOf, dealDamage, fitsAt, formationAnchored, freeCellNear, inLayout, nearestFreeCell, placeUnit, pushCell, stepOnFields, unitAt, unitDistance } from './battle';
 import { log } from './log';
 import { supportTier, UNITS, type AbilityId, type Side } from './data';
 import { manaOf } from './magic';
@@ -217,9 +217,6 @@ export function taunter(state: GameState, u: BattleUnit): BattleUnit | null {
   const t = id ? state.battle?.units[id] : undefined;
   return t && t.alive && t.pos ? t : null;
 }
-
-/** The scale of a collision's damage in this battle (the numbers of `ABILITY` are small-scale). */
-export const collisionOf = (state: GameState, smallScale: number): number => smallScale * scaleOf(state);
 
 // ---------------------------------------------------------------- the Kingdom of the Dead: raising the fallen in the field
 

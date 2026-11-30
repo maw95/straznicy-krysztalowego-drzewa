@@ -365,11 +365,6 @@ export const BUILDING_TEXTS: Record<BuildingId, string[]> = {
 /** The coop Horde is steered by the automaton: it earns no gold and shops nowhere; reinforcements come to it instead. */
 export const isAutomaton = (state: GameState, f: TeamId): boolean => state.setup.mode === 'coop' && f === 'horde';
 
-/** A bot with this much gold walks home to spend it. */
-export const KINGDOM_BIG_PILE = 12;
-
-export const kingdomOn = (state: GameState): boolean => Boolean(state.kingdom);
-
 export const goldOf = (state: GameState, f: TeamId): number => state.kingdom?.gold[f] ?? 0;
 
 /** The settlement standing on `hex`, if any. */
@@ -1454,6 +1449,3 @@ export function autopilotAction(state: GameState, hero: HeroState): Action | nul
   const a = kingdomBotAction(state, hero);
   return a?.type === 'equipArtifact' ? a : null;
 }
-
-/** Whether a bot of this faction has something to buy in one of its settlements (a reason to walk back to it). */
-export const kingdomWish = (state: GameState, f: TeamId): Settlement | null => settlementsOf(state, f).find((s) => botPurchase(state, f, s)) ?? null;

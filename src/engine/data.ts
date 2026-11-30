@@ -884,9 +884,6 @@ export const ENCOUNTERS = {
 /** Supports a hero takes into a battle on the arena (all of them when fewer are alive). */
 export const SUPPORTS_PER_BATTLE = 2;
 
-/** A guardian's Życie in a duel on the board (one hero alone): from its duel card. */
-export const guardianDuelHp = (id: string) => UNITS[id].duel?.hp ?? UNITS[id].hp;
-
 /** The race a hero belongs to (its skills, name tables and pictures are the race's), whichever team plays it. */
 export const raceOfHero = (heroId: string): FactionId => {
   const side = UNITS[heroId]?.side;

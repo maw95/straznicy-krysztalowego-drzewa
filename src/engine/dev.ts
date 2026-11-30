@@ -2,7 +2,7 @@
 // up to it. They live apart from `applyAction` on purpose: a game that never calls them is exactly the game it was (the golden games, the server).
 // Every function changes the state it is given (the panel gives it a copy); `fightNeutral` and the scenes return the state to show.
 
-import { FACTION_HEROES, ITEMS, UNITS, type FactionId, type TeamId, type ItemKind } from './data';
+import { ITEMS, UNITS, type TeamId, type ItemKind } from './data';
 import { activeHero, applyAction, giveItem, newItem } from './game';
 import { neighborKeys } from './hex';
 import { raceOf } from './teams';
@@ -239,6 +239,3 @@ export const DEV_SCENES: DevScene[] = [
     },
   },
 ];
-
-/** The heroes of a faction, for the panel's lists. */
-export const heroesOfFaction = (faction: FactionId): string[] => FACTION_HEROES[faction];

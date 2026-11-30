@@ -9,7 +9,6 @@
 
 import { registerCustomMap, type CustomMap } from './customMaps';
 import { FACTION_HEROES, FACTION_NAMES, type FactionId, type TeamId } from './data';
-import { createGame } from './game';
 import { GROWTH } from './growth';
 import { resolveTier, withRuleset, type Tier } from './presets';
 import { raceOf, seatTable } from './teams';
@@ -152,6 +151,3 @@ export function scenarioOf(setup: Pick<SetupOptions, 'campaign'>): { campaign: C
   const scenario = campaign?.scenarios.find((s) => s.id === setup.campaign!.scenario);
   return campaign && scenario ? { campaign, scenario } : null;
 }
-
-/** For tests and tools: a game of the scenario, created. */
-export const createScenarioGame = (campaign: Campaign, scenario: Scenario, seed = 1, carry: Record<string, HeroStart> = {}) => createGame(scenarioSetup(campaign, scenario, seed, carry));
