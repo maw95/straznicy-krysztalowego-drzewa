@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Wersja angielska: przetłumaczone kilkanaście tekstów, które zostawały po polsku (m.in. dochód surowców, postęp poziomu bohatera, opis zdobywania PD, komunikaty w bitwie i przy stole).":
+    "English version: a dozen or so texts that stayed in Polish are translated (among them resource income, a hero's level progress, how XP is earned, messages in battle and at the table).",
   "Gra po polsku wczytuje się szybciej: słownik angielski (ok. 0,9 MB) pobiera się teraz tylko przy języku angielskim. Gra zainstalowana jako aplikacja (PWA) rejestruje tryb offline także przy wolnym wczytywaniu.":
     "The game in Polish loads faster: the English dictionary (about 0.9 MB) is now downloaded only for English. The game installed as an app (PWA) sets up offline play even when loading is slow.",
   "Arena 6 na 6: wyrównane frakcje (Klan wygrywał 64% bitew, Stado 41%; teraz każda frakcja 48–52%).":

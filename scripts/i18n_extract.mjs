@@ -56,7 +56,8 @@ if (process.argv[1]?.endsWith('i18n_extract.mjs')) {
     const dir = 'src/i18n/en';
     for (const f of readdirSync(dir)) {
       const src = readFileSync(join(dir, f), 'utf8');
-      for (const m of src.matchAll(/^\s*(?:'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)")\s*:/gm)) have.add(norm((m[1] ?? m[2]).replace(/\\'/g, "'").replace(/\\"/g, '"')));
+      // Every key, also the second and later ones of a line ('a': 'A', 'b': 'B').
+      for (const m of src.matchAll(/(?:^|[{,]\s*)(?:'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)")\s*:/gm)) have.add(norm((m[1] ?? m[2]).replace(/\\'/g, "'").replace(/\\"/g, '"')));
     }
     texts = Object.fromEntries(Object.entries(texts).filter(([k]) => !have.has(k)));
   }
