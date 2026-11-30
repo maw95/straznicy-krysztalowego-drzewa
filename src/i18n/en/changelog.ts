@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Komputer lepiej odskakuje po ataku (np. Pegaz, Srebrny Lis, Centaur, Wydry, Gryf): rusza tylko na bezpieczniejsze pole, a gdy takiego nie ma, zachowuje zdolność na później.":
+    "The computer hops back after an attack more wisely (e.g. Pegasus, Silver Fox, Centaur, Otters, Griffin): it moves only to a safer cell, and keeps the ability for later when there is none.",
   "Komputer przestał marnować zdolności, które mu szkodziły: ścian i tamy nie stawia przed własnymi strzelcami, nie odpycha wrogów bez potrzeby (Ściana Wody, Uderzenie Skrzydeł, Błędne Światło), nie wrzuca sojusznika samotnie przez Piaskową Bramę, a Bastia kładzie się tylko wtedy, gdy nie ma kogo uderzyć.":
     "The computer no longer wastes abilities that used to hurt it: it does not raise walls or dams in front of its own shooters, does not push enemies away without need (Wall of Water, Wing Beat, Wandering Light), does not throw an ally alone through the Sand Gate, and Bastia lies down only when she has nobody to strike.",
   "Komputer mądrzej używa przyspieszeń Dzikiego Stada (Róg Wędrówki, Skoczny Rytm, Pieśń Stepu): zachowuje je do chwili, gdy dzięki nim wojownik dosięgnie wroga.":

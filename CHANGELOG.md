@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Komputer lepiej odskakuje po ataku (np. Pegaz, Srebrny Lis, Centaur, Wydry, Gryf): rusza tylko na bezpieczniejsze pole, a gdy takiego nie ma, zachowuje zdolność na później.
 - Komputer przestał marnować zdolności, które mu szkodziły: ścian i tamy nie stawia przed własnymi strzelcami, nie odpycha wrogów bez potrzeby (Ściana Wody, Uderzenie Skrzydeł, Błędne Światło), nie wrzuca sojusznika samotnie przez Piaskową Bramę, a Bastia kładzie się tylko wtedy, gdy nie ma kogo uderzyć.
 - Komputer mądrzej używa przyspieszeń Dzikiego Stada (Róg Wędrówki, Skoczny Rytm, Pieśń Stepu): zachowuje je do chwili, gdy dzięki nim wojownik dosięgnie wroga.
 - Każda z 204 jednostek ma zmierzony potencjał bojowy: wynik ponad 400 tysięcy symulowanych pojedynków, w którym liczą się też szybkość, latanie, strzał i zdolność. Na razie to tabela do balansu; gra jeszcze z niej nie korzysta.

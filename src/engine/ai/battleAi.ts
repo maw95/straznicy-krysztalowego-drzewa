@@ -1061,8 +1061,14 @@ function planBattleAction(state: GameState): Action {
   const u = b.units[act.unitId];
   if (act.hop) {
     const threats = threatsTo(state, u);
-    const cells = hopCells(state, u, act.hop).sort((x, y) => danger(threats, footprintAt(state, u, x)) - danger(threats, footprintAt(state, u, y)) || (x < y ? -1 : 1));
-    return cells.length ? { type: 'battleHop', to: cells[0] } : { type: 'endActivation' };
+    const risk = (k: HexKey) => danger(threats, footprintAt(state, u, k));
+    const gap = (k: HexKey) => Math.min(99, ...enemiesOf(b, u).map((e) => dist2(cellsOf(e), footprintAt(state, u, k))));
+    const ranged = UNITS[u.defId].attackType === 'ranged';
+    // The safest cell; of equally safe ones a shooter takes the farthest from the enemy, a fighter the nearest.
+    const to = hopCells(state, u, act.hop).sort((x, y) => risk(x) - risk(y) || (ranged ? gap(y) - gap(x) : gap(x) - gap(y)) || (x < y ? -1 : 1))[0];
+    // A hop is taken only to a safer cell (a shooter also gets out from beside an enemy); otherwise the ability is kept.
+    const better = to && (risk(to) < risk(u.pos!) || (ranged && gap(u.pos!) === 1 && gap(to) > 1 && risk(to) <= risk(u.pos!)));
+    return better ? { type: 'battleHop', to } : { type: 'endActivation' };
   }
   // Siege: the catapult shoots as soon as it may: the gate first (the way in), then the towers.
   if (b.siege && catapultTargets(state).length) {
