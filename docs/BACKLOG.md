@@ -53,7 +53,19 @@ Zrobione punkty są usuwane (numery nie są ponownie używane, więc w kolejce s
     - **Zrobione 30.11** (commity „AI: …”): bot lepiej używa premii szybkości Stada, ścian, tamy, odpychania, Piaskowej Bramy, Czujnej Drzemki, odskoków po ataku, Lamentu, Podkopu, Przysięgi Tarczy, Skoku po Turniach i Przebicia. Żadna zdolność nie wychodzi poniżej −0,012. Tabele planszowe (`sim-tabele`) i macierz nowych frakcji (`nowe-frakcje.ts`, 120 gier) zmieniły się o kilka punktów, w granicach błędu (±9); niczego nie przestrajano.
     - *Zostają w pobliżu zera z powodów, które nie leżą w bocie:* Chwyt, Chwyt Szczęk, Kły Kapitana, Hipnoza, Zmrażający Uścisk, Skorupa, Pajęcze Sidła, Spod Piasku, Bęben Wędrówki (od −0,012 do −0,002, bierne lub drobne). Skutek 0, bo test nie ma kontekstu: Długa Noc, Mroźna Zbroja, Szklany Dzwoneczek, Kryształowa Strzała, Strzała z Soplem (szron liczy się dopiero z Pałacem Szronu lub kilkoma źródłami), Kieszonkowiec, Strzał z Gałęzi, Ładunek, Macki, Lot na Strzelców. Wilcza Rodzina: premia działa, ale Wilczyca rusza przed sojusznikami.
     - *Do decyzji autora (zasada, nie bot):* Szalony Skok (3 pola przy S 4) prawie nigdy nie sięga dalej niż zwykły ruch; ściany, tama, odpychanie i Piaskowa Brama pomagają tak rzadko, że bot ich prawie nie używa.
-  - **Warstwa 2 — potencjał w grupie.** Pomiar w składach z gry: drużyna bohatera (liczby cyfrowe, bot frakcji), grupa strażników (liczby z karty, bot neutralnych), garnizon. Osobne tabele na każdy kontekst; dopiero wtedy decyzja o `groupPower` i PD.
+  - **Warstwa 2 — potencjał w grupie. Zrobiona 30.11:** `npx tsx scripts/sim/grupa.ts [bitwy=200] [druzyna,straznicy,garnizon] [--all]` (ok. 2,5 min; wkład jednostki = wynik grupy z nią minus z jednostką odniesienia na tych samych ziarnach; `.tmp/grupa.json`). Po drodze naprawione błędy bota i silnika, które zatrzymywały bitwę (ukryty wróg pod ogonem, Podkopem i odskokiem, miraż dużej jednostki, Rzut Sztyletem strażnika).
+    - *Jak dobrze wzór tłumaczy wkład (R², 1 = w pełni):*
+
+      | kontekst | `groupPower` (dziś) | potencjał z pojedynków |
+      |---|---|---|
+      | drużyna, pomocnicy | 0,42 | 0,88 |
+      | drużyna, bohaterowie | 0,06 | 0,44 |
+      | strażnicy, pomocnicy / neutralni | 0,56 / 0,78 | 0,78 / 0,94 |
+      | garnizon | 0,21 | 0,77 |
+
+    - Wkłady w trzech kontekstach są ze sobą zgodne (korelacja 0,87–0,92). `groupPower` najbardziej nie docenia strzelców (Armata Klanów, Roje: Ćma, Żuk, Matka Grzybni), a przecenia wolnych i słabych wojowników z dużym Życiem.
+    - *Średni wkład pomocników frakcji (sama armia, bez budynków i mechanik):* w drużynie najsłabsze Stado (−0,033), Kompania (−0,001) i Przymierze (+0,004), najmocniejsi Umarli (+0,078) i Klany (+0,072); w garnizonie ten sam porządek na dole (Stado, Przymierze, Kompania); u strażników najsłabsze Cesarstwo i Przypływy. To nie jest jeszcze wynik o sile frakcji (warstwy 3–4).
+    - **Decyzja autora (czeka):** czy `groupPower` (PD za wygraną, dobór strażników) przejść na zmierzoną tabelę. Propozycje: (a) tylko PD na potencjał z pojedynków (mało ryzyka); (b) dobór strażników na wkład z kontekstu „straznicy” i ponowne strojenie `ENCOUNTER_GUARDS.tiers[].strength` przez `straznicy.ts`; (c) zostawić jak jest.
   - **Warstwa 3 — armia.** Frakcja przeciw frakcji na arenie, pełne drużyny, każdy bohater (rozbudowa `arena-frakcje.ts`).
   - **Warstwa 4 — cała gra z rozbiciem.** Pełne partie botów, każda para frakcji, kilka map, obie pozycje; te same partie z wyłączoną mechaniką frakcji i z każdym budynkiem specjalnym osobno wyłączonym. Raport: wkład jednostek, mechaniki i każdego budynku w % wygranych. Polecenie `make raport-frakcji F=<id>`.
 
