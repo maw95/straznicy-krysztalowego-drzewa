@@ -59,6 +59,13 @@ describe('wide arena', () => {
     expect(t.battle!.units.goldDragon.tail).toBe(wideCell(3, 4));
   });
 
+  it('a move action keeps the tail the player chose (the turn), so the unit can strike the enemy it walked up to', () => {
+    const s = wide([{ id: 'goldDragon', side: 'dawn', col: 5, half: 4 }, { id: 'werewolfLord', side: 'horde', col: 10, half: 4 }]);
+    s.battle!.units.goldDragon.tail = wideCell(4, 4);
+    applyActionInPlace(s, { type: 'battleMove', to: wideCell(8, 2), tail: wideCell(9, 2) });
+    expect(s.battle!.units.goldDragon.tail).toBe(wideCell(9, 2));
+  });
+
   it('needs room in the row for the tail', () => {
     const s = wide([{ id: 'goldDragon', side: 'dawn', col: 5, half: 4 }, { id: 'werewolfLord', side: 'horde', col: 10, half: 4 }]);
     const d = s.battle!.units.goldDragon;

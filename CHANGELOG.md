@@ -6,6 +6,8 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Duża jednostka (np. Nosorożec Bojowy) po kliknięciu wroga ustawia się tak, jak pokazał podgląd, i od razu uderza; dotąd gra obracała ją ogonem do wroga, jednostka nie sięgała celu i jej aktywacja kończyła się bez ataku.
+
 ## 3.4.3 — 2026-11-30
 
 - Każdy ruch w grze i ocena trudności walki (w dymku i oknie przed walką) liczą się szybciej: stan gry kopiuje się kilka razy szybciej niż dotąd. (`0daa27b`)

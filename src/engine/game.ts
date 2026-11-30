@@ -1649,7 +1649,7 @@ function applyBattleAction(state: GameState, raw: Action) {
       battleTideSwap(state, action.targetId);
       break;
     case 'battleMove':
-      battleMove(state, action.to);
+      battleMove(state, action.to, action.tail);
       break;
     case 'battleAttack':
       battleAttack(state, action.targetId, Boolean(action.useAbility), action.secondTargetId);
