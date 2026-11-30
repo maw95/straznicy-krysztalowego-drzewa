@@ -893,6 +893,7 @@ Połowa spotkań i obrońców neutralnych osad to pomocnicy jednej wolnej frakcj
 - Dotyczy Potyczki dwóch stron w celach, w których strony grają tak samo: Kontrola, Podbój, Relikt, Boss, Artefakt (`evenRivalry` w `teams.ts`).
 - **Strona bez żywych bohaterów przegrywa niezależnie od miejsca** (dotąd tylko pierwsza). Gdy ostatni bohaterowie obu stron padną w jednej bitwie, wygrywa zwycięzca bitwy, a przy remisie w bitwie druga strona (slot `horde`, jak w sekcji 0 „Śmierć bohaterów i koniec gry”).
 - **Pierwsza strona nie dostaje skarbów startowych mapy** (długa i większe mapy); usunięty też wpis strojenia, który dawał jej skarb w Kontroli na mapach krótkiej i średniej.
-- Bez zmian: +1 PD za rundę dla drugiej strony (`GROWTH.hordeRoundXp`), dodatkowa runda przewagi pierwszej strony w Kontroli (`CONTROL.dawnExtraRounds`), Kryształy, Przetrwanie, kooperacja, gry 3–4 stron.
+- **Druga strona nie dostaje +1 PD za rundę** (`GROWTH.hordeRoundXp`; decyzja autora 30.11 po pomiarze, backlog 105 A2). Z premią pierwsza strona wygrywała w Kontroli, Podboju, Relikcie, Bossie i Artefakcie 47 / 40 / 37 / 48 / 47%, bez niej 49 / 54 / 52 / 52 / 54%.
+- Bez zmian: dodatkowa runda przewagi pierwszej strony w Kontroli (`CONTROL.dawnExtraRounds`), Kryształy, Przetrwanie, kooperacja, gry 3–4 stron (tam premia PD zostaje).
 - Powód: pierwsze miejsce przegrywało przez zasady, nie przez kolejność ruchu (w Podboju na średniej mapie ok. 26% przegranych pierwszej strony po śmierci wszystkich bohaterów kończyło grę tylko jej; pomiary w BACKLOG 105).
 

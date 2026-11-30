@@ -28,7 +28,7 @@ export const ROLE_GOALS: readonly string[] = ['crystals', 'survival'];
 
 /**
  * A two-sided rivalry in a goal both sides play alike (any but the role goals): neither seat has a privilege there (no starting treasures of the map,
- * and a side that has lost all its heroes loses, whichever seat it sits in).
+ * no experience for the second side at the end of a round, and a side that has lost all its heroes loses, whichever seat it sits in).
  */
 export const evenRivalry = (state: { setup: { mode?: string; seats: Array<{ faction: TeamId; race?: FactionId }> } }, objective: string): boolean =>
   state.setup.mode === 'pvp' && teamsOf(state).length === 2 && !ROLE_GOALS.includes(objective);

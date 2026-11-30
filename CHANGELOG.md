@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Potyczka dwóch stron w celach Punkty kontrolne, Boss, Artefakt, Podbój i Relikt: druga strona nie dostaje już dodatkowego punktu doświadczenia co rundę, więc obie strony rozwijają się na tych samych zasadach.
 - Komputer w Kryształach i Przetrwaniu gra według miejsca przy stole, a nie frakcji: pierwsza strona dowolnej frakcji zbiera kryształy i niesie je do Drzewa (dotąd tego nie robiła, jeśli nie była Przymierzem), a Przymierze na drugim miejscu nie bierze już przeciwników za sojuszników.
 - Potyczka dwóch stron w celach Punkty kontrolne, Boss, Artefakt, Podbój i Relikt: miejsce przy stole nie daje już przywilejów. Przegrywa strona, która straci wszystkich bohaterów (dotąd kończyło to grę tylko dla pierwszej strony), a pierwsza strona nie dostaje już skarbów na start.
 - Komputer gra mocniej na poziomie Imperium: nie stawia już budynku mechaniki frakcji zaraz po koszarach kosztem wszystkiego innego, tylko najpierw bierze jednostki i budynki dochodu.

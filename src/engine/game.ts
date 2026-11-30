@@ -1039,7 +1039,8 @@ export function moveBreakdown(state: GameState): Array<{ label: string; points: 
 }
 
 function endRound(state: GameState) {
-  if (state.rules.heroGrowth) for (const h of Object.values(state.heroes)) if (h.faction === 'horde') awardXp(state, h, GROWTH.hordeRoundXp);
+  // The second side learns a little every round, except in a rivalry of even goals (neither seat has a privilege there).
+  if (state.rules.heroGrowth && !evenRivalry(state, objectiveOf(state))) for (const h of Object.values(state.heroes)) if (h.faction === 'horde') awardXp(state, h, GROWTH.hordeRoundXp);
   collectIncome(state);
   regenMana(state);
   const objective = OBJECTIVES[objectiveOf(state)];

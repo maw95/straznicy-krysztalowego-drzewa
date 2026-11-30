@@ -384,7 +384,7 @@ describe('games with the Swarm', () => {
     // The healing on the mycelium is rare (the fourth level of the Serce Grzybni or the Na Swojej Ziemi, and the bot raises it after the units and the
     // income), so many games: until both have been seen.
     for (let seed = 1; seed <= 160 && !(fired.has('grzybnia') && fired.has('pyłek')); seed++) {
-      const end = playOut(createGame(table(['swarm', 'horde'], 'conquest', { seed })));
+      const end = playOut(createGame(table(['horde', 'swarm'], 'conquest', { seed })));
       for (const l of end.log) {
         if (l.text.includes('na grzybni') || l.text.includes('(Grzybnia)') || l.text.includes('grzybnia')) fired.add('grzybnia');
         if (l.text.includes('Pyłek')) fired.add('pyłek');

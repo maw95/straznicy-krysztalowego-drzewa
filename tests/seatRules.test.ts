@@ -35,6 +35,12 @@ describe('a rivalry of two sides in an even goal', () => {
     expect(duel('crystals', 'long').factions.dawn.inventory.length).toBeGreaterThan(0);
   });
 
+  it('gives the second side no experience at the end of a round', () => {
+    const round = (s: GameState) => applyAction(applyAction(s, { type: 'endTurn' }), { type: 'endTurn' });
+    expect(round(duel('control')).heroes.blackDragon.xp ?? 0).toBe(0);
+    expect(round(duel('crystals')).heroes.blackDragon.xp).toBeGreaterThan(0);
+  });
+
   it('leaves the crystals as they were: the death of the second side does not end the game', () => {
     expect(afterDeaths(duel('crystals'), ['blackDragon']).phase).not.toBe('over');
   });
