@@ -367,9 +367,24 @@ export const isAutomaton = (state: GameState, f: TeamId): boolean => state.setup
 
 export const goldOf = (state: GameState, f: TeamId): number => state.kingdom?.gold[f] ?? 0;
 
+/**
+ * Settlements by hex, for each settlements record (kept off the state, so a copy of the state gets its own). Settlements are made only when the
+ * Kingdom is set up (initKingdom clears the entry as it adds them) and never move, so the index stays right; the first one on a hex wins.
+ */
+const SETTLEMENT_INDEX = new WeakMap<Record<string, Settlement>, Map<HexKey, Settlement>>();
+
 /** The settlement standing on `hex`, if any. */
-export const settlementAt = (state: GameState, hex: HexKey): Settlement | undefined =>
-  state.kingdom ? Object.values(state.kingdom.settlements).find((s) => s.at === hex) : undefined;
+export function settlementAt(state: GameState, hex: HexKey): Settlement | undefined {
+  const all = state.kingdom?.settlements;
+  if (!all) return undefined;
+  let index = SETTLEMENT_INDEX.get(all);
+  if (!index) {
+    index = new Map();
+    for (const s of Object.values(all)) if (!index.has(s.at)) index.set(s.at, s);
+    SETTLEMENT_INDEX.set(all, index);
+  }
+  return index.get(hex);
+}
 
 /** The faction's settlements. */
 export const settlementsOf = (state: GameState, f: TeamId): Settlement[] =>
@@ -456,6 +471,7 @@ export function initKingdom(state: GameState): void {
   const add = (id: string, at: HexKey, land: TeamId, owner: TeamId | null) => {
     k.settlements[id] = { id, at, land, name: nameBag[land].pop() ?? `${FACTION_NAMES[raceOf(state, land)]} ${Object.keys(k.settlements).length + 1}`, owner, buildings: empty(), bought: [], boughtEpoch: -1 };
     state.tiles[at].place = { kind: 'settlement', id };
+    SETTLEMENT_INDEX.delete(k.settlements);
   };
   // The starting settlement stands on the base (a training has no computer player: its base stays empty ground).
   const absent = (team: TeamId) => Boolean(state.setup.training) && !Object.values(state.heroes).some((h) => h.faction === team);

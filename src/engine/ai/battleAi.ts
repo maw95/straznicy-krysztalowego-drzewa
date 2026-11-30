@@ -82,7 +82,11 @@ const dist = (a: HexKey, b: HexKey) => distance(parseKey(a), parseKey(b));
 /** Iskra of the Desert Empire: how many units the bot moves after both sides deployed. */
 const FACTION_MECHANICS_REARRANGE = FACTION_MECHANICS.sparkRearrange;
 /** Shortest distance between two sets of cells: a large unit lies on two, so it is as near as its nearer cell. */
-const dist2 = (a: readonly HexKey[], b: readonly HexKey[]) => Math.min(...a.flatMap((x) => b.map((y) => dist(x, y))));
+function dist2(a: readonly HexKey[], b: readonly HexKey[]): number {
+  let best = Infinity;
+  for (const x of a) for (const y of b) best = Math.min(best, dist(x, y));
+  return best;
+}
 
 /**
  * Siege: how many steps a walker needs from each cell to the nearest enemy, around the walls still standing (units are ignored, a moat cell
@@ -312,7 +316,9 @@ function planActivation(state: GameState, u: BattleUnit): Plan {
     if (p.target && p.score > (byTarget.get(p.target.id)?.score ?? -Infinity)) byTarget.set(p.target.id, p);
   };
   const leapOnly = leapOnlyCells(state, u);
-  const mates = (cell: HexKey) => livingUnits(b, u.side).filter((x) => x.id !== u.id && dist2(cellsOf(x), plannedFootprint(state, u, cell)) === 1).length;
+  // The state does not change while the bot plans: the allies, and per cell the counts below, are worked out once.
+  const allies = livingUnits(b, u.side).filter((x) => x.id !== u.id);
+  const matesNear = (mine: readonly HexKey[]) => allies.filter((x) => dist2(cellsOf(x), mine) === 1).length;
   // Rój Puszczy: its own mycelium is worth standing on (it hits harder and heals there); the mycelium of an enemy Swarm that poisons is avoided by everyone.
   const swarm = UNITS[u.defId].side === 'swarm';
   // Bractwo Przypływu keeps its line round the turtles, and the Syrena stays out of the front.
@@ -322,7 +328,7 @@ function planActivation(state: GameState, u: BattleUnit): Plan {
   // and a Purchawka in danger keeps off its allies (the poison-immune do not mind).
   const pollen = abilityActive(state) && !b.duel;
   const doomedPuffs = pollen && !resistsPoison(state, u) ? livingUnits(b, u.side).filter((x) => x.id !== u.id && abilityOf(x) === 'puffball' && danger(threatsTo(state, x), cellsOf(x)) >= x.hp) : [];
-  const exposedMates = (mine: readonly HexKey[]) => livingUnits(b, u.side).filter((x) => x.id !== u.id && !resistsPoison(state, x) && dist2(cellsOf(x), mine) === 1).length;
+  const exposedMates = (mine: readonly HexKey[]) => allies.filter((x) => !resistsPoison(state, x) && dist2(cellsOf(x), mine) === 1).length;
   const pollenCost = (mine: readonly HexKey[]): number =>
     (doomedPuffs.filter((p) => dist2(cellsOf(p), mine) === 1).length +
       (pollen && abilityOf(u) === 'puffball' && danger(threats, mine) >= u.hp ? exposedMates(mine) : 0)) * AI_TUNING.pollenAlly;
@@ -332,6 +338,10 @@ function planActivation(state: GameState, u: BattleUnit): Plan {
     const moved = act.movedDistance + steps;
     // A large unit standing on `cell` also lies on the cell of its tail.
     const mine = plannedFootprint(state, u, cell);
+    let matesHere: number | undefined;
+    const mates = () => (matesHere ??= matesNear(mine));
+    let pollenHere: number | undefined;
+    const pollenAt = () => (pollenHere ??= pollenCost(mine));
     const risk = (danger(threats, mine) / Math.max(1, u.hp)) * caution;
     // A shooter of the digital ruleset cannot shoot after moving: from another cell it only takes a position.
     const targets = act.attacked || act.moveOnly || (cell !== u.pos && !canAttackAfterMove(state, u)) ? [] : attackTargets(state, u, cell);
@@ -363,12 +373,12 @@ function planActivation(state: GameState, u: BattleUnit): Plan {
         if (t.status.marked && t.status.marked.by === u.side && t.status.marked.round === b.round) score += 1;
         if (useAbility && abilityOf(u) === 'sleepSpores') score += targets.filter((x) => x.id !== t.id && dist2(cellsOf(x), cellsOf(t)) === 1).length * 1.2;
         // The Swarm fights on its mycelium and together (the Mrowisko and the Goliat count their neighbours already in the damage).
-        if (swarm) score += groundValue(mine) + Math.min(2, mates(cell)) * 0.3;
-        score -= pollenCost(mine);
+        if (swarm) score += groundValue(mine) + Math.min(2, mates()) * 0.3;
+        score -= pollenAt();
         // Bractwo Przypływu: the harpoon and the whirl are kept for the enemy's shooters (pulled in, or reached in their back line); the ink is worth more on a crowd.
         if (useAbility && (abilityOf(u) === 'harpoon' || abilityOf(u) === 'whirl')) score += UNITS[t.defId].attackType === 'ranged' ? 1 : -0.5;
         if (useAbility && abilityOf(u) === 'inkCloud') score += AI_TUNING.debuffBonus + targets.filter((x) => x.id !== t.id && dist2(cellsOf(x), cellsOf(t)) === 1).length * 0.8;
-        if (tides) score += Math.min(2, mates(cell)) * 0.3;
+        if (tides) score += Math.min(2, mates()) * 0.3;
         if (useAbility && abilityOf(u) === 'stinkBomb') score += targets.filter((x) => x.id !== t.id && dist2(cellsOf(x), cellsOf(t)) === 1).length * 1.2;
         if (useAbility && abilityOf(u) === 'iceBlow') score += AI_TUNING.debuffBonus * 2;
         // The Court of Everfrost puts all its blows on one target to freeze it (it does not spread the frost); the weak melee ones do not rush in.
@@ -387,7 +397,7 @@ function planActivation(state: GameState, u: BattleUnit): Plan {
         if (UNITS[u.defId].side === 'undead' && UNITS[u.defId].kind === 'hero') score -= risk * 0.5;
         if (UNITS[u.defId].side === 'undead' && ['manaReap', 'dimLight'].includes(abilityOf(u)) && UNITS[t.defId].kind === 'hero') score += 0.5;
         // The Iron Clans fight in formation: a cell next to allies is worth more (the Mur Tarcz), and a cannonade hits the neighbours of the target as well.
-        if (UNITS[u.defId].side === 'clans') score += Math.min(2, mates(cell)) * 0.4;
+        if (UNITS[u.defId].side === 'clans') score += Math.min(2, mates()) * 0.4;
         if (abilityOf(u) === 'cannonFire' || abilityOf(u) === 'hailStones') score += targets.filter((x) => x.id !== t.id && dist2(cellsOf(x), cellsOf(t)) === 1).reduce((n, x) => n + scoreHit(x, dmg), 0);
         score -= risk * (ranged ? AI_TUNING.attackRiskRanged : AI_TUNING.attackRiskMelee);
         if (ranged && targets.some((x) => dist2(cellsOf(x), mine) === 1)) score -= AI_TUNING.rangedCrowded;
@@ -403,12 +413,12 @@ function planActivation(state: GameState, u: BattleUnit): Plan {
     pos -= risk * (ranged ? AI_TUNING.moveRiskRanged : AI_TUNING.moveRiskMelee);
     // The Swarm keeps together and on its mycelium; nobody stops on the mycelium of an enemy Swarm that poisons.
     pos += groundValue(mine);
-    if (swarm) pos += Math.min(2, mates(cell)) * 0.4;
-    pos -= pollenCost(mine);
-    if (tides) pos += Math.min(2, mates(cell)) * 0.4;
+    if (swarm) pos += Math.min(2, mates()) * 0.4;
+    pos -= pollenAt();
+    if (tides) pos += Math.min(2, mates()) * 0.4;
     if (u.defId === 'sirenSinger' && nearest <= 2) pos -= 1.5;
     // The Iron Clans wait in formation: they step to a cell next to their allies, and not far from where they stand.
-    if (UNITS[u.defId].side === 'clans') pos += Math.min(2, mates(cell)) * 0.5 - steps * 0.2;
+    if (UNITS[u.defId].side === 'clans') pos += Math.min(2, mates()) * 0.5 - steps * 0.2;
     // The Court of Everfrost keeps its distance: a shooter or a witch stays out of reach.
     if (UNITS[u.defId].side === 'frost' && ranged) pos -= risk * 0.5;
     // Siege: the moat hurts and ends the turn, so a unit stops there only when it is the way in.

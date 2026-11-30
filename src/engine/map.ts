@@ -59,12 +59,14 @@ const before = (a: { cost: number; k: HexKey }, b: { cost: number; k: HexKey }) 
  * Dijkstra over map costs. `costOf` lets callers model knowledge
  * (e.g. the coop AI treats hidden hexes as cost 1). Hexes are settled cheapest first, ties by
  * key; a hex's path goes through the first settled hex that reached it at its final cost.
- * Paths are built only when read.
+ * Paths are built only when read. With `maxCost` the search stops at that cost: the hexes up to it get the same cost and path as in a
+ * full search (they depend only on hexes settled before), the farther ones are left out.
  */
 export function shortestPaths(
   tiles: Record<HexKey, Tile>,
   start: HexKey,
   costOf: (k: HexKey) => number | null,
+  maxCost = Infinity,
 ): Map<HexKey, PathResult> {
   const cost = new Map<HexKey, number>([[start, 0]]);
   const parent = new Map<HexKey, HexKey>();
@@ -101,8 +103,11 @@ export function shortestPaths(
   while (heap.length) {
     const { cost: d, k: cur } = pop();
     if (done.has(cur) || d !== cost.get(cur)) continue;
+    if (d > maxCost) break;
     done.add(cur);
-    for (const n of mapNeighbors(tiles, cur)) {
+    // The neighbours on the map, in mapNeighbors' order (without building its list for every hex).
+    for (const n of neighborKeys(cur)) {
+      if (!(n in tiles)) continue;
       const c = costOf(n);
       if (c === null) continue;
       const next = d + c;
@@ -115,7 +120,7 @@ export function shortestPaths(
     }
   }
   const out = new Map<HexKey, PathResult>();
-  for (const [k, c] of cost) out.set(k, new LazyPath(k, c, parent));
+  for (const [k, c] of cost) if (c <= maxCost) out.set(k, new LazyPath(k, c, parent));
   return out;
 }
 

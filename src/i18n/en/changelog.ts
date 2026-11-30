@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Komputer myśli szybciej (o około jedną czwartą w grach z osadami i frakcjami), a gra dokładnie tak samo jak dotąd.":
+    "The computer thinks faster (by about a quarter in games with settlements and factions) and plays exactly as before.",
   "Instrukcja w grze (Zasady i karty → Instrukcja) wczytuje się dopiero po otwarciu jej zakładki, więc sama gra startuje szybciej.":
     "The in-game manual (Rules and cards → Manual) is loaded only when its tab is opened, so the game itself starts faster.",
   "Gra wczytuje się szybciej: główny plik gry jest o jedną trzecią mniejszy, bo słownik angielski pobiera się tylko przy grze po angielsku, a tłumaczenie ekranu zapamiętuje przetłumaczone teksty.":

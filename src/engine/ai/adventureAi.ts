@@ -131,9 +131,9 @@ class Memo {
    * once per decision for each start and kind of walk (`kind` names the options).
    */
   paths(hero: HeroState, kind: string, opts: WalkOptions, from: HexKey = hero.pos): Map<HexKey, PathResult> {
-    const k = `${from}|${kind}`;
+    const k = `${from}|${kind}|${opts.maxCost ?? ''}`;
     let p = this.walks.get(k);
-    if (!p) this.walks.set(k, (p = shortestPaths(this.state.tiles, from, walkCost(this, hero, opts))));
+    if (!p) this.walks.set(k, (p = shortestPaths(this.state.tiles, from, walkCost(this, hero, opts), opts.maxCost)));
     return p;
   }
 }
@@ -149,6 +149,8 @@ interface WalkOptions {
   avoid?: (k: HexKey) => boolean;
   /** Hexes near stronger enemies cost extra (Memo.dangerCost), goals excepted. */
   danger?: boolean;
+  /** Only walks up to this cost are wanted (a short detour): the search stops there. */
+  maxCost?: number;
 }
 
 /**
@@ -851,7 +853,7 @@ function kingdomDetour(state: GameState, hero: HeroState, memo: Memo): Action | 
   for (const [hex, o] of Object.entries(k.objects ?? {})) if (state.tiles[hex].revealed && objectReady(o, state.round)) goals.set(hex, o.kind === 'store' ? 2 : 1);
   goals.delete(hero.pos);
   if (!goals.size) return null;
-  const paths = memo.paths(hero, 'kingdom', { goals: new Set(goals.keys()), avoidGuardians: true, danger: true, encounters: true });
+  const paths = memo.paths(hero, 'kingdom', { goals: new Set(goals.keys()), avoidGuardians: true, danger: true, encounters: true, maxCost: Math.max(...goals.values()) });
   let best: { cost: number; path: HexKey[] } | null = null;
   for (const [g, limit] of goals) {
     const p = paths.get(g);
@@ -872,7 +874,7 @@ function encounterDetour(state: GameState, hero: HeroState, memo: Memo): Action 
       .map((c) => c.at),
   );
   if (!goals.size) return null;
-  const paths = memo.paths(hero, 'encounter', { goals, avoidGuardians: true, danger: true, encounters: true });
+  const paths = memo.paths(hero, 'encounter', { goals, avoidGuardians: true, danger: true, encounters: true, maxCost: ENCOUNTER_BOT.maxCost });
   let best: { cost: number; path: HexKey[] } | null = null;
   for (const g of goals) {
     const p = paths.get(g);
