@@ -23,22 +23,25 @@ import { Rng } from '../../src/engine/rng';
 import { assignSlots, raceOf } from '../../src/engine/teams';
 import { DEFAULT_RULES, type GameState, type SetupOptions } from '../../src/engine/types';
 
-const GOALS = ['control', 'conquest'] as const;
+type Goal = 'control' | 'conquest' | 'relic' | 'boss' | 'artifact';
+/** SIM_GOALS and SIM_FACTIONS (comma separated) change the goals of the games and the factions of the table. Boss and Artifact: SIM_FACTIONS=dawn,horde. */
+const GOALS = (process.env.SIM_GOALS?.split(',') ?? ['control', 'conquest']) as Goal[];
 const SIZES = ['medium', 'long', 'veryLong'] as const;
 const SHAPES = ['rectangle', 'ring'] as const;
-const GOAL_NAMES = { control: 'Kontrola', conquest: 'Podbój' };
+const GOAL_NAMES: Record<Goal, string> = { control: 'Kontrola', conquest: 'Podbój', relic: 'Relikt', boss: 'Boss', artifact: 'Artefakt' };
 const SIZE_NAMES = { medium: 'Średnia', long: 'Długa', veryLong: 'Bardzo długa' };
 const SHAPE_NAMES = { rectangle: 'prostokąt', ring: 'pierścień' };
 
 /**
  * What the game number `k` of a pairing is like. Mixed radix, the seat first (it weighs most): every `BLOCK` games the seats, goals, sizes and shapes are
- * even; after 216 every combination with the heroes has been played once. Games of a pairing are rounded up to whole blocks.
+ * even; after nine blocks every combination with the heroes has been played once. Games of a pairing are rounded up to whole blocks.
  */
 function config(k: number) {
   const digit = (below: number, base: number) => Math.floor(k / below) % base;
-  return { second: digit(1, 2) === 1, goal: GOALS[digit(2, 2)], size: SIZES[digit(4, 3)], shape: SHAPES[digit(12, 2)], heroA: digit(24, 3), heroB: digit(72, 3) };
+  const g = GOALS.length;
+  return { second: digit(1, 2) === 1, goal: GOALS[digit(2, g)], size: SIZES[digit(2 * g, 3)], shape: SHAPES[digit(6 * g, 2)], heroA: digit(BLOCK, 3), heroB: digit(3 * BLOCK, 3) };
 }
-const BLOCK = 24;
+const BLOCK = 12 * GOALS.length;
 const wholeBlocks = (n: number) => Math.ceil(n / BLOCK) * BLOCK;
 
 interface Outcome {
@@ -57,7 +60,8 @@ function play(a: FactionId, b: FactionId, k: number, without: string | null, gif
   // The seed also picks the bots' unit lines (kingdom.ts), so it is drawn: its parity must not follow the configuration.
   const seed = 1 + new Rng(k * 2654435761 + PACK_IDS.indexOf(b) * 97).int(1_000_000_000);
   const setup: SetupOptions = {
-    mode: 'pvp', mapSize: c.size, battleMode: 'arena', seed, mapShape: c.shape,
+    // A level at each bot, as the game sets up a digital rivalry: these goals then take no tuning levers.
+    mode: 'pvp', mapSize: c.size, battleMode: 'arena', seed, mapShape: c.shape, seatLevels: true,
     seats: races.map((race, i) => ({ name: `${race}${i}`, faction: slots[i], race, controller: 'bot' as const, heroId: heroOf(race) })),
     rules: { ...DEFAULT_RULES, ruleset: 'digital', heroGrowth: true, kingdom: true, economy: true, realm: true, empire: true, objective: c.goal, ...(without ? { unavailable: { [a]: [without] } } : {}) },
   };
@@ -151,6 +155,11 @@ async function table(games: number, ids: FactionId[]) {
   split('Wielkość mapy', SIZES.map((x) => [SIZE_NAMES[x], (k) => config(k).size === x]));
   split('Kształt mapy', SHAPES.map((x) => [SHAPE_NAMES[x], (k) => config(k).shape === x]));
   // `second` is about the first faction of the pair; for the other one the seats are the other way round.
+  const pairs = ids.flatMap((a, i) => ids.slice(i + 1).map((b) => results.get(`${a}:${b}`)!));
+  const firstSeat = (test: (k: number) => boolean) => pct(pairs.flatMap((list) => list.flatMap((w, k) => (w === undefined || !test(k) ? [] : [config(k).second ? 1 - w : w]))));
+  console.log('\nPierwsze miejsce (% wygranych pierwszej strony, wszystkie pary)');
+  console.log(`razem ${firstSeat(() => true)}`);
+  for (const g of GOALS) console.log(`${GOAL_NAMES[g].padEnd(10)} ${firstSeat((k) => config(k).goal === g)}  |  ${SIZES.map((x) => `${SIZE_NAMES[x]} ${firstSeat((k) => config(k).goal === g && config(k).size === x)}`).join('  |  ')}`);
   console.log('\nMiejsce przy stole (% wygranych, gdy frakcja rusza pierwsza / druga)');
   for (const a of ids) {
     const seat = (first: boolean) => ids.filter((b) => b !== a).flatMap((b) => of(a, b, (k) => (config(k).second !== results.has(`${a}:${b}`)) === first));
@@ -215,7 +224,8 @@ async function main() {
   const f = PACK_IDS.find((id) => id === args[0]);
   if (args[0] && !f && Number.isNaN(Number(args[0]))) throw new Error(`Nie ma frakcji ${args[0]} (są: ${PACK_IDS.join(', ')}).`);
   const games = Number(args[f ? 1 : 0] ?? (f ? 1150 : 2000));
-  const done = f ? await faction(f, games) : await table(wholeBlocks(games), [...(process.argv.includes('--all') ? PACK_IDS : PLAYABLE_IDS)]);
+  const chosen = process.env.SIM_FACTIONS?.split(',') as FactionId[] | undefined;
+  const done = f ? await faction(f, games) : await table(wholeBlocks(games), [...(chosen ?? (process.argv.includes('--all') ? PACK_IDS : PLAYABLE_IDS))]);
   const errors = done.flatMap((d) => (d.error ? [d.error] : []));
   const failed = done.reduce((n, d) => n + d.games.filter((g) => !g).length, 0);
   if (failed) console.log(`\nGry przerwane błędem: ${failed}. Przykłady:\n  ${errors.slice(0, 8).join('\n  ')}`);
