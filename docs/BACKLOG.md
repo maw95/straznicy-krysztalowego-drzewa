@@ -46,29 +46,16 @@ Zrobione punkty są usuwane (numery nie są ponownie używane, więc w kolejce s
 
 ### Narzędzie siły frakcji (rozmowa z autorem 30.11.2026)
 
-**105. Wiarygodny pomiar siły frakcji, cztery warstwy (L; po kolei, każda warstwa osobno).** Cel: rozstrzygnąć, czy frakcje (np. Stado, Przymierze) są naprawdę słabsze, i mieć jedno polecenie dla przyszłych frakcji. Koszt tylko CPU; przebiegi < 3 min (procesy jak w `scripts/sim/potencjal.ts`).
-  - **Punkt wyjścia (30.11):** `scripts/sim/potencjal.ts` mierzy potencjał każdej z 204 jednostek w pojedynkach (1 na 1 i z tym samym sojusznikiem), tabela `src/engine/unitPotential.ts` (commit 4a6397f). Gra jej nie używa. Próba podmiany `groupPower` na sumę potencjałów wypadła źle (`straznicy.ts`: strażnicy Przypływów i Klanów za łatwi, bohater wygrywa 70–93%, Stada za trudni, 15–35%; dziś wszyscy ok. 31%), bo strażnicy frakcji walczą liczbami z karty i botem neutralnych, a pojedynek nie widzi zgrania grupy. Po warstwie 2 PD przeszły na potencjał (niżej), dobór strażników zostaje na dzisiejszym wzorze.
-  - **Warstwa 1 — bot a zdolności.** Każda jednostka z tym samym zestawem przeciwników ze zdolnością i bez niej, plus licznik, jak często bot jej używa. Lista podejrzanych zdolności (brak zysku albo strata, rzadkie użycie) i poprawki bota po kolei. Gotowe, gdy żadna zdolność nie wychodzi na minus bez powodu opisanego w raporcie.
-    - *Narzędzie gotowe 30.11:* `npx tsx scripts/sim/zdolnosci.ts [bitwy=6] [id,...]` (85 s; 24 przeciwników z tabeli potencjału, formaty: sam, z sojusznikiem, drużyna 3 na 3; te same ziarna ze zdolnością i bez; `.tmp/zdolnosci.json`). Wspólna bitwa: `scripts/sim/unitDuel.ts`.
-    - **Zrobione 30.11** (commity „AI: …”): bot lepiej używa premii szybkości Stada, ścian, tamy, odpychania, Piaskowej Bramy, Czujnej Drzemki, odskoków po ataku, Lamentu, Podkopu, Przysięgi Tarczy, Skoku po Turniach i Przebicia. Żadna zdolność nie wychodzi poniżej −0,012. Tabele planszowe (`sim-tabele`) i macierz nowych frakcji (`nowe-frakcje.ts`, 120 gier) zmieniły się o kilka punktów, w granicach błędu (±9); niczego nie przestrajano.
-    - *Zostają w pobliżu zera z powodów, które nie leżą w bocie:* Chwyt, Chwyt Szczęk, Kły Kapitana, Hipnoza, Zmrażający Uścisk, Skorupa, Pajęcze Sidła, Spod Piasku, Bęben Wędrówki (od −0,012 do −0,002, bierne lub drobne). Skutek 0, bo test nie ma kontekstu: Długa Noc, Mroźna Zbroja, Szklany Dzwoneczek, Kryształowa Strzała, Strzała z Soplem (szron liczy się dopiero z Pałacem Szronu lub kilkoma źródłami), Kieszonkowiec, Strzał z Gałęzi, Ładunek, Macki, Lot na Strzelców. Wilcza Rodzina: premia działa, ale Wilczyca rusza przed sojusznikami.
-    - *Zasady, nie bot:* ściany, tama, odpychanie i Piaskowa Brama pomagają tak rzadko, że bot ich prawie nie używa.
-  - **Warstwa 2 — potencjał w grupie. Zrobiona 30.11:** `npx tsx scripts/sim/grupa.ts [bitwy=200] [druzyna,straznicy,garnizon] [--all]` (ok. 2,5 min; wkład jednostki = wynik grupy z nią minus z jednostką odniesienia na tych samych ziarnach; `.tmp/grupa.json`). Po drodze naprawione błędy bota i silnika, które zatrzymywały bitwę (ukryty wróg pod ogonem, Podkopem i odskokiem, miraż dużej jednostki, Rzut Sztyletem strażnika).
-    - *Jak dobrze wzór tłumaczy wkład (R², 1 = w pełni):*
-
-      | kontekst | `groupPower` (dziś) | potencjał z pojedynków |
-      |---|---|---|
-      | drużyna, pomocnicy | 0,42 | 0,88 |
-      | drużyna, bohaterowie | 0,06 | 0,44 |
-      | strażnicy, pomocnicy / neutralni | 0,56 / 0,78 | 0,78 / 0,94 |
-      | garnizon | 0,21 | 0,77 |
-
-    - Wkłady w trzech kontekstach są ze sobą zgodne (korelacja 0,87–0,92). `groupPower` najbardziej nie docenia strzelców (Armata Klanów, Roje: Ćma, Żuk, Matka Grzybni), a przecenia wolnych i słabych wojowników z dużym Życiem.
-    - *Średni wkład pomocników frakcji (sama armia, bez budynków i mechanik):* w drużynie najsłabsze Stado (−0,033), Kompania (−0,001) i Przymierze (+0,004), najmocniejsi Umarli (+0,078) i Klany (+0,072); w garnizonie ten sam porządek na dole (Stado, Przymierze, Kompania); u strażników najsłabsze Cesarstwo i Przypływy. To nie jest jeszcze wynik o sile frakcji (warstwy 3–4).
-    - **Decyzja autora 30.11: (a)** tylko PD za wygraną liczy się z potencjału z pojedynków; dobór strażników zostaje na `groupPower`. Zrobione (NOTATKI §28). Szalony Skok: zasięg S + 2.
-    - **Po zakończeniu punktu 105** (i po każdej zmianie liczb jednostek): odświeżyć tabele potencjału `npx tsx scripts/sim/potencjal.ts 10 --write` (ok. 6 min).
-  - **Warstwa 3 — armia.** Frakcja przeciw frakcji na arenie, pełne drużyny, każdy bohater (rozbudowa `arena-frakcje.ts`).
-  - **Warstwa 4 — cała gra z rozbiciem.** Pełne partie botów, każda para frakcji, kilka map, obie pozycje; te same partie z wyłączoną mechaniką frakcji i z każdym budynkiem specjalnym osobno wyłączonym. Raport: wkład jednostek, mechaniki i każdego budynku w % wygranych. Polecenie `make raport-frakcji F=<id>`.
+**105. Siła frakcji: narzędzie gotowe, czekają decyzje po pomiarach (30.11).** Cztery warstwy zrobione; każdy przebieg < 3 min.
+  - **Polecenia:** `npx tsx scripts/sim/zdolnosci.ts` (czy bot dobrze używa zdolności) · `grupa.ts` (wkład jednostki w drużynie, u strażników, w garnizonie) · `arena-frakcje.ts [bitwy] [armie|3|6] [--all]` (siła armii i bohaterów) · `make raport-frakcji` (pełne gry, frakcja przeciw frakcji; `--all` w skrypcie) i `make raport-frakcji F=<id>` (wkład mechaniki, budynków, Iskry i jednostek; „za darmo” = sam efekt budynku) · po zmianie liczb jednostek `potencjal.ts 10 --write` (ok. 6 min, tabele dla PD).
+  - **Pełne gry (2016 na parę, ±1):** Klan 57,4% · Przymierze 48,7% · Stado 48,6% · Horda 48,4% · Bractwo 46,9%. **Stado i Przymierze nie są tu słabsze**; wyróżnia się mocny Klan, najsłabsze jest Bractwo.
+  - **Same armie** (bez budynków i skarbów; początek / środek / pełna): Przymierze 19 / 21 / 29%, Stado 40 / 28 / 8%, Bractwo 46 / 73 / 59%, Horda 65 / 62 / 69%, Klan 80 / 66 / 84%. Przymierze i Stado są wyraźnie słabsze jako wojsko; w grach wyrównują to mechaniki, premie cyfrowe i to, że gry kończą się przed dużymi armiami (jednostki poziomu 4+ i Iskra trafiają do 0–5% gier).
+  - **Arena:** 3 na 3 w paśmie (47–53%); 6 na 6 poza pasmem: Klan 64%, Stado 41%. Bohaterowie jednej frakcji różnią się do ±18 pkt (Przymierze: Złoty Smok 32% / Król Jednorożców 65% w 3 na 3, w 6 na 6 odwrotnie).
+  - **Do decyzji autora** (liczby z eksperymentów na tymczasowym kodzie: zmiana tylko u jednej frakcji, 8000 gier, ±1):
+    1. **Bot i budynek mechaniki:** buduje go zaraz po koszarach i do tego czasu nic innego nie kupuje. Budynek zdobyty tak obniża wygrane (Przymierze −2,0, Horda −3,4, Stado −5,8, Klan −8,2, Bractwo −11,3). Dany za darmo pomaga tylko Przymierzu (+9,0) i Hordzie (+3,9); **u Stada, Klanu i Bractwa sam efekt mechaniki nie daje nic mierzalnego** (+0,4 / +0,5 / +0,1). Po zdjęciu pierwszeństwa: Przymierze +2,0, Horda +4,2, Stado +5,5, Klan +7,6, Bractwo +11,2.
+    2. **Bot i wybór pomocników** (wzór Życie + 1,5 × Atak, do bitwy i garnizonu): trzyma słabsze jednostki startowe (bez Tarczownika, Kreta, Żabiego Skoczka lub Żółwia frakcja wygrywa o 6–11 pkt częściej). Wybór według potencjału: Klan +9,6, Bractwo +6,2, Horda +3,4, Stado −0,2, Przymierze −5,5, więc potrzebny lepszy wzór niż oba.
+    3. **Pierwsze miejsce przy stole przegrywa:** frakcja ruszająca pierwsza wygrywa 40–50% gier, druga 53–65% (nie rozdzielone: kolejność czy strona mapy).
+    4. Po 1–3: ponowne strojenie frakcji (areny 6 na 6 i bohaterów areny też).
 
 ### Starsze punkty
 
