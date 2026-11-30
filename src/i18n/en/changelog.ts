@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Komputer mądrzej używa przyspieszeń Dzikiego Stada (Róg Wędrówki, Skoczny Rytm, Pieśń Stepu): zachowuje je do chwili, gdy dzięki nim wojownik dosięgnie wroga.":
+    "The computer uses the Wild Herds' hastes (Horn of the Wandering, Bouncy Rhythm, Song of the Steppe) more wisely: it keeps them until they let a fighter reach an enemy.",
   "Doświadczenie za wygraną walkę zależy od siły pokonanych: słabe stwory dają mniej, strażnik z eskortą ok. 3 PD jak dotąd, boss i silna drużyna wroga więcej. Okno przed walką mówi, ile PD da zwycięstwo.":
     "Experience for a won fight depends on the strength of the beaten side: weak beasts give less, a guardian with its escort about 3 XP as before, a boss and a strong enemy team more. The window before a fight says how much XP a win gives.",
   "Bohater główny i dowódca dzielą jedną turę: kliknięcie portretu pod „Drugi bohater” albo klawisz Tab przełącza między nimi w dowolnej chwili, każdy zachowuje swoje punkty ruchu, a „Zakończ turę” kończy turę obu (ostrzega, jeśli któryś mógłby jeszcze iść). Świeżo najęty dowódca rusza od następnej rundy; jego kartę otwiera prawy przycisk.":

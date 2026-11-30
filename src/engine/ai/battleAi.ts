@@ -450,6 +450,18 @@ function scoreHit(t: BattleUnit, dmg: number): number {
   return (dmg / k) * (isLeader ? AI_TUNING.leaderDamage : 1) + ((t.maxHp - t.hp) / hk) * AI_TUNING.woundWeight;
 }
 
+/** Whether `extra` Szybkość lets a melee unit reach an enemy it cannot reach as it is. */
+function hasteOpensBlow(state: GameState, u: BattleUnit, extra: number): boolean {
+  if (!u.pos || UNITS[u.defId].attackType !== 'melee') return false;
+  const reaches = () => [u.pos!, ...reachableCells(state, u).keys()].some((k) => attackTargets(state, u, k).length > 0);
+  if (reaches()) return false;
+  const slow = u.status.slowNext;
+  u.status.slowNext = slow - extra;
+  const after = reaches();
+  u.status.slowNext = slow;
+  return after;
+}
+
 function freeAbility(state: GameState, u: BattleUnit): Action | null {
   if (u.abilityUsed || !abilityActive(state)) return null;
   const b = state.battle!;
@@ -463,9 +475,12 @@ function freeAbility(state: GameState, u: BattleUnit): Action | null {
     if (hurt) return { type: 'battleAbility', targetId: hurt.id };
   }
   // Dzikie Stado: the horn and the drum when the herd is together, the roar at the strongest shooter, the tremor when it shakes something loose.
-  if (ab === 'wanderHorn' && livingUnits(b, u.side).length >= 2) return { type: 'battleAbility' };
+  // A haste is kept until it opens a blow: without one it only carries a fighter into the enemy's reach first.
+  if (ab === 'wanderHorn' && livingUnits(b, u.side).some((x) => x.id !== u.id && hasteOpensBlow(state, x, ABILITY.hornHaste))) return { type: 'battleAbility' };
   if (ab === 'rhythm') {
-    const ally = livingUnits(b, u.side).filter((x) => x.id !== u.id).sort((x, y) => unitAttackBase(y) - unitAttackBase(x) || (x.id < y.id ? -1 : 1))[0];
+    const ally = livingUnits(b, u.side)
+      .filter((x) => x.id !== u.id && hasteOpensBlow(state, x, ABILITY.rhythmHaste))
+      .sort((x, y) => unitAttackBase(y) - unitAttackBase(x) || (x.id < y.id ? -1 : 1))[0];
     if (ally) return { type: 'battleAbility', targetId: ally.id };
   }
   if (ab === 'roar') {
