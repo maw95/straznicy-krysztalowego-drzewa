@@ -4,6 +4,12 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Płanetnik i Orzeł Stepowy Łowca dostali w karczmie po kilka własnych imion, więc dowódca nie nazywa się już „Płanetnik, Płanetnik”.":
+    "The Planetnik and the Steppe Eagle Hunter got a few names of their own in the tavern, so a commander is no longer called \u201cPlanetnik, Planetnik\u201d.",
+  "Instrukcja wyjaśnia, że siedlisko należy do całej frakcji: działa w każdej jej osadzie, także zdobytej później, a zwykłe budynki stawia się w każdej osadzie osobno.":
+    "The manual explains that a habitat belongs to the whole faction: it works in each of its settlements, including one captured later, while ordinary buildings are built in each settlement separately.",
+  "Duża jednostka (np. Nosorożec Bojowy) po kliknięciu wroga ustawia się tak, jak pokazał podgląd, i od razu uderza; dotąd gra obracała ją ogonem do wroga, jednostka nie sięgała celu i jej aktywacja kończyła się bez ataku.":
+    "A large unit (e.g. the War Rhino) that you send at an enemy now stands the way the preview showed and strikes at once; until now the game turned its tail towards the enemy, the unit could not reach its target and its activation ended without an attack.",
   "Każdy ruch w grze i ocena trudności walki (w dymku i oknie przed walką) liczą się szybciej: stan gry kopiuje się kilka razy szybciej niż dotąd.":
     "Every move in the game and the judgement of a fight's difficulty (in the hover note and the window before a fight) are worked out faster: the game state is copied several times faster than before.",
   "Komputer myśli szybciej (o około jedną czwartą w grach z osadami i frakcjami), a gra dokładnie tak samo jak dotąd.":

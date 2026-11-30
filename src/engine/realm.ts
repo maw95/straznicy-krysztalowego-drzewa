@@ -51,7 +51,7 @@ const NAMES: Record<string, string[]> = {
   hordeCrossbow: ['Zgrzyt', 'Szpon', 'Krzywe Oko', 'Smyk'],
   hordeShadow: ['Mroczysław', 'Popielec', 'Szept', 'Kruk'],
   aurochsScout: ['Turzysław', 'Rogoń', 'Kopytko', 'Burzan'],
-  eagleHunter: ['Łowca Wiatru'],
+  eagleHunter: ['Łowca Wiatru', 'Bystrooka', 'Pióro Burzy', 'Rarożyca'],
   wardCaptain: ['Gedymin Cichy', 'Stróż Bram', 'Rycerz Mgły', 'Wartownik Cichy'],
   clanWarrior: ['Dobromir Młot', 'Stalbrody', 'Kamienna Pięść', 'Brodacz Zbrojny'],
   mountainCrossbow: ['Kusznik Skała', 'Celnooki Durin', 'Bełt', 'Strzelec Przełęczy'],
@@ -73,7 +73,7 @@ const NAMES: Record<string, string[]> = {
   desertAstrologer: ['Gwiazdomir', 'Astrolog Siedmiu Gwiazd', 'Mędrzec Wydm', 'Szeptacz Piasków'],
   spectralArcher: ['Łuczniczka Zmierzchu', 'Cień Strzały', 'Srebrna Cięciwa', 'Dziewanna'],
   penitentMonk: ['Brat Milczek', 'Pokutnik Wawrzyn', 'Mnich Latarnik', 'Zaduszny'],
-  planetnik: ['Płanetnik'],
+  planetnik: ['Chmurosław', 'Dziad Gradowy', 'Obłocznik', 'Wichrosław'],
 };
 
 /** The name a commander gets: drawn from the game's seed, so a replay names it the same. */
