@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Gra po polsku wczytuje się szybciej: słownik angielski (ok. 0,9 MB) pobiera się teraz tylko przy języku angielskim. Gra zainstalowana jako aplikacja (PWA) rejestruje tryb offline także przy wolnym wczytywaniu.
 - Arena 6 na 6: wyrównane frakcje (Klan wygrywał 64% bitew, Stado 41%; teraz każda frakcja 48–52%).
 - Wyrównana siła frakcji w wersji cyfrowej: pomocnicy Klanu mają −2 Życia i −1 Ataku, Bractwa −1 Życia, a Stada +1 Życia względem dotychczasowych premii. W pełnych grach komputera każda frakcja wygrywa teraz 49–52% partii.
 - Wyrównane pary jednostek drugiego poziomu (wersja cyfrowa): Kowal Bitewny 9 Ż i 3 A, Szczurołak 6 Ż i 3 A, Krabolud Tarczownik 7 Ż i 3 A, Srebrny Lis 7 Ż. Dotąd przegrywały z drugą jednostką swojego poziomu.

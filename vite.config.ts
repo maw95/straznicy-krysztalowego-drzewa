@@ -50,6 +50,8 @@ export default defineConfig({
           if (id.includes('tuningAuto')) return 'tuning';
           // The English dictionary, fetched only for English (src/main.tsx).
           if (id.includes('/src/i18n/en/')) return 'english';
+          // The translator itself is used by the game in both languages: kept out of the dictionary's file (else Polish players download it too).
+          if (id.includes('/src/i18n/')) return 'i18n';
           if (id.includes('node_modules/react')) return 'react';
           return undefined;
         },

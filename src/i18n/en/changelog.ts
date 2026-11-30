@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Gra po polsku wczytuje się szybciej: słownik angielski (ok. 0,9 MB) pobiera się teraz tylko przy języku angielskim. Gra zainstalowana jako aplikacja (PWA) rejestruje tryb offline także przy wolnym wczytywaniu.":
+    "The game in Polish loads faster: the English dictionary (about 0.9 MB) is now downloaded only for English. The game installed as an app (PWA) sets up offline play even when loading is slow.",
   "Arena 6 na 6: wyrównane frakcje (Klan wygrywał 64% bitew, Stado 41%; teraz każda frakcja 48–52%).":
     "Arena 6 on 6: evened-out factions (the Clan won 64% of battles and the Herd 41%; now every faction wins 48–52%).",
   "Wyrównana siła frakcji w wersji cyfrowej: pomocnicy Klanu mają −2 Życia i −1 Ataku, Bractwa −1 Życia, a Stada +1 Życia względem dotychczasowych premii. W pełnych grach komputera każda frakcja wygrywa teraz 49–52% partii.":

@@ -21,9 +21,10 @@ export function registerPwa(): void {
     listeners.forEach((l) => l());
   });
   if (import.meta.env.DEV || !('serviceWorker' in navigator)) return;
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js?v=${encodeURIComponent(__APP_VERSION__)}`).catch(() => undefined);
-  });
+  const register = () => navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js?v=${encodeURIComponent(__APP_VERSION__)}`).catch(() => undefined);
+  // A page restored from the cache or a slow module may come after the load event: register at once then, or it never happens.
+  if (document.readyState === 'complete') register();
+  else window.addEventListener('load', register);
 }
 
 export const isStandalone = (): boolean => (typeof window.matchMedia === 'function' && window.matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches) || (navigator as { standalone?: boolean }).standalone === true;

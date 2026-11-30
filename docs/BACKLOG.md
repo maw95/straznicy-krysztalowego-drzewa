@@ -42,7 +42,7 @@ Zrobione punkty są usuwane (numery nie są ponownie używane, więc w kolejce s
 
 **102. Ręczny test wersji mobilnej (S; autor z Claude'em).** Przejść całą grę na telefonie (menu, kreator, mapa, bitwa, osada, online) i spisać usterki jako osobne punkty.
 
-**103. PWA nie działa na telefonie autora: ustalić dlaczego (S–M).** Sprawdzić manifest, service worker, HTTPS i zakres na GitHub Pages (ścieżka repo), ikony, `start_url`; zebrać od autora: telefon, przeglądarka, co dokładnie nie działa (brak „Dodaj do ekranu”, biały ekran, brak trybu offline). Service worker, manifest i podpowiedź instalacji są w kodzie; kontrola wersji protokołu z serwerem dopiero, gdy będzie potrzeba.
+**103. PWA nie działa na telefonie autora: ustalić dlaczego (S–M).** Sprawdzić manifest, service worker, HTTPS i zakres na GitHub Pages (ścieżka repo), ikony, `start_url`; zebrać od autora: telefon, przeglądarka, co dokładnie nie działa (brak „Dodaj do ekranu”, biały ekran, brak trybu offline). Service worker, manifest i podpowiedź instalacji są w kodzie; kontrola wersji protokołu z serwerem dopiero, gdy będzie potrzeba. **Sprawdzone 30.11 w nocy (Claude):** opublikowana strona serwuje `manifest.webmanifest` (application/manifest+json), `sw.js` i ikony z kodem 200, `start_url` i `scope` względne (`./`) pasują do ścieżki repo, meta dla iOS są; rejestracja service workera działa teraz także, gdy zdarzenie `load` już minęło (`src/pwa.ts`). Po stronie kodu nie widać więcej przyczyn: potrzebne dane od autora (model telefonu, przeglądarka, objaw). Przy okazji naprawione: słownik angielski był w `modulepreload` strony (tłumacz `translate.ts` wpadał do jego pliku), więc pobierał się też po polsku (`vite.config.ts`, plik `i18n`).
 
 ### Narzędzie siły frakcji (rozmowa z autorem 30.11.2026)
 
