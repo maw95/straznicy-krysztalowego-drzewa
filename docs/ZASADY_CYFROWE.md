@@ -2,7 +2,7 @@
 
 Zasady planszówki (`NOTATKI_DLA_AGENTA_PLANSZOWKI.md`) są zamrożone jako tryb „Klasyczny” (`ruleset: 'classic'`, `golden.test.ts`).
 Wszystko poniżej działa tylko przy `ruleset: 'digital'` (w kodzie: `isDigital(rules)`). Brak pola `ruleset` = klasyczny.
-Etapy rozbudowy: `ROZBUDOWA_CYFROWA.md`; kolejność prac: `MAPA_DROGOWA.md`; decyzje autora: `DECYZJE.md`.
+Etapy rozbudowy: `ROZBUDOWA_CYFROWA.md`; kolejność prac: `BACKLOG.md`; decyzje autora: `DECYZJE.md`.
 
 ## Bitwa
 

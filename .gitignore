@@ -31,3 +31,6 @@ __pycache__/
 
 # Print files made by `make druk` (large PDFs, rebuilt from the sources at any time)
 /docs/wersja_planszowa/do_druku/
+
+# Balance report made by `make sim-raport` (rebuilt at any time)
+/docs/BALANS_TABELE.html

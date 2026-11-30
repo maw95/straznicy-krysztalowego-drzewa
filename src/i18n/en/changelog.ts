@@ -4,8 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
-  "Porządki w repozytorium: ustawienia edytora i zgłoszenia błędów od testerów nie są już publikowane razem z kodem gry.":
-    "Repository clean-up: editor settings and testers' bug reports are no longer published along with the game's code.",
+  "Porządki w repozytorium: ustawienia edytora i zgłoszenia błędów od testerów nie są już publikowane razem z kodem gry; usunięte nieaktualne dokumenty.":
+    "Repository clean-up: editor settings and testers' bug reports are no longer published along with the game's code; out-of-date documents removed.",
   "Gra online: cele „Kryształy do Drzewa” i „Przetrwanie” można grać przy stole dowolnymi dwiema frakcjami; przy każdym miejscu widać jego rolę (pierwsza frakcja przy stole ratuje Drzewo albo się broni).":
     "Online play: the \"Crystals to the Tree\" and \"Survival\" goals can be played at a table by any two factions; every seat shows its role (the faction that comes first at the table saves the Tree or defends).",
   "Potyczka: cele „Kryształy do Drzewa” i „Przetrwanie” można grać dowolnymi dwiema frakcjami. Każda kolumna drużyny przy stole ma wybór herbu frakcji, a kolumny nazywają się teraz „Ratują Drzewo” i „Odprawiają rytuał” (kryształy) oraz „Obrońcy” i „Napastnicy” (przetrwanie).":

@@ -16,7 +16,7 @@ każdy nowy cel i każdą nową mechanikę, bo to dziś główny koszt rozbudowy
 Decyzja z 3.11.2026: gra „rośnie razem z dziećmi”. Najprostszy poziom jest pełnowartościowym produktem i flagą gry;
 kolejne poziomy dokładają mechaniki jako aktualizacje (każda to okazja do marketingu). Poziomy działają jako presety
 przełączników („Własne ustawienia” z instrukcji pozwalają włączać warstwy osobno). Najwyższy poziom ma być niewiele
-mniej złożony niż Heroes III, ale to cel końcowy, nie fundament (patrz `KONKURENCJA_I_FILARY.md`).
+mniej złożony niż Heroes III, ale to cel końcowy, nie fundament.
 
 1. **Przygoda** (od 5 lat): dzisiejsza gra: bez zasobów, bohater + dwa wsparcia, skarby, strażnicy, handicapy, hotseat.
 2. **Wyprawa:** poziomy bohaterów, artefakty, więcej obiektów na mapie, nowe cele i kształty map (etap 1).
@@ -25,7 +25,7 @@ mniej złożony niż Heroes III, ale to cel końcowy, nie fundament (patrz `KONK
    mechaniki frakcji (etap 2).
 5. **Legenda:** magia (czary), pełne specjalności bohaterów, zaawansowane scenariusze (blisko Heroes III).
 
-Pomysł do przemyślenia: autopilot wybranych warstw dla młodszych graczy (`KONKURENCJA_I_FILARY.md`).
+Pomysł do przemyślenia: autopilot wybranych warstw dla młodszych graczy.
 
 ## Etap 0 — porządek
 
