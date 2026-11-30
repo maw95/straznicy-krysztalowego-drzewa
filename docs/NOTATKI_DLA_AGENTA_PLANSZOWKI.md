@@ -880,6 +880,7 @@ Połowa spotkań i obrońców neutralnych osad to pomocnicy jednej wolnej frakcj
 
 - Cele „Kryształy do Drzewa” i „Przetrwanie” grają dokładnie dwie strony, ale dowolnych frakcji: pierwsza strona (slot `dawn`) zbiera kryształy / broni się, druga (slot `horde`) odprawia rytuał / atakuje falami. `checkSides` w `game.ts` sprawdza już tylko liczbę stron.
 - Kolumny przy stole: „Ratują Drzewo” / „Odprawiają rytuał” i „Obrońcy” / „Napastnicy”; każda kolumna wybiera herb frakcji. Online tak samo (`ROLE_GOALS`, `anyFactionGoal` w `teams.ts`; serwer od commita 7815765): przy stole innych frakcji pierwszą rolę bierze frakcja, która siedzi pierwsza.
+- Bot w tych dwóch celach gra według miejsca, nie frakcji (30.11, backlog 105 B): pierwsza strona dowolnej frakcji zbiera kryształy / trzyma środek, druga poluje. W pozostałych celach zachowanie bota nadal zależy od frakcji.
 
 ## 28. Szalony Skok i doświadczenie za wygraną (30.11.2026, decyzje autora, tylko wersja cyfrowa)
 

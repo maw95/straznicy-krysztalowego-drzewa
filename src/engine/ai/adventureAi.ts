@@ -2,7 +2,7 @@
 // for player seats. Both only use information visible on the map.
 
 import { fogView } from '../hidden';
-import { raceOf } from '../teams';
+import { raceOf, ROLE_GOALS, teamsOf } from '../teams';
 import { FACTION_SUPPORTS, ITEM_EFFECT, UNITS, type TeamId } from '../data';
 import { botWantsHut, buildingLevel, garrisonAt, kingdomBotAction, supportSlots, type Settlement } from '../kingdom';
 import { objectReady } from '../economy';
@@ -210,8 +210,12 @@ const huntRatio = (state: GameState) => (state.setup.battleMode === 'board' ? AI
 
 // ------------------------------------------------------------------ evil
 
-/** Bots play the Przymierze's way (collect, hold, hunt carefully) when their team plays that race, the Horda's way otherwise. */
-const isGood = (state: GameState, hero: HeroState): boolean => raceOf(state, hero.faction) === 'dawn';
+/**
+ * Bots play the Przymierze's way (collect, hold, hunt carefully) or the Horda's. In the goals with two roles the seat decides (the first side gathers
+ * and holds out, whatever its faction); elsewhere, and with more sides, the faction does.
+ */
+const isGood = (state: GameState, hero: HeroState): boolean =>
+  ROLE_GOALS.includes(objectiveOf(state)) && teamsOf(state).length === 2 ? hero.faction === 'dawn' : raceOf(state, hero.faction) === 'dawn';
 
 function evilAction(state: GameState, memo: Memo): Action {
   const hero = activeHero(state)!;
@@ -301,7 +305,7 @@ class GoodContext {
     readonly hero: HeroState,
   ) {
     this.treeK = treeOf(state);
-    this.allies = livingHeroes(state, hero.faction === 'horde' ? 'dawn' : hero.faction).filter((h) => h.id !== hero.id);
+    this.allies = livingHeroes(state, hero.faction).filter((h) => h.id !== hero.id);
     this.enemies = livingEnemies(state, hero.faction).filter((h) => !h.entering);
     this.desperate = isDesperate(state);
     this.mp = state.rules.heroMovePoints;

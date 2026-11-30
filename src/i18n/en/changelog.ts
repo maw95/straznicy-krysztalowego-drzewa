@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Komputer w Kryształach i Przetrwaniu gra według miejsca przy stole, a nie frakcji: pierwsza strona dowolnej frakcji zbiera kryształy i niesie je do Drzewa (dotąd tego nie robiła, jeśli nie była Przymierzem), a Przymierze na drugim miejscu nie bierze już przeciwników za sojuszników.":
+    "In Crystals and Survival the computer plays by its seat at the table, not by its faction: a first side of any faction gathers crystals and carries them to the Tree (until now it did not unless it was the Covenant), and the Covenant on the second seat no longer takes its opponents for allies.",
   "Potyczka dwóch stron w celach Punkty kontrolne, Boss, Artefakt, Podbój i Relikt: miejsce przy stole nie daje już przywilejów. Przegrywa strona, która straci wszystkich bohaterów (dotąd kończyło to grę tylko dla pierwszej strony), a pierwsza strona nie dostaje już skarbów na start.":
     "A two-sided Skirmish in the goals Control points, Boss, Artifact, Conquest and Relic: your seat at the table no longer gives privileges. The side that loses all its heroes loses (until now this ended the game only for the first side), and the first side no longer gets starting treasures.",
   "Komputer gra mocniej na poziomie Imperium: nie stawia już budynku mechaniki frakcji zaraz po koszarach kosztem wszystkiego innego, tylko najpierw bierze jednostki i budynki dochodu.":
