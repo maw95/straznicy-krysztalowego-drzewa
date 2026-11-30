@@ -1402,6 +1402,12 @@ export function battleMove(state: GameState, to: HexKey, tail?: HexKey) {
     unveil(state, bumped);
     return;
   }
+  // The same for the tail of a large unit: laid on a veiled enemy, it uncovers it, and nobody moves.
+  const underTail = tail && isLarge(state, u) ? unitAt(b, tail) : undefined;
+  if (underTail && underTail.status.veiled && underTail.side !== u.side) {
+    unveil(state, underTail);
+    return;
+  }
   const cells = reachableCells(state, u);
   let steps = cells.get(to);
   if (steps === undefined) {

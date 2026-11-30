@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Naprawione trzy błędy, które mogły zatrzymać bitwę: ruch dużej jednostki ogonem na ukrytego wroga odsłania go zamiast kończyć się błędem, miraż dużego sojusznika pojawia się tylko tam, gdzie się mieści, a Beduin pod sterami komputera nie próbuje rzutu sztyletem po ruchu w sąsiada.
 - Komputer wybiera cel dla Arkara i Strażniczki Przełęczy także pod kątem wroga stojącego za nim, którego cios też dosięgnie.
 - Kulan Stepowy pod sterami komputera przeskakuje przez jednostki i głazy tylko po to, by uderzyć, i nie wyrywa się już samotnie przed stado.
 - Komputer składa Przysięgę Tarczy dopiero wtedy, gdy przed końcem rundy wróg może jeszcze uderzyć któregoś z sojuszników obok Tana.

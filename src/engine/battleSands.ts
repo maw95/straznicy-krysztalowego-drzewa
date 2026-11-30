@@ -293,7 +293,9 @@ export function mirageMakeCells(state: GameState, u: BattleUnit, ally: BattleUni
   if (!u.pos || b.duel) return [];
   const obstacles = obstacleSet(b);
   const units = occupancy(b);
-  return layoutCells(b).filter((k) => !obstacles.has(k) && !units.has(k) && distance(parseKey(u.pos!), parseKey(k)) <= ABILITY.mirageReach && fitsAt(state, ally, k));
+  // The mirage is a unit of its own: the tail of a large ally's mirage cannot lie on the ally itself.
+  const copy: BattleUnit = { ...ally, pos: null, tail: undefined };
+  return layoutCells(b).filter((k) => !obstacles.has(k) && !units.has(k) && distance(parseKey(u.pos!), parseKey(k)) <= ABILITY.mirageReach && fitsAt(state, copy, k));
 }
 
 /** The allies a free ability of the Desert Empire may be used on: Piaskowa Brama (any but the Wezyr), Lustro Wydm (no heroes), Lot ze Skrzydłem (a small neighbour). */

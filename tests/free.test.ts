@@ -400,6 +400,16 @@ describe('Oznaczenie, Ukryty, rany, łup', () => {
     expect(at(done, 'ancientBear').pos).toBe(at(s, 'ancientBear').pos);
   });
 
+  it('a large unit whose tail would lie on a veiled enemy uncovers it and does not move', () => {
+    const s = turn(fight([['raccoonDogSpy', 'dawn', 6, 8], ['drumElephant', 'horde', 9, 8, 99]], 1), 'drumElephant');
+    const spy = at(s, 'raccoonDogSpy');
+    spy.status.veiled = true;
+    const { q, r } = parseKey(spy.pos!);
+    const done = applyAction(s, { type: 'battleMove', to: `${q + 1},${r}`, tail: spy.pos! });
+    expect(at(done, 'raccoonDogSpy').status.veiled).toBeUndefined();
+    expect(at(done, 'drumElephant').pos).toBe(at(s, 'drumElephant').pos);
+  });
+
   it('Furia Ran: +1 A for every few missing Życie, at most +3', () => {
     const s = fight([['wolverine', 'dawn', 6, 8], BEAR], 1);
     const full = attackDamage(s, at(s, 'wolverine'), at(s, 'ancientBear'), false, 0);

@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Naprawione trzy błędy, które mogły zatrzymać bitwę: ruch dużej jednostki ogonem na ukrytego wroga odsłania go zamiast kończyć się błędem, miraż dużego sojusznika pojawia się tylko tam, gdzie się mieści, a Beduin pod sterami komputera nie próbuje rzutu sztyletem po ruchu w sąsiada.":
+    "Fixed three bugs that could stall a battle: moving a large unit so that its tail would lie on a hidden enemy now uncovers it instead of failing, a large ally's mirage appears only where it fits, and a computer-led Bedouin no longer tries to throw a dagger at a neighbour after moving.",
   "Komputer wybiera cel dla Arkara i Strażniczki Przełęczy także pod kątem wroga stojącego za nim, którego cios też dosięgnie.":
     "The computer picks a target for Arkar and the Warden of the Pass with the enemy behind it in mind, since the blow reaches that one too.",
   "Kulan Stepowy pod sterami komputera przeskakuje przez jednostki i głazy tylko po to, by uderzyć, i nie wyrywa się już samotnie przed stado.":

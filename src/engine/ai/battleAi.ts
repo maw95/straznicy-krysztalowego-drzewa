@@ -981,7 +981,8 @@ function rulebookAction(state: GameState, u: BattleUnit): Action {
   const here = attackFrom(u.pos);
   const strike = (t: BattleUnit): Action => {
     const ab = abilityOf(u);
-    let useAbility = !u.abilityUsed && abilityActive(state) && ATTACK_ABILITIES.includes(ab) && (ab !== 'ramBlow' || ramCharged(state, u));
+    // Rzut Sztyletem is a throw before the move, never a part of a blow at a neighbour.
+    let useAbility = !u.abilityUsed && abilityActive(state) && ATTACK_ABILITIES.includes(ab) && ab !== 'daggerThrow' && (ab !== 'ramBlow' || ramCharged(state, u));
     let second: BattleUnit | null = null;
     if (useAbility && isBreath(ab)) {
       second = breathSecondTarget(state, u, t);

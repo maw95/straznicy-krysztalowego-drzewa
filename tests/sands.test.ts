@@ -12,6 +12,7 @@ import {
   isMirage,
   makeBattleUnit,
   makeMirage,
+  mirageMakeCells,
   mirageSlots,
   miragesOf,
   predictDamage,
@@ -662,3 +663,29 @@ describe('games with the Desert Empire', () => {
     expect(end.phase).toBe('over');
   });
 });
+
+describe('moves the bot may not get wrong (found by scripts/sim/grupa.ts)', () => {
+  it('every cell offered for the mirage of a large ally takes it', () => {
+    const s = turn(fight([['mirageDancer', 'dawn', 0, 8], ['roc', 'dawn', 0, 6], RAT]), 'mirageDancer');
+    // On the wide arena: the Rok lies in a row, and a cell in line with it is walled in on its far side, so only the Rok would be left for a copy's tail.
+    s.battle!.layout = 'wide';
+    Object.assign(at(s, 'roc'), { pos: '5,2', tail: '4,2' });
+    at(s, 'mirageDancer').pos = '5,3';
+    at(s, 'ratman').pos = '9,2';
+    s.battle!.obstacles = ['7,2'];
+    const cells = mirageMakeCells(s, at(s, 'mirageDancer'), at(s, 'roc'));
+    expect(cells.length).toBeGreaterThan(0);
+    for (const cell of cells) expect(() => applyAction(s, { type: 'battleAbility', targetId: 'roc', cell })).not.toThrow();
+  });
+
+  it('a Beduin led by the rulebook strikes its neighbour after a move without the dagger throw', () => {
+    const s = turn(fight([['jackalGuard', 'dawn', 6, 8], ['bedouinNomad', 'horde', 7, 9, 99]]), 'bedouinNomad');
+    s.setup.mode = 'coop';
+    s.battle!.activation!.moved = true;
+    s.battle!.activation!.acted = true;
+    const action = chooseAction(s)!;
+    expect(action).toMatchObject({ type: 'battleAttack', useAbility: false });
+    expect(() => applyAction(s, action)).not.toThrow();
+  });
+});
+
