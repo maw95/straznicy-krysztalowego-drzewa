@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Szalony Skok Żbiczki Bajdurki sięga teraz 5 pól zamiast 3, więc naprawdę pozwala doskoczyć dalej, niż dojdzie pieszo.":
+    "Wildcat Bajdurka's Mad Leap now reaches 5 cells instead of 3, so it really lets her strike farther than she can walk.",
   "Podkop i odskok na pole, na którym kryje się niewidoczny wróg, odsłaniają go, zamiast kończyć się błędem.":
     "A dig or a hop onto a cell where an unseen enemy hides now uncovers it instead of failing.",
   "Naprawione trzy błędy, które mogły zatrzymać bitwę: ruch dużej jednostki ogonem na ukrytego wroga odsłania go zamiast kończyć się błędem, miraż dużego sojusznika pojawia się tylko tam, gdzie się mieści, a Beduin pod sterami komputera nie próbuje rzutu sztyletem po ruchu w sąsiada.":

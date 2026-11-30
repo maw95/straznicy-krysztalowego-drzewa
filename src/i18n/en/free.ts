@@ -100,7 +100,7 @@ register({
   'Rąb do Kości': 'Chop to the Bone',
   'Stała: +{0} A przeciw rannym.': 'Passive: +{0} ATK against the wounded.',
   'Szalony Skok': 'Mad Leap',
-  'Raz na bitwę: skacze o {0} pola ponad jednostkami, pułapkami i przeszkodami i atakuje z +{1} A.': 'Once per battle: leaps {0} cells over units, traps and obstacles and attacks with +{1} ATK.',
+  'Raz na bitwę: skacze o {0} pól ponad jednostkami, pułapkami i przeszkodami i atakuje z +{1} A.': 'Once per battle: leaps {0} cells over units, traps and obstacles and attacks with +{1} ATK.',
   'Zielarska Mikstura': 'Herbal Potion',
   'Raz na bitwę: sojusznik odzyskuje {0} Ż.': 'Once per battle: an ally regains {0} HP.',
   // specialities
