@@ -96,3 +96,10 @@ Bez zmian (zmierzone): Szabrownia +0,9, Pastwiska +2,9, Runiczna Kuźnia +1,4, S
 4. **Arena:** 3 na 3 w paśmie (47–53, bez zmian). 6 na 6 po zmianach jednostek: Klan 64, Stado 41 → po `tuneArena.ts 6` (naprawiony, czytał nieistniejące pole `rate`): 52 / 48 / 52 / 48 / 51.
 5. **`make sim-raport GAMES=100`:** 348/432 komórek poza pasmem — identycznie przed nocnymi zmianami (sprawdzone na kopii repo z `82dff69`); moje zmiany przesuwają komórki o 1–5 pkt. Zostawione jako punkt F w backlogu.
 6. Golden (`tests/golden.test.ts`) nie zmienił się w żadnym commicie (jego gry nie grają na poziomie Imperium z tymi frakcjami).
+
+## Poza punktem 105 (inne rzeczy, które zrobiłem sam)
+
+- **103 PWA:** opublikowana strona serwuje manifest, service worker i ikony poprawnie (sprawdzone `curl`). Bez Twoich danych (telefon, przeglądarka, objaw) nie da się ustalić przyczyny. Poprawka odporności: service worker rejestruje się także, gdy zdarzenie `load` już minęło.
+- **Szybsze wczytywanie po polsku:** słownik angielski (866 kB) był przez pomyłkę w `modulepreload` strony, bo tłumacz `translate.ts` wpadał do jego pliku w buildzie. Teraz ma własny plik (4,7 kB), a słownik pobiera się tylko przy angielskim (sprawdzone w przeglądarce na zbudowanej grze).
+- **Angielski:** dopisane brakujące teksty (komunikaty, PD, dochód, statystyki w menu „won / lost”). `i18n_extract.mjs --missing` widział tylko pierwszy klucz w linii, więc zawyżał braki (369 → 144; reszta to głównie nazwy osad, które zgodnie z zasadą słownika zostają po polsku). `scripts/browser/jezyk.ts en`: zostaje tylko nazwa osady.
+- Przejrzałem backlog: 96 (czary), 97 (artefakty), 99 (kampanie), 53/55 (grafika G4), 56 (muzyka), 60, 63 wymagają Twoich decyzji albo kredytów Scenario, więc ich nie ruszałem.
