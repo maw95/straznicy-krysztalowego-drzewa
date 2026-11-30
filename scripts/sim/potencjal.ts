@@ -1,6 +1,6 @@
 // Combat potential of every unit, measured by simulation: a round robin of single units on the digital arena, bots on both sides,
 // abilities on, no treasures. Every pair fights `per` battles in each of two formats (each unit half of the time on either side,
-// arena drawn): "1v1" alone, "ally" with the same plain companion on both sides (ALLY), so abilities that help or need allies count too.
+// arena drawn): "1v1" alone, "ally" with the same plain companion on both sides (ALLY in unitDuel.ts), so abilities that help or need allies count too.
 // A Bradley-Terry fit per format turns the results into one strength per unit; the potential is the mean of the two formats.
 // Usage: npx tsx scripts/sim/potencjal.ts [battles per pair and format = 10] [unit ids comma separated = all] [--write]
 //   --write: writes the table to src/engine/unitPotential.ts (rerun after changing a unit; tests/unitPotential.test.ts checks every unit has one).
@@ -13,84 +13,8 @@ import { writeFileSync } from 'node:fs';
 import { cpus } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { UNITS } from '../../src/engine/data';
-import { applyActionInPlace, createGame } from '../../src/engine/game';
-import { chooseAction } from '../../src/engine/ai';
-import { deploy, makeBattleUnit, hpScaleOf, scaleOf } from '../../src/engine/battle';
 import { groupPower } from '../../src/engine/encounters';
-import { mapNeighbors } from '../../src/engine/map';
-import { Rng } from '../../src/engine/rng';
-import { DEFAULT_RULES, type BattleState, type GameState } from '../../src/engine/types';
-
-const FORMATS = ['1v1', 'ally'] as const;
-type Format = (typeof FORMATS)[number];
-const ALLY = 'pincer';
-
-/** One battle: `a` on the dawn slot against `b` on the horde slot. win: 1 = a won, 0 = b won, 0.5 = draw or stuck; score: see below. */
-function battle(seed: number, a: string, b: string, format: Format): { win: number; score: number; stuck: boolean } {
-  const rng = new Rng(seed * 104729 + 13);
-  const s: GameState = createGame({
-    mode: 'pvp', mapSize: 'medium', battleMode: 'arena', seed,
-    seats: [{ name: 'A', faction: 'dawn', controller: 'bot', heroId: 'goldDragon' }, { name: 'B', faction: 'horde', controller: 'bot', heroId: 'blackDragon' }],
-    rules: { ...DEFAULT_RULES, ruleset: 'digital', abilities: true },
-  });
-  for (const f of ['dawn', 'horde'] as const) {
-    s.factions[f].supportsAlive = [];
-    s.factions[f].supportsDead = [];
-    s.factions[f].inventory = [];
-  }
-  s.rng = seed;
-  const me = s.heroes.goldDragon;
-  const spot = mapNeighbors(s.tiles, me.pos).find((k) => !s.tiles[k].home)!;
-  s.tiles[spot].revealed = true;
-  s.tiles[spot].side = rng.next() < 0.5 ? 'dawn' : 'horde';
-  s.tiles[spot].terrain = 'meadow';
-  for (const h of Object.values(s.heroes)) if (h.faction === 'horde' && h.id !== 'blackDragon') h.alive = false;
-  s.heroes.blackDragon.pos = spot;
-  s.turnIndex = s.turnOrder.indexOf('goldDragon');
-  s.movePoints = 2;
-  s.turnBattleDone = false;
-  applyActionInPlace(s, { type: 'moveHero', to: spot });
-  const bs = s.battle!;
-  // The heroes leave; the measured units take their places (faction units with their digital numbers, neutrals with their own).
-  bs.units = {};
-  const add = (defId: string, side: 'dawn' | 'horde') => {
-    const u = makeBattleUnit(defId, side, UNITS[defId].kind !== 'neutral', scaleOf(s), hpScaleOf(s));
-    let id = `${defId}_${side}`;
-    while (bs.units[id]) id += '+';
-    u.id = id;
-    bs.units[id] = u;
-  };
-  add(a, 'dawn');
-  add(b, 'horde');
-  if (format === 'ally') {
-    add(ALLY, 'dawn');
-    add(ALLY, 'horde');
-  }
-  deploy(s);
-  let last: BattleState = bs;
-  try {
-    for (let i = 0; i < 4000 && s.phase === 'battle'; i++) {
-      if (s.battle) last = s.battle;
-      if (last.winner) break;
-      const act = chooseAction(s);
-      if (!act) break;
-      applyActionInPlace(s, act);
-    }
-  } catch (e) {
-    // Closing the battle looks for the heroes that left; the winner is known by then.
-    if (!last.winner) throw e;
-  }
-  if (s.battle) last = s.battle;
-  if (process.env.DEBUG_POT) console.error(a, b, format, 'round', last.round, 'winner', last.winner, Object.values(last.units).map((u) => `${u.id}:${u.hp}/${u.maxHp}`).join(' '));
-  const left = (side: 'dawn' | 'horde') => {
-    const mine = Object.values(last.units).filter((u) => u.side === side);
-    return mine.reduce((n, u) => n + (u.alive ? Math.max(0, u.hp) : 0), 0) / Math.max(1, mine.reduce((n, u) => n + u.maxHp, 0));
-  };
-  const win = last.winner === 'dawn' ? 1 : last.winner === 'horde' ? 0 : 0.5;
-  // The score: a win counts more the more Życie the winner kept (0.5-1), so a near thing is told from a rout.
-  const score = win === 1 ? 0.5 + 0.5 * left('dawn') : win === 0 ? 0.5 - 0.5 * left('horde') : 0.5;
-  return { win, score, stuck: !last.winner };
-}
+import { duel as battle, FORMATS, type Format } from './unitDuel';
 
 /** The battles of pairs [from, to) of the list: per pair and format the sum of `a`'s wins and scores. */
 interface PairResult { a: string; b: string; format: Format; wins: number; score: number; games: number; stuck: number }
