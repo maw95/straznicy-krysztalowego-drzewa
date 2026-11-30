@@ -181,7 +181,7 @@ register({
   'Frakcja drużyny': 'Team faction',
   'PD dają: wygrana walka tyle, ile siły mieli pokonani (dwa słabe stwory ok. +2, strażnik z eskortą ok. +3, boss +4 i więcej), przegrana walka, którą bohater przeżył, +': 'XP is given by: a won battle as much as the strength of the beaten (two weak creatures about +2, a guardian with an escort about +3, a boss +4 and more), a lost battle the hero survived +',
   ', kapliczka +2.': ', a shrine +2.',
-  'do następnego {0}': 'to the next {0}', 'do następnego': 'to the next', '{0} wygr.': '{0} won', '{0} przegr.': '{0} lost', 'wygr.': 'won', 'przegr.': 'lost',
+  'do następnego {0}': 'to the next {0}', 'do następnego': 'to the next', '· do następnego': '· to the next', '{0} wybiera artefakt…': '{0} is choosing an artifact…', '{0} wygr.': '{0} won', '{0} przegr.': '{0} lost', 'wygr.': 'won', 'przegr.': 'lost',
   'dochód na rundę +{0}': 'income per round +{0}',
   'Na razie nic nie przynosi.': 'Brings nothing yet.',
   'przyciągnięty': 'pulled', 'odepchnięty': 'pushed', 'wpada w sidła': 'caught in a snare',
