@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Komputer gra mocniej na poziomie Imperium: nie stawia już budynku mechaniki frakcji zaraz po koszarach kosztem wszystkiego innego, tylko najpierw bierze jednostki i budynki dochodu.":
+    "The computer plays stronger on the Empire level: it no longer raises the faction's mechanic building right after the barracks at the cost of everything else, but buys units and income buildings first.",
   "Arena i Ekspedycja: w tle przygotowań do bitwy (wybór pomocników, skarbów, artefaktów i czarów) oraz ekranu końcowego widać teraz tę samą planszę, na której toczy się walka, a nie starą, planszową.":
     "Arena and Expedition: behind the preparations for a battle (picking supports, treasures, artifacts and spells) and behind the end screen you now see the board the fight is fought on, not the old board-game one.",
   "Bitwy Ekspedycji toczą się teraz tak jak w Potyczce: na dużej arenie, z animowanymi jednostkami i według zasad wersji cyfrowej (dotąd na starej, małej planszy z portretami w kółkach). Bitwa rozpoczęta przed tą zmianą dokończy się po staremu.":

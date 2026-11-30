@@ -1202,14 +1202,6 @@ export function chestPreview(state: GameState, hero: HeroState): string {
 
 // ------------------------------------------------------------------ the bots
 
-/** Level 6: the next building a bot raises on the way to its faction's mechanic building (the missing parent first), null when the mechanic stands or the barracks do not. */
-function mechanicStep(state: GameState, f: TeamId, s: Settlement): BuildingId | null {
-  if (!state.rules.empire || s.land !== f || s.buildings.barracks < 1 || mechanicLevel(state, f) >= 1 || !dwellingOf(state, f, 2) || isUnavailable(state, f, MECHANIC_BUILDING[raceOf(state, f)])) return null;
-  const chain: BuildingId[] = [];
-  for (let b: BuildingId | undefined = MECHANIC_BUILDING[raceOf(state, f)]; b && buildingLevel(s, b) < 1; b = BUILDING_PARENT[b]) chain.unshift(b);
-  return chain[0] ?? null;
-}
-
 /** What a bot buys in a settlement it stands in, by priority (null: nothing it wants and can pay for). */
 export function botPurchase(state: GameState, f: TeamId, s: Settlement): Action | null {
   const k = state.kingdom;
@@ -1225,13 +1217,6 @@ export function botPurchase(state: GameState, f: TeamId, s: Settlement): Action 
   if (state.rules.empire && buildingLevel(s, 'runeForge') >= 1) {
     const forged = botRune(state, f, s);
     if (forged) return { type: 'kingdomForgeRune', settlementId: id, ...forged };
-  }
-  // Level 6: the faction's mechanic building right after the barracks (and the recruits it can pay for), through its parent buildings, the same for every faction.
-  const mechStep = mechanicStep(state, f, s);
-  if (mechStep) {
-    if (buildable(mechStep)) return { type: 'kingdomBuild', settlementId: id, building: mechStep };
-    // Short of a resource or of the gold for one: trade for it, and keep the gold for it meanwhile (nothing else is bought).
-    return tradeToward(state, f, s, mechStep);
   }
   if (own && s.buildings.barracks >= 1 && state.rules.empire) {
     // Level 6: the dwelling of the lowest tier that has none (which of the two units: by the game's seed, so the games differ), when it and its unit can be paid for.
@@ -1288,8 +1273,8 @@ export function botPurchase(state: GameState, f: TeamId, s: Settlement): Action 
   if (state.rules.realm && own && s.buildings.barracks >= 1 && buildingLevel(s, 'tavern') < 1 && !settlementsOf(state, f).some((x) => buildingLevel(x, 'tavern') >= 1) && buildable('tavern')) return { type: 'kingdomBuild', settlementId: id, building: 'tavern' };
   // Level 5: one mage tower for the faction, and its upgrade once there is Gwiezdny Pył to spare.
   if (state.rules.realm && own && s.buildings.barracks >= 1 && !settlementsOf(state, f).some((x) => x.id !== s.id && buildingLevel(x, 'magic') >= 1) && buildCost(state, s, 'magic') && buildable('magic')) return { type: 'kingdomBuild', settlementId: id, building: 'magic' };
-  // Level 6: the faction's own buildings. The mechanic comes first (Kapliczka Świtu / Jama Krwi, one settlement is enough: the best level counts), through its
-  // parent building when that is missing; then its levels, then the others (the grove and the den only once, the nursery and the plunder house add up).
+  // Level 6: the faction's own buildings, after the recruits and the economy (an early mechanic building cost the bots games: backlog 105). Among them the
+  // mechanic comes first (one settlement is enough: the best level counts), through its parent building when that is missing; then its levels, then the others (the grove and the den only once, the nursery and the plunder house add up).
   if (state.rules.empire && own) {
     const mech = MECHANIC_BUILDING[raceOf(state, f)];
     const best = mechanicLevel(state, f);
@@ -1324,8 +1309,6 @@ function botTrade(state: GameState, f: TeamId, s: Settlement): Action | null {
   const own = s.land === f;
   const wanted: BuildingId[] = [];
   if (own && s.buildings.barracks < 1) wanted.push('barracks');
-  const mechStep = mechanicStep(state, f, s);
-  if (mechStep) wanted.push(mechStep);
   if (s.buildings.treasury < 1) wanted.push('treasury');
   if (s.buildings.market < 1) wanted.push('market');
   if (forgeLevel(state, f) < 1) wanted.push('forge');

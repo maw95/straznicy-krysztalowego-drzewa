@@ -381,8 +381,9 @@ describe('games with the Swarm', () => {
 
   it('the mycelium and the abilities do fire in the games of the bots', () => {
     const fired = new Set<string>();
-    // The healing on the mycelium is rare (the fourth level of the Serce Grzybni or the Na Swojej Ziemi), so many games.
-    for (let seed = 1; seed <= 32; seed++) {
+    // The healing on the mycelium is rare (the fourth level of the Serce Grzybni or the Na Swojej Ziemi, and the bot raises it after the units and the
+    // income), so many games: until both have been seen.
+    for (let seed = 1; seed <= 160 && !(fired.has('grzybnia') && fired.has('pyłek')); seed++) {
       const end = playOut(createGame(table(['swarm', 'horde'], 'conquest', { seed })));
       for (const l of end.log) {
         if (l.text.includes('na grzybni') || l.text.includes('(Grzybnia)') || l.text.includes('grzybnia')) fired.add('grzybnia');
@@ -392,7 +393,7 @@ describe('games with the Swarm', () => {
     }
     expect(fired.has('grzybnia')).toBe(true);
     expect(fired.has('pyłek')).toBe(true);
-  });
+  }, 60_000);
 
   it('a bot of the Swarm uses Rozsiew and the Wielki Chór when it may', () => {
     const s = fight([['mycoMother', 'dawn', 2, 8], ['soldierAnt', 'dawn', 3, 9], ['ratman', 'horde', 9, 9, 99]]);
