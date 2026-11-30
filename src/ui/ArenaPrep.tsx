@@ -32,8 +32,8 @@ export function ArenaPrep({ state }: { state: GameState }) {
   })();
   return (
     <div className="screen arena-prep">
-      {/* Only the first two factions have the board edition's painting; the others use their digital arena. */}
-      <img className="ken-burns arena-prep-art" src={asset(arena === 'dawn' || arena === 'horde' ? `arena/${arena}.jpg` : `arena/cyfrowa/${arena}.webp`)} alt="" />
+      {/* The board edition has paintings of its two factions only; the digital edition shows the arena the battle is fought on. */}
+      <img className="ken-burns arena-prep-art" src={asset(!isDigital(state.rules) && (arena === 'dawn' || arena === 'horde') ? `arena/${arena}.jpg` : `arena/cyfrowa/${arena}.webp`)} alt="" />
       <div className="arena-prep-shade" aria-hidden="true" />
       <div className="arena-prep-row">
         {(['dawn', 'horde'] as TeamId[]).map((f, i) => (

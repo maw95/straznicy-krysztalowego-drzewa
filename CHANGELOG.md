@@ -6,6 +6,8 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Komputer gra mocniej na poziomie Imperium: nie stawia już budynku mechaniki frakcji zaraz po koszarach kosztem wszystkiego innego, tylko najpierw bierze jednostki i budynki dochodu.
+- Arena i Ekspedycja: w tle przygotowań do bitwy (wybór pomocników, skarbów, artefaktów i czarów) oraz ekranu końcowego widać teraz tę samą planszę, na której toczy się walka, a nie starą, planszową.
 - Bitwy Ekspedycji toczą się teraz tak jak w Potyczce: na dużej arenie, z animowanymi jednostkami i według zasad wersji cyfrowej (dotąd na starej, małej planszy z portretami w kółkach). Bitwa rozpoczęta przed tą zmianą dokończy się po staremu.
 - Doświadczenie za wygraną walkę liczy się teraz ze zmierzonej siły bojowej pokonanych, a nie tylko z ich Życia i Ataku: strzelcy, latający i jednostki z mocnymi zdolnościami dają więcej, powolni i słabi mniej. Przeciętna nagroda zostaje taka jak była.
 - Szalony Skok Żbiczki Bajdurki sięga teraz o 2 pola dalej niż jej szybkość (dotąd zawsze 3 pola), więc naprawdę pozwala doskoczyć dalej, niż dojdzie pieszo, także gdy Żbiczka przyspieszy.

@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Arena i Ekspedycja: w tle przygotowań do bitwy (wybór pomocników, skarbów, artefaktów i czarów) oraz ekranu końcowego widać teraz tę samą planszę, na której toczy się walka, a nie starą, planszową.":
+    "Arena and Expedition: behind the preparations for a battle (picking supports, treasures, artifacts and spells) and behind the end screen you now see the board the fight is fought on, not the old board-game one.",
   "Bitwy Ekspedycji toczą się teraz tak jak w Potyczce: na dużej arenie, z animowanymi jednostkami i według zasad wersji cyfrowej (dotąd na starej, małej planszy z portretami w kółkach). Bitwa rozpoczęta przed tą zmianą dokończy się po staremu.":
     "Expedition battles are now fought as in a Skirmish: on the large arena, with animated units and by the rules of the digital edition (until now on the old, small board with portraits in circles). A battle started before this change finishes the old way.",
   "Doświadczenie za wygraną walkę liczy się teraz ze zmierzonej siły bojowej pokonanych, a nie tylko z ich Życia i Ataku: strzelcy, latający i jednostki z mocnymi zdolnościami dają więcej, powolni i słabi mniej. Przeciętna nagroda zostaje taka jak była.":
