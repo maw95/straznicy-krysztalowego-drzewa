@@ -4,6 +4,7 @@
 // Half of the groups are supports of a free faction (a finished one nobody at the table plays), picked to be about as strong as a neutral group
 // of the same tier; they guard like neutrals (the same side, behaviour and reward).
 
+import { UNIT_CARD_POTENTIAL, UNIT_POTENTIAL } from './unitPotential';
 import { ENCOUNTERS, ENCOUNTER_GUARDS, ENCOUNTER_MOTIFS, UNITS, type EncounterMotif, type FactionId } from './data';
 import { FACTION_PACKS, PLAYABLE_IDS } from './factions';
 import { distance, parseKey } from './hex';
@@ -40,8 +41,12 @@ export function groupPower(ids: readonly string[]): number {
   return Math.sqrt(hp * attack);
 }
 
-/** Experience for beating these units (GROWTH.xp): the stronger the beaten side, the more. */
-export const victoryXp = (ids: readonly string[]): number => Math.max(1, Math.round(groupPower(ids) / GROWTH.xp.powerPerXp));
+/**
+ * Experience for beating these units (GROWTH.xp): the stronger the beaten side, the more. A unit counts with its measured combat potential
+ * (unitPotential.ts) for the numbers it fought with: the digital ones of a faction's team or garrison, else the card's.
+ */
+export const victoryXp = (units: ReadonlyArray<{ defId: string; digital?: boolean }>): number =>
+  Math.max(1, Math.round(units.reduce((n, u) => n + (u.digital ? UNIT_POTENTIAL : UNIT_CARD_POTENTIAL)[u.defId], 0) / GROWTH.xp.potentialPerXp));
 
 /** Every multiset of `n` units of the pool, no unit more than twice. */
 function multisets(pool: readonly string[], n: number, from = 0): string[][] {

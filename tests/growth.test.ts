@@ -92,13 +92,17 @@ describe('hero growth (digital ruleset, rule heroGrowth)', () => {
   });
 
   it('a won battle pays by the strength of the beaten side: weak beasts less, a guardian about 3, a boss more', () => {
-    const weak = victoryXp(['shardling', 'shardling']);
-    const guardian = victoryXp(['cyclops', 'shardling', 'shardling']);
-    const boss = victoryXp(['stoneGolem', 'shardling', 'burrower']);
+    const xp = (...ids: string[]) => victoryXp(ids.map((defId) => ({ defId })));
+    const weak = xp('harpy', 'burrower');
+    const guardian = xp('hydra', 'pincer', 'bogCrawler');
+    const boss = xp('stormKing', 'harpy', 'skyEagle');
     expect(guardian).toBe(3);
     expect(weak).toBeLessThan(guardian);
     expect(boss).toBeGreaterThan(guardian);
-    expect(victoryXp(['shardling'])).toBeGreaterThanOrEqual(GROWTH.xp.lost);
+    expect(xp('harpy')).toBeGreaterThanOrEqual(GROWTH.xp.lost);
+    // a faction's unit counts with the numbers it fought with: the Brotherhood is stronger in a hero's team than as a map guard
+    const side = (digital: boolean) => victoryXp(Array.from({ length: 6 }, () => ({ defId: 'tritonHarpoon', digital })));
+    expect(side(true)).toBeGreaterThan(side(false));
   });
 
   it('bots play with growth to the end and earn levels', () => {

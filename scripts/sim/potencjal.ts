@@ -2,8 +2,10 @@
 // abilities on, no treasures. Every pair fights `per` battles in each of two formats (each unit half of the time on either side,
 // arena drawn): "1v1" alone, "ally" with the same plain companion on both sides (ALLY in unitDuel.ts), so abilities that help or need allies count too.
 // A Bradley-Terry fit per format turns the results into one strength per unit; the potential is the mean of the two formats.
-// Usage: npx tsx scripts/sim/potencjal.ts [battles per pair and format = 10] [unit ids comma separated = all] [--write]
-//   --write: writes the table to src/engine/unitPotential.ts (rerun after changing a unit; tests/unitPotential.test.ts checks every unit has one).
+// There are two tables: faction units with their digital numbers (a hero's team, a garrison) and with the card's numbers (map guards).
+// Usage: npx tsx scripts/sim/potencjal.ts [battles per pair and format = 10] [unit ids comma separated = all] [--cards | --write]
+//   --cards: measures the table of the card's numbers. --write: measures both (about 6 minutes) and writes src/engine/unitPotential.ts
+//   (rerun after changing a unit; tests/unitPotential.test.ts checks every unit has both).
 //   SIM_WORKERS=n: the number of processes (default 80% of the cores).
 // Prints: potential (the mean), each format's potential, groupPower (today's formula: √(Życie × Atak)), the share of battles won.
 
@@ -25,14 +27,14 @@ function pairsOf(ids: string[]): Array<[string, string]> {
   return out;
 }
 
-function playPairs(pairs: Array<[string, string]>, per: number, firstSeed: number): PairResult[] {
+function playPairs(pairs: Array<[string, string]>, per: number, firstSeed: number, cards: boolean): PairResult[] {
   const out: PairResult[] = [];
   let seed = firstSeed;
   for (const [a, b] of pairs) for (const format of FORMATS) {
     const r: PairResult = { a, b, format, wins: 0, score: 0, games: 0, stuck: 0 };
     for (let k = 0; k < per; k++) {
       const flip = k % 2 === 1;
-      const o = flip ? battle(seed++, b, a, format) : battle(seed++, a, b, format);
+      const o = flip ? battle(seed++, b, a, format, { cards }) : battle(seed++, a, b, format, { cards });
       r.wins += flip ? 1 - o.win : o.win;
       r.score += flip ? 1 - o.score : o.score;
       r.games++;
@@ -81,12 +83,8 @@ function fit(ids: string[], results: PairResult[], format: Format): number[] {
   return ly.map((y) => Math.exp(mx + (y - my) / slope));
 }
 
-async function main() {
-  const args = process.argv.slice(2).filter((a) => !a.startsWith('--'));
-  const write = process.argv.includes('--write');
-  const per = Number(args[0] ?? 10);
-  const ids = args[1] ? args[1].split(',') : Object.keys(UNITS);
-  for (const id of ids) if (!UNITS[id]) throw new Error(`Nie ma jednostki ${id}`);
+/** One table: the round robin of all pairs, printed; returns the potential of every unit. */
+async function measure(ids: string[], per: number, cards: boolean): Promise<Map<string, number>> {
   const pairs = pairsOf(ids);
   const t0 = Date.now();
   const workers = Number(process.env.SIM_WORKERS) || Math.max(1, Math.round(cpus().length * 0.8));
@@ -101,7 +99,7 @@ async function main() {
       const from = jobs[next++];
       const chunk = pairs.slice(from, from + CHUNK);
       const out = await new Promise<string>((resolve, reject) =>
-        execFile('node', ['--import', 'tsx', self, '--worker', JSON.stringify(chunk), String(per), String(1 + from * per * FORMATS.length)], { maxBuffer: 64 << 20 }, (err, o) => (err ? reject(err) : resolve(o))),
+        execFile('node', ['--import', 'tsx', self, '--worker', JSON.stringify(chunk), String(per), String(1 + from * per * FORMATS.length), String(Number(cards))], { maxBuffer: 64 << 20 }, (err, o) => (err ? reject(err) : resolve(o))),
       );
       results.push(...JSON.parse(out));
       process.stderr.write(`\r${results.length / FORMATS.length}/${pairs.length} par`);
@@ -121,27 +119,42 @@ async function main() {
   const stuck = results.reduce((a, r) => a + r.stuck, 0);
   const rows = ids.map((id, i) => ({ id, potential: (byFormat['1v1'][i] + byFormat.ally[i]) / 2, solo: byFormat['1v1'][i], ally: byFormat.ally[i], power: groupPower([id]), won: won(id) }));
   rows.sort((x, y) => y.potential - x.potential);
-  console.log(`${ids.length} jednostek, ${pairs.length} par, ${per} bitew na parę w każdym formacie, ${secs.toFixed(0)} s, bez rozstrzygnięcia: ${stuck}`);
+  console.log(`${cards ? 'liczby z karty' : 'liczby cyfrowe'}: ${ids.length} jednostek, ${pairs.length} par, ${per} bitew na parę w każdym formacie, ${secs.toFixed(0)} s, bez rozstrzygnięcia: ${stuck}`);
   console.log('jednostka                         rodzaj   strona   potencjał  1na1  z sojusz.  siła dziś  wygrane');
   for (const r of rows) {
     const u = UNITS[r.id];
     console.log(`${u.name.padEnd(33)} ${u.kind.padEnd(8)} ${u.side.padEnd(8)} ${r.potential.toFixed(1).padStart(9)} ${r.solo.toFixed(1).padStart(5)} ${r.ally.toFixed(1).padStart(10)} ${r.power.toFixed(1).padStart(10)} ${(r.won * 100).toFixed(0).padStart(7)}%`);
   }
-  if (write) {
-    const body = Object.keys(UNITS).filter((id) => rows.some((r) => r.id === id)).map((id) => `  ${id}: ${rows.find((r) => r.id === id)!.potential.toFixed(1)},`).join('\n');
-    writeFileSync(
-      'src/engine/unitPotential.ts',
-      `// Generated by scripts/sim/potencjal.ts --write (${per} battles per pair and format, ${new Date().toISOString().slice(0, 10)}); do not edit by hand.\n` +
-        `// The combat potential of every unit measured in simulated battles, on the scale of groupPower (encounters.ts):\n` +
-        `// a unit that fights as its Życie and Atak promise has its groupPower; speed, flight, shooting and the ability move it up or down.\n\n` +
-        `export const UNIT_POTENTIAL: Record<string, number> = {\n${body}\n};\n`,
-    );
-    console.log('Zapisano src/engine/unitPotential.ts');
-  }
+  return new Map(rows.map((r) => [r.id, r.potential]));
+}
+
+async function main() {
+  const args = process.argv.slice(2).filter((a) => !a.startsWith('--'));
+  const write = process.argv.includes('--write');
+  const per = Number(args[0] ?? 10);
+  const ids = args[1] ? args[1].split(',') : Object.keys(UNITS);
+  for (const id of ids) if (!UNITS[id]) throw new Error(`Nie ma jednostki ${id}`);
+  if (write && args[1]) throw new Error('--write mierzy zawsze wszystkie jednostki');
+  const digital = await measure(ids, per, !write && process.argv.includes('--cards'));
+  if (!write) return;
+  const cards = await measure(ids, per, true);
+  const table = (name: string, values: Map<string, number>) => `export const ${name}: Record<string, number> = {\n${ids.map((id) => `  ${id}: ${values.get(id)!.toFixed(1)},`).join('\n')}\n};\n`;
+  writeFileSync(
+    'src/engine/unitPotential.ts',
+    `// Generated by scripts/sim/potencjal.ts --write (${per} battles per pair and format, ${new Date().toISOString().slice(0, 10)}); do not edit by hand.\n` +
+      `// The combat potential of every unit measured in simulated battles, on the scale of groupPower (encounters.ts):\n` +
+      `// a unit that fights as its Życie and Atak promise has its groupPower; speed, flight, shooting and the ability move it up or down.\n` +
+      `// The game pays experience by it (victoryXp), so a new table changes how bot games with hero growth go.\n\n` +
+      `/** Faction units with their digital numbers (a hero's team, a garrison); neutrals with their own. */\n` +
+      table('UNIT_POTENTIAL', digital) +
+      `\n/** Every unit with the card's numbers (map guards). */\n` +
+      table('UNIT_CARD_POTENTIAL', cards),
+  );
+  console.log('Zapisano src/engine/unitPotential.ts');
 }
 
 if (process.argv[2] === '--worker') {
-  process.stdout.write(JSON.stringify(playPairs(JSON.parse(process.argv[3]), Number(process.argv[4]), Number(process.argv[5]))));
+  process.stdout.write(JSON.stringify(playPairs(JSON.parse(process.argv[3]), Number(process.argv[4]), Number(process.argv[5]), process.argv[6] === '1')));
 } else {
   await main();
 }

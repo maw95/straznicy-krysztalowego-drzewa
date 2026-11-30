@@ -880,3 +880,9 @@ Połowa spotkań i obrońców neutralnych osad to pomocnicy jednej wolnej frakcj
 
 - Cele „Kryształy do Drzewa” i „Przetrwanie” grają dokładnie dwie strony, ale dowolnych frakcji: pierwsza strona (slot `dawn`) zbiera kryształy / broni się, druga (slot `horde`) odprawia rytuał / atakuje falami. `checkSides` w `game.ts` sprawdza już tylko liczbę stron.
 - Kolumny przy stole: „Ratują Drzewo” / „Odprawiają rytuał” i „Obrońcy” / „Napastnicy”; każda kolumna wybiera herb frakcji. Online tak samo (`ROLE_GOALS`, `anyFactionGoal` w `teams.ts`; serwer od commita 7815765): przy stole innych frakcji pierwszą rolę bierze frakcja, która siedzi pierwsza.
+
+## 28. Szalony Skok i doświadczenie za wygraną (30.11.2026, decyzje autora, tylko wersja cyfrowa)
+
+- **Szalony Skok (Żbiczka Bajdurka): zasięg 5 pól zamiast 3.** Przy S 4 skok o 3 pola prawie nigdy nie sięgał dalej niż zwykły ruch. Pomiar (`scripts/sim/zdolnosci.ts`, 24 bitwy na przeciwnika): zysk zdolności 0,000 → +0,051, użycie 0% → 37% (zasięg 6: +0,069 i 44%, 7: +0,124 i 75%). Umiejętność Lekkość znów skraca przewagę skoku nad ruchem.
+- **PD za wygraną liczą się z potencjału bojowego pokonanych** (`src/engine/unitPotential.ts`) zamiast ze wzoru √(Życie × Atak): `victoryXp` sumuje potencjały i dzieli przez 4,5. Dwie tabele: liczby cyfrowe (drużyna bohatera, garnizon) i liczby z karty (strażnicy), bo inaczej równie trudni strażnicy frakcji dawaliby od 1,4 do 3,2 PD. W grach botów (150 partii) średnie bez zmian: 7,9 PD i poziom 2,55 na bohatera (wcześniej 7,8 i 2,54). Grupy: słabe ok. 2, strażnik ok. 3, boss 4–6.
+- Dobór strażników zostaje na `groupPower`. Nowa tabela potencjału zmienia przebieg gier z rozwojem bohaterów.

@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Doświadczenie za wygraną walkę liczy się teraz ze zmierzonej siły bojowej pokonanych, a nie tylko z ich Życia i Ataku: strzelcy, latający i jednostki z mocnymi zdolnościami dają więcej, powolni i słabi mniej. Przeciętna nagroda zostaje taka jak była.":
+    "Experience for a won fight is now worked out from the measured combat strength of the beaten units, not only their Health and Attack: shooters, flyers and units with strong abilities give more, slow and weak ones less. The average reward stays as it was.",
   "Szalony Skok Żbiczki Bajdurki sięga teraz 5 pól zamiast 3, więc naprawdę pozwala doskoczyć dalej, niż dojdzie pieszo.":
     "Wildcat Bajdurka's Mad Leap now reaches 5 cells instead of 3, so it really lets her strike farther than she can walk.",
   "Podkop i odskok na pole, na którym kryje się niewidoczny wróg, odsłaniają go, zamiast kończyć się błędem.":

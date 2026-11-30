@@ -1368,7 +1368,7 @@ function awardBattleXp(state: GameState, b: BattleState) {
     const scholar = won ? scholarXp(hero) : 0;
     const reason = won ? (b.kind === 'neutral' ? 'pokonany strażnik' : b.defenderHero ? 'wygrana walka z bohaterem' : 'zdobyta osada z garnizonem') : 'przegrana walka, którą bohater przeżył';
     // A win pays by the strength of the beaten side (every unit it brought into the battle, the fallen included).
-    const beaten = Object.values(b.units).filter((u) => u.side !== hero.faction).map((u) => u.defId);
+    const beaten = Object.values(b.units).filter((u) => u.side !== hero.faction);
     awardXp(state, hero, (won ? victoryXp(beaten) : GROWTH.xp.lost) + scholar, scholar ? `${reason}, w tym ${scholar} od Uczonego` : reason);
     // Level 5: a looter's speciality pays gold for every won battle.
     const loot = won ? specialtyOf(hero)?.gold ?? 0 : 0;

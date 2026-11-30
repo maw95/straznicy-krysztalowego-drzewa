@@ -1,14 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { UNITS } from '../src/engine/data';
-import { UNIT_POTENTIAL } from '../src/engine/unitPotential';
+import { UNIT_CARD_POTENTIAL, UNIT_POTENTIAL } from '../src/engine/unitPotential';
 
 describe('unit potential table', () => {
-  it('has a measured potential for every unit (rerun scripts/sim/potencjal.ts --write after adding one)', () => {
-    const missing = Object.keys(UNITS).filter((id) => !(UNIT_POTENTIAL[id] > 0));
-    expect(missing).toEqual([]);
-  });
-
-  it('holds no unit that no longer exists', () => {
-    expect(Object.keys(UNIT_POTENTIAL).filter((id) => !UNITS[id])).toEqual([]);
+  it.each([['digital numbers', UNIT_POTENTIAL], ['card numbers', UNIT_CARD_POTENTIAL]])('has a measured potential for every unit with its %s (rerun scripts/sim/potencjal.ts --write after adding one)', (_, table) => {
+    expect(Object.keys(UNITS).filter((id) => !(table[id] > 0))).toEqual([]);
+    expect(Object.keys(table).filter((id) => !UNITS[id])).toEqual([]);
   });
 });

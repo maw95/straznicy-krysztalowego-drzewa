@@ -17,11 +17,11 @@ export function fightLevelAt(state: GameState, k: HexKey): FightLevel | null {
   return known.get(k) ?? null;
 }
 
-/** Experience the active hero would get for winning the fight on `k` (by the strength of the side it would beat); null without growth or a fight. */
+/** Experience the active hero would get for winning the fight on `k` (by the potential of the side it would beat); null without growth or a fight. */
 export function fightXpAt(state: GameState, k: HexKey): number | null {
   const hero = activeHero(state);
   const b = state.rules.heroGrowth && hero ? fightAt(state, k)?.battle : null;
-  return b ? victoryXp(Object.values(b.units).filter((u) => u.side !== hero!.faction).map((u) => u.defId)) : null;
+  return b ? victoryXp(Object.values(b.units).filter((u) => u.side !== hero!.faction)) : null;
 }
 
 const LEVEL_COLORS: Record<FightLevel, { bg: string; border: string; text: string }> = {

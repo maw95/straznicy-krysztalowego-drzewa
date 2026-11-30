@@ -20,6 +20,8 @@ export const TEAM = ['youngAurochs', 'goblinSlinger'];
 export interface DuelOptions {
   /** The unit on the dawn slot fights without its ability. */
   noAbilityA?: boolean;
+  /** Faction units fight with the card's numbers, as map guards do. */
+  cards?: boolean;
 }
 
 /** A unit of a side: its id, whether it fights with the digital numbers of its faction (else the card's) and whether its ability is off. */
@@ -120,9 +122,9 @@ export function fight(seed: number, a: Fighter[], b: Fighter[], opts: FightOptio
   return { win, score, stuck: !last.winner, aUsed };
 }
 
-/** One battle: `a` on the dawn slot against `b` on the horde slot (faction units with their digital numbers, neutrals with their own). */
+/** One battle: `a` on the dawn slot against `b` on the horde slot (faction units with their digital numbers unless `cards`, neutrals with their own). */
 export function duel(seed: number, a: string, b: string, format: Format, opts: DuelOptions = {}): FightResult {
-  const unit = (id: string): Fighter => ({ id, digital: UNITS[id].kind !== 'neutral' });
+  const unit = (id: string): Fighter => ({ id, digital: !opts.cards && UNITS[id].kind !== 'neutral' });
   const allies = (format === 'ally' ? [ALLY] : format === 'team' ? TEAM : []).map(unit);
   return fight(seed, [{ ...unit(a), noAbility: opts.noAbilityA }, ...allies], [unit(b), ...allies]);
 }
