@@ -6,13 +6,15 @@ answer in Polish; code, comments and commit messages in English; CHANGELOG.md an
 
 ## Map
 - `src/engine/` — rules, map, battles, bots (`ai/`); pure, deterministic. `src/engine/data.ts` holds every number of the game.
+  `battle.ts` is the battle core; the faction parts are `battleFree/battleSwarm/battleTides/battleSands.ts` (re-exported from `battle.ts`: import from `./battle`).
+  Copy a game state with `copyState` (`copy.ts`), not `structuredClone` (5× faster; keeps shared objects). Speed-ups must keep bot results identical (golden).
 - `src/ui/` — screens: `App.tsx` (state, dispatch, shortcuts), `gameDialogs.tsx`, `AdventureView.tsx` (map),
   `BattleView.tsx` + `ArenaBoard`, `ActivationBar`, `ItemsPanel`, `BattleSidePanel`, `useBattleAnimations`,
   `useDeployment`, `battleStatus.tsx` (arena), `DuelView.tsx`, `SetupScreen.tsx` / `OnlineScreen.tsx` + `setupShared.tsx`,
   `FigureLayer.tsx` (3D), `arenaGeometry.ts`, `styles.css` (phone layout: media queries, `COMPACT_QUERY` in common.tsx).
 - `src/content/instrukcja.pl.md` — the in-game manual of the digital game (Zasady i karty → Instrukcja), rendered by `ManualView.tsx` / `manualDoc.ts` (TOC, search; `tests/manual.test.ts` checks links). Its English translation is `instrukcja.en.md` (same chapters in the same order, `@words:` for keywords; `tests/manual.test.ts` compares the two). **Update both in the same commit when a rule or feature changes.** `docs/INSTRUKCJA.md` is only the printable board manual.
 - `src/online/` — client of the game server (`api.ts`, `useOnline.ts`).
-- **Interrupted work (limits, account change): read `docs/WZNOWIENIE.md` first** (running background jobs, worktree `../skd-g1`, order of tasks).
+- **Interrupted work (limits, account change): read `docs/WZNOWIENIE.md` first** (running background jobs, worktrees, order of tasks).
 - `docs/BACKLOG.md` — agreed work, with [x]/[ ]; start here. `docs/NOTATKI_DLA_AGENTA_PLANSZOWKI.md` — the official
   rules and every rule decision (add new ones as a section). `docs/INSTRUKCJA.md` — player rulebook.
   `docs/INFRASTRUKTURA.md` — servers, releases, secrets.
@@ -31,15 +33,15 @@ answer in Polish; code, comments and commit messages in English; CHANGELOG.md an
   importing `openGame` from `scripts/browser/game.ts`.
 - `make podglad` — review page `.tmp/podglad/index.html` (open from the file system): every character of Stada, Klan, Przypływy, Kompania with its card, all animation loops, sound buttons and the full settlement screen per faction (`F='herds'` for one faction, `SKIP_SHOTS=1` regenerates only the HTML).
 - **Panel testowy** (tylko build deweloperski, nigdy online): adres `?dev=1` albo Ctrl+Shift+D. Zmienia kopię stanu gry (`src/engine/dev.ts`, `src/ui/DevPanel.tsx`): zasoby, poziom i czary bohatera, artefakty, skarby, jednostki, „wybuduj wszystko”, odkrycie mapy, walka z neutralnymi i gotowe sceny (księga czarów w bitwie, osada z pełnym drzewkiem, legendarni neutralni, komplet Odłamków, okno skrzyni). Sprawdzenie: `npx tsx scripts/browser/panel-testowy.ts`. Funkcje dev są poza `applyAction`, więc golden i serwer ich nie widzą.
-- **Języki (PL, EN):** gra jest napisana po polsku; angielski to słownik tekst-po-tekście (`src/i18n/en/*.ts`, klucz = polski tekst, `{0}` = dziura szablonu), nakładany na wyświetlany tekst przez `src/i18n/dom.ts` (MutationObserver), więc komponenty nic nie wiedzą o językach. Nowy polski tekst w kodzie = wpis w słowniku: `node scripts/i18n_extract.mjs --missing` (dodaj `--wide --caps` dla krótkich nazw bez polskich liter) wypisuje braki; `TEST_LANG=en npx tsx scripts/browser/telefon.ts` i `npx tsx scripts/browser/jezyk.ts en` pokazują teksty, które na ekranie zostały po polsku. Język: z przeglądarki (`navigator.languages`), wybór graczy w `localStorage` (`skd-lang`), `?lang=en` do testów; flagi w prawym górnym rogu ekranu startowego i menu oraz w Opcjach.
+- **Języki (PL, EN):** gra jest napisana po polsku; angielski to słownik tekst-po-tekście (`src/i18n/en/*.ts`, klucz = polski tekst, `{0}` = dziura szablonu), nakładany na wyświetlany tekst przez `src/i18n/dom.ts` (MutationObserver, działa tylko przy EN), więc komponenty nic nie wiedzą o językach. Słownik to osobny plik ładowany dopiero dla EN (`src/main.tsx`, `setLang('en')` czeka na niego); nie importuj `src/i18n/en` w kodzie gry. Nowy polski tekst w kodzie = wpis w słowniku: `node scripts/i18n_extract.mjs --missing` (dodaj `--wide --caps` dla krótkich nazw bez polskich liter) wypisuje braki; `TEST_LANG=en npx tsx scripts/browser/telefon.ts` i `npx tsx scripts/browser/jezyk.ts en` pokazują teksty, które na ekranie zostały po polsku. Język: z przeglądarki (`navigator.languages`), wybór graczy w `localStorage` (`skd-lang`), `?lang=en` do testów; flagi w prawym górnym rogu ekranu startowego i menu oraz w Opcjach.
 - `make sim-tabele GAMES=300` — Dawn win rates per mode/map/level (~30 s). Keep simulations under 3 minutes.
 - `make zgloszenia` — fetch bug reports from the server ("sprawdź zgłoszenia"): analyse, then consult the author.
 
 ## Working rules
 - One commit per change, with a player-readable Polish line in CHANGELOG.md under "W przygotowaniu" in the same commit.
   Commit freely; never push this repo (a push publishes the game). Backend: commit, push and `make deploy` freely.
-- Check `git status` before committing: the IDE stages the author's big files (models, images) — never commit those,
-  `.idea/` or `.tmp/`.
+- Check `git status` before committing: the IDE stages the author's big files (models, images) — never commit those
+  or `.tmp/` (`.idea/` and `bug-reports/` are ignored). Stage files by name, not `git add -A`.
 - UI changes: verify in the browser (`make zrzut` or a script), not only in jsdom tests.
 - Never touch the author's own servers (game :5173, backend :8080, its data/): test servers use other ports and a
   scratch database (`PORT=8090 DATABASE_PATH=… ALLOWED_ORIGINS=http://localhost:5180`).
@@ -52,6 +54,7 @@ answer in Polish; code, comments and commit messages in English; CHANGELOG.md an
 - **„G4 dla frakcji X” (author's shorthand) means the whole graphic set, not only units:** card art and portraits, ability icons, herb and frames, arena + obstacles, **faction tile set (own reverse `tiles/back_<id>.jpg`, 5 ground types + 2 obstacles, base, treasury) and faction variants of the map objects (shrine, mercenary camp, well, chest, sawmill, mine — scenery matching the faction's land, e.g. steppe, not green meadows)**, settlement, unit sprites, **music (2 tracks registered in `FACTION_MUSIC` in `src/ui/music.ts`: it plays in the faction's settlement and while the active hero stands on its land; ElevenLabs Music v2.5, ~0.5 CU/s, never name other games in the prompt: the filter rejects it and still charges)**. **Tiles and objects: cheap on purpose (lowest sensible quality/model tier, few variants, minimal CU) — the author does not need top quality there.** Check the list against `docs/frakcje/<id>.md` and the plan in BACKLOG item 52 before starting.
 
 ## Saving tokens
+- Subagents: pass `model: "haiku"` for search, listing, log reading and mechanical edits; Sonnet for code changes; Opus only when the author asks. Prefer `Explore` over `general-purpose` for read-only searches. Avoid `fork` (it copies the whole context).
 - Read only the part of a file you need (grep for the symbol, then read that range).
 - Screenshots: `make zrzut` defaults are small; crop with `ELEMENT=`; check logic by text (DOM queries) when a
   picture is not needed.
