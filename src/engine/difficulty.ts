@@ -7,6 +7,7 @@ import { chooseAction } from './ai';
 import { applyActionInPlace, fightAt } from './game';
 import type { HexKey } from './hex';
 import type { BattleState, GameState } from './types';
+import { copyState } from './copy';
 
 export type FightLevel = 'easy' | 'even' | 'dangerous' | 'impossible';
 
@@ -105,7 +106,7 @@ function play(s: GameState, luck?: number): Outcome | null {
 export function fightDifficulty(state: GameState, to: HexKey): FightLevel | null {
   const start = fightAt(state, to);
   if (!start?.battle) return null;
-  const careful = play(structuredClone(start));
+  const careful = play(copyState(start));
   if (!careful) return null;
   // A rout even when played well: the tries with mistakes would not change the answer.
   if (!careful.won && careful.theirs >= 0.7) return 'impossible';
@@ -113,7 +114,7 @@ export function fightDifficulty(state: GameState, to: HexKey): FightLevel | null
   for (let i = 1; i <= FIGHT_JUDGE.careless; i++) {
     const known = settledFight(careful, careless, FIGHT_JUDGE.careless - i + 1);
     if (known) return known;
-    const o = play(structuredClone(start), i);
+    const o = play(copyState(start), i);
     if (o) careless.push(o);
   }
   return judgeFight(careful, careless);

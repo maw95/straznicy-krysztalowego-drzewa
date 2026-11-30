@@ -10,6 +10,7 @@ import { addUnit, buildEverything, DEV_SCENES, fightNeutral, giveAllShards, give
 import { RECRUITS } from '../engine/kingdom';
 import { raceOf } from '../engine/teams';
 import type { GameState } from '../engine/types';
+import { copyState } from '../engine/copy';
 
 /** Whether the panel may exist at all: the development build only. */
 export const DEV_TOOLS_ALLOWED: boolean = import.meta.env.DEV === true;
@@ -27,7 +28,7 @@ export function DevPanel({ game, onChange, onClose }: { game: GameState; onChang
   const [unit, setUnit] = useState(RECRUITS[race][0].id);
   const run = (what: string, fn: (s: GameState) => GameState | void) => {
     try {
-      const copy = structuredClone(game);
+      const copy = copyState(game);
       const out = fn(copy) ?? copy;
       onChange(out);
       setNote(what);

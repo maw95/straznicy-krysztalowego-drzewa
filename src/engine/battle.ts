@@ -12,6 +12,7 @@ import { isDigital, type BattleState, type BattleUnit, type GameState, type Grou
 import { SIEGE } from './economy';
 import { pushWithCollision, previewPush, pushedThisRound, taunter, canBeMoved, raiseUnit, fallenSupports, drainMana, pushAway, pullIn } from './primitives';
 import { FACTION_MECHANICS, hasSpark, mechanicLevel, SPARK_NAMES } from './empire';
+import { copyState } from './copy';
 
 
 const OBSTACLE_SETS = new WeakMap<HexKey[], Set<HexKey>>();
@@ -2454,7 +2455,7 @@ export function pickMirages(state: GameState, faction: TeamId, unitIds: string[]
   const picks = unitIds.map((id) => allowed.get(id));
   if (picks.some((u) => !u)) throw new Error('Miraż może skopiować tylko twojego pomocnika.');
   // Tried on a copy first: a pick that does not fit on the free start cells changes nothing.
-  const trial = structuredClone(state);
+  const trial = copyState(state);
   const tb = trial.battle!;
   for (const m of Object.values(tb.units))
     if (m.side === faction && m.status.mirage) {

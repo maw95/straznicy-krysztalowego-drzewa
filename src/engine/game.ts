@@ -75,6 +75,7 @@ import { applyGear, ARTIFACT_BY_ID, arenaGearOffer, gearOf, applySupportGear, AR
 import { Rng } from './rng';
 import { digitalRules } from './tuning';
 import { advantagedFaction, computerFaction, isDigital, type Action, type BattleReport, type BattleState, type GameState, type HeroStart, type HeroState, type ItemInstance, type Player, type SetupOptions } from './types';
+import { copyState } from './copy';
 
 export const other = (f: TeamId): TeamId => (f === 'dawn' ? 'horde' : 'dawn');
 
@@ -830,7 +831,7 @@ function gateHero(state: GameState, to: HexKey) {
  * how it would go without playing it; null when there is nothing to fight at `to`. Costs and the log of the real move are left out.
  */
 export function fightAt(state: GameState, to: HexKey): GameState | null {
-  const s = structuredClone(state);
+  const s = copyState(state);
   const hero = activeHero(s);
   const tile = s.tiles[to];
   if (!hero || !tile || s.phase !== 'adventure') return null;
@@ -1532,7 +1533,7 @@ export function spawnHordeHero(state: GameState, fallenId: string | null = null)
 
 export function applyAction(prev: GameState, action: Action): GameState {
   if (prev.phase === 'over') throw new Error('Gra się zakończyła.');
-  return applyActionInPlace(structuredClone(prev), action);
+  return applyActionInPlace(copyState(prev), action);
 }
 
 /**

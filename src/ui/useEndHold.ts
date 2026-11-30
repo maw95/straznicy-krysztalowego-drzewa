@@ -9,13 +9,14 @@ import { IMPACT_TIMEOUT_MS, onImpact } from './impact';
 import { hasSprites } from './sprites';
 import { scaledMs } from './animSpeed';
 import type { AttackNow } from './useImpactHold';
+import { copyState } from '../engine/copy';
 
 /** How long the finished battle stays on screen (the death clip of a large unit takes about two seconds). */
 export const END_HOLD_MS = 2800;
 
 /** The fight state `before` with the results of the final blow applied: fallen units lie where they fell, the battle is over. */
 export function finalView(before: GameState, report: BattleReport): GameState {
-  const view = structuredClone(before);
+  const view = copyState(before);
   const b = view.battle!;
   const taken = new Set<string>();
   for (const r of report.units) {

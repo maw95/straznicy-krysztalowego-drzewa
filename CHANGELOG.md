@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Każdy ruch w grze i ocena trudności walki (w dymku i oknie przed walką) liczą się szybciej: stan gry kopiuje się kilka razy szybciej niż dotąd.
 - Komputer myśli szybciej (o około jedną czwartą w grach z osadami i frakcjami), a gra dokładnie tak samo jak dotąd.
 - Instrukcja w grze (Zasady i karty → Instrukcja) wczytuje się dopiero po otwarciu jej zakładki, więc sama gra startuje szybciej.
 - Gra wczytuje się szybciej: główny plik gry jest o jedną trzecią mniejszy, bo słownik angielski pobiera się tylko przy grze po angielsku, a tłumaczenie ekranu zapamiętuje przetłumaczone teksty.

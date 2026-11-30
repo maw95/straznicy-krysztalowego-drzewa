@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Każdy ruch w grze i ocena trudności walki (w dymku i oknie przed walką) liczą się szybciej: stan gry kopiuje się kilka razy szybciej niż dotąd.":
+    "Every move in the game and the judgement of a fight's difficulty (in the hover note and the window before a fight) are worked out faster: the game state is copied several times faster than before.",
   "Komputer myśli szybciej (o około jedną czwartą w grach z osadami i frakcjami), a gra dokładnie tak samo jak dotąd.":
     "The computer thinks faster (by about a quarter in games with settlements and factions) and plays exactly as before.",
   "Instrukcja w grze (Zasady i karty → Instrukcja) wczytuje się dopiero po otwarciu jej zakładki, więc sama gra startuje szybciej.":
