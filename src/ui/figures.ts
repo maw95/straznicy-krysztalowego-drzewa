@@ -2,7 +2,7 @@
 // three.js is loaded only when a figure is first needed, so the game starts as fast as before.
 // Every model faces +Z (checked in the gallery, ?figury).
 
-import type { Object3D } from 'three';
+import type { Object3D, Texture, WebGLRenderer } from 'three';
 
 const BASE = import.meta.env?.BASE_URL ?? '/';
 
@@ -51,7 +51,7 @@ export function threeLib() {
  * Something for the figures' metal and gloss to reflect (a soft neutral room): without it the painted
  * metal of the models (armour, gold, dark scales) renders almost black.
  */
-export async function lightRoom(renderer: import('three').WebGLRenderer) {
+export async function lightRoom(renderer: WebGLRenderer) {
   let room = rooms.get(renderer);
   if (!room) {
     const { THREE, RoomEnvironment } = await threeLib();
@@ -63,7 +63,7 @@ export async function lightRoom(renderer: import('three').WebGLRenderer) {
   return room;
 }
 /** One room per renderer: it is costly to make, and every picture of that renderer can share it. */
-const rooms = new WeakMap<import('three').WebGLRenderer, import('three').Texture>();
+const rooms = new WeakMap<WebGLRenderer, Texture>();
 
 const models = new Map<string, Promise<Object3D>>();
 /** Height of each loaded figure, in base diameters (a dragon with raised wings is tall, a spider low). */

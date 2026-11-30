@@ -6,7 +6,7 @@
 // and a thin outline round its base marks the active unit. Clicks go to the board below.
 
 import { useEffect, useRef } from 'react';
-import type { Group, Mesh, Object3D, OrthographicCamera, Scene, WebGLRenderer } from 'three';
+import type { Group, Mesh, Object3D, OrthographicCamera, RingGeometry, Scene, WebGLRenderer } from 'three';
 import { hasFigure, lightRoom, loadFigure, threeLib } from './figures';
 
 export interface Piece {
@@ -210,7 +210,7 @@ class Stage {
     l.plan.push({ kind: 'turn', to: l.endAngle, ms: TURN_MS + Math.abs(d) * TURN_MS_PER_RAD });
   }
 
-  private outline: import('three').RingGeometry | null = null;
+  private outline: RingGeometry | null = null;
 
   /** The outline every marked figure shares: a thin line just outside the base. */
   private outlineGeometry() {

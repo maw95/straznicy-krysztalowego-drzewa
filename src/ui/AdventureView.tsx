@@ -3,7 +3,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { heroLabel } from '../engine/realm';
 import { shardsOf, shardTotal } from '../engine/empire';
 import { MAGIC, manaOf, maxMana, portalTarget, SPELLS } from '../engine/magic';
-import { FACTION_NAMES, itemDef, TERRAIN_COST, TERRAIN_NAMES, UNITS, type FactionId, type TeamId } from '../engine/data';
+import { FACTION_NAMES, itemDef, TERRAIN_COST, TERRAIN_NAMES, UNITS, type FactionId, type ItemKind, type TeamId } from '../engine/data';
 import { activeHero, heroesAt, hordeMayFightGuardian, isChildHero, legalHeroMoves, moveAllowance, moveBreakdown, reviveSpots, sneakMoves, gateMoves } from '../engine/game';
 import { fightLevelAt } from './fightBadges';
 import { EnemyPill, FightPill } from './fightBadges';
@@ -377,7 +377,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
         }),
     );
   const inventory = viewer ? state.factions[viewer].inventory.map((id) => state.items[id]) : [];
-  const usableTreasure = (kind: string) => canAct && hero?.faction === viewer && itemDef(kind as import('../engine/data').ItemKind, isDigital(state.rules)).usableIn.includes('map') && (kind !== 'resurrection' || deadUnits.length + spentHeroes.length > 0);
+  const usableTreasure = (kind: string) => canAct && hero?.faction === viewer && itemDef(kind as ItemKind, isDigital(state.rules)).usableIn.includes('map') && (kind !== 'resurrection' || deadUnits.length + spentHeroes.length > 0);
 
   /** The cursor over a hex says what a click does: walk there, start a fight, or pick it (map, revival). */
   function hexCursor(k: HexKey): string {

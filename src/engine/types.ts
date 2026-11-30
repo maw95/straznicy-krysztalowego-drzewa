@@ -5,6 +5,7 @@ import type { SiteKind, Slot } from './sites';
 import type { HexKey } from './hex';
 import type { BuildingId, KingdomState } from './kingdom';
 import type { ArenaId } from './arenaLayout';
+import type { ArenaBoost } from './expedition';
 import type { AbilityId, FactionId, TeamId, ItemKind, MapSize, Side, Terrain, TileSide } from './data';
 
 /** coop and pvp play the adventure map; arena is a single 3-on-3 battle with drafted treasures. */
@@ -121,7 +122,7 @@ export interface RulesConfig {
   /** 6 on 6 arena at "Bardzo trudny": what the computer's side gets on top (see ARENA_HANDICAP); missing = nothing. */
   arenaHandicap?: ArenaHandicap;
   /** 6 on 6 arena in the Expedition: what the person's hero gets on top from the relics (expedition.ts); missing = nothing. */
-  arenaBoost?: import('./expedition').ArenaBoost;
+  arenaBoost?: ArenaBoost;
   /** 3 on 3 arena at "Bardzo trudny": the computer drafts `picks` more treasures and is shown `offer` more cards at each pick (see ARENA_DRAFT_HANDICAP). */
   computerDraft?: { picks: number; offer: number };
 }

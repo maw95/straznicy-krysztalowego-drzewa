@@ -1,7 +1,6 @@
 // Treasures in battle: the list of the faction's treasures and, while one is being aimed, what to pick next.
 
-import { itemDef, UNITS, type TeamId, type ItemKind } from '../engine/data';
-import { ABILITY } from '../engine/data';
+import { ABILITY, itemDef, UNITS, type TeamId, type ItemKind } from '../engine/data';
 import { alliesOf, canUseBattleItem } from '../engine/battle';
 import { isDigital, type Action, type BattleUnit, type GameState } from '../engine/types';
 import { itemArt } from './statScale';
@@ -119,7 +118,7 @@ export function ItemsPanel({ state, side, active, targeting, setTargeting, freeA
             label="Skarby frakcji"
             onClose={() => setShowItems(false)}
             items={groupTreasures(state.factions[side].inventory.map((id) => state.items[id]), (kind) => {
-              const def = itemDef(kind as import('../engine/data').ItemKind, isDigital(state.rules));
+              const def = itemDef(kind as ItemKind, isDigital(state.rules));
               return itemsAllowed && def.usableIn.includes('battle') && !(def.kind === 'resurrection' && !deadOwn.length) && !(def.kind === 'horn' && !alliesOf(b, active).concat(active).some((x) => UNITS[x.defId].kind === 'support'));
             }).map((g) => {
               const first = g.items[0];
