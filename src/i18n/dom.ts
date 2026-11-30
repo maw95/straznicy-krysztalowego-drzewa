@@ -88,10 +88,15 @@ export function installDomTranslator(root: HTMLElement = document.body): void {
       else for (const n of Array.from(r.addedNodes)) kept(n) || walk(n, e);
     }
   });
-  observer.observe(root, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+  // Polish is what React draws, so the page is watched only while it is English.
   const all = () => {
-    if (en()) walk(root, true);
-    else restore(root);
+    if (en()) {
+      walk(root, true);
+      observer.observe(root, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+    } else {
+      observer.disconnect();
+      restore(root);
+    }
   };
   subscribeLang(all);
   all();

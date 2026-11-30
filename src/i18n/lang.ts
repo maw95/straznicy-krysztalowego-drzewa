@@ -42,17 +42,29 @@ apply();
 
 export const getLang = (): Lang => current;
 
-/** Switches the language (and remembers it). */
+/** Fetches the English dictionary (main.tsx: a file of its own, so a Polish player never downloads it). Without one the dictionary is taken as there. */
+let loadDictionary: (() => Promise<unknown>) | null = null;
+export const setDictionaryLoader = (load: () => Promise<unknown>): void => void (loadDictionary = load);
+/** The language last asked for: a quick switch back while the dictionary is still on its way wins. */
+let wanted: Lang = current;
+
+/** Switches the language (and remembers it). English waits for its dictionary, if it has to be fetched. */
 export function setLang(lang: Lang): void {
+  wanted = lang;
   if (lang === current) return;
-  current = lang;
-  try {
-    localStorage.setItem(KEY, lang);
-  } catch {
-    /* private mode: only for this visit */
-  }
-  apply();
-  for (const f of listeners) f();
+  const go = () => {
+    if (wanted !== lang || lang === current) return;
+    current = lang;
+    try {
+      localStorage.setItem(KEY, lang);
+    } catch {
+      /* private mode: only for this visit */
+    }
+    apply();
+    for (const f of listeners) f();
+  };
+  if (lang === 'en' && loadDictionary) loadDictionary().then(go, go);
+  else go();
 }
 
 export const subscribeLang = (f: () => void): (() => void) => {

@@ -48,6 +48,8 @@ export default defineConfig({
         // Rarely changing parts get their own files, so a returning player keeps them cached after a release.
         manualChunks: (id) => {
           if (id.includes('tuningAuto')) return 'tuning';
+          // The English dictionary, fetched only for English (src/main.tsx).
+          if (id.includes('/src/i18n/en/')) return 'english';
           if (id.includes('node_modules/react')) return 'react';
           return undefined;
         },

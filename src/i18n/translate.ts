@@ -6,6 +6,11 @@ export type Dict = Record<string, string>;
 
 const exact = new Map<string, string>();
 const patterns: Array<{ re: RegExp; to: string; weight: number }> = [];
+/** Whether `patterns` needs sorting (longest first) after new entries. */
+let unsorted = false;
+/** Texts already translated (the same texts come back on every redraw); emptied when the dictionary grows or the cache gets big. */
+const done = new Map<string, string | null>();
+const DONE_MAX = 20000;
 /** Exact texts that hold numbers, keyed with the numbers taken out: the game scales its numbers ("+1 Ż" is "+5 Ż" on the big map), the sentence stays the same. */
 const numeric = new Map<string, { en: string; count: number }>();
 const digits = /\d+/g;
@@ -26,8 +31,9 @@ export function register(dict: Dict): void {
     const parts = k.split(/\{\d+\}/);
     const source = '^' + parts.map(escapeRe).join('(.*?)') + '$';
     patterns.push({ re: new RegExp(source, 's'), to: en, weight: parts.join('').length });
+    unsorted = true;
   }
-  patterns.sort((a, b) => b.weight - a.weight);
+  done.clear();
 }
 
 const SEPARATORS = /( — | · | \/ |, |: |; | \(|\)| → | = )/;
@@ -48,7 +54,21 @@ function bySegments(core: string, depth: number): string | null {
 
 /** The English of a Polish text, or null when there is none. Whitespace around the text is kept. */
 export function translate(text: string, depth = 0): string | null {
+  if (depth > 0) return translateNow(text, depth);
+  const hit = done.get(text);
+  if (hit !== undefined) return hit;
+  const out = translateNow(text, 0);
+  if (done.size >= DONE_MAX) done.clear();
+  done.set(text, out);
+  return out;
+}
+
+function translateNow(text: string, depth: number): string | null {
   if (!text || depth > 3) return null;
+  if (unsorted) {
+    patterns.sort((a, b) => b.weight - a.weight);
+    unsorted = false;
+  }
   const core = key(text);
   if (!core || !/[A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż]/.test(core)) return null;
   let out = exact.get(core) ?? null;
