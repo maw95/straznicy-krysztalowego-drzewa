@@ -376,6 +376,11 @@ function planActivation(state: GameState, u: BattleUnit): Plan {
           second = targets.filter((x) => x.id !== t.id && dist2(cellsOf(x), mine) === 1).sort((x, y) => scoreHit(y, dmg) - scoreHit(x, dmg))[0] ?? null;
           if (second) score += scoreHit(second, dmg);
         }
+        // Przebicie, Bełt Przeszywający: a blow that also reaches the enemy behind the target is worth both.
+        if (abilityOf(u) === 'pierce') {
+          const behind = breathSecondTarget(state, u, t, cell);
+          if (behind && behind.side !== u.side) score += scoreHit(behind, dmg);
+        }
         if (useAbility && ['entanglingRoots', 'curse', 'dimLight', 'graveBreath', 'frostSlow', 'frostGrip', 'stinkBomb', 'sleepSpores'].includes(abilityOf(u))) score += AI_TUNING.debuffBonus;
         // The Free Companies pile their blows on the marked enemy (the Kruk marks it), and a stink bomb is worth more when it reaches several enemies.
         if (t.status.marked && t.status.marked.by === u.side && t.status.marked.round === b.round) score += 1;

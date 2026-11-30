@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Komputer wybiera cel dla Arkara i Strażniczki Przełęczy także pod kątem wroga stojącego za nim, którego cios też dosięgnie.
 - Kulan Stepowy pod sterami komputera przeskakuje przez jednostki i głazy tylko po to, by uderzyć, i nie wyrywa się już samotnie przed stado.
 - Komputer składa Przysięgę Tarczy dopiero wtedy, gdy przed końcem rundy wróg może jeszcze uderzyć któregoś z sojuszników obok Tana.
 - Komputer zaczął używać Lamentu (Wampir, Pokutny Mnich, Szronowa Wiedźma) już przy jednym wrogu w zasięgu, a kopacze frakcji (Kret z Brązu, Stary Górmistrz, Podkopnik) wychodzą Podkopem obok strzelca, którego nie dosięgliby pieszo.

@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Komputer wybiera cel dla Arkara i Strażniczki Przełęczy także pod kątem wroga stojącego za nim, którego cios też dosięgnie.":
+    "The computer picks a target for Arkar and the Warden of the Pass with the enemy behind it in mind, since the blow reaches that one too.",
   "Kulan Stepowy pod sterami komputera przeskakuje przez jednostki i głazy tylko po to, by uderzyć, i nie wyrywa się już samotnie przed stado.":
     "Under computer control the Steppe Kulan leaps over units and boulders only in order to strike, and no longer races ahead of the herd alone.",
   "Komputer składa Przysięgę Tarczy dopiero wtedy, gdy przed końcem rundy wróg może jeszcze uderzyć któregoś z sojuszników obok Tana.":
