@@ -43,7 +43,8 @@ function pairRate(a: FactionId, b: FactionId, bonus: Bonus): Promise<number> {
       execFile('node', ['--import', 'tsx', sim, '--job', a, b, String(games), size, 'normal'], { env: { ...process.env, ARENA_EXTRA: extra } }, (err, out) => {
         done();
         if (err) return fail(err);
-        ok(JSON.parse(out).rate);
+        const r = JSON.parse(out);
+        ok(r.rate ?? r.wins / r.games);
       })))));
   return r;
 }

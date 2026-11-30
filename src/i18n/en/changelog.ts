@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Arena 6 na 6: wyrównane frakcje (Klan wygrywał 64% bitew, Stado 41%; teraz każda frakcja 48–52%).":
+    "Arena 6 on 6: evened-out factions (the Clan won 64% of battles and the Herd 41%; now every faction wins 48–52%).",
   "Wyrównana siła frakcji w wersji cyfrowej: pomocnicy Klanu mają −2 Życia i −1 Ataku, Bractwa −1 Życia, a Stada +1 Życia względem dotychczasowych premii. W pełnych grach komputera każda frakcja wygrywa teraz 49–52% partii.":
     "Evened-out faction strength in the digital edition: the Clan's helpers have −2 Health and −1 Attack, the Brotherhood's −1 Health and the Herd's +1 Health compared with the earlier bonuses. In the computer's whole games every faction now wins 49–52% of matches.",
   "Wyrównane pary jednostek drugiego poziomu (wersja cyfrowa): Kowal Bitewny 9 Ż i 3 A, Szczurołak 6 Ż i 3 A, Krabolud Tarczownik 7 Ż i 3 A, Srebrny Lis 7 Ż. Dotąd przegrywały z drugą jednostką swojego poziomu.":

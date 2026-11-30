@@ -1026,9 +1026,9 @@ export const ARENA_RULES: { firstPicker: 'random' | TeamId; extraPicks: Record<F
       tides: { hero: { hp: 1, attack: 0 }, support: { hp: 1, attack: 1 } },
     },
     6: {
-      herds: { hero: { hp: 0, attack: 0 }, support: { hp: 0, attack: 2 } },
-      clans: { hero: { hp: -2, attack: 0 }, support: { hp: 1, attack: 0 } },
-      tides: { hero: { hp: 2, attack: 1 }, support: { hp: 1, attack: 2 } },
+      herds: { hero: { hp: 0, attack: 0 }, support: { hp: 1, attack: 2 } },
+      clans: { hero: { hp: -4, attack: 0 }, support: { hp: 1, attack: 0 } },
+      tides: { hero: { hp: 5, attack: 0 }, support: { hp: 1, attack: 2 } },
     },
   },
 };
