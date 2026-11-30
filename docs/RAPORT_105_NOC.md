@@ -10,7 +10,7 @@ Plik dla autora do przeczytania rano. Na górze najważniejsze, niżej szczegó�
 - **Arena 6 na 6 przestrojona** (48–52%; automat areny był zepsuty, naprawiony).
 - **Wybór pomocników przez bota (C): zostaje jak był** — sprawdziłem dwa „mądrzejsze” wzory, oba gorsze.
 - **Do Twojej decyzji (F):** tabele trudności (`make sim-raport`) są mocno poza pasmami (348 z 432 komórek), ale tak samo było przed nocą. To duże strojenie, nie ruszałem.
-- Wszystko w osobnych commitach od `5fa91ce` do `718b58f` (plus dokumenty). Gra niewypchnięta, serwer niezaktualizowany (zasady się zmieniły, więc przy wydaniu trzeba wdrożyć silnik na serwer razem z grą).
+- Wszystko w osobnych commitach od `5fa91ce` do `2d08a17` (`git log --oneline 82dff69..`). Gra niewypchnięta, serwer niezaktualizowany (zasady się zmieniły, więc przy wydaniu trzeba wdrożyć silnik na serwer razem z grą).
 
 ## Decyzje, które podjąłem sam (do akceptacji)
 
@@ -103,3 +103,5 @@ Bez zmian (zmierzone): Szabrownia +0,9, Pastwiska +2,9, Runiczna Kuźnia +1,4, S
 - **Szybsze wczytywanie po polsku:** słownik angielski (866 kB) był przez pomyłkę w `modulepreload` strony, bo tłumacz `translate.ts` wpadał do jego pliku w buildzie. Teraz ma własny plik (4,7 kB), a słownik pobiera się tylko przy angielskim (sprawdzone w przeglądarce na zbudowanej grze).
 - **Angielski:** dopisane brakujące teksty (komunikaty, PD, dochód, statystyki w menu „won / lost”). `i18n_extract.mjs --missing` widział tylko pierwszy klucz w linii, więc zawyżał braki (369 → 144; reszta to głównie nazwy osad, które zgodnie z zasadą słownika zostają po polsku). `scripts/browser/jezyk.ts en`: zostaje tylko nazwa osady.
 - Przejrzałem backlog: 96 (czary), 97 (artefakty), 99 (kampanie), 53/55 (grafika G4), 56 (muzyka), 60, 63 wymagają Twoich decyzji albo kredytów Scenario, więc ich nie ruszałem.
+- Kontrola telefonu po angielsku (`TEST_LANG=en scripts/browser/telefon.ts`): poza nazwą osady i dwoma dopisanymi tekstami nic po polsku. Ekrany kreatora padają w tym trybie, bo skrypt szuka polskich etykiet (`hasText: 'Wyprawa'`) — wina skryptu, nie gry. „skrzynia” czasem pada na jednym z rozmiarów (raz `malypoziomo`, raz `duzypoziomo`): niestabilny skrypt.
+- Wpadka: w jednym poleceniu omyłkowo przełączyłem repo na stary commit (`git stash` + `checkout`); od razu cofnąłem, Twoje niescommitowane zmiany (`scripts/sim/matrix.ts`, szablon instrukcji planszowej) są na miejscu.
