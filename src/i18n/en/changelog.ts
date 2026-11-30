@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Komputer zaczął używać Lamentu (Wampir, Pokutny Mnich, Szronowa Wiedźma) już przy jednym wrogu w zasięgu, a kopacze frakcji (Kret z Brązu, Stary Górmistrz, Podkopnik) wychodzą Podkopem obok strzelca, którego nie dosięgliby pieszo.":
+    "The computer now uses Lament (Vampire, Penitent Monk, Frost Witch) with a single enemy in range, and faction diggers (Bronze Mole, Old Mountain-Master, Burrower) dig up next to a shooter they could not reach on foot.",
   "Komputer lepiej odskakuje po ataku (np. Pegaz, Srebrny Lis, Centaur, Wydry, Gryf): rusza tylko na bezpieczniejsze pole, a gdy takiego nie ma, zachowuje zdolność na później.":
     "The computer hops back after an attack more wisely (e.g. Pegasus, Silver Fox, Centaur, Otters, Griffin): it moves only to a safer cell, and keeps the ability for later when there is none.",
   "Komputer przestał marnować zdolności, które mu szkodziły: ścian i tamy nie stawia przed własnymi strzelcami, nie odpycha wrogów bez potrzeby (Ściana Wody, Uderzenie Skrzydeł, Błędne Światło), nie wrzuca sojusznika samotnie przez Piaskową Bramę, a Bastia kładzie się tylko wtedy, gdy nie ma kogo uderzyć.":

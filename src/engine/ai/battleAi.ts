@@ -514,12 +514,12 @@ function freeAbility(state: GameState, u: BattleUnit): Action | null {
     if (t) return { type: 'battleAbility', targetId: t.id };
   }
   if (ab === 'tremor' && enemiesOf(b, u).some((e) => canBeMoved(state, e) && unitDistance(e, u) <= ABILITY.tremorRadius)) return { type: 'battleAbility' };
-  // Królestwo Umarłych: raise whoever has fallen at once, wail and toll when two enemies are in reach, the Wij stares at the strongest enemy that can be held.
+  // Królestwo Umarłych: raise whoever has fallen at once, wail and toll when an enemy is in reach, the Wij stares at the strongest enemy that can be held.
   if (ab === 'barrowCall' || ab === 'breathAgain') {
     const rising = fallenSupports(state, u.side, ab === 'breathAgain' ? ABILITY.breathAgainTier : 6)[0];
     if (rising && u.pos && nearestFreeCell(state, rising, u.pos)) return { type: 'battleAbility' };
   }
-  if (ab === 'wail' && enemiesOf(b, u).filter((e) => unitDistance(e, u) <= ABILITY.wailRadius && !resistsStatus(state, e, false)).length >= 2) return { type: 'battleAbility' };
+  if (ab === 'wail' && enemiesOf(b, u).some((e) => unitDistance(e, u) <= ABILITY.wailRadius && !resistsStatus(state, e, false))) return { type: 'battleAbility' };
   if (ab === 'toll' && enemiesOf(b, u).filter((e) => unitDistance(e, u) === 1 && !resistsStatus(state, e, true)).length >= 1) return { type: 'battleAbility' };
   if (ab === 'viyGaze') {
     const t = enemiesOf(b, u)
@@ -1027,6 +1027,22 @@ function rulebookTeleport(state: GameState, u: BattleUnit, hereTargets: BattleUn
 }
 
 /**
+ * Podkop of a faction's digger: it comes up beside an enemy shooter it would not reach on foot, unless it would fall there. Digging merely closer
+ * only carried it into the enemy's reach first.
+ */
+function digUp(state: GameState, u: BattleUnit): Action | null {
+  const cells = teleportCells(state, u);
+  if (!cells.length) return null;
+  const shooters = enemiesOf(state.battle!, u).filter((e) => UNITS[e.defId].attackType === 'ranged');
+  const threats = threatsTo(state, u);
+  const besides = (k: HexKey) => shooters.some((e) => dist2(cellsOf(e), plannedFootprint(state, u, k)) === 1);
+  if ([u.pos!, ...reachableCells(state, u).keys()].some(besides)) return null;
+  const risk = (k: HexKey) => danger(threats, plannedFootprint(state, u, k));
+  const best = cells.filter(besides).sort((x, y) => risk(x) - risk(y) || (x < y ? -1 : 1))[0];
+  return best && risk(best) < u.hp ? { type: 'battleTeleport', to: best } : null;
+}
+
+/**
  * Rulebook use of the abilities that need no attack (Pajęcze Sidła): at once, on the rulebook target. A faction's support that guards the map uses
  * its ability the way the bot of a faction does.
  */
@@ -1096,6 +1112,11 @@ function planBattleAction(state: GameState): Action {
   const plan = planActivation(state, u);
   // Zasadzka Spod Piasku: the buried Queen stays under the sand until she can strike from where she comes out.
   if (u.status.veiled && abilityOf(u) === 'sandAmbush' && !plan.target) return { type: 'endActivation' };
+  // Podkop of a faction's digger: with nobody to strike it comes up next to the enemy.
+  if (!plan.target && abilityOf(u) === 'burrow') {
+    const dig = digUp(state, u);
+    if (dig) return dig;
+  }
   if (plan.moveTo && !act.moved && (!act.attacked || act.thrown)) return moveTo(state, u, plan.moveTo);
   if (plan.target && !act.attacked && !act.moveOnly) {
     // The plan may count on a charge the unit did not get on its way (Taran needs a run of 2+ cells): the engine rejects such a blow.
