@@ -11,6 +11,8 @@ import {
   enemiesOf,
   layTrap,
   leapOnlyCells,
+  leapRange,
+  moveRange,
   slowedRange,
   movePath,
   predictDamage,
@@ -520,7 +522,7 @@ describe('free actions and the leap', () => {
 
   it('Szalony Skok: once per battle Żbiczka leaps over units and obstacles to a cell the walk does not reach, and her blow after it is harder', () => {
     const s = fight([['wildcatBajka', 'dawn', 4, 8], ['ancientBear', 'horde', 6, 8, 99]], 1);
-    // slower by nature (not by a slow: that cuts the leap too), so that the walk is shorter than the leap
+    // slower by nature, so that a cell next to the bear is beyond her walk
     at(s, 'wildcatBajka').status.battleSpeedBonus = -2;
     const cat = at(s, 'wildcatBajka');
     const ready = turn(s, 'wildcatBajka');
@@ -554,6 +556,17 @@ describe('free actions and the leap', () => {
     cat.status.auraChill = 0;
     cat.status.rootedNext = true;
     expect(slowedRange(cat, 3)).toBe(0);
+  });
+
+  it('the leap follows her Szybkość: 2 cells farther than she walks, hastes and slows counted', () => {
+    const s = turn(fight([['wildcatBajka', 'dawn', 4, 8], ['ancientBear', 'horde', 12, 8, 99]], 1), 'wildcatBajka');
+    const cat = at(s, 'wildcatBajka');
+    for (const bonus of [0, 2, -2]) {
+      cat.status.battleSpeedBonus = bonus;
+      const far = Math.max(...[...leapOnlyCells(s, cat)].map((k) => distance(parseKey(cat.pos!), parseKey(k))));
+      expect(leapRange(cat)).toBe(moveRange(cat) + ABILITY.wildLeapExtra);
+      expect(far).toBe(leapRange(cat));
+    }
   });
 
   it('Szarża Światła counts the cells really walked, not the straight line (backlog 58b)', () => {

@@ -6,8 +6,8 @@ import { register } from '../translate';
 register({
   "Doświadczenie za wygraną walkę liczy się teraz ze zmierzonej siły bojowej pokonanych, a nie tylko z ich Życia i Ataku: strzelcy, latający i jednostki z mocnymi zdolnościami dają więcej, powolni i słabi mniej. Przeciętna nagroda zostaje taka jak była.":
     "Experience for a won fight is now worked out from the measured combat strength of the beaten units, not only their Health and Attack: shooters, flyers and units with strong abilities give more, slow and weak ones less. The average reward stays as it was.",
-  "Szalony Skok Żbiczki Bajdurki sięga teraz 5 pól zamiast 3, więc naprawdę pozwala doskoczyć dalej, niż dojdzie pieszo.":
-    "Wildcat Bajdurka's Mad Leap now reaches 5 cells instead of 3, so it really lets her strike farther than she can walk.",
+  "Szalony Skok Żbiczki Bajdurki sięga teraz o 2 pola dalej niż jej szybkość (dotąd zawsze 3 pola), więc naprawdę pozwala doskoczyć dalej, niż dojdzie pieszo, także gdy Żbiczka przyspieszy.":
+    "Wildcat Bajdurka's Mad Leap now reaches 2 cells farther than her speed (it was always 3 cells), so it really lets her strike farther than she can walk, also when she is hastened.",
   "Podkop i odskok na pole, na którym kryje się niewidoczny wróg, odsłaniają go, zamiast kończyć się błędem.":
     "A dig or a hop onto a cell where an unseen enemy hides now uncovers it instead of failing.",
   "Naprawione trzy błędy, które mogły zatrzymać bitwę: ruch dużej jednostki ogonem na ukrytego wroga odsłania go zamiast kończyć się błędem, miraż dużego sojusznika pojawia się tylko tam, gdzie się mieści, a Beduin pod sterami komputera nie próbuje rzutu sztyletem po ruchu w sąsiada.":

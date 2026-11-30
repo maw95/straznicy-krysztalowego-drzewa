@@ -7,7 +7,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 ## W przygotowaniu
 
 - Doświadczenie za wygraną walkę liczy się teraz ze zmierzonej siły bojowej pokonanych, a nie tylko z ich Życia i Ataku: strzelcy, latający i jednostki z mocnymi zdolnościami dają więcej, powolni i słabi mniej. Przeciętna nagroda zostaje taka jak była.
-- Szalony Skok Żbiczki Bajdurki sięga teraz 5 pól zamiast 3, więc naprawdę pozwala doskoczyć dalej, niż dojdzie pieszo.
+- Szalony Skok Żbiczki Bajdurki sięga teraz o 2 pola dalej niż jej szybkość (dotąd zawsze 3 pola), więc naprawdę pozwala doskoczyć dalej, niż dojdzie pieszo, także gdy Żbiczka przyspieszy.
 - Podkop i odskok na pole, na którym kryje się niewidoczny wróg, odsłaniają go, zamiast kończyć się błędem.
 - Naprawione trzy błędy, które mogły zatrzymać bitwę: ruch dużej jednostki ogonem na ukrytego wroga odsłania go zamiast kończyć się błędem, miraż dużego sojusznika pojawia się tylko tam, gdzie się mieści, a Beduin pod sterami komputera nie próbuje rzutu sztyletem po ruchu w sąsiada.
 - Komputer wybiera cel dla Arkara i Strażniczki Przełęczy także pod kątem wroga stojącego za nim, którego cios też dosięgnie.

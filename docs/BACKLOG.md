@@ -65,7 +65,8 @@ Zrobione punkty są usuwane (numery nie są ponownie używane, więc w kolejce s
 
     - Wkłady w trzech kontekstach są ze sobą zgodne (korelacja 0,87–0,92). `groupPower` najbardziej nie docenia strzelców (Armata Klanów, Roje: Ćma, Żuk, Matka Grzybni), a przecenia wolnych i słabych wojowników z dużym Życiem.
     - *Średni wkład pomocników frakcji (sama armia, bez budynków i mechanik):* w drużynie najsłabsze Stado (−0,033), Kompania (−0,001) i Przymierze (+0,004), najmocniejsi Umarli (+0,078) i Klany (+0,072); w garnizonie ten sam porządek na dole (Stado, Przymierze, Kompania); u strażników najsłabsze Cesarstwo i Przypływy. To nie jest jeszcze wynik o sile frakcji (warstwy 3–4).
-    - **Decyzja autora 30.11: (a)** tylko PD za wygraną liczy się z potencjału z pojedynków; dobór strażników zostaje na `groupPower`. Zrobione (NOTATKI §28). Szalony Skok: zasięg 5 pól.
+    - **Decyzja autora 30.11: (a)** tylko PD za wygraną liczy się z potencjału z pojedynków; dobór strażników zostaje na `groupPower`. Zrobione (NOTATKI §28). Szalony Skok: zasięg S + 2.
+    - **Po zakończeniu punktu 105** (i po każdej zmianie liczb jednostek): odświeżyć tabele potencjału `npx tsx scripts/sim/potencjal.ts 10 --write` (ok. 6 min).
   - **Warstwa 3 — armia.** Frakcja przeciw frakcji na arenie, pełne drużyny, każdy bohater (rozbudowa `arena-frakcje.ts`).
   - **Warstwa 4 — cała gra z rozbiciem.** Pełne partie botów, każda para frakcji, kilka map, obie pozycje; te same partie z wyłączoną mechaniką frakcji i z każdym budynkiem specjalnym osobno wyłączonym. Raport: wkład jednostek, mechaniki i każdego budynku w % wygranych. Polecenie `make raport-frakcji F=<id>`.
 

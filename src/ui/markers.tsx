@@ -109,7 +109,7 @@ export function ThingIcon({ word, size = '1.2em' }: { word: string; size?: strin
 }
 
 /**
- * Text with "+1 A", "−2 S", "Ż 9", "3 zł", "2× drewno", "+1 złota"… written with the stat, gold and resource symbols
+ * Text with "+1 A", "−2 S", "Ż 9", "S + 2", "3 zł", "2× drewno", "+1 złota"… written with the stat, gold and resource symbols
  * instead of the words or letters (the pieces of a sentence stay text).
  */
 export function StatText({ text: plain, rule = false }: { text: string; /** A rule text of the board game's numbers: shown as the game being played reads it (`statScale`). */ rule?: boolean }) {
@@ -120,7 +120,7 @@ export function StatText({ text: plain, rule = false }: { text: string; /** A ru
   const text = lang === 'en' ? translate(scaled) ?? scaled : scaled;
   // "+1 A" (number, symbol) or "Ż 9" (symbol, number); each pair stays on one line.
   // "3 zł", "2× drewno", "1 Pył", "+1 gold": a number, an optional ×, a gold or resource word.
-  const re = /([+−-]?\d+) ?(Ż|A|S|HP|ATK|SPD)(?=[\s.,;:)/]|$)|(?<![\p{L}\d])(Ż|A|S|HP|ATK|SPD) (\d+)|(?<![\p{L}\d])([+−-]?\d+) ?[×x]? ?(Gwiezdn\p{L}* [Pp]ył\p{L}*|Star Dust|zł|złot[ao]|drewn\p{L}*|rud(?:a|y|ę|ą|zie|ami)?|[Pp]ył\p{L}*|gold|wood|ore|Dust)(?![\p{L}\d])/gu;
+  const re = /([+−-]?\d+) ?(Ż|A|S|HP|ATK|SPD)(?=[\s.,;:)/]|$)|(?<![\p{L}\d])(Ż|A|S|HP|ATK|SPD) (\d+)|(?<![\p{L}\d])([+−-]?\d+) ?[×x]? ?(Gwiezdn\p{L}* [Pp]ył\p{L}*|Star Dust|zł|złot[ao]|drewn\p{L}*|rud(?:a|y|ę|ą|zie|ami)?|[Pp]ył\p{L}*|gold|wood|ore|Dust)(?![\p{L}\d])|(?<![\p{L}\d])(S|SPD)(?= \+ \d)/gu;
   const letter = (t: string): StatLetter => ({ HP: 'Ż', ATK: 'A', SPD: 'S' } as Record<string, StatLetter>)[t] ?? (t as StatLetter);
   const out: React.ReactNode[] = [];
   let last = 0;
@@ -128,7 +128,7 @@ export function StatText({ text: plain, rule = false }: { text: string; /** A ru
     out.push(text.slice(last, m.index));
     out.push(
       <span key={m.index} style={{ whiteSpace: 'nowrap' }}>
-        {m[1] ? <>{m[1]}<StatIcon stat={letter(m[2])} /></> : m[3] ? <><StatIcon stat={letter(m[3])} /> {m[4]}</> : <>{m[5]}<ThingIcon word={m[6]} /></>}
+        {m[7] ? <StatIcon stat={letter(m[7])} /> : m[1] ? <>{m[1]}<StatIcon stat={letter(m[2])} /></> : m[3] ? <><StatIcon stat={letter(m[3])} /> {m[4]}</> : <>{m[5]}<ThingIcon word={m[6]} /></>}
       </span>,
     );
     last = m.index! + m[0].length;

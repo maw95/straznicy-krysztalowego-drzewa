@@ -7,7 +7,7 @@ import { log } from './log';
 import { ARENA_COLUMNS, cellOf, WIDE_COLUMNS, wideCellOf, layoutCells, inLayout, middleDistance } from './arenaLayout';
 import { type BattleState, type BattleUnit, type GameState, type GroundEffect } from './types';
 import { FACTION_MECHANICS, hasSpark } from './empire';
-import { abilityActive, abilityOf, cellsOf, dealDamage, enemiesOf, hasLineOfSight, isLarge, livingUnits, mechLevel, obstacleSet, occupancy, resistsStatus, scaleOf, slowedRange, startDepth, unitAt, unitDistance, unitName, walkSearch } from './battle';
+import { abilityActive, abilityOf, cellsOf, dealDamage, enemiesOf, hasLineOfSight, isLarge, livingUnits, mechLevel, obstacleSet, occupancy, resistsStatus, scaleOf, startDepth, unitAt, unitDistance, unitName, unitSpeed, walkSearch } from './battle';
 
 /** The level of the Warsztat Sideł (the Free Companies' mechanic) a side has: 0 for any other faction or without the building. */
 export const trapLevel = (state: GameState, side: Side): number => (side !== 'neutral' && raceOf(state, side) === 'free' ? mechLevel(state, side) : 0);
@@ -135,6 +135,9 @@ export function towerFire(state: GameState, u: BattleUnit): void {
 export const wildLeapReady = (state: GameState, u: BattleUnit): boolean =>
   abilityOf(u) === 'wildLeap' && abilityActive(state) && !u.status.leapUsed && !u.status.rootedNext && !state.battle?.siege && !state.battle?.duel && !isLarge(state, u);
 
+/** How far Szalony Skok goes: the Szybkość the unit has now (slows and hastes counted) and a little more. */
+export const leapRange = (u: BattleUnit): number => Math.max(0, unitSpeed(u) - u.status.slowNext + ABILITY.wildLeapExtra);
+
 /** The cells the unit can reach only by a leap (Szalony Skok): within its range, free, and not already within its walk. */
 export function leapOnlyCells(state: GameState, u: BattleUnit): Set<HexKey> {
   const b = state.battle!;
@@ -144,7 +147,7 @@ export function leapOnlyCells(state: GameState, u: BattleUnit): Set<HexKey> {
   const walk = walkSearch(state, u).dist;
   const units = occupancy(b, u);
   for (const k of layoutCells(b)) {
-    if (walk.has(k) || obstacles.has(k) || units.has(k) || distance(parseKey(u.pos), parseKey(k)) > slowedRange(u, ABILITY.wildLeapRange)) continue;
+    if (walk.has(k) || obstacles.has(k) || units.has(k) || distance(parseKey(u.pos), parseKey(k)) > leapRange(u)) continue;
     out.add(k);
   }
   return out;

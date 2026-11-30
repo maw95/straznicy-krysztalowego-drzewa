@@ -384,8 +384,8 @@ export const ABILITY = {
   /** Okop: armour (small scale) and how many activations of the Saper it lasts (the rest of this one and the next). */
   dugInArmor: 2,
   dugInActivations: 2,
-  /** Szalony Skok: how far Żbiczka leaps and her bonus Atak after the leap (small scale). */
-  wildLeapRange: 5,
+  /** Szalony Skok: how much farther than her Szybkość Żbiczka leaps, and her bonus Atak after the leap (small scale). */
+  wildLeapExtra: 2,
   wildLeapBonus: 1,
   /** Pustynne Cesarstwo. Piaskowa Brama: radius in which the Wezyr puts an ally down. Zagadka: range. */
   gateRadius: 4,
@@ -745,7 +745,7 @@ export const UNITS: Record<string, UnitDef> = Object.fromEntries(
     u({ id: 'towerMonitor', name: 'Waran Wieżowy', side: 'free', kind: 'support', size: 2, hp: 22, attack: 6, speed: 3, movement: 'walk', attackType: 'melee', ability: 'towerShot', abilityName: 'Ruchoma Twierdza', abilityText: `Stała: atakuje wręcz, a raz na rundę dodatkowo strzela wieżyczka na jego grzbiecie (${ABILITY.towerDamage} obrażeń w najbliższego wroga na linii strzału).` }),
     // Commanders of the Free Companies.
     u({ id: 'martenSlasher', name: 'Kuna Rębajło', side: 'free', kind: 'hero', hp: 8, attack: 4, speed: 3, movement: 'walk', attackType: 'melee', ability: 'bloodCall', abilityName: 'Rąb do Kości', abilityText: `Stała: +${ABILITY.bloodCallBonus} A przeciw rannym.` }),
-    u({ id: 'wildcatBajka', name: 'Żbiczka Bajdurka', side: 'free', kind: 'hero', hp: 5, attack: 3, speed: 4, movement: 'walk', attackType: 'melee', ability: 'wildLeap', abilityName: 'Szalony Skok', abilityText: `Raz na bitwę: skacze o ${ABILITY.wildLeapRange} pól ponad jednostkami, pułapkami i przeszkodami i atakuje z +${ABILITY.wildLeapBonus} A.` }),
+    u({ id: 'wildcatBajka', name: 'Żbiczka Bajdurka', side: 'free', kind: 'hero', hp: 5, attack: 3, speed: 4, movement: 'walk', attackType: 'melee', ability: 'wildLeap', abilityName: 'Szalony Skok', abilityText: `Raz na bitwę: skacze ponad jednostkami, pułapkami i przeszkodami na odległość S + ${ABILITY.wildLeapExtra} i atakuje z +${ABILITY.wildLeapBonus} A.` }),
     u({ id: 'hareHerbalist', name: 'Zajęczyca Zielarka', side: 'free', kind: 'hero', hp: 5, attack: 2, speed: 3, movement: 'walk', attackType: 'ranged', ability: 'giftOfLife', abilityName: 'Zielarska Mikstura', abilityText: `Raz na bitwę: sojusznik odzyskuje ${ABILITY.giftOfLifeHeal} Ż.` }),
     // Pustynne Cesarstwo (`sands`, docs/frakcje/sands.md): heroes, supports, recruits of the tiers, the legend, the commanders and the fourth hero (numbers: gate G1, tuned at G2).
     u({ id: 'djinnVizier', name: 'Dżin Wezyr', side: 'sands', kind: 'hero', hp: 5, attack: 2, speed: 4, movement: 'fly', attackType: 'ranged', ability: 'sandPortal', abilityName: 'Piaskowa Brama', abilityText: `Raz na bitwę: przenosi sojusznika na dowolne wolne pole w promieniu ${ABILITY.gateRadius} od siebie.` }),
