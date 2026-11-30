@@ -285,8 +285,8 @@ export const BUILDING_TEXTS: Record<BuildingId, string[]> = {
     `Żądza Krwi działa ${FACTION_MECHANICS.bloodlustTimes[2]} razy w bitwie.`,
     `Przy Żądzy Krwi jednostki Hordy odzyskują też ${FACTION_MECHANICS.hordeHeal} Ż.`,
   ],
-  nursery: ['+1 drewna na rundę (sumuje się ze wszystkich osad).', '+2 drewna na rundę (sumuje się ze wszystkich osad).'],
-  grove: ['Bohater, który wchodzi na pole własnej osady, odnawia całą manę.'],
+  nursery: [`+1 drewna i +${FACTION_MECHANICS.nurseryGold} zł na rundę (sumuje się ze wszystkich osad).`, `+2 drewna i +${FACTION_MECHANICS.nurseryGold} zł na rundę (sumuje się ze wszystkich osad).`],
+  grove: [`Na początku każdej rundy jeden poległy pomocnik poziomu 1–${FACTION_MECHANICS.groveTier} wraca do drużyny bez szpitala. Bohater, który wchodzi na pole własnej osady z Kręgiem, odnawia całą manę.`],
   plunder: [`Po wygranej z bohaterem lub strażnikiem frakcja dostaje +${FACTION_MECHANICS.plunderGold} zł (sumuje się ze wszystkich osad).`],
   wolfDen: ['Bohaterowie Hordy mają +1 punkt ruchu na mapie.'],
   hoofStone: [
@@ -296,7 +296,7 @@ export const BUILDING_TEXTS: Record<BuildingId, string[]> = {
     `Cel, który uderzył w coś po zderzeniu, ma −${FACTION_MECHANICS.herdsSlow} S w swojej następnej aktywacji.`,
   ],
   pastures: [`Rekrutacja pomocników poziomów 1–3 jest tańsza o ${FACTION_MECHANICS.pastureDiscount} zł.`, `Rekrutacja pomocników poziomów 1–5 jest tańsza o ${FACTION_MECHANICS.pastureDiscount} zł.`],
-  refuge: ['Bohater stojący w osadzie z Ostoją może raz na rundę przenieść się do innej własnej osady z Ostoją.'],
+  refuge: [`Pomocnicy Stada mają +${FACTION_MECHANICS.refugeHp} Ż w każdej bitwie (wypoczęte stado). Bohater stojący w osadzie z Ostoją może raz na rundę przenieść się do dowolnej innej własnej osady.`],
   barrow: [
     'Wieczna Warta: raz na bitwę, na końcu rundy, najtańszy poległy pomocnik Umarłych wstaje z 1 Ż (na swoim polu albo najbliższym wolnym). Bohaterowie nie wstają. Bez tego budynku frakcja nie ma tego efektu.',
     'Pomocnik wstaje z połową Ż.',
@@ -351,7 +351,7 @@ export const BUILDING_TEXTS: Record<BuildingId, string[]> = {
     `Obie jednostki po zamianie odzyskują ${FACTION_MECHANICS.tideHeal} Ż.`,
   ],
   pearlBanks: [`+${FACTION_MECHANICS.pearlGold} zł na rundę z każdej osady z Perłowymi Ławicami.`, `Także +${FACTION_MECHANICS.pearlDust} Gwiezdnego Pyłu co ${FACTION_MECHANICS.pearlDustEvery} rundy z każdej osady z drugim poziomem.`],
-  lighthouse: [`Na początku każdej rundy odkrywa mapę w promieniu ${FACTION_MECHANICS.lighthouseRadius[0]} pól wokół osady (widać też wrogich bohaterów w tym zasięgu).`, `Promień ${FACTION_MECHANICS.lighthouseRadius[1]} pól.`],
+  lighthouse: [`Na początku każdej rundy odkrywa mapę w promieniu ${FACTION_MECHANICS.lighthouseRadius[0]} pól wokół osady (widać też wrogich bohaterów w tym zasięgu). Kupcy z morza przynoszą +${FACTION_MECHANICS.lighthouseGold} zł na rundę.`, `Promień ${FACTION_MECHANICS.lighthouseRadius[1]} pól.`],
   sandGate: [`Raz na ${FACTION_MECHANICS.gateEvery} rundy bohater stojący w osadzie z Bramą Wydm przenosi się na dowolne odkryte, wolne pole w odległości do ${FACTION_MECHANICS.gateReach}.`],
   smugglerTrails: [`Raz na rundę bohater Kompanii może przejść przez pole strażnika kryształu albo neutralnych bez walki.`],
   blizzardTower: [`Wrodzy bohaterowie w promieniu ${FACTION_MECHANICS.blizzardRadius[0]} pól od osady mają −${FACTION_MECHANICS.blizzardMove} punkt ruchu na mapie.`, `Promień ${FACTION_MECHANICS.blizzardRadius[1]} pola.`],
@@ -419,10 +419,15 @@ export function incomeBreakdown(state: GameState, f: TeamId): Array<{ label: str
     const caravan = Math.floor(Object.values(k.mines).filter((m) => m.owner === f).length / FACTION_MECHANICS.caravanMines);
     if (caravan > 0) rows.push({ label: BUILDING_NAMES.caravanRoad[0], gold: caravan });
   }
-  // Perłowe Ławice (the Tides): a coin a round from every settlement with the banks.
+  // Perłowe Ławice (the Tides): a coin a round from every settlement with the banks; the lighthouse brings the sea's merchants, the nursery (the Przymierze) sells saplings.
   if (state.rules.empire && raceOf(state, f) === 'tides') {
     const banks = settlementsOf(state, f).filter((x) => buildingLevel(x, 'pearlBanks') >= 1).length;
     if (banks) rows.push({ label: BUILDING_NAMES.pearlBanks[0], gold: banks * FACTION_MECHANICS.pearlGold });
+    if (bestLevel(state, f, 'lighthouse') >= 1) rows.push({ label: BUILDING_NAMES.lighthouse[0], gold: FACTION_MECHANICS.lighthouseGold });
+  }
+  if (state.rules.empire && raceOf(state, f) === 'dawn') {
+    const nurseries = settlementsOf(state, f).filter((x) => buildingLevel(x, 'nursery') >= 1).length;
+    if (nurseries) rows.push({ label: BUILDING_NAMES.nursery[0], gold: nurseries * FACTION_MECHANICS.nurseryGold });
   }
   // Strój Kupca (three of three): +1 gold a round, once for the faction.
   const merchants = Object.values(state.heroes).filter((h) => h.faction === f && h.alive && completeSets(h).some((d) => d.income));
@@ -704,6 +709,15 @@ export function collectIncome(state: GameState): void {
     tunnelMines(state, f);
     // Latarnia Morska (the Tides): the land round a settlement with the lighthouse is revealed.
     lighthouseReveal(state, f);
+    // Krąg Gaju (the Przymierze): one fallen support of tiers 1-2 comes back to the team every round.
+    if (bestLevel(state, f, 'grove') >= 1) {
+      const back = fs.supportsDead.find((id) => supportTier(id) <= FACTION_MECHANICS.groveTier);
+      if (back) {
+        fs.supportsDead = fs.supportsDead.filter((id) => id !== back);
+        fs.supportsAlive.push(back);
+        log(state, 'info', `${FACTION_NAMES[raceOf(state, f)]}: Krąg Gaju przywraca do drużyny ${UNITS[back].name}.`);
+      }
+    }
     // The computer's advantage of the higher levels: its income is multiplied (COMPUTER_HANDICAP); the people's is not.
     const mult = advantagedFaction(state, f) ? state.rules.computerGold ?? 1 : 1;
     if (k.res) {
@@ -765,7 +779,7 @@ export function refugeHere(state: GameState, hero: HeroState): Settlement | null
 export function refugeTargets(state: GameState, hero: HeroState): Settlement[] {
   const from = refugeHere(state, hero);
   if (!from || hero.refugeRound === state.round) return [];
-  return settlementsOf(state, hero.faction).filter((s) => s.id !== from.id && buildingLevel(s, 'refuge') >= 1);
+  return settlementsOf(state, hero.faction).filter((s) => s.id !== from.id);
 }
 
 /** Puts a hero that appears in a settlement on its hex, or on the nearest free one when somebody stands there (one hero per hex outside the bases). */
@@ -838,7 +852,7 @@ export function payCost(state: GameState, f: TeamId, c: Cost): void {
  * Which building's first level must stand in the settlement before another can be started (docs/BUDYNKI.md 0a: a tree, one parent each;
  * the Rada Osady, the root, is always there; the Iskra needs only the shards, the dwellings the barracks, see `kingdomDwelling`).
  */
-export const BUILDING_PARENT: Partial<Record<BuildingId, BuildingId>> = { forge: 'barracks', walls: 'barracks', hospital: 'barracks', magic: 'hospital', tavern: 'market', shrine: 'barracks', grove: 'magic', nursery: 'treasury', bloodPit: 'forge', wolfDen: 'walls', plunder: 'market', hoofStone: 'barracks', pastures: 'market', refuge: 'tavern', barrow: 'hospital', ossuary: 'treasury', bellTower: 'barracks', shieldHall: 'barracks', runeForge: 'forge', deepMine: 'treasury', frostPalace: 'magic', crystalGrotto: 'treasury', blizzardTower: 'walls', trapWorkshop: 'market', fence: 'market', smugglerTrails: 'tavern', mirageHall: 'market', caravanRoad: 'market', sandGate: 'tavern', myceliumHeart: 'hospital', mushroomGarden: 'treasury', tunnels: 'barracks', tideTemple: 'barracks', pearlBanks: 'treasury', lighthouse: 'market' };
+export const BUILDING_PARENT: Partial<Record<BuildingId, BuildingId>> = { forge: 'barracks', walls: 'barracks', hospital: 'barracks', magic: 'hospital', tavern: 'market', shrine: 'barracks', grove: 'hospital', nursery: 'treasury', bloodPit: 'forge', wolfDen: 'walls', plunder: 'market', hoofStone: 'barracks', pastures: 'market', refuge: 'tavern', barrow: 'hospital', ossuary: 'treasury', bellTower: 'barracks', shieldHall: 'barracks', runeForge: 'forge', deepMine: 'treasury', frostPalace: 'magic', crystalGrotto: 'treasury', blizzardTower: 'walls', trapWorkshop: 'market', fence: 'market', smugglerTrails: 'tavern', mirageHall: 'market', caravanRoad: 'market', sandGate: 'tavern', myceliumHeart: 'hospital', mushroomGarden: 'treasury', tunnels: 'barracks', tideTemple: 'barracks', pearlBanks: 'treasury', lighthouse: 'market' };
 
 /** Why a building cannot be started here for lack of its parent (null: nothing in the way). Upgrades of a standing building are never blocked. */
 export function buildBlock(s: Settlement, b: BuildingId): string | null {

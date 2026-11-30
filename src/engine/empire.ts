@@ -38,6 +38,10 @@ export const FACTION_MECHANICS = {
   plunderGold: 2,
   /** Szkółka Drzewa: wood per round for each level (summed over the settlements). */
   nurseryWood: 1,
+  /** Szkółka Drzewa: gold per round from every settlement with one (saplings for sale). */
+  nurseryGold: 1,
+  /** Krąg Gaju: the highest tier of the fallen support that comes back every round. */
+  groveTier: 2,
   /** Kamień Tętentu (Dzikie Stado): the run (cells before a melee attack) that makes a unit push its target, the shorter run of the third level, the collision damage the second level adds, S the fourth level takes from a collided target. */
   herdsRun: 3,
   /** Tętent: Atak a unit of the Herds adds to its melee blow after the run. */
@@ -47,6 +51,8 @@ export const FACTION_MECHANICS = {
   herdsSlow: 1,
   /** Wielkie Pastwiska: gold less for a recruit of tiers 1-3 (first level) and of every tier (second level). */
   pastureDiscount: 1,
+  /** Ostoja Wędrówek: Życie every support of the Herds has on top in a battle (a rested herd). */
+  refugeHp: 1,
   /** Kurhan Wiecznej Warty (Królestwo Umarłych): how many times per battle a fallen support rises at the end of a round, by level (I-IV), and the share of its Życie it comes back with (1 = just 1 Ż, 2 = half, 3 = full). */
   wardRises: [1, 1, 2, 2],
   wardShare: [0, 2, 2, 1],
@@ -127,6 +133,8 @@ export const FACTION_MECHANICS = {
   pearlDustEvery: 4,
   /** Latarnia Morska: the radius (hexes) round a settlement with the lighthouse that is revealed at the start of every round, by level. */
   lighthouseRadius: [3, 5],
+  /** Latarnia Morska: gold a round (the sea's merchants), once for the faction. */
+  lighthouseGold: 1,
 };
 
 /** The best level of the faction's mechanic building (Kapliczka Świtu, Jama Krwi) among the settlements it holds: 0 means it has no Blask Świtu or Żądza Krwi at all. */

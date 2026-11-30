@@ -41,7 +41,7 @@ register({
   'Zderzenia Stada ranią o {0} więcej.': 'Collisions of the Herd hurt {0} more.', 'Wystarczy rozbieg o {0} pola.': 'A run of {0} cells is enough.',
   'Cel, który uderzył w coś po zderzeniu, ma −{0} S w swojej następnej aktywacji.': 'A target that has hit something has −{0} SPD in its next activation.',
   'Rekrutacja pomocników poziomów 1–3 jest tańsza o {0} zł.': 'Recruiting supports of tiers 1–3 is {0} gold cheaper.', 'Rekrutacja pomocników poziomów 1–5 jest tańsza o {0} zł.': 'Recruiting supports of tiers 1–5 is {0} gold cheaper.',
-  'Bohater stojący w osadzie z Ostoją może raz na rundę przenieść się do innej własnej osady z Ostoją.': 'A hero standing in a settlement with a Refuge may jump once a round to another own settlement with a Refuge.',
+  'Pomocnicy Stada mają +{0} Ż w każdej bitwie (wypoczęte stado). Bohater stojący w osadzie z Ostoją może raz na rundę przenieść się do dowolnej innej własnej osady.': 'The Herd\'s helpers have +{0} HP in every battle (a rested herd). A hero standing in a settlement with a Refuge may jump once a round to any other own settlement.',
   'Bohater musi stać w własnej osadzie z Ostoją Wędrówek.': 'The hero must stand in an own settlement with a Refuge of the Wanderings.',
   'Cel skoku musi być inną własną osadą z Ostoją Wędrówek.': 'The jump must lead to another own settlement with a Refuge of the Wanderings.', 'Ostoja przenosi bohatera raz na rundę.': 'The Refuge moves a hero once a round.',
   '{0} przenosi się przez Ostoję Wędrówek do osady {1}.': '{0} travels through the Refuge of the Wanderings to the settlement {1}.',

@@ -114,8 +114,8 @@ register({
   'Obie jednostki po zamianie odzyskują {0} Ż.': 'Both units regain {0} HP after the swap.',
   '+{0} zł na rundę z każdej osady z Perłowymi Ławicami.': '+{0} gold a round from each settlement with Pearl Banks.',
   'Także +{0} Gwiezdnego Pyłu co {1} rundy z każdej osady z drugim poziomem.': 'Also +{0} Stardust every {1} rounds from each settlement with the second level.',
-  'Na początku każdej rundy odkrywa mapę w promieniu {0} pól wokół osady (widać też wrogich bohaterów w tym zasięgu).':
-    'At the start of every round it reveals the map within {0} hexes of the settlement (enemy heroes in that range can be seen too).',
+  'Na początku każdej rundy odkrywa mapę w promieniu {0} pól wokół osady (widać też wrogich bohaterów w tym zasięgu). Kupcy z morza przynoszą +{1} zł na rundę.':
+    'At the start of every round it reveals the map within {0} hexes of the settlement (enemy heroes in that range can be seen too). Merchants from the sea bring +{1} gold per round.',
   'Promień {0} pól.': 'Radius {0} hexes.',
   '{0}: Latarnia Morska odkrywa pola ({1}).': '{0}: the Lighthouse reveals hexes ({1}).',
   // skills of the faction's heroes

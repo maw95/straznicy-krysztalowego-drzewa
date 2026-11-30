@@ -1317,6 +1317,11 @@ function addSupports(state: GameState, faction: TeamId, ids: string[]) {
       b.units[id].hp += ECONOMY.forgeHp * hpScaleOf(state);
       b.units[id].maxHp += ECONOMY.forgeHp * hpScaleOf(state);
     }
+    // Ostoja Wędrówek (the Herds): a rested herd, its supports have more Życie.
+    if (raceOf(state, faction) === 'herds' && bestLevel(state, faction, 'refuge') >= 1) {
+      b.units[id].hp += FACTION_MECHANICS.refugeHp * hpScaleOf(state);
+      b.units[id].maxHp += FACTION_MECHANICS.refugeHp * hpScaleOf(state);
+    }
   }
 }
 

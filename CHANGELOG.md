@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Budynki frakcji na poziomie Imperium są bardziej przydatne: Szkółka Drzewa daje też +1 zł na rundę, Krąg Gaju co rundę przywraca do drużyny poległego pomocnika poziomu 1–2 (i wymaga teraz Szpitala zamiast Wieży maga), Latarnia Morska daje +1 zł na rundę, a Ostoja Wędrówek daje pomocnikom Stada +1 Życia w bitwach i przenosi bohatera do dowolnej własnej osady.
 - Mechaniki frakcji na poziomie Imperium są mocniejsze i komputer buduje je wcześnie: Tętent Stada daje +1 Ataku po rozbiegu, Mur Tarcz Klanu działa już przy jednym sąsiedzie (a przy dwóch chroni o 2), Żądza Krwi Hordy działa dwa razy na bitwę od pierwszego poziomu, a Przypływ Bractwa ma falę, która na początku każdej rundy leczy rannego przy wrogu i cofa go za świeżego sojusznika. Kapliczka Świtu, Sala Tarcz i Świątynia Pływów wymagają teraz tylko Koszar.
 - Potyczka dwóch stron i kampania w celach Punkty kontrolne, Boss, Artefakt, Podbój i Relikt: druga strona nie dostaje już dodatkowego punktu doświadczenia co rundę, więc obie strony rozwijają się na tych samych zasadach.
 - Komputer w Kryształach i Przetrwaniu gra według miejsca przy stole, a nie frakcji: pierwsza strona dowolnej frakcji zbiera kryształy i niesie je do Drzewa (dotąd tego nie robiła, jeśli nie była Przymierzem), a Przymierze na drugim miejscu nie bierze już przeciwników za sojuszników.
