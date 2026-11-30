@@ -886,3 +886,12 @@ Połowa spotkań i obrońców neutralnych osad to pomocnicy jednej wolnej frakcj
 - **Szalony Skok (Żbiczka Bajdurka): zasięg S + 2 zamiast stałych 3 pól** (najpierw 5, tego samego dnia zmienione na S + 2: stały zasięg tracił sens po umiejętności Lekkość). Liczy się szybkość, którą Żbiczka ma w tej chwili (premie i spowolnienia), więc skok sięga zawsze 2 pola dalej niż ruch; unieruchomienie wyłącza skok. Przy 3 polach i S 4 skok prawie nigdy nie sięgał dalej niż ruch. Pomiar (`scripts/sim/zdolnosci.ts`, 24 bitwy na przeciwnika): zysk zdolności 0,000 → +0,060, użycie 0% → 44%.
 - **PD za wygraną liczą się z potencjału bojowego pokonanych** (`src/engine/unitPotential.ts`) zamiast ze wzoru √(Życie × Atak): `victoryXp` sumuje potencjały i dzieli przez 4,5. Dwie tabele: liczby cyfrowe (drużyna bohatera, garnizon) i liczby z karty (strażnicy), bo inaczej równie trudni strażnicy frakcji dawaliby od 1,4 do 3,2 PD. W grach botów (150 partii) średnie bez zmian: 7,9 PD i poziom 2,55 na bohatera (wcześniej 7,8 i 2,54). Grupy: słabe ok. 2, strażnik ok. 3, boss 4–6.
 - Dobór strażników zostaje na `groupPower`. Nowa tabela potencjału zmienia przebieg gier z rozwojem bohaterów.
+
+## 29. Miejsce przy stole nie daje przywilejów (30.11.2026, backlog 105 A, zgoda autora, tylko wersja cyfrowa)
+
+- Dotyczy Potyczki dwóch stron w celach, w których strony grają tak samo: Kontrola, Podbój, Relikt, Boss, Artefakt (`evenRivalry` w `teams.ts`).
+- **Strona bez żywych bohaterów przegrywa niezależnie od miejsca** (dotąd tylko pierwsza). Gdy ostatni bohaterowie obu stron padną w jednej bitwie, wygrywa zwycięzca bitwy, a przy remisie w bitwie druga strona (slot `horde`, jak w sekcji 0 „Śmierć bohaterów i koniec gry”).
+- **Pierwsza strona nie dostaje skarbów startowych mapy** (długa i większe mapy); usunięty też wpis strojenia, który dawał jej skarb w Kontroli na mapach krótkiej i średniej.
+- Bez zmian: +1 PD za rundę dla drugiej strony (`GROWTH.hordeRoundXp`), dodatkowa runda przewagi pierwszej strony w Kontroli (`CONTROL.dawnExtraRounds`), Kryształy, Przetrwanie, kooperacja, gry 3–4 stron.
+- Powód: pierwsze miejsce przegrywało przez zasady, nie przez kolejność ruchu (w Podboju na średniej mapie ok. 26% przegranych pierwszej strony po śmierci wszystkich bohaterów kończyło grę tylko jej; pomiary w BACKLOG 105).
+

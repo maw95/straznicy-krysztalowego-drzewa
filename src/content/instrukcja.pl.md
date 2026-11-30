@@ -122,6 +122,8 @@ Cel wybierasz w kreatorze; od poziomu Wyprawa jest do wyboru, na Przygodzie jest
 
 W celach innych niż Kryształy remis w limicie rund to remis; w Bossie i Artefakcie „nikt nie wygrał” też jest remisem.
 
+**Gdy polegną wszyscy bohaterowie.** W Potyczce dwóch stron w celach Punkty kontrolne, Boss, Artefakt, Podbój i Relikt przegrywa ta strona, która straciła wszystkich bohaterów, bez względu na to, które miejsce zajmuje przy stole. Gdy ostatni bohaterowie obu stron padną w jednej bitwie, wygrywa zwycięzca tej bitwy, a przy remisie w bitwie druga strona. W tych celach żadna strona nie dostaje też na start skarbów za rozmiar mapy.
+
 ## Mapa przygody
 @słowa: mapa, kształt, trójkąt, prostokąt, pierścień, wyspy, most, rozmiar, wielkość, XL, XXL, gigantyczna, teren, ruch, punkty ruchu, odkrywanie, mgła, baza, drzewo, runda, tura, tor rund
 

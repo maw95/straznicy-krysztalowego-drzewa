@@ -16,6 +16,8 @@ register({
   "Ta mapa ma miejsce tylko dla dwóch stron.": "This map has room for two sides only.",
   "Mapa trójkątna ma miejsce tylko dla dwóch stron.": "The triangle map has room for two sides only.",
   "Wszyscy pozostali bohaterowie polegli.": "All the other heroes have fallen.",
+  "Wszyscy bohaterowie przeciwnika polegli.": "All the enemy's heroes have fallen.",
+  "Ostatni bohaterowie obu stron polegli w jednej bitwie.": "The last heroes of both sides fell in one battle.",
   "Wszyscy bohaterowie polegli.": "All the heroes have fallen.",
   "Nikt nie może już grać.": "Nobody can play any more.",
   "Upłynął limit rund: {0} ma najwięcej bohaterów na nogach ({1}).": "Round limit reached: {0} has the most heroes standing ({1}).",

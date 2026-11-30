@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Potyczka dwóch stron w celach Punkty kontrolne, Boss, Artefakt, Podbój i Relikt: miejsce przy stole nie daje już przywilejów. Przegrywa strona, która straci wszystkich bohaterów (dotąd kończyło to grę tylko dla pierwszej strony), a pierwsza strona nie dostaje już skarbów na start.":
+    "A two-sided Skirmish in the goals Control points, Boss, Artifact, Conquest and Relic: your seat at the table no longer gives privileges. The side that loses all its heroes loses (until now this ended the game only for the first side), and the first side no longer gets starting treasures.",
   "Komputer gra mocniej na poziomie Imperium: nie stawia już budynku mechaniki frakcji zaraz po koszarach kosztem wszystkiego innego, tylko najpierw bierze jednostki i budynki dochodu.":
     "The computer plays stronger on the Empire level: it no longer raises the faction's mechanic building right after the barracks at the cost of everything else, but buys units and income buildings first.",
   "Arena i Ekspedycja: w tle przygotowań do bitwy (wybór pomocników, skarbów, artefaktów i czarów) oraz ekranu końcowego widać teraz tę samą planszę, na której toczy się walka, a nie starą, planszową.":

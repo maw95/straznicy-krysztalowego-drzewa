@@ -122,6 +122,8 @@ You choose the goal in the wizard; from the level Run on there is a choice, on A
 
 In goals other than Crystals a draw at the round limit is a draw; in Boss and Artifact "nobody won" is a draw too.
 
+**When all heroes fall.** In a two-sided Skirmish in the goals Control points, Boss, Artifact, Conquest and Relic, the side that has lost all its heroes loses, whichever seat at the table it holds. When the last heroes of both sides fall in one battle, the winner of that battle wins, and a drawn battle goes to the second side. In these goals neither side gets starting treasures for the size of the map either.
+
 ## Adventure map
 @words: map, shape, triangle, rectangle, ring, islands, bridge, size, XL, XXL, giant, terrain, movement, movement points, discovering, fog, base, tree, round, turn, round track
 

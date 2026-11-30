@@ -26,6 +26,13 @@ export const SIDES_GOALS: readonly string[] = ['control', 'conquest', 'relic'];
  */
 export const ROLE_GOALS: readonly string[] = ['crystals', 'survival'];
 
+/**
+ * A two-sided rivalry in a goal both sides play alike (any but the role goals): neither seat has a privilege there (no starting treasures of the map,
+ * and a side that has lost all its heroes loses, whichever seat it sits in).
+ */
+export const evenRivalry = (state: { setup: { mode?: string; seats: Array<{ faction: TeamId; race?: FactionId }> } }, objective: string): boolean =>
+  state.setup.mode === 'pvp' && teamsOf(state).length === 2 && !ROLE_GOALS.includes(objective);
+
 /** Whether a digital rivalry of this goal (and complexity level) offers every faction: the goals for any sides on the fuller levels, the role goals on all. */
 export const anyFactionGoal = (objective: string, tier: string): boolean => ROLE_GOALS.includes(objective) || (tier !== 'adventure' && SIDES_GOALS.includes(objective));
 

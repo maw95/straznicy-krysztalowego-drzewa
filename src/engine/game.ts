@@ -3,7 +3,7 @@
 // action and returns the new state, so every game is a replayable action log.
 // `applyActionInPlace` does the same on the state it is given (simulations, replays).
 
-import { byTeam, raceOf, sideName, teamsOf } from './teams';
+import { byTeam, raceOf, sideName, teamsOf, evenRivalry } from './teams';
 import {
   FACTION_HEROES,
   FACTION_NAMES,
@@ -197,12 +197,13 @@ export function createGame(setup: SetupOptions): GameState {
   pool.forEach((kind, i) => {
     state.tiles[map.treasureHexes[i]].treasureId = newItem(state, kind).id;
   });
-  // Treasures in hand from the start: the Przymierze on larger maps, the Horde on some levels.
+  // Treasures in hand from the start: the Przymierze on larger maps (not in a rivalry of even goals), the Horde on some levels.
   const dealt = new Set<ItemKind>(others);
   // The computer's advantage of the higher levels: more random treasures from the start (COMPUTER_HANDICAP).
   const extra = (f: TeamId, start: { resurrections: number; others: number; random?: number } | undefined) =>
     rules.computerTreasures && advantagedFaction(state, f) ? { resurrections: 0, others: 0, ...start, random: (start?.random ?? 0) + rules.computerTreasures } : start;
-  dealStartTreasures(state, rng, 'dawn', extra('dawn', rules.dawnStartTreasures ?? variant.startTreasures), dealt, pool);
+  const mapStart = evenRivalry(state, objectiveOf(state)) ? undefined : variant.startTreasures;
+  dealStartTreasures(state, rng, 'dawn', extra('dawn', rules.dawnStartTreasures ?? mapStart), dealt, pool);
   dealStartTreasures(state, rng, 'horde', extra('horde', rules.hordeStartTreasures), dealt, pool);
   // The third and fourth team start as the second one does (nothing, unless the computer's advantage adds some).
   for (const t of teams.slice(2)) dealStartTreasures(state, rng, t, extra(t, rules.hordeStartTreasures), dealt, pool);
@@ -1084,6 +1085,17 @@ function checkVictory(state: GameState) {
     const standing = teams.filter((t) => Object.values(state.heroes).some((h) => h.faction === t && h.alive));
     if (standing.length === 1) finish(state, standing[0], 'Wszyscy pozostali bohaterowie polegli.');
     else if (!standing.length) finishDraw(state, 'Wszyscy bohaterowie polegli.');
+    return;
+  }
+  // The goals both sides play alike: a side that has lost all its heroes loses, whichever seat it sits in. When the last heroes of both fall in
+  // one battle, the winner of that battle wins (a drawn battle goes to the second side).
+  if (evenRivalry(state, objectiveOf(state))) {
+    const fallen = teams.filter((t) => {
+      const own = Object.values(state.heroes).filter((h) => h.faction === t);
+      return own.length > 0 && own.every((h) => !h.alive);
+    });
+    if (fallen.length === 1) finish(state, other(fallen[0]), 'Wszyscy bohaterowie przeciwnika polegli.');
+    else if (fallen.length === 2) finish(state, state.lastBattle?.winner === 'dawn' ? 'dawn' : 'horde', 'Ostatni bohaterowie obu stron polegli w jednej bitwie.');
     return;
   }
   // Przymierze wins only with its goal. When all its heroes are dead it can no longer

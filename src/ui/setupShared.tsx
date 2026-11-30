@@ -110,7 +110,7 @@ const MAP_TIME: Record<MapSize, string> = { short: '20–45', medium: '25–55',
 export function mapTip(m: MapSize): string {
   const v = MAP_VARIANTS[m];
   const st = v.startTreasures;
-  const start = st ? ` · Przymierze zaczyna z ${st.resurrections + st.others} ${st.resurrections + st.others === 1 ? 'skarbem' : 'skarbami'}` : '';
+  const start = st ? ` · skarby Przymierza na start: ${st.resurrections + st.others} (w Potyczce dwóch stron tylko w celach Kryształy i Przetrwanie)` : '';
   return `${v.rows} rzędów (${(v.rows * (v.rows + 1)) / 2} pól) · kryształy do zebrania: 2 przy jednym bohaterze Przymierza, 3 przy dwóch · skarby: ${v.resurrections} × Eliksir Odrodzenia + ${v.otherTreasures} inne${start} · limit ${v.roundLimit} rund · ok. ${MAP_TIME[m]} minut przy stole.`;
 }
 
