@@ -941,4 +941,6 @@ register({
     "Fix: in the artifact window (right mouse button), in the set bonus and in the artifact choice before the arena, gold shows its symbol again instead of the word (e.g. Tax Collector's Coat, Merchant's Hat, Trader's Boots, Merchant's Outfit).",
   "Okno osady: klejnoty w ozdobnej ramce dolnego paska (garnizon, złoto) mają kolor frakcji gracza, jak narożniki ramek, zamiast zawsze niebieskiego.":
     "Settlement window: the gems in the ornate frame of the bottom bar (garrison, gold) take the player's faction colour, like the frame corners, instead of always being blue.",
+  "Każda z 204 jednostek ma zmierzony potencjał bojowy: wynik ponad 400 tysięcy symulowanych pojedynków, w którym liczą się też szybkość, latanie, strzał i zdolność. Na razie to tabela do balansu; gra jeszcze z niej nie korzysta.":
+    "Each of the 204 units has a measured combat potential: the result of over 400 thousand simulated duels, which also counts speed, flight, shooting and the ability. For now it is a table for balancing; the game does not use it yet.",
 });

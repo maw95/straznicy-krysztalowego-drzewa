@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Każda z 204 jednostek ma zmierzony potencjał bojowy: wynik ponad 400 tysięcy symulowanych pojedynków, w którym liczą się też szybkość, latanie, strzał i zdolność. Na razie to tabela do balansu; gra jeszcze z niej nie korzysta.
 - Doświadczenie za wygraną walkę zależy od siły pokonanych: słabe stwory dają mniej, strażnik z eskortą ok. 3 PD jak dotąd, boss i silna drużyna wroga więcej. Okno przed walką mówi, ile PD da zwycięstwo.
 - Bohater główny i dowódca dzielą jedną turę: kliknięcie portretu pod „Drugi bohater” albo klawisz Tab przełącza między nimi w dowolnej chwili, każdy zachowuje swoje punkty ruchu, a „Zakończ turę” kończy turę obu (ostrzega, jeśli któryś mógłby jeszcze iść). Świeżo najęty dowódca rusza od następnej rundy; jego kartę otwiera prawy przycisk.
 - Dowódcy z karczmy nie mają już osobnych imion: nazywają się tak jak ich karta (np. Turzy Zagończyk, Płanetnik), bez podwójnych nazw w rodzaju „Płanetnik, Płanetnik”.
