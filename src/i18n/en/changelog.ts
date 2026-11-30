@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Bitwy Ekspedycji toczą się teraz tak jak w Potyczce: na dużej arenie, z animowanymi jednostkami i według zasad wersji cyfrowej (dotąd na starej, małej planszy z portretami w kółkach). Bitwa rozpoczęta przed tą zmianą dokończy się po staremu.":
+    "Expedition battles are now fought as in a Skirmish: on the large arena, with animated units and by the rules of the digital edition (until now on the old, small board with portraits in circles). A battle started before this change finishes the old way.",
   "Doświadczenie za wygraną walkę liczy się teraz ze zmierzonej siły bojowej pokonanych, a nie tylko z ich Życia i Ataku: strzelcy, latający i jednostki z mocnymi zdolnościami dają więcej, powolni i słabi mniej. Przeciętna nagroda zostaje taka jak była.":
     "Experience for a won fight is now worked out from the measured combat strength of the beaten units, not only their Health and Attack: shooters, flyers and units with strong abilities give more, slow and weak ones less. The average reward stays as it was.",
   "Szalony Skok Żbiczki Bajdurki sięga teraz o 2 pola dalej niż jej szybkość (dotąd zawsze 3 pola), więc naprawdę pozwala doskoczyć dalej, niż dojdzie pieszo, także gdy Żbiczka przyspieszy.":

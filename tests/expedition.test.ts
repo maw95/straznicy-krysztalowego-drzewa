@@ -28,6 +28,8 @@ describe('expedition', () => {
     const setup = expeditionSetup(run);
     expect(setup.mode).toBe('arena');
     expect(setup.rules.arenaSize).toBe(6);
+    expect(setup.rules.ruleset).toBe('digital');
+    expect(createGame(setup).battle?.layout).toBe('wide');
     expect(setup.rules.arenaBoost).toEqual({ mana: 1, spells: 0, gear: 1 });
     expect(runOf(setup)).toEqual(run);
     expect(boostOf(run.relics)).toEqual({ mana: 1, spells: 0, gear: 1 });

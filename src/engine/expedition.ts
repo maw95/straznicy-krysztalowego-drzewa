@@ -124,6 +124,8 @@ export function expeditionSetup(run: Run, name = 'Gracz'): SetupOptions {
     ...base,
     rules: {
       ...base.rules,
+      // The Expedition belongs to the digital edition: the wide arena, sprites and digital unit numbers, as in the menu's Arena.
+      ruleset: 'digital',
       arenaHandicap: stage.handicap,
       ...(boost.mana || boost.spells || boost.gear ? { arenaBoost: boost } : {}),
     },
