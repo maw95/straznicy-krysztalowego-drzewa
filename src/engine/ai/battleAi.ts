@@ -32,6 +32,7 @@ import {
   blastValue,
   damCell,
   leapOnlyCells,
+  walkSearch,
   iceWallCells,
   frostLevel,
   frostThreshold,
@@ -318,6 +319,11 @@ function planActivation(state: GameState, u: BattleUnit): Plan {
     if (p.target && p.score > (byTarget.get(p.target.id)?.score ?? -Infinity)) byTarget.set(p.target.id, p);
   };
   const leapOnly = leapOnlyCells(state, u);
+  // Skok po Turniach: the cells only the leap opens are for a blow too (alone it carried the Kulan ahead of its herd).
+  if (abilityOf(u) === 'mountainLeap') {
+    const walk = walkSearch(state, u, false).dist;
+    for (const [k] of options) if (k !== u.pos && !walk.has(k)) leapOnly.add(k);
+  }
   // The state does not change while the bot plans: the allies, and per cell the counts below, are worked out once.
   const allies = livingUnits(b, u.side).filter((x) => x.id !== u.id);
   const matesNear = (mine: readonly HexKey[]) => allies.filter((x) => dist2(cellsOf(x), mine) === 1).length;
@@ -407,7 +413,7 @@ function planActivation(state: GameState, u: BattleUnit): Plan {
         if (score > best.score) best = { moveTo: cell === u.pos ? null : cell, target: t, second, useAbility, score };
       }
     }
-    // Szalony Skok is kept for a blow: a cell only the leap reaches counts when something can be hit from it, never as a mere position.
+    // Szalony Skok and Skok po Turniach are kept for a blow: a cell only the leap reaches counts when something can be hit from it, never as a mere position.
     if (leapOnly.has(cell)) continue;
     // Positional value when not attacking from this cell.
     const nearest = nearness(field, enemies, mine);

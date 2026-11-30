@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Kulan Stepowy pod sterami komputera przeskakuje przez jednostki i głazy tylko po to, by uderzyć, i nie wyrywa się już samotnie przed stado.":
+    "Under computer control the Steppe Kulan leaps over units and boulders only in order to strike, and no longer races ahead of the herd alone.",
   "Komputer składa Przysięgę Tarczy dopiero wtedy, gdy przed końcem rundy wróg może jeszcze uderzyć któregoś z sojuszników obok Tana.":
     "The computer swears the Shield Oath only when an enemy may still strike one of the allies beside the Thane before the round ends.",
   "Komputer zaczął używać Lamentu (Wampir, Pokutny Mnich, Szronowa Wiedźma) już przy jednym wrogu w zasięgu, a kopacze frakcji (Kret z Brązu, Stary Górmistrz, Podkopnik) wychodzą Podkopem obok strzelca, którego nie dosięgliby pieszo.":
