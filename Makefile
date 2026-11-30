@@ -10,7 +10,7 @@ OPTIONS ?= full
 BATTLE ?= arena
 
 .DEFAULT_GOAL := help
-.PHONY: placeholders frakcja-lista help install dev build preview test test-engine test-ui test-slow test-watch typecheck check sim sim-all sim-matrix sim-battles sim-kraken sim-bossy sim-supports sim-arena sim-tabele sim-raport sim-krolestwo sim-nowe sim-diagnoza report zgloszenia modele figurki druk silnik clean
+.PHONY: placeholders frakcja-lista help install dev build preview test test-engine test-ui test-slow test-watch typecheck check sim sim-all sim-matrix sim-battles sim-kraken sim-bossy sim-supports sim-arena sim-tabele sim-raport sim-krolestwo sim-nowe sim-diagnoza raport-frakcji report zgloszenia modele figurki druk silnik clean
 
 help: ## Lista komend
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[33m%-12s\033[0m %s\n", $$1, $$2}'
@@ -116,6 +116,9 @@ sim-krolestwo: node_modules ## Poziom 3: % wygranych Przymierza i ekonomia botó
 
 sim-cele: node_modules ## Tabela: % wygranych Przymierza dla każdego celu i kształtu mapy (cele cyfrowe), np. make sim-cele GAMES=40
 	node --import tsx scripts/sim/goals.ts $(or $(GAMES),40)
+
+raport-frakcji: node_modules ## Siła frakcji w całych grach: tabela frakcji przeciw frakcji, a z F=<id> rozbicie na bohaterów, budynki i jednostki, np. make raport-frakcji F=herds GAMES=1300
+	node --import tsx scripts/sim/raport-frakcji.ts $(F) $(if $(filter command line,$(origin GAMES)),$(GAMES))
 
 sim-arena: node_modules ## Arena: każdy skład Przymierza przeciw każdemu składowi Hordy, np. make sim-arena GAMES=1000
 	node --import tsx scripts/sim/arena.ts $(GAMES) normal

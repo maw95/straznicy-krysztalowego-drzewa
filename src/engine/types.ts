@@ -83,6 +83,11 @@ export interface RulesConfig {
   noFactionBonus?: FactionId[];
   /** Digital tuning, a graded `noFactionBonus`: these factions keep only `share` of their digital balancing bonus (e.g. 0.67 or 0.33; each stat rounded). */
   factionBonusShare?: { factions: FactionId[]; share: number };
+  /**
+   * Simulations only (scripts/sim/raport-frakcji.ts, to weigh what a part of a faction is worth): the buildings and recruits (ids) a faction may not
+   * build or recruit in this game. Missing = everything is allowed.
+   */
+  unavailable?: Partial<Record<FactionId, string[]>>;
   /** Digital tuning, goal 'crystals', Easy, last resort: added to the crystals the Przymierze must bring to the Tree (e.g. -1: 2 of 3; at least 1). The guardians and their crystals stay on the map. Missing = 0. */
   crystalsNeededDelta?: number;
   /** Digital tuning, level 3: extra gold per round for the Przymierza (a start condition of Easy). */

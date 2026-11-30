@@ -155,8 +155,11 @@ export const sparkOwner = (state: GameState): TeamId | null => {
 };
 export const hasSpark = (state: GameState, f: TeamId): boolean => Boolean(state.rules.empire) && sparkOwner(state) === f;
 
+/** A building or recruit this game takes away from the faction (`RulesConfig.unavailable`, simulations only). */
+export const isUnavailable = (state: GameState, f: TeamId, id: string): boolean => Boolean(state.rules.unavailable?.[raceOf(state, f)]?.includes(id));
+
 /** Whether this hero may raise the Iskra (standing in a settlement of its faction is checked by the build action): it alone carries every shard of the game. */
-export const mayBuildSpark = (state: GameState, hero: HeroState): boolean => Boolean(state.rules.empire) && hero.alive && shardTotal(state) > 0 && !sparkOwner(state) && (hero.shards ?? 0) === shardTotal(state);
+export const mayBuildSpark = (state: GameState, hero: HeroState): boolean => Boolean(state.rules.empire) && !isUnavailable(state, hero.faction, 'spark') && hero.alive && shardTotal(state) > 0 && !sparkOwner(state) && (hero.shards ?? 0) === shardTotal(state);
 
 /** The hero a faction's shards are gathered at: the one carrying most, then the one nearest to an own settlement, then by id (all bots agree on it). */
 export function shardCollector(state: GameState, f: TeamId): HeroState | null {

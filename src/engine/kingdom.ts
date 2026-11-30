@@ -16,7 +16,7 @@ import { ARTIFACT_BY_ID, ARTIFACT_ODDS, artifactPool, completeSets, drawArtifact
 import { advantagedFaction, computerFaction, isDigital, type Action, type Crystal, type GameState, type HeroState, type Rune } from './types';
 import { circleSpells, MAGIC, SPELL_CIRCLES, SPELLS, towerSpells, type SpellId } from './magic';
 import { HERO_TYPES } from './heroTypes';
-import { FACTION_MECHANICS, mayBuildSpark, mechanicLevel, pickUpShard, placeShards, shardCollector, SPARK_NAMES, spendShards, summedLevel } from './empire';
+import { FACTION_MECHANICS, isUnavailable, mayBuildSpark, mechanicLevel, pickUpShard, placeShards, shardCollector, SPARK_NAMES, spendShards, summedLevel } from './empire';
 import { commanderOf, freeCommanders, heroLabel, mayRansom, ransomPrice, REALM } from './realm';
 
 export type BuildingId = 'barracks' | 'market' | 'hospital' | 'treasury' | 'forge' | 'walls' | 'tavern' | 'magic' | 'spark' | 'shrine' | 'nursery' | 'grove' | 'bloodPit' | 'plunder' | 'wolfDen' | 'hoofStone' | 'pastures' | 'refuge' | 'barrow' | 'ossuary' | 'bellTower' | 'shieldHall' | 'runeForge' | 'deepMine' | 'frostPalace' | 'crystalGrotto' | 'blizzardTower' | 'trapWorkshop' | 'fence' | 'smugglerTrails' | 'mirageHall' | 'caravanRoad' | 'sandGate' | 'myceliumHeart' | 'mushroomGarden' | 'tunnels' | 'tideTemple' | 'pearlBanks' | 'lighthouse';
@@ -142,7 +142,7 @@ export const RECRUITS: Record<FactionId, Recruit[]> = byPack((p): Recruit[] => [
 export const recruitsOf = (state: GameState, f: TeamId): Recruit[] => {
   const pastures = state.rules.empire ? Math.max(0, ...settlementsOf(state, f).map((s) => buildingLevel(s, 'pastures'))) : 0;
   return RECRUITS[raceOf(state, f)]
-    .filter((r) => (r.tier < 6 && !r.alt) || Boolean(state.rules.empire))
+    .filter((r) => ((r.tier < 6 && !r.alt) || Boolean(state.rules.empire)) && !isUnavailable(state, f, r.id))
     // Wielkie Pastwiska (the Herds): the recruits are cheaper by a gold piece (tiers 1-3, with the second level 1-5).
     .map((r) => (pastures >= 1 && r.tier <= (pastures >= 2 ? 5 : 3) ? { ...r, cost: Math.max(1, r.cost - FACTION_MECHANICS.pastureDiscount) } : r))
     .sort((a, b) => a.tier - b.tier);
@@ -793,6 +793,7 @@ export const nextCost = (s: Settlement, b: BuildingId): number | null => KINGDOM
 
 /** The full price of the next level of a building: gold only in level 3, gold and resources in level 4 (null: it is complete). */
 export function buildCost(state: GameState, s: Settlement, b: BuildingId): Cost | null {
+  if (s.owner && isUnavailable(state, s.owner, b)) return null;
   if (state.rules.economy) return ECONOMY.cost[b]?.[buildingLevel(s, b)] ?? null;
   const gold = nextCost(s, b);
   return gold === null ? null : { gold };
@@ -1203,7 +1204,7 @@ export function chestPreview(state: GameState, hero: HeroState): string {
 
 /** Level 6: the next building a bot raises on the way to its faction's mechanic building (the missing parent first), null when the mechanic stands or the barracks do not. */
 function mechanicStep(state: GameState, f: TeamId, s: Settlement): BuildingId | null {
-  if (!state.rules.empire || s.land !== f || s.buildings.barracks < 1 || mechanicLevel(state, f) >= 1 || !dwellingOf(state, f, 2)) return null;
+  if (!state.rules.empire || s.land !== f || s.buildings.barracks < 1 || mechanicLevel(state, f) >= 1 || !dwellingOf(state, f, 2) || isUnavailable(state, f, MECHANIC_BUILDING[raceOf(state, f)])) return null;
   const chain: BuildingId[] = [];
   for (let b: BuildingId | undefined = MECHANIC_BUILDING[raceOf(state, f)]; b && buildingLevel(s, b) < 1; b = BUILDING_PARENT[b]) chain.unshift(b);
   return chain[0] ?? null;
