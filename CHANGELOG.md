@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Komputer przestał marnować zdolności, które mu szkodziły: ścian i tamy nie stawia przed własnymi strzelcami, nie odpycha wrogów bez potrzeby (Ściana Wody, Uderzenie Skrzydeł, Błędne Światło), nie wrzuca sojusznika samotnie przez Piaskową Bramę, a Bastia kładzie się tylko wtedy, gdy nie ma kogo uderzyć.
 - Komputer mądrzej używa przyspieszeń Dzikiego Stada (Róg Wędrówki, Skoczny Rytm, Pieśń Stepu): zachowuje je do chwili, gdy dzięki nim wojownik dosięgnie wroga.
 - Każda z 204 jednostek ma zmierzony potencjał bojowy: wynik ponad 400 tysięcy symulowanych pojedynków, w którym liczą się też szybkość, latanie, strzał i zdolność. Na razie to tabela do balansu; gra jeszcze z niej nie korzysta.
 - Doświadczenie za wygraną walkę zależy od siły pokonanych: słabe stwory dają mniej, strażnik z eskortą ok. 3 PD jak dotąd, boss i silna drużyna wroga więcej. Okno przed walką mówi, ile PD da zwycięstwo.

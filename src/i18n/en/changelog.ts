@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Komputer przestał marnować zdolności, które mu szkodziły: ścian i tamy nie stawia przed własnymi strzelcami, nie odpycha wrogów bez potrzeby (Ściana Wody, Uderzenie Skrzydeł, Błędne Światło), nie wrzuca sojusznika samotnie przez Piaskową Bramę, a Bastia kładzie się tylko wtedy, gdy nie ma kogo uderzyć.":
+    "The computer no longer wastes abilities that used to hurt it: it does not raise walls or dams in front of its own shooters, does not push enemies away without need (Wall of Water, Wing Beat, Wandering Light), does not throw an ally alone through the Sand Gate, and Bastia lies down only when she has nobody to strike.",
   "Komputer mądrzej używa przyspieszeń Dzikiego Stada (Róg Wędrówki, Skoczny Rytm, Pieśń Stepu): zachowuje je do chwili, gdy dzięki nim wojownik dosięgnie wroga.":
     "The computer uses the Wild Herds' hastes (Horn of the Wandering, Bouncy Rhythm, Song of the Steppe) more wisely: it keeps them until they let a fighter reach an enemy.",
   "Doświadczenie za wygraną walkę zależy od siły pokonanych: słabe stwory dają mniej, strażnik z eskortą ok. 3 PD jak dotąd, boss i silna drużyna wroga więcej. Okno przed walką mówi, ile PD da zwycięstwo.":

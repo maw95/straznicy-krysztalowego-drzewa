@@ -26,6 +26,7 @@ import {
   deployHeads,
   enemiesOf,
   fortifyCells,
+  battleAbility,
   autoTrapCells,
   bestBlastTrap,
   blastValue,
@@ -67,6 +68,7 @@ import {
   tideSwapReady,
   tideTargets,
 } from '../battle';
+import { copyState } from '../copy';
 import { redactHidden } from '../hidden';
 import { FACTION_MECHANICS } from '../empire';
 import { distance, neighborKeys, parseKey, type HexKey } from '../hex';
@@ -462,6 +464,28 @@ function hasteOpensBlow(state: GameState, u: BattleUnit, extra: number): boolean
   return after;
 }
 
+/** Whether a unit can deal a blow in an activation of its own from where it stands now. */
+function canStrike(state: GameState, u: BattleUnit): boolean {
+  if (!u.pos) return false;
+  const cells = UNITS[u.defId].attackType === 'ranged' ? [u.pos] : [u.pos, ...reachableCells(state, u).keys()];
+  return cells.some((k) => attackTargets(state, u, k).length > 0);
+}
+
+/** The Attack of the own units that can strike less that of the enemies that can. */
+function strikeBalance(state: GameState, side: BattleUnit['side']): number {
+  return livingUnits(state.battle!).reduce((n, x) => n + (canStrike(state, x) ? (x.side === side ? 1 : -1) * unitAttackBase(x) : 0), 0);
+}
+
+/** An obstacle ability tried on a copy: how it shifts the balance of blows to the own side, and whether every own unit that could strike still can. */
+function obstacleTrial(state: GameState, u: BattleUnit, cell?: HexKey): { shift: number; keeps: boolean } {
+  const trial = copyState(state);
+  battleAbility(trial, undefined, cell);
+  return {
+    shift: strikeBalance(trial, u.side) - strikeBalance(state, u.side),
+    keeps: livingUnits(state.battle!, u.side).every((x) => !canStrike(state, x) || canStrike(trial, trial.battle!.units[x.id])),
+  };
+}
+
 function freeAbility(state: GameState, u: BattleUnit): Action | null {
   if (u.abilityUsed || !abilityActive(state)) return null;
   const b = state.battle!;
@@ -516,13 +540,17 @@ function freeAbility(state: GameState, u: BattleUnit): Action | null {
   }
   if (ab === 'misleadLight') {
     const t = enemiesOf(b, u)
-      .filter((e) => unitDistance(e, u) <= ABILITY.misleadRange && canBeMoved(state, e))
+      // Only to free a shooter of its own side: pushing anybody else off mostly gives them a run-up.
+      .filter((e) => unitDistance(e, u) <= ABILITY.misleadRange && canBeMoved(state, e) && livingUnits(b, u.side).some((x) => UNITS[x.defId].attackType === 'ranged' && unitDistance(x, e) === 1))
       .sort((x, y) => Number(UNITS[y.defId].attackType === 'ranged') - Number(UNITS[x.defId].attackType === 'ranged') || unitAttackBase(y) - unitAttackBase(x) || (x.id < y.id ? -1 : 1))[0];
     if (t) return { type: 'battleAbility', targetId: t.id };
   }
   if (ab === 'fortify' && foesNear(4) && fortifyCells(state, u)) return { type: 'battleAbility' };
-  // Dwór Wiecznego Szronu: the wall cuts the enemy from its allies when it is near, the bell freezes the one that has the most frost, the Strzyga carries off a shooter, the long night when two enemies are near.
-  if (ab === 'iceWall' && foesNear(5) && iceWallCells(state, u)) return { type: 'battleAbility' };
+  // Dwór Wiecznego Szronu: the wall goes up when it takes blows away from the enemy and none from its own side, the bell freezes the one that has the most frost, the Strzyga carries off a shooter, the long night when two enemies are near.
+  if (ab === 'iceWall' && foesNear(5) && iceWallCells(state, u)) {
+    const trial = obstacleTrial(state, u);
+    if (trial.shift > 0 && trial.keeps) return { type: 'battleAbility' };
+  }
   if (ab === 'bellOfGlass') {
     const t = enemiesOf(b, u)
       .filter((e) => unitDistance(e, u) <= ABILITY.bellRange && (e.status.frost ?? 0) >= 1 && !e.status.stunned)
@@ -538,7 +566,7 @@ function freeAbility(state: GameState, u: BattleUnit): Action | null {
   }
   if (ab === 'longNight' && enemiesOf(b, u).filter((e) => unitDistance(e, u) <= 5).length >= 2) return { type: 'battleAbility' };
   // Wolna Kompania: one more trap while the enemy is still coming, the dugin when the line is in contact, the Kruk marks the enemy that is easiest to finish (so the others focus it),
-  // the dam in front of a pack, the charge when a trap of its own would hurt more of them than of us.
+  // the dam where it keeps enemy blows off its shooters, the charge when a trap of its own would hurt more of them than of us.
   if (ab === 'ploy' && foesNear(8) && autoTrapCells(state, u.side, 1).length) return { type: 'battleAbility' };
   if (ab === 'dugIn' && foesNear(3)) return { type: 'battleAbility' };
   if (ab === 'ravenEye' && livingUnits(b, u.side).length >= 2) {
@@ -547,7 +575,15 @@ function freeAbility(state: GameState, u: BattleUnit): Action | null {
       .sort((x, y) => x.hp - y.hp || unitAttackBase(y) - unitAttackBase(x) || (x.id < y.id ? -1 : 1))[0];
     if (t) return { type: 'battleAbility', targetId: t.id };
   }
-  if (ab === 'dam' && foesNear(4) && enemiesOf(b, u).filter((e) => unitDistance(e, u) <= 6).length >= 2 && damCell(state, u)) return { type: 'battleAbility' };
+  if (ab === 'dam' && foesNear(6) && damCell(state, u) && livingUnits(b, u.side).some((x) => x.id !== u.id && UNITS[x.defId].attackType === 'ranged')) {
+    const taken = new Set([...b.obstacles, ...livingUnits(b).flatMap(cellsOf)]);
+    const arena = new Set(layoutCells(b));
+    const best = neighborKeys(u.pos!)
+      .filter((k) => arena.has(k) && !taken.has(k))
+      .map((cell) => ({ cell, shift: obstacleTrial(state, u, cell).shift }))
+      .sort((x, y) => y.shift - x.shift || (x.cell < y.cell ? -1 : 1))[0];
+    if (best && best.shift > 0) return { type: 'battleAbility', cell: best.cell };
+  }
   if (ab === 'blast') {
     const at = bestBlastTrap(state, u);
     if (at && blastValue(state, u, at) >= 4 * scaleOf(state)) return { type: 'battleAbility', cell: at };
@@ -555,17 +591,16 @@ function freeAbility(state: GameState, u: BattleUnit): Action | null {
   // Pustynne Cesarstwo: the Wezyr takes a wounded ally out of the fight or puts a fighter next to an enemy shooter, the Sfinks puzzles the enemy that hits hardest,
   // Bastia lies down when the enemy comes, the Dancer copies the most valuable unit, the Rok carries a fighter that has a long way to go.
   if (ab === 'sandPortal') {
-    const allies = sandsAllyTargets(state, u);
     const enemies = enemiesOf(b, u);
-    const gap = (k: HexKey) => Math.min(99, ...enemies.flatMap(cellsOf).map((c) => dist(c, k)));
-    const hurt = allies.filter((x) => x.hp * 2 <= x.maxHp && enemies.some((e) => unitDistance(e, x) === 1)).sort((x, y) => x.hp - y.hp || (x.id < y.id ? -1 : 1))[0];
-    if (hurt) {
-      const cell = portalCells(state, u, hurt).sort((x, y) => gap(y) - gap(x) || (x < y ? -1 : 1))[0];
-      if (cell && gap(cell) >= 3) return { type: 'battleAbility', targetId: hurt.id, cell };
-    }
     const shooters = enemies.filter((e) => UNITS[e.defId].attackType === 'ranged');
-    for (const x of allies.filter((a) => UNITS[a.defId].attackType === 'melee' && !enemies.some((e) => unitDistance(e, a) <= 1)).sort((p, q) => unitAttackBase(q) - unitAttackBase(p) || (p.id < q.id ? -1 : 1))) {
-      const cell = portalCells(state, u, x).filter((k) => shooters.some((e) => cellsOf(e).some((c) => dist(c, k) === 1))).sort()[0];
+    // Only a fighter that cannot strike by itself and still has its activation ahead, and never into more than one enemy.
+    const allies = sandsAllyTargets(state, u)
+      .filter((a) => UNITS[a.defId].attackType === 'melee' && b.order.indexOf(a.id) > b.index && !canStrike(state, a))
+      .sort((p, q) => unitAttackBase(q) - unitAttackBase(p) || (p.id < q.id ? -1 : 1));
+    for (const x of allies) {
+      const cell = portalCells(state, u, x)
+        .filter((k) => enemies.filter((e) => cellsOf(e).some((c) => dist(c, k) === 1)).length === 1 && shooters.some((e) => cellsOf(e).some((c) => dist(c, k) === 1)))
+        .sort()[0];
       if (cell) return { type: 'battleAbility', targetId: x.id, cell };
     }
   }
@@ -575,7 +610,8 @@ function freeAbility(state: GameState, u: BattleUnit): Action | null {
       .sort((x, y) => unitAttackBase(y) - unitAttackBase(x) || (x.id < y.id ? -1 : 1))[0];
     if (t && foesNear(4)) return { type: 'battleAbility', targetId: t.id };
   }
-  if (ab === 'napWatch' && !b.activation!.moved && foesNear(3)) return { type: 'battleAbility' };
+  // Bastia lies down only when she has nobody to strike and a fighter may come up to her.
+  if (ab === 'napWatch' && !b.activation!.moved && foesNear(6) && !canStrike(state, u) && enemiesOf(b, u).some((e) => UNITS[e.defId].attackType === 'melee' && unitDistance(e, u) <= unitSpeed(e) + 1)) return { type: 'battleAbility' };
   if (ab === 'mirageMake' && foesNear(9)) {
     const t = sandsAllyTargets(state, u).sort((x, y) => y.maxHp + unitAttackBase(y) * 2 - (x.maxHp + unitAttackBase(x) * 2) || (x.id < y.id ? -1 : 1))[0];
     if (t) return { type: 'battleAbility', targetId: t.id };
@@ -599,8 +635,12 @@ function freeAbility(state: GameState, u: BattleUnit): Action | null {
   // shooter into the line and a fighter of her own behind theirs, the Lewiatan pulls when two enemies would come.
   const movable = (e: BattleUnit) => canBeMoved(state, e) && !e.status.veiled;
   const adjacentFoes = enemiesOf(b, u).filter((e) => e.pos && unitDistance(e, u) === 1);
-  if (ab === 'waterWall' && (adjacentFoes.filter(movable).length >= 2 || (adjacentFoes.some(movable) && livingUnits(b, u.side).some((x) => x.id !== u.id && unitDistance(x, u) === 1)))) return { type: 'battleAbility' };
-  if (ab === 'wingBeat' && adjacentFoes.filter(movable).length >= 2) return { type: 'battleAbility' };
+  // A push without a collision helps when it frees a shooter of its own side; the Król also shields two or more allies beside him from fighters.
+  if (ab === 'waterWall' || ab === 'wingBeat') {
+    const frees = adjacentFoes.some((e) => movable(e) && livingUnits(b, u.side).some((x) => UNITS[x.defId].attackType === 'ranged' && unitDistance(x, e) === 1));
+    const shields = ab === 'waterWall' && adjacentFoes.length > 0 && adjacentFoes.every((e) => UNITS[e.defId].attackType === 'melee') && livingUnits(b, u.side).filter((x) => x.id !== u.id && unitDistance(x, u) === 1).length >= 2;
+    if (frees || shields) return { type: 'battleAbility' };
+  }
   if (ab === 'sirenSong' || ab === 'deepCoil') {
     const range = ab === 'sirenSong' ? ABILITY.songRange : ABILITY.deepCoilRange;
     const t = enemiesOf(b, u)
