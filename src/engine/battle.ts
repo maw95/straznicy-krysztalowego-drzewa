@@ -1,24 +1,31 @@
 // Battle engine: the painted arena (13 columns, 85 cells), initiative, movement, attacks,
 // abilities and items. Functions change the GameState passed in.
+// The faction parts live beside it (battleFree, battleSwarm, battleTides, battleSands) and are re-exported from here.
 
 import { raceOf } from './teams';
 import { ABILITY, ABILITY_TIERS, MILESTONE_TIER, STAT_SCALE, supportTier, battleStats, DIGITAL_RANGED_BONUS, boardRangedBonus, FACTION_NAMES, ITEM_EFFECT, itemDef, ITEMS, UNITS, type AbilityId, type TeamId, type ItemKind, type Side } from './data';
 import { distance, directionBetween, add, key, line, neighborKeys, parseKey, DIRECTIONS, type HexKey } from './hex';
 import { log } from './log';
 import { Rng } from './rng';
-import { ARENA_COLUMNS, MIDDLE_HALF, arenaCell, cellOf, columnCells, inArena, WIDE_COLUMNS, WIDE_MIDDLE_ROW, WIDE_ROWS, wideCell, wideCellOf, layoutCells, inLayout, middleDistance, wideColumnCells, WIDE_SET } from './arenaLayout';
+import { ARENA_COLUMNS, MIDDLE_HALF, arenaCell, cellOf, columnCells, inArena, WIDE_COLUMNS, WIDE_MIDDLE_ROW, WIDE_ROWS, wideCell, wideCellOf, layoutCells, inLayout, wideColumnCells, WIDE_SET } from './arenaLayout';
 export * from './arenaLayout';
-import { isDigital, type BattleState, type BattleUnit, type GameState, type GroundEffect, type SiegeState, type UnitStatus } from './types';
+import { isDigital, type BattleState, type BattleUnit, type GameState, type SiegeState, type UnitStatus } from './types';
 import { SIEGE } from './economy';
-import { pushWithCollision, previewPush, pushedThisRound, taunter, canBeMoved, raiseUnit, fallenSupports, drainMana, pushAway, pullIn } from './primitives';
+import { pushWithCollision, previewPush, pushedThisRound, taunter, canBeMoved, raiseUnit, fallenSupports, drainMana, pushAway } from './primitives';
 import { FACTION_MECHANICS, hasSpark, mechanicLevel, SPARK_NAMES } from './empire';
-import { copyState } from './copy';
-
+import { autoTrapCells, bestBlastTrap, damCell, enemyTrapAt, layDeployTraps, layTrap, leapOnlyCells, mayLayTrap, ravenEye, towerFire, trapSlots, trapsOf, triggerTraps, unveil, wildLeapReady } from './battleFree';
+import { bestSporeCell, claimCells, flies, groupMates, metamorphose, myceliumAtStart, myceliumHeal, myceliumLevel, myceliumOnDeath, myceliumPoisons, onOwnMycelium, puffballBurst, sporeArea, sporeCells, swarmPoison } from './battleSwarm';
+import { ebbPartner, ebbTargets, shedStatuses, swapCells, tidePull } from './battleTides';
+import { ambushCells, buriesAtDeploy, dispelMirage, fadeMiragesOf, landPassenger, makeMirage, mirageMakeCells, neighboursOf, portalCells, purgeMirages, realUnits, rearrangeDue, setUpMirages, shuffleMirageTurns, steppedUp, swapPlaces, throwTargets, wake, wyrmRises } from './battleSands';
+export * from './battleFree';
+export * from './battleSwarm';
+export * from './battleTides';
+export * from './battleSands';
 
 const OBSTACLE_SETS = new WeakMap<HexKey[], Set<HexKey>>();
 
 /** The battle's obstacles as a set, built once per obstacle list. */
-function obstacleSet(b: BattleState): Set<HexKey> {
+export function obstacleSet(b: BattleState): Set<HexKey> {
   let set = OBSTACLE_SETS.get(b.obstacles);
   if (!set) OBSTACLE_SETS.set(b.obstacles, (set = new Set(b.obstacles)));
   return set;
@@ -35,7 +42,7 @@ export function isLarge(state: GameState, u: BattleUnit): boolean {
 }
 
 /** Living units by cell, for searches that look up many cells (the first listed, as unitAt finds it); `skip` leaves one unit out. */
-function occupancy(b: BattleState, skip?: BattleUnit): Map<HexKey, BattleUnit> {
+export function occupancy(b: BattleState, skip?: BattleUnit): Map<HexKey, BattleUnit> {
   const out = new Map<HexKey, BattleUnit>();
   for (const u of Object.values(b.units)) {
     if (!u.alive || u === skip) continue;
@@ -153,7 +160,7 @@ export function battleFx(state: GameState, kind: NonNullable<BattleState['fx']>[
   if (state.battle && cell) (state.battle.fx ??= []).push({ kind, cell });
 }
 
-const unitName = (u: BattleUnit) => UNITS[u.defId].name;
+export const unitName = (u: BattleUnit) => UNITS[u.defId].name;
 
 /** The hero that leads the side opposed to `side` (the id of its unit in the battle; may be no hero at all, e.g. a guardian's den). */
 export const enemyHeroId = (b: BattleState, side: Side): string => ((side === b.attacker ? b.defenderHero : b.attackerHero) ?? '');
@@ -225,7 +232,7 @@ export function moveRange(u: BattleUnit): number {
  * Breadth-first search over the cells a walker can pass: not through obstacles nor any other unit
  * (allies included, since 2026-10-22: the user's decision).
  */
-function walkSearch(state: GameState, u: BattleUnit, leaping = canLeap(state, u)): { dist: Map<HexKey, number>; parent: Map<HexKey, HexKey> } {
+export function walkSearch(state: GameState, u: BattleUnit, leaping = canLeap(state, u)): { dist: Map<HexKey, number>; parent: Map<HexKey, HexKey> } {
   const b = state.battle!;
   const range = moveRange(u);
   const obstacles = obstacleSet(b);
@@ -320,7 +327,7 @@ export function hasLineOfSight(state: GameState, from: HexKey, to: HexKey): bool
   return !all.some((u) => u.pos && !ends.has(u.pos) && cellsOf(u).some((c) => between.includes(c)));
 }
 
-const adjacent = (a: HexKey, b: HexKey) => distance(parseKey(a), parseKey(b)) === 1;
+export const adjacent = (a: HexKey, b: HexKey) => distance(parseKey(a), parseKey(b)) === 1;
 
 /** Distance between two units: the shortest distance between any of their cells. */
 export function unitDistance(a: BattleUnit, b: BattleUnit): number {
@@ -329,7 +336,7 @@ export function unitDistance(a: BattleUnit, b: BattleUnit): number {
   return best;
 }
 
-const unitsAdjacent = (a: BattleUnit, b: BattleUnit) => unitDistance(a, b) === 1;
+export const unitsAdjacent = (a: BattleUnit, b: BattleUnit) => unitDistance(a, b) === 1;
 
 /** Kraken's head is untouchable while any tentacle of its side lives. */
 export const headCovered = (state: GameState, u: BattleUnit) =>
@@ -676,7 +683,7 @@ export function deployUnits(state: GameState, faction: TeamId, positions: Record
   beginFight(state);
 }
 
-function deploy(state: GameState) {
+export function deploy(state: GameState) {
   const b = state.battle!;
   if (b.duel) {
     // Duel: the two leaders face each other on neighbouring cells.
@@ -928,7 +935,7 @@ export function checkBattleEnd(state: GameState): boolean {
 // ---------------------------------------------------------------- faction mechanics (level 6)
 
 /** Level of a faction's mechanic building (0-4): 0 below level 6 and while the faction has not built it. Level N works as rank N-1 of the old tree. */
-const mechLevel = (state: GameState, f: TeamId): number => (state.rules.empire ? mechanicLevel(state, f) : 0);
+export const mechLevel = (state: GameState, f: TeamId): number => (state.rules.empire ? mechanicLevel(state, f) : 0);
 
 /**
  * Blask Świtu, the Przymierza's mechanic: at the start of every battle round the most wounded unit of the Przymierza regains Życie
@@ -1889,800 +1896,6 @@ export function stepOnFields(state: GameState, u: BattleUnit) {
   if (b.fields.some((f) => f.until >= b.round && here.includes(f.cell))) dealDamage(state, u, ABILITY.chargedFieldDamage * scaleOf(state), 'Pole Naładowane');
 }
 
-// ---------------------------------------------------------------- the Free Companies: hidden traps (Sidła), the mark, the veil
-
-/** The level of the Warsztat Sideł (the Free Companies' mechanic) a side has: 0 for any other faction or without the building. */
-export const trapLevel = (state: GameState, side: Side): number => (side !== 'neutral' && raceOf(state, side) === 'free' ? mechLevel(state, side) : 0);
-
-/** How many hidden traps a side lays before a battle: the Warsztat Sideł by its level, and the Iskra's two on top (none in a duel, none without abilities). */
-export function trapSlots(state: GameState, side: Side): number {
-  if (side === 'neutral' || raceOf(state, side) !== 'free' || !abilityActive(state) || state.battle?.duel) return 0;
-  const level = trapLevel(state, side);
-  return (level ? FACTION_MECHANICS.trapCount[Math.min(level, 4) - 1] : 0) + (hasSpark(state, side) ? FACTION_MECHANICS.sparkTraps : 0);
-}
-
-const columnOf = (b: BattleState, k: HexKey): number => (b.layout === 'wide' ? wideCellOf(k).col : cellOf(k).col);
-
-/** The cells where a side may lay a trap: its own half of the arena, without its start columns (the units stand there) and the middle column, and without obstacles. */
-export function trapZone(b: BattleState, side: Side): HexKey[] {
-  const last = (b.layout === 'wide' ? WIDE_COLUMNS : ARENA_COLUMNS) - 1;
-  const middle = last / 2;
-  const depth = startDepth(b, side);
-  const attacking = side === b.attacker;
-  return layoutCells(b).filter((k) => {
-    const col = columnOf(b, k);
-    return !b.obstacles.includes(k) && (attacking ? col > depth && col < middle : col < last - depth && col > middle);
-  });
-}
-
-/** The traps a side has in the field (its own: it always knows them). */
-export const trapsOf = (b: BattleState, side: Side): GroundEffect[] => (b.ground ?? []).filter((g) => g.kind === 'trap' && g.owner === side);
-
-/** Whether a trap of another side than `side` lies on the cell (the engine's knowledge: the rules decide with it, no bot and no screen reads it). */
-export const enemyTrapAt = (b: BattleState, side: Side, cell: HexKey): boolean => (b.ground ?? []).some((g) => g.kind === 'trap' && g.owner !== side && g.cell === cell && (g.until === undefined || g.until >= b.round));
-
-/** Whether a side may lay a trap on the cell now: in its zone, free of units, with no trap of its own there. */
-export const mayLayTrap = (b: BattleState, side: Side, cell: HexKey): boolean => trapZone(b, side).includes(cell) && !unitAt(b, cell) && !trapsOf(b, side).some((g) => g.cell === cell);
-
-export function layTrap(state: GameState, side: Side, cell: HexKey): void {
-  const b = state.battle!;
-  (b.ground ??= []).push({ cell, owner: side, kind: 'trap', power: ABILITY.trapDamage * scaleOf(state), hidden: true, ...(trapLevel(state, side) >= FACTION_MECHANICS.trapHoldLevel ? { hold: true } : {}) });
-}
-
-/**
- * Where a side lays `n` more traps when nobody tells it (the bots, and the humans who lay fewer than they may): in front of its own shooters (the units
- * the enemy wants to reach), near the middle, never next to each other. Reads only what is on the arena for everybody (positions of units), never another side's traps.
- */
-export function autoTrapCells(state: GameState, side: Side, n: number): HexKey[] {
-  const b = state.battle!;
-  const foes = b.attacker === side ? b.defender : b.attacker;
-  // Where the enemy is (positions are public) or, before it is deployed, where it will come from: the cells of its side of the arena.
-  const foeCells = (foes === 'neutral' ? Object.values(b.units).filter((x) => x.side === 'neutral' && x.alive) : livingUnits(b, foes)).flatMap(cellsOf);
-  const last = (b.layout === 'wide' ? WIDE_COLUMNS : ARENA_COLUMNS) - 1;
-  const foeColumn = side === b.attacker ? last : 0;
-  const chosen: HexKey[] = [];
-  const zone = trapZone(b, side).filter((k) => mayLayTrap(b, side, k));
-  for (let i = 0; i < n; i++) {
-    let best: { k: HexKey; score: number } | null = null;
-    for (const k of zone) {
-      if (chosen.includes(k)) continue;
-      const h = parseKey(k);
-      // On the enemy's road: as close to the enemy as the own half allows (the cells just before the middle line), in front of its units rather than behind its flank.
-      const toFoe = foeCells.length ? Math.min(...foeCells.map((g) => distance(parseKey(g), h))) : Math.abs(columnOf(b, k) - foeColumn);
-      let score = -toFoe - Math.abs(wideOrHalfRow(b, k)) * 0.15;
-      for (const c of chosen) { const d = distance(parseKey(c), h); if (d <= 1) score -= 8; else if (d <= 2) score -= 2; }
-      if (!best || score > best.score + 1e-9 || (Math.abs(score - best.score) <= 1e-9 && k < best.k)) best = { k, score };
-    }
-    if (!best) break;
-    chosen.push(best.k);
-  }
-  return chosen;
-}
-
-/** How far a cell lies from the middle row (signed distance is not needed: the middle rows are the ones traps are best laid in). */
-const wideOrHalfRow = (b: BattleState, k: HexKey): number => middleDistance(b, k) / (b.layout === 'wide' ? 1 : 2);
-
-/** The traps a side lays when it deploys: the cells it chose (checked) and the rest laid for it. */
-function layDeployTraps(state: GameState, side: Side, chosen: HexKey[] | undefined, slots: number): void {
-  const b = state.battle!;
-  const picks = chosen ?? [];
-  if (new Set(picks).size !== picks.length) throw new Error('Dwie pułapki nie mogą leżeć na jednym polu.');
-  if (picks.length > slots) throw new Error(`Można położyć najwyżej ${slots} pułapek.`);
-  for (const k of picks) if (!mayLayTrap(b, side, k)) throw new Error('Pułapkę można położyć tylko na wolnym polu swojej połowy areny.');
-  for (const k of picks) layTrap(state, side, k);
-  for (const k of autoTrapCells(state, side, slots - picks.length)) layTrap(state, side, k);
-}
-
-/** A unit stands on a trap of the enemy: the trap goes off (it is spent and everybody sees it), hurts the unit and with the third level of the Warsztat holds it. */
-function triggerTraps(state: GameState, u: BattleUnit): void {
-  const b = state.battle!;
-  if (!b.ground?.length) return;
-  const here = cellsOf(u);
-  for (const g of [...b.ground]) {
-    if (g.kind !== 'trap' || g.owner === u.side || !here.includes(g.cell) || (g.until !== undefined && g.until < b.round)) continue;
-    b.ground = b.ground.filter((x) => x !== g);
-    log(state, 'ability', `${unitName(u)} wpada w sidła!`);
-    dealDamage(state, u, g.power, 'Sidła');
-    if (u.alive && g.hold) {
-      if (resistsStatus(state, u, true)) log(state, 'ability', `${unitName(u)} jest odporny na unieruchomienie.`);
-      else {
-        u.status.rootLater = true;
-        log(state, 'ability', `${unitName(u)} zostaje unieruchomiony do końca swojej następnej aktywacji (sidła).`);
-      }
-    }
-    if (!u.alive) return;
-  }
-}
-
-/** Ukryty: the unit steps out of hiding (the enemy sees and may choose it from now on). */
-export function unveil(state: GameState, u: BattleUnit): void {
-  if (!u.status.veiled) return;
-  delete u.status.veiled;
-  log(state, 'ability', `${unitName(u)} wychodzi z ukrycia.`);
-}
-
-/** Ruchoma Twierdza: the turret on the Waran's back shoots the nearest enemy in its line of sight, once a round (at the end of the Waran's activation). */
-function towerFire(state: GameState, u: BattleUnit): void {
-  const b = state.battle!;
-  if (abilityOf(u) !== 'towerShot' || !abilityActive(state) || b.duel || !u.pos || u.status.towerRound === b.round) return;
-  const sees = (e: BattleUnit) => cellsOf(e).some((c) => hasLineOfSight(state, u.pos!, c));
-  const t = enemiesOf(b, u).filter(sees).sort((x, y) => unitDistance(u, x) - unitDistance(u, y) || x.hp - y.hp || (x.id < y.id ? -1 : 1))[0];
-  if (!t) return;
-  u.status.towerRound = b.round;
-  log(state, 'ability', `${unitName(u)}: wieżyczka strzela do ${unitName(t)}.`);
-  dealDamage(state, t, ABILITY.towerDamage * scaleOf(state), 'Wieżyczka');
-}
-
-/** Szalony Skok: Żbiczka may leap once per battle (not in a siege, not rooted). */
-export const wildLeapReady = (state: GameState, u: BattleUnit): boolean =>
-  abilityOf(u) === 'wildLeap' && abilityActive(state) && !u.status.leapUsed && !u.status.rootedNext && !state.battle?.siege && !state.battle?.duel && !isLarge(state, u);
-
-/** The cells the unit can reach only by a leap (Szalony Skok): within its range, free, and not already within its walk. */
-export function leapOnlyCells(state: GameState, u: BattleUnit): Set<HexKey> {
-  const b = state.battle!;
-  const out = new Set<HexKey>();
-  if (!wildLeapReady(state, u) || !u.pos) return out;
-  const obstacles = obstacleSet(b);
-  const walk = walkSearch(state, u).dist;
-  const units = occupancy(b, u);
-  for (const k of layoutCells(b)) {
-    if (walk.has(k) || obstacles.has(k) || units.has(k) || distance(parseKey(u.pos), parseKey(k)) > slowedRange(u, ABILITY.wildLeapRange)) continue;
-    out.add(k);
-  }
-  return out;
-}
-
-/** Oko Kruka: marks the enemy to the end of the round and uncovers the traps and veiled units around the Raven (the traps stay hidden from everybody else). */
-function ravenEye(state: GameState, u: BattleUnit, t: BattleUnit): void {
-  const b = state.battle!;
-  t.status.marked = { by: u.side, round: b.round };
-  log(state, 'ability', `${unitName(t)} jest oznaczony do końca rundy.`);
-  const near = (c: HexKey) => cellsOf(u).some((m) => distance(parseKey(m), parseKey(c)) <= ABILITY.ravenRadius);
-  let found = 0;
-  for (const g of b.ground ?? []) {
-    if (g.kind !== 'trap' || g.owner === u.side || !g.hidden || g.seenBy?.includes(u.side) || !near(g.cell)) continue;
-    (g.seenBy ??= []).push(u.side);
-    found++;
-  }
-  for (const x of Object.values(b.units)) if (x.alive && x.pos && x.side !== u.side && x.status.veiled && cellsOf(x).some(near)) (unveil(state, x), found++);
-  if (found) log(state, 'ability', `${unitName(u)} odsłania ukryte ślady wokół siebie.`);
-}
-
-/** Tama: the free cell next to the unit nearest to the closest enemy (null: no room). */
-export function damCell(state: GameState, u: BattleUnit): HexKey | null {
-  const b = state.battle!;
-  if (b.duel || !u.pos) return null;
-  const obstacles = obstacleSet(b);
-  const foes = enemiesOf(b, u).flatMap(cellsOf);
-  const gap = (k: HexKey) => Math.min(...foes.map((f) => distance(parseKey(f), parseKey(k))), 99);
-  return neighborKeys(u.pos).concat(u.tail ? neighborKeys(u.tail) : []).filter((k, i, all) => all.indexOf(k) === i && inLayout(b, k) && !obstacles.has(k) && !unitAt(b, k)).sort((x, y) => gap(x) - gap(y) || (x < y ? -1 : 1))[0] ?? null;
-}
-
-/** Ładunek: how much a blast on `cell` is worth to `u`'s side: damage to the enemies (kills count double) less damage to its own, in the unit's scale (for the bots and for the choice of a default trap). */
-export function blastValue(state: GameState, u: BattleUnit, cell: HexKey): number {
-  const b = state.battle!;
-  const area = [cell, ...neighborKeys(cell)];
-  const dmg = ABILITY.blastDamage * scaleOf(state);
-  let value = 0;
-  for (const x of Object.values(b.units)) {
-    if (!x.alive || !x.pos || !cellsOf(x).some((c) => area.includes(c))) continue;
-    const worth = Math.min(dmg, x.hp) + (dmg >= x.hp ? 3 * scaleOf(state) : 0);
-    value += x.side === u.side ? -worth : worth;
-  }
-  return value;
-}
-
-/** The own trap the Petardnik blows up when nobody says which: the one whose blast is worth most to its side. */
-export function bestBlastTrap(state: GameState, u: BattleUnit): HexKey | null {
-  const traps = trapsOf(state.battle!, u.side).map((g) => g.cell).sort();
-  return traps.sort((x, y) => blastValue(state, u, y) - blastValue(state, u, x) || (x < y ? -1 : 1))[0] ?? null;
-}
-
-// ---------------------------------------------------------------- the Swarm of the Wilds: the mycelium, the group, the change of form
-
-/** The level of the Serce Grzybni (the Swarm's mechanic) a side has: 0 for any other faction or without the building. */
-export const myceliumLevel = (state: GameState, side: Side): number => (side !== 'neutral' && raceOf(state, side) === 'swarm' ? mechLevel(state, side) : 0);
-
-/** Whether the cell is mycelium of `side`. */
-export const myceliumAt = (b: BattleState, side: Side, cell: HexKey): boolean => (b.ground ?? []).some((g) => g.kind === 'claimed' && g.owner === side && g.cell === cell);
-
-/** The cells of the mycelium of a side. */
-export const myceliumOf = (b: BattleState, side: Side): HexKey[] => (b.ground ?? []).filter((g) => g.kind === 'claimed' && g.owner === side).map((g) => g.cell);
-
-/** Whether the unit stands on the mycelium of its own side (a large one: with its head or its tail). */
-export const onOwnMycelium = (b: BattleState, u: BattleUnit): boolean => Boolean(u.pos) && cellsOf(u).some((c) => myceliumAt(b, u.side, c));
-
-/** The mycelium of `side` grows over the cells (only cells of the arena that are not obstacles; a cell is claimed once). */
-export function claimCells(state: GameState, side: Side, cells: readonly HexKey[]): number {
-  const b = state.battle!;
-  const blocked = obstacleSet(b);
-  let n = 0;
-  for (const c of cells) {
-    if (!inLayout(b, c) || blocked.has(c) || myceliumAt(b, side, c)) continue;
-    (b.ground ??= []).push({ cell: c, owner: side, kind: 'claimed', power: 0 });
-    n++;
-  }
-  return n;
-}
-
-/** The middle column of the arena (the Swarm's Spark covers it). */
-function middleColumn(b: BattleState): HexKey[] {
-  const wide = b.layout === 'wide';
-  const mid = Math.floor(((wide ? WIDE_COLUMNS : ARENA_COLUMNS) - 1) / 2);
-  return wide ? wideColumnCells(mid) : columnCells(mid);
-}
-
-/** When the fight begins: the Serce Grzybni grows over the deploy cells of the Swarm, and its Spark (Matecznik) over them and the middle column of the arena. */
-function myceliumAtStart(state: GameState): void {
-  const b = state.battle!;
-  if (b.duel) return;
-  for (const side of [b.attacker, b.defender]) {
-    if (side === 'neutral' || raceOf(state, side) !== 'swarm') continue;
-    const spark = hasSpark(state, side);
-    if (myceliumLevel(state, side) >= 1 || spark) claimCells(state, side, deployCells(b, side));
-    if (spark) {
-      claimCells(state, side, middleColumn(b));
-      log(state, 'ability', `${SPARK_NAMES.swarm}: grzybnia pokrywa pola Roju i środek areny.`);
-    }
-  }
-}
-
-/** A unit has fallen on `cells`: the mycelium of every Swarm with the Serce Grzybni grows there. */
-function myceliumOnDeath(state: GameState, cells: readonly HexKey[]): void {
-  const b = state.battle!;
-  if (b.duel) return;
-  for (const side of [b.attacker, b.defender]) if (myceliumLevel(state, side) >= 1) claimCells(state, side, cells);
-}
-
-/** How many allies (not mirages) stand next to the unit, at most `ABILITY.groupMax` (Mrowisko, Chitynowa Ściana). */
-export const groupMates = (b: BattleState, u: BattleUnit): number =>
-  Math.min(ABILITY.groupMax, livingUnits(b, u.side).filter((x) => x.id !== u.id && !x.status.mirage && x.pos && unitsAdjacent(x, u)).length);
-
-/** Whether the unit flies: by its card, or as the butterfly of the Gąsienica Korzenna. */
-export const flies = (u: BattleUnit): boolean => UNITS[u.defId].movement === 'fly' || Boolean(u.status.winged);
-
-/** Poisons the unit unless it resists (the poison of the Swarm: Pyłek, Zarodniki Snu, Oplot, the mycelium of the third level). */
-function swarmPoison(state: GameState, t: BattleUnit, source: string): void {
-  if (!t.alive) return;
-  if (resistsPoison(state, t)) log(state, 'ability', `${unitName(t)} jest odporny na truciznę.`);
-  else {
-    t.status.poisoned = ABILITY.poisonTicks;
-    log(state, 'ability', `${unitName(t)} zostaje zatruty (${source}): straci ${ABILITY.poisonDamage * scaleOf(state)} Ż na początku ${ABILITY.poisonTicks} następnych aktywacji.`);
-  }
-}
-
-/** Pyłek: the fallen Purchawka poisons every unit next to the cells it lay on, its allies as well as the enemies. */
-function puffballBurst(state: GameState, dead: BattleUnit, cells: readonly HexKey[]): void {
-  const b = state.battle!;
-  const near = livingUnits(b).filter((x) => x.pos && cellsOf(x).some((c) => cells.some((k) => adjacent(k, c))));
-  if (near.length) log(state, 'ability', `${unitName(dead)} pęka chmurą pyłku (${UNITS[dead.defId].abilityName}).`);
-  for (const x of near) swarmPoison(state, x, UNITS[dead.defId].abilityName);
-}
-
-/** Przepoczwarzenie: the first time the caterpillar drops to half its Życie (and lives) it turns into a butterfly: Życie back and flight. */
-function metamorphose(state: GameState, u: BattleUnit): void {
-  if (!u.alive || u.abilityUsed || u.hp * 2 > u.maxHp || abilityOf(u) !== 'metamorphosis' || !abilityActive(state)) return;
-  u.abilityUsed = true;
-  const healed = Math.min(ABILITY.morphHeal * hpScaleOf(state), u.maxHp - u.hp);
-  u.hp += healed;
-  u.status.winged = true;
-  log(state, 'ability', `${unitName(u)} przepoczwarza się w Motyla Korzennego: +${healed} Ż i od teraz lata.`);
-  if (state.battle && healed > 0) (state.battle.heals ??= []).push({ unitId: u.id, amount: healed });
-}
-
-/** At the start of a unit's activation: Na Swojej Ziemi and the fourth level of the Serce Grzybni heal a unit of the Swarm on its mycelium. */
-function myceliumHeal(state: GameState, u: BattleUnit): void {
-  const b = state.battle!;
-  if (!u.alive || u.hp >= u.maxHp || !onOwnMycelium(b, u)) return;
-  let heal = 0;
-  if (abilityOf(u) === 'homeGround' && abilityActive(state)) heal += ABILITY.homeHeal;
-  if (myceliumLevel(state, u.side) >= FACTION_MECHANICS.myceliumHealLevel) heal += FACTION_MECHANICS.myceliumHeal;
-  if (!heal) return;
-  const healed = Math.min(heal * hpScaleOf(state), u.maxHp - u.hp);
-  u.hp += healed;
-  log(state, 'ability', `${unitName(u)} odzyskuje ${healed} Ż na grzybni.`);
-  (b.heals ??= []).push({ unitId: u.id, amount: healed });
-}
-
-/** The third level of the Serce Grzybni: an enemy that ends its move on the mycelium is poisoned. */
-function myceliumPoisons(state: GameState, u: BattleUnit): void {
-  const b = state.battle!;
-  if (!u.alive || !u.pos || b.duel || u.status.mirage) return;
-  for (const side of [b.attacker, b.defender]) {
-    if (side === u.side || myceliumLevel(state, side) < FACTION_MECHANICS.myceliumPoisonLevel) continue;
-    if (cellsOf(u).some((c) => myceliumAt(b, side, c))) return swarmPoison(state, u, 'Grzybnia');
-  }
-}
-
-/** Rozsiew: the cells the mycelium of the Matka covers when she picks `cell`: the cell and its nearest free neighbours, `ABILITY.sporeCells` in all. */
-export function sporeArea(state: GameState, u: BattleUnit, cell: HexKey): HexKey[] {
-  const b = state.battle!;
-  const blocked = obstacleSet(b);
-  const near = neighborKeys(cell)
-    .filter((k) => inLayout(b, k) && !blocked.has(k))
-    .sort((x, y) => Number(myceliumAt(b, u.side, x)) - Number(myceliumAt(b, u.side, y)) || (x < y ? -1 : 1));
-  return [cell, ...near].slice(0, ABILITY.sporeCells);
-}
-
-/** Rozsiew: the cells the Matka may pick (in her range, on the arena, no obstacle). */
-export function sporeCells(state: GameState, u: BattleUnit): HexKey[] {
-  const b = state.battle!;
-  if (!u.pos) return [];
-  const blocked = obstacleSet(b);
-  return layoutCells(b).filter((k) => !blocked.has(k) && Math.min(...cellsOf(u).map((c) => distance(parseKey(c), parseKey(k)))) <= ABILITY.sporeRange);
-}
-
-/** Rozsiew without a chosen cell: the one whose new mycelium lies under the most units of the side (then the most new cells, then the nearest to the enemy). */
-export function bestSporeCell(state: GameState, u: BattleUnit): HexKey | null {
-  const b = state.battle!;
-  const own = livingUnits(b, u.side).flatMap(cellsOf);
-  const foes = enemiesOf(b, u).flatMap(cellsOf);
-  const gap = (k: HexKey) => Math.min(99, ...foes.map((f) => distance(parseKey(f), parseKey(k))));
-  const value = (k: HexKey) => {
-    const fresh = sporeArea(state, u, k).filter((c) => !myceliumAt(b, u.side, c));
-    return fresh.filter((c) => own.includes(c)).length * 3 + fresh.length;
-  };
-  return sporeCells(state, u).sort((x, y) => value(y) - value(x) || gap(x) - gap(y) || (x < y ? -1 : 1))[0] ?? null;
-}
-
-// ---------------------------------------------------------------- the Brotherhood of the Tide: the swap of places, pulls, pushes without a collision, shields
-
-/** The level of the Świątynia Pływów (the Tides' mechanic) a side has: 0 for any other faction or without the building. */
-export const tideLevel = (state: GameState, side: Side): number => (side !== 'neutral' && raceOf(state, side) === 'tides' ? mechLevel(state, side) : 0);
-
-/** Two single-cell units trade their cells (false when one of them lies on two cells or off the board). */
-function swapCells(a: BattleUnit, c: BattleUnit): boolean {
-  if (a.tail || c.tail || !a.pos || !c.pos || a.id === c.id) return false;
-  [a.pos, c.pos] = [c.pos, a.pos];
-  return true;
-}
-
-/** A pull of the Tides (Harpun, Pieśń Syreny, Oplot Głębin, Wir Głębin): the target goes up to `steps` cells towards `source` and steps on what lies there. */
-export function tidePull(state: GameState, t: BattleUnit, source: BattleUnit, steps: number, label: string): number {
-  if (!t.alive || !t.pos) return 0;
-  if (!canBeMoved(state, t)) {
-    log(state, 'ability', `${unitName(t)} nie da się przyciągnąć (${label}).`);
-    return 0;
-  }
-  const { moved } = pullIn(state, t, source, steps);
-  if (moved > 0) {
-    log(state, 'ability', `${unitName(t)} zostaje przyciągnięty (pól: ${moved}; ${label}).`);
-    stepOnFields(state, t);
-  }
-  return moved;
-}
-
-/** The allies the active unit of the Tides may swap places with now (Świątynia Pływów): single-cell, movable, within the temple's reach. */
-export function tideTargets(state: GameState, u: BattleUnit): BattleUnit[] {
-  const b = state.battle!;
-  if (!u.pos || isLarge(state, u) || !canBeMoved(state, u)) return [];
-  return livingUnits(b, u.side).filter((x) => x.id !== u.id && x.pos && !isLarge(state, x) && !x.status.mirage && unitDistance(u, x) <= FACTION_MECHANICS.tideRange && canBeMoved(state, x));
-}
-
-/** Przypływ: whether the active unit may swap places with an ally now (before it has moved or acted; once a battle, from the second level once a round). */
-export function tideSwapReady(state: GameState, u: BattleUnit): boolean {
-  const b = state.battle!;
-  const level = tideLevel(state, u.side);
-  const act = b.activation;
-  if (level < 1 || b.duel || !act || act.unitId !== u.id || act.acted || act.moved || act.moveOnly || u.status.mirage) return false;
-  const used = (b.tideSwaps ?? []).filter((x) => x.side === u.side);
-  if (level >= FACTION_MECHANICS.tideRoundLevel ? used.some((x) => x.round === b.round) : used.length > 0) return false;
-  return tideTargets(state, u).length > 0;
-}
-
-/**
- * Przypływ, the swap itself: the active unit and the ally trade cells, then the unit goes on with its activation. Third level: of the two, the one that took the
- * place of a wounded ally (the less hurt one, when the other is hurt) has armour to the end of the round. Fourth level: both regain Życie.
- */
-export function battleTideSwap(state: GameState, targetId: string): void {
-  const b = state.battle!;
-  const u = b.units[b.activation!.unitId];
-  if (!tideSwapReady(state, u)) throw new Error('Przypływ jest niedostępny.');
-  const t = b.units[targetId];
-  if (!t || !tideTargets(state, u).some((x) => x.id === t.id)) throw new Error(`Wybierz sojusznika w zasięgu ${FACTION_MECHANICS.tideRange} pól.`);
-  swapCells(u, t);
-  (b.tideSwaps ??= []).push({ side: u.side, round: b.round });
-  log(state, 'ability', `${unitName(u)} i ${unitName(t)} zamieniają się miejscami (Przypływ).`);
-  const level = tideLevel(state, u.side);
-  if (level >= FACTION_MECHANICS.tideGuardLevel) {
-    const share = (x: BattleUnit) => x.hp / x.maxHp;
-    const [fresh, hurt] = share(u) >= share(t) ? [u, t] : [t, u];
-    if (hurt.hp < hurt.maxHp && share(fresh) > share(hurt)) {
-      fresh.status.oathRound = b.round;
-      log(state, 'ability', `${unitName(fresh)} wchodzi na miejsce rannego: pancerz ${ABILITY.oathArmor * scaleOf(state)} do końca rundy (Świątynia Pływów).`);
-    }
-  }
-  if (level >= FACTION_MECHANICS.tideHealLevel) {
-    for (const x of [u, t]) {
-      const healed = Math.min(FACTION_MECHANICS.tideHeal * hpScaleOf(state), x.maxHp - x.hp);
-      if (healed <= 0) continue;
-      x.hp += healed;
-      (b.heals ??= []).push({ unitId: x.id, amount: healed });
-      log(state, 'ability', `${unitName(x)} odzyskuje ${healed} Ż (Świątynia Pływów).`);
-    }
-  }
-  stepOnFields(state, t);
-  stepOnFields(state, u);
-  if (!u.alive) endActivation(state);
-}
-
-/** Odpływ: the units the Morska Wiedźma may swap (single-cell, movable, not unseen, within her range; herself too). */
-export function ebbTargets(state: GameState, u: BattleUnit): BattleUnit[] {
-  const b = state.battle!;
-  if (!u.pos) return [];
-  return livingUnits(b).filter((x) => x.pos && !isLarge(state, x) && !(x.side !== u.side && x.status.veiled) && unitDistance(u, x) <= ABILITY.ebbRange && canBeMoved(state, x));
-}
-
-/** Odpływ without a second unit named: the partner of `first` is a unit of the other side (if any), the farthest from it. */
-export function ebbPartner(state: GameState, u: BattleUnit, first: BattleUnit): BattleUnit | null {
-  const all = ebbTargets(state, u).filter((x) => x.id !== first.id);
-  const other = all.filter((x) => x.side !== first.side);
-  return (other.length ? other : all).sort((x, y) => unitDistance(y, first) - unitDistance(x, first) || (x.id < y.id ? -1 : 1))[0] ?? null;
-}
-
-/** Wylinka: the bad states the Sefiran sheds with its skin. */
-function shedStatuses(u: BattleUnit): number {
-  const s = u.status;
-  let n = 0;
-  const drop = (cond: unknown, f: () => void) => {
-    if (cond) {
-      f();
-      n++;
-    }
-  };
-  drop(s.poisoned, () => delete s.poisoned);
-  drop(s.slowNext > 0, () => (s.slowNext = 0));
-  drop(s.slowLater, () => delete s.slowLater);
-  drop(s.rootedNext, () => (s.rootedNext = false));
-  drop(s.rootLater, () => delete s.rootLater);
-  drop(s.cursedNext > 0, () => (s.cursedNext = 0));
-  drop(s.tauntedBy, () => delete s.tauntedBy);
-  drop(s.stunned, () => delete s.stunned);
-  drop(s.frost, () => delete s.frost);
-  drop(s.frostSlow, () => delete s.frostSlow);
-  drop(s.brittle, () => delete s.brittle);
-  drop(s.marked, () => delete s.marked);
-  drop(s.riddled, () => delete s.riddled);
-  drop(s.blindLater || s.blinded, () => {
-    delete s.blindLater;
-    delete s.blinded;
-  });
-  return n;
-}
-
-// ---------------------------------------------------------------- the Desert Empire: mirages, the buried Queen, the watch, the dormant guardian, moving its own
-
-/** The level of the Pałac Mirażu (the Desert Empire's mechanic) a side has: 0 for any other faction or without the building. */
-export const mirageLevel = (state: GameState, side: Side): number => (side !== 'neutral' && raceOf(state, side) === 'sands' ? mechLevel(state, side) : 0);
-
-/** How many mirages a side puts up when a battle begins (none in a duel, none without abilities). */
-export function mirageSlots(state: GameState, side: Side): number {
-  if (side === 'neutral' || !abilityActive(state) || state.battle?.duel) return 0;
-  const level = mirageLevel(state, side);
-  return level ? FACTION_MECHANICS.mirageCount[Math.min(level, 4) - 1] : 0;
-}
-
-/** Whether the unit is a mirage (only the engine and its own side know it). */
-export const isMirage = (u: BattleUnit): boolean => Boolean(u.status.mirage);
-
-/** The living units of a side that are not mirages (the ones that count for the end of the battle). */
-export const realUnits = (b: BattleState, side: Side): BattleUnit[] => livingUnits(b, side).filter((x) => !x.status.mirage);
-
-/** The mirages of a unit on the field. */
-export const miragesOf = (b: BattleState, realId: string): BattleUnit[] => Object.values(b.units).filter((x) => x.alive && x.status.mirage?.of === realId);
-
-/** How much a unit is worth guarding with a mirage (the bots and the default choice): its Życie and Atak, shooters a bit more. */
-const mirageWorth = (u: BattleUnit): number => u.maxHp + unitAttackBase(u) * 2 + (UNITS[u.defId].attackType === 'ranged' ? 2 : 0) + supportTier(u.defId);
-
-/** Draws a new mix-up of the ids every body of the group of `realId` is shown under to the other sides (the Rng of the game: the same game replays the same). */
-function realiasGroup(state: GameState, realId: string): void {
-  const b = state.battle!;
-  const bodies = [realId, ...miragesOf(b, realId).map((m) => m.id)].filter((id) => b.units[id]);
-  const rng = new Rng(state.rng);
-  const shown = rng.shuffle(bodies);
-  state.rng = rng.state;
-  b.mirageAlias ??= {};
-  bodies.forEach((id, i) => (b.mirageAlias![id] = shown[i]));
-}
-
-/** A mirage of `real` standing with its head on `head` (and its tail on `tail`); null when it does not fit there. */
-export function makeMirage(state: GameState, real: BattleUnit, head: HexKey, tail?: HexKey): BattleUnit | null {
-  const b = state.battle!;
-  let n = 1;
-  while (b.units[`${real.id}~m${n}`]) n++;
-  const id = `${real.id}~m${n}`;
-  const copy: BattleUnit = { ...structuredClone(real), id, ability: 'decoy', pos: null, status: { ...structuredClone(real.status), mirage: { of: real.id } } };
-  delete copy.tail;
-  delete copy.facing;
-  b.units[id] = copy;
-  if (!placeUnit(state, copy, head, tail)) {
-    delete b.units[id];
-    return null;
-  }
-  realiasGroup(state, real.id);
-  return copy;
-}
-
-/**
- * Pałac Mirażu: when a battle begins (before the sides deploy) every side with the palace gets its mirages: of its most valuable units that are not heroes, on free
- * cells of its start columns; a coin decides whether the mirage or the unit stands on the cell given to the copy (so the default places tell nothing either).
- */
-export function setUpMirages(state: GameState): void {
-  const b = state.battle!;
-  for (const side of [b.attacker, b.defender]) {
-    const slots = mirageSlots(state, side);
-    if (!slots) continue;
-    placeMirages(state, side, defaultMirageUnits(state, side).slice(0, slots));
-  }
-}
-
-/** The units the mirages of a side copy by default (the bots keep them): its most valuable supports first. */
-export function defaultMirageUnits(state: GameState, side: Side): BattleUnit[] {
-  return mirageCandidates(state.battle!, side).sort((x, y) => mirageWorth(y) - mirageWorth(x) || (x.id < y.id ? -1 : 1));
-}
-
-/** The units of a side a mirage may copy: its living supports (not the heroes, not mirages). */
-export const mirageCandidates = (b: BattleState, side: Side): BattleUnit[] => livingUnits(b, side).filter((x) => UNITS[x.defId].kind === 'support' && !x.status.mirage);
-
-/** One mirage of each of `picks` on a free cell of the side's start columns; a coin decides whether the mirage or the unit stands on the cell given to the copy. */
-function placeMirages(state: GameState, side: Side, picks: BattleUnit[]): void {
-  const b = state.battle!;
-  for (const real of picks) {
-    const used = new Set(Object.values(b.units).filter((x) => x.alive).flatMap(cellsOf));
-    const cell = deployCells(b, side).find((k) => !used.has(k) && (!isLarge(state, real) || deployHeads(b, side, k).some((h) => !used.has(h))));
-    if (!cell) break;
-    const head = isLarge(state, real) ? deployHeads(b, side, cell).find((h) => !used.has(h))! : cell;
-    const m = makeMirage(state, real, head, isLarge(state, real) ? cell : undefined);
-    if (!m) continue;
-    const rng = new Rng(state.rng);
-    if (rng.int(2) === 1) swapPlaces(m, real);
-    state.rng = rng.state;
-  }
-}
-
-/**
- * Pałac Mirażu: the player picks the units his mirages copy (in his deployment step, before the units are placed; the bots keep the default choice). The old
- * mirages go and new ones stand on free cells of the start columns, each a coin away from its unit, so the placement tells the opponent nothing.
- */
-export function pickMirages(state: GameState, faction: TeamId, unitIds: string[]): void {
-  const b = state.battle!;
-  if (b.stage !== 'deploy' || b.needsDeploy[0] !== faction || b.rearrange) throw new Error('Miraże wybiera się przy ustawianiu wojsk.');
-  const slots = mirageSlots(state, faction);
-  if (!slots) throw new Error('Ta strona nie ma mirażów.');
-  if (unitIds.length > slots) throw new Error(`Pałac Mirażu daje najwyżej ${slots} miraży.`);
-  if (new Set(unitIds).size !== unitIds.length) throw new Error('Każda jednostka może mieć tylko jeden miraż.');
-  const allowed = new Map(mirageCandidates(b, faction).map((u) => [u.id, u]));
-  const picks = unitIds.map((id) => allowed.get(id));
-  if (picks.some((u) => !u)) throw new Error('Miraż może skopiować tylko twojego pomocnika.');
-  // Tried on a copy first: a pick that does not fit on the free start cells changes nothing.
-  const trial = copyState(state);
-  const tb = trial.battle!;
-  for (const m of Object.values(tb.units))
-    if (m.side === faction && m.status.mirage) {
-      removeMirage(tb, m);
-      if (tb.mirageAlias) delete tb.mirageAlias[m.status.mirage.of];
-    }
-  placeMirages(trial, faction, picks.map((u) => tb.units[u!.id]));
-  const made = Object.values(tb.units).filter((m) => m.side === faction && m.status.mirage).length;
-  if (made < picks.length) throw new Error(`Na polach startowych zmieści się tylko ${made} ${made === 1 ? 'miraż' : 'miraże'}.`);
-  if (tb.mirageAlias && !Object.keys(tb.mirageAlias).length) delete tb.mirageAlias;
-  state.battle = tb;
-  state.rng = trial.rng;
-}
-
-const swapPlaces = (x: BattleUnit, y: BattleUnit): void => {
-  const [pos, tail] = [x.pos, x.tail];
-  x.pos = y.pos;
-  if (y.tail) x.tail = y.tail;
-  else delete x.tail;
-  y.pos = pos;
-  if (tail) y.tail = tail;
-  else delete y.tail;
-};
-
-/**
- * A mirage is struck (any blow or damage): it vanishes and whatever hit it is wasted. With the fourth level of the palace the enemy unit that broke it is blinded
- * (−A at its attacks in its next activation). The mirage leaves the battle at once (nothing of it is counted after the battle).
- */
-export function dispelMirage(state: GameState, m: BattleUnit, by: BattleUnit | null): void {
-  const b = state.battle!;
-  if (!b.units[m.id]) return;
-  log(state, 'ability', `To był miraż! ${unitName(m)} rozwiewa się w powietrzu.`);
-  if (by && by.alive && by.side !== m.side && mirageLevel(state, m.side) >= FACTION_MECHANICS.mirageBlindLevel) {
-    by.status.blindLater = (by.status.blindLater ?? 0) + FACTION_MECHANICS.mirageBlind * scaleOf(state);
-    log(state, 'ability', `${unitName(by)} jest oślepiony: −${FACTION_MECHANICS.mirageBlind * scaleOf(state)} A w następnej aktywacji (Pałac Mirażu).`);
-  }
-  removeMirage(b, m);
-}
-
-function removeMirage(b: BattleState, m: BattleUnit): void {
-  m.alive = false;
-  m.pos = null;
-  delete m.tail;
-  delete b.units[m.id];
-  const at = b.order.indexOf(m.id);
-  if (at >= 0) {
-    b.order.splice(at, 1);
-    if (at < b.index || (at === b.index && b.activation?.unitId === m.id)) b.index -= 1;
-  }
-  b.extra = b.extra.filter((e) => e.unitId !== m.id);
-  if (b.mirageAlias) delete b.mirageAlias[m.id];
-}
-
-/** The unit has fallen: its mirages fade with it. */
-function fadeMiragesOf(state: GameState, real: BattleUnit): void {
-  const b = state.battle!;
-  const gone = miragesOf(b, real.id);
-  if (!gone.length) return;
-  for (const m of gone) removeMirage(b, m);
-  log(state, 'ability', `Miraże ${unitName(real)} rozwiewają się.`);
-}
-
-/** The battle is over: every mirage leaves it (they are never counted among the fallen or the survivors). */
-function purgeMirages(b: BattleState): void {
-  for (const m of Object.values(b.units)) if (m.status.mirage) removeMirage(b, m);
-  delete b.mirageAlias;
-}
-
-/** Pałac Mirażu (third level): whether the active unit may swap places with a mirage of its own now. */
-export function mirageSwapReady(state: GameState, u: BattleUnit): boolean {
-  const b = state.battle!;
-  return Boolean(b.activation?.unitId === u.id && !u.status.mirage && u.pos && mirageLevel(state, u.side) >= FACTION_MECHANICS.mirageSwapLevel && !(b.mirageSwapped ?? []).includes(u.side) && miragesOf(b, u.id).some((m) => m.pos));
-}
-
-/** The swap itself: the unit and its mirage exchange their cells (the enemy sees two alike figures change places). */
-export function battleMirageSwap(state: GameState, mirageId?: string): void {
-  const b = state.battle!;
-  const u = b.units[b.activation!.unitId];
-  if (!mirageSwapReady(state, u)) throw new Error('Zamiana z mirażem jest niedostępna.');
-  const m = miragesOf(b, u.id).find((x) => !mirageId || x.id === mirageId);
-  if (!m || !m.pos) throw new Error('Ta jednostka nie ma takiego mirażu.');
-  swapPlaces(u, m);
-  (b.mirageSwapped ??= []).push(u.side);
-  log(state, 'ability', `${unitName(u)} zamienia się miejscami ze swoim mirażem (Pałac Mirażu).`, u.side as TeamId);
-  stepOnFields(state, u);
-  if (!u.alive) endActivation(state);
-}
-
-/** Within each mirage group the bodies take their turns in a fresh order every round (the order of the units would otherwise give the real one away). */
-function shuffleMirageTurns(state: GameState): void {
-  const b = state.battle!;
-  if (!b.mirageAlias) return;
-  const rng = new Rng(state.rng);
-  const groups = new Map<string, number[]>();
-  b.order.forEach((id, i) => {
-    const u = b.units[id];
-    if (!u || !(id in b.mirageAlias!)) return;
-    const g = u.status.mirage?.of ?? id;
-    groups.set(g, [...(groups.get(g) ?? []), i]);
-  });
-  for (const slots of groups.values()) {
-    if (slots.length < 2) continue;
-    const ids = rng.shuffle(slots.map((i) => b.order[i]));
-    slots.forEach((i, j) => (b.order[i] = ids[j]));
-  }
-  state.rng = rng.state;
-}
-
-/** Zasadzka Spod Piasku: the cells of its own half of the arena where the Queen may lie buried (not the middle column, no obstacles). */
-export function ambushCells(b: BattleState, side: Side): HexKey[] {
-  const last = (b.layout === 'wide' ? WIDE_COLUMNS : ARENA_COLUMNS) - 1;
-  const middle = last / 2;
-  const attacking = side === b.attacker;
-  return layoutCells(b).filter((k) => !b.obstacles.includes(k) && (attacking ? columnOf(b, k) < middle : columnOf(b, k) > middle));
-}
-
-/** Whether the unit may be deployed anywhere on its half (the buried Queen of Scorpions). */
-export const buriesAtDeploy = (state: GameState, u: BattleUnit): boolean => abilityOf(u) === 'sandAmbush' && abilityActive(state) && !state.battle?.duel && !isLarge(state, u);
-
-/**
- * Czujność, Czujna Drzemka, Przebudzenie: an enemy has just stepped up next to units of the other side (`before`: the units it stood next to before the move).
- * A watching Jackal (once a round) and the lying Bastia (once a lie-down) strike it at once; a dormant stone guardian wakes up.
- */
-function steppedUp(state: GameState, mover: BattleUnit, before: Set<string>): void {
-  const b = state.battle!;
-  if (!abilityActive(state) || b.duel || !mover.alive || !mover.pos) return;
-  for (const w of livingUnits(b)) {
-    if (!mover.alive) return;
-    if (w.side === mover.side || w.status.mirage || before.has(w.id) || !unitsAdjacent(w, mover)) continue;
-    const ab = abilityOf(w);
-    if (w.status.dormant) wake(state, w);
-    const jackal = ab === 'jackalWatch' && w.status.watchRound !== b.round;
-    const nap = ab === 'napWatch' && Boolean(w.status.dugIn) && !w.status.napStruck;
-    if (!jackal && !nap) continue;
-    if (jackal) w.status.watchRound = b.round;
-    if (nap) w.status.napStruck = true;
-    log(state, 'ability', `${unitName(w)} czuwa: cios w ${unitName(mover)} (${UNITS[w.defId].abilityName}).`);
-    dealDamage(state, mover, ABILITY.watchDamage * scaleOf(state), unitName(w));
-  }
-}
-
-/** The units of the other sides the unit stands next to now (taken before a move, for `steppedUp`). */
-const neighboursOf = (b: BattleState, u: BattleUnit): Set<string> => new Set(livingUnits(b).filter((x) => x.side !== u.side && unitsAdjacent(x, u)).map((x) => x.id));
-
-/** Przebudzenie: the stone guardian wakes for the rest of the battle with more Atak. */
-function wake(state: GameState, u: BattleUnit): void {
-  if (!u.status.dormant) return;
-  delete u.status.dormant;
-  u.status.battleAttackBonus += ABILITY.awakeningBonus * scaleOf(state);
-  log(state, 'ability', `${unitName(u)} budzi się: +${ABILITY.awakeningBonus * scaleOf(state)} A do końca bitwy (${UNITS[u.defId].abilityName}).`);
-}
-
-/** Rzut Sztyletem: the enemies the unit may throw its dagger at from `from`: in sight and not next to it (a neighbour is struck in melee). */
-export function throwTargets(state: GameState, u: BattleUnit, from: HexKey | null = u.pos): BattleUnit[] {
-  const b = state.battle!;
-  if (!from || abilityOf(u) !== 'daggerThrow' || u.abilityUsed || !abilityActive(state) || u.status.riddled || u.status.mirage) return [];
-  const mine = footprintAt(state, u, from);
-  const challenger = taunter(state, u);
-  return enemiesOf(b, u).filter((e) => !headCovered(state, e) && (!challenger || e.id === challenger.id) && !cellsOf(e).some((c) => mine.some((m) => adjacent(m, c))) && cellsOf(e).some((c) => hasLineOfSight(state, from, c)));
-}
-
-/** Piaskowa Brama: the free cells within the Wezyr's radius an ally may be put down on. */
-export function portalCells(state: GameState, u: BattleUnit, ally: BattleUnit): HexKey[] {
-  const b = state.battle!;
-  if (!u.pos || b.duel) return [];
-  const obstacles = obstacleSet(b);
-  const units = occupancy(b, ally);
-  return layoutCells(b).filter((k) => k !== ally.pos && !obstacles.has(k) && !units.has(k) && distance(parseKey(u.pos!), parseKey(k)) <= ABILITY.gateRadius && fitsAt(state, ally, k));
-}
-
-/** Lustro Wydm: the free cells near the Dancer where a mirage may appear. */
-export function mirageMakeCells(state: GameState, u: BattleUnit, ally: BattleUnit): HexKey[] {
-  const b = state.battle!;
-  if (!u.pos || b.duel) return [];
-  const obstacles = obstacleSet(b);
-  const units = occupancy(b);
-  return layoutCells(b).filter((k) => !obstacles.has(k) && !units.has(k) && distance(parseKey(u.pos!), parseKey(k)) <= ABILITY.mirageReach && fitsAt(state, ally, k));
-}
-
-/** The allies a free ability of the Desert Empire may be used on: Piaskowa Brama (any but the Wezyr), Lustro Wydm (no heroes), Lot ze Skrzydłem (a small neighbour). */
-export function sandsAllyTargets(state: GameState, u: BattleUnit): BattleUnit[] {
-  const b = state.battle!;
-  const ab = abilityOf(u);
-  const own = livingUnits(b, u.side).filter((x) => x.id !== u.id && !x.status.mirage);
-  if (ab === 'sandPortal') return own.filter((x) => portalCells(state, u, x).length);
-  if (ab === 'mirageMake') return own.filter((x) => UNITS[x.defId].kind === 'support' && mirageMakeCells(state, u, x).length);
-  if (ab === 'rocLift') return own.filter((x) => !isLarge(state, x) && unitsAdjacent(x, u) && !b.activation?.moved);
-  return [];
-}
-
-/** Lot ze Skrzydłem: the Rok has landed; its passenger lands on the free cell next to it nearest to where it was carried from. */
-function landPassenger(state: GameState, u: BattleUnit): void {
-  const b = state.battle!;
-  const act = b.activation!;
-  const p = act.lift ? b.units[act.lift] : undefined;
-  delete act.lift;
-  if (!p || !p.alive || !p.pos || !u.pos) return;
-  const from = parseKey(p.pos);
-  const spots = [...new Set(cellsOf(u).flatMap(neighborKeys))].filter((k) => inLayout(b, k) && !obstacleSet(b).has(k) && !unitAt(b, k)).sort((x, y) => distance(from, parseKey(x)) - distance(from, parseKey(y)) || (x < y ? -1 : 1));
-  if (!spots.length) return log(state, 'ability', `${unitName(p)} nie ma gdzie wylądować i zostaje na miejscu.`);
-  const before = neighboursOf(b, p);
-  p.pos = spots[0];
-  log(state, 'ability', `${unitName(p)} ląduje obok ${unitName(u)} (${UNITS[u.defId].abilityName}).`);
-  stepOnFields(state, p);
-  steppedUp(state, p, before);
-}
-
-/** Spod Piasku: the Czerw comes up and pushes the enemies next to it one cell away. */
-function wyrmRises(state: GameState, u: BattleUnit): void {
-  const b = state.battle!;
-  for (const x of livingUnits(b).filter((e) => e.side !== u.side && unitsAdjacent(e, u))) {
-    if (!canBeMoved(state, x)) continue;
-    const out = pushAway(state, x, u, 1);
-    if (out.moved) {
-      log(state, 'ability', `${unitName(x)} zostaje odepchnięty o 1 pole (${UNITS[u.defId].abilityName}).`);
-      stepOnFields(state, x);
-    }
-  }
-}
-
-/** Iskra of the Desert Empire: after both sides have deployed, the side may move up to this many of its units within its zone (once a battle). */
-const rearrangeDue = (state: GameState): TeamId | null => {
-  const b = state.battle!;
-  if (b.duel) return null;
-  for (const side of [b.attacker, b.defender]) if (side !== 'neutral' && raceOf(state, side) === 'sands' && hasSpark(state, side) && !(b.rearranged ?? []).includes(side)) return side;
-  return null;
-};
 
 /**
  * Fortyfikacja: the two cells next to each other where the Kolos puts up its wall: free cells within 2 of it, the pair closest to the nearest enemy first (null: no room).
