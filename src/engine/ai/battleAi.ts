@@ -529,7 +529,12 @@ function freeAbility(state: GameState, u: BattleUnit): Action | null {
   }
   // Żelazny Klan: the oath and the hardening when the line is in contact, the stone rune on the sturdiest ally at the front, the Skarbnik's light on a shooter, the wall in front of the Colossus.
   const foesNear = (r: number) => enemiesOf(b, u).some((e) => unitDistance(e, u) <= r);
-  if (ab === 'shieldOath' && foesNear(3) && livingUnits(b, u.side).some((x) => x.id !== u.id && unitDistance(x, u) === 1)) return { type: 'battleAbility' };
+  // The armour lasts to the end of the round: it is sworn when an enemy still to act may strike one of the allies beside the Tan.
+  if (ab === 'shieldOath') {
+    const guarded = livingUnits(b, u.side).filter((x) => x.id !== u.id && unitDistance(x, u) === 1);
+    const mayBeHit = (e: BattleUnit, x: BattleUnit) => UNITS[e.defId].attackType === 'ranged' || unitDistance(e, x) <= unitSpeed(e) + 1;
+    if (enemiesOf(b, u).some((e) => b.order.indexOf(e.id) > b.index && guarded.some((x) => mayBeHit(e, x)))) return { type: 'battleAbility' };
+  }
   if (ab === 'stoneRune' && foesNear(5)) {
     const ally = livingUnits(b, u.side).filter((x) => x.id !== u.id && !x.status.unmovable).sort((x, y) => y.maxHp - x.maxHp || (x.id < y.id ? -1 : 1))[0];
     if (ally) return { type: 'battleAbility', targetId: ally.id };

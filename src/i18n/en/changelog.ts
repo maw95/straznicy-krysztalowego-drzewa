@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Komputer składa Przysięgę Tarczy dopiero wtedy, gdy przed końcem rundy wróg może jeszcze uderzyć któregoś z sojuszników obok Tana.":
+    "The computer swears the Shield Oath only when an enemy may still strike one of the allies beside the Thane before the round ends.",
   "Komputer zaczął używać Lamentu (Wampir, Pokutny Mnich, Szronowa Wiedźma) już przy jednym wrogu w zasięgu, a kopacze frakcji (Kret z Brązu, Stary Górmistrz, Podkopnik) wychodzą Podkopem obok strzelca, którego nie dosięgliby pieszo.":
     "The computer now uses Lament (Vampire, Penitent Monk, Frost Witch) with a single enemy in range, and faction diggers (Bronze Mole, Old Mountain-Master, Burrower) dig up next to a shooter they could not reach on foot.",
   "Komputer lepiej odskakuje po ataku (np. Pegaz, Srebrny Lis, Centaur, Wydry, Gryf): rusza tylko na bezpieczniejsze pole, a gdy takiego nie ma, zachowuje zdolność na później.":
