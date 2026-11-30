@@ -85,7 +85,7 @@ export function duel(seed: number, a: string, b: string, format: Format, opts: D
       if (last.winner) break;
       const act = chooseAction(s);
       if (!act) break;
-      if (last.activation?.unitId === ua.id && (act.type === 'battleAbility' || (act.type === 'battleAttack' && act.useAbility))) aUsed = true;
+      if (last.activation?.unitId === ua.id && (act.type === 'battleAbility' || act.type === 'battleTeleport' || (act.type === 'battleAttack' && act.useAbility))) aUsed = true;
       applyActionInPlace(s, act);
     }
   } catch (e) {
@@ -93,7 +93,7 @@ export function duel(seed: number, a: string, b: string, format: Format, opts: D
     if (!last.winner) throw e;
   }
   if (s.battle) last = s.battle;
-  if (last.units[ua.id]?.abilityUsed) aUsed = true;
+  if (last.units[ua.id]?.abilityUsed || last.units[ua.id]?.status.leapUsed) aUsed = true;
   if (process.env.DEBUG_POT) console.error(a, b, format, 'round', last.round, 'winner', last.winner, Object.values(last.units).map((u) => `${u.id}:${u.hp}/${u.maxHp}`).join(' '));
   const left = (side: 'dawn' | 'horde') => {
     const mine = Object.values(last.units).filter((u) => u.side === side);
