@@ -280,9 +280,9 @@ export const BUILDING_TEXTS: Record<BuildingId, string[]> = {
     `Każda jednostka Przymierza zaczyna bitwę z +${FACTION_MECHANICS.dawnStartHp} Ż.`,
   ],
   bloodPit: [
-    `Żądza Krwi: gdy w bitwie ginie wróg Hordy, wszystkie jej jednostki dostają +${FACTION_MECHANICS.hordeAttack} A do końca bitwy (raz na bitwę). Bez tego budynku frakcja nie ma tego efektu.`,
-    'Żądza Krwi działa dwa razy w bitwie.',
-    'Żądza Krwi działa trzy razy w bitwie.',
+    `Żądza Krwi: gdy w bitwie ginie wróg Hordy, wszystkie jej jednostki dostają +${FACTION_MECHANICS.hordeAttack} A do końca bitwy (${FACTION_MECHANICS.bloodlustTimes[0]} razy na bitwę). Bez tego budynku frakcja nie ma tego efektu.`,
+    `Żądza Krwi działa ${FACTION_MECHANICS.bloodlustTimes[1]} razy w bitwie.`,
+    `Żądza Krwi działa ${FACTION_MECHANICS.bloodlustTimes[2]} razy w bitwie.`,
     `Przy Żądzy Krwi jednostki Hordy odzyskują też ${FACTION_MECHANICS.hordeHeal} Ż.`,
   ],
   nursery: ['+1 drewna na rundę (sumuje się ze wszystkich osad).', '+2 drewna na rundę (sumuje się ze wszystkich osad).'],
@@ -290,7 +290,7 @@ export const BUILDING_TEXTS: Record<BuildingId, string[]> = {
   plunder: [`Po wygranej z bohaterem lub strażnikiem frakcja dostaje +${FACTION_MECHANICS.plunderGold} zł (sumuje się ze wszystkich osad).`],
   wolfDen: ['Bohaterowie Hordy mają +1 punkt ruchu na mapie.'],
   hoofStone: [
-    `Tętent: jednostka Stada, która przed atakiem wręcz przebiegła co najmniej ${FACTION_MECHANICS.herdsRun} pola, odpycha cel o 1 pole (zderzenie rani). Bez tego budynku frakcja nie ma tego efektu.`,
+    `Tętent: jednostka Stada, która przed atakiem wręcz przebiegła co najmniej ${FACTION_MECHANICS.herdsRun} pola, uderza z +${FACTION_MECHANICS.herdsCharge} A i odpycha cel o 1 pole (zderzenie rani). Bez tego budynku frakcja nie ma tego efektu.`,
     `Zderzenia Stada ranią o ${FACTION_MECHANICS.herdsCollision} więcej.`,
     `Wystarczy rozbieg o ${FACTION_MECHANICS.herdsRunShort} pola.`,
     `Cel, który uderzył w coś po zderzeniu, ma −${FACTION_MECHANICS.herdsSlow} S w swojej następnej aktywacji.`,
@@ -305,8 +305,8 @@ export const BUILDING_TEXTS: Record<BuildingId, string[]> = {
   ],
   ossuary: [`Wskrzeszenie w szpitalu jest tańsze o ${FACTION_MECHANICS.ossuaryDiscount} zł.`, `Pomocnicy poziomów 1–${FACTION_MECHANICS.ossuaryFreeTier} wracają ze szpitala za darmo.`],
   shieldHall: [
-    `Mur Tarcz: jednostka Klanu z co najmniej ${FACTION_MECHANICS.shieldMates[0]} sąsiednimi sojusznikami ma −${FACTION_MECHANICS.shieldArmor} obrażeń z każdego ciosu. Bez tego budynku frakcja nie ma tego efektu.`,
-    `Wystarczy ${FACTION_MECHANICS.shieldMates[1]} sąsiad.`,
+    `Mur Tarcz: jednostka Klanu, obok której stoi sojusznik, ma −${FACTION_MECHANICS.shieldArmor} obrażeń z każdego ciosu, a z ${FACTION_MECHANICS.shieldWallMates[0]} sąsiednimi sojusznikami −${FACTION_MECHANICS.shieldWallArmor}. Bez tego budynku frakcja nie ma tego efektu.`,
+    `−${FACTION_MECHANICS.shieldWallArmor} obrażeń już z jednym sąsiadem.`,
     'Jednostki w szyku nie da się odepchnąć ani przyciągnąć.',
     `Kto atakuje wręcz jednostkę w szyku, traci ${FACTION_MECHANICS.shieldArmor} Ż.`,
   ],
@@ -345,7 +345,7 @@ export const BUILDING_TEXTS: Record<BuildingId, string[]> = {
   mushroomGarden: [`+1 drewna i +1 rudy co ${FACTION_MECHANICS.gardenEvery[0]} rundy z każdej osady z Ogrodem Grzybów.`, '+1 drewna i +1 rudy co rundę.'],
   tunnels: [`Wolne kopalnie w promieniu ${FACTION_MECHANICS.tunnelRadius[0]} pól od osady z Korytarzami przechodzą na początku rundy do Roju (wrogi bohater, który na nie wejdzie, zajmuje je jak zwykle).`, `Promień ${FACTION_MECHANICS.tunnelRadius[1]} pola.`],
   tideTemple: [
-    `Przypływ: raz na bitwę jednostka Bractwa przed swoją aktywacją (zanim się ruszy) zamienia się miejscami z sojusznikiem w zasięgu ${FACTION_MECHANICS.tideRange} pól. Bez tego budynku frakcja nie ma tego efektu.`,
+    `Przypływ: na początku każdej rundy bitwy najciężej ranna jednostka Bractwa stojąca przy wrogu odzyskuje ${FACTION_MECHANICS.tideWaveHeal} Ż, a jeśli straciła co najmniej ćwierć Ż, fala cofa ją: zamienia się miejscami z najzdrowszym sojusznikiem w zasięgu ${FACTION_MECHANICS.tideRange} pól, który nie stoi przy wrogu (on też odzyskuje ${FACTION_MECHANICS.tideWaveHeal} Ż). Do tego raz na bitwę jednostka Bractwa przed swoją aktywacją może sama zamienić się miejscami z sojusznikiem w tym zasięgu. Bez tego budynku frakcja nie ma tego efektu.`,
     'Zamiana raz na rundę.',
     `Jednostka, która weszła na miejsce rannego sojusznika, ma pancerz ${ABILITY.oathArmor} do końca rundy.`,
     `Obie jednostki po zamianie odzyskują ${FACTION_MECHANICS.tideHeal} Ż.`,
@@ -838,7 +838,7 @@ export function payCost(state: GameState, f: TeamId, c: Cost): void {
  * Which building's first level must stand in the settlement before another can be started (docs/BUDYNKI.md 0a: a tree, one parent each;
  * the Rada Osady, the root, is always there; the Iskra needs only the shards, the dwellings the barracks, see `kingdomDwelling`).
  */
-export const BUILDING_PARENT: Partial<Record<BuildingId, BuildingId>> = { forge: 'barracks', walls: 'barracks', hospital: 'barracks', magic: 'hospital', tavern: 'market', shrine: 'hospital', grove: 'magic', nursery: 'treasury', bloodPit: 'forge', wolfDen: 'walls', plunder: 'market', hoofStone: 'barracks', pastures: 'market', refuge: 'tavern', barrow: 'hospital', ossuary: 'treasury', bellTower: 'barracks', shieldHall: 'walls', runeForge: 'forge', deepMine: 'treasury', frostPalace: 'magic', crystalGrotto: 'treasury', blizzardTower: 'walls', trapWorkshop: 'market', fence: 'market', smugglerTrails: 'tavern', mirageHall: 'market', caravanRoad: 'market', sandGate: 'tavern', myceliumHeart: 'hospital', mushroomGarden: 'treasury', tunnels: 'barracks', tideTemple: 'walls', pearlBanks: 'treasury', lighthouse: 'market' };
+export const BUILDING_PARENT: Partial<Record<BuildingId, BuildingId>> = { forge: 'barracks', walls: 'barracks', hospital: 'barracks', magic: 'hospital', tavern: 'market', shrine: 'barracks', grove: 'magic', nursery: 'treasury', bloodPit: 'forge', wolfDen: 'walls', plunder: 'market', hoofStone: 'barracks', pastures: 'market', refuge: 'tavern', barrow: 'hospital', ossuary: 'treasury', bellTower: 'barracks', shieldHall: 'barracks', runeForge: 'forge', deepMine: 'treasury', frostPalace: 'magic', crystalGrotto: 'treasury', blizzardTower: 'walls', trapWorkshop: 'market', fence: 'market', smugglerTrails: 'tavern', mirageHall: 'market', caravanRoad: 'market', sandGate: 'tavern', myceliumHeart: 'hospital', mushroomGarden: 'treasury', tunnels: 'barracks', tideTemple: 'barracks', pearlBanks: 'treasury', lighthouse: 'market' };
 
 /** Why a building cannot be started here for lack of its parent (null: nothing in the way). Upgrades of a standing building are never blocked. */
 export function buildBlock(s: Settlement, b: BuildingId): string | null {
@@ -1202,6 +1202,9 @@ export function chestPreview(state: GameState, hero: HeroState): string {
 
 // ------------------------------------------------------------------ the bots
 
+/** Simulations switch the early mechanic building off to compare (scripts/sim); the game never does. */
+export const BOT_EARLY_MECHANIC: { off?: TeamId } = {};
+
 /** What a bot buys in a settlement it stands in, by priority (null: nothing it wants and can pay for). */
 export function botPurchase(state: GameState, f: TeamId, s: Settlement): Action | null {
   const k = state.kingdom;
@@ -1236,6 +1239,14 @@ export function botPurchase(state: GameState, f: TeamId, s: Settlement): Action 
     // Every cheaper recruit is in the team and the strongest ones wait behind the bigger barracks: build them.
     const waiting = recruitsOf(state, f).some((r) => r.tier >= 4 && !hasUnit(state, f, r.id) && (!needsDwelling(state, r) || dwellingOf(state, f, r.tier) === undefined || dwellingReady(state, f, r)));
     if (waiting && s.buildings.barracks === 1 && recruitsOf(state, f).every((r) => r.tier >= 4 || hasUnit(state, f, r.id) || (needsDwelling(state, r) && dwellingOf(state, f, r.tier) !== r.id && dwellingOf(state, f, r.tier) !== undefined)) && buildable('barracks')) return { type: 'kingdomBuild', settlementId: id, building: 'barracks' };
+  }
+  // Level 6: the first level of the faction's mechanic (through its parent building) right after the recruits: it pays in every battle (backlog 105 D).
+  if (state.rules.empire && own && mechanicLevel(state, f) < 1 && BOT_EARLY_MECHANIC.off !== f) {
+    const mech = MECHANIC_BUILDING[raceOf(state, f)];
+    const parent = BUILDING_PARENT[mech];
+    if (parent && buildingLevel(s, parent) < 1) {
+      if (buildable(parent)) return { type: 'kingdomBuild', settlementId: id, building: parent };
+    } else if (buildable(mech)) return { type: 'kingdomBuild', settlementId: id, building: mech };
   }
   if (s.buildings.hospital >= 1 && fs.supportsDead.length) {
     const dead = fs.supportsDead[0];

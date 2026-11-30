@@ -930,6 +930,18 @@ function tidesMove(state: GameState, u: BattleUnit): Action | null {
     const hurt = mates.filter((x) => share(x) <= 0.5 && foesNext(x)).sort((x, y) => x.hp - y.hp || (x.id < y.id ? -1 : 1))[0];
     if (hurt) return { type: 'battleTideSwap', targetId: hurt.id };
   }
+  const ranged = (x: BattleUnit) => UNITS[x.defId].attackType === 'ranged';
+  // A shooter held in melee gives its place to a fresh fighter and shoots from the fighter's cell.
+  if (ranged(u) && foesNext(u)) {
+    const guard = mates.filter((x) => !ranged(x) && share(x) >= 0.5 && !foesNext(x)).sort((x, y) => y.hp - x.hp || (x.id < y.id ? -1 : 1))[0];
+    if (guard) return { type: 'battleTideSwap', targetId: guard.id };
+  }
+  // A fighter still far from the enemy takes the place of a shooter standing nearer to it (the wave carries it forward, the shooter goes back).
+  if (!ranged(u) && share(u) >= 0.5 && !foesNext(u)) {
+    const near = (x: BattleUnit) => Math.min(99, ...enemiesOf(b, x).map((e) => unitDistance(e, x)));
+    const front = mates.filter((x) => ranged(x) && near(x) + 2 <= near(u)).sort((x, y) => near(x) - near(y) || (x.id < y.id ? -1 : 1))[0];
+    if (front) return { type: 'battleTideSwap', targetId: front.id };
+  }
   return null;
 }
 

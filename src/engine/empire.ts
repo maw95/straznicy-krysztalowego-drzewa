@@ -30,8 +30,9 @@ export const FACTION_MECHANICS = {
   dawnHeal: 1,
   /** Level IV of the Kapliczka Świtu: Życie every unit of the Przymierza starts a battle with on top. */
   dawnStartHp: 1,
-  /** Żądza Krwi: Atak every unit of the Horde gains when an enemy falls; Życie regained with it at level IV of the Jama Krwi. */
+  /** Żądza Krwi: Atak every unit of the Horde gains when an enemy falls, how many times a battle by level (I-IV); Życie regained with it at level IV of the Jama Krwi. */
   hordeAttack: 1,
+  bloodlustTimes: [2, 3, 4, 4],
   hordeHeal: 1,
   /** Szabrownia: gold per building after a won fight against a hero or a guardian. */
   plunderGold: 2,
@@ -39,6 +40,8 @@ export const FACTION_MECHANICS = {
   nurseryWood: 1,
   /** Kamień Tętentu (Dzikie Stado): the run (cells before a melee attack) that makes a unit push its target, the shorter run of the third level, the collision damage the second level adds, S the fourth level takes from a collided target. */
   herdsRun: 3,
+  /** Tętent: Atak a unit of the Herds adds to its melee blow after the run. */
+  herdsCharge: 1,
   herdsRunShort: 2,
   herdsCollision: 1,
   herdsSlow: 1,
@@ -50,9 +53,12 @@ export const FACTION_MECHANICS = {
   /** Ossuarium: gold less for a recruit's resurrection in the hospital (first level); the second level raises the units of tiers 1-2 free. */
   ossuaryDiscount: 1,
   ossuaryFreeTier: 2,
-  /** Sala Tarcz (Żelazny Klan): damage taken less from every blow (small scale), how many neighbours a unit needs by level (I-IV), the level at which a unit in formation cannot be moved, and the one at which a melee attacker loses Życie. */
+  /** Sala Tarcz (Żelazny Klan): damage taken less from every blow (small scale) by a unit with at least `shieldMates` neighbours, and
+   * `shieldWallArmor` with `shieldWallMates` neighbours (by level I-IV); the level at which a unit in formation cannot be moved, and the one at which a melee attacker loses Życie. */
   shieldArmor: 1,
-  shieldMates: [2, 1, 1, 1],
+  shieldMates: 1,
+  shieldWallArmor: 2,
+  shieldWallMates: [2, 1, 1, 1],
   shieldAnchorLevel: 3,
   shieldThornsLevel: 4,
   /** Runiczna Kuźnia: the price of a rune, runes a unit may carry by level (I, II), how many a faction forges in a round. */
@@ -107,6 +113,8 @@ export const FACTION_MECHANICS = {
   /** Świątynia Pływów (Bractwo Przypływu): how far (hexes) the ally may stand for the swap before an activation; I: once a battle, II (`tideRoundLevel`): once a round;
    * III (`tideGuardLevel`): the one that took the place of a wounded ally has armour to the end of the round; IV (`tideHealLevel`): both regain `tideHeal` Życie (small scale). */
   tideRange: 2,
+  /** Przypływ, the wave at the start of every battle round (first level): Życie both units of the swap regain (small scale). */
+  tideWaveHeal: 1,
   tideRoundLevel: 2,
   tideGuardLevel: 3,
   tideHealLevel: 4,

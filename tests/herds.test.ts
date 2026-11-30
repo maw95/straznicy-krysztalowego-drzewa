@@ -7,6 +7,7 @@ import { arenaCell, attackDamage, attackTargets, canLeap, predictDamage, reachab
 import { assignSlots, teamsOf } from '../src/engine/teams';
 import { canBeMoved, pushWithCollision, pushedThisRound } from '../src/engine/primitives';
 import { refugeTargets } from '../src/engine/kingdom';
+import { FACTION_MECHANICS } from '../src/engine/empire';
 import { DEFAULT_RULES, type GameState, type SetupOptions } from '../src/engine/types';
 import { activation, battleFixture, playOut, setup } from './helpers/engine';
 
@@ -240,13 +241,15 @@ describe('Kamień Tętentu, Wielkie Pastwiska, Ostoja Wędrówek', () => {
   /** A rivalry table of Herds (first side) against Horda with the level 6 rules, and a battle fixture in it. */
   const empire = (): GameState => createGame(table(['herds', 'horde'], 'conquest', { seed: 4 }));
 
-  it('the mechanic works at its levels: a run of 3 pushes, level 2 hurts more, level 3 needs a run of 2, level 4 slows', () => {
+  it('the mechanic works at its levels: a run of 3 strikes harder and pushes, level 2 hurts more, level 3 needs a run of 2, level 4 slows', () => {
     const base = (level: number, moved: number) => {
       const s = empire();
       const home = Object.values(s.kingdom!.settlements).find((x) => x.owner === 'dawn')!;
       home.buildings.hoofStone = level;
       const f = battleFixture(s, [{ id: 'kulan', side: 'dawn', col: 4, half: 8 }, { id: 'ancientBear', side: 'horde', col: 5, half: 9 }], { obstacles: [arenaCell(6, 10)] });
       f.rules.useDice = false;
+      // A big bear: it must outlive the strongest blow (charge and collisions) for the count.
+      f.battle!.units.ancientBear.maxHp = f.battle!.units.ancientBear.hp = 60;
       f.battle!.activation = { ...activation('kulan'), moved: true, movedDistance: moved };
       return applyAction(f, { type: 'battleAttack', targetId: 'ancientBear' });
     };
@@ -255,7 +258,7 @@ describe('Kamień Tętentu, Wielkie Pastwiska, Ostoja Wędrówek', () => {
     const scale = base(0, 3).rules.statScale ?? 1;
     const blow = lost(base(0, 3));
     expect(lost(base(1, 2))).toBe(blow);
-    expect(lost(base(1, 3))).toBe(blow + ABILITY.collisionDamage * scale);
+    expect(lost(base(1, 3))).toBe(blow + (FACTION_MECHANICS.herdsCharge + ABILITY.collisionDamage) * scale);
     expect(lost(base(2, 3))).toBe(lost(base(1, 3)) + 1 * scale);
     expect(lost(base(3, 2))).toBe(lost(base(2, 3)));
     expect(bear(base(4, 3)).status.slowNext).toBe(1);

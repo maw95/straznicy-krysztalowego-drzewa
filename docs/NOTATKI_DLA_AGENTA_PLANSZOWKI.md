@@ -897,3 +897,14 @@ Połowa spotkań i obrońców neutralnych osad to pomocnicy jednej wolnej frakcj
 - Bez zmian: dodatkowa runda przewagi pierwszej strony w Kontroli (`CONTROL.dawnExtraRounds`), Kryształy, Przetrwanie, kooperacja, gry 3–4 stron (tam premia PD zostaje).
 - Powód: pierwsze miejsce przegrywało przez zasady, nie przez kolejność ruchu (w Podboju na średniej mapie ok. 26% przegranych pierwszej strony po śmierci wszystkich bohaterów kończyło grę tylko jej; pomiary w BACKLOG 105).
 
+
+## 30. Mechaniki frakcji warte budowy (30.11.2026, backlog 105 D, decyzje Claude'a do akceptacji, tylko wersja cyfrowa)
+
+Pomiar „za darmo” (`make raport-frakcji F=<id>`, `SIM_PARTS=<budynek>`: I poziom budynku od początku gry, bez ceny) przed zmianą: Kapliczka Świtu +9,5, Jama Krwi +3,7, Kamień Tętentu +2,4, Sala Tarcz +0,8, Świątynia Pływów −0,3 pkt proc. wygranych. Cel: każda mechanika na I poziomie ok. +5–9.
+- **Tętent (Stado):** jednostka po rozbiegu ≥ 3 pól uderza wręcz z **+1 A** (`herdsCharge`) i jak dotąd odpycha. Za darmo +7,0. Próg 2 pola nic nie zmieniał (rozbiegi i tak się zdarzają; brakowało siły ciosu).
+- **Mur Tarcz (Klan):** szyk już przy **1 sąsiedzie** (−1 obrażeń), **mur przy 2 sąsiadach** (−2, `shieldWallArmor`); II poziom: mur z 1 sąsiadem. Za darmo +4,6 (Klan jest i tak najsilniejszy).
+- **Żądza Krwi (Horda):** 2 / 3 / 4 / 4 razy na bitwę wg poziomu (`bloodlustTimes`, dotąd 1 / 2 / 3 / 3). Za darmo +5,3.
+- **Przypływ (Bractwo):** bot robił zamianę 7 razy na 40 gier (gry są krótkie, ok. 7–8 rund na średniej mapie), więc ani liczby, ani mądrzejszy bot nie pomagały. Nowość: **fala** na początku każdej rundy bitwy (`tideWave` w `battleTides.ts`): najciężej ranna jednostka Bractwa przy wrogu odzyskuje 1 Ż (`tideWaveHeal`), a jeśli straciła ≥ ¼ Ż, zamienia się z najzdrowszym sojusznikiem w zasięgu 2, który nie stoi przy wrogu (on też +1 Ż). Ręczna zamiana zostaje jak była (I raz na bitwę, II raz na rundę). Bot też robi więcej zamian ręcznych (strzelec przy wrogu oddaje miejsce wojownikowi; wojownik daleko od wroga wymienia się ze strzelcem stojącym bliżej). Za darmo +5,8.
+- **Blask Świtu (Przymierze):** bez zmian (+9,5).
+- **Rodzic w drzewku budynków:** Kapliczka Świtu, Sala Tarcz i Świątynia Pływów wymagają teraz **Koszar** (dotąd Szpitala / Murów / Murów), jak Kamień Tętentu. Droga przez Mury lub Szpital sprawiała, że wczesna budowa szkodziła Klanowi i Bractwu (−2 pkt).
+- **Bot stawia I poziom mechaniki zaraz po rekrutacji** (`botPurchase`, przed szpitalem, skarbcem i resztą). Pomiar (tryb `ab`, `SIM_PICK=lateMechanic`, 2400 gier na frakcję): wcześnie lepiej niż późno dla każdej frakcji (Przymierze +2,4, pozostałe +0,4–0,8).

@@ -15,7 +15,7 @@ import { pushWithCollision, previewPush, pushedThisRound, taunter, canBeMoved, r
 import { FACTION_MECHANICS, hasSpark, mechanicLevel, SPARK_NAMES } from './empire';
 import { autoTrapCells, bestBlastTrap, damCell, enemyTrapAt, layDeployTraps, layTrap, leapOnlyCells, mayLayTrap, ravenEye, towerFire, trapSlots, trapsOf, triggerTraps, unveil, wildLeapReady } from './battleFree';
 import { bestSporeCell, claimCells, flies, groupMates, metamorphose, myceliumAtStart, myceliumHeal, myceliumLevel, myceliumOnDeath, myceliumPoisons, onOwnMycelium, puffballBurst, sporeArea, sporeCells, swarmPoison } from './battleSwarm';
-import { ebbPartner, ebbTargets, shedStatuses, swapCells, tidePull } from './battleTides';
+import { ebbPartner, ebbTargets, shedStatuses, swapCells, tidePull, tideWave } from './battleTides';
 import { ambushCells, buriesAtDeploy, dispelMirage, fadeMiragesOf, landPassenger, makeMirage, mirageMakeCells, neighboursOf, portalCells, purgeMirages, realUnits, rearrangeDue, setUpMirages, shuffleMirageTurns, steppedUp, swapPlaces, throwTargets, wake, wyrmRises } from './battleSands';
 export * from './battleFree';
 export * from './battleSwarm';
@@ -455,6 +455,8 @@ export function attackDamage(state: GameState, att: BattleUnit, target: BattleUn
   if (abilityActive(state)) {
     const ab = abilityOf(att);
     if (ab === 'lightCharge' && movedDistance >= ABILITY.lightChargeMinMove) dmg += abilityNum(att, 'lightChargeBonus') * scaleOf(state);
+    // Tętent (Kamień Tętentu): a unit of the Herds that ran up before its melee blow strikes harder (the push comes after the damage, plannedPush).
+    if (UNITS[att.defId].attackType === 'melee' && herdsRunDone(state, att.side, movedDistance)) dmg += FACTION_MECHANICS.herdsCharge * scaleOf(state);
     if (ab === 'huntDive' && movedDistance >= ABILITY.huntDiveMinMove) dmg += ABILITY.huntDiveBonus * scaleOf(state);
     if (ab === 'bloodCall' && target.hp < target.maxHp) dmg += abilityNum(att, 'bloodCallBonus') * scaleOf(state);
     if (useAbility && ab === 'fireBreath') dmg += abilityNum(att, 'breathBonus') * scaleOf(state);
@@ -755,6 +757,7 @@ function beginRound(state: GameState, round: number) {
   b.index = 0;
   log(state, 'battle', `Runda bitwy ${round}.`);
   dawnLight(state);
+  tideWave(state);
   // Siege: every tower still standing shoots the weakest attacker.
   for (const tower of b.siege?.towers ?? []) {
     const target = livingUnits(b, b.attacker).sort((x, y) => x.hp - y.hp || ids.indexOf(x.id) - ids.indexOf(y.id))[0];
@@ -971,7 +974,7 @@ function bloodlust(state: GameState, fallen: BattleUnit) {
   const side = ([b.attacker, b.defender] as Side[]).find((x) => x !== 'neutral' && raceOf(state, x) === 'horde');
   if (!side || side === 'neutral' || fallen.side === side || mechLevel(state, side) < 1) return;
   const rank = mechLevel(state, side) - 1;
-  const cap = 1 + Math.min(rank, 2);
+  const cap = FACTION_MECHANICS.bloodlustTimes[Math.min(rank, 3)];
   if ((b.bloodlust ?? 0) >= cap) return;
   b.bloodlust = (b.bloodlust ?? 0) + 1;
   const horde = livingUnits(b, side);
@@ -1012,12 +1015,21 @@ export function applyFrost(state: GameState, source: Side, target: BattleUnit, n
   if (target.status.frost >= threshold) freezeUnit(state, source, target);
 }
 
-/** Mur Tarcz: whether the unit of the Clans stands in formation (enough living allies next to it for the level of its Sala Tarcz). */
-export function inFormation(state: GameState, u: BattleUnit): boolean {
-  const level = shieldLevel(state, u.side);
-  if (level < 1 || !abilityActive(state) || !u.alive || !u.pos || state.battle?.duel) return false;
-  const mates = livingUnits(state.battle!, u.side).filter((x) => x.id !== u.id && unitsAdjacent(u, x)).length;
-  return mates >= FACTION_MECHANICS.shieldMates[Math.min(level, 4) - 1];
+/** Mur Tarcz: how many living allies stand next to the unit of the Clans when its Sala Tarcz works (0 without the hall, in a duel, or with abilities off). */
+function formationMates(state: GameState, u: BattleUnit): number {
+  if (shieldLevel(state, u.side) < 1 || !abilityActive(state) || !u.alive || !u.pos || state.battle?.duel) return 0;
+  return livingUnits(state.battle!, u.side).filter((x) => x.id !== u.id && unitsAdjacent(u, x)).length;
+}
+
+/** Mur Tarcz: whether the unit of the Clans stands in formation (at least `shieldMates` living allies next to it, with the Sala Tarcz built). */
+export const inFormation = (state: GameState, u: BattleUnit): boolean => formationMates(state, u) >= FACTION_MECHANICS.shieldMates;
+
+/** Mur Tarcz: damage a blow on the unit loses (small scale): the armour of the formation, more in a wall of `shieldWallMates` allies (by the hall's level). */
+export function formationArmor(state: GameState, u: BattleUnit): number {
+  const mates = formationMates(state, u);
+  if (mates < FACTION_MECHANICS.shieldMates) return 0;
+  const wall = FACTION_MECHANICS.shieldWallMates[Math.min(shieldLevel(state, u.side), 4) - 1];
+  return mates >= wall ? FACTION_MECHANICS.shieldWallArmor : FACTION_MECHANICS.shieldArmor;
 }
 
 /** Mur Tarcz, level III: a unit in formation cannot be pushed or pulled. */
@@ -1261,7 +1273,8 @@ export function predictDamage(
   if (armour && dmg > 0 && abilityActive(state)) {
     if (['bulwark', 'fortify'].includes(abilityOf(victim))) dmg = Math.max(1, dmg - ABILITY.bulwarkArmor * scaleOf(state));
     if (victim.status.oathRound === b.round) dmg = Math.max(1, dmg - ABILITY.oathArmor * scaleOf(state));
-    if (inFormation(state, victim)) dmg = Math.max(1, dmg - FACTION_MECHANICS.shieldArmor * scaleOf(state));
+    const wall = formationArmor(state, victim);
+    if (wall) dmg = Math.max(1, dmg - wall * scaleOf(state));
   }
   // Gęste Futro (Jak Lodowcowy): arrows and bolts lose a bit (at least 1 gets through).
   if (armour && dmg > 0 && abilityOf(victim) === 'thickFur' && abilityActive(state) && UNITS[att.defId].attackType === 'ranged') dmg = Math.max(1, dmg - ABILITY.furArmor * scaleOf(state));
@@ -1493,6 +1506,11 @@ export function canAttackAfterMove(_state: GameState, u: BattleUnit): boolean {
 
 /** The level of the Herds' mechanic building (Kamień Tętentu) a side has: 0 for any other faction or without the building. */
 const herdsLevel = (state: GameState, side: Side): number => (side !== 'neutral' && raceOf(state, side) === 'herds' ? mechLevel(state, side) : 0);
+/** Tętent: whether a unit of `side` ran far enough for its Kamień Tętentu (the third level shortens the run). */
+function herdsRunDone(state: GameState, side: Side, moved: number): boolean {
+  const level = herdsLevel(state, side);
+  return level >= 1 && moved >= (level >= 3 ? FACTION_MECHANICS.herdsRunShort : FACTION_MECHANICS.herdsRun);
+}
 
 /** A push of the Herds: its collision hurts one more with the second level of the Kamień Tętentu, and at the fourth the collided target is slowed. */
 function herdsPush(state: GameState, att: BattleUnit, target: BattleUnit, steps: number, damage: number, label: string) {
@@ -1513,8 +1531,7 @@ export function plannedPush(state: GameState, att: BattleUnit, usedAbility: bool
   if (ab === 'headbutt') return { steps: ABILITY.headbuttPush, damage: ABILITY.collisionDamage, label: name };
   if (ab === 'ram' && moved >= ABILITY.ramMinMove) return { steps: ABILITY.ramPush, damage: ABILITY.ramCollisionDamage, label: name };
   if (ab === 'ancestralHorns' && usedAbility) return { steps: ABILITY.hornsPush, damage: ABILITY.collisionDamage, label: name };
-  const level = herdsLevel(state, att.side);
-  if (level >= 1 && UNITS[att.defId].attackType === 'melee' && moved >= (level >= 3 ? FACTION_MECHANICS.herdsRunShort : FACTION_MECHANICS.herdsRun)) return { steps: 1, damage: ABILITY.collisionDamage, label: 'Kamień Tętentu' };
+  if (UNITS[att.defId].attackType === 'melee' && herdsRunDone(state, att.side, moved)) return { steps: 1, damage: ABILITY.collisionDamage, label: 'Kamień Tętentu' };
   return null;
 }
 

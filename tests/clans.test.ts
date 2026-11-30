@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { applyAction, createGame, runeBonus, sparkBonus } from '../src/engine/game';
 import { ABILITY, FACTION_HEROES, supportTier } from '../src/engine/data';
-import { arenaCell, attackDamage, fortifyCells, inFormation, makeBattleUnit, predictDamage, reachableCells, scaleOf, hpScaleOf } from '../src/engine/battle';
+import { arenaCell, attackDamage, formationArmor, fortifyCells, inFormation, makeBattleUnit, predictDamage, reachableCells, scaleOf, hpScaleOf } from '../src/engine/battle';
 import { assignSlots, teamsOf } from '../src/engine/teams';
 import { canBeMoved, pushWithCollision } from '../src/engine/primitives';
 import { botPurchase, botRune, resourceIncomeOf, runeBlock } from '../src/engine/kingdom';
@@ -91,18 +91,21 @@ describe('Mur Tarcz (Sala Tarcz)', () => {
     return fightClans([...side, ['ancientBear', 'horde', 8, 12]], hall, { attacker: 'horde', defender: 'dawn' });
   };
 
-  it('level I: two neighbours are needed, level II: one; without the hall there is no wall', () => {
+  it('level I: one neighbour makes the formation, two the wall; level II: the wall with one; without the hall nothing', () => {
+    const armor = (hall: number, mates: number) => formationArmor(wall(hall, mates), at(wall(hall, mates), 'brassSpider'));
     expect(inFormation(wall(0, 2), at(wall(0, 2), 'brassSpider'))).toBe(false);
-    expect(inFormation(wall(1, 1), at(wall(1, 1), 'brassSpider'))).toBe(false);
-    expect(inFormation(wall(1, 2), at(wall(1, 2), 'brassSpider'))).toBe(true);
-    expect(inFormation(wall(2, 1), at(wall(2, 1), 'brassSpider'))).toBe(true);
+    expect(inFormation(wall(1, 1), at(wall(1, 1), 'brassSpider'))).toBe(true);
     expect(inFormation(wall(2, 0), at(wall(2, 0), 'brassSpider'))).toBe(false);
+    expect(armor(0, 2)).toBe(0);
+    expect(armor(1, 1)).toBe(FACTION_MECHANICS.shieldArmor);
+    expect(armor(1, 2)).toBe(FACTION_MECHANICS.shieldWallArmor);
+    expect(armor(2, 1)).toBe(FACTION_MECHANICS.shieldWallArmor);
   });
 
-  it('in formation a blow is weaker by the wall\'s armour', () => {
-    const s = wall(1, 2);
+  it('in formation a blow is weaker by the formation\'s armour, in the wall by the wall\'s', () => {
     const loose = wall(0, 2);
-    expect(dmg(s, 'ancientBear', 'brassSpider')).toBe(dmg(loose, 'ancientBear', 'brassSpider') - FACTION_MECHANICS.shieldArmor * scaleOf(s));
+    expect(dmg(wall(1, 1), 'ancientBear', 'brassSpider')).toBe(dmg(loose, 'ancientBear', 'brassSpider') - FACTION_MECHANICS.shieldArmor * scaleOf(loose));
+    expect(dmg(wall(1, 2), 'ancientBear', 'brassSpider')).toBe(Math.max(1, dmg(loose, 'ancientBear', 'brassSpider') - FACTION_MECHANICS.shieldWallArmor * scaleOf(loose)));
   });
 
   it('level III: a unit in formation cannot be pushed; level IV: a melee attacker loses Życie', () => {
@@ -372,9 +375,9 @@ describe('Głęboka Sztolnia', () => {
     expect(resourceIncomeOf(s, 'dawn').dust).toBe(base.dust);
   });
 
-  it('the parents in the tree: the Sala Tarcz on the walls, the Runiczna Kuźnia on the forge, the Sztolnia on the treasury', async () => {
+  it('the parents in the tree: the Sala Tarcz on the barracks, the Runiczna Kuźnia on the forge, the Sztolnia on the treasury', async () => {
     const { BUILDING_PARENT } = await import('../src/engine/kingdom');
-    expect(BUILDING_PARENT.shieldHall).toBe('walls');
+    expect(BUILDING_PARENT.shieldHall).toBe('barracks');
     expect(BUILDING_PARENT.runeForge).toBe('forge');
     expect(BUILDING_PARENT.deepMine).toBe('treasury');
   });

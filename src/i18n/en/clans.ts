@@ -20,8 +20,8 @@ register({
   // buildings
   'Sala Tarcz': 'Shield Hall', 'Wielka Sala Tarcz': 'Great Shield Hall', 'Sala Nieruchomych Tarcz': 'Hall of Unmoving Shields', 'Sala Tarcz Przodków': 'Shield Hall of the Ancestors',
   'Runiczna Kuźnia': 'Rune Forge', 'Wielka Runiczna Kuźnia': 'Great Rune Forge', 'Głęboka Sztolnia': 'Deep Adit', 'Najgłębsza Sztolnia': 'Deepest Adit',
-  'Mur Tarcz: jednostka Klanu z co najmniej {0} sąsiednimi sojusznikami ma −{1} obrażeń z każdego ciosu. Bez tego budynku frakcja nie ma tego efektu.': 'Shield Wall: a Clan unit with at least {0} neighbouring allies takes −{1} damage from every blow. Without this building the faction has no such effect.',
-  'Wystarczy {0} sąsiad.': 'One neighbour is enough.', 'Jednostki w szyku nie da się odepchnąć ani przyciągnąć.': 'A unit in formation cannot be pushed or pulled.',
+  'Mur Tarcz: jednostka Klanu, obok której stoi sojusznik, ma −{0} obrażeń z każdego ciosu, a z {1} sąsiednimi sojusznikami −{2}. Bez tego budynku frakcja nie ma tego efektu.': 'Shield Wall: a Clan unit with an ally beside it takes −{0} damage from every blow, and with {1} neighbouring allies −{2}. Without this building the faction has no such effect.',
+  '−{0} obrażeń już z jednym sąsiadem.': '−{0} damage with a single neighbour already.', 'Jednostki w szyku nie da się odepchnąć ani przyciągnąć.': 'A unit in formation cannot be pushed or pulled.',
   'Kto atakuje wręcz jednostkę w szyku, traci {0} Ż.': 'Whoever attacks a unit in formation in melee loses {0} HP.',
   'Raz na rundę jeden pomocnik w drużynie dostaje trwałą runę (+1 A, +1 Ż albo pancerz 1; {0}). Jedna runa na jednostkę; runa zostaje po śmierci pomocnika i jego powrocie do drużyny.': 'Once a round one support of the team gets a permanent rune (+1 ATK, +1 HP or armour 1; {0}). One rune per unit; the rune stays when the support falls and returns to the team.',
   'Pomocnik może nosić dwie runy.': 'A support can carry two runes.',

@@ -98,7 +98,7 @@ describe('level 6: Blask Świtu (Kapliczka Świtu)', () => {
 });
 
 describe('level 6: Żądza Krwi (Jama Krwi)', () => {
-  it('works only with the pit: once at level I, up to three times at level III', () => {
+  it('works only with the pit, as many times a battle as its level allows', () => {
     const fall = (level: number) => {
       const g = game();
       if (level) homeOf(g, 'horde').buildings.bloodPit = level;
@@ -108,12 +108,14 @@ describe('level 6: Żądza Krwi (Jama Krwi)', () => {
       const base = wolf.status.battleAttackBonus;
       const dawn = Object.values(b.units).filter((u) => u.side === 'dawn');
       for (const u of dawn) dealDamage(s, u, 999, 'test');
-      return (wolf.status.battleAttackBonus - base) / (s.rules.statScale ?? 1);
+      return { gain: (wolf.status.battleAttackBonus - base) / (s.rules.statScale ?? 1), fallen: dawn.length };
     };
-    expect(fall(0)).toBe(0);
-    expect(fall(1)).toBe(FACTION_MECHANICS.hordeAttack);
-    expect(fall(2)).toBe(2 * FACTION_MECHANICS.hordeAttack);
-    expect(fall(3)).toBe(3 * FACTION_MECHANICS.hordeAttack);
+    expect(fall(0).gain).toBe(0);
+    for (const level of [1, 2, 3]) {
+      const { gain, fallen } = fall(level);
+      expect(gain).toBe(Math.min(fallen, FACTION_MECHANICS.bloodlustTimes[level - 1]) * FACTION_MECHANICS.hordeAttack);
+    }
+    expect(fall(1).gain).toBeGreaterThan(FACTION_MECHANICS.hordeAttack);
   });
 });
 
@@ -121,7 +123,7 @@ describe('level 6: the buildings of one faction', () => {
   it('are built for gold, wood and Gwiezdny Pył after their parent, by their own faction only, in level 6 only', () => {
     let s = game();
     const at = homeOf(s, 'dawn');
-    expect(() => applyAction(s, { type: 'kingdomBuild', settlementId: at.id, building: 'shrine' })).toThrow('Najpierw: Szpital');
+    expect(() => applyAction(s, { type: 'kingdomBuild', settlementId: at.id, building: 'nursery' })).toThrow('Najpierw: Skarbiec');
     at.buildings.barracks = at.buildings.hospital = 1;
     const dust = s.kingdom!.res!.dawn.dust;
     s = applyAction(s, { type: 'kingdomBuild', settlementId: at.id, building: 'shrine' });

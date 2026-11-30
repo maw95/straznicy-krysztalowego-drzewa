@@ -106,8 +106,9 @@ register({
   'Wielkie Perłowe Ławice': 'Great Pearl Banks',
   'Latarnia Morska': 'Lighthouse',
   'Wielka Latarnia Morska': 'Great Lighthouse',
-  'Przypływ: raz na bitwę jednostka Bractwa przed swoją aktywacją (zanim się ruszy) zamienia się miejscami z sojusznikiem w zasięgu {0} pól. Bez tego budynku frakcja nie ma tego efektu.':
-    'Flood Tide: once per battle a unit of the Brotherhood swaps places with an ally within {0} hexes before its activation (before it moves). Without this building the faction has no such effect.',
+  'Przypływ: na początku każdej rundy bitwy najciężej ranna jednostka Bractwa stojąca przy wrogu odzyskuje {0} Ż, a jeśli straciła co najmniej ćwierć Ż, fala cofa ją: zamienia się miejscami z najzdrowszym sojusznikiem w zasięgu {1} pól, który nie stoi przy wrogu (on też odzyskuje {2} Ż). Do tego raz na bitwę jednostka Bractwa przed swoją aktywacją może sama zamienić się miejscami z sojusznikiem w tym zasięgu. Bez tego budynku frakcja nie ma tego efektu.': 'Tide: at the start of every battle round the most badly wounded Brotherhood unit standing next to an enemy regains {0} HP, and if it has lost at least a quarter of its HP the wave carries it back: it swaps places with the healthiest ally within {1} hexes that stands next to no enemy (that ally regains {2} HP too). Besides, once per battle a Brotherhood unit may swap places with an ally within that reach before its activation. Without this building the faction has no such effect.',
+  'Przypływ: {0} cofa się, {1} wchodzi na jego miejsce.': 'Tide: {0} falls back, {1} takes its place.',
+  '{0} odzyskuje {1} Ż (Przypływ).': '{0} regains {1} HP (Tide).',
   'Zamiana raz na rundę.': 'A swap once a round.',
   'Jednostka, która weszła na miejsce rannego sojusznika, ma pancerz {0} do końca rundy.': 'The unit that took the place of a wounded ally has armour {0} to the end of the round.',
   'Obie jednostki po zamianie odzyskują {0} Ż.': 'Both units regain {0} HP after the swap.',

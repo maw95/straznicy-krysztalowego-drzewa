@@ -6,10 +6,44 @@ import { log } from './log';
 import { type BattleUnit, type GameState } from './types';
 import { canBeMoved, pullIn } from './primitives';
 import { FACTION_MECHANICS } from './empire';
-import { endActivation, hpScaleOf, isLarge, livingUnits, mechLevel, scaleOf, stepOnFields, unitDistance, unitName } from './battle';
+import { endActivation, enemiesOf, hpScaleOf, isLarge, livingUnits, mechLevel, scaleOf, stepOnFields, unitDistance, unitName } from './battle';
 
 /** The level of the Świątynia Pływów (the Tides' mechanic) a side has: 0 for any other faction or without the building. */
 export const tideLevel = (state: GameState, side: Side): number => (side !== 'neutral' && raceOf(state, side) === 'tides' ? mechLevel(state, side) : 0);
+
+/**
+ * Przypływ, the wave (first level of the Świątynia Pływów): at the start of every battle round, the most wounded unit of each side of the Tides that stands
+ * next to an enemy regains Życie, and when it has lost at least a quarter of it, it trades places with the healthiest ally within reach that stands next to
+ * no enemy (the ally regains Życie too).
+ */
+export function tideWave(state: GameState): void {
+  const b = state.battle!;
+  if (b.duel) return;
+  for (const side of [b.attacker, b.defender]) {
+    if (tideLevel(state, side) < 1) continue;
+    const share = (x: BattleUnit) => x.hp / x.maxHp;
+    const engaged = (x: BattleUnit) => enemiesOf(b, x).some((e) => unitDistance(e, x) === 1);
+    const mine = livingUnits(b, side).filter((x) => x.pos && !x.status.mirage);
+    const hurt = mine.filter((x) => x.hp < x.maxHp && engaged(x)).sort((x, y) => share(x) - share(y) || (x.id < y.id ? -1 : 1))[0];
+    if (!hurt) continue;
+    const healed: BattleUnit[] = [hurt];
+    const movable = (x: BattleUnit) => !isLarge(state, x) && canBeMoved(state, x);
+    const fresh = share(hurt) <= 0.75 && movable(hurt)
+      ? mine.filter((x) => x.id !== hurt.id && movable(x) && share(x) > share(hurt) && !engaged(x) && unitDistance(x, hurt) <= FACTION_MECHANICS.tideRange).sort((x, y) => y.hp - x.hp || (x.id < y.id ? -1 : 1))[0]
+      : undefined;
+    if (fresh && swapCells(hurt, fresh)) {
+      log(state, 'ability', `Przypływ: ${unitName(hurt)} cofa się, ${unitName(fresh)} wchodzi na jego miejsce.`);
+      healed.push(fresh);
+    }
+    for (const x of healed) {
+      const got = Math.min(FACTION_MECHANICS.tideWaveHeal * hpScaleOf(state), x.maxHp - x.hp);
+      if (got <= 0) continue;
+      x.hp += got;
+      (b.heals ??= []).push({ unitId: x.id, amount: got });
+      log(state, 'ability', `${unitName(x)} odzyskuje ${got} Ż (Przypływ).`);
+    }
+  }
+}
 
 /** Two single-cell units trade their cells (false when one of them lies on two cells or off the board). */
 export function swapCells(a: BattleUnit, c: BattleUnit): boolean {

@@ -6,7 +6,7 @@
 //       games (the faction then cannot build or recruit it: rules.unavailable; a starting support is also taken from the first team). Each of its three
 //       buildings is also played "as a gift" (its first level stands in the base from the start, free): what the effect is worth without the price.
 //   npx tsx scripts/sim/raport-frakcji.ts ab [games per faction = 1000]       every playable faction with today's choice of supports and with SIM_PICK's
-//       (potential | team | a JSON table) for that faction only, on the same games (backlog 105 C).
+//       (potential | team | a JSON table; lateMechanic: the mechanic building as late as before 105 D) for that faction only, on the same games (backlog 105 C).
 // SIM_WORKERS=n: the number of processes (default 80% of the cores). SIM_OVERRIDE works (override.ts). Writes .tmp/raport-<faction|frakcje>.json.
 // `make raport-frakcji F=<faction> [GAMES=n]`, without F the table.
 
@@ -19,7 +19,7 @@ import { chooseAction } from '../../src/engine/ai';
 import { FACTION_HEROES, UNITS, type FactionId } from '../../src/engine/data';
 import { FACTION_PACKS, PACK_IDS, PLAYABLE_IDS } from '../../src/engine/factions';
 import { applyActionInPlace, createGame } from '../../src/engine/game';
-import { BUILDING_NAMES, type BuildingId } from '../../src/engine/kingdom';
+import { BOT_EARLY_MECHANIC, BUILDING_NAMES, type BuildingId } from '../../src/engine/kingdom';
 import { hasSpark } from '../../src/engine/empire';
 import { Rng } from '../../src/engine/rng';
 import { assignSlots, raceOf } from '../../src/engine/teams';
@@ -88,7 +88,8 @@ function play(a: FactionId, b: FactionId, k: number, without: string | null, gif
   };
   const s: GameState = createGame(setup);
   const team = slots[races.indexOf(a)];
-  if (variant) { const alt = altWorth(); SUPPORT_WORTH.value = (id, t) => (t === team ? alt(id) : cardWorth(id)); } else SUPPORT_WORTH.value = cardWorth;
+  BOT_EARLY_MECHANIC.off = undefined;
+  if (variant && process.env.SIM_PICK === 'lateMechanic') { BOT_EARLY_MECHANIC.off = team; SUPPORT_WORTH.value = cardWorth; } else if (variant) { const alt = altWorth(); SUPPORT_WORTH.value = (id, t) => (t === team ? alt(id) : cardWorth(id)); } else SUPPORT_WORTH.value = cardWorth;
   if (without) s.factions[team].supportsAlive = s.factions[team].supportsAlive.filter((id) => id !== without);
   if (gift) for (const x of Object.values(s.kingdom!.settlements)) if (x.owner === team) x.buildings[gift as BuildingId] = 1;
   for (let i = 0; i < 20000 && s.phase !== 'over'; i++) {
@@ -200,12 +201,16 @@ async function faction(f: FactionId, games: number) {
     { id: 'spark', kind: 'Iskra', name: pack.sparkName },
     ...units.map((id) => ({ id, kind: pack.supports.includes(id) ? 'startowa' : id === pack.legend ? 'legenda' : `poziom ${(pack.tierUnits.includes(id) ? pack.tierUnits : pack.altUnits).indexOf(id) + 2}`, name: UNITS[id].name })),
   ];
+  // SIM_PARTS=id,id plays only these parts (and their gifts): a quick look at one building.
+  const only = process.env.SIM_PARTS?.split(',');
+  if (only) parts.splice(0, parts.length, ...parts.filter((p) => only.includes(p.id)));
+  const gifts = pack.buildings.filter((id) => !only || only.includes(id));
   const perFoe = wholeBlocks(games / foes.length);
   const t0 = Date.now();
   const done = await run(foes.flatMap((b) => [
     ...blocks(f, b, perFoe),
     ...parts.flatMap((p) => blocks(f, b, perFoe, p.id)),
-    ...pack.buildings.flatMap((id) => blocks(f, b, perFoe, null, id)),
+    ...gifts.flatMap((id) => blocks(f, b, perFoe, null, id)),
   ]));
   /** A variant: what is taken away, or `+id` for the gift of a building, or null for the game as it is. */
   const key = (variant: string | null, b: FactionId, k: number) => `${variant}|${b}|${k}`;
@@ -213,7 +218,7 @@ async function faction(f: FactionId, games: number) {
   for (const d of done) for (const [i, g] of d.games.entries()) if (g) wins.set(key(d.gift ? `+${d.gift}` : d.without, d.b, d.from + i), g);
   const numbers = foes.flatMap((b) => Array.from({ length: perFoe }, (_, k) => ({ b, k })));
   const base = numbers.flatMap(({ b, k }) => { const g = wins.get(key(null, b, k)); return g ? [{ b, k, ...g }] : []; });
-  console.log(`${pack.name}: pełne gry botów (Imperium) przeciw ${foes.map(name).join(', ')}; ${base.length} gier na wariant, ${parts.length + 1 + pack.buildings.length} wariantów, ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+  console.log(`${pack.name}: pełne gry botów (Imperium) przeciw ${foes.map(name).join(', ')}; ${base.length} gier na wariant, ${parts.length + 1 + gifts.length} wariantów, ${((Date.now() - t0) / 1000).toFixed(0)} s`);
   console.log(`\nWygrane (remis = pół): ${pct(base.map((g) => g.win))}`);
   const line = (title: string, groups: Array<[string, (g: (typeof base)[number]) => boolean]>) =>
     console.log(`${title.padEnd(14)} ${groups.map(([label, test]) => `${label} ${pct(base.filter(test).map((g) => g.win))}`).join('  |  ')}`);
@@ -229,7 +234,7 @@ async function faction(f: FactionId, games: number) {
     ...p,
     ...compare(null, p.id),
     used: (100 * base.filter((g) => g.used.includes(p.id)).length) / base.length,
-    gift: pack.buildings.includes(p.id) ? compare(`+${p.id}`, p.id) : null,
+    gift: gifts.includes(p.id) ? compare(`+${p.id}`, p.id) : null,
   }));
   console.log('\nWkład: o ile punktów procentowych częściej frakcja wygrywa z tą częścią niż bez niej (te same gry). „W grach”: w ilu grach ją zbudowała albo miała.');
   console.log('Wartość poniżej zera: bot radzi sobie lepiej bez tego (albo to, co kupuje zamiast, jest lepsze). Jednostka poziomu 2–5 znika na rzecz drugiej z tego poziomu.');
