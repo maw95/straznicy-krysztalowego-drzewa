@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Porządki w repozytorium: ustawienia edytora i zgłoszenia błędów od testerów nie są już publikowane razem z kodem gry.
 ## 3.4.2 — 2026-11-29
 
 - Okno osady: klejnoty w ozdobnej ramce dolnego paska (garnizon, złoto) mają kolor frakcji gracza, jak narożniki ramek, zamiast zawsze niebieskiego. (`17f4e64`)
