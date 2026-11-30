@@ -1,3 +1,5 @@
+# AKTUALNIE (30.11.2026): porządki w repo zakończone i wydane jako gra 3.4.3 (Pages, pakiet silnika) i serwer z silnikiem 3.4.3 (Fly, serwer 0.5.0). Usunięte worktree `../skd-g1` i `../skd-ui` (gałęzie scalone). Silnik bitwy podzielony (`battleFree/Swarm/Tides/Sands.ts`), kopie stanu przez `copyState`, słownik EN ładowany osobno. Nic nie jest w toku.
+
 # AKTUALNIE (29.11.2026 wieczór): wydanie gry 3.4.0 (GitHub Pages, pakiet silnika) i serwera 0.5.0 (Fly, silnik 3.4.0) opublikowane. W tym: kampanie frakcji (5×8 scenariuszy, przenoszenie rozwoju bohatera), 27 nowych scenariuszy, dwie kolumny rozstawienia, zasięg ogona dużych jednostek, kryształy i przetrwanie dowolnymi frakcjami (także online). Teksty kampanii czekają na redakcję autora; obrazy kampanii w BACKLOG 2a.
 
 # AKTUALNIE (27.11.2026): uwagi autora (opisy menu, arena dla 5 frakcji, scenariusze na stronie mapy, płynne przejścia)
