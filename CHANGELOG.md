@@ -7,7 +7,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 ## W przygotowaniu
 
 - Pod imieniem dowódcy w panelu „Drugi bohater” widać, kiedy rusza: od następnej rundy (świeżo najęty) albo we własnej turze po „Zakończ turę”; dowódcy nie wybiera się kliknięciem.
-- Płanetnik i Orzeł Stepowy Łowca dostali w karczmie po kilka własnych imion, więc dowódca nie nazywa się już „Płanetnik, Płanetnik”.
+- Dowódcy z karczmy nie mają już osobnych imion: nazywają się tak jak ich karta (np. Turzy Zagończyk, Płanetnik), bez podwójnych nazw w rodzaju „Płanetnik, Płanetnik”.
 - Instrukcja wyjaśnia, że siedlisko należy do całej frakcji: działa w każdej jej osadzie, także zdobytej później, a zwykłe budynki stawia się w każdej osadzie osobno.
 - Duża jednostka (np. Nosorożec Bojowy) po kliknięciu wroga ustawia się tak, jak pokazał podgląd, i od razu uderza; dotąd gra obracała ją ogonem do wroga, jednostka nie sięgała celu i jej aktywacja kończyła się bez ataku.
 

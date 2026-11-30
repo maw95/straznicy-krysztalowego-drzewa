@@ -21,11 +21,12 @@ try {
   await p.locator('.settlement-modal [data-enter]').click();
   await p.waitForTimeout(400);
   await p.locator('.settlement-bar [data-enter]').click();
-  // End turns until a hero with a personal name (a commander) is the active one.
+  // End turns until another hero than the main one (the commander) is the active one.
+  const main = await p.locator('[data-hero-name]').first().innerText().catch(() => '');
   let label = '';
   for (let i = 0; i < 12; i++) {
     label = await p.locator('[data-hero-name]').first().innerText().catch(() => '');
-    if (label.includes(',')) break;
+    if (label && label !== main) break;
     await p.keyboard.press('e');
     await p.waitForTimeout(400);
     // "You still have move points": confirm.

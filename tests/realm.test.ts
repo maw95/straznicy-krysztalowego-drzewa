@@ -37,14 +37,13 @@ describe('level 5: the tavern and the commander', () => {
     expect(() => applyAction(l4, { type: 'kingdomHire', settlementId: home(l4).id, unitId: COMMANDERS.dawn.warrior })).toThrow(/Królestwo/);
   });
 
-  it('hires one commander per player for gold: a second hero with a name, on the map, moving from the next round', () => {
+  it('hires one commander per player for gold: a second hero on the map, moving from the next round', () => {
     let s = game();
     expect(freeCommanders(s, 'dawn')).toHaveLength(3);
     s = applyAction(s, { type: 'kingdomHire', settlementId: home(s).id, unitId: COMMANDERS.dawn.archer });
     const c = commanderOf(s, 'p1')!;
     expect(c.id).toBe('dawnHuntress');
     expect(c.secondary).toBe(true);
-    expect(c.name).toBeTruthy();
     expect(c.pos).toBe(home(s).at);
     expect(s.kingdom!.gold.dawn).toBe(40 - REALM.hireGold);
     expect(freeCommanders(s, 'dawn')).not.toContain('dawnHuntress');

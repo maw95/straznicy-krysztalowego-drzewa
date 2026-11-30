@@ -17,7 +17,7 @@ import { advantagedFaction, computerFaction, isDigital, type Action, type Crysta
 import { circleSpells, MAGIC, SPELL_CIRCLES, SPELLS, towerSpells, type SpellId } from './magic';
 import { HERO_TYPES } from './heroTypes';
 import { FACTION_MECHANICS, mayBuildSpark, mechanicLevel, pickUpShard, placeShards, shardCollector, SPARK_NAMES, spendShards, summedLevel } from './empire';
-import { commanderName, commanderOf, freeCommanders, heroLabel, mayRansom, ransomPrice, REALM } from './realm';
+import { commanderOf, freeCommanders, heroLabel, mayRansom, ransomPrice, REALM } from './realm';
 
 export type BuildingId = 'barracks' | 'market' | 'hospital' | 'treasury' | 'forge' | 'walls' | 'tavern' | 'magic' | 'spark' | 'shrine' | 'nursery' | 'grove' | 'bloodPit' | 'plunder' | 'wolfDen' | 'hoofStone' | 'pastures' | 'refuge' | 'barrow' | 'ossuary' | 'bellTower' | 'shieldHall' | 'runeForge' | 'deepMine' | 'frostPalace' | 'crystalGrotto' | 'blizzardTower' | 'trapWorkshop' | 'fence' | 'smugglerTrails' | 'mirageHall' | 'caravanRoad' | 'sandGate' | 'myceliumHeart' | 'mushroomGarden' | 'tunnels' | 'tideTemple' | 'pearlBanks' | 'lighthouse';
 
@@ -1072,7 +1072,7 @@ export function kingdomAction(state: GameState, action: Action): void {
       if (commanderOf(state, hero.playerId)) throw new Error('Masz już dowódcę: gracz prowadzi jednego.');
       if (!freeCommanders(state, hero.faction).includes(action.unitId)) throw new Error('Tego dowódcy nie ma w karczmie.');
       pay(state, hero.faction, REALM.hireGold);
-      const fresh: HeroState = { id: action.unitId, faction: hero.faction, playerId: hero.playerId, pos: s.at, alive: true, crystals: [], secondary: true, name: commanderName(state, action.unitId), kind: HERO_TYPES[action.unitId] };
+      const fresh: HeroState = { id: action.unitId, faction: hero.faction, playerId: hero.playerId, pos: s.at, alive: true, crystals: [], secondary: true, kind: HERO_TYPES[action.unitId] };
       state.heroes[fresh.id] = fresh;
       standIn(state, fresh, s.at);
       log(state, 'info', `${FACTION_NAMES[raceOf(state, hero.faction)]} najmuje dowódcę: ${heroLabel(fresh)} (${REALM.hireGold} zł). Rusza od następnej rundy.`);

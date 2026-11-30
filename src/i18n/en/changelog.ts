@@ -6,8 +6,8 @@ import { register } from '../translate';
 register({
   "Pod imieniem dowódcy w panelu „Drugi bohater” widać, kiedy rusza: od następnej rundy (świeżo najęty) albo we własnej turze po „Zakończ turę”; dowódcy nie wybiera się kliknięciem.":
     "Under the commander's name in the \u201cSecond hero\u201d panel you can see when it moves: from the next round (freshly hired) or in its own turn after \u201cEnd turn\u201d; a commander is not picked with a click.",
-  "Płanetnik i Orzeł Stepowy Łowca dostali w karczmie po kilka własnych imion, więc dowódca nie nazywa się już „Płanetnik, Płanetnik”.":
-    "The Planetnik and the Steppe Eagle Hunter got a few names of their own in the tavern, so a commander is no longer called \u201cPlanetnik, Planetnik\u201d.",
+  "Dowódcy z karczmy nie mają już osobnych imion: nazywają się tak jak ich karta (np. Turzy Zagończyk, Płanetnik), bez podwójnych nazw w rodzaju „Płanetnik, Płanetnik”.":
+    "Tavern commanders no longer have names of their own: they are called like their card (e.g. Aurochs Scout, Planetnik), without double names such as \u201cPlanetnik, Planetnik\u201d.",
   "Instrukcja wyjaśnia, że siedlisko należy do całej frakcji: działa w każdej jej osadzie, także zdobytej później, a zwykłe budynki stawia się w każdej osadzie osobno.":
     "The manual explains that a habitat belongs to the whole faction: it works in each of its settlements, including one captured later, while ordinary buildings are built in each settlement separately.",
   "Duża jednostka (np. Nosorożec Bojowy) po kliknięciu wroga ustawia się tak, jak pokazał podgląd, i od razu uderza; dotąd gra obracała ją ogonem do wroga, jednostka nie sięgała celu i jej aktywacja kończyła się bez ataku.":

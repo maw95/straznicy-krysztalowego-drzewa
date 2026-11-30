@@ -344,9 +344,8 @@ export interface HeroState {
   pack?: string[];
   /** Buty Handlarza: the one-off gold for the first place taken has been paid. */
   placeGoldPaid?: true;
-  /** Level 5: a commander hired in a tavern (the player's second hero), with its own name; `fallen` is the round it fell in (it can be ransomed later). */
+  /** Level 5: a commander hired in a tavern (the player's second hero); `fallen` is the round it fell in (it can be ransomed later). */
   secondary?: true;
-  name?: string;
   fallen?: number;
   /** Ostoja Wędrówek (the Herds): the round the hero last jumped between settlements (once a round). */
   refugeRound?: number;

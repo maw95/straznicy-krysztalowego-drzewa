@@ -7,7 +7,6 @@ import { raceOf } from './teams';
 import { FACTION_NAMES, UNITS, type FactionId, type TeamId } from './data';
 import { levelOf } from './growth';
 import { log } from './log';
-import { Rng } from './rng';
 import type { GameState, HeroState } from './types';
 
 export const REALM = {
@@ -42,48 +41,8 @@ export const archetypeOf = (unitId: string): Archetype | null => {
   return null;
 };
 
-/** Names by commander (each has its own list, so two commanders of a game never share one). */
-const NAMES: Record<string, string[]> = {
-  dawnKnight: ['Borzywoj', 'Świętosław', 'Radosz', 'Wszebor'],
-  dawnHuntress: ['Jaśmina', 'Mirela', 'Dobrawa', 'Zorza'],
-  dawnSage: ['Lubomir', 'Dziadek Wiąz', 'Bogumił', 'Siwosz'],
-  hordeWarlord: ['Grumosz', 'Burczygniew', 'Ostrokieł', 'Gnatosz'],
-  hordeCrossbow: ['Zgrzyt', 'Szpon', 'Krzywe Oko', 'Smyk'],
-  hordeShadow: ['Mroczysław', 'Popielec', 'Szept', 'Kruk'],
-  aurochsScout: ['Turzysław', 'Rogoń', 'Kopytko', 'Burzan'],
-  eagleHunter: ['Łowca Wiatru', 'Bystrooka', 'Pióro Burzy', 'Rarożyca'],
-  wardCaptain: ['Gedymin Cichy', 'Stróż Bram', 'Rycerz Mgły', 'Wartownik Cichy'],
-  clanWarrior: ['Dobromir Młot', 'Stalbrody', 'Kamienna Pięść', 'Brodacz Zbrojny'],
-  mountainCrossbow: ['Kusznik Skała', 'Celnooki Durin', 'Bełt', 'Strzelec Przełęczy'],
-  forgePriest: ['Kapłan Żar', 'Mistrz Miechów', 'Brat Kowadło', 'Węglarz Święty'],
-  iceKnight: ['Mroźny Zbigniew', 'Rycerz Szadź', 'Lodomir', 'Biały Straż'],
-  ermineHuntress: ['Szronowa Ścieżka', 'Szronisława', 'Biała Strzała', 'Zaspa'],
-  frostWitch: ['Szadzianka', 'Babcia Zawieja', 'Matka Sopel', 'Ciotka Zamieć'],
-  martenSlasher: ['Rąbek', 'Szczerbaty', 'Kuna Kudłaty', 'Rębacz Gościńca'],
-  wildcatBajka: ['Bajka', 'Bajdurka Mała', 'Bajka Rudawa', 'Żbik Pędziwiatr'],
-  hareHerbalist: ['Babka Macierzanka', 'Zielarka Miętówka', 'Ciotka Kopytnik', 'Lubczykowa'],
-  beetleGuard: ['Pancerz', 'Żuk Kowal', 'Stary Chityn', 'Rogacz Strażnik'],
-  fireflyArcher: ['Iskierka', 'Świetlica', 'Lampka Nocy', 'Ognikowa Łuczniczka'],
-  mushroomSeer: ['Kapelusznik', 'Stary Borowik', 'Wróżbita Rydz', 'Szepczący Opieńka'],
-  tritonGuard: ['Koralin', 'Strażnik Rafy', 'Trójząb Stary', 'Muszlobrody'],
-  harpooneer: ['Lina', 'Morwena', 'Celna Fala', 'Harpunniczka z Zatoki'],
-  sefiran: ['Sefiran', 'Stefan Plamisty', 'Szary Sefiran', 'Stefan z Zatoki'],
-  bastia: ['Brytania', 'Bastia Leniwa', 'Bastia Gruba', 'Czarna Bastia'],
-  caravanArcher: ['Strzała Karawany', 'Zofira z Oazy', 'Miedziana Cięciwa', 'Łowczyni Wydm'],
-  desertAstrologer: ['Gwiazdomir', 'Astrolog Siedmiu Gwiazd', 'Mędrzec Wydm', 'Szeptacz Piasków'],
-  spectralArcher: ['Łuczniczka Zmierzchu', 'Cień Strzały', 'Srebrna Cięciwa', 'Dziewanna'],
-  penitentMonk: ['Brat Milczek', 'Pokutnik Wawrzyn', 'Mnich Latarnik', 'Zaduszny'],
-  planetnik: ['Chmurosław', 'Dziad Gradowy', 'Obłocznik', 'Wichrosław'],
-};
-
-/** The name a commander gets: drawn from the game's seed, so a replay names it the same. */
-export function commanderName(state: GameState, unitId: string): string {
-  const rng = new Rng((state.setup.seed ^ 0x51ed270b ^ (unitId.length * 7919 + unitId.charCodeAt(4) * 131)) | 0);
-  return rng.pick(NAMES[unitId] ?? ['Bezimienny']);
-}
-
-/** What a hero is called on the screen: a commander by its own name and title, a main hero by its card. */
-export const heroLabel = (hero: Pick<HeroState, 'id' | 'name'>): string => (hero.name ? `${hero.name}, ${UNITS[hero.id].name}` : UNITS[hero.id].name);
+/** What a hero is called on the screen: the name of its card (commanders have no names of their own; an old save may still hold one, it is not shown). */
+export const heroLabel = (hero: Pick<HeroState, 'id'>): string => UNITS[hero.id].name;
 
 /** The player's commander (alive or fallen), if it has hired one. */
 export const commanderOf = (state: GameState, playerId: string | null): HeroState | undefined =>
