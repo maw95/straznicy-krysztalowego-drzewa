@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Wyrównana siła frakcji w wersji cyfrowej: pomocnicy Klanu mają −2 Życia i −1 Ataku, Bractwa −1 Życia, a Stada +1 Życia względem dotychczasowych premii. W pełnych grach komputera każda frakcja wygrywa teraz 49–52% partii.":
+    "Evened-out faction strength in the digital edition: the Clan's helpers have −2 Health and −1 Attack, the Brotherhood's −1 Health and the Herd's +1 Health compared with the earlier bonuses. In the computer's whole games every faction now wins 49–52% of matches.",
   "Wyrównane pary jednostek drugiego poziomu (wersja cyfrowa): Kowal Bitewny 9 Ż i 3 A, Szczurołak 6 Ż i 3 A, Krabolud Tarczownik 7 Ż i 3 A, Srebrny Lis 7 Ż. Dotąd przegrywały z drugą jednostką swojego poziomu.":
     "Evened-out pairs of level 2 units (digital edition): Battle Smith 9 HP and 3 ATK, Ratman 6 HP and 3 ATK, Crabfolk Shieldbearer 7 HP and 3 ATK, Silver Fox 7 HP. Until now they lost to the other unit of their level.",
   "Budynki frakcji na poziomie Imperium są bardziej przydatne: Szkółka Drzewa daje też +1 zł na rundę, Krąg Gaju co rundę przywraca do drużyny poległego pomocnika poziomu 1–2 (i wymaga teraz Szpitala zamiast Wieży maga), Latarnia Morska daje +1 zł na rundę, a Ostoja Wędrówek daje pomocnikom Stada +1 Życia w bitwach i przenosi bohatera do dowolnej własnej osady.":

@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Wyrównana siła frakcji w wersji cyfrowej: pomocnicy Klanu mają −2 Życia i −1 Ataku, Bractwa −1 Życia, a Stada +1 Życia względem dotychczasowych premii. W pełnych grach komputera każda frakcja wygrywa teraz 49–52% partii.
 - Wyrównane pary jednostek drugiego poziomu (wersja cyfrowa): Kowal Bitewny 9 Ż i 3 A, Szczurołak 6 Ż i 3 A, Krabolud Tarczownik 7 Ż i 3 A, Srebrny Lis 7 Ż. Dotąd przegrywały z drugą jednostką swojego poziomu.
 - Budynki frakcji na poziomie Imperium są bardziej przydatne: Szkółka Drzewa daje też +1 zł na rundę, Krąg Gaju co rundę przywraca do drużyny poległego pomocnika poziomu 1–2 (i wymaga teraz Szpitala zamiast Wieży maga), Latarnia Morska daje +1 zł na rundę, a Ostoja Wędrówek daje pomocnikom Stada +1 Życia w bitwach i przenosi bohatera do dowolnej własnej osady.
 - Mechaniki frakcji na poziomie Imperium są mocniejsze i komputer buduje je wcześnie: Tętent Stada daje +1 Ataku po rozbiegu, Mur Tarcz Klanu działa już przy jednym sąsiedzie (a przy dwóch chroni o 2), Żądza Krwi Hordy działa dwa razy na bitwę od pierwszego poziomu, a Przypływ Bractwa ma falę, która na początku każdej rundy leczy rannego przy wrogu i cofa go za świeżego sojusznika. Kapliczka Świtu, Sala Tarcz i Świątynia Pływów wymagają teraz tylko Koszar.

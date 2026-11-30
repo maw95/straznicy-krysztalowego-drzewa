@@ -19,7 +19,7 @@ const allPairs = (): string[] => [...NEW.flatMap((n) => [`${n}:dawn`, `${n}:hord
 
 const mk = (races: Race[], objective: any, seed: number, size: any, shape: any): SetupOptions => {
   const slots = assignSlots(races as any);
-  return { mode: 'pvp', mapSize: size, battleMode: 'arena', seed, mapShape: shape, seats: races.map((race, i) => ({ name: race + i, faction: slots[i], race: race as any, controller: 'bot' as const, heroId: (FACTION_HEROES as any)[race][seed % 3] })), rules: { ...DEFAULT_RULES, ruleset: 'digital', heroGrowth: true, kingdom: true, economy: true, realm: true, empire: true, objective } };
+  return { mode: 'pvp', mapSize: size, battleMode: 'arena', seed, mapShape: shape, seatLevels: true, seats: races.map((race, i) => ({ name: race + i, faction: slots[i], race: race as any, controller: 'bot' as const, heroId: (FACTION_HEROES as any)[race][seed % 3] })), rules: { ...DEFAULT_RULES, ruleset: 'digital', heroGrowth: true, kingdom: true, economy: true, realm: true, empire: true, objective } };
 };
 
 if (process.argv[2] === '--shard') {
