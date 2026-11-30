@@ -63,6 +63,15 @@ Uwagi z oglądania gry po pakiecie Stad, Klanu i Przypływów. Kolejność: tani
 
 **103. PWA nie działa na telefonie autora: ustalić dlaczego (S–M).** Sprawdzić manifest, service worker, HTTPS i zakres na GitHub Pages (ścieżka repo), ikony, `start_url`; zebrać od autora: telefon, przeglądarka, co dokładnie nie działa (brak „Dodaj do ekranu”, biały ekran, brak trybu offline).
 
+### Narzędzie siły frakcji (rozmowa z autorem 30.11.2026)
+
+**105. Wiarygodny pomiar siły frakcji, cztery warstwy (L; po kolei, każda warstwa osobno).** Cel: rozstrzygnąć, czy frakcje (np. Stado, Przymierze) są naprawdę słabsze, i mieć jedno polecenie dla przyszłych frakcji. Koszt tylko CPU; przebiegi < 3 min (procesy jak w `scripts/sim/potencjal.ts`).
+  - **Punkt wyjścia (30.11):** `scripts/sim/potencjal.ts` mierzy potencjał każdej z 204 jednostek w pojedynkach (1 na 1 i z tym samym sojusznikiem), tabela `src/engine/unitPotential.ts` (commit 4a6397f). Gra jej nie używa. Próba podmiany `groupPower` na sumę potencjałów wypadła źle (`straznicy.ts`: strażnicy Przypływów i Klanów za łatwi, bohater wygrywa 70–93%, Stada za trudni, 15–35%; dziś wszyscy ok. 31%), bo strażnicy frakcji walczą liczbami z karty i botem neutralnych, a pojedynek nie widzi zgrania grupy. **Decyzja autora 30.11:** PD za wygraną i dobór strażników zostają na dzisiejszym wzorze, dopóki narzędzie nie będzie gotowe.
+  - **Warstwa 1 — bot a zdolności.** Każda jednostka z tym samym zestawem przeciwników ze zdolnością i bez niej, plus licznik, jak często bot jej używa. Lista podejrzanych zdolności (brak zysku albo strata, rzadkie użycie) i poprawki bota po kolei. Gotowe, gdy żadna zdolność nie wychodzi na minus bez powodu opisanego w raporcie.
+  - **Warstwa 2 — potencjał w grupie.** Pomiar w składach z gry: drużyna bohatera (liczby cyfrowe, bot frakcji), grupa strażników (liczby z karty, bot neutralnych), garnizon. Osobne tabele na każdy kontekst; dopiero wtedy decyzja o `groupPower` i PD.
+  - **Warstwa 3 — armia.** Frakcja przeciw frakcji na arenie, pełne drużyny, każdy bohater (rozbudowa `arena-frakcje.ts`).
+  - **Warstwa 4 — cała gra z rozbiciem.** Pełne partie botów, każda para frakcji, kilka map, obie pozycje; te same partie z wyłączoną mechaniką frakcji i z każdym budynkiem specjalnym osobno wyłączonym. Raport: wkład jednostek, mechaniki i każdego budynku w % wygranych. Polecenie `make raport-frakcji F=<id>`.
+
 ### Starsze punkty
 
 **52. Dzikie Stado (G1, G2, G4, G5 i online zrobione).** Dane, balans (tabele w `docs/frakcje/herds.md`, `docs/DIAGNOZA_FRAKCJI.md`), pełna grafika, muzyka i dźwięki są w repo. Baran Gromowładny na dwóch polach: zrobione. Cel balansu (decyzja 20.11): średnia wygranych przeciw reszcie ok. 45–55%, kontra ok. 60–70%, kontrowana ok. 30–40%, żadna para poza 25–75%; Przymierze–Horda po bonusie Hordy wynosi ok. 50%; tej pary nie ruszać.
