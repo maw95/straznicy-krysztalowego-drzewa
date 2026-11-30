@@ -2,7 +2,8 @@
 
 import type { CSSProperties } from 'react';
 import { fightDifficulty, FIGHT_LEVEL_NAMES, type FightLevel } from '../engine/difficulty';
-import { activeHero } from '../engine/game';
+import { activeHero, fightAt } from '../engine/game';
+import { victoryXp } from '../engine/encounters';
 import type { HexKey } from '../engine/hex';
 import type { GameState } from '../engine/types';
 
@@ -14,6 +15,13 @@ export function fightLevelAt(state: GameState, k: HexKey): FightLevel | null {
   FIGHT_LEVELS.set(state, known);
   if (!known.has(k)) known.set(k, fightDifficulty(state, k));
   return known.get(k) ?? null;
+}
+
+/** Experience the active hero would get for winning the fight on `k` (by the strength of the side it would beat); null without growth or a fight. */
+export function fightXpAt(state: GameState, k: HexKey): number | null {
+  const hero = activeHero(state);
+  const b = state.rules.heroGrowth && hero ? fightAt(state, k)?.battle : null;
+  return b ? victoryXp(Object.values(b.units).filter((u) => u.side !== hero!.faction).map((u) => u.defId)) : null;
 }
 
 const LEVEL_COLORS: Record<FightLevel, { bg: string; border: string; text: string }> = {

@@ -7,7 +7,7 @@
 import { ENCOUNTERS, ENCOUNTER_GUARDS, ENCOUNTER_MOTIFS, UNITS, type EncounterMotif, type FactionId } from './data';
 import { FACTION_PACKS, PLAYABLE_IDS } from './factions';
 import { distance, parseKey } from './hex';
-import { growthOn } from './growth';
+import { growthOn, GROWTH } from './growth';
 import { mapNeighbors, tileCost, treeOf } from './map';
 import { Rng } from './rng';
 import { raceOf, teamsOf } from './teams';
@@ -39,6 +39,9 @@ export function groupPower(ids: readonly string[]): number {
   const attack = ids.reduce((n, id) => n + UNITS[id].attack * (UNITS[id].attackType === 'ranged' ? ENCOUNTER_GUARDS.rangedWeight : 1), 0);
   return Math.sqrt(hp * attack);
 }
+
+/** Experience for beating these units (GROWTH.xp): the stronger the beaten side, the more. */
+export const victoryXp = (ids: readonly string[]): number => Math.max(1, Math.round(groupPower(ids) / GROWTH.xp.powerPerXp));
 
 /** Every multiset of `n` units of the pool, no unit more than twice. */
 function multisets(pool: readonly string[], n: number, from = 0): string[][] {

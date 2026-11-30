@@ -81,6 +81,8 @@ export interface Confirmation {
   text: string;
   /** How hard the fight announced in `text` is judged to be. */
   level?: FightLevel | null;
+  /** Experience for winning the announced fight. */
+  xp?: number | null;
   yes: string;
   onYes: () => void;
 }
@@ -92,6 +94,7 @@ export function ConfirmDialog({ confirm, onClose }: { confirm: Confirmation | nu
         <Frame crest style={{ width: 'min(480px, 94vw)' }} innerStyle={{ padding: '24px 22px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16, textAlign: 'center' }}>
           <div style={{ fontSize: 20, lineHeight: 1.35 }}><StatText text={confirm.text} /></div>
           {confirm.level && <FightPill level={confirm.level} size={17} />}
+          {confirm.xp ? <div data-fight-xp style={{ fontSize: 17 }}>{`Za wygraną: ${confirm.xp} PD`}</div> : null}
           <div style={{ display: 'flex', gap: 12 }}>
             <button className="btn plate parch btn-wide" onClick={onClose}>Anuluj</button>
             <button
@@ -142,7 +145,7 @@ export function SkillDialog({ hero, onChoose, earned = [] }: { hero: HeroState |
           <XpBar hero={hero} />
           <div style={{ fontSize: 15, maxWidth: 560, textAlign: 'center', lineHeight: 1.35 }} data-xp-why>
             Awans za doświadczenie (PD). {earned.length > 0 ? <>Ostatnio: <b>{earned.join('; ')}</b>. </> : null}
-            PD dają: pokonany strażnik +{GROWTH.xp.guardian}, wygrana walka z bohaterem +{GROWTH.xp.hero}, przegrana walka, którą bohater przeżył, +{GROWTH.xp.lost}, każdy znaleziony skarb +{GROWTH.xp.treasure}, kapliczka +2.
+            PD dają: wygrana walka tyle, ile siły mieli pokonani (dwa słabe stwory ok. +2, strażnik z eskortą ok. +3, boss +4 i więcej), przegrana walka, którą bohater przeżył, +{GROWTH.xp.lost}, każdy znaleziony skarb +{GROWTH.xp.treasure}, kapliczka +2.
           </div>
           <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', justifyContent: 'center' }}>
             {hero.offer.map((s) => (

@@ -14,8 +14,12 @@ import { specialtyOf, typeAttack, typeHp } from './heroTypes';
 export const GROWTH = {
   /** Experience needed for level 2 ... 10 (cumulative); the curve steepens after level 5, so level 10 stays rare. Provisional: tune with the simulations. */
   thresholds: [3, 7, 12, 18, 26, 38, 56, 84, 128],
-  /** Experience for a won battle with a guardian / with another hero, for a lost battle (the hero survived) and for a treasure found. */
-  xp: { guardian: 3, hero: 2, lost: 1, treasure: 1 },
+  /**
+   * Experience for a won battle: the strength of the beaten side (`groupPower`, encounters.ts) divided by `powerPerXp`, rounded, at least 1
+   * (two weak beasts about 2, a guardian with its escort about 3, a boss 4-5; bot games average 3 per guardian, as the old flat reward).
+   * Then a lost battle the hero survived and a treasure found.
+   */
+  xp: { powerPerXp: 5, lost: 1, treasure: 1 },
   /** The Horde meet guardians rarely, so every living Horde hero also gains this much experience at the end of each round. */
   hordeRoundXp: 1,
   /** Offered skills at a level up. */

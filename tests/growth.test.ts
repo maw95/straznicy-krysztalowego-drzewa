@@ -4,6 +4,7 @@ import { abilityNum, bearCanGuard, cellOf, deployCells, makeBattleUnit } from '.
 
 import { ALL_SKILLS, applyHeroSkills, applyMilestones, milestoneText, milestoneTier, applySupportSkill, awardXp, chooseSkill, GROWTH, levelOf, MAX_LEVEL, MAX_RANK, moveBonus, scoutRadiusOf, skillRank, SKILL_RANKS, type SkillId } from '../src/engine/growth';
 import { UNITS } from '../src/engine/data';
+import { victoryXp } from '../src/engine/encounters';
 import { battleFixture, playOut, setup } from './helpers/engine';
 
 const grown = (over: Parameters<typeof setup>[0] = {}) => createGame(setup(over, { ruleset: 'digital', heroGrowth: true }));
@@ -90,9 +91,14 @@ describe('hero growth (digital ruleset, rule heroGrowth)', () => {
     expect(support.hp).toBe(makeBattleUnit('nymph', 'dawn', true).hp + 1);
   });
 
-  it('a won battle with a guardian gives the most experience, a lost one a little', () => {
-    expect(GROWTH.xp.guardian).toBeGreaterThan(GROWTH.xp.hero);
-    expect(GROWTH.xp.hero).toBeGreaterThan(GROWTH.xp.lost);
+  it('a won battle pays by the strength of the beaten side: weak beasts less, a guardian about 3, a boss more', () => {
+    const weak = victoryXp(['shardling', 'shardling']);
+    const guardian = victoryXp(['cyclops', 'shardling', 'shardling']);
+    const boss = victoryXp(['stoneGolem', 'shardling', 'burrower']);
+    expect(guardian).toBe(3);
+    expect(weak).toBeLessThan(guardian);
+    expect(boss).toBeGreaterThan(guardian);
+    expect(victoryXp(['shardling'])).toBeGreaterThanOrEqual(GROWTH.xp.lost);
   });
 
   it('bots play with growth to the end and earn levels', () => {

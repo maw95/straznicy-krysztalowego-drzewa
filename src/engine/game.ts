@@ -57,7 +57,7 @@ import {
   arenaObstacles,
 } from './battle';
 import { distance, parseKey, type HexKey } from './hex';
-import { placeEncounters } from './encounters';
+import { placeEncounters, victoryXp } from './encounters';
 import { generateMap, homeOf, mapNeighbors, revealAround, seeHex, tileCost, treeOf } from './map';
 import { knowsHex } from './hidden';
 import { log, logFor, logPublic } from './log';
@@ -1312,7 +1312,9 @@ function awardBattleXp(state: GameState, b: BattleState) {
     const won = b.winner === hero.faction;
     const scholar = won ? scholarXp(hero) : 0;
     const reason = won ? (b.kind === 'neutral' ? 'pokonany strażnik' : b.defenderHero ? 'wygrana walka z bohaterem' : 'zdobyta osada z garnizonem') : 'przegrana walka, którą bohater przeżył';
-    awardXp(state, hero, (won ? (b.kind === 'neutral' ? GROWTH.xp.guardian : GROWTH.xp.hero) : GROWTH.xp.lost) + scholar, scholar ? `${reason}, w tym ${scholar} od Uczonego` : reason);
+    // A win pays by the strength of the beaten side (every unit it brought into the battle, the fallen included).
+    const beaten = Object.values(b.units).filter((u) => u.side !== hero.faction).map((u) => u.defId);
+    awardXp(state, hero, (won ? victoryXp(beaten) : GROWTH.xp.lost) + scholar, scholar ? `${reason}, w tym ${scholar} od Uczonego` : reason);
     // Level 5: a looter's speciality pays gold for every won battle.
     const loot = won ? specialtyOf(hero)?.gold ?? 0 : 0;
     if (loot && state.kingdom) {

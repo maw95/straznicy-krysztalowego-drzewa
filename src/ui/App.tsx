@@ -35,7 +35,7 @@ import { Frame, Medal, Modal, FACTION_RING, Portrait, Ribbon, asset, landPicture
 import { SetupScreen } from './SetupScreen';
 import { music, type Theme } from './music';
 import { AppChrome, CardDialog, ConfirmDialog, FoundTreasure, musicTheme, LeaveDialog, OptionsDialog, SkillDialog, TreasureDialog, VictoryEffects, type Confirmation } from './gameDialogs';
-import { fightLevelAt } from './fightBadges';
+import { fightLevelAt, fightXpAt } from './fightBadges';
 import { ArenaCardsContext, DigitalCardsContext, UnitCard } from './UnitCard';
 import { DigitalContext, HeroLevelsContext, HpScaleContext, StatScaleContext } from './statScale';
 import { autopilotAction, supportSlots } from '../engine/kingdom';
@@ -531,7 +531,7 @@ export function App() {
     const target = path[path.length - 1];
     const guarded = Object.values(g.crystals).find((c) => c.at === target && c.guardian);
     const text = guarded?.encounter ? `Wejście na to pole rozpocznie walkę ze strażnikami: ${guarded.encounter.map((id) => UNITS[id].name).join(', ')}.` : guarded ? `Wejście na to pole rozpocznie walkę ze strażnikiem: ${UNITS[guarded.guardian!].name}.` : 'Wejście na to pole rozpocznie bitwę z wrogim bohaterem.';
-    setConfirm({ text, level: fightLevelAt(g, target), yes: 'Do walki!', onYes: () => setSteps(path) });
+    setConfirm({ text, level: fightLevelAt(g, target), xp: fightXpAt(g, target), yes: 'Do walki!', onYes: () => setSteps(path) });
   }, []);
 
   // A freshly found treasure of the viewing faction turns over in front of the player.

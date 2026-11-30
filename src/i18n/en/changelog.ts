@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Doświadczenie za wygraną walkę zależy od siły pokonanych: słabe stwory dają mniej, strażnik z eskortą ok. 3 PD jak dotąd, boss i silna drużyna wroga więcej. Okno przed walką mówi, ile PD da zwycięstwo.":
+    "Experience for a won fight depends on the strength of the beaten side: weak beasts give less, a guardian with its escort about 3 XP as before, a boss and a strong enemy team more. The window before a fight says how much XP a win gives.",
   "Pod imieniem dowódcy w panelu „Drugi bohater” widać, kiedy rusza: od następnej rundy (świeżo najęty) albo we własnej turze po „Zakończ turę”; dowódcy nie wybiera się kliknięciem.":
     "Under the commander's name in the \u201cSecond hero\u201d panel you can see when it moves: from the next round (freshly hired) or in its own turn after \u201cEnd turn\u201d; a commander is not picked with a click.",
   "Dowódcy z karczmy nie mają już osobnych imion: nazywają się tak jak ich karta (np. Turzy Zagończyk, Płanetnik), bez podwójnych nazw w rodzaju „Płanetnik, Płanetnik”.":
