@@ -7,9 +7,10 @@
 import { DIGITAL_TUNING } from '../../src/engine/tuning';
 import { AUTO_TUNING } from '../../src/engine/tuningAuto';
 import { FACTION_DIGITAL_BONUS } from '../../src/engine/factionBonus';
-import { ABILITY, ARENA_RULES, ARTIFACT, BOSS, CONTROL, DIGITAL_STATS, ITEM_EFFECT, MAP_VARIANTS, UNITS } from '../../src/engine/data';
+import { ABILITY, ARENA_RULES, ARTIFACT, BOSS, CONTROL, DIGITAL_STATS, GUARDIAN_LAIRS, ITEM_EFFECT, MAP_VARIANTS, UNITS } from '../../src/engine/data';
 import { DEFAULT_RULES, LEVEL_RULES, type Level } from '../../src/engine/types';
 import { EMPIRE, FACTION_MECHANICS } from '../../src/engine/empire';
+import { GROWTH } from '../../src/engine/growth';
 
 const raw = process.env.SIM_OVERRIDE;
 if (raw) {
@@ -26,6 +27,9 @@ if (raw) {
   Object.assign(ABILITY, { ...o.ability });
   if (o.control) Object.assign(CONTROL, { ...o.control, roundsToWin: { ...CONTROL.roundsToWin, ...o.control.roundsToWin } });
   Object.assign(ITEM_EFFECT, o.items ?? {});
+  for (const [g, side] of Object.entries(o.lairs ?? {})) GUARDIAN_LAIRS[g].side = side as 'dawn' | 'horde';
+  // "growth":{"hordeRoundXp":0} patches the numbers of hero growth.
+  Object.assign(GROWTH, o.growth ?? {});
   if (o.boss) Object.assign(BOSS.hp, o.boss.hp);
   if (o.artifact) Object.assign(ARTIFACT, o.artifact);
   Object.assign(ARENA_RULES, o.arena ?? {});
