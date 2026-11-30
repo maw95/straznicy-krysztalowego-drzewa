@@ -1,10 +1,10 @@
-// One battle of chosen units on the digital arena, without heroes, treasures or a map: the measurements of single units
-// (scripts/sim/potencjal.ts, scripts/sim/zdolnosci.ts). Bots on both sides, abilities on.
+// One battle of chosen units on the digital arena, without heroes' growth, treasures or a map: the measurements of units alone and in groups
+// (scripts/sim/potencjal.ts, scripts/sim/zdolnosci.ts, scripts/sim/grupa.ts). Bots on both sides, abilities on.
 
-import { UNITS } from '../../src/engine/data';
+import { UNITS, type Side } from '../../src/engine/data';
 import { applyActionInPlace, createGame } from '../../src/engine/game';
 import { chooseAction } from '../../src/engine/ai';
-import { deploy, makeBattleUnit, hpScaleOf, scaleOf } from '../../src/engine/battle';
+import { deploy, makeBattleUnit, makeSiege, siegeObstacles, hpScaleOf, scaleOf } from '../../src/engine/battle';
 import { mapNeighbors } from '../../src/engine/map';
 import { Rng } from '../../src/engine/rng';
 import { DEFAULT_RULES, type BattleState, type GameState } from '../../src/engine/types';
@@ -22,18 +22,32 @@ export interface DuelOptions {
   noAbilityA?: boolean;
 }
 
-export interface DuelResult {
+/** A unit of a side: its id, whether it fights with the digital numbers of its faction (else the card's) and whether its ability is off. */
+export interface Fighter {
+  id: string;
+  digital?: boolean;
+  noAbility?: boolean;
+}
+
+export interface FightOptions {
+  /** The second side are map guards: the neutral side, led by the rulebook bot. */
+  guards?: boolean;
+  /** The second side defends a settlement with this level of walls. */
+  walls?: number;
+}
+
+export interface FightResult {
   /** 1 = a won, 0 = b won, 0.5 = draw or stuck. */
   win: number;
   /** A win counts more the more Życie the winner kept (0.5-1), so a near thing is told from a rout. */
   score: number;
   stuck: boolean;
-  /** Whether `a` used its ability on purpose: an ability action, an attack with the ability, or the ability marked used. */
+  /** Whether the first unit of `a` used its ability on purpose: an ability action, an attack with the ability, or the ability marked used. */
   aUsed: boolean;
 }
 
-/** One battle: `a` on the dawn slot against `b` on the horde slot. */
-export function duel(seed: number, a: string, b: string, format: Format, opts: DuelOptions = {}): DuelResult {
+/** One battle on the digital arena: the units `a` on the dawn slot against the units `b` (the horde slot, or the guards). */
+export function fight(seed: number, a: Fighter[], b: Fighter[], opts: FightOptions = {}): FightResult {
   const rng = new Rng(seed * 104729 + 13);
   const s: GameState = createGame({
     mode: 'pvp', mapSize: 'medium', battleMode: 'arena', seed,
@@ -58,23 +72,25 @@ export function duel(seed: number, a: string, b: string, format: Format, opts: D
   s.turnBattleDone = false;
   applyActionInPlace(s, { type: 'moveHero', to: spot });
   const bs = s.battle!;
-  // The heroes leave; the measured units take their places (faction units with their digital numbers, neutrals with their own).
+  // The heroes leave; the measured units take their places.
   bs.units = {};
-  const add = (defId: string, side: 'dawn' | 'horde') => {
-    const u = makeBattleUnit(defId, side, UNITS[defId].kind !== 'neutral', scaleOf(s), hpScaleOf(s));
-    let id = `${defId}_${side}`;
+  const foe: Side = opts.guards ? 'neutral' : 'horde';
+  const add = (f: Fighter, side: Side) => {
+    const u = makeBattleUnit(f.id, side, f.digital ?? false, scaleOf(s), hpScaleOf(s));
+    let id = `${f.id}_${side}`;
     while (bs.units[id]) id += '+';
     u.id = id;
+    if (f.noAbility) u.ability = 'none';
     bs.units[id] = u;
     return u;
   };
-  const ua = add(a, 'dawn');
-  if (opts.noAbilityA) ua.ability = 'none';
-  add(b, 'horde');
-  const allies = format === 'ally' ? [ALLY] : format === 'team' ? TEAM : [];
-  for (const id of allies) {
-    add(id, 'dawn');
-    add(id, 'horde');
+  const ua = add(a[0], 'dawn');
+  for (const f of a.slice(1)) add(f, 'dawn');
+  const first = b.map((f) => add(f, foe))[0];
+  if (opts.guards) Object.assign(bs, { kind: 'neutral', defender: 'neutral', defenderHero: null, neutralId: first.id });
+  if (opts.walls) {
+    bs.siege = makeSiege(opts.walls);
+    bs.obstacles = siegeObstacles(bs.siege!);
   }
   deploy(s);
   let last: BattleState = bs;
@@ -94,12 +110,19 @@ export function duel(seed: number, a: string, b: string, format: Format, opts: D
   }
   if (s.battle) last = s.battle;
   if (last.units[ua.id]?.abilityUsed || last.units[ua.id]?.status.leapUsed) aUsed = true;
-  if (process.env.DEBUG_POT) console.error(a, b, format, 'round', last.round, 'winner', last.winner, Object.values(last.units).map((u) => `${u.id}:${u.hp}/${u.maxHp}`).join(' '));
-  const left = (side: 'dawn' | 'horde') => {
+  if (process.env.DEBUG_POT) console.error(a.map((f) => f.id).join(), b.map((f) => f.id).join(), 'round', last.round, 'winner', last.winner, Object.values(last.units).map((u) => `${u.id}:${u.hp}/${u.maxHp}`).join(' '));
+  const left = (side: Side) => {
     const mine = Object.values(last.units).filter((u) => u.side === side);
     return mine.reduce((n, u) => n + (u.alive ? Math.max(0, u.hp) : 0), 0) / Math.max(1, mine.reduce((n, u) => n + u.maxHp, 0));
   };
-  const win = last.winner === 'dawn' ? 1 : last.winner === 'horde' ? 0 : 0.5;
-  const score = win === 1 ? 0.5 + 0.5 * left('dawn') : win === 0 ? 0.5 - 0.5 * left('horde') : 0.5;
+  const win = last.winner === 'dawn' ? 1 : last.winner === foe ? 0 : 0.5;
+  const score = win === 1 ? 0.5 + 0.5 * left('dawn') : win === 0 ? 0.5 - 0.5 * left(foe) : 0.5;
   return { win, score, stuck: !last.winner, aUsed };
+}
+
+/** One battle: `a` on the dawn slot against `b` on the horde slot (faction units with their digital numbers, neutrals with their own). */
+export function duel(seed: number, a: string, b: string, format: Format, opts: DuelOptions = {}): FightResult {
+  const unit = (id: string): Fighter => ({ id, digital: UNITS[id].kind !== 'neutral' });
+  const allies = (format === 'ally' ? [ALLY] : format === 'team' ? TEAM : []).map(unit);
+  return fight(seed, [{ ...unit(a), noAbility: opts.noAbilityA }, ...allies], [unit(b), ...allies]);
 }
