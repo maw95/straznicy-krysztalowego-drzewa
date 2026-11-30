@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Instrukcja w grze (Zasady i karty → Instrukcja) wczytuje się dopiero po otwarciu jej zakładki, więc sama gra startuje szybciej.
 - Gra wczytuje się szybciej: główny plik gry jest o jedną trzecią mniejszy, bo słownik angielski pobiera się tylko przy grze po angielsku, a tłumaczenie ekranu zapamiętuje przetłumaczone teksty.
 - Porządki w repozytorium: ustawienia edytora i zgłoszenia błędów od testerów nie są już publikowane razem z kodem gry; usunięte nieaktualne dokumenty, nieużywane grafiki, stare skrypty i nieużywany kod.
 ## 3.4.2 — 2026-11-29

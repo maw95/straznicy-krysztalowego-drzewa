@@ -1,19 +1,21 @@
 // In-game rules reference: summary of the rules, all unit cards, all treasure cards, shortcuts.
 
 import { StatText, RuleText } from './markers';
-import { useContext, useState } from 'react';
+import { lazy, Suspense, useContext, useState } from 'react';
 import { FACTION_NAMES, GUARDIANS, ITEMS, type FactionId, type ItemKind } from '../engine/data';
 import { ARTIFACTS, RARITY_NAMES, SETS, SITE } from '../engine/sites';
 import { KINGDOM } from '../engine/kingdom';
 import { MINE_NAMES, OBJECT_NAMES, SIEGE } from '../engine/economy';
 import { asset, Frame, Ribbon } from './common';
-import { ManualView } from './ManualView';
 import { ArtifactMedal, SLOT_NAMES } from './growthUi';
 import { DigitalContext } from './statScale';
 import { savedDigital } from './NewGameWizard';
 import { TreasureCard } from './TreasureCard';
 import { ruleUnitSections } from './rulesUnits';
 import { UnitCard } from './UnitCard';
+
+// The manual (both languages, ~130 kB of text) is a file of its own, fetched when its tab is opened.
+const ManualView = lazy(() => import('./ManualView').then((m) => ({ default: m.ManualView })));
 
 type Tab = 'rules' | 'manual' | 'units' | 'treasures' | 'artifacts' | 'places' | 'keys';
 
@@ -153,7 +155,11 @@ export function RulesDialog({ onClose }: { onClose: () => void }) {
             ))}
           </div>
         )}
-        {tab === 'manual' && <ManualView />}
+        {tab === 'manual' && (
+          <Suspense fallback={null}>
+            <ManualView />
+          </Suspense>
+        )}
         {tab === 'units' && (
           <>
             {ruleUnitSections().map(({ id, units }) => (

@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Instrukcja w grze (Zasady i karty → Instrukcja) wczytuje się dopiero po otwarciu jej zakładki, więc sama gra startuje szybciej.":
+    "The in-game manual (Rules and cards → Manual) is loaded only when its tab is opened, so the game itself starts faster.",
   "Gra wczytuje się szybciej: główny plik gry jest o jedną trzecią mniejszy, bo słownik angielski pobiera się tylko przy grze po angielsku, a tłumaczenie ekranu zapamiętuje przetłumaczone teksty.":
     "The game loads faster: its main file is a third smaller, as the English dictionary is fetched only when playing in English, and the screen translation remembers the texts it has translated.",
   "Porządki w repozytorium: ustawienia edytora i zgłoszenia błędów od testerów nie są już publikowane razem z kodem gry; usunięte nieaktualne dokumenty, nieużywane grafiki, stare skrypty i nieużywany kod.":
