@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Wyrównane pary jednostek drugiego poziomu (wersja cyfrowa): Kowal Bitewny 9 Ż i 3 A, Szczurołak 6 Ż i 3 A, Krabolud Tarczownik 7 Ż i 3 A, Srebrny Lis 7 Ż. Dotąd przegrywały z drugą jednostką swojego poziomu.":
+    "Evened-out pairs of level 2 units (digital edition): Battle Smith 9 HP and 3 ATK, Ratman 6 HP and 3 ATK, Crabfolk Shieldbearer 7 HP and 3 ATK, Silver Fox 7 HP. Until now they lost to the other unit of their level.",
   "Budynki frakcji na poziomie Imperium są bardziej przydatne: Szkółka Drzewa daje też +1 zł na rundę, Krąg Gaju co rundę przywraca do drużyny poległego pomocnika poziomu 1–2 (i wymaga teraz Szpitala zamiast Wieży maga), Latarnia Morska daje +1 zł na rundę, a Ostoja Wędrówek daje pomocnikom Stada +1 Życia w bitwach i przenosi bohatera do dowolnej własnej osady.":
     "The factions' buildings at the Empire level are more useful: the Tree Nursery also gives +1 gold per round, the Grove Circle brings a fallen level 1–2 helper back to the team every round (and now needs the Hospital instead of the Mage Tower), the Lighthouse gives +1 gold per round, and the Wanderers' Refuge gives the Herd's helpers +1 Health in battles and moves a hero to any own settlement.",
   "Mechaniki frakcji na poziomie Imperium są mocniejsze i komputer buduje je wcześnie: Tętent Stada daje +1 Ataku po rozbiegu, Mur Tarcz Klanu działa już przy jednym sąsiedzie (a przy dwóch chroni o 2), Żądza Krwi Hordy działa dwa razy na bitwę od pierwszego poziomu, a Przypływ Bractwa ma falę, która na początku każdej rundy leczy rannego przy wrogu i cofa go za świeżego sojusznika. Kapliczka Świtu, Sala Tarcz i Świątynia Pływów wymagają teraz tylko Koszar.":

@@ -510,6 +510,12 @@ export const DIGITAL_STATS: Record<string, Partial<Pick<UnitDef, 'hp' | 'attack'
   runeMatron: { hp: 6 },
   /** The Pegasus (a two-hex target) lost to the Elf Druid and the Nymph (40% against 54–56%, with growth 34% against 65–83%): 5 Ż and 3 A level it (`make sim-supports`). */
   pegasus: { hp: 5, attack: 3 },
+  /** Tier 2 (backlog 105, 30.11.2026): the weaker of the two units of the tier won 2–8 points less often in whole games than the other one (the seed picks
+   * which one a bot recruits); with these numbers each pair is within about 1 point (`make raport-frakcji F=<id>`, SIM_PARTS=<both>). */
+  battleSmith: { hp: 9, attack: 3 },
+  ratman: { hp: 6, attack: 3 },
+  crabShield: { hp: 7, attack: 3 },
+  silverFox: { hp: 7 },
 };
 
 /**
