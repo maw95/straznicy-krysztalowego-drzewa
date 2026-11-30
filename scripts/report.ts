@@ -5,9 +5,10 @@
 
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+// game first: importing data.ts first runs kingdom.ts before magic.ts (import cycle).
+import { applyActionInPlace, createGame, currentActor } from '../src/engine/game';
 import { UNITS } from '../src/engine/data';
 import { cellOf } from '../src/engine/battle';
-import { applyActionInPlace, createGame, currentActor } from '../src/engine/game';
 import type { GameState } from '../src/engine/types';
 import type { BugReport, SaveFile } from '../src/ui/saves';
 import type { TesterExport } from '../src/ui/journal';
