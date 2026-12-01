@@ -35,6 +35,8 @@ export const MAGIC = {
   manaPerLevel: 1,
   sageMana: 3,
   regen: 1,
+  /** A night in an own settlement with a Krąg Gaju fills the mana to this many times the maximum. */
+  groveOverflow: 2,
   /** A hero's spells grow with it: +1 damage or healing for every this many levels (and +1 for a sage). */
   powerLevels: 3,
   /** Price of learning a spell, by circle (gold; circle II also a Gwiezdny Pył). */
@@ -95,10 +97,23 @@ export const towerSpells = (level: number): SpellId[] => SPELL_IDS.filter((id) =
 /** Spells of one circle, in the order of the book. */
 export const circleSpells = (circle: number): SpellId[] => SPELL_IDS.filter((id) => SPELLS[id].circle === circle);
 
+/**
+ * A night in a settlement (author 1.12): a hero that ends its turn in an own settlement gets all its mana back; with a Krąg Gaju there (level 6,
+ * the Przymierze) it is filled to twice the maximum (the overflow is spent first and does not come back by itself).
+ */
+export function restInSettlement(state: GameState, hero: HeroState, grove: boolean): void {
+  if (!state.rules.realm || !hero.alive) return;
+  const full = grove ? MAGIC.groveOverflow * maxMana(hero) : maxMana(hero);
+  if (manaOf(hero) >= full) return;
+  hero.mana = full;
+  log(state, 'info', grove ? `${UNITS[hero.id].name} nocuje przy Kręgu Gaju: mana ${full} (podwójna).` : `${UNITS[hero.id].name} nocuje w osadzie: pełna mana (${full}).`, hero.faction);
+}
+
 /** The end of a round: every living hero gets some mana back. */
 export function regenMana(state: GameState): void {
   if (!state.rules.realm) return;
-  for (const h of Object.values(state.heroes)) if (h.alive && h.mana !== undefined) h.mana = Math.min(maxMana(h), h.mana + MAGIC.regen + (specialtyOf(h)?.regen ?? 0));
+  // Mana above the maximum (a night at a Krąg Gaju) is kept, it only does not grow.
+  for (const h of Object.values(state.heroes)) if (h.alive && h.mana !== undefined && h.mana < maxMana(h)) h.mana = Math.min(maxMana(h), h.mana + MAGIC.regen + (specialtyOf(h)?.regen ?? 0));
 }
 
 function spend(state: GameState, hero: HeroState, spell: SpellId): SpellDef {

@@ -5,6 +5,7 @@ import { activeHero, applyAction, createGame, computeTurnOrder, switchTargets } 
 import { buildingsOf, settlementAt } from '../src/engine/kingdom';
 import { COMMANDERS, commanderOf, freeCommanders, mayRansom, ransomPrice, REALM } from '../src/engine/realm';
 import { ARTIFACTS } from '../src/engine/sites';
+import { manaOf, maxMana, regenMana } from '../src/engine/magic';
 import { tileCost } from '../src/engine/map';
 import { chooseAction } from '../src/engine/ai';
 import type { GameState } from '../src/engine/types';
@@ -216,3 +217,32 @@ describe('level 5: bots', () => {
 function awaitBot(s: GameState) {
   return chooseAction(s)!;
 }
+
+describe('level 5: a night in a settlement', () => {
+  it('a hero that ends the turn in an own settlement gets all its mana back, elsewhere it does not', () => {
+    const s = game();
+    const h = activeHero(s)!;
+    h.pos = home(s).at;
+    h.mana = 0;
+    const rested = applyAction(s, { type: 'endTurn' });
+    expect(manaOf(rested.heroes[h.id])).toBe(maxMana(rested.heroes[h.id]));
+    const away = game();
+    const g = activeHero(away)!;
+    g.pos = Object.keys(away.tiles).find((k) => !away.tiles[k].home && tileCost(away.tiles[k]) !== null && !Object.values(away.kingdom!.settlements).some((x) => x.at === k))!;
+    g.mana = 0;
+    expect(applyAction(away, { type: 'endTurn' }).heroes[g.id].mana).toBe(0);
+  });
+
+  it('a Krąg Gaju (Imperium) fills the mana to twice the maximum, and the round does not take the overflow away', () => {
+    const s = createGame(setup({ mode: 'pvp', mapSize: 'medium', seed: 3, seats: pvpSeats('goldDragon', 'werewolfLord') }, { ...rules, empire: true }));
+    const h = activeHero(s)!;
+    home(s).buildings.grove = 1;
+    h.pos = home(s).at;
+    h.mana = 1;
+    const next = applyAction(s, { type: 'endTurn' });
+    const full = 2 * maxMana(next.heroes[h.id]);
+    expect(next.heroes[h.id].mana).toBe(full);
+    regenMana(next);
+    expect(next.heroes[h.id].mana).toBe(full);
+  });
+});

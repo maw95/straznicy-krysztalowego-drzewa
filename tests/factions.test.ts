@@ -1,6 +1,7 @@
 // Level 6 "Imperium": the factions' own mechanics (Blask Świtu, Żądza Krwi) and the buildings that give them, the other buildings of each faction, and the legendary recruits.
 
 import { describe, expect, it } from 'vitest';
+import { maxMana } from '../src/engine/magic';
 import { chooseAction } from '../src/engine/ai';
 import { dealDamage, makeBattleUnit } from '../src/engine/battle';
 import { FACTION_MECHANICS } from '../src/engine/empire';
@@ -145,7 +146,7 @@ describe('level 6: the buildings of one faction', () => {
     expect(resourceIncomeOf(s, 'horde').wood).toBe(resourceIncomeOf(game(), 'horde').wood);
   });
 
-  it('Krąg Gaju fills a hero\'s mana when it steps onto an own settlement', () => {
+  it('Krąg Gaju: a hero that walks into an own settlement with it and ends the turn there has twice its mana', () => {
     const g = game();
     const hero = activeHero(g)!;
     const at = homeOf(g, 'dawn');
@@ -156,7 +157,10 @@ describe('level 6: the buildings of one faction', () => {
     g.tiles[next].revealed = true;
     g.movePoints = 9;
     const after = applyAction(g, { type: 'moveHero', to: at.at });
-    expect(after.heroes[hero.id].mana).toBeUndefined();
+    // Walking in alone does nothing; the night there does.
+    expect(after.heroes[hero.id].mana).toBe(0);
+    const night = applyAction(after, { type: 'endTurn' });
+    expect(night.heroes[hero.id].mana).toBe(2 * maxMana(night.heroes[hero.id]));
   });
 
   it('Szabrownia pays gold after a won fight, Wilcze Legowisko gives the Horde\'s heroes a move point', () => {

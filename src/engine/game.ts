@@ -68,7 +68,7 @@ import { fireStory } from './story';
 import { ARENA_POOL, bestLevel, buildingLevel, collectIncome, isAutomaton, enterPlace, forgeLevel, garrisonAt, initKingdom, kingdomAction, supportSlots } from './kingdom';
 import { ECONOMY } from './economy';
 import { awaitsRansom, heroFalls, mayComeBack } from './realm';
-import { ARENA_SPELL_PICKS, ARENA_SPELL_POOL, battleSpell, mapSpell, regenMana, SPELL_VALUE, SPELLS, START_SPELLS, type SpellId } from './magic';
+import { ARENA_SPELL_PICKS, ARENA_SPELL_POOL, battleSpell, mapSpell, regenMana, restInSettlement, SPELL_VALUE, SPELLS, START_SPELLS, type SpellId } from './magic';
 import { HERO_TYPES, specialtyOf } from './heroTypes';
 import { EMPIRE, FACTION_MECHANICS, hasSpark, loseShards, mechanicLevel, summedLevel } from './empire';
 import { applyGear, ARTIFACT_BY_ID, arenaGearOffer, gearOf, applySupportGear, ARTIFACT_ODDS, ARTIFACTS, captureGear, drawArtifact, equipArtifact, gearMoveBonus, gearReveal, giveArtifact, COMPUTER_ARTIFACT_ODDS, heroTileCost, passArtifact, passShards, placeSites, SHARDS_ID, unequipArtifact, visitSite } from './sites';
@@ -941,8 +941,6 @@ function arriveAt(state: GameState, hero: HeroState) {
   }
   if (state.rules.heroGrowth) visitSite(state, hero, tile);
   enterPlace(state, hero);
-  // Level 6, the Przymierze: the Krąg Gaju of an own settlement fills the mana of a hero that walks onto its field.
-  if (state.rules.empire && Object.values(state.kingdom?.settlements ?? {}).some((s) => s.at === hero.pos && s.owner === hero.faction && (s.buildings.grove ?? 0) >= 1)) delete hero.mana;
   if (hero.faction === 'dawn') {
     pickUpCrystals(state, hero);
     // The artifact is never given to the Tree (it is carried to a base, see objectives.ts).
@@ -978,6 +976,12 @@ function endTurn(state: GameState) {
     delete h.turnBattle;
   }
   if (mates.length) state.turnIndex = state.turnOrder.indexOf(mates[mates.length - 1].id);
+  // A night in a settlement: the player's heroes that end the turn in an own settlement get their mana back (level 5 on).
+  if (hero?.playerId) for (const h of Object.values(state.heroes)) {
+    if (!h.alive || h.playerId !== hero.playerId) continue;
+    const s = Object.values(state.kingdom?.settlements ?? {}).find((x) => x.at === h.pos && x.owner === h.faction);
+    if (s) restInSettlement(state, h, Boolean(state.rules.empire) && (s.buildings.grove ?? 0) >= 1);
+  }
   advanceTurn(state);
 }
 

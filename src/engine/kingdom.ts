@@ -286,7 +286,7 @@ export const BUILDING_TEXTS: Record<BuildingId, string[]> = {
     `Przy Żądzy Krwi jednostki Hordy odzyskują też ${FACTION_MECHANICS.hordeHeal} Ż.`,
   ],
   nursery: [`+1 drewna i +${FACTION_MECHANICS.nurseryGold} zł na rundę (sumuje się ze wszystkich osad).`, `+2 drewna i +${FACTION_MECHANICS.nurseryGold} zł na rundę (sumuje się ze wszystkich osad).`],
-  grove: [`Na początku każdej rundy jeden poległy pomocnik poziomu 1–${FACTION_MECHANICS.groveTier} wraca do drużyny bez szpitala. Bohater, który wchodzi na pole własnej osady z Kręgiem, odnawia całą manę.`],
+  grove: [`Na początku każdej rundy jeden poległy pomocnik poziomu 1–${FACTION_MECHANICS.groveTier} wraca do drużyny bez szpitala. Bohater, który kończy turę w osadzie z Kręgiem, ma manę do dwukrotności swojego maksimum (nadmiar sam nie wraca).`],
   plunder: [`Po wygranej z bohaterem lub strażnikiem frakcja dostaje +${FACTION_MECHANICS.plunderGold} zł (sumuje się ze wszystkich osad).`],
   wolfDen: ['Bohaterowie Hordy mają +1 punkt ruchu na mapie.'],
   hoofStone: [

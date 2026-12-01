@@ -236,6 +236,8 @@ describe('level 5: spells on the map and mana coming back', () => {
     let s = game();
     const hero = activeHero(s)!;
     s.heroes[hero.id].mana = 0;
+    // away from the settlements (a night in one would fill the mana)
+    s.heroes[hero.id].pos = Object.keys(s.tiles).find((k) => !s.tiles[k].home && tileCost(s.tiles[k]) !== null && !Object.values(s.kingdom!.settlements).some((x) => x.at === k))!;
     const round = s.round;
     while (s.round === round) s = applyAction(s, { type: 'endTurn' });
     expect(manaOf(s.heroes[hero.id])).toBe(MAGIC.regen);
