@@ -11,6 +11,8 @@ import { execFile } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { cpus } from 'node:os';
 import { chooseAction } from '../../src/engine/ai';
+// The campaign's maps register themselves with the campaigns (TUNE_SHAPES=custom:kampania-…).
+import '../../src/engine/campaign';
 import { applyActionInPlace, createGame } from '../../src/engine/game';
 import { FACTION_HEROES, MAP_VARIANTS, type MapSize } from '../../src/engine/data';
 import { Rng } from '../../src/engine/rng';
@@ -30,10 +32,38 @@ export interface Cell {
 
 const STEPS = { crystals: [-5, 16], survival: [-8, 10] } as const;
 type RoleGoal = keyof typeof STEPS;
+/**
+ * Rungs above the top of the ladder (author 1.12, against the Horde hunting the first side's hero down): on the levels with settlements four
+ * economic ones (the hunting side starts poor, the other one rich), and over them, on every level with growth, the first side's fallen hero is
+ * replaced by an unused one of its faction (`dawnHeroReplacement`).
+ */
+const ECONOMY_RUNGS = 4;
+const hasKingdom = (c: Cell) => c.layer !== 'none' && !c.zero && c.growth;
+const extraRungs = (c: Cell) => (c.growth && !c.zero ? (hasKingdom(c) ? ECONOMY_RUNGS : 0) + 1 : 0);
+const topStep = (c: Cell) => STEPS[c.objective as RoleGoal][1] + extraRungs(c);
+
+/** An economic rung (1-4): the second side without its start gold and resources, the first side 0, 6, 12 or 20 gold more (and, with the economy, resources). */
+function economyRung(c: Cell, n: number): Partial<RulesConfig> {
+  const gold = [0, 6, 12, 20][n - 1];
+  const res = [0, 1, 2, 3][n - 1];
+  const economy = c.layer === 'economy' || c.layer === 'realm' || c.layer === 'empire';
+  return {
+    hordeStartGold: -99,
+    ...(economy ? { hordeStartRes: { wood: -99, ore: -99, dust: -99 } } : {}),
+    ...(gold ? { dawnStartGold: gold } : {}),
+    ...(economy && res ? { dawnStartRes: { wood: 3 * res, ore: 2 * res, dust: res } } : {}),
+  };
+}
 
 /** The levers of a step: above 0 they help the Przymierze, below 0 the Horde. */
 export function lever(c: Cell, step: number): Partial<RulesConfig> {
   const none = { resurrections: 0, others: 0 };
+  const top = STEPS[c.objective as RoleGoal][1];
+  if (step > top) {
+    const n = step - top;
+    const economic = hasKingdom(c) ? Math.min(ECONOMY_RUNGS, n) : 0;
+    return { ...lever(c, top), ...(economic ? economyRung(c, economic) : {}), ...(n > economic ? { dawnHeroReplacement: true } : {}) };
+  }
   if (c.objective === 'crystals') {
     if (step < 0) return { hordeStartTreasures: { ...none, random: Math.min(5, -step) } };
     if (step === 0) return {};
@@ -99,7 +129,8 @@ export function probe(c: Cell, step: number, games: number, seedOffset = 0): num
 
 /** The search for one table: steps towards 50 percent until it is in 45-55 or the rate crosses 50, keeping the nearest. */
 function search(c: Cell, games: number, start: number): { step: number; dawnWins: number; tried: Array<[number, number]> } {
-  const [lo, hi] = STEPS[c.objective as RoleGoal];
+  const lo = STEPS[c.objective as RoleGoal][0];
+  const hi = topStep(c);
   const tried: Array<[number, number]> = [];
   let step = Math.max(lo, Math.min(hi, start));
   for (let n = 0; n < 10; n++) {

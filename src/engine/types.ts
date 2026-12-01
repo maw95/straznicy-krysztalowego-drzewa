@@ -77,6 +77,10 @@ export interface RulesConfig {
   dawnStartGold?: number;
   /** Level 5 and up: wood, ore and Pył of the Przymierze on top of the usual start (the trainings: enough for their buildings). Missing = none. */
   dawnStartRes?: Partial<Record<'wood' | 'ore' | 'dust', number>>;
+  /** Levels with settlements, a lever of the goals with two roles (author 1.12): the second side's (the Horde's) start gold and resources are
+   *  changed by these (negative takes them away, never below 0). Missing = the usual start. */
+  hordeStartGold?: number;
+  hordeStartRes?: Partial<Record<'wood' | 'ore' | 'dust', number>>;
   /** Digital tuning: a fallen Przymierze hero is replaced by an unused one (heroReplacement for the Przymierza side alone; the Horde's heroes stay dead). Missing = off. */
   dawnHeroReplacement?: boolean;
   /** Digital tuning, Easy: the factions (races) that fight without their digital balancing bonus (FACTION_DIGITAL_BONUS), e.g. ['horde'] for the bot of a Skirmish. Missing = every faction has it. */

@@ -460,7 +460,7 @@ export function teamSlots(state: GameState, f: TeamId): number {
 /** Settlements (the starting ones and the ones to conquer, each with its neutral defenders) and gold mines; called when a game is made. */
 export function initKingdom(state: GameState): void {
   const teams = teamsOf(state);
-  const k: KingdomState = { gold: byTeam(teams, (f) => KINGDOM.startGold + (f === 'dawn' ? state.rules.dawnStartGold ?? 0 : 0)), settlements: {}, mines: {}, chest: null };
+  const k: KingdomState = { gold: byTeam(teams, (f) => Math.max(0, KINGDOM.startGold + (f === 'dawn' ? state.rules.dawnStartGold ?? 0 : f === 'horde' ? state.rules.hordeStartGold ?? 0 : 0))), settlements: {}, mines: {}, chest: null };
   state.kingdom = k;
   if (state.rules.economy) {
     const res = byTeam(teams, () => ({ ...ECONOMY.start }));
@@ -468,6 +468,7 @@ export function initKingdom(state: GameState): void {
     // The computer's start advantage of the highest difficulty (COMPUTER_HANDICAP): some resources more.
     for (const f of teams) if (advantagedFaction(state, f)) for (const r of RESOURCE_IDS) res[f][r] += state.rules.computerResources?.[r] ?? 0;
     if (res.dawn) for (const r of RESOURCE_IDS) res.dawn[r] += state.rules.dawnStartRes?.[r] ?? 0;
+    if (res.horde) for (const r of RESOURCE_IDS) res.horde[r] = Math.max(0, res.horde[r] + (state.rules.hordeStartRes?.[r] ?? 0));
   }
   const rng = new Rng((state.setup.seed ^ 0x3c6ef372) | 0);
   const nameBag = byTeam(teams, (t) => rng.shuffle([...NAMES[raceOf(state, t)]]));
