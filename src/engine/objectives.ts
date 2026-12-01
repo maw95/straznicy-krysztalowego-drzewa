@@ -10,7 +10,7 @@ import { hpScaleOf } from './battle';
 import { finish, finishDraw, heroesAt, ritualFormed, ruleTier, spawnHordeHero } from './game';
 import { distance, key, parseKey, triToHex, type HexKey } from './hex';
 import { log } from './log';
-import { homeOf, mapNeighbors, revealAround, tileCost, treeOf, seeHex } from './map';
+import { homeOf, mapNeighbors, tileCost, treeOf, seeHex } from './map';
 import { Rng } from './rng';
 import { isDigital, type GameState, type ObjectiveId } from './types';
 import { shardsOf, shardTotal, SPARK_NAMES, sparkOwner } from './empire';
@@ -494,7 +494,8 @@ const artifact: Objective = {
     state.crystals.artifact = { id: 'artifact', guardian: null, at };
     state.tiles[at].crystalId = 'artifact';
     state.artifact = { start: at, handovers: 0 };
-    revealAround(state, at);
+    // Everybody knows where the Artifact lies; the land around it has to be explored (author 1.12, as round the control points).
+    seeHex(state, at);
   },
   checkVictory(state) {
     const h = artifactCarrier(state);
