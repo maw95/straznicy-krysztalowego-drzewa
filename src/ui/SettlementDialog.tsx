@@ -4,7 +4,7 @@
 
 import { raceOf } from '../engine/teams';
 import { cloneElement, useEffect, useState, type ReactNode } from 'react';
-import { FACTION_NAMES, UNITS, type FactionId, type TeamId } from '../engine/data';
+import { UNITS, type FactionId, type TeamId } from '../engine/data';
 import { artifactBill, fenceSellPrice, BUILDING_NAMES, BUILDING_TEXTS, buildBlock, buildCost, buildingLevel, buildingsFor, canPay, forgeLevel, goldOf, hasUnit, healPrice, incomeOf, refugeHere, refugeTargets, RUNE_NAMES, RUNES, runeBlock, runesOf, KINGDOM, marketStock, mayRecruit, recruitsOf, needsDwelling, dwellingOf, dwellingReady, DWELLING_COST, DWELLING_NAMES, DWELLING_TEXTS, resOf, spellPrice, tradeBuyPrice, tradeSellPrice, type BuildingId } from '../engine/kingdom';
 import { costText, ECONOMY, RESOURCE_IDS, RESOURCE_TITLES, SIEGE, type Cost } from '../engine/economy';
 import { ARTIFACT_BY_ID, packOf, RARITY_NAMES, SETS } from '../engine/sites';
@@ -623,9 +623,6 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
   const header = (
     <div className="settlement-top">
       <Ribbon side={teamFaction(state, faction)} style={{ width: 'min(520px, 90vw)' }}>{s.name}</Ribbon>
-      <div className="settlement-info">
-        Osada {FACTION_NAMES[raceOf(state, s.land)]}{s.owner !== s.land ? ` (zajęta przez: ${FACTION_NAMES[raceOf(state, s.owner!)]})` : ''}
-      </div>
     </div>
   );
   const exitButton = <button className="sb-exit" data-enter title="Wyjdź z osady" aria-label="Wyjdź z osady" onClick={onClose}><img src={asset('ui/wyjscie.webp')} alt="" /></button>;

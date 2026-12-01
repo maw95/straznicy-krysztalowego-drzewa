@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Widok osady: pod wstęgą z nazwą osady nie ma już podpisu, a w Radzie Osady zniknął opis pod legendą drzewka. Przybliżone drzewko budynków może teraz przesuwać się pod wstęgę z nazwą osady, zamiast być ucięte pod nią.
 - Poziom bota przy miejscach przy stole wybierasz teraz czterema ikonami z podpisami (zając – Łatwy, wilk – Normalny, niedźwiedź – Trudny, smok – Bardzo trudny) zamiast listy; wybrany poziom świeci na złoto, domyślnie wilk.
 - Boty dbają o swojego bohatera jak gracz: tam, gdzie poległy bohater nie wraca (przed Królestwem), nie wchodzą w walki, z których bohater wyszedłby ledwo żywy, a pomyłka czy pośpiech pod koniec partii nie wpycha ich w walkę, w której bohater zginie. W bitwie ranny bohater nie staje tam, gdzie wróg może go dobić, pomocnicy zasłaniają go i biją najpierw tych, którzy mu zagrażają, a eliksir leczenia trafia najpierw do niego. W Bossie bot atakuje „na osłabienie” tylko wtedy, gdy sojusznik jest blisko, żeby dobić. Bot Trudny od Osady w górę popełnia czasem drobne błędy (był mocniejszy, niż powinien).
 - Gdy czekasz na ruch bota albo innego gracza online, na środku ekranu pojawia się okienko „Trwa tura gracza…” z herbem jego frakcji i klepsydrą. Walk, w których nie gra nikt przy twoim ekranie (bot ze strażnikami albo z innym botem, online walki innych graczy), już nie oglądasz: rozgrywają się w tle, a wynik widać na mapie i w dzienniku.

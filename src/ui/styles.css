@@ -1571,3 +1571,9 @@ html.no-motion .unfold { transition: none; }
 .bot-level:disabled { cursor: default; opacity: 0.35; }
 @media (max-width: 600px) { .bot-levels { gap: 4px; } .bot-level { width: 62px; font-size: 13px; } }
 .bot-level:focus-visible { outline: 2px solid #F6D36B; outline-offset: 2px; border-radius: 6px; }
+
+/* Rada Osady (author 1.12): the ribbon lies over the tree instead of above it; the tree view reaches the top of the page, and its padding keeps
+   the unzoomed tree under the ribbon (zoomed in, a part of the tree may pass under the ribbon). */
+.settlement-page > .settlement-top { position: absolute; left: 0; right: 0; top: 0; }
+.settlement-page .tree-view { padding-top: 72px; }
+@media (max-height: 560px) and (max-width: 1100px) { .settlement-page .tree-view { padding-top: 6px; } }

@@ -4,9 +4,8 @@
 // fully upgraded (beige), has a next level (turquoise, with its name and price; the price turns red where something is missing), can be built now (green),
 // only resources missing for a new building (orange), a required building missing (grey stone), shut out for good (red).
 
-import { raceOf } from '../engine/teams';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { FACTION_NAMES, type TeamId } from '../engine/data';
+import type { TeamId } from '../engine/data';
 import { BUILDING_NAMES, BUILDING_PARENT, buildBlock, buildCost, buildingLevel, canPay, goldOf, resOf, type BuildingId, type Settlement } from '../engine/kingdom';
 import { mayBuildSpark, shardsOf, shardTotal } from '../engine/empire';
 import type { Cost } from '../engine/economy';
@@ -294,7 +293,11 @@ export function BuildingTree({ state, s, faction, order, picture, selected, onSe
   useEffect(() => {
     const el = outer.current;
     if (!el) return;
-    const measure = () => setFit(Math.min(1, (el.clientWidth - 28 - 2 * EDGE) / width, (el.clientHeight - 70 - 2 * EDGE) / height));
+    // The settlement's ribbon may lie over the top of the tree view (its padding keeps the whole tree under the ribbon until it is zoomed in).
+    const measure = () => {
+      const top = view.current ? Math.max(0, (parseFloat(getComputedStyle(view.current).paddingTop) || 0) - 6) : 0;
+      setFit(Math.min(1, (el.clientWidth - 28 - 2 * EDGE) / width, (el.clientHeight - 50 - top - 2 * EDGE) / height));
+    };
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
@@ -339,9 +342,6 @@ export function BuildingTree({ state, s, faction, order, picture, selected, onSe
       </div>
       <div className="tree-legend" data-tree-legend>
         {legend.map(([st, text]) => <span key={st}><i className={`tree-swatch ${st}`} />{text}</span>)}
-      </div>
-      <div className="tree-hint" style={{ textAlign: 'center', fontSize: 13, color: '#F6EBD0', textShadow: '0 1px 3px #000', marginTop: 4 }}>
-        Osada {FACTION_NAMES[raceOf(state, s.land)]}: budynek wymaga, by stał ten, z którego prowadzi do niego linia.
       </div>
     </div>
   );
