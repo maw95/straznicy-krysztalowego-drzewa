@@ -4,7 +4,7 @@
 // purchase, the supports for a battle, the walk back to the Tree. The draw is a hash of the game's state (its random state and the
 // number of actions so far) and the place, so the same state always gives the same choice: a saved game, a replay and the server agree.
 
-import { currentActor } from '../game';
+import { currentActor, ruleTier } from '../game';
 import type { BotLevel, GameState } from '../types';
 
 /**
@@ -14,6 +14,20 @@ import type { BotLevel, GameState } from '../types';
  * 74 percent against Easy (band 65-85), 50 against Normal (45-65), 37 against Hard (30-45), 20 against Very hard (15-30).
  */
 export const BOT_SLIPS: Record<BotLevel, number> = { kids: 0.75, normal: 0.25, hard: 0, veryHard: 0 };
+
+/**
+ * The rates of a complexity level where they differ from BOT_SLIPS (author 1.12: tune Easy and Very hard by level). Measured with
+ * `make sim-trudnosc`; BOT_TIER_RATES='{"realm":{"kids":0.5}}' (scripts/sim/botLevels.ts) tries others without editing the engine.
+ */
+export const BOT_SLIPS_BY_TIER: Record<string, Partial<Record<BotLevel, number>>> = {
+  // Measured 1.12 (200 games a cell, mean of the goals; bands 65-85 / 15-30). Without these: Easy 91-92 on Królestwo and Imperium, Very hard
+  // 12-16 from Wyprawa up. With them: Easy 77-81, Very hard 17-24 on every level.
+  expedition: { veryHard: 0.12 },
+  kingdom: { veryHard: 0.12 },
+  economy: { veryHard: 0.15 },
+  realm: { kids: 0.55, veryHard: 0.12 },
+  empire: { kids: 0.55, veryHard: 0.15 },
+};
 
 /** The level of the computer player who must act now, or null (a person, the automaton, the neutrals, a bot without a level: the old games). */
 export function actingBotLevel(state: GameState): BotLevel | null {
@@ -40,6 +54,6 @@ export function slipPick(state: GameState, place: string, n: number): number {
 /** Whether the bot acting now makes the worse choice at `place` this time. */
 export function slips(state: GameState, place: string): boolean {
   const level = actingBotLevel(state);
-  const rate = level ? BOT_SLIPS[level] : 0;
+  const rate = level ? BOT_SLIPS_BY_TIER[ruleTier(state.rules)]?.[level] ?? BOT_SLIPS[level] : 0;
   return rate > 0 && roll(state, place) < rate;
 }

@@ -4,7 +4,8 @@
 //   tiers (comma separated, the complexity levels): adventure (no growth), expedition (growth), kingdom, economy, realm, empire. A goal a tier does
 //   not have is left out (conquest from economy, relic only at empire). Example: npx tsx scripts/sim/botLevels.ts 60 control,conquest,relic medium realm,empire
 // Each cell (tier × goal × map × level) runs in its own process (SIM_WORKERS caps how many at once). A cell alone: BOT_CELL=goal:map:level:tier:games.
-// BOT_PROXY=hard: another stand-in. BOT_RATES=kids,normal,hard,veryHard: try other slip rates (BOT_SLIPS) without editing the engine.
+// BOT_PROXY=hard: another stand-in. BOT_RATES=kids,normal,hard,veryHard: try other slip rates (BOT_SLIPS) without editing the engine;
+// BOT_TIER_RATES='{"realm":{"kids":0.5}}' the rates of one complexity level (BOT_SLIPS_BY_TIER).
 
 import { execFile } from 'node:child_process';
 import { cpus } from 'node:os';
@@ -12,12 +13,14 @@ import { chooseAction } from '../../src/engine/ai';
 import { createGame, applyActionInPlace } from '../../src/engine/game';
 import { FACTION_HEROES, type MapSize } from '../../src/engine/data';
 import { Rng } from '../../src/engine/rng';
-import { BOT_SLIPS } from '../../src/engine/ai/slips';
+import { BOT_SLIPS, BOT_SLIPS_BY_TIER } from '../../src/engine/ai/slips';
 import { levelSettings, type BotLevel, type ObjectiveId, type SetupOptions } from '../../src/engine/types';
 
 const LEVELS: BotLevel[] = ['kids', 'normal', 'hard', 'veryHard'];
 const PROXY = (process.env.BOT_PROXY ?? 'normal') as BotLevel;
 if (process.env.BOT_RATES) process.env.BOT_RATES.split(',').forEach((r, i) => (BOT_SLIPS[LEVELS[i]] = Number(r)));
+// BOT_TIER_RATES='{"realm":{"kids":0.5}}': other rates of one complexity level (BOT_SLIPS_BY_TIER).
+if (process.env.BOT_TIER_RATES) for (const [t, r] of Object.entries(JSON.parse(process.env.BOT_TIER_RATES))) BOT_SLIPS_BY_TIER[t] = r as Partial<Record<BotLevel, number>>;
 const BANDS: Record<BotLevel, [number, number]> = { kids: [65, 85], normal: [45, 65], hard: [30, 45], veryHard: [15, 30] };
 const NAMES: Record<BotLevel, string> = { kids: 'Łatwy', normal: 'Normalny', hard: 'Trudny', veryHard: 'B. trudny' };
 
