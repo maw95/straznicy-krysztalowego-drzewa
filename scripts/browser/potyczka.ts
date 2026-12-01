@@ -20,10 +20,10 @@ try {
   await p.locator('.well select[aria-label="Kto gra"]').first().waitFor();
   console.log('players page shown:', await p.locator('[data-wizard-page="players"]').count());
   console.log('role columns:', await p.locator('[data-role-col] .role-col-head').allInnerTexts(), 'faction pickers:', await p.locator('[data-seat-factions]').count());
-  console.log('bot levels:', await p.locator('select[aria-label="Poziom bota"]').evaluateAll((els) => els.map((e) => (e as HTMLSelectElement).value)));
-  await p.locator('select[aria-label="Poziom bota"]').first().selectOption('kids');
+  console.log('bot levels:', await p.locator('[aria-label="Poziom bota"] [aria-checked="true"]').evaluateAll((els) => els.map((e) => e.getAttribute('data-level'))));
+  await p.locator('[aria-label="Poziom bota"]').first().locator('[data-level="kids"]').click();
   await p.locator('[data-add-seat="horde"]').click();
-  await p.locator('select[aria-label="Poziom bota"]').nth(1).selectOption('veryHard');
+  await p.locator('[aria-label="Poziom bota"]').nth(1).locator('[data-level="veryHard"]').click();
   await p.locator('[data-add-seat="dawn"]').click();
   console.log('columns:', await p.locator('[data-role-col]').evaluateAll((cols) => cols.map((c) => `${c.getAttribute('data-role-col')}: ${c.querySelectorAll('.seat-row').length}`)));
   await p.screenshot({ path: `.tmp/potyczka-${view}-stol.png` });

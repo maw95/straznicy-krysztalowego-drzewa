@@ -9,9 +9,10 @@ import { currentUser, fetchRanking, OnlineSession, savedToken, signIn, signOut, 
 import { useOnline } from '../online/useOnline';
 import { Logo, useCoverArt } from './Logo';
 import { asset, FACTION_RING, Frame, Portrait, Ribbon } from './common';
-import { BOARD_LEVELS, BOT_LEVEL_NAMES, BOT_LEVEL_TIPS, choice, LEVELS, openFactions, ROLE_NAMES, SEAT_TINT, SHAPE_NAMES, Tip } from './setupShared';
+import { BotLevelPicker } from './BotLevelPicker';
+import { BOARD_LEVELS, choice, LEVELS, openFactions, ROLE_NAMES, SEAT_TINT, SHAPE_NAMES } from './setupShared';
 import { NewGameWizard } from './NewGameWizard';
-import { BOT_LEVELS, type BotLevel, type Mode } from '../engine/types';
+import { type Mode } from '../engine/types';
 
 /** Links of the main menu that do not depend on the account. */
 export interface MenuLinks {
@@ -459,13 +460,7 @@ function RoomLobby({ session, room, me, online }: { session: OnlineSession; room
                   <option value="bot">Komputer</option>
                 </select>
               )}
-              {s.bot && room.mode === 'pvp' && room.digital && (owner && !locked ? (
-                <Tip text={BOT_LEVEL_TIPS[s.botLevel ?? 'normal']}>
-                  <select value={s.botLevel ?? 'normal'} aria-label="Poziom bota" onChange={(e) => updateSeat(i, { botLevel: e.target.value as BotLevel })}>
-                    {BOT_LEVELS.map((l) => <option key={l} value={l}>{BOT_LEVEL_NAMES[l]}</option>)}
-                  </select>
-                </Tip>
-              ) : <span style={{ color: 'var(--muted)' }}>{BOT_LEVEL_NAMES[s.botLevel ?? 'normal']}</span>)}
+              {s.bot && room.mode === 'pvp' && room.digital && <BotLevelPicker value={s.botLevel} seat={i} onChange={owner && !locked ? (botLevel) => updateSeat(i, { botLevel }) : undefined} />}
               <div style={{ display: 'flex', gap: 6 }}>
                 {(owner && !locked ? heroPool(s.faction, room.mode === 'pvp' && room.digital ? MAX_PVP_PLAYERS : room.seats.length) : [s.heroId]).map((h) => (
                   <button key={h} className="btn" title={UNITS[h].name} disabled={!owner || locked || takenBy(h, i)} onClick={() => updateSeat(i, { heroId: h })} style={{ background: 'none', border: 0, padding: 0 }}>

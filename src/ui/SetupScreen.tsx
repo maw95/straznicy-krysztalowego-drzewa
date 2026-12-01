@@ -7,7 +7,7 @@ import { MAX_TEAMS, raceOf, seatTable, SIDES_GOALS, TEAM_IDS, teamsOf } from '..
 import { readyMaps } from '../engine/customMaps';
 import { layerSwitches, resolveTier, withRuleset, type CustomLayer, type Tier } from '../engine/presets';
 import { blockReason, optionBlock, playersPerSide } from '../engine/blocks';
-import { arenaSetup, BOT_LEVELS, DEFAULT_RULES, levelSettings, type BattleMode, type BotLevel, type Level, type MapShape, type Controller, type Mode, type ObjectiveId, type SeatSetup, type SetupOptions } from '../engine/types';
+import { arenaSetup, DEFAULT_RULES, levelSettings, type BattleMode, type Level, type MapShape, type Controller, type Mode, type ObjectiveId, type SeatSetup, type SetupOptions } from '../engine/types';
 import { Logo, useCoverArt } from './Logo';
 import { asset, FACTION_RING, Frame, Portrait, Ribbon } from './common';
 import { UnitCard } from './UnitCard';
@@ -18,7 +18,8 @@ import { tutorialEnabled, setTutorialEnabled } from './Tutorial';
 import { autoFullscreen, fullscreenSupported, setAutoFullscreen } from './fullscreen';
 import { withTransition } from './motion';
 import { details } from './details';
-import { BOT_LEVEL_NAMES, BOT_LEVEL_TIPS, CrossIcon, defaultHeroes, DiceIcon, FactionDetails, openFactions, resolveRandomSeats, ROLE_NAMES, SEAT_TINT, Tip, TIPS, type SeatDraft } from './setupShared';
+import { BotLevelPicker } from './BotLevelPicker';
+import { CrossIcon, defaultHeroes, DiceIcon, FactionDetails, openFactions, resolveRandomSeats, ROLE_NAMES, SEAT_TINT, Tip, TIPS, type SeatDraft } from './setupShared';
 import { NewGameWizard } from './NewGameWizard';
 import { deleteNamedSave, listNamedSaves, type NamedSave } from './saves';
 import { readRun } from './expeditionRun';
@@ -271,13 +272,6 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
             <option value="human">Człowiek</option>
             <option value="bot">Bot</option>
           </select>
-          {levelsAtBots && s.controller === 'bot' && (
-            <Tip text={BOT_LEVEL_TIPS[s.botLevel ?? 'normal']}>
-              <select value={s.botLevel ?? 'normal'} aria-label="Poziom bota" data-bot-level={i} onChange={(e) => update(i, { botLevel: e.target.value as BotLevel })}>
-                {BOT_LEVELS.map((l) => <option key={l} value={l}>{BOT_LEVEL_NAMES[l]}</option>)}
-              </select>
-            </Tip>
-          )}
           {roleGoal && (
             <Tip text={`Przejdź do drużyny: ${ROLE_NAMES[roleGoal][s.faction === 'dawn' ? 'horde' : 'dawn']}`}>
               <button className="btn plate parch seat-swap" aria-label="Przejdź do drugiej drużyny" data-swap-seat={i} onClick={() => swapRole(i)}>⇄</button>
@@ -294,6 +288,7 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
             </Tip>
           )}
         </div>
+        {levelsAtBots && s.controller === 'bot' && <BotLevelPicker value={s.botLevel} seat={i} onChange={(botLevel) => update(i, { botLevel })} />}
         {((mode === 'pvp' && !roleGoal) || (arena && digital)) && (
           <div className="seat-picks" role="group" aria-label="Frakcja" data-seat-factions={i}>
             <Tip text="Losowa frakcja (i bohater): wylosuję ją przy starcie gry">

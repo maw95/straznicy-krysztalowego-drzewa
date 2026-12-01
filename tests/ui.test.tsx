@@ -14,6 +14,9 @@ import { LEGENDS } from '../src/engine/kingdom';
 import { UNITS } from '../src/engine/data';
 import { button, byText, clearDialogs, click, newGame, pick, setupUiTests } from './helpers/ui';
 
+/** A difficulty button of the wizard (not one of a bot's level icons at the seats, which carry the same names). */
+const wizardLevel = (c: ParentNode, label: string) => [...c.querySelectorAll('button')].find((b) => !b.closest('.bot-levels') && (b.querySelector('.opt-card-title')?.textContent === label || b.textContent?.trim() === label));
+
 setupUiTests();
 
 function startSolo(seed: number) {
@@ -91,12 +94,12 @@ describe('setup screen simplifications', () => {
     const { container } = render(<StrictMode><App /></StrictMode>);
     // The difficulty is chosen at each bot of the seats page (backlog 94), Normalny by default.
     const botLevel = async (doc: HTMLElement, value: string) => {
-      const sel = doc.querySelector('select[aria-label="Poziom bota"]') as HTMLSelectElement;
-      expect(sel.value).toBe('normal');
-      await act(async () => fireEvent.change(sel, { target: { value } }));
+      const group = doc.querySelector('[role="radiogroup"][aria-label="Poziom bota"]') as HTMLElement;
+      expect(group.querySelector('[aria-checked="true"]')?.getAttribute('data-level')).toBe('normal');
+      await act(async () => fireEvent.click(group.querySelector(`[data-level="${value}"]`)!));
     };
     await newGame(container, 'Potyczka', 'Przygoda', 'Dalej →');
-    expect(pick(container, 'Trudny')).toBeUndefined();
+    expect(wizardLevel(container, 'Trudny')).toBeUndefined();
     await botLevel(container, 'hard');
     await click(container, 'Rozpocznij grę');
     let game = (window as any).__game;
@@ -125,7 +128,7 @@ describe('setup screen simplifications', () => {
     cleanup();
     const third = render(<StrictMode><App /></StrictMode>).container;
     await newGame(third, 'Potyczka', 'Spacer', 'Dalej →');
-    expect(pick(third, 'Łatwy')).toBeUndefined();
+    expect(wizardLevel(third, 'Łatwy')).toBeUndefined();
     await click(third, 'Rozpocznij grę');
     game = (window as any).__game;
     expect(game.setup.battleMode).toBe('board');

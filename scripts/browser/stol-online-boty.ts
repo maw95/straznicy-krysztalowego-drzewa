@@ -22,9 +22,9 @@ try {
   console.log('summary:', await p.locator('[data-table-summary]').innerText());
   await p.getByLabel('Kto gra').nth(1).selectOption('bot');
   await p.waitForTimeout(500);
-  await p.getByLabel('Poziom bota').selectOption('kids');
+  await p.locator('[aria-label="Poziom bota"] [data-level="kids"]').click();
   await p.waitForTimeout(500);
-  console.log('bot level after the server echo:', await p.getByLabel('Poziom bota').inputValue());
+  console.log('bot level after the server echo:', await p.locator('[aria-label="Poziom bota"] [aria-checked="true"]').getAttribute('data-level'));
   await p.getByRole('button', { name: 'Zajmij miejsce' }).first().click();
   await p.waitForTimeout(800);
   await p.screenshot({ path: '.tmp/stol-online-boty.png' });
