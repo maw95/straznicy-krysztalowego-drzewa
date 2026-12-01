@@ -6,6 +6,7 @@
 // Entries of tables not in this run are kept. One probe alone: TUNE_PROBE=<cell json>:<step>:<games> prints the Przymierza wins.
 // The target: 45-55 percent for the Przymierze (draws count a half); a table that cannot reach it keeps the nearest step (see the comments in the file).
 
+import './override';
 import { execFile } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { cpus } from 'node:os';
