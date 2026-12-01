@@ -75,6 +75,11 @@ describe('three and four sides', () => {
   it('the last side with a living hero wins', () => {
     const s = createGame(game(3, { objective: 'control' }));
     for (const h of Object.values(s.heroes)) if (h.faction !== 'third') h.alive = false;
+    // a side that holds a settlement can still buy a hero back (levels Królestwo and Imperium)
+    if (s.rules.realm) {
+      expect(applyAction(s, { type: 'endTurn' }).phase).not.toBe('over');
+      for (const x of Object.values(s.kingdom?.settlements ?? {})) if (x.owner !== 'third') x.owner = 'third';
+    }
     // any end of a turn re-reads the victory conditions
     const over = applyAction(s, { type: 'endTurn' });
     expect(over.phase).toBe('over');

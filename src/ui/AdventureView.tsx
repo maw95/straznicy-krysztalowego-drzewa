@@ -1,7 +1,7 @@
 import { raceOf } from '../engine/teams';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { MAX_HEX_W, useMapZoom } from './mapZoom';
-import { heroLabel } from '../engine/realm';
+import { awaitsRansom, heroLabel, mayRansom, ransomPrice } from '../engine/realm';
 import { shardsOf, shardTotal } from '../engine/empire';
 import { MAGIC, manaOf, maxMana, portalTarget, SPELLS } from '../engine/magic';
 import { FACTION_NAMES, itemDef, UNITS, type FactionId, type ItemKind, type TeamId } from '../engine/data';
@@ -62,7 +62,7 @@ export interface LootFloat {
 export function reachablePaths(state: GameState): Map<HexKey, { cost: number; path: HexKey[]; hostile: boolean }> {
   const hero = activeHero(state);
   const out = new Map<HexKey, { cost: number; path: HexKey[]; hostile: boolean }>();
-  if (!hero || state.phase !== 'adventure') return out;
+  if (!hero || state.phase !== 'adventure' || !hero.alive) return out;
   // A reserve hero coming in: any of its entry hexes, one click each (not in a turn already spent on a battle).
   if (hero.entering) {
     if (state.turnBattleDone) return out;
@@ -663,6 +663,23 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
               </div>
             );
           })()}
+          {hero && viewer && hero.faction === viewer && !hero.alive && awaitsRansom(state, hero) && (() => {
+            // Levels Królestwo and Imperium: the fallen main hero's turn, while its side holds a settlement.
+            const own = Object.values(state.kingdom?.settlements ?? {}).filter((x) => x.owner === viewer);
+            const tavern = own.find((x) => (x.buildings.tavern ?? 0) >= 1);
+            return (
+              <div className="plate parch" data-exile style={{ padding: '6px 10px', display: 'flex', flexDirection: 'column', gap: 4 }}>
+                <b style={{ fontSize: 14, color: '#6B4A22', letterSpacing: 1 }}>BOHATER POLEGŁ</b>
+                <div style={{ fontSize: 15 }}>{mayRansom(state, hero) ? `Wykup go w karczmie za ${ransomPrice(hero)} zł albo najmij dowódcę.` : `Wykup w karczmie będzie możliwy od następnej rundy (${ransomPrice(hero)} zł).`}</div>
+                <div style={{ fontSize: 15 }}>{tavern ? 'Dopóki masz osadę, Twoja strona jest w grze.' : 'Najpierw zbuduj karczmę w swojej osadzie (wymaga Targu).'}</div>
+                {canAct && (tavern ?? own[0]) && (
+                  <button className="btn prim" data-exile-open style={{ padding: '4px 12px', fontSize: 16 }} onClick={() => setSettlementOpen((tavern ?? own[0]).id)}>
+                    {tavern ? `Karczma w osadzie ${tavern.name}` : `Osada ${own[0].name}`}
+                  </button>
+                )}
+              </div>
+            );
+          })()}
           {state.kingdom && viewer && (() => {
             const mine = Object.values(state.kingdom.settlements).filter((x) => x.owner === viewer && state.tiles[x.at]?.revealed);
             const here = hero && hero.faction === viewer ? settlementAt(state, hero.pos) : undefined;
@@ -782,7 +799,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
       </Modal>
       <Modal open={settlementOpen !== null} onClose={() => setSettlementOpen(null)}>
         {settlementOpen && viewer && state.kingdom?.settlements[settlementOpen] && (
-          <SettlementDialog state={state} settlementId={settlementOpen} faction={viewer} onAction={onAction} onClose={() => setSettlementOpen(null)} />
+          <SettlementDialog state={state} settlementId={settlementOpen} faction={viewer} onAction={onAction} onClose={() => setSettlementOpen(null)} startWith={hero && !hero.alive && (state.kingdom?.settlements[settlementOpen]?.buildings.tavern ?? 0) >= 1 ? 'tavern' : undefined} />
         )}
       </Modal>
       <Modal open={Boolean(state.kingdom?.chest) && canAct && Boolean(viewer)}>

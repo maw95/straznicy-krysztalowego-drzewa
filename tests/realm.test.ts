@@ -167,10 +167,37 @@ describe('level 5: a fallen commander', () => {
     expect(s.heroes.dawnKnight.pos).toBe(home(s).at);
   });
 
-  it('cannot be bought back once the main hero is dead', () => {
-    const s = endRound(fallen());
+  it('a side whose heroes have all fallen stays in while it holds a settlement, and buys them back in the turn of its main hero', () => {
+    let s = fallen();
+    const main = s.heroes.goldDragon;
+    main.alive = false;
+    main.fallen = s.round;
+    s = endRound(s);
+    expect(s.phase).not.toBe('over');
+    expect(s.turnOrder).toContain('goldDragon');
+    while (activeHero(s)!.faction !== 'dawn') s = pass(s);
+    expect(activeHero(s)!.id).toBe('goldDragon');
+    // In that turn the player may only buy a hero back, hire or build.
+    expect(() => applyAction(s, { type: 'moveHero', to: Object.keys(s.tiles)[0] })).toThrow(/poległ/);
+    expect(mayRansom(s, s.heroes.goldDragon)).toBe(true);
+    expect(ransomPrice(s.heroes.goldDragon)).toBeGreaterThan(ransomPrice(s.heroes.dawnKnight));
+    s.kingdom!.gold.dawn = 60;
+    s = applyAction(s, { type: 'kingdomRansom', settlementId: home(s).id, heroId: 'goldDragon' });
+    expect(s.heroes.goldDragon.alive).toBe(true);
+    expect(s.heroes.goldDragon.pos).toBe(home(s).at);
+    expect(s.movePoints).toBe(0);
+    expect(s.kingdom!.gold.dawn).toBe(60 - ransomPrice(s.heroes.goldDragon));
+    s = applyAction(s, { type: 'kingdomRansom', settlementId: home(s).id, heroId: 'dawnKnight' });
+    expect(s.heroes.dawnKnight.alive).toBe(true);
+  });
+
+  it('a side without living heroes and without a settlement loses', () => {
+    let s = fallen();
     s.heroes.goldDragon.alive = false;
-    expect(mayRansom(s, s.heroes.dawnKnight)).toBe(false);
+    for (const x of Object.values(s.kingdom!.settlements)) if (x.owner === 'dawn') x.owner = 'horde';
+    s = pass(s);
+    expect(s.phase).toBe('over');
+    expect(s.winner).toBe('horde');
   });
 });
 

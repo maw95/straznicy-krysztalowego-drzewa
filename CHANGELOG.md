@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Królestwo i Imperium: śmierć bohatera nie kończy gry. Poległego bohatera, także głównego, wykupuje się w karczmie ile razy trzeba (główny: 8 zł + 3 zł za poziom, dowódca jak dotąd), a strona bez żywych bohaterów gra dalej, dopóki ma osadę. W celu Punkty kontrolne trzeba utrzymać przewagę o 2 rundy dłużej.
 - Dzikie Stada: skok z Ostoi Wędrówek do osady bez Ostoi działa (kończył się błędem, także u gracza komputerowego).
 - Wersja angielska: przetłumaczone kilkanaście tekstów, które zostawały po polsku (m.in. dochód surowców, postęp poziomu bohatera, opis zdobywania PD, komunikaty w bitwie i przy stole).
 - Gra po polsku wczytuje się szybciej: słownik angielski (ok. 0,9 MB) pobiera się teraz tylko przy języku angielskim. Gra zainstalowana jako aplikacja (PWA) rejestruje tryb offline także przy wolnym wczytywaniu.

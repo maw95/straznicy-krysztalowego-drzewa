@@ -8,7 +8,7 @@ import { FACTION_NAMES, UNITS, type FactionId, type TeamId } from '../engine/dat
 import { artifactBill, fenceSellPrice, BUILDING_NAMES, BUILDING_TEXTS, buildBlock, buildCost, buildingLevel, buildingsFor, canPay, forgeLevel, goldOf, hasUnit, healPrice, incomeOf, refugeHere, refugeTargets, RUNE_NAMES, RUNES, runeBlock, runesOf, KINGDOM, marketStock, mayRecruit, recruitsOf, needsDwelling, dwellingOf, dwellingReady, DWELLING_COST, DWELLING_NAMES, DWELLING_TEXTS, resOf, spellPrice, tradeBuyPrice, tradeSellPrice, type BuildingId } from '../engine/kingdom';
 import { costText, ECONOMY, RESOURCE_IDS, RESOURCE_TITLES, SIEGE, type Cost } from '../engine/economy';
 import { ARTIFACT_BY_ID, packOf, RARITY_NAMES, SETS } from '../engine/sites';
-import { ARCHETYPE_NAMES, archetypeOf, commanderOf, freeCommanders, heroLabel, mayRansom, ransomPrice, REALM } from '../engine/realm';
+import { ARCHETYPE_NAMES, archetypeOf, commanderOf, fallenOf, freeCommanders, heroLabel, mayRansom, ransomPrice, REALM } from '../engine/realm';
 import { levelOf } from '../engine/growth';
 import { FACTION_MECHANICS, mayBuildSpark, shardsOf, shardTotal, SPARK_NAMES, SPARK_TEXTS } from '../engine/empire';
 import { MAGIC, manaOf, maxMana, SPELLS, towerSpells } from '../engine/magic';
@@ -100,12 +100,12 @@ function DetailPlate({ id, picture, title, text, note, card, cost, action, lore,
   );
 }
 
-export function SettlementDialog({ state, settlementId, faction, onAction, onClose }: { state: GameState; settlementId: string; faction: TeamId; onAction: (a: Action) => void; onClose: () => void }) {
+export function SettlementDialog({ state, settlementId, faction, onAction, onClose, startWith }: { state: GameState; settlementId: string; faction: TeamId; onAction: (a: Action) => void; onClose: () => void; /** A building whose window opens at once (the tavern for a fallen hero's ransom). */ startWith?: BuildingId }) {
   const compact = useMedia(COMPACT_QUERY);
   const s = state.kingdom!.settlements[settlementId];
   // A click on a building opens a page of this screen (the barracks, the Rada Osady with the tree of buildings) or a modal (everything else); Esc comes back to the landscape first.
   const [view, setView] = useState<'town' | 'tree' | 'barracks'>('town');
-  const [modal, setModal] = useState<string | null>(null);
+  const [modal, setModal] = useState<string | null>(startWith ?? null);
   const [hover, setHover] = useState<string | null>(null);
   const [pick, setPick] = useState<string | null>(null);
   useEffect(() => {
@@ -182,7 +182,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
 
   // Level 4: the garrison. The hero standing in the settlement leaves supports to guard it or takes them back (the slots in the bottom bar).
   const garrison = s.garrison ?? [];
-  const heroHere = Boolean(buyer && buyer.pos === s.at);
+  const heroHere = Boolean(buyer?.alive && buyer.pos === s.at);
   const garrisonRule = `Garnizon broni osady pod nieobecność bohatera: wróg musi go pokonać, żeby ją zająć, a w bitwie dowodzi nim właściciel osady. Maksymalnie ${SIEGE.garrisonMax} jednostki. Zostawiasz je i zabierasz, stojąc w osadzie${heroHere ? '' : ' (teraz nie stoi tu bohater, którego jest tura)'}.`;
   const garrisonPanel = state.rules.economy ? (
     <div className="sb-garrison" data-garrison title={garrisonRule}>
@@ -337,14 +337,27 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
     }
     if (b === 'tavern') {
       const mine = commanderOf(state, buyer?.playerId ?? null);
+      const main = fallenOf(state, buyer?.playerId ?? null).find((h) => !h.secondary);
       return (
         <div data-panel="tavern" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          {main && (
+            <div data-fallen-main style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
+              <Portrait unitId={main.id} size={52} dim />
+              <div style={{ flex: 1 }}>
+                <b>{heroLabel(main)}</b> <span style={{ fontSize: 13, color: '#6B4A22' }}>{`poziom ${levelOf(main)} · bohater główny`}</span>
+                <div style={{ fontSize: 14 }}>{mayRansom(state, main) ? 'Poległ. Możesz go wykupić: zachowa poziom, umiejętności i czary, artefakty stracił.' : 'Poległ. Wykup będzie możliwy od następnej rundy.'}</div>
+              </div>
+              <button className="btn prim" data-ransom={main.id} disabled={!mayRansom(state, main) || gold < ransomPrice(main)} onClick={() => act({ type: 'kingdomRansom', settlementId: s.id, heroId: main.id })} style={{ padding: '3px 14px', fontSize: 16 }}>
+                Wykup (<StatText text={`${ransomPrice(main)} zł`} />)
+              </button>
+            </div>
+          )}
           {mine ? (
             <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
               <Portrait unitId={mine.id} size={52} dim={!mine.alive} />
               <div style={{ flex: 1 }}>
                 <b>{heroLabel(mine)}</b> <span style={{ fontSize: 13, color: '#6B4A22' }}>poziom {levelOf(mine)} · {ARCHETYPE_NAMES[archetypeOf(mine.id) ?? 'warrior']}</span>
-                <div style={{ fontSize: 14 }}>{mine.alive ? 'Twój dowódca jest w drodze. Gracz prowadzi jednego dowódcę.' : mayRansom(state, mine) ? 'Poległ. Możesz go wykupić: zachowa poziom i umiejętności, artefakty stracił.' : 'Poległ. Wykup będzie możliwy od następnej rundy, o ile żyje Twój główny bohater.'}</div>
+                <div style={{ fontSize: 14 }}>{mine.alive ? 'Twój dowódca jest w drodze. Gracz prowadzi jednego dowódcę.' : mayRansom(state, mine) ? 'Poległ. Możesz go wykupić: zachowa poziom i umiejętności, artefakty stracił.' : 'Poległ. Wykup będzie możliwy od następnej rundy.'}</div>
               </div>
               {!mine.alive && (
                 <button className="btn prim" data-ransom={mine.id} disabled={!mayRansom(state, mine) || gold < ransomPrice(mine)} onClick={() => act({ type: 'kingdomRansom', settlementId: s.id, heroId: mine.id })} style={{ padding: '3px 14px', fontSize: 16 }}>

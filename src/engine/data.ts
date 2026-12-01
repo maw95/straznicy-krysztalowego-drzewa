@@ -529,6 +529,8 @@ export const CONTROL = {
   centreWeight: 2,
   /** Extra rounds in a row the Przymierze needs: it moves first in a round, so it reaches the middle first (a side that holds the middle from its first turn would otherwise win too often). */
   dawnExtraRounds: 1,
+  /** Extra rounds in a row on the levels Królestwo and Imperium, where a fallen hero comes back (author 1.12, backlog 105: longer games). */
+  realmExtraRounds: 2,
   roundsToWin: { short: 3, medium: 3, long: 4, veryLong: 5, huge: 6, giant: 7 } as Record<MapSize, number>,
 };
 

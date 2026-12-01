@@ -67,7 +67,7 @@ import { objectiveOf, OBJECTIVES } from './objectives';
 import { fireStory } from './story';
 import { ARENA_POOL, bestLevel, buildingLevel, collectIncome, isAutomaton, enterPlace, forgeLevel, garrisonAt, initKingdom, kingdomAction, supportSlots } from './kingdom';
 import { ECONOMY } from './economy';
-import { commanderFalls } from './realm';
+import { awaitsRansom, heroFalls, mayComeBack } from './realm';
 import { ARENA_SPELL_PICKS, ARENA_SPELL_POOL, battleSpell, mapSpell, regenMana, SPELL_VALUE, SPELLS, START_SPELLS, type SpellId } from './magic';
 import { HERO_TYPES, specialtyOf } from './heroTypes';
 import { EMPIRE, FACTION_MECHANICS, hasSpark, loseShards, mechanicLevel, summedLevel } from './empire';
@@ -479,16 +479,16 @@ export function computeTurnOrder(state: GameState): string[] {
   const heroes = Object.values(state.heroes);
   const seatOrder = (h: HeroState) => (h.playerId ? state.players.findIndex((p) => p.id === h.playerId) : AUTOMATON_SEAT);
   // A commander plays right after its player's main hero (the player switches between them freely, `switchHero`), so the order is made of the
-  // other heroes; a fallen main hero whose commander lives keeps its place for the commander.
+  // other heroes; a fallen main hero whose commander lives keeps its place for the commander, and one that awaits its ransom keeps it for itself.
   const commander = (h: HeroState) => heroes.find((c) => c.secondary && c.alive && c.playerId && c.playerId === h.playerId);
-  const sides = teamsOf(state).map((t) => heroes.filter((h) => h.faction === t && !h.secondary && (h.alive || commander(h))).sort((a, b) => seatOrder(a) - seatOrder(b)));
+  const sides = teamsOf(state).map((t) => heroes.filter((h) => h.faction === t && !h.secondary && (h.alive || commander(h) || awaitsRansom(state, h))).sort((a, b) => seatOrder(a) - seatOrder(b)));
   const order: HeroState[] = [];
   if (state.setup.mode === 'coop') order.push(...sides.flat());
   // Turns alternate between the teams: the first hero of each, then the second of each, and so on.
   else for (let i = 0; i < Math.max(...sides.map((s) => s.length)); i++) for (const side of sides) if (side[i]) order.push(side[i]);
   return order.flatMap((h) => {
     const c = commander(h);
-    return [...(h.alive ? [h.id] : []), ...(c ? [c.id] : [])];
+    return [...(h.alive || (!c && awaitsRansom(state, h)) ? [h.id] : []), ...(c ? [c.id] : [])];
   });
 }
 
@@ -964,8 +964,8 @@ function arriveAt(state: GameState, hero: HeroState) {
 
 function endTurn(state: GameState) {
   if (state.phase !== 'adventure') throw new Error('Najpierw zakończ bitwę.');
-  if (activeHero(state)?.offer) throw new Error('Najpierw wybierz umiejętność.');
-  if (activeHero(state)?.treasurePick) throw new Error('Najpierw wybierz skarb.');
+  if (activeHero(state)?.alive && activeHero(state)?.offer) throw new Error('Najpierw wybierz umiejętność.');
+  if (activeHero(state)?.alive && activeHero(state)?.treasurePick) throw new Error('Najpierw wybierz skarb.');
   // A reserve that could have come in but did not choose takes the first of its hexes.
   // (One that took over a turn already spent on a battle waits for its own next turn.)
   const hero = activeHero(state);
@@ -991,7 +991,7 @@ function advanceTurn(state: GameState) {
       if (state.phase === 'over') return;
     }
     const hero = activeHero(state);
-    if (hero && hero.alive) break;
+    if (hero && (hero.alive || awaitsRansom(state, hero))) break;
     if (!state.turnOrder.some((id) => state.heroes[id].alive)) {
       checkVictory(state);
       if (state.phase === 'over') return;
@@ -1083,7 +1083,7 @@ function checkVictory(state: GameState) {
   // More than two teams: the last team with a living hero wins (a team without one is out; an Eliksir Odrodzenia needs a living hero to drink it).
   const teams = teamsOf(state);
   if (teams.length > 2) {
-    const standing = teams.filter((t) => Object.values(state.heroes).some((h) => h.faction === t && h.alive));
+    const standing = teams.filter((t) => Object.values(state.heroes).some((h) => h.faction === t && h.alive) || mayComeBack(state, t));
     if (standing.length === 1) finish(state, standing[0], 'Wszyscy pozostali bohaterowie polegli.');
     else if (!standing.length) finishDraw(state, 'Wszyscy bohaterowie polegli.');
     return;
@@ -1093,7 +1093,7 @@ function checkVictory(state: GameState) {
   if (evenRivalry(state, objectiveOf(state))) {
     const fallen = teams.filter((t) => {
       const own = Object.values(state.heroes).filter((h) => h.faction === t);
-      return own.length > 0 && own.every((h) => !h.alive);
+      return own.length > 0 && own.every((h) => !h.alive) && !mayComeBack(state, t);
     });
     if (fallen.length === 1) finish(state, other(fallen[0]), 'Wszyscy bohaterowie przeciwnika polegli.');
     else if (fallen.length === 2) finish(state, state.lastBattle?.winner === 'dawn' ? 'dawn' : 'horde', 'Ostatni bohaterowie obu stron polegli w jednej bitwie.');
@@ -1102,7 +1102,7 @@ function checkVictory(state: GameState) {
   // Przymierze wins only with its goal. When all its heroes are dead it can no longer
   // carry crystals or hold points, so the Horde wins (an Eliksir Odrodzenia needs a living hero to drink it).
   const dawn = Object.values(state.heroes).filter((h) => h.faction === 'dawn');
-  if (dawn.length && dawn.every((h) => !h.alive)) finish(state, 'horde', 'Wszyscy bohaterowie Przymierza polegli.');
+  if (dawn.length && dawn.every((h) => !h.alive) && !mayComeBack(state, 'dawn')) finish(state, 'horde', 'Wszyscy bohaterowie Przymierza polegli.');
 }
 
 function useMapItem(state: GameState, itemId: string, targets: HexKey[] | undefined, unitId: string | undefined) {
@@ -1361,10 +1361,11 @@ function finalizeBattle(state: GameState) {
     const rival = state.heroes[(id === b.attackerHero ? b.defenderHero : b.attackerHero) ?? ''] ?? null;
     loseShards(state, h, rival, b.mapHex);
   }
-  // Level 5: a commander that fell keeps its level but loses what it carried (the winner has taken its share above).
+  // Level 5: a fallen commander, and a fallen main hero of a side that can come back, keep their level but lose what they carried (the winner has
+  // taken its share above).
   for (const id of [b.attackerHero, b.defenderHero]) {
     const h = id ? state.heroes[id] : null;
-    if (h?.secondary && !h.alive && h.fallen === undefined) commanderFalls(state, h);
+    if (h && !h.alive && h.fallen === undefined && h.playerId && (h.secondary || mayComeBack(state, h.faction))) heroFalls(state, h);
   }
   state.lastBattle = battleReport(state, b);
   state.battle = null;
@@ -1615,10 +1616,15 @@ export function applyAction(prev: GameState, action: Action): GameState {
  * Applies one action to `state` itself and returns it. Faster than applyAction (no copy), for
  * code that owns the state; when the action is refused the state may be left half changed.
  */
+/** What the player of a fallen hero awaiting its ransom may do in its turn. */
+const EXILE_ACTIONS: readonly string[] = ['kingdomRansom', 'kingdomHire', 'kingdomBuild', 'endTurn'];
+
 export function applyActionInPlace(state: GameState, action: Action): GameState {
   if (state.phase === 'over') throw new Error('Gra się zakończyła.');
   // A chest opened: the choice (artifact or gold) comes first.
   if (state.kingdom?.chest && action.type !== 'chestTake' && state.phase === 'adventure') throw new Error('Najpierw wybierz zawartość skrzyni.');
+  // The turn of a fallen hero awaiting its ransom: the player may only buy a hero back, hire a commander or build (a tavern), then end the turn.
+  if (state.phase === 'adventure' && awaitsRansom(state, activeHero(state)) && !EXILE_ACTIONS.includes(action.type)) throw new Error('Twój bohater poległ: wykup go w karczmie albo zakończ turę.');
   switch (action.type) {
     case 'kingdomBuild':
     case 'kingdomRecruit':

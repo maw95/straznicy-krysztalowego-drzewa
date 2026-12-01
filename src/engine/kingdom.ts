@@ -17,7 +17,7 @@ import { advantagedFaction, computerFaction, isDigital, type Action, type Crysta
 import { circleSpells, MAGIC, SPELL_CIRCLES, SPELLS, towerSpells, type SpellId } from './magic';
 import { HERO_TYPES } from './heroTypes';
 import { FACTION_MECHANICS, isUnavailable, mayBuildSpark, mechanicLevel, pickUpShard, placeShards, shardCollector, SPARK_NAMES, spendShards, summedLevel } from './empire';
-import { commanderOf, freeCommanders, heroLabel, mayRansom, ransomPrice, REALM } from './realm';
+import { awaitsRansom, commanderOf, fallenOf, freeCommanders, heroLabel, mayRansom, ransomPrice, REALM } from './realm';
 
 export type BuildingId = 'barracks' | 'market' | 'hospital' | 'treasury' | 'forge' | 'walls' | 'tavern' | 'magic' | 'spark' | 'shrine' | 'nursery' | 'grove' | 'bloodPit' | 'plunder' | 'wolfDen' | 'hoofStone' | 'pastures' | 'refuge' | 'barrow' | 'ossuary' | 'bellTower' | 'shieldHall' | 'runeForge' | 'deepMine' | 'frostPalace' | 'crystalGrotto' | 'blizzardTower' | 'trapWorkshop' | 'fence' | 'smugglerTrails' | 'mirageHall' | 'caravanRoad' | 'sandGate' | 'myceliumHeart' | 'mushroomGarden' | 'tunnels' | 'tideTemple' | 'pearlBanks' | 'lighthouse';
 
@@ -760,7 +760,7 @@ function serviceSettlement(state: GameState, id: string): { s: Settlement; hero:
   const hero = state.phase === 'adventure' ? state.heroes[state.turnOrder[state.turnIndex]] : undefined;
   const s = k?.settlements[id];
   if (!k || !s) throw new Error('Nie ma takiej osady.');
-  if (!hero?.alive) throw new Error('Teraz nie ma bohatera w turze.');
+  if (!hero || (!hero.alive && !awaitsRansom(state, hero))) throw new Error('Teraz nie ma bohatera w turze.');
   // Shopping needs no walk: the settlement only has to be the faction's (the active hero is the buyer of artifacts).
   if (s.owner !== hero.faction) throw new Error('Ta osada nie należy do twojej frakcji.');
   return { s, hero };
@@ -1121,15 +1121,22 @@ export function kingdomAction(state: GameState, action: Action): void {
       const { s, hero } = serviceSettlement(state, action.settlementId);
       if (buildingLevel(s, 'tavern') < 1) throw new Error('W tej osadzie nie ma karczmy.');
       const fallen = state.heroes[action.heroId];
-      if (!fallen?.secondary || fallen.playerId !== hero.playerId) throw new Error('To nie jest twój dowódca.');
-      if (!mayRansom(state, fallen)) throw new Error(fallen.alive ? 'Ten dowódca żyje.' : 'Tego dowódcy nie da się teraz wykupić.');
+      if (!fallen?.playerId || fallen.playerId !== hero.playerId) throw new Error('To nie jest twój bohater.');
+      if (!mayRansom(state, fallen)) throw new Error(fallen.alive ? 'Ten bohater żyje.' : 'Tego bohatera nie da się teraz wykupić.');
       const price = ransomPrice(fallen);
+      if (state.kingdom!.gold[hero.faction] < price) throw new Error('Brakuje złota na wykup.');
       pay(state, hero.faction, price);
       fallen.alive = true;
       delete fallen.fallen;
       fallen.crystals = [];
       standIn(state, fallen, s.at);
-      log(state, 'info', `${FACTION_NAMES[raceOf(state, hero.faction)]} wykupuje dowódcę: ${heroLabel(fallen)} (${price} zł). Rusza od następnej rundy.`);
+      // Bought back in its own turn: it stands in the settlement and moves from the next round.
+      if (fallen.id === hero.id) {
+        state.movePoints = 0;
+        state.turnBattleDone = true;
+      }
+      const side = FACTION_NAMES[raceOf(state, hero.faction)];
+      log(state, 'info', fallen.secondary ? `${side} wykupuje dowódcę: ${heroLabel(fallen)} (${price} zł). Rusza od następnej rundy.` : `${side} wykupuje bohatera: ${heroLabel(fallen)} (${price} zł). Rusza od następnej rundy.`);
       break;
     }
     case 'kingdomGarrison': {
@@ -1384,9 +1391,35 @@ export function botWantsHut(state: GameState, hero: HeroState, hex: HexKey): boo
 }
 
 /** The kingdom's part of a bot's turn: open a chest, then shop where the hero stands. */
+/**
+ * A bot's turn while its main hero awaits the ransom: buy back the main hero, else the commander, else hire one; without a tavern it raises one
+ * (the market first). Otherwise it saves its gold (null: the turn ends).
+ */
+function exileBotAction(state: GameState, hero: HeroState): Action | null {
+  const gold = state.kingdom!.gold[hero.faction];
+  const own = settlementsOf(state, hero.faction);
+  const tavern = own.find((s) => buildingLevel(s, 'tavern') >= 1);
+  if (tavern) {
+    for (const h of fallenOf(state, hero.playerId)) if (mayRansom(state, h) && gold >= ransomPrice(h)) return { type: 'kingdomRansom', settlementId: tavern.id, heroId: h.id };
+    const free = freeCommanders(state, hero.faction);
+    const anyReady = fallenOf(state, hero.playerId).some((h) => mayRansom(state, h));
+    if (!anyReady && !commanderOf(state, hero.playerId) && free.length && gold >= REALM.hireGold) return { type: 'kingdomHire', settlementId: tavern.id, unitId: free[0] };
+    return null;
+  }
+  for (const s of own) {
+    for (const b of ['tavern', 'market'] as BuildingId[]) {
+      const price = buildCost(state, s, b);
+      if (price && !buildBlock(s, b) && canPay(state, hero.faction, price)) return { type: 'kingdomBuild', settlementId: s.id, building: b };
+    }
+  }
+  return null;
+}
+
 export function kingdomBotAction(state: GameState, hero: HeroState): Action | null {
   const k = state.kingdom;
   if (!k) return null;
+  // A fallen hero's turn: only the ransom (a commander bought back in it leaves nothing more to do).
+  if (!hero.alive) return awaitsRansom(state, hero) ? exileBotAction(state, hero) : null;
   if (k.chest) return { type: 'chestTake', what: 'artifact' };
   if (botWantsHut(state, hero, hero.pos)) return { type: 'hutDeliver' };
   // Set pieces in the backpack: wear one when it brings the best set a piece closer (strictly, so the bot never swaps back and forth).
@@ -1442,6 +1475,8 @@ export function kingdomBotAction(state: GameState, hero: HeroState): Action | nu
   if (state.rules.realm && hero.playerId) {
     const tavern = settlementsOf(state, hero.faction).find((s) => buildingLevel(s, 'tavern') >= 1);
     const mine = commanderOf(state, hero.playerId);
+    const main = fallenOf(state, hero.playerId).find((h) => !h.secondary);
+    if (tavern && main && mayRansom(state, main) && k.gold[hero.faction] >= ransomPrice(main)) return { type: 'kingdomRansom', settlementId: tavern.id, heroId: main.id };
     if (tavern && mine && mayRansom(state, mine) && k.gold[hero.faction] >= ransomPrice(mine)) return { type: 'kingdomRansom', settlementId: tavern.id, heroId: mine.id };
     const free = freeCommanders(state, hero.faction);
     if (tavern && !mine && !hero.secondary && free.length && k.gold[hero.faction] >= REALM.hireGold + 2) return { type: 'kingdomHire', settlementId: tavern.id, unitId: free[(state.setup.seed + state.players.findIndex((p) => p.id === hero.playerId)) % free.length] };

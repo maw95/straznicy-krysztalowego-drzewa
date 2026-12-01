@@ -927,6 +927,8 @@ function plainAdventureAction(state: GameState): Action {
     // A bot of a lower level now and then lets a purchase go (ai/slips.ts); the chest and the rest are never skipped.
     if (shopping && !(PURCHASES.includes(shopping.type) && slips(state, 'shop'))) return shopping;
   } else if (state.kingdom?.chest) return { type: 'chestTake', what: 'artifact' };
+  // A fallen hero awaiting its ransom has nothing more to do this turn.
+  if (!hero.alive) return { type: 'endTurn' };
   // A level up first: the skill the bots like best of the three offered.
   if (hero.treasurePick) {
     const ranked = [...hero.treasurePick.kinds].sort((x, y) => (DRAFT_VALUE[y] ?? 0) - (DRAFT_VALUE[x] ?? 0) || (x < y ? -1 : 1));

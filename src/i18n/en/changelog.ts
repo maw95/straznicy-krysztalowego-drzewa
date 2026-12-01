@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Królestwo i Imperium: śmierć bohatera nie kończy gry. Poległego bohatera, także głównego, wykupuje się w karczmie ile razy trzeba (główny: 8 zł + 3 zł za poziom, dowódca jak dotąd), a strona bez żywych bohaterów gra dalej, dopóki ma osadę. W celu Punkty kontrolne trzeba utrzymać przewagę o 2 rundy dłużej.": "Kingdom and Empire: a hero's death no longer ends the game. A fallen hero, the main one too, is bought back in the tavern as often as needed (main hero: 8 gold + 3 per level, commander as before), and a side without living heroes plays on while it holds a settlement. In the Control points goal the advantage has to be held 2 rounds longer.",
   "Dzikie Stada: skok z Ostoi Wędrówek do osady bez Ostoi działa (kończył się błędem, także u gracza komputerowego).": "Wild Herds: the jump from the Refuge of the Wanderings to a settlement without a Refuge works (it ended with an error, for the computer player too).",
   "Wersja angielska: przetłumaczone kilkanaście tekstów, które zostawały po polsku (m.in. dochód surowców, postęp poziomu bohatera, opis zdobywania PD, komunikaty w bitwie i przy stole).":
     "English version: a dozen or so texts that stayed in Polish are translated (among them resource income, a hero's level progress, how XP is earned, messages in battle and at the table).",
