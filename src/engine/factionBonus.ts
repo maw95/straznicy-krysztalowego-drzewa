@@ -8,6 +8,23 @@ export interface FactionBonus {
   support: { hp: number; attack: number };
 }
 
+/**
+ * The bonus above is tuned on the level Imperium, where the factions have their buildings. On the simpler levels the Przymierze has no Kapliczka
+ * and the bonus decides alone: two Normal bots of the Przymierze beat the Horde only 19-35 percent of the even goals of Przygoda (measured 1.12,
+ * backlog 105). So in a rivalry of the even goals (control, boss, artifact, conquest, relic) the Przymierze and the Horde keep only this share of their
+ * bonus on these levels (1 or missing: all of it). Found by scripts/sim/lustro.ts.
+ */
+export const TIER_BONUS_SHARE: Record<string, Partial<Record<FactionId, number>>> = {
+  // Przymierze without its −1 Atak (1.12, 400 games a goal: Przymierze 48 / 52 percent; before 27 / 31).
+  adventure: { dawn: 0.5 },
+  expedition: { dawn: 0.5 },
+  // And the Horde with a quarter of its bonus (+1 Życie of the supports): 51 / 55 percent; before 39 / 45.
+  kingdom: { dawn: 0.75, horde: 0.25 },
+  economy: { dawn: 0.75, horde: 0.25 },
+  // Królestwo plays even without a change (53 percent).
+  realm: {},
+};
+
 export const FACTION_DIGITAL_BONUS: Partial<Record<FactionId, FactionBonus>> = {
   dawn: {hero: { hp: 0, attack: -1 }, support: { hp: 1, attack: -1 } },
   horde: {hero: { hp: 0, attack: 1 }, support: { hp: 3, attack: 0 } },

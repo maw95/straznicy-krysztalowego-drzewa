@@ -69,6 +69,7 @@ import { fireStory } from './story';
 import { ARENA_POOL, bestLevel, buildingLevel, collectIncome, isAutomaton, enterPlace, forgeLevel, garrisonAt, initKingdom, kingdomAction, supportSlots } from './kingdom';
 import { ECONOMY } from './economy';
 import { awaitsRansom, heroFalls, mayComeBack } from './realm';
+import { TIER_BONUS_SHARE } from './factionBonus';
 import { ARENA_SPELL_PICKS, ARENA_SPELL_POOL, battleSpell, mapSpell, regenMana, restInSettlement, SPELL_VALUE, SPELLS, START_SPELLS, type SpellId } from './magic';
 import { HERO_TYPES, specialtyOf } from './heroTypes';
 import { EMPIRE, FACTION_MECHANICS, hasSpark, loseShards, mechanicLevel, summedLevel } from './empire';
@@ -91,8 +92,13 @@ export const withoutBonus = (state: GameState, faction: TeamId): boolean | 3 | 6
 /** The share of the digital balancing bonus the units of this faction keep (`factionBonusShare`; 1 = all of it). */
 export const bonusShare = (state: GameState, faction: TeamId): number => {
   const s = state.rules.factionBonusShare;
-  return s && s.factions.includes(raceOf(state, faction)) ? s.share : 1;
+  const race = raceOf(state, faction);
+  const tier = evenRivalry(state, objectiveOf(state)) ? TIER_BONUS_SHARE[ruleTier(state.rules)]?.[race] ?? 1 : 1;
+  return (s && s.factions.includes(race) ? s.share : 1) * tier;
 };
+
+/** The complexity level the rules are of (the switches the levels add one after another). */
+export const ruleTier = (r: GameState['rules']): string => (r.empire ? 'empire' : r.realm ? 'realm' : r.economy ? 'economy' : r.kingdom ? 'kingdom' : r.heroGrowth ? 'expedition' : 'adventure');
 
 /**
  * A training: no crystal guardians beyond the ones its goal needs (the nearest to the player stay; a goal without crystals has none; groups of

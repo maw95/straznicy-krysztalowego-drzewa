@@ -6,7 +6,7 @@
 
 import { DIGITAL_TUNING } from '../../src/engine/tuning';
 import { AUTO_TUNING } from '../../src/engine/tuningAuto';
-import { FACTION_DIGITAL_BONUS } from '../../src/engine/factionBonus';
+import { FACTION_DIGITAL_BONUS, TIER_BONUS_SHARE } from '../../src/engine/factionBonus';
 import { ABILITY, ARENA_RULES, ARTIFACT, BOSS, CONTROL, DIGITAL_STATS, GUARDIAN_LAIRS, ITEM_EFFECT, MAP_VARIANTS, REALM_ROUNDS, UNITS } from '../../src/engine/data';
 import { DEFAULT_RULES, LEVEL_RULES, type Level } from '../../src/engine/types';
 import { EMPIRE, FACTION_MECHANICS } from '../../src/engine/empire';
@@ -19,6 +19,8 @@ if (raw) {
   for (const [id, patch] of Object.entries(o.digitalStats ?? {})) DIGITAL_STATS[id] = { ...DIGITAL_STATS[id], ...(patch as object) };
   for (const [key, d] of Object.entries(o.packDelta ?? {}) as Array<[string, any]>) for (const u of Object.values(UNITS)) if (u.side === key.split("#")[0] && (!d.kind || u.kind === d.kind)) { u.hp += d.hp ?? 0; u.attack += d.attack ?? 0; u.speed += d.speed ?? 0; }
   for (const [race, b] of Object.entries(o.digitalBonus ?? {})) (FACTION_DIGITAL_BONUS as Record<string, unknown>)[race] = b;
+  // "tierShare":{"adventure":{"dawn":0.5,"horde":0.5}} sets the share of the bonus on a simpler level (factionBonus.ts TIER_BONUS_SHARE).
+  for (const [tier, t] of Object.entries(o.tierShare ?? {})) Object.assign((TIER_BONUS_SHARE[tier] ??= {}), t);
   Object.assign(FACTION_MECHANICS, o.mechanics ?? {});
   Object.assign(EMPIRE, o.empire ?? {});
   // "noAuto":true leaves out the generated tuning (scripts/sim/tuneLevels.ts measures against the hand-made entries only).
