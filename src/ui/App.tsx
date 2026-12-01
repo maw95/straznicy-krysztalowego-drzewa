@@ -13,7 +13,8 @@ import { heroLabel } from '../engine/realm';
 import { chooseAction } from '../engine/ai';
 import { describeAction } from './hint';
 import { FACTION_NAMES, UNITS, type FactionId, type TeamId, type ItemKind } from '../engine/data';
-import { activeHero, applyAction, bonusShare, bonusTier, createGame, currentActor, legalHeroMoves, switchTargets } from '../engine/game';
+import { activeHero, applyAction, battlePlayers, bonusShare, bonusTier, createGame, currentActor, legalHeroMoves, switchTargets } from '../engine/game';
+import { TurnWait } from './TurnWait';
 import { fogView, redactHidden } from '../engine/hidden';
 import { logVisibleTo } from '../engine/log';
 import { hideOwnTraps, trapSecrecyOn, trapVeilFor } from './trapVeil';
@@ -122,10 +123,10 @@ export function App() {
   const saveFile = (g: GameState): SaveFile => ({ setup: g.setup, actions: [...history.current], reports: reports.current });
   const [confirm, setConfirm] = useState<Confirmation | null>(null);
   const [summary, setSummary] = useState<number | null>(null);
-  // The finished battle stays on screen for a moment so the last death animation can be seen.
-  const held = useEndHold(game);
   // A person who has dropped out for good is told after the battle's result. Which seats are people at this screen is known further down.
   const atScreenRef = useRef<(p: { id: string; controller: string }) => boolean>((p) => p.controller === 'human');
+  // The finished battle stays on screen for a moment so the last death animation can be seen (not a battle nobody here played: backlog 108).
+  const held = useEndHold(game, (before) => !foreignBattle(before, atScreenRef.current));
   const { eliminations, dismissElimination } = useEliminations(game, (p) => atScreenRef.current(p));
   const summaryPending = summary !== null && game?.lastBattle?.id === summary;
   /** The battle is not left behind yet (its last blow, its result, the news of who dropped out): no new colours, no hand-over, the machines wait. */
@@ -254,6 +255,8 @@ export function App() {
   humanTurnRef.current = humanTurn;
   const pvp = game?.setup.mode === 'pvp';
   const humans = game?.players.filter(atThisScreen) ?? [];
+  // A battle no person at this screen plays (a bot against guardians or another bot; online other players' battles) is not shown (backlog 108).
+  const foreign = game ? foreignBattle(game, atThisScreen) : false;
   // Hand-off screen only between human players of different factions, and never mid-battle.
   const needsHandoff = Boolean(game && humanTurn && !aftermathOn && pvp && game.phase === 'adventure' && actor.kind === 'human' && actor.faction !== confirmedFaction && humans.some((p) => p.faction !== actor.faction));
   const viewer: TeamId | null = actor.kind === 'human' ? actor.faction : humans[0]?.faction ?? (game?.setup.mode === 'coop' ? 'dawn' : null);
@@ -379,6 +382,29 @@ export function App() {
     const machine = actor.kind === 'bot' || actor.kind === 'automaton' || (actor.kind === 'human' && autoplay);
     if (!machine) return;
     let t = 0;
+    // A battle nobody at this screen plays is fought out at once, out of sight; the map shows its result (backlog 108).
+    if (foreign) {
+      t = window.setTimeout(() => {
+        let g = gameRef.current;
+        if (!g) return;
+        try {
+          for (let i = 0; i < 5000 && g.phase === 'battle'; i++) {
+            const who = currentActor(g);
+            if (who.kind !== 'bot' && who.kind !== 'automaton') break;
+            const a = chooseAction(g);
+            if (!a) break;
+            g = applyAction(g, a);
+            history.current.push(a);
+          }
+        } catch (e) {
+          setError((e as Error).message);
+        }
+        undoStack.current = [];
+        gameRef.current = g;
+        setGame(g);
+      }, SPEEDS[speed]);
+      return () => window.clearTimeout(t);
+    }
     // Acts when the arena has finished showing the last action (animLock); asks again while it has not.
     const tick = () => {
       const wait = animationWait();
@@ -391,7 +417,7 @@ export function App() {
     };
     t = window.setTimeout(tick, SPEEDS[speed]);
     return () => window.clearTimeout(t);
-  }, [game, actor.kind, autoplay, speed, dispatch, needsHandoff, summaryPending, eliminations.length, isOnline]);
+  }, [game, actor.kind, autoplay, speed, dispatch, needsHandoff, summaryPending, eliminations.length, isOnline, foreign]);
 
   // Levels 3 and 4, family mode: the autopilot runs the layers above walking and fighting for a child (kingdom.ts `autopilotAction`).
   useEffect(() => {
@@ -680,6 +706,12 @@ export function App() {
     if (humanSides.has(lb.attacker as TeamId) || humanSides.has(lb.defender as TeamId)) setSummary(lb.id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lastBattleId]);
+
+  // Whose turn a person at this screen is waiting for (backlog 107): a bot or, online, another player; in a hidden battle its attacker.
+  const waitingId = !game || game.phase === 'over' || humans.length === 0 || humanTurn || autoplay || needsHandoff || aftermathOn || reportPending ? null
+    : foreign ? battlePlayers(game)[0] ?? null
+    : game.phase === 'adventure' && (actor.kind === 'bot' || actor.kind === 'human') ? actor.playerId : null;
+  const waitingOn = waitingId ? game?.players.find((p) => p.id === waitingId) ?? null : null;
 
   const heroLevels = useMemo(() => (game?.rules.heroGrowth ? Object.fromEntries(Object.values(game.heroes).map((h) => [h.id, h.level ?? 1])) : {}), [game]);
   const visibleLog = useMemo(() => (game ? game.log.filter((l) => logVisibleTo(l, viewers)) : []), [game, viewers]);
@@ -1000,6 +1032,7 @@ export function App() {
       {DEV_TOOLS_ALLOWED && devOpen && game && !isOnline && (
         <DevPanel game={game} onClose={() => setDevOpen(false)} onChange={(g) => { gameRef.current = g; setGame(g); }} />
       )}
+      {waitingOn && <TurnWait name={waitingOn.name} race={raceOf(game, waitingOn.faction)} battle={foreign} />}
       {isOnline && onlineRoom?.waiting && <WaitingBanner room={onlineRoom} canHand={mySeats.size > 0} onHand={(seat) => session!.send({ type: 'handToBot', seat })} />}
       {isOnline && online?.reconnecting && (
         <div className="plate parch" role="status" style={{ position: 'fixed', left: '50%', top: 18, transform: 'translateX(-50%)', padding: '8px 16px', zIndex: 81, fontWeight: 700 }}>
@@ -1014,10 +1047,10 @@ export function App() {
           </Frame>
         )}
       </Modal>
-      {(arenaShown ? arenaShown.battle?.duel : game.phase === 'battle' && b?.duel && b.stage !== 'select') && <DuelView state={arenaShown ? battleShown : game} canAct={humanTurn && !arenaShown} onAction={dispatch} footer={footer} />}
+      {(arenaShown ? arenaShown.battle?.duel : game.phase === 'battle' && !foreign && b?.duel && b.stage !== 'select') && <DuelView state={arenaShown ? battleShown : game} canAct={humanTurn && !arenaShown} onAction={dispatch} footer={footer} />}
       {arenaPrep ? (
         <ArenaPrep state={game} />
-      ) : (arenaShown && !arenaShown.battle?.duel) || (!arenaShown && game.phase === 'battle' && b && !b.duel && b.stage !== 'select') ? (
+      ) : (arenaShown && !arenaShown.battle?.duel) || (!arenaShown && game.phase === 'battle' && !foreign && b && !b.duel && b.stage !== 'select') ? (
         <BattleView state={battleShown} attack={held?.attack ?? null} canAct={humanTurn && !arenaShown} onAction={dispatch} onShowCard={setCard} footer={footer} />
       ) : (
         <AdventureView state={mapShown!} loot={lootFloats} mapFx={mapFxs} hintHex={hintNow?.hex ?? (coachTarget && 'hex' in coachTarget ? coachTarget.hex : null)} viewer={viewer} canAct={humanTurn && game.phase === 'adventure' && !steps.length && !reportPending} onAction={humanAction} onPath={walk} onShowCard={setCard} onSettlementRace={setTownRace} footer={adventureFooter} />
@@ -1377,6 +1410,13 @@ function WaitingBanner({ room, canHand, onHand }: { room: NonNullable<OnlineStat
       )}
     </div>
   );
+}
+
+/** A battle that no person at this screen commands a side of (backlog 108); with nobody at the screen (bots only) every battle is shown. */
+function foreignBattle(g: GameState, atScreen: (p: { id: string; controller: string }) => boolean): boolean {
+  if (g.phase !== 'battle' || !g.battle) return false;
+  const here = g.players.filter(atScreen).map((p) => p.id);
+  return here.length > 0 && !battlePlayers(g).some((id) => here.includes(id));
 }
 
 const OFFLINE_KEY = 'skd-play-offline';

@@ -96,7 +96,7 @@ Za wygraną dostajesz **punkty rankingu**; im trudniej, tym więcej. Liczy się 
 
 W **wersji planszowej** zostają tryby z wydrukowanej instrukcji, w tym **Kooperacja** przeciw automatowi zła.
 
-Kilku graczy przy **jednym ekranie** (hot-seat) przekazuje sobie urządzenie. Gdy przy stole są przeciwne strony, ekran przekazania ukrywa skarby frakcji; gracze jednej strony mają skarby wspólne. Jedna osoba może zająć kilka miejsc i grać nimi na zmianę. Opcja **Autoplay** pozwala botom grać także za ludzi (przydaje się do oglądania gry).
+Kilku graczy przy **jednym ekranie** (hot-seat) przekazuje sobie urządzenie. Gdy przy stole są przeciwne strony, ekran przekazania ukrywa skarby frakcji; gracze jednej strony mają skarby wspólne. Jedna osoba może zająć kilka miejsc i grać nimi na zmianę. Opcja **Autoplay** pozwala botom grać także za ludzi (przydaje się do oglądania gry). Gdy czekasz na ruch bota albo innego gracza online, na środku ekranu stoi okienko **„Trwa tura gracza…”** z herbem jego frakcji i klepsydrą; mapę pod nim nadal widać. Walk, w których nie gra nikt przy twoim ekranie (bot ze strażnikami albo z innym botem, online walki innych graczy), nie oglądasz: rozgrywają się w tle, a ich wynik widać na mapie i w dzienniku.
 
 ## Trening
 @słowa: trening, samouczek, nauka, pierwsza gra, prowadzenie, dymek, krok po kroku, nowy gracz, powitanie

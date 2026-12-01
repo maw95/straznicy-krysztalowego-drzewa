@@ -46,7 +46,8 @@ export interface EndHold {
   attack: AttackNow | null;
 }
 
-export function useEndHold(game: GameState | null): EndHold | null {
+/** `watched`: whether the battle in `before` is shown on this screen (backlog 108: a battle nobody here plays is not, so it is not held either). */
+export function useEndHold(game: GameState | null, watched: (before: GameState) => boolean = () => true): EndHold | null {
   const [prev, setPrev] = useState<GameState | null>(game);
   const [held, setHeld] = useState<EndHold | null>(null);
   /** The result waiting for the last blow of a unit with sprites to land (the screen shows the fight as it was until then). */
@@ -59,7 +60,7 @@ export function useEndHold(game: GameState | null): EndHold | null {
     if (game && before) {
       const fought = before.phase === 'battle' && before.battle?.stage === 'fight';
       const over = !(game.phase === 'battle' && game.battle?.stage === 'fight');
-      if (fought && over && isDigital(game.rules) && game.lastBattle && game.lastBattle.id !== before.lastBattle?.id) {
+      if (fought && over && isDigital(game.rules) && game.lastBattle && game.lastBattle.id !== before.lastBattle?.id && watched(before)) {
         const final = finalView(before, game.lastBattle);
         const bb = before.battle!;
         const att = bb.activation ? bb.units[bb.activation.unitId] : null;

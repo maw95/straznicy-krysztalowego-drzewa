@@ -942,4 +942,6 @@ register({
   "Frakcja drużyny: {0}": "The team's faction: {0}",
   "Rozmiar niedostępny dla tego celu": "Size not available for this goal",
   "Niedostępny na wybranej wielkości mapy.": "Not available on the chosen map size.",
+  "Trwa tura gracza": "Player's turn:",
+  "{0} toczy walkę…": "{0}: a battle is on…",
 });

@@ -724,6 +724,17 @@ function battleActor(state: GameState, b: BattleState, side: Side): Actor {
   return actorForFaction(state, side as TeamId, heroId);
 }
 
+/** The players who command a side of the current battle (the neutrals have none): backlog 108 hides a battle none of them plays at this screen. */
+export function battlePlayers(state: GameState): string[] {
+  const b = state.battle;
+  if (state.phase !== 'battle' || !b) return [];
+  return [b.attacker, b.defender].flatMap((side) => {
+    if (side === 'neutral') return [];
+    const a = battleActor(state, b, side);
+    return a.kind === 'human' || a.kind === 'bot' ? [a.playerId] : [];
+  });
+}
+
 export function battleHeroOf(b: BattleState, side: Side): string | null {
   if (side === b.attacker) return b.attackerHero;
   if (side === b.defender) return b.defenderHero;

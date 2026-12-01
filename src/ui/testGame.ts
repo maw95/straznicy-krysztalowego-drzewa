@@ -25,6 +25,7 @@ function racesSeats(q: URLSearchParams) {
 export function testGameFromUrl(q: URLSearchParams): { state: GameState; actions: Action[] } | null {
   if (!q.has('steps')) return null;
   const actions: Action[] = [];
+  // ?foebot=1 (rivalry): the second player (Bartek, Horda) is a bot (?mebot=1 the first, Ala, with ?encounter=0 a bot battle at the start), for watching a bot's turn and its battles (backlog 107, 108).
   // ?sides=3 or 4 (rivalry) adds bot sides of the placeholder factions (the next factions do not exist yet), on a rectangle map of size medium or more.
   const mode = q.get('mode') === 'pvp' ? 'pvp' : 'coop';
   const human = q.get('human') !== '0';
@@ -42,7 +43,7 @@ export function testGameFromUrl(q: URLSearchParams): { state: GameState; actions
     seats: racesSeats(q) ??
       (mode === 'coop'
         ? [{ name: 'Gracz 1', faction: 'dawn' as const, controller: human ? ('human' as const) : ('bot' as const), heroId: q.get('hero') ?? 'goldDragon', ...(q.get('child') === '1' ? { child: true } : {}) }, { name: 'Gracz 2', faction: 'dawn' as const, controller: 'bot' as const, heroId: 'unicornKing' }].slice(0, Number(q.get('players') ?? 2))
-        : [{ name: 'Ala', faction: 'dawn', controller: 'human', heroId: 'ancientBear' }, { name: 'Bartek', faction: 'horde', controller: 'human', heroId: 'werewolfLord' }, ...(Number(q.get('sides')) >= 3 ? [{ name: 'Bot 3', faction: 'third' as const, controller: 'bot' as const, heroId: 'unicornKing' }] : []), ...(Number(q.get('sides')) >= 4 ? [{ name: 'Bot 4', faction: 'fourth' as const, controller: 'bot' as const, heroId: 'blackDragon' }] : [])]),
+        : [{ name: 'Ala', faction: 'dawn', controller: q.get('mebot') === '1' ? 'bot' : 'human', heroId: 'ancientBear' }, { name: 'Bartek', faction: 'horde', controller: q.get('foebot') === '1' ? 'bot' : 'human', heroId: 'werewolfLord' }, ...(Number(q.get('sides')) >= 3 ? [{ name: 'Bot 3', faction: 'third' as const, controller: 'bot' as const, heroId: 'unicornKing' }] : []), ...(Number(q.get('sides')) >= 4 ? [{ name: 'Bot 4', faction: 'fourth' as const, controller: 'bot' as const, heroId: 'blackDragon' }] : [])]),
   });
   // ?skills=treasureHunter,treasureHunter gives every hero those skills from the start (for looking at their dialogs).
   if (q.get('skills')) for (const h of Object.values(s.heroes)) h.skills = q.get('skills')!.split(',') as SkillId[];

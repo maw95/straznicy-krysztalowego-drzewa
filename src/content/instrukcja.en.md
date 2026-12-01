@@ -96,7 +96,7 @@ For a win you get **ranking points**; the harder, the more. What counts is the h
 
 The **board edition** keeps the modes of the printed rulebook, including **Co-op** against the evil automaton.
 
-Several players at **one screen** (hot-seat) pass the device around. When opposing sides sit at the table, the hand-over screen hides the faction's treasures; players of one side share their treasures. One person can take several seats and play them in turn. The **Autoplay** option lets bots play for humans as well (useful for watching a game).
+Several players at **one screen** (hot-seat) pass the device around. When opposing sides sit at the table, the hand-over screen hides the faction's treasures; players of one side share their treasures. One person can take several seats and play them in turn. The **Autoplay** option lets bots play for humans as well (useful for watching a game). While you wait for a bot or another online player to move, a small window **"Player … is taking their turn"** with their faction's crest and an hourglass stands in the middle of the screen; the map under it stays visible. Battles nobody at your screen plays (a bot against guardians or another bot, online other players' battles) are not shown: they are fought in the background, and their result shows on the map and in the log.
 
 ## Training
 @words: training, tutorial, learning, first game, guidance, bubble, step by step, new player, welcome

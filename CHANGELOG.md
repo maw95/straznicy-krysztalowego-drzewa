@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Gdy czekasz na ruch bota albo innego gracza online, na środku ekranu pojawia się okienko „Trwa tura gracza…” z herbem jego frakcji i klepsydrą. Walk, w których nie gra nikt przy twoim ekranie (bot ze strażnikami albo z innym botem, online walki innych graczy), już nie oglądasz: rozgrywają się w tle, a wynik widać na mapie i w dzienniku.
 - Boss w Potyczce na Królestwie i Imperium jest dużo mocniejszy (2,5 raza więcej Życia, więcej przy kilku graczach po stronie, +3 Ataku) i wymaga przygotowania: zwykle trzeba go osłabić w jednej walce i dobić w następnej. Limit rund w tym celu jest tam dłuższy (2,5 raza), więc remisów jest mniej. Niższe poziomy bez zmian.
 - Poziomy trudności botów dostrojone do poziomu złożoności: Łatwy na Królestwie i Imperium jest trochę mniej łatwy, a Bardzo trudny od Wyprawy w górę trochę mniej bezlitosny (każdy poziom bota mieści się teraz w swoim paśmie).
 - Boty rozważniej wybierają walki: zanim wejdą do walki z bohaterem, strażnikiem, obrońcami osady albo Bossem, rozgrywają ją w myślach i nie atakują, jeśli by przegrały. Wyjątek: w Bossie bohater, który ma w drużynie sojusznika, może zaatakować, gdy wyraźnie osłabi Bossa, a sojusznik go dobije. Tury botów mogą przez to trwać trochę dłużej.
