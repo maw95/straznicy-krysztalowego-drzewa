@@ -7,7 +7,7 @@
 import { DIGITAL_TUNING } from '../../src/engine/tuning';
 import { AUTO_TUNING } from '../../src/engine/tuningAuto';
 import { FACTION_DIGITAL_BONUS } from '../../src/engine/factionBonus';
-import { ABILITY, ARENA_RULES, ARTIFACT, BOSS, CONTROL, DIGITAL_STATS, GUARDIAN_LAIRS, ITEM_EFFECT, MAP_VARIANTS, UNITS } from '../../src/engine/data';
+import { ABILITY, ARENA_RULES, ARTIFACT, BOSS, CONTROL, DIGITAL_STATS, GUARDIAN_LAIRS, ITEM_EFFECT, MAP_VARIANTS, REALM_ROUNDS, UNITS } from '../../src/engine/data';
 import { DEFAULT_RULES, LEVEL_RULES, type Level } from '../../src/engine/types';
 import { EMPIRE, FACTION_MECHANICS } from '../../src/engine/empire';
 import { GROWTH } from '../../src/engine/growth';
@@ -33,6 +33,8 @@ if (raw) {
   if (o.boss) Object.assign(BOSS.hp, o.boss.hp);
   if (o.artifact) Object.assign(ARTIFACT, o.artifact);
   Object.assign(ARENA_RULES, o.arena ?? {});
+  // "realmRounds":{"relic":2.5} changes the longer round limit of the levels Królestwo and Imperium (by goal).
+  Object.assign(REALM_ROUNDS.factor, o.realmRounds ?? {});
   Object.assign(DEFAULT_RULES, o.rules ?? {});
   for (const [level, patch] of Object.entries(o.levels ?? {})) Object.assign(LEVEL_RULES[level as Level].rules, patch);
   for (const [size, patch] of Object.entries(o.maps ?? {})) Object.assign(MAP_VARIANTS[size as keyof typeof MAP_VARIANTS], patch);

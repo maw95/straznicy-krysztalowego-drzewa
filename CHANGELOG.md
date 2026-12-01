@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Królestwo i Imperium: dłuższy limit rund w celach Punkty kontrolne, Podbój, Boss i Artefakt (półtora raza) oraz w Relikcie (dwa razy), bo polegli bohaterowie wracają i partie trwają dłużej.
 - Wilcze Legowisko (Horda) kosztuje więcej: 8 zł, 4 drewna, 2 rudy i 2 Pyły (było 4 zł i 3 drewna). Działa jak dotąd.
 - Mana od poziomu Królestwo: bohater, który kończy turę we własnej osadzie, odzyskuje całą manę. Krąg Gaju (Przymierze) napełnia wtedy manę do dwukrotności maksimum, zamiast odnawiać ją przy wejściu na pole osady.
 - Królestwo i Imperium: śmierć bohatera nie kończy gry. Poległego bohatera, także głównego, wykupuje się w karczmie ile razy trzeba (główny: 8 zł + 3 zł za poziom, dowódca jak dotąd), a strona bez żywych bohaterów gra dalej, dopóki ma osadę. W celu Punkty kontrolne trzeba utrzymać przewagę o 2 rundy dłużej.

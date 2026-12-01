@@ -137,7 +137,7 @@ Mapa składa się z heksów. Kryształowe Drzewo stoi na mapie tylko w celu **Kr
 - **Wyspy:** trzy lądy (Przymierza, Drzewo, Horda) rozdzielone wodą, z kilkoma mostami.
 - **Gotowe mapy** (scenariusze z kreatora, np. „Krąg Kamieni”, „Wyspy Mgieł”, „Szczyt Świata”, oraz mapy kampanii): ręcznie rysowane, każda z własnym celem, wielkością i poziomem. Mają dwie bazy, więc przy stole grają najwyżej dwie frakcje.
 
-Wielkości (wersja cyfrowa ma sześć, planszowa cztery): **S** mała, **M** średnia, **L** duża, **XL** bardzo duża, a dalej ogromna i gigantyczna. Rozmiar określa liczbę pól, limit rund, liczbę skarbów, osad i spotkań z neutralnymi.
+Wielkości (wersja cyfrowa ma sześć, planszowa cztery): **S** mała, **M** średnia, **L** duża, **XL** bardzo duża, a dalej ogromna i gigantyczna. Rozmiar określa liczbę pól, limit rund, liczbę skarbów, osad i spotkań z neutralnymi. Na poziomach Królestwo i Imperium, gdzie polegli bohaterowie wracają, limit rund jest dłuższy: półtora raza w celach Punkty kontrolne, Podbój, Boss i Artefakt, dwa razy w Relikcie.
 
 ### Ruch
 W każdej rundzie każdy żyjący bohater ma jedną turę. Domyślnie ma **3 punkty ruchu** (umiejętności, artefakty i niektóre miejsca zwiększają ten zapas). Teren łatwy (polana, las, droga) kosztuje 1, trudny (bagno, jama) 2. Góry, woda, przepaści, martwy gąszcz i ciernie są nieprzejezdne; przez wodę prowadzą mosty. Niewykorzystane punkty przepadają.

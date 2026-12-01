@@ -558,6 +558,13 @@ export const MAP_SHAPES = {
 } as const;
 
 /** The map's round limit is multiplied by this on a shape other than the triangle (the roads are longer, and the limit goes to the Horde). */
+/**
+ * Levels Królestwo and Imperium: a fallen hero comes back for a ransom, so the games of the goals both sides play alike last longer; their round
+ * limit is multiplied by the goal's factor (author 1.12, backlog 105; measured: the Relic ended at the limit in about half of the bot games, with
+ * ×2 in 9-18 percent; the others with ×1.5 in 5-25). The goals with two roles (crystals, survival) keep their tuned limits.
+ */
+export const REALM_ROUNDS: { factor: Record<string, number> } = { factor: { control: 1.5, conquest: 1.5, boss: 1.5, artifact: 1.5, relic: 2 } };
+
 export const SHAPE_ROUND_FACTOR = { triangle: 1, rectangle: 1.25, ring: 1.5, islands: 1.7, custom: 2 } as const;
 
 /**

@@ -137,7 +137,7 @@ The map is made of hexes. The Crystal Tree stands on the map only in the goal **
 - **Islands:** three lands (the Covenant's, the Tree's, the Horde's) separated by water, with a few bridges.
 - **Ready-made maps** (the wizard's scenarios, e.g. "Stone Circle", "Isles of Mist", "Roof of the World", and the campaign maps): drawn by hand, each with its own goal, size and level. They have two bases, so at most two factions sit at the table.
 
-Sizes (the digital version has six, the board one four): **S** small, **M** medium, **L** large, **XL** very large, and then huge and giant. The size determines the number of tiles, the round limit, and the number of treasures, settlements and encounters with neutrals.
+Sizes (the digital version has six, the board one four): **S** small, **M** medium, **L** large, **XL** very large, and then huge and giant. The size determines the number of tiles, the round limit, and the number of treasures, settlements and encounters with neutrals. On the levels Kingdom and Empire, where fallen heroes come back, the round limit is longer: one and a half times in the goals Control points, Conquest, Boss and Artifact, twice in the Relic.
 
 ### Movement
 In every round each living hero has one turn. By default a hero has **3 movement points** (skills, artifacts and some places raise this supply). Easy terrain (glade, forest, road) costs 1, hard terrain (swamp, pit) 2. Mountains, water, chasms, dead thicket and thorns are impassable; bridges lead across water. Unused points are lost.
