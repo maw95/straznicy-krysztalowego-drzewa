@@ -105,3 +105,9 @@ Bez zmian (zmierzone): Szabrownia +0,9, Pastwiska +2,9, Runiczna Kuźnia +1,4, S
 - Przejrzałem backlog: 96 (czary), 97 (artefakty), 99 (kampanie), 53/55 (grafika G4), 56 (muzyka), 60, 63 wymagają Twoich decyzji albo kredytów Scenario, więc ich nie ruszałem.
 - Kontrola telefonu po angielsku (`TEST_LANG=en scripts/browser/telefon.ts`): poza nazwą osady i dwoma dopisanymi tekstami nic po polsku. Ekrany kreatora padają w tym trybie, bo skrypt szuka polskich etykiet (`hasText: 'Wyprawa'`) — wina skryptu, nie gry. „skrzynia” czasem pada na jednym z rozmiarów (raz `malypoziomo`, raz `duzypoziomo`): niestabilny skrypt.
 - Wpadka: w jednym poleceniu omyłkowo przełączyłem repo na stary commit (`git stash` + `checkout`); od razu cofnąłem, Twoje niescommitowane zmiany (`scripts/sim/matrix.ts`, szablon instrukcji planszowej) są na miejscu.
+
+## Dopisek 1.12 rano
+
+- **Błąd z punktu D, naprawiony (`71bbb46`):** skok z Ostoi do osady bez Ostoi kończył się błędem (przycisk i bot). Nocne symulacje przerywały takie gry i je pomijały, czego nie zauważyłem. Po naprawie tabela frakcji bez zmian (48,9 · 48,9 · 51,8 · 50,1 · 50,4), a wartość Ostoi „za darmo” to +3,7 ±1,1 (nie +4,2).
+- **Pytanie 5 (Stado–Klan 70:30 na arenie 6 na 6): autor akceptuje.**
+- **Pytanie 1 i F:** pomiary i stan w `docs/BACKLOG.md`, punkt 105.
