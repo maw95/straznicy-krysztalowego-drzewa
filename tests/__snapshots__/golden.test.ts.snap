@@ -3,46 +3,46 @@
 exports[`golden bot games > arena dice 1`] = `
 [
   "seed 1: dawn round 1 actions 47 state fc5c1541365c0d10 actions 8fc54797aab610de",
-  "seed 2: dawn round 1 actions 59 state be8cc789c37d77dd actions dc12e037429ee222",
+  "seed 2: horde round 1 actions 56 state 89db862d94ada7b9 actions d08026cbc07ece1c",
 ]
 `;
 
 exports[`golden bot games > arena easy 1`] = `
 [
   "seed 1: horde round 1 actions 30 state d1f541c6dac37f90 actions dad22278c1ad312b",
-  "seed 2: horde round 1 actions 54 state 8fd16d44eeeb1e48 actions 7330f1bc74548ac0",
-  "seed 3: horde round 1 actions 33 state 34606f418c488bd8 actions d91d39ab0f29b057",
+  "seed 2: horde round 1 actions 56 state 89444e48c6bb4e98 actions 1def9e3f916ebad6",
+  "seed 3: horde round 1 actions 34 state 0a2242c77cdafbb2 actions 4f22a0e5bda5db73",
 ]
 `;
 
 exports[`golden bot games > arena hard 1`] = `
 [
-  "seed 1: dawn round 1 actions 44 state 66efec9b51a521a5 actions 413dbb79ce3c6b23",
-  "seed 2: dawn round 1 actions 64 state 94d0b0bcf5b3d66d actions 133663dda18802fa",
-  "seed 3: horde round 1 actions 44 state d25b76c87e282c82 actions 33ca4d3aecc372dc",
+  "seed 1: dawn round 1 actions 52 state 96f19d92b8ba7214 actions c9c906a8956cb649",
+  "seed 2: dawn round 1 actions 73 state a5536db6d545bf77 actions 61407be626d2935a",
+  "seed 3: horde round 1 actions 54 state 22dcb8d5fdfb8205 actions 180ce5119ed2efcb",
 ]
 `;
 
 exports[`golden bot games > arena normal 1`] = `
 [
-  "seed 1: horde round 1 actions 42 state d7f74b3315260a4e actions 78072bf6eba86f7e",
-  "seed 2: horde round 1 actions 122 state 0d63ad2d2c76ea91 actions 2d1a4607ad8f2221",
-  "seed 3: horde round 1 actions 110 state 153751c2b2fb8155 actions a8a24c52b88b08c9",
+  "seed 1: dawn round 1 actions 48 state f5f7a3d568aea457 actions c7cd66b22c0a17fd",
+  "seed 2: horde round 1 actions 56 state 73f66e7f6e27a85e actions d08026cbc07ece1c",
+  "seed 3: horde round 1 actions 52 state 29504d65ff38ec8a actions 0a331cd14a9828b1",
 ]
 `;
 
 exports[`golden bot games > coop1 dice short 1`] = `
 [
-  "seed 1: horde round 1 actions 40 state fed95196a2a25d90 actions 5ccd0615cbf702f7",
+  "seed 1: horde round 1 actions 48 state 93ca2e91f348abab actions bd5728b0106c3d2b",
   "seed 2: dawn round 3 actions 70 state 6a2b7b09836c39d5 actions 52ee4f0eae2a337b",
-  "seed 3: dawn round 4 actions 105 state 3dc90b8ad2c23f84 actions f5e501031972e000",
+  "seed 3: dawn round 5 actions 125 state 468bb595a1390c29 actions 9916066004b12434",
 ]
 `;
 
 exports[`golden bot games > coop1 elixirs only short 1`] = `
 [
-  "seed 1: dawn round 3 actions 59 state 6c5a50349e409f49 actions 4330d1bcf8b7da50",
-  "seed 2: dawn round 3 actions 100 state aa0d596e559ecfea actions e3eb05fcced31bed",
+  "seed 1: dawn round 8 actions 134 state 6243dff783d129c1 actions c61f9b02ce1c34d0",
+  "seed 2: dawn round 3 actions 100 state aa0d596e559ecfea actions 3a658e1c03263010",
 ]
 `;
 
@@ -50,7 +50,7 @@ exports[`golden bot games > coop1 hard short 1`] = `
 [
   "seed 1: horde round 1 actions 43 state 4c71640c36d53ef3 actions fe3e9b1536bfbdf5",
   "seed 2: dawn round 3 actions 73 state 28930f899f988a06 actions d7c023405455a9e8",
-  "seed 3: horde round 2 actions 43 state b2399ac1505461f9 actions 38b6512e0af9e9dd",
+  "seed 3: horde round 8 actions 129 state da6bc789de718c16 actions 536b6f389cfe9ae0",
   "seed 4: horde round 2 actions 89 state ba3745203becacfd actions 0cce350c78e4ec49",
 ]
 `;
@@ -65,55 +65,55 @@ exports[`golden bot games > coop1 level0 short 1`] = `
 
 exports[`golden bot games > coop1 no abilities short 1`] = `
 [
-  "seed 1: horde round 1 actions 39 state 9b49708955aaef1c actions 863f8f3a1c69e08d",
-  "seed 2: dawn round 3 actions 64 state bc2dc50d9f2b2ed5 actions b32308e7c0c9822c",
+  "seed 1: horde round 1 actions 49 state 60d7b4889ea9745d actions 44929dd4d63fc302",
+  "seed 2: dawn round 3 actions 65 state 9fd71903048ec6af actions 6cf57e0c8c46c978",
 ]
 `;
 
 exports[`golden bot games > coop1 normal short 1`] = `
 [
-  "seed 1: horde round 1 actions 40 state 7ca95d1c7c444d59 actions 5ccd0615cbf702f7",
+  "seed 1: horde round 4 actions 100 state 0441f4adabe0fe94 actions 1dd1c9eb7da91558",
   "seed 2: dawn round 3 actions 64 state da0c84e5d8ab4cc9 actions f7fb178231f03264",
-  "seed 3: dawn round 4 actions 101 state 918316605ad496b0 actions 2f5be26b69ff1fbf",
-  "seed 4: dawn round 4 actions 110 state e4a347174711badd actions e1d0098d2d9eced5",
+  "seed 3: dawn round 6 actions 135 state 1edd58c40fd643a3 actions a8eea6d6ce421691",
+  "seed 4: dawn round 4 actions 101 state 44835c4c71139b65 actions a85f14180c82bcf5",
   "seed 5: dawn round 5 actions 135 state 814cd8fdfc99ee00 actions 16c24756a42be2b5",
-  "seed 6: horde round 3 actions 61 state 72176b7f297030b2 actions 6e2fb4ad855e58a6",
+  "seed 6: horde round 8 actions 133 state c37d56dc7966e1a6 actions 5ed24864947cf6b5",
 ]
 `;
 
 exports[`golden bot games > coop1 normal veryLong 1`] = `
 [
-  "seed 1: horde round 24 actions 250 state 7fec5a8dc06d39c8 actions b0c161afe3c131c2",
+  "seed 1: horde round 24 actions 246 state ceed4284663fcd7d actions 2d9947f55a6e0cb1",
   "seed 2: dawn round 14 actions 200 state c9d983bf3f7b7233 actions 09f2c0b33689116e",
 ]
 `;
 
 exports[`golden bot games > coop1 replacement medium 1`] = `
 [
-  "seed 1: horde round 9 actions 138 state 11cd68ef483e646b actions f7abfc06eb47b32e",
-  "seed 2: dawn round 11 actions 221 state 962b0d7967d3e250 actions 81df2291fdfa1b3e",
+  "seed 1: dawn round 7 actions 137 state 8b72b597543fb831 actions 522ef3b96ba2530e",
+  "seed 2: horde round 12 actions 234 state ef249b7f1dc0f6b8 actions 60be615cc32ff1f1",
 ]
 `;
 
 exports[`golden bot games > coop2 hard long 1`] = `
 [
-  "seed 1: dawn round 10 actions 237 state 39485f5aeedba69c actions 2461ebc191d5f603",
-  "seed 2: horde round 18 actions 309 state a4f3babd2fbd6613 actions 9ac1c62d019f5837",
+  "seed 1: dawn round 10 actions 229 state f11bb0f60d9a04f4 actions 2d24123d924f18d6",
+  "seed 2: horde round 18 actions 281 state 952a9871921a880a actions a9ebb4d2b3deec6c",
 ]
 `;
 
 exports[`golden bot games > coop2 level0 medium 1`] = `
 [
-  "seed 1: dawn round 8 actions 101 state 85de882d0985cc3e actions 4c2552281bd1f0ec",
+  "seed 1: dawn round 8 actions 101 state ec6556d79bb36cb8 actions d8f68842fc139012",
 ]
 `;
 
 exports[`golden bot games > coop2 normal medium 1`] = `
 [
-  "seed 1: dawn round 8 actions 179 state b41c30ce7c3c9674 actions 813c3b2fa705de05",
-  "seed 2: dawn round 7 actions 190 state ba3199fa966d9308 actions 930cd3431189a722",
-  "seed 3: horde round 9 actions 176 state e2b9ac1a56e6c58f actions f07070e62c0693e6",
-  "seed 4: dawn round 9 actions 219 state 8d41bbdb835a1e43 actions d079d71a7ed08b16",
+  "seed 1: dawn round 6 actions 137 state f837b89ce26b149f actions d8256defc529380e",
+  "seed 2: dawn round 7 actions 191 state 376906cf3ffc8a19 actions 564de56939134952",
+  "seed 3: horde round 4 actions 132 state 8cbda6c9700587d9 actions 17b520c101ea5e00",
+  "seed 4: dawn round 11 actions 226 state 9dbdf9fe4473c376 actions f0dff3b5bc33aa63",
 ]
 `;
 
@@ -127,7 +127,7 @@ exports[`golden bot games > pvp1 board duels with dice short 1`] = `
 exports[`golden bot games > pvp1 dice medium 1`] = `
 [
   "seed 1: dawn round 7 actions 81 state 164344e1416b0380 actions aa12c7b8b6f01458",
-  "seed 2: horde round 6 actions 107 state bb1d789c6200e337 actions 3d10ad3bace98878",
+  "seed 2: horde round 6 actions 131 state 7a5df9c8b22c679d actions 138743097bc83e28",
 ]
 `;
 
@@ -140,16 +140,16 @@ exports[`golden bot games > pvp1 level0 short 1`] = `
 
 exports[`golden bot games > pvp1 normal long 1`] = `
 [
-  "seed 1: horde round 11 actions 141 state 75782cabb6389e3d actions 6c4d4581773ce0d6",
+  "seed 1: horde round 11 actions 140 state 7076024b2a0d288b actions 81d1aa72c6893d85",
   "seed 2: horde round 18 actions 144 state dfc5a995d60c5b78 actions 53bb9fe3e9e2ab0c",
 ]
 `;
 
 exports[`golden bot games > pvp1 normal short 1`] = `
 [
-  "seed 1: horde round 1 actions 42 state 759f16ccc6a4ec5b actions 0a8ae2b5a993baf4",
+  "seed 1: horde round 1 actions 40 state 0ad9c05f758d918c actions 90d187e706b5e9a1",
   "seed 2: dawn round 3 actions 67 state c7200857875ad5a5 actions 34a0c4ea2453effb",
-  "seed 3: dawn round 4 actions 77 state ef9671bfe7b8da9a actions afd547573857c0e8",
+  "seed 3: dawn round 4 actions 77 state ef9671bfe7b8da9a actions 3d14ddd76675dda6",
   "seed 4: dawn round 5 actions 68 state 492ce1f98ad13384 actions 3f17feaeb0f207e3",
   "seed 5: horde round 8 actions 66 state 6d891be5978b2872 actions 85f9b218004699f5",
 ]
@@ -157,23 +157,23 @@ exports[`golden bot games > pvp1 normal short 1`] = `
 
 exports[`golden bot games > pvp2 level0 medium 1`] = `
 [
-  "seed 1: dawn round 8 actions 101 state 2d135cfa6d2c3ab3 actions 41f4b48e9b95fdb6",
+  "seed 1: dawn round 8 actions 101 state 467bdaa18257b78e actions e9f7296bd3e652e4",
   "seed 2: dawn round 7 actions 92 state d832edcbdc4b5499 actions 5031f1600d85cd2e",
 ]
 `;
 
 exports[`golden bot games > pvp2 normal medium 1`] = `
 [
-  "seed 1: dawn round 8 actions 147 state bf909e14b2bd9fe2 actions 85e2bc8e70961cf0",
+  "seed 1: dawn round 6 actions 144 state df81edd9d51e8e7d actions 91d9377342b36b9f",
   "seed 2: dawn round 7 actions 146 state f5a732deff3aed9c actions 64a88f43a93baff8",
-  "seed 3: horde round 4 actions 143 state 7aac2f74c09cbdc7 actions 412d157b2b130795",
+  "seed 3: dawn round 10 actions 184 state f7348898bf32a972 actions bf4c072d44a3e3db",
 ]
 `;
 
 exports[`golden bot games > pvp2 normal veryLong 1`] = `
 [
-  "seed 1: horde round 24 actions 342 state fe465989f3282dac actions 5b4606c474009b2e",
-  "seed 2: horde round 10 actions 285 state 5436a72a633de49c actions 58bca75efd68b5ea",
+  "seed 1: dawn round 23 actions 378 state 4cff9a027be0c6ef actions a906ce53fb4f7d10",
+  "seed 2: horde round 14 actions 325 state 703aa27018133688 actions 863196184c055d1e",
 ]
 `;
 
