@@ -113,10 +113,15 @@ describe('level 4: the garrison', () => {
 
   it('a garrison that wins keeps the settlement and its survivors stay', () => {
     const { s: start, home } = atTheGates(game(), ['elfDruid', 'nymph', 'pegasus']);
-    // A dying attacker: the garrison only has to finish it.
+    // A dying attacker alone (its supports already fallen): the garrison only has to finish it.
+    // The sides pick and set up their units first (only then are they all on the arena).
     const s0 = applyAction(start, { type: 'moveHero', to: home });
+    for (let i = 0; i < 60 && s0.phase === 'battle' && s0.battle!.stage !== 'fight'; i++) applyActionInPlace(s0, chooseAction(s0)!);
     const horde = Object.values(s0.battle!.units).filter((u) => u.side === 'horde');
-    for (const u of horde) u.hp = 1;
+    for (const u of horde) {
+      u.hp = 1;
+      if (u.defId !== s0.battle!.attackerHero) (u.alive = false), (u.pos = null);
+    }
     const s = fightOut(s0);
     expect(s.lastBattle?.winner ?? s.winner).toBe('dawn');
     expect(settlementAt(s, home)!.owner).toBe('dawn');

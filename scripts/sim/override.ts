@@ -6,7 +6,7 @@
 
 import { DIGITAL_TUNING } from '../../src/engine/tuning';
 import { AUTO_TUNING } from '../../src/engine/tuningAuto';
-import { FACTION_DIGITAL_BONUS, TIER_BONUS } from '../../src/engine/factionBonus';
+import { FACTION_DIGITAL_BONUS, TIER_BONUS, TIER_BONUS_DUEL } from '../../src/engine/factionBonus';
 import { ABILITY, ARENA_RULES, ARTIFACT, BOSS, CONTROL, DIGITAL_STATS, GUARDIAN_LAIRS, ITEM_EFFECT, MAP_VARIANTS, REALM_ROUNDS, UNITS } from '../../src/engine/data';
 import { BOT_FIGHT } from '../../src/engine/ai/adventureAi';
 import { HERO_GUARD } from '../../src/engine/ai/battleAi';
@@ -23,6 +23,8 @@ if (raw) {
   for (const [race, b] of Object.entries(o.digitalBonus ?? {})) (FACTION_DIGITAL_BONUS as Record<string, unknown>)[race] = b;
   // "tierBonus":{"expedition":{"tides":{"hero":{"hp":1,"attack":0},"support":{"hp":0,"attack":2}}}} sets a faction's own bonus on a simpler level (factionBonus.ts TIER_BONUS).
   for (const [tier, t] of Object.entries(o.tierBonus ?? {})) Object.assign((TIER_BONUS[tier] ??= {}), t);
+  // "tierBonusDuel":{"empire":{"horde":{…}}} the same for Boss and Artefakt (factionBonus.ts TIER_BONUS_DUEL).
+  for (const [tier, t] of Object.entries(o.tierBonusDuel ?? {})) Object.assign((TIER_BONUS_DUEL[tier] ??= {}), t);
   Object.assign(FACTION_MECHANICS, o.mechanics ?? {});
   Object.assign(EMPIRE, o.empire ?? {});
   // "noAuto":true leaves out the generated tuning (scripts/sim/tuneLevels.ts measures against the hand-made entries only).

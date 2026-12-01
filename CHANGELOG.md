@@ -6,6 +6,8 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Frakcje wyrównane od nowa po zmianach w zachowaniu botów: w Potyczce o punkty kontrolne, podbój i relikt każda frakcja wygrywa 47–53% partii na każdym poziomie od Wyprawy do Imperium (dotąd Horda tylko 37–43%, Klan 55–59%). Horda ma mocniejszych pomocników (najwięcej na niższych poziomach), Klan trochę słabszych. W Bossie i Artefakcie Przymierze i Horda wygrywają po 47–53% (dotąd Przymierze do 56%).
+
 ## 3.5.0 — 2026-12-01
 
 - Artefakt: na starcie widać samo pole Artefaktu, a pola wokół niego trzeba odkryć jak resztę mapy (dotąd były odsłonięte). (`2662cb1`)

@@ -6,27 +6,34 @@
 //   every step (start again to continue); --apply writes src/engine/factionBonus.ts at the end.
 //   SIM_TIER=expedition|kingdom|economy|realm (backlog 105 H): tunes that level's own bonus (TIER_BONUS) instead, starting from its entry or the
 //   Imperium's bonus, on the goals the level has; state in .tmp/sim/stroj-frakcje-<tier>.json; --apply writes only that level's line.
+//   SIM_DUEL=1 with SIM_TIER (empire too): Boss and Artefakt, the Przymierze against the Horda only, tuning that level's TIER_BONUS_DUEL (starting
+//   from the bonus those goals use today); state in .tmp/sim/stroj-frakcje-duel-<tier>.json; --apply writes the level's line in TIER_BONUS_DUEL.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { FACTION_PACKS, PLAYABLE_IDS } from '../../src/engine/factions';
-import { FACTION_DIGITAL_BONUS, TIER_BONUS, type FactionBonus } from '../../src/engine/factionBonus';
+import { FACTION_DIGITAL_BONUS, TIER_BONUS, TIER_BONUS_DUEL, type FactionBonus } from '../../src/engine/factionBonus';
 
 const args = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const GAMES = Number(args[0] ?? 1008);
 const STEPS = Number(args[1] ?? 14);
 const BAND = Number(process.env.SIM_BAND ?? 3);
-const GOALS = process.env.SIM_GOALS ?? 'control,conquest,relic';
-const TIER = process.env.SIM_TIER && process.env.SIM_TIER !== 'empire' ? process.env.SIM_TIER : null;
-const STATE = TIER ? `.tmp/sim/stroj-frakcje-${TIER}.json` : '.tmp/sim/stroj-frakcje.json';
-const ids = [...PLAYABLE_IDS];
+const DUEL = process.env.SIM_DUEL === '1' ? process.env.SIM_TIER ?? 'empire' : null;
+const GOALS = process.env.SIM_GOALS ?? (DUEL ? 'boss,artifact' : 'control,conquest,relic');
+const TIER = DUEL ?? (process.env.SIM_TIER && process.env.SIM_TIER !== 'empire' ? process.env.SIM_TIER : null);
+const STATE = DUEL ? `.tmp/sim/stroj-frakcje-duel-${DUEL}.json` : TIER ? `.tmp/sim/stroj-frakcje-${TIER}.json` : '.tmp/sim/stroj-frakcje.json';
+const ids: Array<(typeof PLAYABLE_IDS)[number]> = DUEL ? (['dawn', 'horde'] as never) : [...PLAYABLE_IDS];
+if (DUEL) process.env.SIM_FACTIONS = 'dawn,horde';
+/** The bonus Boss and Artefakt give a race on a level today (game.ts bonusTier): the level's duel entry, else (a level with a duel table) the Imperium's, else the level's own. */
+const duelStart = (t: string, race: string): FactionBonus =>
+  (TIER_BONUS_DUEL[t]?.[race as never] ?? (TIER_BONUS_DUEL[t] ? undefined : TIER_BONUS[t]?.[race as never])) ?? FACTION_DIGITAL_BONUS[race as never]!;
 
 type Bonus = Record<string, FactionBonus>;
 interface State { bonus: Bonus; history: Array<{ means: Record<string, number>; move?: string }> }
-const start: State = existsSync(STATE) ? JSON.parse(readFileSync(STATE, 'utf8')) : { bonus: Object.fromEntries((TIER ? ids : Object.keys(FACTION_DIGITAL_BONUS)).map((k) => [k, structuredClone((TIER && TIER_BONUS[TIER]?.[k as never]) || FACTION_DIGITAL_BONUS[k as never]!)])), history: [] };
+const start: State = existsSync(STATE) ? JSON.parse(readFileSync(STATE, 'utf8')) : { bonus: Object.fromEntries((TIER ? ids : Object.keys(FACTION_DIGITAL_BONUS)).map((k) => [k, structuredClone(DUEL ? duelStart(DUEL, k) : (TIER && TIER_BONUS[TIER]?.[k as never]) || FACTION_DIGITAL_BONUS[k as never]!)])), history: [] };
 
 function measure(bonus: Bonus): Record<string, number> {
   const out = execFileSync('node', ['--import', 'tsx', 'scripts/sim/raport-frakcji.ts', String(GAMES)], {
-    env: { ...process.env, SIM_GOALS: GOALS, SIM_OVERRIDE: JSON.stringify(TIER ? { tierBonus: { [TIER]: bonus } } : { digitalBonus: bonus }) },
+    env: { ...process.env, SIM_GOALS: GOALS, SIM_OVERRIDE: JSON.stringify(DUEL ? { tierBonusDuel: { [DUEL]: bonus } } : TIER ? { tierBonus: { [TIER]: bonus } } : { digitalBonus: bonus }) },
     encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore'],
   });
   const means: Record<string, number> = {};
@@ -72,7 +79,16 @@ for (let step = st.history.length; step <= STEPS; step++) {
 console.log(JSON.stringify(st.bonus));
 
 const same = (a: FactionBonus, b: FactionBonus) => JSON.stringify(a) === JSON.stringify(b);
-if (process.argv.includes('--apply') && TIER) {
+if (process.argv.includes('--apply') && DUEL) {
+  const path = 'src/engine/factionBonus.ts';
+  const src = readFileSync(path, 'utf8');
+  const body = Object.entries(st.bonus).map(([k, v]) => `${k}: { hero: { hp: ${v.hero.hp}, attack: ${v.hero.attack} }, support: { hp: ${v.support.hp}, attack: ${v.support.attack} } }`).join(', ');
+  const block = src.match(/export const TIER_BONUS_DUEL[^=]*= \{[\s\S]*?\n\};/)![0];
+  const line = new RegExp(`^  ${DUEL}: .*,$`, 'm');
+  const next = line.test(block) ? block.replace(line, `  ${DUEL}: { ${body} },`) : block.replace(/\n\};$/, `\n  ${DUEL}: { ${body} },\n};`);
+  writeFileSync(path, src.replace(block, next));
+  console.log(`Zapisano ${path} (TIER_BONUS_DUEL ${DUEL}).`);
+} else if (process.argv.includes('--apply') && TIER) {
   const path = 'src/engine/factionBonus.ts';
   const src = readFileSync(path, 'utf8');
   // Only the factions whose bonus differs from the Imperium's get an entry.

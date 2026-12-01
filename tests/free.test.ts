@@ -288,15 +288,18 @@ describe('Sidła: what may be seen', () => {
   });
 
   it('what the server would send to the enemy has nothing of the traps, whoever acts (a whole bot game, every state)', () => {
-    let s = createGame(table(['free', 'horde'], 'conquest', { seed: 3 }));
+    // Whole bot games until one has a battle with traps (which game has one depends on the bots and the numbers of the factions).
     let checked = 0;
-    for (let i = 0; i < 6000 && s.phase !== 'over'; i++) {
-      s = applyAction(s, chooseAction(s)!);
-      if (s.battle?.ground?.length) {
-        const seen = redactHidden(s, ['horde']);
-        expect(seen.battle!.ground?.length ?? 0).toBe(0);
-        for (const g of s.battle!.ground!) expect(JSON.stringify(seen)).not.toContain(`"cell":"${g.cell}"`);
-        checked++;
+    for (let seed = 3; seed < 15 && !checked; seed++) {
+      let s = createGame(table(['free', 'horde'], 'conquest', { seed }));
+      for (let i = 0; i < 6000 && s.phase !== 'over'; i++) {
+        s = applyAction(s, chooseAction(s)!);
+        if (s.battle?.ground?.length) {
+          const seen = redactHidden(s, ['horde']);
+          expect(seen.battle!.ground?.length ?? 0).toBe(0);
+          for (const g of s.battle!.ground!) expect(JSON.stringify(seen)).not.toContain(`"cell":"${g.cell}"`);
+          checked++;
+        }
       }
     }
     expect(checked).toBeGreaterThan(0);
@@ -315,7 +318,9 @@ describe('Sidła: what may be seen', () => {
   });
 
   it('the bot does not know the traps of its enemy: its choices are the same with and without them', () => {
-    for (const seed of [1, 2, 3]) {
+    // Bot games until three of them had a battle with enemy traps to compare (which games have one depends on the bots and the factions' numbers).
+    let games = 0;
+    for (let seed = 1; seed < 20 && games < 3; seed++) {
       let s = createGame(table(['free', 'horde'], 'conquest', { seed }));
       let compared = 0;
       for (let i = 0; i < 4000 && s.phase !== 'over' && compared < 60; i++) {
@@ -332,8 +337,9 @@ describe('Sidła: what may be seen', () => {
         }
         s = applyAction(s, chooseAction(s)!);
       }
-      expect(compared).toBeGreaterThan(0);
+      if (compared > 0) games++;
     }
+    expect(games).toBe(3);
   });
 
   it('autoTrapCells reads only the positions of units, never the traps of another side', () => {
