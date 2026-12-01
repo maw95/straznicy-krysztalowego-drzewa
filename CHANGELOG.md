@@ -7,6 +7,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 ## W przygotowaniu
 
 - Poziomy trudności botów dostrojone do poziomu złożoności: Łatwy na Królestwie i Imperium jest trochę mniej łatwy, a Bardzo trudny od Wyprawy w górę trochę mniej bezlitosny (każdy poziom bota mieści się teraz w swoim paśmie).
+- Boty rozważniej wybierają walki: zanim wejdą do walki z bohaterem, strażnikiem, obrońcami osady albo Bossem, rozgrywają ją w myślach i nie atakują, jeśli by przegrały. Wyjątek: w Bossie bohater, który ma w drużynie sojusznika, może zaatakować, gdy wyraźnie osłabi Bossa, a sojusznik go dobije. Tury botów mogą przez to trwać trochę dłużej.
 - Wszystkie frakcje są wyrównane także na niższych poziomach: w Potyczce o punkty kontrolne i podbój na Wyprawie, Osadzie, Księstwie i Królestwie każda frakcja ma własne premie poziomu i wygrywa 47–53% partii (dotąd od 40% Hordy na Osadzie do 58% Klanu). Boss i Artefakt zachowują dotychczasowe premie Przymierza i Hordy.
 - Potyczka Przymierza z Hordą na niższych poziomach jest wyrównana: na poziomach Przygoda i Wyprawa Przymierze nie ma już kary −1 Ataku, a na Osadzie i Księstwie także Horda ma mniejszą premię. Dotąd Przymierze wygrywało tam tylko 20–45% partii (premie frakcji były strojone na Imperium).
 - Królestwo i Imperium: dłuższy limit rund w celach Punkty kontrolne, Podbój, Boss i Artefakt (półtora raza) oraz w Relikcie (dwa razy), bo polegli bohaterowie wracają i partie trwają dłużej.

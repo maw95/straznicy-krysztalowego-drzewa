@@ -23,17 +23,20 @@ describe('stat scale (digital Expedition: Życie and Atak times 3)', () => {
   });
 
   // Every number is multiplied the same way, so a whole game must play out exactly as with the small numbers: same winner, same length, same fights.
-  // The one exception by design is defence (shields, and the Stone Golem's rune skin: a blow takes at least 1, not 1 times the scale), so these games are
-  // played without shields and without the rune skin.
+  // The one exception by design is defence (shields, the Stone Golem's rune skin and the armour of Kolczuga/Umocnienie: a blow takes at least 1, not 1
+  // times the scale), so these games are played without them.
   const shields = ARTIFACTS.filter((a) => a.slot === 'shield');
   const runeSkin = ABILITY.runeSkinIgnore;
+  const bulwark = ABILITY.bulwarkArmor;
   beforeAll(() => {
     shields.forEach((a) => ARTIFACTS.splice(ARTIFACTS.indexOf(a), 1));
     (ABILITY as { runeSkinIgnore: number }).runeSkinIgnore = 0;
+    (ABILITY as { bulwarkArmor: number }).bulwarkArmor = 0;
   });
   afterAll(() => {
     ARTIFACTS.push(...shields);
     (ABILITY as { runeSkinIgnore: number }).runeSkinIgnore = runeSkin;
+    (ABILITY as { bulwarkArmor: number }).bulwarkArmor = bulwark;
   });
   it.each(['crystals', 'control', 'survival', 'boss', 'artifact'] as const)('changes nothing about how games end (goal %s: ×3 equals ×1 over many bot games)', (objective) => {
     for (let seed = 1; seed <= 12; seed++) {

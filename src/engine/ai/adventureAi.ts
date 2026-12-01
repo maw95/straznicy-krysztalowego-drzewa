@@ -11,13 +11,13 @@ import { distance, parseKey, type Hex, type HexKey } from '../hex';
 import { mapNeighbors, shortestPaths, tileCost, homeOf, treeOf, type PathResult } from '../map';
 import { heroTileCost } from '../sites';
 import { activeHero, currentActor, defenderAt, heroesAt, hordeMayFightGuardian, legalHeroMoves, livingEnemies, livingHeroes, reviveSpots, ritualFormed, ritualSpot, sneakMoves, gateMoves } from '../game';
-import { hpScaleOf } from '../battle';
-import { BOT_SKILL_ORDER, levelOf } from '../growth';
+import { BOT_SKILL_ORDER } from '../growth';
 import { DRAFT_VALUE } from './battleAi';
 import { artifactCarrier, objectiveOf } from '../objectives';
 import type { Action, Crystal, GameState, HeroState } from '../types';
 import { slipPick, slips } from './slips';
 import { supportWorth } from '../supportWorth';
+import { fightEdge, fightJudge } from './fightOutlook';
 
 /** The adventure bots' judgement in numbers (tuned with simulations; changing one changes the games). */
 const AI_TUNING = {
@@ -50,9 +50,6 @@ const AI_TUNING = {
   behindRatio: 0.7,
   /** Conquest: a garrison (with its defences counted in) is stormed at this strength ratio. */
   stormRatio: 1.2,
-  /** Conquest: the hero's level and living supports needed to fight a settlement's neutral defenders (the goal is worth more risk than a detour). */
-  conquestLevel: 3,
-  conquestSupports: 1,
 };
 
 function knownCost(state: GameState, k: HexKey, hero?: HeroState): number | null {
@@ -72,6 +69,20 @@ class Memo {
   private walks = new Map<string, Map<HexKey, PathResult>>();
 
   constructor(readonly state: GameState) {}
+
+  private edges = new Map<HexKey, boolean>();
+
+  /**
+   * Whether a fight on `k` (a guardian, an encounter, a garrison, the Boss) is worth walking to: near ones (within two turns' walk) by the army edge
+   * (fightOutlook.ts), farther ones are assumed fine until the hero comes closer. The step into it is checked again (worthFight).
+   */
+  fightOk(hero: HeroState, k: HexKey, edge: number = BOT_FIGHT.planEdge): boolean {
+    if (this.state.setup.battleMode === 'board' || distance(parseKey(hero.pos), parseKey(k)) > 2 * this.state.rules.heroMovePoints) return true;
+    const key = `${k}|${edge}` as HexKey;
+    let ok = this.edges.get(key);
+    if (ok === undefined) this.edges.set(key, (ok = (fightEdge(this.state, k) ?? Infinity) >= edge));
+    return ok;
+  }
 
   teamStrength(f: TeamId, heroId: string): number {
     const k = `${f}:${heroId}`;
@@ -159,6 +170,8 @@ function walkCost(memo: Memo, hero: HeroState, opts: WalkOptions): (k: HexKey) =
   const state = memo.state;
   return (k) => {
     if (memo.heldByAlly(hero, k)) return null;
+    // A fight the bot has just turned down (adventureAction) closes its hex for this decision.
+    if (refusedFights?.has(k)) return null;
     const goal = opts.goals?.has(k) ?? false;
     if (!goal && opts.avoid?.(k)) return null;
     const t = state.tiles[k];
@@ -377,7 +390,7 @@ class GoodContext {
   /** Known crystals to collect: revealed, not carried nor delivered, guarded only when the guardian can be taken on. */
   get known(): Crystal[] {
     const canGuardian = canFightGuardian(this.state);
-    return (this.known_ ??= Object.values(this.state.crystals).filter((c) => !c.encounter && !c.at.startsWith('hero:') && c.at !== 'tree' && this.state.tiles[c.at]?.revealed && (!c.guardian || canGuardian)));
+    return (this.known_ ??= Object.values(this.state.crystals).filter((c) => !c.encounter && !c.at.startsWith('hero:') && c.at !== 'tree' && this.state.tiles[c.at]?.revealed && (!c.guardian || (canGuardian && this.memo.fightOk(this.hero, c.at)))));
   }
 
   /** Treasures (they strengthen the team in battle) a short detour away. */
@@ -727,10 +740,10 @@ function conquestAction(state: GameState, memo: Memo): Action {
     if (!t.revealed && !t.home) return false;
     const crystal = t.crystalId ? state.crystals[t.crystalId] : undefined;
     // Neutral defenders are an encounter of the middle tier: the hero has to be grown and in company.
-    if (crystal?.guardian) return (isGood(state, hero) || hordeMayFightGuardian(state, crystal.id)) && levelOf(hero) >= AI_TUNING.conquestLevel && supports >= AI_TUNING.conquestSupports;
+    if (crystal?.guardian) return (isGood(state, hero) || hordeMayFightGuardian(state, crystal.id)) && supports >= 1 && memo.fightOk(hero, s.at);
     const on = foes.find((e) => e.pos === s.at);
     if (on) return beatable(on);
-    if (s.garrison?.length) return automaton || mine / Math.max(1, garrisonStrength(s)) >= AI_TUNING.stormRatio;
+    if (s.garrison?.length) return automaton || (mine / Math.max(1, garrisonStrength(s)) >= AI_TUNING.stormRatio && memo.fightOk(hero, s.at));
     return true;
   };
   const allies = livingHeroes(state, hero.faction).filter((a) => a.id !== hero.id && !a.entering);
@@ -806,12 +819,15 @@ function relicAction(state: GameState, memo: Memo): Action {
 function bossAction(state: GameState, memo: Memo): Action {
   const hero = activeHero(state)!;
   const boss = state.boss!;
-  const ready = !isGood(state, hero) || state.factions[hero.faction].supportsAlive.length >= 1 || boss.hp <= BOSS_FINISH_HP * hpScaleOf(state) || state.round > state.roundLimit / 2;
-  if (!ready) return goodAction(state, memo);
+  const automaton = currentActor(state).kind === 'automaton';
+  // Ready: the hero would beat the Boss, or (with an ally to finish it) wound it badly; the last quarter of the rounds takes any odds. Until then it
+  // grows stronger (recruits, guardians and treasures: its side's usual game). The step into the lair is checked again (worthFight).
+  const team = livingHeroes(state, hero.faction).some((a) => a.id !== hero.id);
+  const ready = automaton || isDesperate(state) || memo.fightOk(hero, boss.at, team ? BOT_FIGHT.bossTeamEdge : BOT_FIGHT.planEdge);
+  if (!ready) return isGood(state, hero) ? goodAction(state, memo) : hordeBotAction(state, memo);
   const item = mapItemAction(state);
   if (item) return item;
   if (state.movePoints <= 0) return { type: 'endTurn' };
-  const automaton = currentActor(state).kind === 'automaton';
   const foes = livingEnemies(state, hero.faction).filter((e) => !e.entering);
   const prey = foes.find((e) => distance(parseKey(e.pos), parseKey(hero.pos)) === 1 && (automaton || memo.ratio(hero, e) >= huntRatio(state)));
   if (prey && legalHeroMoves(state).some((m) => m.to === prey.pos)) return { type: 'moveHero', to: prey.pos };
@@ -822,8 +838,6 @@ function bossAction(state: GameState, memo: Memo): Action {
 }
 
 /** The last quarter of the rounds: the Horde wins at the limit, so the Dawn stops waiting. */
-/** The Boss is this close to death: the Przymierze go for it even without supports. */
-const BOSS_FINISH_HP = 12;
 
 const isDesperate = (state: GameState) => state.round > state.roundLimit * AI_TUNING.desperateAfter;
 
@@ -837,7 +851,7 @@ function canFightGuardian(state: GameState): boolean {
  * Neutral encounters (encounters.ts): a bot goes for one when it is strong enough for its tier (level and supports alive), it is not far, and the
  * game is not near its end. The hero's level stands for the "developed hero" the stronger groups need.
  */
-const ENCOUNTER_BOT = { minLevel: [2, 4, 7], minSupports: [2, 2, 2], maxCost: 4, lastRounds: 0.5 } as const;
+const ENCOUNTER_BOT = { maxCost: 4, lastRounds: 0.5 } as const;
 
 /** Level 3: walk to a gold mine nobody holds or to an empty settlement when it is close (shopping needs no walk: kingdomBotAction buys from anywhere). */
 function kingdomDetour(state: GameState, hero: HeroState, memo: Memo): Action | null {
@@ -870,7 +884,7 @@ function encounterDetour(state: GameState, hero: HeroState, memo: Memo): Action 
   const supports = state.factions[hero.faction].supportsAlive.length;
   const goals = new Set(
     Object.values(state.crystals)
-      .filter((c) => c.encounter && state.tiles[c.at]?.revealed && levelOf(hero) >= ENCOUNTER_BOT.minLevel[c.tier ?? 0] && supports >= ENCOUNTER_BOT.minSupports[c.tier ?? 0] && (isGood(state, hero) || hordeMayFightGuardian(state, c.id)))
+      .filter((c) => c.encounter && state.tiles[c.at]?.revealed && supports >= 1 && (isGood(state, hero) || hordeMayFightGuardian(state, c.id)) && memo.fightOk(hero, c.at))
       .map((c) => c.at),
   );
   if (!goals.size) return null;
@@ -883,6 +897,38 @@ function encounterDetour(state: GameState, hero: HeroState, memo: Memo): Action 
   if (!best) return null;
   const next = best.path[1];
   return legalHeroMoves(state).some((m) => m.to === next) ? { type: 'moveHero', to: next } : null;
+}
+
+/** Bots and fights (backlog 106). */
+export const BOT_FIGHT = {
+  /** Army edge (fightOutlook.ts fightEdge) a fight needs to be walked to (1: even armies, the careful try then wins about 37 percent). */
+  planEdge: 1,
+  /** The same for the Boss when an ally can finish it (a hero that wounds it badly is enough). */
+  bossTeamEdge: 0.5,
+  /** The share of the Boss's full Życie a lost fight has to take off for the step into the lair, when an ally can finish it. */
+  bossChip: 0.25,
+};
+
+/** Hexes the bot has just turned down a fight on (adventureAction): closed to its path search while it plans again. */
+let refusedFights: Set<HexKey> | null = null;
+
+/**
+ * Whether the bot's active hero should step into the fight on `to` (no fight there: yes). Won in the careful try (fightOutlook.ts); the Boss also
+ * when an ally of the hero can finish it and the fight takes off at least `bossChip` of its Życie. The last quarter of the rounds takes any odds,
+ * and a bot of a lower level now and then misjudges (ai/slips.ts).
+ */
+function worthFight(state: GameState, to: HexKey): boolean {
+  const hero = activeHero(state);
+  const tile = state.tiles[to];
+  if (!hero || !tile) return true;
+  const crystal = tile.crystalId ? state.crystals[tile.crystalId] : undefined;
+  if (!defenderAt(state, to, hero.faction) && !crystal?.guardian && !garrisonAt(state, to, hero.faction)) return true;
+  if (state.setup.battleMode === 'board' || isDesperate(state) || slips(state, 'hunt')) return true;
+  const outcome = fightJudge(state, to);
+  if (!outcome || outcome.won) return true;
+  const boss = state.boss;
+  if (boss && crystal?.id === 'boss' && livingHeroes(state, hero.faction).some((a) => a.id !== hero.id)) return boss.hp / boss.maxHp - outcome.theirs >= BOT_FIGHT.bossChip;
+  return false;
 }
 
 /**
@@ -899,6 +945,20 @@ export function adventureAction(full: GameState): Action {
     const planned = action.to;
     const aside = legalHeroMoves(state).filter((m) => m.kind === 'move' && m.to !== planned);
     if (aside.length) action = { type: 'moveHero', to: aside[slipPick(state, 'stray', aside.length)].to };
+  }
+  // A bot does not walk into a fight it would lose (backlog 106): it plans again without that hex, and stays when nothing else is left.
+  if (action.type === 'moveHero' && currentActor(state).kind === 'bot') {
+    const turnedDown = new Set<HexKey>();
+    while (action.type === 'moveHero' && !turnedDown.has(action.to) && !worthFight(state, action.to)) {
+      turnedDown.add(action.to);
+      refusedFights = turnedDown;
+      try {
+        action = plainAdventureAction(state);
+      } finally {
+        refusedFights = null;
+      }
+    }
+    if (action.type === 'moveHero' && turnedDown.has(action.to)) action = { type: 'endTurn' };
   }
   if (action.type === 'moveHero' && !canFightGuardian(state) && sneakMoves(state).some((m) => m.to === action.to)) return { type: 'sneakHero', to: action.to };
   // Brama Wydm (the Desert Empire): a hero leaving its settlement goes through the gate to the farthest hex on the way it means to walk.
