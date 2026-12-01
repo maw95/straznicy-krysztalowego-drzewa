@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Mapa, prawy panel: Odłamki Iskry, mana i ruch stoją w jednej linii pod portretem bohatera i nazwą gracza, a lista osad to osobna sekcja z ramką i napisem „Osady” (jak „Cele”).
 - Punkty kontrolne: na starcie widać same punkty, a pola wokół nich trzeba odkryć jak resztę mapy (dotąd były odsłonięte). Rewersy zakrytych pól Hordy mają zawsze herb Hordy, także gdy Horda siedzi przy stole na pierwszym miejscu (dotąd miała wtedy rewersy Przymierza).
 - Widok osady: pod wstęgą z nazwą osady nie ma już podpisu, a w Radzie Osady zniknął opis pod legendą drzewka. Przybliżone drzewko budynków może teraz przesuwać się pod wstęgę z nazwą osady, zamiast być ucięte pod nią.
 - Poziom bota przy miejscach przy stole wybierasz teraz czterema ikonami z podpisami (zając – Łatwy, wilk – Normalny, niedźwiedź – Trudny, smok – Bardzo trudny) zamiast listy; wybrany poziom świeci na złoto, domyślnie wilk.

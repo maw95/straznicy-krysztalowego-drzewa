@@ -572,21 +572,24 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
         <Frame className="side side-adv" innerStyle={{ padding: '16px 14px', display: 'flex', flexDirection: 'column', gap: 12 }}>
           {!hero && <div style={{ fontWeight: 800, fontSize: 20, textAlign: 'center' }}>Koniec gry</div>}
           {hero && (
-            <div className="hero-head" style={{ display: 'flex', gap: compact ? 8 : 12, alignItems: 'flex-start' }}>
-              <div className="hero-ident" style={{ display: 'flex', flexDirection: 'column', gap: 3, flex: 'none', maxWidth: compact ? 100 : 170 }}>
-                <div style={{ display: 'flex', gap: compact ? 8 : 12, alignItems: 'center' }}>
-                  <img src={asset(`cards/crests/${raceOf(state, hero.faction)}.png`)} alt={FACTION_NAMES[raceOf(state, hero.faction)]} title={FACTION_NAMES[raceOf(state, hero.faction)]} style={{ height: compact ? 44 : 64, width: 'auto', flex: 'none' }} />
-                  <button className="btn btn-bare" onClick={() => state.rules.heroGrowth && setSheet(true)} title={state.rules.heroGrowth ? 'Karta bohatera' : undefined} data-hero-portrait>
-                    <Portrait unitId={hero.id} size={compact ? 48 : 64} ring={FACTION_RING[raceOf(state, hero.faction)]} glow="0 0 0 2.5px #9EE4FF, 0 0 12px 3px rgba(158,228,255,0.5)" />
-                  </button>
+            <div className="hero-head" style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+              <div className="hero-top" style={{ display: 'flex', gap: compact ? 8 : 12, alignItems: 'flex-start' }}>
+                <div className="hero-ident" style={{ display: 'flex', flexDirection: 'column', gap: 3, flex: 'none', maxWidth: compact ? 100 : 170 }}>
+                  <div style={{ display: 'flex', gap: compact ? 8 : 12, alignItems: 'center' }}>
+                    <img src={asset(`cards/crests/${raceOf(state, hero.faction)}.png`)} alt={FACTION_NAMES[raceOf(state, hero.faction)]} title={FACTION_NAMES[raceOf(state, hero.faction)]} style={{ height: compact ? 44 : 64, width: 'auto', flex: 'none' }} />
+                    <button className="btn btn-bare" onClick={() => state.rules.heroGrowth && setSheet(true)} title={state.rules.heroGrowth ? 'Karta bohatera' : undefined} data-hero-portrait>
+                      <Portrait unitId={hero.id} size={compact ? 48 : 64} ring={FACTION_RING[raceOf(state, hero.faction)]} glow="0 0 0 2.5px #9EE4FF, 0 0 12px 3px rgba(158,228,255,0.5)" />
+                    </button>
+                  </div>
+                  {(() => {
+                    const owner = hero.playerId ? state.players.find((p) => p.id === hero.playerId)?.name : 'Automat zła';
+                    return owner ? <div data-hero-owner title={owner} style={{ fontWeight: 800, fontSize: compact ? 13 : 15, color: ({ horde: '#F08A7A', third: '#E8B04A', fourth: '#B58CE8' } as Record<string, string>)[hero.faction] ?? '#F3D27A', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', textShadow: '0 1px 2px #000' }}>{owner}</div> : null;
+                  })()}
                 </div>
-                {(() => {
-                  const owner = hero.playerId ? state.players.find((p) => p.id === hero.playerId)?.name : 'Automat zła';
-                  return owner ? <div data-hero-owner title={owner} style={{ fontWeight: 800, fontSize: compact ? 13 : 15, color: ({ horde: '#F08A7A', third: '#E8B04A', fourth: '#B58CE8' } as Record<string, string>)[hero.faction] ?? '#F3D27A', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', textShadow: '0 1px 2px #000' }}>{owner}</div> : null;
-                })()}
+                <div data-hero-name className="hero-name" style={{ fontWeight: 800, fontSize: 20, color: '#F3D27A', minWidth: 0 }}>{heroLabel(hero)}</div>
               </div>
-              <div className="hero-info" style={{ minWidth: 0 }}>
-                <div data-hero-name style={{ fontWeight: 800, fontSize: 20, color: '#F3D27A' }}>{heroLabel(hero)}</div>
+              {/* Under the portrait and the player's name, in one line (author 1.12): the Shards, the mana and the move. */}
+              <div className="hero-stats" data-hero-stats style={{ display: 'flex', alignItems: 'center', gap: '4px 16px', flexWrap: 'wrap', fontSize: 15 }}>
                 {state.rules.empire && (
                   <div data-shards {...details(() => (
                     <div className="plate parch" style={{ width: 280, padding: '10px 14px', display: 'flex', flexDirection: 'column', gap: 3 }}>
@@ -595,32 +598,38 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
                       <div style={{ fontSize: 15 }}>Razem u frakcji: <b>{shardsOf(state, hero.faction)}</b></div>
                       <div style={{ fontSize: 15 }}>Wszystkich w grze: <b>{shardTotal(state)}</b></div>
                     </div>
-                  ))} style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 15 }}>
-                    <img src={asset('ikony/mapa/odlamek.webp')} alt="" width={26} height={26} />
+                  ))} style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                    <img src={asset('ikony/mapa/odlamek.webp')} alt="" width={24} height={24} />
                     <b>{hero.shards ?? 0} / {shardsOf(state, hero.faction)} / {shardTotal(state)}</b>
-                    {(hero.shards ?? 0) > 0 && canAct && passTargets(state, hero).map((h) => (
-                      <button key={h.id} className="btn plate parch" data-pass-shards={h.id} style={{ padding: '1px 8px', fontSize: 13 }} onClick={() => onAction({ type: 'passArtifact', artifactId: SHARDS_ID, toHeroId: h.id })}>Przekaż Odłamki: {UNITS[h.id].name}</button>
-                    ))}
                   </div>
                 )}
                 {state.rules.realm && (hero.spells?.length ?? 0) > 0 && (
-                  <div data-map-spells style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', fontSize: 14 }}>
-                    <span className="map-mana" title={`Mana: ${manaOf(hero)} z ${maxMana(hero)}, wraca po ${MAGIC.regen} na rundę`}><ManaIcon /><b data-mana>{manaOf(hero)}/{maxMana(hero)}</b></span>
-                    {canAct && hero.faction === viewer && hero.spells!.filter((id) => SPELLS[id].where === 'map').map((id) => (
-                      <button key={id} className="btn plate parch" data-map-spell={id} disabled={manaOf(hero) < SPELLS[id].mana || (id === 'portal' && !portalTarget(state, hero))} title={`${SPELLS[id].name} (mana ${SPELLS[id].mana}): ${SPELLS[id].text}`} onClick={() => { sfx.play(id === 'portal' ? 'portal' : 'magic_cast'); onAction({ type: 'mapSpell', spell: id }); }} style={{ padding: 2, display: 'flex', alignItems: 'center', gap: 4 }}>
-                        <img src={asset(`ikony/czary/${id}.webp`)} alt="" width={30} height={30} />
-                        <span style={{ paddingRight: 4 }}>{SPELLS[id].name}</span>
-                      </button>
-                    ))}
-                  </div>
+                  <span className="map-mana" title={`Mana: ${manaOf(hero)} z ${maxMana(hero)}, wraca po ${MAGIC.regen} na rundę`}><ManaIcon /><b data-mana>{manaOf(hero)}/{maxMana(hero)}</b></span>
                 )}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 3, marginTop: 3, fontSize: 15 }} data-move-box title={`Liczba punktów ruchu do wykorzystania. W tej turze: ${moveBreakdown(state).map((p) => `${p.points > 0 && p.label !== 'podstawa' ? '+' : ''}${p.points} ${p.label}`).join(', ')} = ${moveAllowance(state)}.`}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }} data-move-box title={`Liczba punktów ruchu do wykorzystania. W tej turze: ${moveBreakdown(state).map((p) => `${p.points > 0 && p.label !== 'podstawa' ? '+' : ''}${p.points} ${p.label}`).join(', ')} = ${moveAllowance(state)}.`}>
                   <Pips total={Math.max(state.rules.heroMovePoints, moveAllowance(state), state.movePoints)} left={state.movePoints} />
                   <span data-move>Ruch <b>{state.movePoints}/{Math.max(state.rules.heroMovePoints, moveAllowance(state), state.movePoints)}</b></span>
                   {hero.crystals.includes('artifact') && <span style={{ color: '#F3D27A' }} data-carrier-slow>· Artefakt spowalnia: −1 ruchu</span>}
                   {hero.crystals.length > 0 && <span style={{ color: '#9EE4FF' }}>· niesie {hero.crystals.length} kryształ(y)</span>}
                 </div>
               </div>
+            {state.rules.empire && (hero.shards ?? 0) > 0 && canAct && passTargets(state, hero).length > 0 && (
+              <div data-pass-row style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                {passTargets(state, hero).map((h) => (
+                      <button key={h.id} className="btn plate parch" data-pass-shards={h.id} style={{ padding: '1px 8px', fontSize: 13 }} onClick={() => onAction({ type: 'passArtifact', artifactId: SHARDS_ID, toHeroId: h.id })}>Przekaż Odłamki: {UNITS[h.id].name}</button>
+                    ))}
+              </div>
+            )}
+            {state.rules.realm && canAct && hero.faction === viewer && (hero.spells ?? []).some((id) => SPELLS[id].where === 'map') && (
+              <div data-map-spells style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', fontSize: 14 }}>
+                {hero.spells!.filter((id) => SPELLS[id].where === 'map').map((id) => (
+                    <button key={id} className="btn plate parch" data-map-spell={id} disabled={manaOf(hero) < SPELLS[id].mana || (id === 'portal' && !portalTarget(state, hero))} title={`${SPELLS[id].name} (mana ${SPELLS[id].mana}): ${SPELLS[id].text}`} onClick={() => { sfx.play(id === 'portal' ? 'portal' : 'magic_cast'); onAction({ type: 'mapSpell', spell: id }); }} style={{ padding: 2, display: 'flex', alignItems: 'center', gap: 4 }}>
+                      <img src={asset(`ikony/czary/${id}.webp`)} alt="" width={30} height={30} />
+                      <span style={{ paddingRight: 4 }}>{SPELLS[id].name}</span>
+                    </button>
+                  ))}
+              </div>
+            )}
             </div>
           )}
           {hero && (() => {
@@ -687,11 +696,14 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
             const childTurn = Boolean(hero && canAct && isChildHero(state, hero));
             if (!mine.length) return null;
             return (
-              <div className="settlement-list" data-settlements>
-                {childTurn && <i data-autopilot style={{ fontSize: 14 }}>{hasParent(state, hero!) ? 'Osadami i surowcami zarządza dorosły z Twojej drużyny.' : 'Osadami i surowcami zarządza autopilot.'}</i>}
+              <>
                 {here && here.owner === viewer && canAct && !childTurn && (
                   <button className="btn prim" data-enter-settlement style={{ padding: '6px 12px', fontSize: 18 }} onClick={() => setSettlementOpen(here.id)}>Wejdź do osady {here.name}</button>
                 )}
+              {/* The settlements, a section of their own like the goals (author 1.12). */}
+              <div className="well settlement-list" data-settlements style={{ padding: '8px 10px' }}>
+                <div className="lbl">Osady</div>
+                {childTurn && <i data-autopilot style={{ fontSize: 14 }}>{hasParent(state, hero!) ? 'Osadami i surowcami zarządza dorosły z Twojej drużyny.' : 'Osadami i surowcami zarządza autopilot.'}</i>}
                 <div className="settlement-rows" title="Klik: pokaż na mapie, drugi klik: otwórz okno osady">
                   {mine.map((x) => (
                     <button key={x.id} className={`settlement-row ${flash === x.at ? 'flash' : ''}`} data-settlement-link={x.id} onClick={() => {
@@ -714,6 +726,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
                   ))}
                 </div>
               </div>
+              </>
             );
           })()}
           {hero && state.rules.heroGrowth && <HeroGrowth hero={hero} compact={compact} onOpenPack={() => setPackOpen(true)} />}

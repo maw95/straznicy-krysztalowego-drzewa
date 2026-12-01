@@ -353,12 +353,13 @@ html[data-faction='tides'] .prim:not(.r):not(.b) { background-image: url('/asset
   .treasure-btn .treasure-badge { transform: scale(0.75); transform-origin: top right; }
   .treasure-btn .treasure-cap { font-size: 10px; }
 }
-/* Phones, the map's side panel: the name stands beside the portrait, mana, player and movement go under them across the whole width (the corner ornament only touches the name). */
+/* Phones, the map's side panel: the name beside the portrait is smaller (the corner ornament only touches the name); the Shards, mana and move line goes under them as everywhere. */
 @media (max-width: 900px), (max-height: 560px) and (max-width: 1100px) {
-  .hero-head { flex-wrap: wrap; }
-  .hero-info { display: contents; }
-  .hero-info > :not([data-hero-name]) { flex: 1 0 100%; }
-  .hero-info > [data-hero-name] { flex: 1 1 0; min-width: 0; font-size: 18px !important; line-height: 1.1; padding-right: 30px; }
+  .hero-top > [data-hero-name] { flex: 1 1 0; min-width: 0; font-size: 18px !important; line-height: 1.1; padding-right: 30px; }
+  .hero-stats { font-size: 14px !important; column-gap: 10px !important; }
+  /* The move's diamonds stay off the narrow panel: "Ruch 3/3" says the same and keeps the line whole. */
+  .hero-stats [data-move-box] > div:first-child { display: none !important; }
+  .hero-stats img { width: 20px; height: 20px; }
 }
 /* Phones: the music and full-screen icons in the corner are small and bare (no plate, no frame); a light glyph with a dark shadow reads on any picture. */
 @media (max-width: 900px), (max-height: 560px) and (max-width: 1100px) {
