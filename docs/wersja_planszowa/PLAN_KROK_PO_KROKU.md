@@ -204,7 +204,7 @@ Gdyby H miało być niższe, zrób stosy po 15 kafelków (8 stosów, ok. 35 mm; 
 | Dno (sklejka **4 mm**, docinasz sam z formatki 500 × 500) | 1 | 336 × 256 | (L + 2t) × (W + 2t) |
 | Ścianka długa | 2 | 336 × 155 | (L + 2t) × H |
 | Ścianka krótka | 2 | 250 × 155 | W × H — między długimi |
-| Półka | 1 | 329 × 249, w narożnikach wycięcia 10 × 10 (nożykiem) | (L − 1) × (W − 1) |
+| Półka | 1 | 327 × 247, w narożnikach wycięcia 10 × 10 (nożykiem) | (L − 3) × (W − 3): luz 3 mm, bo sklep tnie z tolerancją ±1% |
 | Pokrywa — wieko | 1 | 343 × 263 | (L + 4t + 1) × (W + 4t + 1) |
 | Pokrywa — rant długi | 2 | 343 × 30 | (L + 4t + 1) × 30 — z pasa, niżej |
 | Pokrywa — rant krótki | 2 | 257 × 30 | (W + 2t + 1) × 30 — z pasa, niżej |
@@ -220,7 +220,7 @@ stalowej linijce** na macie: odmierz 30 mm, kilka lekkich pociągnięć zamiast 
 3 mm topoli. Krawędź po nożyku przeszlifuj papierem 180 na klocku. Piłą ręczną pasków węższych niż 30 mm nie tnij — wyjdą krzywe.
 
 **Zamówienie na 3 pudełka:** z jednego arkusza 1880 × 1220 wychodzi dokładnie 20 formatek (limit bezpłatnego cięcia
-to 17–20 na arkusz): 6 × 336 × 155, 6 × 250 × 155, 3 × 329 × 249, 3 × 343 × 263, 1 × 343 × 200, 1 × 257 × 200 —
+to 17–20 na arkusz): 6 × 336 × 155, 6 × 250 × 155, 3 × 327 × 247, 3 × 343 × 263, 1 × 343 × 200, 1 × 257 × 200 —
 razem ok. 1,24 m², mieszczą się w pasie ok. 1880 × 835 mm. Wymiary w uwagach to wymiary **gotowych** części (rzaz ok. 3 mm
 po stronie sklepu); poproś o dokładność ±1 mm (sklep podaje ±1%, czyli na ściance nawet ±3,5 mm). Zostaje pas ok.
 385 × 1880 mm, dłuższy niż limit kuriera (1450 × 1000) — napisz, żeby go docięli albo zatrzymali.

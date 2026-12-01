@@ -50,8 +50,8 @@ Ceny sprawdzone 18–19.11.2026; ceny z Amazona pochodzą z wyszukiwarki (Amazon
 | Arkusz ścierny Magnusson 230 × 280 P240, 4 szt. | 1 opak. | [Castorama — 7,98 zł](https://www.castorama.pl/arkusz-scierny-magnusson-230-x-280-mm-p240-4-szt-/5063022792150_CAPL.prd) | ✅ dotarło |
 | Lakier akrylowy Colorit Drewno półmatowy bezbarwny 0,75 l | 1 | [Castorama — 35,98 zł](https://www.castorama.pl/lakier-akrylowy-colorit-drewno-polmatowy-bezbarwny-0-75-l/5900652271122_CAPL.prd) | ⏳ jeszcze nie dotarło |
 | Nóżki filcowe samoprzylepne (12 szt. na 3 pudełka) | 1 opak. | [Castorama — podkładki meblowe, ok. 5 zł](https://www.castorama.pl/search?Podkategorie=Podk%C5%82adki+meblowe&term=n%C3%B3%C5%BCki+filcowe) (konkretnego produktu nie sprawdzałem; wybierz sprzedawanego przez Castoramę) | ⏳ jeszcze nie dotarło |
-| Sklejka topolowa 3 mm kl. 2, 1880 × 1220, z darmowym docięciem na 17–20 formatek (20 formatek na 3 pudełka — lista niżej) | 1 ark. | [sklejka-krakow.pl — 93,92 zł](https://sklejka-krakow.pl/pl/p/Sklejka-topola-3mm-kl-2-CIECIE-na-17-20-formatek-GRATIS/723) (19.11 strona pokazywała i „duża ilość”, i „towar niedostępny” — sprawdź w koszyku) | ⏳ nie zamówione (po pomiarach, etap G) |
-| Formatka brzozowa 500 × 500 mm, 4 mm, kl. 2 (dna 336 × 256, docinasz sam) | 3 | [sklejka-krakow.pl — 9,16 zł/szt.](https://sklejka-krakow.pl/pl/p/Formatka-brzozowa-500x500mm-do-lasera-4mm-kl-2/297) | ⏳ nie zamówione (po pomiarach, etap G) |
+| Sklejka topolowa 3 mm kl. 2, 1880 × 1220, z darmowym docięciem na 17–20 formatek (20 formatek na 3 pudełka — lista niżej) | 1 ark. | [sklejka-krakow.pl — 93,92 zł](https://sklejka-krakow.pl/pl/p/Sklejka-topola-3mm-kl-2-CIECIE-na-17-20-formatek-GRATIS/723) (19.11 strona pokazywała i „duża ilość”, i „towar niedostępny” — sprawdź w koszyku) | ✅ zamówione 1.12.2026 |
+| Formatka brzozowa 500 × 500 mm, 4 mm, kl. 2 (dna 336 × 256, docinasz sam) | 3 | [sklejka-krakow.pl — 9,16 zł/szt.](https://sklejka-krakow.pl/pl/p/Formatka-brzozowa-500x500mm-do-lasera-4mm-kl-2/297) | ✅ zamówione 1.12.2026 |
 | Listwa świerkowa 10 × 10 × 1200 mm — **KUPIONE (19.11.2026)**, bez zapasu, więc tnij ostrożnie; rozkrój w kroku 8 planu | 7 | 9,63 zł/szt. (67,41 zł) | ✅ dotarło |
 | Zwykły papier A4 80 g na instrukcję — tylko jeśli nie masz w domu | 1 ryza | dowolny sklep / do koszyka shan.pl | ✅ dotarło (zamiast niego papier techniczny A4 190 g, 100 ark.) |
 
@@ -109,14 +109,15 @@ Uwaga do zamówienia w sklejka-krakow.pl (wpisz w uwagach na końcu zamówienia;
 ```
 Proszę o pocięcie 1 arkusza sklejki topolowej 3 mm na 20 formatek.
 Wymiary to wymiary GOTOWYCH elementów w mm (rzaz po Państwa stronie),
-z dokładnością możliwie ±1 mm:
+z dokładnością możliwie ±1 mm. Włókna proszę prowadzić wzdłuż
+pierwszego wymiaru (wzdłuż dłuższego boku arkusza):
 336 x 155 – 6 szt.
 250 x 155 – 6 szt.
-329 x 249 – 3 szt.
+327 x 247 – 3 szt.
 343 x 263 – 3 szt.
 343 x 200 – 1 szt.
 257 x 200 – 1 szt.
-Pozostały pas arkusza proszę dociąć do wysyłki albo zatrzymać.
+Resztę arkusza proszę zatrzymać.
 ```
 
 ## Tusz — jak dolewać

@@ -21,7 +21,7 @@ Szczegóły „jak” są w planie, zakupy w `ZAKUPY_3_EGZEMPLARZE.md` — tu je
   - [x] Papier na instrukcję: zamiast zwykłego 80 g papier techniczny A4 190 g, 100 ark. (26.11.2026; grubszy, sprawdź w
         sterowniku typ „Gruby papier / Karton”, żeby drukarka go wciągała)
 - [ ] Figurki, kryształy, znacznik rundy, tor rund, znaczniki i krople — zlecone do druku 3D; data odbioru: ?
-- [ ] sklejka-krakow.pl — rozpiska gotowa (etap G, 1.12.2026), można zamawiać.
+- [x] sklejka-krakow.pl — zamówione 1.12.2026 (1 ark. topoli 3 mm na 20 formatek + 3 formatki brzozowe).
 
 ## B. Przygotowanie i próby (gdy są tusz i papier)
 
@@ -76,7 +76,7 @@ Do rozstrzygnięcia przy rozpisce (autor woli **nie ciąć sam**, skoro cięcie 
 
 - [x] Pomiary wpisane (z STL, 1.12.2026; reszta to szacunki do zmierzenia przy składaniu)
 - [x] Rozpiska formatek i listew gotowa (1.12.2026)
-- [ ] Zamówienie w sklejka-krakow.pl złożone
+- [x] Zamówienie w sklejka-krakow.pl złożone (1.12.2026; półka 327 × 247 mm)
 - [ ] Sklejka dostarczona
 
 ## H. Pudełka (krok 8 planu, × 3)
@@ -92,6 +92,8 @@ Do rozstrzygnięcia przy rozpisce (autor woli **nie ciąć sam**, skoro cięcie 
 | Próba końcowa z całą zawartością | [ ] | [ ] | [ ] |
 
 ## Dziennik
+
+- **1.12.2026 (wieczór)** — złożone zamówienie w sklejka-krakow.pl; półka zmieniona na 327 × 247 (tolerancja sklepu ±1%).
 
 - **1.12.2026** — wymiary z STL: najwyższa figurka 42,5 mm, więc szyny półki 48 mm nad dnem, H = 155 mm zostaje; sklejka
   (1 ark. topoli + 3 formatki brzozowe) gotowa do zamówienia.
