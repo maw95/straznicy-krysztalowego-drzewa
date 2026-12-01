@@ -4,7 +4,7 @@ Dziennik i tablica zadań. Autor pisze do Claude „co mam teraz zrobić?”, a 
 konkretny krok** z dokładną instrukcją (z `PLAN_KROK_PO_KROKU.md`) i po wykonaniu odhacza go tutaj, z datą.
 Szczegóły „jak” są w planie, zakupy w `ZAKUPY_3_EGZEMPLARZE.md` — tu jest tylko stan.
 
-**Stan na 26.11.2026: dostawy dotarły** (brakuje tylko lakieru i nóżek filcowych z Castoramy). Następny krok: etap B (próby).
+**Stan na 1.12.2026: wszystkie dostawy dotarły, sklejka zamówiona.** Następny krok: etap B (próby).
 
 ## A. Zakupy
 
@@ -17,7 +17,7 @@ Szczegóły „jak” są w planie, zakupy w `ZAKUPY_3_EGZEMPLARZE.md` — tu je
   - [x] Amazon — linijka Wedo, zaokrąglacz R4, taśma tkaninowa, puzzle piankowe (26.11.2026)
   - [x] Castorama (odbiór w sklepie) — spray, wałek, otwornica 30 mm, ściski, taśma malarska, klej kontaktowy, papier
         ścierny (26.11.2026)
-  - [ ] Castorama — lakier akrylowy Colorit i nóżki filcowe (jeszcze nie ma; potrzebne dopiero przy pudełkach, etap H)
+  - [x] Castorama — lakier akrylowy Colorit i nóżki filcowe (są, 1.12.2026)
   - [x] Papier na instrukcję: zamiast zwykłego 80 g papier techniczny A4 190 g, 100 ark. (26.11.2026; grubszy, sprawdź w
         sterowniku typ „Gruby papier / Karton”, żeby drukarka go wciągała)
 - [ ] Figurki, kryształy, znacznik rundy, tor rund, znaczniki i krople — zlecone do druku 3D; data odbioru: ?
@@ -62,8 +62,8 @@ do cięcia (szacunki z 19.11: wnętrze 330 × 250–260 × 150–190 mm; jeden a
 **Rozpiska z 1.12.2026 (STL autora, podstawki Ø 30 mm, jednostki w STL w metrach):** wnętrze 330 × 250 × **155** mm bez
 zmian; szyny półki **48 mm** nad dnem (43 figurka + 5 luzu; figurka stoi na dnie, pianka tylko ją obejmuje), przykleić
 dopiero po zmierzeniu segregatora i kafelków. Zamówienie: 1 arkusz topoli 3 mm na 20 formatek (lista w
-`ZAKUPY_3_EGZEMPLARZE.md`) + 3 formatki brzozowe 500 × 500 mm. Do sprawdzenia przed drukiem: `horda_goblin.stl` ma 10 × za
-dużą skalę (330 mm), `znacznik_+3_ataku.stl` 51 × 50 mm zamiast Ø 23.
+`ZAKUPY_3_EGZEMPLARZE.md`) + 3 formatki brzozowe 500 × 500 mm. Skala `horda_goblin.stl` (10 × za duża) i `znacznik_+3_ataku.stl` (51 × 50 mm zamiast Ø 23) — poprawki przekazane
+osobie drukującej (1.12.2026).
 
 Do rozstrzygnięcia przy rozpisce (autor woli **nie ciąć sam**, skoro cięcie w sklepie jest gratis):
 
