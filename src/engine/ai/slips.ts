@@ -22,11 +22,13 @@ export const BOT_SLIPS: Record<BotLevel, number> = { kids: 0.75, normal: 0.25, h
 export const BOT_SLIPS_BY_TIER: Record<string, Partial<Record<BotLevel, number>>> = {
   // Measured 1.12 (200 games a cell, mean of the goals; bands 65-85 / 15-30). Without these: Easy 91-92 on Królestwo and Imperium, Very hard
   // 12-16 from Wyprawa up. With them: Easy 77-81, Very hard 17-24 on every level.
+  // After the bots began to judge their fights (106 A, B; measured 1.12 evening, 200 games a cell): Hard without slips won 73-75 percent from Osada
+  // up (stand-in 25-27, band 30-45); with 0.1 the stand-in wins 38-42 (0.2: 47-49). Very hard on Królestwo 0.12 → 0.17 (stand-in 15 → 20).
   expedition: { veryHard: 0.12 },
-  kingdom: { veryHard: 0.12 },
-  economy: { veryHard: 0.15 },
-  realm: { kids: 0.55, veryHard: 0.12 },
-  empire: { kids: 0.55, veryHard: 0.15 },
+  kingdom: { hard: 0.1, veryHard: 0.12 },
+  economy: { hard: 0.1, veryHard: 0.15 },
+  realm: { kids: 0.55, hard: 0.1, veryHard: 0.17 },
+  empire: { kids: 0.55, hard: 0.1, veryHard: 0.15 },
 };
 
 /** The level of the computer player who must act now, or null (a person, the automaton, the neutrals, a bot without a level: the old games). */

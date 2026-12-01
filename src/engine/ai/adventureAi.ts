@@ -907,14 +907,28 @@ export const BOT_FIGHT = {
   bossTeamEdge: 0.5,
   /** The share of the Boss's full Życie a lost fight has to take off for the step into the lair, when an ally can finish it. */
   bossChip: 0.25,
+  /** An ally can finish the Boss when it stands at most this many turns of walking (hexes / hero move points) from the lair (106 C). */
+  bossAllyTurns: 2,
+  /**
+   * Below Królestwo a fallen hero does not come back, so a fight is entered only when the hero keeps at least this share of its Życie in the
+   * careful try: one try is one roll of luck, and a win with the hero on its last few points lost him in the real fight about half the time
+   * (1.12: the stand-in of botLevels.ts lost its last hero this way in 24 of 80 games on Księstwo, whatever the Easy bot's handicap).
+   */
+  safeHeroKept: 0.4,
 };
+
+/** A living ally of `hero` near enough to the Boss's lair to finish it after a fight that only wounds it (106 C). */
+function allyCanFinish(state: GameState, hero: HeroState, lair: HexKey): boolean {
+  const reach = BOT_FIGHT.bossAllyTurns * state.rules.heroMovePoints;
+  return livingHeroes(state, hero.faction).some((a) => a.id !== hero.id && !a.entering && distance(parseKey(a.pos), parseKey(lair)) <= reach);
+}
 
 /** Hexes the bot has just turned down a fight on (adventureAction): closed to its path search while it plans again. */
 let refusedFights: Set<HexKey> | null = null;
 
 /**
  * Whether the bot's active hero should step into the fight on `to` (no fight there: yes). Won in the careful try (fightOutlook.ts); the Boss also
- * when an ally of the hero can finish it and the fight takes off at least `bossChip` of its Życie. The last quarter of the rounds takes any odds,
+ * when an ally of the hero stands near enough to finish it (allyCanFinish) and the fight takes off at least `bossChip` of its Życie. The last quarter of the rounds takes any odds,
  * and a bot of a lower level now and then misjudges (ai/slips.ts).
  */
 function worthFight(state: GameState, to: HexKey): boolean {
@@ -923,11 +937,20 @@ function worthFight(state: GameState, to: HexKey): boolean {
   if (!hero || !tile) return true;
   const crystal = tile.crystalId ? state.crystals[tile.crystalId] : undefined;
   if (!defenderAt(state, to, hero.faction) && !crystal?.guardian && !garrisonAt(state, to, hero.faction)) return true;
-  if (state.setup.battleMode === 'board' || isDesperate(state) || slips(state, 'hunt')) return true;
+  if (state.setup.battleMode === 'board') return true;
+  // A slip of judgement or the last rounds take a risk; before Królestwo (a fallen hero does not come back) never a fight the hero dies in
+  // (author 1.12: a player keeps the hero alive first). In the goals with two roles the last rounds still take any odds: the limit loses there too.
+  const permanent = !state.rules.realm;
+  const desperate = isDesperate(state) && (!permanent || ROLE_GOALS.includes(objectiveOf(state)));
+  const reckless = desperate || slips(state, 'hunt');
+  if (reckless && !permanent) return true;
   const outcome = fightJudge(state, to);
-  if (!outcome || outcome.won) return true;
+  if (!outcome) return true;
+  if (desperate || (reckless && outcome.heroKept > 0)) return true;
+  // A fallen hero does not come back before Królestwo: the win has to leave the hero a safe share of Życie.
+  if (outcome.won && (state.rules.realm || outcome.heroKept >= BOT_FIGHT.safeHeroKept)) return true;
   const boss = state.boss;
-  if (boss && crystal?.id === 'boss' && livingHeroes(state, hero.faction).some((a) => a.id !== hero.id)) return boss.hp / boss.maxHp - outcome.theirs >= BOT_FIGHT.bossChip;
+  if (boss && crystal?.id === 'boss' && allyCanFinish(state, hero, boss.at)) return boss.hp / boss.maxHp - outcome.theirs >= BOT_FIGHT.bossChip;
   return false;
 }
 

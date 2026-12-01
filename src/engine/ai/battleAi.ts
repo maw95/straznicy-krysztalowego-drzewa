@@ -166,6 +166,62 @@ const AI_TUNING = {
   pollenAlly: 0.8,
 };
 
+/**
+ * A side's own hero comes first (author 1.12): a person keeps the hero alive even at the cost of the supports, and so does the bot.
+ * - `lethal`: what a cell is worth less to the hero when the enemies that can really get to it next round (around the obstacles and the units in
+ *   their way, shooters from anywhere) could fell it there; not when its blow ends the battle, and a blow that kills a threat takes that threat off.
+ * - `block`: what a support gains for standing on a cell next to its hero through which an enemy would get to the hero, once the hero needs it
+ *   (down to `hurt` of its Życie, or in reach of a felling blow); `cover`: what it gains for striking an enemy that can get to the hero then.
+ * - `healShare`: the healing elixir goes to the hero down to this share of its Życie, before anybody else.
+ * - `margin`: the danger is counted times this (the enemies' bonuses to Atak are not in it).
+ * Tuned 1.12 with scripts/sim/bohater-w-bitwie.ts (506 battles of Normal bots on Osada and Księstwo, the same every run): without the guard the
+ * attacker won 93.1% and its hero fell in 15.2% of the battles (8.9% of the won ones); with it 92.3% and 12.8% (5.6%). A margin on the danger
+ * (×1.3, ×1.6) and a weaker cover (2, from 60%) did worse.
+ */
+export const HERO_GUARD = { lethal: 40, block: 4, cover: 4, hurt: 0.8, healShare: 0.8, margin: 1 };
+
+/** The hero a side fights for in this battle (its main hero or commander on the arena), or undefined (the neutrals, a garrison without one). */
+function sideLeader(b: NonNullable<GameState['battle']>, side: string): BattleUnit | undefined {
+  if (side === 'neutral') return undefined;
+  const id = side === b.attacker ? b.attackerHero : side === b.defender ? b.defenderHero : null;
+  return id ? livingUnits(b, side as TeamId).find((x) => x.defId === id) : undefined;
+}
+
+/** An enemy of a unit, how hard it hits and the cells it can strike from next round (null: a shooter, from anywhere). */
+interface Reach {
+  unit: BattleUnit;
+  attack: number;
+  from: Set<HexKey> | null;
+}
+
+function enemyReach(state: GameState, u: BattleUnit): Reach[] {
+  return enemiesOf(state.battle!, u).map((e) => ({
+    unit: e,
+    attack: unitAttackBase(e),
+    from: UNITS[e.defId].attackType === 'ranged' ? null : new Set([...cellsOf(e), ...reachableCells(state, e).keys()]),
+  }));
+}
+
+/** Whether the enemy can strike a unit lying on `mine` next round. */
+const reaches = (r: Reach, mine: readonly HexKey[]) => !r.from || mine.some((k) => r.from!.has(k) || neighborKeys(k).some((n) => r.from!.has(n)));
+
+/** How much damage the enemies that can really get to `mine` could deal there next round (`spared`: an enemy the blow kills first). */
+function reachDanger(reach: Reach[], mine: readonly HexKey[], spared?: string): number {
+  let total = 0;
+  for (const r of reach) if (r.unit.id !== spared && reaches(r, mine)) total += r.attack;
+  return total;
+}
+
+/** For the simulations (backlog 106 E): the active unit's Życie, how many of its cells are safe from a felling blow next round, and of how many. */
+export function heroSafety(state: GameState): { hp: number; maxHp: number; safe: number; cells: number; danger: number } | null {
+  const b = state.battle;
+  const u = b?.activation ? b.units[b.activation.unitId] : undefined;
+  if (!b || !u?.pos) return null;
+  const reach = enemyReach(state, u);
+  const cells = [u.pos, ...(b.activation!.moved ? [] : reachableCells(state, u).keys())];
+  return { hp: u.hp, maxHp: u.maxHp, safe: cells.filter((k) => reachDanger(reach, plannedFootprint(state, u, k)) < u.hp).length, cells: cells.length, danger: reachDanger(reach, cellsOf(u)) };
+}
+
 export function chooseSupports(state: GameState, faction: TeamId): Action {
   const pool = [...state.factions[faction].supportsAlive];
   const automaton = state.setup.mode === 'coop' && faction === 'horde';
@@ -305,6 +361,18 @@ function planActivation(state: GameState, u: BattleUnit): Plan {
   // Caution fades as the battle drags on, so nobody kites forever.
   // A bot of a lower level now and then does not look where the enemy can hit it (ai/slips.ts).
   const caution = slips(state, `reckless:${u.id}`) ? 0 : Math.max(0, 1 - (b.round - 1) / AI_TUNING.cautionRounds);
+  // The side's hero (HERO_GUARD): it keeps out of the cells where it could fall next round; while it needs it, its supports stand in the way of
+  // the enemies that would get to it and strike those first. The automaton of the coop keeps to the rulebook and the neutrals have no hero.
+  const leader = followsRulebook(state, u) ? undefined : sideLeader(b, u.side);
+  const isLeader = leader?.id === u.id;
+  const leaderReach = leader ? enemyReach(state, leader) : null;
+  const needsCover = Boolean(leader && !isLeader && (leader.hp <= leader.maxHp * HERO_GUARD.hurt || reachDanger(leaderReach!, cellsOf(leader)) >= leader.hp));
+  const leaderCells = leader ? cellsOf(leader) : [];
+  const blockCells = needsCover ? new Set(leaderCells.flatMap((k) => neighborKeys(k)).filter((k) => leaderReach!.some((r) => r.from?.has(k)))) : null;
+  const heroThreats = needsCover ? new Set(leaderReach!.filter((r) => reaches(r, leaderCells)).map((r) => r.unit.id)) : null;
+  const lastEnemy = enemies.length === 1;
+  const lethal = (mine: readonly HexKey[], spared?: string) => (isLeader && reachDanger(leaderReach!, mine, spared) * HERO_GUARD.margin >= u.hp ? HERO_GUARD.lethal : 0);
+  const blocking = (mine: readonly HexKey[]) => (blockCells && mine.some((k) => blockCells.has(k)) ? HERO_GUARD.block : 0);
   let best: Plan = { moveTo: null, target: null, second: null, useAbility: false, score: -Infinity };
   // The best blow at each target: a bot of a lower level now and then goes for the second best target (ai/slips.ts).
   const byTarget = new Map<string, Plan>();
@@ -343,7 +411,8 @@ function planActivation(state: GameState, u: BattleUnit): Plan {
     const mates = () => (matesHere ??= matesNear(mine));
     let pollenHere: number | undefined;
     const pollenAt = () => (pollenHere ??= pollenCost(mine));
-    const risk = (danger(threats, mine) / Math.max(1, u.hp)) * caution;
+    // The side's hero weighs the danger of the enemies that can really get to it, and its caution does not fade while it is hurt (HERO_GUARD).
+    const risk = isLeader ? (reachDanger(leaderReach!, mine) / Math.max(1, u.hp)) * (u.hp <= u.maxHp * HERO_GUARD.hurt ? 1 : caution) : (danger(threats, mine) / Math.max(1, u.hp)) * caution;
     // A shooter of the digital ruleset cannot shoot after moving: from another cell it only takes a position.
     const targets = act.attacked || act.moveOnly || (cell !== u.pos && !canAttackAfterMove(state, u)) ? [] : attackTargets(state, u, cell);
     // Rzut Sztyletem: the Beduin throws from where it stands (before its move), at a target it cannot reach with a blow.
@@ -406,6 +475,10 @@ function planActivation(state: GameState, u: BattleUnit): Plan {
         if (UNITS[u.defId].side === 'clans') score += Math.min(2, mates()) * 0.4;
         if (abilityOf(u) === 'cannonFire' || abilityOf(u) === 'hailStones') score += targets.filter((x) => x.id !== t.id && dist2(cellsOf(x), cellsOf(t)) === 1).reduce((n, x) => n + scoreHit(x, dmg), 0);
         score -= risk * (ranged ? AI_TUNING.attackRiskRanged : AI_TUNING.attackRiskMelee);
+        const kills = dmg >= t.hp;
+        if (!(lastEnemy && kills)) score -= lethal(mine, kills ? t.id : undefined);
+        if (heroThreats?.has(t.id)) score += HERO_GUARD.cover;
+        score += blocking(mine);
         if (ranged && targets.some((x) => dist2(cellsOf(x), mine) === 1)) score -= AI_TUNING.rangedCrowded;
         offer({ moveTo: cell === u.pos ? null : cell, target: t, second, useAbility, score });
         if (score > best.score) best = { moveTo: cell === u.pos ? null : cell, target: t, second, useAbility, score };
@@ -417,6 +490,7 @@ function planActivation(state: GameState, u: BattleUnit): Plan {
     const nearest = nearness(field, enemies, mine);
     let pos = ranged ? -Math.abs(nearest - AI_TUNING.rangedDistance) * AI_TUNING.rangedDistanceWeight : -nearest * AI_TUNING.meleeClosing;
     pos -= risk * (ranged ? AI_TUNING.moveRiskRanged : AI_TUNING.moveRiskMelee);
+    pos += blocking(mine) - lethal(mine);
     // The Swarm keeps together and on its mycelium; nobody stops on the mycelium of an enemy Swarm that poisons.
     pos += groundValue(mine);
     if (swarm) pos += Math.min(2, mates()) * 0.4;
@@ -699,7 +773,10 @@ function itemToUse(state: GameState, u: BattleUnit): Action | null {
         break;
       }
       case 'heal': {
-        const t = own.find((x) => x.maxHp - x.hp >= AI_TUNING.healMissing * hpScaleOf(state) && x.hp <= x.maxHp / 2);
+        // The side's hero first, and sooner (HERO_GUARD.healShare); then any unit down to half.
+        const hero = followsRulebook(state, u) ? undefined : sideLeader(b, faction);
+        const t = (hero && hero.maxHp - hero.hp >= AI_TUNING.healMissing * hpScaleOf(state) && hero.hp <= hero.maxHp * HERO_GUARD.healShare ? hero : undefined)
+          ?? own.find((x) => x.maxHp - x.hp >= AI_TUNING.healMissing * hpScaleOf(state) && x.hp <= x.maxHp / 2);
         if (t) return { type: 'battleItem', itemId: item.id, targetId: t.id };
         break;
       }

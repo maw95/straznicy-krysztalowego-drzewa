@@ -8,6 +8,8 @@ import { DIGITAL_TUNING } from '../../src/engine/tuning';
 import { AUTO_TUNING } from '../../src/engine/tuningAuto';
 import { FACTION_DIGITAL_BONUS, TIER_BONUS } from '../../src/engine/factionBonus';
 import { ABILITY, ARENA_RULES, ARTIFACT, BOSS, CONTROL, DIGITAL_STATS, GUARDIAN_LAIRS, ITEM_EFFECT, MAP_VARIANTS, REALM_ROUNDS, UNITS } from '../../src/engine/data';
+import { BOT_FIGHT } from '../../src/engine/ai/adventureAi';
+import { HERO_GUARD } from '../../src/engine/ai/battleAi';
 import { DEFAULT_RULES, LEVEL_RULES, type Level } from '../../src/engine/types';
 import { EMPIRE, FACTION_MECHANICS } from '../../src/engine/empire';
 import { GROWTH } from '../../src/engine/growth';
@@ -39,6 +41,10 @@ if (raw) {
     Object.assign(BOSS.tierHp, o.bossNumbers.tierHp ?? {});
     Object.assign(BOSS.tierAttack, o.bossNumbers.tierAttack ?? {});
   }
+  // "botFight":{"safeHeroKept":0.5} patches the bots' judgement of fights (ai/adventureAi.ts BOT_FIGHT).
+  Object.assign(BOT_FIGHT, o.botFight ?? {});
+  // "heroGuard":{"lethal":6} patches how a bot keeps its hero alive in battle (ai/battleAi.ts HERO_GUARD).
+  Object.assign(HERO_GUARD, o.heroGuard ?? {});
   if (o.artifact) Object.assign(ARTIFACT, o.artifact);
   Object.assign(ARENA_RULES, o.arena ?? {});
   // "realmRounds":{"relic":2.5} changes the longer round limit of the levels Królestwo and Imperium (by goal).
