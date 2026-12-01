@@ -33,6 +33,12 @@ if (raw) {
   // "growth":{"hordeRoundXp":0} patches the numbers of hero growth.
   Object.assign(GROWTH, o.growth ?? {});
   if (o.boss) Object.assign(BOSS.hp, o.boss.hp);
+  // "bossNumbers":{"teamFactor":0.6,"tierHp":{"realm":1.5},"tierAttack":{"empire":2}} patches the Boss of a rivalry (backlog 106 D).
+  if (o.bossNumbers) {
+    if (o.bossNumbers.teamFactor !== undefined) BOSS.teamFactor = o.bossNumbers.teamFactor;
+    Object.assign(BOSS.tierHp, o.bossNumbers.tierHp ?? {});
+    Object.assign(BOSS.tierAttack, o.bossNumbers.tierAttack ?? {});
+  }
   if (o.artifact) Object.assign(ARTIFACT, o.artifact);
   Object.assign(ARENA_RULES, o.arena ?? {});
   // "realmRounds":{"relic":2.5} changes the longer round limit of the levels Królestwo and Imperium (by goal).

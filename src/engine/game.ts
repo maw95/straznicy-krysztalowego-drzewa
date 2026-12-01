@@ -9,6 +9,7 @@ import {
   FACTION_NAMES,
   FACTION_SUPPORTS,
   ABILITY,
+  BOSS,
   ITEM_EFFECT,
   ITEMS,
   itemDef,
@@ -1247,6 +1248,7 @@ function startBattle(state: GameState, s: BattleStart) {
     if (state.boss && s.mapHex === state.boss.at) {
       g.hp = state.boss.hp;
       g.maxHp = state.boss.maxHp;
+      if (state.setup.mode === 'pvp') g.status.battleAttackBonus += (BOSS.tierAttack[ruleTier(state.rules)] ?? 0) * scale;
     }
     b.units[s.neutralId] = g;
     // The rest of an encounter: units of the same kind get a number so that their ids differ (the first keeps the definition id).

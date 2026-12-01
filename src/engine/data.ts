@@ -580,6 +580,13 @@ export const BOSS = {
   noHordeFactor: 1.2,
   /** The neutral bosses (hero growth) are tougher than the Hydra and the Cyclops: their Życie is the table's times this. Tuned with `SIM_OBJECTIVE=boss`. */
   hpFactor: { stoneGolem: 0.5, stormKing: 0.5, kraken: 0.5 } as Record<string, number>,
+  /**
+   * A rivalry (backlog 106 D): the Boss is a goal for a team that prepares. Its Życie is times (1 + teamFactor × (players of the largest side − 1)),
+   * times the complexity level's `tierHp`, and it strikes with `tierAttack` more Atak (times the stat scale). Tuned by scripts/sim/boss-miejsce.ts.
+   */
+  teamFactor: 0,
+  tierHp: {} as Record<string, number>,
+  tierAttack: {} as Record<string, number>,
 };
 
 /**

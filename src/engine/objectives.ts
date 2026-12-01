@@ -7,7 +7,7 @@ import { FACTION_PACKS, terrainOf } from './factions';
 import { byTeam, raceOf, teamsOf } from './teams';
 import { BOSS, CONTROL, ENCOUNTERS, FACTION_NAMES, NEUTRAL_BOSSES, SURVIVAL, TERRAIN_COST, TERRAIN_VARIANTS, TILE_POOLS, UNITS, type TeamId, type Terrain } from './data';
 import { hpScaleOf } from './battle';
-import { finish, finishDraw, heroesAt, ritualFormed, spawnHordeHero } from './game';
+import { finish, finishDraw, heroesAt, ritualFormed, ruleTier, spawnHordeHero } from './game';
 import { distance, key, parseKey, triToHex, type HexKey } from './hex';
 import { log } from './log';
 import { homeOf, mapNeighbors, revealAround, tileCost, treeOf, seeHex } from './map';
@@ -444,7 +444,10 @@ const boss: Objective = {
     // With hero growth the Boss may also be one of the three neutral bosses (stoneGolem, stormKing, kraken); without it the draw is as before.
     const guardian = rng.pick(state.rules.heroGrowth ? ['hydra', 'cyclops', ...NEUTRAL_BOSSES] : ['hydra', 'cyclops']);
     const dawnHeroes = state.setup.seats.filter((s) => s.faction === 'dawn').length;
-    const hp = Math.round(BOSS.hp[state.setup.mapSize] * hpScaleOf(state) * (dawnHeroes >= 2 ? BOSS.twoHeroesFactor : 1) * (BOSS.hpFactor[guardian] ?? 1) * (state.rules.noHorde ? BOSS.noHordeFactor : 1) * (state.rules.bossHpFactor ?? 1));
+    // A rivalry: the more players a side has, the more the Boss can take; the complexity level sets how much preparing it needs (BOSS, backlog 106 D).
+    const team = Math.max(...teamsOf(state).map((t) => state.setup.seats.filter((s) => s.faction === t).length));
+    const rivalry = state.setup.mode === 'pvp' ? (1 + BOSS.teamFactor * (team - 1)) * (BOSS.tierHp[ruleTier(state.rules)] ?? 1) : dawnHeroes >= 2 ? BOSS.twoHeroesFactor : 1;
+    const hp = Math.round(BOSS.hp[state.setup.mapSize] * hpScaleOf(state) * rivalry * (BOSS.hpFactor[guardian] ?? 1) * (state.rules.noHorde ? BOSS.noHordeFactor : 1) * (state.rules.bossHpFactor ?? 1));
     state.tiles[at].terrain = guardian === 'hydra' ? 'lairHydra' : guardian === 'cyclops' ? 'lairCyclops' : (BOSS_LAIR[guardian] ?? 'lairCyclops');
     state.tiles[at].crystalId = 'boss';
     // The Kraken fights with its tentacles; they are fresh in every fight (only the head's wounds stay).
