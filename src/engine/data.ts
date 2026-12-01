@@ -1,5 +1,5 @@
 import { byPack, FACTION_PACKS, type PackId } from './factions';
-import { FACTION_DIGITAL_BONUS } from './factionBonus';
+import { FACTION_DIGITAL_BONUS, TIER_BONUS, TIER_BONUS_DUEL } from './factionBonus';
 // Game content: units, guardians, treasures and terrain.
 // Numbers started from docs/zrodla_zasad/Straznicy_Krysztalowego_Drzewa_Specyfikacja_dla_AI.md
 // and were tuned with simulations (docs/NOTATKI_DLA_AGENTA_PLANSZOWKI.md, section 7).
@@ -1244,11 +1244,13 @@ export function scaleText(text: string, scale: number, hpScale = scale): string 
 }
 
 /** The hp, attack and speed of a unit in a battle: the board game's, or the digital ruleset's where they differ; Życie and Atak times `scale` (the digital Expedition plays with 3, see `scaleOf`). */
-export function battleStats(defId: string, digital: boolean | undefined, scale = 1, hpScale = scale, arena: boolean | 3 | 6 = false, share = 1): Pick<UnitDef, 'hp' | 'attack' | 'speed'> {
+export function battleStats(defId: string, digital: boolean | undefined, scale = 1, hpScale = scale, arena: boolean | 3 | 6 = false, share = 1, tier?: string): Pick<UnitDef, 'hp' | 'attack' | 'speed'> {
   const { hp, attack, speed } = { ...UNITS[defId], ...(digital ? DIGITAL_STATS[defId] : undefined) };
   // The digital ruleset's per-faction numbers: the adventure's (src/engine/factionBonus.ts, found by scripts/sim/tuneFactions.ts) or the arena's own.
   const def = UNITS[defId];
-  const table = arena === 3 || arena === 6 ? ARENA_RULES.bonus[arena] : arena ? {} : FACTION_DIGITAL_BONUS;
+  // `tier`: the simpler level's own bonus of the faction (TIER_BONUS; "duel:<level>" for Boss and Artefakt, TIER_BONUS_DUEL), where it has one.
+  const own = tier?.startsWith('duel:') ? TIER_BONUS_DUEL[tier.slice(5)] : tier ? TIER_BONUS[tier] : undefined;
+  const table = arena === 3 || arena === 6 ? ARENA_RULES.bonus[arena] : arena ? {} : { ...FACTION_DIGITAL_BONUS, ...own };
   const bonus = (digital && def && table[def.side as FactionId]?.[def.kind === 'hero' ? 'hero' : 'support']) || { hp: 0, attack: 0 };
   return { hp: (hp + Math.round(bonus.hp * share)) * hpScale, attack: (attack + Math.round(bonus.attack * share)) * scale, speed };
 }

@@ -1,7 +1,7 @@
 // The Przymierze against the Horde between two Normal bots (a Potyczka of the even goals), on every complexity level (backlog 105, 1.12).
 // Usage: npx tsx scripts/sim/lustro.ts [games per cell = 300] [tiers = adventure,expedition,kingdom] [goals = control,boss,artifact] [variants = usual,swap]
 //   usual: the Przymierze sits first; swap: the Horde sits first. Prints the first seat's wins and the Przymierza's wins (draws a half), and the
-//   Przymierza's mean per level. SIM_OVERRIDE works ("tierShare" tunes TIER_BONUS_SHARE in factionBonus.ts).
+//   Przymierza's mean per level. SIM_OVERRIDE works ("tierBonus" tunes TIER_BONUS in factionBonus.ts).
 import './override';
 import { chooseAction } from '../../src/engine/ai';
 import { FACTION_HEROES, type FactionId, type TeamId } from '../../src/engine/data';

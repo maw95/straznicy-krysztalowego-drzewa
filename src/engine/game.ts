@@ -69,7 +69,7 @@ import { fireStory } from './story';
 import { ARENA_POOL, bestLevel, buildingLevel, collectIncome, isAutomaton, enterPlace, forgeLevel, garrisonAt, initKingdom, kingdomAction, supportSlots } from './kingdom';
 import { ECONOMY } from './economy';
 import { awaitsRansom, heroFalls, mayComeBack } from './realm';
-import { TIER_BONUS_SHARE } from './factionBonus';
+import { TIER_BONUS, TIER_BONUS_DUEL } from './factionBonus';
 import { ARENA_SPELL_PICKS, ARENA_SPELL_POOL, battleSpell, mapSpell, regenMana, restInSettlement, SPELL_VALUE, SPELLS, START_SPELLS, type SpellId } from './magic';
 import { HERO_TYPES, specialtyOf } from './heroTypes';
 import { EMPIRE, FACTION_MECHANICS, hasSpark, loseShards, mechanicLevel, summedLevel } from './empire';
@@ -93,8 +93,19 @@ export const withoutBonus = (state: GameState, faction: TeamId): boolean | 3 | 6
 export const bonusShare = (state: GameState, faction: TeamId): number => {
   const s = state.rules.factionBonusShare;
   const race = raceOf(state, faction);
-  const tier = evenRivalry(state, objectiveOf(state)) ? TIER_BONUS_SHARE[ruleTier(state.rules)]?.[race] ?? 1 : 1;
-  return (s && s.factions.includes(race) ? s.share : 1) * tier;
+  return s && s.factions.includes(race) ? s.share : 1;
+};
+/**
+ * The complexity level whose own bonus the units of this faction have: in a rivalry of the even goals on a simpler level, where the table lists the
+ * faction (TIER_BONUS; Boss and Artefakt read TIER_BONUS_DUEL first and answer "duel:<level>").
+ */
+export const bonusTier = (state: GameState, faction: TeamId): string | undefined => {
+  const goal = objectiveOf(state);
+  if (state.setup.mode === 'arena' || !evenRivalry(state, goal)) return undefined;
+  const tier = ruleTier(state.rules);
+  const race = raceOf(state, faction);
+  if ((goal === 'boss' || goal === 'artifact') && TIER_BONUS_DUEL[tier]) return TIER_BONUS_DUEL[tier][race] ? `duel:${tier}` : undefined;
+  return TIER_BONUS[tier]?.[race] ? tier : undefined;
 };
 
 /** The complexity level the rules are of (the switches the levels add one after another). */
@@ -1207,8 +1218,8 @@ function startBattle(state: GameState, s: BattleStart) {
   const digital = isDigital(state.rules) && !b.duel;
   const scale = scaleOf(state);
   const hpScale = hpScaleOf(state);
-  b.units[attacker.id] = makeBattleUnit(attacker.id, attacker.faction, digital, scale, hpScale, withoutBonus(state, attacker.faction), bonusShare(state, attacker.faction));
-  if (defenderHero) b.units[defenderHero.id] = makeBattleUnit(defenderHero.id, defenderHero.faction, digital, scale, hpScale, withoutBonus(state, defenderHero.faction), bonusShare(state, defenderHero.faction));
+  b.units[attacker.id] = makeBattleUnit(attacker.id, attacker.faction, digital, scale, hpScale, withoutBonus(state, attacker.faction), bonusShare(state, attacker.faction), bonusTier(state, attacker.faction));
+  if (defenderHero) b.units[defenderHero.id] = makeBattleUnit(defenderHero.id, defenderHero.faction, digital, scale, hpScale, withoutBonus(state, defenderHero.faction), bonusShare(state, defenderHero.faction), bonusTier(state, defenderHero.faction));
   for (const h of [attacker, defenderHero]) if (h && state.rules.heroGrowth) {
     applyHeroSkills(h, b.units[h.id]);
     applyHeroType(h, b.units[h.id]);
@@ -1311,7 +1322,7 @@ function addSupports(state: GameState, faction: TeamId, ids: string[]) {
   const digital = isDigital(state.rules) && !b.duel;
   for (const defId of ids) {
     const id = defId;
-    b.units[id] = makeBattleUnit(defId, faction, digital, scaleOf(state), hpScaleOf(state), withoutBonus(state, faction), bonusShare(state, faction));
+    b.units[id] = makeBattleUnit(defId, faction, digital, scaleOf(state), hpScaleOf(state), withoutBonus(state, faction), bonusShare(state, faction), bonusTier(state, faction));
     // The leader of the side (the attacking or the defending hero of this faction) strengthens its supports.
     if (state.rules.heroGrowth) {
       const leader = state.heroes[b.attacker === faction ? b.attackerHero : b.defenderHero ?? ''];

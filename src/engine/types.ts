@@ -577,6 +577,8 @@ export interface BattleUnit {
   arena?: true | 3 | 6;
   /** The share of its faction's digital bonus this unit keeps (digital tuning `factionBonusShare`; missing = 1, rounded per stat). */
   bonusShare?: number;
+  /** The complexity level whose own faction bonus this unit has (factionBonus.ts TIER_BONUS; missing = the Imperium's). */
+  bonusTier?: string;
   /** Życie and Atak of this unit are this many times the board game's (missing = 1; see `scaleOf` in battle.ts). */
   scale?: number;
   /** Życie of this unit is this many times the board game's (missing = `scale`). */

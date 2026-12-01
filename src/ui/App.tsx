@@ -13,7 +13,7 @@ import { heroLabel } from '../engine/realm';
 import { chooseAction } from '../engine/ai';
 import { describeAction } from './hint';
 import { FACTION_NAMES, UNITS, type FactionId, type TeamId, type ItemKind } from '../engine/data';
-import { activeHero, applyAction, bonusShare, createGame, currentActor, legalHeroMoves, switchTargets } from '../engine/game';
+import { activeHero, applyAction, bonusShare, bonusTier, createGame, currentActor, legalHeroMoves, switchTargets } from '../engine/game';
 import { fogView, redactHidden } from '../engine/hidden';
 import { logVisibleTo } from '../engine/log';
 import { hideOwnTraps, trapSecrecyOn, trapVeilFor } from './trapVeil';
@@ -990,7 +990,7 @@ export function App() {
   return (
     <DigitalCardsContext.Provider value={isDigital(game.rules)}>
     <ArenaCardsContext.Provider value={game.setup.mode === 'arena' ? (game.rules.arenaSize === 6 ? 6 : 3) : false}>
-    <BonusShareContext.Provider value={game.setup.mode === 'arena' ? {} : Object.fromEntries(teamsOf(game).map((t) => [raceOf(game, t), bonusShare(game, t)]))}>
+    <BonusShareContext.Provider value={game.setup.mode === 'arena' ? {} : Object.fromEntries(teamsOf(game).map((t) => [raceOf(game, t), { share: bonusShare(game, t), tier: bonusTier(game, t) }]))}>
     <DigitalContext.Provider value={isDigital(game.rules)}>
     <StatScaleContext.Provider value={game.rules.statScale ?? 1}>
     <HpScaleContext.Provider value={game.rules.hpScale ?? null}>

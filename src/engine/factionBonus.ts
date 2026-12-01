@@ -9,20 +9,28 @@ export interface FactionBonus {
 }
 
 /**
- * The bonus above is tuned on the level Imperium, where the factions have their buildings. On the simpler levels the Przymierze has no Kapliczka
- * and the bonus decides alone: two Normal bots of the Przymierze beat the Horde only 19-35 percent of the even goals of Przygoda (measured 1.12,
- * backlog 105). So in a rivalry of the even goals (control, boss, artifact, conquest, relic) the Przymierze and the Horde keep only this share of their
- * bonus on these levels (1 or missing: all of it). Found by scripts/sim/lustro.ts.
+ * The bonus below is tuned on the level Imperium, where the factions have their buildings and mechanics. On the simpler levels it alone decides more,
+ * so in a rivalry of the goals any factions play (control, conquest, relic) a faction listed here plays the level with this bonus instead
+ * (missing: the Imperium's). Tuned by scripts/sim/stroj-frakcje.ts with SIM_TIER (1.12, backlog 105 H; 1008 games a pair, Kontrola and Podbój):
+ * every faction 47-53 percent on every level, before 40-58 (Wyprawa: Bractwo 41, Przymierze 57; Osada: Horda 40, Klan 58).
  */
-export const TIER_BONUS_SHARE: Record<string, Partial<Record<FactionId, number>>> = {
-  // Przymierze without its −1 Atak (1.12, 400 games a goal: Przymierze 48 / 52 percent; before 27 / 31).
-  adventure: { dawn: 0.5 },
-  expedition: { dawn: 0.5 },
-  // And the Horde with a quarter of its bonus (+1 Życie of the supports): 51 / 55 percent; before 39 / 45.
-  kingdom: { dawn: 0.75, horde: 0.25 },
-  economy: { dawn: 0.75, horde: 0.25 },
-  // Królestwo plays even without a change (53 percent).
-  realm: {},
+export const TIER_BONUS: Record<string, Partial<Record<FactionId, FactionBonus>>> = {
+  // Przygoda plays the crystals only (a custom table may set another goal): the Przymierze without its −1 Atak, as measured with lustro.ts.
+  adventure: { dawn: { hero: { hp: 0, attack: 0 }, support: { hp: 1, attack: 0 } } },
+  expedition: { dawn: { hero: { hp: 0, attack: 0 }, support: { hp: 0, attack: 0 } }, herds: { hero: { hp: 1, attack: 0 }, support: { hp: 0, attack: 0 } }, clans: { hero: { hp: 0, attack: 1 }, support: { hp: -1, attack: 1 } }, tides: { hero: { hp: 1, attack: 0 }, support: { hp: 1, attack: 2 } } },
+  kingdom: { horde: { hero: { hp: 0, attack: 0 }, support: { hp: 3, attack: 1 } }, clans: { hero: { hp: 0, attack: 1 }, support: { hp: -3, attack: 1 } } },
+  economy: { horde: { hero: { hp: 0, attack: 0 }, support: { hp: 3, attack: 0 } }, herds: { hero: { hp: 1, attack: 0 }, support: { hp: -2, attack: 0 } }, clans: { hero: { hp: 0, attack: 1 }, support: { hp: -3, attack: 1 } }, tides: { hero: { hp: 1, attack: 0 }, support: { hp: -2, attack: 2 } } },
+  realm: { horde: { hero: { hp: 0, attack: 1 }, support: { hp: 4, attack: 0 } }, tides: { hero: { hp: 1, attack: 0 }, support: { hp: -2, attack: 2 } } },
+};
+
+/**
+ * Boss and Artefakt are played by the Przymierze and the Horde only, and that pair leans differently than the average above: on Wyprawa and Osada
+ * these goals keep their own numbers (1.12, lustro.ts and raport-frakcji.ts, 2016 games: Przymierze 45-56 percent; with TIER_BONUS 35-46).
+ * Missing level: TIER_BONUS.
+ */
+export const TIER_BONUS_DUEL: Record<string, Partial<Record<FactionId, FactionBonus>>> = {
+  expedition: { dawn: { hero: { hp: 0, attack: 0 }, support: { hp: 1, attack: 0 } } },
+  kingdom: { horde: { hero: { hp: 0, attack: 0 }, support: { hp: 1, attack: 0 } } },
 };
 
 export const FACTION_DIGITAL_BONUS: Partial<Record<FactionId, FactionBonus>> = {

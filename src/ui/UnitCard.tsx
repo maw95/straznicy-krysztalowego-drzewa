@@ -217,8 +217,9 @@ const DUEL_BLUE = '#8FD3F4';
 export const DigitalCardsContext = createContext(false);
 /** True in the arena: the factions' digital bonus (`FACTION_DIGITAL_BONUS`) is not on the cards there. */
 export const ArenaCardsContext = createContext<boolean | 3 | 6>(false);
-/** The share of its digital bonus each faction keeps in this game (engine `bonusShare`; missing = all of it), so the cards show what the battle uses. */
-export const BonusShareContext = createContext<Partial<Record<string, number>>>({});
+/** The share of its digital bonus each faction keeps in this game (engine `bonusShare`; missing = all of it) and the level whose own bonus it has
+ * (engine `bonusTier`), so the cards show what the battle uses. */
+export const BonusShareContext = createContext<Partial<Record<string, { share: number; tier?: string }>>>({});
 
 export function UnitCard({ unitId, width = 300, hp, attack, speed, duel = false, digital: digitalProp }: { unitId: string; width?: number; hp?: number; attack?: number; speed?: number; duel?: boolean; /** The digital edition's Życie, Atak and Szybkość (where they differ from the printed card). */ digital?: boolean }) {
   const inDigitalGame = useContext(DigitalCardsContext);
@@ -235,7 +236,7 @@ export function UnitCard({ unitId, width = 300, hp, attack, speed, duel = false,
   const { at, circle, kx, ky, X, Y } = cardSpace(L.bounds);
   const nameW = L.name.x1 - L.name.x0;
   const nameSize = Math.min(40, (nameW / Math.max(8, def.name.length)) * 2.05);
-  const stats = card ? def : battleStats(unitId, digital, statScale, hpScale, inArena, shares[base.side] ?? 1);
+  const stats = card ? def : battleStats(unitId, digital, statScale, hpScale, inArena, shares[base.side]?.share ?? 1, shares[base.side]?.tier);
   // In the digital ruleset a shooter hits one harder than the printed Atak says; the card shows what the unit really deals.
   const shooterBonus = def.attackType === 'ranged' ? (digital ? DIGITAL_RANGED_BONUS : boardRangedBonus(unitId)) * statScale : 0;
   const values = [hp ?? stats.hp, (attack ?? stats.attack) + shooterBonus, speed ?? stats.speed];

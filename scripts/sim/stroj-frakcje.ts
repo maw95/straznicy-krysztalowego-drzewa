@@ -4,26 +4,29 @@
 // Usage: npx tsx scripts/sim/stroj-frakcje.ts [games per pair = 1008] [steps = 14] [--apply]
 //   SIM_GOALS as in raport-frakcji (default here control,conquest,relic); SIM_BAND (default 3). Saves its state in .tmp/sim/stroj-frakcje.json after
 //   every step (start again to continue); --apply writes src/engine/factionBonus.ts at the end.
+//   SIM_TIER=expedition|kingdom|economy|realm (backlog 105 H): tunes that level's own bonus (TIER_BONUS) instead, starting from its entry or the
+//   Imperium's bonus, on the goals the level has; state in .tmp/sim/stroj-frakcje-<tier>.json; --apply writes only that level's line.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { FACTION_PACKS, PLAYABLE_IDS } from '../../src/engine/factions';
-import { FACTION_DIGITAL_BONUS, type FactionBonus } from '../../src/engine/factionBonus';
+import { FACTION_DIGITAL_BONUS, TIER_BONUS, type FactionBonus } from '../../src/engine/factionBonus';
 
 const args = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const GAMES = Number(args[0] ?? 1008);
 const STEPS = Number(args[1] ?? 14);
 const BAND = Number(process.env.SIM_BAND ?? 3);
 const GOALS = process.env.SIM_GOALS ?? 'control,conquest,relic';
-const STATE = '.tmp/sim/stroj-frakcje.json';
+const TIER = process.env.SIM_TIER && process.env.SIM_TIER !== 'empire' ? process.env.SIM_TIER : null;
+const STATE = TIER ? `.tmp/sim/stroj-frakcje-${TIER}.json` : '.tmp/sim/stroj-frakcje.json';
 const ids = [...PLAYABLE_IDS];
 
 type Bonus = Record<string, FactionBonus>;
 interface State { bonus: Bonus; history: Array<{ means: Record<string, number>; move?: string }> }
-const start: State = existsSync(STATE) ? JSON.parse(readFileSync(STATE, 'utf8')) : { bonus: Object.fromEntries(Object.entries(FACTION_DIGITAL_BONUS).map(([k, v]) => [k, structuredClone(v)])), history: [] };
+const start: State = existsSync(STATE) ? JSON.parse(readFileSync(STATE, 'utf8')) : { bonus: Object.fromEntries((TIER ? ids : Object.keys(FACTION_DIGITAL_BONUS)).map((k) => [k, structuredClone((TIER && TIER_BONUS[TIER]?.[k as never]) || FACTION_DIGITAL_BONUS[k as never]!)])), history: [] };
 
 function measure(bonus: Bonus): Record<string, number> {
   const out = execFileSync('node', ['--import', 'tsx', 'scripts/sim/raport-frakcji.ts', String(GAMES)], {
-    env: { ...process.env, SIM_GOALS: GOALS, SIM_OVERRIDE: JSON.stringify({ digitalBonus: bonus }) },
+    env: { ...process.env, SIM_GOALS: GOALS, SIM_OVERRIDE: JSON.stringify(TIER ? { tierBonus: { [TIER]: bonus } } : { digitalBonus: bonus }) },
     encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore'],
   });
   const means: Record<string, number> = {};
@@ -68,7 +71,17 @@ for (let step = st.history.length; step <= STEPS; step++) {
 }
 console.log(JSON.stringify(st.bonus));
 
-if (process.argv.includes('--apply')) {
+const same = (a: FactionBonus, b: FactionBonus) => JSON.stringify(a) === JSON.stringify(b);
+if (process.argv.includes('--apply') && TIER) {
+  const path = 'src/engine/factionBonus.ts';
+  const src = readFileSync(path, 'utf8');
+  // Only the factions whose bonus differs from the Imperium's get an entry.
+  const body = Object.entries(st.bonus).filter(([k, v]) => !same(v, FACTION_DIGITAL_BONUS[k as never]!)).map(([k, v]) => `${k}: { hero: { hp: ${v.hero.hp}, attack: ${v.hero.attack} }, support: { hp: ${v.support.hp}, attack: ${v.support.attack} } }`).join(', ');
+  const line = new RegExp(`^  ${TIER}: .*,$`, 'm');
+  if (!line.test(src)) throw new Error(`Brak wiersza ${TIER} w TIER_BONUS (${path}).`);
+  writeFileSync(path, src.replace(line, `  ${TIER}: { ${body} },`));
+  console.log(`Zapisano ${path} (${TIER}).`);
+} else if (process.argv.includes('--apply')) {
   const path = 'src/engine/factionBonus.ts';
   const src = readFileSync(path, 'utf8');
   const body = Object.entries(st.bonus).map(([k, v]) => `  ${k}: {hero: { hp: ${v.hero.hp}, attack: ${v.hero.attack} }, support: { hp: ${v.support.hp}, attack: ${v.support.attack} } },`).join('\n');

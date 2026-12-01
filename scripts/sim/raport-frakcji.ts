@@ -7,6 +7,8 @@
 //       buildings is also played "as a gift" (its first level stands in the base from the start, free): what the effect is worth without the price.
 //   npx tsx scripts/sim/raport-frakcji.ts ab [games per faction = 1000]       every playable faction with today's choice of supports and with SIM_PICK's
 //       (potential | team | a JSON table; lateMechanic: the mechanic building as late as before 105 D) for that faction only, on the same games (backlog 105 C).
+// SIM_TIER=expedition|kingdom|economy|realm|empire (default empire): the complexity level the games are played on; the goals a level lacks are left out
+//   (Kontrola from Wyprawa, Podbój from Księstwo, Relikt on Imperium), and below Imperium the factions have no mechanic, Iskra or legend.
 // SIM_WORKERS=n: the number of processes (default 80% of the cores). SIM_OVERRIDE works (override.ts). Writes .tmp/raport-<faction|frakcje>.json.
 // `make raport-frakcji F=<faction> [GAMES=n]`, without F the table.
 
@@ -45,8 +47,17 @@ function altWorth(): (id: string) => number {
 }
 
 type Goal = 'control' | 'conquest' | 'relic' | 'boss' | 'artifact';
+const TIER_ORDER = ['adventure', 'expedition', 'kingdom', 'economy', 'realm', 'empire'] as const;
+const TIER = (process.env.SIM_TIER ?? 'empire') as (typeof TIER_ORDER)[number];
+const AT = TIER_ORDER.indexOf(TIER);
+if (AT < 1) throw new Error(`SIM_TIER: ${TIER}? (są: ${TIER_ORDER.slice(1).join(', ')})`);
+const TIER_NAME: Record<string, string> = { expedition: 'Wyprawa', kingdom: 'Osada', economy: 'Księstwo', realm: 'Królestwo', empire: 'Imperium' };
+/** The rule switches of the level (presets.ts resolveTier). */
+const TIER_RULES = { heroGrowth: true, ...(AT >= 2 ? { kingdom: true } : {}), ...(AT >= 3 ? { economy: true } : {}), ...(AT >= 4 ? { realm: true } : {}), ...(AT >= 5 ? { empire: true } : {}) };
+const goalOnTier = (g: Goal) => (g === 'relic' ? AT >= 5 : g === 'conquest' ? AT >= 3 : true);
 /** SIM_GOALS and SIM_FACTIONS (comma separated) change the goals of the games and the factions of the table. Boss and Artifact: SIM_FACTIONS=dawn,horde. */
-const GOALS = (process.env.SIM_GOALS?.split(',') ?? ['control', 'conquest']) as Goal[];
+const GOALS = ((process.env.SIM_GOALS?.split(',') ?? ['control', 'conquest']) as Goal[]).filter(goalOnTier);
+if (!GOALS.length) throw new Error(`Żaden z celów nie występuje na poziomie ${TIER}.`);
 const SIZES = ['medium', 'long', 'veryLong'] as const;
 const SHAPES = ['rectangle', 'ring'] as const;
 const GOAL_NAMES: Record<Goal, string> = { control: 'Kontrola', conquest: 'Podbój', relic: 'Relikt', boss: 'Boss', artifact: 'Artefakt' };
@@ -84,7 +95,7 @@ function play(a: FactionId, b: FactionId, k: number, without: string | null, gif
     // A level at each bot, as the game sets up a digital rivalry: these goals then take no tuning levers.
     mode: 'pvp', mapSize: c.size, battleMode: 'arena', seed, mapShape: c.shape, seatLevels: true,
     seats: races.map((race, i) => ({ name: `${race}${i}`, faction: slots[i], race, controller: 'bot' as const, heroId: heroOf(race) })),
-    rules: { ...DEFAULT_RULES, ruleset: 'digital', heroGrowth: true, kingdom: true, economy: true, realm: true, empire: true, objective: c.goal, ...(without ? { unavailable: { [a]: [without] } } : {}) },
+    rules: { ...DEFAULT_RULES, ruleset: 'digital', ...TIER_RULES, objective: c.goal, ...(without ? { unavailable: { [a]: [without] } } : {}) },
   };
   const s: GameState = createGame(setup);
   const team = slots[races.indexOf(a)];
@@ -97,7 +108,7 @@ function play(a: FactionId, b: FactionId, k: number, without: string | null, gif
     if (!action) break;
     applyActionInPlace(s, action);
   }
-  const built = Object.values(s.kingdom!.settlements).flatMap((x) => Object.entries(x.buildings).filter(([, level]) => level > 0).map(([id]) => id));
+  const built = Object.values(s.kingdom?.settlements ?? {}).flatMap((x) => Object.entries(x.buildings).filter(([, level]) => level > 0).map(([id]) => id));
   const used = new Set([...FACTION_PACKS[a].buildings.filter((id) => built.includes(id)), ...(hasSpark(s, team) ? ['spark'] : []), ...s.factions[team].supportsAlive, ...s.factions[team].supportsDead]);
   const win = s.phase !== 'over' || !s.winner || s.winner === ('draw' as never) ? 0.5 : raceOf(s, s.winner as never) === a ? 1 : 0;
   return { win, used: [...used] };
@@ -166,7 +177,7 @@ async function table(games: number, ids: FactionId[]) {
     return list.flatMap((w, k) => (w === undefined || !filter(k) ? [] : [direct ? w : 1 - w]));
   };
   const all = (a: FactionId, filter?: (k: number) => boolean) => ids.filter((b) => b !== a).flatMap((b) => of(a, b, filter));
-  console.log(`Pełne gry botów (Imperium), ${games} gier na parę, ${((Date.now() - t0) / 1000).toFixed(0)} s. Wiersz przeciw kolumnie: % wygranych (remis = pół).`);
+  console.log(`Pełne gry botów (${TIER_NAME[TIER]}), ${games} gier na parę, ${((Date.now() - t0) / 1000).toFixed(0)} s. Wiersz przeciw kolumnie: % wygranych (remis = pół).`);
   console.log(['frakcja'.padEnd(10), ...ids.map((b) => name(b).slice(0, 9).padStart(9)), '  średnio'].join(' '));
   for (const a of ids) console.log([name(a).slice(0, 10).padEnd(10), ...ids.map((b) => (a === b ? '—' : `${mean(of(a, b)).m.toFixed(0)}%`).padStart(9)), `  ${pct(all(a))}`].join(' '));
   const split = (title: string, groups: Array<[string, (k: number) => boolean]>) => {
@@ -218,7 +229,7 @@ async function faction(f: FactionId, games: number) {
   for (const d of done) for (const [i, g] of d.games.entries()) if (g) wins.set(key(d.gift ? `+${d.gift}` : d.without, d.b, d.from + i), g);
   const numbers = foes.flatMap((b) => Array.from({ length: perFoe }, (_, k) => ({ b, k })));
   const base = numbers.flatMap(({ b, k }) => { const g = wins.get(key(null, b, k)); return g ? [{ b, k, ...g }] : []; });
-  console.log(`${pack.name}: pełne gry botów (Imperium) przeciw ${foes.map(name).join(', ')}; ${base.length} gier na wariant, ${parts.length + 1 + gifts.length} wariantów, ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+  console.log(`${pack.name}: pełne gry botów (${TIER_NAME[TIER]}) przeciw ${foes.map(name).join(', ')}; ${base.length} gier na wariant, ${parts.length + 1 + gifts.length} wariantów, ${((Date.now() - t0) / 1000).toFixed(0)} s`);
   console.log(`\nWygrane (remis = pół): ${pct(base.map((g) => g.win))}`);
   const line = (title: string, groups: Array<[string, (g: (typeof base)[number]) => boolean]>) =>
     console.log(`${title.padEnd(14)} ${groups.map(([label, test]) => `${label} ${pct(base.filter(test).map((g) => g.win))}`).join('  |  ')}`);
