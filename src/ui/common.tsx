@@ -68,7 +68,9 @@ export const landPicture = (race: FactionId): string => `osady/land_${race === '
 
 export const tileImage = (t: Tile, art?: string, race?: FactionId) => {
   const own = race ? FACTION_TILE_ART[race] : undefined;
-  if (!t.revealed) return asset(own?.back ? `tiles/back_${race}.jpg` : `tiles/back_${t.side === 'third' ? 'dawn' : t.side === 'fourth' ? 'horde' : t.side}.jpg`);
+  // The reverse of the faction's own deck; the Covenant and the Horde have theirs (a Horde in the first seat, whose side is called 'dawn', is still
+  // the Horde), the others without one borrow the reverse of their seat.
+  if (!t.revealed) return asset(own?.back || race === 'dawn' || race === 'horde' ? `tiles/back_${race}.jpg` : `tiles/back_${t.side === 'third' ? 'dawn' : t.side === 'fourth' ? 'horde' : t.side}.jpg`);
   if (art) return asset(own?.[art] ? `tiles/${race}_${art}.jpg` : `tiles/${art}.jpg`);
   const n = own?.[t.terrain];
   // A tile turned into another terrain (a Boss's lair) keeps its old variant number, which the new terrain may not have.

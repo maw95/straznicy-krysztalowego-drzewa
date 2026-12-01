@@ -314,7 +314,8 @@ const control: Objective = {
   init(state) {
     clearTree(state);
     const points = placeControlPoints(state);
-    for (const k of points) revealAround(state, k);
+    // Everybody knows where the points are; the land around them has to be explored (author 1.12, as round the Boss's lair).
+    for (const k of points) seeHex(state, k);
     state.control = { points, lead: null, streak: 0, led: byTeam(teamsOf(state), () => 0) };
   },
   checkVictory() {},

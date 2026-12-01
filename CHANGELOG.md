@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Punkty kontrolne: na starcie widać same punkty, a pola wokół nich trzeba odkryć jak resztę mapy (dotąd były odsłonięte). Rewersy zakrytych pól Hordy mają zawsze herb Hordy, także gdy Horda siedzi przy stole na pierwszym miejscu (dotąd miała wtedy rewersy Przymierza).
 - Widok osady: pod wstęgą z nazwą osady nie ma już podpisu, a w Radzie Osady zniknął opis pod legendą drzewka. Przybliżone drzewko budynków może teraz przesuwać się pod wstęgę z nazwą osady, zamiast być ucięte pod nią.
 - Poziom bota przy miejscach przy stole wybierasz teraz czterema ikonami z podpisami (zając – Łatwy, wilk – Normalny, niedźwiedź – Trudny, smok – Bardzo trudny) zamiast listy; wybrany poziom świeci na złoto, domyślnie wilk.
 - Boty dbają o swojego bohatera jak gracz: tam, gdzie poległy bohater nie wraca (przed Królestwem), nie wchodzą w walki, z których bohater wyszedłby ledwo żywy, a pomyłka czy pośpiech pod koniec partii nie wpycha ich w walkę, w której bohater zginie. W bitwie ranny bohater nie staje tam, gdzie wróg może go dobić, pomocnicy zasłaniają go i biją najpierw tych, którzy mu zagrażają, a eliksir leczenia trafia najpierw do niego. W Bossie bot atakuje „na osłabienie” tylko wtedy, gdy sojusznik jest blisko, żeby dobić. Bot Trudny od Osady w górę popełnia czasem drobne błędy (był mocniejszy, niż powinien).
