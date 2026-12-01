@@ -21,7 +21,7 @@ Szczegóły „jak” są w planie, zakupy w `ZAKUPY_3_EGZEMPLARZE.md` — tu je
   - [x] Papier na instrukcję: zamiast zwykłego 80 g papier techniczny A4 190 g, 100 ark. (26.11.2026; grubszy, sprawdź w
         sterowniku typ „Gruby papier / Karton”, żeby drukarka go wciągała)
 - [ ] Figurki, kryształy, znacznik rundy, tor rund, znaczniki i krople — zlecone do druku 3D; data odbioru: ?
-- [ ] **sklejka-krakow.pl — NIE zamawiać przed pomiarami (etap G).**
+- [ ] sklejka-krakow.pl — rozpiska gotowa (etap G, 1.12.2026), można zamawiać.
 
 ## B. Przygotowanie i próby (gdy są tusz i papier)
 
@@ -50,13 +50,20 @@ do cięcia (szacunki z 19.11: wnętrze 330 × 250–260 × 150–190 mm; jeden a
 
 | Pomiar | Wynik |
 |---|---|
-| Najwyższa figurka z podstawką (mm) | |
-| Rozstaw największych figurek (smoki, gryf — skrzydła) (mm) | |
-| Stos 20 sklejonych kafelków (mm) | |
-| Złożona plansza areny — grubość (mm) | |
-| Segregator z wpiętą instrukcją — grubość (mm) | |
-| Grubość pianki z puzzli (mm) | |
-| Talie kart: 18 jednostek i 20 skarbów — wysokość stosów (mm) | |
+| Najwyższa figurka z podstawką (mm) | 42,5 (STL, 1.12.2026; liczone 43) |
+| Rozstaw największych figurek (smoki, gryf — skrzydła) (mm) | ok. 42 (STL); gniazda w rozstawie 60 mm |
+| Stos 20 sklejonych kafelków (mm) | szacunek 50 (po 2,5 mm), do zmierzenia |
+| Złożona plansza areny — grubość (mm) | szacunek 6, do zmierzenia |
+| Segregator z wpiętą instrukcją — grubość (mm) | szacunek 30, do zmierzenia (pusty: 10) |
+| Grubość pianki z puzzli (mm) | 10–12 (otwory na całą grubość, figurka stoi na dnie) |
+| Talie kart: 18 jednostek i 20 skarbów — wysokość stosów (mm) | do zmierzenia (leżą na półce, pod stosem kafelków i tak jest ok. 50 mm) |
+| Tor rund (STL) | 150 × 144 × 20 mm (grubość 20 zostaje) |
+
+**Rozpiska z 1.12.2026 (STL autora, podstawki Ø 30 mm, jednostki w STL w metrach):** wnętrze 330 × 250 × **155** mm bez
+zmian; szyny półki **48 mm** nad dnem (43 figurka + 5 luzu; figurka stoi na dnie, pianka tylko ją obejmuje), przykleić
+dopiero po zmierzeniu segregatora i kafelków. Zamówienie: 1 arkusz topoli 3 mm na 20 formatek (lista w
+`ZAKUPY_3_EGZEMPLARZE.md`) + 3 formatki brzozowe 500 × 500 mm. Do sprawdzenia przed drukiem: `horda_goblin.stl` ma 10 × za
+dużą skalę (330 mm), `znacznik_+3_ataku.stl` 51 × 50 mm zamiast Ø 23.
 
 Do rozstrzygnięcia przy rozpisce (autor woli **nie ciąć sam**, skoro cięcie w sklepie jest gratis):
 
@@ -67,8 +74,9 @@ Do rozstrzygnięcia przy rozpisce (autor woli **nie ciąć sam**, skoro cięcie 
 - **Wycięcia 10 × 10 w narożnikach półek** — małe, nożykiem (raczej zostaje).
 - Limit bezpłatnego cięcia: 17–20 formatek z arkusza.
 
-- [ ] Pomiary wpisane
-- [ ] Rozpiska formatek i listew gotowa (Claude), zamówienie w sklejka-krakow.pl złożone
+- [x] Pomiary wpisane (z STL, 1.12.2026; reszta to szacunki do zmierzenia przy składaniu)
+- [x] Rozpiska formatek i listew gotowa (1.12.2026)
+- [ ] Zamówienie w sklejka-krakow.pl złożone
 - [ ] Sklejka dostarczona
 
 ## H. Pudełka (krok 8 planu, × 3)
@@ -85,6 +93,8 @@ Do rozstrzygnięcia przy rozpisce (autor woli **nie ciąć sam**, skoro cięcie 
 
 ## Dziennik
 
+- **1.12.2026** — wymiary z STL: najwyższa figurka 42,5 mm, więc szyny półki 48 mm nad dnem, H = 155 mm zostaje; sklejka
+  (1 ark. topoli + 3 formatki brzozowe) gotowa do zamówienia.
 - **26.11.2026** — dotarły zamówienia z shan.pl, mabitech.pl, mojetonery.pl, Amazonu i Castoramy (bez lakieru i nóżek
   filcowych); na instrukcję zamiast papieru 80 g jest papier techniczny A4 190 g (100 ark.). Można zaczynać etap B.
 - **19.11.2026** — lista zakupów uproszczona do jednej tabeli (najtaniej z dostawami); zamówione wszystko oprócz sklejki;

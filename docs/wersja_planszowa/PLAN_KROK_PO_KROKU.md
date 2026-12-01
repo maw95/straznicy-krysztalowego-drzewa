@@ -138,7 +138,7 @@ Plik `09_…pdf`, papier samoprzylepny.
 ## Krok 7. Kontrola przed pudełkiem
 
 Rozłóż partię próbną według instrukcji (mapa krótka, rozdział 5) — szybko widać, czego brakuje. Zmierz też
-**najwyższą figurkę z podstawką** (planowo ok. 71 mm) — od niej zależy wysokość pudełka.
+**najwyższą figurkę z podstawką** (z STL 42,5 mm) — od niej zależy wysokość pudełka.
 
 ## Krok 8. Lekkie pudełko z cienkiej sklejki (1–2 dni z suszeniem)
 
@@ -149,8 +149,8 @@ bez zawiasów, zamknięć i łańcuszków (to dodatkowe gramy i robota).
 ### Układ pięter (od dna)
 
 1. **Dno 4 mm** + **pianka EVA 10–12 mm** (kafel piankowych puzzli podłogowych) przyklejona do dna, z 15 gniazdami na figurki.
-2. **Półka 3 mm** wyjmowana, leży na szynach 10 × 10 przyklejonych do długich ścianek, 86 mm nad dnem
-   (pianka 10 + najwyższa figurka z podstawką 71 + luz 5; przy piance 12 mm — 88 mm). Półka chroni figurki przed naciskiem.
+2. **Półka 3 mm** wyjmowana, leży na szynach 10 × 10 przyklejonych do długich ścianek, 48 mm nad dnem
+   (najwyższa figurka z podstawką 43 + luz 5; otwory w piance idą przez całą grubość, więc figurka stoi na dnie). Półka chroni figurki przed naciskiem.
 3. Na półce: karty, tor rund, woreczki i **stosy kafelków** (6 stosów po 20, każdy kafelek ok. 2,3 mm, czyli stos ok. 46 mm),
    na nich złożona plansza areny (ok. 5 mm).
 4. Na samej górze: **segregator** (leży płasko).
@@ -193,7 +193,7 @@ Wnętrze musi zmieścić **segregator**, planszę, karty, stosy kafelków i figu
   + grzbiet segregatora **z wpiętą instrukcją** + 5 luzu
 
 **Segregator autora (31 × 23 × 1 cm):** **L = 330, W = 250, H = 155** (zewnętrznie ok. 336 × 256 × 159 z dnem 4 mm).
-Przed zamówieniem sklejki zmierz: najwyższą wydrukowaną figurkę z podstawką (plan zakłada 71 mm), stos 20 sklejonych
+Przed zamówieniem sklejki zmierz: najwyższą wydrukowaną figurkę z podstawką (z STL 42,5 mm), stos 20 sklejonych
 kafelków (46 mm), grubość pianki (10 czy 12 mm) i segregator **z instrukcją w koszulkach** — każda różnica zmienia H.
 Gdyby H miało być niższe, zrób stosy po 15 kafelków (8 stosów, ok. 35 mm; wtedy sprawdź, czy zmieszczą się na półce).
 
@@ -209,7 +209,7 @@ Gdyby H miało być niższe, zrób stosy po 15 kafelków (8 stosów, ok. 35 mm; 
 | Pokrywa — rant długi | 2 | 343 × 30 | (L + 4t + 1) × 30 — z pasa, niżej |
 | Pokrywa — rant krótki | 2 | 257 × 30 | (W + 2t + 1) × 30 — z pasa, niżej |
 | Listwa 10 × 10: słupki narożne | 4 | 155 | H |
-| Listwa 10 × 10: szyny półki (długie ścianki, wysoko 86 mm) | 2 | 310 | L − 20 |
+| Listwa 10 × 10: szyny półki (długie ścianki, wysoko 48 mm) | 2 | 310 | L − 20 |
 | Listwa 10 × 10: ramka wewnątrz wieka | 2 + 2 | 337 oraz 237 | L + 2t + 1 oraz (W + 2t + 1) − 20; dopasuj do rantów |
 
 Pokrywa ma 1 mm luzu. Przy innej grubości płyt podstaw w wzorach swoje `t`.
@@ -235,7 +235,7 @@ Bez zapasu — tnij najpierw najdłuższe odcinki i odmierzaj każdy od świeżo
 2. Do czterech słupków przyklej ścianki: długie i krótkie ustawione w ramkę na słupkach (klej do drewna, kątownik,
    ściski albo taśma malarska), potem przyklej ramkę do dna (klej + dociśnięcie ciężarkami; ścianki 3 mm mają
    cienką krawędź, więc słupki i ewentualny wałek kleju od środka dają wytrzymałość). Szyny półki przyklej na wysokości
-   86 mm nad wewnętrzną powierzchnią dna, dopiero gdy EVA jest jeszcze nieprzyklejona (do pomiaru).
+   48 mm nad wewnętrzną powierzchnią dna, dopiero gdy EVA jest jeszcze nieprzyklejona (do pomiaru).
 3. Wieko: przyklej ramkę z listewek do wieka, potem rant do ramki. Sprawdź nasuwanie na korpus przed wyschnięciem klejów.
 4. Szlif 240, odkurz, 1–2 cienkie warstwy lakieru albo bejcy + lakier (lakier wodny, matowy). **Nie lakieruj pianki.**
 5. **Grafiki:** na wieko **żółte logo na przezroczystym tle** (`logo_zolte_120mm.pdf`, skala 100%, logo ma 120 mm szerokości;
