@@ -944,4 +944,10 @@ register({
   "Niedostępny na wybranej wielkości mapy.": "Not available on the chosen map size.",
   "Trwa tura gracza": "Player's turn:",
   "{0} toczy walkę…": "{0}: a battle is on…",
+  "Osadami i surowcami zarządza": "Settlements and resources are run by",
+  "Osadami i surowcami zarządza autopilot": "Settlements and resources are run by the autopilot",
+  "w swojej turze (tryb rodzinny)": "in their own turn (family mode)",
+  "(tryb rodzinny)": "(family mode)",
+  "Zwiń listę": "Roll up the list",
+  "+{0} więcej": "+{0} more",
 });

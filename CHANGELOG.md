@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Mapa, prawy panel: gdy wszystko się nie mieści (np. przy wielu osadach), środek panelu się przewija, a „Zakończ turę” zostaje zawsze widoczny na dole; przy więcej niż 3 osadach lista pokazuje 3 i „+N więcej”. W trybie rodzinnym w turze dziecka zamiast przycisku wejścia do osady stoi wyraźna plakietka, kto zarządza osadami (dorosły z drużyny albo autopilot).
 - Frakcje wyrównane od nowa po zmianach w zachowaniu botów: w Potyczce o punkty kontrolne, podbój i relikt każda frakcja wygrywa 47–53% partii na każdym poziomie od Wyprawy do Imperium (dotąd Horda tylko 37–43%, Klan 55–59%). Horda ma mocniejszych pomocników (najwięcej na niższych poziomach), Klan trochę słabszych. W Bossie i Artefakcie Przymierze i Horda wygrywają po 47–53% (dotąd Przymierze do 56%).
 
 ## 3.5.0 — 2026-12-01

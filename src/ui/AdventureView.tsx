@@ -101,6 +101,9 @@ export function reachablePaths(state: GameState): Map<HexKey, { cost: number; pa
   return out;
 }
 
+/** How many settlements the side panel lists before "+N więcej" (author 1.12). */
+const SETTLEMENTS_SHOWN = 3;
+
 export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowCard, footer, hintHex, loot = [], mapFx = [], onSettlementRace }: Props) {
   const detailsShown = useDetailsShown();
   const compact = useMedia(COMPACT_QUERY);
@@ -124,6 +127,8 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
   const [treasuresOpen, setTreasuresOpen] = useState(false);
   /** Level 3: the settlement window. */
   const [settlementOpen, setSettlementOpen] = useState<string | null>(null);
+  /** The list of settlements in the side panel shows the first SETTLEMENTS_SHOWN until it is unrolled. */
+  const [allSettlements, setAllSettlements] = useState(false);
   // The music follows the settlement window: the faction whose land the settlement stands on (App picks the theme).
   const openLand = settlementOpen ? state.kingdom?.settlements[settlementOpen]?.land : undefined;
   useEffect(() => {
@@ -570,6 +575,8 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
         </Frame>
 
         <Frame className="side side-adv" innerStyle={{ padding: '16px 14px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+          {/* Everything but "Zakończ turę" scrolls when it does not fit (author 1.12: with five settlements the button fell off the panel). */}
+          <div className="side-scroll" data-side-scroll>
           {!hero && <div style={{ fontWeight: 800, fontSize: 20, textAlign: 'center' }}>Koniec gry</div>}
           {hero && (
             <div className="hero-head" style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
@@ -700,12 +707,21 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
                 {here && here.owner === viewer && canAct && !childTurn && (
                   <button className="btn prim" data-enter-settlement style={{ padding: '6px 12px', fontSize: 18 }} onClick={() => setSettlementOpen(here.id)}>Wejdź do osady {here.name}</button>
                 )}
+                {/* Family mode: in a child's turn the settlement is run for it; say so where the button would stand (author 1.12: it looked like a fault). */}
+                {childTurn && (() => {
+                  const adult = hasParent(state, hero!) ? state.players.find((p) => p.faction === hero!.faction && p.controller === 'human' && !p.child && p.id !== hero!.playerId) : undefined;
+                  return (
+                    <div className="plate parch" data-autopilot style={{ padding: '6px 12px', textAlign: 'center', fontSize: 16, fontWeight: 700 }}>
+                      {adult ? <>Osadami i surowcami zarządza <b>{adult.name}</b></> : 'Osadami i surowcami zarządza autopilot'}
+                      <div style={{ fontSize: 13, fontWeight: 400 }}>{adult ? 'w swojej turze (tryb rodzinny)' : '(tryb rodzinny)'}</div>
+                    </div>
+                  );
+                })()}
               {/* The settlements, a section of their own like the goals (author 1.12). */}
               <div className="well settlement-list" data-settlements style={{ padding: '8px 10px' }}>
                 <div className="lbl">Osady</div>
-                {childTurn && <i data-autopilot style={{ fontSize: 14 }}>{hasParent(state, hero!) ? 'Osadami i surowcami zarządza dorosły z Twojej drużyny.' : 'Osadami i surowcami zarządza autopilot.'}</i>}
                 <div className="settlement-rows" title="Klik: pokaż na mapie, drugi klik: otwórz okno osady">
-                  {mine.map((x) => (
+                  {(allSettlements || mine.length <= SETTLEMENTS_SHOWN ? mine : mine.slice(0, SETTLEMENTS_SHOWN)).map((x) => (
                     <button key={x.id} className={`settlement-row ${flash === x.at ? 'flash' : ''}`} data-settlement-link={x.id} onClick={() => {
                       if (selected === x.at && canAct && !childTurn) return setSettlementOpen(x.id);
                       setSelected(x.at);
@@ -724,6 +740,11 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
                       {(x.garrison?.length ?? 0) > 0 && <span className="settlement-garrison" title={`Garnizon: ${x.garrison!.length}`}>⚔ {x.garrison!.length}</span>}
                     </button>
                   ))}
+                  {mine.length > SETTLEMENTS_SHOWN && (
+                    <button className="settlement-more" data-settlements-more onClick={() => setAllSettlements((v) => !v)}>
+                      {allSettlements ? 'Zwiń listę' : `+${mine.length - SETTLEMENTS_SHOWN} więcej`}
+                    </button>
+                  )}
                 </div>
               </div>
               </>
@@ -766,6 +787,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
               Przemknij obok strażników ({UNITS[state.crystals[state.tiles[m.to].crystalId!].guardian!]?.name ?? 'strażnicy'})
             </button>
           ))}
+          </div>
           <button className="btn prim" disabled={!canAct} style={{ height: 52, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, fontSize: 21, flex: 'none' }} onClick={() => onAction({ type: 'endTurn' })}>
             <Medal fill="mGreen" glyph="gHourglass" size={32} />
             Zakończ turę
