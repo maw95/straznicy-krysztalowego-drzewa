@@ -47,7 +47,8 @@ export const ECONOMY = {
     nursery: [{ gold: 3, wood: 2 }, { gold: 5, ore: 2, dust: 1 }],
     grove: [{ gold: 5, dust: 2 }],
     plunder: [{ gold: 4, ore: 2 }],
-    wolfDen: [{ gold: 4, wood: 3 }],
+    // Wilcze Legowisko: the strongest building of the game (+1 move for every Horde hero), so the dearest of the faction buildings (author 1.12).
+    wolfDen: [{ gold: 8, wood: 4, ore: 2, dust: 2 }],
     hoofStone: [{ gold: 3, wood: 2, dust: 1 }, { gold: 4, dust: 2 }, { gold: 6, dust: 3 }, { gold: 8, dust: 5 }],
     pastures: [{ gold: 4, wood: 2 }, { gold: 6, ore: 2, dust: 1 }],
     refuge: [{ gold: 5, wood: 2, dust: 1 }],
