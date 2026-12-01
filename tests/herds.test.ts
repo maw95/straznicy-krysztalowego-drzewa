@@ -277,7 +277,7 @@ describe('Kamień Tętentu, Wielkie Pastwiska, Ostoja Wędrówek', () => {
     expect([1, 2, 3, 4, 5].map(price)).toEqual(full.map((c) => c - 1));
   });
 
-  it('Ostoja Wędrówek: a hero jumps between own settlements with an Ostoja, once a round', () => {
+  it('Ostoja Wędrówek: a hero jumps from it to any other own settlement, once a round', () => {
     const s = empire();
     const hero = Object.values(s.heroes).find((h) => h.faction === 'dawn')!;
     const ours = Object.values(s.kingdom!.settlements).filter((x) => x.owner === 'dawn');
@@ -286,14 +286,17 @@ describe('Kamień Tętentu, Wielkie Pastwiska, Ostoja Wędrówek', () => {
     const other = { ...structuredClone(ours[0]), id: 'extra', at: spot.key, name: 'Wodopój', buildings: { ...ours[0].buildings } };
     s.kingdom!.settlements.extra = other;
     ours[0].buildings.refuge = 1;
-    other.buildings.refuge = 1;
+    other.buildings.refuge = 0; // the target needs no Ostoja of its own
     s.turnOrder = [hero.id];
     s.turnIndex = 0;
     hero.pos = ours[0].at;
     expect(refugeTargets(s, hero).map((x) => x.id)).toEqual([other.id]);
     const next = applyAction(s, { type: 'kingdomRefuge', settlementId: other.id });
     expect(next.heroes[hero.id].pos).toBe(other.at);
-    expect(() => applyAction(next, { type: 'kingdomRefuge', settlementId: ours[0].id })).toThrow(/raz na rundę|Ostoj/);
+    // standing where there is no Ostoja there is no way back
+    expect(() => applyAction(next, { type: 'kingdomRefuge', settlementId: ours[0].id })).toThrow(/Ostoją/);
+    next.kingdom!.settlements.extra.buildings.refuge = 1;
+    expect(() => applyAction(next, { type: 'kingdomRefuge', settlementId: ours[0].id })).toThrow(/raz na rundę/);
     // without an Ostoja where it stands there is no jump
     const none = structuredClone(s);
     none.kingdom!.settlements[ours[0].id].buildings.refuge = 0;

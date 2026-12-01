@@ -775,7 +775,7 @@ export function refugeHere(state: GameState, hero: HeroState): Settlement | null
   return Object.values(state.kingdom?.settlements ?? {}).find((s) => s.at === hero.pos && s.owner === hero.faction && buildingLevel(s, 'refuge') >= 1) ?? null;
 }
 
-/** The own settlements with an Ostoja the hero could jump to now (empty when it cannot jump this round). */
+/** The own settlements the hero could jump to now (empty when it cannot jump this round). */
 export function refugeTargets(state: GameState, hero: HeroState): Settlement[] {
   const from = refugeHere(state, hero);
   if (!from || hero.refugeRound === state.round) return [];
@@ -1094,11 +1094,11 @@ export function kingdomAction(state: GameState, action: Action): void {
       break;
     }
     case 'kingdomRefuge': {
-      // Ostoja Wędrówek: from a settlement with an Ostoja to another own one, once a round (the hero keeps its move points).
+      // Ostoja Wędrówek: from a settlement with an Ostoja to any other own one, once a round (the hero keeps its move points).
       const { s: to, hero } = serviceSettlement(state, action.settlementId);
       const from = refugeHere(state, hero);
       if (!from) throw new Error('Bohater musi stać w własnej osadzie z Ostoją Wędrówek.');
-      if (to.id === from.id || buildingLevel(to, 'refuge') < 1) throw new Error('Cel skoku musi być inną własną osadą z Ostoją Wędrówek.');
+      if (to.id === from.id) throw new Error('Cel skoku musi być inną własną osadą.');
       if (hero.refugeRound === state.round) throw new Error('Ostoja przenosi bohatera raz na rundę.');
       hero.refugeRound = state.round;
       standIn(state, hero, to.at);

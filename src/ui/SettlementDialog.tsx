@@ -409,7 +409,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
         <div data-panel="refuge" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           <RuleText text={BUILDING_TEXTS.refuge[0]} />
           {!here && <i>Bohater musi stać w tej osadzie, żeby się przenieść.</i>}
-          {here && targets.length === 0 && <i>{buyer?.refugeRound === state.round ? 'Bohater przeniósł się już w tej rundzie.' : 'Nie ma drugiej własnej osady z Ostoją Wędrówek.'}</i>}
+          {here && targets.length === 0 && <i>{buyer?.refugeRound === state.round ? 'Bohater przeniósł się już w tej rundzie.' : 'Nie ma drugiej własnej osady.'}</i>}
           {here && targets.map((t) => (
             <button key={t.id} className="btn prim" data-refuge-to={t.id} onClick={() => act({ type: 'kingdomRefuge', settlementId: t.id })} style={{ padding: '3px 14px', fontSize: 16 }}>Przenieś bohatera do osady {t.name}</button>
           ))}

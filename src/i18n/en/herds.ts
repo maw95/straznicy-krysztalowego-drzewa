@@ -43,7 +43,7 @@ register({
   'Rekrutacja pomocników poziomów 1–3 jest tańsza o {0} zł.': 'Recruiting supports of tiers 1–3 is {0} gold cheaper.', 'Rekrutacja pomocników poziomów 1–5 jest tańsza o {0} zł.': 'Recruiting supports of tiers 1–5 is {0} gold cheaper.',
   'Pomocnicy Stada mają +{0} Ż w każdej bitwie (wypoczęte stado). Bohater stojący w osadzie z Ostoją może raz na rundę przenieść się do dowolnej innej własnej osady.': 'The Herd\'s helpers have +{0} HP in every battle (a rested herd). A hero standing in a settlement with a Refuge may jump once a round to any other own settlement.',
   'Bohater musi stać w własnej osadzie z Ostoją Wędrówek.': 'The hero must stand in an own settlement with a Refuge of the Wanderings.',
-  'Cel skoku musi być inną własną osadą z Ostoją Wędrówek.': 'The jump must lead to another own settlement with a Refuge of the Wanderings.', 'Ostoja przenosi bohatera raz na rundę.': 'The Refuge moves a hero once a round.',
+  'Cel skoku musi być inną własną osadą.': 'The jump must lead to another settlement of your own.', 'Ostoja przenosi bohatera raz na rundę.': 'The Refuge moves a hero once a round.',
   '{0} przenosi się przez Ostoję Wędrówek do osady {1}.': '{0} travels through the Refuge of the Wanderings to the settlement {1}.',
   // battle log
   '{0}: −{1} S w następnej aktywacji (Kamień Tętentu).': '{0}: −{1} SPD in its next activation (Stone of the Stampede).', '{0}: +{1} S w następnej aktywacji.': '{0}: +{1} SPD in its next activation.',
@@ -62,5 +62,5 @@ register({
   'Przy stole muszą być co najmniej dwie różne frakcje.': 'There must be at least two different factions at the table.', 'Przy stole może być najwyżej {0} frakcji.': 'There can be at most {0} factions at the table.',
   // Refuge of the Wanderings (button in the settlement window)
   'Bohater musi stać w tej osadzie, żeby się przenieść.': 'The hero must stand in this settlement to move.', 'Bohater przeniósł się już w tej rundzie.': 'The hero has already moved this round.',
-  'Nie ma drugiej własnej osady z Ostoją Wędrówek.': 'There is no other own settlement with a Refuge of the Wanderings.', 'Przenieś bohatera do osady {0}': 'Move the hero to the settlement {0}',
+  'Nie ma drugiej własnej osady.': 'You have no other settlement.', 'Przenieś bohatera do osady {0}': 'Move the hero to the settlement {0}',
 });

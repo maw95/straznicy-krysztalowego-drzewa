@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Dzikie Stada: skok z Ostoi Wędrówek do osady bez Ostoi działa (kończył się błędem, także u gracza komputerowego).
 - Wersja angielska: przetłumaczone kilkanaście tekstów, które zostawały po polsku (m.in. dochód surowców, postęp poziomu bohatera, opis zdobywania PD, komunikaty w bitwie i przy stole).
 - Gra po polsku wczytuje się szybciej: słownik angielski (ok. 0,9 MB) pobiera się teraz tylko przy języku angielskim. Gra zainstalowana jako aplikacja (PWA) rejestruje tryb offline także przy wolnym wczytywaniu.
 - Arena 6 na 6: wyrównane frakcje (Klan wygrywał 64% bitew, Stado 41%; teraz każda frakcja 48–52%).
