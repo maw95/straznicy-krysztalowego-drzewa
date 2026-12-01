@@ -561,9 +561,9 @@ export const MAP_SHAPES = {
 /**
  * Levels Królestwo and Imperium: a fallen hero comes back for a ransom, so the games of the goals both sides play alike last longer; their round
  * limit is multiplied by the goal's factor (author 1.12, backlog 105; measured: the Relic ended at the limit in about half of the bot games, with
- * ×2 in 9-18 percent; the others with ×1.5 in 5-25). The goals with two roles (crystals, survival) keep their tuned limits.
+ * ×2 in 9-18 percent; the others with ×1.5 in 5-25; the Boss, stronger there since 106 D, with ×2.5: 2-7 percent draws). The goals with two roles (crystals, survival) keep their tuned limits.
  */
-export const REALM_ROUNDS: { factor: Record<string, number> } = { factor: { control: 1.5, conquest: 1.5, boss: 1.5, artifact: 1.5, relic: 2 } };
+export const REALM_ROUNDS: { factor: Record<string, number> } = { factor: { control: 1.5, conquest: 1.5, boss: 2.5, artifact: 1.5, relic: 2 } };
 
 export const SHAPE_ROUND_FACTOR = { triangle: 1, rectangle: 1.25, ring: 1.5, islands: 1.7, custom: 2 } as const;
 
@@ -581,12 +581,14 @@ export const BOSS = {
   /** The neutral bosses (hero growth) are tougher than the Hydra and the Cyclops: their Życie is the table's times this. Tuned with `SIM_OBJECTIVE=boss`. */
   hpFactor: { stoneGolem: 0.5, stormKing: 0.5, kraken: 0.5 } as Record<string, number>,
   /**
-   * A rivalry (backlog 106 D): the Boss is a goal for a team that prepares. Its Życie is times (1 + teamFactor × (players of the largest side − 1)),
-   * times the complexity level's `tierHp`, and it strikes with `tierAttack` more Atak (times the stat scale). Tuned by scripts/sim/boss-miejsce.ts.
+   * A rivalry (backlog 106 D): on the levels Królestwo and Imperium (author 1.12: only where a fallen hero comes back) the Boss is a goal for
+   * a team that prepares. Its Życie is times the level's `tierHp` and times (1 + teamFactor × (players of the largest side − 1)), and it strikes
+   * with `tierAttack` more Atak (times the stat scale); the other levels keep the plain Boss. Tuned by scripts/sim/boss-miejsce.ts (200 games
+   * a cell, Normal bots, ×2.5 round limit): 1 on 1 first seat 49-53%, 2 on 2 about 2 fights to kill it, the Boss falls at about half the limit.
    */
-  teamFactor: 0,
-  tierHp: {} as Record<string, number>,
-  tierAttack: {} as Record<string, number>,
+  teamFactor: 0.5,
+  tierHp: { realm: 2.5, empire: 2.5 } as Record<string, number>,
+  tierAttack: { realm: 3, empire: 3 } as Record<string, number>,
 };
 
 /**

@@ -444,9 +444,10 @@ const boss: Objective = {
     // With hero growth the Boss may also be one of the three neutral bosses (stoneGolem, stormKing, kraken); without it the draw is as before.
     const guardian = rng.pick(state.rules.heroGrowth ? ['hydra', 'cyclops', ...NEUTRAL_BOSSES] : ['hydra', 'cyclops']);
     const dawnHeroes = state.setup.seats.filter((s) => s.faction === 'dawn').length;
-    // A rivalry: the more players a side has, the more the Boss can take; the complexity level sets how much preparing it needs (BOSS, backlog 106 D).
+    // A rivalry on a level with a stronger Boss: the more players a side has, the more the Boss can take (BOSS, backlog 106 D).
     const team = Math.max(...teamsOf(state).map((t) => state.setup.seats.filter((s) => s.faction === t).length));
-    const rivalry = state.setup.mode === 'pvp' ? (1 + BOSS.teamFactor * (team - 1)) * (BOSS.tierHp[ruleTier(state.rules)] ?? 1) : dawnHeroes >= 2 ? BOSS.twoHeroesFactor : 1;
+    const tierHp = BOSS.tierHp[ruleTier(state.rules)];
+    const rivalry = state.setup.mode === 'pvp' ? (tierHp ? tierHp * (1 + BOSS.teamFactor * (team - 1)) : 1) : dawnHeroes >= 2 ? BOSS.twoHeroesFactor : 1;
     const hp = Math.round(BOSS.hp[state.setup.mapSize] * hpScaleOf(state) * rivalry * (BOSS.hpFactor[guardian] ?? 1) * (state.rules.noHorde ? BOSS.noHordeFactor : 1) * (state.rules.bossHpFactor ?? 1));
     state.tiles[at].terrain = guardian === 'hydra' ? 'lairHydra' : guardian === 'cyclops' ? 'lairCyclops' : (BOSS_LAIR[guardian] ?? 'lairCyclops');
     state.tiles[at].crystalId = 'boss';
