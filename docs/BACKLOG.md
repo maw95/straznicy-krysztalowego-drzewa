@@ -25,7 +25,7 @@ Autor pisze „zrób punkty 1, 2 i 3” (albo „zrób 9–10”, „zrób wszys
 
 ## Stan (30.11.2026)
 
-Ostatnie wydanie: **3.4.3**; serwer 0.5.0 z silnikiem 3.4.3 (lokalne `fly` wymaga `fly auth login`).
+Ostatnie wydanie: **3.5.0** (1.12.2026); serwer 0.5.0 z silnikiem 3.5.0 (lokalne `fly` wymaga `fly auth login`).
 Drabinka poziomów: 0 Spacer, 1 Przygoda, 2 Wyprawa, 3 Osada, 4 Księstwo, 5 Królestwo, 6 Imperium. Premiera (3.0) dopiero po poziomie 6. Nazwy techniczne w kodzie (`kingdom`, `zero`, `kids` = Łatwy, `economy`, `realm`, `empire`) zostają. Typ `Level`: `zero | kids | normal | hard`.
 
 ## 1. Kolejka prac (w tej kolejności)
