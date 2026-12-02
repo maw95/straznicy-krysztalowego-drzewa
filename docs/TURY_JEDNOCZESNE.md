@@ -1,6 +1,6 @@
 # Tury jednoczesne w grze online (backlog 109): projekt i plan wdrożenia
 
-Stan: tylko projekt, bez kodu (1.12.2026). Wdrożenie może zrobić Sonnet, etap po etapie.
+Stan: etapy 1 i 2 (silnik i testy) wdrożone 2.12.2026; serwer, klient i wydanie czekają (patrz „Decyzje przy wdrożeniu” na końcu). Wdrożenie może zrobić Sonnet, etap po etapie.
 
 
 ## Kontekst i decyzje autora (1.12.2026)
@@ -123,3 +123,23 @@ Liczymy dla każdej pary stron A i B z różnych grup. Serwer zna całą mapę, 
 ## Ryzyka
 - Przeoczone sprzężenie powoduje rozjazd gałęzi i scalenia. Łapią to rozmycie z etapu 2 i odcisk na serwerze.
 - Na małych mapach (`short`: 5 heksów między bazami) tryb może skończyć się już w rundzie 1. Tak ma być.
+
+
+## Decyzje przy wdrożeniu (etapy 1–2)
+Odstępstwa od projektu i wybory tam, gdzie projekt milczał. Wszystkie idą w stronę „przeoczony kontakt jest niedopuszczalny, fałszywy jest w porządku” albo są prostsze i odwracalne.
+- **Pliki.** Pomocniki wołane z gorących ścieżek (`simSeed`, `simGroup`, `simGroupEnd`, `simEnterGroup`, `simItemId`, `simItems`, `simAtRoundStart`) leżą w `src/engine/simGroups.ts` (bez importów silnika, żeby `game.ts` i `growth.ts` nie tworzyły cyklu); `simul.ts` je reeksportuje. `startHeroTurn` jest teraz eksportowane z `game.ts`.
+- **Zapas w zasięgu** (`SIM_REACH_SLACK` z projektu) to funkcja `reachSlack(state)` w `simul.ts` i liczy tylko to, co w grze istnieje: studnię (gdy na mapie jest), Przyspieszenie (gdy `realm`), 1 punkt za umiejętność i najlepsze buty (gdy `heroGrowth`). Do tego plecak bohatera. Przy pełnych zasadach zapas to 6, więc budżet ruchu bohatera to 9 i na mapie `giant` tryb zwykle kończy się po 1–3 rundach; przy zasadach skromniejszych trwa wiele rund. Zapas można zmniejszyć w jednym miejscu.
+- **Koszt heksa w zasięgu to zawsze 1** (najkrótsza droga po heksach przejezdnych), bo Trzewiki Trapera mogą się pojawić w trakcie tury; rzeka i wzgórze (koszt 2) dają więc tylko fałszywe kontakty.
+- **Brama Wydm**: zasięg z bramy liczony jako kula o promieniu `gateReach` + największy budżet wokół osady, która ma Bramę **albo Karczmę** (budynek-rodzic: Bramę można zbudować i użyć w tej samej turze), gdy minęły `gateEvery` rundy od ostatniego skoku.
+- **Zasięg strony bez bohatera do ruszenia** (nie ma jej w `turnOrder`) jest pusty; zostaje jej strefa (osady, kopalnie, baza, wichura). Strona bez bohatera nie tworzy grupy, ale jej kontakty łączą grupy innych stron przez nią.
+- **Strefa i osady**: do strefy wchodzi też heks bazy strony. Osady (także te, z których można iść dalej) są startami zasięgu z największym budżetem, więc wichura Mroźnego Dworu (promień 3) bywa już objęta zasięgiem osady; zostaje jako zapas i działa, gdy strona nie ma bohatera do ruszenia.
+- **Reseed `rng`** nie jest w `startHeroTurn`, tylko w `advanceTurn` (`simEnterGroup`, przy wejściu na początek grupy, także gdy jej pierwszy bohater poległ) oraz w `startSimRound` (grupa 0) i `splitRound` (pozostałe). Skutek ten sam, a nie zależy od tego, czy bohater żyje.
+- **Paserka** bez zmian: liczy się w `endRound`, tylko na stanie scalonym, więc gałąź i scalenie nie mogą się tam rozjechać; numer `it{n}` jest unikalny, bo `newItem` w rundzie jednoczesnej nadaje numery `it-r{runda}g{g}-{n}`, a liczba przedmiotów tylko rośnie.
+- **Odcisk po scaleniu.** Całe scalenie kończy rundę (`endRound`: dochód, mana, doświadczenie), więc nie wygląda już jak gałąź. `mergeRoundChecked(base, logs, branches)` porównuje każdą gałąź ze stanem scalenia tuż po **ostatniej akcji grupy** zagranej na kopii z `sim.branch = g` (kopia staje na granicy grupy jak gałąź). `branchMismatch(base, branch, merged, g)` dostaje właśnie taki stan jako `merged`. `mergeRound(base, logs)` to to samo bez sprawdzania. Odcisk obejmuje całych bohaterów stron grupy, `factions[f]`, złoto, zasoby i domki, przedmioty, osady i kopalnie stron, niesione kryształy oraz stan `phase/winner`; dodatkowo każdy heks, który gałąź zmieniła (obiekty, skarb, kryształ, osada, kopalnia, chata, odłamki).
+  Odcisk ignoruje różnicę „brak wpisu” i `[]` w `kingdom.dwellings` (pierwsza budowa siedziby tworzy tablice dla wszystkich stron naraz).
+- **Odrzucona akcja w scaleniu** nie rzuca wyjątku: `mergeRoundChecked` zapisuje rozbieżność i zwraca stan do tego miejsca (rundę kończy wtedy zwykła kolejka).
+- **Wygrana w gałęzi g**: `roundReady`/`mergedGroups` biorą grupy do pierwszej gałęzi z `over` włącznie; kolejne grupy nie grają i ich akcje przepadają, tak jak w projekcie. Gdy scalenie takiej rundy nie kończy gry, stan zostaje w środku rundy bez gałęzi (`simAtRoundStart` fałszywe) i gra idzie zwykłą kolejką do końca rundy.
+- **Dziennik**: linie trybu są publiczne (`logPublic`, rodzaj `round`): „Tury jednoczesne: …” (tylko gdy tryb faktycznie ruszył), „Koniec tur jednoczesnych: {A} i {B} mogą się spotkać.” (każda nowa para) i „Koniec tur jednoczesnych.” Nie ma ich jeszcze w słowniku EN (etap 4).
+- **Eligibility**: oprócz warunków z projektu tryb nie działa w kampanii, treningu i wyprawie. Gdy po pierwszej kontroli wszystkie strony są w jednej grupie, `state.sim` nie powstaje (jest tylko linia końcowa).
+- **`replayLog`** zwraca `{ state, branches, logs }`: `state` to stan na początku rundy w toku (prawdziwa gra), `branches` gałęzie z tym, co już zagrano, `logs` ich akcje. Kolejna runda jednoczesna jest rozdzielana od razu po scaleniu, jak zrobi to serwer. Wpis bez gałęzi w rundzie jednoczesnej (i odwrotnie) rzuca wyjątek.
+- **Testy** (`tests/simul.test.ts`): 24 gry botów (2–4 strony, prostokąt i trójkąt, `long`/`huge`/`giant`, trzy poziomy zasad, siedem celów gry w różnych rasach z Mroźnym Dworem i Piaskami) przez `splitRound` → gałęzie (kolejność akcji losowana między gałęziami) → `mergeRoundChecked` bez rozbieżności; co czwarta gra jest też odtwarzana przez `replayLog`. Celów `crystals` używają tylko gry dwustronne, a `conquest` i `relic` tylko przy pełnych zasadach (inaczej silnik cicho wraca do `crystals`).
