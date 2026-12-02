@@ -1,6 +1,6 @@
 # Tury jednoczesne w grze online (backlog 109): projekt i plan wdrożenia
 
-Stan: etapy 1 i 2 (silnik i testy) wdrożone 2.12.2026; serwer, klient i wydanie czekają (patrz „Decyzje przy wdrożeniu” na końcu). Wdrożenie może zrobić Sonnet, etap po etapie.
+Stan: etapy 1–3 (silnik, testy, serwer) wdrożone 2.12.2026; klient i wydanie czekają (patrz „Decyzje przy wdrożeniu” na końcu). Wdrożenie może zrobić Sonnet, etap po etapie.
 
 
 ## Kontekst i decyzje autora (1.12.2026)
@@ -143,3 +143,15 @@ Odstępstwa od projektu i wybory tam, gdzie projekt milczał. Wszystkie idą w s
 - **Eligibility**: oprócz warunków z projektu tryb nie działa w kampanii, treningu i wyprawie. Gdy po pierwszej kontroli wszystkie strony są w jednej grupie, `state.sim` nie powstaje (jest tylko linia końcowa).
 - **`replayLog`** zwraca `{ state, branches, logs }`: `state` to stan na początku rundy w toku (prawdziwa gra), `branches` gałęzie z tym, co już zagrano, `logs` ich akcje. Kolejna runda jednoczesna jest rozdzielana od razu po scaleniu, jak zrobi to serwer. Wpis bez gałęzi w rundzie jednoczesnej (i odwrotnie) rzuca wyjątek.
 - **Testy** (`tests/simul.test.ts`): 24 gry botów (2–4 strony, prostokąt i trójkąt, `long`/`huge`/`giant`, trzy poziomy zasad, siedem celów gry w różnych rasach z Mroźnym Dworem i Piaskami) przez `splitRound` → gałęzie (kolejność akcji losowana między gałęziami) → `mergeRoundChecked` bez rozbieżności; co czwarta gra jest też odtwarzana przez `replayLog`. Celów `crystals` używają tylko gry dwustronne, a `conquest` i `relic` tylko przy pełnych zasadach (inaczej silnik cicho wraca do `crystals`).
+
+
+## Decyzje przy wdrożeniu (etap 3, serwer, 2.12.2026)
+- **Gdzie.** Repo backendu, commit `fd75c8e` (nie wdrożony i nie wypchnięty: produkcyjny build bierze paczkę silnika 3.6.0 bez `simul.ts`; wdrożenie razem z wydaniem silnika w etapie 5).
+- **Stan pokoju** (`room.ts`): `state` to prawdziwa gra (w rundzie jednoczesnej: stan na początku rundy), `branches` i `logs` to gałęzie grup z akcjami; `entries` to dziennik `LoggedAction` w kolejności zagrania. `reopen()` po każdej zmianie prawdziwej gry rozdziela nową rundę jednoczesną (`splitRound`); `apply(action, g)` gra na gałęzi `g`, a gdy `roundReady`, scala (`mergeRoundChecked`).
+- **Ruch gracza**: `act()` szuka gałęzi, na której jego miejsce ma teraz ruch (`actors()`); gracz z miejscami w dwóch grupach gra na tej, gdzie ma ruch.
+- **Zegary**: jeden zegar botów i jedno oczekiwanie na rozłączonego, ale `advance()` patrzy na wszystkie gałęzie: ruch bota w którejkolwiek ma pierwszeństwo, potem czeka się na pierwszego rozłączonego spośród tych, których jest ruch. Boty różnych grup grają więc po kolei, nie równolegle (przy tempie „szybko” to różnica rzędu ułamka sekundy).
+- **Widok**: gracz dostaje gałąź swojej grupy (`stateFor`); zmiana gałęzi idzie tylko do graczy tej grupy, po scaleniu do wszystkich. `RoomView.simWaiting` to nicki ludzi z grup, które jeszcze grają (klient pokaże „Czekamy na: …” tylko, gdy jego gałąź jest skończona: `state.sim.done`), `RoomView.simTurns: false` gdy przełącznik wyłączony.
+- **Przełącznik**: `TableConfig.simTurns` (brak = włączone; zapisywane tylko `false`, tylko w Potyczce cyfrowej); `gameSetup` ustawia `rules.simTurns`.
+- **Baza**: migracja `ALTER TABLE room_actions ADD COLUMN branch INTEGER` (NULL = prawdziwa gra). Zapisy gier i zgłoszenia mają obok `actions` tablicę `branchOf` (tylko gdy któraś akcja była na gałęzi).
+- **Rozbieżność odcisków** trafia do logu błędów serwera (`simultaneous round: a branch and the merge differ`), nie do tabeli `reports`: serwer pokoju nie ma dostępu do `Reports`. Jeśli ma iść do zgłoszeń, trzeba to podłączyć w `RoomDirectory`.
+- **Testy** (`tests/simturns.test.ts`): przełącznik w `parseTable`; Horda gra przed Przymierzem, jej gałąź jest skończona, Przymierze nie dostaje cudzej gałęzi, po jego ruchu scalenie do rundy 2; wyłączony przełącznik daje zwykłą kolejkę; restart w środku rundy odtwarza gałęzie.
