@@ -2,7 +2,7 @@
 // and the sale of artifacts from the active hero's backpack. The artifacts on offer stay in SettlementDialog.
 import { useState } from 'react';
 import { RESOURCE_IDS, RESOURCE_TITLES } from '../engine/economy';
-import { artifactSale, exchangeQuote, resOf, goldOf, tradeBuyPrice, tradeSellPrice, type Settlement, type Tradable } from '../engine/kingdom';
+import { artifactSale, barterRate, buildingLevel, exchangeQuote, resOf, goldOf, tradeBuyPrice, tradeSellPrice, type Settlement, type Tradable } from '../engine/kingdom';
 import { packOf, RARITY_NAMES } from '../engine/sites';
 import type { TeamId } from '../engine/data';
 import type { Action, GameState, HeroState } from '../engine/types';
@@ -24,9 +24,15 @@ export function MarketExchange({ state, s, faction, act }: { state: GameState; s
   const worth = (t: Tradable) => (t === 'gold' ? 1 : tradeSellPrice(state, faction, s, t));
   const price = (t: Tradable) => (t === 'gold' ? 1 : tradeBuyPrice(s, t));
   // Giving gold goes in whole prices of what is bought; a resource one piece at a time.
-  const step = (from: Tradable, to: Tradable) => (from === 'gold' ? price(to) : 1);
-  const least = (from: Tradable, to: Tradable) => (from === 'gold' ? price(to) : Math.ceil(price(to) / worth(from)));
-  const most = (from: Tradable, to: Tradable) => (from === 'gold' ? Math.floor(have('gold') / price(to)) * price(to) : have(from));
+  // A resource for a resource goes in whole lots of the barter rate.
+  const lot = (from: Tradable, to: Tradable) => (from !== 'gold' && to !== 'gold' ? barterRate(s, from, to)[0] : 1);
+  const step = (from: Tradable, to: Tradable) => (from === 'gold' ? price(to) : lot(from, to));
+  const least = (from: Tradable, to: Tradable) => (from === 'gold' ? price(to) : to !== 'gold' ? lot(from, to) : Math.ceil(price(to) / worth(from)));
+  const most = (from: Tradable, to: Tradable) => Math.floor(have(from) / step(from, to)) * step(from, to);
+  const rate = (from: Tradable, to: Tradable) => {
+    if (from !== 'gold' && to !== 'gold') { const [g, t] = barterRate(s, from, to); return `${g} × ${TITLE[from]} = ${t} × ${TITLE[to]}`; }
+    return from === 'gold' ? `${price(to)} zł = 1 × ${TITLE[to]}` : `1 × ${TITLE[from]} = ${worth(from)} zł`;
+  };
   const [from, setFrom] = useState<Tradable>(() => KINDS.find((t) => t !== 'gold' && have(t) > 0) ?? 'gold');
   const [to, setTo] = useState<Tradable>(() => (from === 'ore' ? 'wood' : from === 'gold' ? 'wood' : 'ore'));
   const [give, setGive] = useState(() => least(from, to));
@@ -65,7 +71,7 @@ export function MarketExchange({ state, s, faction, act }: { state: GameState; s
         )}
         <button className="btn prim" data-exchange-go disabled={!ok} onClick={() => { act({ type: 'kingdomExchange', settlementId: s.id, from, to, give: g }); setGive(least(from, to)); }}>Wymień</button>
       </div>
-      <div className="mx-rate">{`Ceny targu: ${RESOURCE_IDS.map((r) => `${TITLE[r]} kupisz za ${price(r)} zł, sprzedasz za ${worth(r)} zł`).join(' · ')}.`}</div>
+      <div className="mx-rate">{buildingLevel(s, 'market') >= 2 ? `Kurs: ${rate(from, to)}.` : `Kurs: ${rate(from, to)}. Duży targ daje lepsze kursy.`}</div>
     </div>
   );
 }

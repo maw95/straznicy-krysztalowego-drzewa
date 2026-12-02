@@ -15,7 +15,7 @@ for (const [label, opts] of [['targ', { scale: 1 }], ['targ-telefon', { scale: 1
     console.log(label, 'headings:', (await p.locator('.market-head').allInnerTexts()).join(' | '), '| ribbon:', await p.locator('.settlement-modal > .rib').innerText());
     await p.locator('[data-exchange-from="wood"]').click();
     await p.locator('[data-exchange-to="dust"]').click();
-    console.log(label, 'wood->dust start:', await p.locator('[data-exchange-sum]').innerText());
+    console.log(label, 'wood->dust start:', await p.locator('[data-exchange-sum]').innerText(), '|', await p.locator('.mx-rate').innerText());
     await p.locator('[data-exchange-all]').click();
     console.log(label, 'wood->dust all:', await p.locator('[data-exchange-sum]').innerText());
     const gold = await num('[data-gold]');

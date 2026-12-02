@@ -81,6 +81,11 @@ export const ECONOMY = {
   tradeBuy: { wood: [4, 3, 2], ore: [4, 3, 2], dust: [10, 8, 6] } as Record<ResourceId, number[]>,
   /** Gold for one unit of a resource sold (a market is needed). */
   tradeSell: { wood: 1, ore: 1, dust: 3 } as Resources,
+  /**
+   * The market's barter of a resource for another (author 2.12, option B): [give, get] by the market's level (market, big market), from the values
+   * of the huts (wood and ore 1.5, Gwiezdny Pył 4) less a fee. Gold for a resource and back goes by tradeBuy / tradeSell.
+   */
+  barter: { same: [[2, 1], [3, 2]], toDust: [[4, 1], [3, 1]], fromDust: [[1, 2], [1, 3]] } as Record<'same' | 'toDust' | 'fromDust', Array<[number, number]>>,
   /** Huts with a quest on the map, by map size. */
   huts: { short: 1, medium: 2, long: 3, veryLong: 4, huge: 5, giant: 6 } as Record<string, number>,
   /** What a quest is worth, in gold: a reward is worth this much more than what the hut asks for. */

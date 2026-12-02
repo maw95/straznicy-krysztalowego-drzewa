@@ -974,9 +974,14 @@ register({
   "Oddajesz {0} × {1}, dostajesz {2} × {3} i {4} zł reszty.": "You give {0} × {1}, you get {2} × {3} and {4} gold change.",
   "Oddajesz {0} × {1}, dostajesz {2} × {3}.": "You give {0} × {1}, you get {2} × {3}.",
   "{0} kupisz za {1} zł, sprzedasz za {2} zł": "{0}: buy for {1} gold, sell for {2} gold",
-  "Ceny targu: {0}.": "Market prices: {0}.",
+ 
   "Plecak bohatera jest pusty: sprzedać można tylko artefakty, których bohater nie nosi.": "The hero's backpack is empty: only artifacts the hero does not wear can be sold.",
   "Kupno artefaktów": "Buying artifacts",
   "Sprzedaż artefaktów (w Paserce, pełna cena)": "Selling artifacts (at the Paserka, full price)",
   "Sprzedaż artefaktów": "Selling artifacts",
+  "Kurs: {0}.": "Rate: {0}.",
+  "Kurs: {0}. Duży targ daje lepsze kursy.": "Rate: {0}. A big market gives better rates.",
+  "{0} × {1} = {2} × {3}": "{0} × {1} = {2} × {3}",
+  "{0} zł = 1 × {1}": "{0} gold = 1 × {1}",
+  "1 × {0} = {1} zł": "1 × {0} = {1} gold",
 });

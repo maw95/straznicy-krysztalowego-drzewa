@@ -838,12 +838,24 @@ export const artifactSale = (s: Settlement, art: ArtifactDef): { price: number; 
   buildingLevel(s, 'fence') >= 1 ? { price: fenceSellPrice(art), where: 'fence' } : buildingLevel(s, 'market') >= 1 ? { price: marketSellPrice(art), where: 'market' } : null;
 
 export type Tradable = 'gold' | ResourceId;
+/** The market's barter rate of one resource for another here: [give, get] (ECONOMY.barter, by the market's level). */
+export function barterRate(s: Settlement, from: ResourceId, to: ResourceId): [number, number] {
+  const kind = to === 'dust' ? 'toDust' : from === 'dust' ? 'fromDust' : 'same';
+  return ECONOMY.barter[kind][Math.min(2, Math.max(1, buildingLevel(s, 'market'))) - 1];
+}
+
 /**
- * The market's exchange of `give` units of `from` for `to`: what one unit of `from` brings in gold (1 for gold, the market's sale price for a resource)
- * buys `to` at the market's price (1 for gold). `get`: units of `to`; `spent`: what is really taken (gold is taken only in whole prices);
- * `change`: gold given back when the sale of resources does not come out even.
+ * The market's exchange of `give` units of `from` for `to`. A resource for a resource goes by the barter rate (`barterRate`). Otherwise what one unit of `from` brings in gold (1 for gold, the market's sale price for a resource)
+ * buys `to` at the market's price (1 for gold). `get`: units of `to`; `spent`: what is really taken (gold and bartered resources only in whole lots);
+ * `change`: gold given back when a sale of resources for gold does not come out even (today never: gold is bought for whole units).
  */
 export function exchangeQuote(state: GameState, f: TeamId, s: Settlement, from: Tradable, to: Tradable, give: number): { get: number; spent: number; change: number } {
+  // A resource for a resource: whole lots at the barter rate; what does not make a lot stays with the player.
+  if (from !== 'gold' && to !== 'gold') {
+    const [lot, gets] = barterRate(s, from, to);
+    const lots = Math.floor(give / lot);
+    return { get: lots * gets, spent: lots * lot, change: 0 };
+  }
   const worth = from === 'gold' ? 1 : tradeSellPrice(state, f, s, from);
   const price = to === 'gold' ? 1 : tradeBuyPrice(s, to);
   const value = give * worth;

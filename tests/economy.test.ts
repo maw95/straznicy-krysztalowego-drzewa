@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { activeHero, applyAction, createGame } from '../src/engine/game';
 import { ECONOMY, OBJECTS } from '../src/engine/economy';
-import { artifactBill, buildBlock, autopilotAction, botPurchase, hasParent, buildCost, buildingsOf, canPay, forgeLevel, incomeOf, resOf, resourceIncomeOf, settlementAt, tradeBuyPrice, exchangeQuote, marketSellPrice, KINGDOM, type Tradable, marketEpoch, marketStock } from '../src/engine/kingdom';
+import { artifactBill, buildBlock, autopilotAction, botPurchase, hasParent, buildCost, buildingsOf, canPay, forgeLevel, incomeOf, resOf, resourceIncomeOf, settlementAt, tradeBuyPrice, marketSellPrice, KINGDOM, type Tradable, barterRate, marketEpoch, marketStock } from '../src/engine/kingdom';
 import { pointsFor } from '../src/engine/scoring';
 import { ARTIFACTS, ARTIFACT_BY_ID } from '../src/engine/sites';
 import { mapNeighbors } from '../src/engine/map';
@@ -242,11 +242,13 @@ describe('level 4: the forge and the exchange', () => {
     expect(() => ex('wood', 'ore', 3)).toThrow(/targu/);
     home.buildings.market = 1;
     const ore = tradeBuyPrice(home, 'ore');
-    // Wood for ore: every piece of wood sells for its price, the gold buys whole pieces of ore, the rest comes back as gold.
-    const q = exchangeQuote(s, 'dawn', home, 'wood', 'ore', 7);
-    expect(q).toEqual({ get: Math.floor((7 * ECONOMY.tradeSell.wood) / ore), spent: 7, change: (7 * ECONOMY.tradeSell.wood) % ore });
+    // Wood for ore: the barter rate (2 : 1 on a market), whole lots only; what does not make a lot stays.
+    expect(barterRate(home, 'wood', 'ore')).toEqual([2, 1]);
+    expect(barterRate(home, 'ore', 'dust')).toEqual([4, 1]);
+    expect(barterRate(home, 'dust', 'wood')).toEqual([1, 2]);
     s = ex('wood', 'ore', 7);
-    expect([resOf(s, 'dawn').wood, resOf(s, 'dawn').ore, s.kingdom!.gold.dawn]).toEqual([0, q.get, 10 + q.change]);
+    expect([resOf(s, 'dawn').wood, resOf(s, 'dawn').ore, s.kingdom!.gold.dawn]).toEqual([1, 3, 10]);
+    const q = { get: 3 };
     // Gold is taken only in whole prices.
     const gold = s.kingdom!.gold.dawn;
     s = ex('gold', 'ore', ore + 1);
@@ -256,6 +258,8 @@ describe('level 4: the forge and the exchange', () => {
     expect(() => ex('ore', 'ore', 1)).toThrow(/różne/);
     expect(() => ex('dust', 'wood', 1)).toThrow(/za mało/i);
     expect(() => ex('wood', 'dust', 1)).toThrow(/za mało/i);
+    home.buildings.market = 2;
+    expect([barterRate(home, 'wood', 'ore'), barterRate(home, 'wood', 'dust'), barterRate(home, 'dust', 'ore')]).toEqual([[3, 2], [3, 1], [1, 3]]);
     expect(() => ex('ore', 'dust', 0)).toThrow(/ile/);
   });
 
