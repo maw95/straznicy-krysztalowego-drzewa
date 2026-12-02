@@ -130,15 +130,17 @@ describe('experimental magic: every new battle spell', () => {
     expect(castableInBattle(s)).toEqual([]);
   });
 
-  it('Zryw and Dwa Wichry: the ally acts right after the hero, again', () => {
+  it('Zryw and Wichry Przeznaczenia: an ally acts right after the hero, again', () => {
     for (const spell of ['haste', 'twinWinds'] as const) {
       let s = battle([spell]);
       const hero = activeHero(s)!;
       const ally = spellTargets(s, spell)[0];
       s = applyAction(s, { type: 'battleSpell', spell, targetId: ally.id });
       s = applyAction(s, { type: 'endActivation' });
-      expect(s.battle!.activation!.unitId).toBe(ally.id);
-      expect(hero.id).not.toBe(ally.id);
+      const next = s.battle!.units[s.battle!.activation!.unitId];
+      expect(next.id).not.toBe(hero.id);
+      expect(next.side).toBe(hero.faction);
+      if (spell === 'haste') expect(next.id).toBe(ally.id);
     }
   });
 

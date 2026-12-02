@@ -45,8 +45,8 @@ Czary-wymiany (zysk jednej cechy kosztem innej) można rzucać na sojusznika i n
 | Okrzyk Płomienia | 2 | 2 | Cel i sojusznicy obok niego mają +2 A w następnym ataku. |
 | Piętno Popiołu | 3 | 3 | Cel płonie: na początku dwóch następnych aktywacji traci 2 Ż (+moc). |
 | Gorączka Bitwy | 3 | 4 | Wszyscy sojusznicy mają +1 A do końca bitwy, ale każdy traci 1 Ż (nie pada od tego). |
-| Gniew Słońca | 4 | 6 | 4 obrażenia (+moc) celowi i wrogom obok niego, 2 wrogom w odległości 2. Sojusznicy bezpieczni. |
-| Żar Odrodzenia | 4 | 5 | Gdy sojusznik padnie w tej bitwie, raz wstaje z połową Ż. |
+| Gniew Słońca | 4 | 6 | 6 obrażeń (+moc) celowi i wrogom obok niego, 3 wrogom w odległości 2. Sojusznicy bezpieczni. |
+| Żar Odrodzenia | 4 | 5 | Każdy sojusznik, który padnie w tej bitwie, raz wstaje z pełnym Ż. |
 
 ### Woda
 | Czar | Krąg | Mana | Działanie |
@@ -57,8 +57,8 @@ Czary-wymiany (zysk jednej cechy kosztem innej) można rzucać na sojusznika i n
 | Tafla Jeziora | 2 | 2 | Najbliższy atak z dystansu w sojusznika nie zadaje obrażeń. |
 | Ulewa Odnowy | 3 | 4 | Każdy sojusznik odzyskuje 2 Ż (+moc). |
 | Okowy Lodu | 3 | 4 | Wróg traci następną aktywację (odporni na statusy: nie). |
-| Przypływ Dusz | 4 | 5 | Wskrzesza ostatniego poległego pomocnika z połową Ż obok bohatera; raz na bitwę. |
-| Wielka Zmarzlina | 4 | 6 | Wszyscy wrogowie: −1 S do końca bitwy i −2 S w następnej aktywacji. |
+| Przypływ Dusz | 4 | 5 | Do 2 ostatnio poległych pomocników wstaje z pełnym Ż obok bohatera; raz na bitwę. |
+| Wielka Zmarzlina | 4 | 6 | Każdy wróg: 2 obrażenia (+moc), nie rusza się w następnej aktywacji, −2 S do końca bitwy. |
 
 ### Powietrze
 | Czar | Krąg | Mana | Działanie |
@@ -69,8 +69,8 @@ Czary-wymiany (zysk jednej cechy kosztem innej) można rzucać na sojusznika i n
 | Wiązka Iskier | 2 | 3 | 2 obrażenia (+moc) celowi i dwóm najbliższym innym wrogom. |
 | Wicher Natarcia | 3 | 3 | Wszyscy sojusznicy mają +1 S do końca bitwy. |
 | Szlak Wiatru | 3 | 3 | Na mapie: w tej turze każde pole kosztuje bohatera 1 punkt ruchu. |
-| Nawałnica | 4 | 6 | 2 obrażenia (+moc) każdemu wrogowi. |
-| Dwa Wichry | 4 | 5 | Sojusznik (nie bohater) i najsilniejszy sojusznik obok niego dostają dodatkową aktywację. |
+| Nawałnica | 4 | 6 | 4 obrażenia (+moc) każdemu wrogowi. |
+| Wichry Przeznaczenia | 4 | 5 | Każdy sojusznik (nie bohater) dostaje dodatkową aktywację i +1 A w następnym ataku. |
 
 ### Ziemia
 | Czar | Krąg | Mana | Działanie |
@@ -81,8 +81,8 @@ Czary-wymiany (zysk jednej cechy kosztem innej) można rzucać na sojusznika i n
 | Pył Kryształu | 2 | 2 | Następny atak wroga jest o 3 słabszy. |
 | Drżenie Ziemi | 3 | 4 | 2 obrażenia (+moc) każdemu nielatającemu wrogowi w odległości do 2 od celu. |
 | Serce Góry | 3 | 3 | Sojusznik do końca bitwy: odporny na spowolnienie, korzenie, ogłuszenie i przesunięcie; ciosy w niego o 1 słabsze. |
-| Kryształowa Cytadela | 4 | 6 | Wszyscy sojusznicy: ciosy w nich o 1 słabsze do końca bitwy. |
-| Wyrok Skały | 4 | 5 | Pomocnik wroga (nie bohater), który ma najwyżej 5 Ż (+moc), pada od razu. |
+| Kryształowa Cytadela | 4 | 6 | Wszyscy sojusznicy do końca bitwy: +1 maks. Ż i +1 Ż, ciosy w nich o 1 słabsze. |
+| Wyrok Skały | 4 | 5 | Pomocnik wroga (nie bohater), który ma najwyżej 9 Ż (+moc), pada od razu; silniejszy dostaje 4 obrażenia (+moc). |
 
 ### Ogólne
 | Czar | Krąg | Mana | Działanie |
@@ -141,7 +141,20 @@ Czary-wymiany (zysk jednej cechy kosztem innej) można rzucać na sojusznika i n
 | Ciężkie Buty | buty | zwykły | Obrona 1, −1 S. |
 | Buty Cienia | buty | rzadki | +1 S; ataki z dystansu w bohatera −1. |
 
-## 4. Pierwsze pomiary (2.12.2026)
+## 4. Pomiary
+
+### Po nauce bota i wzmocnieniu kręgu IV (2.12.2026, decyzje autora: krąg IV wyraźnie mocniejszy; najpierw bot, potem liczby)
+
+`make sim-czary GAMES=300`, zysk w punktach procentowych wobec bitwy bez czaru (Magiczny Pocisk +10,7):
+- Krąg IV: Wielka Zmarzlina +21,7, Kryształowa Cytadela +17,8, Nawałnica +16,8, Gniew Słońca +16,7, Wyrok Skały +15,3, Żar Odrodzenia +14,0.
+  Nadal słabe: Przypływ Dusz +1,8 (zależy od poległych; w tym teście rzadko są) i Wichry Przeznaczenia +1,5 (dodatkowe ciosy pomocników
+  rzadko odwracają bitwę, w której przewagę ma bohater).
+- Bot rzuca już każdy nowy czar. Wyssanie Many ma 0, bo w tym teście wróg nie zna czarów (bot rzuca je tylko na czarującego bohatera).
+- Do strojenia (następny krok): za mocne Wiązka Iskier +17,7 (krąg 2) i Czysta Rosa +13,8 (krąg 1, 1 mana); prawie bez wpływu: Zryw,
+  Spowolnienie, Lekki Krok, Zew Wiatru, Podmuch, Tafla Jeziora, Wicher Natarcia, Klątwa, Uścisk Korzeni, Zgaszenie Uroku.
+- Normalna gra: bot rzuca Zryw i Spowolnienie, uczy się Zrywu, buduje szpital pod pierwszą wieżę (sim-trudnosc bez zmian pasm).
+
+### Pierwsze pomiary (2.12.2026)
 
 **`make sim-czary GAMES=300`** (bohater poziomu 5 zna jeden czar, wróg żadnego; 600 bitew na czar, obie strony; 0 = bez wpływu):
 - Najmocniejsze: Wiązka Iskier +17,7 pkt % (za mocna jak na krąg 2), Grom +12,3, Kryształowa Cytadela +10,8, Magiczny Pocisk +10,7,

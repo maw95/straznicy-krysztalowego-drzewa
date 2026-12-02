@@ -218,6 +218,7 @@ function elementalTargets(state: GameState, spell: SpellId, caster: BattleUnit):
   switch (def.target) {
     case 'self':
       if (spell === 'soulTide' && (b.soulTide?.includes(caster.side) || !fallenSupport(state, caster.side))) return [];
+      if (spell === 'twinWinds' && !own.some((u) => u.id !== caster.id)) return [];
       return [caster];
     case 'enemyHero':
       return enemies.filter((u) => state.heroes[u.id] && manaOf(state.heroes[u.id]) > 0);
@@ -229,9 +230,7 @@ function elementalTargets(state: GameState, spell: SpellId, caster: BattleUnit):
       return enemies;
     case 'ally':
       if (spell === 'windCall') return own.filter((u) => u.id !== caster.id && unitDistance(caster, u) > 1);
-      if (spell === 'twinWinds') return own.filter((u) => u.id !== caster.id);
       if (spell === 'clearDew') return own;
-      if (spell === 'emberRebirth') return own.filter((u) => !u.status.rebirth);
       return own;
     default:
       return [];

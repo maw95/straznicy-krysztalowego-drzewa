@@ -1172,10 +1172,10 @@ export function dealDamage(state: GameState, target: BattleUnit, amount: number,
     if (state.battle) (state.battle.heals ??= []).push({ unitId: target.id, amount: target.hp });
     return;
   }
-  // Żar Odrodzenia (experimental magic): the unit stands up once where it stood, with half its Życie.
+  // Żar Odrodzenia (experimental magic): the unit stands up once where it stood, with its full Życie.
   if (target.hp <= 0 && dmg > 0 && target.status.rebirth) {
     delete target.status.rebirth;
-    target.hp = Math.ceil(target.maxHp / 2);
+    target.hp = target.maxHp;
     battleFx(state, 'odrodzenie', target.pos);
     log(state, 'ability', `${unitName(target)} wstaje z żaru (Ż ${target.hp}/${target.maxHp}).`);
     if (state.battle) (state.battle.heals ??= []).push({ unitId: target.id, amount: target.hp });
