@@ -6,7 +6,10 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
-- Gra online, Potyczka cyfrowa: tury jednoczesne. Dopóki strony nie mogą się spotkać, grają naraz i nie czekają na siebie; gdy gracz skończy rundę, widzi „Czekamy na: …”. Gdy dwie strony mogą się spotkać, grają już po kolei (na stałe). Założyciel stołu może to wyłączyć w pokoju (domyślnie włączone).
+## 3.7.0 — 2026-12-02
+
+- Gra online, Potyczka cyfrowa: tury jednoczesne. Dopóki strony nie mogą się spotkać, grają naraz i nie czekają na siebie; gdy gracz skończy rundę, widzi „Czekamy na: …”. Gdy dwie strony mogą się spotkać, grają już po kolei (na stałe). Założyciel stołu może to wyłączyć w pokoju (domyślnie włączone). (`8062a22`)
+
 ## 3.6.0 — 2026-12-02
 
 - Frakcje jeszcze niedostępne w grze (Umarli, Szron, Piaski, Rój, Kompania) mają wstępnie wyrównaną siłę: każda wygrywa 47–53% partii z frakcjami grywalnymi na każdym poziomie złożoności. (`0a69dfa`, `3c975e3`)
