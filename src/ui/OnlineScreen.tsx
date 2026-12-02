@@ -10,7 +10,7 @@ import { useOnline } from '../online/useOnline';
 import { Logo, useCoverArt } from './Logo';
 import { asset, FACTION_RING, Frame, Portrait, Ribbon } from './common';
 import { BotLevelPicker } from './BotLevelPicker';
-import { BOARD_LEVELS, choice, LEVELS, openFactions, ROLE_NAMES, SEAT_TINT, SHAPE_NAMES } from './setupShared';
+import { BOARD_LEVELS, choice, LEVELS, openFactions, ROLE_NAMES, SEAT_TINT, SHAPE_NAMES, Tip } from './setupShared';
 import { NewGameWizard } from './NewGameWizard';
 import { type Mode } from '../engine/types';
 
@@ -384,6 +384,7 @@ function tableSummary(t: TableConfig): string[] {
   }
   if (t.mode !== 'arena' && !(t.shape === 'custom' && t.tier !== 'adventure')) parts.push(`Wielkość: ${MAP_SIZE_NAMES[t.mapSize]}`);
   parts.push(`Gracze: ${t.seats.length}`);
+  if (t.digital && t.mode === 'pvp') parts.push(t.simTurns === false ? 'Tury po kolei' : 'Tury jednoczesne');
   if (t.level === 'zero' && t.digital) parts.push('Poziom I');
   // A digital rivalry has its levels at the bots (backlog 94).
   else if (!(t.digital && t.mode === 'pvp')) parts.push(`${t.mode === 'arena' ? 'Komputer' : 'Trudność'}: ${(t.digital ? LEVELS : BOARD_LEVELS).find(([l]) => l === t.level)?.[1] ?? t.level}`);
@@ -393,7 +394,7 @@ function tableSummary(t: TableConfig): string[] {
 function RoomLobby({ session, room, me, online }: { session: OnlineSession; room: RoomView; me: User; online: OnlineState }) {
   const owner = room.ownerId === me.id;
   const locked = room.resumed === true;
-  const table: TableConfig = { mode: room.mode, mapSize: room.mapSize, level: room.level, digital: room.digital === true, tier: room.tier ?? 'adventure', objective: room.objective ?? 'crystals', shape: room.shape ?? 'triangle', ...(room.customMapId ? { customMapId: room.customMapId } : {}), ...(room.noHorde ? { noHorde: true } : {}), ...(room.arenaSize === 6 ? { arenaSize: 6 as const } : {}), ...(room.tier === 'custom' ? { growth: room.growth === true, ...(room.layer ? { layer: room.layer } : {}), battleMode: room.battleMode ?? 'arena', rules: room.rules ?? defaultCustom(room.level, room.mode).rules } : {}), seats: room.seats.map(({ faction, heroId, bot, botLevel }) => ({ faction, heroId, bot, ...(bot && botLevel ? { botLevel } : {}) })) };
+  const table: TableConfig = { mode: room.mode, mapSize: room.mapSize, level: room.level, digital: room.digital === true, tier: room.tier ?? 'adventure', objective: room.objective ?? 'crystals', shape: room.shape ?? 'triangle', ...(room.customMapId ? { customMapId: room.customMapId } : {}), ...(room.noHorde ? { noHorde: true } : {}), ...(room.simTurns === false ? { simTurns: false } : {}), ...(room.arenaSize === 6 ? { arenaSize: 6 as const } : {}), ...(room.tier === 'custom' ? { growth: room.growth === true, ...(room.layer ? { layer: room.layer } : {}), battleMode: room.battleMode ?? 'arena', rules: room.rules ?? defaultCustom(room.level, room.mode).rules } : {}), seats: room.seats.map(({ faction, heroId, bot, botLevel }) => ({ faction, heroId, bot, ...(bot && botLevel ? { botLevel } : {}) })) };
   const configure = (patch: Partial<TableConfig>) => session.send({ type: 'configure', table: { ...table, ...patch } });
   const updateSeat = (i: number, patch: Partial<TableConfig['seats'][number]>) => configure({ seats: table.seats.map((s, j) => (j === i ? { ...s, ...patch } : s)) });
   /** The factions a seat may take: Przymierze and Horda, and in a digital rivalry for the goals made for any number of sides all the others (the server checks the same). */
@@ -417,7 +418,7 @@ function RoomLobby({ session, room, me, online }: { session: OnlineSession; room
   const [copied, setCopied] = useState(false);
   const [editing, setEditing] = useState(false);
 
-  if (editing) return <NewGameWizard online initial={table} onBack={() => setEditing(false)} onFinish={(t) => { session.send({ type: 'configure', table: t }); setEditing(false); }} />;
+  if (editing) return <NewGameWizard online initial={table} onBack={() => setEditing(false)} onFinish={(t) => { session.send({ type: 'configure', table: { ...t, ...(table.simTurns === false ? { simTurns: false } : {}) } }); setEditing(false); }} />;
 
   return (
     <div className="main-row setup-row" style={{ width: '100%', gap: 16 }}>
@@ -442,6 +443,14 @@ function RoomLobby({ session, room, me, online }: { session: OnlineSession; room
           {owner && !locked && <button className="btn plate parch" style={{ padding: '3px 12px', fontSize: 15, marginLeft: 'auto' }} onClick={() => setEditing(true)}>Zmień ustawienia</button>}
           {locked && <b style={{ marginLeft: 'auto', color: '#F3D27A' }} data-resumed>Zapisana gra: ustawień nie można zmienić</b>}
         </div>
+        {owner && !locked && room.mode === 'pvp' && room.digital && (
+          <Tip text="Dopóki strony nie mogą się spotkać, grają naraz i nie czekają na siebie. Po kontakcie para gra już po kolei. Wyłącz, jeśli wolisz zwykłą kolejkę od początku.">
+            <label data-sim-turns style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 16, cursor: 'pointer' }}>
+              <input type="checkbox" checked={table.simTurns !== false} onChange={(e) => configure({ simTurns: e.target.checked })} />
+              Tury jednoczesne, dopóki strony są daleko od siebie
+            </label>
+          </Tip>
+        )}
         <div className="lbl" style={{ marginTop: 6 }}>Miejsca przy stole</div>
         {room.seats.map((s, i) => {
           const mine = s.player?.id === me.id;

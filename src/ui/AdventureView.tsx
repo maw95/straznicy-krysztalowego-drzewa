@@ -363,6 +363,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
               <div className="plate parch" style={{ padding: '2px 14px', fontWeight: 700, fontSize: 15, pointerEvents: 'auto', textAlign: 'center' }}>
                 {warning && <div data-round-warning={warning.level} style={{ fontWeight: 900, fontSize: 17, color: warning.level === 'last' ? '#9A140C' : '#8A4B00' }}>{warning.text}</div>}
                 <div>Runda {state.round} z {state.roundLimit}</div>
+                {state.sim && <div data-sim-badge title="Strony, które jeszcze nie mogą się spotkać, grają naraz i nie czekają na siebie. Gdy dwie mogą się spotkać, ich tury idą po kolei." style={{ fontSize: 12, color: '#6b4a1f' }}>⇄ Tury jednoczesne</div>}
               </div>
             </div>
           </div>

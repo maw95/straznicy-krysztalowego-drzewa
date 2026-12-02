@@ -414,6 +414,8 @@ Po wyborze trybu w menu („gdzie grasz”) wybierz **online**. Zakładasz **kon
 - **Zapisane gry online:** partie zapisane na serwerze można wznowić (ustawień takiej gry nie zmienisz).
 - **Ranking:** punkty za wygrane (patrz [Poziomy trudności](#poziomy-trudnosci)) układają się w tabelę najlepszych graczy; osobny ranking jest dla Areny 6 na 6 i dla Wyprawy dnia. Gry na własnych ustawieniach punktów nie dają.
 
+**Tury jednoczesne (Potyczka cyfrowa).** Na początku gry strony, które jeszcze nie mogą się spotkać, grają **naraz**: nikt nie czeka na ruch innych. Każda grupa takich stron gra swoją rundę osobno, a gdy wszyscy skończą, runda zostaje scalona w jedną. Gdy któraś skończy wcześniej, widzi „Czekamy na: …”. Strony „mogą się spotkać”, gdy ich bohaterowie zasięgiem ruchu i skoków (Brama, portal) dosięgają tego samego pola albo cudzej osady; wtedy w dzienniku pojawia się „Koniec tur jednoczesnych” i ta para gra już **po kolei, na stałe**. Znaczek „⇄ Tury jednoczesne” przy numerze rundy pokazuje, że tryb jeszcze trwa. Założyciel stołu może go wyłączyć w pokoju; hot-seat, gra z komputerem i fabularne mapy zawsze grają po kolei.
+
 W lobby jest **czat ogólny**, w pokoju **czat pokoju** (wiadomości żyją tylko, dopóki działa serwer) oraz lista graczy online z przyciskiem „Zaproś”. Gra online i lokalna używają tego samego silnika, więc zasady są identyczne.
 
 ## Tryb rodzinny

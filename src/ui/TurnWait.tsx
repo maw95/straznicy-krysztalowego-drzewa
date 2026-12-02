@@ -5,15 +5,16 @@
 import { asset } from './common';
 import { FACTION_NAMES, type FactionId } from '../engine/data';
 
-export function TurnWait({ name, race, battle }: { name: string; race: FactionId; battle?: boolean }) {
+/** `others`: simultaneous turns (backlog 109), this player's group is done and these players still move: "Czekamy na: …". */
+export function TurnWait({ name, race, battle, others }: { name: string; race: FactionId; battle?: boolean; others?: string[] }) {
   return (
     <div className="turn-wait plate parch" role="status" aria-live="polite" data-turn-wait>
       <img className="turn-wait-crest" src={asset(`cards/crests/${race}.png`)} alt="" />
       <div className="turn-wait-text">
         <div className="turn-wait-title">
-          Trwa tura gracza <b>{name}</b>
+          {others ? <>Czekamy na: <b>{others.join(', ')}</b></> : <>Trwa tura gracza <b>{name}</b></>}
         </div>
-        <div className="turn-wait-sub">{battle ? `${FACTION_NAMES[race]} toczy walkę…` : FACTION_NAMES[race]}</div>
+        <div className="turn-wait-sub">{others ? 'Twoja strona skończyła rundę' : battle ? `${FACTION_NAMES[race]} toczy walkę…` : FACTION_NAMES[race]}</div>
       </div>
       <Hourglass />
     </div>

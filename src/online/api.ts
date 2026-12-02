@@ -60,6 +60,10 @@ export interface RoomView {
   members: Array<User & { online: boolean }>;
   /** The disconnected player whose turn it is: their seat and when a bot takes over (ms since epoch). */
   waiting: { seat: number; until: number } | null;
+  /** Simultaneous turns (backlog 109): `false` = the owner switched them off (a server without them leaves it out: on or unknown). */
+  simTurns?: false;
+  /** In a simultaneous round: the nicks of the players whose group is still playing (for the ones already done). */
+  simWaiting?: string[];
 }
 
 /** The table the room owner sends: the same choices as the setup screen, levels only. */
@@ -81,6 +85,8 @@ export interface TableConfig {
   arenaSize?: 6;
   /** A ready scenario (scenarios.ts) the table was made from: only for the wizard to come back to it (the server reads the tier, goal and map). */
   scenario?: string;
+  /** Simultaneous turns at a digital rivalry (backlog 109): missing = on; only `false` is sent. */
+  simTurns?: boolean;
   /** `botLevel`: a bot of a digital rivalry (backlog 94); missing = Normalny. */
   seats: Array<{ faction: FactionId; heroId: string; bot: boolean; botLevel?: BotLevel }>;
 }

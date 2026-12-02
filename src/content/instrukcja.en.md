@@ -414,6 +414,8 @@ After choosing the mode in the menu ("where you play"), choose **online**. You c
 - **Saved online games:** games saved on the server can be resumed (you cannot change the settings of such a game).
 - **Ranking:** points for wins (see [Difficulty levels](#difficulty-levels)) form a table of the best players; there is a separate ranking for Arena 6 vs 6 and for the Run of the day. Games with custom settings give no points.
 
+**Simultaneous turns (digital Skirmish).** At the start of the game, sides that cannot meet yet play **at the same time**: nobody waits for the others' moves. Each group of such sides plays its round separately, and when everyone has finished, the round is merged into one. A side that finishes early sees "Waiting for: …". Sides "can meet" when their heroes' reach (movement and jumps: Gate, portal) touches the same hex or a foreign settlement; the log then says "End of simultaneous turns" and that pair plays **in turn, for good**. The "⇄ Simultaneous turns" badge by the round number shows the mode is still on. The table owner can switch it off in the room; hot-seat, play against the computer and story maps always play in turn.
+
 In the lobby there is a **general chat**, in a room a **room chat** (messages live only as long as the server runs) and a list of online players with an "Invite" button. Online and local play use the same engine, so the rules are identical.
 
 ## Family mode

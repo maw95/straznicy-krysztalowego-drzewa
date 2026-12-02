@@ -715,6 +715,8 @@ export function App() {
   const waitingId = !game || game.phase === 'over' || humans.length === 0 || humanTurn || autoplay || needsHandoff || aftermathOn || reportPending ? null
     : foreign ? battlePlayers(game)[0] ?? null
     : game.phase === 'adventure' && (actor.kind === 'bot' || actor.kind === 'human') ? actor.playerId : null;
+  // Simultaneous turns: this player's group is done and others still play (the server names them in the room view).
+  const simWait = isOnline && game?.sim?.done && game.phase !== 'over' && onlineRoom?.simWaiting?.length && humans.length > 0 ? onlineRoom.simWaiting : null;
   const waitingOn = waitingId ? game?.players.find((p) => p.id === waitingId) ?? null : null;
 
   const heroLevels = useMemo(() => (game?.rules.heroGrowth ? Object.fromEntries(Object.values(game.heroes).map((h) => [h.id, h.level ?? 1])) : {}), [game]);
@@ -1037,6 +1039,7 @@ export function App() {
         <DevPanel game={game} onClose={() => setDevOpen(false)} onChange={(g) => { gameRef.current = g; setGame(g); }} />
       )}
       {waitingOn && <TurnWait name={waitingOn.name} race={raceOf(game, waitingOn.faction)} battle={foreign} />}
+      {!waitingOn && simWait && humans[0] && <TurnWait name="" race={raceOf(game, humans[0].faction)} others={simWait} />}
       {isOnline && onlineRoom?.waiting && <WaitingBanner room={onlineRoom} canHand={mySeats.size > 0} onHand={(seat) => session!.send({ type: 'handToBot', seat })} />}
       {isOnline && online?.reconnecting && (
         <div className="plate parch" role="status" style={{ position: 'fixed', left: '50%', top: 18, transform: 'translateX(-50%)', padding: '8px 16px', zIndex: 81, fontWeight: 700 }}>
