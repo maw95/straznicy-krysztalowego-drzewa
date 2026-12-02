@@ -3,15 +3,18 @@
 // Spells are the same for both factions; the sage commanders are the better casters. Design: docs/ZASADY_CYFROWE.md ("Poziom 5", "Magia").
 
 import { UNITS, type TeamId } from './data';
-import { battleFx, cellsOf, dealDamage, hpScaleOf, livingUnits, resistsStatus, scaleOf, unitAttackBase } from './battle';
+import { battleFx, cellsOf, dealDamage, hpScaleOf, livingUnits, resistsStatus, scaleOf, unitAttackBase, unitDistance } from './battle';
 import { distance, parseKey } from './hex';
 import { levelOf } from './growth';
 import { log } from './log';
 import { revealAround } from './map';
-import type { BattleUnit, GameState, HeroState } from './types';
+import type { BattleUnit, GameState, HeroState, SpellFx } from './types';
 import { specialtyOf, typeMana } from './heroTypes';
+import { ELEM, ELEMENTAL_SPELLS, ELEMENTAL_VALUE, OLD_SPELL_SCHOOLS, towerSchoolsOf, type ElementalSpellId, type School } from './spellsElemental';
+import { gearMagic } from './sites';
+import { botElemental, castElemental, mapElemental } from './magicElemental';
 
-export type SpellId = 'bolt' | 'mend' | 'slow' | 'stoneskin' | 'fireball' | 'haste' | 'vision' | 'portal' | 'quicken' | 'thunder' | 'curse' | 'shield' | 'inspire';
+export type SpellId = 'bolt' | 'mend' | 'slow' | 'stoneskin' | 'fireball' | 'haste' | 'vision' | 'portal' | 'quicken' | 'thunder' | 'curse' | 'shield' | 'inspire' | ElementalSpellId;
 
 /** How many circles of spells there are: the mage tower has this many levels (one circle each). Going up to five later is data only (SPELLS, MAGIC.price, the tower's cost and texts). */
 export const SPELL_CIRCLES = 3;
@@ -20,11 +23,15 @@ export interface SpellDef {
   id: SpellId;
   name: string;
   /** Circle I spells are in every mage tower, each next circle needs the tower one level higher. */
-  circle: 1 | 2 | 3;
+  circle: 1 | 2 | 3 | 4;
   mana: number;
   where: 'battle' | 'map';
-  /** Whom a battle spell is cast on. */
-  target: 'enemy' | 'ally' | 'none';
+  /** Whom a battle spell is cast on: `any` = any unit (the trade spells), `self` = the caster (spells with no target of their own), `enemyHero` = the enemy hero. */
+  target: 'enemy' | 'ally' | 'none' | 'any' | 'self' | 'enemyHero';
+  /** The element the spell belongs to (experimental magic; missing = a general spell). */
+  school?: School;
+  /** Only with `rules.experimental` (docs/MAGIA_ZYWIOLOW.md). */
+  experimental?: true;
   /** Rule text in the board game's numbers (the screen scales "N obrażeń" and "N Ż"). */
   text: string;
 }
@@ -40,7 +47,7 @@ export const MAGIC = {
   /** A hero's spells grow with it: +1 damage or healing for every this many levels (and +1 for a sage). */
   powerLevels: 3,
   /** Price of learning a spell, by circle (gold; circle II also a Gwiezdny Pył). */
-  price: [{ gold: 3 }, { gold: 5, dust: 1 }, { gold: 8, dust: 2 }],
+  price: [{ gold: 3 }, { gold: 5, dust: 1 }, { gold: 8, dust: 2 }, ELEM.price4],
   boltDamage: 3,
   mendHeal: 4,
   slowSpeed: 2,
@@ -72,27 +79,67 @@ export const SPELLS: Record<SpellId, SpellDef> = {
   shield: { id: 'shield', name: 'Tarcza', circle: 3, mana: 3, where: 'battle', target: 'ally', text: 'Pierwszy cios w wybranego sojusznika zostaje całkowicie pochłonięty.' },
   inspire: { id: 'inspire', name: 'Natchnienie', circle: 3, mana: 3, where: 'battle', target: 'ally', text: `Wybrany sojusznik ma +${MAGIC.inspireAttack} A w swojej następnej aktywacji.` },
   portal: { id: 'portal', name: 'Wrota', circle: 2, mana: 4, where: 'map', target: 'none', text: 'Na mapie: przenosi bohatera do najbliższej własnej osady. Kończy jego ruch w tej turze.' },
+  ...ELEMENTAL_SPELLS,
 };
-export const SPELL_IDS = Object.keys(SPELLS) as SpellId[];
+/** The spells of the game as it is played (the experimental ones are left out). */
+export const SPELL_IDS = (Object.keys(SPELLS) as SpellId[]).filter((id) => !SPELLS[id].experimental);
+/** Every spell, the experimental ones too (simulations, the test panel). */
+export const ALL_SPELL_IDS = Object.keys(SPELLS) as SpellId[];
+/** The spells of this game. */
+export const spellIdsOf = (state: Pick<GameState, 'rules'>): SpellId[] => (state.rules.experimental ? ALL_SPELL_IDS : SPELL_IDS);
+/** The school of a spell in experimental magic (undefined: a general spell). */
+export const schoolOf = (spell: SpellId): School | undefined => SPELLS[spell].school ?? OLD_SPELL_SCHOOLS[spell];
 /** The spells a main hero knows from the start of a level 5 game (a commander learns in a tower). */
 export const START_SPELLS: SpellId[] = ['bolt'];
 
 /** The commanders of the sage archetype are born casters (in level 5 every sage-type hero also gains mana with its levels, heroTypes.ts). */
 const isSage = (heroId: string) => heroId === 'dawnSage' || heroId === 'hordeShadow';
 
-export const maxMana = (hero: HeroState): number => MAGIC.manaBase + MAGIC.manaPerLevel * levelOf(hero) + (isSage(hero.id) ? MAGIC.sageMana : 0) + typeMana(hero) + (hero.manaBonus ?? 0);
+export const maxMana = (hero: HeroState): number => MAGIC.manaBase + MAGIC.manaPerLevel * levelOf(hero) + (isSage(hero.id) ? MAGIC.sageMana : 0) + typeMana(hero) + (hero.manaBonus ?? 0) + gearMagic(hero).mana;
 export const manaOf = (hero: HeroState): number => hero.mana ?? maxMana(hero);
 /** Extra damage and healing of the hero's spells. */
-export const spellPower = (hero: HeroState): number => Math.floor(levelOf(hero) / MAGIC.powerLevels) + (hero.kind === 'sage' || isSage(hero.id) ? 1 : 0) + (specialtyOf(hero)?.spellPower ?? 0);
+export const spellPower = (hero: HeroState, spell?: SpellId): number =>
+  Math.floor(levelOf(hero) / MAGIC.powerLevels) + (hero.kind === 'sage' || isSage(hero.id) ? 1 : 0) + (specialtyOf(hero)?.spellPower ?? 0) + schoolPower(hero, spell);
+
+/** The light effect of a spell: its own sheet, or for an experimental spell (no pictures yet) the sheet of an old spell of its school. */
+const SCHOOL_FX: Record<School, SpellFx> = { fire: 'czar_fireball', water: 'czar_slow', air: 'czar_thunder', earth: 'czar_stoneskin' };
+export const spellFx = (spell: SpellId): SpellFx => (SPELLS[spell].experimental ? (SPELLS[spell].school ? SCHOOL_FX[SPELLS[spell].school!] : 'czar_bolt') : (`czar_${spell}` as SpellFx));
+
+/** Wtajemniczenie (the school skills of experimental magic): the rank of the hero's skill of the school. */
+export const LORE_OF: Record<School, 'fireLore' | 'waterLore' | 'airLore' | 'earthLore'> = { fire: 'fireLore', water: 'waterLore', air: 'airLore', earth: 'earthLore' };
+export const loreRank = (hero: Pick<HeroState, 'skills'>, school: School | undefined): number => (school ? (hero.skills ?? []).filter((x) => x === LORE_OF[school]).length : 0);
+/** Power the artifacts and the school skill add to this spell (0 for a game without experimental magic: nobody has them there). */
+function schoolPower(hero: HeroState, spell?: SpellId): number {
+  const g = gearMagic(hero);
+  const school = spell ? schoolOf(spell) : undefined;
+  return g.power + (school ? (g.school[school] ?? 0) + (loreRank(hero, school) >= 1 ? 1 : 0) : 0);
+}
+/** Mana the spell costs this hero: rank II of the school skill takes one off (never below 1). */
+export const spellCost = (hero: HeroState, spell: SpellId): number => {
+  const def = SPELLS[spell];
+  return loreRank(hero, schoolOf(spell)) >= 2 ? Math.max(1, def.mana - 1) : def.mana;
+};
 
 /** 6 on 6 arena: the battle spells of circles I-II a hero may choose from, and how many it takes. */
 /** What a spell is worth to a bot choosing for an arena battle (and the computer's bonus spell at "Bardzo trudny"). */
-export const SPELL_VALUE: Record<SpellId, number> = { fireball: 6, bolt: 5, haste: 4, stoneskin: 4, mend: 3, slow: 3, thunder: 6, curse: 4, shield: 4, inspire: 4, vision: 0, portal: 0, quicken: 0 };
+export const SPELL_VALUE: Record<SpellId, number> = { fireball: 6, bolt: 5, haste: 4, stoneskin: 4, mend: 3, slow: 3, thunder: 6, curse: 4, shield: 4, inspire: 4, vision: 0, portal: 0, quicken: 0, ...ELEMENTAL_VALUE };
 export const ARENA_SPELL_POOL: SpellId[] = SPELL_IDS.filter((id) => SPELLS[id].where === 'battle' && SPELLS[id].circle <= 2);
 export const ARENA_SPELL_PICKS = 2;
 
 /** The spells a mage tower of this level teaches. */
 export const towerSpells = (level: number): SpellId[] => SPELL_IDS.filter((id) => SPELLS[id].circle <= level);
+
+/**
+ * What the mage tower of a settlement teaches. Experimental magic: each settlement has two schools of its own (fixed for the game), its tower
+ * teaches those and the general spells, up to its level (the fourth level teaches circle IV). Otherwise every tower teaches the same circles.
+ */
+export function teachableSpells(state: Pick<GameState, 'rules' | 'setup'>, s: { id: string; buildings: Partial<Record<string, number>> }): SpellId[] {
+  const level = s.buildings.magic ?? 0;
+  if (!state.rules.experimental) return towerSpells(level);
+  const schools = towerSchoolsOf(state.setup.seed, s.id);
+  return ALL_SPELL_IDS.filter((id) => SPELLS[id].circle <= level && (!schoolOf(id) || schools.includes(schoolOf(id)!)));
+}
+export const towerSchools = (state: Pick<GameState, 'setup'>, settlementId: string) => towerSchoolsOf(state.setup.seed, settlementId);
 
 /** Spells of one circle, in the order of the book. */
 export const circleSpells = (circle: number): SpellId[] => SPELL_IDS.filter((id) => SPELLS[id].circle === circle);
@@ -113,25 +160,38 @@ export function restInSettlement(state: GameState, hero: HeroState, grove: boole
 export function regenMana(state: GameState): void {
   if (!state.rules.realm) return;
   // Mana above the maximum (a night at a Krąg Gaju) is kept, it only does not grow.
-  for (const h of Object.values(state.heroes)) if (h.alive && h.mana !== undefined && h.mana < maxMana(h)) h.mana = Math.min(maxMana(h), h.mana + MAGIC.regen + (specialtyOf(h)?.regen ?? 0));
+  for (const h of Object.values(state.heroes)) if (h.alive && h.mana !== undefined && h.mana < maxMana(h)) h.mana = Math.min(maxMana(h), h.mana + MAGIC.regen + (specialtyOf(h)?.regen ?? 0) + gearMagic(h).regen);
 }
 
 function spend(state: GameState, hero: HeroState, spell: SpellId): SpellDef {
   const def = SPELLS[spell];
   if (!state.rules.realm) throw new Error('Czary są dopiero na poziomie Królestwo.');
   if (!def || !hero.spells?.includes(spell)) throw new Error('Bohater nie zna tego czaru.');
-  if (manaOf(hero) < def.mana) throw new Error(`Za mało many (potrzeba ${def.mana}).`);
-  hero.mana = manaOf(hero) - def.mana;
+  const cost = spellCost(hero, spell);
+  if (manaOf(hero) < cost) throw new Error(`Za mało many (potrzeba ${cost}).`);
+  hero.mana = manaOf(hero) - cost;
   return def;
 }
 
 /** What the hero whose unit is active may cast now in the battle (empty: not a hero, no spells, already cast in this activation). */
 export function castableInBattle(state: GameState): SpellId[] {
   const b = state.battle;
-  if (!state.rules.realm || !b || b.stage !== 'fight' || !b.activation || b.activation.spell) return [];
+  if (!state.rules.realm || !b || b.stage !== 'fight' || !b.activation) return [];
   const hero = state.heroes[b.activation.unitId];
   if (!hero || b.units[hero.id]?.side !== hero.faction) return [];
-  return (hero.spells ?? []).filter((id) => SPELLS[id].where === 'battle' && manaOf(hero) >= SPELLS[id].mana);
+  if (b.activation.spell && !secondCastLeft(state, hero)) return [];
+  return (hero.spells ?? []).filter((id) => SPELLS[id].where === 'battle' && manaOf(hero) >= spellCost(hero, id) && (!SPELLS[id].experimental || spellTargets(state, id).length > 0));
+}
+
+/**
+ * A second spell in the same activation, once per battle: the full Szaty Kręgu Gwiazd, and rank III of Wtajemniczenie Powietrza after a spell
+ * of the air (experimental magic).
+ */
+function secondCastLeft(state: GameState, hero: HeroState): boolean {
+  const b = state.battle!;
+  if (b.secondCast?.includes(hero.id)) return false;
+  const first = b.activation?.firstSpell;
+  return Boolean(b.units[hero.id]?.gear?.secondCast) || (loreRank(hero, 'air') >= 3 && !!first && schoolOf(first) === 'air');
 }
 
 /** The units a battle spell may be cast on by the active hero. */
@@ -139,9 +199,45 @@ export function spellTargets(state: GameState, spell: SpellId): BattleUnit[] {
   const b = state.battle!;
   const caster = b.units[b.activation!.unitId];
   const def = SPELLS[spell];
+  if (def.experimental) return elementalTargets(state, spell, caster);
   if (def.target === 'enemy') return livingUnits(b).filter((u) => u.side !== caster.side && u.pos);
   if (def.target === 'ally') return livingUnits(b, caster.side).filter((u) => u.pos && (spell !== 'haste' || u.id !== caster.id) && (spell !== 'mend' || u.hp < u.maxHp) && (spell !== 'shield' || !u.status.shieldArmed));
   return [];
+}
+
+/** Targets of the experimental spells (veiled and mirage units are left out like everywhere: the cast is aimed at what the caster sees). */
+function elementalTargets(state: GameState, spell: SpellId, caster: BattleUnit): BattleUnit[] {
+  const b = state.battle!;
+  const def = SPELLS[spell];
+  const enemies = livingUnits(b).filter((u) => u.side !== caster.side && u.pos && !u.status.veiled);
+  const own = livingUnits(b, caster.side).filter((u) => u.pos);
+  switch (def.target) {
+    case 'self':
+      if (spell === 'soulTide' && (b.soulTide?.includes(caster.side) || !fallenSupport(state, caster.side))) return [];
+      return [caster];
+    case 'enemyHero':
+      return enemies.filter((u) => state.heroes[u.id] && manaOf(state.heroes[u.id]) > 0);
+    case 'any':
+      return [...own, ...enemies];
+    case 'enemy':
+      if (spell === 'gust') return enemies.filter((u) => unitDistance(caster, u) <= ELEM.gustRange);
+      if (spell === 'rockVerdict') return enemies.filter((u) => !state.heroes[u.id] && UNITS[u.defId].kind !== 'hero');
+      return enemies;
+    case 'ally':
+      if (spell === 'windCall') return own.filter((u) => u.id !== caster.id && unitDistance(caster, u) > 1);
+      if (spell === 'twinWinds') return own.filter((u) => u.id !== caster.id);
+      if (spell === 'clearDew') return own;
+      if (spell === 'emberRebirth') return own.filter((u) => !u.status.rebirth);
+      return own;
+    default:
+      return [];
+  }
+}
+
+/** The last fallen support of the side that may stand up again (Przypływ Dusz). */
+export function fallenSupport(state: GameState, side: string): BattleUnit | undefined {
+  const b = state.battle!;
+  return Object.values(b.units).filter((u) => !u.alive && u.side === side && !state.heroes[u.id] && UNITS[u.defId].kind === 'support' && !u.status.risen).slice(-1)[0];
 }
 
 /**
@@ -182,20 +278,43 @@ export function battleSpell(state: GameState, spell: SpellId, targetId?: string)
   if (!castableInBattle(state).includes(spell)) {
     const hero = state.heroes[act.unitId];
     if (hero && act.spell) throw new Error('W tej aktywacji bohater już czarował.');
-    if (hero?.spells?.includes(spell) && SPELLS[spell].where === 'battle') throw new Error(`Za mało many (potrzeba ${SPELLS[spell].mana}).`);
+    if (hero?.spells?.includes(spell) && SPELLS[spell].where === 'battle') throw new Error(`Za mało many (potrzeba ${spellCost(hero, spell)}).`);
     throw new Error('Tego czaru nie można teraz rzucić.');
   }
   const hero = state.heroes[act.unitId];
-  const target = targetId ? b.units[targetId] : undefined;
-  if (!target || !spellTargets(state, spell).some((u) => u.id === target.id)) throw new Error('Wybierz właściwy cel czaru.');
+  const picked = targetId ? b.units[targetId] : undefined;
+  if (!picked || !spellTargets(state, spell).some((u) => u.id === picked.id)) throw new Error('Wybierz właściwy cel czaru.');
   const def = spend(state, hero, spell);
+  if (act.spell) (b.secondCast ??= []).push(hero.id);
   act.spell = true;
+  act.firstSpell ??= spell;
   const who = UNITS[hero.id].name;
-  const power = spellPower(hero);
+  let power = spellPower(hero, spell);
   const name = (u: BattleUnit) => UNITS[u.defId].name;
-  log(state, 'ability', `${who} rzuca czar: ${def.name} (${name(target)}).`);
-  (b.spells ??= []).push({ spell, casterId: hero.id, targetId: target.id });
-  battleFx(state, `czar_${spell}` as 'czar_bolt', target.pos);
+  log(state, 'ability', `${who} rzuca czar: ${def.name} (${name(picked)}).`);
+  (b.spells ??= []).push({ spell, casterId: hero.id, targetId: picked.id });
+  battleFx(state, spellFx(spell), picked.pos);
+  const caster = b.units[hero.id];
+  // Experimental artifacts (Strój Łowcy Czarów and the like): every hostile spell angers the wearer; a spell aimed at it may be weakened, stopped or turned back.
+  for (const u of livingUnits(b)) if (u.side !== caster.side && u.gear?.spellRage) u.status.battleAttackBonus += u.gear.spellRage;
+  let target = picked;
+  if (picked.side !== caster.side && picked.gear) {
+    if (picked.gear.spellWard) {
+      delete picked.gear.spellWard;
+      log(state, 'ability', `${name(picked)}: czar rozprasza się, nie czyniąc szkody.`);
+      return afterCast(state, hero, spell);
+    }
+    if (picked.gear.spellReflect) {
+      delete picked.gear.spellReflect;
+      log(state, 'ability', `${name(picked)}: czar odbija się i trafia rzucającego.`);
+      target = caster;
+    }
+    if (picked.gear.spellDampen) power = Math.max(0, power - picked.gear.spellDampen);
+  }
+  if (def.experimental) {
+    castElemental(state, spell, caster, target, power, def.name);
+    return afterCast(state, hero, spell);
+  }
   switch (spell) {
     case 'bolt':
       dealDamage(state, target, spellAmount(state, spell, power), def.name);
@@ -249,12 +368,34 @@ export function battleSpell(state: GameState, spell: SpellId, targetId?: string)
     default:
       break;
   }
+  afterCast(state, hero, spell);
+}
+
+/** Rank III of a school skill (experimental magic): what the hero gets after casting a spell of its school. */
+function afterCast(state: GameState, hero: HeroState, spell: SpellId): void {
+  const school = schoolOf(spell);
+  if (!school || loreRank(hero, school) < 3) return;
+  const me = state.battle!.units[hero.id];
+  if (!me?.alive) return;
+  const k = scaleOf(state);
+  if (school === 'fire') me.status.nextAttackBonus += ELEM.loreFireAttack * k;
+  else if (school === 'water') {
+    const healed = Math.min(ELEM.loreWaterHeal * hpScaleOf(state), me.maxHp - me.hp);
+    if (healed > 0) {
+      me.hp += healed;
+      (state.battle!.heals ??= []).push({ unitId: me.id, amount: healed });
+    }
+  } else if (school === 'earth') me.status.anchored = true;
 }
 
 /** The active hero casts a map spell in its turn. */
 export function mapSpell(state: GameState, hero: HeroState, spell: SpellId): void {
   if (SPELLS[spell]?.where !== 'map') throw new Error('Tego czaru używa się w bitwie.');
   const who = UNITS[hero.id].name;
+  if (SPELLS[spell].experimental) {
+    spend(state, hero, spell);
+    return mapElemental(state, hero, spell);
+  }
   if (spell === 'portal') {
     const target = portalTarget(state, hero);
     if (!target) throw new Error('Nie ma wolnej własnej osady, do której prowadzą Wrota.');
@@ -291,6 +432,15 @@ export function portalTarget(state: GameState, hero: HeroState): string | null {
 export function botSpell(state: GameState): { spell: SpellId; targetId: string } | null {
   const can = castableInBattle(state);
   if (!can.length) return null;
+  // Experimental magic: the new spells are scored apart; one worth more than the old choice below is cast instead.
+  if (can.some((id) => SPELLS[id].experimental)) {
+    const pick = botElemental(state);
+    if (pick && (pick.score >= 4 || !botSpellOld(state, can))) return { spell: pick.spell, targetId: pick.targetId };
+  }
+  return botSpellOld(state, can);
+}
+
+function botSpellOld(state: GameState, can: SpellId[]): { spell: SpellId; targetId: string } | null {
   const b = state.battle!;
   const hero = state.heroes[b.activation!.unitId];
   const me = b.units[hero.id];

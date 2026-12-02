@@ -63,7 +63,13 @@ export function applyMilestones(hero: HeroState | undefined, unit: BattleUnit): 
   if (tier >= MILESTONE_TIER.breathTwice && UNITS[unit.defId].ability === 'fireBreath') unit.abilityExtra = true;
 }
 
-export type SkillId = 'might' | 'vigor' | 'swift' | 'leader' | 'pathfinder' | 'fortune' | 'marksman' | 'tactician' | 'scout' | 'treasureHunter' | 'scholar' | BranchId;
+export type SkillId = 'might' | 'vigor' | 'swift' | 'leader' | 'pathfinder' | 'fortune' | 'marksman' | 'tactician' | 'scout' | 'treasureHunter' | 'scholar' | BranchId | LoreId;
+
+/** Experimental magic (docs/MAGIA_ZYWIOLOW.md): Wtajemniczenie, one skill for each school; offered only with `rules.experimental` on level 5 and higher. */
+export type LoreId = 'fireLore' | 'waterLore' | 'airLore' | 'earthLore';
+export const LORE_SKILLS: LoreId[] = ['fireLore', 'waterLore', 'airLore', 'earthLore'];
+const LORE_NAMES: Record<LoreId, string> = { fireLore: 'Wtajemniczenie Ognia', waterLore: 'Wtajemniczenie Wody', airLore: 'Wtajemniczenie Powietrza', earthLore: 'Wtajemniczenie Ziemi' };
+const loreTexts = (of: string, extra: string): [string, string, string] => [`Czary ${of} są o 1 silniejsze.`, `Czary ${of} kosztują 1 many mniej (najmniej 1).`, extra];
 
 /**
  * Level 5: four skills branch at their last rank. A hero with the skill at rank II is offered rank III and, next to it, the other way to finish the
@@ -119,25 +125,29 @@ export const SKILL_EFFECT: Record<SkillId, { texts: [string, string, string] }> 
   mightB: { texts: Array(3).fill(`Zamiast trzeciego stopnia: pomocnicy bohatera mają +${BRANCH.mightSupportAttack} A w bitwie (bohater zostaje przy +${SKILL_RANKS.might[1]} A).`) as [string, string, string] },
   vigorB: { texts: Array(3).fill(`Zamiast trzeciego stopnia: na początku każdej rundy bitwy bohater odzyskuje ${BRANCH.vigorRegen} Ż (zostaje przy +${SKILL_RANKS.vigor[1]} Ż).`) as [string, string, string] },
   swiftB: { texts: Array(3).fill(`Zamiast trzeciego stopnia: jednostki bohatera mogą stanąć o ${BRANCH.swiftDeploy} kolumnę dalej (bohater zostaje przy +${SKILL_RANKS.swift[1]} S).`) as [string, string, string] },
+  fireLore: { texts: loreTexts('ognia', 'Po czarze ognia bohater ma +1 A w swoim następnym ataku.') },
+  waterLore: { texts: loreTexts('wody', 'Czar wody leczy też bohatera o 2 Ż.') },
+  airLore: { texts: loreTexts('powietrza', 'Raz na bitwę po czarze powietrza bohater może rzucić drugi czar w tej samej aktywacji.') },
+  earthLore: { texts: loreTexts('ziemi', 'Po czarze ziemi ciosy w bohatera są o 1 słabsze do jego następnej aktywacji.') },
   leaderB: { texts: Array(3).fill(`Zamiast trzeciego stopnia: pomocnicy bohatera mają +${BRANCH.leaderSupportAttack} A w bitwie (zostają przy +${SKILL_RANKS.leader[1]} Ż).`) as [string, string, string] },
 };
 export const skillText = (skill: SkillId, rank: number) => SKILL_EFFECT[skill].texts[Math.min(Math.max(rank, 1), MAX_RANK) - 1];
 
 export const SKILL_NAMES: Record<FactionId, Record<SkillId, string>> = {
-  dawn: { might: 'Moc Świtu', vigor: 'Hart Gaju', swift: 'Lekkość Wiatru', leader: 'Opieka nad Drużyną', pathfinder: 'Leśny Tropiciel', fortune: 'Dar Strażników', marksman: 'Oko Łucznika', tactician: 'Sztuka Wojny', mightB: 'Wspólna Moc', vigorB: 'Niezłomność', swiftB: 'Zwinny Szyk', leaderB: 'Bojowa Drużyna', scout: 'Orle Oko', treasureHunter: 'Skarbnik Gaju', scholar: 'Mądrość Drzewa' },
-  herds: { might: 'Siła Stada', vigor: 'Gruba Skóra', swift: 'Szybki Galop', leader: 'Przewodnik Stada', pathfinder: 'Stepowy Tropiciel', fortune: 'Dar Wędrowców', marksman: 'Celna Proca', tactician: 'Zwód Stada', mightB: 'Wspólny Pęd', vigorB: 'Twarde Rogi', swiftB: 'Pędzące Stado', leaderB: 'Bojowe Stado', scout: 'Wzrok Antylopy', treasureHunter: 'Nos Tropiciela', scholar: 'Pieśń Wędrówki' },
-  undead: { might: 'Siła Kurhanu', vigor: 'Kościany Pancerz', swift: 'Mglisty Krok', leader: 'Dowódca Warty', pathfinder: 'Zaduszny Tropiciel', fortune: 'Skarb Kurhanu', marksman: 'Upiorny Strzał', tactician: 'Cichy Szyk', mightB: 'Wspólna Warta', vigorB: 'Niezłomne Kości', swiftB: 'Szybkie Widma', leaderB: 'Bojowa Warta', scout: 'Latarniane Oko', treasureHunter: 'Nos Grabarza', scholar: 'Księga Kurhanów' },
-  clans: { might: 'Siła Klanu', vigor: 'Stalowa Skóra', swift: 'Górski Krok', leader: 'Przywódca Klanu', pathfinder: 'Tropiciel Sztolni', fortune: 'Skarb Klanu', marksman: 'Celna Kusza', tactician: 'Szyk Tarcz', mightB: 'Wspólny Młot', vigorB: 'Niezłomna Tarcza', swiftB: 'Zwarty Marsz', leaderB: 'Bojowy Klan', scout: 'Wzrok z Turni', treasureHunter: 'Nos Górnika', scholar: 'Księga Run' },
-  frost: { might: 'Siła Zimy', vigor: 'Futro Mrozu', swift: 'Zamieciowy Krok', leader: 'Pani Dworu', pathfinder: 'Tropiciel Śniegów', fortune: 'Skarb Dworu', marksman: 'Kryształowa Strzała', tactician: 'Zimny Rozkaz', mightB: 'Wspólny Mróz', vigorB: 'Niezłomny Lód', swiftB: 'Biały Marsz', leaderB: 'Dwór Zimowy', scout: 'Wzrok Zorzy', treasureHunter: 'Nos Gronostaja', scholar: 'Księga Szronu' },
-  free: { might: 'Siła Bractwa', vigor: 'Twarda Skóra Wędrowca', swift: 'Leśny Krok', leader: 'Ataman', pathfinder: 'Tropiciel Ścieżek', fortune: 'Skarb Kompanii', marksman: 'Celny Łuk', tactician: 'Fortel', mightB: 'Wspólna Siła', vigorB: 'Niezłomne Bractwo', swiftB: 'Szybka Kompania', leaderB: 'Bojowa Kompania', scout: 'Oko Kruka', treasureHunter: 'Nos Paserki', scholar: 'Księga Sztuczek' },
-  swarm: { might: 'Siła Roju', vigor: 'Chitynowa Skóra', swift: 'Krok Stonogi', leader: 'Wola Roju', pathfinder: 'Tropiciel Korzeni', fortune: 'Skarb Kopca', marksman: 'Celne Żądło', tactician: 'Taktyka Mrowiska', mightB: 'Wspólna Siła Roju', vigorB: 'Niezłomny Pancerz', swiftB: 'Szybki Rój', leaderB: 'Bojowy Rój', scout: 'Oko Ważki', treasureHunter: 'Nos Trufli', scholar: 'Księga Zarodników' },
-  tides: { might: 'Siła Przypływu', vigor: 'Muszlowa Skóra', swift: 'Krok Fali', leader: 'Kapitan Bractwa', pathfinder: 'Tropiciel Brzegu', fortune: 'Skarb Zatoki', marksman: 'Celny Harpun', tactician: 'Taktyka Odpływu', mightB: 'Wspólna Siła Fal', vigorB: 'Niezłomna Rafa', swiftB: 'Szybki Przypływ', leaderB: 'Bojowe Bractwo', scout: 'Oko Latarni', treasureHunter: 'Nos Poszukiwacza Pereł', scholar: 'Księga Pływów' },
-  sands: { might: 'Siła Pustyni', vigor: 'Skóra z Piasku', swift: 'Krok po Wydmach', leader: 'Wezyr Karawany', pathfinder: 'Tropiciel Wydm', fortune: 'Skarb Karawany', marksman: 'Celny Łuk Pustyni', tactician: 'Miraż Taktyka', mightB: 'Wspólna Siła Pustyni', vigorB: 'Niezłomne Kamienie', swiftB: 'Szybka Karawana', leaderB: 'Bojowa Karawana', scout: 'Oko Sfinksa', treasureHunter: 'Nos Handlarza', scholar: 'Księga Gwiazd' },
-  horde: { might: 'Furia Hordy', vigor: 'Pancerz z Kości', swift: 'Pęd Ciemności', leader: 'Okrzyk Wodza', pathfinder: 'Nocny Zwiadowca', fortune: 'Łupieżca', marksman: 'Krzywy Łuk', tactician: 'Zasadzka', mightB: 'Wspólna Furia', vigorB: 'Twarda Skóra', swiftB: 'Szybka Sfora', leaderB: 'Bojowa Wataha', scout: 'Ślepia Wilka', treasureHunter: 'Nos Hieny', scholar: 'Pamięć Przodków' },
+  dawn: { ...LORE_NAMES, might: 'Moc Świtu', vigor: 'Hart Gaju', swift: 'Lekkość Wiatru', leader: 'Opieka nad Drużyną', pathfinder: 'Leśny Tropiciel', fortune: 'Dar Strażników', marksman: 'Oko Łucznika', tactician: 'Sztuka Wojny', mightB: 'Wspólna Moc', vigorB: 'Niezłomność', swiftB: 'Zwinny Szyk', leaderB: 'Bojowa Drużyna', scout: 'Orle Oko', treasureHunter: 'Skarbnik Gaju', scholar: 'Mądrość Drzewa' },
+  herds: { ...LORE_NAMES, might: 'Siła Stada', vigor: 'Gruba Skóra', swift: 'Szybki Galop', leader: 'Przewodnik Stada', pathfinder: 'Stepowy Tropiciel', fortune: 'Dar Wędrowców', marksman: 'Celna Proca', tactician: 'Zwód Stada', mightB: 'Wspólny Pęd', vigorB: 'Twarde Rogi', swiftB: 'Pędzące Stado', leaderB: 'Bojowe Stado', scout: 'Wzrok Antylopy', treasureHunter: 'Nos Tropiciela', scholar: 'Pieśń Wędrówki' },
+  undead: { ...LORE_NAMES, might: 'Siła Kurhanu', vigor: 'Kościany Pancerz', swift: 'Mglisty Krok', leader: 'Dowódca Warty', pathfinder: 'Zaduszny Tropiciel', fortune: 'Skarb Kurhanu', marksman: 'Upiorny Strzał', tactician: 'Cichy Szyk', mightB: 'Wspólna Warta', vigorB: 'Niezłomne Kości', swiftB: 'Szybkie Widma', leaderB: 'Bojowa Warta', scout: 'Latarniane Oko', treasureHunter: 'Nos Grabarza', scholar: 'Księga Kurhanów' },
+  clans: { ...LORE_NAMES, might: 'Siła Klanu', vigor: 'Stalowa Skóra', swift: 'Górski Krok', leader: 'Przywódca Klanu', pathfinder: 'Tropiciel Sztolni', fortune: 'Skarb Klanu', marksman: 'Celna Kusza', tactician: 'Szyk Tarcz', mightB: 'Wspólny Młot', vigorB: 'Niezłomna Tarcza', swiftB: 'Zwarty Marsz', leaderB: 'Bojowy Klan', scout: 'Wzrok z Turni', treasureHunter: 'Nos Górnika', scholar: 'Księga Run' },
+  frost: { ...LORE_NAMES, might: 'Siła Zimy', vigor: 'Futro Mrozu', swift: 'Zamieciowy Krok', leader: 'Pani Dworu', pathfinder: 'Tropiciel Śniegów', fortune: 'Skarb Dworu', marksman: 'Kryształowa Strzała', tactician: 'Zimny Rozkaz', mightB: 'Wspólny Mróz', vigorB: 'Niezłomny Lód', swiftB: 'Biały Marsz', leaderB: 'Dwór Zimowy', scout: 'Wzrok Zorzy', treasureHunter: 'Nos Gronostaja', scholar: 'Księga Szronu' },
+  free: { ...LORE_NAMES, might: 'Siła Bractwa', vigor: 'Twarda Skóra Wędrowca', swift: 'Leśny Krok', leader: 'Ataman', pathfinder: 'Tropiciel Ścieżek', fortune: 'Skarb Kompanii', marksman: 'Celny Łuk', tactician: 'Fortel', mightB: 'Wspólna Siła', vigorB: 'Niezłomne Bractwo', swiftB: 'Szybka Kompania', leaderB: 'Bojowa Kompania', scout: 'Oko Kruka', treasureHunter: 'Nos Paserki', scholar: 'Księga Sztuczek' },
+  swarm: { ...LORE_NAMES, might: 'Siła Roju', vigor: 'Chitynowa Skóra', swift: 'Krok Stonogi', leader: 'Wola Roju', pathfinder: 'Tropiciel Korzeni', fortune: 'Skarb Kopca', marksman: 'Celne Żądło', tactician: 'Taktyka Mrowiska', mightB: 'Wspólna Siła Roju', vigorB: 'Niezłomny Pancerz', swiftB: 'Szybki Rój', leaderB: 'Bojowy Rój', scout: 'Oko Ważki', treasureHunter: 'Nos Trufli', scholar: 'Księga Zarodników' },
+  tides: { ...LORE_NAMES, might: 'Siła Przypływu', vigor: 'Muszlowa Skóra', swift: 'Krok Fali', leader: 'Kapitan Bractwa', pathfinder: 'Tropiciel Brzegu', fortune: 'Skarb Zatoki', marksman: 'Celny Harpun', tactician: 'Taktyka Odpływu', mightB: 'Wspólna Siła Fal', vigorB: 'Niezłomna Rafa', swiftB: 'Szybki Przypływ', leaderB: 'Bojowe Bractwo', scout: 'Oko Latarni', treasureHunter: 'Nos Poszukiwacza Pereł', scholar: 'Księga Pływów' },
+  sands: { ...LORE_NAMES, might: 'Siła Pustyni', vigor: 'Skóra z Piasku', swift: 'Krok po Wydmach', leader: 'Wezyr Karawany', pathfinder: 'Tropiciel Wydm', fortune: 'Skarb Karawany', marksman: 'Celny Łuk Pustyni', tactician: 'Miraż Taktyka', mightB: 'Wspólna Siła Pustyni', vigorB: 'Niezłomne Kamienie', swiftB: 'Szybka Karawana', leaderB: 'Bojowa Karawana', scout: 'Oko Sfinksa', treasureHunter: 'Nos Handlarza', scholar: 'Księga Gwiazd' },
+  horde: { ...LORE_NAMES, might: 'Furia Hordy', vigor: 'Pancerz z Kości', swift: 'Pęd Ciemności', leader: 'Okrzyk Wodza', pathfinder: 'Nocny Zwiadowca', fortune: 'Łupieżca', marksman: 'Krzywy Łuk', tactician: 'Zasadzka', mightB: 'Wspólna Furia', vigorB: 'Twarda Skóra', swiftB: 'Szybka Sfora', leaderB: 'Bojowa Wataha', scout: 'Ślepia Wilka', treasureHunter: 'Nos Hieny', scholar: 'Pamięć Przodków' },
 };
 
 /** The skills that are drawn at a level up (the branches are offered next to the third rank of their skill, see drawOffer). */
-export const ALL_SKILLS = (Object.keys(SKILL_EFFECT) as SkillId[]).filter((s) => !isBranch(s));
+export const ALL_SKILLS = (Object.keys(SKILL_EFFECT) as SkillId[]).filter((s) => !isBranch(s) && !(LORE_SKILLS as SkillId[]).includes(s));
 /** The order bots prefer: strength first, then Życie, speed, the squad, the roads. */
 export const BOT_SKILL_ORDER: SkillId[] = ['might', 'vigor', 'leader', 'swift', 'marksman', 'pathfinder', 'tactician', 'scout', 'treasureHunter', 'scholar', 'fortune'];
 
@@ -157,8 +167,9 @@ export const xpToNext = (h: HeroState): number | null => (levelOf(h) >= MAX_LEVE
  */
 export function drawOffer(state: GameState, hero: HeroState): SkillId[] {
   const closed = (s: SkillId) => BRANCHES.some((b) => BRANCH_OF[b] === s && hasSkill(hero, b));
-  const raise = ALL_SKILLS.filter((s) => skillRank(hero, s) > 0 && skillRank(hero, s) < MAX_RANK && !closed(s));
-  const fresh = ALL_SKILLS.filter((s) => skillRank(hero, s) === 0);
+  const pool: SkillId[] = state.rules.experimental && state.rules.realm ? [...ALL_SKILLS, ...LORE_SKILLS] : ALL_SKILLS;
+  const raise = pool.filter((s) => skillRank(hero, s) > 0 && skillRank(hero, s) < MAX_RANK && !closed(s));
+  const fresh = pool.filter((s) => skillRank(hero, s) === 0);
   let h = (state.setup.seed ^ 0x9e3779b1) | 0;
   for (const ch of `${hero.id}:${levelOf(hero)}`) h = (Math.imul(h, 31) + ch.charCodeAt(0)) | 0;
   const rng = new Rng(h);

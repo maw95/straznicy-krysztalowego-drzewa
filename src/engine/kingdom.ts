@@ -14,7 +14,8 @@ import { Rng } from './rng';
 import { costText, ECONOMY, SIEGE, OBJECTS, OBJECT_NAMES, objectReady, thingsText, type Hut, type MapObject, emptyResources, RESOURCE_IDS, RESOURCE_NAMES, MINE_NAMES, type Cost, type ResourceId, type Resources } from './economy';
 import { ARTIFACT_BY_ID, ARTIFACT_ODDS, artifactPool, completeSets, drawArtifact, gearOf, packOf, SETS, setCount, type ArtifactDef, giveArtifact, passTargets, SHARDS_ID, type Rarity } from './sites';
 import { advantagedFaction, computerFaction, isDigital, type Action, type Crystal, type GameState, type HeroState, type Rune } from './types';
-import { circleSpells, MAGIC, SPELL_CIRCLES, SPELLS, towerSpells, type SpellId } from './magic';
+import { circleSpells, MAGIC, SPELL_CIRCLES, SPELL_VALUE, SPELLS, teachableSpells, type SpellId } from './magic';
+import { ELEM } from './spellsElemental';
 import { HERO_TYPES } from './heroTypes';
 import { FACTION_MECHANICS, isUnavailable, mayBuildSpark, mechanicLevel, pickUpShard, placeShards, shardCollector, SPARK_NAMES, spendShards, summedLevel } from './empire';
 import { awaitsRansom, commanderOf, fallenOf, freeCommanders, heroLabel, mayRansom, ransomPrice, REALM } from './realm';
@@ -809,6 +810,8 @@ export const nextCost = (s: Settlement, b: BuildingId): number | null => KINGDOM
 /** The full price of the next level of a building: gold only in level 3, gold and resources in level 4 (null: it is complete). */
 export function buildCost(state: GameState, s: Settlement, b: BuildingId): Cost | null {
   if (s.owner && isUnavailable(state, s.owner, b)) return null;
+  // Experimental magic: the fourth level of the mage tower (Kryształowa Iglica) teaches circle IV.
+  if (state.rules.economy && state.rules.experimental && b === 'magic' && buildingLevel(s, b) === 3) return ELEM.tower4Cost;
   if (state.rules.economy) return ECONOMY.cost[b]?.[buildingLevel(s, b)] ?? null;
   const gold = nextCost(s, b);
   return gold === null ? null : { gold };
@@ -1124,7 +1127,7 @@ export function kingdomAction(state: GameState, action: Action): void {
     case 'kingdomLearn': {
       const { s, hero } = serviceSettlement(state, action.settlementId);
       if (!state.rules.realm) throw new Error('Czary są dopiero na poziomie Królestwo.');
-      if (!towerSpells(buildingLevel(s, 'magic')).includes(action.spell)) throw new Error('Tego czaru nie uczy wieża maga tej osady.');
+      if (!teachableSpells(state, s).includes(action.spell)) throw new Error('Tego czaru nie uczy wieża maga tej osady.');
       if (hero.spells?.includes(action.spell)) throw new Error('Bohater zna już ten czar.');
       payCost(state, hero.faction, spellPrice(action.spell));
       (hero.spells ??= []).push(action.spell);
@@ -1518,7 +1521,9 @@ export function kingdomBotAction(state: GameState, hero: HeroState): Action | nu
   if (state.rules.realm && hero.playerId) {
     const order: SpellId[] = ['bolt', 'mend', 'fireball', 'thunder', 'stoneskin', 'curse', 'shield', 'inspire', 'slow'];
     for (const s of settlementsOf(state, hero.faction)) {
-      const teach = towerSpells(buildingLevel(s, 'magic'));
+      const teach = teachableSpells(state, s);
+      // Experimental magic: the best spell the tower teaches, by the worth the bots give spells (the higher circles first when they are worth more).
+      if (state.rules.experimental) order.splice(0, order.length, ...[...teach].filter((id) => SPELLS[id].where === 'battle').sort((x, y) => SPELL_VALUE[y] - SPELL_VALUE[x] || (x < y ? -1 : 1)));
       const spell = order.find((id) => teach.includes(id) && !hero.spells?.includes(id));
       if (spell && canPay(state, hero.faction, { ...spellPrice(spell), gold: spellPrice(spell).gold + 2 })) return { type: 'kingdomLearn', settlementId: s.id, spell };
     }

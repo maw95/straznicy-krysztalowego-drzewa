@@ -11,7 +11,21 @@ import { distance, parseKey, type Hex, type HexKey } from '../hex';
 import { mapNeighbors, shortestPaths, tileCost, homeOf, treeOf, type PathResult } from '../map';
 import { heroTileCost } from '../sites';
 import { activeHero, currentActor, defenderAt, heroesAt, hordeMayFightGuardian, legalHeroMoves, livingEnemies, livingHeroes, reviveSpots, ritualFormed, ritualSpot, sneakMoves, gateMoves } from '../game';
-import { BOT_SKILL_ORDER } from '../growth';
+import { BOT_SKILL_ORDER, type SkillId } from '../growth';
+import { LORE_OF, schoolOf } from '../magic';
+import { SCHOOLS } from '../spellsElemental';
+
+/**
+ * Experimental magic: the bot's skill order with the school skills in it. The schools the hero knows spells of come first for a sage, after Życie
+ * for the others; a school it knows nothing of is never taken.
+ */
+function experimentalSkillOrder(hero: HeroState): SkillId[] {
+  const known = (school: (typeof SCHOOLS)[number]) => (hero.spells ?? []).filter((id) => schoolOf(id) === school).length;
+  const lore = SCHOOLS.filter((x) => known(x) > 0).sort((x, y) => known(y) - known(x) || (x < y ? -1 : 1)).map((x) => LORE_OF[x] as SkillId);
+  if (hero.kind === 'sage') return [...lore, ...BOT_SKILL_ORDER];
+  const at = BOT_SKILL_ORDER.indexOf('vigor') + 1;
+  return [...BOT_SKILL_ORDER.slice(0, at), ...lore, ...BOT_SKILL_ORDER.slice(at)];
+}
 import { DRAFT_VALUE } from './battleAi';
 import { artifactCarrier, objectiveOf } from '../objectives';
 import type { Action, Crystal, GameState, HeroState } from '../types';
@@ -1019,7 +1033,7 @@ function plainAdventureAction(state: GameState): Action {
     return { type: 'chooseTreasure', kind: ranked.length > 1 && slips(state, 'pick') ? ranked[1] : ranked[0] };
   }
   if (hero.offer?.length) {
-    const ranked = BOT_SKILL_ORDER.filter((s) => hero.offer!.includes(s));
+    const ranked = (state.rules.experimental ? experimentalSkillOrder(hero) : BOT_SKILL_ORDER).filter((s) => hero.offer!.includes(s));
     return { type: 'chooseSkill', skill: (ranked.length > 1 && slips(state, 'pick') ? ranked[1] : ranked[0]) ?? hero.offer[0] };
   }
   // A reserve hero coming in picks the hex nearest to the Tree, where both sides are headed.

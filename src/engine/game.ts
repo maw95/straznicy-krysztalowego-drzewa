@@ -74,7 +74,8 @@ import { TIER_BONUS, TIER_BONUS_DUEL } from './factionBonus';
 import { ARENA_SPELL_PICKS, ARENA_SPELL_POOL, battleSpell, mapSpell, regenMana, restInSettlement, SPELL_VALUE, SPELLS, START_SPELLS, type SpellId } from './magic';
 import { HERO_TYPES, specialtyOf } from './heroTypes';
 import { EMPIRE, FACTION_MECHANICS, hasSpark, loseShards, mechanicLevel, summedLevel } from './empire';
-import { applyGear, ARTIFACT_BY_ID, arenaGearOffer, gearOf, applySupportGear, ARTIFACT_ODDS, ARTIFACTS, captureGear, drawArtifact, equipArtifact, gearMoveBonus, gearReveal, giveArtifact, COMPUTER_ARTIFACT_ODDS, heroTileCost, passArtifact, passShards, placeSites, SHARDS_ID, unequipArtifact, visitSite } from './sites';
+import { drainMana } from './primitives';
+import { applyGear, ARTIFACT_BY_ID, arenaGearOffer, gearOf, applySupportGear, ARTIFACT_ODDS, ARTIFACTS, captureGear, drawArtifact, manaDrainOf, equipArtifact, gearMoveBonus, gearReveal, giveArtifact, COMPUTER_ARTIFACT_ODDS, heroTileCost, passArtifact, passShards, placeSites, SHARDS_ID, unequipArtifact, visitSite } from './sites';
 import { Rng } from './rng';
 import { digitalRules } from './tuning';
 import { advantagedFaction, computerFaction, isDigital, type Action, type BattleReport, type BattleState, type GameState, type HeroStart, type HeroState, type ItemInstance, type Player, type SetupOptions } from './types';
@@ -540,6 +541,7 @@ export function startHeroTurn(state: GameState) {
     delete hero.turnBattle;
     return;
   }
+  if (hero?.windTrail) delete hero.windTrail;
   state.movePoints = moveAllowance(state);
   state.turnBattleDone = false;
   scoutAround(state, hero ?? undefined);
@@ -1254,6 +1256,8 @@ function startBattle(state: GameState, s: BattleStart) {
     applyGear(h, b.units[h.id]);
     if (deployDepthOf(h)) (b.deployDepth ??= {})[h.faction] = deployDepthOf(h);
   }
+  // Strój Łowcy Czarów (experimental sets): the enemy hero starts the battle with less mana.
+  if (state.rules.experimental && defenderHero) for (const [h, foe] of [[attacker, defenderHero], [defenderHero, attacker]] as const) if (manaDrainOf(h)) drainMana(state, foe.id, manaDrainOf(h));
   // Level 6: the building of the Pierwotna Iskra strengthens every unit of its faction.
   for (const h of [attacker, defenderHero]) if (h && hasSpark(state, h.faction)) sparkBonus(state, b.units[h.id]);
   for (const h of [attacker, defenderHero]) if (h) dawnTreeBonus(state, b.units[h.id]);

@@ -1,0 +1,340 @@
+// Experimental magic (backlog 96, docs/MAGIA_ZYWIOLOW.md): what the new spells do in a battle and on the map, and how a bot picks one.
+// magic.ts checks the cast (mana, target, once per activation) and calls castElemental; the numbers are ELEM in spellsElemental.ts.
+
+import { UNITS } from './data';
+import { battleFx, dealDamage, hpScaleOf, livingUnits, nearestFreeCell, placeUnit, resistsStatus, scaleOf, stepOnFields, unitAttackBase, unitDistance, unitName, unitsAdjacent } from './battle';
+import { canBeMoved, drainMana, pushAway } from './primitives';
+import { log } from './log';
+import { manaOf, SPELLS, spellCost, spellPower, spellTargets, fallenSupport, castableInBattle, type SpellId } from './magic';
+import { ELEM } from './spellsElemental';
+import type { BattleUnit, GameState, HeroState } from './types';
+
+const E = ELEM;
+
+/** Distance between two units counted from their nearest cells (a big unit has two). */
+const dist = (a: BattleUnit, b: BattleUnit) => unitDistance(a, b);
+
+function heal(state: GameState, u: BattleUnit, amount: number): number {
+  const healed = Math.min(amount, u.maxHp - u.hp);
+  if (healed > 0) {
+    u.hp += healed;
+    (state.battle!.heals ??= []).push({ unitId: u.id, amount: healed });
+  }
+  return healed;
+}
+
+/** Atak the unit may still lose before it drops to 1 point of the board game's scale. */
+const attackRoom = (state: GameState, u: BattleUnit) => Math.max(0, unitAttackBase(u) - scaleOf(state));
+
+/** Statuses a spell may hold a unit in that resists slows and roots (Serce Góry too). */
+const holds = (state: GameState, u: BattleUnit) => resistsStatus(state, u, true) || Boolean(u.status.steadfast);
+
+/** What an experimental spell does; `caster` is the hero's unit, `target` the chosen unit (the caster for the spells without a target of their own). */
+export function castElemental(state: GameState, spell: SpellId, caster: BattleUnit, target: BattleUnit, power: number, spellName: string): void {
+  const b = state.battle!;
+  const k = scaleOf(state);
+  const hk = hpScaleOf(state);
+  const enemiesOf = (side: string) => livingUnits(b).filter((u) => u.side !== side && u.pos && !u.status.mirage);
+  const foes = enemiesOf(caster.side);
+  const own = livingUnits(b, caster.side).filter((u) => u.pos);
+  const hit = (u: BattleUnit, n: number) => {
+    if (u.alive) dealDamage(state, u, n * k, spellName);
+  };
+  switch (spell) {
+    // ---------------------------------------------------------------- fire
+    case 'sparkSwarm': {
+      const near = enemiesOf(caster.side).filter((u) => u.id !== target.id && unitsAdjacent(u, target));
+      hit(target, E.sparkDamage + power);
+      for (const u of near) hit(u, E.sparkSplash);
+      break;
+    }
+    case 'wrathEmber':
+      target.status.battleAttackBonus += E.wrathAttack * k;
+      target.status.damageReduction -= E.wrathFrail * k;
+      break;
+    case 'blazeRing':
+      for (const u of foes.filter((x) => unitsAdjacent(x, caster))) hit(u, E.blazeDamage + power);
+      break;
+    case 'flameCry':
+      for (const u of own.filter((x) => x.id === target.id || unitsAdjacent(x, target))) u.status.nextAttackBonus += E.flameCryAttack * k;
+      break;
+    case 'ashBrand':
+      if (resistsStatus(state, target, false)) log(state, 'ability', `${unitName(target)} nie zajmuje się ogniem.`);
+      else target.status.burning = { ticks: E.ashTicks, damage: (E.ashDamage + power) * k };
+      break;
+    case 'battleFever':
+      for (const u of own) {
+        u.status.battleAttackBonus += E.feverAttack * k;
+        u.hp = Math.max(1, u.hp - E.feverCost * hk);
+      }
+      break;
+    case 'sunWrath': {
+      const inner = foes.filter((u) => u.id === target.id || unitsAdjacent(u, target));
+      const outer = foes.filter((u) => !inner.includes(u) && dist(u, target) === 2);
+      for (const u of inner) hit(u, E.sunDamage + power);
+      for (const u of outer) hit(u, E.sunOuter + power);
+      break;
+    }
+    case 'emberRebirth':
+      target.status.rebirth = true;
+      break;
+    // ---------------------------------------------------------------- water
+    case 'clearDew': {
+      const st = target.status;
+      st.slowNext = 0;
+      st.slowLater = 0;
+      st.rootedNext = false;
+      delete st.rootLater;
+      st.cursedNext = 0;
+      delete st.poisoned;
+      delete st.burning;
+      delete st.stunned;
+      if (st.battleAttackBonus < 0) st.battleAttackBonus = 0;
+      if (st.battleSpeedBonus < 0) st.battleSpeedBonus = 0;
+      if (st.damageReduction < 0) st.damageReduction = 0;
+      heal(state, target, (E.dewHeal + power) * hk);
+      break;
+    }
+    case 'frostTouch': {
+      const cut = Math.min(E.frostTouchAttack * k, attackRoom(state, target));
+      target.status.battleAttackBonus -= cut;
+      heal(state, target, E.frostTouchHeal * hk);
+      break;
+    }
+    case 'rimeBreath':
+      for (const u of foes.filter((x) => x.id === target.id || unitsAdjacent(x, target))) {
+        hit(u, E.rimeDamage + power);
+        if (u.alive && !holds(state, u)) u.status.slowNext += E.rimeSlow;
+      }
+      break;
+    case 'lakeMirror':
+      target.status.rangedWard = true;
+      break;
+    case 'renewRain':
+      for (const u of own) heal(state, u, (E.rainHeal + power) * hk);
+      break;
+    case 'iceShackles':
+      if (holds(state, target)) log(state, 'ability', `${unitName(target)} nie daje się skuć lodem.`);
+      else target.status.stunned = true;
+      break;
+    case 'soulTide': {
+      const u = fallenSupport(state, caster.side);
+      const cell = u && caster.pos ? nearestFreeCell(state, u, caster.pos) : null;
+      (b.soulTide ??= []).push(caster.side);
+      if (!u || !cell) break;
+      u.alive = true;
+      u.status.risen = true;
+      u.hp = Math.max(1, Math.ceil(u.maxHp / 2));
+      placeUnit(state, u, cell);
+      delete u.corpse;
+      delete u.corpseTail;
+      battleFx(state, 'odrodzenie', cell);
+      log(state, 'ability', `${unitName(u)} wraca na pole bitwy (Ż ${u.hp}/${u.maxHp}).`);
+      break;
+    }
+    case 'deepFreeze':
+      for (const u of foes) {
+        if (holds(state, u)) continue;
+        u.status.battleSpeedBonus -= E.freezeSpeed;
+        u.status.slowNext += E.freezeSlow;
+      }
+      break;
+    // ---------------------------------------------------------------- air
+    case 'lightStep':
+      target.status.battleSpeedBonus += E.lightStepSpeed;
+      target.status.battleAttackBonus -= Math.min(E.lightStepAttack * k, attackRoom(state, target));
+      break;
+    case 'gust':
+      if (!canBeMoved(state, target) || target.status.steadfast) log(state, 'ability', `${unitName(target)} nie daje się odepchnąć.`);
+      else {
+        const out = pushAway(state, target, caster, E.gustSteps);
+        if (out.moved > 0) stepOnFields(state, target);
+      }
+      break;
+    case 'windCall': {
+      const cell = caster.pos && canBeMoved(state, target) && !target.status.steadfast ? nearestFreeCell(state, target, caster.pos) : null;
+      if (!cell || (caster.pos && dist(caster, target) <= 1)) {
+        log(state, 'ability', `${unitName(target)} nie może przylecieć z wiatrem.`);
+        break;
+      }
+      placeUnit(state, target, cell);
+      stepOnFields(state, target);
+      break;
+    }
+    case 'sparkBeam': {
+      const others = foes.filter((u) => u.id !== target.id).sort((x, y) => dist(x, target) - dist(y, target) || (x.id < y.id ? -1 : 1)).slice(0, E.beamTargets - 1);
+      for (const u of [target, ...others]) hit(u, E.beamDamage + power);
+      break;
+    }
+    case 'chargeWind':
+      for (const u of own) u.status.battleSpeedBonus += E.chargeSpeed;
+      break;
+    case 'tempest':
+      for (const u of foes) hit(u, E.tempestDamage + power);
+      break;
+    case 'twinWinds': {
+      const second = own.filter((u) => u.id !== target.id && u.id !== caster.id && unitsAdjacent(u, target)).sort((x, y) => unitAttackBase(y) - unitAttackBase(x) || (x.id < y.id ? -1 : 1))[0];
+      b.extra.unshift({ unitId: target.id, moveOnly: false });
+      if (second) b.extra.splice(1, 0, { unitId: second.id, moveOnly: false });
+      break;
+    }
+    // ---------------------------------------------------------------- earth
+    case 'stoneFeet':
+      target.status.damageReduction += E.stoneFeetArmor * k;
+      target.status.battleSpeedBonus -= E.stoneFeetSpeed;
+      break;
+    case 'rootGrip':
+      if (holds(state, target)) log(state, 'ability', `${unitName(target)} wyrywa się korzeniom.`);
+      else target.status.rootedNext = true;
+      break;
+    case 'crystalScale':
+      target.maxHp += E.scaleHp * hk;
+      target.hp += E.scaleHp * hk;
+      break;
+    case 'crystalDust':
+      target.status.cursedNext += E.dustMinus * k;
+      break;
+    case 'groundTremor':
+      for (const u of foes.filter((x) => dist(x, target) <= E.tremorRange && UNITS[x.defId].movement !== 'fly')) hit(u, E.tremorDamage + power);
+      break;
+    case 'mountainHeart':
+      target.status.steadfast = true;
+      target.status.unmovable = true;
+      target.status.damageReduction += E.heartArmor * k;
+      target.status.slowNext = 0;
+      target.status.rootedNext = false;
+      delete target.status.stunned;
+      break;
+    case 'crystalCitadel':
+      for (const u of own) u.status.damageReduction += E.citadelArmor * k;
+      break;
+    case 'rockVerdict':
+      if (target.hp <= (E.verdictHp + power) * hk) {
+        log(state, 'ability', `${unitName(target)} zostaje zmiażdżony przez skałę.`);
+        dealDamage(state, target, target.hp, spellName);
+      } else log(state, 'ability', `${unitName(target)} jest zbyt silny na Wyrok Skały.`);
+      break;
+    // ---------------------------------------------------------------- general
+    case 'unweave': {
+      const st = target.status;
+      if (target.side === caster.side) {
+        st.slowNext = 0;
+        st.rootedNext = false;
+        st.cursedNext = 0;
+        delete st.burning;
+        delete st.stunned;
+        if (st.battleAttackBonus < 0) st.battleAttackBonus = 0;
+        if (st.battleSpeedBonus < 0) st.battleSpeedBonus = 0;
+        if (st.damageReduction < 0) st.damageReduction = 0;
+      } else {
+        if (st.battleAttackBonus > 0) st.battleAttackBonus = 0;
+        if (st.battleSpeedBonus > 0) st.battleSpeedBonus = 0;
+        if (st.damageReduction > 0) st.damageReduction = 0;
+        st.nextAttackBonus = 0;
+        st.shieldArmed = false;
+        delete st.rangedWard;
+        delete st.rebirth;
+        delete st.steadfast;
+      }
+      break;
+    }
+    case 'manaDrain': {
+      const lost = drainMana(state, target.id, E.drainMana);
+      const me = state.heroes[caster.id];
+      if (me) me.mana = manaOf(me) + Math.min(lost, E.drainGain);
+      log(state, 'ability', `${unitName(target)} traci ${lost} many.`);
+      break;
+    }
+    default:
+      break;
+  }
+}
+
+/** The experimental map spells. */
+export function mapElemental(state: GameState, hero: HeroState, spell: SpellId): void {
+  if (spell === 'windTrail') {
+    hero.windTrail = true;
+    log(state, 'ability', `${UNITS[hero.id].name} rzuca czar ${SPELLS[spell].name}: w tej turze każde pole kosztuje 1 punkt ruchu.`, undefined, { type: 'fx', kind: 'mapa_przyspieszenie', hex: hero.pos });
+  }
+}
+
+/**
+ * A bot's experimental spell: every castable one gets a score (about the damage it is worth on the battle's small scale), the best one above a
+ * threshold is cast. Kept apart from botSpell so the old spells (and the golden games) keep their own choices.
+ */
+export function botElemental(state: GameState): { spell: SpellId; targetId: string; score: number } | null {
+  const b = state.battle!;
+  const hero = state.heroes[b.activation!.unitId];
+  const me = b.units[hero.id];
+  const can = castableInBattle(state).filter((id) => SPELLS[id].experimental);
+  if (!can.length) return null;
+  const k = scaleOf(state);
+  const hk = hpScaleOf(state);
+  const foes = livingUnits(b).filter((u) => u.side !== me.side && u.pos && !u.status.veiled);
+  const own = livingUnits(b, me.side).filter((u) => u.pos);
+  if (!foes.length) return null;
+  const leader = (u: BattleUnit) => (state.heroes[u.id] ? 2 : UNITS[u.defId].kind === 'support' ? 1 : 1.5);
+  // Damage worth: a kill counts the unit's whole remaining strength, otherwise the damage itself.
+  const dmgWorth = (u: BattleUnit, n: number) => (u.hp <= n ? u.hp + unitAttackBase(u) * 2 : n) * leader(u) / k;
+  const wounds = (u: BattleUnit) => (u.maxHp - u.hp) / hk;
+  const early = b.round <= 2;
+  const best: Array<{ spell: SpellId; targetId: string; score: number }> = [];
+  const add = (spell: SpellId, t: BattleUnit | undefined, score: number) => {
+    if (t && score > 0) best.push({ spell, targetId: t.id, score: score - spellCost(hero, spell) * 0.6 });
+  };
+  const pick = <T>(xs: T[], f: (x: T) => number): [T | undefined, number] => {
+    let bx: T | undefined;
+    let bs = -Infinity;
+    for (const x of xs) {
+      const v = f(x);
+      if (v > bs) (bx = x), (bs = v);
+    }
+    return [bx, bs];
+  };
+  for (const spell of can) {
+    const p = spellPower(hero, spell);
+    const targets = spellTargets(state, spell);
+    const enemyT = targets.filter((u) => u.side !== me.side);
+    const ownT = targets.filter((u) => u.side === me.side);
+    const near = (t: BattleUnit) => foes.filter((u) => u.id !== t.id && unitsAdjacent(u, t));
+    switch (spell) {
+      case 'sparkSwarm': add(spell, ...pick(enemyT, (t) => dmgWorth(t, (E.sparkDamage + p) * k) + near(t).reduce((s, u) => s + dmgWorth(u, E.sparkSplash * k), 0))); break;
+      case 'blazeRing': add(spell, me, foes.filter((u) => unitsAdjacent(u, me)).reduce((s, u) => s + dmgWorth(u, (E.blazeDamage + p) * k), 0)); break;
+      case 'sunWrath': add(spell, ...pick(enemyT, (t) => [t, ...near(t)].reduce((s, u) => s + dmgWorth(u, (E.sunDamage + p) * k), 0) + foes.filter((u) => dist(u, t) === 2).reduce((s, u) => s + dmgWorth(u, (E.sunOuter + p) * k), 0))); break;
+      case 'tempest': add(spell, me, foes.reduce((s, u) => s + dmgWorth(u, (E.tempestDamage + p) * k), 0)); break;
+      case 'sparkBeam': add(spell, ...pick(enemyT, (t) => [t, ...foes.filter((u) => u.id !== t.id).sort((x, y) => dist(x, t) - dist(y, t)).slice(0, E.beamTargets - 1)].reduce((s, u) => s + dmgWorth(u, (E.beamDamage + p) * k), 0))); break;
+      case 'groundTremor': add(spell, ...pick(enemyT, (t) => foes.filter((u) => dist(u, t) <= E.tremorRange && UNITS[u.defId].movement !== 'fly').reduce((s, u) => s + dmgWorth(u, (E.tremorDamage + p) * k), 0))); break;
+      case 'rimeBreath': add(spell, ...pick(enemyT, (t) => [t, ...near(t)].reduce((s, u) => s + dmgWorth(u, (E.rimeDamage + p) * k) + 0.5, 0))); break;
+      case 'ashBrand': add(spell, ...pick(enemyT.filter((t) => !t.status.burning), (t) => Math.min(t.hp, E.ashTicks * (E.ashDamage + p) * k) * leader(t) / k * 0.8)); break;
+      case 'rockVerdict': add(spell, ...pick(enemyT.filter((t) => t.hp <= (E.verdictHp + p) * hk), (t) => (t.hp + unitAttackBase(t) * 2) / k * 1.5)); break;
+      case 'iceShackles': add(spell, ...pick(enemyT.filter((t) => !t.status.stunned), (t) => unitAttackBase(t) / k * leader(t) * 1.3)); break;
+      case 'rootGrip': add(spell, ...pick(enemyT.filter((t) => !t.status.rootedNext && UNITS[t.defId].attackType === 'melee' && !own.some((o) => unitsAdjacent(o, t))), (t) => unitAttackBase(t) / k * 0.6)); break;
+      case 'crystalDust': add(spell, ...pick(enemyT.filter((t) => !t.status.cursedNext), (t) => Math.min(E.dustMinus * k, unitAttackBase(t)) / k * leader(t) * 0.8)); break;
+      case 'frostTouch': add(spell, ...pick(enemyT.filter((t) => t.hp >= t.maxHp - E.frostTouchHeal * hk), (t) => Math.min(E.frostTouchAttack * k, attackRoom(state, t)) / k * (early ? 2 : 1))); break;
+      case 'gust': add(spell, ...pick(enemyT.filter((t) => unitsAdjacent(t, me) && UNITS[t.defId].attackType === 'melee'), () => 1.5)); break;
+      case 'deepFreeze': add(spell, me, early ? foes.length * 1.4 : 0); break;
+      case 'manaDrain': add(spell, ...pick(enemyT, (t) => Math.min(manaOf(state.heroes[t.id]), E.drainMana) * 0.9)); break;
+      case 'unweave': add(spell, ...pick(targets, (t) => (t.side === me.side ? Math.max(0, -t.status.battleAttackBonus) + Math.max(0, -t.status.damageReduction) * 2 + (t.status.burning ? 2 : 0) + (t.status.stunned ? 3 : 0) : Math.max(0, t.status.battleAttackBonus) + Math.max(0, t.status.damageReduction) * 2 + (t.status.shieldArmed ? 2 : 0)) / k)); break;
+      // Support of the own side.
+      case 'wrathEmber': add(spell, ...pick(ownT.filter((t) => t.status.battleAttackBonus <= 0 && t.hp > t.maxHp / 2), (t) => (early ? 3 : 1.5) * (t.id === me.id ? 0.8 : 1))); break;
+      case 'flameCry': add(spell, ...pick(ownT, (t) => own.filter((x) => x.id === t.id || unitsAdjacent(x, t)).length * 1.6)); break;
+      case 'battleFever': add(spell, me, early ? own.length * 1.3 : 0); break;
+      case 'emberRebirth': add(spell, ...pick(ownT, (t) => (leader(t) >= 2 ? 6 : unitAttackBase(t) / k) * (t.hp < t.maxHp / 2 ? 1.2 : 0.7))); break;
+      case 'clearDew': add(spell, ...pick(ownT, (t) => (t.status.stunned ? 4 : 0) + (t.status.burning ? 2 : 0) + (t.status.poisoned ? 1.5 : 0) + (t.status.rootedNext ? 1 : 0) + Math.min(wounds(t), E.dewHeal + p) * 0.6)); break;
+      case 'lakeMirror': add(spell, ...pick(ownT.filter((t) => !t.status.rangedWard), (t) => foes.filter((u) => UNITS[u.defId].attackType === 'ranged').length * (leader(t) >= 2 ? 1.2 : 0.7))); break;
+      case 'renewRain': add(spell, me, own.reduce((s, u) => s + Math.min(wounds(u), E.rainHeal + p), 0) * 0.9); break;
+      case 'soulTide': { const f = fallenSupport(state, me.side); add(spell, me, f ? (f.maxHp / hk) * 0.7 + unitAttackBase(f) / k : 0); break; }
+      case 'lightStep': add(spell, ...pick(ownT.filter((t) => t.status.battleSpeedBonus <= 0 && UNITS[t.defId].attackType === 'melee' && !foes.some((u) => unitsAdjacent(u, t))), () => (early ? 1.5 : 0.3))); break;
+      case 'windCall': break;
+      case 'chargeWind': add(spell, me, early ? own.length * 0.9 : 0); break;
+      case 'twinWinds': add(spell, ...pick(ownT, (t) => (unitAttackBase(t) + Math.max(0, ...own.filter((x) => x.id !== t.id && x.id !== me.id && unitsAdjacent(x, t)).map(unitAttackBase))) / k * 0.9)); break;
+      case 'stoneFeet': add(spell, ...pick(ownT.filter((t) => t.status.damageReduction <= 0 && foes.some((u) => unitsAdjacent(u, t))), (t) => (t.id === me.id ? 2.5 : 1.5))); break;
+      case 'crystalScale': add(spell, ...pick(ownT, (t) => (foes.some((u) => unitsAdjacent(u, t)) ? E.scaleHp * leader(t) * 0.7 : 0))); break;
+      case 'mountainHeart': add(spell, ...pick(ownT.filter((t) => !t.status.steadfast), (t) => (foes.some((u) => unitsAdjacent(u, t)) ? 2.5 * leader(t) * 0.7 : 0))); break;
+      case 'crystalCitadel': add(spell, me, early || b.round <= 3 ? own.length * 1.6 : 0); break;
+      default: break;
+    }
+  }
+  best.sort((x, y) => y.score - x.score || (x.spell < y.spell ? -1 : 1));
+  return best[0] && best[0].score > 1.5 ? best[0] : null;
+}

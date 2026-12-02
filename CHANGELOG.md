@@ -6,6 +6,8 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Eksperyment, jeszcze niewidoczny w grze: magia żywiołów (Ogień, Woda, Powietrze, Ziemia), 34 nowe czary, czwarty krąg i czwarty poziom wieży maga (Kryształowa Iglica), wieże uczące dwóch szkół, zdolności Wtajemniczenia, 29 nowych artefaktów i 5 zestawów z premiami za część kompletu. Na razie tylko w symulacjach i panelu testowym.
+
 ## 3.7.0 — 2026-12-02
 
 - Gra online, Potyczka cyfrowa: tury jednoczesne. Dopóki strony nie mogą się spotkać, grają naraz i nie czekają na siebie; gdy gracz skończy rundę, widzi „Czekamy na: …”. Gdy dwie strony mogą się spotkać, grają już po kolei (na stałe). Założyciel stołu może to wyłączyć w pokoju (domyślnie włączone). (`8062a22`)

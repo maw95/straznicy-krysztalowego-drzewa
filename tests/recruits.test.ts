@@ -171,7 +171,7 @@ describe('artifact sets', () => {
       expect(pieces.every((a) => a.rarity === 2 && a.set === d.id)).toBe(true);
       expect(new Set(pieces.map((a) => a.slot)).size).toBe(3);
     }
-    expect(artifactPool({ kingdom: undefined }, 2).some((a) => a.set)).toBe(false);
+    expect(artifactPool({ kingdom: undefined, rules: {} as never }, 2).some((a) => a.set)).toBe(false);
     const k = createGame(setup({}, { ruleset: 'digital', heroGrowth: true, kingdom: true } as never));
     expect(artifactPool(k, 2).filter((a) => a.set)).toHaveLength(12);
   });

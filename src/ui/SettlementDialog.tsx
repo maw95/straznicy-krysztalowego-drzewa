@@ -7,11 +7,11 @@ import { cloneElement, useEffect, useState, type ReactNode } from 'react';
 import { UNITS, type FactionId, type TeamId } from '../engine/data';
 import { artifactBill, fenceSellPrice, BUILDING_NAMES, BUILDING_TEXTS, buildBlock, buildCost, buildingLevel, buildingsFor, canPay, forgeLevel, goldOf, hasUnit, healPrice, incomeOf, refugeHere, refugeTargets, RUNE_NAMES, RUNES, runeBlock, runesOf, KINGDOM, marketStock, mayRecruit, recruitsOf, needsDwelling, dwellingOf, dwellingReady, DWELLING_COST, DWELLING_NAMES, DWELLING_TEXTS, resOf, spellPrice, type BuildingId } from '../engine/kingdom';
 import { costText, ECONOMY, SIEGE, type Cost } from '../engine/economy';
-import { ARTIFACT_BY_ID, packOf, RARITY_NAMES, SETS } from '../engine/sites';
+import { ARTIFACT_BY_ID, packOf, RARITY_NAMES, ALL_SETS as SETS } from '../engine/sites';
 import { ARCHETYPE_NAMES, archetypeOf, commanderOf, fallenOf, freeCommanders, heroLabel, mayRansom, ransomPrice, REALM } from '../engine/realm';
 import { levelOf } from '../engine/growth';
 import { FACTION_MECHANICS, mayBuildSpark, shardsOf, shardTotal, SPARK_NAMES, SPARK_TEXTS } from '../engine/empire';
-import { MAGIC, manaOf, maxMana, SPELLS, towerSpells } from '../engine/magic';
+import { MAGIC, manaOf, maxMana, SPELLS, teachableSpells } from '../engine/magic';
 import type { Action, GameState } from '../engine/types';
 import { asset, COMPACT_QUERY, Modal, Portrait, Ribbon, teamFaction, useMedia } from './common';
 import { ArtifactMedal } from './growthUi';
@@ -284,7 +284,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
       );
     }
     if (b === 'magic') {
-      const teach = towerSpells(buildingLevel(s, 'magic'));
+      const teach = teachableSpells(state, s);
       return (
         <div data-panel="magic" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           {buyer ? <span style={{ fontSize: 14, color: '#6B4A22' }}>Uczy się {heroLabel(buyer)} (bohater, którego jest tura). Mana: <b data-mana>{manaOf(buyer)}</b> / {maxMana(buyer)}, wraca po {MAGIC.regen} na rundę.</span> : <i>Czarów uczy się bohater w swojej turze.</i>}

@@ -9,6 +9,7 @@ import { log } from './log';
 import { Rng } from './rng';
 import { tileCost } from './map';
 import type { BattleGear, BattleUnit, GameState, HeroState, Tile } from './types';
+import type { School } from './spellsElemental';
 
 export type Slot = 'helmet' | 'weapon' | 'armor' | 'shield' | 'boots';
 /** The five places of a hero's gear, in the order of the hero's sheet: the helmet on top, weapon - armour - shield in the middle, the boots below. */
@@ -73,9 +74,46 @@ export interface ArtifactDef {
   marketDiscount?: number;
   chestGold?: number;
   firstPlaceGold?: number;
+  /** Experimental artifacts (docs/MAGIA_ZYWIOLOW.md), only with `rules.experimental`. */
+  experimental?: true;
+  /** Most mana +n, mana back at the end of every round +n, power of every spell +n, power of the spells of one school +n. */
+  mana?: number;
+  manaRegen?: number;
+  spellPower?: number;
+  school?: School;
+  schoolPower?: number;
+  /** Every blow on the hero is this much harder (the price of a trade artifact). */
+  frail?: number;
+  /** The hero's hits poison (Sztylet Żmii); its first hit in a battle stuns (Młot Gromu). */
+  poisonHit?: true;
+  stunFirst?: true;
+  /** The first hostile spell aimed at the hero does nothing / hits its caster; hostile spells at the hero are this much weaker. */
+  spellWard?: true;
+  spellReflect?: true;
+  spellDampen?: number;
 }
 
-export type SetId = 'grove' | 'dawnArms' | 'sentinel' | 'merchant';
+export type SetId = 'grove' | 'dawnArms' | 'sentinel' | 'merchant' | 'starCircle' | 'elementGems' | 'bloodOath' | 'spellHunter' | 'pilgrim';
+
+/** A step of an experimental set: what it gives once the hero wears `count` of its pieces (the steps add up). */
+export interface SetTier {
+  count: number;
+  text: string;
+  spellPower?: number;
+  mana?: number;
+  attack?: number;
+  /** The enemy hero starts the battle with this much less mana. */
+  manaDrain?: number;
+  /** Every hostile spell cast in the battle gives the hero this much Atak. */
+  spellRage?: number;
+  /** The hero regains this much Życie when it defeats an enemy. */
+  killHeal?: number;
+  /** Once per battle a second spell in the same activation. */
+  secondCast?: true;
+  /** XP on top from a shrine or a mercenary camp; move points on the map. */
+  siteXp?: number;
+  move?: number;
+}
 
 /** The set bonus (all three pieces worn); the numbers are small-scale like the rest of the gear. */
 export interface SetDef {
@@ -92,14 +130,68 @@ export interface SetDef {
   guardAura?: number;
   /** Income of the faction, once. */
   income?: number;
+  /** Experimental sets: bonuses by the number of pieces worn (docs/MAGIA_ZYWIOLOW.md). */
+  tiers?: SetTier[];
+  experimental?: true;
 }
 
-export const SETS: Record<SetId, SetDef> = {
+export const SETS: Record<'grove' | 'dawnArms' | 'sentinel' | 'merchant', SetDef> = {
   grove: { id: 'grove', name: 'Strój Gajowego', pieces: ['groveWreath', 'mossCloak', 'barkShoes'], bonusText: 'Komplet: pole widzenia +1, a pomocnicy mają +2 Ż.', reveal: 1, supportHp: 2 },
   dawnArms: { id: 'dawnArms', name: 'Rynsztunek Brzasku', pieces: ['dawnDiadem', 'dawnSword', 'dawnShield'], bonusText: 'Komplet: pierwszy atak każdej jednostki drużyny w bitwie zadaje +1 A.', teamFirstStrike: 1 },
   sentinel: { id: 'sentinel', name: 'Pancerz Wartownika', pieces: ['sentinelMail', 'sentinelShield', 'sentinelBoots'], bonusText: 'Komplet: sąsiedni pomocnicy dostają ciosy o 1 słabsze (min. 1), dopóki bohater stoi.', guardAura: 1 },
   merchant: { id: 'merchant', name: 'Strój Kupca', pieces: ['merchantHat', 'merchantCoat', 'merchantBoots'], bonusText: 'Komplet: dochód frakcji +1 zł na rundę (raz na frakcję).', income: 1 },
 };
+
+/** Experimental sets (only with `rules.experimental`): neutral, with a bonus already for part of the pieces. */
+export const EXPERIMENTAL_SETS: Partial<Record<SetId, SetDef>> = {
+  starCircle: { id: 'starCircle', name: 'Szaty Kręgu Gwiazd', experimental: true, pieces: ['seerHood', 'starCloak', 'rootStaff'], bonusText: '2 części: +1 moc czarów. Komplet: raz na bitwę drugi czar w tej samej aktywacji.', tiers: [{ count: 2, text: '+1 moc czarów', spellPower: 1 }, { count: 3, text: 'raz na bitwę drugi czar w tej samej aktywacji', secondCast: true }] },
+  elementGems: { id: 'elementGems', name: 'Klejnoty Żywiołów', experimental: true, pieces: ['emberSceptre', 'tideRobe', 'galeSandals', 'boulderShield'], bonusText: '2 części: +2 many. Komplet: +1 moc wszystkich czarów.', tiers: [{ count: 2, text: '+2 many', mana: 2 }, { count: 4, text: '+1 moc wszystkich czarów', spellPower: 1 }] },
+  bloodOath: { id: 'bloodOath', name: 'Krwawa Przysięga', experimental: true, pieces: ['wrathMask', 'bloodBlade', 'rushBoots'], bonusText: '2 części: +1 A. Komplet: bohater, który pokona wroga, odzyskuje 3 Ż.', tiers: [{ count: 2, text: '+1 A', attack: 1 }, { count: 3, text: 'pokonanie wroga: +3 Ż', killHeal: 3 }] },
+  spellHunter: { id: 'spellHunter', name: 'Strój Łowcy Czarów', experimental: true, pieces: ['silenceHood', 'mirrorBuckler', 'mistBoots'], bonusText: '2 części: wrogi bohater zaczyna bitwę z 2 manami mniej. Komplet: każdy czar wroga daje bohaterowi +1 A do końca bitwy.', tiers: [{ count: 2, text: 'wrogi bohater −2 many na początku bitwy', manaDrain: 2 }, { count: 3, text: 'każdy czar wroga: +1 A do końca bitwy', spellRage: 1 }] },
+  pilgrim: { id: 'pilgrim', name: 'Strój Pielgrzyma', experimental: true, pieces: ['pilgrimHat', 'travelCloak', 'pilgrimBoots'], bonusText: '2 części: kapliczki i obozy dają +1 PD. Komplet: +1 punkt ruchu na mapie.', tiers: [{ count: 2, text: 'kapliczki i obozy +1 PD', siteXp: 1 }, { count: 3, text: '+1 punkt ruchu', move: 1 }] },
+};
+/** Every set, the experimental ones too (what a hero wears is read from here). */
+export const ALL_SETS: Record<SetId, SetDef> = { ...SETS, ...EXPERIMENTAL_SETS } as Record<SetId, SetDef>;
+
+const X = { experimental: true as const };
+/** Experimental artifacts (docs/MAGIA_ZYWIOLOW.md): in the game only with `rules.experimental`. */
+export const EXPERIMENTAL_ARTIFACTS: ArtifactDef[] = [
+  // Szaty Kręgu Gwiazd
+  { ...X, id: 'seerHood', slot: 'helmet', rarity: 2, set: 'starCircle', name: 'Kaptur Wieszcza', mana: 2, text: '+2 many.' },
+  { ...X, id: 'starCloak', slot: 'armor', rarity: 2, set: 'starCircle', name: 'Płaszcz Gwiazd', manaRegen: 1, text: '+1 many na koniec każdej rundy.' },
+  { ...X, id: 'rootStaff', slot: 'weapon', rarity: 2, set: 'starCircle', name: 'Kostur Korzenia', attack: -2, spellPower: 2, text: 'Czary bohatera są o 2 silniejsze, ale bohater ma −2 A.' },
+  // Klejnoty Żywiołów
+  { ...X, id: 'emberSceptre', slot: 'weapon', rarity: 2, set: 'elementGems', name: 'Berło Żaru', attack: 1, school: 'fire', schoolPower: 1, text: '+1 A; czary ognia są o 1 silniejsze.' },
+  { ...X, id: 'tideRobe', slot: 'armor', rarity: 2, set: 'elementGems', name: 'Szata Toni', hp: 1, school: 'water', schoolPower: 1, text: '+1 Ż; czary wody są o 1 silniejsze.' },
+  { ...X, id: 'galeSandals', slot: 'boots', rarity: 2, set: 'elementGems', name: 'Sandały Wichru', speed: 1, school: 'air', schoolPower: 1, text: '+1 S; czary powietrza są o 1 silniejsze.' },
+  { ...X, id: 'boulderShield', slot: 'shield', rarity: 2, set: 'elementGems', name: 'Tarcza Głazu', defense: 1, school: 'earth', schoolPower: 1, text: 'Obrona 1; czary ziemi są o 1 silniejsze.' },
+  // Krwawa Przysięga
+  { ...X, id: 'wrathMask', slot: 'helmet', rarity: 2, set: 'bloodOath', name: 'Maska Gniewu', attack: 2, frail: 1, text: '+2 A, ale każdy cios w bohatera zadaje o 1 więcej.' },
+  { ...X, id: 'bloodBlade', slot: 'weapon', rarity: 2, set: 'bloodOath', name: 'Ostrze Krwi', attack: 3, hp: -3, text: '+3 A, ale −3 Ż.' },
+  { ...X, id: 'rushBoots', slot: 'boots', rarity: 2, set: 'bloodOath', name: 'Buty Pędu', speed: 2, hp: -2, text: '+2 S, ale −2 Ż.' },
+  // Strój Łowcy Czarów
+  { ...X, id: 'silenceHood', slot: 'helmet', rarity: 2, set: 'spellHunter', name: 'Kaptur Ciszy', spellDampen: 1, text: 'Wrogie czary rzucone w bohatera są o 1 słabsze.' },
+  { ...X, id: 'mirrorBuckler', slot: 'shield', rarity: 2, set: 'spellHunter', name: 'Lustrzany Puklerz', defense: 1, spellWard: true, text: 'Obrona 1; pierwszy wrogi czar rzucony w bohatera w bitwie nie działa.' },
+  { ...X, id: 'mistBoots', slot: 'boots', rarity: 2, set: 'spellHunter', name: 'Buty Mgły', speed: 1, rangedDefense: 1, text: '+1 S; ataki z dystansu zadają bohaterowi o 1 mniej (ale co najmniej 1).' },
+  // Strój Pielgrzyma
+  { ...X, id: 'pilgrimHat', slot: 'helmet', rarity: 1, set: 'pilgrim', name: 'Kapelusz Pielgrzyma', reveal: 1, text: 'Na początku tury odkrywa pola w promieniu 1 od bohatera.' },
+  { ...X, id: 'travelCloak', slot: 'armor', rarity: 1, set: 'pilgrim', name: 'Płaszcz Podróżny', hp: 1, manaRegen: 1, text: '+1 Ż; +1 many na koniec każdej rundy.' },
+  { ...X, id: 'pilgrimBoots', slot: 'boots', rarity: 1, set: 'pilgrim', name: 'Buty Pielgrzyma', move: 1, text: '+1 punkt ruchu na mapie.' },
+  // Single pieces
+  { ...X, id: 'noviceBand', slot: 'helmet', rarity: 1, name: 'Opaska Nowicjusza', mana: 2, text: '+2 many.' },
+  { ...X, id: 'zealotHelm', slot: 'helmet', rarity: 1, name: 'Hełm Zapaleńca', attack: 1, hp: -1, text: '+1 A, ale −1 Ż.' },
+  { ...X, id: 'branchCrown', slot: 'helmet', rarity: 3, name: 'Korona Gałęzi', spellPower: 1, mana: 2, text: 'Czary bohatera są o 1 silniejsze; +2 many.' },
+  { ...X, id: 'hazelWand', slot: 'weapon', rarity: 1, name: 'Różdżka z Leszczyny', spellPower: 1, attack: -1, text: 'Czary bohatera są o 1 silniejsze, ale bohater ma −1 A.' },
+  { ...X, id: 'cleaverAxe', slot: 'weapon', rarity: 1, name: 'Topór Rozłupania', attack: 2, speed: -1, text: '+2 A, ale −1 S.' },
+  { ...X, id: 'viperDagger', slot: 'weapon', rarity: 2, name: 'Sztylet Żmii', attack: 1, poisonHit: true, text: '+1 A; każdy cios bohatera zatruwa wroga.' },
+  { ...X, id: 'thunderMaul', slot: 'weapon', rarity: 3, name: 'Młot Gromu', attack: 2, stunFirst: true, text: '+2 A; pierwszy cios bohatera w bitwie ogłusza cel (traci następną aktywację).' },
+  { ...X, id: 'focusCloak', slot: 'armor', rarity: 1, name: 'Płaszcz Skupienia', manaRegen: 1, text: '+1 many na koniec każdej rundy.' },
+  { ...X, id: 'turtleShell', slot: 'armor', rarity: 2, name: 'Skorupa Żółwia', defense: 2, speed: -2, text: 'Obrona 2: każdy cios w bohatera jest o 2 słabszy (ale co najmniej 1); −2 S.' },
+  { ...X, id: 'mirrorMail', slot: 'armor', rarity: 3, name: 'Zbroja Odbicia', hp: 3, spellReflect: true, text: '+3 Ż; pierwszy wrogi czar rzucony w bohatera trafia rzucającego.' },
+  { ...X, id: 'spikedBuckler', slot: 'shield', rarity: 1, name: 'Puklerz z Kolcami', defense: 1, thorns: 1, attack: -1, text: 'Obrona 1; wróg, który trafi bohatera w zwarciu, traci 1 Ż; −1 A.' },
+  { ...X, id: 'heavyBoots', slot: 'boots', rarity: 1, name: 'Ciężkie Buty', defense: 1, speed: -1, text: 'Obrona 1, ale −1 S.' },
+  { ...X, id: 'shadowBoots', slot: 'boots', rarity: 2, name: 'Buty Cienia', speed: 1, rangedDefense: 1, text: '+1 S; ataki z dystansu zadają bohaterowi o 1 mniej (ale co najmniej 1).' },
+];
 
 export const ARTIFACTS: ArtifactDef[] = [
   { id: 'helm1', slot: 'helmet', rarity: 1, name: 'Hełm Dowódcy', supportHp: 1, text: 'Pomocnicy bohatera mają +1 Ż w bitwie.' },
@@ -133,13 +225,38 @@ export const ARTIFACTS: ArtifactDef[] = [
 ];
 
 /** The artifacts that can turn up in a chest, a market or as a trophy of this rarity: set pieces only in the Osada level. */
-export const artifactPool = (state: Pick<GameState, 'kingdom'>, rarity: number): ArtifactDef[] => ARTIFACTS.filter((a) => a.rarity === rarity && (!a.set || Boolean(state.kingdom)));
+export const artifactPool = (state: Pick<GameState, 'kingdom' | 'rules'>, rarity: number): ArtifactDef[] =>
+  (state.rules.experimental ? ALL_ARTIFACTS : ARTIFACTS).filter((a) => a.rarity === rarity && (!a.set || Boolean(state.kingdom)));
+/** Every artifact, the experimental ones too (a worn one is looked up here; the test panel lists them). */
+export const ALL_ARTIFACTS: ArtifactDef[] = [...ARTIFACTS, ...EXPERIMENTAL_ARTIFACTS];
 
 /** How many pieces of the set the hero wears. */
 export const setCount = (hero: Pick<HeroState, 'gear'> | undefined, id: SetId): number => (hero ? gearOf(hero).filter((a) => a.set === id).length : 0);
 /** The sets the hero wears complete (three of three). */
 export const completeSets = (hero: Pick<HeroState, 'gear'> | undefined): SetDef[] => (Object.values(SETS) as SetDef[]).filter((d) => setCount(hero, d.id) >= d.pieces.length);
-export const ARTIFACT_BY_ID: Record<string, ArtifactDef> = Object.fromEntries(ARTIFACTS.map((a) => [a.id, a]));
+export const ARTIFACT_BY_ID: Record<string, ArtifactDef> = Object.fromEntries([...ARTIFACTS, ...EXPERIMENTAL_ARTIFACTS].map((a) => [a.id, a]));
+
+/** The steps of the experimental sets the hero has reached (each step counts once it wears enough pieces). */
+export const setTiers = (hero: Pick<HeroState, 'gear'> | undefined): SetTier[] =>
+  hero?.gear ? (Object.values(EXPERIMENTAL_SETS) as SetDef[]).flatMap((d) => (d.tiers ?? []).filter((t) => setCount(hero, d.id) >= t.count)) : [];
+
+/** What the hero's gear does for its magic (all zero without experimental artifacts). */
+export function gearMagic(hero: Pick<HeroState, 'gear'>): { mana: number; regen: number; power: number; school: Partial<Record<School, number>> } {
+  const out = { mana: 0, regen: 0, power: 0, school: {} as Partial<Record<School, number>> };
+  if (!hero.gear) return out;
+  for (const a of gearOf(hero)) {
+    if (!a.experimental) continue;
+    out.mana += a.mana ?? 0;
+    out.regen += a.manaRegen ?? 0;
+    out.power += a.spellPower ?? 0;
+    if (a.school) out.school[a.school] = (out.school[a.school] ?? 0) + (a.schoolPower ?? 0);
+  }
+  for (const t of setTiers(hero)) {
+    out.mana += t.mana ?? 0;
+    out.power += t.spellPower ?? 0;
+  }
+  return out;
+}
 
 /** How often each rarity turns up (common, rare, legendary), by where the artifact comes from. Provisional: tune with the simulations. */
 export const ARTIFACT_ODDS = {
@@ -188,7 +305,7 @@ export function visitSite(state: GameState, hero: HeroState, tile: Tile): void {
   const name = UNITS[hero.id].name;
   if (site.kind === 'shrine') {
     log(state, 'info', `${name} modli się w kapliczce.`);
-    awardXp(state, hero, SITE.shrineXp, 'kapliczka');
+    awardXp(state, hero, SITE.shrineXp + siteXpBonus(hero), 'kapliczka');
   } else if (site.kind === 'camp') {
     const f = state.factions[hero.faction];
     const fallen = f.supportsDead[0];
@@ -198,7 +315,7 @@ export function visitSite(state: GameState, hero: HeroState, tile: Tile): void {
       log(state, 'info', `${name} wynajmuje najemników: wraca ${UNITS[fallen].name}.`);
     } else {
       log(state, 'info', `${name} zagląda do obozu najemników, ale nikt nie poległ.`);
-      awardXp(state, hero, 1, 'obóz najemników');
+      awardXp(state, hero, 1 + siteXpBonus(hero), 'obóz najemników');
     }
   } else if (state.kingdom) {
     // Level 3: the player chooses what the chest gives, an artifact or gold (kingdom.ts, action chestTake).
@@ -225,13 +342,13 @@ export function drawArtifact(state: GameState, hero: HeroState, odds: readonly n
 }
 
 /** Whether an artifact does anything in a battle (those that only help on the map, like the Trzewiki Trapera, are no use in the arena). */
-const BATTLE_KEYS = ['attack', 'hp', 'speed', 'supportHp', 'thorns', 'vsWounded', 'defense', 'firstHit', 'regen', 'unbound', 'firstStrike', 'cleave', 'rangedDefense', 'lastStand', 'slowAttacker', 'anchor'] as const;
+const BATTLE_KEYS = ['attack', 'hp', 'speed', 'supportHp', 'thorns', 'vsWounded', 'defense', 'firstHit', 'regen', 'unbound', 'firstStrike', 'cleave', 'rangedDefense', 'lastStand', 'slowAttacker', 'anchor', 'spellPower', 'schoolPower', 'mana', 'poisonHit', 'stunFirst', 'spellWard', 'spellReflect', 'spellDampen', 'frail'] as const;
 export const worksInBattle = (a: ArtifactDef): boolean => BATTLE_KEYS.some((k) => Boolean((a as unknown as Record<string, unknown>)[k]));
 
 /** 6 on 6 arena: how often each rarity is offered for the one artifact a hero chooses (common, rare, legendary). */
 export const ARENA_GEAR_ODDS = [55, 35, 10] as const;
 /** The three artifacts a side's hero may choose from in the 6 on 6 arena: of different slots, drawn from the game's seed (never from its own generator). */
-export function arenaGearOffer(state: Pick<GameState, 'kingdom' | 'setup'>, faction: string): string[] {
+export function arenaGearOffer(state: Pick<GameState, 'kingdom' | 'setup' | 'rules'>, faction: string): string[] {
   const rng = new Rng((state.setup.seed ^ 0x4a7e11c3 ^ (({ dawn: 7919, horde: 104729, third: 15485863, fourth: 32452843 } as Record<string, number>)[faction] ?? 104729)) | 0);
   const out: ArtifactDef[] = [];
   for (let guard = 0; out.length < 3 && guard < 80; guard++) {
@@ -386,6 +503,12 @@ export function applyGear(hero: HeroState | undefined, unit: BattleUnit): void {
   const sum = (f: (a: ArtifactDef) => number | undefined) => worn.reduce((s, a) => s + (f(a) ?? 0), 0);
   const defense = sum((a) => a.defense);
   const sets = completeSets(hero);
+  const tiers = setTiers(hero);
+  unit.status.battleAttackBonus += tiers.reduce((s, t) => s + (t.attack ?? 0), 0) * k;
+  unit.status.damageReduction -= sum((a) => a.frail) * k;
+  // A trade artifact never takes the hero below 1 Życie or 1 Atak.
+  unit.maxHp = Math.max(1, unit.maxHp);
+  unit.hp = Math.min(Math.max(1, unit.hp), unit.maxHp);
   const gear: BattleGear = {
     ...(sum((a) => a.regen) ? { regen: sum((a) => a.regen) * (unit.hpScale ?? k) } : {}),
     ...(worn.some((a) => a.unbound) ? { unbound: true as const } : {}),
@@ -402,6 +525,15 @@ export function applyGear(hero: HeroState | undefined, unit: BattleUnit): void {
     ...(sum((a) => a.thorns) ? { thorns: sum((a) => a.thorns) * k } : {}),
     ...(sum((a) => a.vsWounded) ? { vsWounded: sum((a) => a.vsWounded) * k } : {}),
     ...(worn.some((a) => a.firstHit) ? { firstHit: true as const } : {}),
+    // Experimental artifacts and sets.
+    ...(worn.some((a) => a.poisonHit) ? { poisonHit: true as const } : {}),
+    ...(worn.some((a) => a.stunFirst) ? { stunFirst: true as const } : {}),
+    ...(worn.some((a) => a.spellWard) ? { spellWard: true as const } : {}),
+    ...(worn.some((a) => a.spellReflect) ? { spellReflect: true as const } : {}),
+    ...(sum((a) => a.spellDampen) ? { spellDampen: sum((a) => a.spellDampen) } : {}),
+    ...(tiers.some((t) => t.spellRage) ? { spellRage: tiers.reduce((s, t) => s + (t.spellRage ?? 0), 0) * k } : {}),
+    ...(tiers.some((t) => t.killHeal) ? { killHeal: tiers.reduce((s, t) => s + (t.killHeal ?? 0), 0) * (unit.hpScale ?? k) } : {}),
+    ...(tiers.some((t) => t.secondCast) ? { secondCast: true as const } : {}),
   };
   if (Object.keys(gear).length) unit.gear = gear;
 }
@@ -430,9 +562,13 @@ export const gearReveal = (hero: HeroState | undefined) => {
 };
 
 /** What a step onto `tile` costs this hero: the terrain's cost, or 1 everywhere in Trzewiki Trapera (null = impassable). */
-export function heroTileCost(hero: Pick<HeroState, 'gear'> | undefined, tile: Tile): number | null {
+export function heroTileCost(hero: Pick<HeroState, 'gear' | 'windTrail'> | undefined, tile: Tile): number | null {
   const c = tileCost(tile);
-  return c !== null && c > 1 && hero && gearOf(hero).some((a) => a.trapper) ? 1 : c;
+  return c !== null && c > 1 && hero && (hero.windTrail || gearOf(hero).some((a) => a.trapper)) ? 1 : c;
 }
 
-export const gearMoveBonus = (hero: HeroState | undefined) => (hero ? gearOf(hero).reduce((s, a) => s + (a.move ?? 0), 0) : 0);
+export const gearMoveBonus = (hero: HeroState | undefined) => (hero ? gearOf(hero).reduce((s, a) => s + (a.move ?? 0), 0) + setTiers(hero).reduce((s, t) => s + (t.move ?? 0), 0) : 0);
+/** XP on top a shrine or a mercenary camp gives the hero (Strój Pielgrzyma). */
+export const siteXpBonus = (hero: HeroState) => setTiers(hero).reduce((s, t) => s + (t.siteXp ?? 0), 0);
+/** Mana the enemy hero loses at the start of a battle against this hero (Strój Łowcy Czarów). */
+export const manaDrainOf = (hero: HeroState | undefined) => (hero ? setTiers(hero).reduce((s, t) => s + (t.manaDrain ?? 0), 0) : 0);

@@ -179,7 +179,7 @@ export const abilityNum = (u: BattleUnit, key: keyof typeof ABILITY_TIERS): numb
  * with `unboundToo` also whoever wears boots that free from roots and slows (the old artifacts, which never covered poison and curses).
  */
 export const resistsStatus = (state: GameState, u: BattleUnit, unboundToo: boolean): boolean =>
-  Boolean(u.status.immune) || (abilityActive(state) && abilityOf(u) === 'hollow') || (unboundToo && Boolean(u.gear?.unbound));
+  Boolean(u.status.immune) || (abilityActive(state) && abilityOf(u) === 'hollow') || (unboundToo && (Boolean(u.gear?.unbound) || Boolean(u.status.steadfast)));
 
 /** Whether poison does not work on the unit: whoever resists every status, the Opancerzony Niedźwiedź, and the Mangusta Faraona (Odporność na Jad: poison only). */
 export const resistsPoison = (state: GameState, u: BattleUnit): boolean =>
@@ -838,6 +838,13 @@ function beginActivation(state: GameState, unitId: string, moveOnly: boolean) {
     dealDamage(state, u, ABILITY.poisonDamage * scaleOf(state), 'Trucizna');
     if (!u.alive) return endActivation(state);
   }
+  // Piętno Popiołu (experimental magic): the brand burns at the start of the activation.
+  if (u.status.burning) {
+    const burn = u.status.burning;
+    if (--burn.ticks <= 0) delete u.status.burning;
+    dealDamage(state, u, burn.damage, 'Piętno Popiołu');
+    if (!u.alive) return endActivation(state);
+  }
   // Na Swojej Ziemi, Serce Grzybni IV: a unit of the Swarm on its mycelium regains Życie.
   if (b.ground?.length) myceliumHeal(state, u);
   // Korzenie Drzewa: once per battle the Opiekun heals its wounded neighbours.
@@ -1165,7 +1172,26 @@ export function dealDamage(state: GameState, target: BattleUnit, amount: number,
     if (state.battle) (state.battle.heals ??= []).push({ unitId: target.id, amount: target.hp });
     return;
   }
+  // Żar Odrodzenia (experimental magic): the unit stands up once where it stood, with half its Życie.
+  if (target.hp <= 0 && dmg > 0 && target.status.rebirth) {
+    delete target.status.rebirth;
+    target.hp = Math.ceil(target.maxHp / 2);
+    battleFx(state, 'odrodzenie', target.pos);
+    log(state, 'ability', `${unitName(target)} wstaje z żaru (Ż ${target.hp}/${target.maxHp}).`);
+    if (state.battle) (state.battle.heals ??= []).push({ unitId: target.id, amount: target.hp });
+    return;
+  }
   if (target.hp <= 0) {
+    // Krwawa Przysięga (experimental artifacts): the active unit that defeats an enemy regains Życie.
+    const act = state.battle?.activation;
+    const killer = act ? state.battle!.units[act.unitId] : undefined;
+    if (killer?.alive && killer.side !== target.side && killer.gear?.killHeal) {
+      const healed = Math.min(killer.gear.killHeal, killer.maxHp - killer.hp);
+      if (healed > 0) {
+        killer.hp += healed;
+        (state.battle!.heals ??= []).push({ unitId: killer.id, amount: healed });
+      }
+    }
     target.hp = 0;
     target.alive = false;
     const diedOn = cellsOf(target);
@@ -1211,6 +1237,8 @@ export interface DamagePrediction {
   shield: boolean;
   /** Bezcielesna: the first ranged blow passes through the ghost. */
   ghost?: boolean;
+  /** Tafla Jeziora (experimental magic): the ranged blow sinks into the water. */
+  ward?: boolean;
   /** Perłowa Tarcza: damage of this blow the pearl shield soaks up (it is taken off the shield). */
   pearl?: number;
   /** Skorupa: the turtle in its shell takes nothing. */
@@ -1244,6 +1272,8 @@ export function predictDamage(
     dmg = Math.max(0, dmg - abilityNum(bear, 'guardianIgnore') * scaleOf(state));
   }
   if (victim.status.shieldArmed) return { base, victim, damage: 0, bearGuard, hardHead: null, shield: true, lethal: false };
+  // Tafla Jeziora (experimental magic): the next ranged blow sinks into the water.
+  if (victim.status.rangedWard && UNITS[att.defId].attackType === 'ranged') return { base, victim, damage: 0, bearGuard, hardHead: null, shield: false, ward: true, lethal: false };
   // Skorupa: the turtle hidden in its shell takes no damage at all.
   if (victim.status.shelled) return { base, victim, damage: 0, bearGuard, hardHead: null, shield: false, shelled: true, lethal: false };
   // Bezcielesna: the first ranged blow of the battle passes through the ghost.
@@ -1330,6 +1360,12 @@ function resolveAttack(state: GameState, att: BattleUnit, target: BattleUnit, us
   if (p.ghost) {
     victim.abilityUsed = true;
     log(state, 'ability', `${unitName(att)} strzela w ${unitName(victim)}, ale pocisk przelatuje przez widmo (${UNITS[victim.defId].abilityName}).`);
+    recordRoll(state, att, victim, p.base, die, 0);
+    return;
+  }
+  if (p.ward) {
+    delete victim.status.rangedWard;
+    log(state, 'ability', `${unitName(att)} strzela w ${unitName(victim)}, ale pocisk tonie w Tafli Jeziora.`);
     recordRoll(state, att, victim, p.base, die, 0);
     return;
   }
@@ -1615,6 +1651,12 @@ export function battleAttack(state: GameState, targetId: string, useAbility: boo
     if (u.gear?.cleave && u.alive && (!t.alive || t.hp < before)) {
       const other = Object.values(b.units).find((x) => x.alive && x.side !== u.side && x.id !== t.id && !targets.includes(x) && cellsOf(x).some((c) => tCells.some((k) => adjacent(k, c))));
       if (other) dealDamage(state, other, u.gear.cleave, `Fala Ostrza (${unitName(u)})`);
+    }
+    // Experimental artifacts: the Sztylet Żmii poisons with every hit, the Młot Gromu stuns with the first one.
+    if (u.gear?.poisonHit && u.alive && t.alive && t.hp < before && !resistsPoison(state, t)) t.status.poisoned = Math.max(t.status.poisoned ?? 0, ABILITY.poisonTicks);
+    if (u.gear?.stunFirst && u.alive && t.hp < before) {
+      delete u.gear.stunFirst;
+      if (t.alive && !resistsStatus(state, t, true)) t.status.stunned = true;
     }
     // Żniwo Many: every hit of the Lisz takes mana from the enemy hero and mends the Lisz.
     if (ab === 'manaReap' && abilityActive(state) && u.alive && t.hp < before) {

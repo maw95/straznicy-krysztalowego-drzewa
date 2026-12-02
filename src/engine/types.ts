@@ -1,5 +1,7 @@
 import type { SkillId } from './growth';
 import type { SpellId } from './magic';
+/** The light effect sheets of the spells (public/assets/efekty). */
+export type SpellFx = 'czar_bolt' | 'czar_mend' | 'czar_slow' | 'czar_stoneskin' | 'czar_fireball' | 'czar_haste' | 'czar_thunder' | 'czar_curse' | 'czar_shield' | 'czar_inspire';
 import type { HeroType } from './heroTypes';
 import type { SiteKind, Slot } from './sites';
 import type { HexKey } from './hex';
@@ -109,6 +111,11 @@ export interface RulesConfig {
   battleRoundLimit: number;
   /** Experiment (backlog 4.2): units standing between shooter and target block the shot like obstacles. Off by default. */
   unitsBlockSight?: boolean;
+  /**
+   * Experimental content (backlog 96, 97, docs/MAGIA_ZYWIOLOW.md): the schools of magic, the new spells, the fourth level of the mage tower, the school
+   * skills, the new artifacts and sets. Only the simulations (EXPERIMENTAL=1) and the test panel turn it on; no screen of the game sets it.
+   */
+  experimental?: boolean;
   /** Digital ruleset: heroes earn experience, reach levels and choose skills (growth.ts). Off = as before. */
   heroGrowth?: boolean;
   /** Level 3 "Osada": gold, settlements and recruitment (kingdom.ts); needs hero growth. */
@@ -368,6 +375,8 @@ export interface HeroState {
   mana?: number;
   /** 6 on 6 arena, "Bardzo trudny": extra most mana the hero can hold. */
   manaBonus?: number;
+  /** Experimental magic: Szlak Wiatru was cast in this turn (every hex costs the hero 1). */
+  windTrail?: true;
   /** Level 6: Odłamki Pierwotnej Iskry the hero carries (empire.ts). */
   shards?: number;
   /** Level 5: the hero's type (heroTypes.ts): it grows by itself with the levels and switches the hero's speciality on. Missing in every other level. */
@@ -501,6 +510,14 @@ export interface UnitStatus {
   dugIn?: number;
   /** Sidła (third level): the unit that was held by a trap cannot move in its next activation (set when the one it was caught in ends). */
   rootLater?: true;
+  /** Experimental magic. Żar Odrodzenia: when the unit falls it stands up once with half its Życie. */
+  rebirth?: true;
+  /** Piętno Popiołu: activations left in which the unit burns at the start, and how much it loses each time. */
+  burning?: { ticks: number; damage: number };
+  /** Tafla Jeziora: the next ranged blow on the unit does nothing. */
+  rangedWard?: true;
+  /** Serce Góry: immune to slows, roots and stuns to the end of the battle (being moved: `unmovable`). */
+  steadfast?: true;
   /** Ruchoma Twierdza: the round the turret last shot. */
   towerRound?: number;
   /**
@@ -569,6 +586,21 @@ export interface BattleGear {
   anchor?: true;
   /** Supports next to this unit take blows this much weaker (min 1) while it stands. */
   guardAura?: number;
+  /** Experimental artifacts. A hit of the unit poisons the target (Sztylet Żmii). */
+  poisonHit?: true;
+  /** The unit's first hit in the battle stuns the target (Młot Gromu; spent with the blow). */
+  stunFirst?: true;
+  /** The first hostile spell aimed at the unit does nothing (Lustrzany Puklerz), or hits its caster instead (Zbroja Odbicia); spent when it fires. */
+  spellWard?: true;
+  spellReflect?: true;
+  /** Hostile spells aimed at the unit are this much weaker (Kaptur Ciszy). */
+  spellDampen?: number;
+  /** Every hostile spell cast in the battle gives the unit this much Atak (Strój Łowcy Czarów). */
+  spellRage?: number;
+  /** The unit regains this much Życie when it defeats an enemy (Krwawa Przysięga). */
+  killHeal?: number;
+  /** Once per battle a second spell in the same activation (Szaty Kręgu Gwiazd). */
+  secondCast?: true;
 }
 
 export interface BattleUnit {
@@ -624,6 +656,8 @@ export interface Activation {
   hop: number;
   /** Level 5: the hero has cast a spell in this activation (one a turn). */
   spell?: boolean;
+  /** Experimental magic: the first spell cast in this activation (rank III of Wtajemniczenie Powietrza allows a second after a spell of the air). */
+  firstSpell?: SpellId;
   /** Siege: the unit was already hurt by the moat in this activation (it is hurt once, on entering or at the end of its turn). */
   moat?: boolean;
   /** Szalony Skok: the unit has leaped in this activation (its blow is harder). */
@@ -727,9 +761,12 @@ export interface BattleState {
   rolls?: AttackRoll[];
   /** Life a unit regained by itself at the start of its activation (Odrastające Głowy, Bagienne Odrastanie), newest last: the screen shows it apart from the blow that came just before. */
   heals?: Array<{ unitId: string; amount: number }>;
+  /** Experimental magic: heroes that have used their second spell in one activation in this battle, and the sides that have used Przypływ Dusz. */
+  secondCast?: string[];
+  soulTide?: string[];
   /** Jumps over the board (newest last): the screen plays a teleport instead of a walk. `kind`: Król Burzy, Podkop or the Zwój Teleportacji. */
   /** Light effects the screen plays (spells, the siege, a rebirth): `kind` is a sheet of public/assets/efekty, `cell` where it plays. Newest last. */
-  fx?: Array<{ kind: 'czar_bolt' | 'czar_mend' | 'czar_slow' | 'czar_stoneskin' | 'czar_fireball' | 'czar_haste' | 'czar_thunder' | 'czar_curse' | 'czar_shield' | 'czar_inspire' | 'oblezenie_kamien' | 'oblezenie_fosa' | 'odrodzenie'; cell: HexKey }>;
+  fx?: Array<{ kind: SpellFx | 'oblezenie_kamien' | 'oblezenie_fosa' | 'odrodzenie'; cell: HexKey }>;
   teleports?: Array<{ unitId: string; from: HexKey; to: HexKey; kind: 'storm' | 'burrow' | 'scroll' }>;
 }
 
