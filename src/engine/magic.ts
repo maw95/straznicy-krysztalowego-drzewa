@@ -11,7 +11,7 @@ import { revealAround } from './map';
 import type { BattleUnit, GameState, HeroState, SpellFx } from './types';
 import { specialtyOf, typeMana } from './heroTypes';
 import { ELEM, ELEMENTAL_SPELLS, ELEMENTAL_VALUE, OLD_SPELL_SCHOOLS, towerSchoolsOf, type ElementalSpellId, type School } from './spellsElemental';
-import { gearMagic } from './sites';
+import { gearMagic } from './artifactsElemental';
 import { botElemental, castElemental, mapElemental } from './magicElemental';
 
 export type SpellId = 'bolt' | 'mend' | 'slow' | 'stoneskin' | 'fireball' | 'haste' | 'vision' | 'portal' | 'quicken' | 'thunder' | 'curse' | 'shield' | 'inspire' | ElementalSpellId;
