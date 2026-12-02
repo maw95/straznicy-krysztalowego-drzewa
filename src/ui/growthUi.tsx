@@ -6,8 +6,8 @@ import { heroLabel } from '../engine/realm';
 import { useContext, useState } from 'react';
 import { abilityTextFor, FACTION_NAMES, raceOfHero, scaleText, UNITS, type FactionId } from '../engine/data';
 import { HERO_TYPE_NAMES, specialtyOf, TYPE_TEXTS } from '../engine/heroTypes';
-import { BRANCH_OF, isBranch, GROWTH, levelOf, MILESTONE_LEVELS, milestoneText, skillRank, skillText, SKILL_NAMES, xpToNext, type SkillId } from '../engine/growth';
-import { ARTIFACT_BY_ID, gearOf, packOf, passTargets, RARITY_NAMES, ALL_SETS as SETS, setCount, type ArtifactDef, type Slot } from '../engine/sites';
+import { BRANCH_OF, isBranch, GROWTH, LORE_SKILLS, levelOf, MILESTONE_LEVELS, milestoneText, skillRank, skillText, SKILL_NAMES, xpToNext, type SkillId } from '../engine/growth';
+import { ARTIFACT_BY_ID, artifactIconId, gearOf, packOf, passTargets, RARITY_NAMES, ALL_SETS as SETS, setCount, type ArtifactDef, type Slot } from '../engine/sites';
 import type { Action, GameState, HeroState, LogEvent } from '../engine/types';
 import { abilityArt, asset, Ribbon, teamFaction } from './common';
 import { DigitalContext, useScales } from './statScale';
@@ -17,14 +17,14 @@ import { details } from './details';
 /** The painted icon of a skill (public/assets/ikony/umiejetnosci, made with Scenario). */
 export function SkillIcon({ skill, size = 40 }: { skill: SkillId; size?: number }) {
   // A branch (level 5) is drawn with the medal of the skill it finishes.
-  return <img src={asset(`ikony/umiejetnosci/${isBranch(skill) ? BRANCH_OF[skill] : skill}.webp`)} alt="" width={size} height={size} style={{ flex: 'none', display: 'block' }} />;
+  return <img src={asset(`ikony/umiejetnosci/${isBranch(skill) ? BRANCH_OF[skill] : (LORE_SKILLS as string[]).includes(skill) ? 'scholar' : skill}.webp`)} alt="" width={size} height={size} style={{ flex: 'none', display: 'block' }} />;
 }
 
 export const SLOT_NAMES: Record<Slot, string> = { helmet: 'Hełm', weapon: 'Broń', armor: 'Zbroja', shield: 'Tarcza', boots: 'Buty' };
 
 /** The painted icon of an artifact (public/assets/ikony/artefakty); the rim tells the rarity: iron common, silver and sapphire rare, gold and purple legendary. */
 export function ArtifactMedal({ art, size = 40 }: { art: ArtifactDef; size?: number }) {
-  return <img className={`gear-medal r${art.rarity}`} src={asset(`ikony/artefakty/${art.id}.webp`)} alt="" width={size} height={size} style={{ flex: 'none', display: 'block' }} />;
+  return <img className={`gear-medal r${art.rarity}`} src={asset(`ikony/artefakty/${artifactIconId(art)}.webp`)} alt="" width={size} height={size} style={{ flex: 'none', display: 'block' }} />;
 }
 
 /** The window an artifact opens under the right mouse button (or a long touch): name, slot, rarity, set and the full text. No hooks: the details layer renders it outside the contexts. */

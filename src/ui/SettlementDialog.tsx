@@ -11,7 +11,8 @@ import { ARTIFACT_BY_ID, packOf, RARITY_NAMES, ALL_SETS as SETS } from '../engin
 import { ARCHETYPE_NAMES, archetypeOf, commanderOf, fallenOf, freeCommanders, heroLabel, mayRansom, ransomPrice, REALM } from '../engine/realm';
 import { levelOf } from '../engine/growth';
 import { FACTION_MECHANICS, mayBuildSpark, shardsOf, shardTotal, SPARK_NAMES, SPARK_TEXTS } from '../engine/empire';
-import { MAGIC, manaOf, maxMana, SPELLS, teachableSpells } from '../engine/magic';
+import { MAGIC, manaOf, maxMana, SPELLS, teachableSpells, spellIconId, towerSchools } from '../engine/magic';
+import { SCHOOL_NAMES } from '../engine/spellsElemental';
 import type { Action, GameState } from '../engine/types';
 import { asset, COMPACT_QUERY, Modal, Portrait, Ribbon, teamFaction, useMedia } from './common';
 import { ArtifactMedal } from './growthUi';
@@ -287,13 +288,14 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
       const teach = teachableSpells(state, s);
       return (
         <div data-panel="magic" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          {state.rules.experimental && <span data-tower-schools style={{ fontSize: 14, color: '#6B4A22' }}>Szkoły tej wieży: <b>{towerSchools(state, s.id).map((x) => SCHOOL_NAMES[x]).join(', ')}</b> (i czary ogólne).</span>}
           {buyer ? <span style={{ fontSize: 14, color: '#6B4A22' }}>Uczy się {heroLabel(buyer)} (bohater, którego jest tura). Mana: <b data-mana>{manaOf(buyer)}</b> / {maxMana(buyer)}, wraca po {MAGIC.regen} na rundę.</span> : <i>Czarów uczy się bohater w swojej turze.</i>}
           {teach.map((id) => {
             const known = Boolean(buyer?.spells?.includes(id));
             const cost = spellPrice(id);
             return (
               <div key={id} style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
-                <img src={asset(`ikony/czary/${id}.webp`)} alt="" width={46} height={46} />
+                <img src={asset(`ikony/czary/${spellIconId(id)}.webp`)} alt="" width={46} height={46} />
                 <div style={{ flex: 1, fontSize: 15, lineHeight: 1.25 }}>
                   <b>{SPELLS[id].name}</b> <span style={{ fontSize: 13, color: '#6B4A22' }}>krąg {SPELLS[id].circle} · mana {SPELLS[id].mana} · {SPELLS[id].where === 'map' ? 'na mapie' : 'w bitwie'}</span>
                   <div><RuleText text={SPELLS[id].text} /></div>

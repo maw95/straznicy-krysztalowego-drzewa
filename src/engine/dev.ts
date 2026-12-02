@@ -10,7 +10,7 @@ import { awardXp } from './growth';
 import { arenaObstacles } from './arenaLayout';
 import { seeHex, tileCost } from './map';
 import { ARTIFACT_BY_ID, giveArtifact } from './sites';
-import { SPELL_IDS, type SpellId } from './magic';
+import { ALL_SPELL_IDS, SPELL_IDS, SPELLS, type SpellId } from './magic';
 import { BUILDING_NAMES, buildingsFor, recruitsOf, type BuildingId } from './kingdom';
 import { shardTotal } from './empire';
 import type { GameState, HeroState } from './types';
@@ -20,6 +20,14 @@ const heroOf = (state: GameState, heroId: string): HeroState => {
   if (!h) throw new Error(`Nie ma bohatera: ${heroId}.`);
   return h;
 };
+
+/**
+ * Experimental content (backlog 96, 97, docs/MAGIA_ZYWIOLOW.md) in this test game: the schools of magic, the new spells, the fourth tower level, the
+ * school skills, the new artifacts and sets. Only the panel and the simulations turn it on.
+ */
+export function enableExperimental(state: GameState): void {
+  state.rules = { ...state.rules, experimental: true };
+}
 
 /** Gold and resources of a faction (what is missing in `what` stays). */
 export function setResources(state: GameState, faction: TeamId, what: { gold?: number; wood?: number; ore?: number; dust?: number }): void {
@@ -43,7 +51,7 @@ export function setHeroLevel(state: GameState, heroId: string, level: number): v
 
 /** The hero knows this spell (the mage tower is not needed) and has full mana. */
 export function learnSpell(state: GameState, heroId: string, spell: SpellId): void {
-  if (!SPELL_IDS.includes(spell)) throw new Error(`Nie ma czaru: ${spell}.`);
+  if (!ALL_SPELL_IDS.includes(spell)) throw new Error(`Nie ma czaru: ${spell}.`);
   const h = heroOf(state, heroId);
   h.spells = [...new Set([...(h.spells ?? []), spell])];
   delete h.mana;
@@ -82,7 +90,7 @@ export function buildEverything(state: GameState, faction: TeamId, variant = 0):
   if (!state.kingdom) throw new Error('Osady są od poziomu IV.');
   for (const s of Object.values(state.kingdom.settlements)) {
     if (s.owner !== faction) continue;
-    for (const b of buildingsFor(state, faction)) if (b !== 'spark') s.buildings[b] = Math.min(BUILDING_NAMES[b].length, b === 'magic' ? 3 : b === 'shrine' || b === 'bloodPit' || b === 'hoofStone' || b === 'barrow' || b === 'shieldHall' || b === 'frostPalace' || b === 'trapWorkshop' || b === 'mirageHall' || b === 'myceliumHeart' || b === 'tideTemple' ? 4 : 2);
+    for (const b of buildingsFor(state, faction)) if (b !== 'spark') s.buildings[b] = Math.min(BUILDING_NAMES[b].length, b === 'magic' ? (state.rules.experimental ? 4 : 3) : b === 'shrine' || b === 'bloodPit' || b === 'hoofStone' || b === 'barrow' || b === 'shieldHall' || b === 'frostPalace' || b === 'trapWorkshop' || b === 'mirageHall' || b === 'myceliumHeart' || b === 'tideTemple' ? 4 : 2);
    }
   // Level 6: a dwelling for every unit tier (the first unit of each tier; `variant` 1 picks the second, to see the other pictures).
   if (state.rules.empire) {
@@ -170,6 +178,19 @@ export const DEV_SCENES: DevScene[] = [
   chestScene(1),
   chestScene(6),
   chestScene(12),
+  {
+    id: 'elementalBook',
+    label: 'Nowe czary żywiołów w bitwie (eksperyment)',
+    hint: 'Włącza magię eksperymentalną; bohater na 8. poziomie zna wszystkie czary bitewne (nowe też) i ma pełną manę; zaczyna się walka z neutralnymi.',
+    needs: 'realm',
+    run: (state) => {
+      enableExperimental(state);
+      const h = mainHero(state);
+      for (const id of ALL_SPELL_IDS) if (SPELLS[id].where === 'battle') learnSpell(state, h.id, id);
+      setHeroLevel(state, h.id, 8);
+      return fightNeutral(state, 0);
+    },
+  },
   {
     id: 'spellbook',
     label: 'Księga czarów w bitwie',

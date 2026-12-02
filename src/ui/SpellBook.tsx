@@ -1,7 +1,7 @@
 // The "Magia" button next to "Skarby" in a battle and the window with all the hero's battle spells (those the mana does not reach are greyed out).
 
 import { scaleText } from '../engine/data';
-import { manaOf, maxMana, SPELLS, type SpellId } from '../engine/magic';
+import { manaOf, maxMana, SPELLS, type SpellId, spellCost, spellIconId } from '../engine/magic';
 import type { GameState, HeroState } from '../engine/types';
 import { asset } from './common';
 import { details } from './details';
@@ -54,13 +54,13 @@ export function SpellBookDialog({ state, hero, castable, onPick, onClose }: { st
   useEscapeClose(onClose);
   const slot = (id: SpellId) => {
     const ok = castable.includes(id);
-    const why = ok ? undefined : cast ? 'W tej aktywacji czar już rzucono.' : mana < SPELLS[id].mana ? `Za mało many (potrzeba ${SPELLS[id].mana}).` : 'Teraz nie można go rzucić.';
+    const why = ok ? undefined : cast ? 'W tej aktywacji czar już rzucono.' : mana < spellCost(hero, id) ? `Za mało many (potrzeba ${spellCost(hero, id)}).` : 'Teraz nie można go rzucić.';
     return (
-      <button key={id} className={`slot spell-slot ${ok ? '' : 'off'}`} data-spell={id} data-spell-row={id} aria-disabled={!ok} aria-label={`${SPELLS[id].name}, koszt ${SPELLS[id].mana} many`} onClick={() => ok && onPick(id)} {...details(() => <SpellDetails state={state} id={id} why={why} />)}>
-        <span className="slot-icon-wrap"><img src={asset(`ikony/czary/${id}.webp`)} alt="" /></span>
+      <button key={id} className={`slot spell-slot ${ok ? '' : 'off'}`} data-spell={id} data-spell-row={id} aria-disabled={!ok} aria-label={`${SPELLS[id].name}, koszt ${spellCost(hero, id)} many`} onClick={() => ok && onPick(id)} {...details(() => <SpellDetails state={state} id={id} why={why} />)}>
+        <span className="slot-icon-wrap"><img src={asset(`ikony/czary/${spellIconId(id)}.webp`)} alt="" /></span>
         <span className="spell-text">
           <span className="slot-name">{SPELLS[id].name}</span>
-          <span className="spell-cost" data-spell-cost>Koszt: {SPELLS[id].mana}<ManaIcon /></span>
+          <span className="spell-cost" data-spell-cost>Koszt: {spellCost(hero, id)}<ManaIcon /></span>
         </span>
       </button>
     );

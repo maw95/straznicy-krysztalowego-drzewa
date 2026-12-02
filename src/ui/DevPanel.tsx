@@ -4,9 +4,9 @@
 import { useState } from 'react';
 import { FACTION_NAMES, ITEMS, UNITS, type ItemKind } from '../engine/data';
 import { activeHero } from '../engine/game';
-import { ARTIFACTS } from '../engine/sites';
-import { SPELL_IDS } from '../engine/magic';
-import { addUnit, buildEverything, DEV_SCENES, fightNeutral, giveAllShards, giveArtifactTo, giveTreasure, giveXp, learnSpell, reviveAll, revealAll, setHeroLevel, setResources } from '../engine/dev';
+import { ALL_ARTIFACTS } from '../engine/sites';
+import { ALL_SPELL_IDS, SPELL_IDS } from '../engine/magic';
+import { addUnit, buildEverything, DEV_SCENES, enableExperimental, fightNeutral, giveAllShards, giveArtifactTo, giveTreasure, giveXp, learnSpell, reviveAll, revealAll, setHeroLevel, setResources } from '../engine/dev';
 import { RECRUITS } from '../engine/kingdom';
 import { raceOf } from '../engine/teams';
 import type { GameState } from '../engine/types';
@@ -23,7 +23,7 @@ export function DevPanel({ game, onChange, onClose }: { game: GameState; onChang
   const race = raceOf(game, faction);
   const [gold, setGold] = useState(99);
   const [level, setLevel] = useState(5);
-  const [artifact, setArtifact] = useState(ARTIFACTS[0].id);
+  const [artifact, setArtifact] = useState(ALL_ARTIFACTS[0].id);
   const [treasure, setTreasure] = useState<ItemKind>('heal');
   const [unit, setUnit] = useState(RECRUITS[race][0].id);
   const run = (what: string, fn: (s: GameState) => GameState | void) => {
@@ -73,11 +73,12 @@ export function DevPanel({ game, onChange, onClose }: { game: GameState; onChang
         <input type="number" min={1} max={10} value={level} onChange={(e) => setLevel(Number(e.target.value))} style={{ width: 50 }} aria-label="Poziom" />
         <button className="btn" style={btn} data-dev="level" disabled={!hero} onClick={() => run('Poziom ustawiony', (s) => setHeroLevel(s, hero!.id, level))}>Ustaw poziom</button>
         <button className="btn" style={btn} data-dev="xp" disabled={!hero || !game.rules.heroGrowth} title="Dodaje 2 PD tak, jakby bohater wygrał walkę" onClick={() => run('PD dodane', (s) => giveXp(s, hero!.id, 2))}>+2 PD</button>
-        <button className="btn" style={btn} data-dev="spells" disabled={!hero || !game.rules.realm} onClick={() => run('Wszystkie czary', (s) => SPELL_IDS.forEach((id) => learnSpell(s, hero!.id, id)))}>Wszystkie czary</button>
+        <button className="btn" style={btn} data-dev="spells" disabled={!hero || !game.rules.realm} onClick={() => run('Wszystkie czary', (s) => (s.rules.experimental ? ALL_SPELL_IDS : SPELL_IDS).forEach((id) => learnSpell(s, hero!.id, id)))}>Wszystkie czary</button>
+        <button className="btn" style={btn} data-dev="experimental" disabled={Boolean(game.rules.experimental)} title="Magia żywiołów, nowe czary, artefakty i zestawy (docs/MAGIA_ZYWIOLOW.md): tylko w tej grze testowej" onClick={() => run('Magia eksperymentalna włączona', (s) => enableExperimental(s))}>{game.rules.experimental ? 'Eksperyment włączony' : 'Włącz eksperyment'}</button>
       </div>
       <div style={row}>
         <select value={artifact} onChange={(e) => setArtifact(e.target.value)} style={{ maxWidth: 200 }} aria-label="Artefakt">
-          {ARTIFACTS.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
+          {ALL_ARTIFACTS.map((a) => <option key={a.id} value={a.id}>{a.name}{a.experimental ? ' (eksperyment)' : ''}</option>)}
         </select>
         <button className="btn" style={btn} data-dev="artifact" disabled={!hero || !game.rules.heroGrowth} onClick={() => run('Artefakt dany', (s) => giveArtifactTo(s, hero!.id, artifact))}>Daj</button>
       </div>

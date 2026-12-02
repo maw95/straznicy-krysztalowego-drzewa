@@ -236,6 +236,10 @@ export const setCount = (hero: Pick<HeroState, 'gear'> | undefined, id: SetId): 
 export const completeSets = (hero: Pick<HeroState, 'gear'> | undefined): SetDef[] => (Object.values(SETS) as SetDef[]).filter((d) => setCount(hero, d.id) >= d.pieces.length);
 export const ARTIFACT_BY_ID: Record<string, ArtifactDef> = Object.fromEntries([...ARTIFACTS, ...EXPERIMENTAL_ARTIFACTS].map((a) => [a.id, a]));
 
+/** The icon of an artifact (public/assets/ikony/artefakty): an experimental one has no picture yet and borrows the one of an old artifact of its slot and rarity (backlog 2a). */
+const STAND_IN_ICON: Record<Slot, [string, string, string]> = { helmet: ['helm1', 'scoutCrown', 'giantHelm'], weapon: ['blade1', 'hunterBlade', 'blade2'], armor: ['mail1', 'thornMail', 'mail2'], shield: ['buckler', 'watchShield', 'treeAegis'], boots: ['boots1', 'trapperBoots', 'boots2'] };
+export const artifactIconId = (art: ArtifactDef): string => (art.experimental ? STAND_IN_ICON[art.slot][art.rarity - 1] : art.id);
+
 /** The steps of the experimental sets the hero has reached (each step counts once it wears enough pieces). */
 export const setTiers = (hero: Pick<HeroState, 'gear'> | undefined): SetTier[] =>
   hero?.gear ? (Object.values(EXPERIMENTAL_SETS) as SetDef[]).flatMap((d) => (d.tiers ?? []).filter((t) => setCount(hero, d.id) >= t.count)) : [];

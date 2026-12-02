@@ -3,7 +3,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { MAX_HEX_W, useMapZoom } from './mapZoom';
 import { awaitsRansom, heroLabel, mayRansom, ransomPrice } from '../engine/realm';
 import { shardsOf, shardTotal } from '../engine/empire';
-import { MAGIC, manaOf, maxMana, portalTarget, SPELLS } from '../engine/magic';
+import { MAGIC, manaOf, maxMana, portalTarget, SPELLS, spellIconId } from '../engine/magic';
 import { FACTION_NAMES, itemDef, UNITS, type FactionId, type ItemKind, type TeamId } from '../engine/data';
 import { activeHero, heroesAt, hordeMayFightGuardian, isChildHero, legalHeroMoves, moveAllowance, moveBreakdown, reviveSpots, sneakMoves, gateMoves, switchTargets } from '../engine/game';
 import { HeroGrowth, HeroSheet, PackDialog, XpIcon } from './growthUi';
@@ -632,7 +632,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
               <div data-map-spells style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', fontSize: 14 }}>
                 {hero.spells!.filter((id) => SPELLS[id].where === 'map').map((id) => (
                     <button key={id} className="btn plate parch" data-map-spell={id} disabled={manaOf(hero) < SPELLS[id].mana || (id === 'portal' && !portalTarget(state, hero))} title={`${SPELLS[id].name} (mana ${SPELLS[id].mana}): ${SPELLS[id].text}`} onClick={() => { sfx.play(id === 'portal' ? 'portal' : 'magic_cast'); onAction({ type: 'mapSpell', spell: id }); }} style={{ padding: 2, display: 'flex', alignItems: 'center', gap: 4 }}>
-                      <img src={asset(`ikony/czary/${id}.webp`)} alt="" width={30} height={30} />
+                      <img src={asset(`ikony/czary/${spellIconId(id)}.webp`)} alt="" width={30} height={30} />
                       <span style={{ paddingRight: 4 }}>{SPELLS[id].name}</span>
                     </button>
                   ))}

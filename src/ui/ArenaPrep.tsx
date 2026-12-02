@@ -8,7 +8,7 @@ import { ARENA_PICKS, FACTION_NAMES, itemDef, UNITS, type TeamId, type ItemKind 
 import { isDigital, type GameState } from '../engine/types';
 import { asset, Frame, Portrait, Ribbon, sideRing, teamFaction } from './common';
 import { ARTIFACT_BY_ID, RARITY_NAMES } from '../engine/sites';
-import { ARENA_SPELL_PICKS, ARENA_SPELL_POOL, SPELLS, type SpellId } from '../engine/magic';
+import { ARENA_SPELL_PICKS, ARENA_SPELL_POOL, SPELLS, type SpellId, spellIconId } from '../engine/magic';
 
 import { ArtifactMedal, SLOT_NAMES } from './growthUi';
 import { TreasureCard } from './TreasureCard';
@@ -145,7 +145,7 @@ export function SpellPickDialog({ state, faction, onPick }: { state: GameState; 
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center' }}>
           {ARENA_SPELL_POOL.map((id) => (
             <button key={id} className="btn plate parch" data-spell-offer={id} aria-pressed={chosen.includes(id)} onClick={() => toggle(id)} style={{ width: 250, padding: 10, display: 'flex', gap: 10, alignItems: 'flex-start', textAlign: 'left', boxShadow: chosen.includes(id) ? '0 0 0 3px #9EE4FF, 0 0 18px #9EE4FF' : undefined }}>
-              <img src={asset(`ikony/czary/${id}.webp`)} alt="" width={56} height={56} style={{ flex: 'none', borderRadius: '50%' }} />
+              <img src={asset(`ikony/czary/${spellIconId(id)}.webp`)} alt="" width={56} height={56} style={{ flex: 'none', borderRadius: '50%' }} />
               <span style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                 <b style={{ fontSize: 18 }}>{SPELLS[id].name}</b>
                 <span style={{ fontSize: 13, color: '#5A3A8C', fontWeight: 700 }}>Koszt: {SPELLS[id].mana} many · krąg {SPELLS[id].circle}</span>

@@ -141,8 +141,28 @@ Czary-wymiany (zysk jednej cechy kosztem innej) można rzucać na sojusznika i n
 | Ciężkie Buty | buty | zwykły | Obrona 1, −1 S. |
 | Buty Cienia | buty | rzadki | +1 S; ataki z dystansu w bohatera −1. |
 
-## 4. Jak to sprawdzać
-- `EXPERIMENTAL=1` w symulacjach (Królestwo i Imperium, czyli tam, gdzie jest magia). Raport: ile razy bot rzucił
-  każdy czar, jak często nosi dany artefakt, procent zwycięstw z flagą i bez.
-- Panel testowy (`?dev=1`): nauka dowolnego czaru, dowolny artefakt.
+## 4. Pierwsze pomiary (2.12.2026)
+
+**`make sim-czary GAMES=300`** (bohater poziomu 5 zna jeden czar, wróg żadnego; 600 bitew na czar, obie strony; 0 = bez wpływu):
+- Najmocniejsze: Wiązka Iskier +17,7 pkt % (za mocna jak na krąg 2), Grom +12,3, Kryształowa Cytadela +10,8, Magiczny Pocisk +10,7,
+  Rój Iskier +10,7, Kula Ognia +10,3, Nawałnica +10,2, Gniew Słońca +9,8, Szronowy Oddech +9,3, Piętno Popiołu +9,2.
+- Czwarty krąg kosztuje 5–6 many, więc bohater z 8 manami rzuca go raz na bitwę i zyskuje tyle co z Magicznego Pocisku rzucanego 4 razy:
+  do decyzji, czy krąg IV ma być mocniejszy, czy tańszy.
+- Bot ich nie rzuca (0 rzutów): Lekki Krok, Podmuch, Zew Wiatru, Tafla Jeziora, a ze starych Zryw i Spowolnienie (bot nie ma dla nich reguły).
+  Bez wpływu mimo rzutów: Uścisk Korzeni, Wyssanie Many (wróg w tym teście nie zna czarów), Wicher Natarcia, Dwa Wichry, Klątwa.
+- Powietrze wypada najsłabiej z żywiołów (poza Wiązką Iskier): kandydat do wzmocnienia.
+
+**`make sim-magia GAMES=240`** (całe partie Imperium, te same partie bez i z eksperymentem): boty mało korzystają z magii na mapie (średnio
+2,8 znanego czaru na wszystkich bohaterów na koniec, wieży poz. 4 nie budują: brak złota i Pyłu w 15 rundach). Nowe artefakty trafiają do
+bohaterów (po 0,1–0,2 każdego na partię). Wpływ na wyniki frakcji jest w granicach szumu przy tej liczbie partii.
+
+**Znane braki przed włączeniem:** teksty „1 punkcie obrażeń” i „2 punkty obrażeń” nie przeliczają się na skalę bitwy (stary Grom ma ten
+sam problem); okno wieży na 4. poziomie pokazuje nazwę Arcywieży (nazwy poziomów są w `BUILDING_NAMES`, eksperyment ich nie zmienia);
+brak EN dla nowych tekstów; ikony zastępcze (BACKLOG 2a).
+
+## 5. Jak to sprawdzać
+- `make sim-czary` (wartość każdego czaru w bitwie), `make sim-magia` (całe partie bez i z eksperymentem), a w innych symulacjach
+  `EXPERIMENTAL=1` (`scripts/sim/core.ts`, `raport-frakcji.ts`, `botLevels.ts`).
+- Panel testowy (`?dev=1`): przycisk „Włącz eksperyment”, scena „Nowe czary żywiołów w bitwie”, wszystkie artefakty na liście;
+  sprawdzenie kliknięć: `npx tsx scripts/browser/czary-eksperyment.ts`.
 - Do zrobienia przed włączeniem w grze: ikony (Scenario), tłumaczenie EN, instrukcja PL/EN, strojenie liczb.
