@@ -10,7 +10,7 @@ OPTIONS ?= full
 BATTLE ?= arena
 
 .DEFAULT_GOAL := help
-.PHONY: placeholders frakcja-lista help install dev build preview test test-engine test-ui test-slow test-watch typecheck check sim sim-all sim-matrix sim-battles sim-kraken sim-bossy sim-supports sim-arena sim-tabele sim-trudnosc sim-krolestwo sim-nowe sim-diagnoza raport-frakcji report zgloszenia modele figurki druk silnik clean
+.PHONY: placeholders frakcja-lista help install dev build preview test test-engine test-ui test-slow test-watch typecheck check sim sim-all sim-matrix sim-battles sim-kraken sim-bossy sim-supports sim-arena sim-tabele sim-trudnosc sim-krolestwo sim-magia sim-czary sim-nowe sim-diagnoza raport-frakcji report zgloszenia modele figurki druk silnik clean
 
 help: ## Lista komend
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[33m%-12s\033[0m %s\n", $$1, $$2}'
@@ -110,6 +110,12 @@ sim-nowe: node_modules ## G2 nowych frakcji: macierz 14 par (Stada, Umarli, Klan
 DIAG_GOALS := control,conquest
 sim-diagnoza: node_modules ## Diagnoza mechanik frakcji (liczniki z partii botów, 21 par), np. make sim-diagnoza GAMES=500 FORCE=3 OUT=.tmp/f3.json; raport: node --import tsx scripts/sim/diagnoza.ts --report .tmp/f3.json
 	DIAG_FORCE=$(or $(FORCE),0) node --import tsx scripts/sim/diagnoza.ts $(or $(GAMES),200) $(or $(GOALS),$(DIAG_GOALS)) $(or $(PAIRS),all) $(or $(OUT),.tmp/diagnoza.json)
+
+sim-magia: node_modules ## Magia eksperymentalna w całych partiach (backlog 96, 97): te same partie bez i z nowymi czarami i artefaktami, np. make sim-magia GAMES=240
+	node --import tsx scripts/sim/magia.ts $(or $(GAMES),240)
+
+sim-czary: node_modules ## Wartość każdego czaru w bitwie bohaterów (z magią eksperymentalną), np. make sim-czary GAMES=300 LEVEL=5
+	node --import tsx scripts/sim/czary.ts $(or $(GAMES),300) $(or $(LEVEL),5)
 
 sim-krolestwo: node_modules ## Poziom 3: % wygranych Przymierza i ekonomia botów (rekruci, osady, złoto), np. make sim-krolestwo GAMES=80 SIZES=short,medium
 	node --import tsx scripts/sim/kingdom.ts $(or $(GAMES),40) $(or $(SIZES),short,medium,long)

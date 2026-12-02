@@ -49,6 +49,7 @@ export function levelSetup(objective: ObjectiveId, mapSize: MapSize, level: BotL
     ...(at >= 3 ? { economy: true } : {}),
     ...(at >= 4 ? { realm: true } : {}),
     ...(at >= 5 ? { empire: true } : {}),
+    ...(process.env.EXPERIMENTAL ? { experimental: true } : {}),
   };
   return { setup: { mode: 'pvp', mapSize, battleMode: base.battleMode, seed, seats: [seat('dawn'), seat('horde')], rules, seatLevels: true }, proxy };
 }

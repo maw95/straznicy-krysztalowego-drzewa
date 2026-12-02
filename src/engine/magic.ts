@@ -435,7 +435,7 @@ export function botSpell(state: GameState): { spell: SpellId; targetId: string }
   // Experimental magic: the new spells are scored apart; one worth more than the old choice below is cast instead.
   if (can.some((id) => SPELLS[id].experimental)) {
     const pick = botElemental(state);
-    if (pick && (pick.score >= 4 || !botSpellOld(state, can))) return { spell: pick.spell, targetId: pick.targetId };
+    if (pick && (pick.score >= 2.5 || !botSpellOld(state, can))) return { spell: pick.spell, targetId: pick.targetId };
   }
   return botSpellOld(state, can);
 }

@@ -1358,6 +1358,14 @@ export function botPurchase(state: GameState, f: TeamId, s: Settlement): Action 
   if (state.rules.economy && buildingLevel(s, 'forge') === 1 && forgeLevel(state, f) === 1 && buildable('forge')) return { type: 'kingdomBuild', settlementId: id, building: 'forge' };
   // Level 5: a tavern on own land, once the barracks stand (a second hero is worth more than the last buildings).
   if (state.rules.realm && own && s.buildings.barracks >= 1 && buildingLevel(s, 'tavern') < 1 && !settlementsOf(state, f).some((x) => buildingLevel(x, 'tavern') >= 1) && buildable('tavern')) return { type: 'kingdomBuild', settlementId: id, building: 'tavern' };
+  // Experimental magic: a second tower elsewhere (it teaches two other schools), and the best tower raised level by level up to the Kryształowa Iglica
+  // as the game goes on, with a reserve of gold kept for recruits.
+  const wantTower = towerWanted(state, f, s);
+  if (wantTower && s.buildings.hospital < 1 && buildable('hospital') && canPay(state, f, { ...buildCost(state, s, 'hospital')!, gold: buildCost(state, s, 'hospital')!.gold + 2 })) return { type: 'kingdomBuild', settlementId: id, building: 'hospital' };
+  if (wantTower && buildable('magic')) {
+    const price = buildCost(state, s, 'magic');
+    if (price && canPay(state, f, { ...price, gold: price.gold + 3 })) return { type: 'kingdomBuild', settlementId: id, building: 'magic' };
+  }
   // Level 5: one mage tower for the faction, and its upgrade once there is Gwiezdny Pył to spare.
   if (state.rules.realm && own && s.buildings.barracks >= 1 && !settlementsOf(state, f).some((x) => x.id !== s.id && buildingLevel(x, 'magic') >= 1) && buildCost(state, s, 'magic') && buildable('magic')) return { type: 'kingdomBuild', settlementId: id, building: 'magic' };
   // Level 6: the faction's own buildings, after the recruits and the economy (an early mechanic building cost the bots games: backlog 105). Among them the
@@ -1386,6 +1394,19 @@ export function botPurchase(state: GameState, f: TeamId, s: Settlement): Action 
 }
 
 /**
+ * Experimental magic: whether a bot wants the mage tower of this settlement built or raised: the first tower at once, a second one elsewhere (it
+ * teaches two other schools) once the first has level 2, the best tower raised level by level up to the Kryształowa Iglica as the game goes on.
+ */
+function towerWanted(state: GameState, f: TeamId, s: Settlement): boolean {
+  if (!state.rules.realm || !state.rules.experimental || s.land !== f || s.buildings.barracks < 1) return false;
+  const towers = settlementsOf(state, f).filter((x) => buildingLevel(x, 'magic') >= 1);
+  const best = Math.max(0, ...towers.map((x) => buildingLevel(x, 'magic')));
+  const level = buildingLevel(s, 'magic');
+  if (level === 0) return towers.length === 0 || (towers.length < 2 && best >= 2);
+  return level === best && level < Math.min(4, 1 + Math.floor(state.round / 4));
+}
+
+/**
  * Level 4: a bot that sits on gold while a building waits for one resource buys that resource (one unit an action). It keeps the gold of the
  * building itself and never trades in a round in which it has already built.
  */
@@ -1407,6 +1428,7 @@ function botTrade(state: GameState, f: TeamId, s: Settlement): Action | null {
   }
   if (own && s.buildings.barracks === 1) wanted.push('barracks');
   if (buildingLevel(s, 'forge') === 1) wanted.push('forge');
+  if (towerWanted(state, f, s)) wanted.push(s.buildings.hospital < 1 ? 'hospital' : 'magic');
   for (const b of wanted) {
     const buy = tradeToward(state, f, s, b);
     if (buy) return buy;

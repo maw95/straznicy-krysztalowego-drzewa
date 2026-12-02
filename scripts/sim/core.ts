@@ -73,6 +73,8 @@ export function setupWith(size: MapSize, table: Table, options: Option[], seed: 
   if (process.env.SIM_OBJECTIVE === 'conquest') rules.objective = 'conquest';
   // SIM_GROWTH=1: hero growth (experience, levels, skills).
   if (process.env.SIM_GROWTH) rules.heroGrowth = true;
+  // EXPERIMENTAL=1: the experimental content (backlog 96, 97: elemental magic, new spells and artifacts).
+  if (process.env.EXPERIMENTAL) rules.experimental = true;
   const mapShape = ['rectangle', 'ring', 'islands', 'custom'].includes(process.env.SIM_SHAPE ?? '') ? (process.env.SIM_SHAPE as 'rectangle' | 'ring' | 'islands' | 'custom') : undefined;
   return { mode, mapSize: size, ...(mapShape ? { mapShape, ...(process.env.SIM_MAP ? { customMapId: process.env.SIM_MAP } : {}) } : {}), battleMode: options.includes('board') ? 'board' : base.battleMode, seed, seats, rules };
 }

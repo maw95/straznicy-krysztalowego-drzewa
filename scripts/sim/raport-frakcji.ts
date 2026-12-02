@@ -53,7 +53,7 @@ const AT = TIER_ORDER.indexOf(TIER);
 if (AT < 1) throw new Error(`SIM_TIER: ${TIER}? (są: ${TIER_ORDER.slice(1).join(', ')})`);
 const TIER_NAME: Record<string, string> = { expedition: 'Wyprawa', kingdom: 'Osada', economy: 'Księstwo', realm: 'Królestwo', empire: 'Imperium' };
 /** The rule switches of the level (presets.ts resolveTier). */
-const TIER_RULES = { heroGrowth: true, ...(AT >= 2 ? { kingdom: true } : {}), ...(AT >= 3 ? { economy: true } : {}), ...(AT >= 4 ? { realm: true } : {}), ...(AT >= 5 ? { empire: true } : {}) };
+const TIER_RULES = { heroGrowth: true, ...(AT >= 2 ? { kingdom: true } : {}), ...(AT >= 3 ? { economy: true } : {}), ...(AT >= 4 ? { realm: true } : {}), ...(AT >= 5 ? { empire: true } : {}), ...(process.env.EXPERIMENTAL ? { experimental: true } : {}) };
 const goalOnTier = (g: Goal) => (g === 'relic' ? AT >= 5 : g === 'conquest' ? AT >= 3 : true);
 /** SIM_GOALS and SIM_FACTIONS (comma separated) change the goals of the games and the factions of the table. Boss and Artifact: SIM_FACTIONS=dawn,horde. */
 const GOALS = ((process.env.SIM_GOALS?.split(',') ?? ['control', 'conquest']) as Goal[]).filter(goalOnTier);
