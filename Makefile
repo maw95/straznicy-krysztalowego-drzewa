@@ -10,7 +10,7 @@ OPTIONS ?= full
 BATTLE ?= arena
 
 .DEFAULT_GOAL := help
-.PHONY: placeholders frakcja-lista help install dev build preview test test-engine test-ui test-slow test-watch typecheck check sim sim-all sim-matrix sim-battles sim-kraken sim-bossy sim-supports sim-arena sim-tabele sim-trudnosc sim-krolestwo sim-magia sim-czary sim-nowe sim-diagnoza raport-frakcji report zgloszenia modele figurki druk silnik clean
+.PHONY: placeholders frakcja-lista help install dev build preview test test-engine test-ui test-slow test-watch typecheck check sim sim-all sim-matrix sim-battles sim-kraken sim-bossy sim-supports sim-arena sim-tabele sim-trudnosc sim-krolestwo sim-magia sim-czary sim-artefakty sim-nowe sim-diagnoza raport-frakcji report zgloszenia modele figurki druk silnik clean
 
 help: ## Lista komend
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[33m%-12s\033[0m %s\n", $$1, $$2}'
@@ -116,6 +116,9 @@ sim-magia: node_modules ## Magia eksperymentalna w całych partiach (backlog 96,
 
 sim-czary: node_modules ## Wartość każdego czaru w bitwie bohaterów (z magią eksperymentalną), np. make sim-czary GAMES=300 LEVEL=5
 	node --import tsx scripts/sim/czary.ts $(or $(GAMES),300) $(or $(LEVEL),5)
+
+sim-artefakty: node_modules ## Wartość każdego artefaktu i zestawu w bitwie bohaterów (nowe obok starych, magia eksperymentalna), np. make sim-artefakty GAMES=300 LEVEL=5
+	node --import tsx scripts/sim/artefakty.ts $(or $(GAMES),300) $(or $(LEVEL),5)
 
 sim-krolestwo: node_modules ## Poziom 3: % wygranych Przymierza i ekonomia botów (rekruci, osady, złoto), np. make sim-krolestwo GAMES=80 SIZES=short,medium
 	node --import tsx scripts/sim/kingdom.ts $(or $(GAMES),40) $(or $(SIZES),short,medium,long)

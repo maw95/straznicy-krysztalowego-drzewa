@@ -13,6 +13,9 @@ import { HERO_GUARD } from '../../src/engine/ai/battleAi';
 import { DEFAULT_RULES, LEVEL_RULES, type Level } from '../../src/engine/types';
 import { EMPIRE, FACTION_MECHANICS } from '../../src/engine/empire';
 import { GROWTH } from '../../src/engine/growth';
+import { ELEM } from '../../src/engine/spellsElemental';
+import { SPELLS, type SpellId } from '../../src/engine/magic';
+import { ARTIFACT_BY_ID, EXPERIMENTAL_SETS, type SetId } from '../../src/engine/sites';
 
 const raw = process.env.SIM_OVERRIDE;
 if (raw) {
@@ -49,6 +52,12 @@ if (raw) {
   Object.assign(HERO_GUARD, o.heroGuard ?? {});
   if (o.artifact) Object.assign(ARTIFACT, o.artifact);
   Object.assign(ARENA_RULES, o.arena ?? {});
+  // Experimental magic (docs/MAGIA_ZYWIOLOW.md): "elem":{"beamDamage":1} patches ELEM, "spells":{"clearDew":{"mana":2}} a spell's mana or circle,
+  // "elemArtifacts":{"rootStaff":{"attack":-1}} an experimental artifact, "elemSets":{"bloodOath":[{"count":2,"attack":2}]} the tiers of a set.
+  Object.assign(ELEM, o.elem ?? {});
+  for (const [id, patch] of Object.entries(o.spells ?? {})) Object.assign(SPELLS[id as SpellId], patch);
+  for (const [id, patch] of Object.entries(o.elemArtifacts ?? {})) Object.assign(ARTIFACT_BY_ID[id], patch);
+  for (const [id, tiers] of Object.entries(o.elemSets ?? {})) (tiers as object[]).forEach((t, i) => Object.assign(EXPERIMENTAL_SETS[id as SetId]!.tiers![i], t));
   // "realmRounds":{"relic":2.5} changes the longer round limit of the levels Królestwo and Imperium (by goal).
   Object.assign(REALM_ROUNDS.factor, o.realmRounds ?? {});
   Object.assign(DEFAULT_RULES, o.rules ?? {});

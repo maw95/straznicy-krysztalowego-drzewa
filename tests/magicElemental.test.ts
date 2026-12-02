@@ -165,6 +165,17 @@ describe('experimental artifacts and sets', () => {
     expect(spellPower(hero, 'sparkSwarm')).toBe(spellPower(hero, 'clearDew') + 1);
   });
 
+  it('Zbroja Odbicia: a hero killed by its own spell turned back ends its activation', () => {
+    let s = battle(['bolt']);
+    const me = s.battle!.activation!.unitId;
+    s.battle!.units.werewolfLord.gear = { ...s.battle!.units.werewolfLord.gear, spellReflect: true };
+    s.battle!.units[me].hp = 1;
+    s = applyAction(s, { type: 'battleSpell', spell: 'bolt', targetId: 'werewolfLord' });
+    expect(s.battle?.units[me]?.alive ?? false).toBe(false);
+    if (s.battle?.stage === 'fight') expect(s.battle.activation!.unitId).not.toBe(me);
+    expect(chooseAction(s)).toBeTruthy();
+  });
+
   it('turn up in chests and markets only with the flag', () => {
     const s = game();
     expect([1, 2, 3].some((r) => artifactPool(s, r).some((a) => a.experimental))).toBe(true);

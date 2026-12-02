@@ -3,7 +3,7 @@
 // Spells are the same for both factions; the sage commanders are the better casters. Design: docs/ZASADY_CYFROWE.md ("Poziom 5", "Magia").
 
 import { UNITS, type TeamId } from './data';
-import { battleFx, cellsOf, dealDamage, hpScaleOf, livingUnits, resistsStatus, scaleOf, unitAttackBase, unitDistance } from './battle';
+import { battleFx, cellsOf, checkBattleEnd, dealDamage, endActivation, hpScaleOf, livingUnits, resistsStatus, scaleOf, unitAttackBase, unitDistance } from './battle';
 import { distance, parseKey } from './hex';
 import { levelOf } from './growth';
 import { log } from './log';
@@ -374,8 +374,15 @@ export function battleSpell(state: GameState, spell: SpellId, targetId?: string)
   afterCast(state, hero, spell);
 }
 
-/** Rank III of a school skill (experimental magic): what the hero gets after casting a spell of its school. */
+/** After a cast: a hero killed by its own spell turned back (Zbroja Odbicia) ends its activation, or the battle. */
 function afterCast(state: GameState, hero: HeroState, spell: SpellId): void {
+  schoolBonus(state, hero, spell);
+  if (state.battle!.units[hero.id]?.alive !== false) return;
+  if (!checkBattleEnd(state)) endActivation(state);
+}
+
+/** Rank III of a school skill (experimental magic): what the hero gets after casting a spell of its school. */
+function schoolBonus(state: GameState, hero: HeroState, spell: SpellId): void {
   const school = schoolOf(spell);
   if (!school || loreRank(hero, school) < 3) return;
   const me = state.battle!.units[hero.id];

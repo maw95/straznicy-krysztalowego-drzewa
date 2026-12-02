@@ -9,51 +9,16 @@ import { execFile } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { cpus } from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { chooseAction } from '../../src/engine/ai';
-import { FACTION_HEROES } from '../../src/engine/data';
-import { applyActionInPlace, createGame } from '../../src/engine/game';
-import { ALL_SPELL_IDS, SPELLS, maxMana, type SpellId } from '../../src/engine/magic';
-import { mapNeighbors, tileCost } from '../../src/engine/map';
-import { Rng } from '../../src/engine/rng';
-import { DEFAULT_RULES, type GameState } from '../../src/engine/types';
+import { ALL_SPELL_IDS, SPELLS, type SpellId } from '../../src/engine/magic';
+import { heroDuel } from './heroDuel';
 
 const LEVEL = Number(process.argv[3] ?? 5);
 
-/** One battle: the hero of `caster` ('dawn' or 'horde') knows `spell` (none: nobody knows a spell). 1 = the caster's side won, 0.5 a draw. */
+/** SIM_FOE=bolt,mend: the spells the enemy hero knows (none by default); Wyssanie Many and Zgaszenie Uroku need one. */
+const FOE = (process.env.SIM_FOE?.split(',').filter(Boolean) ?? []) as SpellId[];
+
 function battle(k: number, spell: SpellId | 'none', caster: 'dawn' | 'horde'): { win: number; casts: number } {
-  const rng = new Rng(k * 7919 + 101);
-  const dawnHero = rng.pick(FACTION_HEROES.dawn);
-  const hordeHero = rng.pick(FACTION_HEROES.horde);
-  const s: GameState = createGame({
-    mode: 'pvp', mapSize: 'medium', battleMode: 'arena', seed: 1 + rng.int(1_000_000_000),
-    seats: [{ name: 'D', faction: 'dawn', controller: 'bot', heroId: dawnHero }, { name: 'H', faction: 'horde', controller: 'bot', heroId: hordeHero }],
-    rules: { ...DEFAULT_RULES, ruleset: 'digital', heroGrowth: true, kingdom: true, economy: true, realm: true, experimental: true },
-  } as never);
-  const dawn = s.heroes[dawnHero];
-  const horde = s.heroes[hordeHero];
-  for (const h of [dawn, horde]) {
-    h.level = LEVEL;
-    h.spells = [];
-    h.mana = maxMana(h);
-  }
-  if (spell !== 'none') (caster === 'dawn' ? dawn : horde).spells = [spell];
-  // The Przymierze's hero walks onto the Horde's hero next to it: the fight starts at once.
-  const spot = Object.keys(s.tiles).find((x) => !s.tiles[x].home && !s.tiles[x].crystalId && !s.tiles[x].place && tileCost(s.tiles[x]) !== null && mapNeighbors(s.tiles, x).some((n) => tileCost(s.tiles[n]) !== null && !s.tiles[n].crystalId && !s.tiles[n].home))!;
-  const from = mapNeighbors(s.tiles, spot).find((n) => tileCost(s.tiles[n]) !== null && !s.tiles[n].crystalId && !s.tiles[n].home)!;
-  while (s.turnOrder[s.turnIndex] !== dawn.id) s.turnIndex = (s.turnIndex + 1) % s.turnOrder.length;
-  horde.pos = spot;
-  dawn.pos = from;
-  s.tiles[spot].revealed = s.tiles[from].revealed = true;
-  s.movePoints = 9;
-  applyActionInPlace(s, { type: 'moveHero', to: spot });
-  for (let i = 0; i < 4000 && s.battle; i++) {
-    const a = chooseAction(s);
-    if (!a) break;
-    applyActionInPlace(s, a);
-  }
-  const w = s.lastBattle?.winner;
-  const casts = s.log.filter((l) => l.text.includes('rzuca czar')).length;
-  return { win: w === caster ? 1 : w === 'draw' || !w ? 0.5 : 0, casts };
+  return heroDuel(k, LEVEL, caster, { spells: spell === 'none' ? [] : [spell] }, { spells: FOE });
 }
 
 const allSpells = (): Array<SpellId | 'none'> => ['none', ...(process.env.SIM_SPELLS?.split(',') as SpellId[] ?? ALL_SPELL_IDS.filter((id) => SPELLS[id].where === 'battle'))];
@@ -85,8 +50,8 @@ if (process.argv[2] === '--job') {
   }));
   const base = results.find((r) => r.spell === 'none')!.win;
   mkdirSync('.tmp', { recursive: true });
-  writeFileSync('.tmp/czary.json', JSON.stringify({ level: LEVEL, games, base, results }, null, 1));
-  console.log(`Czary w bitwie: bohater poz. ${LEVEL} zna jeden czar, wróg żadnego; ${games} bitew × 2 strony na czar, ${((Date.now() - started) / 1000).toFixed(0)} s`);
+  writeFileSync(process.env.SIM_OUT ?? '.tmp/czary.json', JSON.stringify({ level: LEVEL, games, base, results }, null, 1));
+  console.log(`Czary w bitwie: bohater poz. ${LEVEL} zna jeden czar, wróg ${FOE.length ? FOE.join(', ') : 'żadnego'}; ${games} bitew × 2 strony na czar, ${((Date.now() - started) / 1000).toFixed(0)} s`);
   console.log(`Bez czaru: strona „rzucająca” wygrywa ${(base * 100).toFixed(1)}% (to tylko strona i los)\n`);
   console.log('czar'.padEnd(24) + 'krąg'.padStart(5) + 'mana'.padStart(5) + '  wygrane'.padStart(9) + '   zysk'.padStart(8) + '  rzuty/bitwę');
   for (const r of results.filter((x) => x.spell !== 'none').sort((x, y) => y.win - x.win)) {
