@@ -12,7 +12,7 @@ import { FACTION_HEROES, FACTION_NAMES, type FactionId, type TeamId } from './da
 import { GROWTH } from './growth';
 import { resolveTier, withRuleset, type Tier } from './presets';
 import { raceOf, seatTable } from './teams';
-import { levelSettings, type BotLevel, type GameState, type HeroStart, type ObjectiveId, type SeatSetup, type SetupOptions } from './types';
+import { levelSettings, type BotLevel, type GameState, type HeroStart, type ObjectiveId, type RulesConfig, type SeatSetup, type SetupOptions } from './types';
 import { DAWN_CAMPAIGN } from './campaigns/dawn';
 import { HORDE_CAMPAIGN } from './campaigns/horde';
 import { HERDS_CAMPAIGN } from './campaigns/herds';
@@ -41,6 +41,11 @@ export interface Scenario {
   /** The map of the scenario (registered in `CUSTOM_MAPS`, flagged `campaign`) and the size its numbers (guardians, treasures, rounds) follow. */
   map: CustomMap;
   size: SetupOptions['mapSize'];
+  /**
+   * The scenario's own balance lever (2.12, measured with `scripts/sim/kampania-stroj.ts`): above 0 it helps the player, below 0 the computer.
+   * See `balanceOf`. Missing = 0.
+   */
+  balance?: number;
 }
 
 export interface Campaign {
@@ -117,12 +122,35 @@ export function scenarioSetup(campaign: Campaign, scenario: Scenario, seed: numb
     rules: preset.rules,
   };
   const setup = withRuleset(base, true, sw.objective, 'custom', scenario.map.id, sw.growth, sw.kingdom, sw.economy, sw.realm, sw.empire);
-  const enemyXp = chapterOf(campaign, scenario).enemy;
+  const tune = balanceOf(chapterOf(campaign, scenario).enemy, scenario.balance ?? 0, Boolean(scenario.second));
+  const enemyXp = tune.enemyXp;
   return {
     ...setup,
+    ...(tune.rules ? { rules: { ...setup.rules, ...tune.rules } } : {}),
     campaign: { id: campaign.id, scenario: scenario.id },
     heroStart: { [scenario.hero]: heroStartFor(campaign, scenario, carry[scenario.hero]), ...(enemyXp ? { [enemyHero]: { xp: enemyXp } } : {}) },
   };
+}
+
+/**
+ * A scenario's balance lever (`second`: the player takes the goal's second role, so it sits on the second team). Helping the player
+ * (1-3) the enemy hero starts with less of the chapter's experience (two thirds, a third, none), then (4-8) the player gets 1-5 random treasures.
+ * Helping the computer (-1 to -4) the enemy hero starts with 35% more experience a step, then (-5 to -9) the computer gets 1-5 random treasures.
+ */
+export function balanceOf(chapterEnemyXp: number, k: number, second = false): { enemyXp: number; rules?: Partial<RulesConfig> } {
+  const none = { resurrections: 0, others: 0 };
+  const treasures = (forPlayer: boolean, n: number): Partial<RulesConfig> =>
+    forPlayer !== second ? { dawnStartTreasures: { ...none, random: n } } : { hordeStartTreasures: { ...none, random: n } };
+  if (k > 0) {
+    const enemyXp = Math.round(chapterEnemyXp * Math.max(0, 1 - k / 3));
+    return { enemyXp, ...(k > 3 ? { rules: treasures(true, Math.min(5, k - 3)) } : {}) };
+  }
+  if (k < 0) {
+    const up = Math.min(4, -k);
+    const enemyXp = Math.round(Math.max(chapterEnemyXp, 3) * (1 + 0.35 * up));
+    return { enemyXp, ...(-k > 4 ? { rules: treasures(false, Math.min(5, -k - 4)) } : {}) };
+  }
+  return { enemyXp: chapterEnemyXp };
 }
 
 /** The side the player of a campaign game sits on. */

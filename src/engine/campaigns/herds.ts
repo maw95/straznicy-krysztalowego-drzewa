@@ -144,6 +144,7 @@ export const HERDS_CAMPAIGN: Campaign = {
     },
     {
       id: "piesn-przodkow",
+      balance: -3,
       title: "Pieśń Przodków",
       tagline: "W puszczy przebudził się olbrzym. Przymierze też chce go uciszyć.",
       intro: ["Na skraju puszczy Przymierza budzi się olbrzym, którego przodkowie Stada uśpili pieśnią dawno temu. Satyr Rogogłos zna tę pieśń tylko w połowie: resztę trzeba wywalczyć.", "Przymierze też poluje na olbrzyma. Kto zada mu ostatni cios, ten zabierze jego skarb. Zbieraj drewno i rudę, rozbuduj osady i uderz z pełną drużyną."],
@@ -179,6 +180,7 @@ export const HERDS_CAMPAIGN: Campaign = {
     },
     {
       id: "ostoja",
+      balance: 3,
       title: "Ostoja",
       tagline: "Horda zbudowała obozy na szlaku Stada. Wielki Tur je odzyska.",
       intro: ["Na dawnym szlaku Stada Horda postawiła obozy i osady. Wielki Tur nie chce wojny, ale Stado musi przejść, a obozy stoją w każdym przesmyku.", "Zajmij osady Hordy i utrzymaj je. Tętent Stada rozbija szyki, ale na mury potrzeba Nosorożca albo dużej drużyny."],

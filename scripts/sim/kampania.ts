@@ -15,10 +15,12 @@ interface Result { win: number; over: boolean; round: number; limit: number }
 
 function play(ci: number, si: number, seed: number, level: BotLevel): Result {
   const c = CAMPAIGNS[ci];
+  // KAMP_BALANCE: the scenario's balance lever for this run (kampania-stroj.ts tries the steps).
+  if (process.env.KAMP_BALANCE) c.scenarios[si].balance = Number(process.env.KAMP_BALANCE);
   const setup = scenarioSetup(c, c.scenarios[si], seed, {}, level);
+  const side = playerSide(setup);
   // The person's seat: a Normal bot.
   setup.seats = setup.seats.map((s) => (s.controller === 'human' ? { ...s, controller: 'bot' as const, botLevel: 'normal' as const } : s));
-  const side = playerSide({ seats: scenarioSetup(c, c.scenarios[si], seed, {}, level).seats });
   const s = createGame(setup);
   for (let i = 0; i < 40000 && s.phase !== 'over'; i++) {
     const a = chooseAction(s);

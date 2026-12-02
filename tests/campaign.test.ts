@@ -2,7 +2,7 @@
 // created and played to its end for every scenario, and the heroes' growth carried from one scenario to the next within the chapter's bounds.
 
 import { describe, expect, it } from 'vitest';
-import { CAMPAIGNS, CHAPTER_GROWTH, campaignById, campaignWon, carryFrom, heroStartFor, nextScenario, playerSide, scenarioOf, scenarioSetup } from '../src/engine/campaign';
+import { CAMPAIGNS, CHAPTER_GROWTH, balanceOf, campaignById, campaignWon, carryFrom, heroStartFor, nextScenario, playerSide, scenarioOf, scenarioSetup } from '../src/engine/campaign';
 import { CUSTOM_MAPS, readyMaps, validateCustomMap } from '../src/engine/customMaps';
 import { createGame } from '../src/engine/game';
 import { FACTION_HEROES, UNITS } from '../src/engine/data';
@@ -144,5 +144,25 @@ describe('labels of saved games', () => {
     const scenario = campaign.scenarios[0];
     expect(describeSave({ setup: scenarioSetup(campaign, scenario, 5), actions: [] })).toContain(`Kampania: ${scenario.title}`);
     expect(describeSave({ setup: expeditionSetup(newRun(7, 'goldDragon')), actions: [] })).toContain('Ekspedycja: etap 1');
+  });
+});
+
+describe("a scenario's balance lever", () => {
+  it('helps the player with a weaker enemy hero, then treasures on the player\'s side; helps the computer the other way', () => {
+    expect(balanceOf(18, 0)).toEqual({ enemyXp: 18 });
+    expect(balanceOf(18, 3)).toEqual({ enemyXp: 0 });
+    expect(balanceOf(18, 5).rules).toEqual({ dawnStartTreasures: { resurrections: 0, others: 0, random: 2 } });
+    // In the goal's second role the player sits on the second team.
+    expect(balanceOf(18, 5, true).rules).toEqual({ hordeStartTreasures: { resurrections: 0, others: 0, random: 2 } });
+    expect(balanceOf(18, -3).enemyXp).toBeGreaterThan(18);
+    expect(balanceOf(18, -6).rules).toEqual({ hordeStartTreasures: { resurrections: 0, others: 0, random: 2 } });
+  });
+
+  it('a tuned scenario starts its enemy hero with the lever\'s experience', () => {
+    const c = CAMPAIGNS.find((x) => x.scenarios.some((s) => s.balance))!;
+    const sc = c.scenarios.find((s) => s.balance)!;
+    const setup = scenarioSetup(c, sc, 5);
+    const enemy = setup.seats.find((s) => s.controller === 'bot')!.heroId;
+    expect(setup.heroStart?.[enemy]?.xp ?? 0).toBe(balanceOf(CHAPTER_GROWTH[c.scenarios.indexOf(sc)].enemy, sc.balance!, Boolean(sc.second)).enemyXp);
   });
 });

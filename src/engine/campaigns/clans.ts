@@ -78,6 +78,7 @@ export const CLANS_CAMPAIGN: Campaign = {
     },
     {
       id: "szlak-bursztynowy",
+      balance: 2,
       title: "Szlak Bursztynowy",
       tagline: "Kupcy Bractwa trzymają szlak handlowy. Kto trzyma faktorie, ten dyktuje ceny.",
       intro: ["Bractwo Przypływu zna drogę do Odłamków, ale sprzeda ją tylko temu, kto trzyma faktorie na Szlaku Bursztynowym. Tan Żelaznobrody nie lubi się targować: woli trzymać faktorie sam.", "Faktorie to punkty kontrolne. Utrzymaj ich więcej niż Bractwo przez kilka rund. Osady przy szlaku dadzą złoto na wojsko."],
@@ -179,6 +180,7 @@ export const CLANS_CAMPAIGN: Campaign = {
     },
     {
       id: "wojna-o-rude",
+      balance: 1,
       title: "Wojna o Rudę",
       tagline: "Najlepsza ruda leży pod stepem. Stado nie odda swoich obozowisk.",
       intro: ["Pod stepem Dzikiego Stada biegną najgrubsze żyły rudy na świecie. Stado wędruje po nich od wieków i nie pozwoli kopać pod swoimi obozowiskami.", "Tan Żelaznobrody postanowił: zajmij osady Stada i utrzymaj je. Stado jest szybkie i rozbija szyki, ale nie poradzi sobie z murami."],
