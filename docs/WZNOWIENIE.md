@@ -1,3 +1,5 @@
+# AKTUALNIE (2.12.2026, po południu): wydane 3.7.0 (tury jednoczesne, backlog 109 zamknięty); serwer na silniku 3.7.0. Nic nie działa w tle.
+
 # AKTUALNIE (2.12.2026, 12:10): wydane 3.6.0 (GitHub Pages, GitHub Release, pakiet silnika); serwer na silniku 3.6.0 z tablicą sławy kampanii (`224e582`, nowa akcja `kingdomExchange`). Nic nie działa w tle.
 
 # AKTUALNIE (2.12.2026, przed południem): 106 E zrobione poza decyzjami autora (BACKLOG 106 E, „Zostało”); 110 (imię i tablica sławy kampanii) zrobione, serwer `cfd012d` czeka na wydanie 3.5.1 (tylko za zgodą autora). Nic nie działa w tle.
