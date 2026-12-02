@@ -1,3 +1,5 @@
+# AKTUALNIE (2.12.2026, 12:10): wydane 3.6.0 (GitHub Pages, GitHub Release, pakiet silnika); serwer na silniku 3.6.0 z tablicą sławy kampanii (`224e582`, nowa akcja `kingdomExchange`). Nic nie działa w tle.
+
 # AKTUALNIE (2.12.2026, przed południem): 106 E zrobione poza decyzjami autora (BACKLOG 106 E, „Zostało”); 110 (imię i tablica sławy kampanii) zrobione, serwer `cfd012d` czeka na wydanie 3.5.1 (tylko za zgodą autora). Nic nie działa w tle.
 
 # AKTUALNIE (1.12.2026, 22:50, koniec dnia; autor kazał po wszystkim wyłączyć komputer): 106 E prawie skończone, wyniki i to, co zostało, w BACKLOG 106 E. Nic nie działa w tle. Niewypchnięte commity po wydaniu 3.5.0 (premie frakcji, role, kampania, poprawki panelu po zgłoszeniach 8 i 9): wydanie 3.5.1 tylko za zgodą autora. Narzędzie do odtwarzania zgłoszeń na wydanym silniku: `scripts/browser/zgloszenie-stan.ts` (z worktree tagu wersji ze zgłoszenia).
