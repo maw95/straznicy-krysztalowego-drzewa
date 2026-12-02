@@ -492,12 +492,22 @@ function botSpellOld(state: GameState, can: SpellId[]): { spell: SpellId; target
     const kill = enemies.filter((u) => u.hp <= dmg).sort((x, y) => leader(y) - leader(x) || y.hp - x.hp || (x.id < y.id ? -1 : 1))[0];
     if (kill) return { spell: 'bolt', targetId: kill.id };
   }
+  // Zryw: the hardest hitter of the team (not the hero) at an enemy strikes again at once.
+  if (can.includes('haste')) {
+    const hitter = own.filter((u) => u.id !== me.id && enemies.some((e) => unitDistance(u, e) === 1 || UNITS[u.defId].attackType === 'ranged')).sort((x, y) => unitAttackBase(y) - unitAttackBase(x) || (x.id < y.id ? -1 : 1))[0];
+    if (hitter && unitAttackBase(hitter) >= 2 * k) return { spell: 'haste', targetId: hitter.id };
+  }
   if (can.includes('mend')) {
     const heal = (MAGIC.mendHeal + power) * hpScaleOf(state);
     const hurt = own.filter((u) => u.maxHp - u.hp >= heal).sort((x, y) => leader(y) - leader(x) || x.hp - y.hp || (x.id < y.id ? -1 : 1))[0];
     if (hurt) return { spell: 'mend', targetId: hurt.id };
   }
   if (can.includes('stoneskin') && b.round === 1 && me.status.damageReduction === 0) return { spell: 'stoneskin', targetId: me.id };
+  // Spowolnienie: the strongest enemy fighter still on its way to us loses its reach in the first rounds.
+  if (can.includes('slow') && b.round <= 3) {
+    const runner = enemies.filter((u) => UNITS[u.defId].attackType === 'melee' && !u.status.slowNext && !resistsStatus(state, u, true) && !own.some((o) => unitDistance(o, u) === 1)).sort((x, y) => unitAttackBase(y) - unitAttackBase(x) || (x.id < y.id ? -1 : 1))[0];
+    if (runner) return { spell: 'slow', targetId: runner.id };
+  }
   if (can.includes('bolt') && manaOf(hero) >= SPELLS.bolt.mana + 2) {
     const t = enemies.slice().sort((x, y) => leader(y) - leader(x) || x.hp - y.hp || (x.id < y.id ? -1 : 1))[0];
     if (t) return { spell: 'bolt', targetId: t.id };

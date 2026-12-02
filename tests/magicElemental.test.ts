@@ -130,6 +130,18 @@ describe('experimental magic: every new battle spell', () => {
     expect(castableInBattle(s)).toEqual([]);
   });
 
+  it('Zryw and Dwa Wichry: the ally acts right after the hero, again', () => {
+    for (const spell of ['haste', 'twinWinds'] as const) {
+      let s = battle([spell]);
+      const hero = activeHero(s)!;
+      const ally = spellTargets(s, spell)[0];
+      s = applyAction(s, { type: 'battleSpell', spell, targetId: ally.id });
+      s = applyAction(s, { type: 'endActivation' });
+      expect(s.battle!.activation!.unitId).toBe(ally.id);
+      expect(hero.id).not.toBe(ally.id);
+    }
+  });
+
   it('a bot casts a new spell when it is worth it', () => {
     const s = battle(['tempest']);
     expect(botSpell(s)?.spell).toBe('tempest');

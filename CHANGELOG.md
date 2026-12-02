@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Królestwo i Imperium: komputer używa w bitwie czarów Zryw i Spowolnienie, uczy się Zrywu i buduje szpital pod pierwszą wieżę maga (wcześniej często nie miał wieży, bo czekał na poległego).
 - Eksperyment, jeszcze niewidoczny w grze: magia żywiołów (Ogień, Woda, Powietrze, Ziemia), 34 nowe czary, czwarty krąg i czwarty poziom wieży maga (Kryształowa Iglica), wieże uczące dwóch szkół, zdolności Wtajemniczenia, 29 nowych artefaktów i 5 zestawów z premiami za część kompletu. Na razie tylko w symulacjach i panelu testowym.
 
 ## 3.7.0 — 2026-12-02

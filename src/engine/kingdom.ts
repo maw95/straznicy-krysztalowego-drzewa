@@ -1360,7 +1360,9 @@ export function botPurchase(state: GameState, f: TeamId, s: Settlement): Action 
   if (state.rules.realm && own && s.buildings.barracks >= 1 && buildingLevel(s, 'tavern') < 1 && !settlementsOf(state, f).some((x) => buildingLevel(x, 'tavern') >= 1) && buildable('tavern')) return { type: 'kingdomBuild', settlementId: id, building: 'tavern' };
   // Experimental magic: a second tower elsewhere (it teaches two other schools), and the best tower raised level by level up to the Kryształowa Iglica
   // as the game goes on, with a reserve of gold kept for recruits.
-  const wantTower = towerWanted(state, f, s);
+  // Level 5: the mage tower stands on the hospital, so the faction's first tower needs one even when nobody has fallen.
+  const firstTower = state.rules.realm && own && s.buildings.barracks >= 1 && !settlementsOf(state, f).some((x) => buildingLevel(x, 'magic') >= 1);
+  const wantTower = towerWanted(state, f, s) || firstTower;
   if (wantTower && s.buildings.hospital < 1 && buildable('hospital') && canPay(state, f, { ...buildCost(state, s, 'hospital')!, gold: buildCost(state, s, 'hospital')!.gold + 2 })) return { type: 'kingdomBuild', settlementId: id, building: 'hospital' };
   if (wantTower && buildable('magic')) {
     const price = buildCost(state, s, 'magic');
@@ -1428,7 +1430,7 @@ function botTrade(state: GameState, f: TeamId, s: Settlement): Action | null {
   }
   if (own && s.buildings.barracks === 1) wanted.push('barracks');
   if (buildingLevel(s, 'forge') === 1) wanted.push('forge');
-  if (towerWanted(state, f, s)) wanted.push(s.buildings.hospital < 1 ? 'hospital' : 'magic');
+  if (towerWanted(state, f, s) || (state.rules.realm && own && s.buildings.barracks >= 1 && s.buildings.hospital < 1 && !settlementsOf(state, f).some((x) => buildingLevel(x, 'magic') >= 1))) wanted.push(s.buildings.hospital < 1 ? 'hospital' : 'magic');
   for (const b of wanted) {
     const buy = tradeToward(state, f, s, b);
     if (buy) return buy;
@@ -1541,7 +1543,7 @@ export function kingdomBotAction(state: GameState, hero: HeroState): Action | nu
   }
   // Level 5: learn the spells of the faction's towers, the fighting ones first (a few coins stay for recruits).
   if (state.rules.realm && hero.playerId) {
-    const order: SpellId[] = ['bolt', 'mend', 'fireball', 'thunder', 'stoneskin', 'curse', 'shield', 'inspire', 'slow'];
+    const order: SpellId[] = ['bolt', 'mend', 'fireball', 'thunder', 'haste', 'stoneskin', 'curse', 'shield', 'inspire', 'slow'];
     for (const s of settlementsOf(state, hero.faction)) {
       const teach = teachableSpells(state, s);
       // Experimental magic: the best spell the tower teaches, by the worth the bots give spells (the higher circles first when they are worth more).
