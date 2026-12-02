@@ -2,6 +2,7 @@
 // the "Czekamy na" window and the round badge. Scratch server first (see wlasny-online.ts), then:
 //   npx tsx scripts/browser/tury-jednoczesne.ts <file with the two registration answers> [rounds = 3]
 // VIEW=telefon for a phone, ONE_END=1 ends only the first player's turn and takes a screenshot of the wait window.
+// SIZE=short|medium|long|giant picks the map size (default giant: sides never meet; a small map checks the switch to turn order after contact).
 // RESUME=1 skips the table setup: after a server restart both clients come back to the same running game (restart check).
 import { readFileSync } from 'node:fs';
 import { openGame, type View } from './game';
@@ -9,6 +10,7 @@ import { openGame, type View } from './game';
 const URL = process.env.SERVER_URL ?? 'http://localhost:8090';
 const [ta, tb] = readFileSync(process.argv[2], 'utf8').trim().split('\n').map((l) => JSON.parse(l) as { token: string });
 const rounds = Number(process.argv[3] ?? 3);
+const SIZE = process.env.SIZE ?? 'giant';
 const view = (process.env.VIEW ?? 'desktop') as View;
 const A = await openGame('', { serverUrl: URL, token: ta.token, scale: 1, view });
 const B = await openGame('', { serverUrl: URL, token: tb.token, scale: 1, view });
@@ -24,7 +26,7 @@ try {
   await pick(pa, process.env.TIER_NAME ?? 'Wyprawa');
   for (let i = 0; i < 8 && !(await pa.getByLabel('Kto gra').count()); i++) {
     if (await pa.getByText('Jaki cel gry?').count()) await pick(pa, 'Kryształy do Drzewa');
-    else if (await pa.locator('[data-size="giant"]').count()) { await pa.locator('[data-size="giant"]').click(); await pa.waitForTimeout(300); await pa.locator('[data-wizard-next]').click(); }
+    else if (await pa.locator(`[data-size="${SIZE}"]`).count()) { await pa.locator(`[data-size="${SIZE}"]`).click(); await pa.waitForTimeout(300); await pa.locator('[data-wizard-next]').click(); }
     else if (await pa.locator('[data-wizard-next]').count()) await pa.locator('[data-wizard-next]').click();
     await pa.waitForTimeout(800);
   }
@@ -64,17 +66,18 @@ try {
   await pb.screenshot({ path: '.tmp/sim-B0.png' });
   for (let r = 0; r < rounds; r++) {
     // Whoever can move ends the turn; both sides can move at once while far apart.
-    let both = 0;
+    let both = 0, badgeSeen = 0;
     for (let i = 0; i < 40; i++) {
       await dismiss(pa); await dismiss(pb);
       const [x, y] = [await probe(pa), await probe(pb)];
       if (x.end && y.end) both++;
+      if (x.badge) badgeSeen++;
       if (x.end) await endTurn(pa);
       if (y.end) await endTurn(pb);
       await pa.waitForTimeout(500);
       if (i === 3) console.log(`round ${r + 1} sample`, JSON.stringify([x, y]));
     }
-    console.log(`round ${r + 1}: both could move together ${both}x`, JSON.stringify([await probe(pa), await probe(pb)]));
+    console.log(`round ${r + 1}: both could move together ${both}x, badge on A ${badgeSeen}x`, JSON.stringify([await probe(pa), await probe(pb)]));
   }
   await pa.screenshot({ path: '.tmp/sim-A1.png' });
   await pb.screenshot({ path: '.tmp/sim-B1.png' });
