@@ -131,11 +131,15 @@ export const playerSide = (setup: Pick<SetupOptions, 'seats'>): TeamId => setup.
 /** Whether the player won the game of a scenario. */
 export const campaignWon = (state: Pick<GameState, 'setup' | 'winner' | 'phase'>): boolean => state.phase === 'over' && state.winner === playerSide(state.setup);
 
-/** What the heroes of the campaign's faction take into the next scenario: their experience, skills, worn artifacts and spells (commanders stay behind). */
+/**
+ * What the scenario's hero takes into the next scenario: its experience, skills, worn artifacts and spells. Commanders stay behind, and so does a
+ * hero that replaced a fallen one (a role-tuning lever of some maps): only the hero the story is about carries its growth on.
+ */
 export function carryFrom(state: GameState, campaign: Campaign): Record<string, HeroStart> {
   const out: Record<string, HeroStart> = {};
+  const hero = scenarioOf(state.setup)?.scenario.hero;
   for (const h of Object.values(state.heroes)) {
-    if (h.secondary || raceOf(state, h.faction) !== campaign.faction) continue;
+    if (h.secondary || raceOf(state, h.faction) !== campaign.faction || (hero && h.id !== hero)) continue;
     const gear = Object.fromEntries(Object.entries(h.gear ?? {}).filter(([, id]) => Boolean(id)));
     out[h.id] = { xp: h.xp ?? 0, ...(h.skills?.length ? { skills: [...h.skills] } : {}), ...(Object.keys(gear).length ? { gear } : {}), ...(h.spells?.length ? { spells: [...h.spells] } : {}) };
   }
