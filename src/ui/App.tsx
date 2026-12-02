@@ -7,7 +7,8 @@ import { TrainingOver, WelcomeDialog } from './TrainingScreen';
 import { TrainingCoach } from './TrainingCoach';
 import { markTrained, markWelcomeSeen, welcomeSeen } from './trainingProgress';
 import { ExpeditionOver } from './ExpeditionScreen';
-import { markDone, saveCarry } from './campaignProgress';
+import { markDone, recordScore, saveCarry } from './campaignProgress';
+import { scenarioScore } from '../engine/campaignScore';
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { heroLabel } from '../engine/realm';
 import { chooseAction } from '../engine/ai';
@@ -665,6 +666,9 @@ export function App() {
       markDone(run.campaign.id, run.scenario.id);
       // The heroes' growth goes on into the next scenarios of the campaign.
       saveCarry(run.campaign.id, run.scenario.id, carryFrom(game, run.campaign));
+      // The scenario's score: the best one of this run counts in the hall of fame kept in this browser.
+      const score = scenarioScore(game);
+      if (score) recordScore(run.campaign.id, run.scenario.id, score.total, game.setup.seats.find((s) => s.controller === 'human')?.name);
     }
     const training = game ? trainingOf(game.setup) : null;
     if (game?.phase === 'over' && training && game.winner === 'dawn') markTrained(training.id);
@@ -731,7 +735,7 @@ export function App() {
     scored.current = key;
     setRankingNote('Ranking: zapisywanie wyniku…');
     submitResult(game.setup, history.current)
-      .then((r) => setRankingNote(r.counted ? (r.won ? `Ranking: wygrana, +${r.points} pkt.` : 'Ranking: przegrana zapisana (0 pkt).') : `Ranking: ${r.reason}`))
+      .then((r) => setRankingNote(r.counted ? (r.won ? `Ranking: wygrana, +${r.points} pkt.${r.campaign ? ` Kampania: ${r.campaign.points} pkt na tablicy sławy.` : ''}` : 'Ranking: przegrana zapisana (0 pkt).') : `Ranking: ${r.reason}`))
       .catch((e: Error) => setRankingNote(`Ranking: ${e.message}`));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [game?.phase, isOnline]);
@@ -1116,7 +1120,7 @@ export function App() {
       </Modal>
 
       <Modal open={game.phase === 'over' && !held && !reportPending}>
-        {campaignRun ? <CampaignOver state={game} onStart={start} onMenu={leaveGame} /> : trainingRun ? <TrainingOver state={game} onStart={start} onMenu={leaveGame} onList={leaveToTrainings} /> : game.setup.expedition ? <ExpeditionOver state={game} onStart={start} onMenu={leaveGame} /> : <GameOver state={game} online={isOnline} rankingNote={rankingNote} onNew={leaveGame} onLog={() => setShowLog(true)} />}
+        {campaignRun ? <CampaignOver state={game} rankingNote={rankingNote} onStart={start} onMenu={leaveGame} /> : trainingRun ? <TrainingOver state={game} onStart={start} onMenu={leaveGame} onList={leaveToTrainings} /> : game.setup.expedition ? <ExpeditionOver state={game} onStart={start} onMenu={leaveGame} /> : <GameOver state={game} online={isOnline} rankingNote={rankingNote} onNew={leaveGame} onLog={() => setShowLog(true)} />}
       </Modal>
 
       <CardDialog card={card} onClose={() => setCard(null)} />

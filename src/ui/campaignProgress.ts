@@ -7,6 +7,9 @@ import { isBotLevel, type BotLevel, type HeroStart } from '../engine/types';
 const KEY = 'skd-campaign';
 const HEROES_KEY = 'skd-campaign-heroes';
 const LEVEL_KEY = 'skd-campaign-level';
+const NAME_KEY = 'skd-campaign-name';
+const SCORES_KEY = 'skd-campaign-scores';
+const HALL_KEY = 'skd-campaign-hall';
 
 function readAll(key: string): Record<string, unknown> {
   try {
@@ -76,13 +79,101 @@ export function saveLevel(level: BotLevel): void {
   }
 }
 
+/** Starting again: the progress, the heroes, the name and the scores go; the run's line in the hall of fame stays as it was. */
 export function resetProgress(campaignId: string): void {
-  const all = readAll(KEY);
-  delete all[campaignId];
-  writeAll(KEY, all);
-  const heroes = readAll(HEROES_KEY);
-  delete heroes[campaignId];
-  writeAll(HEROES_KEY, heroes);
+  for (const key of [KEY, HEROES_KEY, NAME_KEY, SCORES_KEY]) {
+    const all = readAll(key);
+    delete all[campaignId];
+    writeAll(key, all);
+  }
+}
+
+/** The name the player signed this campaign's run with, with the id of the run (a new run starts after "Zacznij kampanię od nowa"). */
+export interface Signature {
+  name: string;
+  run: string;
+  /** When the run was signed (ms). */
+  at: number;
+}
+
+export const NAME_MIN = 2;
+export const NAME_MAX = 16;
+/** The name as it is kept: single spaces, at most NAME_MAX characters. */
+export const cleanName = (name: string): string => name.replace(/\s+/g, ' ').trim().slice(0, NAME_MAX);
+
+export function readSignature(campaignId: string): Signature | null {
+  const s = readAll(NAME_KEY)[campaignId] as Partial<Signature> | undefined;
+  return s && typeof s.name === 'string' && typeof s.run === 'string' ? { name: s.name, run: s.run, at: Number(s.at) || 0 } : null;
+}
+
+export function sign(campaignId: string, name: string): Signature {
+  const sig: Signature = { name: cleanName(name), run: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`, at: Date.now() };
+  writeAll(NAME_KEY, { ...readAll(NAME_KEY), [campaignId]: sig });
+  return sig;
+}
+
+/** The player changes the name of the current run (or signs a new run): the run's line in the hall of fame follows. */
+export function rename(campaignId: string, name: string): Signature {
+  const old = readSignature(campaignId);
+  if (!old) return sign(campaignId, name);
+  const sig = { ...old, name: cleanName(name) };
+  writeAll(NAME_KEY, { ...readAll(NAME_KEY), [campaignId]: sig });
+  try {
+    localStorage.setItem(HALL_KEY, JSON.stringify(readHall().map((e) => (e.run === sig.run ? { ...e, name: sig.name } : e))));
+  } catch {
+    /* private mode */
+  }
+  return sig;
+}
+
+/** The best score of each won scenario of the current run, by scenario id. */
+export function readScores(campaignId: string): Record<string, number> {
+  const s = readAll(SCORES_KEY)[campaignId];
+  return s && typeof s === 'object' && !Array.isArray(s) ? Object.fromEntries(Object.entries(s).filter(([, v]) => typeof v === 'number')) as Record<string, number> : {};
+}
+
+/** One line of the hall of fame kept in this browser: a run of a campaign, finished or still going. */
+export interface HallEntry {
+  run: string;
+  campaign: string;
+  name: string;
+  /** Scenarios won so far. */
+  won: number;
+  points: number;
+  /** When the line last changed (ms). */
+  at: number;
+}
+
+export function readHall(): HallEntry[] {
+  try {
+    const all = JSON.parse(localStorage.getItem(HALL_KEY) ?? '[]') as unknown;
+    return Array.isArray(all) ? all.filter((e): e is HallEntry => Boolean(e) && typeof e.run === 'string' && typeof e.campaign === 'string' && typeof e.name === 'string' && typeof e.points === 'number') : [];
+  } catch {
+    return [];
+  }
+}
+
+/** The hall of fame of one campaign: the most points first, then the most scenarios, then the earliest. */
+export const hallOf = (campaignId: string, hall = readHall()): HallEntry[] =>
+  hall.filter((e) => e.campaign === campaignId).sort((a, b) => b.points - a.points || b.won - a.won || a.at - b.at);
+
+/**
+ * A won scenario: its score is kept if it beats the best one of this run, and the run's line in the hall of fame is brought up to date
+ * (a run without a signature, from before the names, gets one under the default name). Returns the run's line.
+ */
+export function recordScore(campaignId: string, scenarioId: string, total: number, fallbackName = 'Gracz'): HallEntry {
+  const scores = readScores(campaignId);
+  if (!(scores[scenarioId] >= total)) writeAll(SCORES_KEY, { ...readAll(SCORES_KEY), [campaignId]: { ...scores, [scenarioId]: total } });
+  const best = readScores(campaignId);
+  const sig = readSignature(campaignId) ?? sign(campaignId, fallbackName);
+  const line: HallEntry = { run: sig.run, campaign: campaignId, name: sig.name, won: readDone(campaignId).length, points: Object.values(best).reduce((a, b) => a + b, 0), at: Date.now() };
+  const hall = readHall().filter((e) => e.run !== sig.run);
+  try {
+    localStorage.setItem(HALL_KEY, JSON.stringify([...hall, line]));
+  } catch {
+    /* private mode */
+  }
+  return line;
 }
 
 /** A scenario can be played when it is the first or the one before it is won. */

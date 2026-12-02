@@ -1,7 +1,7 @@
 // The story campaigns in the menu: a button for each faction's campaign (its crest and name), then the campaign in two columns: its scenarios on the
 // left, on the right its picture and story or, once a scenario is picked, the orders for that scenario (story, goal, enemy, the hero and what it brings).
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { CAMPAIGN_LEVELS, CAMPAIGNS, campaignWon, carryFrom, chapterOf, heroStartFor, nextScenario, scenarioOf, scenarioSetup, type Campaign, type Scenario } from '../engine/campaign';
 import { FACTION_NAMES, MAP_SIZE_NAMES, UNITS } from '../engine/data';
 import { GROWTH, SKILL_NAMES } from '../engine/growth';
@@ -10,8 +10,10 @@ import { OBJECTIVES } from '../engine/objectives';
 import { TIERS } from '../engine/presets';
 import { ARTIFACT_BY_ID } from '../engine/sites';
 import type { GameState, HeroStart, SetupOptions } from '../engine/types';
+import { scenarioScore } from '../engine/campaignScore';
+import { currentUser, fetchCampaignHall, savedToken, type CampaignHallRow } from '../online/api';
 import { asset, Frame, landPicture, Ribbon } from './common';
-import { carryBefore, isOpen, readDone, readLevel, resetProgress, saveLevel } from './campaignProgress';
+import { carryBefore, cleanName, hallOf, isOpen, NAME_MAX, NAME_MIN, readDone, readLevel, readScores, readSignature, rename, resetProgress, saveLevel, type HallEntry } from './campaignProgress';
 import { LevelIcon, type LevelIconKind } from './LevelIcons';
 import { ScenarioMiniMap } from './ScenarioPicker';
 import { chip } from './setupShared';
@@ -79,6 +81,21 @@ function CampaignView({ campaign, onStart, onBack }: { campaign: Campaign; onSta
   const [done, setDone] = useState(() => readDone(campaign.id));
   const [picked, setPicked] = useState<Scenario | null>(null);
   const [level, setLevel] = useState(readLevel);
+  const [name, setName] = useState(() => readSignature(campaign.id)?.name ?? '');
+  const signed = cleanName(name).length >= NAME_MIN;
+  // A player logged in to the online game gets the nick suggested, until a name is written.
+  useEffect(() => {
+    if (name || !savedToken()) return;
+    let live = true;
+    currentUser().then((u) => live && u && setName((n) => n || u.nick)).catch(() => undefined);
+    return () => void (live = false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const changeName = (v: string) => {
+    setName(v.slice(0, NAME_MAX));
+    if (cleanName(v).length >= NAME_MIN) rename(campaign.id, v);
+  };
+  const scores = readScores(campaign.id);
   const finished = campaign.scenarios.every((s) => done.includes(s.id));
   const pick = (s: Scenario) => {
     setPicked(s);
@@ -93,6 +110,11 @@ function CampaignView({ campaign, onStart, onBack }: { campaign: Campaign; onSta
         </div>
         <div className="campaign-cols">
           <div className="campaign-list">
+            <div className="campaign-list-head">Twoje imię</div>
+            <label className="campaign-name" title="Imię, którym podpisujesz to przejście kampanii: stoi przy stole i na tablicy sławy.">
+              <input value={name} maxLength={NAME_MAX} placeholder="Wpisz imię" data-campaign-name onChange={(e) => changeName(e.target.value)} />
+              {!signed && <span className="campaign-name-hint">Podpisz się, żeby wyruszyć.</span>}
+            </label>
             <div className="campaign-list-head">Trudność</div>
             <div className="campaign-level" title="Komputer w kampanii: Łatwy daje mu słabszą grę, Trudny lepszą. Zmiana działa od następnego scenariusza.">
               {CAMPAIGN_LEVELS.map((l) => (
@@ -113,26 +135,27 @@ function CampaignView({ campaign, onStart, onBack }: { campaign: Campaign; onSta
                     <b style={{ fontSize: 18 }}>{s.title}</b>
                     <span style={{ fontSize: 14, opacity: 0.85 }}>{s.tagline}</span>
                   </span>
-                  <span className="campaign-scenario-state">{won ? 'Ukończony' : open ? 'Do zagrania' : 'Zablokowany'}</span>
+                  <span className="campaign-scenario-state">{won ? (scores[s.id] != null ? `${scores[s.id]} pkt` : 'Ukończony') : open ? 'Do zagrania' : 'Zablokowany'}</span>
                 </button>
               );
             })}
           </div>
           <div className="campaign-side well">
-            {picked ? <Orders campaign={campaign} scenario={picked} onAbout={() => setPicked(null)} onGo={() => onStart(scenarioSetup(campaign, picked, newSeed(), carryBefore(campaign, picked), level))} /> : (
+            {picked ? <Orders campaign={campaign} scenario={picked} signed={signed} onAbout={() => setPicked(null)} onGo={() => onStart(scenarioSetup(campaign, picked, newSeed(), carryBefore(campaign, picked), level, cleanName(name)))} /> : (
               <div className="campaign-about" data-campaign-about>
                 <img src={asset(landPicture(campaign.faction))} alt="" className="campaign-art" />
                 <div className="campaign-tagline">{campaign.tagline}</div>
                 {campaign.description.map((p, i) => <p key={i}>{p}</p>)}
                 {finished && <p data-campaign-ending><b>Koniec kampanii.</b> {campaign.ending.join(' ')}</p>}
                 <p style={{ color: 'var(--muted)', fontStyle: 'italic' }}>Wybierz scenariusz po lewej, żeby zobaczyć rozkazy.</p>
+                <HallOfFame campaign={campaign} />
               </div>
             )}
           </div>
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
           <button className="btn plate parch wizard-nav" onClick={onBack}>← Kampanie</button>
-          {done.length > 0 && <button className="btn plate parch" data-campaign-reset style={{ padding: '6px 16px' }} onClick={() => { resetProgress(campaign.id); setDone([]); setPicked(null); }}>Zacznij kampanię od nowa</button>}
+          {done.length > 0 && <button className="btn plate parch" data-campaign-reset style={{ padding: '6px 16px' }} onClick={() => { resetProgress(campaign.id); setDone([]); setPicked(null); setName(''); }}>Zacznij kampanię od nowa</button>}
         </div>
       </Frame>
     </div>
@@ -140,7 +163,7 @@ function CampaignView({ campaign, onStart, onBack }: { campaign: Campaign; onSta
 }
 
 /** The orders of a scenario: the story told before it, the goal, the level, the map, the enemy and the hero with what it brings. */
-function Orders({ campaign, scenario, onAbout, onGo }: { campaign: Campaign; scenario: Scenario; onAbout: () => void; onGo: () => void }) {
+function Orders({ campaign, scenario, signed, onAbout, onGo }: { campaign: Campaign; scenario: Scenario; signed: boolean; onAbout: () => void; onGo: () => void }) {
   const at = campaign.scenarios.indexOf(scenario) + 1;
   const start = heroStartFor(campaign, scenario, carryBefore(campaign, scenario)[scenario.hero]);
   const { cap, enemy } = chapterOf(campaign, scenario);
@@ -180,18 +203,21 @@ function Orders({ campaign, scenario, onAbout, onGo }: { campaign: Campaign; sce
       </dl>
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap', marginTop: 4 }}>
         <button className="btn plate parch" style={{ padding: '6px 16px' }} onClick={onAbout}>← O kampanii</button>
-        <button className="btn prim btn-big" data-enter data-scenario-start onClick={onGo}>Wyrusz</button>
+        <button className="btn prim btn-big" data-enter data-scenario-start disabled={!signed} title={signed ? undefined : 'Najpierw wpisz swoje imię (po lewej).'} onClick={onGo}>Wyrusz</button>
       </div>
     </div>
   );
 }
 
 /** The end of a game of the campaign: the story of the win or the loss, what the heroes take along, and the way on. */
-export function CampaignOver({ state, onStart, onMenu }: { state: GameState; onStart: (setup: SetupOptions) => void; onMenu: () => void }) {
+export function CampaignOver({ state, rankingNote, onStart, onMenu }: { state: GameState; rankingNote?: string | null; onStart: (setup: SetupOptions) => void; onMenu: () => void }) {
   const run = scenarioOf(state.setup)!;
   const won = campaignWon(state);
   const next = won ? nextScenario(run.campaign, run.scenario) : null;
-  const again = (s: Scenario) => onStart(scenarioSetup(run.campaign, s, newSeed(), carryBefore(run.campaign, s), readLevel()));
+  const name = state.setup.seats.find((s) => s.controller === 'human')?.name;
+  const again = (s: Scenario) => onStart(scenarioSetup(run.campaign, s, newSeed(), carryBefore(run.campaign, s), readLevel(), name));
+  const score = scenarioScore(state);
+  const total = Object.values(readScores(run.campaign.id)).reduce((a, b) => a + b, 0);
   const carried = won ? Object.entries(carryFrom(state, run.campaign)) : [];
   return (
     <div data-campaign-over={won ? 'won' : 'lost'}>
@@ -201,6 +227,15 @@ export function CampaignOver({ state, onStart, onMenu }: { state: GameState; onS
           {(won ? run.scenario.win : run.scenario.lose).map((p, i) => <p key={i} style={{ margin: 0 }}>{p}</p>)}
           {won && !next && run.campaign.ending.map((p, i) => <p key={`e${i}`} style={{ margin: 0, fontWeight: 700 }}>{p}</p>)}
         </div>
+        {score && (
+          <div className="well campaign-score" data-campaign-score={score.total}>
+            <b>Punkty za scenariusz</b>
+            <span>{`Zwycięstwo ${score.win} · Szybkość ${score.speed} · Bohater ${score.hero} · Armia ${score.army}`}{score.factor !== 1 ? ` · trudność ×${String(score.factor).replace('.', ',')}` : ''}</span>
+            <b className="campaign-score-total">{`${score.total} pkt`}</b>
+            <span>{`Kampania razem: ${total} pkt (liczy się najlepszy wynik każdego scenariusza).`}</span>
+            {rankingNote && <span style={{ color: '#F3D27A' }}>{rankingNote}</span>}
+          </div>
+        )}
         {carried.length > 0 && (
           <div className="well" data-campaign-carry style={{ padding: '10px 14px', display: 'flex', flexDirection: 'column', gap: 6, fontSize: 15 }}>
             <b>{carried.length > 1 ? 'Bohaterowie zabierają ze sobą' : 'Bohater zabiera ze sobą'}</b>
@@ -221,6 +256,48 @@ export function CampaignOver({ state, onStart, onMenu }: { state: GameState; onS
           {next && <button className="btn prim btn-big" data-enter data-campaign-next onClick={() => again(next)}>Następny scenariusz →</button>}
         </div>
       </Frame>
+    </div>
+  );
+}
+
+/** The hall of fame of a campaign: the runs kept in this browser and, when the game server answers, every player's best. */
+function HallOfFame({ campaign }: { campaign: Campaign }) {
+  const local = hallOf(campaign.id).slice(0, 10);
+  const mine = readSignature(campaign.id)?.run;
+  const [online, setOnline] = useState<{ top: CampaignHallRow[]; me: CampaignHallRow | null } | null>(null);
+  useEffect(() => {
+    let live = true;
+    fetchCampaignHall(campaign.id).then((h) => live && setOnline(h)).catch(() => undefined);
+    return () => void (live = false);
+  }, [campaign.id]);
+  const row = (key: string, place: number, name: string, won: number, points: number, on = false) => (
+    <tr key={key} className={on ? 'on' : ''}>
+      <td>{place}.</td>
+      <td className="hall-name">{name}</td>
+      <td>{`${won}/${campaign.scenarios.length}`}</td>
+      <td><b>{points}</b></td>
+    </tr>
+  );
+  const onlineRows = online ? [...online.top, ...(online.me && !online.top.some((r) => r.place === online.me!.place) ? [online.me] : [])] : [];
+  return (
+    <div className="campaign-hall" data-campaign-hall>
+      <div className="campaign-orders-head">Tablica sławy</div>
+      <div className="campaign-hall-cols">
+        <div>
+          <div className="campaign-hall-head">Na tym urządzeniu</div>
+          {local.length ? (
+            <table><tbody>{local.map((e: HallEntry, i) => row(e.run, i + 1, e.name, e.won, e.points, e.run === mine))}</tbody></table>
+          ) : <p className="campaign-hall-empty">Jeszcze nikt. Wygraj scenariusz, żeby się tu wpisać.</p>}
+        </div>
+        {online && (
+          <div data-campaign-hall-online>
+            <div className="campaign-hall-head">Wszyscy gracze (online)</div>
+            {onlineRows.length ? (
+              <table><tbody>{onlineRows.map((r) => row(`o${r.place}`, r.place, r.nick, r.won, r.points, r === online.me))}</tbody></table>
+            ) : <p className="campaign-hall-empty">Jeszcze nikt. Zaloguj się, a wygrane scenariusze trafią też tutaj.</p>}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

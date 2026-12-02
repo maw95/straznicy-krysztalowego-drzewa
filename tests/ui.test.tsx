@@ -933,8 +933,12 @@ describe('the story campaign in the menu', () => {
     expect(doc.querySelector('[data-scenario-intro]')!.textContent).toContain('Prastary Niedźwiedź');
     expect(doc.querySelector('[data-campaign-hero="ancientBear"]')!.textContent).toContain('poziom 1');
     await act(async () => fireEvent.click(doc.querySelector('[data-campaign-level="hard"]')!));
+    // Unsigned, the campaign does not start: the player writes a name first.
+    expect((doc.querySelector('[data-scenario-start]') as HTMLButtonElement).disabled).toBe(true);
+    await act(async () => fireEvent.change(doc.querySelector('[data-campaign-name]')!, { target: { value: '  Ala  ' } }));
     await act(async () => fireEvent.click(doc.querySelector('[data-scenario-start]')!));
     const g = (window as any).__game;
+    expect(g.setup.seats.find((s: { controller: string }) => s.controller === 'human').name).toBe('Ala');
     expect(g.setup.campaign).toEqual({ id: 'korzenie-switu', scenario: 'zwiedly-lisc' });
     expect(g.setup.customMapId).toBe('kampania-korzenie-switu-1');
     expect(g.setup.seats.find((s: { controller: string }) => s.controller === 'bot').botLevel).toBe('hard');
@@ -963,6 +967,28 @@ describe('the story campaign in the menu', () => {
     expect(doc.querySelector('[data-scenario="serce-korzenia"]')!.getAttribute('data-state')).toBe('locked');
     expect(localStorage.getItem('skd-campaign')).not.toContain('zwiedly-lisc');
     expect(localStorage.getItem('skd-campaign-heroes')).not.toContain('ancientBear');
+  });
+
+  it('a won scenario shows its points and counts the best one in the hall of fame kept in this browser', async () => {
+    const { CampaignOver } = await import('../src/ui/CampaignScreen');
+    const { recordScore, hallOf, readScores, sign } = await import('../src/ui/campaignProgress');
+    const { CAMPAIGNS, scenarioSetup } = await import('../src/engine/campaign');
+    const { scenarioScore } = await import('../src/engine/campaignScore');
+    localStorage.clear();
+    const campaign = CAMPAIGNS[0];
+    const s = createGame(scenarioSetup(campaign, campaign.scenarios[0], 3, {}, 'normal', 'Ala'));
+    s.phase = 'over';
+    s.winner = 'dawn';
+    s.round = 2;
+    const score = scenarioScore(s)!;
+    sign(campaign.id, 'Ala');
+    recordScore(campaign.id, campaign.scenarios[0].id, score.total);
+    recordScore(campaign.id, campaign.scenarios[0].id, 10);
+    expect(readScores(campaign.id)[campaign.scenarios[0].id]).toBe(score.total);
+    expect(hallOf(campaign.id).map((e) => [e.name, e.points])).toEqual([['Ala', score.total]]);
+    const { container } = render(<CampaignOver state={s} onStart={() => undefined} onMenu={() => undefined} />);
+    expect(container.querySelector('[data-campaign-score]')!.textContent).toContain(`${score.total} pkt`);
+    cleanup();
   });
 });
 

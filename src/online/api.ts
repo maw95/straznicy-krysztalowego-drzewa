@@ -416,8 +416,26 @@ export async function fetchRanking(arena6 = false): Promise<{ top: RankingRow[];
   return request(arena6 ? '/ranking?arena=6' : '/ranking', { headers: token ? { authorization: `Bearer ${token}` } : {} });
 }
 
-/** A finished offline game, for the ranking: the server replays it and scores it itself. */
-export async function submitResult(setup: unknown, actions: unknown[]): Promise<{ counted: true; fresh: boolean; won: boolean; points: number } | { counted: false; reason: string }> {
+/** One line of a campaign's hall of fame on the server: a player's best score of each scenario added up. */
+export interface CampaignHallRow {
+  place: number;
+  nick: string;
+  /** Scenarios won. */
+  won: number;
+  points: number;
+}
+
+/** The hall of fame of a campaign on the server: the top 10 and the asking player's own line when it is lower. */
+export async function fetchCampaignHall(campaignId: string): Promise<{ top: CampaignHallRow[]; me: CampaignHallRow | null }> {
+  const token = savedToken();
+  return request(`/campaign-hall?campaign=${encodeURIComponent(campaignId)}`, { headers: token ? { authorization: `Bearer ${token}` } : {} });
+}
+
+/**
+ * A finished offline game, for the ranking: the server replays it and scores it itself. A won campaign scenario also goes to the campaign's hall of
+ * fame (`campaign`: the scenario's score and the player's points in that campaign now).
+ */
+export async function submitResult(setup: unknown, actions: unknown[]): Promise<{ counted: true; fresh: boolean; won: boolean; points: number; campaign?: { score: number; points: number } } | { counted: false; reason: string }> {
   const token = savedToken();
   if (!token) throw new ServerError('Nie jesteś zalogowany.');
   return request('/results', { method: 'POST', headers: { authorization: `Bearer ${token}` }, body: JSON.stringify({ setup, actions }) });

@@ -1518,6 +1518,22 @@ html.no-motion .unfold { transition: none; }
 .campaign-scenario:disabled { opacity: 0.5; cursor: default; }
 .campaign-scenario-no { font-size: 26px; width: 32px; text-align: center; flex: none; }
 .campaign-scenario-state { font-size: 13px; color: #CFC2A2; white-space: nowrap; }
+.campaign-name { display: flex; flex-direction: column; gap: 4px; align-self: stretch; }
+.campaign-name input { box-sizing: border-box; width: 100%; }
+.campaign-name input { font: inherit; font-size: 18px; padding: 6px 10px; border-radius: 6px; border: 1px solid #8a6d3b; background: rgba(15, 12, 8, 0.65); color: #F3E6C4; }
+.campaign-name-hint { font-size: 13px; color: #F3D27A; font-style: italic; }
+.campaign-score { padding: 10px 14px; display: flex; flex-direction: column; gap: 4px; font-size: 15px; }
+.campaign-score-total { font-size: 24px; color: #F3D27A; }
+.campaign-hall { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+.campaign-hall-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.campaign-hall-head { font-size: 14px; color: #CFC2A2; margin-bottom: 4px; }
+.campaign-hall table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.campaign-hall td { padding: 3px 6px; border-bottom: 1px solid rgba(207, 194, 162, 0.18); }
+.campaign-hall td:first-child { width: 2.2em; color: #CFC2A2; }
+.campaign-hall td:nth-child(3), .campaign-hall td:nth-child(4) { text-align: right; white-space: nowrap; }
+.campaign-hall .hall-name { overflow-wrap: anywhere; }
+.campaign-hall tr.on td { color: #F3D27A; }
+.campaign-hall-empty { margin: 0; font-size: 14px; color: var(--muted); font-style: italic; }
 .campaign-level { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
 .campaign-side { padding: 12px 14px; min-width: 0; }
 .campaign-about, .campaign-orders { display: flex; flex-direction: column; gap: 9px; }

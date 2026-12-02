@@ -98,13 +98,14 @@ export const CAMPAIGN_LEVELS: Array<{ level: BotLevel; name: string }> = [
 
 /**
  * The set-up of the game of a scenario: the rules of its level of the ladder on its own map, the player's faction and hero against a bot of the enemy
- * faction (a hero of it by the seed), the heroes' growth from `carry` (by hero id) bounded by the chapter.
+ * faction (a hero of it by the seed), the heroes' growth from `carry` (by hero id) bounded by the chapter. `playerName` is the name the player
+ * signed the campaign with (the seat's name at the table).
  */
-export function scenarioSetup(campaign: Campaign, scenario: Scenario, seed: number, carry: Record<string, HeroStart> = {}, botLevel: BotLevel = 'normal'): SetupOptions {
+export function scenarioSetup(campaign: Campaign, scenario: Scenario, seed: number, carry: Record<string, HeroStart> = {}, botLevel: BotLevel = 'normal', playerName = 'Gracz'): SetupOptions {
   const preset = levelSettings('normal', 'pvp');
   const sw = resolveTier(scenario.tier, { objective: scenario.objective, shape: 'custom', customMapId: scenario.map.id, growth: true });
   const enemyHero = FACTION_HEROES[scenario.enemy][seed % FACTION_HEROES[scenario.enemy].length];
-  const player: SeatSetup = { name: 'Gracz', faction: 'dawn', race: campaign.faction, controller: 'human', heroId: scenario.hero };
+  const player: SeatSetup = { name: playerName.trim() || 'Gracz', faction: 'dawn', race: campaign.faction, controller: 'human', heroId: scenario.hero };
   const bot: SeatSetup = { name: FACTION_NAMES[scenario.enemy], faction: 'horde', race: scenario.enemy, controller: 'bot', heroId: enemyHero, botLevel };
   const base: SetupOptions = {
     mode: 'pvp',
