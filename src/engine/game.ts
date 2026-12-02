@@ -79,6 +79,8 @@ import { Rng } from './rng';
 import { digitalRules } from './tuning';
 import { advantagedFaction, computerFaction, isDigital, type Action, type BattleReport, type BattleState, type GameState, type HeroStart, type HeroState, type ItemInstance, type Player, type SetupOptions } from './types';
 import { copyState } from './copy';
+import { simEnterGroup, simGroupEnd, simItemId, simItems } from './simGroups';
+import { simEligible, startSimRound } from './simul';
 
 export const other = (f: TeamId): TeamId => (f === 'dawn' ? 'horde' : 'dawn');
 
@@ -273,6 +275,8 @@ export function createGame(setup: SetupOptions): GameState {
     return state;
   }
   log(state, 'round', `Runda 1 z ${state.roundLimit}. Przymierze potrzebuje ${state.crystalsNeeded} kryształów.`);
+  // Online with simultaneous turns: the sides that cannot meet yet play their rounds at once (simul.ts).
+  if (simEligible(state)) startSimRound(state);
   // A story note for the very start (round 1) opens with the game.
   fireStory(state);
   return state;
@@ -442,7 +446,8 @@ function finishArena(state: GameState) {
  * of state.items is the order bots look at treasures in: keep both when changing this.
  */
 export function newItem(state: GameState, kind: ItemKind): ItemInstance {
-  const id = `it${Object.keys(state.items).length + 1}`;
+  // In a simultaneous round a group numbers its own items (the branches and the merge must give alike).
+  const id = (state.sim && simItemId(state)) || `it${Object.keys(state.items).length + 1}`;
   return (state.items[id] = { id, kind, owner: null, foundBy: null });
 }
 
@@ -526,7 +531,7 @@ export function switchTargets(state: GameState): HeroState[] {
 }
 
 /** The active hero's turn starts: unspent points it left when its player switched away, otherwise a fresh allowance (and the scout's look). */
-function startHeroTurn(state: GameState) {
+export function startHeroTurn(state: GameState) {
   const hero = activeHero(state);
   if (hero?.turnMoves !== undefined) {
     state.movePoints = hero.turnMoves;
@@ -767,6 +772,8 @@ function unmaskAction(b: BattleState, action: Action): Action {
 /** Who must act next. */
 export function currentActor(state: GameState): Actor {
   if (state.phase === 'over') return { kind: 'none' };
+  // A branch of a simultaneous round whose group has played its last hero: nobody acts there.
+  if (state.sim?.done) return { kind: 'none' };
   if (state.phase === 'battle' && state.battle) {
     const b = state.battle;
     if (b.stage === 'select') {
@@ -1020,10 +1027,17 @@ function advanceTurn(state: GameState) {
   if (isOver(state)) return;
   for (;;) {
     state.turnIndex += 1;
+    // A branch of a simultaneous round stops at the end of its group: the other groups play on their own branches.
+    if (state.sim?.branch !== undefined && state.turnIndex >= simGroupEnd(state)) {
+      state.sim.done = true;
+      state.turnIndex -= 1;
+      return;
+    }
     if (state.turnIndex >= state.turnOrder.length) {
       endRound(state);
       if (state.phase === 'over') return;
     }
+    if (state.sim) simEnterGroup(state);
     const hero = activeHero(state);
     if (hero && (hero.alive || awaitsRansom(state, hero))) break;
     if (!state.turnOrder.some((id) => state.heroes[id].alive)) {
@@ -1087,6 +1101,7 @@ function endRound(state: GameState) {
   state.turnOrder = computeTurnOrder(state);
   state.turnIndex = 0;
   log(state, 'round', `Runda ${state.round} z ${state.roundLimit}.`);
+  if (state.sim) startSimRound(state);
   if (!state.turnOrder.length) {
     if (teamsOf(state).length > 2) finishDraw(state, 'Nikt nie może już grać.');
     else finish(state, 'horde', 'Nikt nie może już grać.');
@@ -1551,7 +1566,7 @@ function battleReport(state: GameState, b: BattleState): BattleReport {
  */
 function guardianHoard(state: GameState, heroId: string) {
   if (!state.rules.treasures) return;
-  const used = new Set(Object.values(state.items).map((i) => i.kind));
+  const used = new Set(simItems(state).map((i) => i.kind));
   const left = NON_RESURRECTION_ITEMS.filter((k) => !used.has(k) && ITEMS[k].usableIn.includes('battle'));
   if (!left.length) return;
   const rng = new Rng(state.rng);

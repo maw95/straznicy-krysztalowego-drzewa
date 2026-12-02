@@ -7,6 +7,7 @@ import { ABILITY_TIERS, FACTION_NAMES, itemDef, MILESTONE_TIER, NON_RESURRECTION
 import { activeHero, grantTreasure, scoutAround } from './game';
 import { scaleOf } from './battle';
 import { log } from './log';
+import { simItems } from './simGroups';
 import { Rng } from './rng';
 import { isDigital, type BattleUnit, type GameState, type HeroState } from './types';
 import { specialtyOf, typeAttack, typeHp } from './heroTypes';
@@ -208,10 +209,12 @@ export function chooseSkill(state: GameState, heroId: string, skill: SkillId): v
 
 /** A random treasure not yet in the game goes to the hero's faction. */
 function grantFortune(state: GameState, hero: HeroState): void {
-  const used = new Set(Object.values(state.items).map((i) => i.kind));
+  // A simultaneous round counts only the items its group may see (simul.ts); without one these are all of them.
+  const items = simItems(state);
+  const used = new Set(items.map((i) => i.kind));
   const left = NON_RESURRECTION_ITEMS.filter((k) => !used.has(k));
   if (!left.length) return;
-  const rng = new Rng((state.setup.seed ^ 0x51ed270b ^ Object.keys(state.items).length) | 0);
+  const rng = new Rng((state.setup.seed ^ 0x51ed270b ^ items.length) | 0);
   const kind = rng.pick(left);
   grantTreasure(state, kind, hero.faction, hero.id);
   log(state, 'item', `${FACTION_NAMES[raceOf(state, hero.faction)]} dostaje skarb: ${itemDef(kind, isDigital(state.rules)).name}.`, hero.faction);

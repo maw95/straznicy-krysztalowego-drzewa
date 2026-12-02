@@ -65,6 +65,8 @@ export interface RulesConfig {
   hordeStartTreasures?: { resurrections: number; others: number; random?: number };
   /** Digital tuning: rounds added to the map's round limit (a game that would stall at the limit gets time to be decided). */
   roundLimitBonus?: number;
+  /** Online games (backlog 109): sides that cannot meet yet play their rounds at the same time (simul.ts). Missing = off; the server sets it from the table. */
+  simTurns?: boolean;
   /** Digital tuning: the treasures the Przymierza hold from the start instead of the map's (MapVariant.startTreasures). */
   dawnStartTreasures?: { resurrections: number; others: number; random?: number };
   /** Digital tuning, goal 'survival': rounds added to SURVIVAL.rounds[mapSize] (integer, may be negative: fewer rounds to survive = easier for the Przymierza; at least 1 round stays). Missing = 0. */
@@ -836,7 +838,24 @@ export interface GameState {
   /** Objective 'boss': the lair in the middle of the map, the Boss's Życie left (it keeps the wounds between fights) and who struck the last blow. */
   /** Objective 'artifact': the artifact is the crystal 'artifact' (free on a hex or in a hero's hands); this counts the times it changed hands. */
   artifact?: { start: HexKey; handovers: number };
+  /** Simultaneous turns (simul.ts, only with `rules.simTurns`): which sides have been able to meet, the groups of this round and how the round is split. Missing = the turns go one after another. */
+  sim?: SimState;
   boss?: { at: HexKey; guardian: string; hp: number; maxHp: number; slain: TeamId | null; hits: Record<TeamId, number> };
+}
+
+export interface SimState {
+  /** Pairs of sides that could meet at the start of some round; a pair never leaves the list. */
+  contacts: [TeamId, TeamId][];
+  /** This round's groups: the connected parts of the contact graph (the sides without a hero to move included); the groups play at once. */
+  groups: TeamId[][];
+  /** Index in `turnOrder` where each group's heroes begin (the turn order of a simultaneous round lists the groups one after another). */
+  groupStart: number[];
+  /** Items made in this round by each group (their ids are `it-r{round}g{group}-{n}`). */
+  itemSeq: number[];
+  /** Set on a branch (the copy of the round's start in which one group plays): its group. */
+  branch?: number;
+  /** Branch only: the group has played its last hero. */
+  done?: boolean;
 }
 
 export interface ControlState {
