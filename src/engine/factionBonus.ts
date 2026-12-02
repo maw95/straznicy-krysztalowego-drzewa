@@ -13,14 +13,16 @@ export interface FactionBonus {
  * so in a rivalry of the goals any factions play (control, conquest, relic) a faction listed here plays the level with this bonus instead
  * (missing: the Imperium's). Tuned by scripts/sim/stroj-frakcje.ts with SIM_TIER (1.12, backlog 105 H; 1008 games a pair, Kontrola and Podbój):
  * every faction 47-53 percent on every level, before 40-58 (Wyprawa: Bractwo 41, Przymierze 57; Osada: Horda 40, Klan 58).
+ * The five factions not playable yet: scripts/sim/stroj-nowa.ts with SIM_TIER (2.12, against the playable five; an entry only where it differs;
+ * stroj-frakcje.ts --apply rewrites a level's whole line: keep these entries).
  */
 export const TIER_BONUS: Record<string, Partial<Record<FactionId, FactionBonus>>> = {
   // Przygoda plays the crystals only (a custom table may set another goal): the Przymierze without its −1 Atak, as measured with lustro.ts.
   adventure: { dawn: { hero: { hp: 0, attack: 0 }, support: { hp: 1, attack: 0 } } },
-  expedition: { dawn: { hero: { hp: 0, attack: 0 }, support: { hp: -1, attack: 0 } }, horde: { hero: { hp: 1, attack: 1 }, support: { hp: 9, attack: 3 } }, herds: { hero: { hp: 1, attack: 0 }, support: { hp: 0, attack: 0 } }, clans: { hero: { hp: 0, attack: 1 }, support: { hp: -2, attack: 1 } }, tides: { hero: { hp: 1, attack: 0 }, support: { hp: 1, attack: 2 } } },
-  kingdom: { horde: { hero: { hp: 1, attack: 0 }, support: { hp: 7, attack: 2 } } },
-  economy: { horde: { hero: { hp: 0, attack: 0 }, support: { hp: 5, attack: 1 } }, herds: { hero: { hp: 1, attack: 0 }, support: { hp: -2, attack: 0 } }, tides: { hero: { hp: 1, attack: 0 }, support: { hp: -1, attack: 2 } } },
-  realm: { horde: { hero: { hp: 0, attack: 1 }, support: { hp: 6, attack: 1 } } },
+  expedition: { dawn: { hero: { hp: 0, attack: 0 }, support: { hp: -1, attack: 0 } }, horde: { hero: { hp: 1, attack: 1 }, support: { hp: 9, attack: 3 } }, herds: { hero: { hp: 1, attack: 0 }, support: { hp: 0, attack: 0 } }, clans: { hero: { hp: 0, attack: 1 }, support: { hp: -2, attack: 1 } }, tides: { hero: { hp: 1, attack: 0 }, support: { hp: 1, attack: 2 } }, undead: { hero: { hp: -1, attack: -1 }, support: { hp: 0, attack: 2 } }, frost: { hero: { hp: 2, attack: 0 }, support: { hp: -2, attack: 0 } }, free: { hero: { hp: 0, attack: 0 }, support: { hp: 1, attack: 0 } } },
+  kingdom: { horde: { hero: { hp: 1, attack: 0 }, support: { hp: 7, attack: 2 } }, frost: { hero: { hp: 2, attack: 0 }, support: { hp: -6, attack: 0 } }, free: { hero: { hp: 0, attack: 0 }, support: { hp: -2, attack: 0 } } },
+  economy: { horde: { hero: { hp: 0, attack: 0 }, support: { hp: 5, attack: 1 } }, herds: { hero: { hp: 1, attack: 0 }, support: { hp: -2, attack: 0 } }, tides: { hero: { hp: 1, attack: 0 }, support: { hp: -1, attack: 2 } }, sands: { hero: { hp: 0, attack: 0 }, support: { hp: -1, attack: 2 } }, undead: { hero: { hp: -1, attack: -1 }, support: { hp: -4, attack: 2 } }, frost: { hero: { hp: 2, attack: 0 }, support: { hp: -5, attack: 0 } }, free: { hero: { hp: 0, attack: 0 }, support: { hp: -1, attack: 0 } } },
+  realm: { horde: { hero: { hp: 0, attack: 1 }, support: { hp: 6, attack: 1 } }, frost: { hero: { hp: 2, attack: 0 }, support: { hp: -4, attack: 0 } } },
 };
 
 /**

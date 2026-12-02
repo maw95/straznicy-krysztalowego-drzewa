@@ -3,25 +3,27 @@
 // The playable factions keep their bonuses. Step order like stroj-frakcje.ts: Życie of the supports (2 at a time when far off), then their Atak
 // (once Życie has moved 4 from the start), then Życie of the heroes.
 // Usage: npx tsx scripts/sim/stroj-nowa.ts <faction> [games = 1000] [steps = 10]     (SIM_WORKERS, SIM_GOALS as in raport-frakcji)
+// SIM_TIER=expedition|kingdom|economy|realm tunes the faction's bonus of that level (TIER_BONUS), starting from its entry or the Imperium's bonus.
 // Prints every step and the line to write into FACTION_DIGITAL_BONUS; state in .tmp/sim/stroj-nowa-<faction>.json (start again to continue).
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { FACTION_DIGITAL_BONUS, type FactionBonus } from '../../src/engine/factionBonus';
+import { FACTION_DIGITAL_BONUS, TIER_BONUS, type FactionBonus } from '../../src/engine/factionBonus';
 
 const f = process.argv[2];
 const GAMES = Number(process.argv[3] ?? 1000);
 const STEPS = Number(process.argv[4] ?? 10);
 const BAND = Number(process.env.SIM_BAND ?? 3);
-const STATE = `.tmp/sim/stroj-nowa-${f}.json`;
+const TIER = process.env.SIM_TIER && process.env.SIM_TIER !== 'empire' ? process.env.SIM_TIER : null;
+const STATE = `.tmp/sim/stroj-nowa-${f}${TIER ? `-${TIER}` : ''}.json`;
 if (!f) throw new Error('Podaj frakcję.');
 
 interface Step { bonus: FactionBonus; mean: number; perFoe: string }
-const start: FactionBonus = FACTION_DIGITAL_BONUS[f as never] ?? { hero: { hp: 0, attack: 0 }, support: { hp: 0, attack: 0 } };
+const start: FactionBonus = (TIER ? TIER_BONUS[TIER]?.[f as never] : undefined) ?? FACTION_DIGITAL_BONUS[f as never] ?? { hero: { hp: 0, attack: 0 }, support: { hp: 0, attack: 0 } };
 const steps: Step[] = existsSync(STATE) ? JSON.parse(readFileSync(STATE, 'utf8')) : [];
 
 function measure(b: FactionBonus): { mean: number; perFoe: string } {
   const out = execFileSync('node', ['--import', 'tsx', 'scripts/sim/raport-frakcji.ts', f, String(GAMES)], {
-    env: { ...process.env, SIM_PARTS: '-', SIM_OVERRIDE: JSON.stringify({ ...JSON.parse(process.env.SIM_OVERRIDE ?? '{}'), digitalBonus: { [f]: b } }) },
+    env: { ...process.env, SIM_PARTS: '-', SIM_OVERRIDE: JSON.stringify({ ...JSON.parse(process.env.SIM_OVERRIDE ?? '{}'), ...(TIER ? { tierBonus: { [TIER]: { [f]: b } } } : { digitalBonus: { [f]: b } }) }) },
     maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'ignore'],
   }).toString();
   const mean = Number(/Wygrane \(remis = pół\):\s+([\d.]+)%/.exec(out)?.[1]);
@@ -52,4 +54,4 @@ for (let i = steps.length; i < STEPS; i++) {
   b = next;
 }
 const best = [...steps].sort((x, y) => Math.abs(x.mean - 50) - Math.abs(y.mean - 50))[0];
-console.log(`=== ${f}: najbliżej 50%: ${best.mean.toFixed(1)}%\n  ${line(best.bonus)}\n  ${best.perFoe}`);
+console.log(`=== ${f}${TIER ? ` (${TIER})` : ''}: najbliżej 50%: ${best.mean.toFixed(1)}%\n  ${line(best.bonus)}\n  ${best.perFoe}`);
