@@ -116,6 +116,7 @@ export function castElemental(state: GameState, spell: SpellId, caster: BattleUn
     case 'iceShackles':
       if (holds(state, target)) log(state, 'ability', `${unitName(target)} nie daje się skuć lodem.`);
       else target.status.stunned = true;
+      if (E.shacklesDamage) hit(target, E.shacklesDamage + power);
       break;
     case 'soulTide': {
       (b.soulTide ??= []).push(caster.side);
@@ -132,6 +133,7 @@ export function castElemental(state: GameState, spell: SpellId, caster: BattleUn
         battleFx(state, 'odrodzenie', cell);
         log(state, 'ability', `${unitName(u)} wraca na pole bitwy (Ż ${u.hp}/${u.maxHp}).`);
       }
+      if (E.tideHeal) for (const u of own) heal(state, u, (E.tideHeal + power) * hk);
       break;
     }
     case 'deepFreeze':
@@ -153,6 +155,7 @@ export function castElemental(state: GameState, spell: SpellId, caster: BattleUn
         const out = pushAway(state, target, caster, E.gustSteps);
         if (out.moved > 0) stepOnFields(state, target);
       }
+      if (E.gustDamage) hit(target, E.gustDamage + power);
       break;
     case 'windCall': {
       const cell = caster.pos && canBeMoved(state, target) && !target.status.steadfast ? nearestFreeCell(state, target, caster.pos) : null;
@@ -170,7 +173,10 @@ export function castElemental(state: GameState, spell: SpellId, caster: BattleUn
       break;
     }
     case 'chargeWind':
-      for (const u of own) u.status.battleSpeedBonus += E.chargeSpeed;
+      for (const u of own) {
+        u.status.battleSpeedBonus += E.chargeSpeed;
+        u.status.nextAttackBonus += E.chargeAttack * k;
+      }
       break;
     case 'tempest':
       for (const u of foes) hit(u, E.tempestDamage + power);
@@ -189,13 +195,14 @@ export function castElemental(state: GameState, spell: SpellId, caster: BattleUn
     case 'rootGrip':
       if (holds(state, target)) log(state, 'ability', `${unitName(target)} wyrywa się korzeniom.`);
       else target.status.rootedNext = true;
+      if (E.rootDamage) hit(target, E.rootDamage + power);
       break;
     case 'crystalScale':
       target.maxHp += E.scaleHp * hk;
       target.hp += E.scaleHp * hk;
       break;
     case 'crystalDust':
-      target.status.cursedNext += E.dustMinus * k;
+      for (const u of E.dustArea ? foes.filter((x) => x.id === target.id || unitsAdjacent(x, target)) : [target]) u.status.cursedNext += E.dustMinus * k;
       break;
     case 'groundTremor':
       for (const u of foes.filter((x) => dist(x, target) <= E.tremorRange && UNITS[x.defId].movement !== 'fly')) hit(u, E.tremorDamage + power);
@@ -315,16 +322,16 @@ export function botElemental(state: GameState): { spell: SpellId; targetId: stri
       case 'rimeBreath': add(spell, ...pick(enemyT, (t) => [t, ...near(t)].reduce((s, u) => s + dmgWorth(u, (E.rimeDamage + p) * k) + 0.5, 0))); break;
       case 'ashBrand': add(spell, ...pick(enemyT.filter((t) => !t.status.burning), (t) => Math.min(t.hp, E.ashTicks * (E.ashDamage + p) * k) * leader(t) / k * 0.8)); break;
       case 'rockVerdict': add(spell, ...pick(enemyT, (t) => (t.hp <= (E.verdictHp + p) * hk ? ((t.hp + unitAttackBase(t) * 2) / k) * 1.5 : dmgWorth(t, (E.verdictDamage + p) * k)))); break;
-      case 'iceShackles': add(spell, ...pick(enemyT.filter((t) => !t.status.stunned), (t) => unitAttackBase(t) / k * leader(t) * 1.3)); break;
-      case 'rootGrip': add(spell, ...pick(enemyT.filter((t) => !t.status.rootedNext && UNITS[t.defId].attackType === 'melee' && !own.some((o) => unitsAdjacent(o, t))), (t) => unitAttackBase(t) / k * 0.6)); break;
-      case 'crystalDust': add(spell, ...pick(enemyT.filter((t) => !t.status.cursedNext), (t) => Math.min(E.dustMinus * k, unitAttackBase(t)) / k * leader(t) * 0.8)); break;
+      case 'iceShackles': add(spell, ...pick(enemyT.filter((t) => !t.status.stunned), (t) => unitAttackBase(t) / k * leader(t) * 1.3 + (E.shacklesDamage ? dmgWorth(t, (E.shacklesDamage + p) * k) : 0))); break;
+      case 'rootGrip': add(spell, ...pick(enemyT.filter((t) => !t.status.rootedNext && UNITS[t.defId].attackType === 'melee' && !own.some((o) => unitsAdjacent(o, t))), (t) => unitAttackBase(t) / k * 0.6 + (E.rootDamage ? dmgWorth(t, (E.rootDamage + p) * k) : 0))); break;
+      case 'crystalDust': add(spell, ...pick(enemyT.filter((t) => !t.status.cursedNext), (t) => (E.dustArea ? [t, ...near(t)] : [t]).reduce((s, u) => s + Math.min(E.dustMinus * k, unitAttackBase(u)) / k * leader(u) * 0.8, 0))); break;
       case 'frostTouch': add(spell, ...pick(enemyT.filter((t) => t.hp >= t.maxHp - E.frostTouchHeal * hk), (t) => Math.min(E.frostTouchAttack * k, attackRoom(state, t)) / k * (early ? 2 : 1))); break;
       // Podmuch: a melee enemy pushed off a shooter, a wounded hero or a weak support of ours wastes its next blow.
       case 'gust': add(spell, ...pick(enemyT.filter((t) => UNITS[t.defId].attackType === 'melee'), (t) => {
         const threatened = own.filter((o) => unitsAdjacent(o, t) && (UNITS[o.defId].attackType === 'ranged' || o.hp <= o.maxHp / 2));
         // Not when a melee fighter of ours stands at it too and would lose its target.
         const fighters = own.filter((o) => unitsAdjacent(o, t) && UNITS[o.defId].attackType === 'melee' && o.hp > o.maxHp / 2);
-        return threatened.length && !fighters.length ? 1.2 + (unitAttackBase(t) / k) * 0.6 * Math.max(...threatened.map(leader)) / 1.5 : 0;
+        return (threatened.length && !fighters.length ? 1.2 + (unitAttackBase(t) / k) * 0.6 * Math.max(...threatened.map(leader)) / 1.5 : 0) + (E.gustDamage && dist(me, t) <= E.gustRange ? dmgWorth(t, (E.gustDamage + p) * k) : 0);
       })); break;
       case 'deepFreeze': add(spell, me, foes.reduce((s, u) => s + dmgWorth(u, (E.freezeDamage + p) * k), 0) + foes.filter((u) => UNITS[u.defId].attackType === 'melee' && !own.some((o) => unitsAdjacent(o, u))).reduce((s, u) => s + unitAttackBase(u) / k * 0.6, 0) + (early ? foes.length * 0.8 : 0)); break;
       // Wyssanie Many: only against a hero that has battle spells to cast with it.
@@ -344,7 +351,7 @@ export function botElemental(state: GameState): { spell: SpellId; targetId: stri
         break;
       }
       case 'renewRain': add(spell, me, own.reduce((s, u) => s + Math.min(wounds(u), E.rainHeal + p), 0) * 0.9); break;
-      case 'soulTide': { const fallen = Object.values(b.units).filter((u) => !u.alive && u.side === me.side && !state.heroes[u.id] && UNITS[u.defId].kind === 'support' && !u.status.risen).slice(-E.tideRaise); add(spell, me, fallen.reduce((s, f) => s + (f.maxHp / hk) * 0.5 + unitAttackBase(f) / k, 0)); break; }
+      case 'soulTide': { const fallen = Object.values(b.units).filter((u) => !u.alive && u.side === me.side && !state.heroes[u.id] && UNITS[u.defId].kind === 'support' && !u.status.risen).slice(-E.tideRaise); const healed = E.tideHeal ? own.reduce((s, u) => s + Math.min(wounds(u), E.tideHeal + p), 0) * 0.9 : 0; add(spell, me, fallen.length || healed >= 2 * (E.tideHeal + p) ? fallen.reduce((s, f) => s + (f.maxHp / hk) * 0.5 + unitAttackBase(f) / k, 0) + healed : 0); break; }
       // Lekki Krok: a melee ally that cannot reach an enemy now but can with +2 S strikes this round (worth its blow); on an enemy, the Atak it loses.
       case 'lightStep': add(spell, ...pick(targets.filter((t) => t.status.battleSpeedBonus <= 0), (t) => {
         if (t.side !== me.side) return early ? Math.min(E.lightStepAttack * k, attackRoom(state, t)) / k * leader(t) * 0.8 : 0;
@@ -359,7 +366,7 @@ export function botElemental(state: GameState): { spell: SpellId; targetId: stri
         if (UNITS[t.defId].attackType === 'melee') return gap > unitSpeed(t) && heroGap <= 2 ? (unitAttackBase(t) / k) * 0.8 : 0;
         return gap === 0 && heroGap >= 3 ? (unitAttackBase(t) / k) * 0.6 : 0;
       })); break;
-      case 'chargeWind': add(spell, me, early ? own.length * 0.9 : 0); break;
+      case 'chargeWind': add(spell, me, (early ? own.length * 0.9 : 0) + own.filter((u) => foes.some((e) => unitDistance(u, e) <= unitSpeed(u) + 1 + E.chargeSpeed || UNITS[u.defId].attackType === 'ranged')).length * E.chargeAttack * 0.8); break;
       case 'twinWinds': add(spell, me, own.filter((u) => u.id !== me.id).sort((x, y) => unitAttackBase(y) - unitAttackBase(x)).reduce((s, u) => s + ((unitAttackBase(u) + E.windsAttack * k) / k) * (foes.some((e) => unitDistance(u, e) <= unitSpeed(u) + 1 || UNITS[u.defId].attackType === 'ranged') ? 0.9 : 0), 0)); break;
       case 'stoneFeet': add(spell, ...pick(ownT.filter((t) => t.status.damageReduction <= 0 && foes.some((u) => unitsAdjacent(u, t))), (t) => (t.id === me.id ? 2.5 : 1.5))); break;
       case 'crystalScale': add(spell, ...pick(ownT, (t) => (foes.some((u) => unitsAdjacent(u, t)) ? E.scaleHp * leader(t) * 0.7 : 0))); break;

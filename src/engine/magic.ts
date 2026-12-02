@@ -217,7 +217,7 @@ function elementalTargets(state: GameState, spell: SpellId, caster: BattleUnit):
   const own = livingUnits(b, caster.side).filter((u) => u.pos);
   switch (def.target) {
     case 'self':
-      if (spell === 'soulTide' && (b.soulTide?.includes(caster.side) || !fallenSupport(state, caster.side))) return [];
+      if (spell === 'soulTide' && (b.soulTide?.includes(caster.side) || (!fallenSupport(state, caster.side) && !(ELEM.tideHeal && own.some((u) => u.hp < u.maxHp))))) return [];
       if (spell === 'twinWinds' && !own.some((u) => u.id !== caster.id)) return [];
       return [caster];
     case 'enemyHero':

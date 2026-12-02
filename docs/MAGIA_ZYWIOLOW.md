@@ -41,7 +41,7 @@ Czary-wymiany (zysk jednej cechy kosztem innej) można rzucać na sojusznika i n
 |---|---|---|---|
 | Rój Iskier | 1 | 2 | 2 obrażenia celowi (+moc) i 1 każdemu wrogowi obok niego. |
 | Żar Gniewu | 1 | 1 | Wymiana: cel ma +2 A do końca bitwy, ale każdy cios w niego zadaje +1. |
-| Płonący Krąg | 2 | 3 | 3 obrażenia (+moc) każdemu wrogowi obok bohatera. |
+| Płonący Krąg | 2 | 3 | 4 obrażenia (+moc) każdemu wrogowi obok bohatera. |
 | Okrzyk Płomienia | 2 | 2 | Cel i sojusznicy obok niego mają +2 A w następnym ataku. |
 | Piętno Popiołu | 3 | 3 | Cel płonie: na początku dwóch następnych aktywacji traci 2 Ż (+moc). |
 | Gorączka Bitwy | 3 | 4 | Wszyscy sojusznicy mają +1 A do końca bitwy, ale każdy traci 1 Ż (nie pada od tego). |
@@ -51,36 +51,36 @@ Czary-wymiany (zysk jednej cechy kosztem innej) można rzucać na sojusznika i n
 ### Woda
 | Czar | Krąg | Mana | Działanie |
 |---|---|---|---|
-| Czysta Rosa | 1 | 1 | Sojusznik odzyskuje 2 Ż (+moc) i traci spowolnienia, korzenie, truciznę, ogłuszenie i osłabienia. |
+| Czysta Rosa | 1 | 2 | Sojusznik odzyskuje 2 Ż (+moc) i traci spowolnienia, korzenie, truciznę, ogłuszenie i osłabienia. |
 | Mroźny Dotyk | 1 | 2 | Wymiana: cel ma −2 A do końca bitwy (nie mniej niż 1), ale odzyskuje 3 Ż. |
 | Szronowy Oddech | 2 | 3 | Cel i wrogowie obok niego: 1 obrażenie (+moc) i −2 S w następnej aktywacji. |
-| Tafla Jeziora | 2 | 2 | Najbliższy atak z dystansu w sojusznika nie zadaje obrażeń. |
-| Ulewa Odnowy | 3 | 4 | Każdy sojusznik odzyskuje 2 Ż (+moc). |
-| Okowy Lodu | 3 | 4 | Wróg traci następną aktywację (odporni na statusy: nie). |
-| Przypływ Dusz | 4 | 5 | Do 2 ostatnio poległych pomocników wstaje z pełnym Ż obok bohatera; raz na bitwę. |
+| Tafla Jeziora | 2 | 1 | Najbliższy atak z dystansu w sojusznika nie zadaje obrażeń. |
+| Ulewa Odnowy | 3 | 2 | Każdy sojusznik odzyskuje 3 Ż (+moc). |
+| Okowy Lodu | 3 | 3 | Wróg dostaje 2 obrażenia (+moc) i traci następną aktywację (odporni na statusy: tylko obrażenia). |
+| Przypływ Dusz | 4 | 4 | Do 3 ostatnio poległych pomocników wstaje z pełnym Ż obok bohatera, a każdy sojusznik odzyskuje 3 Ż (+moc); raz na bitwę. |
 | Wielka Zmarzlina | 4 | 6 | Każdy wróg: 2 obrażenia (+moc), nie rusza się w następnej aktywacji, −2 S do końca bitwy. |
 
 ### Powietrze
 | Czar | Krąg | Mana | Działanie |
 |---|---|---|---|
 | Lekki Krok | 1 | 1 | Wymiana: cel ma +2 S, ale −1 A do końca bitwy. |
-| Podmuch | 1 | 2 | Wróg w odległości do 3 zostaje odepchnięty o 2 pola od bohatera. |
-| Zew Wiatru | 2 | 2 | Sojusznik staje na wolnym polu obok bohatera. |
-| Wiązka Iskier | 2 | 3 | 2 obrażenia (+moc) celowi i dwóm najbliższym innym wrogom. |
-| Wicher Natarcia | 3 | 3 | Wszyscy sojusznicy mają +1 S do końca bitwy. |
+| Podmuch | 1 | 1 | Wróg w odległości do 3 dostaje 2 obrażenia (+moc) i zostaje odepchnięty o 2 pola od bohatera. |
+| Zew Wiatru | 2 | 1 | Sojusznik staje na wolnym polu obok bohatera. |
+| Wiązka Iskier | 2 | 3 | 1 obrażenie (+moc) celowi i dwóm najbliższym innym wrogom. |
+| Wicher Natarcia | 3 | 3 | Wszyscy sojusznicy mają +1 S do końca bitwy i +2 A w następnym ataku. |
 | Szlak Wiatru | 3 | 3 | Na mapie: w tej turze każde pole kosztuje bohatera 1 punkt ruchu. |
 | Nawałnica | 4 | 6 | 4 obrażenia (+moc) każdemu wrogowi. |
-| Wichry Przeznaczenia | 4 | 5 | Każdy sojusznik (nie bohater) dostaje dodatkową aktywację i +1 A w następnym ataku. |
+| Wichry Przeznaczenia | 4 | 4 | Każdy sojusznik (nie bohater) dostaje dodatkową aktywację i +3 A w następnym ataku. |
 
 ### Ziemia
 | Czar | Krąg | Mana | Działanie |
 |---|---|---|---|
-| Kamienne Stopy | 1 | 1 | Wymiana: ciosy w cel są o 1 słabsze do końca bitwy, ale cel ma −2 S. |
-| Uścisk Korzeni | 1 | 2 | Wróg nie może się ruszyć w następnej aktywacji. |
+| Kamienne Stopy | 1 | 2 | Wymiana: ciosy w cel są o 2 słabsze do końca bitwy, ale cel ma −2 S. |
+| Uścisk Korzeni | 1 | 1 | Wróg dostaje 1 obrażenie (+moc) i nie może się ruszyć w następnej aktywacji. |
 | Kryształowa Łuska | 2 | 2 | Sojusznik ma +3 maks. Ż i +3 Ż do końca bitwy. |
-| Pył Kryształu | 2 | 2 | Następny atak wroga jest o 3 słabszy. |
-| Drżenie Ziemi | 3 | 4 | 2 obrażenia (+moc) każdemu nielatającemu wrogowi w odległości do 2 od celu. |
-| Serce Góry | 3 | 3 | Sojusznik do końca bitwy: odporny na spowolnienie, korzenie, ogłuszenie i przesunięcie; ciosy w niego o 1 słabsze. |
+| Pył Kryształu | 2 | 2 | Następny atak wroga i każdego wroga obok niego jest o 3 słabszy. |
+| Drżenie Ziemi | 3 | 3 | 3 obrażenia (+moc) każdemu nielatającemu wrogowi w odległości do 3 od celu. |
+| Serce Góry | 3 | 3 | Sojusznik do końca bitwy: odporny na spowolnienie, korzenie, ogłuszenie i przesunięcie; ciosy w niego o 2 słabsze. |
 | Kryształowa Cytadela | 4 | 6 | Wszyscy sojusznicy do końca bitwy: +1 maks. Ż i +1 Ż, ciosy w nich o 1 słabsze. |
 | Wyrok Skały | 4 | 5 | Pomocnik wroga (nie bohater), który ma najwyżej 9 Ż (+moc), pada od razu; silniejszy dostaje 4 obrażenia (+moc). |
 
@@ -94,9 +94,9 @@ Czary-wymiany (zysk jednej cechy kosztem innej) można rzucać na sojusznika i n
 
 ### Zestawy z progami (neutralne)
 **Szaty Kręgu Gwiazd** (magia)
-- Kaptur Wieszcza (hełm): +2 many.
+- Kaptur Wieszcza (hełm): +2 many, +2 Ż.
 - Płaszcz Gwiazd (zbroja): +1 many na koniec każdej rundy.
-- Kostur Korzenia (broń): −2 A bohatera, +2 moc czarów.
+- Kostur Korzenia (broń): −1 A bohatera, +2 moc czarów.
 - 2 części: +1 moc czarów. Komplet: raz na bitwę drugi czar w tej samej aktywacji.
 
 **Klejnoty Żywiołów** (cztery szkoły)
@@ -107,10 +107,10 @@ Czary-wymiany (zysk jednej cechy kosztem innej) można rzucać na sojusznika i n
 - 2 części: +2 many. Komplet (4): +1 moc wszystkich czarów.
 
 **Krwawa Przysięga** (wymiany)
-- Maska Gniewu (hełm): +2 A, ale ciosy w bohatera +1.
-- Ostrze Krwi (broń): +3 A, −3 Ż.
-- Buty Pędu (buty): +2 S, −2 Ż.
-- 2 części: +1 A. Komplet: bohater, który pokona wroga, odzyskuje 3 Ż.
+- Maska Gniewu (hełm): +2 A, pierwszy atak w bitwie jeszcze +2 A; −1 S.
+- Ostrze Krwi (broń): +3 A, −1 Ż.
+- Buty Pędu (buty): +2 S, +1 A, −1 Ż.
+- 2 części: +2 A. Komplet: bohater, który pokona wroga, odzyskuje 6 Ż.
 
 **Strój Łowcy Czarów** (obrona przed magią)
 - Kaptur Ciszy (hełm): wrogie czary w bohatera mają −1 moc.
@@ -128,20 +128,63 @@ Czary-wymiany (zysk jednej cechy kosztem innej) można rzucać na sojusznika i n
 | Artefakt | Slot | Rzadkość | Działanie |
 |---|---|---|---|
 | Opaska Nowicjusza | hełm | zwykły | +2 many. |
-| Hełm Zapaleńca | hełm | zwykły | +1 A, −1 Ż. |
-| Korona Gałęzi | hełm | legendarny | +1 moc czarów, +2 many. |
-| Różdżka z Leszczyny | broń | zwykły | +1 moc czarów, −1 A. |
+| Hełm Zapaleńca | hełm | zwykły | +2 A, −1 S. |
+| Korona Gałęzi | hełm | legendarny | +2 moc czarów, +2 many. |
+| Różdżka z Leszczyny | broń | zwykły | +1 moc czarów. |
 | Topór Rozłupania | broń | zwykły | +2 A, −1 S. |
 | Sztylet Żmii | broń | rzadki | +1 A; cios zatruwa wroga. |
-| Młot Gromu | broń | legendarny | +2 A; pierwszy cios w bitwie ogłusza cel. |
+| Młot Gromu | broń | legendarny | +3 A; pierwszy cios w bitwie ogłusza cel. |
 | Płaszcz Skupienia | zbroja | zwykły | +1 many na koniec rundy. |
-| Skorupa Żółwia | zbroja | rzadki | Obrona 2, −2 S. |
-| Zbroja Odbicia | zbroja | legendarny | +3 Ż; pierwszy wrogi czar w bohatera trafia rzucającego. |
+| Skorupa Żółwia | zbroja | rzadki | Obrona 2, −1 S. |
+| Zbroja Odbicia | zbroja | legendarny | +2 Ż; pierwszy wrogi czar w bohatera trafia rzucającego. |
 | Puklerz z Kolcami | tarcza | zwykły | Obrona 1; wróg, który trafi bohatera w zwarciu, traci 1 Ż; −1 A. |
 | Ciężkie Buty | buty | zwykły | Obrona 1, −1 S. |
 | Buty Cienia | buty | rzadki | +1 S; ataki z dystansu w bohatera −1. |
 
 ## 4. Pomiary
+
+### Strojenie liczb (2.12.2026)
+
+Pasma (zysk w `make sim-czary`, punkty procentowe wobec bitwy bez czaru; odniesienie: Magiczny Pocisk +10,7, Grom +12,3):
+krąg I +5…+11, krąg II +7…+13, krąg III +9…+15, krąg IV +14…+22. Artefakty: jak stare artefakty tego samego slotu i rzadkości
+(`make sim-artefakty`, nowy test: dwaj bohaterowie poz. 5 znają Magiczny Pocisk, jeden nosi przedmiot), zestawy: 2 części +7…+12, komplet +17…+20.
+
+**Czary po strojeniu** (powyżej: tabele z nowymi liczbami):
+- Krąg IV: Wielka Zmarzlina +21,7, Kryształowa Cytadela +17,8, Wichry Przeznaczenia +17,3 (było +1,5: 4 many, +3 A), Nawałnica +16,8,
+  Gniew Słońca +16,7, Wyrok Skały +15,3, Żar Odrodzenia +14,0. **Wyjątek: Przypływ Dusz +3,0** (było +1,8) mimo 3 wskrzeszeń i leczenia:
+  w pojedynku bohaterów pomocnicy rzadko padają przed rozstrzygnięciem, a leczenie jest tu mało warte (Ulewa za 4 many też dawała tylko +5).
+- Krąg III: Okowy Lodu +13,5 (było +5,0), Serce Góry +11,5 (+1,7), Wicher Natarcia +11,3 (−0,3), Ulewa Odnowy +11,0 (+5,7),
+  Piętno Popiołu +9,2, Drżenie Ziemi +8,8 (+4,3), Gorączka Bitwy +8,0.
+- Krąg II: Wiązka Iskier +10,8 (było +17,7), Szronowy Oddech +9,3, Płonący Krąg +8,7 (+6,7), Pył Kryształu +8,7 (+2,2),
+  Kryształowa Łuska +8,7, Okrzyk Płomienia +8,5.
+- Krąg I: Mroźny Dotyk +11,2, Rój Iskier +10,7, Żar Gniewu +8,0, Uścisk Korzeni +8,0 (było +1,2), Czysta Rosa +7,5 (+13,8),
+  Kamienne Stopy +7,0 (+2,0), Podmuch +6,8 (+0,7).
+- Czary sytuacyjne, w tym teście blisko 0: Tafla Jeziora i Zew Wiatru (tańsze o 1 manę), Lekki Krok (bez zmian). Zgaszenie Uroku i
+  Wyssanie Many przeciw bohaterowi, który zna Magiczny Pocisk i Kamienną Skórę (`SIM_FOE=bolt,stoneskin`): +9,3 i +9,0, bez zmian.
+- Stare czary (Zryw, Spowolnienie, Klątwa, Tarcza, Natchnienie, Kamienna Skóra: 0…+2) zostały bez zmian, bo zmiana ruszyłaby
+  normalną grę i golden: do decyzji autora.
+
+**Artefakty po strojeniu** (zysk; w nawiasie stare przedmioty tego slotu i rzadkości):
+- Hełmy: Hełm Zapaleńca +5,2 (było −1,5; Hełm Dowódcy +2,3), Kaptur Wieszcza +7,2 (+0,7; Korona Zwiadowcy +4,7), Maska Gniewu +5,8 (−0,7),
+  Kaptur Ciszy +2,0, Korona Gałęzi +8,2 (+4,0; Hełm Olbrzyma +14,7), Opaska Nowicjusza +0,7.
+- Broń: Topór Rozłupania +5,2, Różdżka z Leszczyny +1,8 (−1,0; Stalowy Miecz +1,5), Sztylet Żmii +4,7, Ostrze Krwi +2,8 (−7,5),
+  Kostur Korzenia +2,7 (+1,5), Berło Żaru +1,5 (Ostrze Łowcy +4,2), Młot Gromu +9,7 (+5,8; Ostrze Zorzy +8,2).
+- Zbroje: Płaszcz Podróżny +4,7, Szata Toni +4,7, Skorupa Żółwia +2,7 (+1,2), Zbroja Odbicia +15,5 (+19,5; Zbroja Strażnika +15,5).
+- Tarcze: Puklerz z Kolcami +3,0, Lustrzany Puklerz +7,0, Tarcza Głazu +2,2.
+- Buty: wszystkie około 0, tak jak stare (Buty Wędrowca −0,2, Skrzydlate Sandały −0,2): S prawie nic nie daje w tej bitwie. Buty Pędu −0,7 (było −8,2).
+- Zestawy: Krwawa Przysięga 2 cz. +10,5 / komplet +19,2 (było −8,2 / −13,2), Szaty Kręgu Gwiazd +11,5 / +19,0, Strój Łowcy Czarów
+  +10,3 / +18,0, Klejnoty Żywiołów +7,5 / +17,5.
+- Wnioski: Ż bohatera jest bardzo cenne, S prawie bezwartościowa, A średnio; dlatego wymiany „A za Ż” wychodziły na minus, a teraz kosztują S
+  albo mało Ż. Płaszcz Skupienia i Płaszcz Gwiazd (+1 many na koniec rundy gry) w jednej bitwie dają 0: ich wartość jest na mapie.
+  Mana z artefaktów mało znaczy w jednej bitwie (z samym Magicznym Pociskiem mana się nie kończy; z Kulą Ognia i Gromem +2 many to ok. +1).
+- Berło Żaru, Szata Toni, Sandały Wichru i Tarcza Głazu wzmacniają czary swojej szkoły, a test używa Magicznego Pocisku (bez szkoły): ich
+  prawdziwa wartość jest wyższa.
+
+**Całe partie** (`make sim-magia GAMES=240`, Imperium): wygrane frakcji z eksperymentem w granicach szumu (±5 pkt przy tej liczbie partii);
+boty nadal rzadko uczą się nowych czarów (średnio 3,0 znanego czaru na wszystkich bohaterów na koniec), wieży poz. 4 nie budują.
+
+**Do decyzji autora:** Przypływ Dusz (zostawić jako czar dużych bitew czy zmienić działanie), czary szybkości (Lekki Krok, Zew Wiatru,
+stare Zryw i Spowolnienie) i buty z samą S, które w bitwie bohaterów nic nie dają, oraz czy stroić słabe stare czary.
 
 ### Po nauce bota i wzmocnieniu kręgu IV (2.12.2026, decyzje autora: krąg IV wyraźnie mocniejszy; najpierw bot, potem liczby)
 
@@ -174,8 +217,11 @@ sam problem); okno wieży na 4. poziomie pokazuje nazwę Arcywieży (nazwy pozio
 brak EN dla nowych tekstów; ikony zastępcze (BACKLOG 2a).
 
 ## 5. Jak to sprawdzać
-- `make sim-czary` (wartość każdego czaru w bitwie), `make sim-magia` (całe partie bez i z eksperymentem), a w innych symulacjach
+- `make sim-czary` (wartość każdego czaru w bitwie; `SIM_FOE=bolt,stoneskin` daje wrogowi czary), `make sim-artefakty` (wartość każdego
+  artefaktu i zestawu obok starych; `SIM_SPELLS=bolt,fireball,thunder` zmienia znane czary), `make sim-magia` (całe partie bez i z eksperymentem).
+  Liczby do sprawdzenia bez zmiany kodu: `SIM_OVERRIDE='{"elem":{"beamDamage":1},"spells":{"clearDew":{"mana":2}},"elemArtifacts":{"rootStaff":{"attack":-1}},"elemSets":{"bloodOath":[{"attack":2}]}}'`.
+  W innych symulacjach
   `EXPERIMENTAL=1` (`scripts/sim/core.ts`, `raport-frakcji.ts`, `botLevels.ts`).
 - Panel testowy (`?dev=1`): przycisk „Włącz eksperyment”, scena „Nowe czary żywiołów w bitwie”, wszystkie artefakty na liście;
   sprawdzenie kliknięć: `npx tsx scripts/browser/czary-eksperyment.ts`.
-- Do zrobienia przed włączeniem w grze: ikony (Scenario), tłumaczenie EN, instrukcja PL/EN, strojenie liczb.
+- Do zrobienia przed włączeniem w grze: ikony (Scenario), tłumaczenie EN, instrukcja PL/EN, decyzje z punktu „Do decyzji autora” (sekcja 4).

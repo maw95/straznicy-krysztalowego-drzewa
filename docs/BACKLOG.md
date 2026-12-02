@@ -34,9 +34,9 @@ Zrobione punkty są usuwane (numery nie są ponownie używane, więc w kolejce s
 
 ### Nowe punkty (uwagi autora 26.11.2026)
 
-**96. Więcej zaklęć (M–L; projekt 2.12 w `docs/MAGIA_ZYWIOLOW.md`).** Szkoły żywiołów, 34 nowe czary, czwarty krąg, zdolności szkół, wieże uczące dwóch szkół; wszystko za flagą `experimental` (symulacje, panel testowy). Przed włączeniem w grze: strojenie symulacjami, ikony (Scenario, po decyzji autora), EN, instrukcja PL i EN.
+**96. Więcej zaklęć (M–L; projekt 2.12 w `docs/MAGIA_ZYWIOLOW.md`).** Szkoły żywiołów, 34 nowe czary, czwarty krąg, zdolności szkół, wieże uczące dwóch szkół; wszystko za flagą `experimental` (symulacje, panel testowy). Strojenie liczb zrobione 2.12 (sekcja 4 tam, z listą „Do decyzji autora”). Przed włączeniem w grze: te decyzje, ikony (Scenario, po decyzji autora), EN, instrukcja PL i EN.
 
-**97. Więcej artefaktów i zestawów artefaktów (M–L; projekt 2.12 w `docs/MAGIA_ZYWIOLOW.md`).** 29 nowych artefaktów, 5 neutralnych zestawów z progami, za flagą `experimental`. Przed włączeniem: strojenie, ikony, EN, instrukcja.
+**97. Więcej artefaktów i zestawów artefaktów (M–L; projekt 2.12 w `docs/MAGIA_ZYWIOLOW.md`).** 29 nowych artefaktów, 5 neutralnych zestawów z progami, za flagą `experimental`. Strojenie zrobione 2.12 (`make sim-artefakty`). Przed włączeniem: ikony, EN, instrukcja.
 
 **102. Ręczny test wersji mobilnej (S; autor z Claude'em).** Przejść całą grę na telefonie (menu, kreator, mapa, bitwa, osada, online) i spisać usterki jako osobne punkty.
 
