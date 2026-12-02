@@ -91,7 +91,7 @@ Zrobione: paczka `src/engine/factions/swarm.ts` według tabeli wyżej (A: Gąsie
 - Lista zasobów w `docs/BACKLOG.md`, sekcja 2a, po G1.
 
 ## Balans (wypełnia Claude)
-- Cel (decyzja autora 20.11): frakcje się kontrują, więc **nie** celujemy w 45–55% w każdej parze. (1) Średnia wygranych przeciw wszystkim pozostałym ok. 45–55%. (2) Kierunek każdej pary zgodny z tabelą „Kto z kim” w `FRAKCJE_PROPOZYCJE.md`: kontra ok. 60–70%, kontrowana ok. 30–40%, brak relacji ok. 45–55% (progi potwierdzone przez autora 20.11). (3) Żadna para poniżej 30% ani powyżej 70%. Narzędzie: `make sim-nowe`; wyniki i zmiany liczb po G2.
+- Cel (decyzja autora 2.12.2026, zastępuje kontry z 20.11): **nie** stroimy kontr; średnia wygranych przeciw grywalnym frakcjom 47–53% na każdym poziomie złożoności, pary wychodzą, jak wyjdą (kontry mogą powstać same). Narzędzie: `scripts/sim/stroj-nowa.ts` (`SIM_TIER` dla niższych poziomów); tabela par: `docs/TABELA_FRAKCJI.md`.
 
 ## G2 w nowym kluczu (2.12.2026, Claude)
-Premia cyfrowa (`FACTION_DIGITAL_BONUS`) strojona `scripts/sim/stroj-nowa.ts swarm 1500` przeciw pięciu grywalnym frakcjom: pełne gry botów, Imperium, Kontrola + Podbój, mapy średnia/długa/bardzo długa, ±2,5 pkt (pary ±5,4). Cel: średnia 47–53%. Rój Puszczy: premia bez zmian; 51,7% (Przymierze 46, Horda 56, Stado 54, Klan 49, Bractwo 54). Kierunki kontr z tabeli „Kto z kim” nie są strojone (premia przesuwa wszystkie pary naraz); niższe poziomy złożoności (`TIER_BONUS`) do zmierzenia, gdy frakcja będzie grywalna.
+Premia cyfrowa (`FACTION_DIGITAL_BONUS`) strojona `scripts/sim/stroj-nowa.ts swarm 1500` przeciw pięciu grywalnym frakcjom: pełne gry botów, Imperium, Kontrola + Podbój, mapy średnia/długa/bardzo długa, ±2,5 pkt (pary ±5,4). Cel: średnia 47–53%. Rój Puszczy: premia bez zmian; 51,7% (Przymierze 46, Horda 56, Stado 54, Klan 49, Bractwo 54). Kontr nie stroimy (decyzja 2.12); niższe poziomy: sekcja niżej albo `TIER_BONUS`.

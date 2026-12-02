@@ -62,7 +62,7 @@ Pomiary, narzędzia i liczby: `docs/RAPORT_105_NOC.md`, CHANGELOG (3.5.0 i „W 
   - **Wolna Kompania** (`free`): G1 i G4 zrobione poza animacjami 15 postaci (sekcja 2a).
   - **Dwór Wiecznego Szronu** (`frost`): G1 i G2 zrobione (G2 w nowym kluczu 2.12, `docs/frakcje/frost.md`). Zostaje: G3 próbka jednostki, G4 (lista w sekcji 2a), G5 instrukcja PL i EN.
   - **Pustynne Cesarstwo** (`sands`) i **Rój Puszczy** (`swarm`): G1 i G2 (2.12: premia cyfrowa, średnia 47–53% przeciw grywalnym; `scripts/sim/stroj-nowa.ts`) zrobione. Zostaje: G4 (lista w sekcji 2a), G5.
-  - **G2 z 2.12 (wszystkie pięć niegrywalnych, także Umarli i Kompania)** dotyczy tylko Imperium i średniej przeciw grywalnym; kierunki kontr i niższe poziomy (`TIER_BONUS`) zmierzyć, gdy frakcja stanie się grywalna.
+  - **G2 z 2.12 (wszystkie pięć niegrywalnych, także Umarli i Kompania)** : Imperium i niższe poziomy (`TIER_BONUS`, 2.12), średnia przeciw grywalnym; kontr nie stroimy (decyzja 2.12).
   - Wszystkie nowe grafiki nieco żywsze (`docs/STYL_JEDNOSTEK.md`); G4 dopiero po poleceniu autora.
 
 **56. Rozszerzenie listy utworów i motywów muzycznych (M).** Dziś w `public/assets/music/` są motywy ogólne (menu, mapa, bitwa, strażnicy, rytuał, wygrana) i po 2 utwory dla Hordy, Stad, Przypływów, Klanu i Kompanii (`FACTION_MUSIC` w `src/ui/music.ts`; lista autorów w `src/ui/CreditsDialog.tsx`). Do zrobienia: (1) rozpisać, czego brakuje (np. własny motyw Przymierza, motywy frakcji w bitwie, osada i gospodarka od poziomu IV, walka z Bossem, arena, kampania i Ekspedycja, porażka Przymierza, krótkie sygnały: początek tury, zwycięstwo w bitwie); (2) źródło: wolne licencje (OpenGameArt, CC0 lub CC BY, autorzy trafiają do okna „Autorzy”) albo generowanie w Scenario (ElevenLabs Music, ok. 30 CU za utwór, więc budżet z sekcji 8); (3) każdy przyjęty utwór do repo w tej samej sesji (mp3 małe, pętle bez szwu), wpis w `assets.json` i w `MUSIC`, przypisanie do momentów gry w logice odtwarzania; (4) test w przeglądarce, że przejścia między utworami i głośność działają, także na telefonie. Decyzję o liczbie utworów i o tym, które momenty dostają własną muzykę, podejmuje autor.
@@ -168,7 +168,7 @@ Wyczyszczone 17.11: autor sam sprawdza grę i zgłasza błędy (`make zgloszenia
 
 **Pomiar:** `make sim-trudnosc` (trudność botów na każdym poziomie złożoności, ok. 2 min) i `make raport-frakcji` (siła frakcji w pełnych grach). Stary `make sim-raport` usunięty 1.12 (mierzył grę bez poziomów przy botach).
 
-**Cel balansu frakcji (decyzja 20.11):** frakcje się kontrują: średnia wygranych przeciw reszcie ok. 45–55%, kontra ok. 60–70%, kontrowana ok. 30–40%, progi skrajne w kartach `docs/frakcje/<id>.md` (Stado: żadna para poza 25–75%). Przymierze–Horda po bonusie Hordy wynosi ok. 50%; tej pary nie ruszać.
+**Cel balansu frakcji (decyzja autora 2.12, zastępuje kontry z 20.11):** każda frakcja wygrywa średnio 47–53% z pozostałymi na każdym poziomie złożoności; kontr nie stroimy (mogą powstać same). Tabela par: `docs/TABELA_FRAKCJI.md`.
 
 **Trudność przy botach (decyzja 26.11):** zakładamy, że człowiek gra jak bot Normalny (`BOT_PROXY`). Pasma jak niżej, Bardzo trudny 15–30%. Pomiar: `scripts/sim/botLevels.ts`; stoły z dwiema rolami stroi `scripts/sim/tuneRoles.ts` (ponownie tylko złe: `TUNE_ONLY_BAD=1`).
 

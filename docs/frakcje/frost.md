@@ -54,7 +54,7 @@ Paleta: biel, srebro, perłowa szarość, zimne złoto, ciemna zieleń świerkó
 - **Powtórki:** Zajście od tyłu (Harpia), Złowroga Klątwa, Twardogłowy, Lament, dochód Sztolni (Grota).
 
 ## Balans (G2)
-Cel autora w G2 (19.11): 45–55% w każdej parze (przyjmowane 42–58%). **Zastąpiony 20.11:** frakcje mają się kontrować (średnia 45–55%, kierunek pary wg tabeli „Kto z kim”; zob. BACKLOG sekcja 5), więc G2 tych frakcji do powtórzenia w nowym kluczu. Pomiar: `make sim-nowe GAMES=600` (`scripts/sim/nowe-frakcje.ts`): 600 gier na komórkę (±4 pkt), poziom Imperium, mapa długa prostokątna, miejsca na zmianę, cele Kontrola / Podbój / Relikt. Pierwsza liczba to wygrane tej frakcji w %.
+Cel (decyzja autora 2.12.2026, zastępuje kontry z 20.11): **nie** stroimy kontr; średnia wygranych przeciw grywalnym frakcjom 47–53% na każdym poziomie złożoności, pary wychodzą, jak wyjdą (kontry mogą powstać same). Narzędzie: `scripts/sim/stroj-nowa.ts` (`SIM_TIER` dla niższych poziomów); tabela par: `docs/TABELA_FRAKCJI.md`.
 
 Zmierzone 19.11.2026, przed strojeniem i po (Kontrola / Podbój / Relikt):
 
@@ -96,4 +96,4 @@ Zmierzone 19.11.2026, przed strojeniem i po (Kontrola / Podbój / Relikt):
 6. Brak instrukcji gry PL/EN (G5) i koopu/online (51a).
 
 ## G2 w nowym kluczu (2.12.2026, Claude)
-Premia cyfrowa (`FACTION_DIGITAL_BONUS`) strojona `scripts/sim/stroj-nowa.ts frost 1500` przeciw pięciu grywalnym frakcjom: pełne gry botów, Imperium, Kontrola + Podbój, mapy średnia/długa/bardzo długa, ±2,5 pkt (pary ±5,4). Cel: średnia 47–53%. Dwór Wiecznego Szronu: pomocnicy −3 Ż (teraz Ż −3, A 0; bohaterowie Ż +2); 52,9% (Przymierze 46, Horda 54, Stado 53, Klan 53, Bractwo 59). Kierunki kontr z tabeli „Kto z kim” nie są strojone (premia przesuwa wszystkie pary naraz); niższe poziomy złożoności (`TIER_BONUS`) do zmierzenia, gdy frakcja będzie grywalna.
+Premia cyfrowa (`FACTION_DIGITAL_BONUS`) strojona `scripts/sim/stroj-nowa.ts frost 1500` przeciw pięciu grywalnym frakcjom: pełne gry botów, Imperium, Kontrola + Podbój, mapy średnia/długa/bardzo długa, ±2,5 pkt (pary ±5,4). Cel: średnia 47–53%. Dwór Wiecznego Szronu: pomocnicy −3 Ż (teraz Ż −3, A 0; bohaterowie Ż +2); 52,9% (Przymierze 46, Horda 54, Stado 53, Klan 53, Bractwo 59). Kontr nie stroimy (decyzja 2.12); niższe poziomy: sekcja niżej albo `TIER_BONUS`.
