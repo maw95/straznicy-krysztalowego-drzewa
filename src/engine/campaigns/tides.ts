@@ -55,6 +55,7 @@ export const TIDES_CAMPAIGN: Campaign = {
       hero: 'seaSerpent',
       enemy: 'clans',
       size: 'medium',
+      balance: 1,
       map: {
         id: "kampania-piesn-glebin-2",
         name: "Latarnie",
