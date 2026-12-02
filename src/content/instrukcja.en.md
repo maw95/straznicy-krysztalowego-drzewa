@@ -242,7 +242,7 @@ A settlement **belongs to whoever stood on it**: an empty one is passed without 
 ### Buildings
 Buildings are bought by a hero standing in a settlement of their own faction; you click a building in the settlement view to use it:
 - **Barracks:** recruiting supports; upgraded ones give an extra place in the team and supports of ranks 4 and 5.
-- **Market:** artifacts for gold (common 2 gold, rare 5, legendary 10 gold and 1 Dust from the level Principality), 3 on offer (5 after an upgrade), a new offer every 3 rounds. On the level Principality also an exchange of resources.
+- **Market:** artifacts for gold (common 2 gold, rare 5, legendary 10 gold and 1 Dust from the level Principality), 3 on offer (5 after an upgrade), a new offer every 3 rounds. On the level Principality also an exchange of resources, and the hero whose turn it is can sell artifacts from the backpack here for half the price (common 1 gold, rare 2, legendary 5).
 - **Hospital:** resurrects a fallen support for half the price (a third after an upgrade).
 - **Treasury:** +1 gold per round; upgraded (Great Treasury) it brings +2 gold per round.
 
@@ -254,7 +254,7 @@ At the start the team has 2 places, then +1 at hero level 3, +1 at level 6 and +
 ### Resources (from Principality)
 Besides gold there are **wood**, **ore** and **Star Dust**, shared by the faction. A faction starts with 3 wood. The map provides resources: a **sawmill** (+1 wood per round), an **ore mine** (+1 ore) and a rare **Star Dust spring** (+1 Dust). A mine is taken by stepping onto the tile. Gold pays for units; wood and ore for buildings; Dust only for rare things (legendary artifacts, spells, expensive buildings). Stocks and income are visible in the bottom bar.
 
-When a resource is missing you can **buy it for gold** in any settlement of your own (the Market tab): wood and ore at 4 gold each, Dust 10 gold. A built **market** lowers the prices and lets you **sell** surpluses: wood and ore for 1 gold, Dust for 3 gold.
+Resources are traded on a **market** (it has to be built). In the market's window, under “Wymiana surowców” (resource exchange), you pick what you give (gold, wood, ore or Dust), what you want and how much you give; the window shows at once how much you get. The market buys wood and ore for 1 gold and Dust for 3 gold, and sells wood and ore for 3 gold and Dust for 8 gold (an upgraded market: 2 and 6 gold). A resource for a resource needs no gold: for example 3 wood give 1 ore, and when the sum does not come out even, the rest comes back in gold.
 
 In the Principality buildings also cost resources (for example barracks 3 gold and 2 wood). You see the exact price on the build button. Barracks, Market and Treasury come straight from the Settlement Council; the Forge, Moat and Walls, and the Hospital require Barracks; the Mage Tower the Hospital; the Tavern the Market. You can build any number of buildings per round; only the price limits you.
 

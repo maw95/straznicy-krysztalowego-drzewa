@@ -6,6 +6,8 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Targ: wymiana surowców to jedna część okna „oddaję – dostaję”: wybierasz, co oddajesz (złoto, drewno, rudę albo Pył), co chcesz dostać i ile; okno od razu pokazuje wynik. Surowiec za surowiec wymieniasz bez dopłaty w złocie (np. 3 drewna za 1 rudę), a resztę rachunku dostajesz w złocie. Wymiana stoi na górze okna, pod nią „Kupno artefaktów” i nowa „Sprzedaż artefaktów”: bohater, którego jest tura, sprzedaje artefakty z plecaka za połowę ceny (Paserka Kompanii nadal płaci całą). Surowcami handluje się tylko na zbudowanym targu (dotąd można je było kupić drożej w każdej osadzie).
+- Okna budynków w osadzie mają u góry wstęgę w kolorze frakcji z nazwą budynku zamiast małego napisu.
 - Kampania Pieśń Głębin, scenariusz Latarnie: Klan zaczyna ze słabszym bohaterem, bo scenariusz był za trudny (bot w roli gracza wygrywał 36% partii, teraz 48%).
 - Kampania: cztery scenariusze, które były za trudne albo za łatwe, są wyrównane: w Ostoi, na Szlaku Bursztynowym i w Wojnie o Rudę bohater wroga zaczyna słabszy, a w Pieśni Przodków mocniejszy. Bot w roli gracza wygrywa w nich teraz 50–57% partii na poziomie Normalnym (dotąd 28–33% i 83%).
 - Kampania: przed pierwszym scenariuszem wpisujesz swoje imię, a każdy wygrany scenariusz daje punkty za zwycięstwo, szybkość, ocalałego bohatera i armię, pomnożone przez trudność (liczy się najlepszy wynik scenariusza). Na stronie kampanii jest tablica sławy: przejścia na tym urządzeniu, także w toku, oraz wyniki wszystkich zalogowanych graczy (serwer odtwarza każdą wygraną partię).

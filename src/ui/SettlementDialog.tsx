@@ -5,8 +5,8 @@
 import { raceOf } from '../engine/teams';
 import { cloneElement, useEffect, useState, type ReactNode } from 'react';
 import { UNITS, type FactionId, type TeamId } from '../engine/data';
-import { artifactBill, fenceSellPrice, BUILDING_NAMES, BUILDING_TEXTS, buildBlock, buildCost, buildingLevel, buildingsFor, canPay, forgeLevel, goldOf, hasUnit, healPrice, incomeOf, refugeHere, refugeTargets, RUNE_NAMES, RUNES, runeBlock, runesOf, KINGDOM, marketStock, mayRecruit, recruitsOf, needsDwelling, dwellingOf, dwellingReady, DWELLING_COST, DWELLING_NAMES, DWELLING_TEXTS, resOf, spellPrice, tradeBuyPrice, tradeSellPrice, type BuildingId } from '../engine/kingdom';
-import { costText, ECONOMY, RESOURCE_IDS, RESOURCE_TITLES, SIEGE, type Cost } from '../engine/economy';
+import { artifactBill, fenceSellPrice, BUILDING_NAMES, BUILDING_TEXTS, buildBlock, buildCost, buildingLevel, buildingsFor, canPay, forgeLevel, goldOf, hasUnit, healPrice, incomeOf, refugeHere, refugeTargets, RUNE_NAMES, RUNES, runeBlock, runesOf, KINGDOM, marketStock, mayRecruit, recruitsOf, needsDwelling, dwellingOf, dwellingReady, DWELLING_COST, DWELLING_NAMES, DWELLING_TEXTS, resOf, spellPrice, type BuildingId } from '../engine/kingdom';
+import { costText, ECONOMY, SIEGE, type Cost } from '../engine/economy';
 import { ARTIFACT_BY_ID, packOf, RARITY_NAMES, SETS } from '../engine/sites';
 import { ARCHETYPE_NAMES, archetypeOf, commanderOf, fallenOf, freeCommanders, heroLabel, mayRansom, ransomPrice, REALM } from '../engine/realm';
 import { levelOf } from '../engine/growth';
@@ -16,7 +16,8 @@ import type { Action, GameState } from '../engine/types';
 import { asset, COMPACT_QUERY, Modal, Portrait, Ribbon, teamFaction, useMedia } from './common';
 import { ArtifactMedal } from './growthUi';
 import { StatIcon, StatText, RuleText } from './markers';
-import { CostIcons, RESOURCE_ICON, ResourceStrip } from './resources';
+import { CostIcons, ResourceStrip } from './resources';
+import { MarketExchange, MarketHead, MarketSale } from './MarketPanel';
 import { details } from './details';
 
 import { sfx } from './sfx';
@@ -81,7 +82,6 @@ function DetailPlate({ id, picture, title, text, note, card, cost, action, lore,
     return (
       <div className="td-modal" data-tree-detail={id}>
         <div className="td-text">
-          <div className="td-title">{title}</div>
           <div className="td-desc"><RuleText text={text} /></div>
           {note && <div className={`td-note ${blocked ? 'bad' : ''}`}>{note}</div>}
         </div>
@@ -144,40 +144,13 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
     );
   };
 
-  // Level 4: one unit of a resource for gold (cheaper with a market), and surplus sold on the market.
   const res = resOf(state, faction);
-  const trade = state.kingdom!.res ? (
-    <div data-trade style={{ marginTop: 8, display: 'flex', flexDirection: 'column', gap: 6, alignSelf: 'stretch' }}>
-      <b>Wymiana surowców</b>
-      <span style={{ fontSize: 14, color: '#6B4A22' }}>{buildingLevel(s, 'market') ? 'Targ kupuje i sprzedaje surowce.' : 'Bez targu surowce kupisz drożej, a sprzedać ich nie można.'}</span>
-      {RESOURCE_IDS.map((r) => (
-        <div key={r} style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
-          <img src={asset(RESOURCE_ICON[r])} alt="" width={30} height={30} />
-          <span style={{ flex: 1, minWidth: 110 }}><b>{RESOURCE_TITLES[r]}</b>: {res[r]}</span>
-          <button className="btn prim" data-trade-buy={r} disabled={gold < tradeBuyPrice(s, r)} onClick={() => act({ type: 'kingdomTrade', settlementId: s.id, res: r, dir: 'buy' })} style={{ padding: '3px 12px', fontSize: 15 }}>Kup 1 (<StatText text={`${tradeBuyPrice(s, r)} zł`} />)</button>
-          <button className="btn prim b" data-trade-sell={r} disabled={buildingLevel(s, 'market') < 1 || res[r] < 1} title={buildingLevel(s, 'market') < 1 ? 'Sprzedaż wymaga targu.' : undefined} onClick={() => act({ type: 'kingdomTrade', settlementId: s.id, res: r, dir: 'sell' })} style={{ padding: '3px 12px', fontSize: 15 }}>Sprzedaj 1 (<StatText text={`+${tradeSellPrice(state, faction, s, r)} zł`} />)</button>
-        </div>
-      ))}
-      {buildingLevel(s, 'market') > 0 && (
-        <div data-swap style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-          <span style={{ fontSize: 14, color: '#6B4A22' }}>Wymiana: 1 surowiec na 1 inny (sprzedaż i kupno po cenach targu, dopłata w złocie).</span>
-          {RESOURCE_IDS.map((from) => (
-            <div key={from} style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
-              <img src={asset(RESOURCE_ICON[from])} alt="" width={22} height={22} />
-              <span style={{ minWidth: 70 }}>{RESOURCE_TITLES[from]} →</span>
-              {RESOURCE_IDS.filter((to) => to !== from).map((to) => {
-                const extra = tradeBuyPrice(s, to) - tradeSellPrice(state, faction, s, from);
-                return (
-                  <button key={to} className="btn prim b" data-swap-from={from} data-swap-to={to} disabled={res[from] < 1 || gold + tradeSellPrice(state, faction, s, from) < tradeBuyPrice(s, to)} onClick={() => act({ type: 'kingdomSwap', settlementId: s.id, from, to })} style={{ padding: '3px 10px', fontSize: 14 }}>
-                    <img src={asset(RESOURCE_ICON[to])} alt="" width={18} height={18} style={{ verticalAlign: 'middle' }} /> {RESOURCE_TITLES[to]} (<StatText text={extra > 0 ? `+${extra} zł` : extra < 0 ? `${-extra} zł dla ciebie` : 'bez dopłaty'} />)
-                  </button>
-                );
-              })}
-            </div>
-          ))}
-        </div>
-      )}
-    </div>
+  // Level 4: the market's exchange of gold and resources (MarketPanel.tsx); it needs a market.
+  const trade = state.kingdom!.res && buildingLevel(s, 'market') > 0 ? (
+    <>
+      <MarketHead>Wymiana surowców</MarketHead>
+      <MarketExchange state={state} s={s} faction={faction} act={act} />
+    </>
   ) : null;
 
   // Level 4: the garrison. The hero standing in the settlement leaves supports to guard it or takes them back (the slots in the bottom bar).
@@ -212,7 +185,6 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
         <div data-panel={b} style={{ display: 'flex', flexDirection: 'column', gap: 8, alignItems: 'flex-start' }}>
           <div><RuleText text={BUILDING_TEXTS[b][0]} /></div>
           {buildButton(b)}
-          {b === 'market' && trade}
         </div>
       );
     }
@@ -258,6 +230,8 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
       const stock = marketStock(state, s);
       return (
         <div data-panel="market" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          {trade}
+          <MarketHead>Kupno artefaktów</MarketHead>
           {stock.length === 0 && <i>Wyprzedane do następnej oferty (co {KINGDOM.stockRounds} rundy).</i>}
           {stock.map((id) => {
             const art = ARTIFACT_BY_ID[id];
@@ -275,8 +249,9 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
               </div>
             );
           })}
+          <MarketHead>{buildingLevel(s, 'fence') >= 1 ? 'Sprzedaż artefaktów (w Paserce, pełna cena)' : 'Sprzedaż artefaktów'}</MarketHead>
+          <MarketSale s={s} buyer={buyer} act={act} />
           {upgrade}
-          {trade}
         </div>
       );
     }
@@ -706,6 +681,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
       <Modal open={modal !== null} onClose={() => setModal(null)}>
         {modal && (
           <div className="settlement-modal" data-service>
+            <Ribbon side={teamFaction(state, faction)} style={{ width: 'min(440px, 86vw)' }}>{modal.startsWith('dwelling-') ? DWELLING_NAMES[dwellingOf(state, faction, Number(modal.slice(9))) ?? ''] ?? '' : modalTitle}</Ribbon>
             <div className="gf">
               <button className="modal-x" aria-label="Zamknij" title="Zamknij" data-modal-close onClick={() => setModal(null)}>
                 <svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><path d="M6.5 6.5 L17.5 17.5 M17.5 6.5 L6.5 17.5" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" /></svg>
@@ -713,7 +689,6 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
               <div className="gi parch" style={{ padding: '14px 18px' }}>
               {modal.startsWith('dwelling-') ? dwellingDetail(dwellingOf(state, faction, Number(modal.slice(9))) ?? '', true) : (
                 <>
-                  <div style={{ fontWeight: 800, fontSize: 22, marginBottom: 8, paddingRight: 56 }}>{modalTitle}</div>
                   {panel(modal as BuildingId)}
                 </>
               )}

@@ -885,12 +885,14 @@ export type Action =
   /** Level 6, the Iron Clans' Runiczna Kuźnia: a rune forged on a support of the faction's pool (in a settlement with the forge). */
   | { type: 'kingdomForgeRune'; settlementId: string; unitId: string; rune: Rune }
   | { type: 'kingdomBuyArtifact'; settlementId: string; artifactId: string }
-  /** The Free Companies' Paserka: an artifact from the active hero's backpack sold for the full market price of its rarity. */
+  /** An artifact from the active hero's backpack sold: on a market for half its price, in the Free Companies' Paserka for the full price. */
   | { type: 'kingdomSellArtifact'; settlementId: string; artifactId: string }
-  /** Level 4: one unit of a resource bought for gold in an own settlement, or sold on its market. */
+  /** Level 4: one unit of a resource bought for gold or sold on an own settlement's market (the bots' purchases). */
   | { type: 'kingdomTrade'; settlementId: string; res: 'wood' | 'ore' | 'dust'; dir: 'buy' | 'sell' }
   /** Level 4: one unit of a resource swapped for one of another on the market (sold and bought at the market's prices, one action). */
   | { type: 'kingdomSwap'; settlementId: string; from: 'wood' | 'ore' | 'dust'; to: 'wood' | 'ore' | 'dust' }
+  /** Level 4: the market's exchange: `give` of one of gold, wood, ore, dust for as much of another as the market's prices allow (`exchangeQuote`). */
+  | { type: 'kingdomExchange'; settlementId: string; from: 'gold' | 'wood' | 'ore' | 'dust'; to: 'gold' | 'wood' | 'ore' | 'dust'; give: number }
   /** Level 6: the next rank of the faction's tree, bought in an own settlement. */
   /** Level 6: the dwelling of one of the two units of a tier (it shuts the other out). */
   | { type: 'kingdomDwelling'; settlementId: string; unitId: string }

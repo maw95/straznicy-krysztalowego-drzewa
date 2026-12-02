@@ -515,9 +515,9 @@ const KSIESTWO: Training = {
     {
       id: 'wymiana',
       title: 'Wymiana surowców',
-      text: 'Rudy jeszcze nie masz, ale targ ją sprzeda. Wróć z drzewka do osady (strzałka w prawym dolnym rogu), kliknij Targ i w „Wymianie surowców” kup 2 rudy (po 3 zł).',
-      allow: (a) => a.type === 'kingdomTrade' && a.res === 'ore' && a.dir === 'buy',
-      hint: (s) => (capital(s) ? { type: 'kingdomTrade', settlementId: capital(s)!.id, res: 'ore', dir: 'buy' } : null),
+      text: 'Rudy jeszcze nie masz, ale targ ją sprzeda. Wróć z drzewka do osady (strzałka w prawym dolnym rogu) i kliknij Targ. W „Wymianie surowców” oddaj złoto, wybierz rudę i ustaw 6 zł: dostaniesz 2 rudy (po 3 zł). Kliknij „Wymień”.',
+      allow: (a) => a.type === 'kingdomExchange' && a.from === 'gold' && a.to === 'ore',
+      hint: (s) => (capital(s) ? { type: 'kingdomExchange', settlementId: capital(s)!.id, from: 'gold', to: 'ore', give: 6 } : null),
       done: (s) => resOfDawn(s, 'ore') >= 2 || built(s, 'treasury') || s.phase === 'over',
     },
     {

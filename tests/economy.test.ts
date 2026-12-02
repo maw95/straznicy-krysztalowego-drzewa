@@ -3,9 +3,9 @@
 import { describe, expect, it } from 'vitest';
 import { activeHero, applyAction, createGame } from '../src/engine/game';
 import { ECONOMY, OBJECTS } from '../src/engine/economy';
-import { artifactBill, buildBlock, autopilotAction, botPurchase, hasParent, buildCost, buildingsOf, canPay, forgeLevel, incomeOf, resOf, resourceIncomeOf, settlementAt, tradeBuyPrice } from '../src/engine/kingdom';
+import { artifactBill, buildBlock, autopilotAction, botPurchase, hasParent, buildCost, buildingsOf, canPay, forgeLevel, incomeOf, resOf, resourceIncomeOf, settlementAt, tradeBuyPrice, exchangeQuote, marketSellPrice, KINGDOM, type Tradable, marketEpoch, marketStock } from '../src/engine/kingdom';
 import { pointsFor } from '../src/engine/scoring';
-import { ARTIFACTS } from '../src/engine/sites';
+import { ARTIFACTS, ARTIFACT_BY_ID } from '../src/engine/sites';
 import { mapNeighbors } from '../src/engine/map';
 import type { GameState, SetupOptions } from '../src/engine/types';
 
@@ -199,17 +199,16 @@ describe('level 4: the forge and the exchange', () => {
     expect(() => applyAction(s, { type: 'kingdomTrade', settlementId: ownStart(s).id, res: 'wood', dir: 'buy' })).toThrow(/Księstwo/);
   });
 
-  it('sells a resource for gold anywhere at home (cheaper with a market) and buys surplus back only on a market', () => {
+  it('buys and sells resources only on a market', () => {
     let s = economy();
     const home = ownStart(s);
     s.kingdom!.gold.dawn = 20;
-    expect(tradeBuyPrice(home, 'ore')).toBe(ECONOMY.tradeBuy.ore[0]);
-    s = applyAction(s, { type: 'kingdomTrade', settlementId: home.id, res: 'ore', dir: 'buy' });
-    expect(s.kingdom!.gold.dawn).toBe(20 - ECONOMY.tradeBuy.ore[0]);
-    expect(resOf(s, 'dawn').ore).toBe(1);
-    expect(() => applyAction(s, { type: 'kingdomTrade', settlementId: home.id, res: 'ore', dir: 'sell' })).toThrow(/targu/);
-    ownStart(s).buildings.market = 1;
+    expect(() => applyAction(s, { type: 'kingdomTrade', settlementId: home.id, res: 'ore', dir: 'buy' })).toThrow(/targu/);
+    home.buildings.market = 1;
     expect(tradeBuyPrice(ownStart(s), 'ore')).toBe(ECONOMY.tradeBuy.ore[1]);
+    s = applyAction(s, { type: 'kingdomTrade', settlementId: home.id, res: 'ore', dir: 'buy' });
+    expect(s.kingdom!.gold.dawn).toBe(20 - ECONOMY.tradeBuy.ore[1]);
+    expect(resOf(s, 'dawn').ore).toBe(1);
     s = applyAction(s, { type: 'kingdomTrade', settlementId: home.id, res: 'ore', dir: 'sell' });
     expect(resOf(s, 'dawn').ore).toBe(0);
     expect(() => applyAction(s, { type: 'kingdomTrade', settlementId: home.id, res: 'ore', dir: 'sell' })).toThrow(/Brakuje/);
@@ -234,11 +233,58 @@ describe('level 4: the forge and the exchange', () => {
     expect(() => applyAction(s, { type: 'kingdomSwap', settlementId: home.id, from: 'ore', to: 'wood' })).toThrow(/Brakuje/);
   });
 
+  it('exchanges any amount of gold, wood, ore or dust for another at the market prices, with change in gold', () => {
+    let s = economy();
+    const home = ownStart(s);
+    s.kingdom!.gold.dawn = 10;
+    s.kingdom!.res!.dawn = { wood: 7, ore: 0, dust: 1 };
+    const ex = (from: Tradable, to: Tradable, give: number) => applyAction(s, { type: 'kingdomExchange', settlementId: home.id, from, to, give });
+    expect(() => ex('wood', 'ore', 3)).toThrow(/targu/);
+    home.buildings.market = 1;
+    const ore = tradeBuyPrice(home, 'ore');
+    // Wood for ore: every piece of wood sells for its price, the gold buys whole pieces of ore, the rest comes back as gold.
+    const q = exchangeQuote(s, 'dawn', home, 'wood', 'ore', 7);
+    expect(q).toEqual({ get: Math.floor((7 * ECONOMY.tradeSell.wood) / ore), spent: 7, change: (7 * ECONOMY.tradeSell.wood) % ore });
+    s = ex('wood', 'ore', 7);
+    expect([resOf(s, 'dawn').wood, resOf(s, 'dawn').ore, s.kingdom!.gold.dawn]).toEqual([0, q.get, 10 + q.change]);
+    // Gold is taken only in whole prices.
+    const gold = s.kingdom!.gold.dawn;
+    s = ex('gold', 'ore', ore + 1);
+    expect([resOf(s, 'dawn').ore, s.kingdom!.gold.dawn]).toEqual([q.get + 1, gold - ore]);
+    s = ex('dust', 'gold', 1);
+    expect(s.kingdom!.gold.dawn).toBe(gold - ore + ECONOMY.tradeSell.dust);
+    expect(() => ex('ore', 'ore', 1)).toThrow(/różne/);
+    expect(() => ex('dust', 'wood', 1)).toThrow(/za mało/i);
+    expect(() => ex('wood', 'dust', 1)).toThrow(/za mało/i);
+    expect(() => ex('ore', 'dust', 0)).toThrow(/ile/);
+  });
+
+  it('sells a backpack artifact on a market for half its price', () => {
+    let s = economy();
+    const home = ownStart(s);
+    const hero = s.heroes[s.turnOrder[s.turnIndex]];
+    const art = ARTIFACT_BY_ID[Object.keys(ARTIFACT_BY_ID).find((id) => ARTIFACT_BY_ID[id].rarity === 2)!];
+    hero.pack = [art.id];
+    const gold = s.kingdom!.gold[hero.faction];
+    const sell = () => applyAction(s, { type: 'kingdomSellArtifact', settlementId: home.id, artifactId: art.id });
+    expect(sell).toThrow(/targ/);
+    home.buildings.market = 1;
+    s = sell();
+    expect(marketSellPrice(art)).toBe(Math.floor(KINGDOM.artifactPrice[1] / 2));
+    expect(s.kingdom!.gold[hero.faction]).toBe(gold + marketSellPrice(art));
+    expect(s.heroes[hero.id].pack).toEqual([]);
+  });
+
   it('a bot short of one resource for the building it wants buys it instead of sitting on gold', () => {
     const s = economy();
     const home = ownStart(s);
     s.kingdom!.gold.dawn = 30;
     s.kingdom!.res!.dawn = { wood: 0, ore: 0, dust: 0 };
+    expect(botPurchase(s, 'dawn', home)?.type).not.toBe('kingdomTrade');
+    home.buildings.market = 1;
+    // The market's offer is sold out: the gold waits for the building.
+    home.boughtEpoch = marketEpoch(s);
+    home.bought = marketStock(s, home);
     expect(botPurchase(s, 'dawn', home)).toEqual({ type: 'kingdomTrade', settlementId: home.id, res: 'wood', dir: 'buy' });
     s.kingdom!.gold.dawn = 4;
     expect(botPurchase(s, 'dawn', home)).toBeNull();

@@ -1038,6 +1038,29 @@ button.skill-card:hover, button.skill-card:focus-visible { transform: translateY
 .settlement-modal { display: flex; flex-direction: column; gap: 10px; width: min(760px, 94vw); color: #3A2508; }
 .settlement-modal .gi { max-height: calc(100dvh - 60px); overflow-y: auto; }
 .modal-foot { display: flex; justify-content: flex-end; padding: 10px 26px 6px 0; }
+.settlement-modal > .rib { align-self: center; margin-bottom: -30px; z-index: 4; }
+.settlement-modal > .rib + .gf .gi { padding-top: 30px !important; }
+/* The market window: section headings and the exchange (MarketPanel.tsx). */
+.market-head { font-weight: 800; font-size: 20px; color: #4A2E0A; border-bottom: 2px solid rgba(138, 90, 58, 0.55); padding: 6px 0 3px; margin-top: 4px; }
+.market-head:first-child { margin-top: 0; }
+.market-exchange { display: flex; flex-direction: column; gap: 8px; }
+.mx-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.mx-label { min-width: 92px; font-weight: 700; color: #6B4A22; }
+.mx-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.mx-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px 3px 4px; border-radius: 8px; border: 2px solid rgba(107, 74, 34, 0.45); background: rgba(255, 246, 220, 0.55); color: #3A2508; font: inherit; font-size: 15px; cursor: pointer; }
+.mx-chip:hover { border-color: #B8862E; }
+.mx-chip.on { border-color: #C9962F; background: linear-gradient(#FFE9A8, #E9C46A); box-shadow: 0 0 0 1.5px #6B4A22; font-weight: 700; }
+.mx-count { min-width: 18px; padding: 0 5px; border-radius: 9px; background: rgba(58, 37, 8, 0.78); color: #FFE9A8; font-size: 13px; text-align: center; }
+.mx-amount { display: flex; align-items: center; gap: 6px; }
+.mx-step { width: 34px; padding: 2px 0 !important; font-size: 20px !important; }
+.mx-input { width: 64px; padding: 4px 6px; font: inherit; font-size: 17px; text-align: center; border: 2px solid rgba(107, 74, 34, 0.55); border-radius: 6px; background: #FFF8E6; color: #3A2508; }
+.mx-all { padding: 3px 12px !important; font-size: 15px !important; }
+.mx-sum { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: space-between; font-size: 16px; padding: 6px 10px; border-radius: 8px; background: rgba(255, 246, 220, 0.6); }
+.mx-sum img { vertical-align: middle; }
+.mx-sum .bad { color: #8A2A1A; }
+.mx-sum .btn { padding: 4px 22px; font-size: 17px; }
+.mx-rate { font-size: 13px; color: #6B4A22; }
+@media (max-width: 560px) { .mx-label { min-width: 0; width: 100%; } .mx-name { display: none; } .mx-chip { padding-right: 6px; } }
 /* A dwelling's window: the story, the card and the recruiting side by side; on a narrow screen they stack. */
 .td-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 22px; width: 100%; }
 .td-lore { flex: 1 1 190px; max-width: 250px; margin: 0; font-size: 17px; font-style: italic; line-height: 1.45; color: #5A3E14; text-align: center; }

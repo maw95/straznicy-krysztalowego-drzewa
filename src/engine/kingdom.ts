@@ -737,7 +737,7 @@ export function collectIncome(state: GameState): void {
 
 // ------------------------------------------------------------------ the market
 
-const marketEpoch = (state: GameState) => Math.floor((state.round - 1) / KINGDOM.stockRounds);
+export const marketEpoch = (state: GameState) => Math.floor((state.round - 1) / KINGDOM.stockRounds);
 
 /** The market's offer now: artifacts drawn from the game's seed, fresh every `stockRounds` rounds, minus what was bought in this period. */
 export function marketStock(state: GameState, s: Settlement): string[] {
@@ -831,6 +831,26 @@ export const bestLevel = (state: GameState, f: TeamId, b: BuildingId): number =>
   state.rules.empire ? Math.max(0, ...Object.values(state.kingdom?.settlements ?? {}).filter((s) => s.owner === f).map((s) => buildingLevel(s, b))) : 0;
 /** Paserka: what the fence pays for an artifact from the backpack: the full market price of its rarity (never reduced by the Kapelusz Kupca). */
 export const fenceSellPrice = (art: ArtifactDef): number => KINGDOM.artifactPrice[art.rarity - 1];
+/** What a market pays for an artifact from the backpack: half the market price of its rarity, at least 1 zł (the Paserka pays the full price). */
+export const marketSellPrice = (art: ArtifactDef): number => Math.max(1, Math.floor(KINGDOM.artifactPrice[art.rarity - 1] / 2));
+/** Where the hero sells an artifact in this settlement and for how much: the Paserka when it stands (better), else the market; null: neither. */
+export const artifactSale = (s: Settlement, art: ArtifactDef): { price: number; where: 'fence' | 'market' } | null =>
+  buildingLevel(s, 'fence') >= 1 ? { price: fenceSellPrice(art), where: 'fence' } : buildingLevel(s, 'market') >= 1 ? { price: marketSellPrice(art), where: 'market' } : null;
+
+export type Tradable = 'gold' | ResourceId;
+/**
+ * The market's exchange of `give` units of `from` for `to`: what one unit of `from` brings in gold (1 for gold, the market's sale price for a resource)
+ * buys `to` at the market's price (1 for gold). `get`: units of `to`; `spent`: what is really taken (gold is taken only in whole prices);
+ * `change`: gold given back when the sale of resources does not come out even.
+ */
+export function exchangeQuote(state: GameState, f: TeamId, s: Settlement, from: Tradable, to: Tradable, give: number): { get: number; spent: number; change: number } {
+  const worth = from === 'gold' ? 1 : tradeSellPrice(state, f, s, from);
+  const price = to === 'gold' ? 1 : tradeBuyPrice(s, to);
+  const value = give * worth;
+  const get = Math.floor(value / price);
+  if (from === 'gold') return { get, spent: get * price, change: 0 };
+  return { get, spent: give, change: value - get * price };
+}
 
 export const resOf = (state: GameState, f: TeamId): Resources => state.kingdom?.res?.[f] ?? emptyResources();
 
@@ -1010,27 +1030,27 @@ export function kingdomAction(state: GameState, action: Action): void {
     }
     case 'kingdomSellArtifact': {
       const { s, hero } = serviceSettlement(state, action.settlementId);
-      if (buildingLevel(s, 'fence') < 1) throw new Error('Artefakty z plecaka skupuje Paserka.');
       const art = ARTIFACT_BY_ID[action.artifactId];
       const at = (hero.pack ?? []).indexOf(action.artifactId);
       if (!art || at < 0) throw new Error('Tego artefaktu nie ma w plecaku bohatera.');
+      const sale = artifactSale(s, art);
+      if (!sale) throw new Error('Artefakty z plecaka skupuje targ albo Paserka.');
       hero.pack = (hero.pack ?? []).filter((_, i) => i !== at);
-      const price = fenceSellPrice(art);
-      k.gold[hero.faction] += price;
-      log(state, 'info', `${UNITS[hero.id].name} sprzedaje w Paserce: ${art.name} (${price} zł).`, hero.faction);
+      k.gold[hero.faction] += sale.price;
+      log(state, 'info', `${UNITS[hero.id].name} sprzedaje ${sale.where === 'fence' ? 'w Paserce' : 'na targu'}: ${art.name} (${sale.price} zł).`, hero.faction);
       break;
     }
     case 'kingdomTrade': {
       const { s, hero } = serviceSettlement(state, action.settlementId);
       if (!k.res) throw new Error('Wymiana surowców jest dopiero na poziomie Księstwo.');
       const f = hero.faction;
+      if (buildingLevel(s, 'market') < 1) throw new Error('Surowce kupuje się i sprzedaje na targu.');
       if (action.dir === 'buy') {
         const price = tradeBuyPrice(s, action.res);
         pay(state, f, price);
         k.res[f][action.res] += 1;
         log(state, 'info', `${FACTION_NAMES[raceOf(state, f)]} kupuje: ${RESOURCE_NAMES[action.res]} (${price} zł).`, f);
       } else {
-        if (buildingLevel(s, 'market') < 1) throw new Error('Surowce sprzedaje się na targu.');
         if (k.res[f][action.res] < 1) throw new Error(`Brakuje: 1 × ${RESOURCE_NAMES[action.res]}.`);
         k.res[f][action.res] -= 1;
         const paid = tradeSellPrice(state, f, s, action.res);
@@ -1054,6 +1074,25 @@ export function kingdomAction(state: GameState, action: Action): void {
       k.gold[f] += sell - price;
       k.res[f][action.to] += 1;
       log(state, 'info', `${FACTION_NAMES[raceOf(state, f)]} wymienia: ${RESOURCE_NAMES[action.from]} na ${RESOURCE_NAMES[action.to]} (${price - sell} zł dopłaty).`, f);
+      break;
+    }
+    case 'kingdomExchange': {
+      const { s, hero } = serviceSettlement(state, action.settlementId);
+      if (!k.res) throw new Error('Wymiana surowców jest dopiero na poziomie Księstwo.');
+      if (buildingLevel(s, 'market') < 1) throw new Error('Surowce wymienia się na targu.');
+      const f = hero.faction;
+      const kinds: Tradable[] = ['gold', ...RESOURCE_IDS];
+      if (!kinds.includes(action.from) || !kinds.includes(action.to) || action.from === action.to) throw new Error('Wybierz dwa różne surowce.');
+      if (!Number.isInteger(action.give) || action.give < 1) throw new Error('Podaj, ile oddajesz.');
+      const have = action.from === 'gold' ? k.gold[f] : k.res[f][action.from];
+      if (have < action.give) throw new Error(`Masz za mało: ${have}.`);
+      const q = exchangeQuote(state, f, s, action.from, action.to, action.give);
+      if (q.get < 1) throw new Error('To za mało na choćby jedną sztukę.');
+      if (action.from === 'gold') k.gold[f] -= q.spent; else k.res[f][action.from] -= q.spent;
+      if (action.to === 'gold') k.gold[f] += q.get; else k.res[f][action.to] += q.get;
+      k.gold[f] += q.change;
+      const nameOf = (t: Tradable) => (t === 'gold' ? 'złoto' : RESOURCE_NAMES[t]);
+      log(state, 'info', `${FACTION_NAMES[raceOf(state, f)]} wymienia na targu: ${q.spent} × ${nameOf(action.from)} na ${q.get} × ${nameOf(action.to)}${q.change ? ` (+${q.change} zł reszty)` : ''}.`, f);
       break;
     }
     case 'kingdomDwelling': {
@@ -1363,7 +1402,7 @@ function botTrade(state: GameState, f: TeamId, s: Settlement): Action | null {
 /** Buys one unit of a resource the building still lacks, when the gold for the whole bill (building and every missing unit) is there (null: nothing to buy yet). */
 function tradeToward(state: GameState, f: TeamId, s: Settlement, b: BuildingId): Action | null {
   const k = state.kingdom!;
-  if (!k.res) return null;
+  if (!k.res || buildingLevel(s, 'market') < 1) return null;
   const c = buildCost(state, s, b);
   if (!c) return null;
   const missing = RESOURCE_IDS.filter((r) => k.res![f][r] < (c[r] ?? 0));

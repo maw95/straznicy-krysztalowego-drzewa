@@ -54,7 +54,7 @@ for (const view of (process.env.VIEWS ?? 'desktop,malypoziomo').split(',') as Vi
       const SETTLEMENT: Record<string, () => Promise<void>> = {
         koszary: async () => { await council(/^Koszary/); await shot(`osada-${id}`); await p.getByRole('button', { name: /Zbuduj/ }).first().click(); },
         rekrutacja: async () => { await p.getByRole('button', { name: /^Koszary/ }).first().click(); await p.waitForTimeout(700); await shot(`osada-${id}`); await p.locator('button:has-text("Rekrutuj"):not([disabled])').first().click(); },
-        wymiana: async () => { await p.getByRole('button', { name: /^Targ/ }).first().click(); await p.waitForTimeout(700); await shot(`osada-${id}`); for (let k = 0; k < 2; k++) { await p.locator('[data-trade-buy="ore"]').click(); await p.waitForTimeout(400); } await p.locator('[data-modal-close]').click(); },
+        wymiana: async () => { await p.getByRole('button', { name: /^Targ/ }).first().click(); await p.waitForTimeout(700); await shot(`osada-${id}`); await p.locator('[data-exchange-from="gold"]').click(); await p.locator('[data-exchange-to="ore"]').click(); await p.locator('[data-exchange-more]').click(); await p.locator('[data-exchange-go]').click(); await p.waitForTimeout(400); await p.locator('[data-modal-close]').click(); },
         skarbiec: async () => { await council(/^Skarbiec/); await shot(`osada-${id}`); await p.getByRole('button', { name: /Zbuduj/ }).first().click(); },
         targ: async () => { await council(/^Targ/); await shot(`osada-${id}`); await p.getByRole('button', { name: /Zbuduj/ }).first().click(); },
         karczma: async () => { await council(/^Karczma/); await shot(`osada-${id}`); await p.getByRole('button', { name: /Zbuduj/ }).first().click(); },

@@ -242,7 +242,7 @@ Osada **należy do tego, kto na niej stanął**: pusta przechodzi bez walki, str
 ### Budynki
 Budynki kupuje bohater stojący w osadzie własnej frakcji; klikasz budynek w widoku osady, żeby go użyć:
 - **Koszary:** rekrutacja pomocników; rozbudowane dają dodatkowe miejsce w drużynie i pomocników poziomów 4 i 5.
-- **Targ:** artefakty za złoto (zwykły 2 zł, rzadki 5, legendarny 10 zł i 1 Pył od poziomu Księstwo), 3 w ofercie (po rozbudowie 5), nowa oferta co 3 rundy. Na poziomie Księstwo także wymiana surowców.
+- **Targ:** artefakty za złoto (zwykły 2 zł, rzadki 5, legendarny 10 zł i 1 Pył od poziomu Księstwo), 3 w ofercie (po rozbudowie 5), nowa oferta co 3 rundy. Na poziomie Księstwo także wymiana surowców, a bohater, którego jest tura, może sprzedać tu artefakty z plecaka za połowę ceny (zwykły 1 zł, rzadki 2, legendarny 5).
 - **Szpital:** wskrzesza poległego pomocnika za połowę ceny (po ulepszeniu za jedną trzecią).
 - **Skarbiec:** +1 zł na rundę; ulepszony (Wielki skarbiec) przynosi +2 zł na rundę.
 
@@ -254,7 +254,7 @@ Miejsc w drużynie jest na starcie 2, potem +1 na 3. poziomie bohatera, +1 na 6.
 ### Surowce (od Księstwa)
 Obok złota są **drewno**, **ruda** i **Gwiezdny Pył**, wspólne dla frakcji. Frakcja zaczyna z 3 drewnami. Surowce daje mapa: **tartak** (+1 drewna na rundę), **kopalnia rudy** (+1 rudy) i rzadkie **źródło Gwiezdnego Pyłu** (+1 Pyłu). Kopalnię przejmuje się, wchodząc na pole. Złoto płaci za jednostki; drewno i ruda za budynki; Pył tylko za rzeczy rzadkie (legendarne artefakty, czary, drogie budynki). Zapasy i dochód widać w dolnym pasku.
 
-Gdy brakuje surowca, możesz go **kupić za złoto** w każdej własnej osadzie (zakładka Targ): drewno i ruda po 4 zł, Pył 10 zł. Zbudowany **targ** obniża ceny i pozwala **sprzedawać** nadwyżki: drewno i rudę po 1 zł, Pył po 3 zł.
+Surowcami handluje się na **targu** (trzeba go zbudować). W oknie targu, w części „Wymiana surowców”, wybierasz, co oddajesz (złoto, drewno, rudę albo Pył), co chcesz dostać i ile oddajesz; okno od razu pokazuje, ile dostaniesz. Targ kupuje drewno i rudę po 1 zł, a Pył po 3 zł, sprzedaje drewno i rudę po 3 zł, a Pył po 8 zł (rozbudowany targ: 2 zł i 6 zł). Surowiec za surowiec wymieniasz bez złota: na przykład 3 drewna dają 1 rudę, a gdy rachunek nie wychodzi równo, resztę dostajesz w złocie.
 
 W Księstwie budynki kosztują także surowce (na przykład koszary 3 zł i 2 drewna). Dokładną cenę widzisz w przycisku budowy. Koszary, Targ i Skarbiec wychodzą prosto z Rady Osady; Kuźnia, Fosa i Mury oraz Szpital wymagają Koszar; Wieża maga Szpitala; Karczma Targu. Budować można dowolnie wiele budynków na rundę; ogranicza tylko cena.
 

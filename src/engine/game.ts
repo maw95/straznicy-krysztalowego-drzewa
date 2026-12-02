@@ -1670,6 +1670,7 @@ export function applyActionInPlace(state: GameState, action: Action): GameState 
     case 'kingdomSellArtifact':
     case 'kingdomTrade':
     case 'kingdomSwap':
+    case 'kingdomExchange':
     case 'kingdomDwelling':
     case 'kingdomLearn':
     case 'kingdomHire':

@@ -19,8 +19,10 @@ try {
   await p.locator('[data-tree-back]').click();
   await p.locator('[data-building="market"]').click();
   const gold = await num('[data-gold]');
-  await p.locator('[data-trade-buy="ore"]').click();
-  console.log('gold after buying ore', gold, '->', await num('[data-gold]'), 'sell disabled without market:', await p.locator('[data-trade-sell="ore"]').isDisabled());
+  await p.locator('[data-exchange-from="gold"]').click();
+  await p.locator('[data-exchange-to="ore"]').click();
+  await p.locator('[data-exchange-go]').click();
+  console.log('gold after buying ore', gold, '->', await num('[data-gold]'));
   await p.locator('.settlement-modal [data-enter]').click();
   await p.waitForTimeout(400);
   // The garrison: leave one support in the settlement, then take it back.
