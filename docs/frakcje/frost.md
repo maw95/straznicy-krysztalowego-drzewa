@@ -94,3 +94,6 @@ Zmierzone 19.11.2026, przed strojeniem i po (Kontrola / Podbój / Relikt):
 4. Szron bez Pałacu nie powstaje od zwykłych ciosów; w krótkich partiach botów Pałac rzadko stoi.
 5. Brak grafiki własnej (zastępcza: `make placeholders`; ikony zdolności pożyczone w `ABILITY_ART`), brak arenowych przeszkód i kafli Dworu, brak obrazu lodowej ściany innego niż `wall.webp`, brak znaczników szronu na figurach (jest odznaka w panelu statusu), brak muzyki.
 6. Brak instrukcji gry PL/EN (G5) i koopu/online (51a).
+
+## G2 w nowym kluczu (2.12.2026, Claude)
+Premia cyfrowa (`FACTION_DIGITAL_BONUS`) strojona `scripts/sim/stroj-nowa.ts frost 1500` przeciw pięciu grywalnym frakcjom: pełne gry botów, Imperium, Kontrola + Podbój, mapy średnia/długa/bardzo długa, ±2,5 pkt (pary ±5,4). Cel: średnia 47–53%. Dwór Wiecznego Szronu: pomocnicy −3 Ż (teraz Ż −3, A 0; bohaterowie Ż +2); 52,9% (Przymierze 46, Horda 54, Stado 53, Klan 53, Bractwo 59). Kierunki kontr z tabeli „Kto z kim” nie są strojone (premia przesuwa wszystkie pary naraz); niższe poziomy złożoności (`TIER_BONUS`) do zmierzenia, gdy frakcja będzie grywalna.

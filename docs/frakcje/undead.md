@@ -102,3 +102,6 @@ Rozstrzygnięcia z rozmowy: Wij na 4A, Lisz na 5A, Kostucha na 5B (zamiast Jeźd
 3. Bot na mapie gra jak pozostałe frakcje (wyjątek: od razu buduje Szpital i Kurhan); w bitwie ustawia jednostki według `rank` (tanie z przodu, strzelcy i bohaterowie z tyłu) i nie wysuwa bohaterów. Brak osobnej oceny „czas gra na mnie”.
 4. Brak grafiki własnej (zastępcza: `make placeholders`; ikony zdolności pożyczone w `ABILITY_ART`), brak arenowych przeszkód i kafli Umarłych, brak przycisku Dzwonnicy (działa sama), brak muzyki.
 5. Brak instrukcji gry PL/EN (G5) i koopu/online (51a).
+
+## G2 w nowym kluczu (2.12.2026, Claude)
+Premia cyfrowa (`FACTION_DIGITAL_BONUS`) strojona `scripts/sim/stroj-nowa.ts undead 1500` przeciw pięciu grywalnym frakcjom: pełne gry botów, Imperium, Kontrola + Podbój, mapy średnia/długa/bardzo długa, ±2,5 pkt (pary ±5,4). Cel: średnia 47–53%. Królestwo Umarłych: pomocnicy −2 Ż względem poprzedniej premii (teraz Ż −3, A +2); 49,2% (Przymierze 44, Horda 52, Stado 49, Klan 50, Bractwo 51). Kierunki kontr z tabeli „Kto z kim” nie są strojone (premia przesuwa wszystkie pary naraz); niższe poziomy złożoności (`TIER_BONUS`) do zmierzenia, gdy frakcja będzie grywalna.

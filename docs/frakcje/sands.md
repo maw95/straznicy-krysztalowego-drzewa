@@ -97,3 +97,6 @@ Zrobione: paczka `src/engine/factions/sands.ts` według tabeli wyżej (A: Beduin
 
 ## Balans (wypełnia Claude)
 - Cel (decyzja autora 20.11): frakcje się kontrują, więc **nie** celujemy w 45–55% w każdej parze. (1) Średnia wygranych przeciw wszystkim pozostałym ok. 45–55%. (2) Kierunek każdej pary zgodny z tabelą „Kto z kim” w `FRAKCJE_PROPOZYCJE.md`: kontra ok. 60–70%, kontrowana ok. 30–40%, brak relacji ok. 45–55% (progi potwierdzone przez autora 20.11). (3) Żadna para poniżej 30% ani powyżej 70%. Narzędzie: `make sim-nowe`; wyniki i zmiany liczb po G2.
+
+## G2 w nowym kluczu (2.12.2026, Claude)
+Premia cyfrowa (`FACTION_DIGITAL_BONUS`) strojona `scripts/sim/stroj-nowa.ts sands 1500` przeciw pięciu grywalnym frakcjom: pełne gry botów, Imperium, Kontrola + Podbój, mapy średnia/długa/bardzo długa, ±2,5 pkt (pary ±5,4). Cel: średnia 47–53%. Pustynne Cesarstwo: pomocnicy +2 Ż (premia cyfrowa {Ż +2, A +2}); 48,6% (Przymierze 45, Horda 51, Stado 48, Klan 51, Bractwo 48). Kierunki kontr z tabeli „Kto z kim” nie są strojone (premia przesuwa wszystkie pary naraz); niższe poziomy złożoności (`TIER_BONUS`) do zmierzenia, gdy frakcja będzie grywalna.

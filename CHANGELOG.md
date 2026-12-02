@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Frakcje jeszcze niedostępne w grze (Umarli, Szron, Piaski, Rój, Kompania) mają wstępnie wyrównaną siłę: każda wygrywa 47–53% partii z frakcjami grywalnymi.
 - Targ: wymiana surowców to jedna część okna „oddaję – dostaję”: wybierasz, co oddajesz (złoto, drewno, rudę albo Pył), co chcesz dostać i ile; okno od razu pokazuje wynik. Surowiec za surowiec wymieniasz bez dopłaty w złocie (np. 3 drewna za 1 rudę), a resztę rachunku dostajesz w złocie. Wymiana stoi na górze okna, pod nią „Kupno artefaktów” i nowa „Sprzedaż artefaktów”: bohater, którego jest tura, sprzedaje artefakty z plecaka za połowę ceny (Paserka Kompanii nadal płaci całą). Surowcami handluje się tylko na zbudowanym targu (dotąd można je było kupić drożej w każdej osadzie).
 - Okna budynków w osadzie mają u góry wstęgę w kolorze frakcji z nazwą budynku zamiast małego napisu.
 - Kampania Pieśń Głębin, scenariusz Latarnie: Klan zaczyna ze słabszym bohaterem, bo scenariusz był za trudny (bot w roli gracza wygrywał 36% partii, teraz 48%).
