@@ -1,4 +1,4 @@
-# AKTUALNIE (3.12.2026): backlog 113 (taktyka bota w bitwie) zrobione i scommitowane (`a5b7ad7`, rozstawienie, golden). **W tle: przestrajanie premii frakcji po zmianie bota** (`.tmp/taktyka/stroj.sh`, log `.tmp/taktyka/stroj.log`; stare stany stroiciela w `.tmp/sim/stare-0312/`). Jeśli przerwane: uruchomić skrypt ponownie (stroiciel wznawia ze swoich plików `.tmp/sim/stroj-frakcje*.json`). Po końcu: `make check` (golden `-u` w osobnym commicie), commit `src/engine/factionBonus.ts` z wpisem w CHANGELOG (+ `src/i18n/en/changelog.ts`), pomiar `raport-frakcji` i `sim-trudnosc`, BACKLOG 113 (b).
+# AKTUALNIE (3.12.2026, 13:30): backlog 113 (taktyka bota) i przestrojenie premii frakcji zrobione (`973f99a`), wyniki w BACKLOG 113. Nic nie działa w tle. Dalej: 113 (c) albo Klan na Królestwie (BACKLOG 113).
 
 # AKTUALNIE (2.12.2026, po południu): wydane 3.7.0 (tury jednoczesne, backlog 109 zamknięty); serwer na silniku 3.7.0. Nic nie działa w tle.
 
