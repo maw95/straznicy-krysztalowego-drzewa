@@ -183,8 +183,11 @@ krąg I +5…+11, krąg II +7…+13, krąg III +9…+15, krąg IV +14…+22. Art
 **Całe partie** (`make sim-magia GAMES=240`, Imperium): wygrane frakcji z eksperymentem w granicach szumu (±5 pkt przy tej liczbie partii);
 boty nadal rzadko uczą się nowych czarów (średnio 3,0 znanego czaru na wszystkich bohaterów na koniec), wieży poz. 4 nie budują.
 
-**Do decyzji autora:** Przypływ Dusz (zostawić jako czar dużych bitew czy zmienić działanie), czary szybkości (Lekki Krok, Zew Wiatru,
-stare Zryw i Spowolnienie) i buty z samą S, które w bitwie bohaterów nic nie dają, oraz czy stroić słabe stare czary.
+**Decyzje autora (3.12.2026):**
+- Przypływ Dusz zostaje czarem dużych bitew (bez zmiany działania); sprawdzić go na arenie 3 na 3 i 6 na 6.
+- Czary szybkości (Lekki Krok, Zew Wiatru, Zryw, Spowolnienie) i buty z samą S: bez zmian, dopóki bot nie nauczy się taktyki prędkości
+  (BACKLOG 113); potem nowy pomiar na bitwach z pomocnikami.
+- Słabe stare czary: bez strojenia teraz. Najpierw bot ma grać jak myślący gracz (BACKLOG 113), dopiero potem oceniamy, co jest skuteczne.
 
 ### Po nauce bota i wzmocnieniu kręgu IV (2.12.2026, decyzje autora: krąg IV wyraźnie mocniejszy; najpierw bot, potem liczby)
 
