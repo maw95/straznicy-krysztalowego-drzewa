@@ -1622,3 +1622,11 @@ html.no-motion .unfold { transition: none; }
 .side-adv .side-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 12px; margin-right: -6px; padding-right: 6px; scrollbar-width: thin; scrollbar-color: #b88a35 transparent; }
 .side-adv .side-scroll > * { flex: none; }
 .settlement-more { align-self: flex-start; padding: 2px 8px; border: 0; background: none; color: #F3D27A; font: inherit; font-size: 15px; font-weight: 700; text-decoration: underline dotted; cursor: pointer; text-shadow: inherit; }
+
+/* Expedition: the heroes of the run's choice in rows by faction; on a phone the faction's name stands over its row and the buttons are small. */
+.exp-faction-label { min-width: 120px; text-align: right; }
+.exp-hero { padding: 4px 12px; }
+@media (max-width: 900px), (max-height: 560px) and (max-width: 1100px) {
+  .exp-faction-label { flex-basis: 100%; min-width: 0; text-align: center; }
+  .exp-hero { flex: 0 0 30% !important; flex-direction: column; padding: 4px 2px; font-size: 12px; line-height: 1.15; gap: 2px !important; min-width: 0 !important; }
+}

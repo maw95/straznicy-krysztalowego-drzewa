@@ -1,7 +1,7 @@
 // The Expedition's run and profile, kept in this browser (localStorage): the run in progress (so that a closed tab does not lose it), and the profile that
-// lasts between runs (best result, runs finished, the heroes unlocked by them, the best of each day's run).
+// lasts between runs (best result, runs finished, the best of each day's run).
 
-import { STAGES, today, unlockedHeroes, type Run } from '../engine/expedition';
+import { STAGES, today, type Run } from '../engine/expedition';
 import type { SaveFile } from './saves';
 
 const RUN_KEY = 'skd-expedition-run';
@@ -74,6 +74,5 @@ export function finishRun(run: Run): Profile {
   return next;
 }
 
-export const heroesOf = (p: Profile): string[] => unlockedHeroes(p.bestCleared, p.finished);
 export const dailyDone = (p: Profile, day = today()): number | null => (day in p.daily ? p.daily[day] : null);
 export { EMPTY as EMPTY_PROFILE };

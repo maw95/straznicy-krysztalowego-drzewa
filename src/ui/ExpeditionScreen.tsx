@@ -3,22 +3,25 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { UNITS } from '../engine/data';
-import { expeditionSetup, newRun, RELIC_BY_ID, relicOffer, runOf, runScore, STAGES, stageOf, today, dailySeed, type Run } from '../engine/expedition';
+import { expeditionHeroes, expeditionSetup, factionOfHero, newRun, opponentOf, personTeam, RELIC_BY_ID, relicOffer, runOf, runScore, STAGES, stageOf, today, dailySeed, type Run } from '../engine/expedition';
+import { FACTION_PACKS } from '../engine/factions';
+import type { FactionId } from '../engine/data';
 import type { GameState, SetupOptions } from '../engine/types';
 import type { SaveFile } from './saves';
 import { fetchDaily, savedToken, submitDaily } from '../online/api';
 import type { RankingRow } from '../online/api';
-import { Frame, Portrait, Ribbon } from './common';
-import { dailyDone, finishRun, heroesOf, readBattle, readProfile, readRun, saveRun } from './expeditionRun';
+import { FACTION_RING, Frame, Portrait, Ribbon } from './common';
+import { dailyDone, finishRun, readBattle, readProfile, readRun, saveRun } from './expeditionRun';
 
 const heroName = (id: string) => UNITS[id]?.name ?? id;
+const factionName = (f: FactionId) => FACTION_PACKS[f].name;
 const seedNow = () => Math.floor(Math.random() * 900000) + 1000;
 
 export function ExpeditionScreen({ onStart, onLoad, onBack }: { onStart: (setup: SetupOptions) => void; onLoad: (save: SaveFile) => void; onBack: () => void }) {
   const [profile] = useState(readProfile);
   const [run, setRun] = useState<Run | null>(readRun);
   const [hero, setHero] = useState('goldDragon');
-  const heroes = heroesOf(profile);
+  const groups = groupByFaction(expeditionHeroes());
   const day = today();
   const doneToday = dailyDone(profile, day);
 
@@ -40,23 +43,25 @@ export function ExpeditionScreen({ onStart, onLoad, onBack }: { onStart: (setup:
       <Frame crest style={{ width: 'min(960px, 96vw)' }} innerClass="slate scroll" innerStyle={{ padding: '18px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}>
         <Ribbon style={{ width: 'min(520px, 90vw)', alignSelf: 'center' }}>Ekspedycja</Ribbon>
         <div style={{ textAlign: 'center', fontSize: 17, color: 'var(--muted)' }}>
-          Osiem bitew na arenie 6 na 6 pod rząd, jedno życie. Po każdej wygranej wybierasz jedną z trzech relikwii, a komputer z każdą bitwą rośnie w siłę. Ostatnia bitwa to Czarny Smok.
+          Osiem bitew na arenie 6 na 6 pod rząd, jedno życie. Po każdej wygranej wybierasz jedną z trzech relikwii, a komputer z każdą bitwą rośnie w siłę. Grasz dowolnym bohaterem, a na każdym etapie stajesz przeciw losowej innej frakcji. Ostatnia bitwa to boss: przywódca jednej z nich.
         </div>
         <div className="plate parch" data-expedition-profile style={{ padding: '10px 16px', fontSize: 16, display: 'flex', gap: 22, flexWrap: 'wrap', justifyContent: 'center' }}>
           <span>{'Wyprawy:'} <b>{profile.runs}</b></span>
           <span>Ukończone: <b>{profile.finished}</b></span>
           <span>{'Najdalej:'} <b>{profile.bestCleared}/{STAGES}</b> {'etapów'}</span>
         </div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'center' }} data-expedition-heroes>
-          {heroes.map((h) => (
-            <button key={h} className="btn plate parch" aria-pressed={hero === h} data-hero={h} onClick={() => setHero(h)} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 14px', outline: hero === h ? '3px solid #9EE4FF' : undefined }}>
-              <Portrait unitId={h} size={44} preview={false} />
-              <b>{heroName(h)}</b>
-            </button>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }} data-expedition-heroes>
+          {groups.map(([f, list]) => (
+            <div key={f} data-expedition-faction={f} style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center', justifyContent: 'center' }}>
+              <b className="exp-faction-label" style={{ color: FACTION_RING[f], textShadow: '0 1px 2px #000' }}>{factionName(f)}</b>
+              {list.map((h) => (
+                <button key={h} className="btn plate parch exp-hero" aria-pressed={hero === h} data-hero={h} onClick={() => setHero(h)} style={{ display: 'flex', alignItems: 'center', gap: 8, outline: hero === h ? '3px solid #9EE4FF' : undefined }}>
+                  <Portrait unitId={h} size={40} preview={false} />
+                  <b>{heroName(h)}</b>
+                </button>
+              ))}
+            </div>
           ))}
-        </div>
-        <div style={{ textAlign: 'center', fontSize: 14, color: 'var(--muted)' }}>
-          Kolejni bohaterowie odblokowują się: Odwieczny Niedźwiedź po wyprawie, która przeszła cztery etapy, a Dzielna Kaczka po ukończeniu całej.
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
           <button className="btn plate parch wizard-nav" onClick={onBack}>← Wstecz</button>
@@ -73,6 +78,7 @@ export function ExpeditionScreen({ onStart, onLoad, onBack }: { onStart: (setup:
 
 function RunPage({ run, battleKept, onFight, onAbandon, onBack }: { run: Run; battleKept: boolean; onFight: () => void; onAbandon: () => void; onBack: () => void }) {
   const stage = stageOf(run.cleared);
+  const foe = opponentOf(run, stage.index);
   return (
     <div data-expedition-run>
       <Frame crest style={{ width: 'min(960px, 96vw)' }} innerClass="slate scroll" innerStyle={{ padding: '18px 24px', display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -88,7 +94,7 @@ function RunPage({ run, battleKept, onFight, onAbandon, onBack }: { run: Run; ba
           {`Etap ${stage.index + 1} z ${STAGES}:`} <b>{stage.name}</b>{stage.boss ? ` ${'(bitwa z bossem)'}` : ''}
         </div>
         <div style={{ textAlign: 'center', fontSize: 16 }}>
-          {`${heroName(run.hero)} kontra ${heroName(expeditionSetup(run).seats[1].heroId!)}`}
+          {`${heroName(run.hero)} (${factionName(factionOfHero(run.hero))}) kontra ${heroName(foe.hero)} (${factionName(foe.faction)})`}
         </div>
         <div data-expedition-relics style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 16 }}>
           <b>{`Relikwie (${run.relics.length}):`}</b>
@@ -107,7 +113,8 @@ function RunPage({ run, battleKept, onFight, onAbandon, onBack }: { run: Run; ba
 /** The end of a battle of the run: after a win, the choice of a relic (or the end of the run after the last stage); after a loss, the end of the run. */
 export function ExpeditionOver({ state, onStart, onMenu }: { state: GameState; onStart: (setup: SetupOptions) => void; onMenu: () => void }) {
   const run = runOf(state.setup)!;
-  const won = state.winner === 'dawn';
+  const won = state.winner === personTeam(state.setup);
+  const boss = opponentOf(run, STAGES - 1).hero;
   const complete = won && run.cleared + 1 >= STAGES;
   const ended = !won || complete;
   const [picked, setPicked] = useState<string | null>(null);
@@ -134,7 +141,7 @@ export function ExpeditionOver({ state, onStart, onMenu }: { state: GameState; o
         <Ribbon style={{ width: 'min(520px, 88vw)', alignSelf: 'center' }}>{complete ? 'Wyprawa ukończona' : won ? `Etap ${run.cleared + 1}: zwycięstwo` : 'Koniec wyprawy'}</Ribbon>
         {ended ? (
           <div style={{ fontSize: 19, lineHeight: 1.45, display: 'flex', flexDirection: 'column', gap: 8 }}>
-            <p style={{ margin: 0 }}>{complete ? 'Czarny Smok padł, a Ekspedycja dobiegła końca. Odblokowałeś kolejnych bohaterów.' : `Wyprawa kończy się na etapie ${run.cleared + 1} z ${STAGES}.`}</p>
+            <p style={{ margin: 0 }}>{complete ? `${heroName(boss)} pada, a Ekspedycja dobiegła końca.` : `Wyprawa kończy się na etapie ${run.cleared + 1} z ${STAGES}.`}</p>
             <p style={{ margin: 0 }}>{`Przeszedłeś etapów: ${cleared} · wynik: ${runScore(cleared)} pkt.`}</p>
           </div>
         ) : (
@@ -177,4 +184,14 @@ function DailyBoard({ day }: { day: string }) {
       {rows.length === 0 ? <div style={{ color: 'var(--muted)' }}>Nikt jeszcze nie ukończył dziś wyprawy dnia.</div> : rows.map((r) => <div key={r.id}>{`${r.place}. ${r.nick}: ${r.points} pkt (${r.games}/${STAGES} etapów)`}</div>)}
     </div>
   );
+}
+
+/** The heroes of the run's choice in rows by faction (the order of the list kept). */
+function groupByFaction(heroes: string[]): [FactionId, string[]][] {
+  const rows = new Map<FactionId, string[]>();
+  for (const h of heroes) {
+    const f = factionOfHero(h);
+    rows.set(f, [...(rows.get(f) ?? []), h]);
+  }
+  return [...rows];
 }

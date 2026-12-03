@@ -2,7 +2,7 @@
 // The end of an Expedition battle: a win offers three relics and goes on to the next stage with the one chosen; a loss ends the run and fills the profile.
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { expeditionSetup, newRun, STAGES } from '../src/engine/expedition';
+import { expeditionSetup, newRun, personTeam, STAGES } from '../src/engine/expedition';
 import { createGame } from '../src/engine/game';
 import { ExpeditionOver } from '../src/ui/ExpeditionScreen';
 import { readProfile, readRun, saveRun } from '../src/ui/expeditionRun';
@@ -27,6 +27,16 @@ describe('ExpeditionOver', () => {
     const setup = onStart.mock.calls[0][0];
     expect(setup.expedition).toMatchObject({ stage: 2, relics: [relic.getAttribute('data-relic')] });
     expect(readRun()).toMatchObject({ cleared: 2 });
+  });
+
+  it('counts the win for the person playing any faction (here the Horde)', () => {
+    const run = { ...newRun(11, 'blackDragon'), cleared: 2 };
+    saveRun(run);
+    const setup = expeditionSetup(run);
+    const state = { ...createGame(setup), phase: 'over' as const, winner: personTeam(setup) };
+    const { container } = render(<ExpeditionOver state={state} onStart={() => undefined} onMenu={() => undefined} />);
+    expect(container.querySelector('[data-expedition-over]')?.getAttribute('data-expedition-over')).toBe('won');
+    expect(container.querySelectorAll('[data-relic]')).toHaveLength(3);
   });
 
   it('after a loss ends the run once and records it in the profile', () => {

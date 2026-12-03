@@ -203,6 +203,7 @@ Pasma autora (wygrane Przymierza): Łatwy 65–85%, Normalny 45–65%, Trudny 30
 
   Odstępstwa (zostawione, decyzja 16.11 po limicie godziny na poziom): Normalny Księstwo średnia kooperacja 2 graczy 38%; Trudny powyżej pasma na krótkich mapach (48–60%) i w kooperacji 2 graczy na długiej (50–52%); Łatwy Księstwo/Królestwo poniżej 65% na kilku średnich i długich mapach (58–60%) i powyżej 85% na krótkiej mapie PvP 2 na 2 (92%); Bardzo trudny Imperium krótka koop 2 graczy 43%. Bardzo trudny mieści się w paśmie 15–30% w większości komórek.
 - Wartości robocze do akceptacji autora (zmiana w jednym miejscu): `SURVIVAL`, `MAP_SHAPES`, `SHAPE_ROUND_FACTOR`, `DIGITAL_TUNING`, progi PD i pula umiejętności (`growth.ts`), `FAMILY` (`data.ts`), liczby artefaktów, obiektów, jednostek i bossów neutralnych, spotkań na mapie, progi botów, progi `levelOfFight`.
+- **Ekspedycja dowolną frakcją** (3.12, `npx tsx scripts/sim/ekspedycja.ts 100 0,7`, bot na miejscu gracza, bez relikwii): bitwa z bossem wyrównana (Przymierze 63%, Horda 47%, Stado 42%, Klan 46%, Przypływy 45%); 1. etap rozjechany (Horda 30%, Klan 49%, Przymierze 51%, Stado 66%, Przypływy 74%). Zostawione: etap 1 jest najłatwiejszy, a relikwie i gra człowieka ważą więcej. Dźwignia, gdyby gracze zgłaszali: premia lub kara `arenaHandicap` zależna od frakcji gracza w `stageOf`.
 - Boty, zbadane i bez zmian: „bezczynne tury” w kontroli, przetrwaniu i artefakcie to trzymanie punktu, zgodnie z celem; „bezczynne aktywacje” w bitwie to wybór pozostania.
 
 ## 6. Decyzje obowiązujące (archiwum, 12–15.11.2026)

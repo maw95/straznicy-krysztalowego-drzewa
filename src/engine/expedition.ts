@@ -4,8 +4,10 @@
 // engine plays it as any other (the relics are `rules.arenaBoost`, the computer's growth is `rules.arenaHandicap`). The run itself (which relics, how far) is
 // kept by the screen (src/ui/expeditionRun.ts); the same seed always gives the same opponents and the same offers, which is what the daily run relies on.
 
-import { FACTION_HEROES } from './data';
+import { FACTION_HEROES, SECRET_HEROES, type FactionId, type TeamId } from './data';
+import { PLAYABLE_IDS } from './factions';
 import { Rng } from './rng';
+import { seatTable } from './teams';
 import { arenaSetup, type ArenaHandicap, type SetupOptions } from './types';
 
 /** What the person's side gets on top in the 6 on 6 arena (the mirror of `ArenaHandicap`, which the computer's side gets at the high difficulties). */
@@ -66,7 +68,7 @@ export interface Stage {
   boss: boolean;
 }
 
-const STAGE_NAMES = ['Brama Lasu', 'Rozstaje', 'Zgliszcza', 'Kamienny Bród', 'Bagna Cienia', 'Przełęcz Wilków', 'Czarna Fosa', 'Tron Hordy'];
+const STAGE_NAMES = ['Brama Lasu', 'Rozstaje', 'Zgliszcza', 'Kamienny Bród', 'Bagna Cienia', 'Przełęcz Wilków', 'Czarna Fosa', 'Ostatni Tron'];
 const LEVELS: Stage['level'][] = ['kids', 'normal', 'normal', 'hard', 'hard', 'hard', 'veryHard', 'veryHard'];
 
 /** The computer's growth: mana every second stage, a spell and an artifact from the middle of the run on, the most at the boss. */
@@ -92,11 +94,41 @@ export interface Run {
 
 export const newRun = (seed: number, hero: string, daily?: string): Run => ({ seed, hero, cleared: 0, relics: [], ...(daily ? { daily } : {}) });
 
-/** The computer's hero at a stage (the boss is always the Black Dragon). */
-export function opponentOf(run: Run, stage: number): string {
-  if (stage === STAGES - 1) return 'blackDragon';
-  const pool = FACTION_HEROES.horde.filter((h) => h !== 'blackDragon');
-  return pool[Math.floor(new Rng(run.seed * 31 + stage).next() * pool.length)];
+/** The faction a hero leads (a secret hero leads the faction that keeps it; unknown ids count as Przymierze). */
+export function factionOfHero(hero: string): FactionId {
+  for (const f of Object.keys(FACTION_HEROES) as FactionId[]) if (FACTION_HEROES[f].includes(hero) || SECRET_HEROES[f].includes(hero)) return f;
+  return 'dawn';
+}
+
+/** The boss of a faction: its leader, the first of its heroes (the Horde's Black Dragon, the Przymierze's Gold Dragon, ...). */
+export const bossOf = (f: FactionId): string => FACTION_HEROES[f][0];
+
+/** Heroes the person can start a run with: every hero of every playable faction, and the Brave Duck. */
+export const expeditionHeroes = (): string[] => [...PLAYABLE_IDS.flatMap((f) => FACTION_HEROES[f]), ...PLAYABLE_IDS.flatMap((f) => SECRET_HEROES[f])];
+
+export interface Foe {
+  faction: FactionId;
+  hero: string;
+}
+
+/**
+ * The computer's side at a stage: a faction drawn from the playable ones other than the person's (never the same one twice in a row), and one of its heroes;
+ * at the last stage that faction's boss. The draw follows the seed and the person's faction, so a run of the day is the same for everybody with that faction.
+ */
+export function opponentOf(run: Run, stage: number): Foe {
+  const mine = factionOfHero(run.hero);
+  const others = PLAYABLE_IDS.filter((f) => f !== mine);
+  const rng = new Rng(run.seed * 31 + 7);
+  let faction = others[0];
+  let prev: FactionId | null = null;
+  for (let i = 0; i <= stage; i++) {
+    const pool = others.filter((f) => f !== prev);
+    faction = pool[rng.int(pool.length)];
+    prev = faction;
+  }
+  if (stage === STAGES - 1) return { faction, hero: bossOf(faction) };
+  const heroes = FACTION_HEROES[faction].filter((h) => h !== bossOf(faction));
+  return { faction, hero: heroes[new Rng(run.seed * 31 + stage).int(heroes.length)] };
 }
 
 /** Three different relics to choose from after a stage (not the ones that would only repeat a held one more than twice). */
@@ -110,11 +142,12 @@ export function relicOffer(run: Run, stage: number): Relic[] {
 /** The set-up of the arena game of the run's current stage. */
 export function expeditionSetup(run: Run, name = 'Gracz'): SetupOptions {
   const stage = stageOf(run.cleared);
+  const foe = opponentOf(run, stage.index);
   const base = arenaSetup(
-    [
-      { name, faction: 'dawn', controller: 'human', heroId: run.hero },
-      { name: 'Komputer', faction: 'horde', controller: 'bot', heroId: opponentOf(run, stage.index) },
-    ],
+    seatTable([
+      { name, faction: 'dawn', race: factionOfHero(run.hero), controller: 'human', heroId: run.hero },
+      { name: 'Komputer', faction: 'horde', race: foe.faction, controller: 'bot', heroId: foe.hero },
+    ]),
     run.seed * 13 + stage.index,
     stage.level === 'veryHard' ? 'veryHard' : stage.level,
     6,
@@ -137,7 +170,7 @@ export function expeditionSetup(run: Run, name = 'Gracz'): SetupOptions {
 export function runOf(setup: SetupOptions): Run | null {
   const e = setup.expedition;
   if (!e) return null;
-  const hero = setup.seats.find((s) => s.faction === 'dawn')?.heroId;
+  const hero = setup.seats.find((s) => s.controller === 'human')?.heroId;
   if (!hero) return null;
   return { seed: e.seed, hero, cleared: e.stage, relics: e.relics, ...(e.daily ? { daily: e.daily } : {}) };
 }
@@ -154,7 +187,5 @@ export function dailySeed(day: string): number {
 
 export const today = (now = new Date()): string => now.toISOString().slice(0, 10);
 
-/** Heroes the person can start a run with: two from the start, the third after a run that cleared four stages, the Easter egg duck after a whole run. */
-export function unlockedHeroes(bestCleared: number, finished: number): string[] {
-  return ['goldDragon', 'unicornKing', ...(bestCleared >= 4 ? ['ancientBear'] : []), ...(finished > 0 ? ['braveDuck'] : [])];
-}
+/** The side (slot) the person plays in a game of the run: it wins the battle when `state.winner` is this. */
+export const personTeam = (setup: SetupOptions): TeamId => setup.seats.find((s) => s.controller === 'human')?.faction ?? 'dawn';
