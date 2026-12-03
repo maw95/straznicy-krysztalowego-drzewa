@@ -1,4 +1,4 @@
-# AKTUALNIE (3.12.2026, 17:30): backlog 113 zamknięty: (c), Klan na Osadzie, bot w Kontroli, premie grywalnych i niewydanych frakcji, Kontrola na Łatwym (`61d9e33`). Nic nie działa w tle. Czeka decyzja autora: Spowolnienie, Zew Wiatru i buty z samą S (BACKLOG 113 c).
+# AKTUALNIE (3.12.2026, koniec dnia): backlog 113 zamknięty łącznie z decyzjami autora do (c) (Spowolnienie, Zew Wiatru, buty) i zakładką „Czary” (`d9527aa`). Autor: wzmocnienia zostają tak, jak są. Nic nie działa w tle. Zostało tylko: wybór pola Zewu Wiatru na ekranie przy włączaniu magii eksperymentalnej (BACKLOG 113).
 
 # AKTUALNIE (3.12.2026, 13:30): backlog 113 (taktyka bota) i przestrojenie premii frakcji zrobione (`973f99a`), wyniki w BACKLOG 113. Nic nie działa w tle. Dalej: 113 (c) albo Klan na Królestwie (BACKLOG 113).
 
