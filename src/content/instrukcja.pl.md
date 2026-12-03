@@ -25,7 +25,7 @@ W pierwszej partii pojawia się krótki samouczek z podpowiedziami; wyłączysz 
 ### Jak korzystać z tej instrukcji
 - **Spis treści** po lewej (na telefonie na górze) prowadzi do każdego rozdziału. Kliknij tytuł, a strona przewinie się do niego.
 - **Wyszukiwarka** nad spisem szuka po słowach kluczowych w całej instrukcji. Wpisz kilka liter jakiegoś słowa (końcówka nie ma znaczenia, a polskie litery możesz pomijać); wyniki pokazują, w którym rozdziale padło szukane słowo, i prowadzą do niego jednym kliknięciem.
-- Karty jednostek, skarbów i artefaktów oraz opisy miejsc na mapie są w pozostałych zakładkach okna „Zasady i karty”. Ta instrukcja ich nie powtarza.
+- Karty jednostek, skarbów i artefaktów, lista czarów oraz opisy miejsc na mapie są w pozostałych zakładkach okna „Zasady i karty”. Ta instrukcja ich nie powtarza.
 
 ## Menu główne
 @słowa: menu, przyciski, nowa gra, kampania, ekspedycja, wczytaj, autorzy, wprowadzenie, dla testerów, ekran startowy, flaga, język
@@ -470,6 +470,6 @@ Gra jest przygotowana także do grania z dzieckiem (od 5 lat):
 
 **Dlaczego nie mogę rekrutować w zdobytej osadzie?** Osada zdobyta przez inną frakcję daje dochód, targ i szpital, ale nie rekrutuje.
 
-**Gdzie są karty jednostek i skarbów?** W tym samym oknie „Zasady i karty”, w zakładkach „Jednostki”, „Skarby”, „Artefakty” i „Lokacje na mapie”.
+**Gdzie są karty jednostek i skarbów?** W tym samym oknie „Zasady i karty”, w zakładkach „Jednostki”, „Skarby”, „Artefakty”, „Czary” i „Lokacje na mapie”.
 
 **Gdzie jest instrukcja do druku?** Na dole tej strony: link otwiera instrukcję planszówki w nowej karcie.

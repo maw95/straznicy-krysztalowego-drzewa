@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Zasady i karty: nowa zakładka „Czary” ze wszystkimi czarami, pogrupowanymi według kręgów (ikona, koszt many, czy rzuca się je w bitwie czy na mapie, działanie), oraz skąd się je bierze i jak działa mana.
 - Spowolnienie działa dłużej: wróg ma −2 do Szybkości w tej i w dwóch następnych rundach bitwy (wcześniej tylko w następnej aktywacji), więc rusza się też później w kolejce; ponowny czar odnawia czas.
 - Buty Wędrowca dają +2 Szybkości (było +1), Skrzydlate Sandały +2 Szybkości i +1 punkt ruchu na mapie (było +1 Szybkości).
 - Eksperyment, jeszcze niewidoczny w grze: Zew Wiatru przerzuca sojusznika na wolne pole w odległości do 4 od bohatera, najlepiej tuż obok groźnego i kruchego wroga (wcześniej tylko obok bohatera); Spowolnienie jest silniejsze o moc magii Wody.

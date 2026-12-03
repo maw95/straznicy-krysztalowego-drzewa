@@ -5,6 +5,7 @@ import { lazy, Suspense, useContext, useState } from 'react';
 import { FACTION_NAMES, GUARDIANS, ITEMS, type FactionId, type ItemKind } from '../engine/data';
 import { ARTIFACTS, RARITY_NAMES, SETS, SITE } from '../engine/sites';
 import { KINGDOM } from '../engine/kingdom';
+import { circleSpells, MAGIC, SPELL_CIRCLES, SPELLS, spellIconId } from '../engine/magic';
 import { MINE_NAMES, OBJECT_NAMES, SIEGE } from '../engine/economy';
 import { asset, Frame, Ribbon } from './common';
 import { ArtifactMedal, SLOT_NAMES } from './growthUi';
@@ -17,7 +18,7 @@ import { UnitCard } from './UnitCard';
 // The manual (both languages, ~130 kB of text) is a file of its own, fetched when its tab is opened.
 const ManualView = lazy(() => import('./ManualView').then((m) => ({ default: m.ManualView })));
 
-type Tab = 'rules' | 'manual' | 'units' | 'treasures' | 'artifacts' | 'places' | 'keys';
+type Tab = 'rules' | 'manual' | 'units' | 'treasures' | 'artifacts' | 'spells' | 'places' | 'keys';
 
 const TABS: Array<[Tab, string]> = [
   ['rules', 'Podstawowe zasady'],
@@ -25,6 +26,7 @@ const TABS: Array<[Tab, string]> = [
   ['units', 'Jednostki'],
   ['treasures', 'Skarby'],
   ['artifacts', 'Artefakty'],
+  ['spells', 'Czary'],
   ['places', 'Lokacje na mapie'],
   ['keys', 'Skróty'],
 ];
@@ -224,6 +226,27 @@ export function RulesDialog({ onClose }: { onClose: () => void }) {
               </div>
             ))}
             <div style={{ fontSize: 16, textAlign: 'center', color: 'var(--muted)' }}><StatText text={`Skąd się biorą: skrzynie na mapie (artefakt zamiast ${KINGDOM.chestGold} zł), kapliczki, chatki z zadaniami, łup z pokonanego bohatera i targ w osadzie (ceny ${KINGDOM.artifactPrice.map((n) => `${n} zł`).join(' / ')} według rzadkości; legendarne od poziomu V także za Gwiezdny Pył).`} /></div>
+          </div>
+        )}
+        {tab === 'spells' && (
+          <div style={{ maxWidth: 860, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 12 }} data-rules-spells>
+            <div style={{ fontSize: 16, textAlign: 'center', color: 'var(--muted)' }}>
+              <StatText text={`Czary (od poziomu V „Królestwo”): uczy ich wieża maga w osadzie, krąg za kręgiem (cena: ${MAGIC.price.slice(0, SPELL_CIRCLES).map((p, i) => `krąg ${['I', 'II', 'III'][i]} ${p.gold} zł${'dust' in p && p.dust ? ` i ${p.dust} Gwiezdnego Pyłu` : ''}`).join(', ')}). Bohater ma ${MAGIC.manaBase} many i 1 więcej za każdy poziom, a na koniec rundy odzyskuje ${MAGIC.regen}. W bitwie rzuca najwyżej jeden czar w swojej aktywacji; obrażenia i leczenie czarów rosną o 1 co ${MAGIC.powerLevels} poziomy bohatera.`} />
+            </div>
+            {Array.from({ length: SPELL_CIRCLES }, (_, i) => i + 1).map((circle) => (
+              <div key={circle} className="plate parch" style={{ padding: '10px 16px' }} data-rules-circle={circle}>
+                <div style={{ fontWeight: 800, fontSize: 20, marginBottom: 6 }}>{`Krąg ${['I', 'II', 'III'][circle - 1]}`}</div>
+                {circleSpells(circle).map((id) => (
+                  <div key={id} style={{ display: 'flex', gap: 12, alignItems: 'center', margin: '4px 0' }}>
+                    <img src={asset(`ikony/czary/${spellIconId(id)}.webp`)} alt="" width={46} height={46} style={{ flex: 'none', borderRadius: '50%' }} />
+                    <div style={{ fontSize: 16, lineHeight: 1.3 }}>
+                      <b>{SPELLS[id].name}</b> <span style={{ color: '#6B4A22' }}>{SPELLS[id].where === 'map' ? `· ${SPELLS[id].mana} many · na mapie` : `· ${SPELLS[id].mana} many · w bitwie`}</span>
+                      <div><RuleText text={SPELLS[id].text} /></div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ))}
           </div>
         )}
         {tab === 'places' && (

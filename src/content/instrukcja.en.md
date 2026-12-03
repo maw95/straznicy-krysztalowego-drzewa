@@ -25,7 +25,7 @@ In your first game a short tutorial with hints appears; you can switch it off wi
 ### How to use this manual
 - The **table of contents** on the left (at the top on a phone) leads to every chapter. Click a title and the page scrolls to it.
 - The **search** above the contents looks for keywords in the whole manual. Type a few letters of a word (the ending does not matter); the results show in which chapter the word was found and lead there with one click.
-- The cards of units, treasures and artifacts, and the descriptions of places on the map, are in the other tabs of the "Rules and cards" window. This manual does not repeat them.
+- The cards of units, treasures and artifacts, the list of spells, and the descriptions of places on the map, are in the other tabs of the "Rules and cards" window. This manual does not repeat them.
 
 ## Main menu
 @words: menu, buttons, new game, campaign, roguelike run, load, credits, introduction, for testers, start screen, flag, language
@@ -470,6 +470,6 @@ The game is also prepared for playing with a child (from age 5):
 
 **Why can't I recruit in a captured settlement?** A settlement captured by another faction gives income, a market and a hospital, but does not recruit.
 
-**Where are the cards of units and treasures?** In the same "Rules and cards" window, in the tabs "Units", "Treasures", "Artifacts" and "Map locations".
+**Where are the cards of units and treasures?** In the same "Rules and cards" window, in the tabs "Units", "Treasures", "Artifacts", "Spells" and "Map locations".
 
 **Where is the printable manual?** At the bottom of this page: the link opens the board game's manual in a new tab (it is in Polish only).
