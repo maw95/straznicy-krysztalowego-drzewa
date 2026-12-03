@@ -19,10 +19,10 @@ export interface FactionBonus {
 export const TIER_BONUS: Record<string, Partial<Record<FactionId, FactionBonus>>> = {
   // Przygoda plays the crystals only (a custom table may set another goal): the Przymierze without its −1 Atak, as measured with lustro.ts.
   adventure: { dawn: { hero: { hp: 0, attack: 0 }, support: { hp: 1, attack: 0 } } },
-  expedition: { dawn: { hero: { hp: 0, attack: 0 }, support: { hp: 0, attack: 0 } }, horde: { hero: { hp: 0, attack: 1 }, support: { hp: 5, attack: 1 } }, herds: { hero: { hp: 1, attack: 0 }, support: { hp: 0, attack: 0 } }, clans: { hero: { hp: 0, attack: 1 }, support: { hp: -1, attack: 1 } }, tides: { hero: { hp: 1, attack: 0 }, support: { hp: 1, attack: 2 } }, undead: { hero: { hp: -1, attack: -1 }, support: { hp: 0, attack: 2 } }, frost: { hero: { hp: 2, attack: 0 }, support: { hp: -2, attack: 0 } }, free: { hero: { hp: 0, attack: 0 }, support: { hp: 1, attack: 0 } } },
-  kingdom: { dawn: { hero: { hp: 0, attack: -1 }, support: { hp: 2, attack: -1 } }, horde: { hero: { hp: 1, attack: 0 }, support: { hp: 7, attack: 2 } }, clans: { hero: { hp: 0, attack: 1 }, support: { hp: -3, attack: 1 } }, frost: { hero: { hp: 2, attack: 0 }, support: { hp: -6, attack: 0 } }, free: { hero: { hp: 0, attack: 0 }, support: { hp: -2, attack: 0 } } },
-  economy: { horde: { hero: { hp: 0, attack: 0 }, support: { hp: 5, attack: 1 } }, herds: { hero: { hp: 1, attack: 0 }, support: { hp: -3, attack: 0 } }, clans: { hero: { hp: 0, attack: 1 }, support: { hp: -4, attack: 1 } }, tides: { hero: { hp: 1, attack: 0 }, support: { hp: -1, attack: 2 } }, sands: { hero: { hp: 0, attack: 0 }, support: { hp: -1, attack: 2 } }, undead: { hero: { hp: -1, attack: -1 }, support: { hp: -4, attack: 2 } }, frost: { hero: { hp: 2, attack: 0 }, support: { hp: -5, attack: 0 } }, free: { hero: { hp: 0, attack: 0 }, support: { hp: -1, attack: 0 } } },
-  realm: { horde: { hero: { hp: 0, attack: 1 }, support: { hp: 6, attack: 1 } }, frost: { hero: { hp: 2, attack: 0 }, support: { hp: -4, attack: 0 } } },
+  expedition: { dawn: { hero: { hp: 0, attack: 0 }, support: { hp: 0, attack: 0 } }, horde: { hero: { hp: 0, attack: 1 }, support: { hp: 5, attack: 1 } }, herds: { hero: { hp: 1, attack: 0 }, support: { hp: 0, attack: 0 } }, clans: { hero: { hp: 0, attack: 1 }, support: { hp: -1, attack: 1 } }, tides: { hero: { hp: 1, attack: 0 }, support: { hp: 1, attack: 2 } }, undead: { hero: { hp: -1, attack: -1 }, support: { hp: 0, attack: 2 } }, frost: { hero: { hp: 2, attack: 0 }, support: { hp: -1, attack: 0 } }, free: { hero: { hp: 0, attack: 0 }, support: { hp: 2, attack: 0 } }, sands: { hero: { hp: 0, attack: 0 }, support: { hp: -1, attack: 2 } } },
+  kingdom: { dawn: { hero: { hp: 0, attack: -1 }, support: { hp: 2, attack: -1 } }, horde: { hero: { hp: 1, attack: 0 }, support: { hp: 7, attack: 2 } }, clans: { hero: { hp: 0, attack: 1 }, support: { hp: -3, attack: 1 } }, free: { hero: { hp: 0, attack: 0 }, support: { hp: 1, attack: 0 } }, sands: { hero: { hp: 0, attack: 0 }, support: { hp: 0, attack: 2 } } },
+  economy: { horde: { hero: { hp: 0, attack: 0 }, support: { hp: 5, attack: 1 } }, herds: { hero: { hp: 1, attack: 0 }, support: { hp: -3, attack: 0 } }, clans: { hero: { hp: 0, attack: 1 }, support: { hp: -4, attack: 1 } }, tides: { hero: { hp: 1, attack: 0 }, support: { hp: -1, attack: 2 } }, sands: { hero: { hp: 0, attack: 0 }, support: { hp: -1, attack: 2 } }, undead: { hero: { hp: -1, attack: -1 }, support: { hp: -4, attack: 2 } }, frost: { hero: { hp: 2, attack: 0 }, support: { hp: -4, attack: 0 } }, free: { hero: { hp: 0, attack: 0 }, support: { hp: -1, attack: 0 } }, swarm: { hero: { hp: 0, attack: 1 }, support: { hp: -1, attack: 2 } } },
+  realm: { horde: { hero: { hp: 0, attack: 1 }, support: { hp: 6, attack: 1 } }, frost: { hero: { hp: 2, attack: 0 }, support: { hp: -4, attack: 0 } }, undead: { hero: { hp: -1, attack: -1 }, support: { hp: -3, attack: 2 } }, sands: { hero: { hp: 0, attack: 0 }, support: { hp: 1, attack: 2 } }, swarm: { hero: { hp: 0, attack: 1 }, support: { hp: 1, attack: 2 } } },
 };
 
 /**
@@ -41,10 +41,10 @@ export const FACTION_DIGITAL_BONUS: Partial<Record<FactionId, FactionBonus>> = {
   dawn: {hero: { hp: 0, attack: -1 }, support: { hp: 1, attack: -1 } },
   horde: {hero: { hp: 0, attack: 1 }, support: { hp: 7, attack: 2 } },
   herds: {hero: { hp: 1, attack: 0 }, support: { hp: -1, attack: 0 } },
-  undead: {hero: { hp: -1, attack: -1 }, support: { hp: -3, attack: 2 } },
+  undead: {hero: { hp: -1, attack: -1 }, support: { hp: -2, attack: 2 } },
   clans: {hero: { hp: 0, attack: 1 }, support: { hp: -2, attack: 1 } },
   frost: {hero: { hp: 2, attack: 0 }, support: { hp: -3, attack: 0 } },
-  free: {hero: { hp: 0, attack: 0 }, support: { hp: 0, attack: 0 } },
+  free: {hero: { hp: 0, attack: 0 }, support: { hp: 3, attack: 0 } },
   sands: {hero: { hp: 0, attack: 0 }, support: { hp: 2, attack: 2 } },
   swarm: {hero: { hp: 0, attack: 1 }, support: { hp: 0, attack: 2 } },
   tides: {hero: { hp: 1, attack: 0 }, support: { hp: 0, attack: 2 } },
