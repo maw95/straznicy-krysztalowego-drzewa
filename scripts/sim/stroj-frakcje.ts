@@ -92,7 +92,9 @@ if (process.argv.includes('--apply') && DUEL) {
   const path = 'src/engine/factionBonus.ts';
   const src = readFileSync(path, 'utf8');
   // Only the factions whose bonus differs from the Imperium's get an entry.
-  const body = Object.entries(st.bonus).filter(([k, v]) => !same(v, FACTION_DIGITAL_BONUS[k as never]!)).map(([k, v]) => `${k}: { hero: { hp: ${v.hero.hp}, attack: ${v.hero.attack} }, support: { hp: ${v.support.hp}, attack: ${v.support.attack} } }`).join(', ');
+  // The factions this run does not tune (not playable) keep the entry they have.
+  const kept = Object.entries(TIER_BONUS[TIER] ?? {}).filter(([k]) => !(k in st.bonus)) as Array<[string, FactionBonus]>;
+  const body = [...Object.entries(st.bonus).filter(([k, v]) => !same(v, FACTION_DIGITAL_BONUS[k as never]!)), ...kept].map(([k, v]) => `${k}: { hero: { hp: ${v.hero.hp}, attack: ${v.hero.attack} }, support: { hp: ${v.support.hp}, attack: ${v.support.attack} } }`).join(', ');
   const line = new RegExp(`^  ${TIER}: .*,$`, 'm');
   if (!line.test(src)) throw new Error(`Brak wiersza ${TIER} w TIER_BONUS (${path}).`);
   writeFileSync(path, src.replace(line, `  ${TIER}: { ${body} },`));

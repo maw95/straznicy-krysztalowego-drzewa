@@ -21,7 +21,7 @@ export const TIER_BONUS: Record<string, Partial<Record<FactionId, FactionBonus>>
   adventure: { dawn: { hero: { hp: 0, attack: 0 }, support: { hp: 1, attack: 0 } } },
   expedition: { dawn: { hero: { hp: 0, attack: 0 }, support: { hp: -1, attack: 0 } }, horde: { hero: { hp: 1, attack: 1 }, support: { hp: 9, attack: 3 } }, herds: { hero: { hp: 1, attack: 0 }, support: { hp: 0, attack: 0 } }, clans: { hero: { hp: 0, attack: 1 }, support: { hp: -2, attack: 1 } }, tides: { hero: { hp: 1, attack: 0 }, support: { hp: 1, attack: 2 } }, undead: { hero: { hp: -1, attack: -1 }, support: { hp: 0, attack: 2 } }, frost: { hero: { hp: 2, attack: 0 }, support: { hp: -2, attack: 0 } }, free: { hero: { hp: 0, attack: 0 }, support: { hp: 1, attack: 0 } } },
   kingdom: { horde: { hero: { hp: 1, attack: 0 }, support: { hp: 7, attack: 2 } }, frost: { hero: { hp: 2, attack: 0 }, support: { hp: -6, attack: 0 } }, free: { hero: { hp: 0, attack: 0 }, support: { hp: -2, attack: 0 } } },
-  economy: { horde: { hero: { hp: 0, attack: 0 }, support: { hp: 5, attack: 1 } }, herds: { hero: { hp: 1, attack: 0 }, support: { hp: -2, attack: 0 } }, tides: { hero: { hp: 1, attack: 0 }, support: { hp: -1, attack: 2 } }, sands: { hero: { hp: 0, attack: 0 }, support: { hp: -1, attack: 2 } }, undead: { hero: { hp: -1, attack: -1 }, support: { hp: -4, attack: 2 } }, frost: { hero: { hp: 2, attack: 0 }, support: { hp: -5, attack: 0 } }, free: { hero: { hp: 0, attack: 0 }, support: { hp: -1, attack: 0 } } },
+  economy: { horde: { hero: { hp: 0, attack: 0 }, support: { hp: 5, attack: 1 } }, herds: { hero: { hp: 1, attack: 0 }, support: { hp: -3, attack: 0 } }, clans: { hero: { hp: 0, attack: 1 }, support: { hp: -4, attack: 1 } }, tides: { hero: { hp: 1, attack: 0 }, support: { hp: -1, attack: 2 } }, sands: { hero: { hp: 0, attack: 0 }, support: { hp: -1, attack: 2 } }, undead: { hero: { hp: -1, attack: -1 }, support: { hp: -4, attack: 2 } }, frost: { hero: { hp: 2, attack: 0 }, support: { hp: -5, attack: 0 } }, free: { hero: { hp: 0, attack: 0 }, support: { hp: -1, attack: 0 } } },
   realm: { horde: { hero: { hp: 0, attack: 1 }, support: { hp: 6, attack: 1 } }, frost: { hero: { hp: 2, attack: 0 }, support: { hp: -4, attack: 0 } } },
 };
 
@@ -32,14 +32,14 @@ export const TIER_BONUS: Record<string, Partial<Record<FactionId, FactionBonus>>
  */
 export const TIER_BONUS_DUEL: Record<string, Partial<Record<FactionId, FactionBonus>>> = {
   expedition: { dawn: { hero: { hp: 0, attack: 0 }, support: { hp: 1, attack: 0 } } },
-  kingdom: { dawn: { hero: { hp: 0, attack: -1 }, support: { hp: 0, attack: -1 } }, horde: { hero: { hp: 0, attack: 0 }, support: { hp: 1, attack: 0 } } },
-  empire: { dawn: { hero: { hp: 0, attack: -1 }, support: { hp: -3, attack: -2 } }, horde: { hero: { hp: 0, attack: 1 }, support: { hp: 5, attack: 1 } } },
-  economy: { dawn: { hero: { hp: 0, attack: -1 }, support: { hp: -2, attack: -2 } }, horde: { hero: { hp: 0, attack: 0 }, support: { hp: 5, attack: 1 } } },
+  kingdom: { dawn: { hero: { hp: 0, attack: -1 }, support: { hp: -2, attack: -2 } }, horde: { hero: { hp: 0, attack: 0 }, support: { hp: 1, attack: 0 } } },
+  empire: { dawn: { hero: { hp: 0, attack: -1 }, support: { hp: -5, attack: -2 } }, horde: { hero: { hp: 0, attack: 1 }, support: { hp: 5, attack: 1 } } },
+  economy: { dawn: { hero: { hp: 0, attack: -1 }, support: { hp: -3, attack: -2 } }, horde: { hero: { hp: 0, attack: 0 }, support: { hp: 5, attack: 1 } } },
 };
 
 export const FACTION_DIGITAL_BONUS: Partial<Record<FactionId, FactionBonus>> = {
   dawn: {hero: { hp: 0, attack: -1 }, support: { hp: 1, attack: -1 } },
-  horde: {hero: { hp: 0, attack: 1 }, support: { hp: 5, attack: 1 } },
+  horde: {hero: { hp: 0, attack: 1 }, support: { hp: 7, attack: 2 } },
   herds: {hero: { hp: 1, attack: 0 }, support: { hp: -1, attack: 0 } },
   undead: {hero: { hp: -1, attack: -1 }, support: { hp: -3, attack: 2 } },
   clans: {hero: { hp: 0, attack: 1 }, support: { hp: -3, attack: 1 } },
