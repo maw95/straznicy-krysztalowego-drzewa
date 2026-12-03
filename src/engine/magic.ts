@@ -51,6 +51,8 @@ export const MAGIC = {
   boltDamage: 3,
   mendHeal: 4,
   slowSpeed: 2,
+  /** Spowolnienie lasts the round it is cast in and the next ones, this many in all (author 3.12; before: the next activation only). */
+  slowRounds: 3,
   stoneskin: 1,
   fireballDamage: 2,
   visionRadius: 3,
@@ -68,7 +70,7 @@ export const MAGIC = {
 export const SPELLS: Record<SpellId, SpellDef> = {
   bolt: { id: 'bolt', name: 'Magiczny Pocisk', circle: 1, mana: 2, where: 'battle', target: 'enemy', text: `Wybrany wróg, gdziekolwiek stoi, dostaje ${MAGIC.boltDamage} punktów obrażeń.` },
   mend: { id: 'mend', name: 'Leczenie', circle: 1, mana: 2, where: 'battle', target: 'ally', text: `Wybrany sojusznik odzyskuje ${MAGIC.mendHeal} Ż, do maksimum.` },
-  slow: { id: 'slow', name: 'Spowolnienie', circle: 1, mana: 1, where: 'battle', target: 'enemy', text: `Wybrany wróg ma −${MAGIC.slowSpeed} S w swojej następnej aktywacji.` },
+  slow: { id: 'slow', name: 'Spowolnienie', circle: 1, mana: 1, where: 'battle', target: 'enemy', text: `Wybrany wróg ma −${MAGIC.slowSpeed} S w tej i w dwóch następnych rundach bitwy (rusza się też później w kolejce).` },
   vision: { id: 'vision', name: 'Wizja', circle: 1, mana: 2, where: 'map', target: 'none', text: `Na mapie: odkrywa pola w promieniu ${MAGIC.visionRadius} od bohatera.` },
   stoneskin: { id: 'stoneskin', name: 'Kamienna Skóra', circle: 2, mana: 2, where: 'battle', target: 'ally', text: `Do końca bitwy każdy cios w wybranego sojusznika zadaje o ${MAGIC.stoneskin} mniej obrażeń (ale co najmniej 1).` },
   fireball: { id: 'fireball', name: 'Kula Ognia', circle: 2, mana: 3, where: 'battle', target: 'enemy', text: `Wybrany wróg i wszyscy stojący obok niego (także twoi) dostają po ${MAGIC.fireballDamage} punktów obrażeń.` },
@@ -229,7 +231,7 @@ function elementalTargets(state: GameState, spell: SpellId, caster: BattleUnit):
       if (spell === 'rockVerdict') return enemies.filter((u) => !state.heroes[u.id] && UNITS[u.defId].kind !== 'hero');
       return enemies;
     case 'ally':
-      if (spell === 'windCall') return own.filter((u) => u.id !== caster.id && unitDistance(caster, u) > 1);
+      if (spell === 'windCall') return own.filter((u) => u.id !== caster.id);
       if (spell === 'clearDew') return own;
       return own;
     default:
@@ -331,7 +333,11 @@ export function battleSpell(state: GameState, spell: SpellId, targetId?: string)
     }
     case 'slow':
       if (resistsStatus(state, target, true)) log(state, 'ability', `${name(target)} nie daje się spowolnić.`);
-      else target.status.slowNext += MAGIC.slowSpeed;
+      else {
+        // −2 S, more with the hero's power of the water school (its artifacts, Wtajemniczenie Wody); a new cast does not stack, it renews.
+        const by = Math.max(MAGIC.slowSpeed + schoolPower(hero, spell), target.status.spellSlow?.by ?? 0);
+        target.status.spellSlow = { by, until: b.round + MAGIC.slowRounds - 1 };
+      }
       break;
     case 'stoneskin':
       target.status.damageReduction += MAGIC.stoneskin * scaleOf(state);
@@ -511,7 +517,7 @@ function botSpellOld(state: GameState, can: SpellId[]): { spell: SpellId; target
   if (can.includes('stoneskin') && b.round === 1 && me.status.damageReduction === 0) return { spell: 'stoneskin', targetId: me.id };
   // Spowolnienie: the strongest enemy fighter still on its way to us loses its reach in the first rounds.
   if (can.includes('slow') && b.round <= 3) {
-    const runner = enemies.filter((u) => UNITS[u.defId].attackType === 'melee' && !u.status.slowNext && !resistsStatus(state, u, true) && !own.some((o) => unitDistance(o, u) === 1)).sort((x, y) => unitAttackBase(y) - unitAttackBase(x) || (x.id < y.id ? -1 : 1))[0];
+    const runner = enemies.filter((u) => UNITS[u.defId].attackType === 'melee' && !u.status.spellSlow && !resistsStatus(state, u, true) && !own.some((o) => unitDistance(o, u) === 1)).sort((x, y) => unitAttackBase(y) - unitAttackBase(x) || (x.id < y.id ? -1 : 1))[0];
     if (runner) return { spell: 'slow', targetId: runner.id };
   }
   if (can.includes('bolt') && manaOf(hero) >= SPELLS.bolt.mana + 2) {

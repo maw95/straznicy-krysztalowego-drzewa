@@ -496,6 +496,8 @@ export interface UnitStatus {
   leapUsed?: true;
   /** Dwór Wiecznego Szronu. Szron: how many frosts the unit has (at the Court's threshold it freezes: `stunned`, and the frost goes). */
   frost?: number;
+  /** Spowolnienie (author 3.12): S the unit loses, to the end of the round `until` (it counts in the order of the round too). */
+  spellSlow?: { by: number; until: number };
   /** S the unit loses for each frost (set by a source with the fourth level of the Pałac Szronu). */
   frostSlow?: number;
   /** A frozen unit takes one more damage from the next blow (third level of the Pałac Szronu), until its lost activation passes. */

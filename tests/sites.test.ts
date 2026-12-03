@@ -64,7 +64,7 @@ describe('sites on the map and hero gear (hero growth)', () => {
     const hp = unit.hp;
     applyGear(hero, unit);
     expect(unit.status.battleAttackBonus).toBe(2);
-    expect(unit.status.battleSpeedBonus).toBe(1);
+    expect(unit.status.battleSpeedBonus).toBe(2);
     expect(unit.hp).toBe(hp + 4);
     expect(unit.gear).toEqual({ thorns: 1, vsWounded: 1 });
     expect(gearMoveBonus(hero)).toBe(1);

@@ -210,7 +210,7 @@ export function alliesOf(b: BattleState, u: BattleUnit): BattleUnit[] {
 }
 
 export function unitSpeed(u: BattleUnit): number {
-  return battleStats(u.defId, u.digital, u.scale, u.hpScale, u.arena, u.bonusShare, u.bonusTier).speed + u.status.battleSpeedBonus + (u.status.auraSpeed ?? 0) - (u.status.auraChill ?? 0) - (u.status.frost ?? 0) * (u.status.frostSlow ?? 0);
+  return battleStats(u.defId, u.digital, u.scale, u.hpScale, u.arena, u.bonusShare, u.bonusTier).speed + u.status.battleSpeedBonus + (u.status.auraSpeed ?? 0) - (u.status.auraChill ?? 0) - (u.status.frost ?? 0) * (u.status.frostSlow ?? 0) - (u.status.spellSlow?.by ?? 0);
 }
 
 export function unitAttackBase(u: BattleUnit): number {
@@ -218,7 +218,7 @@ export function unitAttackBase(u: BattleUnit): number {
 }
 
 /** How much a unit's reach is cut by slows (a slow of the last hit, frost, the cold light of a Duch Zorzy); every movement ability (hop, teleport, leap) is cut by it like a walk. */
-export const slowCut = (u: BattleUnit): number => u.status.slowNext + (u.status.auraChill ?? 0) + (u.status.frost ?? 0) * (u.status.frostSlow ?? 0);
+export const slowCut = (u: BattleUnit): number => u.status.slowNext + (u.status.auraChill ?? 0) + (u.status.frost ?? 0) * (u.status.frostSlow ?? 0) + (u.status.spellSlow?.by ?? 0);
 
 /** A fixed range of a movement ability, cut by slows; a rooted unit does not move at all. */
 export const slowedRange = (u: BattleUnit, range: number): number => (u.status.rootedNext ? 0 : Math.max(0, range - slowCut(u)));
@@ -738,6 +738,8 @@ function beginRound(state: GameState, round: number) {
   }
   if (round > 1) risingsAtRoundEnd(state);
   b.round = round;
+  // Spowolnienie wears off after its last round (before the order of the new round is set by the S).
+  for (const x of Object.values(b.units)) if (x.status.spellSlow && x.status.spellSlow.until < round) delete x.status.spellSlow;
   if (b.fields) b.fields = b.fields.filter((f) => f.until >= round);
   // Lodowa Ściana melts after its rounds; the Ślad Zamieci lasts only the round it was run in.
   if (b.ice?.some((i) => i.until < round)) {

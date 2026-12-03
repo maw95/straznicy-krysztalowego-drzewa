@@ -160,9 +160,9 @@ export const ARTIFACTS: ArtifactDef[] = [
   { id: 'buckler', slot: 'shield', rarity: 1, name: 'Puklerz', defense: 1, text: 'Obrona 1: każdy cios zadany bohaterowi jest o 1 słabszy (ale zabiera co najmniej 1).' },
   { id: 'watchShield', slot: 'shield', rarity: 2, name: 'Tarcza Czujności', defense: 2, text: 'Obrona 2: każdy cios zadany bohaterowi jest o 2 słabszy (ale zabiera co najmniej 1).' },
   { id: 'treeAegis', slot: 'shield', rarity: 3, name: 'Egida Drzewa', defense: 3, firstHit: true, text: 'Obrona 3: każdy cios zadany bohaterowi jest o 3 słabszy (ale zabiera co najmniej 1). Pierwszy cios w bitwie zabiera mu tylko połowę.' },
-  { id: 'boots1', slot: 'boots', rarity: 1, name: 'Buty Wędrowca', speed: 1, text: '+1 S bohatera w bitwie.' },
+  { id: 'boots1', slot: 'boots', rarity: 1, name: 'Buty Wędrowca', speed: 2, text: '+2 S bohatera w bitwie.' },
   { id: 'trapperBoots', slot: 'boots', rarity: 2, name: 'Trzewiki Trapera', trapper: true, text: 'Na mapie każde pole kosztuje bohatera 1 punkt ruchu: trudny teren go nie spowalnia.' },
-  { id: 'boots2', slot: 'boots', rarity: 3, name: 'Skrzydlate Sandały', speed: 1, move: 1, text: '+1 S w bitwie i +1 punkt ruchu na mapie.' },
+  { id: 'boots2', slot: 'boots', rarity: 3, name: 'Skrzydlate Sandały', speed: 2, move: 1, text: '+2 S w bitwie i +1 punkt ruchu na mapie.' },
   // Set pieces (rare; only in the Osada level and higher). Bonuses for three of three: SETS.
   { id: 'groveWreath', slot: 'helmet', rarity: 2, set: 'grove', name: 'Wianek Gajowy', supportSpeed: 1, text: 'Pomocnicy bohatera mają +1 S w bitwie.' },
   { id: 'mossCloak', slot: 'armor', rarity: 2, set: 'grove', name: 'Płaszcz z Mchu', regen: 1, text: 'Na początku każdej rundy bitwy bohater odzyskuje 1 Ż.' },

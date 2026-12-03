@@ -44,6 +44,8 @@ export const ELEM = {
   rainHeal: 3,
   freezeSpeed: 2, freezeDamage: 2,
   lightStepSpeed: 2, lightStepAttack: 1,
+  /** Zew Wiatru: how far from the hero the ally may land (author 3.12: an attacking leap, next to an enemy too). */
+  windCallRange: 4,
   gustRange: 3, gustSteps: 2, gustDamage: 2,
   beamDamage: 1, beamTargets: 3,
   chargeSpeed: 1, chargeAttack: 2,
@@ -89,7 +91,7 @@ export const ELEMENTAL_SPELLS: Record<ElementalSpellId, SpellDef> = {
   // Air: speed, movement, lightning.
   lightStep: s('lightStep', 'Lekki Krok', 'air', 1, 1, 'any', `Wymiana: wybrana jednostka ma +${E.lightStepSpeed} S, ale −${E.lightStepAttack} A do końca bitwy.`),
   gust: s('gust', 'Podmuch', 'air', 1, 1, 'enemy', `Wróg w odległości do ${E.gustRange} pól od bohatera dostaje ${E.gustDamage} punkty obrażeń i zostaje odepchnięty o ${E.gustSteps} pola.`),
-  windCall: s('windCall', 'Zew Wiatru', 'air', 2, 1, 'ally', 'Wybrany sojusznik staje na wolnym polu obok bohatera.'),
+  windCall: s('windCall', 'Zew Wiatru', 'air', 2, 1, 'ally', `Wybrany sojusznik przelatuje na wolne pole w odległości do ${E.windCallRange} od bohatera, najlepiej tuż obok wroga (najchętniej groźnego i kruchego).`),
   sparkBeam: s('sparkBeam', 'Wiązka Iskier', 'air', 2, 3, 'enemy', `Wybrany wróg i dwaj najbliżsi mu inni wrogowie dostają po ${E.beamDamage} punkcie obrażeń.`),
   chargeWind: s('chargeWind', 'Wicher Natarcia', 'air', 3, 3, 'self', `Wszyscy sojusznicy mają +${E.chargeSpeed} S do końca bitwy i +${E.chargeAttack} A w swoim następnym ataku.`),
   windTrail: s('windTrail', 'Szlak Wiatru', 'air', 3, 3, 'none', 'Na mapie: w tej turze każde pole kosztuje bohatera 1 punkt ruchu.', 'map'),

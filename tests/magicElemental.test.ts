@@ -93,6 +93,23 @@ describe('experimental magic: schools, towers and skills', () => {
   });
 });
 
+describe('Zew Wiatru (author 3.12): an attacking leap', () => {
+  it('lands the ally on a free hex at most 4 from the hero, right next to an enemy', () => {
+    let s = battle(['windCall']);
+    const b = () => s.battle!;
+    const hero = b().units[activeHero(s)!.id];
+    const ally = Object.values(b().units).find((u) => u.alive && u.pos && u.side === hero.side && u.id !== hero.id && !s.heroes[u.id])!;
+    const foes = () => Object.values(b().units).filter((u) => u.alive && u.pos && u.side !== hero.side);
+    // The hero two hexes from an enemy: a hex next to that enemy is within the reach.
+    const cell = layoutCells(b()).find((k) => !unitAt(b(), k) && !b().obstacles.includes(k) && fitsAt(s, hero, k) && distance(parseKey(k), parseKey(foes()[0].pos!)) === 2)!;
+    expect(placeUnit(s, hero, cell)).toBe(true);
+    s = applyAction(s, { type: 'battleSpell', spell: 'windCall', targetId: ally.id });
+    const landed = b().units[ally.id];
+    expect(distance(parseKey(landed.pos!), parseKey(b().units[hero.id].pos!))).toBeLessThanOrEqual(ELEM.windCallRange);
+    expect(foes().some((e) => distance(parseKey(e.pos!), parseKey(landed.pos!)) === 1)).toBe(true);
+  });
+});
+
 describe('experimental magic: every new battle spell', () => {
   const battleSpells = ALL_SPELL_IDS.filter((id) => SPELLS[id].experimental && SPELLS[id].where === 'battle');
 

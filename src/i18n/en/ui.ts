@@ -753,6 +753,7 @@ register({
   "Pełna historia zmian": "Full history of changes",
   "Unieruchomiony w następnej aktywacji (Pajęcze Sidła)": "Immobilised in the next activation (Spider Webs)",
   "−{0} S w następnej aktywacji (Splątane Korzenie)": "−{0} SPD in the next activation (Tangled Roots)",
+  "−{0} S do końca rundy {1} (Spowolnienie)": "−{0} SPD until the end of round {1} (Slow)",
   "−{0} A przy następnym ataku (Złowroga Klątwa)": "−{0} ATK on the next attack (Sinister Curse)",
   "+{0} A przy następnym ataku (Słoneczny Blask)": "+{0} ATK on the next attack (Sunlight)",
   "+{0} A przy następnym ataku": "+{0} ATK on the next attack",

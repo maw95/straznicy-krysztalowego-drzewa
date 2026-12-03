@@ -2,17 +2,44 @@
 // magic.ts checks the cast (mana, target, once per activation) and calls castElemental; the numbers are ELEM in spellsElemental.ts.
 
 import { UNITS } from './data';
-import { battleFx, dealDamage, hpScaleOf, livingUnits, nearestFreeCell, placeUnit, resistsStatus, scaleOf, stepOnFields, unitAttackBase, unitDistance, unitName, unitSpeed, unitsAdjacent } from './battle';
+import { battleFx, cellsOf, dealDamage, fitsAt, hpScaleOf, livingUnits, nearestFreeCell, placeUnit, unitAt, resistsStatus, scaleOf, stepOnFields, unitAttackBase, unitDistance, unitName, unitSpeed, unitsAdjacent } from './battle';
 import { canBeMoved, drainMana, pushAway } from './primitives';
 import { log } from './log';
 import { manaOf, SPELLS, spellCost, spellPower, spellTargets, fallenSupport, castableInBattle, type SpellId } from './magic';
 import { ELEM } from './spellsElemental';
 import type { BattleUnit, GameState, HeroState } from './types';
+import { layoutCells } from './arenaLayout';
+import { distance, parseKey, type HexKey } from './hex';
 
 const E = ELEM;
 
 /** Distance between two units counted from their nearest cells (a big unit has two). */
 const dist = (a: BattleUnit, b: BattleUnit) => unitDistance(a, b);
+
+/**
+ * Zew Wiatru (author 3.12): where the ally lands. A free cell at most ELEM.windCallRange from the hero; next to an enemy when one is in reach (the
+ * enemy with the most Atak for its Życie first, the glass cannon), else as near to the nearest enemy as it can get. Ties: nearer to where the ally
+ * stood, then the cell's key. The engine picks it (the spell has one target); a choice of the cell on screen comes with the experimental magic.
+ */
+export function windLanding(state: GameState, ally: BattleUnit, hero: BattleUnit, foes: BattleUnit[]): HexKey | null {
+  const b = state.battle!;
+  const from = parseKey(hero.pos!);
+  const here = ally.pos ? parseKey(ally.pos) : from;
+  const worth = (e: BattleUnit) => unitAttackBase(e) / Math.max(1, e.hp);
+  let best: { k: HexKey; score: number; near: number } | null = null;
+  for (const k of layoutCells(b)) {
+    if (distance(from, parseKey(k)) > ELEM.windCallRange || b.obstacles.includes(k) || (unitAt(b, k) && unitAt(b, k) !== ally) || !fitsAt(state, ally, k)) continue;
+    const cell = parseKey(k);
+    const gaps = foes.filter((e) => e.pos).map((e) => ({ e, d: Math.min(...cellsOf(e).map((c) => distance(cell, parseKey(c)))) }));
+    if (!gaps.length) continue;
+    const next = gaps.filter((g) => g.d === 1);
+    // Next to an enemy: 1000 + the best glass cannon's worth; otherwise minus the distance to the nearest enemy.
+    const score = next.length ? 1000 + Math.max(...next.map((g) => worth(g.e))) : -Math.min(...gaps.map((g) => g.d));
+    const near = distance(here, cell);
+    if (!best || score > best.score || (score === best.score && (near < best.near || (near === best.near && k < best.k)))) best = { k, score, near };
+  }
+  return best && best.k !== ally.pos ? best.k : null;
+}
 
 function heal(state: GameState, u: BattleUnit, amount: number): number {
   const healed = Math.min(amount, u.maxHp - u.hp);
@@ -158,8 +185,8 @@ export function castElemental(state: GameState, spell: SpellId, caster: BattleUn
       if (E.gustDamage) hit(target, E.gustDamage + power);
       break;
     case 'windCall': {
-      const cell = caster.pos && canBeMoved(state, target) && !target.status.steadfast ? nearestFreeCell(state, target, caster.pos) : null;
-      if (!cell || (caster.pos && dist(caster, target) <= 1)) {
+      const cell = caster.pos && canBeMoved(state, target) && !target.status.steadfast ? windLanding(state, target, caster, foes) : null;
+      if (!cell) {
         log(state, 'ability', `${unitName(target)} nie może przylecieć z wiatrem.`);
         break;
       }
@@ -360,10 +387,11 @@ export function botElemental(state: GameState): { spell: SpellId; targetId: stri
         return gap > unitSpeed(t) && gap <= unitSpeed(t) + E.lightStepSpeed ? (unitAttackBase(t) / k) * 0.7 : 0;
       })); break;
       // Zew Wiatru: a melee ally far from the fight lands next to a hero that stands near enemies (it strikes this round), or a shooter caught in melee is taken out.
+      // Zew Wiatru: a melee ally that cannot reach an enemy this round lands next to one (the glass cannon first) and strikes; a shooter caught in melee is taken out.
       case 'windCall': add(spell, ...pick(ownT, (t) => {
         const gap = Math.min(...foes.map((u) => dist(t, u))) - 1;
         const heroGap = Math.min(...foes.map((u) => dist(me, u)));
-        if (UNITS[t.defId].attackType === 'melee') return gap > unitSpeed(t) && heroGap <= 2 ? (unitAttackBase(t) / k) * 0.8 : 0;
+        if (UNITS[t.defId].attackType === 'melee') return gap > unitSpeed(t) && heroGap <= E.windCallRange + 1 ? (unitAttackBase(t) / k) * 0.9 : 0;
         return gap === 0 && heroGap >= 3 ? (unitAttackBase(t) / k) * 0.6 : 0;
       })); break;
       case 'chargeWind': add(spell, me, (early ? own.length * 0.9 : 0) + own.filter((u) => foes.some((e) => unitDistance(u, e) <= unitSpeed(u) + 1 + E.chargeSpeed || UNITS[u.defId].attackType === 'ranged')).length * E.chargeAttack * 0.8); break;

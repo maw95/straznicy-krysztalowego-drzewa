@@ -148,6 +148,7 @@ export function shedStatuses(u: BattleUnit): number {
   drop(s.poisoned, () => delete s.poisoned);
   drop(s.slowNext > 0, () => (s.slowNext = 0));
   drop(s.slowLater, () => delete s.slowLater);
+  drop(s.spellSlow, () => delete s.spellSlow);
   drop(s.rootedNext, () => (s.rootedNext = false));
   drop(s.rootLater, () => delete s.rootLater);
   drop(s.cursedNext > 0, () => (s.cursedNext = 0));

@@ -6,6 +6,9 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Spowolnienie działa dłużej: wróg ma −2 do Szybkości w tej i w dwóch następnych rundach bitwy (wcześniej tylko w następnej aktywacji), więc rusza się też później w kolejce; ponowny czar odnawia czas.
+- Buty Wędrowca dają +2 Szybkości (było +1), Skrzydlate Sandały +2 Szybkości i +1 punkt ruchu na mapie (było +1 Szybkości).
+- Eksperyment, jeszcze niewidoczny w grze: Zew Wiatru przerzuca sojusznika na wolne pole w odległości do 4 od bohatera, najlepiej tuż obok groźnego i kruchego wroga (wcześniej tylko obok bohatera); Spowolnienie jest silniejsze o moc magii Wody.
 - Kontrola na poziomie trudności Łatwy (Przygoda, Wyprawa, Osada, Księstwo): komputer myli się rzadziej, bo gracz wygrywał tam 93–98% gier; teraz ok. 70–80%.
 - Pięć frakcji jeszcze niegrywalnych (Umarli, Szron, Kompania, Piaski, Rój) przestrojonych po zmianie Kontroli i premii grywalnych: każda wygrywa 47–53% gier z grywalnymi na każdym poziomie.
 - Premie frakcji przestrojone po zmianie Kontroli: Imperium: Klan +1 Życia jednostek; Osada: Przymierze +1 Życia jednostek, Klan zostaje przy dotychczasowych liczbach; Wyprawa: Horda wyraźnie słabsza (jednostki 5 Życia i 1 Atak zamiast 9 i 3, bohater bez dodatkowego Życia), Przymierze i Klan +1 Życia jednostek. Każda z pięciu grywalnych frakcji wygrywa teraz 47–53% gier na każdym poziomie.

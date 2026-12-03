@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { chooseAction } from '../src/engine/ai';
 import { activeHero, applyAction, createGame } from '../src/engine/game';
 import { buildingsOf, settlementAt, spellPrice } from '../src/engine/kingdom';
-import { unitAttackBase } from '../src/engine/battle';
+import { unitAttackBase, unitSpeed } from '../src/engine/battle';
 import { botSpell, castableInBattle, circleSpells, MAGIC, manaOf, maxMana, SPELL_CIRCLES, SPELLS, spellPower, spellPreview, towerSpells } from '../src/engine/magic';
 import { mapNeighbors, tileCost } from '../src/engine/map';
 import type { GameState } from '../src/engine/types';
@@ -118,8 +118,11 @@ describe('level 5: spells in a battle', () => {
     s = applyAction(s, { type: 'battleSpell', spell: 'stoneskin', targetId: 'ancientBear' });
     expect(b().units.ancientBear.status.damageReduction).toBe(MAGIC.stoneskin * scale);
     again();
+    const speedBefore = unitSpeed(b().units.werewolfLord);
     s = applyAction(s, { type: 'battleSpell', spell: 'slow', targetId: 'werewolfLord' });
-    expect(b().units.werewolfLord.status.slowNext).toBe(MAGIC.slowSpeed);
+    // Three rounds (this one and the next two), and it counts in the order of the round: unitSpeed itself is lower.
+    expect(b().units.werewolfLord.status.spellSlow).toEqual({ by: MAGIC.slowSpeed, until: b().round + MAGIC.slowRounds - 1 });
+    expect(unitSpeed(b().units.werewolfLord)).toBe(speedBefore - MAGIC.slowSpeed);
     again();
     s = applyAction(s, { type: 'battleSpell', spell: 'haste', targetId: ally.id });
     expect(b().extra[0]).toEqual({ unitId: ally.id, moveOnly: false });
