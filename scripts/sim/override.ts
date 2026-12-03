@@ -9,13 +9,16 @@ import { AUTO_TUNING } from '../../src/engine/tuningAuto';
 import { FACTION_DIGITAL_BONUS, TIER_BONUS, TIER_BONUS_DUEL } from '../../src/engine/factionBonus';
 import { ABILITY, ARENA_RULES, ARTIFACT, BOSS, CONTROL, DIGITAL_STATS, GUARDIAN_LAIRS, ITEM_EFFECT, MAP_VARIANTS, REALM_ROUNDS, UNITS } from '../../src/engine/data';
 import { BOT_FIGHT } from '../../src/engine/ai/adventureAi';
-import { HERO_GUARD } from '../../src/engine/ai/battleAi';
+import { BATTLE_TACTICS, HERO_GUARD } from '../../src/engine/ai/battleAi';
 import { DEFAULT_RULES, LEVEL_RULES, type Level } from '../../src/engine/types';
 import { EMPIRE, FACTION_MECHANICS } from '../../src/engine/empire';
 import { GROWTH } from '../../src/engine/growth';
 import { ELEM } from '../../src/engine/spellsElemental';
 import { SPELLS, type SpellId } from '../../src/engine/magic';
 import { ARTIFACT_BY_ID, EXPERIMENTAL_SETS, type SetId } from '../../src/engine/sites';
+
+// TACTICS_PARTS='' plays every battle with the old tactics of the bot, TACTICS_PARTS=hit,first with some parts of the new one (backlog 113).
+if (process.env.TACTICS_PARTS !== undefined) BATTLE_TACTICS.parts = new Set(process.env.TACTICS_PARTS.split(',').filter(Boolean));
 
 const raw = process.env.SIM_OVERRIDE;
 if (raw) {

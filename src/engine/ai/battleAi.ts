@@ -131,7 +131,7 @@ function nearness(field: Map<HexKey, number> | null, enemies: BattleUnit[], mine
 }
 
 /** The battle bot's judgement in numbers (tuned with simulations; changing one changes the games). */
-const AI_TUNING = {
+export const AI_TUNING = {
   /** Ognisty Oddech: how much a blow on an ally standing behind the target weighs against the breath (1 = as much as the same blow on an enemy is worth). */
   friendlyFire: 1.2,
   /** A shooter's reach when weighing danger: anywhere on the arena. */
@@ -164,7 +164,66 @@ const AI_TUNING = {
   shieldHp: 5,
   /** Pyłek: standing next to an own Purchawka that may fall this round (its pollen poisons the allies too), per such neighbour. */
   pollenAlly: 0.8,
+  // Tactics of a thinking player (backlog 113, author 3.12). Tuned 3.12 with scripts/sim/taktyka.ts (the same armies with the new and the old
+  // tactics, 200 per faction pair and stage): the new one wins 54% (hero + 2), 57% (hero + 3), 54% (hero + 5), and the fastest unit is the
+  // first to fall in the first two rounds in 33/26/33% of the battles instead of 42/40/48%.
+  /** A side whose shooters hit this many times harder than the enemy's waits for the enemy (defence); the weaker one goes for them (offence). */
+  stanceMargin: 1.25,
+  /** Defence lasts this many rounds at most: then the side goes forward even when the enemy did not come. */
+  defenceRounds: 6,
+  /** Offence: how hard a melee unit heads for the enemy's shooters, and how much less it minds the danger on the way. */
+  offenceClosing: 0.8,
+  offenceRisk: 0.5,
+  /** Defence: a melee unit stays this close to its own shooters (cells) and gains for standing between them and the enemy. */
+  guardWeight: 0.6,
+  guardFront: 0.5,
+  /** A cell where an enemy that acts before the unit's next activation can strike it first (share of its Życie). */
+  firstStrike: 4,
+  /** A cell (to strike from or to wait on) where the unit may fall before its allies come: its own worth times the chance it falls. */
+  tradeWeight: 1,
+  /** The caution of the tactics fades over this many rounds, so two waiting sides meet after all. */
+  tacticRounds: 5,
+  /** A blow that does not kill: the target's Atak (+1) times the share of its Życie the blow takes, times this ("glass cannons" first). */
+  threatShare: 2.5,
 };
+
+/** Backlog 113: the sides listed here fight the old way (the simulations compare the two on the same armies); empty in the game. */
+export const BATTLE_TACTICS = { oldSides: new Set<string>(), parts: new Set(['hit', 'stance', 'first', 'trade']) };
+const part = (x: string) => BATTLE_TACTICS.parts.has(x);
+
+type Stance = 'offence' | 'defence' | 'even';
+
+/** How hard a side's shooters hit together (in the board game's numbers). */
+function shooterPower(units: BattleUnit[]): number {
+  return units.filter((x) => x.pos && UNITS[x.defId].attackType === 'ranged').reduce((n, x) => n + unitAttackBase(x) / (x.scale ?? 1), 0);
+}
+
+/**
+ * The side's plan for the battle, as a person reads the start of it: stronger enemy shooters, so the melee units go for them at once; stronger own
+ * shooters, so the sturdy ones guard them on their half and wait for the enemy to come (for `defenceRounds` at most).
+ */
+function stanceOf(state: GameState, u: BattleUnit): Stance {
+  const b = state.battle!;
+  const mine = shooterPower(livingUnits(b, u.side));
+  const theirs = shooterPower(enemiesOf(b, u));
+  if (theirs > 0 && theirs > mine * AI_TUNING.stanceMargin) return 'offence';
+  if (mine > 0 && mine > theirs * AI_TUNING.stanceMargin && b.round <= AI_TUNING.defenceRounds) return 'defence';
+  return 'even';
+}
+
+/** A blow at `t` as a person weighs it: a kill as before; otherwise its Atak times the share of its Życie taken (a glass cannon before a tank). */
+function tacticalHit(t: BattleUnit, dmg: number): number {
+  if (dmg >= t.hp) return scoreHit(t, dmg);
+  const threat = unitAttackBase(t) / (t.scale ?? 1) + 1;
+  return threat * (dmg / Math.max(1, t.hp)) * AI_TUNING.threatShare * (UNITS[t.defId].kind !== 'support' ? AI_TUNING.leaderDamage : 1);
+}
+
+/** The enemies that act before the unit's next activation: the rest of this round, and in the next one the faster ones (a tie counts too). */
+function actsFirst(state: GameState, u: BattleUnit, e: BattleUnit): boolean {
+  const b = state.battle!;
+  const at = b.order.indexOf(e.id);
+  return at > b.index || unitSpeed(e) >= unitSpeed(u);
+}
 
 /**
  * A side's own hero comes first (author 1.12): a person keeps the hero alive even at the cost of the supports, and so does the bot.
@@ -360,7 +419,8 @@ function planActivation(state: GameState, u: BattleUnit): Plan {
   const field = siegeField(state, u);
   // Caution fades as the battle drags on, so nobody kites forever.
   // A bot of a lower level now and then does not look where the enemy can hit it (ai/slips.ts).
-  const caution = slips(state, `reckless:${u.id}`) ? 0 : Math.max(0, 1 - (b.round - 1) / AI_TUNING.cautionRounds);
+  const reckless = slips(state, `reckless:${u.id}`);
+  const caution = reckless ? 0 : Math.max(0, 1 - (b.round - 1) / AI_TUNING.cautionRounds);
   // The side's hero (HERO_GUARD): it keeps out of the cells where it could fall next round; while it needs it, its supports stand in the way of
   // the enemies that would get to it and strike those first. The automaton of the coop keeps to the rulebook and the neutrals have no hero.
   const leader = followsRulebook(state, u) ? undefined : sideLeader(b, u.side);
@@ -388,6 +448,36 @@ function planActivation(state: GameState, u: BattleUnit): Plan {
   // The state does not change while the bot plans: the allies, and per cell the counts below, are worked out once.
   const allies = livingUnits(b, u.side).filter((x) => x.id !== u.id);
   const matesNear = (mine: readonly HexKey[]) => allies.filter((x) => dist2(cellsOf(x), mine) === 1).length;
+  // Backlog 113, the tactics of a thinking player (the sides in BATTLE_TACTICS.oldSides play the old way):
+  // - a blow is weighed by the threat it takes off (`tacticalHit`), and a melee unit plays the side's stance (`stanceOf`);
+  // - nobody stops where an enemy acting before its next activation strikes it first (`firstStrike`): a fast unit waits just out of reach;
+  // - a blow that leaves the unit where it may fall before its allies come costs its own worth times that chance (`tradeLoss`).
+  const tac = !BATTLE_TACTICS.oldSides.has(u.side);
+  const hit = tac && part('hit') ? tacticalHit : scoreHit;
+  const stance: Stance = tac && part('stance') && !ranged ? stanceOf(state, u) : 'even';
+  // A bot of a lower level that does not look where the enemy can hit it this time forgets the tactics' caution too.
+  const tCaution = tac && !reckless ? Math.max(0, 1 - (b.round - 1) / AI_TUNING.tacticRounds) : 0;
+  const early = tac ? (leaderReach ?? enemyReach(state, u)).filter((r) => actsFirst(state, u, r.unit)) : [];
+  const earlyMelee = early.filter((r) => r.from);
+  const firstStrike = (mine: readonly HexKey[]) => (!part('first') ? 0 : tCaution * AI_TUNING.firstStrike * reachDanger(earlyMelee, mine)) / Math.max(1, u.hp);
+  const walkers = allies.filter((x) => x.pos && UNITS[x.defId].attackType !== 'ranged');
+  const tradeLoss = (mine: readonly HexKey[], spared?: string): number => {
+    if (!tac || !part('trade') || isLeader || !tCaution) return 0;
+    const d = reachDanger(early, mine, spared);
+    if (!d) return 0;
+    // The allies that can stand by it before its next activation share the enemies' blows.
+    const helpers = walkers.filter((x) => dist2(cellsOf(x), mine) <= unitSpeed(x) + 1).length;
+    const falls = Math.min(1, d / ((1 + helpers) * Math.max(1, u.hp)));
+    return falls * scoreHit(u, u.hp) * AI_TUNING.tradeWeight * tCaution;
+  };
+  const foeShooters = stance === 'offence' ? enemies.filter((x) => x.pos && UNITS[x.defId].attackType === 'ranged') : [];
+  const ownShooters = stance === 'defence' ? allies.filter((x) => x.pos && UNITS[x.defId].attackType === 'ranged') : [];
+  // Defence: next to the nearest own shooter, better between it and the enemy.
+  const guard = (mine: readonly HexKey[], nearest: number): number => {
+    const s = ownShooters.reduce((best, x) => (dist2(cellsOf(x), mine) < dist2(cellsOf(best), mine) ? x : best));
+    const front = nearest < nearness(field, enemies, cellsOf(s)) ? AI_TUNING.guardFront : 0;
+    return -Math.max(0, dist2(cellsOf(s), mine) - 1) * AI_TUNING.guardWeight + front;
+  };
   // Rój Puszczy: its own mycelium is worth standing on (it hits harder and heals there); the mycelium of an enemy Swarm that poisons is avoided by everyone.
   const swarm = UNITS[u.defId].side === 'swarm';
   // Bractwo Przypływu keeps its line round the turtles, and the Syrena stays out of the front.
@@ -418,7 +508,7 @@ function planActivation(state: GameState, u: BattleUnit): Plan {
     // Rzut Sztyletem: the Beduin throws from where it stands (before its move), at a target it cannot reach with a blow.
     if (cell === u.pos && !act.attacked && !act.moveOnly) {
       for (const t of throwTargets(state, u, cell)) {
-        const score = scoreHit(t, attackDamage(state, u, t, true, moved)) - risk * AI_TUNING.attackRiskMelee + (UNITS[t.defId].attackType === 'ranged' ? 1 : 0);
+        const score = hit(t, attackDamage(state, u, t, true, moved)) - risk * AI_TUNING.attackRiskMelee + (UNITS[t.defId].attackType === 'ranged' ? 1 : 0);
         offer({ moveTo: null, target: t, second: null, useAbility: true, score });
         if (score > best.score) best = { moveTo: null, target: t, second: null, useAbility: true, score };
       }
@@ -426,22 +516,22 @@ function planActivation(state: GameState, u: BattleUnit): Plan {
     for (const t of targets) {
       for (const useAbility of abilityChoices(state, u)) {
         const dmg = attackDamage(state, u, t, useAbility, moved);
-        let score = scoreHit(t, dmg);
+        let score = hit(t, dmg);
         let second: BattleUnit | null = null;
         if (useAbility && isBreath(abilityOf(u))) {
           second = breathSecondTarget(state, u, t, cell);
           if (!second) continue;
           // An ally behind the target burns too: that counts against the breath, and a kill of an ally counts most.
-          score += second.side === u.side ? -AI_TUNING.friendlyFire * scoreHit(second, dmg) : scoreHit(second, dmg);
+          score += second.side === u.side ? -AI_TUNING.friendlyFire * hit(second, dmg) : hit(second, dmg);
         }
         if (canHitTwo(state, u)) {
-          second = targets.filter((x) => x.id !== t.id && dist2(cellsOf(x), mine) === 1).sort((x, y) => scoreHit(y, dmg) - scoreHit(x, dmg))[0] ?? null;
-          if (second) score += scoreHit(second, dmg);
+          second = targets.filter((x) => x.id !== t.id && dist2(cellsOf(x), mine) === 1).sort((x, y) => hit(y, dmg) - hit(x, dmg))[0] ?? null;
+          if (second) score += hit(second, dmg);
         }
         // Przebicie, Bełt Przeszywający: a blow that also reaches the enemy behind the target is worth both.
         if (abilityOf(u) === 'pierce') {
           const behind = breathSecondTarget(state, u, t, cell);
-          if (behind && behind.side !== u.side) score += scoreHit(behind, dmg);
+          if (behind && behind.side !== u.side) score += hit(behind, dmg);
         }
         if (useAbility && ['entanglingRoots', 'curse', 'dimLight', 'graveBreath', 'frostSlow', 'frostGrip', 'stinkBomb', 'sleepSpores'].includes(abilityOf(u))) score += AI_TUNING.debuffBonus;
         // The Free Companies pile their blows on the marked enemy (the Kruk marks it), and a stink bomb is worth more when it reaches several enemies.
@@ -464,8 +554,8 @@ function planActivation(state: GameState, u: BattleUnit): Plan {
         }
         // The Herds: a push that ends in a boulder, the edge or another unit hurts (and the others hurt more when they run, and reach the shooters).
         const collision = pushValue(state, u, t, useAbility, moved);
-        if (collision > 0) score += scoreHit(t, collision) * 0.6;
-        else if (collision < 0) score -= scoreHit(t, -collision) * 0.6;
+        if (collision > 0) score += hit(t, collision) * 0.6;
+        else if (collision < 0) score -= hit(t, -collision) * 0.6;
         if (UNITS[u.defId].side === 'herds' && UNITS[t.defId].attackType === 'ranged' && UNITS[u.defId].attackType === 'melee') score += 1;
         if (UNITS[u.defId].side === 'herds' && moved >= 3) score += 0.5;
         // The Kingdom of the Dead plays for time: it does not throw its heroes forward (they do not rise), its shooters go for the enemy leaders with mana.
@@ -473,10 +563,11 @@ function planActivation(state: GameState, u: BattleUnit): Plan {
         if (UNITS[u.defId].side === 'undead' && ['manaReap', 'dimLight'].includes(abilityOf(u)) && UNITS[t.defId].kind === 'hero') score += 0.5;
         // The Iron Clans fight in formation: a cell next to allies is worth more (the Mur Tarcz), and a cannonade hits the neighbours of the target as well.
         if (UNITS[u.defId].side === 'clans') score += Math.min(2, mates()) * 0.4;
-        if (abilityOf(u) === 'cannonFire' || abilityOf(u) === 'hailStones') score += targets.filter((x) => x.id !== t.id && dist2(cellsOf(x), cellsOf(t)) === 1).reduce((n, x) => n + scoreHit(x, dmg), 0);
+        if (abilityOf(u) === 'cannonFire' || abilityOf(u) === 'hailStones') score += targets.filter((x) => x.id !== t.id && dist2(cellsOf(x), cellsOf(t)) === 1).reduce((n, x) => n + hit(x, dmg), 0);
         score -= risk * (ranged ? AI_TUNING.attackRiskRanged : AI_TUNING.attackRiskMelee);
         const kills = dmg >= t.hp;
-        if (!(lastEnemy && kills)) score -= lethal(mine, kills ? t.id : undefined);
+        if (!(lastEnemy && kills)) score -= lethal(mine, kills ? t.id : undefined) + tradeLoss(mine, kills ? t.id : undefined);
+        if (stance === 'offence' && UNITS[t.defId].attackType === 'ranged') score += 1;
         if (heroThreats?.has(t.id)) score += HERO_GUARD.cover;
         score += blocking(mine);
         if (ranged && targets.some((x) => dist2(cellsOf(x), mine) === 1)) score -= AI_TUNING.rangedCrowded;
@@ -488,8 +579,13 @@ function planActivation(state: GameState, u: BattleUnit): Plan {
     if (leapOnly.has(cell)) continue;
     // Positional value when not attacking from this cell.
     const nearest = nearness(field, enemies, mine);
-    let pos = ranged ? -Math.abs(nearest - AI_TUNING.rangedDistance) * AI_TUNING.rangedDistanceWeight : -nearest * AI_TUNING.meleeClosing;
-    pos -= risk * (ranged ? AI_TUNING.moveRiskRanged : AI_TUNING.moveRiskMelee);
+    let pos = ranged ? -Math.abs(nearest - AI_TUNING.rangedDistance) * AI_TUNING.rangedDistanceWeight
+      : foeShooters.length ? -nearness(field, foeShooters, mine) * AI_TUNING.offenceClosing
+        : ownShooters.length ? guard(mine, nearest)
+          : -nearest * AI_TUNING.meleeClosing;
+    const bold = stance === 'offence' ? AI_TUNING.offenceRisk : 1;
+    pos -= risk * (ranged ? AI_TUNING.moveRiskRanged : AI_TUNING.moveRiskMelee) * bold;
+    if (tac) pos -= firstStrike(mine) * bold + tradeLoss(mine);
     pos += blocking(mine) - lethal(mine);
     // The Swarm keeps together and on its mycelium; nobody stops on the mycelium of an enemy Swarm that poisons.
     pos += groundValue(mine);

@@ -44,6 +44,10 @@ export interface FightResult {
   /** A win counts more the more Życie the winner kept (0.5-1), so a near thing is told from a rout. */
   score: number;
   stuck: boolean;
+  /** The battle round it ended in. */
+  rounds: number;
+  /** Per side, the first of its units to fall and the round it fell in. */
+  firstFallen: Record<string, { id: string; round: number }>;
   /** Whether the first unit of `a` used its ability on purpose: an ability action, an attack with the ability, or the ability marked used. */
   aUsed: boolean;
 }
@@ -97,6 +101,7 @@ export function fight(seed: number, a: Fighter[], b: Fighter[], opts: FightOptio
   deploy(s);
   let last: BattleState = bs;
   let aUsed = false;
+  const firstFallen: FightResult['firstFallen'] = {};
   try {
     for (let i = 0; i < 4000 && s.phase === 'battle'; i++) {
       if (s.battle) last = s.battle;
@@ -105,6 +110,7 @@ export function fight(seed: number, a: Fighter[], b: Fighter[], opts: FightOptio
       if (!act) break;
       if (last.activation?.unitId === ua.id && (act.type === 'battleAbility' || act.type === 'battleTeleport' || (act.type === 'battleAttack' && act.useAbility))) aUsed = true;
       applyActionInPlace(s, act);
+      if (s.battle) for (const u of Object.values(s.battle.units)) if (!u.alive && !firstFallen[u.side]) firstFallen[u.side] = { id: u.id, round: s.battle.round };
     }
   } catch (e) {
     // Closing the battle looks for the heroes that left; the winner is known by then.
@@ -119,7 +125,7 @@ export function fight(seed: number, a: Fighter[], b: Fighter[], opts: FightOptio
   };
   const win = last.winner === 'dawn' ? 1 : last.winner === foe ? 0 : 0.5;
   const score = win === 1 ? 0.5 + 0.5 * left('dawn') : win === 0 ? 0.5 - 0.5 * left(foe) : 0.5;
-  return { win, score, stuck: !last.winner, aUsed };
+  return { win, score, stuck: !last.winner, rounds: last.round, firstFallen, aUsed };
 }
 
 /** One battle: `a` on the dawn slot against `b` on the horde slot (faction units with their digital numbers unless `cards`, neutrals with their own). */
