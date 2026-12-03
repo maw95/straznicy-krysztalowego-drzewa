@@ -1,6 +1,6 @@
 // Digital ruleset: the weak units and bosses of the neutral encounters (docs/ZASADY_CYFROWE.md, "Neutralni").
 import { describe, expect, it } from 'vitest';
-import { arenaCell, attackTargets, battleAttack, battleMove, battleTeleport, dealDamage, fromBehind, makeBattleUnit, predictDamage, teleportCells, endActivation } from '../src/engine/battle';
+import { arenaCell, attackTargets, battleAttack, battleItem, battleMove, battleTeleport, dealDamage, fromBehind, makeBattleUnit, predictDamage, teleportCells, endActivation } from '../src/engine/battle';
 import { chooseAction } from '../src/engine/ai';
 import { createGame } from '../src/engine/game';
 import { encounterUnits } from '../src/engine/encounters';
@@ -50,6 +50,21 @@ describe('neutral encounters: abilities', () => {
     expect(s.battle!.units.goldDragon.hp).toBe(before.d - 1);
     expect(s.battle!.units.p.hp).toBe(before.p - 1);
     expect(s.battle!.units.far.hp).toBe(before.far);
+  });
+
+  it('Rozprysk that kills the unit whose scroll killed the Kruszyniec ends that unit\'s activation', () => {
+    const s = fight([
+      { id: 'u', defId: 'nymph', side: 'dawn', cell: near(here, 0), hp: 1 },
+      { id: 'k', defId: 'shardling', side: 'neutral', cell: here, hp: 1 },
+      { id: 'p', defId: 'pincer', side: 'neutral', cell: arenaCell(2, 2) },
+      { id: 'm', defId: 'nymph', side: 'dawn', cell: arenaCell(2, 12) },
+    ]);
+    s.items.z = { id: 'z', kind: 'damage_scroll', owner: 'dawn', foundBy: null };
+    s.factions.dawn.inventory.push('z');
+    battleItem(s, { itemId: 'z', targetId: 'k' });
+    expect(s.battle!.units.u.alive).toBe(false);
+    expect(s.battle!.activation?.unitId).not.toBe('u');
+    expect(() => chooseAction(s)).not.toThrow();
   });
 
   it('Chwyt: a wounded target cannot move in its next activation', () => {

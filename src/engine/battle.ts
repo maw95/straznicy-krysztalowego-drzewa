@@ -2509,7 +2509,8 @@ export function battleItem(state: GameState, args: ItemArgs) {
   ITEM_HANDLERS[item.kind]({ state, b, faction, args, name });
   consumeItem(state, item.id);
   log(state, 'item', `${unitName(actor)} używa skarbu: ${name}.`);
-  checkBattleEnd(state);
+  // The unit died of its own item (the splash of an enemy its scroll killed): its activation ends, a dead unit has nothing left to do.
+  if (!checkBattleEnd(state) && !actor.alive && b.activation?.unitId === actor.id) endActivation(state);
 }
 
 export function consumeItem(state: GameState, itemId: string) {
