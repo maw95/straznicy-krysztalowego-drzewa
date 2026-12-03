@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Kontrola na poziomie trudności Łatwy (Przygoda, Wyprawa, Osada, Księstwo): komputer myli się rzadziej, bo gracz wygrywał tam 93–98% gier; teraz ok. 70–80%.
 - Pięć frakcji jeszcze niegrywalnych (Umarli, Szron, Kompania, Piaski, Rój) przestrojonych po zmianie Kontroli i premii grywalnych: każda wygrywa 47–53% gier z grywalnymi na każdym poziomie.
 - Premie frakcji przestrojone po zmianie Kontroli: Imperium: Klan +1 Życia jednostek; Osada: Przymierze +1 Życia jednostek, Klan zostaje przy dotychczasowych liczbach; Wyprawa: Horda wyraźnie słabsza (jednostki 5 Życia i 1 Atak zamiast 9 i 3, bohater bez dodatkowego Życia), Przymierze i Klan +1 Życia jednostek. Każda z pięciu grywalnych frakcji wygrywa teraz 47–53% gier na każdym poziomie.
 - Kontrola: komputer najpierw walczy o punkty kontrolne, a do grup neutralnych zbacza tylko wtedy, gdy nie przegrywa na punktach, nie stoi na punkcie i środek jest bezpieczny; gdy bohater przeciwnika poległ i czeka na wykup, od razu zajmuje punkty. Wcześniej silniejsze frakcje traciły na takich wycieczkach tury i bohaterów (na Osadzie Klan wygrywał przez to 56% gier, teraz ok. 51%).
