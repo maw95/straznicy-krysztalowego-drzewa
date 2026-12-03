@@ -199,6 +199,9 @@ wcześniejsze zyski z tej bitwy (wyżej) są zniekształcone. Teraz obie strony 
   nadal prawie nic.
 - Wniosek: Przypływ Dusz działa jak czar dużych bitew (zgodnie z decyzją). Zryw zyskał w dużej bitwie (bot gra prędkością). Spowolnienie,
   Zew Wiatru i buty z samą S są nadal bez wpływu: do decyzji autora.
+- Decyzje autora 3.12: Spowolnienie (szkoła Wody) −2 S przez 3 rundy, + moc szkoły Wody; Zew Wiatru jako skok ofensywny (do 4 pól od bohatera,
+  obok wroga); Buty Wędrowca +2 S, Skrzydlate Sandały +2 S i +1 ruchu. Po zmianie: Spowolnienie +4,7 / +0,1, Zew Wiatru +1,8 / −0,4, buty +1,4 /
+  −1,4 (3 na 3 / 6 na 6). Pole lądowania Zewu Wiatru wybiera silnik; wybór na ekranie dopiero przy włączeniu magii eksperymentalnej.
 
 ### Po nauce bota i wzmocnieniu kręgu IV (2.12.2026, decyzje autora: krąg IV wyraźnie mocniejszy; najpierw bot, potem liczby)
 
