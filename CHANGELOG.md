@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Premie frakcji przestrojone po zmianie Kontroli: Imperium: Klan +1 Życia jednostek; Osada: Przymierze +1 Życia jednostek, Klan zostaje przy dotychczasowych liczbach; Wyprawa: Horda wyraźnie słabsza (jednostki 5 Życia i 1 Atak zamiast 9 i 3, bohater bez dodatkowego Życia), Przymierze i Klan +1 Życia jednostek. Każda z pięciu grywalnych frakcji wygrywa teraz 47–53% gier na każdym poziomie.
 - Kontrola: komputer najpierw walczy o punkty kontrolne, a do grup neutralnych zbacza tylko wtedy, gdy nie przegrywa na punktach, nie stoi na punkcie i środek jest bezpieczny; gdy bohater przeciwnika poległ i czeka na wykup, od razu zajmuje punkty. Wcześniej silniejsze frakcje traciły na takich wycieczkach tury i bohaterów (na Osadzie Klan wygrywał przez to 56% gier, teraz ok. 51%).
 - Poprawka: gdy jednostka zabiła skarbem (np. Zwojem Magicznej Strzały) Kruszyńca, a jego Rozprysk zabił ją samą, bitwa stawała (komputer próbował ruszyć poległą jednostką); teraz jej aktywacja się kończy.
 - Premie frakcji przestrojone pod nową taktykę komputera: Horda dostaje w Imperium +2 Życia i +1 Atak dla jednostek, Stado i Klan na poziomie Gospodarka −1 Życia; Przymierze w trybach Boss i Artefakt jest nieco słabsze (Imperium, Królestwo, Gospodarka).
