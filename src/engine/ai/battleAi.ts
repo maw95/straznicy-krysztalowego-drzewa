@@ -993,14 +993,18 @@ function chooseDeployment(state: GameState, faction: TeamId): Action {
   const cells = deployCells(b, faction).sort((x, y) => middleDistance(b, x) - middleDistance(b, y));
   const order = own.slice().sort((x, y) => rank(x) - rank(y));
   const positions: Record<string, HexKey> = {};
-  // Melee first takes central cells, shooters the outer ones. A large unit's head reaches into the next column (more than one column when the
-  // hero is a Taktyk), so the cell it will take is kept free for it.
-  const taken = new Set<HexKey>();
-  for (const u of order) {
-    const k = cells.find((c) => !taken.has(c) && (!isLarge(state, u) || deployHeads(b, faction, c).some((h) => !taken.has(h))))!;
-    taken.add(k);
-    if (isLarge(state, u)) taken.add(deployHeads(b, faction, k).find((h) => !taken.has(h))!);
-    positions[u.id] = k;
+  const tactical = !BATTLE_TACTICS.oldSides.has(faction) && BATTLE_TACTICS.parts.has('stance') ? tacticalDeployment(state, faction, own, cells) : null;
+  if (tactical) Object.assign(positions, tactical);
+  else {
+    // Melee first takes central cells, shooters the outer ones. A large unit's head reaches into the next column (more than one column when the
+    // hero is a Taktyk), so the cell it will take is kept free for it.
+    const taken = new Set<HexKey>();
+    for (const u of order) {
+      const k = cells.find((c) => !taken.has(c) && (!isLarge(state, u) || deployHeads(b, faction, c).some((h) => !taken.has(h))))!;
+      taken.add(k);
+      if (isLarge(state, u)) taken.add(deployHeads(b, faction, k).find((h) => !taken.has(h))!);
+      positions[u.id] = k;
+    }
   }
   // Zasadzka Spod Piasku: the Queen lies buried on her half, as near the enemy's shooters as she can.
   for (const u of own.filter((x) => buriesAtDeploy(state, x))) {
@@ -1008,6 +1012,51 @@ function chooseDeployment(state: GameState, faction: TeamId): Action {
     if (cell) positions[u.id] = cell;
   }
   return { type: 'deployUnits', faction, positions };
+}
+
+/**
+ * Backlog 113: the start positions of a side that has a stance. Defence: the shooters on the cells farthest from the enemy (the middle rows first),
+ * the sturdiest of the others right next to them, in front where they can. Offence: the melee units on the front cells, the shooters behind.
+ * Null when the side has no stance (the usual positions then).
+ */
+function tacticalDeployment(state: GameState, faction: TeamId, own: BattleUnit[], cells: HexKey[]): Record<string, HexKey> | null {
+  const b = state.battle!;
+  const shooters = (units: BattleUnit[]) => units.filter((x) => UNITS[x.defId].attackType === 'ranged');
+  const power = (units: BattleUnit[]) => shooters(units).reduce((n, x) => n + unitAttackBase(x) / (x.scale ?? 1), 0);
+  const foes = Object.values(b.units).filter((x) => x.side !== faction && x.alive);
+  const mine = power(own), theirs = power(foes);
+  const stance: Stance = theirs > 0 && theirs > mine * AI_TUNING.stanceMargin ? 'offence' : mine > 0 && mine > theirs * AI_TUNING.stanceMargin ? 'defence' : 'even';
+  if (stance === 'even') return null;
+  const foeSide = faction === b.attacker ? b.defender : b.attacker;
+  const foeCells = foeSide === 'neutral' ? foes.filter((x) => x.pos).flatMap(cellsOf) : deployCells(b, foeSide);
+  if (!foeCells.length) return null;
+  // How far a cell lies from the enemy: the larger, the farther back.
+  const depth = (k: HexKey) => Math.min(...foeCells.map((f) => dist(f, k)));
+  const taken = new Set<HexKey>();
+  const positions: Record<string, HexKey> = {};
+  const place = (u: BattleUnit, worse: (k: HexKey) => number) => {
+    const free = cells.filter((c) => !taken.has(c) && (!isLarge(state, u) || deployHeads(b, faction, c).some((h) => !taken.has(h))));
+    const k = free.sort((x, y) => worse(x) - worse(y) || middleDistance(b, x) - middleDistance(b, y) || (x < y ? -1 : 1))[0] ?? cells.find((c) => !taken.has(c));
+    if (!k) return;
+    taken.add(k);
+    if (isLarge(state, u)) {
+      const head = deployHeads(b, faction, k).find((h) => !taken.has(h));
+      if (head) taken.add(head);
+    }
+    positions[u.id] = k;
+  };
+  const back = shooters(own).sort((x, y) => rank(x) - rank(y) || (x.id < y.id ? -1 : 1));
+  const rest = own.filter((x) => !back.includes(x));
+  if (stance === 'defence') {
+    for (const u of back) place(u, (k) => -depth(k));
+    const guards = rest.sort((x, y) => y.maxHp / (y.hpScale ?? 1) - x.maxHp / (x.hpScale ?? 1) || rank(x) - rank(y) || (x.id < y.id ? -1 : 1));
+    const nearShooter = (k: HexKey) => Math.min(99, ...back.map((x) => (positions[x.id] ? dist(positions[x.id], k) : 99)));
+    for (const u of guards) place(u, (k) => nearShooter(k) * 10 + depth(k));
+  } else {
+    for (const u of rest.sort((x, y) => rank(x) - rank(y) || (x.id < y.id ? -1 : 1))) place(u, depth);
+    for (const u of back) place(u, (k) => -depth(k));
+  }
+  return positions;
 }
 
 /** Where the buried Queen waits: the free cell of her half nearest the enemy's shooters (their hero when they have none), not right next to an enemy. */
