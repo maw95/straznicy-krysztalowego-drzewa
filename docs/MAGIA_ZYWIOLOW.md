@@ -189,6 +189,17 @@ boty nadal rzadko uczą się nowych czarów (średnio 3,0 znanego czaru na wszys
   (BACKLOG 113); potem nowy pomiar na bitwach z pomocnikami.
 - Słabe stare czary: bez strojenia teraz. Najpierw bot ma grać jak myślący gracz (BACKLOG 113), dopiero potem oceniamy, co jest skuteczne.
 
+**Pomiar po taktyce bota (3.12.2026, BACKLOG 113 c).** Uwaga: bitwa testowa `sim-czary` / `sim-artefakty` (`scripts/sim/heroDuel.ts`) była
+przechylona: z pełnymi premiami cyfrowymi Horda wygrywała 96–100 na 100 bitew bez żadnego czaru (premie są strojone na całe gry), więc
+wcześniejsze zyski z tej bitwy (wyżej) są zniekształcone. Teraz obie strony mają tylko część premii (`SIM_BONUS_SHARE`, domyślnie 0,2, przy
+`SIM_ARMY=6` 0,33): bez czaru Przymierze wygrywa 60 (3 na 3) i 48 (6 na 6) na 100. 600 bitew × 2 strony, błąd ok. ±3 pkt:
+- 3 na 3: Przypływ Dusz +14,7, Lekki Krok +7,5, Zryw +5,5, Spowolnienie +3,1, Zew Wiatru +1,4.
+- 6 na 6: Przypływ Dusz +27,7, Zryw +17,7, Lekki Krok +6,6, Zew Wiatru +2,2, Spowolnienie −2,5.
+- Buty z samą S (Buty Wędrowca, Skrzydlate Sandały, Sandały Wichru, Buty Pędu, Buty Cienia, Buty Mgły): od −1 do +2 na obu arenach, czyli
+  nadal prawie nic.
+- Wniosek: Przypływ Dusz działa jak czar dużych bitew (zgodnie z decyzją). Zryw zyskał w dużej bitwie (bot gra prędkością). Spowolnienie,
+  Zew Wiatru i buty z samą S są nadal bez wpływu: do decyzji autora.
+
 ### Po nauce bota i wzmocnieniu kręgu IV (2.12.2026, decyzje autora: krąg IV wyraźnie mocniejszy; najpierw bot, potem liczby)
 
 `make sim-czary GAMES=300`, zysk w punktach procentowych wobec bitwy bez czaru (Magiczny Pocisk +10,7):
