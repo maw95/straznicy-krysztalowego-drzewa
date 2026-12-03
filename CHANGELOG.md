@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Kontrola: komputer najpierw walczy o punkty kontrolne, a do grup neutralnych zbacza tylko wtedy, gdy nie przegrywa na punktach, nie stoi na punkcie i środek jest bezpieczny; gdy bohater przeciwnika poległ i czeka na wykup, od razu zajmuje punkty. Wcześniej silniejsze frakcje traciły na takich wycieczkach tury i bohaterów (na Osadzie Klan wygrywał przez to 56% gier, teraz ok. 51%).
 - Poprawka: gdy jednostka zabiła skarbem (np. Zwojem Magicznej Strzały) Kruszyńca, a jego Rozprysk zabił ją samą, bitwa stawała (komputer próbował ruszyć poległą jednostką); teraz jej aktywacja się kończy.
 - Premie frakcji przestrojone pod nową taktykę komputera: Horda dostaje w Imperium +2 Życia i +1 Atak dla jednostek, Stado i Klan na poziomie Gospodarka −1 Życia; Przymierze w trybach Boss i Artefakt jest nieco słabsze (Imperium, Królestwo, Gospodarka).
 - Komputer walczy w bitwie rozważniej: gdy wróg ma mocniejszych strzelców, ustawia walczących wręcz z przodu i rusza na nich od razu, a gdy sam ma mocniejszych, stawia ich z tyłu, osłania wytrzymałymi jednostkami i czeka na wroga; szybka jednostka nie wchodzi tam, gdzie wróg uderzy pierwszy, i nie szarżuje sama w gromadę wrogów, zanim dojdą wolniejsi sojusznicy; najpierw bije groźnych i kruchych wrogów, a nie wytrzymałych.

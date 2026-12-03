@@ -894,6 +894,7 @@ function kingdomDetour(state: GameState, hero: HeroState, memo: Memo): Action | 
 
 function encounterDetour(state: GameState, hero: HeroState, memo: Memo): Action | null {
   if (!Object.values(state.crystals).some((c) => c.encounter)) return null;
+  if (objectiveOf(state) === 'control' && !controlLetsDetour(state, hero)) return null;
   if (isDesperate(state) || state.round > state.roundLimit * ENCOUNTER_BOT.lastRounds || state.turnBattleDone) return null;
   const supports = state.factions[hero.faction].supportsAlive.length;
   const goals = new Set(
@@ -913,6 +914,25 @@ function encounterDetour(state: GameState, hero: HeroState, memo: Memo): Action 
   return legalHeroMoves(state).some((m) => m.to === next) ? { type: 'moveHero', to: next } : null;
 }
 
+/**
+ * Kontrola: the race for the points comes before a group of neutrals (backlog 113, author 3.12). The detours cost the stronger factions the
+ * race and sometimes the hero (below Królestwo a fallen hero does not come back): on Osada the Klan, which fought least, won 56 percent.
+ * A hero goes for one only when its side is not behind, it does not stand on a point (it would give it up), and the middle is safe: an ally
+ * holds it, or every enemy is at least `controlDetourMargin` hexes farther from it than this hero.
+ */
+function controlLetsDetour(state: GameState, hero: HeroState): boolean {
+  const c = state.control!;
+  if (c.lead !== null && c.lead !== hero.faction) return false;
+  if (c.points.includes(hero.pos)) return false;
+  const centre = parseKey(c.points[0]);
+  if (livingHeroes(state, hero.faction).some((a) => a.pos === c.points[0])) return true;
+  // No enemy on the map (fallen, waiting for the ransom): the points now, before it comes back.
+  const foes = livingEnemies(state, hero.faction).filter((e) => !e.entering);
+  if (!foes.length) return false;
+  const mine = distance(parseKey(hero.pos), centre);
+  return foes.every((e) => distance(parseKey(e.pos), centre) - mine >= BOT_FIGHT.controlDetourMargin);
+}
+
 /** Bots and fights (backlog 106). */
 export const BOT_FIGHT = {
   /** Army edge (fightOutlook.ts fightEdge) a fight needs to be walked to (1: even armies, the careful try then wins about 37 percent). */
@@ -929,6 +949,8 @@ export const BOT_FIGHT = {
    * (1.12: the stand-in of botLevels.ts lost its last hero this way in 24 of 80 games on Księstwo, whatever the Easy bot's handicap).
    */
   safeHeroKept: 0.4,
+  /** Kontrola: how many hexes farther from the middle than the hero every enemy must be for a detour to neutrals (controlLetsDetour). */
+  controlDetourMargin: 4,
 };
 
 /** A living ally of `hero` near enough to the Boss's lair to finish it after a fight that only wounds it (106 C). */
