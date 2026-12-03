@@ -1,4 +1,4 @@
-# AKTUALNIE (3.12.2026, 16:50): backlog 113 (c), Klan na Osadzie, bot w Kontroli i przestrojenie premii zrobione (`8e06f4b`). Nic nie działa w tle. Zostało: 113 (d) pięć niewydanych frakcji i (e) Kontrola na Łatwym (BACKLOG 113).
+# AKTUALNIE (3.12.2026, 17:30): backlog 113 zamknięty: (c), Klan na Osadzie, bot w Kontroli, premie grywalnych i niewydanych frakcji, Kontrola na Łatwym (`61d9e33`). Nic nie działa w tle. Czeka decyzja autora: Spowolnienie, Zew Wiatru i buty z samą S (BACKLOG 113 c).
 
 # AKTUALNIE (3.12.2026, 13:30): backlog 113 (taktyka bota) i przestrojenie premii frakcji zrobione (`973f99a`), wyniki w BACKLOG 113. Nic nie działa w tle. Dalej: 113 (c) albo Klan na Królestwie (BACKLOG 113).
 
