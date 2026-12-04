@@ -6,6 +6,8 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Gra online: miejsca przy stole w pokoju wyglądają jak w grze lokalnej. Frakcję wybierasz herbami, bohatera portretami, a poziom bota zwierzętami, zamiast listy rozwijanej.
+
 ## 3.9.0 — 2026-12-03
 
 - Ekspedycja: grasz dowolnym bohaterem dowolnej frakcji (wszyscy, także Dzielna Kaczka, są dostępni od razu). Na każdym etapie stajesz przeciw losowej innej frakcji niż Twoja (nigdy tej samej dwa razy z rzędu), a ostatni etap to boss: przywódca wylosowanej frakcji. Wybór bohatera jest pogrupowany według frakcji. (`a1728be`)

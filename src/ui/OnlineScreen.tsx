@@ -454,41 +454,50 @@ function RoomLobby({ session, room, me, online }: { session: OnlineSession; room
         <div className="lbl" style={{ marginTop: 6 }}>Miejsca przy stole</div>
         {room.seats.map((s, i) => {
           const mine = s.player?.id === me.id;
+          const edit = owner && !locked;
+          const pickFaction = (f: FactionId) => room.mode === 'arena' ? arenaPick(i, f) : updateSeat(i, { faction: f, heroId: heroPool(f, room.mode === 'pvp' && room.digital ? MAX_PVP_PLAYERS : room.seats.length).find((h) => !takenBy(h, i))! });
+          const pickable = edit && (room.mode === 'pvp' || (room.mode === 'arena' && room.digital)) && !roleGoal;
           return (
-            <div key={i} className="well" style={{ padding: '6px 12px', display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap', background: SEAT_TINT[s.faction] }}>
-              <img src={asset(`cards/crests/${s.faction}.png`)} alt="" title={FACTION_NAMES[s.faction]} style={{ width: 46, height: 46, objectFit: 'contain', flex: 'none' }} />
-              {roleGoal && (seatRoles[i] === 'dawn' || seatRoles[i] === 'horde') && <b className="lbl" data-seat-role={seatRoles[i]} style={{ minWidth: 130 }}>{ROLE_NAMES[roleGoal][seatRoles[i] as 'dawn' | 'horde']}</b>}
-              {owner && !locked && (room.mode === 'pvp' || (room.mode === 'arena' && room.digital)) && (
-                <select value={s.faction} aria-label="Frakcja" onChange={(e) => room.mode === 'arena' ? arenaPick(i, e.target.value as FactionId) : updateSeat(i, { faction: e.target.value as FactionId, heroId: heroPool(e.target.value as FactionId, room.mode === 'pvp' && room.digital ? MAX_PVP_PLAYERS : room.seats.length).find((h) => !takenBy(h, i))! })}>
-                  {offered.map((f) => <option key={f} value={f}>{FACTION_NAMES[f]}</option>)}
-                </select>
+            <div key={i} className="well seat-row" style={{ background: SEAT_TINT[s.faction], transition: 'background 0.35s' }}>
+              <div className="seat-head">
+                <span className="seat-crest"><img src={asset(`cards/crests/${s.faction}.png`)} alt="" title={FACTION_NAMES[s.faction]} style={{ width: 46, height: 46, objectFit: 'contain', filter: 'drop-shadow(0 3px 3px rgba(0,0,0,0.5))' }} /></span>
+                {roleGoal && (seatRoles[i] === 'dawn' || seatRoles[i] === 'horde') && <b className="lbl" data-seat-role={seatRoles[i]} style={{ minWidth: 130 }}>{ROLE_NAMES[roleGoal][seatRoles[i] as 'dawn' | 'horde']}</b>}
+                {edit ? (
+                  <select value={s.bot ? 'bot' : 'human'} aria-label="Kto gra" onChange={(e) => updateSeat(i, { bot: e.target.value === 'bot' })}>
+                    <option value="human">Człowiek</option>
+                    <option value="bot">Bot</option>
+                  </select>
+                ) : s.bot && <i style={{ color: 'var(--muted)' }}>Bot</i>}
+                <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 10, fontSize: 18 }}>
+                  {s.bot ? null : s.player ? (
+                    <>
+                      <b>{s.player.nick}{mine ? ' (Ty)' : ''}</b>
+                      {mine && <button className="btn plate parch" style={{ padding: '3px 12px', fontSize: 15 }} onClick={() => session.send({ type: 'leaveSeat', seat: i })}>Zwolnij</button>}
+                    </>
+                  ) : (
+                    <button className="btn prim" style={{ padding: '4px 16px', fontSize: 17 }} onClick={() => session.send({ type: 'takeSeat', seat: i })}>Zajmij miejsce</button>
+                  )}
+                </div>
+              </div>
+              {s.bot && room.mode === 'pvp' && room.digital && <BotLevelPicker value={s.botLevel} seat={i} onChange={edit ? (botLevel) => updateSeat(i, { botLevel }) : undefined} />}
+              {pickable && (
+                <div className="seat-picks" role="group" aria-label="Frakcja" data-seat-factions={i}>
+                  {offered.map((f) => (
+                    <Tip key={f} text={FACTION_NAMES[f]}>
+                      <button className={`pick-btn ${s.faction === f ? 'on' : ''}`} aria-label={`Frakcja: ${FACTION_NAMES[f]}`} aria-pressed={s.faction === f} data-faction={f} onClick={() => pickFaction(f)}>
+                        <img src={asset(`cards/crests/${f}.png`)} alt="" />
+                      </button>
+                    </Tip>
+                  ))}
+                </div>
               )}
-              {owner && !locked && (
-                <select value={s.bot ? 'bot' : 'human'} aria-label="Kto gra" onChange={(e) => updateSeat(i, { bot: e.target.value === 'bot' })}>
-                  <option value="human">Gracz</option>
-                  <option value="bot">Komputer</option>
-                </select>
-              )}
-              {s.bot && room.mode === 'pvp' && room.digital && <BotLevelPicker value={s.botLevel} seat={i} onChange={owner && !locked ? (botLevel) => updateSeat(i, { botLevel }) : undefined} />}
-              <div style={{ display: 'flex', gap: 6 }}>
-                {(owner && !locked ? heroPool(s.faction, room.mode === 'pvp' && room.digital ? MAX_PVP_PLAYERS : room.seats.length) : [s.heroId]).map((h) => (
-                  <button key={h} className="btn" title={UNITS[h].name} disabled={!owner || locked || takenBy(h, i)} onClick={() => updateSeat(i, { heroId: h })} style={{ background: 'none', border: 0, padding: 0 }}>
+              <div className="seat-picks" role="group" aria-label="Bohater" data-seat-heroes={i}>
+                {(edit ? heroPool(s.faction, room.mode === 'pvp' && room.digital ? MAX_PVP_PLAYERS : room.seats.length) : [s.heroId]).map((h) => (
+                  <button key={h} className="btn" title={UNITS[h].name} aria-label={`Bohater: ${UNITS[h].name}`} disabled={!edit || takenBy(h, i)} onClick={() => updateSeat(i, { heroId: h })} style={{ background: 'none', border: 0, padding: 0 }}>
                     <Portrait unitId={h} size={46} ring={FACTION_RING[s.faction as FactionId]} glow={s.heroId === h ? '0 0 0 3px #9EE4FF, 0 0 10px 3px rgba(158,228,255,0.6)' : undefined} dim={takenBy(h, i)} />
                   </button>
                 ))}
-              </div>
-              <div style={{ fontWeight: 700, color: '#F3D27A', minWidth: 140 }}>{UNITS[s.heroId].name}</div>
-              <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 10, fontSize: 18 }}>
-                {s.bot ? (
-                  <i style={{ color: 'var(--muted)' }}>Komputer</i>
-                ) : s.player ? (
-                  <>
-                    <b>{s.player.nick}{mine ? ' (Ty)' : ''}</b>
-                    {mine && <button className="btn plate parch" style={{ padding: '3px 12px', fontSize: 15 }} onClick={() => session.send({ type: 'leaveSeat', seat: i })}>Zwolnij</button>}
-                  </>
-                ) : (
-                  <button className="btn prim" style={{ padding: '4px 16px', fontSize: 17 }} onClick={() => session.send({ type: 'takeSeat', seat: i })}>Zajmij miejsce</button>
-                )}
+                <div style={{ fontWeight: 700, color: '#F3D27A', marginLeft: 6 }}>{UNITS[s.heroId].name}</div>
               </div>
             </div>
           );
