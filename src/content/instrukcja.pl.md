@@ -122,7 +122,7 @@ Cel wybierasz w kreatorze; od poziomu Wyprawa jest do wyboru, na Przygodzie jest
 
 W celach innych niż Kryształy remis w limicie rund to remis; w Bossie i Artefakcie „nikt nie wygrał” też jest remisem.
 
-**Gdy polegną wszyscy bohaterowie.** W Potyczce dwóch stron i w kampanii, w celach Punkty kontrolne, Boss, Artefakt, Podbój i Relikt, przegrywa ta strona, która straciła wszystkich bohaterów, bez względu na to, które miejsce zajmuje przy stole. Gdy ostatni bohaterowie obu stron padną w jednej bitwie, wygrywa zwycięzca tej bitwy, a przy remisie w bitwie druga strona. W tych celach żadna strona nie dostaje też na start skarbów za rozmiar mapy.
+**Gdy polegną wszyscy bohaterowie.** W Potyczce dwóch stron i w kampanii, w celach Punkty kontrolne, Artefakt, Podbój i Relikt, przegrywa ta strona, która straciła wszystkich bohaterów, bez względu na to, które miejsce zajmuje przy stole. W Bossie pokonanie rywali nie kończy gry: kto został, musi jeszcze zabić Bossa (remis, gdy polegną wszyscy bohaterowie wszystkich stron). Gdy ostatni bohaterowie obu stron padną w jednej bitwie, wygrywa zwycięzca tej bitwy, a przy remisie w bitwie druga strona. W tych celach żadna strona nie dostaje też na start skarbów za rozmiar mapy.
 
 **Na poziomach Królestwo i Imperium** (w każdym celu oprócz Przetrwania) strona bez żywych bohaterów **zostaje w grze, dopóki ma choć jedną osadę**: w turze poległego bohatera głównego gracz może tylko wykupić bohatera w karczmie, nająć dowódcę albo budować ([Królestwo](#krolestwo)). Przegrywa dopiero strona bez bohaterów i bez osad.
 

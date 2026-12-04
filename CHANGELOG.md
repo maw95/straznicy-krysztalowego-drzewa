@@ -6,6 +6,8 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Cel Boss: pokonanie komputerowych rywali nie kończy już gry. Kto został, musi jeszcze pokonać Bossa; remis jest tylko wtedy, gdy polegną wszyscy bohaterowie wszystkich stron.
+
 ## 3.10.0 — 2026-12-04
 
 - Cel Boss: komputer na Trudnym i Bardzo trudnym gra mądrzej. Gdy wygrana kończy grę (Boss albo ostatni bohater rywala), nie czeka już, aż bohater wyjdzie z walki prawie bez ran, więc gry rzadziej kończą się remisem na limicie rund. Do tego dostaje na start jeden losowy skarb więcej (Trudny poza Wyprawą, Bardzo trudny wszędzie), bo bez tego gracz wygrywał z Trudnym za często. (`4ea58b6`)

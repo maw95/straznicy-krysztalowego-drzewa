@@ -1137,8 +1137,15 @@ function checkVictory(state: GameState) {
   if (state.phase === 'over') return;
   OBJECTIVES[objectiveOf(state)].checkVictory(state);
   if ((state.phase as GameState['phase']) === 'over') return; // the objective may have finished the game
-  // More than two teams: the last team with a living hero wins (a team without one is out; an Eliksir Odrodzenia needs a living hero to drink it).
   const teams = teamsOf(state);
+  // The Boss in a rivalry: beating the other sides does not end the game (author 4.12), whoever is left still has to slay the Boss.
+  // It is a draw only when no side has a hero left to do it.
+  if (objectiveOf(state) === 'boss' && state.setup.mode === 'pvp') {
+    const standing = teams.some((t) => Object.values(state.heroes).some((h) => h.faction === t && h.alive) || mayComeBack(state, t));
+    if (!standing) finishDraw(state, 'Wszyscy bohaterowie polegli, a Boss żyje.');
+    return;
+  }
+  // More than two teams: the last team with a living hero wins (a team without one is out; an Eliksir Odrodzenia needs a living hero to drink it).
   if (teams.length > 2) {
     const standing = teams.filter((t) => Object.values(state.heroes).some((h) => h.faction === t && h.alive) || mayComeBack(state, t));
     if (standing.length === 1) finish(state, standing[0], 'Wszyscy pozostali bohaterowie polegli.');

@@ -122,7 +122,7 @@ You choose the goal in the wizard; from the level Run on there is a choice, on A
 
 In goals other than Crystals a draw at the round limit is a draw; in Boss and Artifact "nobody won" is a draw too.
 
-**When all heroes fall.** In a two-sided Skirmish and in the campaign, in the goals Control points, Boss, Artifact, Conquest and Relic, the side that has lost all its heroes loses, whichever seat at the table it holds. When the last heroes of both sides fall in one battle, the winner of that battle wins, and a drawn battle goes to the second side. In these goals neither side gets starting treasures for the size of the map either.
+**When all heroes fall.** In a two-sided Skirmish and in the campaign, in the goals Control points, Artifact, Conquest and Relic, the side that has lost all its heroes loses, whichever seat at the table it holds. In the Boss goal beating the rivals does not end the game: whoever is left still has to slay the Boss (a draw when all heroes of all sides fall). When the last heroes of both sides fall in one battle, the winner of that battle wins, and a drawn battle goes to the second side. In these goals neither side gets starting treasures for the size of the map either.
 
 **On the levels Kingdom and Empire** (in every goal but Survival) a side without living heroes **stays in the game while it holds at least one settlement**: in the turn of the fallen main hero the player may only ransom a hero in the tavern, hire a commander or build ([Kingdom](#kingdom)). Only a side without heroes and without settlements loses.
 

@@ -16,12 +16,21 @@ const afterDeaths = (s: GameState, dead: string[], battleWinner?: 'dawn' | 'hord
 };
 
 describe('a rivalry of two sides in an even goal', () => {
-  for (const objective of ['control', 'boss', 'artifact'] as const) {
+  for (const objective of ['control', 'artifact'] as const) {
     it(`${objective}: the side that has lost its heroes loses, whichever seat it sits in`, () => {
       expect(afterDeaths(duel(objective), ['blackDragon']).winner).toBe('dawn');
       expect(afterDeaths(duel(objective), ['goldDragon']).winner).toBe('horde');
     });
   }
+
+  it('boss: beating the other side does not end the game, only a lost last hero of both sides does (a draw)', () => {
+    const fallen = afterDeaths(duel('boss'), ['blackDragon']);
+    expect(fallen.phase).not.toBe('over');
+    expect(fallen.winner).toBeFalsy();
+    const all = afterDeaths(duel('boss'), ['goldDragon', 'blackDragon']);
+    expect(all.phase).toBe('over');
+    expect(all.winner).toBeNull();
+  });
 
   it('gives the game to the winner of the battle in which both last heroes fell, a drawn battle to the second side', () => {
     const both = ['goldDragon', 'blackDragon'];
