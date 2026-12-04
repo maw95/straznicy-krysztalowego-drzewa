@@ -6,6 +6,8 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Rada Osady: wieża maga tłumaczy, że czary się kupuje przyciskiem „Naucz się”, że wieża musi stać w osadzie Twojej frakcji (bohater nie musi w niej być) i do którego kręgu uczy. Nieaktywny przycisk podpowiada, czego brakuje. To samo w instrukcji.
+
 - Salamandra Popiołu jest większa na arenie: dłuższy, niski kształt nie zmniejsza jej już do połowy rozmiaru innych jednostek trzeciego poziomu.
 
 - Gra online: pokój przy stole przewija się, gdy miejsc jest dużo (6, 8 graczy) i nie mieszczą się na ekranie. Panele boczne też się przewijają.

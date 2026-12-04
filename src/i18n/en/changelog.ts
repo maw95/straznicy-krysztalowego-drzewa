@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Rada Osady: wieża maga tłumaczy, że czary się kupuje przyciskiem „Naucz się”, że wieża musi stać w osadzie Twojej frakcji (bohater nie musi w niej być) i do którego kręgu uczy. Nieaktywny przycisk podpowiada, czego brakuje. To samo w instrukcji.":
+    "Settlement Council: the mage tower explains that spells are bought with the “Learn” button, that the tower must be in a settlement of your faction (the hero need not be there) and up to which circle it teaches. A disabled button hints at what is missing. The same in the manual.",
   "Salamandra Popiołu jest większa na arenie: dłuższy, niski kształt nie zmniejsza jej już do połowy rozmiaru innych jednostek trzeciego poziomu.":
     "The Ash Salamander is bigger on the arena: its long, low shape no longer makes it half the size of the other tier 3 units.",
   "Gra online: pokój przy stole przewija się, gdy miejsc jest dużo (6, 8 graczy) i nie mieszczą się na ekranie. Panele boczne też się przewijają.":

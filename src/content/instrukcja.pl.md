@@ -297,7 +297,7 @@ Cztery umiejętności (Moc, Hart, Lekkość, Dowódca) można dokończyć na dwa
 ## Magia
 @słowa: magia, czar, czary, mana, księga czarów, wieża maga, krąg, magiczny pocisk, leczenie, spowolnienie, kamienna skóra, kula ognia, zryw, grom, klątwa, tarcza, natchnienie, wizja, przyspieszenie, wrota
 
-Każdy bohater ma **manę**: 3 i jeszcze 1 za każdy swój poziom (mędrcy o 3 więcej). Na koniec rundy wraca 1 punkt many, a bohater, który **kończy turę we własnej osadzie** (nocuje w niej), odzyskuje całą manę. Bohaterowie główni od początku znają **Magiczny Pocisk**; kolejnych czarów uczy **wieża maga** (budynek osady; każde ulepszenie otwiera kolejny **krąg**: Wielka wieża maga drugi, Arcywieża maga trzeci). Czar pierwszego kręgu kosztuje 3 zł, drugiego 5 zł i 1 Pył, trzeciego 8 zł i 2 Pyły. Uczy się bohater, którego jest tura.
+Każdy bohater ma **manę**: 3 i jeszcze 1 za każdy swój poziom (mędrcy o 3 więcej). Na koniec rundy wraca 1 punkt many, a bohater, który **kończy turę we własnej osadzie** (nocuje w niej), odzyskuje całą manę. Bohaterowie główni od początku znają **Magiczny Pocisk**; kolejnych czarów uczy **wieża maga** (budynek osady; każde ulepszenie otwiera kolejny **krąg**: Wielka wieża maga drugi, Arcywieża maga trzeci). Czar pierwszego kręgu kosztuje 3 zł, drugiego 5 zł i 1 Pył, trzeciego 8 zł i 2 Pyły. Uczy się bohater, którego jest tura. Czar kupujesz w Radzie Osady przyciskiem „Naucz się” (nie uczy się sam); bohater nie musi stać w osadzie, ale wieża musi być w osadzie Twojej frakcji: wieże wroga i neutralne niczego nie uczą.
 
 **W bitwie** bohater może w swojej aktywacji rzucić **jeden czar**, oprócz ruchu i ataku: wybierz czar z paska „Czary”, a potem wskaż cel.
 - **Magiczny Pocisk** (2 many): 3 obrażenia w dowolnego wroga.

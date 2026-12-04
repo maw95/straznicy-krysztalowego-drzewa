@@ -286,8 +286,13 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
     }
     if (b === 'magic') {
       const teach = teachableSpells(state, s);
+      const towerLevel = buildingLevel(s, 'magic');
+      const learnWhy = (cost: Cost): string | undefined => (!buyer ? 'Czarów uczy się bohater w swojej turze.' : !canPay(state, faction, cost) ? 'Za mało surowców na ten czar.' : undefined);
       return (
         <div data-panel="magic" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <span data-tower-help style={{ fontSize: 14, color: '#6B4A22' }}>
+            Czary nie przychodzą same: kupujesz je tu przyciskiem „Naucz się”. Bohater nie musi stać w osadzie, ale wieża musi być w osadzie Twojej frakcji (wieże wroga i neutralne niczego nie uczą). {towerLevel < 3 ? `Ta wieża uczy czarów do kręgu ${towerLevel}; wyższe kręgi otwiera jej ulepszenie.` : 'Ta wieża uczy czarów wszystkich trzech kręgów.'} Kupiony czar trafia do księgi czarów bohatera i rzucasz go w bitwie za manę.
+          </span>
           {state.rules.experimental && <span data-tower-schools style={{ fontSize: 14, color: '#6B4A22' }}>Szkoły tej wieży: <b>{towerSchools(state, s.id).map((x) => SCHOOL_NAMES[x]).join(', ')}</b> (i czary ogólne).</span>}
           {buyer ? <span style={{ fontSize: 14, color: '#6B4A22' }}>Uczy się {heroLabel(buyer)} (bohater, którego jest tura). Mana: <b data-mana>{manaOf(buyer)}</b> / {maxMana(buyer)}, wraca po {MAGIC.regen} na rundę.</span> : <i>Czarów uczy się bohater w swojej turze.</i>}
           {teach.map((id) => {
@@ -301,7 +306,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
                   <div><RuleText text={SPELLS[id].text} /></div>
                 </div>
                 {known ? <b style={{ color: '#2E7A32' }}>Znany</b> : (
-                  <button className="btn prim" data-learn={id} disabled={!buyer || !canPay(state, faction, cost)} onClick={() => { sfx.play('magic_cast'); onAction({ type: 'kingdomLearn', settlementId: s.id, spell: id }); }} style={{ padding: '3px 14px', fontSize: 16 }}>
+                  <button className="btn prim" data-learn={id} disabled={!buyer || !canPay(state, faction, cost)} title={learnWhy(cost)} onClick={() => { sfx.play('magic_cast'); onAction({ type: 'kingdomLearn', settlementId: s.id, spell: id }); }} style={{ padding: '3px 14px', fontSize: 16 }}>
                     Naucz się (<StatText text={costText(cost)} />)
                   </button>
                 )}
