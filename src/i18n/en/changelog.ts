@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Salamandra Popiołu jest większa na arenie: dłuższy, niski kształt nie zmniejsza jej już do połowy rozmiaru innych jednostek trzeciego poziomu.":
+    "The Ash Salamander is bigger on the arena: its long, low shape no longer makes it half the size of the other tier 3 units.",
   "Gra online: pokój przy stole przewija się, gdy miejsc jest dużo (6, 8 graczy) i nie mieszczą się na ekranie. Panele boczne też się przewijają.":
     "Online game: the room's table now scrolls when there are many seats (6, 8 players) that do not fit on the screen. The side panels scroll too.",
   "Gra online: miejsca przy stole w pokoju wyglądają jak w grze lokalnej. Frakcję wybierasz herbami, bohatera portretami, a poziom bota zwierzętami, zamiast listy rozwijanej.":
