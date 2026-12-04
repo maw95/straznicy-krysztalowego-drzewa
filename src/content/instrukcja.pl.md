@@ -182,7 +182,7 @@ Wejście na pole wrogiego bohatera, strażnika albo grupy neutralnych rozpoczyna
 
 **Ocena walki.** Pod prawym przyciskiem myszy (na telefonie po przytrzymaniu palca) na polu przeciwnika, bliskiego czy dalekiego, a także w oknie „Do walki!” gra podpowiada, jak by poszło: **łatwa** (wygrana za każdym razem i z zapasem Życia), **wyrównana** (zwykle wygrana, ale drogo albo nie zawsze), **groźna** (zwykle przegrana, choć nie bez szans) albo **niemożliwa**. Ocena powstaje z kilku walk rozegranych przez boty, część z drobnymi błędami po twojej stronie. Nie zużywa twoich skarbów (mogą więc poprawić szanse), a walkę, w której ginie bohater, liczy jako przegraną. To nadal podpowiedź, nie obietnica.
 
-Arena to poziomo ułożone heksy, 13 kolumn na 9 rzędów, z przeszkodami, które blokują ruch i strzał (inne dla pola Przymierza i Hordy). Jednostka, której jest teraz kolej (a przy rozstawianiu wybrana jednostka), ma cienką złotą obwódkę wokół całej sylwetki.
+Arena to poziomo ułożone heksy, 13 kolumn na 9 rzędów, z przeszkodami, które blokują ruch i strzał. Każda kraina ma własne przeszkody, a ich układ zmienia się z bitwy na bitwę (jeden z 9 przygotowanych): zawsze da się przejść między połówkami, pola rozstawienia są wolne, a żadna strona nie ma więcej osłony. Jednostka, której jest teraz kolej (a przy rozstawianiu wybrana jednostka), ma cienką złotą obwódkę wokół całej sylwetki.
 
 ### Rozstawienie
 Najpierw obie strony ustawiają jednostki w swoich **dwóch skrajnych kolumnach** (złote pola); zaczyna atakujący. Klikasz jednostkę, a potem wolne pole startowe; kliknięcie innej własnej jednostki (albo jej pola) zamienia je miejscami. Umiejętność Taktyk pozwala stanąć dalej.

@@ -58,6 +58,7 @@ import {
   hpScaleOf,
   startBattleFight,
   arenaObstacles,
+  wideLayoutIndex,
 } from './battle';
 import { distance, parseKey, type HexKey } from './hex';
 import { placeEncounters, victoryXp } from './encounters';
@@ -331,7 +332,8 @@ function startArena(state: GameState) {
   startBattle(state, { kind: 'heroes', attackerHero: hero(first).id, defenderHero: hero(second).id, mapHex: hero(first).pos, from: hero(first).pos });
   const b = state.battle!;
   b.arena = arena;
-  b.obstacles = arenaObstacles(arena, b.layout);
+  if (b.layout === 'wide') b.obstacleLayout = wideLayoutIndex(arena, state.rng);
+  b.obstacles = arenaObstacles(arena, b.layout, b.obstacleLayout);
   // Six units a side do not fit the one start column of the board: both sides get a second one.
   if (state.rules.arenaSize === 6) {
     // (The wide arena has two start columns anyway.)
@@ -1218,10 +1220,13 @@ function startBattle(state: GameState, s: BattleStart) {
   const held = town && town.owner && town.owner !== attacker.faction && (!defenderHero || defenderHero.faction === town.owner) ? town : undefined;
   if (!defenderHero && !s.neutralId && !held?.garrison?.length) throw new Error('Nie ma z kim walczyć.');
   const siege = held && isDigital(state.rules) && state.setup.battleMode !== 'board' ? makeSiege(buildingLevel(held, 'walls')) : undefined;
+  const arenaId = raceOf(state, state.tiles[s.mapHex].side);
+  // The digital arena's obstacle layout (backlog 114): from the game's random state, read and not advanced.
+  const obstacleLayout = isDigital(state.rules) && !siege && state.setup.battleMode !== 'board' ? wideLayoutIndex(arenaId, state.rng) : undefined;
   const b: BattleState = {
     kind: s.kind,
     mapHex: s.mapHex,
-    arena: raceOf(state, state.tiles[s.mapHex].side),
+    arena: arenaId,
     attacker: attacker.faction,
     defender: defenderHero ? defenderHero.faction : held ? held.owner! : 'neutral',
     attackerHero: attacker.id,
@@ -1233,7 +1238,8 @@ function startBattle(state: GameState, s: BattleStart) {
     needsDeploy: [],
     needsSelection: [],
     ...(isDigital(state.rules) ? { layout: 'wide' as const } : {}),
-    obstacles: state.setup.battleMode === 'board' ? [] : siege ? siegeObstacles(siege) : arenaObstacles(raceOf(state, state.tiles[s.mapHex].side), isDigital(state.rules) ? 'wide' : undefined),
+    obstacles: state.setup.battleMode === 'board' ? [] : siege ? siegeObstacles(siege) : arenaObstacles(arenaId, isDigital(state.rules) ? 'wide' : undefined, obstacleLayout),
+    ...(obstacleLayout !== undefined ? { obstacleLayout } : {}),
     ...(held ? { garrison: held.id } : {}),
     ...(siege ? { siege } : {}),
     units: {},

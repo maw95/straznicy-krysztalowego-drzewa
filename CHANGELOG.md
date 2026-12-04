@@ -6,6 +6,8 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Arena w wersji cyfrowej: przeszkody stoją w jednym z 9 układów, innym w każdej bitwie (te same obrazki krainy, rozstawione od nowa). Każdy układ sprawdzony: przejście między połówkami zawsze otwarte, bez zamkniętych kieszeni, wolne pola rozstawienia i tyle samo osłony po obu stronach.
+
 - Nowa skala wielkości map w wersji cyfrowej: XS (8 rzędów), S (11), M (14), L (17), XL (20) i nowa, największa XXL Gigantyczna (24 rzędy, 300 pól, limit 42 rund). Najmniejsza mapa planszówki (6 rzędów) nie jest już do wyboru w wersji cyfrowej; wersja planszowa zostaje przy swoich czterech rozmiarach S–XL. Zapisane gry i stoły online grają dalej bez zmian.
 
 - Animacja śmierci na arenie: jednostka nie maleje już podczas upadku ani jako zwłoki (znikł limit szerokości zwłok małych jednostek).

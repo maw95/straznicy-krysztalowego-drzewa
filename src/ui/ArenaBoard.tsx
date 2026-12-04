@@ -244,7 +244,7 @@ export function ArenaBoard(p: Props) {
           {/* Digital arena: obstacles are pictures standing on their cells. */}
           {wide && b.siege && <SiegeArt b={b} cellCenter={cellCenter} scale={scaleOf(state)} />}
           {wide && !b.siege &&
-            wideObstacleGroups(b.arena).map((g) => {
+            wideObstacleGroups(b.arena, b.obstacleLayout).map((g) => {
               const cs = g.cells.map(cellCenter);
               const box = g.cells.length > 1 ? OBSTACLE_BOX_DOUBLE : OBSTACLE_BOX;
               const x = cs.reduce((m, c) => m + c.x, 0) / cs.length;

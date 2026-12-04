@@ -235,7 +235,7 @@ export const DEV_SCENES: DevScene[] = [
       reviveAll(state, h.faction);
       const s = fightNeutral(state, 0);
       const b = s.battle;
-      if (b) { b.arena = raceOf(state, h.faction); b.obstacles = arenaObstacles(b.arena, b.layout); }
+      if (b) { b.arena = raceOf(state, h.faction); b.obstacles = arenaObstacles(b.arena, b.layout, b.obstacleLayout); }
       return s;
     },
   },

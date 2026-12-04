@@ -749,6 +749,8 @@ export interface BattleState {
   deployDepth?: Partial<Record<Side, number>>;
   needsSelection: TeamId[];
   obstacles: HexKey[];
+  /** The digital arena's obstacle layout (backlog 114, arenaLayout.ts `wideLayoutIndex`); missing: the hand-made one (old saves). */
+  obstacleLayout?: number;
   units: Record<string, BattleUnit>;
   round: number;
   order: string[];

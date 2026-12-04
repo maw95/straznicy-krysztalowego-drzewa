@@ -4,6 +4,7 @@ import type { HexKey } from './hex';
 import { key, parseKey } from './hex';
 import type { FactionId } from './data';
 import type { BattleState } from './types';
+import { WIDE_OBSTACLE_LAYOUTS } from './arenaVariants';
 
 /**
  * The arena drawn by the designer (docs/grafika/areny/arena_walki_*.png): 13 columns of
@@ -73,8 +74,9 @@ export function columnCells(col: number): HexKey[] {
   return halves.sort((a, b) => Math.abs(a - MIDDLE_HALF) - Math.abs(b - MIDDLE_HALF) || a - b).map((half) => arenaCell(col, half));
 }
 
-export function arenaObstacles(arena: ArenaId, layout?: 'wide'): HexKey[] {
-  return layout === 'wide' ? wideObstacleGroups(arena).flatMap((g) => g.cells) : ARENA_OBSTACLES[arena].map(([c, h]) => arenaCell(c, h));
+/** The obstacles of an arena; on the wide (digital) arena `variant` picks one of its layouts (missing: the hand-made one). */
+export function arenaObstacles(arena: ArenaId, layout?: 'wide', variant?: number): HexKey[] {
+  return layout === 'wide' ? wideObstacleGroups(arena, variant).flatMap((g) => g.cells) : ARENA_OBSTACLES[arena].map(([c, h]) => arenaCell(c, h));
 }
 
 const ARENA_SET = new Set(ARENA_CELLS);
@@ -214,9 +216,29 @@ export const WIDE_OBSTACLES: Record<ArenaId, ObstacleGroup[]> = {
   ],
 };
 
-/** The obstacle groups of a wide arena with their cells as keys (for drawing). */
-export const wideObstacleGroups = (arena: ArenaId): Array<{ art: string; cells: HexKey[] }> =>
-  WIDE_OBSTACLES[arena].map((g) => ({ art: g.art, cells: g.cells.map(([c, r]) => wideCell(c, r)) }));
+/**
+ * The obstacle groups of a wide arena with their cells as keys (for drawing). `variant` (backlog 114): one of the arena's layouts
+ * (arenaVariants.ts: the same pieces, placed anew under rules); missing, the hand-made layout of WIDE_OBSTACLES.
+ */
+export function wideObstacleGroups(arena: ArenaId, variant?: number): Array<{ art: string; cells: HexKey[] }> {
+  const layouts = WIDE_OBSTACLE_LAYOUTS[arena];
+  const placed = variant === undefined || !layouts?.length ? undefined : layouts[variant % layouts.length];
+  return WIDE_OBSTACLES[arena].map((g, i) => ({ art: g.art, cells: (placed?.[i] ?? g.cells).map(([c, r]) => wideCell(c, r)) }));
+}
+
+/** How many obstacle layouts a wide arena has. */
+export const wideLayoutCount = (arena: ArenaId): number => WIDE_OBSTACLE_LAYOUTS[arena]?.length ?? 1;
+
+/**
+ * The layout of a battle, from a number that differs between battles (the game's random state, read and not advanced, so the rest of the game
+ * draws the same): the same in every copy of the game (online, replays, golden).
+ */
+export function wideLayoutIndex(arena: ArenaId, seed: number): number {
+  let h = (seed ^ 0x9e3779b9) >>> 0;
+  h = Math.imul(h ^ (h >>> 16), 0x85ebca6b) >>> 0;
+  h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35) >>> 0;
+  return ((h ^ (h >>> 16)) >>> 0) % wideLayoutCount(arena);
+}
 
 /** Every cell of the arena of this battle (shared: never change the list). */
 export const layoutCells = (b: Pick<BattleState, 'layout'>): readonly HexKey[] => (b.layout === 'wide' ? WIDE_CELLS : ARENA_CELLS);

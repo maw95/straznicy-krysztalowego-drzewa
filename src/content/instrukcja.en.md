@@ -182,7 +182,7 @@ Stepping onto the tile of an enemy hero, a guardian or a group of neutrals start
 
 **Fight estimate.** Under the right mouse button (a long press on a phone) on an enemy's hex, near or far, and in the "To battle!" window the game says how it would go: **easy** (won every time, with Health to spare), **even** (usually won, but dearly or not always), **dangerous** (usually lost, though not hopeless) or **impossible**. The estimate comes from several fights played by bots, some with small mistakes on your side. It does not spend your treasures (so they may improve your odds), and counts a fight that costs your hero's life as a defeat. It is still a hint, not a promise.
 
-The arena is hexes laid out horizontally, 13 columns by 9 rows, with obstacles that block movement and shots (different ones for the Covenant's and the Horde's field). The unit whose turn it is (and, while deploying, the picked unit) has a thin golden outline round its whole silhouette.
+The arena is hexes laid out horizontally, 13 columns by 9 rows, with obstacles that block movement and shots. Every land has its own obstacles, and their layout changes from battle to battle (one of 9 prepared ones): there is always a way between the halves, the deployment cells are free, and neither side gets more cover. The unit whose turn it is (and, while deploying, the picked unit) has a thin golden outline round its whole silhouette.
 
 ### Placement
 First both sides place their units in their **two outermost columns** (the gold tiles); the attacker starts. You click a unit and then a free starting tile; a click on another of your units (or its tile) swaps the two. The Tactician skill lets you stand further forward.

@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Arena w wersji cyfrowej: przeszkody stoją w jednym z 9 układów, innym w każdej bitwie (te same obrazki krainy, rozstawione od nowa). Każdy układ sprawdzony: przejście między połówkami zawsze otwarte, bez zamkniętych kieszeni, wolne pola rozstawienia i tyle samo osłony po obu stronach.":
+    "Arena in the digital version: the obstacles stand in one of 9 layouts, a different one in each battle (the same pictures of the land, placed anew). Every layout is checked: the way between the halves is always open, there are no closed pockets, the deployment cells are free and both sides get the same cover.",
   "Nowa skala wielkości map w wersji cyfrowej: XS (8 rzędów), S (11), M (14), L (17), XL (20) i nowa, największa XXL Gigantyczna (24 rzędy, 300 pól, limit 42 rund). Najmniejsza mapa planszówki (6 rzędów) nie jest już do wyboru w wersji cyfrowej; wersja planszowa zostaje przy swoich czterech rozmiarach S–XL. Zapisane gry i stoły online grają dalej bez zmian.":
     "A new scale of map sizes in the digital version: XS (8 rows), S (11), M (14), L (17), XL (20) and the new, largest XXL Giant (24 rows, 300 tiles, a 42-round limit). The board game's smallest map (6 rows) is no longer offered in the digital version; the board version keeps its four sizes S–XL. Saved games and online tables play on unchanged.",
   "Animacja śmierci na arenie: jednostka nie maleje już podczas upadku ani jako zwłoki (znikł limit szerokości zwłok małych jednostek).":
