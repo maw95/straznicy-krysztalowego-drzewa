@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Animacja śmierci na arenie: jednostka nie maleje już podczas upadku ani jako zwłoki (znikł limit szerokości zwłok małych jednostek).":
+    "Death animation on the arena: a unit no longer shrinks while it falls or as a corpse (the width cap on small units' corpses is gone).",
   "Rada Osady: wieża maga tłumaczy, że czary się kupuje przyciskiem „Naucz się”, że wieża musi stać w osadzie Twojej frakcji (bohater nie musi w niej być) i do którego kręgu uczy. Nieaktywny przycisk podpowiada, czego brakuje. To samo w instrukcji.":
     "Settlement Council: the mage tower explains that spells are bought with the “Learn” button, that the tower must be in a settlement of your faction (the hero need not be there) and up to which circle it teaches. A disabled button hints at what is missing. The same in the manual.",
   "Salamandra Popiołu jest większa na arenie: dłuższy, niski kształt nie zmniejsza jej już do połowy rozmiaru innych jednostek trzeciego poziomu.":
