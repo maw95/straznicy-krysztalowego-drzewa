@@ -6,6 +6,8 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Szarża Światła (i inne bonusy za ruch): gdy najedziesz kursorem na drugą stronę stojącego obok wroga, podgląd ataku liczy już ruch dookoła i pokazuje premię.
+
 - Cel Boss w Potyczce: do wyboru są wszystkie frakcje (Stado, Klan, Bractwo i reszta), nie tylko Przymierze i Horda.
 
 - Cel Boss: pokonanie komputerowych rywali nie kończy już gry. Kto został, musi jeszcze pokonać Bossa; remis jest tylko wtedy, gdy polegną wszyscy bohaterowie wszystkich stron.

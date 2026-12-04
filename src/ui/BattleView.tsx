@@ -589,8 +589,9 @@ export function BattleView({ state: liveState, canAct: canActNow, onAction: send
     if (hover !== u.pos && !approaching) return null;
     // Aiming a spell: the spell's own result, never the active unit's weapon blow.
     if (spellNow) return spellAims.some((t) => t.id === u.id) ? spellPreview(state, spellNow, u) : null;
-    if (targets.some((t) => t.id === u.id)) return attackPreview(u);
+    // The approach first: a target already next to the unit can still be hit from its far side (a walk, so a charge counts).
     if (approaching) return attackPreview(u, movePath(state, active!, approaching).length - 1);
+    if (targets.some((t) => t.id === u.id)) return attackPreview(u);
     return unitCursor(u) === 'cur-blocked' ? { text: 'Przeszkoda zasłania cel', lethal: false } : null;
   };
 
