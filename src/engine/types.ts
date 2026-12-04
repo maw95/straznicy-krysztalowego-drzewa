@@ -224,6 +224,25 @@ export function advantagedFaction(state: { setup: Pick<SetupOptions, 'mode' | 's
   return !state.setup.seatLevels || state.setup.seats.some((s) => s.faction === f && s.botLevel === 'veryHard');
 }
 
+/**
+ * Boss at a table with a level at each bot: random treasures in hand from the start for a computer side by its best bot's level (backlog 113 f,
+ * author 4.12: first a better bot, then an advantage). The bot no longer waits for a safe win at the lair, but Hard still lost too often there.
+ */
+export const BOSS_HANDICAP: Record<string, Partial<Record<BotLevel, number>>> = {
+  // Measured 4.12 (make sim-trudnosc cells of the Boss, 200 games, maps M/L): with one treasure Hard 38-44 percent on every level but Wyprawa,
+  // where it fell to 28 (without it 41-46: Wyprawa keeps Hard as it is).
+  default: { hard: 1, veryHard: 1 },
+  expedition: { hard: 0, veryHard: 1 },
+};
+
+/** The extra start treasures of BOSS_HANDICAP for the side `f` (0 outside the Boss, for people, and at tables without levels at the bots). */
+export function bossStartTreasures(state: { setup: Pick<SetupOptions, 'mode' | 'seats' | 'seatLevels'> }, objective: string | undefined, tier: string, f: TeamId): number {
+  if (objective !== 'boss' || !state.setup.seatLevels || !computerFaction(state, f)) return 0;
+  const order: BotLevel[] = ['kids', 'normal', 'hard', 'veryHard'];
+  const best = Math.max(...state.setup.seats.filter((s) => s.faction === f).map((s) => order.indexOf(s.botLevel ?? 'normal')));
+  return (BOSS_HANDICAP[tier] ?? BOSS_HANDICAP.default)[order[best]] ?? 0;
+}
+
 /** Whether the computer plays this faction: the Horde in coop (the automaton) or a PvP side whose seats are all bots. */
 export function computerFaction(state: { setup: Pick<SetupOptions, 'mode' | 'seats'> }, f: TeamId): boolean {
   if (state.setup.mode === 'coop') return f === 'horde';

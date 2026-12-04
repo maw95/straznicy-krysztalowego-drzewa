@@ -959,6 +959,18 @@ function allyCanFinish(state: GameState, hero: HeroState, lair: HexKey): boolean
   return livingHeroes(state, hero.faction).some((a) => a.id !== hero.id && !a.entering && distance(parseKey(a.pos), parseKey(lair)) <= reach);
 }
 
+/**
+ * Whether winning the fight on `to` wins the game at once (the Boss's lair, or the enemy's last hero in a two-sided game): then the Życie the hero
+ * keeps does not matter, so the safe share (safeHeroKept) is not asked for (backlog 113 f: a careful bot waited for it and the games ran out in draws).
+ */
+function endsTheGame(state: GameState, hero: HeroState, to: HexKey): boolean {
+  const boss = state.boss;
+  if (boss && state.tiles[to]?.crystalId === 'boss') return true;
+  const defender = defenderAt(state, to, hero.faction);
+  if (!defender || teamsOf(state).length !== 2 || objectiveOf(state) !== 'boss') return false;
+  return livingHeroes(state, defender.faction).filter((h) => !h.entering).length === 1;
+}
+
 /** Hexes the bot has just turned down a fight on (adventureAction): closed to its path search while it plans again. */
 let refusedFights: Set<HexKey> | null = null;
 
@@ -984,7 +996,7 @@ function worthFight(state: GameState, to: HexKey): boolean {
   if (!outcome) return true;
   if (desperate || (reckless && outcome.heroKept > 0)) return true;
   // A fallen hero does not come back before Królestwo: the win has to leave the hero a safe share of Życie.
-  if (outcome.won && (state.rules.realm || outcome.heroKept >= BOT_FIGHT.safeHeroKept)) return true;
+  if (outcome.won && (state.rules.realm || outcome.heroKept >= BOT_FIGHT.safeHeroKept || endsTheGame(state, hero, to))) return true;
   const boss = state.boss;
   if (boss && crystal?.id === 'boss' && allyCanFinish(state, hero, boss.at)) return boss.hp / boss.maxHp - outcome.theirs >= BOT_FIGHT.bossChip;
   return false;

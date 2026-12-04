@@ -80,7 +80,7 @@ import { drainMana } from './primitives';
 import { applyGear, ARTIFACT_BY_ID, arenaGearOffer, gearOf, applySupportGear, ARTIFACT_ODDS, ARTIFACTS, captureGear, drawArtifact, manaDrainOf, equipArtifact, gearMoveBonus, gearReveal, giveArtifact, COMPUTER_ARTIFACT_ODDS, heroTileCost, passArtifact, passShards, placeSites, SHARDS_ID, unequipArtifact, visitSite } from './sites';
 import { Rng } from './rng';
 import { digitalRules } from './tuning';
-import { advantagedFaction, computerFaction, isDigital, type Action, type BattleReport, type BattleState, type GameState, type HeroStart, type HeroState, type ItemInstance, type Player, type SetupOptions } from './types';
+import { advantagedFaction, bossStartTreasures, computerFaction, isDigital, type Action, type BattleReport, type BattleState, type GameState, type HeroStart, type HeroState, type ItemInstance, type Player, type SetupOptions } from './types';
 import { copyState } from './copy';
 import { simEnterGroup, simGroupEnd, simItemId, simItems } from './simGroups';
 import { simEligible, startSimRound } from './simul';
@@ -224,8 +224,11 @@ export function createGame(setup: SetupOptions): GameState {
   // Treasures in hand from the start: the Przymierze on larger maps (not in a rivalry of even goals), the Horde on some levels.
   const dealt = new Set<ItemKind>(others);
   // The computer's advantage of the higher levels: more random treasures from the start (COMPUTER_HANDICAP).
-  const extra = (f: TeamId, start: { resurrections: number; others: number; random?: number } | undefined) =>
-    rules.computerTreasures && advantagedFaction(state, f) ? { resurrections: 0, others: 0, ...start, random: (start?.random ?? 0) + rules.computerTreasures } : start;
+  // In the Boss also a few for a Hard or Very hard computer side (BOSS_HANDICAP).
+  const extra = (f: TeamId, start: { resurrections: number; others: number; random?: number } | undefined) => {
+    const more = (rules.computerTreasures && advantagedFaction(state, f) ? rules.computerTreasures : 0) + bossStartTreasures(state, rules.objective, ruleTier(rules), f);
+    return more ? { resurrections: 0, others: 0, ...start, random: (start?.random ?? 0) + more } : start;
+  };
   const mapStart = evenRivalry(state, objectiveOf(state)) ? undefined : variant.startTreasures;
   dealStartTreasures(state, rng, 'dawn', extra('dawn', rules.dawnStartTreasures ?? mapStart), dealt, pool);
   dealStartTreasures(state, rng, 'horde', extra('horde', rules.hordeStartTreasures), dealt, pool);
