@@ -23,9 +23,9 @@ Autor pisze „zrób punkty 1, 2 i 3” (albo „zrób 9–10”, „zrób wszys
 - Każdy zaakceptowany obraz, animacja, dźwięk lub muzyka trafia do repo w tej samej sesji z wpisem w `assets.json`.
 - Po skończeniu: usuń punkt z tego pliku (albo zaznacz, co zostało), zagraj `complete.oga`, krótkie podsumowanie po polsku, uwaga, że to dobry moment na `/clear`.
 
-## Stan (2.12.2026)
+## Stan (4.12.2026)
 
-Ostatnie wydanie: **3.5.0** (1.12.2026); serwer 0.5.0 z silnikiem 3.5.0 (lokalne `fly` wymaga `fly auth login`).
+Ostatnie wydanie: **3.10.0** (4.12.2026); serwer 0.5.0 z silnikiem 3.10.0.
 Drabinka poziomów: 0 Spacer, 1 Przygoda, 2 Wyprawa, 3 Osada, 4 Księstwo, 5 Królestwo, 6 Imperium. Premiera (3.0) dopiero po poziomie 6. Nazwy techniczne w kodzie (`kingdom`, `zero`, `kids` = Łatwy, `economy`, `realm`, `empire`) zostają. Typ `Level`: `zero | kids | normal | hard`.
 
 ## 1. Kolejka prac (w tej kolejności)
