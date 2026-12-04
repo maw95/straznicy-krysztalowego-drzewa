@@ -2048,9 +2048,11 @@ export function battleAbility(state: GameState, targetId?: string, cell?: HexKey
     for (const x of shaken) if (x.alive) herdsPush(state, u, x, 1, ABILITY.collisionDamage, UNITS[u.defId].abilityName);
     checkBattleEnd(state);
   } else if (ab === 'barrowCall' || ab === 'breathAgain') {
-    // Wezwanie z Kurhanu / Ponowny Oddech: the strongest fallen support (for the Wróżka: of tier 3 or lower) stands up next to the caller with half its Życie.
-    const rising = fallenSupports(state, u.side, ab === 'breathAgain' ? ABILITY.breathAgainTier : 6)[0];
-    if (!rising) throw new Error('Nie ma poległego pomocnika, którego można podnieść.');
+    // Wezwanie z Kurhanu / Ponowny Oddech: a fallen support (for the Strzyga: of tier 3 or lower) stands up next to the caller with half its Życie. The player names it
+    // by `targetId`; without one (bots, old saves) the strongest rises.
+    const fallen = fallenSupports(state, u.side, ab === 'breathAgain' ? ABILITY.breathAgainTier : 6);
+    const rising = targetId ? fallen.find((x) => x.id === targetId) : fallen[0];
+    if (!rising) throw new Error(targetId ? 'Tego pomocnika nie można podnieść.' : 'Nie ma poległego pomocnika, którego można podnieść.');
     if (!raiseUnit(state, rising, u.pos, Math.ceil(rising.maxHp / 2), UNITS[u.defId].abilityName)) throw new Error('Brak wolnego pola.');
   } else if (ab === 'wail') {
     for (const x of enemiesOf(b, u).filter((e) => unitDistance(e, u) <= ABILITY.wailRadius)) {

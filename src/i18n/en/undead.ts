@@ -2,6 +2,9 @@
 import { register } from '../translate';
 
 register({
+  // the chooser of who rises (Wezwanie z Kurhanu, Ponowny Oddech)
+  'Kto ma wstać z martwych?': 'Who is to rise from the dead?', 'Poziom {0} · Ż {1}/{2}': 'Tier {0} · HP {1}/{2}', 'Anuluj': 'Cancel',
+  'Tego pomocnika nie można podnieść.': 'That support cannot be raised.',
   // faction
   'Królestwo Umarłych': 'Barrow Kingdom', 'Umarłych': 'the Dead', 'dłużej miało': 'held', 'Wieczna Warta': 'Eternal Watch', 'Krypta Pierwotnej Iskry': 'Crypt of the Primal Spark',
   // heroes, commanders, the fourth hero

@@ -2,7 +2,7 @@
 
 import { assignSlots, seatTable } from '../engine/teams';
 import { chooseAction } from '../engine/ai';
-import { FACTION_HEROES, type FactionId } from '../engine/data';
+import { FACTION_HEROES, UNITS, type FactionId } from '../engine/data';
 import { activeHero, applyAction, createGame, currentActor } from '../engine/game';
 import { neighborKeys } from '../engine/hex';
 import { seeHex, tileCost } from '../engine/map';
@@ -133,6 +133,16 @@ export function testGameFromUrl(q: URLSearchParams): { state: GameState; actions
     // ?until=offer stops when a hero has skills to choose from (for looking at the skill cards).
     if (q.get('until') === 'treasure' && Object.values(s.heroes).some((h) => h.treasurePick)) break;
     if (q.get('until') === 'offer' && Object.values(s.heroes).some((h) => h.offer?.length)) break;
+  }
+  // ?fallen=2 (with a battle on the screen): that many supports of the side of the Król Kurhanu / Strzyga lie fallen at the start (for looking at the chooser of who rises).
+  if (q.get('fallen') && s.battle?.stage === 'fight') {
+    const caller = Object.values(s.battle.units).find((u) => u.alive && (u.defId === 'barrowKing' || u.defId === 'strzyga'));
+    const own = caller ? Object.values(s.battle.units).filter((u) => u.alive && u.side === caller.side && UNITS[u.defId].kind === 'support' && u !== caller) : [];
+    for (const u of own.slice(0, Number(q.get('fallen')))) {
+      u.alive = false;
+      u.hp = 0;
+      u.pos = null;
+    }
   }
   return { state: s, actions };
 }

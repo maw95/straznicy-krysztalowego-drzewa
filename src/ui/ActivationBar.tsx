@@ -1,11 +1,12 @@
 // The bar under the arena: the active unit and what it can do, its ability and end buttons, the initiative queue.
 
-import { abilityTextFor, FACTION_NAMES, scaleText, UNITS, type TeamId } from '../engine/data';
+import { abilityTextFor, FACTION_NAMES, scaleText, supportTier, UNITS, type TeamId } from '../engine/data';
 import { FACTION_MECHANICS } from '../engine/empire';
 import { abilityOf, CELL_ABILITIES, livingUnits, unitSpeed, UNTARGETED_ABILITIES } from '../engine/battle';
 import { isDigital, type Action, type BattleState, type BattleUnit, type GameState } from '../engine/types';
-import { abilityArt, asset, Frame, Medal, Portrait, sideRing } from './common';
+import { abilityArt, asset, Frame, Medal, Modal, Portrait, sideRing } from './common';
 import { statusList, StatusBadge } from './battleStatus';
+import { riseChoices } from '../engine/primitives';
 
 /** The line under the active unit's name: what the player can do now. */
 export function activationHint(b: BattleState, o: { deploySide: TeamId | null; picked: string | null; trapMode?: boolean; mirageMode?: boolean; mirageSlots?: number; myTurn: boolean; moves: number; targets: number; sideName?: (t: TeamId) => string }): string {
@@ -55,12 +56,15 @@ interface Props {
   setTideMode?: (v: boolean) => void;
   /** Pałac Mirażu while deploying: how many mirages, the units picked for them, the mode in which a click on a unit picks it, and whether the pick differs from the arena. */
   mirage?: { slots: number; choice: string[]; mode: boolean; setMode: (v: boolean) => void; changed: boolean };
+  /** Wezwanie z Kurhanu / Ponowny Oddech: the window in which the player picks which fallen support rises. */
+  riseOpen?: boolean;
+  setRiseOpen?: (v: boolean) => void;
   onAction: (a: Action) => void;
   reset: () => void;
   footer: React.ReactNode;
 }
 
-export function ActivationBar({ state, active, hint, myTurn, deploySide, placing, trapSlots = 0, traps = [], trapMode = false, setTrapMode, attackAbility, useAbility, setUseAbility, freeAbilityReady, freeAbility, setFreeAbility, allyPick = null, mirageSwap = false, tideSwap = false, tideMode = false, setTideMode, mirage, onAction, reset, footer }: Props) {
+export function ActivationBar({ state, active, hint, myTurn, deploySide, placing, trapSlots = 0, traps = [], trapMode = false, setTrapMode, attackAbility, useAbility, setUseAbility, freeAbilityReady, freeAbility, setFreeAbility, allyPick = null, mirageSwap = false, tideSwap = false, tideMode = false, setTideMode, mirage, riseOpen = false, setRiseOpen, onAction, reset, footer }: Props) {
   const b = state.battle!;
   const act = b.activation;
   const ab = active ? abilityOf(active) : null;
@@ -114,6 +118,24 @@ export function ActivationBar({ state, active, hint, myTurn, deploySide, placing
           Gotowe — do bitwy
         </button>
       )}
+      {myTurn && active && riseChoices(state, active).length > 1 && (
+        <Modal open={riseOpen} onClose={() => setRiseOpen?.(false)}>
+          <Frame crest style={{ width: 'min(560px, 96vw)' }} innerStyle={{ padding: '20px 18px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, textAlign: 'center' }}>
+            <div style={{ fontSize: 20, fontWeight: 800, color: '#F3D27A' }}>{UNITS[active.defId].abilityName}</div>
+            <div style={{ fontSize: 16 }}>Kto ma wstać z martwych?</div>
+            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
+              {riseChoices(state, active).map((f) => (
+                <button key={f.id} className="btn plate parch" data-rise={f.id} style={{ width: 120, padding: '8px 6px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }} onClick={() => { setRiseOpen?.(false); onAction({ type: 'battleAbility', targetId: f.id }); }}>
+                  <Portrait unitId={f.defId} size={56} ring={sideRing(state, f.side)} preview={false} />
+                  <span style={{ fontWeight: 700, fontSize: 14, lineHeight: 1.1 }}>{UNITS[f.defId].name}</span>
+                  <span style={{ fontSize: 13, opacity: 0.85 }}>{`Poziom ${supportTier(f.defId)} · Ż ${Math.ceil(f.maxHp / 2)}/${f.maxHp}`}</span>
+                </button>
+              ))}
+            </div>
+            <button className="btn plate parch btn-wide" onClick={() => setRiseOpen?.(false)}>Anuluj</button>
+          </Frame>
+        </Modal>
+      )}
       {myTurn && active && (
         <div style={{ display: 'flex', gap: 8 }}>
           {attackAbility && (
@@ -127,7 +149,7 @@ export function ActivationBar({ state, active, hint, myTurn, deploySide, placing
               className={`btn plate parch act-btn ${freeAbility ? 'on' : ''}`}
               style={{ width: 120, height: 74, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 2 }}
               title={scaleText(abilityTextFor(active.defId, isDigital(state.rules)), state.rules.statScale ?? 1, state.rules.hpScale)}
-              onClick={() => (ab && UNTARGETED_ABILITIES.includes(ab) ? onAction({ type: 'battleAbility' }) : setFreeAbility(!freeAbility))}
+              onClick={() => (ab && UNTARGETED_ABILITIES.includes(ab) ? (riseChoices(state, active).length > 1 && setRiseOpen ? setRiseOpen(true) : onAction({ type: 'battleAbility' })) : setFreeAbility(!freeAbility))}
             >
               <img src={asset(`cards/abilities/${abilityArt(abilityOf(active), active.defId)}.png`)} alt="" style={{ width: 34, height: 34 }} />
               <span style={{ fontSize: 13, lineHeight: 1.05, textAlign: 'center' }}>{UNITS[active.defId].abilityName}</span>

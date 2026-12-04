@@ -6,7 +6,7 @@
 import { distance, key, line, parseKey, type HexKey } from './hex';
 import { abilityActive, abilityOf, battleFx, cellsOf, dealDamage, fitsAt, formationAnchored, freeCellNear, inLayout, nearestFreeCell, placeUnit, pushCell, stepOnFields, unitAt, unitDistance } from './battle';
 import { log } from './log';
-import { supportTier, UNITS, type AbilityId, type Side } from './data';
+import { ABILITY, supportTier, UNITS, type AbilityId, type Side } from './data';
 import { manaOf } from './magic';
 import type { BattleState, BattleUnit, GameState, GroundEffect } from './types';
 
@@ -227,6 +227,13 @@ export function fallenSupports(state: GameState, side: Side, maxTier = 6): Battl
   return Object.values(b.units)
     .filter((u) => !u.alive && !u.pos && !u.swappedOut && u.side === side && UNITS[u.defId].kind === 'support' && supportTier(u.defId) <= maxTier)
     .sort((x, y) => supportTier(y.defId) - supportTier(x.defId) || y.maxHp - x.maxHp || (x.id < y.id ? -1 : 1));
+}
+
+/** The fallen supports the caller of Wezwanie z Kurhanu / Ponowny Oddech may raise (the player picks one of them), the strongest first; empty for any other unit. */
+export function riseChoices(state: GameState, caller: BattleUnit): BattleUnit[] {
+  const ab = UNITS[caller.defId].ability;
+  if (ab !== 'barrowCall' && ab !== 'breathAgain') return [];
+  return fallenSupports(state, caller.side, ab === 'breathAgain' ? ABILITY.breathAgainTier : 6);
 }
 
 /**

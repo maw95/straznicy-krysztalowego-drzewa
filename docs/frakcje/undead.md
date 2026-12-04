@@ -80,7 +80,7 @@ Zmierzone 19.11.2026, przed strojeniem i po (Kontrola / Podbój / Relikt):
 Rozstrzygnięcia z rozmowy: Wij na 4A, Lisz na 5A, Kostucha na 5B (zamiast Jeźdźca na Zmorze), bez Kurhanowego Olbrzyma i Wilkołaka-widma; 3 jednostki poziomu 1 (Szkielet Halabardnik, Błędny Ognik, Zjawa Pokutnika) są pomocnikami startowymi.
 - **Kto wstaje i kiedy:** na końcu rundy (gdy zaczyna się następna) wstają najpierw szkielety z Kości Wracają (na swoim polu z 1 Ż), potem Kurhan podnosi **najtańszego** poległego pomocnika strony (najniższy poziom, potem najmniej Ż); liczba wstań na bitwę i Ż: patrz tabela budynku (`FACTION_MECHANICS.wardRises`, `wardShare`). Bez Kurhanu frakcja nie ma Warty (jak Kamień Tętentu u Stad), ale zdolności jednostek działają zawsze. Bitwa kończy się, gdy jedna strona nie ma żywych jednostek, nawet jeśli poległy szkielet miał wstać.
 - **Pole wstania:** w ruleset cyfrowym poległy leży na polu, na którym padł: wstaje tam albo na najbliższym wolnym; w klasycznym (bez zwłok) na wolnym polu startowym strony. Jednostka dwupolowa potrzebuje miejsca na ogon.
-- **Wezwanie z Kurhanu / Ponowny Oddech:** zamiast wyboru poległego w oknie (nowy ekran) wstaje automatycznie najsilniejszy poległy pomocnik (najwyższy poziom, potem najwięcej Ż); u Strzygi tylko poziomu ≤3. Pole: najbliższe wolne obok wzywającego. Uproszczenie do G4 (wybór poległego w UI).
+- **Wezwanie z Kurhanu / Ponowny Oddech:** gracz wybiera w małym oknie (portrety poległych z poziomem i Ż po wstaniu), który poległy pomocnik wstaje (akcja `battleAbility` z `targetId` = poległy; u Strzygi tylko poziomu ≤3); gdy poległy jest jeden, wstaje od razu. Bez `targetId` (boty, symulacje) wstaje najsilniejszy (najwyższy poziom, potem najwięcej Ż). Pole: najbliższe wolne obok wzywającego (pola nie wybiera się).
 - **Skarb Wskrzeszenie:** nie działa w bitwie na jednostkę, która w tej bitwie już wstała (propozycja z karty, wdrożona; flaga `risen`). Bot też o tym wie.
 - **Odporność na statusy:** `immune` z Iskry (nadawana jednostkom przy tworzeniu) i Pusta w Środku chronią przed trucizną, klątwą (też Lamentem i Zgaszonym Światłem), spowolnieniem (też czarem i Dzwonem, Oddechem Grobu), korzeniami i unieruchomieniem (Sieć, Wij, Chwyt). Nie chronią przed przesunięciem ani prowokacją.
 - **Bezgłowy Jeździec:** uproszczenie karty: zamiast „przenika przez jednostki i atakuje od tyłu” jest ostry cios raz na bitwę (+2 A, od tyłu +2 A), bo przenikanie jednostki dwupolowej wymaga nowego wyszukiwania ścieżki (zostaje do G4; Skok po Turniach Stad działa tylko dla małych).
@@ -97,8 +97,8 @@ Rozstrzygnięcia z rozmowy: Wij na 4A, Lisz na 5A, Kostucha na 5B (zamiast Jeźd
 - **Test na ekranie:** `npx tsx scripts/browser/umarli.ts` (kreator oferuje frakcję, bitwa botów z jednostkami Umarłych się rysuje, bez błędów w konsoli).
 
 ## Lista uproszczeń (do G4 albo decyzji autora)
-1. Wezwanie z Kurhanu i Ponowny Oddech podnoszą automatycznie najsilniejszego poległego (brak wyboru w oknie).
-2. Widmowa Szarża bez przenikania przez jednostki.
+1. (zrobione) Wezwanie z Kurhanu i Ponowny Oddech: wybór poległego w oknie; pola wstania nadal nie wybiera się.
+2. (zrobione) Widmowa Szarża przenika przez jednostki.
 3. Bot na mapie gra jak pozostałe frakcje (wyjątek: od razu buduje Szpital i Kurhan); w bitwie ustawia jednostki według `rank` (tanie z przodu, strzelcy i bohaterowie z tyłu) i nie wysuwa bohaterów. Brak osobnej oceny „czas gra na mnie”.
 4. Brak grafiki własnej (zastępcza: `make placeholders`; ikony zdolności pożyczone w `ABILITY_ART`), brak arenowych przeszkód i kafli Umarłych, brak przycisku Dzwonnicy (działa sama), brak muzyki.
 5. Brak instrukcji gry PL/EN (G5) i koopu/online (51a).

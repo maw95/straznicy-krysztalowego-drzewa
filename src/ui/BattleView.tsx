@@ -52,6 +52,7 @@ import { aimedCursor, preloadAimedCursors, type AimedCursor } from './cursors';
 import { ArenaBoard } from './ArenaBoard';
 import { sideName } from '../engine/teams';
 import { ActivationBar, activationHint } from './ActivationBar';
+import { riseChoices } from '../engine/primitives';
 import { SidePanel } from './BattleSidePanel';
 import { ItemsPanel, type ItemTargeting } from './ItemsPanel';
 import { useBattleAnimations, WALK_STEP_MS } from './useBattleAnimations';
@@ -109,6 +110,7 @@ export function BattleView({ state: liveState, canAct: canActNow, onAction: send
   const scale = fitScale * zoom;
   const [useAbility, setUseAbility] = useState(false);
   const [freeAbility, setFreeAbility] = useState(false);
+  const [riseOpen, setRiseOpen] = useState(false);
   /** Piaskowa Brama, Lustro Wydm: the ally picked first (then a cell). */
   const [allyPick, setAllyPick] = useState<string | null>(null);
   /** Świątynia Pływów (the Tides): the swap button is on, the next click on a lit ally swaps places with it. */
@@ -373,8 +375,8 @@ export function BattleView({ state: liveState, canAct: canActNow, onAction: send
   }, [cellAbility, b, active, allyPick, freeAbility, tideOn]);
 
   // Battle shortcuts: Space ends the activation, Z ability, S treasures.
-  const keyState = useRef({ myTurn, attackAbility, freeAbilityReady, ab, spellNow });
-  keyState.current = { myTurn, attackAbility, freeAbilityReady, ab, spellNow };
+  const keyState = useRef({ myTurn, attackAbility, freeAbilityReady, ab, spellNow, manyRise: Boolean(active && riseChoices(state, active).length > 1) });
+  keyState.current = { myTurn, attackAbility, freeAbilityReady, ab, spellNow, manyRise: Boolean(active && riseChoices(state, active).length > 1) };
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement)?.tagName;
@@ -393,7 +395,10 @@ export function BattleView({ state: liveState, canAct: canActNow, onAction: send
       } else if (k === 'z') {
         if (ks.attackAbility) setUseAbility((v) => !v);
         else if (ks.freeAbilityReady) {
-          if (ks.ab && UNTARGETED_ABILITIES.includes(ks.ab)) onAction({ type: 'battleAbility' });
+          if (ks.ab && UNTARGETED_ABILITIES.includes(ks.ab)) {
+            if (ks.manyRise) setRiseOpen(true);
+            else onAction({ type: 'battleAbility' });
+          }
           else setFreeAbility((v) => !v);
         }
       } else if (k === 's') setShowItems((v) => !v);
@@ -644,6 +649,8 @@ export function BattleView({ state: liveState, canAct: canActNow, onAction: send
         freeAbilityReady={freeAbilityReady}
         freeAbility={freeAbility}
         setFreeAbility={setFreeAbility}
+        riseOpen={riseOpen}
+        setRiseOpen={setRiseOpen}
         allyPick={twoStep ? allyPick : null}
         tideSwap={tideReady}
         tideMode={tideOn}

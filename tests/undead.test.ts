@@ -5,7 +5,7 @@ import { applyAction, createGame } from '../src/engine/game';
 import { ABILITY, FACTION_HEROES, supportTier } from '../src/engine/data';
 import { arenaCell, attackDamage, attackTargets, dealDamage, hpScaleOf, makeBattleUnit, predictDamage, resistsStatus, scaleOf } from '../src/engine/battle';
 import { assignSlots, teamsOf } from '../src/engine/teams';
-import { fallenSupports, raiseUnit } from '../src/engine/primitives';
+import { fallenSupports, raiseUnit, riseChoices } from '../src/engine/primitives';
 import { healPrice } from '../src/engine/kingdom';
 import { manaOf } from '../src/engine/magic';
 import { DEFAULT_RULES, type GameState, type SetupOptions } from '../src/engine/types';
@@ -86,6 +86,27 @@ describe('raising in the field', () => {
     expect(() => applyAction(s, { type: 'battleAbility' })).toThrow();
     const none = fight([['barrowKing', 'dawn', 4, 8], ['elfDruid', 'horde', 11, 7]]);
     expect(() => applyAction(none, { type: 'battleAbility' })).toThrow(/poległego pomocnika/);
+  });
+
+  it('the player picks who rises (targetId); a unit that cannot rise or is not fallen is refused', () => {
+    const mk = () => {
+      const s = fight([['barrowKing', 'dawn', 4, 8], ['skeletonSpear', 'dawn', 3, 7], ['lich', 'dawn', 2, 6], ['elfDruid', 'horde', 11, 7]]);
+      fall(s, 'skeletonSpear');
+      fall(s, 'lich');
+      return s;
+    };
+    const s = applyAction(mk(), { type: 'battleAbility', targetId: 'skeletonSpear' });
+    expect(at(s, 'skeletonSpear').alive).toBe(true);
+    expect(at(s, 'lich').alive).toBe(false);
+    expect(at(s, 'barrowKing').abilityUsed).toBe(true);
+    expect(() => applyAction(mk(), { type: 'battleAbility', targetId: 'elfDruid' })).toThrow(/nie można podnieść/);
+    expect(() => applyAction(mk(), { type: 'battleAbility', targetId: 'barrowKing' })).toThrow(/nie można podnieść/);
+    // The Strzyga may not raise a tier above 3 even when it is named.
+    const st = fight([['strzyga', 'dawn', 4, 8], ['lich', 'dawn', 2, 6], ['hauntedArmor', 'dawn', 3, 7], ['elfDruid', 'horde', 11, 7]]);
+    fall(st, 'lich');
+    fall(st, 'hauntedArmor');
+    expect(() => applyAction(st, { type: 'battleAbility', targetId: 'lich' })).toThrow(/nie można podnieść/);
+    expect(riseChoices(st, at(st, 'strzyga')).map((u) => u.id)).toEqual(['hauntedArmor']);
   });
 
   it('Ponowny Oddech (Strzyga) raises only supports of tier 3 or lower', () => {
