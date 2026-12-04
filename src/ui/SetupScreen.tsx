@@ -163,7 +163,7 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
   const raceAt = (s: SeatSetup): FactionId => s.race ?? raceOf(null, s.faction);
   /**
    * The factions a seat may take: Przymierze and Horda in every goal, the other factions only in the goals that have been made for any number of sides
-   * (control, conquest, relic; the other goals are stories of Przymierze and Horda, or have not been tested with more) and in the digital arena.
+   * (control, boss, conquest, relic; the other goals are stories of Przymierze and Horda, or have not been tested with more) and in the digital arena.
    * Coop and the board edition have the old pair. A side is a faction: players who pick the same one play one side.
    */
   const offered: readonly FactionId[] = digital && (arena || SIDES_GOALS.includes(goal)) ? openFactions() : (TEAM_IDS as readonly FactionId[]);
