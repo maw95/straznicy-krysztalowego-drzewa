@@ -4,7 +4,7 @@
 
 import { presetLevel } from './scoring';
 import { COMPUTER_HANDICAP, isDigital, type MapShape, type RulesConfig, type SetupOptions } from './types';
-import type { MapSize } from './data';
+import { tuningSizes, type MapSize } from './data';
 import { AUTO_TUNING } from './tuningAuto';
 import { roleRules } from './tuningRoles';
 
@@ -202,7 +202,7 @@ export function digitalRules(setup: SetupOptions): RulesConfig {
     if (t.level && t.level !== level && !(level === 'veryHard' && t.level === 'hard')) continue;
     if (t.mode && t.mode !== setup.mode) continue;
     if (t.players && t.players !== players) continue;
-    if (t.maps && !t.maps.includes(setup.mapSize)) continue;
+    if (t.maps && !tuningSizes(setup.mapSize).some((m) => t.maps!.includes(m))) continue;
     if (t.growth !== undefined && t.growth !== Boolean(base.heroGrowth)) continue;
     if (t.kingdom !== undefined && t.kingdom !== Boolean(base.kingdom)) continue;
     if (t.realm !== undefined && t.realm !== Boolean(base.realm)) continue;

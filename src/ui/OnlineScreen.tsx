@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { heroPool, MAX_PVP_PLAYERS, FACTION_NAMES, MAP_SIZE_NAMES, UNITS, type FactionId } from '../engine/data';
+import { heroPool, MAX_PVP_PLAYERS, FACTION_NAMES, mapSizeName, UNITS, type FactionId } from '../engine/data';
 import { CUSTOM_MAPS } from '../engine/customMaps';
 import { OBJECTIVES } from '../engine/objectives';
 import { anyFactionGoal, assignSlots, ROLE_GOALS } from '../engine/teams';
@@ -382,7 +382,7 @@ function tableSummary(t: TableConfig): string[] {
     parts.push(`Cel: ${OBJECTIVES[t.objective].name}`);
     parts.push(t.shape === 'custom' ? `Mapa gotowa: ${CUSTOM_MAPS[t.customMapId ?? '']?.name ?? '?'}` : `Mapa losowa: ${SHAPE_NAMES[t.shape]}`);
   }
-  if (t.mode !== 'arena' && !(t.shape === 'custom' && t.tier !== 'adventure')) parts.push(`Wielkość: ${MAP_SIZE_NAMES[t.mapSize]}`);
+  if (t.mode !== 'arena' && !(t.shape === 'custom' && t.tier !== 'adventure')) parts.push(`Wielkość: ${mapSizeName(t.mapSize, !t.digital)}`);
   parts.push(`Gracze: ${t.seats.length}`);
   if (t.digital && t.mode === 'pvp') parts.push(t.simTurns === false ? 'Tury po kolei' : 'Tury jednoczesne');
   if (t.level === 'zero' && t.digital) parts.push('Poziom I');

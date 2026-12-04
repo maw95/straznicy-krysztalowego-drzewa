@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Nowa skala wielkości map w wersji cyfrowej: XS (8 rzędów), S (11), M (14), L (17), XL (20) i nowa, największa XXL Gigantyczna (24 rzędy, 300 pól, limit 42 rund). Najmniejsza mapa planszówki (6 rzędów) nie jest już do wyboru w wersji cyfrowej; wersja planszowa zostaje przy swoich czterech rozmiarach S–XL. Zapisane gry i stoły online grają dalej bez zmian.":
+    "A new scale of map sizes in the digital version: XS (8 rows), S (11), M (14), L (17), XL (20) and the new, largest XXL Giant (24 rows, 300 tiles, a 42-round limit). The board game's smallest map (6 rows) is no longer offered in the digital version; the board version keeps its four sizes S–XL. Saved games and online tables play on unchanged.",
   "Animacja śmierci na arenie: jednostka nie maleje już podczas upadku ani jako zwłoki (znikł limit szerokości zwłok małych jednostek).":
     "Death animation on the arena: a unit no longer shrinks while it falls or as a corpse (the width cap on small units' corpses is gone).",
   "Rada Osady: wieża maga tłumaczy, że czary się kupuje przyciskiem „Naucz się”, że wieża musi stać w osadzie Twojej frakcji (bohater nie musi w niej być) i do którego kręgu uczy. Nieaktywny przycisk podpowiada, czego brakuje. To samo w instrukcji.":

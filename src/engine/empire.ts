@@ -16,7 +16,7 @@ import type { GameState, HeroState } from './types';
 
 export const EMPIRE = {
   /** Shards on the map, by map size. */
-  shards: { short: 2, medium: 3, long: 4, veryLong: 5, huge: 6, giant: 6 } as Record<string, number>,
+  shards: { short: 2, medium: 3, long: 4, veryLong: 5, huge: 6, giant: 6, colossal: 7 } as Record<string, number>,
   /** The building's bonus: the Sanktuarium gives every unit of the Przymierza Życie, the Czarna Kuźnia every unit of the Horde Atak (board game's scale). */
   sparkHp: 2,
   sparkAttack: 1,

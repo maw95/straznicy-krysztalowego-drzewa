@@ -531,7 +531,7 @@ export const CONTROL = {
   dawnExtraRounds: 1,
   /** Extra rounds in a row on the levels Królestwo and Imperium, where a fallen hero comes back (author 1.12, backlog 105: longer games). */
   realmExtraRounds: 2,
-  roundsToWin: { short: 3, medium: 3, long: 4, veryLong: 5, huge: 6, giant: 7 } as Record<MapSize, number>,
+  roundsToWin: { short: 3, medium: 3, long: 4, veryLong: 5, huge: 6, giant: 7, colossal: 8 } as Record<MapSize, number>,
 };
 
 /**
@@ -542,7 +542,7 @@ export const CONTROL = {
 export const SURVIVAL = {
   waveEvery: 2,
   extra: 1,
-  rounds: { short: 6, medium: 9, long: 14, veryLong: 18, huge: 22, giant: 26 } as Record<MapSize, number>,
+  rounds: { short: 6, medium: 9, long: 14, veryLong: 18, huge: 22, giant: 26, colossal: 30 } as Record<MapSize, number>,
 };
 
 /**
@@ -551,10 +551,10 @@ export const SURVIVAL = {
  * three corners of the ring, so the three are equally far from each other. Sizes roughly match the triangle's number of hexes.
  */
 export const MAP_SHAPES = {
-  rectangle: { short: { width: 7, height: 4 }, medium: { width: 9, height: 5 }, long: { width: 13, height: 6 }, veryLong: { width: 15, height: 8 }, huge: { width: 18, height: 10 }, giant: { width: 21, height: 12 } },
-  ring: { short: { radius: 3 }, medium: { radius: 4 }, long: { radius: 5 }, veryLong: { radius: 7 }, huge: { radius: 8 }, giant: { radius: 10 } },
+  rectangle: { short: { width: 7, height: 4 }, medium: { width: 9, height: 5 }, long: { width: 13, height: 6 }, veryLong: { width: 15, height: 8 }, huge: { width: 18, height: 10 }, giant: { width: 21, height: 12 }, colossal: { width: 25, height: 14 } },
+  ring: { short: { radius: 3 }, medium: { radius: 4 }, long: { radius: 5 }, veryLong: { radius: 7 }, huge: { radius: 8 }, giant: { radius: 10 }, colossal: { radius: 13 } },
   /** Islands: three land masses (the Przymierza's, the Tree's, the Horda's) between two channels; `bridges` hexes of each channel are bridges. */
-  islands: { short: { width: 9, height: 5, bridges: 1 }, medium: { width: 11, height: 6, bridges: 2 }, long: { width: 15, height: 7, bridges: 2 }, veryLong: { width: 19, height: 9, bridges: 3 }, huge: { width: 23, height: 11, bridges: 3 }, giant: { width: 27, height: 13, bridges: 4 } },
+  islands: { short: { width: 9, height: 5, bridges: 1 }, medium: { width: 11, height: 6, bridges: 2 }, long: { width: 15, height: 7, bridges: 2 }, veryLong: { width: 19, height: 9, bridges: 3 }, huge: { width: 23, height: 11, bridges: 3 }, giant: { width: 27, height: 13, bridges: 4 }, colossal: { width: 32, height: 15, bridges: 5 } },
 } as const;
 
 /** The map's round limit is multiplied by this on a shape other than the triangle (the roads are longer, and the limit goes to the Horde). */
@@ -573,7 +573,7 @@ export const SHAPE_ROUND_FACTOR = { triangle: 1, rectangle: 1.25, ring: 1.5, isl
  * At the round limit the Horde win (as in the other goals). Tuned with simulations (docs/ZASADY_CYFROWE.md).
  */
 export const BOSS = {
-  hp: { short: 54, medium: 54, long: 62, veryLong: 92, huge: 104, giant: 116 } as Record<MapSize, number>,
+  hp: { short: 54, medium: 54, long: 62, veryLong: 92, huge: 104, giant: 116, colossal: 130 } as Record<MapSize, number>,
   /** Life is multiplied by this when two Przymierza heroes play (two heroes strike twice as often). */
   twoHeroesFactor: 1.25,
   /** Without the Horde (rules.noHorde) nobody else wounds the Boss or hunts the heroes, so its Życie is multiplied by this. Tuned with `SIM_NOHORDE=1`. */
@@ -898,7 +898,7 @@ export const ENCOUNTER_GUARDS: { rangedWeight: number; tolerance: number; tiers:
 };
 export const ENCOUNTERS = {
   /** How many encounters a map holds, by map size. Provisional: tune with the simulations. */
-  count: { short: 3, medium: 4, long: 6, veryLong: 8, huge: 11, giant: 14 } as Record<MapSize, number>,
+  count: { short: 3, medium: 4, long: 6, veryLong: 8, huge: 11, giant: 14, colossal: 18 } as Record<MapSize, number>,
   /** An encounter stands farther than this from a base and from the Tree. */
   minDistance: 2,
   /** Neutral units that stand beside the Kraken (its tentacles). */
@@ -1217,10 +1217,22 @@ export interface MapVariant {
   startTreasures?: { resurrections: number; others: number };
 }
 
-/** The board game's four sizes, then the digital edition's XL (`huge`) and XXL (`giant`). */
-export type MapSize = 'short' | 'medium' | 'long' | 'veryLong' | 'huge' | 'giant';
+/**
+ * Map sizes by their rows of the triangle: 6, 8, 11, 14, 17, 20, 24. The keys stay from the board game (saves, the online tables and the tuning
+ * tables use them); the digital edition names them XS (`medium`) to XXL (`colossal`) and does not offer `short` (author 4.12.2026, backlog 113):
+ * see `DIGITAL_MAP_SIZES` and `sizeCode`.
+ */
+export type MapSize = 'short' | 'medium' | 'long' | 'veryLong' | 'huge' | 'giant' | 'colossal';
 /** The sizes the board edition has. */
 export const BOARD_MAP_SIZES: MapSize[] = ['short', 'medium', 'long', 'veryLong'];
+/** The sizes the digital edition offers, smallest first (`short` only plays on in old saves and in the small hand-made maps). */
+export const DIGITAL_MAP_SIZES: MapSize[] = ['medium', 'long', 'veryLong', 'huge', 'giant', 'colossal'];
+/** Every size, smallest first. */
+export const MAP_SIZE_ORDER: MapSize[] = ['short', 'medium', 'long', 'veryLong', 'huge', 'giant', 'colossal'];
+/** The sizes whose tuning (the level and role levers) a size takes, its own first: XXL starts from XL's until it is measured on its own. */
+export function tuningSizes(size: MapSize): MapSize[] {
+  return size === 'colossal' ? ['colossal', 'giant'] : [size];
+}
 
 export const MAP_VARIANTS: Record<MapSize, MapVariant> = {
   short: { rows: 6, resurrections: 1, otherTreasures: 1, onlyResurrections: 1, roundLimit: 8 },
@@ -1229,9 +1241,23 @@ export const MAP_VARIANTS: Record<MapSize, MapVariant> = {
   veryLong: { rows: 14, resurrections: 3, otherTreasures: 5, onlyResurrections: 4, roundLimit: 24, startTreasures: { resurrections: 1, others: 1 } },
   huge: { rows: 17, resurrections: 4, otherTreasures: 6, onlyResurrections: 5, roundLimit: 30, startTreasures: { resurrections: 1, others: 2 } },
   giant: { rows: 20, resurrections: 5, otherTreasures: 8, onlyResurrections: 6, roundLimit: 36, startTreasures: { resurrections: 2, others: 2 } },
+  colossal: { rows: 24, resurrections: 6, otherTreasures: 10, onlyResurrections: 7, roundLimit: 42, startTreasures: { resurrections: 2, others: 3 } },
 };
 
-export const MAP_SIZE_NAMES: Record<MapSize, string> = { short: 'Mała', medium: 'Średnia', long: 'Duża', veryLong: 'Bardzo duża', huge: 'Ogromna', giant: 'Gigantyczna' };
+/** The digital edition's names of the sizes (backlog 113); `short` (6 rows) only in old saves and the small hand-made maps. */
+export const MAP_SIZE_NAMES: Record<MapSize, string> = { short: 'Najmniejsza', medium: 'Bardzo mała', long: 'Mała', veryLong: 'Średnia', huge: 'Duża', giant: 'Ogromna', colossal: 'Gigantyczna' };
+/** The board edition's names of its four sizes. */
+export const BOARD_MAP_SIZE_NAMES: Partial<Record<MapSize, string>> = { short: 'Mała', medium: 'Średnia', long: 'Duża', veryLong: 'Bardzo duża' };
+/** The short codes on the size buttons: the digital edition's XS…XXL, the board edition's S…XL. */
+export const SIZE_CODES: Record<MapSize, string> = { short: 'XXS', medium: 'XS', long: 'S', veryLong: 'M', huge: 'L', giant: 'XL', colossal: 'XXL' };
+export const BOARD_SIZE_CODES: Partial<Record<MapSize, string>> = { short: 'S', medium: 'M', long: 'L', veryLong: 'XL' };
+/** The name of a size in a ruleset (the board edition keeps its own names). */
+export function mapSizeName(size: MapSize, board = false): string {
+  return (board && BOARD_MAP_SIZE_NAMES[size]) || MAP_SIZE_NAMES[size];
+}
+export function sizeCode(size: MapSize, board = false): string {
+  return (board && BOARD_SIZE_CODES[size]) || SIZE_CODES[size];
+}
 
 /** Digital Expedition and higher: Życie and Atak (and every bonus to them) are this many times the board game's, so that small bonuses and defence have room. */
 export const STAT_SCALE = 3;

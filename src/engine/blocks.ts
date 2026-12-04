@@ -4,7 +4,7 @@
 // outside the band even after the measurement's uncertainty (±4.9 points) is taken off. `tests/blocks.test.ts` recomputes the list from the data.
 // The ready levels and the online tables block; "Własne ustawienia" only warn. Custom (ready, hand-made) maps are never blocked.
 
-import type { MapSize } from './data';
+import { tuningSizes, type MapSize } from './data';
 import { OBJECTIVES } from './objectives';
 import type { MapShape, ObjectiveId, SetupOptions } from './types';
 
@@ -41,7 +41,7 @@ export const OPTION_BLOCKS: readonly OptionBlock[] = [
   { objective: 'relic', size: 'giant', shape: 'islands', players: 2, dawn: 27 },
 ];
 
-const SIZE_LOCATIVE: Record<MapSize, string> = { short: 'małej', medium: 'średniej', long: 'dużej', veryLong: 'bardzo dużej', huge: 'ogromnej', giant: 'gigantycznej' };
+const SIZE_LOCATIVE: Record<MapSize, string> = { short: 'najmniejszej', medium: 'bardzo małej', long: 'małej', veryLong: 'średniej', huge: 'dużej', giant: 'ogromnej', colossal: 'gigantycznej' };
 const SHAPE_LOCATIVE: Record<OptionBlock['shape'], string> = { triangle: 'w kształcie trójkąta', rectangle: 'w kształcie prostokąta', ring: 'w kształcie pierścienia', islands: 'z wyspami' };
 
 /** Players a side of a table: the seats of the smallest side (coop: the Przymierza seats, the Horde gets as many). */
@@ -61,7 +61,7 @@ export function optionBlock(o: { objective: ObjectiveId; size: MapSize; shape: M
     OPTION_BLOCKS.find(
       (b) =>
         b.objective === o.objective &&
-        b.size === o.size &&
+        tuningSizes(o.size).includes(b.size) &&
         b.shape === o.shape &&
         (b.players === undefined || (o.perSide === undefined ? withPlayers : b.players === 1 ? o.perSide === 1 : o.perSide >= 2)),
     ) ?? null

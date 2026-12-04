@@ -8,7 +8,7 @@ import { objectiveOf } from '../src/engine/objectives';
 import type { MapShape } from '../src/engine/types';
 import { playOut, setup } from './helpers/engine';
 
-const SIZES = ['short', 'medium', 'long', 'veryLong'] as const;
+const SIZES = ['short', 'medium', 'long', 'veryLong', 'colossal'] as const;
 const make = (mapShape: MapShape, mapSize: (typeof SIZES)[number], seed = 1, over: Parameters<typeof setup>[1] = {}) =>
   createGame({ ...setup({ mapSize, seed }, { ruleset: 'digital', ...over }), mapShape, ...(mapShape === 'custom' ? { customMapId: 'ciesnina' } : {}) });
 

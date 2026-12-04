@@ -2,7 +2,7 @@
 // make the two roles even (about 50 percent for each side when two equal bots play them), whoever plays them. The difficulty is not here: it is
 // the bots' own (ai/slips.ts). Measured and written by `npx tsx scripts/sim/tuneRoles.ts` (do not edit the entries by hand; run the tuner again).
 
-import type { MapSize } from './data';
+import { tuningSizes, type MapSize } from './data';
 import type { MapShape, RulesConfig, SetupOptions } from './types';
 import { ROLE_ENTRIES } from './tuningRolesData';
 
@@ -47,8 +47,10 @@ export function roleRules(setup: SetupOptions, objective: 'crystals' | 'survival
   const base = { objective, zero, map: setup.mapSize, growth: Boolean(r.heroGrowth), layer: roleLayer(r) };
   const shape = setup.mapShape ?? 'triangle';
   const index = byKey();
-  for (const p of [players, 2, 1]) {
-    const hit = index.get(roleKey({ ...base, players: p, shape, customMapId: shape === 'custom' ? setup.customMapId : undefined })) ?? (shape === 'custom' ? index.get(roleKey({ ...base, players: p, shape: 'triangle' })) : undefined);
+  // A size without its own entries takes the nearest measured size's (XXL takes XL's: tuningSizes).
+  for (const map of tuningSizes(setup.mapSize)) for (const p of [players, 2, 1]) {
+    const at = { ...base, map, players: p };
+    const hit = index.get(roleKey({ ...at, shape, customMapId: shape === 'custom' ? setup.customMapId : undefined })) ?? (shape === 'custom' ? index.get(roleKey({ ...at, shape: 'triangle' })) : undefined);
     if (hit) return hit.rules;
   }
   return {};

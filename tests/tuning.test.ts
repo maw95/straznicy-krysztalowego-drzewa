@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { bonusShare, createGame, killHero, withoutBonus } from '../src/engine/game';
-import { battleStats, SURVIVAL } from '../src/engine/data';
+import { battleStats, MAP_SIZE_ORDER, SURVIVAL } from '../src/engine/data';
 import { DIGITAL_TUNING, digitalRules } from '../src/engine/tuning';
 import { pvpSeats, setup } from './helpers/engine';
 
@@ -34,7 +34,7 @@ describe('digital tuning levers', () => {
       // The entries of a map shape apply to every level.
       if (t.shape || t.growth) expect(['triangle', 'rectangle', 'ring', 'islands', 'custom', undefined]).toContain(t.shape);
       else expect(['zero', 'kids', 'normal', 'hard']).toContain(t.level);
-      for (const m of t.maps ?? []) expect(['short', 'medium', 'long', 'veryLong', 'huge', 'giant']).toContain(m);
+      for (const m of t.maps ?? []) expect(MAP_SIZE_ORDER).toContain(m);
     }
     // PvP has no Hard level, except at the economy tables of the digital edition (levels 4-6: kingdom).
     expect(DIGITAL_TUNING.some((t) => t.mode === 'pvp' && t.level === 'hard' && !t.kingdom)).toBe(false);

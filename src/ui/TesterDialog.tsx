@@ -2,7 +2,7 @@
 // go to the game server by themselves (a file to download is only the fallback without a connection).
 
 import { useState } from 'react';
-import { MAP_SIZE_NAMES } from '../engine/data';
+import { mapSizeName } from '../engine/data';
 import { Frame, Ribbon } from './common';
 import { buildExport, journalStats, LEVEL_NAMES, readJournal } from './journal';
 import { submitReport } from '../online/api';
@@ -93,7 +93,7 @@ export function TesterDialog({ onClose, download }: { onClose: () => void; downl
           <div style={{ fontSize: 15, color: 'var(--muted)', display: 'flex', flexDirection: 'column', gap: 2 }}>
             {recent.map((g) => (
               <div key={g.id}>
-                {new Date(g.updatedAt).toLocaleString('pl-PL', { dateStyle: 'short', timeStyle: 'short' })} · {g.save.setup.mode === 'coop' ? 'Kooperacja' : g.save.setup.rules?.ruleset === 'digital' ? 'Potyczka' : 'Rywalizacja'} · {MAP_SIZE_NAMES[g.save.setup.mapSize]} · {LEVEL_NAMES[g.level]} ·{' '}
+                {new Date(g.updatedAt).toLocaleString('pl-PL', { dateStyle: 'short', timeStyle: 'short' })} · {g.save.setup.mode === 'coop' ? 'Kooperacja' : g.save.setup.rules?.ruleset === 'digital' ? 'Potyczka' : 'Rywalizacja'} · {mapSizeName(g.save.setup.mapSize, g.save.setup.rules?.ruleset !== 'digital')} · {LEVEL_NAMES[g.level]} ·{' '}
                 {g.result ? (g.result.winner === 'dawn' ? 'wygrywa Przymierze' : 'wygrywa Horda') : 'w trakcie'}
               </div>
             ))}

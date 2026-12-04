@@ -2,7 +2,7 @@
 // kept in localStorage. "INFO DLA TESTERÓW" turns it into one file the tester sends to the designer;
 // scripts/testers.ts reads such files back (live-player win rates, feedback, bug reports).
 
-import type { TeamId, MapSize } from '../engine/data';
+import { MAP_SIZE_ORDER, type TeamId, type MapSize } from '../engine/data';
 import { levelOf, pointsFor, type LevelName } from '../engine/scoring';
 import type { GameState, SetupOptions } from '../engine/types';
 import type { SaveFile } from './saves';
@@ -164,7 +164,7 @@ export interface BreakdownRow {
   points: number;
 }
 
-const MAP_ORDER: MapSize[] = ['short', 'medium', 'long', 'veryLong', 'huge', 'giant'];
+const MAP_ORDER: MapSize[] = MAP_SIZE_ORDER;
 const LEVEL_ORDER: LevelName[] = ['zero', 'kids', 'normal', 'hard', 'custom'];
 
 /** Finished games per mode × map × level (only combinations played at least once), in menu order. */

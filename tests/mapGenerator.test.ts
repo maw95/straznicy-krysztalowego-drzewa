@@ -19,7 +19,7 @@ const game = (races: string[], mapSize: MapSize, seed: number) => {
 describe('map generator', () => {
   it('puts neutral settlements on every table and map, on every seed (an island in the terrain no longer forbids them all)', () => {
     for (const races of [['dawn', 'horde'], ['dawn', 'horde', 'herds'], ['dawn', 'horde', 'herds', 'clans']]) {
-      for (const size of ['huge', 'giant'] as const) {
+      for (const size of ['huge', 'giant', 'colossal'] as const) {
         for (let seed = 1; seed <= 10; seed++) {
           const s = game(races, size, seed);
           const neutral = Object.values(s.kingdom!.settlements).filter((x) => x.id.startsWith('set'));
@@ -31,7 +31,7 @@ describe('map generator', () => {
 
   it('gives every side a sawmill and an ore mine near its starting settlement', () => {
     for (const races of [['dawn', 'horde'], ['dawn', 'horde', 'herds', 'clans']]) {
-      for (const size of ['veryLong', 'huge', 'giant'] as const) {
+      for (const size of ['veryLong', 'huge', 'giant', 'colossal'] as const) {
         for (let seed = 1; seed <= 8; seed++) {
           const s = game(races, size, seed);
           for (const home of Object.values(s.tiles).filter((t) => t.home)) {

@@ -27,9 +27,9 @@ export const ECONOMY = {
   incomeMine: { wood: 1, ore: 1, dust: 1 } as Resources,
   /** Mines of each resource on the map, by map size (gold mines are KINGDOM.mines). */
   mines: {
-    wood: { short: 1, medium: 2, long: 2, veryLong: 3, huge: 4, giant: 4 },
-    ore: { short: 1, medium: 2, long: 2, veryLong: 3, huge: 4, giant: 4 },
-    dust: { short: 1, medium: 1, long: 1, veryLong: 2, huge: 2, giant: 3 },
+    wood: { short: 1, medium: 2, long: 2, veryLong: 3, huge: 4, giant: 4, colossal: 5 },
+    ore: { short: 1, medium: 2, long: 2, veryLong: 3, huge: 4, giant: 4, colossal: 5 },
+    dust: { short: 1, medium: 1, long: 1, veryLong: 2, huge: 2, giant: 3, colossal: 4 },
   } as Record<ResourceId, Record<string, number>>,
   /** Cost of each level of a building. */
   cost: {
@@ -87,7 +87,7 @@ export const ECONOMY = {
    */
   barter: { same: [[2, 1], [3, 2]], toDust: [[4, 1], [3, 1]], fromDust: [[1, 2], [1, 3]] } as Record<'same' | 'toDust' | 'fromDust', Array<[number, number]>>,
   /** Huts with a quest on the map, by map size. */
-  huts: { short: 1, medium: 2, long: 3, veryLong: 4, huge: 5, giant: 6 } as Record<string, number>,
+  huts: { short: 1, medium: 2, long: 3, veryLong: 4, huge: 5, giant: 6, colossal: 7 } as Record<string, number>,
   /** What a quest is worth, in gold: a reward is worth this much more than what the hut asks for. */
   hutProfit: 1.5,
   /** Gold value of the things a hut deals in. */
@@ -111,7 +111,7 @@ export interface MapObject {
 export const OBJECT_NAMES: Record<ObjectKind, string> = { mill: 'Młyn', well: 'Studnia Wędrowców', store: 'Leśna składnica' };
 export const OBJECTS = {
   /** Objects on the map by map size; the kinds go round in this order. */
-  count: { short: 1, medium: 2, long: 3, veryLong: 4, huge: 5, giant: 6 } as Record<string, number>,
+  count: { short: 1, medium: 2, long: 3, veryLong: 4, huge: 5, giant: 6, colossal: 7 } as Record<string, number>,
   order: ['mill', 'store', 'well'] as ObjectKind[],
   /** The mill pays this much gold to whoever steps in, then grinds for this many rounds. */
   millGold: 2,

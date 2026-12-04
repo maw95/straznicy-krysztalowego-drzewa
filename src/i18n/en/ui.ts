@@ -307,6 +307,8 @@ register({
   "Gra o cel „{0}” na mapie {1} {2} jest nierówna.": "A game for the goal “{0}” on a {1} map {2} is uneven.",
   "W pomiarze Przymierze wygrywało ok. {0}% gier.": "In the measurement the Covenant won about {0}% of the games.",
   "W pomiarze Przymierze wygrywało tylko ok. {0}% gier.": "In the measurement the Covenant won only about {0}% of the games.",
+  "najmniejszej": "smallest",
+  "bardzo małej": "very small",
   "małej": "small",
   "średniej": "medium",
   "dużej": "large",

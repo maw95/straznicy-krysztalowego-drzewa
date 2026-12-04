@@ -127,7 +127,7 @@ In goals other than Crystals a draw at the round limit is a draw; in Boss and Ar
 **On the levels Kingdom and Empire** (in every goal but Survival) a side without living heroes **stays in the game while it holds at least one settlement**: in the turn of the fallen main hero the player may only ransom a hero in the tavern, hire a commander or build ([Kingdom](#kingdom)). Only a side without heroes and without settlements loses.
 
 ## Adventure map
-@words: map, shape, triangle, rectangle, ring, islands, bridge, size, XL, XXL, giant, terrain, movement, movement points, discovering, fog, base, tree, round, turn, round track
+@words: map, shape, triangle, rectangle, ring, islands, bridge, size, XS, XL, XXL, giant, rows, terrain, movement, movement points, discovering, fog, base, tree, round, turn, round track
 
 ### Shapes and sizes
 The map is made of hexes. The Crystal Tree stands on the map only in the goal **Crystals to the Tree**; in every other goal its hex is ordinary ground (in Control, Boss and Artifact the middle point, the lair or the Artifact stands there). Without the Tree, the middle hex starts hidden like the rest of the map, unless the goal itself shows it. The shapes:
@@ -137,7 +137,7 @@ The map is made of hexes. The Crystal Tree stands on the map only in the goal **
 - **Islands:** three lands (the Covenant's, the Tree's, the Horde's) separated by water, with a few bridges.
 - **Ready-made maps** (the wizard's scenarios, e.g. "Stone Circle", "Isles of Mist", "Roof of the World", and the campaign maps): drawn by hand, each with its own goal, size and level. They have two bases, so at most two factions sit at the table.
 
-Sizes (the digital version has six, the board one four): **S** small, **M** medium, **L** large, **XL** very large, and then huge and giant. The size determines the number of tiles, the round limit, and the number of treasures, settlements and encounters with neutrals. On the levels Kingdom and Empire, where fallen heroes come back, the round limit is longer: one and a half times in the goals Control points, Conquest and Artifact, twice in the Relic, two and a half times in the Boss.
+Sizes in the digital version (six, counted in rows of the triangle): **XS** very small (8 rows), **S** small (11), **M** medium (14), **L** large (17), **XL** huge (20) and **XXL** giant (24 rows, 300 tiles). The board version has its own four: **S** small (6 rows), **M** medium (8), **L** large (11) and **XL** very large (14). The size determines the number of tiles, the round limit, and the number of treasures, settlements and encounters with neutrals. On the levels Kingdom and Empire, where fallen heroes come back, the round limit is longer: one and a half times in the goals Control points, Conquest and Artifact, twice in the Relic, two and a half times in the Boss.
 
 ### Movement
 In every round each living hero has one turn. By default a hero has **3 movement points** (skills, artifacts and some places raise this supply). Easy terrain (glade, forest, road) costs 1, hard terrain (swamp, pit) 2. Mountains, water, chasms, dead thicket and thorns are impassable; bridges lead across water. Unused points are lost.

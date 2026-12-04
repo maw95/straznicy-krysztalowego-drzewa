@@ -78,15 +78,19 @@ describe('setup screen simplifications', () => {
     expect(btn('Same Eliksiry Odrodzenia').getAttribute('aria-pressed')).toBe('true');
     await click(container, 'Dalej →', 'Trójkąt');
     // Every option explains itself under the right button (the map sizes on the map page, the levels on the players page).
-    for (const t of ['Mała', 'Bardzo duża']) expect(tip(t).length).toBeGreaterThan(40);
-    expect(tip('Mała')).toContain('limit 8 rund');
+    for (const t of ['Bardzo mała', 'Gigantyczna']) expect(tip(t).length).toBeGreaterThan(40);
+    // The digital sizes are XS…XXL (backlog 113): the board game's smallest map is not offered.
+    expect(tip('Bardzo mała')).toContain('limit 12 rund');
+    expect(tip('Gigantyczna')).toContain('24 rzędów');
+    expect(btn('Najmniejsza')).toBeUndefined();
     expect(btn('Dodatkowy bohater Hordy')).toBeUndefined();
     // A Potyczka asks no difficulty in the wizard: the goal page leads to the seats, where each bot has its level (backlog 94).
     await click(container, 'Dalej →');
     await click(container, 'Kryształy do Drzewa', 'Rozpocznij grę');
     const game = (window as any).__game;
     expect(game.rules).toMatchObject({ abilities: true, treasures: false, useDice: true, heroReplacement: false });
-    expect(Object.values(game.items).map((i: any) => i.kind)).toEqual(['resurrection']);
+    // The smallest digital map (XS) holds 2 Eliksiry Odrodzenia in the "only Eliksiry" option.
+    expect(Object.values(game.items).map((i: any) => i.kind)).toEqual(['resurrection', 'resurrection']);
   });
 
   it('sets up the levels: one player plays against the Horde bot, Spacer plays duels without abilities, Łatwy is the full game', async () => {
@@ -257,8 +261,8 @@ describe('win rate and points', () => {
     const rows = [...doc.querySelectorAll('table[aria-label="Dokładne dane"] tr')].map((tr) => [...tr.children].map((c) => c.textContent));
     expect(rows).toEqual([
       ['Tryb', 'Mapa', 'Poziom', 'Rozegrane', 'Wygrane', 'Przegrane', '% zwycięstw', 'Punkty'],
-      ['Kooperacja', 'Mała', 'Poziom I', '1', '0', '1', '0%', '0'],
-      ['', 'Mała', 'Normalny', '1', '1', '0', '100%', '9'],
+      ['Kooperacja', 'Najmniejsza', 'Poziom I', '1', '0', '1', '0%', '0'],
+      ['', 'Najmniejsza', 'Normalny', '1', '1', '0', '100%', '9'],
       ['Razem', '2', '1', '1', '50%', '9'],
     ]);
   });
@@ -629,8 +633,8 @@ describe('arena through the UI', () => {
     // The map page explains its shapes and sizes while the right button is held, and no longer.
     const hint = () => doc.querySelector('[data-hint-window]');
     expect(hint()).toBeNull();
-    await act(async () => fireEvent.pointerDown(pick(doc, 'Mała')!, { button: 2, pointerType: 'mouse' }));
-    expect(hint()!.textContent).toContain('limit 8 rund');
+    await act(async () => fireEvent.pointerDown(pick(doc, 'Bardzo mała')!, { button: 2, pointerType: 'mouse' }));
+    expect(hint()!.textContent).toContain('limit 12 rund');
     await act(async () => fireEvent.pointerUp(window, { button: 2, pointerType: 'mouse' }));
     expect(hint()).toBeNull();
     await click(doc, '← Wstecz', 'Wyprawa', 'Dalej →');

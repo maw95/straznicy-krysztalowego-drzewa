@@ -105,7 +105,7 @@ export const ROLE_NAMES: Record<'crystals' | 'survival', Record<'dawn' | 'horde'
 };
 
 /** Approximate time at the table with one hero per side (simulated game length). */
-const MAP_TIME: Record<MapSize, string> = { short: '20–45', medium: '25–55', long: '30–65', veryLong: '35–70', huge: '45–90', giant: '55–110' };
+const MAP_TIME: Record<MapSize, string> = { short: '20–45', medium: '25–55', long: '30–65', veryLong: '35–70', huge: '45–90', giant: '55–110', colossal: '70–140' };
 
 export function mapTip(m: MapSize): string {
   const v = MAP_VARIANTS[m];
@@ -186,8 +186,8 @@ export function ShapeIcon({ shape, width = 64 }: { shape: string; width?: number
   return <svg width={width} height={(width * h) / w} viewBox={`0 0 ${w} ${h}`} aria-hidden="true">{cells}</svg>;
 }
 
-/** A two-line size button: a big letter code over the name. */
-export const SIZE_CODES: Record<string, string> = { short: 'S', medium: 'M', long: 'L', veryLong: 'XL', huge: 'XXL', giant: '3XL' };
+/** A two-line size button: a big letter code over the name (the codes live with the sizes in data.ts). */
+export { SIZE_CODES } from '../engine/data';
 
 export const SHAPE_NAMES: Record<MapShape, string> = { triangle: 'Trójkąt', rectangle: 'Prostokąt', ring: 'Pierścień', islands: 'Wyspy', custom: 'Własna mapa' };
 export const SHAPE_TIPS: Record<MapShape, string> = {

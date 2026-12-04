@@ -39,7 +39,7 @@ describe('hex geometry', () => {
 });
 
 describe('map generation', () => {
-  it.each(['short', 'medium', 'long', 'veryLong'] as const)('%s map has the right size and reachable objectives', (size) => {
+  it.each(['short', 'medium', 'long', 'veryLong', 'colossal'] as const)('%s map has the right size and reachable objectives', (size) => {
     for (let seed = 1; seed <= 20; seed++) {
       const s = createGame(setup({ mapSize: size, seed }));
       const rows = MAP_VARIANTS[size].rows;

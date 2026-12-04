@@ -58,6 +58,7 @@ const COOP: Record<1 | 2, Table> = {
     veryLong: [4, 3, 7, 5, 6, 7, 4, 6, 5],
     huge: [4, 3, 7, 5, 6, 7, 4, 6, 5],
     giant: [4, 3, 7, 5, 6, 7, 4, 6, 5],
+    colossal: [4, 3, 7, 5, 6, 7, 4, 6, 5],
   }),
   2: table({
     short:    [4, 3, 7, 4, 7, 5, 4, 2, 4],
@@ -66,6 +67,7 @@ const COOP: Record<1 | 2, Table> = {
     veryLong: [4, 3, 5, 3, 4, 4, 3, 3, 3],
     huge: [4, 3, 5, 3, 4, 4, 3, 3, 3],
     giant: [4, 3, 5, 3, 4, 4, 3, 3, 3],
+    colossal: [4, 3, 5, 3, 4, 4, 3, 3, 3],
   }),
 };
 
@@ -79,6 +81,7 @@ const PVP: Record<1 | 2, Table> = {
     veryLong: [6, 3, null, 6, 6, 7, 6, 5, 6],
     huge: [6, 3, null, 6, 6, 7, 6, 5, 6],
     giant: [6, 3, null, 6, 6, 7, 6, 5, 6],
+    colossal: [6, 3, null, 6, 6, 7, 6, 5, 6],
   }),
   2: table({
     short:    [5, 3, null, 5, 7, 5, 5, 2, 5],
@@ -87,11 +90,12 @@ const PVP: Record<1 | 2, Table> = {
     veryLong: [6, 4, null, 6, 6, 6, 6, 6, 5],
     huge: [6, 4, null, 6, 6, 6, 6, 6, 5],
     giant: [6, 4, null, 6, 6, 6, 6, 6, 5],
+    colossal: [6, 4, null, 6, 6, 6, 6, 6, 5],
   }),
 };
 
 /** Longer maps take longer to win. */
-export const MAP_WEIGHT: Record<MapSize, number> = { short: 0.4, medium: 0.6, long: 0.8, veryLong: 1, huge: 1.15, giant: 1.3 };
+export const MAP_WEIGHT: Record<MapSize, number> = { short: 0.4, medium: 0.6, long: 0.8, veryLong: 1, huge: 1.15, giant: 1.3, colossal: 1.5 };
 /** The ceiling of the points for one win: the hard level, one player, on the XXL map (the biggest map of the board game, XL below it, tops at 30). */
 export const MAX_POINTS = 40;
 const BOARD_TOP_POINTS = 30;

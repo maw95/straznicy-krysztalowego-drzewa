@@ -5,7 +5,7 @@
 
 import { LevelIcon, type LevelIconKind } from './LevelIcons';
 import { useEffect, useState } from 'react';
-import { BOARD_MAP_SIZES, MAP_SIZE_NAMES, type MapSize } from '../engine/data';
+import { BOARD_MAP_SIZES, DIGITAL_MAP_SIZES, MAP_SIZE_ORDER, mapSizeName, sizeCode, type MapSize } from '../engine/data';
 import { readyMaps } from '../engine/customMaps';
 import { OBJECTIVES } from '../engine/objectives';
 import { defaultCustom } from '../engine/presets';
@@ -17,7 +17,7 @@ import type { TableConfig } from '../online/api';
 import { asset, Frame, Reveal, Ribbon } from './common';
 import { withTransition } from './motion';
 import { CoopSwitchRows, CustomSwitchRows } from './CustomSwitchRows';
-import { DIGITAL_LEVEL_TIPS, ARENA_HINT, ARENA_LEVEL_TIPS, BOARD_LEVELS, CentredChoice, chip, defaultHeroes, LEVEL_HINT, LEVEL_TIPS, LEVELS, mapTip, Row, ShapeIcon, SHAPE_NAMES, SHAPE_TIPS, SIZE_CODES, Tip, TIPS } from './setupShared';
+import { DIGITAL_LEVEL_TIPS, ARENA_HINT, ARENA_LEVEL_TIPS, BOARD_LEVELS, CentredChoice, chip, defaultHeroes, LEVEL_HINT, LEVEL_TIPS, LEVELS, mapTip, Row, ShapeIcon, SHAPE_NAMES, SHAPE_TIPS, Tip, TIPS } from './setupShared';
 
 export const EDITION_KEY = 'skd-edition';
 /** The edition picked last time in this browser: digital unless the board edition was chosen. */
@@ -150,7 +150,7 @@ export function NewGameWizard({ online, onBack, onFinish, links, initial, mode: 
     shape: 'triangle',
     customMapId: readyMaps()[0]?.id ?? '',
     noHorde: false,
-    mapSize: 'short',
+    mapSize: (fixedDigital ?? true) ? 'medium' : 'short',
     level: 'normal',
     count: 1,
     arenaSize: 3,
@@ -225,7 +225,14 @@ export function NewGameWizard({ online, onBack, onFinish, links, initial, mode: 
   }, [goalNow, d.mapSize, d.digital]);
   /** The map page of the fuller levels also picks the map (random of a shape, or a ready one); elsewhere (Spacer, Przygoda, the board edition) only its size. */
   const fullMap = d.digital && d.tier !== 'adventure';
-  const sizes = (Object.keys(MAP_SIZE_NAMES) as MapSize[]).filter((m) => d.digital || BOARD_MAP_SIZES.includes(m));
+  const sizes = d.digital ? DIGITAL_MAP_SIZES : BOARD_MAP_SIZES;
+  // A size the edition does not have (the board edition's smallest in the digital one, the digital XL and XXL in the board one, an old table): the nearest one it has.
+  useEffect(() => {
+    if (sizes.includes(d.mapSize)) return;
+    const at = MAP_SIZE_ORDER.indexOf(d.mapSize);
+    const nearest = [...sizes].sort((a, b) => Math.abs(MAP_SIZE_ORDER.indexOf(a) - at) - Math.abs(MAP_SIZE_ORDER.indexOf(b) - at))[0];
+    setD((cur) => ({ ...cur, mapSize: nearest }));
+  }, [sizes, d.mapSize]);
 
   const setMode = (mode: Mode) => {
     const next = withMode(d, mode, online);
@@ -358,8 +365,8 @@ export function NewGameWizard({ online, onBack, onFinish, links, initial, mode: 
                   <span key={m} className="size-slot">
                     <Tip text={mapTip(m)}>
                       <button className={`${chip(d.mapSize === m)} size-btn map-size-btn`} aria-pressed={d.mapSize === m} data-size={m} disabled={off} onClick={() => patch({ mapSize: m })}>
-                        <b className="size-code">{SIZE_CODES[m]}</b>
-                        <span>{MAP_SIZE_NAMES[m]}</span>
+                        <b className="size-code">{sizeCode(m, !d.digital)}</b>
+                        <span>{mapSizeName(m, !d.digital)}</span>
                       </button>
                     </Tip>
                     {off && <span className="size-off">Rozmiar niedostępny dla tego celu</span>}

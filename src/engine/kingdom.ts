@@ -80,8 +80,8 @@ export const KINGDOM = {
   /** The hospital brings a fallen support back for this share of its price (rounded up, at least 1): level 1 a half, level 2 a third. */
   heal: [2, 3],
   /** Settlements to conquer and mines on the map, by map size (even, half on each side). */
-  settlements: { short: 2, medium: 4, long: 4, veryLong: 6, huge: 6, giant: 8 } as Record<string, number>,
-  mines: { short: 2, medium: 2, long: 4, veryLong: 4, huge: 6, giant: 6 } as Record<string, number>,
+  settlements: { short: 2, medium: 4, long: 4, veryLong: 6, huge: 6, giant: 8, colossal: 10 } as Record<string, number>,
+  mines: { short: 2, medium: 2, long: 4, veryLong: 4, huge: 6, giant: 6, colossal: 8 } as Record<string, number>,
   /** Places of the team: 2 at the start, +1 at hero level 3 and 6, +1 for upgraded barracks; never more than 5. */
   slotsBase: 2,
   slotsMax: 5,

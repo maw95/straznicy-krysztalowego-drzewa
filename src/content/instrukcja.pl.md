@@ -127,7 +127,7 @@ W celach innych niż Kryształy remis w limicie rund to remis; w Bossie i Artefa
 **Na poziomach Królestwo i Imperium** (w każdym celu oprócz Przetrwania) strona bez żywych bohaterów **zostaje w grze, dopóki ma choć jedną osadę**: w turze poległego bohatera głównego gracz może tylko wykupić bohatera w karczmie, nająć dowódcę albo budować ([Królestwo](#krolestwo)). Przegrywa dopiero strona bez bohaterów i bez osad.
 
 ## Mapa przygody
-@słowa: mapa, kształt, trójkąt, prostokąt, pierścień, wyspy, most, rozmiar, wielkość, XL, XXL, gigantyczna, teren, ruch, punkty ruchu, odkrywanie, mgła, baza, drzewo, runda, tura, tor rund
+@słowa: mapa, kształt, trójkąt, prostokąt, pierścień, wyspy, most, rozmiar, wielkość, XS, XL, XXL, gigantyczna, rzędy, teren, ruch, punkty ruchu, odkrywanie, mgła, baza, drzewo, runda, tura, tor rund
 
 ### Kształty i wielkości
 Mapa składa się z heksów. Kryształowe Drzewo stoi na mapie tylko w celu **Kryształy do Drzewa**; w pozostałych celach jego pole jest zwykłym terenem (w Kontroli, Bossie i Artefakcie stoi tam punkt środkowy, legowisko albo Artefakt). Gdy Drzewa nie ma, środkowe pole jest na starcie zakryte jak reszta mapy, o ile cel sam go nie pokazuje. Kształty:
@@ -137,7 +137,7 @@ Mapa składa się z heksów. Kryształowe Drzewo stoi na mapie tylko w celu **Kr
 - **Wyspy:** trzy lądy (Przymierza, Drzewo, Horda) rozdzielone wodą, z kilkoma mostami.
 - **Gotowe mapy** (scenariusze z kreatora, np. „Krąg Kamieni”, „Wyspy Mgieł”, „Szczyt Świata”, oraz mapy kampanii): ręcznie rysowane, każda z własnym celem, wielkością i poziomem. Mają dwie bazy, więc przy stole grają najwyżej dwie frakcje.
 
-Wielkości (wersja cyfrowa ma sześć, planszowa cztery): **S** mała, **M** średnia, **L** duża, **XL** bardzo duża, a dalej ogromna i gigantyczna. Rozmiar określa liczbę pól, limit rund, liczbę skarbów, osad i spotkań z neutralnymi. Na poziomach Królestwo i Imperium, gdzie polegli bohaterowie wracają, limit rund jest dłuższy: półtora raza w celach Punkty kontrolne, Podbój i Artefakt, dwa razy w Relikcie, dwa i pół raza w Bossie.
+Wielkości w wersji cyfrowej (sześć, liczone w rzędach trójkąta): **XS** bardzo mała (8 rzędów), **S** mała (11), **M** średnia (14), **L** duża (17), **XL** ogromna (20) i **XXL** gigantyczna (24 rzędy, 300 pól). Wersja planszowa ma swoje cztery: **S** mała (6 rzędów), **M** średnia (8), **L** duża (11) i **XL** bardzo duża (14). Rozmiar określa liczbę pól, limit rund, liczbę skarbów, osad i spotkań z neutralnymi. Na poziomach Królestwo i Imperium, gdzie polegli bohaterowie wracają, limit rund jest dłuższy: półtora raza w celach Punkty kontrolne, Podbój i Artefakt, dwa razy w Relikcie, dwa i pół raza w Bossie.
 
 ### Ruch
 W każdej rundzie każdy żyjący bohater ma jedną turę. Domyślnie ma **3 punkty ruchu** (umiejętności, artefakty i niektóre miejsca zwiększają ten zapas). Teren łatwy (polana, las, droga) kosztuje 1, trudny (bagno, jama) 2. Góry, woda, przepaści, martwy gąszcz i ciernie są nieprzejezdne; przez wodę prowadzą mosty. Niewykorzystane punkty przepadają.

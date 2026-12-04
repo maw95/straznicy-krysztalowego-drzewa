@@ -14,6 +14,7 @@ import {
   ITEMS,
   itemDef,
   MAP_VARIANTS,
+  MAP_SIZE_ORDER,
   SHAPE_ROUND_FACTOR,
   REALM_ROUNDS,
   NON_RESURRECTION_ITEMS,
@@ -138,7 +139,7 @@ export function crystalsFor(setup: SetupOptions): number {
 
 /** The smallest map (by size) with room for three and for four teams. */
 const MAP_SIZE_FOR_TEAMS: Record<number, MapSize> = { 3: 'medium', 4: 'long' };
-const SIZE_ORDER: MapSize[] = ['short', 'medium', 'long', 'veryLong', 'huge', 'giant'];
+const SIZE_ORDER = MAP_SIZE_ORDER;
 
 /** What a game may have for sides: the crystals goal is the story of Przymierze against Horda only; three or four teams need a rectangle map that is big enough. */
 function checkSides(setup: SetupOptions, rules: SetupOptions['rules']) {

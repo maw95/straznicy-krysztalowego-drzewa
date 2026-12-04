@@ -2,7 +2,7 @@ import { TrainingScreen } from './TrainingScreen';
 import { CampaignScreen } from './CampaignScreen';
 import { ExpeditionScreen } from './ExpeditionScreen';
 import { useMemo, useRef, useState } from 'react';
-import { FACTION_HEROES, FACTION_NAMES, heroPool, MAX_PVP_PLAYERS, SECRET_HEROES, UNITS, type FactionId, type MapSize } from '../engine/data';
+import { FACTION_HEROES, FACTION_NAMES, heroPool, MAP_SIZE_ORDER, MAX_PVP_PLAYERS, SECRET_HEROES, UNITS, type FactionId, type MapSize } from '../engine/data';
 import { MAX_TEAMS, raceOf, seatTable, SIDES_GOALS, TEAM_IDS, teamsOf } from '../engine/teams';
 import { readyMaps } from '../engine/customMaps';
 import { layerSwitches, resolveTier, withRuleset, type CustomLayer, type Tier } from '../engine/presets';
@@ -219,7 +219,7 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
     const started = withRuleset(arena ? arenaSetup(seatTable(drawn), seed, level === 'custom' ? 'normal' : level, arenaSize) : { mode, mapSize, battleMode, seed, seats: mode === 'pvp' ? finalTable : drawn.map(({ race: _r, ...x }) => x), rules: { ...rules, extraEvilHero: mode === 'coop' && rules.extraEvilHero, ...(noHorde && mode === 'coop' && r.objective === 'boss' ? { noHorde: true } : {}) } }, digital, r.objective, r.shape, r.customMapId, r.growth, r.kingdom, r.economy, r.realm, r.empire);
     // Three and more sides (when there are enough factions) play on a rectangle map big enough for them.
     const minSize: MapSize = sides.length >= 4 ? 'long' : 'medium';
-    const sizes: MapSize[] = ['short', 'medium', 'long', 'veryLong', 'huge', 'giant'];
+    const sizes = MAP_SIZE_ORDER;
     const table = levelsAtBots ? { ...started, seatLevels: true } : started;
     onStart(sides.length > 2 ? { ...table, mapShape: 'rectangle' as const, mapSize: sizes[Math.max(sizes.indexOf(table.mapSize), sizes.indexOf(minSize))] } : table);
   };
