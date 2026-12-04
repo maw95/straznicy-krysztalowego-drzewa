@@ -6,6 +6,8 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Podgląd zasięgu po Ctrl: strzelec ma na niebiesko pola, do których może dojść, a na czerwono resztę swojej linii strzału (bez nakładania się kolorów).
+
 - Szarża Światła (i inne bonusy za ruch): gdy najedziesz kursorem na drugą stronę stojącego obok wroga, podgląd ataku liczy już ruch dookoła i pokazuje premię.
 
 - Cel Boss w Potyczce: do wyboru są wszystkie frakcje (Stado, Klan, Bractwo i reszta), nie tylko Przymierze i Horda.

@@ -4,6 +4,14 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Podgląd zasięgu po Ctrl: strzelec ma na niebiesko pola, do których może dojść, a na czerwono resztę swojej linii strzału (bez nakładania się kolorów).":
+    "Reach preview with Ctrl: a shooter has the cells it can walk to in blue and the rest of its line of fire in red (the colours no longer overlap).",
+  "Cel Boss: pokonanie komputerowych rywali nie kończy już gry. Kto został, musi jeszcze pokonać Bossa; remis jest tylko wtedy, gdy polegną wszyscy bohaterowie wszystkich stron.":
+    "Boss goal: beating the computer rivals no longer ends the game. Whoever is left still has to slay the Boss; it is a draw only when all heroes of all sides have fallen.",
+  "Cel Boss w Potyczce: do wyboru są wszystkie frakcje (Stado, Klan, Bractwo i reszta), nie tylko Przymierze i Horda.":
+    "Boss goal in Skirmish: every faction can be picked (Herds, Clans, the Company and the rest), not only the Alliance and the Horde.",
+  "Szarża Światła (i inne bonusy za ruch): gdy najedziesz kursorem na drugą stronę stojącego obok wroga, podgląd ataku liczy już ruch dookoła i pokazuje premię.":
+    "Light Charge (and other movement bonuses): when you point at the far side of an enemy standing next to you, the attack preview now counts the walk round and shows the bonus.",
   "Cel Boss: komputer na Trudnym i Bardzo trudnym gra mądrzej. Gdy wygrana kończy grę (Boss albo ostatni bohater rywala), nie czeka już, aż bohater wyjdzie z walki prawie bez ran, więc gry rzadziej kończą się remisem na limicie rund. Do tego dostaje na start jeden losowy skarb więcej (Trudny poza Wyprawą, Bardzo trudny wszędzie), bo bez tego gracz wygrywał z Trudnym za często.":
     "Boss goal: the computer at Hard and Very hard plays smarter. When a win ends the game (the Boss or the rival's last hero), it no longer waits until its hero would leave the fight almost unhurt, so fewer games end in a draw at the round limit. It also starts with one more random treasure (Hard everywhere but Wyprawa, Very hard everywhere), because without it the player beat Hard too often.",
   "Arena w wersji cyfrowej: przeszkody stoją w jednym z 9 układów, innym w każdej bitwie (te same obrazki krainy, rozstawione od nowa). Każdy układ sprawdzony: przejście między połówkami zawsze otwarte, bez zamkniętych kieszeni, wolne pola rozstawienia i tyle samo osłony po obu stronach.":
