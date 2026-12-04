@@ -65,7 +65,7 @@ Czary-wymiany (zysk jednej cechy kosztem innej) można rzucać na sojusznika i n
 |---|---|---|---|
 | Lekki Krok | 1 | 1 | Wymiana: cel ma +2 S, ale −1 A do końca bitwy. |
 | Podmuch | 1 | 1 | Wróg w odległości do 3 dostaje 2 obrażenia (+moc) i zostaje odepchnięty o 2 pola od bohatera. |
-| Zew Wiatru | 2 | 1 | Sojusznik staje na wolnym polu obok bohatera. |
+| Zew Wiatru | 2 | 1 | Sojusznik przelatuje na wolne pole do 4 od bohatera (najlepiej obok wroga). Gracz wskazuje pole na ekranie; bez pola silnik wybiera sam (boty). |
 | Wiązka Iskier | 2 | 3 | 1 obrażenie (+moc) celowi i dwóm najbliższym innym wrogom. |
 | Wicher Natarcia | 3 | 3 | Wszyscy sojusznicy mają +1 S do końca bitwy i +2 A w następnym ataku. |
 | Szlak Wiatru | 3 | 3 | Na mapie: w tej turze każde pole kosztuje bohatera 1 punkt ruchu. |
@@ -201,7 +201,7 @@ wcześniejsze zyski z tej bitwy (wyżej) są zniekształcone. Teraz obie strony 
   Zew Wiatru i buty z samą S są nadal bez wpływu: do decyzji autora.
 - Decyzje autora 3.12: Spowolnienie (szkoła Wody) −2 S przez 3 rundy, + moc szkoły Wody; Zew Wiatru jako skok ofensywny (do 4 pól od bohatera,
   obok wroga); Buty Wędrowca +2 S, Skrzydlate Sandały +2 S i +1 ruchu. Po zmianie: Spowolnienie +4,7 / +0,1, Zew Wiatru +1,8 / −0,4, buty +1,4 /
-  −1,4 (3 na 3 / 6 na 6). Pole lądowania Zewu Wiatru wybiera silnik; wybór na ekranie dopiero przy włączeniu magii eksperymentalnej.
+  −1,4 (3 na 3 / 6 na 6). Pole lądowania Zewu Wiatru: gracz wybiera je na ekranie (akcja `battleSpell` z opcjonalnym `cell`, `windCells` w `magicElemental.ts`), bez pola wybiera silnik (boty, symulacje, golden); sprawdzenie: `npx tsx scripts/browser/zew-wiatru.ts`.
 
 ### Po nauce bota i wzmocnieniu kręgu IV (2.12.2026, decyzje autora: krąg IV wyraźnie mocniejszy; najpierw bot, potem liczby)
 

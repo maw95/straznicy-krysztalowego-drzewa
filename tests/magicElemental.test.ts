@@ -13,6 +13,7 @@ import type { GameState, RulesConfig } from '../src/engine/types';
 import { pvpSeats, setup } from './helpers/engine';
 import { fitsAt, layoutCells, nearestFreeCell, placeUnit, unitAt } from '../src/engine/battle';
 import { distance, parseKey } from '../src/engine/hex';
+import { windCells, windFoes, windLanding } from '../src/engine/magicElemental';
 
 /** A free arena cell at least 3 away from `from`. */
 const farCell = (s: GameState, u: Parameters<typeof fitsAt>[1], from: string) => layoutCells(s.battle!).find((k) => !unitAt(s.battle!, k) && !s.battle!.obstacles.includes(k) && fitsAt(s, u, k) && distance(parseKey(k), parseKey(from)) >= 4)!;
@@ -107,6 +108,50 @@ describe('Zew Wiatru (author 3.12): an attacking leap', () => {
     const landed = b().units[ally.id];
     expect(distance(parseKey(landed.pos!), parseKey(b().units[hero.id].pos!))).toBeLessThanOrEqual(ELEM.windCallRange);
     expect(foes().some((e) => distance(parseKey(e.pos!), parseKey(landed.pos!)) === 1)).toBe(true);
+  });
+});
+
+describe('Zew Wiatru: the player chooses the landing hex', () => {
+  /** The battle with the hero set two hexes from an enemy; returns the state, the ally and the hero. */
+  function setupWind() {
+    const s = battle(['windCall']);
+    const b = () => s.battle!;
+    const hero = b().units[activeHero(s)!.id];
+    const ally = Object.values(b().units).find((u) => u.alive && u.pos && u.side === hero.side && u.id !== hero.id && !s.heroes[u.id])!;
+    const foe = Object.values(b().units).find((u) => u.alive && u.pos && u.side !== hero.side)!;
+    const cell = layoutCells(b()).find((k) => !unitAt(b(), k) && !b().obstacles.includes(k) && fitsAt(s, hero, k) && distance(parseKey(k), parseKey(foe.pos!)) === 2)!;
+    expect(placeUnit(s, hero, cell)).toBe(true);
+    return { s, ally, hero };
+  }
+
+  it('lists the cells windLanding picks from, and lands the ally on the chosen one', () => {
+    const { s, ally, hero } = setupWind();
+    const cells = windCells(s, ally, hero);
+    expect(cells.length).toBeGreaterThan(1);
+    expect(cells.every((k) => distance(parseKey(k), parseKey(hero.pos!)) <= ELEM.windCallRange && !unitAt(s.battle!, k))).toBe(true);
+    expect(cells).not.toContain(ally.pos);
+    // The cell the engine would pick is one of them; take another one to prove the choice counts.
+    const auto = windLanding(s, ally, hero, windFoes(s, hero))!;
+    expect(cells).toContain(auto);
+    const chosen = cells.find((k) => k !== auto)!;
+    const after = applyAction(s, { type: 'battleSpell', spell: 'windCall', targetId: ally.id, cell: chosen });
+    expect(after.battle!.units[ally.id].pos).toBe(chosen);
+  });
+
+  it('falls back to the engine pick without a cell, and refuses a cell the spell could not pick', () => {
+    const { s, ally, hero } = setupWind();
+    const auto = windLanding(s, ally, hero, windFoes(s, hero))!;
+    expect(applyAction(s, { type: 'battleSpell', spell: 'windCall', targetId: ally.id }).battle!.units[ally.id].pos).toBe(auto);
+    const cells = windCells(s, ally, hero);
+    const far = layoutCells(s.battle!).find((k) => distance(parseKey(k), parseKey(hero.pos!)) > ELEM.windCallRange)!;
+    const occupied = Object.values(s.battle!.units).find((u) => u.alive && u.pos && u.id !== ally.id)!.pos!;
+    const manaBefore = manaOf(s.heroes[hero.id]);
+    for (const bad of [far, occupied, ally.pos!, 'nonsense']) {
+      expect(cells).not.toContain(bad);
+      expect(() => applyAction(s, { type: 'battleSpell', spell: 'windCall', targetId: ally.id, cell: bad })).toThrow(/pole lądowania/);
+    }
+    // A refused cast costs nothing.
+    expect(manaOf(s.heroes[hero.id])).toBe(manaBefore);
   });
 });
 

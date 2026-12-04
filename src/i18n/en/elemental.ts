@@ -114,6 +114,9 @@ register({
   'Włącza magię eksperymentalną; bohater na 8. poziomie zna wszystkie czary bitewne (nowe też) i ma pełną manę; zaczyna się walka z neutralnymi.': 'Turns on the experimental magic; the hero is level 8, knows every battle spell (the new ones too) and has full mana; a fight with neutrals begins.',
   'Magia żywiołów, nowe czary, artefakty i zestawy (docs/MAGIA_ZYWIOLOW.md): tylko w tej grze testowej': 'Elemental magic, new spells, artifacts and sets (docs/MAGIA_ZYWIOLOW.md): only in this test game',
   'Magia eksperymentalna włączona': 'Experimental magic is on', 'Eksperyment włączony': 'Experiment on', 'Włącz eksperyment': 'Turn on the experiment', '(eksperyment)': '(experiment)',
+  // Zew Wiatru: the second step (the player picks the landing hex)
+  'Czar {0}: wskaż pole lądowania (Esc: inny sojusznik) ·': 'Spell {0}: choose the landing hex (Esc: another ally) ·',
+  'Wybierz właściwe pole lądowania.': 'Choose a valid landing hex.',
   // map HUD
   'Mana: {0} z {1}, wraca po {2} na rundę': 'Mana: {0} of {1}, regains {2} per round', '{0}, koszt {1} many': '{0}, cost {1} mana',
 });

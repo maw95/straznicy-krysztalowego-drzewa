@@ -1816,7 +1816,7 @@ function applyBattleAction(state: GameState, raw: Action) {
       battleCatapult(state, action.cell);
       break;
     case 'battleSpell':
-      battleSpell(state, action.spell, action.targetId);
+      battleSpell(state, action.spell, action.targetId, action.cell);
       break;
     case 'endActivation':
       endActivation(state);

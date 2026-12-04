@@ -41,6 +41,7 @@ import {
   tideSwapReady,
   tideTargets,
 } from '../engine/battle';
+import { windCells } from '../engine/magicElemental';
 import { castableInBattle, SPELLS, spellPreview, spellTargets, type SpellId } from '../engine/magic';
 import { sfx } from './sfx';
 import { distance, neighborKeys, parseKey, type HexKey } from '../engine/hex';
@@ -170,6 +171,11 @@ export function BattleView({ state: liveState, canAct: canActNow, onAction: send
   const [spell, setSpell] = useState<SpellId | null>(null);
   const spellNow = spell && castable.includes(spell) ? spell : null;
   const spellAims = useMemo(() => (spellNow ? spellTargets(state, spellNow) : []), [state, spellNow]);
+  // Zew Wiatru (experimental magic): a second step. After the ally is picked the hexes it may land on are lit and the next click on one casts the spell.
+  const [windAlly, setWindAlly] = useState<string | null>(null);
+  const windPick = spellNow === 'windCall' && windAlly && active && b.units[windAlly]?.alive ? b.units[windAlly] : null;
+  const windAim = useMemo<HexKey[]>(() => (windPick && active ? windCells(state, windPick, active) : []), [state, windPick, active]);
+  useEffect(() => { if (spellNow !== 'windCall') setWindAlly(null); }, [spellNow]);
   const [spellsOpen, setSpellsOpen] = useState(false);
   // Rzut Sztyletem: after the throw the Beduin may still walk.
   const moves = useMemo(() => (myTurn && active && !act!.moved && (!act!.attacked || act!.thrown) && !targeting && !spellNow ? reachableCells(state, active) : new Map<HexKey, number>()), [state, myTurn, active, act, targeting, spellNow]);
@@ -274,7 +280,7 @@ export function BattleView({ state: liveState, canAct: canActNow, onAction: send
   const unitCursorOf = (u: BattleUnit, approachable: boolean, engaged: boolean): string => {
     if (!active?.pos || !u.pos) return '';
     // A spell is being aimed: the wand over its possible targets, nothing else reacts.
-    if (spellNow) return myTurn && spellAims.some((t) => t.id === u.id) ? 'cur-spell' : '';
+    if (spellNow) return myTurn && !windPick && spellAims.some((t) => t.id === u.id) ? 'cur-spell' : '';
     // A free ability is armed (Dar Życia, Sieć): a wand over every unit it can be cast on.
     if (freeAbility && myTurn && u.alive) {
       const ability = UNITS[active.defId].ability;
@@ -375,8 +381,9 @@ export function BattleView({ state: liveState, canAct: canActNow, onAction: send
   }, [cellAbility, b, active, allyPick, freeAbility, tideOn]);
 
   // Battle shortcuts: Space ends the activation, Z ability, S treasures.
-  const keyState = useRef({ myTurn, attackAbility, freeAbilityReady, ab, spellNow, manyRise: Boolean(active && riseChoices(state, active).length > 1) });
-  keyState.current = { myTurn, attackAbility, freeAbilityReady, ab, spellNow, manyRise: Boolean(active && riseChoices(state, active).length > 1) };
+  const manyRise = Boolean(active && riseChoices(state, active).length > 1);
+  const keyState = useRef({ myTurn, attackAbility, freeAbilityReady, ab, spellNow, manyRise, windPick: Boolean(windPick) });
+  keyState.current = { myTurn, attackAbility, freeAbilityReady, ab, spellNow, manyRise, windPick: Boolean(windPick) };
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement)?.tagName;
@@ -385,7 +392,8 @@ export function BattleView({ state: liveState, canAct: canActNow, onAction: send
       const ks = keyState.current;
       if (!ks.myTurn) return;
       if (e.key === 'Escape' && ks.spellNow) {
-        setSpell(null);
+        if (ks.windPick) setWindAlly(null);
+        else setSpell(null);
         return;
       }
       if (k === ' ') {
@@ -441,6 +449,8 @@ export function BattleView({ state: liveState, canAct: canActNow, onAction: send
     if (!myTurn || !active) return;
     if (spellNow) {
       if (!spellAims.some((t) => t.id === u.id)) return;
+      // Zew Wiatru: the ally is only picked here; the landing hex comes with the next click (an ally that cannot land anywhere is cast at once, the log says why).
+      if (spellNow === 'windCall' && windCells(state, u, active).length) return setWindAlly(u.id === windAlly ? null : u.id);
       sfx.play(SPELLS[spellNow].target === 'enemy' ? 'magic_attack' : 'magic_cast');
       onAction({ type: 'battleSpell', spell: spellNow, targetId: u.id });
       setSpell(null);
@@ -495,6 +505,14 @@ export function BattleView({ state: liveState, canAct: canActNow, onAction: send
       const own = deploy.unitOnCell(k);
       if (own && !picked) setPicked(own);
       else placeAt(k);
+      return;
+    }
+    if (windPick && spellNow) {
+      if (!windAim.includes(k)) return;
+      sfx.play('magic_cast');
+      onAction({ type: 'battleSpell', spell: spellNow, targetId: windPick.id, cell: k });
+      setWindAlly(null);
+      setSpell(null);
       return;
     }
     if (twoStep && allyPick && active) {
@@ -583,7 +601,7 @@ export function BattleView({ state: liveState, canAct: canActNow, onAction: send
       <div className="main-row battle-row play-row">
         <SidePanel s={sides[0]} state={state} active={active} onUnit={clickUnit} />
         <ArenaBoard
-          aims={spellNow ? spellAims : []}
+          aims={spellNow && !windPick ? spellAims : []}
           state={state}
           wrapRef={wrapRef}
           view={view}
@@ -597,7 +615,7 @@ export function BattleView({ state: liveState, canAct: canActNow, onAction: send
           ) : null}
           anim={anim}
           deploy={deploy}
-          aimCells={aimCells}
+          aimCells={windPick ? windAim : aimCells}
           ployFrom={ployFrom}
           targeting={targeting}
           hover={hover}
@@ -606,7 +624,7 @@ export function BattleView({ state: liveState, canAct: canActNow, onAction: send
           living={living}
           moves={shownMoves}
           hops={hops}
-          targets={spellNow ? spellAims : targets}
+          targets={windPick ? [] : spellNow ? spellAims : targets}
           hoverPreview={hoverPreview}
           moveCursor={moveCursor}
           approach={approach}
@@ -634,7 +652,7 @@ export function BattleView({ state: liveState, canAct: canActNow, onAction: send
       <ActivationBar
         state={state}
         active={active}
-        hint={(spellNow ? `Czar ${SPELLS[spellNow].name}: wskaż ${SPELLS[spellNow].target === 'enemy' ? 'wroga' : 'sojusznika'} · ` : '') + (catapult.length ? 'Katapulta gotowa: wskaż mur, bramę lub wieżyczkę · ' : '') + activationHint(b, { deploySide, trapMode: deploy.trapMode, mirageMode: deploy.mirageMode, mirageSlots: deploy.mirageSlots, picked, myTurn, moves: moves.size, targets: targets.length, sideName: (t) => sideName(state, t) })}
+        hint={(windPick ? `Czar ${SPELLS[spellNow!].name}: wskaż pole lądowania (Esc: inny sojusznik) · ` : spellNow ? `Czar ${SPELLS[spellNow].name}: wskaż ${SPELLS[spellNow].target === 'enemy' ? 'wroga' : 'sojusznika'} · ` : '') + (catapult.length ? 'Katapulta gotowa: wskaż mur, bramę lub wieżyczkę · ' : '') + activationHint(b, { deploySide, trapMode: deploy.trapMode, mirageMode: deploy.mirageMode, mirageSlots: deploy.mirageSlots, picked, myTurn, moves: moves.size, targets: targets.length, sideName: (t) => sideName(state, t) })}
         myTurn={myTurn}
         deploySide={deploySide}
         placing={deploy.placing}

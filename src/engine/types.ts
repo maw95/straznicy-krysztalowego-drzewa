@@ -960,7 +960,7 @@ export type Action =
   | { type: 'kingdomDwelling'; settlementId: string; unitId: string }
   /** Level 5: a spell learnt in the mage tower of an own settlement, cast in a battle by the active hero, cast on the map in the hero's turn. */
   | { type: 'kingdomLearn'; settlementId: string; spell: SpellId }
-  | { type: 'battleSpell'; spell: SpellId; targetId?: string }
+  | { type: 'battleSpell'; spell: SpellId; targetId?: string; /** Zew Wiatru: where the ally lands (optional: without it the engine chooses). */ cell?: HexKey }
   | { type: 'mapSpell'; spell: SpellId }
   /** Level 5: a commander hired in the tavern of an own settlement, and a fallen commander bought back there. */
   | { type: 'kingdomHire'; settlementId: string; unitId: string }

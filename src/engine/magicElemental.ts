@@ -16,22 +16,39 @@ const E = ELEM;
 /** Distance between two units counted from their nearest cells (a big unit has two). */
 const dist = (a: BattleUnit, b: BattleUnit) => unitDistance(a, b);
 
+/** The enemies a Zew Wiatru lands against: the ones on the field the caster sees (no mirages). */
+export const windFoes = (state: GameState, hero: BattleUnit): BattleUnit[] => livingUnits(state.battle!).filter((u) => u.side !== hero.side && u.pos && !u.status.mirage);
+
+/** Free cells at most ELEM.windCallRange from the hero that the ally fits on (and with an enemy on the field): where Zew Wiatru may land it. */
+function windCandidates(state: GameState, ally: BattleUnit, hero: BattleUnit, foes: BattleUnit[]): HexKey[] {
+  const b = state.battle!;
+  if (!foes.some((e) => e.pos)) return [];
+  const from = parseKey(hero.pos!);
+  return layoutCells(b).filter((k) => !(distance(from, parseKey(k)) > ELEM.windCallRange || b.obstacles.includes(k) || (unitAt(b, k) && unitAt(b, k) !== ally) || !fitsAt(state, ally, k)));
+}
+
 /**
- * Zew Wiatru (author 3.12): where the ally lands. A free cell at most ELEM.windCallRange from the hero; next to an enemy when one is in reach (the
- * enemy with the most Atak for its Życie first, the glass cannon), else as near to the nearest enemy as it can get. Ties: nearer to where the ally
- * stood, then the cell's key. The engine picks it (the spell has one target); a choice of the cell on screen comes with the experimental magic.
+ * The cells a player may choose for Zew Wiatru (the cells windLanding picks from, without the one the ally already stands on): none when the ally
+ * cannot be moved. Choosing one on screen is optional for the engine: an action without a cell falls back to windLanding (bots, simulations).
+ */
+export function windCells(state: GameState, ally: BattleUnit, hero: BattleUnit, foes: BattleUnit[] = windFoes(state, hero)): HexKey[] {
+  if (!hero.pos || !canBeMoved(state, ally) || ally.status.steadfast) return [];
+  return windCandidates(state, ally, hero, foes).filter((k) => k !== ally.pos);
+}
+
+/**
+ * Zew Wiatru (author 3.12): where the ally lands when the caster does not choose. A free cell at most ELEM.windCallRange from the hero; next to an
+ * enemy when one is in reach (the enemy with the most Atak for its Życie first, the glass cannon), else as near to the nearest enemy as it can get.
+ * Ties: nearer to where the ally stood, then the cell's key. The engine picks it for bots; a human chooses the cell on screen (windCells).
  */
 export function windLanding(state: GameState, ally: BattleUnit, hero: BattleUnit, foes: BattleUnit[]): HexKey | null {
-  const b = state.battle!;
   const from = parseKey(hero.pos!);
   const here = ally.pos ? parseKey(ally.pos) : from;
   const worth = (e: BattleUnit) => unitAttackBase(e) / Math.max(1, e.hp);
   let best: { k: HexKey; score: number; near: number } | null = null;
-  for (const k of layoutCells(b)) {
-    if (distance(from, parseKey(k)) > ELEM.windCallRange || b.obstacles.includes(k) || (unitAt(b, k) && unitAt(b, k) !== ally) || !fitsAt(state, ally, k)) continue;
+  for (const k of windCandidates(state, ally, hero, foes)) {
     const cell = parseKey(k);
     const gaps = foes.filter((e) => e.pos).map((e) => ({ e, d: Math.min(...cellsOf(e).map((c) => distance(cell, parseKey(c)))) }));
-    if (!gaps.length) continue;
     const next = gaps.filter((g) => g.d === 1);
     // Next to an enemy: 1000 + the best glass cannon's worth; otherwise minus the distance to the nearest enemy.
     const score = next.length ? 1000 + Math.max(...next.map((g) => worth(g.e))) : -Math.min(...gaps.map((g) => g.d));
@@ -57,7 +74,7 @@ const attackRoom = (state: GameState, u: BattleUnit) => Math.max(0, unitAttackBa
 const holds = (state: GameState, u: BattleUnit) => resistsStatus(state, u, true) || Boolean(u.status.steadfast);
 
 /** What an experimental spell does; `caster` is the hero's unit, `target` the chosen unit (the caster for the spells without a target of their own). */
-export function castElemental(state: GameState, spell: SpellId, caster: BattleUnit, target: BattleUnit, power: number, spellName: string): void {
+export function castElemental(state: GameState, spell: SpellId, caster: BattleUnit, target: BattleUnit, power: number, spellName: string, cell?: HexKey): void {
   const b = state.battle!;
   const k = scaleOf(state);
   const hk = hpScaleOf(state);
@@ -185,12 +202,12 @@ export function castElemental(state: GameState, spell: SpellId, caster: BattleUn
       if (E.gustDamage) hit(target, E.gustDamage + power);
       break;
     case 'windCall': {
-      const cell = caster.pos && canBeMoved(state, target) && !target.status.steadfast ? windLanding(state, target, caster, foes) : null;
-      if (!cell) {
+      const landing = caster.pos && canBeMoved(state, target) && !target.status.steadfast ? (cell && windCells(state, target, caster, foes).includes(cell) ? cell : windLanding(state, target, caster, foes)) : null;
+      if (!landing) {
         log(state, 'ability', `${unitName(target)} nie może przylecieć z wiatrem.`);
         break;
       }
-      placeUnit(state, target, cell);
+      placeUnit(state, target, landing);
       stepOnFields(state, target);
       break;
     }

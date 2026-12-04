@@ -4,7 +4,7 @@
 
 import { UNITS, type TeamId } from './data';
 import { battleFx, cellsOf, checkBattleEnd, dealDamage, endActivation, hpScaleOf, livingUnits, resistsStatus, scaleOf, unitAttackBase, unitDistance } from './battle';
-import { distance, parseKey } from './hex';
+import { distance, parseKey, type HexKey } from './hex';
 import { levelOf } from './growth';
 import { log } from './log';
 import { revealAround } from './map';
@@ -12,7 +12,7 @@ import type { BattleUnit, GameState, HeroState, SpellFx } from './types';
 import { specialtyOf, typeMana } from './heroTypes';
 import { ELEM, ELEMENTAL_SPELLS, ELEMENTAL_VALUE, OLD_SPELL_SCHOOLS, towerSchoolsOf, type ElementalSpellId, type School } from './spellsElemental';
 import { gearMagic } from './artifactsElemental';
-import { botElemental, castElemental, mapElemental } from './magicElemental';
+import { botElemental, castElemental, mapElemental, windCells } from './magicElemental';
 
 export type SpellId = 'bolt' | 'mend' | 'slow' | 'stoneskin' | 'fireball' | 'haste' | 'vision' | 'portal' | 'quicken' | 'thunder' | 'curse' | 'shield' | 'inspire' | ElementalSpellId;
 
@@ -277,7 +277,7 @@ export function spellPreview(state: GameState, spell: SpellId, target: BattleUni
 }
 
 /** The active hero casts a spell in the battle: once per activation, before or after its move and attack. */
-export function battleSpell(state: GameState, spell: SpellId, targetId?: string): void {
+export function battleSpell(state: GameState, spell: SpellId, targetId?: string, cell?: HexKey): void {
   const b = state.battle!;
   const act = b.activation!;
   if (!castableInBattle(state).includes(spell)) {
@@ -289,6 +289,8 @@ export function battleSpell(state: GameState, spell: SpellId, targetId?: string)
   const hero = state.heroes[act.unitId];
   const picked = targetId ? b.units[targetId] : undefined;
   if (!picked || !spellTargets(state, spell).some((u) => u.id === picked.id)) throw new Error('Wybierz właściwy cel czaru.');
+  // Zew Wiatru: the landing cell is the caster's choice (without one the engine picks it); it must be one the spell could pick.
+  if (cell !== undefined && (spell !== 'windCall' || !windCells(state, picked, b.units[act.unitId]).includes(cell))) throw new Error('Wybierz właściwe pole lądowania.');
   const def = spend(state, hero, spell);
   if (act.spell) (b.secondCast ??= []).push(hero.id);
   act.spell = true;
@@ -317,7 +319,7 @@ export function battleSpell(state: GameState, spell: SpellId, targetId?: string)
     if (picked.gear.spellDampen) power = Math.max(0, power - picked.gear.spellDampen);
   }
   if (def.experimental) {
-    castElemental(state, spell, caster, target, power, def.name);
+    castElemental(state, spell, caster, target, power, def.name, cell);
     return afterCast(state, hero, spell);
   }
   switch (spell) {
