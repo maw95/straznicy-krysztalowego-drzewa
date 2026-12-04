@@ -664,6 +664,8 @@ export interface Activation {
   moat?: boolean;
   /** Szalony Skok: the unit has leaped in this activation (its blow is harder). */
   leaped?: true;
+  /** Widmowa Szarża: the Rider has passed through units in this activation (his blow is the charge). */
+  ghosted?: true;
   /** The activation was lost (a stunned or frozen unit): nothing of the unit's end-of-activation effects fires. */
   skipped?: true;
   /** Lot ze Skrzydłem: the ally the Rok carries on its move in this activation. */

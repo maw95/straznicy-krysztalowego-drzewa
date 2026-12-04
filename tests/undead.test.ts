@@ -3,12 +3,13 @@
 import { describe, expect, it } from 'vitest';
 import { applyAction, createGame } from '../src/engine/game';
 import { ABILITY, FACTION_HEROES, supportTier } from '../src/engine/data';
-import { arenaCell, attackDamage, attackTargets, dealDamage, hpScaleOf, makeBattleUnit, predictDamage, resistsStatus, scaleOf } from '../src/engine/battle';
+import { arenaCell, attackDamage, fromBehind, ghostOnlyCells, reachableCells, unitAttackBase, attackTargets, dealDamage, hpScaleOf, makeBattleUnit, predictDamage, resistsStatus, scaleOf } from '../src/engine/battle';
 import { assignSlots, teamsOf } from '../src/engine/teams';
+import { neighborKeys } from '../src/engine/hex';
 import { fallenSupports, raiseUnit, riseChoices } from '../src/engine/primitives';
 import { healPrice } from '../src/engine/kingdom';
 import { manaOf } from '../src/engine/magic';
-import { DEFAULT_RULES, type GameState, type SetupOptions } from '../src/engine/types';
+import { DEFAULT_RULES, type BattleUnit, type GameState, type SetupOptions } from '../src/engine/types';
 import { activation, battleFixture, playOut, setup } from './helpers/engine';
 
 type U = [id: string, side: 'dawn' | 'horde', col: number, half: number, hp?: number];
@@ -19,6 +20,12 @@ function fight(units: U[], over: Partial<NonNullable<GameState['battle']>> = {},
   return battleFixture(s, units.map(([id, side, col, half, hp]) => ({ id, side, col, half, hp })), over);
 }
 const at = (s: GameState, id: string) => s.battle!.units[id];
+/** `u` standing on `cell` (a copy, to ask whether a blow would come from behind). */
+const withAt = (s: GameState, u: BattleUnit, cell: string): GameState => {
+  const c = structuredClone(s);
+  c.battle!.units[u.id].pos = cell;
+  return c;
+};
 /** Lays a unit down as a fallen one (it keeps no cell). */
 const fall = (s: GameState, id: string) => {
   const u = at(s, id);
@@ -394,6 +401,61 @@ describe('abilities of the units', () => {
     for (const id of ['barrowKing', 'lanternWraith', 'headlessKnight', 'bellKeeper', 'wardCaptain', 'spectralArcher', 'penitentMonk', 'skeletonSpear', 'boneDragon']) {
       expect(makeBattleUnit(id, 'dawn').alive).toBe(true);
     }
+  });
+});
+
+describe('Widmowa Szarża: the Rider passes through units', () => {
+  /** The Rider (size 2) hemmed in by five allies, a bear a few cells ahead; units are placed by cell key. */
+  const hemmed = () => {
+    const s = fight([['headlessKnight', 'dawn', 4, 8], ['skeletonSpear', 'dawn', 0, 0], ['lich', 'dawn', 0, 0], ['willOWisp', 'dawn', 0, 0], ['penitentShade', 'dawn', 0, 0], ['hauntedArmor', 'dawn', 0, 0], ['ancientBear', 'horde', 8, 9, 99]]);
+    const b = s.battle!;
+    const knight = b.units.headlessKnight;
+    knight.tail = arenaCell(3, 7);
+    const ring = neighborKeys(knight.pos!).filter((k) => k !== knight.tail);
+    ['skeletonSpear', 'lich', 'willOWisp', 'penitentShade', 'hauntedArmor'].forEach((id, i) => { b.units[id].pos = ring[i]; });
+    return s;
+  };
+
+  it('reaches free cells beside an enemy beyond the units (never on a unit, never over an obstacle)', () => {
+    const s = hemmed();
+    const knight = at(s, 'headlessKnight');
+    const ghost = ghostOnlyCells(s, knight);
+    expect(ghost.size).toBeGreaterThan(0);
+    const occupied = new Set(Object.values(s.battle!.units).flatMap((u) => (u.pos ? [u.pos] : [])));
+    for (const k of ghost.keys()) {
+      expect(occupied.has(k)).toBe(false);
+      expect(reachableCells(s, knight).has(k)).toBe(true);
+    }
+    // Behind a wall of obstacles the same cells are shut.
+    const walled = hemmed();
+    const ring = neighborKeys(at(walled, 'headlessKnight').pos!);
+    for (const id of ['skeletonSpear', 'lich', 'willOWisp', 'penitentShade', 'hauntedArmor']) at(walled, id).pos = arenaCell(0, 0);
+    walled.battle!.obstacles = ring.filter((k) => k !== at(walled, 'headlessKnight').tail);
+    expect(ghostOnlyCells(walled, at(walled, 'headlessKnight')).size).toBe(0);
+  });
+
+  it('the move through units is followed by the charge, from behind it is stronger, and it is once per battle', () => {
+    let s = hemmed();
+    const knight = at(s, 'headlessKnight');
+    const bear = at(s, 'ancientBear');
+    const to = [...ghostOnlyCells(s, knight).keys()].find((k) => fromBehind(withAt(s, knight, k), withAt(s, knight, k).battle!.units.headlessKnight, withAt(s, knight, k).battle!.units.ancientBear)) ?? [...ghostOnlyCells(s, knight).keys()][0];
+    const hp = bear.hp;
+    s = applyAction(s, { type: 'battleMove', to });
+    expect(s.battle!.activation!.ghosted).toBe(true);
+    s = applyAction(s, { type: 'battleAttack', targetId: 'ancientBear' });
+    expect(at(s, 'headlessKnight').abilityUsed).toBe(true);
+    expect(hp - at(s, 'ancientBear').hp).toBeGreaterThanOrEqual(unitAttackBase(knight) + ABILITY.spectralBonus);
+    // Used up: no more cells beyond units.
+    expect(ghostOnlyCells(s, at(s, 'headlessKnight')).size).toBe(0);
+  });
+
+  it('does not pass through units once the charge is spent, nor with a rooted Rider', () => {
+    const spent = hemmed();
+    at(spent, 'headlessKnight').abilityUsed = true;
+    expect(ghostOnlyCells(spent, at(spent, 'headlessKnight')).size).toBe(0);
+    const rooted = hemmed();
+    at(rooted, 'headlessKnight').status.rootedNext = true;
+    expect(ghostOnlyCells(rooted, at(rooted, 'headlessKnight')).size).toBe(0);
   });
 });
 

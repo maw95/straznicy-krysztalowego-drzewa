@@ -22,7 +22,7 @@ register({
   // abilities
   'Wezwanie z Kurhanu': 'Call from the Barrow', 'Raz na bitwę: poległy pomocnik wstaje na sąsiednim polu z połową Ż.': 'Once per battle: a fallen support stands up on a neighbouring cell with half its HP.',
   'Zgaszone Światło': 'Snuffed Light', 'Raz na bitwę: trafiony cel ma −{0} A przy następnym ataku, a bohater wroga traci {1} many.': "Once per battle: the target hit has −{0} ATK in its next attack, and the enemy hero loses {1} mana.",
-  'Widmowa Szarża': 'Spectral Charge', 'Raz na bitwę: cios z bonusem +{0} A, a od tyłu jeszcze +{1} A.': 'Once per battle: a blow with a bonus of +{0} ATK, and from behind another +{1} ATK.',
+  'Widmowa Szarża': 'Spectral Charge', 'Raz na bitwę: przenika przez jednostki (nie przez przeszkody) i uderza z bonusem +{0} A, a od tyłu jeszcze +{1} A.': 'Once per battle: passes through units (not obstacles) and strikes with a bonus of +{0} ATK, and from behind another +{1} ATK.',
   'Dzwon Zaduszny': 'All Souls\' Bell', 'Raz na bitwę: sąsiedni wrogowie mają −{0} S w swojej następnej aktywacji.': 'Once per battle: neighbouring enemies have −{0} SPD in their next activation.',
   'Kości Wracają': 'Bones Return', 'Raz na bitwę: po śmierci składa się na końcu rundy z {0} Ż.': 'Once per battle: after its death it puts itself together at the end of the round with {0} HP.',
   'Zwodzenie': 'Misleading', 'Zwodnicza Strzała': 'Deceptive Arrow',

@@ -264,6 +264,43 @@ export function walkSearch(state: GameState, u: BattleUnit, leaping = canLeap(st
 /** Skok po Turniach: the unit walks through obstacles and units (it cannot stop on them), except over the walls of a siege. */
 export const canLeap = (state: GameState, u: BattleUnit): boolean => abilityOf(u) === 'mountainLeap' && abilityActive(state) && !state.battle?.siege && !isLarge(state, u);
 
+/** Widmowa Szarża (Bezgłowy Jeździec): the charge is ready (once per battle, not in a siege). */
+export const ghostReady = (state: GameState, u: BattleUnit): boolean =>
+  abilityOf(u) === 'spectralCharge' && abilityActive(state) && !u.abilityUsed && !u.status.rootedNext && !state.battle?.siege && !state.battle?.duel;
+
+/**
+ * Widmowa Szarża: the cells the Rider reaches only by passing through units (allies and enemies; never obstacles), with the steps used. He stops on a free cell
+ * (a large unit needs room for its tail there) next to an enemy, so the blow that follows can land; cells the ordinary walk reaches are not listed.
+ */
+export function ghostOnlyCells(state: GameState, u: BattleUnit): Map<HexKey, number> {
+  const out = new Map<HexKey, number>();
+  const b = state.battle!;
+  if (!u.pos || !ghostReady(state, u)) return out;
+  const range = moveRange(u);
+  const obstacles = obstacleSet(b);
+  const units = occupancy(b, u);
+  const walk = walkSearch(state, u).dist;
+  const large = isLarge(state, u);
+  const foes = enemiesOf(b, u).flatMap(cellsOf);
+  const dist = new Map<HexKey, number>([[u.pos, 0]]);
+  const queue = [u.pos];
+  for (let head = 0; head < queue.length; head++) {
+    const cur = queue[head];
+    const d = dist.get(cur)!;
+    if (d >= range) continue;
+    for (const n of neighborKeys(cur)) {
+      if (!inLayout(b, n) || dist.has(n) || obstacles.has(n)) continue;
+      dist.set(n, d + 1);
+      queue.push(n);
+    }
+  }
+  for (const [k, d] of dist) {
+    if (d === 0 || units.has(k) || walk.has(k) || (large && tailOptions(b, u, k, units).length === 0)) continue;
+    if (foes.some((c) => adjacent(c, k))) out.set(k, d);
+  }
+  return out;
+}
+
 /** Taran (Kozioł Taranowy): the blow is charged when the unit has run at least this far in this activation. */
 export const ramCharged = (state: GameState, u: BattleUnit): boolean => {
   const act = state.battle?.activation;
@@ -294,6 +331,8 @@ export function reachableCells(state: GameState, u: BattleUnit): Map<HexKey, num
   for (const [k, d] of walked.dist) if (d > 0 && !occupant(k) && !obstacles.has(k) && roomy(k)) out.set(k, d);
   // Szalony Skok adds the cells within the leap's range that the walk does not reach.
   for (const k of leapOnlyCells(state, u)) out.set(k, distance(parseKey(u.pos), parseKey(k)));
+  // Widmowa Szarża: and the cells beyond units, next to an enemy.
+  for (const [k, d] of ghostOnlyCells(state, u)) out.set(k, d);
   return out;
 }
 
@@ -1484,6 +1523,12 @@ export function battleMove(state: GameState, to: HexKey, tail?: HexKey) {
     leapt = true;
     log(state, 'ability', `${unitName(u)} skacze ponad wszystkim (${UNITS[u.defId].abilityName}).`);
   }
+  // Widmowa Szarża: the Rider passes through the units in his way; the blow after it is the charge.
+  if (ghostOnlyCells(state, u).has(to)) {
+    act.ghosted = true;
+    leapt = true;
+    log(state, 'ability', `${unitName(u)} przenika przez jednostki (${UNITS[u.defId].abilityName}).`);
+  }
   // Sidła: a walker stops on the first cell of its way that holds a trap of the enemy (it ends its move there, and the trap goes off); a flyer, a leap and a hop only meet the one they land on.
   if (b.ground?.length && !leapt && !b.duel) {
     const path = movePath(state, u, to);
@@ -1603,6 +1648,8 @@ export function battleAttack(state: GameState, targetId: string, useAbility: boo
   const legal = throwing ? throwTargets(state, u) : attackTargets(state, u);
   if (!target || !legal.some((t) => t.id === targetId)) throw new Error('Nieprawidłowy cel ataku.');
   if (useAbility && ab === 'daggerThrow' && !throwing) throw new Error('Sztyletem rzuca się we wroga, który nie stoi obok.');
+  // The charge after the Rider went through the units is the blow of his ability.
+  if (act.ghosted && ab === 'spectralCharge' && !u.abilityUsed) useAbility = true;
   const canUse = useAbility && !u.abilityUsed && abilityActive(state) && ATTACK_ABILITIES.includes(ab) && (ab !== 'ramBlow' || ramCharged(state, u));
   if (useAbility && !canUse) throw new Error('Zdolność jest niedostępna.');
 
