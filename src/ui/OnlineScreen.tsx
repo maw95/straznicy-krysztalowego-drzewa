@@ -156,7 +156,7 @@ function Home({ intent, preset, session, onSignOut, onLocalGame, links }: { inte
   }, [room, user.id, session]);
 
   return (
-    <div style={{ position: 'relative', width: '100%', maxWidth: 1300, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
+    <div style={{ position: 'relative', width: '100%', maxWidth: 1300, flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
       <div style={{ display: 'flex', gap: 14, alignItems: 'center', fontSize: 17, flexWrap: 'wrap', justifyContent: 'center' }}>
         <span>
           Zalogowano jako <b style={{ color: '#F3D27A' }}>{user.nick}</b>
@@ -254,7 +254,7 @@ function Home({ intent, preset, session, onSignOut, onLocalGame, links }: { inte
               </div>
             </div>
           </Frame>
-          <Frame className="side" style={{ width: 'min(360px, 94vw)', flex: 'none' }} innerClass="slate" innerStyle={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 10, height: '100%' }}>
+          <Frame className="side" style={{ width: 'min(360px, 94vw)', flex: 'none' }} innerClass="slate scroll" innerStyle={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 10, height: '100%' }}>
             <PlayersOnline session={session} online={online} />
             <ChatBox title="Czat ogólny" messages={online.generalChat} onSend={(text) => session.send({ type: 'generalChat', text })} />
           </Frame>
@@ -520,7 +520,7 @@ function RoomLobby({ session, room, me, online }: { session: OnlineSession; room
           )}
         </div>
       </Frame>
-      <Frame style={{ width: 'min(340px, 94vw)', flex: 'none' }} innerClass="slate" innerStyle={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 10, height: '100%' }}>
+      <Frame style={{ width: 'min(340px, 94vw)', flex: 'none' }} innerClass="slate scroll" innerStyle={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 10, height: '100%' }}>
         <div className="lbl">W pokoju</div>
         {room.members.map((m) => (
           <div key={m.id} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 17 }}>

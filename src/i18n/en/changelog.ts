@@ -4,6 +4,10 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Gra online: pokój przy stole przewija się, gdy miejsc jest dużo (6, 8 graczy) i nie mieszczą się na ekranie. Panele boczne też się przewijają.":
+    "Online game: the room's table now scrolls when there are many seats (6, 8 players) that do not fit on the screen. The side panels scroll too.",
+  "Gra online: miejsca przy stole w pokoju wyglądają jak w grze lokalnej. Frakcję wybierasz herbami, bohatera portretami, a poziom bota zwierzętami, zamiast listy rozwijanej.":
+    "Online game: the seats at the table in a room look like in the local game. You pick the faction by crest, the hero by portrait and the bot level by animal, instead of a drop-down list.",
   "Ekspedycja: grasz dowolnym bohaterem dowolnej frakcji (wszyscy, także Dzielna Kaczka, są dostępni od razu). Na każdym etapie stajesz przeciw losowej innej frakcji niż Twoja (nigdy tej samej dwa razy z rzędu), a ostatni etap to boss: przywódca wylosowanej frakcji. Wybór bohatera jest pogrupowany według frakcji.": "Roguelike Run: you play any hero of any faction (all of them, the Brave Duck too, are open from the start). At every stage you face a random faction other than yours (never the same one twice in a row), and the last stage is a boss: the leader of the drawn faction. The choice of hero is grouped by faction.",
   "Zasady i karty: nowa zakładka „Czary” ze wszystkimi czarami, pogrupowanymi według kręgów (ikona, koszt many, czy rzuca się je w bitwie czy na mapie, działanie), oraz skąd się je bierze i jak działa mana.": "Rules and cards: a new “Spells” tab with all the spells, grouped by circle (icon, mana cost, whether they are cast in battle or on the map, effect), and where they come from and how mana works.",
   "Spowolnienie działa dłużej: wróg ma −2 do Szybkości w tej i w dwóch następnych rundach bitwy (wcześniej tylko w następnej aktywacji), więc rusza się też później w kolejce; ponowny czar odnawia czas.": "Slow lasts longer: the enemy has −2 Speed in this and the next two battle rounds (before: only in its next activation), so it also acts later in the order; a new cast renews the time.",
