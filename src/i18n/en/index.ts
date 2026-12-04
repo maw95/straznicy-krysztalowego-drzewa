@@ -12,6 +12,7 @@ import './free';
 import './sands';
 import './swarm';
 import './tides';
+import './elemental';
 import './lore';
 import './dwellings';
 import './names';
