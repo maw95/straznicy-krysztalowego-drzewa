@@ -161,6 +161,9 @@ function CardArt({ src, alt, box, crop }: { src: string; alt: string; box: CSSPr
   );
 }
 
+/** Units whose card art in the printed board edition is the older, brighter picture (public/assets/cards/art_board/); the digital game uses the new one. */
+const BOARD_ART = new Set(['goblinShaman', 'caveSpider', 'shadowBat']);
+
 /** Role plate: the Horde has its own names for heroes and supports (the rules call them all heroes and supports). */
 const ROLE = { hero: 'Bohater', support: 'Pomocnik', neutral: 'Strażnik' } as const;
 const HORDE_ROLE = { hero: 'Wódz', support: 'Poplecznik', neutral: 'Strażnik' } as const;
@@ -221,7 +224,7 @@ export const ArenaCardsContext = createContext<boolean | 3 | 6>(false);
  * (engine `bonusTier`), so the cards show what the battle uses. */
 export const BonusShareContext = createContext<Partial<Record<string, { share: number; tier?: string }>>>({});
 
-export function UnitCard({ unitId, width = 300, hp, attack, speed, duel = false, digital: digitalProp }: { unitId: string; width?: number; hp?: number; attack?: number; speed?: number; duel?: boolean; /** The digital edition's Życie, Atak and Szybkość (where they differ from the printed card). */ digital?: boolean }) {
+export function UnitCard({ unitId, width = 300, hp, attack, speed, duel = false, digital: digitalProp, boardArt = false }: { unitId: string; width?: number; hp?: number; attack?: number; speed?: number; duel?: boolean; /** The digital edition's Życie, Atak and Szybkość (where they differ from the printed card). */ digital?: boolean; /** The printed board edition: the Horde's first three helpers keep their old art there (BOARD_ART). */ boardArt?: boolean }) {
   const inDigitalGame = useContext(DigitalCardsContext);
   const [statScale, hpScale] = useScales();
   const inArena = useContext(ArenaCardsContext);
@@ -246,7 +249,7 @@ export function UnitCard({ unitId, width = 300, hp, attack, speed, duel = false,
   return (
     <div className="card-sheen" style={{ position: 'relative', width, height: CARD_H * scale, flex: 'none', filter: 'drop-shadow(0 14px 20px rgba(0,0,0,0.6))', ...(card ? { borderRadius: 12 * scale, boxShadow: `0 0 0 ${Math.max(2, 4 * scale)}px ${DUEL_BLUE}` } : {}) }}>
       <div style={{ position: 'absolute', left: 0, top: 0, width: FRAME_W, height: CARD_H, overflow: 'hidden', transform: `scale(${scale})`, transformOrigin: '0 0', fontFamily: "'Crimson Pro', Georgia, serif" }}>
-        <CardArt src={asset(`cards/art/${artId(unitId)}.jpg`)} alt={def.name} box={at(L.art)} crop={CARD_CROPS[artId(unitId)]} />
+        <CardArt src={asset(`cards/${boardArt && BOARD_ART.has(unitId) ? 'art_board' : 'art'}/${artId(unitId)}.jpg`)} alt={def.name} box={at(L.art)} crop={boardArt && BOARD_ART.has(unitId) ? undefined : CARD_CROPS[artId(unitId)]} />
         <img src={asset(`cards/frames/${L.file}.png`)} alt="" style={{ position: 'absolute', left: X(0), top: Y(0), width: FRAME_W * kx, height: SRC_H * ky }} />
 
         <div style={{ ...at(L.name), ...centered, fontWeight: 800, fontSize: nameSize, lineHeight: 1, color: '#20160C', whiteSpace: 'nowrap', letterSpacing: '0.01em' }}>{def.name}</div>

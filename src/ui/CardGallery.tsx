@@ -19,7 +19,7 @@ export function CardGallery() {
         return id in ITEMS ? (
           <TreasureCard key={id} kind={id as ItemKind} width={width} />
         ) : (
-          <UnitCard key={id} unitId={unitId} width={width} duel={variant === 'duel'} />
+          <UnitCard key={id} unitId={unitId} width={width} duel={variant === 'duel'} boardArt />
         );
       })}
     </div>

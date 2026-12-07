@@ -119,7 +119,7 @@ export const CARD_CROPS: Record<string, [number, number, number]> = {
   otterSmuggler: [0.36, 0.21, 0.42],
   passWarden: [0.442, 0.349, 0.51],
   pearlPriestess: [0.43, 0.245, 0.45],
-  pegasus: [0.631, 0.5, 1.0],
+  pegasus: [0.5, 0.5, 1.0],
   penitentMonk: [0.301, 0.589, 0.802],
   pincer: [0.547, 0.5, 1.0],
   planetnik: [0.478, 0.276, 0.552],
