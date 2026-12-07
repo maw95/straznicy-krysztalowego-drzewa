@@ -4,6 +4,10 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Karty Pegaza: kadr z szerszym niebem, głowa nie chowa się już pod sztandarem frakcji. Wersja planszowa: pomocnicy Hordy (Goblin Szaman, Pająk Jaskiniowy, Nietoperz Cienia) wracają na kartach do starych, jaśniejszych portretów; gra cyfrowa zostaje przy nowych.":
+    "Pegasus cards: a crop with more sky, so the head no longer hides under the faction banner. Board edition: the Horde's helpers (Goblin Shaman, Cave Spider, Shadow Bat) go back to the old, brighter portraits on the cards; the digital game keeps the new ones.",
+  "Rozmiary w bitwie (zgłoszenia testera): Opancerzony Niedźwiedź nieco mniejszy, Wół Piżmowy większy, Pogromca Olbrzymów wyraźnie większy (jego wysoka włócznia robiła z niego małą figurkę).":
+    "Battle sizes (tester reports): the Armored Bear is a little smaller, the Musk Ox bigger, and the Giant Slayer clearly bigger (his tall spear made the figure look small).",
   "Podgląd zasięgu po Ctrl: strzelec ma na niebiesko pola, do których może dojść, a na czerwono resztę swojej linii strzału (bez nakładania się kolorów).":
     "Reach preview with Ctrl: a shooter has the cells it can walk to in blue and the rest of its line of fire in red (the colours no longer overlap).",
   "Cel Boss: pokonanie komputerowych rywali nie kończy już gry. Kto został, musi jeszcze pokonać Bossa; remis jest tylko wtedy, gdy polegną wszyscy bohaterowie wszystkich stron.":
