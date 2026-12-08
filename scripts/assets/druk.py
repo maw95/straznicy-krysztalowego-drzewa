@@ -14,7 +14,7 @@ import os
 import re
 import shutil
 import sys
-from PIL import Image, ImageChops, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import arenas  # noqa: E402
@@ -204,20 +204,28 @@ def terrain_costs():
     return {k: (None if v == 'null' else int(v)) for k, v in re.findall(r'(\w+):\s*(\d+|null)', block)}
 
 
-def cost_badge(d, cx, cy, cost):
-    """A small round badge near the bottom corner of the tile: the move cost, or a red cross on a tile no one may enter
-    (the same look as the badges in the rulebook)."""
-    r = mm(2.9)
-    by = cy + mm(TILE_H) // 2 - mm(6.4)
-    no = cost is None
-    fill, edge, ink = ((246, 212, 212), (139, 34, 56), (139, 34, 56)) if no else ((255, 243, 207), (138, 104, 40), (58, 42, 26))
-    d.ellipse((cx - r, by - r, cx + r, by + r), fill=fill, outline=edge, width=mm(0.35))
-    if no:
-        k = mm(1.25)
-        for a, b in (((cx - k, by - k), (cx + k, by + k)), ((cx - k, by + k), (cx + k, by - k))):
-            d.line((a, b), fill=ink, width=mm(0.55))
-    else:
-        d.text((cx, by + mm(0.15)), str(cost), fill=ink, font=font(3.7, SERIF), anchor='mm')
+def cost_badge(im, cx, cy, cost):
+    """The move cost near the bottom corner of the tile: a small gold numeral like the gold of the tile frame, or a thin
+    red-gold cross on a tile no one may enter; a soft dark halo keeps it readable on snow as well as on lava."""
+    by = cy + mm(TILE_H) // 2 - mm(4.6)
+    gold, cross_ink, dark = (240, 211, 138), (226, 120, 100), (40, 26, 12)
+
+    def draw(d, ox, oy, ink, cross):
+        x, y = cx - ox, by - oy
+        if cost is None:
+            k = mm(1.0)
+            d.line((x - k, y - k, x + k, y + k), fill=cross, width=mm(0.5))
+            d.line((x - k, y + k, x + k, y - k), fill=cross, width=mm(0.5))
+        else:
+            d.text((x, y), str(cost), fill=ink, font=font(3.2, SERIF), anchor='mm')
+
+    s = mm(10)  # the halo is made on a small patch round the mark, not on the whole sheet
+    ox, oy = cx - s // 2, by - s // 2
+    halo = Image.new('L', (s, s), 0)
+    draw(ImageDraw.Draw(halo), ox, oy, 255, 255)
+    halo = halo.filter(ImageFilter.MaxFilter(15)).filter(ImageFilter.GaussianBlur(mm(0.7))).point(lambda v: v * 235 // 255)
+    im.paste(Image.new('RGB', (s, s), dark), (ox, oy), halo)
+    draw(ImageDraw.Draw(im), 0, 0, gold, cross_ink)
 
 
 def tile_sheets():
@@ -246,7 +254,7 @@ def tile_sheets():
                 p = pieces[name]
                 f.paste(p, (cx - p.width // 2, cy - p.height // 2), p)
                 df.polygon(hex_points(cx, cy, mm(TILE_W), mm(TILE_H)), outline=(255, 255, 255), width=2)
-                cost_badge(df, cx, cy, costs[name.rsplit('_', 1)[0]])
+                cost_badge(f, cx, cy, costs[name.rsplit('_', 1)[0]])
             fronts.append(f)
             if back:
                 b = page(f'Kafelki mapy 50 mm — rewersy, {label}, w lustrze awersów', n, total)
