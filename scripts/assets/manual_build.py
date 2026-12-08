@@ -724,7 +724,10 @@ sheet(f'''<div class="eyebrow">Rozdział 15</div><h1>Arena — szybka bitwa</h1>
 
 # 16. Cheat sheet
 chapter('16', 'Ściągawka', 'cheat')
-cheat = MD[MD.index('## 16. Ściągawka'):]
+# Chapter 16 ends at the next chapter: the digital-only chapters 17+ follow it in INSTRUKCJA.md.
+cheat_start = MD.index('## 16. Ściągawka')
+cheat_end = MD.find('\n## ', cheat_start + 1)
+cheat = MD[cheat_start:cheat_end if cheat_end > 0 else len(MD)]
 cps = [md_inline(p.strip()).replace('\n', '<br>') for p in cheat.split('\n\n')[1:] if p.strip() and not p.startswith('---') and not p.startswith('>')]
 # The cheat sheet has numbered parts ("**1. Cel gry**"): each becomes a card; parts 1–3, 4–5
 # and the rest with the closing words each fill a page.
@@ -738,7 +741,7 @@ for p in cps:
     else:
         groups.append(('', [p]))
 card = lambda title, ps: f'<div class="card cheat" style="margin-bottom:2.4mm"><h3>{title}</h3>' + ''.join(f'<p>{x}</p>' for x in ps) + '</div>'
-ending = md_inline(re.search(r'> 🌳 \*(.+)\*', cheat).group(1))
+ending = md_inline(re.findall(r'> 🌳 \*(.+)\*', MD)[-1])  # the closing words: the last quote of the file
 sheet(f'''<div class="eyebrow">Rozdział 16</div><h1>Ściągawka</h1>
 {''.join(card(t, ps) for t, ps in groups[:3])}
 ''', left='Rozdział 16', right='Ściągawka', foot='Ściągawka', key='cheat')
