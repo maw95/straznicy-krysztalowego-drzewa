@@ -42,7 +42,7 @@ Z zapasem na pomyłki kupcie 50–60 arkuszy fotograficznego na egzemplarz (ilo�
 ## Krok 0. Zanim zaczniesz (15 min)
 
 - [ ] **Zmierz segregator** (szerokość × wysokość × grzbiet) — od niego zależy wnętrze pudełka (krok 8).
-- [ ] **Drukarka: HP DeskJet 2545** (atramentowa, wkłady HP 301 / 301XL) — papier fotograficzny do drukarek
+- [ ] **Drukarka: HP DeskJet Ink Advantage 2545** (atramentowa, wkłady HP 650) — papier fotograficzny do drukarek
       **atramentowych**. Druk dwustronny instrukcji ręcznie (najpierw strony nieparzyste, potem odwrócony stos).
 - [ ] **Wydruk próbny:** wydrukuj **jedną** stronę z `06_kafelki_mapy_awersy.pdf` na zwykłym papierze.
       W ustawieniach druku: **skala 100% / „rozmiar rzeczywisty”**, nigdy „dopasuj do strony”.

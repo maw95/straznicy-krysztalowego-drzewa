@@ -3,7 +3,7 @@
 Stan na 19.11.2026. Figurki, kryształy, znacznik rundy, tor rund, krążki znaczników i krople obrażeń są **zlecone do druku 3D**,
 więc tu ich nie ma. Ta lista obejmuje papier, tusz, tekturę, kleje i narzędzia do pozostałych elementów
 (instrukcja w segregatorze, karty, kafelki, plansza areny, naklejki, kość) oraz drewniane pudełka.
-Drukarka: **HP DeskJet 2545** (atramentowa, A4, druk jednostronny — dwustronny ręcznie, przez odwrócenie kartek).
+Drukarka: **HP DeskJet Ink Advantage 2545** (seria 2540; atramentowa, wkłady **HP 650**, A4, druk jednostronny — dwustronny ręcznie, przez odwrócenie kartek).
 
 **Już są u autora:** laminator A4 i ok. 70 folii do laminowania, segregatory z wbudowanymi koszulkami, drewniane kostki do kości, nóż z łamanym ostrzem i ostrza, wiertarka (brakuje tylko otwornicy), 24 arkusze papieru foto 10 × 15 cm (lub 9 × 13).
 Mały papier foto nie pasuje do plików do druku (wszystkie są na A4) — przyda się na wydruki próbne kolorów albo
@@ -11,7 +11,7 @@ do sprawdzenia, ile tuszu schodzi na pełny zadruk.
 
 **Decyzje (18–19.11.2026):** kafelki i arena klejone **klejem Wikol** (na mokro, cienko, z dociśnięciem na noc), karty — **jedną
 puszką kleju kontaktowego w sprayu**; instrukcja na zwykłym papierze, wpinana w segregatory z wbudowanymi koszulkami (już są,
-więc nowych segregatorów nie kupujemy); tusz dolewany z butelek do wkładów HP 301; sklejka i dna z sklejka-krakow.pl (cięcie gratis);
+więc nowych segregatorów nie kupujemy); tusz dolewany z butelek do wkładów HP 650; sklejka i dna z sklejka-krakow.pl (cięcie gratis);
 linijka porządniejsza, z antypoślizgiem.
 
 ## Co kupić (najniższy koszt razem z dostawami)
@@ -82,7 +82,7 @@ Dlaczego tak:
   Ząbki na brzegach odetnij, fakturowaną stronę daj od spodu, pod klej. Zrób próbę otworu na ścinku.
 - **Castorama** — tylko produkty sprzedawane przez nią samą (bez dopłat za dostawę od zewnętrznych sprzedawców), odbiór w sklepie.
   Otwornica Erbauer 30 mm jest droższa od Graphite 30 mm (16 zł), ale Graphite sprzedaje zewnętrzny sprzedawca z osobną dostawą.
-- Opcjonalnie, nie wliczone: zapasowy wkład **HP 301XL kolor** (zamiennik ok. 68 zł) — dopiero gdy wkład z drukarki zacznie gubić
+- Opcjonalnie, nie wliczone: zapasowy wkład **HP 650 kolor** (cena zamiennika do sprawdzenia) — dopiero gdy wkład z drukarki zacznie gubić
   kolor mimo napełniania; segregatory z kieszenią na okładkę (Biurfol Panorama, 21 zł/szt.) — masz już segregatory z koszulkami.
 
 ## Ile czego trzeba (na 1 egzemplarz i na 3)
@@ -122,9 +122,10 @@ Resztę arkusza proszę zatrzymać.
 
 ## Tusz — jak dolewać
 
-Drukarka używa wkładów **HP 301** (czarny CH561EE, trójkolorowy CH562EE) i **HP 301XL** (CH563EE, CH564EE).
-127 pełnych arkuszy i ilustrowana instrukcja to szacunkowo **200–250 ml tuszu kolorowego** — oryginalny 301XL kolor ma
-ok. 8 ml, zamiennik ok. 20 ml, więc same wkłady byłyby bardzo drogie. Dlatego **dolewamy tusz z butelek do wkładów, które
+Drukarka używa wkładów **HP 650** (czarny CZ101AE, trójkolorowy CZ102AE; wersji XL nie ma). Tak zgłasza sama drukarka
+(8.12.2026); wcześniej błędnie zapisane tu HP 301 to wkłady zwykłej, nie „Ink Advantage”, wersji DeskJeta 2540.
+127 pełnych arkuszy i ilustrowana instrukcja to szacunkowo **200–250 ml tuszu kolorowego** — oryginalny wkład kolorowy ma
+kilka ml, więc same wkłady byłyby bardzo drogie. Dlatego **dolewamy tusz z butelek do wkładów, które
 są w drukarce** (głowica jest we wkładzie; jeden wkład zniesie kilka–kilkanaście napełnień). Dwa zestawy dają po 120 ml
 każdego koloru.
 
@@ -132,6 +133,10 @@ każdego koloru.
   znika jeden kolor, dolej tylko tej komory.
 - Napełniany wkład pokazuje „pusty” poziom tuszu — to normalne, drukarka drukuje dalej.
 - Napełniony wkład odstaw na kilka minut dyszami w dół na ręczniku papierowym; po włożeniu zrób **wyrównanie głowic**.
+- **Czarny wkład:** pod naklejką jest 5 otworów; tusz wlewa się **środkowym**, narożnych nie ruszaj. Kilka ml, powoli.
+- **Klip regeneracyjny** (bez instrukcji w zestawie): wkład wkłada się w klip tak, by gumowa podkładka z króćcem przylegała
+  do dysz; do króćca pusta strzykawka i delikatne odciągnięcie ok. 0,5 ml, aż tusz idzie równo, bez pęcherzyków.
+  Tak też odtyka się zaschnięte dysze, gdy czyszczenie głowicy z panelu drukarki nie pomaga.
 - **Nie dopuść do wyschnięcia pustego wkładu** — dolewaj, gdy kolor zaczyna blednąć, a nie po tygodniu przerwy.
 
 ## Papier w drukarce
