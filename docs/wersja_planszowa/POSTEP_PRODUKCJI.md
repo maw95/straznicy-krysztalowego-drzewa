@@ -26,7 +26,7 @@ Szczegóły „jak” są w planie, zakupy w `ZAKUPY_3_EGZEMPLARZE.md` — tu je
 ## B. Przygotowanie i próby (gdy są tusz i papier)
 
 - [x] Segregator zmierzony: 31 × 23 × 1 cm (pusty, z wbudowanymi koszulkami).
-- [ ] Napełnienie wkładu kolorowego (zestaw + klip), wyrównanie głowic.
+- [x] Napełnienie wkładów (czarny i kolorowy, zestaw + klip), wyrównanie głowic (8.12.2026).
 - [ ] Wydruk próbny na zwykłym papierze: linia 50 mm na arkuszu ma 50 mm (skala 100%).
 - [ ] Jeden arkusz kafelków na papierze foto + sklejenie Wikolem z tekturą (próba: falowanie, rozmazywanie) — noc pod książkami.
 - [ ] Jeden arkusz kart sklejony sprayem (próba: czy klej trzyma papier foto).
@@ -42,6 +42,19 @@ Szczegóły „jak” są w planie, zakupy w `ZAKUPY_3_EGZEMPLARZE.md` — tu je
 | 5. Plansza areny (druk, klejenie, zawias) | [ ] | [ ] | [ ] |
 | 6. Znaczniki, krople, kość, tor rund (po druku 3D) | [ ] | [ ] | [ ] |
 | 7. Partia próbna / kontrola kompletności | [ ] | [ ] | [ ] |
+
+### Instrukcja, egz. 1 — druk w toku (stan 8.12.2026, wieczór)
+
+Plik `do_druku/01_instrukcja_A4.pdf` (40 stron, strona 39 naprawiona 8.12), papier 190 g, druk dwustronny ręcznie.
+- **Gotowe kartki (obie strony):** 33/34, 35/36, 37/38, 39/40.
+- **Zadrukowane z jednej strony:** nieparzyste 1–15 (8 kartek) — czekają na parzyste 2–16 na odwrocie.
+- **Do zrobienia od zera:** kartki 17/18 … 31/32 (8 kartek): najpierw nieparzyste 17–31, potem parzyste 18–32.
+- Okładka wydrukowana, do przycięcia (drukarka nie drukuje dolnych 14,4 mm).
+- Przed wznowieniem: dolać **czarny do pełna** (3–4 ml starczyło na ok. 15 stron w jakości High) i kolorowy po ok. 1–1,5 ml;
+  potem dolewać co 8–10 stron. Wskaźnik poziomu po napełnieniu nie jest wiarygodny.
+- Jak drukować: kolejka `Deskjet2540` (nie automatyczna „Deskjet_2540_series…”), jakość High, optymalizacja Photo,
+  Perceptual, Fit, typ papieru Stationery. Drukarka drukuje od końca; kartki wkładać po jednej i dopychać.
+  Odwrót: czystą stroną do siebie, nagłówkiem strony nieparzystej w dół (sprawdzone na 39/40).
 
 ## G. Pomiary przed zamówieniem sklejki
 
@@ -93,6 +106,9 @@ Do rozstrzygnięcia przy rozpisce (autor woli **nie ciąć sam**, skoro cięcie 
 
 ## Dziennik
 
+- **8.12.2026** — drukarka uruchomiona: nowa kolejka `Deskjet2540`, wkłady HP 650 (nie 301) napełnione, czarny odetkany
+  klipem; zużyte rolki — kartki trzeba dopychać. Naprawiona strona 39 instrukcji (ściągawka łapała rozdziały cyfrowe).
+  Instrukcja egz. 1 w połowie — stan w sekcji C–F.
 - **1.12.2026 (wieczór)** — złożone zamówienie w sklejka-krakow.pl; półka zmieniona na 327 × 247 (tolerancja sklepu ±1%).
 
 - **1.12.2026** — wymiary z STL: najwyższa figurka 42,5 mm, więc szyny półki 48 mm nad dnem, H = 155 mm zostaje; sklejka
