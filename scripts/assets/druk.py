@@ -11,6 +11,7 @@ Usage: python3 scripts/assets/druk.py [karty] [kafelki] [arena] [znaczniki] [pud
 """
 import math
 import os
+import re
 import shutil
 import sys
 from PIL import Image, ImageChops, ImageDraw, ImageFont
@@ -196,8 +197,32 @@ def tile_slots():
     return [(mm(x0 + c * px + (px / 2 if r % 2 else 0)), mm(y0 + r * py)) for r in range(5) for c in range(3)]
 
 
+def terrain_costs():
+    """Move cost per terrain, read from TERRAIN_COST in src/engine/data.ts (None = impassable)."""
+    src = open(os.path.join(ROOT, 'src/engine/data.ts'), encoding='utf-8').read()
+    block = re.search(r'export const TERRAIN_COST[^{]*\{(.*?)\n\};', src, re.S).group(1)
+    return {k: (None if v == 'null' else int(v)) for k, v in re.findall(r'(\w+):\s*(\d+|null)', block)}
+
+
+def cost_badge(d, cx, cy, cost):
+    """A small round badge near the bottom corner of the tile: the move cost, or a red cross on a tile no one may enter
+    (the same look as the badges in the rulebook)."""
+    r = mm(2.9)
+    by = cy + mm(TILE_H) // 2 - mm(6.4)
+    no = cost is None
+    fill, edge, ink = ((246, 212, 212), (139, 34, 56), (139, 34, 56)) if no else ((255, 243, 207), (138, 104, 40), (58, 42, 26))
+    d.ellipse((cx - r, by - r, cx + r, by + r), fill=fill, outline=edge, width=mm(0.35))
+    if no:
+        k = mm(1.25)
+        for a, b in (((cx - k, by - k), (cx + k, by + k)), ((cx - k, by + k), (cx + k, by - k))):
+            d.line((a, b), fill=ink, width=mm(0.55))
+    else:
+        d.text((cx, by + mm(0.15)), str(cost), fill=ink, font=font(3.7, SERIF), anchor='mm')
+
+
 def tile_sheets():
     art = tile_art()
+    costs = terrain_costs()
     v = lambda t, n: [f'{t}_{i % 4 + 1}' for i in range(n)]
     dawn = (v('meadow', 8) + v('forest', 7) + v('river', 7) + v('bridge', 7) + v('hill', 7) + v('mountain', 7) + v('chasm', 7)
             + v('treasureDawn', 8) + ['lairGriffin_1', 'baseDawn_1'])
@@ -221,6 +246,7 @@ def tile_sheets():
                 p = pieces[name]
                 f.paste(p, (cx - p.width // 2, cy - p.height // 2), p)
                 df.polygon(hex_points(cx, cy, mm(TILE_W), mm(TILE_H)), outline=(255, 255, 255), width=2)
+                cost_badge(df, cx, cy, costs[name.rsplit('_', 1)[0]])
             fronts.append(f)
             if back:
                 b = page(f'Kafelki mapy 50 mm — rewersy, {label}, w lustrze awersów', n, total)
