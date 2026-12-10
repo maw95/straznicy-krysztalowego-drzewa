@@ -239,7 +239,11 @@ Bez zapasu — tnij najpierw najdłuższe odcinki i odmierzaj każdy od świeżo
    48 mm nad wewnętrzną powierzchnią dna, dopiero gdy EVA jest jeszcze nieprzyklejona (do pomiaru).
 3. Wieko: przyklej ramkę z listewek do wieka, potem rant do ramki. Sprawdź nasuwanie na korpus przed wyschnięciem klejów.
 4. Szlif 240, odkurz, 1–2 cienkie warstwy lakieru albo bejcy + lakier (lakier wodny, matowy). **Nie lakieruj pianki.**
-5. **Grafiki:** na wieko **żółte logo na przezroczystym tle** (`logo_zolte_120mm.pdf`, skala 100%, logo ma 120 mm szerokości;
+5. **Grafiki:** na wieko **kolorowe logo „Strażnicy Kryształowego Drzewa”** (`11_…pdf`, strona 1, szerokość 190 mm; decyzja
+   autora 10.12.2026), papier foto, wycięte po obrysie i przyklejone Wikolem do **surowego** drewna (miejsce pod logo zakleić
+   taśmą przed lakierowaniem wieka). Na wierzch tylko lakier akrylowy **w sprayu**, 3–4 cienkie warstwy: wodny lakier albo klej
+   do decoupage nałożony pędzlem rozmazuje tusz. Najpierw próba na odpadzie.
+   Wariant zapasowy: **żółte logo na przezroczystym tle** (`logo_zolte_120mm.pdf`, skala 100%, logo ma 120 mm szerokości;
    ten sam kształt jest w `logo_zolte_przezroczyste.png`, gdy chcesz go przeskalować), na boki etykiety 270 × 26 mm
    (`11_…pdf`, strona 2). **Uwaga na drukarkę:** domowe drukarki nie drukują koloru białego, więc żółty nadruk na
    przezroczystej folii samoprzylepnej będzie półprzezroczysty i zmatowieje na ciemnym drewnie. Na jasnym drewnie albo

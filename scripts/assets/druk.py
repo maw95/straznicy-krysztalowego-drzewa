@@ -425,7 +425,8 @@ def author_files():
 
 def box_sheets():
     cover = Image.open(os.path.join(ART, 'okladka', 'okladka.png')).convert('RGB').resize(A4, Image.LANCZOS)
-    logo = Image.open(os.path.join(ART, 'okladka', 'logo.png')).convert('RGBA')
+    # The box lid carries the logo from before the name Gleamroot (the author's choice).
+    logo = Image.open(os.path.join(ART, 'okladka', 'logo_stare_straznicy.png')).convert('RGBA')
     logo = logo.crop(logo.getchannel('A').point(lambda v: 255 if v > 10 else 0).getbbox())
     lp = page('Logo na pokrywę pudełka (wytnij wzdłuż konturu albo zostaw prostokąt)')
     k = mm(190) / logo.width
