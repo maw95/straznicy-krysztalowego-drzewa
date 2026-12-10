@@ -70,8 +70,8 @@ Znaczniki, krople i kość będą w całości z drukarki 3D, bez naklejek: stron
 
 ### Pudełko — grafiki
 
-- Okładka segregatora egz. 1 na papierze foto (wersja na naklejce wyglądała słabo): przód gotowy (10.12.2026), **tył do powtórki** (od
-  połowy magentowy, skończył się tusz), grzbiety do sprawdzenia, bo poszły zaraz po nim. Druk z
+- Okładka segregatora egz. 1 na papierze foto (wersja na naklejce wyglądała słabo): przód i tył gotowe (10.12.2026; tył powtórzony,
+  za pierwszym razem skończył się żółty), grzbiety wydrukowane drugi raz, czekają na ocenę autora. Druk z
   dopasowaniem (`print-scaling=fit`), żeby dół obrazka nie wpadł w 14,4 mm; wychodzi ok. 20 × 28 cm. Grzbiety dla wszystkich 3 egz. na
   jednym arkuszu (3 × 10 mm oraz 12 i 15 mm na zapas; `do_druku/grzbiety_3_egzemplarze.pdf`). Dalej: laminowanie, przycięcie,
   przyklejenie klejem w sprayu albo taśmą dwustronną (Wikol nie trzyma folii ani plastiku).
@@ -141,6 +141,9 @@ Do rozstrzygnięcia przy rozpisce (autor woli **nie ciąć sam**, skoro cięcie 
 
 ## Dziennik
 
+- **10.12.2026 (21:10)** — okładka segregatora egz. 1 na papierze foto. Żółty skończył się w połowie tyłu i zapowietrzył; pomógł **klip
+  regeneracyjny** (odciągnięcie ok. 0,5 ml), odciskanie na suchym ręczniku i wydruk samych żółtych prostokątów (przepłukuje tylko
+  żółte dysze, zamiast czyszczenia głowicy). Okładka zużywa dużo tuszu: przed nią dolać żółty i niebieski.
 - **10.12.2026 (20:15)** — instrukcja egz. 1 wydrukowana w całości; tym samym cały druk z papieru egz. 1 zrobiony (karty, kafelki,
   arena, logo, okładka, instrukcja). Dolewka prawie za każdym razem mieszała kolory: pomaga odciskanie dysz na **suchym** ręczniku,
   jedno czyszczenie głowicy i test. Wstrzykiwać wolno (0,1 ml na 10 s), żółtego najwyżej 0,4–0,5 ml. „Brak wkładu” = tusz na
