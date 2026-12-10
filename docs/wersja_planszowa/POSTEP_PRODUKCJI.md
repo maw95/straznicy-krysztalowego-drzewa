@@ -62,11 +62,17 @@ linijka kontrolna 50 mm. **Awersy `06`: 9/9, rewersy `07`: 8/8**, rewers Kryszta
 autora 10.12) dodrukowany na wolnej części arkusza 9. Dla egz. 2 i 3 oba Drzewa są już na arkuszu 9.
 Dalej: wyschnięcie, próbne sklejenie arkusza 1, potem reszta.
 
-### Naklejki `09` — do wydruku
+### Naklejki `09` — niepotrzebne (decyzja autora 10.12.2026)
 
-- Strona 1 (znaczniki, krople, kość): do wydruku na papierze samoprzylepnym.
-- **Strona 2 (tor rund): nie drukować.** Obrazek `docs/grafika/ikony/tor_rund.png` ma błąd: „11” jest dwa razy, a „19” brakuje
-  (pola 12–18 są przesunięte o jedno). Do poprawy; sprawdzić też numery na modelu 3D toru, zanim pójdzie do druku.
+Znaczniki, krople i kość będą w całości z drukarki 3D, bez naklejek: strony 1 nie drukujemy.
+**Strony 2 (tor rund) też nie drukować:** `docs/grafika/ikony/tor_rund.png` ma „11” dwa razy, a „19” brakuje (pola od drugiej
+„11” do „18” mają numer o jeden za mały). Sprawdzić numery na modelu 3D toru.
+
+### Pudełko — grafiki
+
+- Trzy etykiety na instrukcję (przód, tył, grzbiet segregatora) są już zrobione dla egz. 1.
+- Logo na wieko: do wydruku. Etykiety na boki (`11`, strona 2): **nie drukować przed poprawką** — napis jest dłuższy niż etykieta
+  i ucina się na obu końcach, a dół etykiety wchodzi w niedrukowane 14,4 mm.
 
 ### Instrukcja, egz. 1 — wstrzymana (stan 10.12.2026; autor odłożył ją na później, najpierw karty)
 
