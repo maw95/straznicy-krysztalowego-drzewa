@@ -62,6 +62,12 @@ linijka kontrolna 50 mm. **Awersy `06`: 9/9, rewersy `07`: 8/8**, rewers Kryszta
 autora 10.12) dodrukowany na wolnej części arkusza 9. Dla egz. 2 i 3 oba Drzewa są już na arkuszu 9.
 Dalej: wyschnięcie, próbne sklejenie arkusza 1, potem reszta.
 
+### Naklejki `09` — do wydruku
+
+- Strona 1 (znaczniki, krople, kość): do wydruku na papierze samoprzylepnym.
+- **Strona 2 (tor rund): nie drukować.** Obrazek `docs/grafika/ikony/tor_rund.png` ma błąd: „11” jest dwa razy, a „19” brakuje
+  (pola 12–18 są przesunięte o jedno). Do poprawy; sprawdzić też numery na modelu 3D toru, zanim pójdzie do druku.
+
 ### Instrukcja, egz. 1 — wstrzymana (stan 10.12.2026; autor odłożył ją na później, najpierw karty)
 
 Plik `do_druku/01_instrukcja_A4.pdf` (40 stron, strona 39 naprawiona 8.12), papier 190 g, druk dwustronny ręcznie.
