@@ -244,7 +244,7 @@ def tile_sheets():
     assert len(dawn) == 60 and len(horde) == 60
     slots = tile_slots()
     fronts, backs = [], []
-    groups = [('zielony rewers (Przymierze)', dawn, 'back_dawn'), ('bordowy rewers (Horda)', horde, 'back_horde'), ('Kryształowe Drzewo', ['tree_1'], None)]
+    groups = [('zielony rewers (Przymierze)', dawn, 'back_dawn'), ('bordowy rewers (Horda)', horde, 'back_horde'), ('Kryształowe Drzewo: awers i rewers', ['tree_1', 'tree_1'], None)]  # the Tree lies face up all game: its back is the same picture, on the same sheet
     total = sum(math.ceil(len(g[1]) / 15) for g in groups)
     n = 0
     pieces = {}

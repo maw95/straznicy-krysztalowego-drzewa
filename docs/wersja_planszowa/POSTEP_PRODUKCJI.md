@@ -59,6 +59,8 @@ Plik `08_…pdf`, papier foto matowy, ustawienia jak karty. Gotowe: arkusz 1 (Pr
 Papier foto matowy, ustawienia jak karty, 100%. Heksy kończą się 277–279 mm od góry (mieszczą się); ucina się tylko
 linijka kontrolna 50 mm. **Awersy `06`: 9/9 gotowe.** Rewersy `07`: 8/8 wydrukowane
 (arkusz 8 czeka na ocenę autora).
+Do dodrukowania: rewers Kryształowego Drzewa (decyzja autora 10.12: taki sam jak awers) — na czystej części arkusza 9,
+obróconego o 180°. Dla egz. 2 i 3 oba Drzewa są już na arkuszu 9.
 Dolny pasek ramki (14,4 mm) się nie drukuje; pola i przeszkody mieszczą się w całości.
 
 ### Instrukcja, egz. 1 — wstrzymana (stan 10.12.2026; autor odłożył ją na później, najpierw karty)

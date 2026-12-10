@@ -91,7 +91,8 @@ cięcia pionowe prowadź od górnych znaczników (ekierka albo linijka równoleg
 Wymiar: sześciokąt **50 mm** między płaskimi bokami (57,7 mm między rogami), 15 kafelków na arkuszu, **121 szt.**
 Arkusze 1–4 to talia Przymierza (zielony rewers), 5–8 talia Hordy (bordowy), 9 — Kryształowe Drzewo.
 
-1. Wydrukuj awersy (`06`, 9 arkuszy) i rewersy (`07`, 8 arkuszy; Drzewo nie ma rewersu).
+1. Wydrukuj awersy (`06`, 9 arkuszy) i rewersy (`07`, 8 arkuszy). Drzewo ma rewers taki sam jak awers:
+   oba są na arkuszu 9 awersów — wytnij je osobno i naklej z dwóch stron jednego kawałka tektury, wierzchołkami w tę samą stronę.
 2. Przytnij tekturę 2 mm na **arkusze A4 (210 × 297 mm)** — dokładnie na wymiar kartki.
 3. Na każdy arkusz tektury naklej **klejem Wikol** (nierozcieńczonym, cienko i równo, wałkiem albo kartą, na tekturę):
    z jednej strony **rewersy**, z drugiej **awersy z tym samym numerem arkusza**, oba wyrównane do krawędzi tektury —
