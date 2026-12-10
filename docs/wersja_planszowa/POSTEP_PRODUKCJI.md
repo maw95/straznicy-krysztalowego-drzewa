@@ -49,6 +49,12 @@ Wszystkie arkusze kart na papierze fotograficznym matowym: jednostki 2 + 2 (od 1
 skarby 3 + 3; rewersy podpisane ołówkiem numerem arkusza. Dalej: sklejanie (krok 3 planu, pkt 2).
 Ustawienia: jak niżej, ale `-o print-scaling=none` (skala 100%) i `-o MediaType=com.hp.brochureMatte -o media-type=com.hp.brochure-matte`.
 
+### Arena, egz. 1 — druk w toku (10.12.2026)
+
+Plik `08_…pdf`, papier foto matowy, ustawienia jak karty. Gotowe: arkusz 1 (Przymierze lewa), 2 (Przymierze prawa).
+Do zrobienia: 3 (Horda lewa — zepsuty: skończył się żółty w połowie) i 4 (Horda prawa).
+Dolny pasek ramki (14,4 mm) się nie drukuje; pola i przeszkody mieszczą się w całości.
+
 ### Instrukcja, egz. 1 — wstrzymana (stan 10.12.2026; autor odłożył ją na później, najpierw karty)
 
 Plik `do_druku/01_instrukcja_A4.pdf` (40 stron, strona 39 naprawiona 8.12), papier 190 g, druk dwustronny ręcznie.
@@ -113,6 +119,10 @@ Do rozstrzygnięcia przy rozpisce (autor woli **nie ciąć sam**, skoro cięcie 
 
 ## Dziennik
 
+- **10.12.2026 (13:30)** — nowy kolorowy HP 650 po ok. 12 pełnych arkuszach (karty + 2,5 areny) skończył żółty
+  (drukarka 20%). Dolane: żółty ~1 ml, C i M po ~0,5 ml, czarny ~1,5–2 ml; żółty nie płynie (powietrze w dyszach) —
+  wkład stoi dyszami w dół na wilgotnym ręczniku. Wniosek: oryginał starcza na ok. 10–12 naszych pełnych arkuszy,
+  dolewać żółty co ok. 6–8 arkuszy, zanim się skończy.
 - **10.12.2026 (popołudnie)** — kolorowy wkład napełniany przestał podawać żółty (4 razy, mimo dolewania i odpowietrzania):
   kupiony nowy oryginalny HP 650 kolorowy. Karty jednostek zmniejszone do 63 × 88 mm (2 + 2 arkusze zamiast 5 + 5).
   Karty egz. 1 wydrukowane w komplecie (jednostki 2 + 2, skarby 3 + 3). Instrukcja wstrzymana. Punkty ksero w Otwocku
