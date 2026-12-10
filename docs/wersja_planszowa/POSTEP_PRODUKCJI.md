@@ -71,7 +71,7 @@ Znaczniki, krople i kość będą w całości z drukarki 3D, bez naklejek: stron
 ### Pudełko — grafiki
 
 - Trzy etykiety na instrukcję (przód, tył, grzbiet segregatora) są już zrobione dla egz. 1.
-- Logo na wieko: kolorowe, bez nazwy Gleamroot (decyzja autora 10.12; `11`, strona 1), papier foto — do wydruku. Etykiety na boki (`11`, strona 2): **nie drukować przed poprawką** — napis jest dłuższy niż etykieta
+- Logo na wieko: kolorowe, bez nazwy Gleamroot (decyzja autora 10.12; `11`, strona 1), papier foto — **wydrukowane dla egz. 1 (10.12.2026)**. Etykiety na boki (`11`, strona 2): **nie drukować przed poprawką** — napis jest dłuższy niż etykieta
   i ucina się na obu końcach, a dół etykiety wchodzi w niedrukowane 14,4 mm.
 
 ### Instrukcja, egz. 1 — wstrzymana (stan 10.12.2026; autor odłożył ją na później, najpierw karty)
