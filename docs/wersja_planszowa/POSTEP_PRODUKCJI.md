@@ -70,7 +70,8 @@ Znaczniki, krople i kość będą w całości z drukarki 3D, bez naklejek: stron
 
 ### Pudełko — grafiki
 
-- Trzy etykiety na instrukcję (przód, tył, grzbiet segregatora) są już zrobione dla egz. 1.
+- Okładka segregatora (przód, tył, grzbiet) egz. 1 jest na papierze samoprzylepnym, ale słabo się prezentuje: autor rozważa
+  powtórkę na papierze foto (10.12.2026). Druk z dopasowaniem (`print-scaling=fit`), żeby dół obrazka nie wpadł w 14,4 mm.
 - Logo na wieko: kolorowe, bez nazwy Gleamroot (decyzja autora 10.12; `11`, strona 1), papier foto — **wydrukowane dla egz. 1 (10.12.2026)**.
 - Etykiet na boki pudełka nie robimy (decyzja autora 10.12.2026).
 
@@ -81,7 +82,6 @@ Plik `do_druku/01_instrukcja_A4.pdf` (40 stron, strona 39 naprawiona 8.12), papi
 - Najpierw wszystkie nieparzyste, potem parzyste trójkami (kartka z najniższym numerem z przodu), jedno zadanie na stronę.
 - Dolewki przy instrukcji: żółty tylko ok. 0,4 ml co ok. 6 stron. Przy 0,7 ml komora się przelewa i żółty miesza się z niebieskim i magentą.
 - Parzyste wysyłać po jednej stronie na zadanie (drukarka odwraca kolejność w zadaniu), najwyżej 2–3 i sprawdzić.
-- Okładka wydrukowana, do przycięcia (drukarka nie drukuje dolnych 14,4 mm).
 - Przed wznowieniem: dolać **czarny do pełna** (3–4 ml starczyło na ok. 15 stron w jakości High) i kolorowy po ok. 1–1,5 ml;
   potem dolewać co 8–10 stron. Wskaźnik poziomu po napełnieniu nie jest wiarygodny.
 - Jak drukować: kolejka `Deskjet2540` (nie automatyczna „Deskjet_2540_series…”), jakość High, optymalizacja Photo,
