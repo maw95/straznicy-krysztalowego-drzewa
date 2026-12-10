@@ -70,10 +70,9 @@ Znaczniki, krople i kość będą w całości z drukarki 3D, bez naklejek: stron
 
 ### Pudełko — grafiki
 
-- Okładka segregatora egz. 1 na papierze foto (wersja na naklejce wyglądała słabo): przód i tył gotowe (10.12.2026; tył powtórzony,
-  za pierwszym razem skończył się żółty), grzbiety wydrukowane drugi raz, czekają na ocenę autora. Druk z
-  dopasowaniem (`print-scaling=fit`), żeby dół obrazka nie wpadł w 14,4 mm; wychodzi ok. 20 × 28 cm. Grzbiety dla wszystkich 3 egz. na
-  jednym arkuszu (3 × 10 mm oraz 12 i 15 mm na zapas; `do_druku/grzbiety_3_egzemplarze.pdf`). Dalej: laminowanie, przycięcie,
+- Okładka segregatora egz. 1 na papierze foto — **gotowa do laminowania (10.12.2026)**: przód, tył i grzbiet 10 mm. Przód i tył z
+  `print-scaling=fit` (ok. 20 × 28 cm), żeby dół obrazka nie wpadł w 14,4 mm. Grzbiet z `do_druku/grzbiet_10mm.pdf` (10 × 268 mm, po
+  prawej stronie kartki; pasek 279 mm się ucinał), skala 100%. Dalej: próba laminowania na zepsutym tyle, laminowanie, przycięcie,
   przyklejenie klejem w sprayu albo taśmą dwustronną (Wikol nie trzyma folii ani plastiku).
 - Logo na wieko: kolorowe, bez nazwy Gleamroot (decyzja autora 10.12; `11`, strona 1), papier foto — **wydrukowane dla egz. 1 (10.12.2026)**.
 - Etykiet na boki pudełka nie robimy (decyzja autora 10.12.2026).
@@ -81,7 +80,7 @@ Znaczniki, krople i kość będą w całości z drukarki 3D, bez naklejek: stron
 ### Instrukcja, egz. 1 — wydrukowana (10.12.2026)
 
 Plik `do_druku/01_instrukcja_A4.pdf` (40 stron, strona 39 naprawiona 8.12), papier 190 g, druk dwustronny ręcznie.
-- **Wszystkie 20 kartek (40 stron) wydrukowane** dwustronnie; kartki 27/28, 29/30 i 31/32 czekają na ocenę autora.
+- **Wszystkie 20 kartek (40 stron) wydrukowane** dwustronnie; kartki 27/28, 29/30 i 31/32 do przejrzenia przy składaniu.
 - Najpierw wszystkie nieparzyste, potem parzyste trójkami (kartka z najniższym numerem z przodu), jedno zadanie na stronę.
 - Dolewki przy instrukcji: żółty tylko ok. 0,4 ml co ok. 6 stron. Przy 0,7 ml komora się przelewa i żółty miesza się z niebieskim i magentą.
 - Parzyste wysyłać po jednej stronie na zadanie (drukarka odwraca kolejność w zadaniu), najwyżej 2–3 i sprawdzić.
