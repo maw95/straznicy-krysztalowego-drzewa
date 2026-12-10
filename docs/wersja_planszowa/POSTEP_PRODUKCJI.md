@@ -49,10 +49,11 @@ Wszystkie arkusze kart na papierze fotograficznym matowym: jednostki 2 + 2 (od 1
 skarby 3 + 3; rewersy podpisane ołówkiem numerem arkusza. Dalej: sklejanie (krok 3 planu, pkt 2).
 Ustawienia: jak niżej, ale `-o print-scaling=none` (skala 100%) i `-o MediaType=com.hp.brochureMatte -o media-type=com.hp.brochure-matte`.
 
-### Arena, egz. 1 — druk w toku (10.12.2026)
+### Arena, egz. 1 — wydrukowana (10.12.2026)
 
 Plik `08_…pdf`, papier foto matowy, ustawienia jak karty. Gotowe: arkusz 1 (Przymierze lewa), 2 (Przymierze prawa),
-3 (Horda lewa, powtórzony po zepsuciu), 4 (Horda prawa). **Arena egz. 1 gotowa.**
+3 (Horda lewa, powtórzony po zepsuciu), 4 (Horda prawa). **Druk areny egz. 1 gotowy**, dalej klejenie (krok 5 planu).
+Dolny pasek ramki (14,4 mm) się nie drukuje; pola i przeszkody mieszczą się w całości.
 
 ### Kafelki mapy, egz. 1 — wydrukowane (10.12.2026)
 
