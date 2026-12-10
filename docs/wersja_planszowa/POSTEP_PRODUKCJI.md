@@ -43,7 +43,13 @@ Szczegóły „jak” są w planie, zakupy w `ZAKUPY_3_EGZEMPLARZE.md` — tu je
 | 6. Znaczniki, krople, kość, tor rund (po druku 3D) | [ ] | [ ] | [ ] |
 | 7. Partia próbna / kontrola kompletności | [ ] | [ ] | [ ] |
 
-### Instrukcja, egz. 1 — druk w toku (stan 10.12.2026, rano)
+### Karty, egz. 1 — wydrukowane (10.12.2026)
+
+Wszystkie arkusze kart na papierze fotograficznym matowym: jednostki 2 + 2 (od 10.12 karty jednostek mają 63 × 88 mm),
+skarby 3 + 3; rewersy podpisane ołówkiem numerem arkusza. Dalej: sklejanie (krok 3 planu, pkt 2).
+Ustawienia: jak niżej, ale `-o print-scaling=none` (skala 100%) i `-o MediaType=com.hp.brochureMatte -o media-type=com.hp.brochure-matte`.
+
+### Instrukcja, egz. 1 — wstrzymana (stan 10.12.2026; autor odłożył ją na później, najpierw karty)
 
 Plik `do_druku/01_instrukcja_A4.pdf` (40 stron, strona 39 naprawiona 8.12), papier 190 g, druk dwustronny ręcznie.
 - **Gotowe kartki (obie strony):** 13/14, 33/34, 35/36, 37/38, 39/40.
@@ -107,6 +113,10 @@ Do rozstrzygnięcia przy rozpisce (autor woli **nie ciąć sam**, skoro cięcie 
 
 ## Dziennik
 
+- **10.12.2026 (popołudnie)** — kolorowy wkład napełniany przestał podawać żółty (4 razy, mimo dolewania i odpowietrzania):
+  kupiony nowy oryginalny HP 650 kolorowy. Karty jednostek zmniejszone do 63 × 88 mm (2 + 2 arkusze zamiast 5 + 5).
+  Karty egz. 1 wydrukowane w komplecie (jednostki 2 + 2, skarby 3 + 3). Instrukcja wstrzymana. Punkty ksero w Otwocku
+  (COPYSHOP, Sosnowa 7A; Kontur, Sportowa 4) nie podają cen; szacunek za całość 3 egz. ok. 600–1100 zł, autor odpuścił.
 - **10.12.2026** — dodruk parzystych: 14 dobra; 12 od połowy i 10 całe blade (czarny wkład znów przestaje podawać tusz
   po 1–2 stronach), 18 trafiła przez pomyłkę na kartkę 15. Do powtórki od zera kartki 9/10, 11/12, 15/16.
 - **9.12.2026** — poprawka stanu instrukcji egz. 1: poprawnie wydrukowane są nieparzyste 1–17 (jednostronnie) i 33–40 (obustronnie).
