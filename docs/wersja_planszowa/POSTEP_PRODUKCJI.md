@@ -70,8 +70,10 @@ Znaczniki, krople i kość będą w całości z drukarki 3D, bez naklejek: stron
 
 ### Pudełko — grafiki
 
-- Okładka segregatora (przód, tył, grzbiet) egz. 1 jest na papierze samoprzylepnym, ale słabo się prezentuje: autor rozważa
-  powtórkę na papierze foto (10.12.2026). Druk z dopasowaniem (`print-scaling=fit`), żeby dół obrazka nie wpadł w 14,4 mm.
+- Okładka segregatora egz. 1: przód i tył wydrukowane na papierze foto (10.12.2026; wersja na naklejce wyglądała słabo), z
+  dopasowaniem (`print-scaling=fit`), żeby dół obrazka nie wpadł w 14,4 mm; wychodzi ok. 20 × 28 cm. Grzbiety dla wszystkich 3 egz. na
+  jednym arkuszu (3 × 10 mm oraz 12 i 15 mm na zapas; `do_druku/grzbiety_3_egzemplarze.pdf`). Dalej: laminowanie, przycięcie,
+  przyklejenie klejem w sprayu albo taśmą dwustronną (Wikol nie trzyma folii ani plastiku).
 - Logo na wieko: kolorowe, bez nazwy Gleamroot (decyzja autora 10.12; `11`, strona 1), papier foto — **wydrukowane dla egz. 1 (10.12.2026)**.
 - Etykiet na boki pudełka nie robimy (decyzja autora 10.12.2026).
 
