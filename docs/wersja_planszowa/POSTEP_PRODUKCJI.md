@@ -54,14 +54,12 @@ Ustawienia: jak niżej, ale `-o print-scaling=none` (skala 100%) i `-o MediaType
 Plik `08_…pdf`, papier foto matowy, ustawienia jak karty. Gotowe: arkusz 1 (Przymierze lewa), 2 (Przymierze prawa),
 3 (Horda lewa, powtórzony po zepsuciu), 4 (Horda prawa). **Arena egz. 1 gotowa.**
 
-### Kafelki mapy, egz. 1 — druk w toku (10.12.2026)
+### Kafelki mapy, egz. 1 — wydrukowane (10.12.2026)
 
 Papier foto matowy, ustawienia jak karty, 100%. Heksy kończą się 277–279 mm od góry (mieszczą się); ucina się tylko
-linijka kontrolna 50 mm. **Awersy `06`: 9/9 gotowe.** Rewersy `07`: 8/8 wydrukowane
-(arkusz 8 czeka na ocenę autora).
-Do dodrukowania: rewers Kryształowego Drzewa (decyzja autora 10.12: taki sam jak awers) — na czystej części arkusza 9,
-obróconego o 180°. Dla egz. 2 i 3 oba Drzewa są już na arkuszu 9.
-Dolny pasek ramki (14,4 mm) się nie drukuje; pola i przeszkody mieszczą się w całości.
+linijka kontrolna 50 mm. **Awersy `06`: 9/9, rewersy `07`: 8/8**, rewers Kryształowego Drzewa (taki sam jak awers, decyzja
+autora 10.12) dodrukowany na wolnej części arkusza 9. Dla egz. 2 i 3 oba Drzewa są już na arkuszu 9.
+Dalej: wyschnięcie, próbne sklejenie arkusza 1, potem reszta.
 
 ### Instrukcja, egz. 1 — wstrzymana (stan 10.12.2026; autor odłożył ją na później, najpierw karty)
 
