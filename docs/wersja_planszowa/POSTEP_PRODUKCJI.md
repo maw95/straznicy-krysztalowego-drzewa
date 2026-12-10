@@ -57,7 +57,8 @@ Plik `08_…pdf`, papier foto matowy, ustawienia jak karty. Gotowe: arkusz 1 (Pr
 ### Kafelki mapy, egz. 1 — druk w toku (10.12.2026)
 
 Papier foto matowy, ustawienia jak karty, 100%. Heksy kończą się 277–279 mm od góry (mieszczą się); ucina się tylko
-linijka kontrolna 50 mm. **Awersy `06`: 9/9 gotowe.** Rewersy `07`: 0/8.
+linijka kontrolna 50 mm. **Awersy `06`: 9/9 gotowe.** Rewersy `07`: 8/8 wydrukowane
+(arkusz 8 czeka na ocenę autora).
 Dolny pasek ramki (14,4 mm) się nie drukuje; pola i przeszkody mieszczą się w całości.
 
 ### Instrukcja, egz. 1 — wstrzymana (stan 10.12.2026; autor odłożył ją na później, najpierw karty)
@@ -124,6 +125,9 @@ Do rozstrzygnięcia przy rozpisce (autor woli **nie ciąć sam**, skoro cięcie 
 
 ## Dziennik
 
+- **10.12.2026 (17:25)** — rewersy kafelków egz. 1 wydrukowane (8 arkuszy). Po dolewce przed arkuszem 6 kolory się zmieszały
+  (żółty pomarańczowy, niebieski morski); pomogło odciskanie dysz na suchym ręczniku i jedno czyszczenie głowicy.
+  Po każdej dolewce: test 4 kwadracików na zwykłej kartce, zanim pójdzie papier foto.
 - **10.12.2026 (16:40)** — awersy kafelków egz. 1 wydrukowane (9 arkuszy; arkusz 5 powtórzony po zacięciu papieru).
   Żółty dolany po 6 arkuszach (przed końcem) — bez zapowietrzenia. Po arkuszu 8 drukarka zgłosiła „calibrationRequired”
   i zadania wisiały w kolejce (arkusz 8 wyszedł mimo to, 9 nie); pomogło: X na drukarce, skasowanie zadania, wysłanie znów.
