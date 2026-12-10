@@ -77,9 +77,8 @@ Znaczniki, krople i kość będą w całości z drukarki 3D, bez naklejek: stron
 ### Instrukcja, egz. 1 — druk wznowiony (10.12.2026 wieczorem, po kartach, arenie i kafelkach)
 
 Plik `do_druku/01_instrukcja_A4.pdf` (40 stron, strona 39 naprawiona 8.12), papier 190 g, druk dwustronny ręcznie.
-- **Gotowe kartki (obie strony):** 13/14, 33/34, 35/36, 37/38, 39/40.
-- **Zadrukowane z jednej strony:** nieparzyste 1, 3, 5 (czekają na 2, 4, 6) oraz 17 (czeka na 18).
-- **Do zrobienia od zera:** 7/8 (zepsuta 10.12: różowy dół strony 8), 9/10, 11/12, 15/16 (zepsute 10.12: blady czarny / pomylona kartka) i 19/20 … 31/32.
+- **Gotowe kartki (obie strony, spis autora 10.12 wieczorem):** 1/2, 3/4, 5/6, 13/14, 33/34, 35/36, 37/38, 39/40.
+- **Do zrobienia od zera (12 kartek, 24 strony):** 7/8, 9/10, 11/12 oraz 15/16, 17/18, 19/20 … 31/32.
 - Parzyste wysyłać po jednej stronie na zadanie (drukarka odwraca kolejność w zadaniu), najwyżej 2–3 i sprawdzić.
 - Okładka wydrukowana, do przycięcia (drukarka nie drukuje dolnych 14,4 mm).
 - Przed wznowieniem: dolać **czarny do pełna** (3–4 ml starczyło na ok. 15 stron w jakości High) i kolorowy po ok. 1–1,5 ml;
