@@ -78,7 +78,9 @@ Znaczniki, krople i kość będą w całości z drukarki 3D, bez naklejek: stron
 
 Plik `do_druku/01_instrukcja_A4.pdf` (40 stron, strona 39 naprawiona 8.12), papier 190 g, druk dwustronny ręcznie.
 - **Gotowe kartki (obie strony, spis autora 10.12 wieczorem):** 1/2, 3/4, 5/6, 13/14, 33/34, 35/36, 37/38, 39/40.
-- **Do zrobienia od zera (12 kartek, 24 strony):** 7/8, 9/10, 11/12 oraz 15/16, 17/18, 19/20 … 31/32.
+- **Zadrukowane z jednej strony (nieparzyste, 10.12 wieczorem):** 7, 9, 11, 15, 17, 19, 21, 23, 25, 27, 29, 31 — czekają na parzyste
+  8, 10, 12, 16, 18, 20, 22, 24, 26, 28, 30, 32. Kartki od 27 w górę: ocena autora jeszcze przed nami.
+- Dolewki przy instrukcji: żółty tylko ok. 0,4 ml co ok. 6 stron. Przy 0,7 ml komora się przelewa i żółty miesza się z niebieskim i magentą.
 - Parzyste wysyłać po jednej stronie na zadanie (drukarka odwraca kolejność w zadaniu), najwyżej 2–3 i sprawdzić.
 - Okładka wydrukowana, do przycięcia (drukarka nie drukuje dolnych 14,4 mm).
 - Przed wznowieniem: dolać **czarny do pełna** (3–4 ml starczyło na ok. 15 stron w jakości High) i kolorowy po ok. 1–1,5 ml;
