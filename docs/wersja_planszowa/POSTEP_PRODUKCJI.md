@@ -70,7 +70,8 @@ Znaczniki, krople i kość będą w całości z drukarki 3D, bez naklejek: stron
 
 ### Pudełko — grafiki
 
-- Okładka segregatora egz. 1: przód i tył wydrukowane na papierze foto (10.12.2026; wersja na naklejce wyglądała słabo), z
+- Okładka segregatora egz. 1 na papierze foto (wersja na naklejce wyglądała słabo): przód gotowy (10.12.2026), **tył do powtórki** (od
+  połowy magentowy, skończył się tusz), grzbiety do sprawdzenia, bo poszły zaraz po nim. Druk z
   dopasowaniem (`print-scaling=fit`), żeby dół obrazka nie wpadł w 14,4 mm; wychodzi ok. 20 × 28 cm. Grzbiety dla wszystkich 3 egz. na
   jednym arkuszu (3 × 10 mm oraz 12 i 15 mm na zapas; `do_druku/grzbiety_3_egzemplarze.pdf`). Dalej: laminowanie, przycięcie,
   przyklejenie klejem w sprayu albo taśmą dwustronną (Wikol nie trzyma folii ani plastiku).
