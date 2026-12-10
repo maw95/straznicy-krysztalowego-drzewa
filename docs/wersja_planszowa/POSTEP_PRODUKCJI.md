@@ -43,12 +43,13 @@ Szczegóły „jak” są w planie, zakupy w `ZAKUPY_3_EGZEMPLARZE.md` — tu je
 | 6. Znaczniki, krople, kość, tor rund (po druku 3D) | [ ] | [ ] | [ ] |
 | 7. Partia próbna / kontrola kompletności | [ ] | [ ] | [ ] |
 
-### Instrukcja, egz. 1 — druk w toku (stan 8.12.2026, wieczór)
+### Instrukcja, egz. 1 — druk w toku (stan 10.12.2026, rano)
 
 Plik `do_druku/01_instrukcja_A4.pdf` (40 stron, strona 39 naprawiona 8.12), papier 190 g, druk dwustronny ręcznie.
-- **Gotowe kartki (obie strony):** 33/34, 35/36, 37/38, 39/40.
-- **Zadrukowane z jednej strony:** nieparzyste 1–15 (8 kartek) — czekają na parzyste 2–16 na odwrocie.
-- **Do zrobienia od zera:** kartki 17/18 … 31/32 (8 kartek): najpierw nieparzyste 17–31, potem parzyste 18–32.
+- **Gotowe kartki (obie strony):** 13/14, 33/34, 35/36, 37/38, 39/40.
+- **Zadrukowane z jednej strony:** nieparzyste 1, 3, 5, 7 (czekają na 2, 4, 6, 8) oraz 17 (czeka na 18).
+- **Do zrobienia od zera:** 9/10, 11/12, 15/16 (zepsute 10.12: blady czarny / pomylona kartka) i 19/20 … 31/32.
+- Parzyste wysyłać po jednej stronie na zadanie (drukarka odwraca kolejność w zadaniu), najwyżej 2–3 i sprawdzić.
 - Okładka wydrukowana, do przycięcia (drukarka nie drukuje dolnych 14,4 mm).
 - Przed wznowieniem: dolać **czarny do pełna** (3–4 ml starczyło na ok. 15 stron w jakości High) i kolorowy po ok. 1–1,5 ml;
   potem dolewać co 8–10 stron. Wskaźnik poziomu po napełnieniu nie jest wiarygodny.
@@ -106,6 +107,9 @@ Do rozstrzygnięcia przy rozpisce (autor woli **nie ciąć sam**, skoro cięcie 
 
 ## Dziennik
 
+- **10.12.2026** — dodruk parzystych: 14 dobra; 12 od połowy i 10 całe blade (czarny wkład znów przestaje podawać tusz
+  po 1–2 stronach), 18 trafiła przez pomyłkę na kartkę 15. Do powtórki od zera kartki 9/10, 11/12, 15/16.
+- **9.12.2026** — poprawka stanu instrukcji egz. 1: poprawnie wydrukowane są nieparzyste 1–17 (jednostronnie) i 33–40 (obustronnie).
 - **8.12.2026** — drukarka uruchomiona: nowa kolejka `Deskjet2540`, wkłady HP 650 (nie 301) napełnione, czarny odetkany
   klipem; zużyte rolki — kartki trzeba dopychać. Naprawiona strona 39 instrukcji (ściągawka łapała rozdziały cyfrowe).
   Instrukcja egz. 1 w połowie — stan w sekcji C–F.
