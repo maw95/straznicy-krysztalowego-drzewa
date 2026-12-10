@@ -74,12 +74,11 @@ Znaczniki, krople i kość będą w całości z drukarki 3D, bez naklejek: stron
 - Logo na wieko: kolorowe, bez nazwy Gleamroot (decyzja autora 10.12; `11`, strona 1), papier foto — **wydrukowane dla egz. 1 (10.12.2026)**.
 - Etykiet na boki pudełka nie robimy (decyzja autora 10.12.2026).
 
-### Instrukcja, egz. 1 — druk wznowiony (10.12.2026 wieczorem, po kartach, arenie i kafelkach)
+### Instrukcja, egz. 1 — wydrukowana (10.12.2026)
 
 Plik `do_druku/01_instrukcja_A4.pdf` (40 stron, strona 39 naprawiona 8.12), papier 190 g, druk dwustronny ręcznie.
-- **Gotowe kartki (obie strony, spis autora 10.12 wieczorem):** 1/2, 3/4, 5/6, 13/14, 33/34, 35/36, 37/38, 39/40.
-- **Zadrukowane z jednej strony (nieparzyste, 10.12 wieczorem):** 7, 9, 11, 15, 17, 19, 21, 23, 25, 27, 29, 31 — czekają na parzyste
-  8, 10, 12, 16, 18, 20, 22, 24, 26, 28, 30, 32. Kartki od 27 w górę: ocena autora jeszcze przed nami.
+- **Wszystkie 20 kartek (40 stron) wydrukowane** dwustronnie; kartki 27/28, 29/30 i 31/32 czekają na ocenę autora.
+- Najpierw wszystkie nieparzyste, potem parzyste trójkami (kartka z najniższym numerem z przodu), jedno zadanie na stronę.
 - Dolewki przy instrukcji: żółty tylko ok. 0,4 ml co ok. 6 stron. Przy 0,7 ml komora się przelewa i żółty miesza się z niebieskim i magentą.
 - Parzyste wysyłać po jednej stronie na zadanie (drukarka odwraca kolejność w zadaniu), najwyżej 2–3 i sprawdzić.
 - Okładka wydrukowana, do przycięcia (drukarka nie drukuje dolnych 14,4 mm).
@@ -139,6 +138,10 @@ Do rozstrzygnięcia przy rozpisce (autor woli **nie ciąć sam**, skoro cięcie 
 
 ## Dziennik
 
+- **10.12.2026 (20:15)** — instrukcja egz. 1 wydrukowana w całości; tym samym cały druk z papieru egz. 1 zrobiony (karty, kafelki,
+  arena, logo, okładka, instrukcja). Dolewka prawie za każdym razem mieszała kolory: pomaga odciskanie dysz na **suchym** ręczniku,
+  jedno czyszczenie głowicy i test. Wstrzykiwać wolno (0,1 ml na 10 s), żółtego najwyżej 0,4–0,5 ml. „Brak wkładu” = tusz na
+  stykach albo niedomknięta klapka.
 - **10.12.2026 (17:25)** — rewersy kafelków egz. 1 wydrukowane (8 arkuszy). Po dolewce przed arkuszem 6 kolory się zmieszały
   (żółty pomarańczowy, niebieski morski); pomogło odciskanie dysz na suchym ręczniku i jedno czyszczenie głowicy.
   Po każdej dolewce: test 4 kwadracików na zwykłej kartce, zanim pójdzie papier foto.
