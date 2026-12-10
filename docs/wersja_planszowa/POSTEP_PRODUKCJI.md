@@ -51,16 +51,16 @@ Ustawienia: jak niżej, ale `-o print-scaling=none` (skala 100%) i `-o MediaType
 
 ### Arena, egz. 1 — druk w toku (10.12.2026)
 
-Plik `08_…pdf`, papier foto matowy, ustawienia jak karty. Gotowe: arkusz 1 (Przymierze lewa), 2 (Przymierze prawa).
-Do zrobienia: 3 (Horda lewa — zepsuty: skończył się żółty w połowie) i 4 (Horda prawa).
+Plik `08_…pdf`, papier foto matowy, ustawienia jak karty. Gotowe: arkusz 1 (Przymierze lewa), 2 (Przymierze prawa),
+3 (Horda lewa, powtórzony po zepsuciu), 4 (Horda prawa; wydrukowany, czeka na ocenę autora).
 Dolny pasek ramki (14,4 mm) się nie drukuje; pola i przeszkody mieszczą się w całości.
 
 ### Instrukcja, egz. 1 — wstrzymana (stan 10.12.2026; autor odłożył ją na później, najpierw karty)
 
 Plik `do_druku/01_instrukcja_A4.pdf` (40 stron, strona 39 naprawiona 8.12), papier 190 g, druk dwustronny ręcznie.
 - **Gotowe kartki (obie strony):** 13/14, 33/34, 35/36, 37/38, 39/40.
-- **Zadrukowane z jednej strony:** nieparzyste 1, 3, 5, 7 (czekają na 2, 4, 6, 8) oraz 17 (czeka na 18).
-- **Do zrobienia od zera:** 9/10, 11/12, 15/16 (zepsute 10.12: blady czarny / pomylona kartka) i 19/20 … 31/32.
+- **Zadrukowane z jednej strony:** nieparzyste 1, 3, 5 (czekają na 2, 4, 6) oraz 17 (czeka na 18).
+- **Do zrobienia od zera:** 7/8 (zepsuta 10.12: różowy dół strony 8), 9/10, 11/12, 15/16 (zepsute 10.12: blady czarny / pomylona kartka) i 19/20 … 31/32.
 - Parzyste wysyłać po jednej stronie na zadanie (drukarka odwraca kolejność w zadaniu), najwyżej 2–3 i sprawdzić.
 - Okładka wydrukowana, do przycięcia (drukarka nie drukuje dolnych 14,4 mm).
 - Przed wznowieniem: dolać **czarny do pełna** (3–4 ml starczyło na ok. 15 stron w jakości High) i kolorowy po ok. 1–1,5 ml;
@@ -119,6 +119,9 @@ Do rozstrzygnięcia przy rozpisce (autor woli **nie ciąć sam**, skoro cięcie 
 
 ## Dziennik
 
+- **10.12.2026 (15:30)** — żółty ruszył po odstaniu na wilgotnym ręczniku (do zobaczenia plama), ale drukował w paski
+  i musztardowo; jedno czyszczenie głowicy (poziom 1, bez strony wydruku) i mała strona 4 kwadracików — czysto.
+  Arena egz. 1 arkusz 3 powtórzony i arkusz 4 wydrukowany: plansza areny egz. 1 w komplecie (po ocenie arkusza 4).
 - **10.12.2026 (13:30)** — nowy kolorowy HP 650 po ok. 12 pełnych arkuszach (karty + 2,5 areny) skończył żółty
   (drukarka 20%). Dolane: żółty ~1 ml, C i M po ~0,5 ml, czarny ~1,5–2 ml; żółty nie płynie (powietrze w dyszach) —
   wkład stoi dyszami w dół na wilgotnym ręczniku. Wniosek: oryginał starcza na ok. 10–12 naszych pełnych arkuszy,
