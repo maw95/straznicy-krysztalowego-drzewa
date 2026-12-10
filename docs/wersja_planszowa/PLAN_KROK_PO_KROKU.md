@@ -30,7 +30,7 @@ Pliki w `do_druku/`:
 | `08_arena_A3_na_4_arkuszach_A4.pdf` | 4 | papier fotograficzny |
 | `09_naklejki_znaczniki_kosc_tor_rund.pdf` | 2 | papier samoprzylepny (strona 2 — tylko gdy tor rund jest jednokolorowy) |
 | `10_okladka_A4_pokrywa_i_segregator.pdf` | 1 (+1) | papier fotograficzny — wersja zapasowa; do segregatora użyj `okladki_przod_tyl_grzbiet.pdf` z tego folderu (niżej) |
-| `11_logo_etykiety_pudelka_i_grzbiet.pdf` | 3 | papier fotograficzny / samoprzylepny — etykiety na boki pudełka (strona 2) i grzbiety 35, 50 i 70 mm (strona 3) |
+| `11_logo_etykiety_pudelka_i_grzbiet.pdf` | 3 | papier fotograficzny — logo na wieko (strona 1); grzbiety 35, 50 i 70 mm (strona 3) tylko do szerszego segregatora; strony 2 nie drukujemy |
 | `okladki_przod_tyl_grzbiet.pdf` (plik autora, kopiowany przez `make druk`) | 2 + pasek | papier fotograficzny — okładka segregatora: przód i tył A4 oraz pasek grzbietu 10 mm |
 | `logo_zolte_120mm.pdf` (plik autora, kopiowany przez `make druk`) | 1 | logo na wieko pudełka (patrz krok 8, „Grafiki”) |
 
@@ -244,8 +244,7 @@ Bez zapasu — tnij najpierw najdłuższe odcinki i odmierzaj każdy od świeżo
    taśmą przed lakierowaniem wieka). Na wierzch tylko lakier akrylowy **w sprayu**, 3–4 cienkie warstwy: wodny lakier albo klej
    do decoupage nałożony pędzlem rozmazuje tusz. Najpierw próba na odpadzie.
    Wariant zapasowy: **żółte logo na przezroczystym tle** (`logo_zolte_120mm.pdf`, skala 100%, logo ma 120 mm szerokości;
-   ten sam kształt jest w `logo_zolte_przezroczyste.png`, gdy chcesz go przeskalować), na boki etykiety 270 × 26 mm
-   (`11_…pdf`, strona 2). **Uwaga na drukarkę:** domowe drukarki nie drukują koloru białego, więc żółty nadruk na
+   ten sam kształt jest w `logo_zolte_przezroczyste.png`, gdy chcesz go przeskalować). **Uwaga na drukarkę:** domowe drukarki nie drukują koloru białego, więc żółty nadruk na
    przezroczystej folii samoprzylepnej będzie półprzezroczysty i zmatowieje na ciemnym drewnie. Na jasnym drewnie albo
    białym lakierze wygląda dobrze; na ciemnym lepiej wydrukować na **białej** folii samoprzylepnej i wyciąć logo po obrysie,
    albo użyć wydruku jako szablonu i pomalować żółtą farbą akrylową. Zrób próbę na odpadzie sklejki. Klej do decoupage
@@ -274,7 +273,7 @@ Balsa jest jeszcze lżejsza (ok. 150 kg/m³), ale krucha: nadaje się najwyżej 
 - [ ] 3 kryształy, tor rund, znacznik rundy
 - [ ] 16 kropli obrażeń, 19 znaczników stanu
 - [ ] Kość −1 / 0 / +1
-- [ ] Pudełko z logo (żółte logo na wieku, etykiety na bokach)
+- [ ] Pudełko z logo (kolorowe logo na wieku)
 - [ ] Okładka segregatora: przód, tył i grzbiet
 
 ## Jak odświeżyć pliki do druku

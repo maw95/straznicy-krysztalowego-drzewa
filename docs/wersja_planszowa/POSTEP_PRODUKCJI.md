@@ -71,10 +71,10 @@ Znaczniki, krople i kość będą w całości z drukarki 3D, bez naklejek: stron
 ### Pudełko — grafiki
 
 - Trzy etykiety na instrukcję (przód, tył, grzbiet segregatora) są już zrobione dla egz. 1.
-- Logo na wieko: kolorowe, bez nazwy Gleamroot (decyzja autora 10.12; `11`, strona 1), papier foto — **wydrukowane dla egz. 1 (10.12.2026)**. Etykiety na boki (`11`, strona 2): **nie drukować przed poprawką** — napis jest dłuższy niż etykieta
-  i ucina się na obu końcach, a dół etykiety wchodzi w niedrukowane 14,4 mm.
+- Logo na wieko: kolorowe, bez nazwy Gleamroot (decyzja autora 10.12; `11`, strona 1), papier foto — **wydrukowane dla egz. 1 (10.12.2026)**.
+- Etykiet na boki pudełka nie robimy (decyzja autora 10.12.2026).
 
-### Instrukcja, egz. 1 — wstrzymana (stan 10.12.2026; autor odłożył ją na później, najpierw karty)
+### Instrukcja, egz. 1 — druk wznowiony (10.12.2026 wieczorem, po kartach, arenie i kafelkach)
 
 Plik `do_druku/01_instrukcja_A4.pdf` (40 stron, strona 39 naprawiona 8.12), papier 190 g, druk dwustronny ręcznie.
 - **Gotowe kartki (obie strony):** 13/14, 33/34, 35/36, 37/38, 39/40.
@@ -132,7 +132,7 @@ Do rozstrzygnięcia przy rozpisce (autor woli **nie ciąć sam**, skoro cięcie 
 | Klejenie korpusu (słupki, ścianki, dno, szyny) | [ ] | [ ] | [ ] |
 | Pokrywa (ramka, ranty) | [ ] | [ ] | [ ] |
 | Szlif + lakier | [ ] | [ ] | [ ] |
-| Logo i etykiety | [ ] | [ ] | [ ] |
+| Logo na wieku | [ ] | [ ] | [ ] |
 | Pianka z gniazdami Ø 30 (najpierw próba na ścinku) + nóżki | [ ] | [ ] | [ ] |
 | Próba końcowa z całą zawartością | [ ] | [ ] | [ ] |
 
