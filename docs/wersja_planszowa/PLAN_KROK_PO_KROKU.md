@@ -24,7 +24,7 @@ Pliki w `do_druku/`:
 | Plik | Arkuszy A4 | Na czym drukować |
 |---|---:|---|
 | `01_instrukcja_A4.pdf` | 41 stron (okładka + 40 numerowanych) | zwykły papier 80–90 g, jednostronnie do koszulek |
-| `02_karty_jednostek_awersy.pdf` + `03_…_rewersy.pdf` | 5 + 5 | papier fotograficzny |
+| `02_karty_jednostek_awersy.pdf` + `03_…_rewersy.pdf` | 2 + 2 | papier fotograficzny |
 | `04_karty_skarbow_awersy.pdf` + `05_…_rewersy.pdf` | 3 + 3 | papier fotograficzny |
 | `06_kafelki_mapy_awersy.pdf` + `07_…_rewersy.pdf` | 9 + 8 | papier fotograficzny |
 | `08_arena_A3_na_4_arkuszach_A4.pdf` | 4 | papier fotograficzny |
@@ -34,7 +34,7 @@ Pliki w `do_druku/`:
 | `okladki_przod_tyl_grzbiet.pdf` (plik autora, kopiowany przez `make druk`) | 2 + pasek | papier fotograficzny — okładka segregatora: przód i tył A4 oraz pasek grzbietu 10 mm |
 | `logo_zolte_120mm.pdf` (plik autora, kopiowany przez `make druk`) | 1 | logo na wieko pudełka (patrz krok 8, „Grafiki”) |
 
-**Razem ok. 42 arkusze papieru fotograficznego, 2 arkusze samoprzylepnego i 41 kartek zwykłego papieru na instrukcję.**
+**Razem ok. 36 arkuszy papieru fotograficznego, 2 arkusze samoprzylepnego i 41 kartek zwykłego papieru na instrukcję.**
 Z zapasem na pomyłki kupcie 50–60 arkuszy fotograficznego na egzemplarz (ilości na 3 egzemplarze: `ZAKUPY_3_EGZEMPLARZE.md`).
 
 ---
@@ -69,8 +69,9 @@ drobiazgi i materiały na pudełka). Na jeden egzemplarz podziel ilości papieru
 
 ## Krok 3. Karty (2–3 h)
 
-Wymiary: **karty jednostek 80 × 112 mm** (18 szt.), **karty skarbów 63 × 88 mm** (20 szt.). Na arkuszach jest
-spad 1,5 mm i znaczniki cięcia na marginesach.
+Wymiary: **karty jednostek 63 × 88 mm** (18 szt.), **karty skarbów 63 × 88 mm** (20 szt.), po 9 na arkuszu. Na arkuszach jest
+spad 1,5 mm i znaczniki cięcia na marginesach. Drukarka nie drukuje dolnych 14,4 mm, więc dolnych znaczników nie ma:
+cięcia pionowe prowadź od górnych znaczników (ekierka albo linijka równoległa do boku arkusza).
 
 1. Wydrukuj awersy (`02`, `04`) i rewersy (`03`, `05`) na papierze fotograficznym. Rewersy są ułożone w lustrze —
    arkusz rewersów przyłożony tyłem do arkusza awersów trafia kartą na kartę.
@@ -155,8 +156,7 @@ bez zawiasów, zamknięć i łańcuszków (to dodatkowe gramy i robota).
    na nich złożona plansza areny (ok. 5 mm).
 4. Na samej górze: **segregator** (leży płasko).
 
-Układ na półce (330 × 250 dla segregatora autora): w pierwszym rzędzie tor rund 150 × 144 i obie talie kart (80 × 112
-i 63 × 88), razem ok. 293 × 144; w drugim rzędzie 6 stosów kafelków 3 × 2 (ok. 174 × 100). Razem ok. 244 mm głębokości —
+Układ na półce (330 × 250 dla segregatora autora): w pierwszym rzędzie tor rund 150 × 144 i obie talie kart (po 63 × 88), razem ok. 280 × 144; w drugim rzędzie 6 stosów kafelków 3 × 2 (ok. 174 × 100). Razem ok. 244 mm głębokości —
 mieści się, ale ciasno; ułóż wszystko na sucho przed klejeniem szyn.
 
 Ta sama półka przy okazji obciąża tylko szyny, a nie figurki. Przy 3 mm ugięcie półki pod 2 kg to szacunkowo ok. 1–2 mm
@@ -281,4 +281,4 @@ z aktualnej gry i grafik z `docs/grafika/`. Same strony instrukcji składa `pyth
 
 - Grafiki kafelków i areny są w źródle za małe do druku w pełnej ostrości (ok. 170 DPI) — wyglądają dobrze,
   ale z bliska lekko miękko. Ostrzejsze będą po wygenerowaniu w rozmiarach z `WYMIARY_ELEMENTOW.md`.
-- Karty jednostek mają 80 × 112 mm (proporcje kart z gry), a nie planowane wcześniej 80 × 120 mm.
+- Karty jednostek mają 63 × 88 mm jak karty skarbów (10.12.2026; wcześniej 80 × 112 mm, a jeszcze wcześniej planowane 80 × 120 mm).

@@ -76,10 +76,9 @@ def rounded(w, h, r):
     return m.resize((w, h), Image.LANCZOS)
 
 
-def trim_marks(d, xs, ys, box, off):
+def trim_marks(d, xs, ys, box, off, L=mm(5)):
     """Trim marks in the sheet margins, in line with every cut (a ruler laid across the sheet joins a pair)."""
     x0, y0, x1, y1 = box
-    L = mm(5)
     for x in xs:
         d.line((x, y0 - off - L, x, y0 - off), fill=CUT, width=3)
         d.line((x, y1 + off, x, y1 + off + L), fill=CUT, width=3)
@@ -101,12 +100,18 @@ def card_piece(src, w, h, bleed, trim=0):
     return out
 
 
+# The author's HP DeskJet 2545 leaves the bottom 14.4 mm of an A4 sheet blank.
+PRINTABLE_BOTTOM = A4[1] - mm(14.4)
+
+
 def card_sheets(title, faces, backs, size, cols, rows, gap):
-    """Fronts and backs (mirrored left to right), `cols` x `rows` cards per sheet."""
+    """Fronts and backs (mirrored left to right), `cols` x `rows` cards per sheet.
+    A grid too tall for the printer's printable area is moved up so the last row and its bleed still print;
+    the trim marks below it are lost then, so the vertical cuts follow the marks at the top."""
     w, h = mm(size[0]), mm(size[1])
     bleed, g = mm(1.5), mm(gap)
     gw, gh = cols * w + (cols - 1) * g, rows * h + (rows - 1) * g
-    x0, y0 = (A4[0] - gw) // 2, (A4[1] - gh) // 2
+    x0, y0 = (A4[0] - gw) // 2, min((A4[1] - gh) // 2, PRINTABLE_BOTTOM - bleed - gh)
     per = cols * rows
     total = math.ceil(len(faces) / per)
     fronts, rears = [], []
@@ -116,7 +121,7 @@ def card_sheets(title, faces, backs, size, cols, rows, gap):
         xs = [x0 + c * (w + g) + e for c in range(cols) for e in (0, w)]
         ys = [y0 + r * (h + g) + e for r in range(rows) for e in (0, h)]
         for im in (f, b):
-            trim_marks(ImageDraw.Draw(im), xs, ys, (x0, y0, x0 + gw, y0 + gh), bleed + mm(1))
+            trim_marks(ImageDraw.Draw(im), xs, ys, (x0, y0, x0 + gw, y0 + gh), bleed + mm(0.5), mm(3))
         for i, (face, back) in enumerate(zip(faces[n * per:(n + 1) * per], backs[n * per:(n + 1) * per])):
             c, r = i % cols, i // cols
             x, y = x0 + c * (w + g), y0 + r * (h + g)
@@ -138,13 +143,13 @@ def cards():
     faces = [card(i) for i in dawn + horde + guards] + [card(f'{g}_pojedynek') for g in guards]
     backs = ([back('rewers_przymierze_switu.png')] * 6 + [back('rewers_mroczna_horda.png')] * 6
              + [back('rewers_straznicy_krysztalu.png')] * 3 + [back('rewers_straznicy_krysztalu_latwy.png')] * 3)
-    # The game's unit card keeps the treasure card's proportions (63 : 88): 80 mm wide is 111.7 mm tall.
-    f, b = card_sheets('Karty jednostek 80 × 112 mm', faces, backs, (80, 80 * 88 / 63), 2, 2, 7)
+    # Unit cards have the treasure cards' size (63 x 88 mm), nine to a sheet: 2 + 2 sheets instead of 5 + 5 at 80 x 112.
+    f, b = card_sheets('Karty jednostek 63 × 88 mm', faces, backs, (63, 88), 3, 3, 3)
     save('02_karty_jednostek_awersy.pdf', f)
     save('03_karty_jednostek_rewersy.pdf', b)
     treasures = ['resurrection'] * 6 + ['heal', 'seed', 'damage_scroll', 'sword', 'shield', 'vitality', 'boots', 'horn', 'map',
                                         'lightning', 'hourglass', 'courage_horn', 'teleport', 'stone']
-    f, b = card_sheets('Karty skarbów 63 × 88 mm', [card(t) for t in treasures], [back('rewers_skarby.png')] * len(treasures), (63, 88), 3, 3, 4.5)
+    f, b = card_sheets('Karty skarbów 63 × 88 mm', [card(t) for t in treasures], [back('rewers_skarby.png')] * len(treasures), (63, 88), 3, 3, 3)
     save('04_karty_skarbow_awersy.pdf', f)
     save('05_karty_skarbow_rewersy.pdf', b)
 
