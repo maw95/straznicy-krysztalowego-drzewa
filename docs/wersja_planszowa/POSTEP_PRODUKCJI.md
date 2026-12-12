@@ -124,7 +124,7 @@ Do rozstrzygnięcia przy rozpisce (autor woli **nie ciąć sam**, skoro cięcie 
 - [x] Pomiary wpisane (z STL, 1.12.2026; reszta to szacunki do zmierzenia przy składaniu)
 - [x] Rozpiska formatek i listew gotowa (1.12.2026)
 - [x] Zamówienie w sklejka-krakow.pl złożone (1.12.2026; półka 327 × 247 mm)
-- [ ] Sklejka dostarczona
+- [x] Sklejka dostarczona (12.12.2026)
 
 ## H. Pudełka (krok 8 planu, × 3)
 
