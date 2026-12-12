@@ -144,6 +144,9 @@ Rozłóż partię próbną według instrukcji (mapa krótka, rozdział 5) — sz
 
 ## Krok 8. Lekkie pudełko z cienkiej sklejki (1–2 dni z suszeniem)
 
+Instrukcja składania z rysunkami do wydruku: [`pudelko/instrukcja_pudelka.pdf`](pudelko/instrukcja_pudelka.pdf)
+(źródło `pudelko/rysunki.py`; po zmianie wymiarów popraw je tam i wygeneruj PDF od nowa).
+
 Cel: pudełko **lekkie** i nadal sztywne. Zasady: lekki gatunek (topola), cienkie ścianki 3 mm, grubsze tylko dno (4 mm),
 sztywność dają listewki 10 × 10 mm w narożnikach, a nie grubość płyt. Pokrywa nasuwana jak w pudełku na buty —
 bez zawiasów, zamknięć i łańcuszków (to dodatkowe gramy i robota).

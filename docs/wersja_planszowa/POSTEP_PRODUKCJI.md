@@ -128,6 +128,9 @@ Do rozstrzygnięcia przy rozpisce (autor woli **nie ciąć sam**, skoro cięcie 
 
 ## H. Pudełka (krok 8 planu, × 3)
 
+Rysunkowa instrukcja: `pudelko/instrukcja_pudelka.pdf` (12.12.2026). Do sprawdzenia przed klejeniem: czy jest drobna
+piłka do listew i lakier akrylowy **w sprayu** na logo (kupiony Colorit jest w puszce).
+
 | Etap | Pud. 1 | Pud. 2 | Pud. 3 |
 |---|:-:|:-:|:-:|
 | Listwy pocięte wg rozkroju | [ ] | [ ] | [ ] |
