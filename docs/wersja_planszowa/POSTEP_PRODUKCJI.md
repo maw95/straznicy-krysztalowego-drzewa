@@ -143,6 +143,8 @@ piłka do listew i lakier akrylowy **w sprayu** na logo (kupiony Colorit jest w 
 
 ## Dziennik
 
+- **13.12.2026 (13:40)** — strona 1 areny po kolejnych dolewkach (żółty, czarny, niebieski) znów niebieska od 1/4 strony, mimo
+  czystych testów na małych polach: żółty w tym wkładzie nie nadąża przy pełnej stronie. Nie zużywać więcej papieru foto.
 - **13.12.2026 (13:15)** — strona 1 areny: żółty skończył się po 1/4 strony, dolany (ilość niezapisana). Po dolewce cyjan był
   zielonkawy; pomogły pełne cyjanowe prostokąty (4, potem 8) na zwykłym papierze, bez czyszczenia głowicy. Powtórzona strona 1 znów wyszła niebieska (żółty przestaje płynąć w trakcie).
 - **13.12.2026** — pudełko 1: słupki narożne i szyny przyklejone do ścianek (schną), listewki na wieko polakierowane.
