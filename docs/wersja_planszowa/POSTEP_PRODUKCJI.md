@@ -143,6 +143,8 @@ piłka do listew i lakier akrylowy **w sprayu** na logo (kupiony Colorit jest w 
 
 ## Dziennik
 
+- **13.12.2026 (13:15)** — strona 1 areny: żółty skończył się po 1/4 strony, dolany (ilość niezapisana). Po dolewce cyjan był
+  zielonkawy; pomogły pełne cyjanowe prostokąty (4, potem 8) na zwykłym papierze, bez czyszczenia głowicy. Strona 1 wydrukowana ponownie.
 - **13.12.2026** — pudełko 1: słupki narożne i szyny przyklejone do ścianek (schną), listewki na wieko polakierowane.
 - **10.12.2026 (21:10)** — okładka segregatora egz. 1 na papierze foto. Żółty skończył się w połowie tyłu i zapowietrzył; pomógł **klip
   regeneracyjny** (odciągnięcie ok. 0,5 ml), odciskanie na suchym ręczniku i wydruk samych żółtych prostokątów (przepłukuje tylko
