@@ -133,7 +133,7 @@ piłka do listew i lakier akrylowy **w sprayu** na logo (kupiony Colorit jest w 
 
 | Etap | Pud. 1 | Pud. 2 | Pud. 3 |
 |---|:-:|:-:|:-:|
-| Listwy pocięte wg rozkroju | [ ] | [ ] | [ ] |
+| Listwy pocięte wg rozkroju | [x] 13.12 | [ ] | [ ] |
 | Klejenie korpusu (słupki, ścianki, dno, szyny) | [ ] | [ ] | [ ] |
 | Pokrywa (ramka, ranty) | [ ] | [ ] | [ ] |
 | Szlif + lakier | [ ] | [ ] | [ ] |
@@ -143,6 +143,7 @@ piłka do listew i lakier akrylowy **w sprayu** na logo (kupiony Colorit jest w 
 
 ## Dziennik
 
+- **13.12.2026** — pudełko 1: słupki narożne i szyny przyklejone do ścianek (schną), listewki na wieko polakierowane.
 - **10.12.2026 (21:10)** — okładka segregatora egz. 1 na papierze foto. Żółty skończył się w połowie tyłu i zapowietrzył; pomógł **klip
   regeneracyjny** (odciągnięcie ok. 0,5 ml), odciskanie na suchym ręczniku i wydruk samych żółtych prostokątów (przepłukuje tylko
   żółte dysze, zamiast czyszczenia głowicy). Okładka zużywa dużo tuszu: przed nią dolać żółty i niebieski.
