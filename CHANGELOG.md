@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Wersja planszowa, pliki do druku: rewersy kafelków mapy mają ten sam spad co awersy (53 mm) i białą linię cięcia 50 mm, więc po przycięciu mają ten sam rozmiar (wcześniej rewersy wychodziły 56 mm, awersy 52 mm).
 - Rozmiary w bitwie (zgłoszenia testera): Opancerzony Niedźwiedź nieco mniejszy, Wół Piżmowy większy, Pogromca Olbrzymów wyraźnie większy (jego wysoka włócznia robiła z niego małą figurkę).
 - Karty Pegaza: kadr z szerszym niebem, głowa nie chowa się już pod sztandarem frakcji. Wersja planszowa: pomocnicy Hordy (Goblin Szaman, Pająk Jaskiniowy, Nietoperz Cienia) wracają na kartach do starych, jaśniejszych portretów; gra cyfrowa zostaje przy nowych.
 - Podgląd zasięgu po Ctrl: strzelec ma na niebiesko pola, do których może dojść, a na czerwono resztę swojej linii strzału (bez nakładania się kolorów).

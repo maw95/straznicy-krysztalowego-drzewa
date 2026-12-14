@@ -264,10 +264,12 @@ def tile_sheets():
             if back:
                 b = page(f'Kafelki mapy 50 mm — rewersy, {label}, w lustrze awersów', n, total)
                 if back not in pieces:
-                    pieces[back] = hex_piece(art[back], 1.12)
+                    pieces[back] = hex_piece(art[back], 1.06)  # the same bleed as the fronts: both sides end 53 mm wide, the cut line is 50 mm
                 p = pieces[back]
+                db = ImageDraw.Draw(b)
                 for cx, cy in slots[:len(names[start:start + 15])]:
                     b.paste(p, (A4[0] - cx - p.width // 2, cy - p.height // 2), p)
+                    db.polygon(hex_points(A4[0] - cx, cy, mm(TILE_W), mm(TILE_H)), outline=(255, 255, 255), width=2)  # the cut line, as on the fronts
                 backs.append(b)
     save('06_kafelki_mapy_awersy.pdf', fronts)
     save('07_kafelki_mapy_rewersy.pdf', backs)
