@@ -1491,6 +1491,22 @@ function uncoveredAt(state: GameState, u: BattleUnit, to: HexKey, range = Infini
   return true;
 }
 
+/**
+ * A large unit whose head cell is free, but whose tail could only lie where a veiled enemy hides (its side does not see it): the enemy is uncovered
+ * and nobody moves, as when a walker runs into it. `open` says whether the move would be allowed without the veiled enemies.
+ */
+function uncoveredUnderTail(state: GameState, u: BattleUnit, to: HexKey, open: () => boolean): boolean {
+  if (!isLarge(state, u)) return false;
+  const hidden = Object.values(state.battle!.units).filter((x) => x.alive && x.pos && x.side !== u.side && x.status.veiled && cellsOf(x).some((c) => distance(parseKey(c), parseKey(to)) <= 1));
+  if (!hidden.length) return false;
+  for (const x of hidden) x.alive = false;
+  const fits = open();
+  for (const x of hidden) x.alive = true;
+  if (!fits) return false;
+  unveil(state, hidden.reduce((best, x) => (unitDistance(u, x) < unitDistance(u, best) ? x : best)));
+  return true;
+}
+
 export function battleMove(state: GameState, to: HexKey, tail?: HexKey) {
   const b = state.battle!;
   const act = b.activation!;
@@ -1950,7 +1966,11 @@ export function battleHop(state: GameState, to: HexKey) {
   const u = b.units[act.unitId];
   if (!act.hop) throw new Error('Odskok jest niedostępny.');
   if (uncoveredAt(state, u, to, act.hop)) return;
-  if (!hopCells(state, u, act.hop).includes(to)) throw new Error('Pole poza zasięgiem odskoku.');
+  const hops = () => hopCells(state, u, act.hop!).includes(to);
+  if (!hops()) {
+    if (uncoveredUnderTail(state, u, to, hops)) return;
+    throw new Error('Pole poza zasięgiem odskoku.');
+  }
   const before = neighboursOf(b, u);
   placeUnit(state, u, to);
   if (!UNLIMITED_ABILITIES.includes(abilityOf(u))) u.abilityUsed = true;
@@ -1983,7 +2003,11 @@ export function battleTeleport(state: GameState, to: HexKey) {
   const act = b.activation!;
   const u = b.units[act.unitId];
   if (teleportCells(state, u).length && uncoveredAt(state, u, to, teleportRange(state, u))) return;
-  if (!teleportCells(state, u).includes(to)) throw new Error('Pole poza zasięgiem teleportu.');
+  const lands = () => teleportCells(state, u).includes(to);
+  if (!lands()) {
+    if (uncoveredUnderTail(state, u, to, lands)) return;
+    throw new Error('Pole poza zasięgiem teleportu.');
+  }
   const from = u.pos!;
   const ab = abilityOf(u);
   const before = neighboursOf(b, u);

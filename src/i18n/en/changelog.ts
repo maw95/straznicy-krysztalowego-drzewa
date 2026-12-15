@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Duża jednostka, której odskok albo podkop położyłby drugi heks na ukrytym wrogu (np. zakopanej Królowej Skorpionów), odsłania go i zostaje na miejscu, jak przy zwykłym ruchu (wcześniej gra zgłaszała błąd).":
+    "A large unit whose hop or dig would put its second hex on a hidden enemy (e.g. the buried Scorpion Queen) uncovers it and stays where it is, as with an ordinary move (the game used to report an error).",
   "Ekspedycja: zapisany przebieg z Syreną Pieśniarką dalej gra Bractwem Przypływu (po jej zejściu do karczmy dostałby jednostki Przymierza). Instrukcja i opisy frakcji mają nowy podział na bohaterów i dowódców, a angielskie imiona Wolnej Kompanii są wszędzie takie same.":
     "Expedition: a saved run with the Siren Singer still plays the Brotherhood of the Tide (after her move to the tavern it would have got the Covenant's units). The manual and the faction descriptions show the new split of heroes and commanders, and the English names of the Free Company are the same everywhere.",
   "Wersja planszowa, pliki do druku: rewersy kafelków mapy mają ten sam spad co awersy (53 mm) i białą linię cięcia 50 mm, więc po przycięciu mają ten sam rozmiar (wcześniej rewersy wychodziły 56 mm, awersy 52 mm).":

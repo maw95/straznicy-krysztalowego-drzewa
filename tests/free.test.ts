@@ -30,7 +30,7 @@ import { bestLevel, collectIncome, KINGDOM } from '../src/engine/kingdom';
 import { chooseAction } from '../src/engine/ai';
 import { ARTIFACTS } from '../src/engine/sites';
 import { FACTION_MECHANICS } from '../src/engine/empire';
-import { distance, parseKey } from '../src/engine/hex';
+import { distance, neighborKeys, parseKey } from '../src/engine/hex';
 import { COMMANDERS } from '../src/engine/realm';
 import { FACTION_PACKS } from '../src/engine/factions';
 import { DEFAULT_RULES, type GameState, type SetupOptions } from '../src/engine/types';
@@ -416,6 +416,21 @@ describe('Oznaczenie, Ukryty, rany, łup', () => {
     const done = applyAction(s, { type: 'battleMove', to: `${q + 1},${r}`, tail: spy.pos! });
     expect(at(done, 'raccoonDogSpy').status.veiled).toBeUndefined();
     expect(at(done, 'drumElephant').pos).toBe(at(s, 'drumElephant').pos);
+  });
+
+  it('a large unit whose hop would put its tail on a veiled enemy uncovers it instead of failing', () => {
+    const s = turn(fight([['raccoonDogSpy', 'dawn', 6, 8], ['drumElephant', 'horde', 9, 8, 99]], 1), 'drumElephant');
+    const spy = at(s, 'raccoonDogSpy');
+    const { q, r } = parseKey(spy.pos!);
+    // Every cell around the head but the spy's is taken, so the only tail is on the spy.
+    const head = `${q + 1},${r}`;
+    const own = new Set(Object.values(s.battle!.units).flatMap((x) => (x.pos ? [x.pos, ...(x.tail ? [x.tail] : [])] : [])));
+    s.battle!.obstacles.push(...neighborKeys(head).filter((k) => !own.has(k)));
+    spy.status.veiled = true;
+    s.battle!.activation!.hop = 5;
+    const hopped = applyAction(s, { type: 'battleHop', to: head });
+    expect(at(hopped, 'raccoonDogSpy').status.veiled).toBeUndefined();
+    expect(at(hopped, 'drumElephant').pos).toBe(at(s, 'drumElephant').pos);
   });
 
   it('a dig or a hop onto the cell of a veiled enemy uncovers it instead of failing', () => {
