@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Żbiczka Bajdurka ma 8 Życia zamiast 5: jako bohaterka główna walczy wręcz i ginęła w co drugiej bitwie (Kompania z nią wygrywała 40% gier, teraz ok. 47%).
 - Duża jednostka, której odskok albo podkop położyłby drugi heks na ukrytym wrogu (np. zakopanej Królowej Skorpionów), odsłania go i zostaje na miejscu, jak przy zwykłym ruchu (wcześniej gra zgłaszała błąd).
 - Ekspedycja: zapisany przebieg z Syreną Pieśniarką dalej gra Bractwem Przypływu (po jej zejściu do karczmy dostałby jednostki Przymierza). Instrukcja i opisy frakcji mają nowy podział na bohaterów i dowódców, a angielskie imiona Wolnej Kompanii są wszędzie takie same.
 - Trzej dowódcy z karczmy awansowali na bohaterów do wyboru na starcie: Żbiczka Bajdurka (Wolna Kompania), Bastia Cienista (Pustynne Cesarstwo) i Sefiran Plamisty (Bractwo Przypływu). W ich miejsce do karczmy zeszli bohaterowie tego samego typu: Ruda Atamanka, Sfinks Strażnik i Syrena Pieśniarka (kampania Przypływów zostaje z Syreną jako bohaterką fabuły).

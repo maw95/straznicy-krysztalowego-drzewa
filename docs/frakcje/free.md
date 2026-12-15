@@ -29,7 +29,7 @@ z Hakownicą). Bez magii natury. Paleta ciepła i rdzawa, Przymierze srebrno-zie
 
 **Dowódcy:** Kuna Rębajło (wojownik), **Żbiczka Bajdurka** (`bajka`, łowca; zwierzak autora Bajka: młoda, energiczna, głupiutka, wygląda jak żbik; **Szalony Skok:** raz na bitwę skacze na odległość S + 2 ponad jednostkami, pułapkami i przeszkodami terenowymi i atakuje z +1 A, prymityw: przeskok ze Stad; decyzje 19.11 i 20.11, zamiast Wiewiórki Łuczniczki jako dowódcy; zasięg 3 → S + 2 decyzją autora 30.11), **Zajęczyca Zielarka** (mędrzec; decyzja 20.11, zamiast Ropuchy Zielarki).
 
-**Zamiana 15.12.2026 (decyzja autora):** Żbiczka Bajdurka jest teraz jednym z trzech bohaterów do wyboru na starcie, a w karczmie jej/jego miejsce zajął(a) Ruda Atamanka (`foxCaptain`, łowca). Typ postaci i układ „wojownik, łucznik, mędrzec” w karczmie bez zmian; opis dowódców powyżej opisuje stan sprzed zamiany.
+**Zamiana 15.12.2026 (decyzja autora):** Żbiczka Bajdurka jest teraz jednym z trzech bohaterów do wyboru na starcie, a w karczmie jej/jego miejsce zajął(a) Ruda Atamanka (`foxCaptain`, łowca). Typ postaci i układ „wojownik, łucznik, mędrzec” w karczmie bez zmian; opis dowódców powyżej opisuje stan sprzed zamiany. **15.12, decyzja autora:** Bajdurka ma 8 Ż zamiast 5 (z 5 Ż Kompania z nią wygrywała 39,6% gier, z 8 Ż 47,1%; pomiar w `docs/BACKLOG.md`, punkt 113).
 **Czwarty bohater:** Wydra Przemytniczka (łowca, odskok).
 
 ## Jednostki

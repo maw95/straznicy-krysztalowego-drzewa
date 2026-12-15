@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Żbiczka Bajdurka ma 8 Życia zamiast 5: jako bohaterka główna walczy wręcz i ginęła w co drugiej bitwie (Kompania z nią wygrywała 40% gier, teraz ok. 47%).":
+    "Wildcat Bajdurka has 8 Health instead of 5: as a main heroine she fights in melee and fell in every other battle (the Company won 40% of its games with her, now about 47%).",
   "Duża jednostka, której odskok albo podkop położyłby drugi heks na ukrytym wrogu (np. zakopanej Królowej Skorpionów), odsłania go i zostaje na miejscu, jak przy zwykłym ruchu (wcześniej gra zgłaszała błąd).":
     "A large unit whose hop or dig would put its second hex on a hidden enemy (e.g. the buried Scorpion Queen) uncovers it and stays where it is, as with an ordinary move (the game used to report an error).",
   "Ekspedycja: zapisany przebieg z Syreną Pieśniarką dalej gra Bractwem Przypływu (po jej zejściu do karczmy dostałby jednostki Przymierza). Instrukcja i opisy frakcji mają nowy podział na bohaterów i dowódców, a angielskie imiona Wolnej Kompanii są wszędzie takie same.":
