@@ -70,8 +70,8 @@ register({
     "The Old Mountain-master knows every tunnel under the mountains and several that are on no map. When he digs, the rock parts by itself and treasures come out to meet him.",
   "Borgar Dwa Topory nie nosi zbroi, bo twierdzi, że tylko zwalnia topory. Broda mu posiwiała, blizn ma więcej niż wspomnień, ale nie cofa się ani o krok, bo za plecami ma braci.":
     "Borgar Two-Axes wears no armor, claiming it only slows the axes down. His beard has gone grey and he has more scars than memories, but he never takes a step back, for his brothers stand behind him.",
-  "Kusznik Gór wspina się tam, gdzie nikt się nie wspina, i celuje z półki, z której widać wszystko. Jego bełty mają kształt małych młotków, i trafiają jak one.":
-    "The Mountain Crossbowman climbs where no one climbs and takes aim from a ledge that sees everything. His bolts are shaped like little hammers, and hit like them.",
+  "Gundar Zza Tarczy wspina się tam, gdzie nikt się nie wspina, stawia przed sobą wielką tarczę i celuje zza niej tak długo, aż wróg o nim zapomni. Jego bełty mają kształt małych młotków, i trafiają jak one.":
+    "Gundar Shieldback climbs where no one climbs, sets his great shield before him and aims from behind it until the enemy forgets he is there. His bolts are shaped like little hammers, and hit like them.",
   "Ojciec Popielnik modli się do ognia i słucha, co ogień mówi. Gdy kuje, śpiewa w języku, którego nikt poza nim nie rozumie, a metal odpowiada mu cichym dzwonieniem.":
     "Father Ashpan prays to fire and listens to what it says. When he forges he sings in a tongue no one else understands, and the metal answers with a quiet ringing.",
   "Marzanna, Pani Zimy, przychodzi co roku, gdy wszyscy mają już dość chłodu, i zostaje dłużej, niż ją proszono. Śnieg pod jej stopami nigdy nie topnieje, choć słońce stara się jak może.":

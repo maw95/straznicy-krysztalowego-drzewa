@@ -107,7 +107,7 @@ export const UNDEAD_CAMPAIGN: Campaign = {
           "......#......",
         ],
         story: [
-        { id: "dobre-checi-1", title: "Goście", text: "Król kazał rozłożyć najlepsze obrusy: przyszło Przymierze, pierwsi goście od stu lat. Potem zobaczył, że niosą świece do zgaszenia latarni. Obrusy kazał złożyć.", when: { round: 1 } },
+        { id: "dobre-checi-1", title: "Goście", text: "Król kazał rozłożyć najlepsze obrusy: przyszło Przymierze, pierwsi goście od stu lat. Potem zobaczył, że niosą gasidła do latarni. Obrusy kazał złożyć.", when: { round: 1 } },
         { id: "dobre-checi-2", title: "Wskazówka", text: "Mosty na strumieniu są wąskie. Postaw przy nich tanich pomocników, a strzelców trzymaj z tyłu: wystarczy wytrwać, nie trzeba gonić.", when: { round: 4 } },
         { id: "dobre-checi-3", title: "Deszcz o świcie", text: "Za obozem Przymierza elf z poobijaną tarczą ćwiczy pchnięcia, choć leje jak z cebra i nikt nie patrzy. „Dziewięćdziesiąt siedem” – liczy. „Dziewięćdziesiąt osiem”.", when: { enter: [3, 8] } },
         ],
@@ -150,7 +150,7 @@ export const UNDEAD_CAMPAIGN: Campaign = {
       id: "gosc-w-piwnicy",
       balance: 2,
       title: "Gość w Piwnicy",
-      tagline: "Coś pod kryptą zjada światło latarni. Klan też na to poluje, bo to coś zjada i jego kuźnie.",
+      tagline: "Coś pod kryptą zjada światło latarni. Klan też na to poluje, bo przez to stygną jego kuźnie.",
       intro: ["Latarnie gasną po kolei, od piwnicy w górę. Bezgłowy Jeździec schodzi sprawdzić i słyszy mlaskanie. Pod kryptą urosła bestia, która żywi się światłem, i jest już większa od krypty.", "Krasnoludy Żelaznego Klanu przyszły tu własnym tunelem, po śladach gasnących pieców. Kto zada bestii ostatni cios, ten zabierze światło, które zjadła. Rozbuduj osadę, zbierz wartę i uderz w porę."],
       win: ["Bestia pękła jak bańka, a światło wróciło do latarni. W jej legowisku leżą miski, podpisane i równo ustawione, a obok notatki: „Dzień 211. Je coraz chętniej”. Pismo jest drobne i staranne. Lisz z biblioteki mówi, że pierwszy raz je widzi."],
       lose: ["Krasnoludy zabrały światło do swoich pieców. Liczy się ostatni cios: poczekaj, aż bestia będzie osłabiona, ale nie za długo."],

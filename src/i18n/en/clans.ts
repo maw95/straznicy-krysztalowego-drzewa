@@ -6,7 +6,7 @@ register({
   'Żelazny Klan': 'Iron Clan', 'Klan': 'the Clan', 'Klanu': 'the Clan', 'Klanów': 'the Clans', 'dłużej miał': 'held', 'Mur Tarcz': 'Shield Wall', 'Kowadło Pierwotnej Iskry': 'Anvil of the Primal Spark',
   // heroes, commanders, the fourth hero
   'Tan Żelaznobrody': 'Ironbeard the Thane', 'Matka Run': 'Rune Matron', 'Strażniczka Przełęczy': 'Warden of the Pass', 'Stary Górmistrz': 'Old Mountain-Master',
-  'Borgar Dwa Topory': 'Borgar Two-Axes', 'Kusznik Gór': 'Mountain Crossbowman', 'Ojciec Popielnik': 'Father Ashpan',
+  'Borgar Dwa Topory': 'Borgar Two-Axes', 'Gundar Zza Tarczy': 'Gundar Shieldback', 'Ojciec Popielnik': 'Father Ashpan',
   // units
   'Krasnoludzki Tarczownik': 'Dwarven Shieldbearer', 'Kret z Brązu': 'Bronze Mole', 'Mosiężny Pająk': 'Brass Spider', 'Opancerzony Niedźwiedź': 'Armoured Bear', 'Kowal Bitewny': 'Battle Smith',
   'Wartownik z Brązu': 'Bronze Sentinel', 'Kozioł Taranowy': 'Battering Goat', 'Pogromca Olbrzymów': 'Giant Slayer', 'Skarbnik': 'Skarbnik (Mine Spirit)', 'Gwardia Młota': 'Hammer Guard',

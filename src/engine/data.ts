@@ -93,7 +93,7 @@ export type AbilityId =
   | 'shieldOath' // Przysięga Tarczy (Tan Żelaznobrody, free action, once): neighbouring allies have armour until the end of the round
   | 'stoneRune' // Runa Kamienia (Matka Run, free action, once): an ally gets armour for the battle and cannot be moved
   | 'bulwark' // Pawęż / Kolczuga (Tarczownik, Opancerzony Niedźwiedź, passive): armour
-  | 'standShot' // Ostrzał z Miejsca (Mosiężny Pająk) / Salwa z Miejsca (Kusznik Gór), passive: + A when the unit has not moved in this activation
+  | 'standShot' // Ostrzał z Miejsca (Mosiężny Pająk) / Salwa z Miejsca (Gundar Zza Tarczy), passive: + A when the unit has not moved in this activation
   | 'temper' // Hartowanie (Kowal Bitewny, free action, once): a neighbouring ally has + A until the end of the battle
   | 'bronzeQuills' // Kolce Mechanizmu (Wartownik z Brązu, passive): whoever hits it in melee loses Życie; poison does not work on it
   | 'ramBlow' // Taran (Kozioł Taranowy, attack ability, once): after a run of 2+ cells the blow hits harder and the target loses its next activation
@@ -727,7 +727,7 @@ export const UNITS: Record<string, UnitDef> = Object.fromEntries(
     u({ id: 'ramGoat', name: 'Kozioł Taranowy', side: 'clans', kind: 'support', hp: 7, attack: 3, speed: 5, movement: 'walk', attackType: 'melee', ability: 'ramBlow', abilityName: 'Taran', abilityText: `Raz na bitwę: jeśli w tej aktywacji ruszył się o co najmniej ${ABILITY.ramBlowMinMove} pola, cios wręcz zadaje +${ABILITY.ramBlowBonus} A, a trafiony traci swoją następną aktywację.` }),
     // Commanders of the Clans.
     u({ id: 'clanWarrior', name: 'Borgar Dwa Topory', side: 'clans', kind: 'hero', hp: 8, attack: 4, speed: 3, movement: 'walk', attackType: 'melee', ability: 'hardHead', abilityName: 'Twardy Łeb', abilityText: `Raz na bitwę ignoruje do ${ABILITY.hardHeadIgnore} obrażeń z jednego trafienia.` }),
-    u({ id: 'mountainCrossbow', name: 'Kusznik Gór', side: 'clans', kind: 'hero', hp: 5, attack: 3, speed: 3, movement: 'walk', attackType: 'ranged', ability: 'standShot', abilityName: 'Salwa z Miejsca', abilityText: `Stała: +${ABILITY.standShotBonus} A, gdy w tej aktywacji się nie ruszał.` }),
+    u({ id: 'mountainCrossbow', name: 'Gundar Zza Tarczy', side: 'clans', kind: 'hero', hp: 5, attack: 3, speed: 3, movement: 'walk', attackType: 'ranged', ability: 'standShot', abilityName: 'Salwa z Miejsca', abilityText: `Stała: +${ABILITY.standShotBonus} A, gdy w tej aktywacji się nie ruszał.` }),
     u({ id: 'forgePriest', name: 'Ojciec Popielnik', side: 'clans', kind: 'hero', hp: 5, attack: 2, speed: 3, movement: 'walk', attackType: 'ranged', ability: 'giftOfLife', abilityName: 'Żar Kuźni', abilityText: `Raz na bitwę: sojusznik odzyskuje ${ABILITY.giftOfLifeHeal} Ż.` }),
     // Dwór Wiecznego Szronu (`frost`, docs/frakcje/frost.md): heroes, supports, recruits of the tiers, the legend, the commanders and the fourth hero.
     u({ id: 'marzanna', name: 'Marzanna, Pani Zimy', side: 'frost', kind: 'hero', hp: 5, attack: 2, speed: 3, movement: 'walk', attackType: 'ranged', ability: 'iceWall', abilityName: 'Lodowa Ściana', abilityText: `Raz na bitwę: ${ABILITY.iceWallCells} pola muru z lodu w linii na ${ABILITY.iceWallRounds} rundy.` }),

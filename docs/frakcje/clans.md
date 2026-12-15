@@ -19,7 +19,7 @@ Szablon: `KARTA_FRAKCJI_SZABLON.md`. Liczby Ż/A/S i koszty są przybliżone (sk
 | `passWarden` | Strażniczka Przełęczy | łowca | 1 | 5 | 3 | 4 | chód | dyst. | **Bełt Przeszywający** (stała, jak Przebicie Satyra Kopijnika): cios trafia cel i wroga tuż za nim w linii |
 | `oldMiner` | Stary Górmistrz (4. bohater, 7–8 graczy) | wojownik | 1 | 9 | 3 | 4 | chód | wręcz | **Podkop** (jak Podkopnik) |
 Specjalności (poziom 5): Tan: pomocnicy +1 Ż (Tarcza Rodu); Matka Run: czary +1 (Wiedza Przodków); Strażniczka: strzelcy +1 A (Oko Celownika); Górmistrz: +1 ruchu na mapie.
-Dowódcy z karczmy: Borgar Dwa Topory (`clanWarrior`, wojownik, Twardy Łeb jak Twardogłowy), Kusznik Gór (`mountainCrossbow`, łowca, Salwa z Miejsca), Ojciec Popielnik (`forgePriest`, mędrzec, Żar Kuźni jak Dar Życia).
+Dowódcy z karczmy: Borgar Dwa Topory (`clanWarrior`, wojownik, Twardy Łeb jak Twardogłowy), Gundar Zza Tarczy (`mountainCrossbow`, łowca, Salwa z Miejsca), Ojciec Popielnik (`forgePriest`, mędrzec, Żar Kuźni jak Dar Życia).
 
 ## Jednostki rekrutowane w osadzie (ceny jak w grze: poziomy 1–5 = 2/3/5/8/12 zł, legenda 20 zł + 3 Pyły; siedlisko wg poziomu). Układ A/B jak w innych frakcjach: do rekrutacji idzie A (`tierUnits`), B (`altUnits`) tylko na poziomie 6
 | Poziom | Id | Nazwa | Rozm. | Ż | A | S | Ruch | Zasięg | Zdolność | Siedlisko |
@@ -84,7 +84,7 @@ Rozstrzygnięcia z rozmowy: Kozioł Taranowy na 3B, Kret z Brązu, Strażniczka 
 - **Przysięga Tarczy:** pancerz 1 sąsiadom (bez samego Tana) do końca rundy, w której padła (`status.oathRound`); pancerz z Przysięgi sumuje się z Pawężem, runą i szykiem (każde źródło odejmuje swoje 1, nigdy poniżej 1 obrażenia).
 - **Runa Kamienia:** pancerz i nieruchomość (`status.unmovable`) do końca bitwy; nie na sam siebie.
 - **Mur Tarcz:** „sojusznik” = każda żyjąca jednostka tej strony obok (też bohater i garnizon). Dotyczy jednostek bitwy, nie pojedynków. Poziom III zakazuje odepchnięcia i przyciągnięcia (nowa reguła `canBeMoved`; przestawienie Skarbnika też jest wtedy bez skutku); IV rani atakującego wręcz po trafieniu (1 Ż w skali Życia).
-- **Ostrzał z Miejsca (Mosiężny Pająk; Kusznik Gór: Salwa z Miejsca):** +2 A, gdy w aktywacji nie było ruchu (`movedDistance === 0`); w ruleset cyfrowym strzelec i tak nie strzela po ruchu, więc bonus działa dla każdego strzału z miejsca.
+- **Ostrzał z Miejsca (Mosiężny Pająk; Gundar Zza Tarczy: Salwa z Miejsca):** +2 A, gdy w aktywacji nie było ruchu (`movedDistance === 0`); w ruleset cyfrowym strzelec i tak nie strzela po ruchu, więc bonus działa dla każdego strzału z miejsca.
 - **Taran (Kozioł Taranowy):** zdolność ataku, raz na bitwę (`ramBlow`, gracz włącza ją przy ataku): wymaga ruchu o co najmniej 2 pola w tej aktywacji (`ABILITY.ramBlowMinMove`), daje +2 A (`ramBlowBonus`) i ogłuszenie trafionego (`status.stunned`, jak Młot Przodków). Bez ruchu zdolność jest niedostępna i nie przepada. Nie odpycha (to mechanika Stad); nie myli się z Taranem Nosorożca Bojowego (stała, odepchnięcie).
 - **Błędne Światło:** wróg w zasięgu 4 przesuwa się o 2 pola od Skarbnika (jak odepchnięcie, bez zderzenia, kończy na polu z efektem pola); jednostka dwupolowa, nieruchoma (Żubr, Kolos, Runa Kamienia, szyk poziomu III) nie przesuwa się (zdolność jest wtedy zużyta).
 - **Młot Przodków:** ogłuszony traci najbliższą własną aktywację (w tej albo następnej rundzie); statusy odporności Umarłych na to nie działają (ogłuszenie nie jest na liście odporności karty Umarłych).

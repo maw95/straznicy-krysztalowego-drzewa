@@ -34,7 +34,7 @@ export const HERO_LORE: Record<string, string> = {
   passWarden: "Strażniczka Przełęczy stoi na jednej ścieżce od tak dawna, że kamienie mają już jej kształt. Nikt nie przeszedł obok niej bez jej zgody, a nikt nie pyta, co zrobi, gdy zgody nie dostanie.",
   oldMiner: "Stary Górmistrz zna każdy korytarz pod górami i kilka, których nie ma na żadnej mapie. Gdy kopie, kamień sam się rozstępuje, a skarby wychodzą mu naprzeciw.",
   clanWarrior: "Borgar Dwa Topory nie nosi zbroi, bo twierdzi, że tylko zwalnia topory. Broda mu posiwiała, blizn ma więcej niż wspomnień, ale nie cofa się ani o krok, bo za plecami ma braci.",
-  mountainCrossbow: "Kusznik Gór wspina się tam, gdzie nikt się nie wspina, i celuje z półki, z której widać wszystko. Jego bełty mają kształt małych młotków, i trafiają jak one.",
+  mountainCrossbow: "Gundar Zza Tarczy wspina się tam, gdzie nikt się nie wspina, stawia przed sobą wielką tarczę i celuje zza niej tak długo, aż wróg o nim zapomni. Jego bełty mają kształt małych młotków, i trafiają jak one.",
   forgePriest: "Ojciec Popielnik modli się do ognia i słucha, co ogień mówi. Gdy kuje, śpiewa w języku, którego nikt poza nim nie rozumie, a metal odpowiada mu cichym dzwonieniem.",
   marzanna: "Marzanna, Pani Zimy, przychodzi co roku, gdy wszyscy mają już dość chłodu, i zostaje dłużej, niż ją proszono. Śnieg pod jej stopami nigdy nie topnieje, choć słońce stara się jak może.",
   frostJarl: "Jarl Szronu rządzi Dworem Wiecznego Szronu z lodowego tronu, a jego rozkazy są chłodne jak on sam. Nie podnosi głosu, bo wie, że i tak go usłyszą.",
