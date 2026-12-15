@@ -6,7 +6,7 @@
   kolejności, co kupić i gdzie), `WYMIARY_ELEMENTOW.md`, `FIGURKI_SPECYFIKACJA.md`, `druk3d/` (podstawki, kryształy
   i modele), `instrukcja_szablon/` (instrukcja A4 w HTML), `Instrukcja_Straznicy.docx` (wersja do edycji)
   i `do_druku/` (gotowe PDF-y, tworzy je `make druk`).
-- `UNIWERSUM.md` — **biblia świata** (historia, ludy, tajemnice, zasady pisania tekstów fabularnych).
+- `UNIWERSUM.md` — **biblia świata** (historia, ludy, tajemnice, zasady pisania tekstów fabularnych); `KAMPANIE_FINALOWE.md` — **fabuła finału**, kampanie nowych frakcji i morał.
 - `BACKLOG.md` — **otwarte zadania i pomysły** (tylko to, co niezrobione); `WZNOWIENIE.md` (stan przerwanej pracy), `ROZBUDOWA_CYFROWA.md` (etapy kodu), `DECYZJE.md` (decyzje autora), `ZASADY_CYFROWE.md` (zasady wersji cyfrowej), `POTOK_ANIMACJI.md` (animacje z AI), `KARTA_FRAKCJI_SZABLON.md`, `frakcje/` (karty frakcji).
 - `INFRASTRUKTURA.md` — **gdzie działa gra i serwer gry online i jak wdrażać zmiany** (wydania, silnik na serwerze, Fly.io, sekrety).
 - `zrodla_zasad/` — wcześniejsze źródła zasad: ilustrowana instrukcja (PDF), specyfikacja dla AI i dokument kontekstowy.

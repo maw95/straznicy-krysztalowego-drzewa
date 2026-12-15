@@ -1,6 +1,7 @@
 # Uniwersum Gleamroot: biblia świata
 
-Stan: **szkic z 15.12.2026, czeka na poprawki autora**. Zatwierdzone jest tylko założenie: jedna pęknięta Iskra, każdy lud ma swoją rację.
+Stan: 15.12.2026. **Zatwierdzone przez autora:** jedna pęknięta Iskra i każdy lud ma swoją rację; nikt nie rozbił Iskry (była nasieniem); zaproszenie dla Hordy zgubili przodkowie Wolnej Kompanii; stają wszystkie Relikty, a kampanie opowiada Żbiczka Bajdurka. Reszta to szkic, do którego autor nie zgłosił uwag.
+Fabuła nowych frakcji, finał i **morał całej historii**: `KAMPANIE_FINALOWE.md`.
 Oznaczenia: **[gra]** = jest już w tekstach gry, **[nowe]** = propozycja. Dokument zdradza tajemnice: nie kopiować go do gry w całości.
 
 ## 1. Świat w pięciu zdaniach
@@ -94,15 +95,15 @@ Każda kampania pokazuje kawałek tego koła i nikt w świecie nie widzi całoś
 - Co Sfinks widział, gdy „doczekał końca świata”.
 - Która z opowieści Żbiczki Bajdurki jest prawdziwa.
 
-## 8. Jak pogodzić pięć kampanii
+## 8. Jak pogodzić kampanie
 
 **Kampanie to opowieści, nie protokoły.** Każdy lud opowiada tę samą wiosnę po swojemu i kończy na własnym zwycięstwie.
 Opowiada je Żbiczka Bajdurka z Wolnej Kompanii, która według gry opowiada „wiarygodne bajki i niewiarygodne prawdy”.
 
-W kanonie stanęło wszystkie pięć Reliktów. Każdy uleczył swoją ziemię i pociągnął światło z reszty świata, więc spokój nie potrwa długo.
-To punkt wyjścia kampanii finałowej: ludy wracają do Źródła, a ktoś musi pierwszy oddać swoje światło.
+W kanonie staje wszystkie dziesięć Reliktów, po jednym na lud. Każdy leczy swoją ziemię i zabiera światło reszcie świata, więc spokój nie trwa długo.
+Od tego zaczynają się kampanie finałowe.
 
-### Teksty do poprawy
+### Teksty poprawione 15.12
 
 | Gdzie | Problem | Propozycja |
 |---|---|---|
@@ -127,8 +128,10 @@ To punkt wyjścia kampanii finałowej: ludy wracają do Źródła, a ktoś musi 
 
 ## 10. Plan
 
-- [ ] Autor: poprawki i decyzje do tego szkicu.
-- [ ] Poprawa tekstów z tabeli w sekcji 8 (PL i EN).
+- [x] Autor: założenia i trzy decyzje (15.12).
+- [x] Poprawa tekstów z tabeli w sekcji 8 (PL i EN, 15.12).
+- [ ] Kampanie pięciu nowych frakcji (Umarli, Szron, Cesarstwo, Rój, Kompania), razem z wprowadzaniem frakcji.
 - [ ] Kronika w grze: ludy, postacie, miejsca, odkrywane przez granie; na start obecne grafiki.
 - [ ] Lore w trakcie gry: cytaty na kartach i artefaktach, odzywki bohaterów zależne od przeciwnika, wydarzenia na mapie.
-- [ ] Kampania finałowa „Zjazd” i ilustracje (po odnowieniu kredytów Scenario).
+- [ ] Pięć kampanii finałowych po 8 scenariuszy (`KAMPANIE_FINALOWE.md`), odblokowywanych po ukończeniu dziesięciu kampanii frakcji.
+- [ ] Ilustracje (po odnowieniu kredytów Scenario).
