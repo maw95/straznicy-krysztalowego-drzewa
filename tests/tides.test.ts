@@ -74,7 +74,7 @@ describe('the pack', () => {
     expect(p.altUnits).toEqual(['inkOctopus', 'pearlPriestess', 'albatross', 'seaWitch']);
     expect(p.legend).toBe('leviathan');
     expect(p.buildings).toEqual(['tideTemple', 'pearlBanks', 'lighthouse']);
-    expect(Object.values(COMMANDERS.tides).map((id) => UNITS[id].name)).toEqual(['Trytoński Strażnik', 'Harpunniczka', 'Syrena Pieśniarka']);
+    expect(Object.values(COMMANDERS.tides).map((id) => UNITS[id].name)).toEqual(['Koralin Strażnik Rafy', 'Harpunniczka', 'Syrena Pieśniarka']);
     expect(UNITS[EXTRA_HEROES.tides].name).toBe('Stary Mors Kapitan');
     expect(DWELLING_NAMES.leviathan).toBe('Rów Głębinowy');
     expect(UNITS.seaSerpent.size).toBe(2);

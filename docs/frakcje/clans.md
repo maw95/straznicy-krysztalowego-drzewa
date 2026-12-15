@@ -19,7 +19,7 @@ Szablon: `KARTA_FRAKCJI_SZABLON.md`. Liczby Ż/A/S i koszty są przybliżone (sk
 | `passWarden` | Strażniczka Przełęczy | łowca | 1 | 5 | 3 | 4 | chód | dyst. | **Bełt Przeszywający** (stała, jak Przebicie Satyra Kopijnika): cios trafia cel i wroga tuż za nim w linii |
 | `oldMiner` | Stary Górmistrz (4. bohater, 7–8 graczy) | wojownik | 1 | 9 | 3 | 4 | chód | wręcz | **Podkop** (jak Podkopnik) |
 Specjalności (poziom 5): Tan: pomocnicy +1 Ż (Tarcza Rodu); Matka Run: czary +1 (Wiedza Przodków); Strażniczka: strzelcy +1 A (Oko Celownika); Górmistrz: +1 ruchu na mapie.
-Dowódcy z karczmy: Wojownik Klanu (`clanWarrior`, wojownik, Twardy Łeb jak Twardogłowy), Kusznik Gór (`mountainCrossbow`, łowca, Salwa z Miejsca), Kapłan Kuźni (`forgePriest`, mędrzec, Żar Kuźni jak Dar Życia).
+Dowódcy z karczmy: Borgar Dwa Topory (`clanWarrior`, wojownik, Twardy Łeb jak Twardogłowy), Kusznik Gór (`mountainCrossbow`, łowca, Salwa z Miejsca), Ojciec Popielnik (`forgePriest`, mędrzec, Żar Kuźni jak Dar Życia).
 
 ## Jednostki rekrutowane w osadzie (ceny jak w grze: poziomy 1–5 = 2/3/5/8/12 zł, legenda 20 zł + 3 Pyły; siedlisko wg poziomu). Układ A/B jak w innych frakcjach: do rekrutacji idzie A (`tierUnits`), B (`altUnits`) tylko na poziomie 6
 | Poziom | Id | Nazwa | Rozm. | Ż | A | S | Ruch | Zasięg | Zdolność | Siedlisko |

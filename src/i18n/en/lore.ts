@@ -14,8 +14,8 @@ register({
     "The Silver She-Wolf hunts only by moonlight and never leaves her pack. To the Dawn Alliance her howl means the night is safe.",
   "Jaromir Setna Próba urodził się bez magii i dziewięćdziesiąt dziewięć razy oblał próbę do straży Drzewa. Przydomek miał być złośliwy, ale on nosi go z dumą i nadal ćwiczy co rano.":
     "Jaromir Hundredth-Try was born without magic and failed the trial for the Tree's guard ninety-nine times. The nickname was meant to sting, but he wears it with pride and still trains every morning.",
-  "Łowczyni Gaju zna każdą ścieżkę w lesie i każdą, której w nim jeszcze nie ma. Jej strzały trafiają tam, gdzie wróg dopiero zamierza stanąć.":
-    "The Huntress of the Grove knows every path in the forest and every one that is not there yet. Her arrows land where the enemy is only about to stand.",
+  "Kalina Cicha Cięciwa zna każdą ścieżkę w lesie i każdą, której w nim jeszcze nie ma. Jej strzały trafiają tam, gdzie wróg dopiero zamierza stanąć.":
+    "Kalina Quietstring knows every path in the forest and every one that is not there yet. Her arrows land where the enemy is only about to stand.",
   "Arcydruid Sędziwój czyta w korze starych drzew i szepcze z korzeniami. Jego rady są spokojne, a zaklęcia dobre, ale kto go lekceważy, ten szybko tego żałuje.":
     "Archdruid Sendivoy reads the bark of old trees and whispers with the roots. His counsel is calm and his spells kind, but whoever underestimates him soon regrets it.",
   "Mówią, że Czarny Smok wyrósł z popiołów dawno spalonego lasu i nienawidzi wszystkiego, co zielone. Dla Hordy jest żywą legendą, a dla jej wrogów powodem do ucieczki.":
@@ -28,10 +28,10 @@ register({
     "The Dusk Manticore appears just before night, when shadows are longest. Her tail strikes faster than a blink, and her roar carries on both sides of the mountains.",
   "Wódz Gniewosz zdobył swój szyk w stu bitwach i nie przegrał żadnej, w której sam stał na czele. Nie lubi długich przemówień, woli krótkie rozkazy i głośne okrzyki.":
     "Warchief Gniewosz earned his place in a hundred battles and has lost none he led himself. He dislikes long speeches and prefers short orders and loud war cries.",
-  "Kapitan Kuszników dowodzi tymi, którzy walczą z daleka i wolą nie poznawać wroga z imienia. Jego salwy zasłaniają niebo, zanim ktokolwiek zdąży się schować.":
-    "The Crossbow Captain commands those who fight from afar and would rather not learn the enemy by name. His volleys block out the sky before anyone can take cover.",
-  "Szaman Cieni rozmawia z duchami przodków Hordy i przekazuje ich złowrogie życzenia. Gdy się uśmiecha, lepiej uważać, bo to znaczy, że cienie już wiedzą, kogo wybrać.":
-    "The Shadow Shaman speaks with the ancestors of the Horde and delivers their ominous wishes. When he smiles, take care: the shadows already know whom to choose.",
+  "Kapitan Zgrzyt dowodzi tymi, którzy walczą z daleka i wolą nie poznawać wroga z imienia. Jego salwy zasłaniają niebo, zanim ktokolwiek zdąży się schować.":
+    "Captain Gnash commands those who fight from afar and would rather not learn the enemy by name. His volleys block out the sky before anyone can take cover.",
+  "Szaman Morok rozmawia z duchami przodków Hordy i przekazuje ich złowrogie życzenia. Gdy się uśmiecha, lepiej uważać, bo to znaczy, że cienie już wiedzą, kogo wybrać.":
+    "Shaman Morok speaks with the ancestors of the Horde and delivers their ominous wishes. When he smiles, take care: the shadows already know whom to choose.",
   "Wielki Tur, Ojciec Stada, jest największym zwierzęciem stepu i jedynym, które pamięta czasy sprzed wielkich pożarów. Stado idzie tam, gdzie on, i nikt nie pyta dlaczego.":
     "The Great Aurochs, Father of the Herd, is the largest beast of the steppe and the only one who remembers the days before the great fires. The herd goes where he goes, and nobody asks why.",
   "Satyr Rogogłos gra na rogu tak, że dudni cały step, a stada wiedzą, kiedy biec i kiedy stanąć. Mówi się, że jego melodia potrafi zawrócić burzę, ale tylko przy dobrej pogodzie.":
@@ -68,12 +68,12 @@ register({
     "The Pass Warden has stood on one trail so long that the stones have taken her shape. No one has passed her without leave, and no one asks what she does when leave is denied.",
   "Stary Górmistrz zna każdy korytarz pod górami i kilka, których nie ma na żadnej mapie. Gdy kopie, kamień sam się rozstępuje, a skarby wychodzą mu naprzeciw.":
     "The Old Mountain-master knows every tunnel under the mountains and several that are on no map. When he digs, the rock parts by itself and treasures come out to meet him.",
-  "Wojownik Klanu nosi na sobie tyle blach, że nie słychać go z daleka, ale dopiero po chwili. Walczy w szeregu i nie cofa się, bo za plecami ma braci.":
-    "The Clan Warrior wears so much plate that you do not hear him from far off, but only a moment later. He fights in the line and never retreats, for his brothers stand behind him.",
+  "Borgar Dwa Topory nie nosi zbroi, bo twierdzi, że tylko zwalnia topory. Broda mu posiwiała, blizn ma więcej niż wspomnień, ale nie cofa się ani o krok, bo za plecami ma braci.":
+    "Borgar Two-Axes wears no armor, claiming it only slows the axes down. His beard has gone grey and he has more scars than memories, but he never takes a step back, for his brothers stand behind him.",
   "Kusznik Gór wspina się tam, gdzie nikt się nie wspina, i celuje z półki, z której widać wszystko. Jego bełty mają kształt małych młotków, i trafiają jak one.":
     "The Mountain Crossbowman climbs where no one climbs and takes aim from a ledge that sees everything. His bolts are shaped like little hammers, and hit like them.",
-  "Kapłan Kuźni modli się do ognia i słucha, co ogień mówi. Gdy kuje, śpiewa w języku, którego nikt poza nim nie rozumie, a metal odpowiada mu cichym dzwonieniem.":
-    "The Forge Priest prays to fire and listens to what it says. When he forges he sings in a tongue no one else understands, and the metal answers with a quiet ringing.",
+  "Ojciec Popielnik modli się do ognia i słucha, co ogień mówi. Gdy kuje, śpiewa w języku, którego nikt poza nim nie rozumie, a metal odpowiada mu cichym dzwonieniem.":
+    "Father Ashpan prays to fire and listens to what it says. When he forges he sings in a tongue no one else understands, and the metal answers with a quiet ringing.",
   "Marzanna, Pani Zimy, przychodzi co roku, gdy wszyscy mają już dość chłodu, i zostaje dłużej, niż ją proszono. Śnieg pod jej stopami nigdy nie topnieje, choć słońce stara się jak może.":
     "Marzanna, Lady of Winter, comes every year when everyone has had enough of the cold, and stays longer than she was asked to. The snow under her feet never melts, however hard the sun tries.",
   "Jarl Szronu rządzi Dworem Wiecznego Szronu z lodowego tronu, a jego rozkazy są chłodne jak on sam. Nie podnosi głosu, bo wie, że i tak go usłyszą.":
@@ -138,8 +138,8 @@ register({
     "The Coral Wyrm sleeps in the depths and wakes only when the Brotherhood blows the great conch. It coils around an enemy so tenderly that the poor thing cannot take a single step.",
   "Stary Mors Kapitan pływał po wszystkich morzach i z każdego przywiózł co najmniej jedną bliznę i trzy opowieści. Kogo dźgnie kłem, ten odlatuje na bok, zanim zdąży się przedstawić.":
     "The Old Walrus Captain has sailed every sea and brought back at least one scar and three stories from each. Whoever he jabs with a tusk is sent flying aside before they can introduce themselves.",
-  "Trytoński Strażnik nosi tarczę z muszli wielkiego ślimaka morskiego i strzeże przejść na rafie. Fale go nie przewracają, a wrogowie próbują znacznie rzadziej niż fale.":
-    "The Triton Guard carries a shield made from the shell of a great sea snail and guards the passages through the reef. The waves never knock him over, and enemies try far less often than the waves.",
+  "Koralin Strażnik Rafy nosi tarczę z muszli wielkiego ślimaka morskiego i strzeże przejść na rafie. Fale go nie przewracają, a wrogowie próbują znacznie rzadziej niż fale.":
+    "Koralin the Reef Warden carries a shield made from the shell of a great sea snail and guards the passages through the reef. The waves never knock him over, and enemies try far less often than the waves.",
   "Harpunniczka łowiła kiedyś ryby, ale uznała, że wrogowie są więksi i łatwiej w nich trafić. Jej harpun na długiej linie przyciąga ich prosto pod trójzęby Bractwa.":
     "The Harpooneer used to catch fish, but decided that enemies are bigger and easier to hit. Her harpoon on a long line hauls them straight under the Brotherhood's tridents.",
   "Sefiran Plamisty to mały szary wąż w czarne plamy, płochliwy, ale bardzo ciekawy świata, który uwielbia wodę. Gdy robi się niebezpiecznie, zrzuca skórę razem z kłopotami i pełza dalej jak nowy.":

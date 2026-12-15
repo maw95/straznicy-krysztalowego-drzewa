@@ -14,7 +14,7 @@ register({
   'Syrena Pieśniarka': 'Siren Singer',
   'Koralowy Żmij': 'Coral Wyrm',
   'Stary Mors Kapitan': 'Old Walrus Captain',
-  'Trytoński Strażnik': 'Triton Guard',
+  'Koralin Strażnik Rafy': 'Koralin the Reef Warden',
   'Harpunniczka': 'Harpooneer',
   'Sefiran Plamisty': 'Sefiran the Spotted',
   // units
