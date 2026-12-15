@@ -16,7 +16,7 @@ co sto lat, ale ostatni zjazd został zerwany. Teraz gaśnie wszystko naraz, a k
 2. **Cuda są połączone.** Pod całym światem biegną świecące korzenie Drzewa: to jest *Gleamroot* z tytułu gry. Płynie nimi światło, a za nim woda i ciepło. [nowe; korzenie pod stepem, rafą i kopalniami: gra]
 3. **Światło niczyje nie jest dobre ani złe.** Z tego samego światła jest liść Drzewa i ogień wulkanu.
 4. **Odłamek** to okruch Iskry, który nie stał się niczyim cudem. **Relikt** powstaje, gdy lud złoży Odłamki w Pierwotną Iskrę na swój sposób. Uzdrawia ziemię tego, kto go wzniósł, i nikogo więcej.
-5. **Zło w tym świecie to strach o swoich.** Nie ma ludu z natury złego. Neutralni strażnicy (Cyklop, Gryf, Hydra) też nie są źli: „po prostu nie oddają tego, co wpadło im w łapy” [gra].
+5. **Nie ma złych ludów, są źli i dobrzy w każdym ludzie.** Większość krzywd bierze się ze strachu o swoich, ale są też tacy, którzy krzywdzą dla zysku albo z pychy. Neutralni strażnicy (Cyklop, Gryf, Hydra) też nie są źli: „po prostu nie oddają tego, co wpadło im w łapy” [gra].
 
 ## 3. Oś czasu
 
@@ -72,6 +72,33 @@ Każda kampania pokazuje kawałek tego koła i nikt w świecie nie widzi całoś
 - **Rój:** zawsze „my”, prosto, w czasie teraźniejszym. „My pamiętamy. Ty też będziesz”.
 - **Kompania:** żartem i plotką. „Prawda kosztuje ekstra”.
 
+### 5a. Reputacja a prawda
+
+Ludy mają **reputację**, jak miasta w Heroesach. Gracz ma ją rozpoznać od razu, a potem odkryć, że to tylko opinia. To sprawa fabuły, bez wpływu na zasady.
+
+| Reputacja | Ludy | Co się o nich mówi |
+|---|---|---|
+| **Jasne** | Przymierze, Klan, Bractwo | szlachetni, pracowici, dumni |
+| **Niczyje** (neutralne) | Stado, Szron, Cesarstwo, Kompania | chodzą własnymi drogami, pilnują swego |
+| **Mroczne** | Horda, Umarli, Rój | potwory, trupy i robactwo |
+
+W każdym ludzie jest ktoś, kto wyciąga rękę, i ktoś, kto psuje lub ma na sumieniu więcej, niż mówi. Wszyscy są już w grze:
+
+| Lud | Wyciąga rękę | Ciemna albo szara postać |
+|---|---|---|
+| **Przymierze** | Król Jednorożców: pierwszy przyznaje, że Horda została skrzywdzona | **Mędrzec Gaju** (zły): zamówił latarnie i wiedział, że zabiją rafy. Uważa inne ludy za gorsze i mówi o tym bardzo uprzejmie |
+| **Horda** | **Władca Wilkołaków**: sam przychodzi do umarłych z pytaniem, jak pomóc, a potem bierze pod dach uchodźców | **Wódz Hordy** (zły): bez wojny byłby nikim, więc pilnuje, żeby się nie skończyła |
+| **Umarli** | **Latarniczka Mgieł**: prowadzi zgubionych z każdego ludu i o nic nie pyta | **Lisz** (zły): chce światła, żeby istnieć wiecznie; ukrył słowa Przysięgi przed własnym królem |
+| **Stado** | Satyr Rogogłos: uczy obcych swoich pieśni | Płanetnik (szary): deszcz dostaje ten, kto mu się podoba albo zapłaci |
+| **Klan** | Matka Run: słucha dzwonków w obcym lesie i słyszy swoje runy | Stary Górmistrz (szary): wiedział, że wierci w żywym korzeniu, i przemilczał to dla skarbów |
+| **Bractwo** | Syrena Pieśniarka: polewa wodą korzeń cudzego Drzewa | Harpunniczka (szara): poluje na ludzi lądu dla sportu, wojna jest dla niej wymówką |
+| **Szron** | Ryś Śnieżny: zostawia ślady, żeby zgubieni trafili do domu | Szronowa Wiedźma (szara): patrzy, jak inni marzną, z ciekawości |
+| **Cesarstwo** | Bastia Cienista: z lenistwa nie umie nikogo nienawidzić i okazuje się najlepszą mediatorką | **Wielbłądzi Książę** (zły): sprzedaje wodę na krople i ukrywa, że jej brakuje |
+| **Rój** | Śniący Muchomor: pokazuje innym korzenie świata | Królowa Modliszek (szara): gardzi słabymi; zmienia się w finale |
+| **Kompania** | Zajęczyca Zielarka: leczy rannych z każdej strony, bez rachunku | Wydra Przemytniczka (szara): sprzedaje broń obu stronom tej samej bitwy |
+
+Zła postać też ma powód, ale powód jej nie usprawiedliwia. Nie każda musi się poprawić.
+
 ## 6. Miejsca
 
 - **Szczyt świata:** Przymierze mówi na niego Korona Świtu, Horda Korona Świata [obie nazwy: gra]. To ta sama góra i od tej różnicy zaczyna się każda rozmowa.
@@ -121,7 +148,7 @@ Od tego zaczynają się kampanie finałowe.
 
 1. Najwyżej 2–3 zdania naraz na ekranie, reszta w Kronice.
 2. Każdy tekst ma nadawcę. Zamiast „Horda jest zła” piszemy „Przymierze mówi, że…”.
-3. Wróg ma w każdej kampanii choć jedną scenę, w której go rozumiemy (wzór: list w worku mąki, kwiaty na ołtarzu).
+3. W każdej kampanii jest scena, w której rozumiemy wroga (wzór: list w worku mąki, kwiaty na ołtarzu), scena, w której pomaga ktoś obcy, i scena, w której szkodzi ktoś ze swoich.
 4. Baśniowo i ciepło, z humorem, bez okrucieństwa.
 5. Konkret zamiast patosu: szary śnieg i głodne wilczęta, a nie „odwieczna ciemność”.
 6. PL i EN w tym samym commicie. Teksty kampanii zmieniamy w `scripts/kampanie/*.py`, nie w plikach generowanych.
