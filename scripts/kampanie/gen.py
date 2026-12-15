@@ -2,7 +2,7 @@
 import importlib, json, sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-FILES = ['dawn', 'horde', 'herds', 'clans', 'tides', 'undead']
+FILES = ['dawn', 'horde', 'herds', 'clans', 'tides', 'undead', 'frost', 'sands', 'swarm', 'free']
 SIZE = {'expedition': 'medium', 'kingdom': 'long', 'economy': 'veryLong', 'realm': 'veryLong', 'empire': 'huge'}
 q = lambda x: json.dumps(x, ensure_ascii=False)
 

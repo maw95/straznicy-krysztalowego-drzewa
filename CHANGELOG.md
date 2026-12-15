@@ -10,7 +10,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 - Wprowadzenie i część tekstów fabularnych opowiadają teraz jedną, spójną historię: skąd wzięło się Kryształowe Drzewo, co wydarzyło się sto lat temu i dlaczego Horda wyszła z popiołów. Poprawione też opisy w kampaniach Przymierza i Klanu (po polsku i angielsku).
 - Dowódcy z karczmy mają własne imiona zamiast ogólnych nazw. Przymierze: Jaromir Setna Próba (dawniej Rycerz Świtu), Kalina Cicha Cięciwa (Łowczyni Gaju) i Arcydruid Sędziwój (Mędrzec Gaju). Horda: Wódz Gniewosz (Wódz Hordy), Kapitan Zgrzyt (Kapitan Kuszników) i Szaman Morok (Szaman Cieni). Klan: Borgar Dwa Topory (Wojownik Klanu), Gundar Zza Tarczy (Kusznik Gór) i Ojciec Popielnik (Kapłan Kuźni). Bractwo: Koralin Strażnik Rafy (Trytoński Strażnik). Jaromir, Borgar i Gundar mają też nowe opisy. Statystyki i zdolności bez zmian.
 - Kampanie: każda zaczyna się i kończy pełnoekranowym slajdem z opowieścią, obok tekstu stoi portret bohatera, a raz w kampanii po wygranym scenariuszu podejmujesz decyzję fabularną. Hojniejsze wyjście ma swoją cenę w następnym scenariuszu, a historia ją zapamięta.
-- Nowa kampania: Ostatnia Warta (Królestwo Umarłych, frakcja w przygotowaniu). Osiem scenariuszy o Królu Kurhanu, który zwołuje ludy na zapomniany Zjazd. Pojawi się w menu razem z frakcją.
+- Pięć nowych kampanii po osiem scenariuszy dla frakcji w przygotowaniu: Ostatnia Warta (Królestwo Umarłych), Skradzione Serce (Dwór Wiecznego Szronu), Zagadka bez Odpowiedzi (Pustynne Cesarstwo), Szept Grzybni (Rój Puszczy) i Dług Posłańców (Wolna Kompania). Razem z dotychczasowymi opowiadają jedną historię. Pojawią się w menu razem z frakcjami.
 
 ## 3.11.0 — 2026-12-15
 

@@ -6,7 +6,7 @@ import { CAMPAIGNS, CHAPTER_GROWTH, balanceOf, burdenOf, campaignById, campaignO
 import { CUSTOM_MAPS, readyMaps, validateCustomMap } from '../src/engine/customMaps';
 import { createGame } from '../src/engine/game';
 import { FACTION_HEROES, UNITS } from '../src/engine/data';
-import { PLAYABLE_IDS } from '../src/engine/factions';
+import { PACK_IDS, PLAYABLE_IDS } from '../src/engine/factions';
 import { COMMANDERS } from '../src/engine/realm';
 import { GROWTH } from '../src/engine/growth';
 import { raceOf } from '../src/engine/teams';
@@ -15,10 +15,9 @@ import { describeSave } from '../src/ui/saves';
 import { expeditionSetup, newRun } from '../src/engine/expedition';
 
 describe('the campaigns', () => {
-  it('one a faction and one for each finished faction, with unique ids', () => {
+  it('one for each faction, with unique ids', () => {
     const factions = CAMPAIGNS.filter((c) => !c.finale).map((c) => c.faction);
-    expect(new Set(factions).size).toBe(factions.length);
-    expect(factions).toEqual(expect.arrayContaining([...PLAYABLE_IDS]));
+    expect([...factions].sort()).toEqual([...PACK_IDS].sort());
     expect(new Set(CAMPAIGNS.map((c) => c.id)).size).toBe(CAMPAIGNS.length);
     const all = CAMPAIGNS.flatMap((c) => c.scenarios.map((s) => s.map.id));
     expect(new Set(all).size).toBe(all.length);

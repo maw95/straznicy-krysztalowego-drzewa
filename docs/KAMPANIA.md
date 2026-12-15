@@ -10,6 +10,10 @@ Stan: 29.11.2026. Każda z pięciu grywalnych frakcji ma własną kampanię z o�
 | Żelazny Klan | Ostatnia Kuźnia | Strażniczka Przełęczy, Tan Żelaznobrody, Matka Run | Horda, Stado, Przypływy, Świt |
 | Bractwo Przypływu | Pieśń Głębin | Syrena Pieśniarka, Koralowy Żmij, Król Trytonów | Horda, Klan, Świt, Stado |
 | Królestwo Umarłych (ukryta do premiery frakcji) | Ostatnia Warta | Król Kurhanu, Bezgłowy Jeździec, Latarniczka Mgieł | Horda, Stado, Świt, Przypływy, Klan |
+| Dwór Wiecznego Szronu (ukryta) | Skradzione Serce | Ryś Śnieżny, Marzanna, Jarl Szronu | Horda, Stado, Klan, Przypływy, Świt |
+| Pustynne Cesarstwo (ukryta) | Zagadka bez Odpowiedzi | Bastia Cienista, Królowa Skorpionów, Dżin Wezyr | Horda, Stado, Przypływy, Klan, Świt |
+| Rój Puszczy (ukryta) | Szept Grzybni | Chrząszcz Goliat, Królowa Modliszek, Śniący Muchomor | Świt, Klan, Horda, Stado, Przypływy |
+| Wolna Kompania (ukryta) | Dług Posłańców | Żbiczka Bajdurka, Kruk Wieszczek, Borsuk Saper | Przypływy, Horda, Klan, Świt, Stado |
 
 Każda kampania idzie po drabinie poziomów: rozdziały 1–2 Wyprawa, 3–4 Osada, 5–6 Księstwo, 7 Królestwo, 8 Imperium (Relikt). Cele się zmieniają (artefakt, punkty kontrolne, przetrwanie, boss, podbój, Relikt; kryształy tylko w parze Świt–Horda, bo silnik tak wymaga: `checkSides` w `game.ts`). Dwa scenariusze Hordy dają graczowi drugą rolę celu (`second`: rytuał przy Drzewie, fale w przetrwaniu).
 

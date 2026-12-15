@@ -43,12 +43,18 @@ Każda dokłada kawałek prawdy, którego potrzebuje finał. Nazwy robocze.
 | Frakcja | Kampania | O czym | Co odkrywa |
 |---|---|---|---|
 | **Królestwo Umarłych** (napisana 15.12) | Ostatnia Warta | Dzwon sam bije na Zjazd. Król Kurhanu wstaje, żeby zwołać ludy, ale nikt już nie pamięta, po co. | że była Przysięga i że tylko umarli jej dotrzymują |
-| **Dwór Wiecznego Szronu** | Skradzione Serce | Ktoś wyrąbał z lodowca Serce Lodowca i zima nie chce odejść ani przyjść. Marzanna idzie po nie na południe. | że Serce przed tysiącem lat zabrało Przymierze, a Klan wziął je od złodzieja |
-| **Pustynne Cesarstwo** | Zagadka bez Odpowiedzi | Lampa Wezyra przygasa, a miraże zasłaniają oazy, których już nie ma. Bastia szuka prawdziwej wody. | że Sfinks wiedział o nadchodzącym nieszczęściu i milczał |
-| **Rój Puszczy** | Szept Grzybni | Grzybnia rośnie tam, gdzie coś gaśnie, i nagle rośnie wszędzie. Rój boi się własnej siły. | koło krzywd: tylko Rój widzi korzenie z dołu i wie, że wszystko jest połączone |
-| **Wolna Kompania** | Dług Posłańców | Wszyscy naraz wynajmują Kompanię, żeby kradła Odłamki wszystkim innym. Bajdurka liczy zyski, aż trafia do zamkniętej Skrytki przodków. | że leży tam list z pieczęcią liścia. Kampania kończy się, zanim ktoś go otworzy. |
+| **Dwór Wiecznego Szronu** (napisana) | Skradzione Serce | Ktoś wyrąbał z lodowca Serce Lodowca i zima nie chce odejść ani przyjść. Marzanna idzie po nie na południe. | że Serce przed tysiącem lat zabrało Przymierze, a Klan wziął je od złodzieja |
+| **Pustynne Cesarstwo** (napisana) | Zagadka bez Odpowiedzi | Lampa Wezyra przygasa, a miraże zasłaniają oazy, których już nie ma. Bastia szuka prawdziwej wody. | że Sfinks wiedział o nadchodzącym nieszczęściu i milczał |
+| **Rój Puszczy** (napisana) | Szept Grzybni | Grzybnia rośnie tam, gdzie coś gaśnie, i nagle rośnie wszędzie. Rój boi się własnej siły. | koło krzywd: tylko Rój widzi korzenie z dołu i wie, że wszystko jest połączone |
+| **Wolna Kompania** (napisana) | Dług Posłańców | Wszyscy naraz wynajmują Kompanię, żeby kradła Odłamki wszystkim innym. Bajdurka liczy zyski, aż trafia do zamkniętej Skrytki przodków. | że leży tam list z pieczęcią liścia. Kampania kończy się, zanim ktoś go otworzy. |
 
-Kolejność pisania: dowolna, ale Kompania najlepiej jako ostatnia, bo jej zakończenie prowadzi prosto do finału.
+**Wątki podłożone w kampaniach, do których finał musi nawiązać:**
+
+- *Umarli:* pusty podpis Hordy w Księdze Gości; notatki Lisza o świetle dla jednego; Latarniczka blednie; obiecała Syrenie przeczytać wpis prababki; zeskrobany napis na stole.
+- *Szron:* ogr, który odkopał straż Jarla i powiedział „Zimno im było”; zasuszony liść w tronie; Złoty Smok się martwi i nikomu nie mówi czym; Król Jednorożców przyznaje, że znał prawdę.
+- *Cesarstwo:* Książę nasłał Bractwo na Lampę i odjechał z Gniewoszem (początek Straży Reliktów); zwój Sfinksa; Tan mówi „U nas zimno”.
+- *Rój:* koło krzywd narysowane w ziemi, którego nikt nie chce oglądać; pod wulkanem ktoś śni „Nie puścić”; szkic listu Sędziwoja o latarniach; „Dzień dobry” Jaromira.
+- *Kompania:* drzwi z napisem „Przepraszamy” i skrzynką w środku; plakietki posłańców; wilczyca „Czekaliśmy na list”; pięcioro młodych Borsuka; Kiełek i Rosa słuchają Bajdurki za beczkami (stąd znają historię w ostatniej scenie gry).
 
 ## 3. Finał w skrócie
 
@@ -89,7 +95,7 @@ Bohaterowie: Kompania, Rój, Umarli. Dziesięć Reliktów stoi, dziesięć ludó
 | 5 | Ten, Który Się Najadł | Chrząszcz Goliat | Stado | Boss | Bestia spod Reliktu jest wielka i nieszczęśliwa: od nadmiaru światła też się choruje. |
 | 6 | Straż Reliktu | Latarniczka Mgieł | Klan | Podbój | Klan zamyka bramy. Za murami kuźnie płoną tak mocno, że kowale mdleją. |
 | 7 | Skrytka | Borsuk Saper | Horda | Artefakt | Każdy chce zawartości Skrytki. Borsuk wynosi ją pierwszy: to tylko stary list. |
-| 8 | Pieczęć w Kształcie Liścia | Żbiczka Bajdurka | Przymierze | Relikt | Kompania mogłaby wznieść własny Relikt. Bajdurka otwiera list: to zaproszenie dla Hordy sprzed stu lat. |
+| 8 | Pieczęć w Kształcie Liścia | Żbiczka Bajdurka | Przymierze | Relikt | Kompania mogłaby wznieść drugi Relikt. Bajdurka otwiera list: to zaproszenie dla Hordy sprzed stu lat. |
 
 **Zakończenie:** pierwszy raz w życiu Bajdurka nie wie, jak opowiedzieć historię, bo to prawda i dotyczy jej samej.
 
