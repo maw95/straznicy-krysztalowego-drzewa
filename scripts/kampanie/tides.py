@@ -39,7 +39,7 @@ C = dict(
              notes=[(1, None, ('Suche Dno', 'The Dry Seabed'), ('Tam, gdzie wczoraj pływały ryby, dziś leży piasek. Kraby chowają się w kałużach, a Perła Matka gaśnie.', 'Where fish swam yesterday, sand lies today. Crabs hide in the pools, and the Mother Pearl is going dark.')),
                     (3, None, ('Wskazówka', 'Hint'), ('Kto niesie Perłę, idzie wolniej i przyciąga wrogów. Nie wracaj sam przez otwarte dno.', 'Whoever carries the Pearl goes slower and draws enemies. Do not go back alone across the open seabed.')),
                     ('*', 'me', ('Muszla', 'The Shell'), ('Syrena podnosi wielką muszlę i przykłada ją do ucha. Zamiast szumu morza słyszy obcą pieśń.', 'The Siren picks up a great shell and holds it to her ear. Instead of the sound of the sea she hears a strange song.'))]),
-        dict(id='latarnie', tier='expedition', obj='control', hero='seaSerpent', enemy='clans',
+        dict(id='latarnie', balance=1, tier='expedition', obj='control', hero='seaSerpent', enemy='clans',
              title=('Latarnie', 'The Lighthouses'),
              tagline=('Latarnie Klanu świecą w rytm obcej pieśni. Trzeba je zgasić.', 'The Clan\'s lighthouses shine to the rhythm of a strange song. They must be put out.'),
              intro=[('Krasnoludy zbudowały na wybrzeżu latarnie z brązu i kryształu. Ich światło pulsuje w rytm pieśni, którą słyszy Syrena, a woda za każdym błyskiem cofa się dalej.',

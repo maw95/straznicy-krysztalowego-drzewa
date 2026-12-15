@@ -45,6 +45,7 @@ export const TIDES_CAMPAIGN: Campaign = {
     },
     {
       id: "latarnie",
+      balance: 1,
       title: "Latarnie",
       tagline: "Latarnie Klanu świecą w rytm obcej pieśni. Trzeba je zgasić.",
       intro: ["Krasnoludy zbudowały na wybrzeżu latarnie z brązu i kryształu. Ich światło pulsuje w rytm pieśni, którą słyszy Syrena, a woda za każdym błyskiem cofa się dalej.", "Koralowy Żmij wypełza na ląd. Latarnie to punkty kontrolne: utrzymaj ich więcej niż Klan przez kilka rund, a ich światło zgaśnie."],
@@ -55,7 +56,6 @@ export const TIDES_CAMPAIGN: Campaign = {
       hero: 'seaSerpent',
       enemy: 'clans',
       size: 'medium',
-      balance: 1,
       map: {
         id: "kampania-piesn-glebin-2",
         name: "Latarnie",
