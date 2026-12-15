@@ -170,7 +170,7 @@ na kamieniu i uderza, dokładnie tak, jak sto lat temu Czarny Smok uderzył w Dr
 Iskra pęka. Nie na dziesięć kawałków, tylko na tyle, że nikt nie potrafi ich policzyć. Każdy z ludów bierze jeden i od razu
 podaje go sąsiadowi, bo tak brzmi Przysięga. Drzewo już nie świeci najjaśniej ze wszystkiego. Za to świeci wszystko po trochu.
 
-Nie wszyscy się zmieniają. Wódz odchodzi w noc, szukać następnej wojny, a Mędrzec do końca twierdzi, że miał słuszność. Ale nikt już
+Nie wszyscy się zmieniają. Wódz pyta tylko, kiedy następna wojna, a Mędrzec do końca twierdzi, że miał słuszność. Co się z nimi stanie, decyduje gracz (sekcja 13). Ale nikt już
 za nimi nie idzie.
 
 Umarli zdejmują hełmy i pierwszy raz kładą się spać. Horda sieje. Wolna Kompania dostaje własny okruch i po namyśle oddaje go pierwszemu
