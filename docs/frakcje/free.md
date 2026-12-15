@@ -28,6 +28,8 @@ z Hakownicą). Bez magii natury. Paleta ciepła i rdzawa, Przymierze srebrno-zie
 | `ravenSeer` | Kruk Wieszczek | mędrzec | 1 | lot | dyst. | **Oko Kruka:** oznacza wroga (do końca rundy każdy atak w niego +1) i odsłania pułapki oraz miraże w promieniu 2 | Wróżba: +1 PD za wygraną (`xp`) |
 
 **Dowódcy:** Kuna Rębajło (wojownik), **Żbiczka Bajdurka** (`bajka`, łowca; zwierzak autora Bajka: młoda, energiczna, głupiutka, wygląda jak żbik; **Szalony Skok:** raz na bitwę skacze na odległość S + 2 ponad jednostkami, pułapkami i przeszkodami terenowymi i atakuje z +1 A, prymityw: przeskok ze Stad; decyzje 19.11 i 20.11, zamiast Wiewiórki Łuczniczki jako dowódcy; zasięg 3 → S + 2 decyzją autora 30.11), **Zajęczyca Zielarka** (mędrzec; decyzja 20.11, zamiast Ropuchy Zielarki).
+
+**Zamiana 15.12.2026 (decyzja autora):** Żbiczka Bajdurka jest teraz jednym z trzech bohaterów do wyboru na starcie, a w karczmie jej/jego miejsce zajął(a) Ruda Atamanka (`foxCaptain`, łowca). Typ postaci i układ „wojownik, łucznik, mędrzec” w karczmie bez zmian; opis dowódców powyżej opisuje stan sprzed zamiany.
 **Czwarty bohater:** Wydra Przemytniczka (łowca, odskok).
 
 ## Jednostki

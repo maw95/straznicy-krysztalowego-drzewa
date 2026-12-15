@@ -24,6 +24,8 @@ i przyciąganie wrogów. Rozdzielenie ze Stadami: Przypływy nie szarżują, prz
 | `seaSerpent` | Koralowy Żmij | łowca | 2 | chód | wręcz | **Oplot Głębin:** przyciąga cel o 1 i unieruchamia (raz na bitwę) | Prąd Morski: +1 ruchu (`move`) |
 
 **Dowódcy:** Trytoński Strażnik (wojownik), Harpunniczka (łowca), **Sefiran Plamisty** (`sefiran`, mędrzec; zwierzak autora Stefan: wąż zbożowy, szary z czarnymi plamami na grzbiecie jak paski, lubi wodę, płochliwy, sympatyczny; **Wylinka:** raz na bitwę zrzuca skórę: traci wszystkie statusy i odzyskuje N Ż; decyzje 19.11 i 20.11, zamiast Kapłana Pływów).
+
+**Zamiana 15.12.2026 (decyzja autora):** Sefiran Plamisty jest teraz jednym z trzech bohaterów do wyboru na starcie, a w karczmie jej/jego miejsce zajął(a) Syrena Pieśniarka (`sirenSinger`, mędrzec; kampania „Pieśń Głębin” zostaje z Syreną jako bohaterką fabuły, test kampanii dopuszcza dowódców). Typ postaci i układ „wojownik, łucznik, mędrzec” w karczmie bez zmian; opis dowódców powyżej opisuje stan sprzed zamiany.
 **Czwarty bohater:** Stary Mors Kapitan (wojownik, odpychanie).
 
 ## Jednostki

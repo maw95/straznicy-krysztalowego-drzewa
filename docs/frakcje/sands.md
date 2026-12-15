@@ -24,6 +24,8 @@ przepada. Do tego **przestawianie własnych jednostek** (Dżin, Rok, Czerw) i za
 | `scorpionQueen` | Królowa Skorpionów | łowca | 1 | chód | wręcz | **Zasadzka Spod Piasku:** zaczyna bitwę zakopana na dowolnym polu swojej połowy, niewidoczna do pierwszego ruchu; trafienie zatruwa | Szlaki Wydm: +1 ruchu (`move`) |
 
 **Dowódcy:** **Bastia Cienista** (`bastia`, wojownik; zwierzak autora Brytania: gruba, leniwa, kocha jedzenie, czarna pantera; **Czujna Drzemka:** raz na bitwę zamiast ruchu kładzie się: do końca następnej aktywacji +N pancerza i nie da się jej odepchnąć, a pierwszy wróg, który wejdzie obok, dostaje cios od razu, prymitywy: brak ruchu i reakcja na wejście; decyzje 19.11 i 20.11, zamiast Gwardzisty Szakala), Łuczniczka Karawany (łowca), Astrolog Pustyni (mędrzec).
+
+**Zamiana 15.12.2026 (decyzja autora):** Bastia Cienista jest teraz jednym z trzech bohaterów do wyboru na starcie, a w karczmie jej/jego miejsce zajął(a) Sfinks Strażnik (`sphinxWarden`, wojownik). Typ postaci i układ „wojownik, łucznik, mędrzec” w karczmie bez zmian; opis dowódców powyżej opisuje stan sprzed zamiany.
 **Czwarty bohater:** Wielbłądzi Książę (łowca, Strzał i Galop). **Wygląd:** młody, wystawny dowódca na białym wielbłądzie w złoto-szkarłatnej uprzęży z dzwoneczkami i sakwami przy siodle; zawój ze zgaszonym karmazynem i jadeitowym klejnotem, długi płaszcz w ochrze, krótki łuk refleksyjny i zakrzywiona szabla; elegancki i trochę zadufany (jadeit zamiast niebieskiego). Wielbłąd występuje tylko u niego.
 
 ## Jednostki

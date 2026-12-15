@@ -34,10 +34,10 @@ export const COMMANDERS: Record<FactionId, Record<Archetype, string>> = {
   undead: { warrior: 'wardCaptain', archer: 'spectralArcher', sage: 'penitentMonk' },
   clans: { warrior: 'clanWarrior', archer: 'mountainCrossbow', sage: 'forgePriest' },
   frost: { warrior: 'iceKnight', archer: 'ermineHuntress', sage: 'frostWitch' },
-  free: { warrior: 'martenSlasher', archer: 'wildcatBajka', sage: 'hareHerbalist' },
-  sands: { warrior: 'bastia', archer: 'caravanArcher', sage: 'desertAstrologer' },
+  free: { warrior: 'martenSlasher', archer: 'foxCaptain', sage: 'hareHerbalist' },
+  sands: { warrior: 'sphinxWarden', archer: 'caravanArcher', sage: 'desertAstrologer' },
   swarm: { warrior: 'beetleGuard', archer: 'fireflyArcher', sage: 'mushroomSeer' },
-  tides: { warrior: 'tritonGuard', archer: 'harpooneer', sage: 'sefiran' },
+  tides: { warrior: 'tritonGuard', archer: 'harpooneer', sage: 'sirenSinger' },
 };
 
 export const archetypeOf = (unitId: string): Archetype | null => {

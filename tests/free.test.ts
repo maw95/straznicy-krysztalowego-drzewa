@@ -86,9 +86,9 @@ const dmg = (s: GameState, att: string, victim: string, ua = false) => predictDa
 describe('the pack', () => {
   it('has the three heroes, the three tavern commanders, the fourth hero, twelve units and the legend of the card', () => {
     const p = FACTION_PACKS.free;
-    expect(p.heroes).toEqual(['foxCaptain', 'badgerSapper', 'ravenSeer']);
+    expect(p.heroes).toEqual(['wildcatBajka', 'badgerSapper', 'ravenSeer']);
     expect([...p.supports, ...p.tierUnits, ...p.altUnits, p.legend]).toHaveLength(12);
-    expect(Object.values(COMMANDERS.free).map((id) => UNITS[id].name)).toEqual(['Kuna Rębajło', 'Żbiczka Bajdurka', 'Zajęczyca Zielarka']);
+    expect(Object.values(COMMANDERS.free).map((id) => UNITS[id].name)).toEqual(['Kuna Rębajło', 'Ruda Atamanka', 'Zajęczyca Zielarka']);
     expect(UNITS.otterSmuggler.name).toBe('Wydra Przemytniczka');
     expect(UNITS.towerMonitor.size).toBe(2);
     expect(UNITS.toadGunner.size).toBe(2);
@@ -96,10 +96,10 @@ describe('the pack', () => {
     expect(Object.values(UNITS).filter((u) => u.side === 'free' && /ropuch/i.test(u.name)).map((u) => u.id)).toEqual(['toadGunner']);
   });
 
-  it('a game of the Companies starts with Ruda Atamanka and her three supports', () => {
+  it('a game of the Companies starts with Żbiczka Bajdurka and her three supports', () => {
     const s = createGame(table(['free', 'dawn'], 'control'));
     expect(teamsOf(s)).toEqual(['dawn', 'horde']);
-    expect(Object.values(s.heroes).find((h) => h.faction === 'dawn')?.id).toBe('foxCaptain');
+    expect(Object.values(s.heroes).find((h) => h.faction === 'dawn')?.id).toBe('wildcatBajka');
     expect(s.factions.dawn.supportsAlive).toEqual(['otterScout', 'magpieThief', 'squirrelArcher']);
   });
 });
@@ -730,7 +730,9 @@ describe('games with the Free Companies', () => {
   it('the traps do go off in the games of the bots (they are laid, hidden and spent)', () => {
     let wentOff = 0;
     for (const seed of [1, 2, 3, 4]) {
-      const end = playOut(createGame(table(['free', 'horde'], 'conquest', { seed })));
+      const setup = table(['free', 'horde'], 'conquest', { seed });
+      setup.seats[0].heroId = 'foxCaptain'; // Ruda Atamanka (a tavern commander now) is the one who lays extra traps
+      const end = playOut(createGame(setup));
       wentOff += end.log.filter((l) => l.text.includes('wpada w sidła')).length;
     }
     expect(wentOff).toBeGreaterThan(0);

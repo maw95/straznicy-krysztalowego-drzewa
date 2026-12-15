@@ -68,13 +68,13 @@ describe('the pack', () => {
     const p = FACTION_PACKS.tides;
     expect(p.name).toBe('Bractwo Przypływu');
     expect([p.short, p.genitive]).toEqual(['Bractwo', 'Bractwa']);
-    expect(p.heroes).toEqual(['tritonKing', 'sirenSinger', 'seaSerpent']);
+    expect(p.heroes).toEqual(['tritonKing', 'sefiran', 'seaSerpent']);
     expect(p.supports).toEqual(['shellTurtle', 'tritonHarpoon', 'frogLeaper']);
     expect(p.tierUnits).toEqual(['crabShield', 'sharkman', 'lobsterKnight', 'reefGolem']);
     expect(p.altUnits).toEqual(['inkOctopus', 'pearlPriestess', 'albatross', 'seaWitch']);
     expect(p.legend).toBe('leviathan');
     expect(p.buildings).toEqual(['tideTemple', 'pearlBanks', 'lighthouse']);
-    expect(Object.values(COMMANDERS.tides).map((id) => UNITS[id].name)).toEqual(['Trytoński Strażnik', 'Harpunniczka', 'Sefiran Plamisty']);
+    expect(Object.values(COMMANDERS.tides).map((id) => UNITS[id].name)).toEqual(['Trytoński Strażnik', 'Harpunniczka', 'Syrena Pieśniarka']);
     expect(UNITS[EXTRA_HEROES.tides].name).toBe('Stary Mors Kapitan');
     expect(DWELLING_NAMES.leviathan).toBe('Rów Głębinowy');
     expect(UNITS.seaSerpent.size).toBe(2);

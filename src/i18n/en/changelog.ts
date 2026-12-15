@@ -4,6 +4,10 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Wersja planszowa, pliki do druku: rewersy kafelków mapy mają ten sam spad co awersy (53 mm) i białą linię cięcia 50 mm, więc po przycięciu mają ten sam rozmiar (wcześniej rewersy wychodziły 56 mm, awersy 52 mm).":
+    "Board edition, print files: the backs of the map tiles get the same bleed as the fronts (53 mm) and a white 50 mm cut line, so they are the same size after trimming (the backs used to come out at 56 mm, the fronts at 52 mm).",
+  "Trzej dowódcy z karczmy awansowali na bohaterów do wyboru na starcie: Żbiczka Bajdurka (Wolna Kompania), Bastia Cienista (Pustynne Cesarstwo) i Sefiran Plamisty (Bractwo Przypływu). W ich miejsce do karczmy zeszli bohaterowie tego samego typu: Ruda Atamanka, Sfinks Strażnik i Syrena Pieśniarka (kampania Przypływów zostaje z Syreną jako bohaterką fabuły).":
+    "Three tavern commanders were promoted to heroes you can pick at the start: Wildcat Bajdurka (Free Companies), Bastia the Shadowy (Desert Empire) and Sefiran the Spotted (Tides Brotherhood). Heroes of the same type went down to the tavern in their place: Red Atamanka, Sphinx Warden and Siren Singer (the Tides campaign keeps the Siren as its story heroine).",
   "Karty Pegaza: kadr z szerszym niebem, głowa nie chowa się już pod sztandarem frakcji. Wersja planszowa: pomocnicy Hordy (Goblin Szaman, Pająk Jaskiniowy, Nietoperz Cienia) wracają na kartach do starych, jaśniejszych portretów; gra cyfrowa zostaje przy nowych.":
     "Pegasus cards: a crop with more sky, so the head no longer hides under the faction banner. Board edition: the Horde's helpers (Goblin Shaman, Cave Spider, Shadow Bat) go back to the old, brighter portraits on the cards; the digital game keeps the new ones.",
   "Rozmiary w bitwie (zgłoszenia testera): Opancerzony Niedźwiedź nieco mniejszy, Wół Piżmowy większy, Pogromca Olbrzymów wyraźnie większy (jego wysoka włócznia robiła z niego małą figurkę).":

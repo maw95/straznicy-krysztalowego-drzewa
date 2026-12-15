@@ -1,11 +1,11 @@
 import type { FactionPack } from './types';
 
 // Wolna Kompania (docs/frakcje/free.md, docs/FRAKCJE_PROPOZYCJE.md section 6). Gate G1: data, pack and abilities; the numbers wait for the balance gate (G2).
-// The tavern commanders (Kuna Rębajło, Żbiczka Bajdurka, Zajęczyca Zielarka) are in realm.ts, the fourth hero (Wydra Przemytniczka) is `EXTRA_HEROES` in data.ts.
+// The tavern commanders (Kuna Rębajło, Ruda Atamanka, Zajęczyca Zielarka) are in realm.ts, the fourth hero (Wydra Przemytniczka) is `EXTRA_HEROES` in data.ts.
 export const FREE: FactionPack = {
   id: 'free',
   name: 'Wolna Kompania',
-  heroes: ['foxCaptain', 'badgerSapper', 'ravenSeer'],
+  heroes: ['wildcatBajka', 'badgerSapper', 'ravenSeer'],
   supports: ['otterScout', 'magpieThief', 'squirrelArcher'],
   tierUnits: ['weaselKnife', 'polecatPoisoner', 'wolverine', 'toadGunner'],
   altUnits: ['beaverEngineer', 'catFencer', 'marmotPetard', 'raccoonDogSpy'],

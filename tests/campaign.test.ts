@@ -7,6 +7,7 @@ import { CUSTOM_MAPS, readyMaps, validateCustomMap } from '../src/engine/customM
 import { createGame } from '../src/engine/game';
 import { FACTION_HEROES, UNITS } from '../src/engine/data';
 import { PLAYABLE_IDS } from '../src/engine/factions';
+import { COMMANDERS } from '../src/engine/realm';
 import { GROWTH } from '../src/engine/growth';
 import { raceOf } from '../src/engine/teams';
 import { playOut } from './helpers/engine';
@@ -40,7 +41,8 @@ describe.each(CAMPAIGNS)('campaign $id', (campaign) => {
       expect(scenario.title.trim().length).toBeGreaterThan(3);
       for (const t of [scenario.tagline, ...scenario.intro, ...scenario.win, ...scenario.lose]) expect(t.trim().length, t).toBeGreaterThan(10);
       expect(UNITS[scenario.hero]?.kind).toBe('hero');
-      expect(FACTION_HEROES[campaign.faction]).toContain(scenario.hero);
+      // The Tides' story is led by the Siren Singer, who is a tavern commander now (Sefiran took her place among the three heroes).
+      expect([...FACTION_HEROES[campaign.faction], ...Object.values(COMMANDERS[campaign.faction])]).toContain(scenario.hero);
       expect(PLAYABLE_IDS).toContain(scenario.enemy);
       expect(scenario.enemy).not.toBe(campaign.faction);
     });

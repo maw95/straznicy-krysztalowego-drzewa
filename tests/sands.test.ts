@@ -106,13 +106,13 @@ describe('the pack', () => {
     const p = FACTION_PACKS.sands;
     expect(p.name).toBe('Pustynne Cesarstwo');
     expect([p.short, p.genitive]).toEqual(['Cesarstwo', 'Cesarstwa']);
-    expect(p.heroes).toEqual(['djinnVizier', 'sphinxWarden', 'scorpionQueen']);
+    expect(p.heroes).toEqual(['djinnVizier', 'bastia', 'scorpionQueen']);
     expect(p.supports).toEqual(['jackalGuard', 'pharaohMongoose', 'duneArcher']);
     expect(p.tierUnits).toEqual(['bedouinNomad', 'mirageDancer', 'ushabti', 'lamassu']);
     expect(p.altUnits).toEqual(['cobra', 'sandScorpion', 'oasisCrocodile', 'roc']);
     expect(p.legend).toBe('sandWyrm');
     expect(UNITS.stormDjinn).toBeUndefined();
-    expect(Object.values(COMMANDERS.sands).map((id) => UNITS[id].name)).toEqual(['Bastia Cienista', 'Łuczniczka Karawany', 'Astrolog Pustyni']);
+    expect(Object.values(COMMANDERS.sands).map((id) => UNITS[id].name)).toEqual(['Sfinks Strażnik', 'Łuczniczka Karawany', 'Astrolog Pustyni']);
     expect(UNITS.camelPrince.ability).toBe('runOn');
     expect(DWELLING_NAMES.bedouinNomad).toBe('Namiot Nomadów');
     expect(UNITS.bedouinNomad).toMatchObject({ movement: 'walk', attackType: 'melee', ability: 'daggerThrow' });

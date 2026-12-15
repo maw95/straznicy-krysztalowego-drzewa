@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Trzej dowódcy z karczmy awansowali na bohaterów do wyboru na starcie: Żbiczka Bajdurka (Wolna Kompania), Bastia Cienista (Pustynne Cesarstwo) i Sefiran Plamisty (Bractwo Przypływu). W ich miejsce do karczmy zeszli bohaterowie tego samego typu: Ruda Atamanka, Sfinks Strażnik i Syrena Pieśniarka (kampania Przypływów zostaje z Syreną jako bohaterką fabuły).
 - Wersja planszowa, pliki do druku: rewersy kafelków mapy mają ten sam spad co awersy (53 mm) i białą linię cięcia 50 mm, więc po przycięciu mają ten sam rozmiar (wcześniej rewersy wychodziły 56 mm, awersy 52 mm).
 - Rozmiary w bitwie (zgłoszenia testera): Opancerzony Niedźwiedź nieco mniejszy, Wół Piżmowy większy, Pogromca Olbrzymów wyraźnie większy (jego wysoka włócznia robiła z niego małą figurkę).
 - Karty Pegaza: kadr z szerszym niebem, głowa nie chowa się już pod sztandarem frakcji. Wersja planszowa: pomocnicy Hordy (Goblin Szaman, Pająk Jaskiniowy, Nietoperz Cienia) wracają na kartach do starych, jaśniejszych portretów; gra cyfrowa zostaje przy nowych.

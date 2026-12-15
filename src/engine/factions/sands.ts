@@ -1,11 +1,11 @@
 import type { FactionPack } from './types';
 
 // Pustynne Cesarstwo (docs/frakcje/sands.md, docs/FRAKCJE_PROPOZYCJE.md section 8). Gate G1: data, pack and abilities; the numbers wait for the balance gate (G2).
-// The tavern commanders (Bastia Cienista, Łuczniczka Karawany, Astrolog Pustyni) are in realm.ts, the fourth hero (Wielbłądzi Książę) is `EXTRA_HEROES` in data.ts.
+// The tavern commanders (Sfinks Strażnik, Łuczniczka Karawany, Astrolog Pustyni) are in realm.ts, the fourth hero (Wielbłądzi Książę) is `EXTRA_HEROES` in data.ts.
 export const SANDS: FactionPack = {
   id: 'sands',
   name: 'Pustynne Cesarstwo',
-  heroes: ['djinnVizier', 'sphinxWarden', 'scorpionQueen'],
+  heroes: ['djinnVizier', 'bastia', 'scorpionQueen'],
   supports: ['jackalGuard', 'pharaohMongoose', 'duneArcher'],
   tierUnits: ['bedouinNomad', 'mirageDancer', 'ushabti', 'lamassu'],
   altUnits: ['cobra', 'sandScorpion', 'oasisCrocodile', 'roc'],
