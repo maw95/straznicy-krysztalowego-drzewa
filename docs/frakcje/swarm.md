@@ -95,3 +95,5 @@ Zrobione: paczka `src/engine/factions/swarm.ts` według tabeli wyżej (A: Gąsie
 
 ## G2 w nowym kluczu (2.12.2026, Claude)
 Premia cyfrowa (`FACTION_DIGITAL_BONUS`) strojona `scripts/sim/stroj-nowa.ts swarm 1500` przeciw pięciu grywalnym frakcjom: pełne gry botów, Imperium, Kontrola + Podbój, mapy średnia/długa/bardzo długa, ±2,5 pkt (pary ±5,4). Cel: średnia 47–53%. Rój Puszczy: premia bez zmian; 51,7% (Przymierze 46, Horda 56, Stado 54, Klan 49, Bractwo 54). Kontr nie stroimy (decyzja 2.12); niższe poziomy: sekcja niżej albo `TIER_BONUS`.
+
+**Wzmocnienie 15.12.2026 (decyzja autora: co najmniej 48%):** na Imperium pomocnicy +1 Ż (premia cyfrowa {Ż +1, A +2}, bohaterowie bez zmian). Przeciw wszystkim dziewięciu frakcjom, te same gry przed i po, dwie serie po 10 800 gier (±0,9): 49,0 → 51,3 i 48,7 → 50,6; przeciw pięciu grywalnym 48,9 → 51,6 i 48,9 → 49,9. Próba +1 Ż bohaterów zamiast tego: 51,1. Wyprawa i Osada mają wpisaną dotychczasową premię (Ż 0, A +2) w `TIER_BONUS`, więc niższe poziomy się nie zmieniły. Słabość w Kontroli (42,4% przed zmianą, 5400 gier) nie była osobno badana.

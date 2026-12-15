@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Rój Puszczy (frakcja w przygotowaniu) jest lekko wzmocniony na Imperium: pomocnicy mają +1 Życia. W grach botów wygrywa teraz ok. 51% gier zamiast 49%.":
+    "The Forest Swarm (a faction in the making) is slightly stronger on Empire: its supports have +1 Health. In bot games it now wins about 51% instead of 49%.",
   "Boss i Artefakt w Potyczce: Przymierze i Horda są wyrównane osobno dla każdego celu i poziomu złożoności. Przymierze wygrywało w nich od 27% (Artefakt na Przygodzie) do 46% gier, teraz 47–52%. Wyjątek to Artefakt na Królestwie i Imperium, gdzie Przymierze wygrywa ok. 56% gier niezależnie od siły jednostek (do zbadania).":
     "Boss and Artifact in a Skirmish: the Covenant and the Horde are balanced separately for each goal and complexity level. The Covenant used to win from 27% (Artifact on Adventure) to 46% of these games, now 47–52%. The exception is Artifact on Kingdom and Empire, where the Covenant wins about 56% of games whatever the strength of the units (to be looked into).",
   "Żbiczka Bajdurka ma 8 Życia zamiast 5: jako bohaterka główna walczy wręcz i ginęła w co drugiej bitwie (Kompania z nią wygrywała 40% gier, teraz ok. 47%).":
