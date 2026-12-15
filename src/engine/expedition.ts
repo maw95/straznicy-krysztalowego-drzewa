@@ -4,7 +4,7 @@
 // engine plays it as any other (the relics are `rules.arenaBoost`, the computer's growth is `rules.arenaHandicap`). The run itself (which relics, how far) is
 // kept by the screen (src/ui/expeditionRun.ts); the same seed always gives the same opponents and the same offers, which is what the daily run relies on.
 
-import { FACTION_HEROES, SECRET_HEROES, type FactionId, type TeamId } from './data';
+import { FACTION_HEROES, raceOfHero, SECRET_HEROES, type FactionId, type TeamId } from './data';
 import { PLAYABLE_IDS } from './factions';
 import { Rng } from './rng';
 import { seatTable } from './teams';
@@ -94,11 +94,8 @@ export interface Run {
 
 export const newRun = (seed: number, hero: string, daily?: string): Run => ({ seed, hero, cleared: 0, relics: [], ...(daily ? { daily } : {}) });
 
-/** The faction a hero leads (a secret hero leads the faction that keeps it; unknown ids count as Przymierze). */
-export function factionOfHero(hero: string): FactionId {
-  for (const f of Object.keys(FACTION_HEROES) as FactionId[]) if (FACTION_HEROES[f].includes(hero) || SECRET_HEROES[f].includes(hero)) return f;
-  return 'dawn';
-}
+/** The faction a hero leads: the side of its card, so a saved run keeps its faction even when its hero has since moved to the tavern (unknown ids count as Przymierze). */
+export const factionOfHero = raceOfHero;
 
 /** The boss of a faction: its leader, the first of its heroes (the Horde's Black Dragon, the Przymierze's Gold Dragon, ...). */
 export const bossOf = (f: FactionId): string => FACTION_HEROES[f][0];

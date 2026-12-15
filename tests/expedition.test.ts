@@ -42,6 +42,12 @@ describe('expedition', () => {
     }
   });
 
+  it('keeps the faction of a saved run whose hero has since moved to the tavern', () => {
+    const setup = expeditionSetup(newRun(17, 'sirenSinger'));
+    expect(factionOfHero('sirenSinger')).toBe('tides');
+    expect(raceOf(createGame(setup), personTeam(setup))).toBe('tides');
+  });
+
   it('is deterministic: the same seed gives the same opponents, offers and daily seed', () => {
     const a = newRun(42, 'goldDragon');
     const b = newRun(42, 'goldDragon');

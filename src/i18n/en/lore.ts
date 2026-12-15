@@ -89,19 +89,19 @@ register({
   "Szronowa Wiedźma pije herbatę z lodowych płatków i rozmawia z zawiejami. Jej zaklęcia przyjeżdżają z północy, a kto je dostanie, ten długo nie może się rozgrzać.":
     "The Frost Witch drinks tea of ice flakes and talks with blizzards. Her spells arrive from the north, and whoever receives one cannot get warm for a long while.",
   "Ruda Atamanka prowadzi Wolną Kompanię od czasu, gdy ta składała się z trzech zbójów i jednego osła. Jest przebiegła, hojna dla swoich i dosyć niebezpieczna dla reszty.":
-    "The Red Fox Captain has led the Free Company since it was three bandits and a donkey. She is cunning, generous to her own and rather dangerous to everyone else.",
+    "Red Atamanka has led the Free Company since it was three bandits and a donkey. She is cunning, generous to her own and rather dangerous to everyone else.",
   "Borsuk Saper wykopie tunel tam, gdzie pozostali widzą ścianę, i podłoży ładunek tam, gdzie pozostali widzą tylko kłopot. Ceni sobie ciszę, ale tylko do chwili, gdy zapali lont.":
-    "Badger the Sapper digs a tunnel where the others see a wall and lays a charge where the others see only trouble. He values quiet, but only until he lights the fuse.",
+    "The Badger Sapper digs a tunnel where the others see a wall and lays a charge where the others see only trouble. He values quiet, but only until he lights the fuse.",
   "Kruk Wieszczek siedzi na dachach i widzi wszystko, czego inni nie chcą widzieć. Jego przepowiednie są dokładne, tylko rzadko wiadomo, o którym dniu mówi.":
-    "Raven the Seer perches on rooftops and sees everything others do not want to see. His prophecies are accurate, though it is seldom clear which day he means.",
+    "The Raven Seer perches on rooftops and sees everything others do not want to see. His prophecies are accurate, though it is seldom clear which day he means.",
   "Wydra Przemytniczka przeprowadza towar przez każdą rzekę i granicę, i nigdy nie moczy lontu. W Kompanii mówi się, że jeśli czegoś nie ma, to ona i tak to załatwi.":
-    "Otter the Smuggler moves goods across every river and border without ever wetting a fuse. In the Company they say if something does not exist, she will get it anyway.",
+    "The Otter Smuggler moves goods across every river and border without ever wetting a fuse. In the Company they say if something does not exist, she will get it anyway.",
   "Kuna Rębajło kocha dobry pojedynek i jeszcze bardziej dobry żart w trakcie pojedynku. Dwie szable w jej rękach to nie narzędzia, tylko instrumenty.":
-    "Marten the Slasher loves a good duel and an even better joke in the middle of it. The two sabers in her hands are not tools but instruments.",
+    "The Marten Cutthroat loves a good duel and an even better joke in the middle of it. The two sabers in her hands are not tools but instruments.",
   "Żbiczka Bajdurka opowiada wiarygodne bajki i niewiarygodne prawdy, a nikt nie jest pewien, która jest która. Skacze dalej, niż sama zakłada, i wraca z lepszą historią.":
-    "Wildcat the Storyteller tells believable tales and unbelievable truths, and no one is sure which is which. She leaps farther than she plans and returns with a better story.",
+    "Wildcat Bajdurka tells believable tales and unbelievable truths, and no one is sure which is which. She leaps farther than she plans and returns with a better story.",
   "Zajęczyca Zielarka zbiera zioła o świcie i mieszka tam, gdzie rośnie najwięcej mchu. Każdy w Kompanii jej coś zawdzięcza, a ona do dziś nie spisała rachunku.":
-    "Hare the Herbalist gathers herbs at dawn and lives where the moss grows thickest. Everyone in the Company owes her something, and she has yet to write down the bill.",
+    "The Hare Herbalist gathers herbs at dawn and lives where the moss grows thickest. Everyone in the Company owes her something, and she has yet to write down the bill.",
   "Dżin Wezyr służy Cesarstwu od trzech wieków i nie ma zamiaru przestać. Jego lampa nigdy nie gaśnie, a życzenia spełnia tak dosłownie, że wolą, by milczał.":
     "The Djinn Vizier has served the Empire for three centuries and has no intention of stopping. His lamp never goes out, and he grants wishes so literally that people would rather he stayed silent.",
   "Sfinks Strażnik zadaje zagadki każdemu, kto wejdzie na jego drogę, i bardzo się cieszy, gdy nikt nie zgadnie. Cierpliwość ma nieskończoną, bo już raz doczekał końca świata.":
