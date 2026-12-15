@@ -1,8 +1,7 @@
 // Intro shown on the first launch: a short slide show with the story only (the rules are taught by the trainings and the manual). Each slide's art is public/assets/intro/<id>.jpg; until that file
-// exists the slide shows stand-in art that is already in the game.
+// exists the slide shows stand-in art that is already in the game. The slides themselves are drawn by SlideShow.tsx.
 
-import { useEffect, useState } from 'react';
-import { asset } from './common';
+import { SlideShow, type Slide } from './SlideShow';
 
 const KEY = 'skd-intro';
 
@@ -20,18 +19,6 @@ function markSeen() {
   } catch {
     // storage unavailable
   }
-}
-
-interface Slide {
-  id: string;
-  title: string;
-  text: string[];
-  /** Stand-in art until intro/<id>.jpg exists; several images are shown side by side. */
-  stand: string[];
-  /** Slow camera move over the stand-in art: start and end transform. */
-  pan: [string, string];
-  /** Which part of the art stays in view (CSS object-position). */
-  focus?: string;
 }
 
 /** The slide pictures hold no text, so both languages share them. */
@@ -106,78 +93,6 @@ export const SLIDES: Slide[] = [
   },
 ];
 
-/** The real slide art is composed for a 16:9 screen: only a gentle push-in, nothing cut off or turned. */
-const ART_PAN: [string, string] = ['scale(1)', 'scale(1.06)'];
-
 export function Intro({ onClose }: { onClose: () => void }) {
-  const [index, setIndex] = useState(0);
-  const [missing, setMissing] = useState<Set<string>>(new Set());
-  const last = index === SLIDES.length - 1;
-  const close = () => {
-    markSeen();
-    onClose();
-  };
-  const next = () => (last ? close() : setIndex(index + 1));
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      // Enter and Space on a focused button already click it.
-      const onButton = e.target instanceof HTMLButtonElement && (e.key === 'Enter' || e.key === ' ');
-      if (e.key === 'Escape') close();
-      else if (!onButton && (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight')) {
-        e.preventDefault();
-        next();
-      } else if (e.key === 'ArrowLeft' && index > 0) setIndex(index - 1);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  });
-
-  return (
-    <div className="intro" role="dialog" aria-label="Wprowadzenie">
-      {SLIDES.map((s, i) => {
-        const own = !missing.has(s.id);
-        const art = own ? [slideArt(s.id)] : s.stand;
-        const pan = own ? ART_PAN : s.pan;
-        // Only the current slide and its neighbours are in the page: cross-fades without loading everything at once.
-        if (Math.abs(i - index) > 1) return null;
-        return (
-          <div key={s.id} className={`intro-slide ${i === index ? 'on' : ''}`} aria-hidden={i !== index}>
-            <div className="intro-art" style={{ ['--pan-from' as string]: pan[0], ['--pan-to' as string]: pan[1] } as React.CSSProperties}>
-              {art.map((src) => (
-                <img
-                  key={src}
-                  src={asset(src)}
-                  alt=""
-                  style={{ objectPosition: own ? 'center top' : s.focus ?? 'center', objectFit: src.endsWith('.png') ? 'contain' : 'cover' }}
-                  onError={own ? () => setMissing((m) => new Set(m).add(s.id)) : undefined}
-                />
-              ))}
-            </div>
-          </div>
-        );
-      })}
-      <button className="btn plate parch intro-skip" onClick={close}>
-        Pomiń
-      </button>
-      <div className="intro-panel">
-        <div key={index} className="intro-text">
-          <h2>{SLIDES[index].title}</h2>
-          {SLIDES[index].text.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
-        </div>
-        <div className="intro-nav">
-          <div className="intro-dots" aria-label={`Slajd ${index + 1} z ${SLIDES.length}`}>
-            {SLIDES.map((s, i) => (
-              <button key={s.id} className={i === index ? 'on' : ''} aria-label={`Slajd ${i + 1}`} onClick={() => setIndex(i)} />
-            ))}
-          </div>
-          <button className="btn prim intro-next" onClick={next} autoFocus>
-            Dalej
-          </button>
-        </div>
-      </div>
-    </div>
-  );
+  return <SlideShow label="Wprowadzenie" slides={SLIDES.map((s) => ({ ...s, art: slideArt(s.id) }))} onClose={() => { markSeen(); onClose(); }} />;
 }

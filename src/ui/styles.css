@@ -1566,6 +1566,15 @@ html.no-motion .unfold { transition: none; }
 .campaign-chapter { font-size: 14px; color: var(--muted); text-align: center; text-transform: uppercase; letter-spacing: 0.08em; }
 .campaign-intro { font-size: 16px; }
 .campaign-orders svg { align-self: center; }
+.campaign-told { display: flex; gap: 14px; align-items: flex-start; }
+.campaign-speaker { margin: 0; flex: none; width: 92px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.campaign-speaker img { width: 84px; height: 84px; object-fit: cover; border-radius: 10px; border: 2px solid #8A6A2E; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.55); }
+.campaign-speaker figcaption { font-size: 13px; line-height: 1.15; text-align: center; color: var(--muted); }
+.campaign-choice { padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; font-size: 17px; line-height: 1.4; }
+.campaign-choice p { margin: 0; }
+.campaign-choice-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.campaign-choice-options .campaign-scenario[aria-pressed='true'] { border-color: #F3D27A; background: rgba(60, 48, 20, 0.75); box-shadow: 0 0 0 1px #F3D27A inset; }
+.campaign-pick:disabled { filter: grayscale(0.8) brightness(0.65); cursor: default; transform: none; }
 .campaign-hero { display: flex; gap: 10px; align-items: flex-start; }
 .campaign-hero img { width: 52px; height: 52px; object-fit: cover; border-radius: 50%; border: 2px solid #8A6A2E; flex: none; }
 @media (max-width: 900px) { .campaign-cols { grid-template-columns: 1fr; } }

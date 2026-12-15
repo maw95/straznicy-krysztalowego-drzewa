@@ -18,6 +18,22 @@ def pl(pair):
     en[p] = e
     return p
 
+def slide(d):
+    """A story slide: dict(title=(pl, en), text=[(pl, en), ...])."""
+    return f"{{ title: {q(pl(d['title']))}, text: [{', '.join(q(pl(x)) for x in d['text'])}] }}"
+
+def extras(s):
+    """The optional parts of a scenario: the player's faction, the speaker, the slide before it and the choice after it."""
+    out = ''
+    if s.get('faction'): out += f"\n      faction: '{s['faction']}',"
+    if s.get('speaker'): out += f"\n      speaker: '{s['speaker']}',"
+    if s.get('slide'): out += f"\n      slide: {slide(s['slide'])},"
+    if s.get('choice'):
+        c = s['choice']
+        opts = ', '.join('{ label: ' + q(pl(o['label'])) + ', after: ' + q(pl(o['after'])) + (f", cost: {o['cost']}" if o.get('cost') else '') + ' }' for o in c['options'])
+        out += f"\n      choice: {{ text: {q(pl(c['text']))}, options: [{opts}] }},"
+    return out
+
 problems = 0
 present = [f for f in FILES if os.path.exists(os.path.join(os.path.dirname(__file__), f + '.py'))]
 for f in present:
@@ -66,7 +82,7 @@ for f in present:
       tier: '{s['tier']}',
       objective: '{s['obj']}',
       hero: '{s['hero']}',
-      enemy: '{s['enemy']}',{chr(10) + "      second: true," if s.get('second') else ''}
+      enemy: '{s['enemy']}',{chr(10) + "      second: true," if s.get('second') else ''}{extras(s)}
       size: '{s.get('size', SIZE[s['tier']])}',
       map: {{
         id: {q('kampania-' + C['id'] + '-' + str(i + 1))},
@@ -80,6 +96,7 @@ for f in present:
         ],
       }},
     }},""")
+    # Campaigns without slides of their own: the description (but its last paragraph, on the rules) and the first paragraph of the ending.
     body = f"""// The campaign of {C['faction']} (src/engine/campaign.ts, docs/KAMPANIA.md). Generated from the story data; English texts in src/i18n/en/campaign.ts.
 
 import type {{ Campaign }} from '../campaign';
@@ -91,6 +108,8 @@ export const {C['var']}: Campaign = {{
   tagline: {q(pl(C['tagline']))},
   description: [{', '.join(q(pl(x)) for x in C['description'])}],
   ending: [{', '.join(q(pl(x)) for x in C['ending'])}],
+  opening: {slide(C.get('opening') or dict(title=C['name'], text=C['description'][:-1]))},
+  closing: {slide(C.get('closing') or dict(title=C['name'], text=C['ending'][:1]))},{chr(10) + f"  finale: {C['finale']}," if C.get('finale') else ''}
   scenarios: [
 {chr(10).join(out)}
   ],
@@ -132,6 +151,13 @@ UI = [
     ('Wszyscy gracze (online)', 'All players (online)'),
     ('Jeszcze nikt. Wygraj scenariusz, żeby się tu wpisać.', 'No one yet. Win a scenario to get your name here.'),
     ('Jeszcze nikt. Zaloguj się, a wygrane scenariusze trafią też tutaj.', 'No one yet. Log in, and your won scenarios will come here too.'),
+    ('Twoja decyzja', 'Your decision'),
+    ('W następnym scenariuszu bohater wroga zacznie z większym doświadczeniem.', 'In the next scenario the enemy hero will start with more experience.'),
+    ('Najpierw podejmij decyzję.', 'Make your decision first.'),
+    ('Zakończenie →', 'The ending →'),
+    ('Finał historii', 'The finale of the story'),
+    ('Ukończ kampanie wszystkich frakcji, żeby poznać dalszy ciąg.', 'Finish the campaigns of all factions to learn what happens next.'),
+    ('Ukończ poprzednią kampanię finałową.', 'Finish the finale campaign before this one.'),
     ('Wyrusz', 'Set out'),
     ('Rozkazy', 'Orders'),
     ('Cel', 'Goal'),

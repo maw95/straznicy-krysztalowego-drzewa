@@ -941,6 +941,10 @@ describe('the story campaign in the menu', () => {
     expect((doc.querySelector('[data-scenario-start]') as HTMLButtonElement).disabled).toBe(true);
     await act(async () => fireEvent.change(doc.querySelector('[data-campaign-name]')!, { target: { value: '  Ala  ' } }));
     await act(async () => fireEvent.click(doc.querySelector('[data-scenario-start]')!));
+    // The first scenario is told by the campaign's opening slide; the game starts after it.
+    expect(doc.querySelector('[data-slides] h2')!.textContent).toBe('Korzenie Świtu');
+    await act(async () => fireEvent.click(doc.querySelector('[data-slides] .intro-next')!));
+    expect(doc.querySelector('[data-slides]')).toBeNull();
     const g = (window as any).__game;
     expect(g.setup.seats.find((s: { controller: string }) => s.controller === 'human').name).toBe('Ala');
     expect(g.setup.campaign).toEqual({ id: 'korzenie-switu', scenario: 'zwiedly-lisc' });
@@ -971,6 +975,31 @@ describe('the story campaign in the menu', () => {
     expect(doc.querySelector('[data-scenario="serce-korzenia"]')!.getAttribute('data-state')).toBe('locked');
     expect(localStorage.getItem('skd-campaign')).not.toContain('zwiedly-lisc');
     expect(localStorage.getItem('skd-campaign-heroes')).not.toContain('ancientBear');
+  });
+
+  it('a won scenario asks for a decision before the next one, keeps it and passes its price on; the last one ends with a slide', async () => {
+    const { CampaignOver } = await import('../src/ui/CampaignScreen');
+    const { readChoices } = await import('../src/ui/campaignProgress');
+    const { CAMPAIGNS, scenarioSetup } = await import('../src/engine/campaign');
+    localStorage.clear();
+    const campaign = CAMPAIGNS[0];
+    const won = (i: number) => Object.assign(createGame(scenarioSetup(campaign, campaign.scenarios[i], 3)), { phase: 'over', winner: 'dawn' });
+    const starts: any[] = [];
+    const first = render(<CampaignOver state={won(2)} onStart={(s) => starts.push(s)} onMenu={() => undefined} />);
+    const next = () => first.container.querySelector('[data-campaign-next]') as HTMLButtonElement;
+    expect(next().disabled).toBe(true);
+    await act(async () => fireEvent.click(first.container.querySelector('[data-choice-option="0"]')!));
+    expect(first.container.querySelector('[data-choice-after]')!.textContent).toContain('Kiełek');
+    expect(readChoices(campaign.id)).toEqual({ 'plonaca-puszcza': 0 });
+    await act(async () => fireEvent.click(next()));
+    expect(starts[0].campaign).toEqual({ id: campaign.id, scenario: 'proba-rogow', burden: 1 });
+    cleanup();
+    const last = render(<CampaignOver state={won(7)} onStart={() => undefined} onMenu={() => undefined} />);
+    await act(async () => fireEvent.click(last.container.querySelector('[data-campaign-closing]')!));
+    expect(document.querySelector('[data-slides]')!.textContent).toContain('Relikt Świtu stanął przy pniu');
+    await act(async () => fireEvent.keyDown(window, { key: 'Enter' }));
+    expect(document.querySelector('[data-slides]')).toBeNull();
+    cleanup();
   });
 
   it('a won scenario shows its points and counts the best one in the hall of fame kept in this browser', async () => {

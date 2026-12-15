@@ -9,6 +9,8 @@ export const TIDES_CAMPAIGN: Campaign = {
   tagline: "Morze odpłynęło i nie wraca. Bractwo wychodzi na ląd, żeby sprowadzić przypływ.",
   description: ["Pewnej nocy morze odpłynęło dalej niż kiedykolwiek i nie wróciło. Rafy wyschły, perły leżą na piasku, a miasta Bractwa Przypływu stoją na suchym dnie. Coś na lądzie przyciąga wodę do siebie.", "Syrena Pieśniarka słyszy w oddali pieśń, która woła morze. Koralowy Żmij i Król Trytonów idą za nią przez latarnie Klanu, gaje Przymierza i stepy Stada, aż do miejsca, gdzie trzeba będzie zaśpiewać głośniej.", "Doświadczenie, umiejętności, założone artefakty i czary każdego bohatera przechodzą z nim do kolejnych scenariuszy."],
   ending: ["Relikt Przypływu zabrzmiał jak muszla przyłożona do ucha, a morze wróciło na swoje miejsce: ani dalej, ani bliżej. Rafy znów kwitną, a Bractwo pamięta drogi przez ląd, które poznało.", "Koniec kampanii Bractwa Przypływu. Spróbuj kampanii innej frakcji: każda opowiada ten świat z własnej strony."],
+  opening: { title: "Pieśń Głębin", text: ["Pewnej nocy morze odpłynęło dalej niż kiedykolwiek i nie wróciło. Rafy wyschły, perły leżą na piasku, a miasta Bractwa Przypływu stoją na suchym dnie. Coś na lądzie przyciąga wodę do siebie.", "Syrena Pieśniarka słyszy w oddali pieśń, która woła morze. Koralowy Żmij i Król Trytonów idą za nią przez latarnie Klanu, gaje Przymierza i stepy Stada, aż do miejsca, gdzie trzeba będzie zaśpiewać głośniej."] },
+  closing: { title: "Pieśń Głębin", text: ["Relikt Przypływu zabrzmiał jak muszla przyłożona do ucha, a morze wróciło na swoje miejsce: ani dalej, ani bliżej. Rafy znów kwitną, a Bractwo pamięta drogi przez ląd, które poznało."] },
   scenarios: [
     {
       id: "wielki-odplyw",
@@ -224,6 +226,7 @@ export const TIDES_CAMPAIGN: Campaign = {
       objective: 'control',
       hero: 'sirenSinger',
       enemy: 'dawn',
+      choice: { text: "Kręgi milczą i woda zaczyna wracać do morza. W dolinie został korzeń Drzewa, spękany z pragnienia, a obok niego jedno jezioro. Rafy też czekają na każdą kroplę.", options: [{ label: "Zostawić korzeniowi jezioro", after: "Syrena Pieśniarka zaśpiewała jezioru, żeby zostało. Druidzi nie wiedzieli, gdzie podziać oczy, a korzeń tej nocy wypuścił jeden pęd.", cost: 1 }, { label: "Zabrać całą wodę", after: "Morze odzyskało to, co jego. Syrena nie śpiewała w drodze powrotnej i nikt nie zapytał dlaczego." }] },
       size: 'veryLong',
       map: {
         id: "kampania-piesn-glebin-7",

@@ -9,6 +9,8 @@ export const DAWN_CAMPAIGN: Campaign = {
   tagline: "Kryształowe Drzewo usycha od korzeni. Trzej bohaterowie Przymierza idą za nimi przez cały świat.",
   description: ["Kryształowe Drzewo zaczyna usychać od korzeni, choć nikt nie podniósł na nie ręki. Jego korzenie sięgają pod całym światem: pod stepem Dzikiego Stada, pod rafami Bractwa Przypływu i pod kopalniami Żelaznego Klanu.", "Prastary Niedźwiedź, Król Jednorożców i Złoty Smok ruszają za nimi, każdy swoją drogą. Kto nadgryza korzenie Świtu i dlaczego Czarny Smok od lat milczy?", "Doświadczenie, umiejętności, założone artefakty i czary każdego bohatera przechodzą z nim do kolejnych scenariuszy."],
   ending: ["Relikt Świtu stanął przy pniu, a jego blask spłynął po korzeniach aż na drugi koniec świata. Drzewo znów rośnie, a ludy, które spotkały się przy jego korzeniach, pamiętają, że przez chwilę walczyły po jednej stronie.", "Koniec kampanii Przymierza Świtu. Spróbuj kampanii innej frakcji: każda opowiada ten świat z własnej strony."],
+  opening: { title: "Korzenie Świtu", text: ["Kryształowe Drzewo zaczyna usychać od korzeni, choć nikt nie podniósł na nie ręki. Jego korzenie sięgają pod całym światem: pod stepem Dzikiego Stada, pod rafami Bractwa Przypływu i pod kopalniami Żelaznego Klanu.", "Prastary Niedźwiedź, Król Jednorożców i Złoty Smok ruszają za nimi, każdy swoją drogą. Kto nadgryza korzenie Świtu i dlaczego Czarny Smok od lat milczy?"] },
+  closing: { title: "Korzenie Świtu", text: ["Relikt Świtu stanął przy pniu, a jego blask spłynął po korzeniach aż na drugi koniec świata. Drzewo znów rośnie, a ludy, które spotkały się przy jego korzeniach, pamiętają, że przez chwilę walczyły po jednej stronie."] },
   scenarios: [
     {
       id: "zwiedly-lisc",
@@ -87,6 +89,7 @@ export const DAWN_CAMPAIGN: Campaign = {
       objective: 'survival',
       hero: 'unicornKing',
       enemy: 'horde',
+      choice: { text: "W popiele za rzeką siedzą trzy głodne wilczęta Hordy. Źrebię jednorożca podeszło do najmniejszego i nie chce odejść. Zapasów w osadach ledwo starczy dla swoich.", options: [{ label: "Oddać im część zapasów", after: "Wilczęta jadły, aż zasnęły z nosami w misce. Najmniejsze, Kiełek, przed odejściem obejrzało się za źrebięciem.", cost: 1 }, { label: "Odesłać je za rzekę", after: "Wilczęta poszły bez słowa. Źrebię stało na brzegu do zmroku, a zapasy zostały w spichlerzu, całe." }] },
       size: 'long',
       map: {
         id: "kampania-korzenie-switu-3",

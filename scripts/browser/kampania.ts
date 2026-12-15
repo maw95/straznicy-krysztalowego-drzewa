@@ -30,10 +30,37 @@ for (const view of (process.env.VIEWS?.split(',') ?? ['desktop', 'malypoziomo'])
     await p.locator('[data-campaign-name]').fill('Ala');
     await p.screenshot({ path: `.tmp/kampania-${view}-rozkazy.png` });
     await p.locator('[data-scenario-start]').click();
+    // The campaign's opening slide comes before the first game.
+    await p.locator('[data-slides]').waitFor();
+    await p.waitForTimeout(1600);
+    console.log(view, 'opening slide:', await p.locator('[data-slides] h2').innerText());
+    await p.screenshot({ path: `.tmp/kampania-${view}-slajd.png` });
+    await p.locator('[data-slides] .intro-next').click();
     await p.waitForTimeout(1500);
     const note = p.locator('[data-story]');
     console.log(view, 'story note on start:', await note.count(), (await note.count()) ? (await note.first().innerText()).slice(0, 60) : '');
     await p.screenshot({ path: `.tmp/kampania-${view}-start.png` });
+    // The decision of a won scenario, left open: it waits in the orders of the next one.
+    const at = await p.evaluate(async (id) => {
+      const { campaignById } = await import('/src/engine/campaign.ts' as string);
+      const c = campaignById(id);
+      const i = c.scenarios.findIndex((x: { choice?: unknown }) => x.choice);
+      localStorage.setItem('skd-campaign', JSON.stringify({ [id]: c.scenarios.slice(0, i + 1).map((x: { id: string }) => x.id) }));
+      return c.scenarios[i + 1].id as string;
+    }, id);
+    await p.reload();
+    await p.waitForTimeout(800);
+    await p.locator('[data-new-game]').click();
+    await p.locator('[data-campaign-open]').click();
+    await p.locator(`button[data-campaign="${id}"]`).click();
+    await p.locator(`[data-scenario="${at}"]`).click();
+    await p.locator('[data-campaign-choice]').waitFor();
+    console.log(view, 'start waits for the decision:', await p.locator('[data-scenario-start]').isDisabled());
+    await p.locator('[data-choice-option="0"]').click();
+    await p.locator('[data-choice-after]').waitFor();
+    console.log(view, 'decided, start open:', !(await p.locator('[data-scenario-start]').isDisabled()));
+    await p.locator('[data-campaign-choice]').scrollIntoViewIfNeeded();
+    await p.screenshot({ path: `.tmp/kampania-${view}-decyzja.png` });
     console.log(view, 'errors', game.errors);
   } catch (e) {
     console.log(view, 'FAIL', String(e).slice(0, 200));

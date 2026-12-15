@@ -21,9 +21,12 @@ Każda kampania idzie po drabinie poziomów: rozdziały 1–2 Wyprawa, 3–4 Osa
 - **Ekrany:** `CampaignScreen` (przyciski z herbami → dwie kolumny: scenariusze i obraz z opisem; kliknięty scenariusz pokazuje po prawej „rozkazy”: mapę, wstęp, cel, poziom, wroga, bohatera z tym, co przynosi, i przycisk „Wyrusz”), `CampaignOver` (wynik, co bohater zabiera ze sobą, „Następny scenariusz”). Obraz kampanii to zastępczo krajobraz osady frakcji (lista do wygenerowania w BACKLOG 2a).
 - **Teksty** są szkicem napisanym przez AI do redakcji przez autora.
 
+- **Slajdy, portret, decyzje (15.12).** `opening` i `closing` kampanii oraz opcjonalny `slide` scenariusza (zwrot akcji) rysuje `SlideShow.tsx` (wspólny z wprowadzeniem). Bez własnych slajdów generator bierze opis kampanii i pierwszy akapit zakończenia. `speaker` scenariusza zmienia portret przy tekście (domyślnie bohater). `choice` to decyzja po wygranej: dwa wyjścia, pierwsze (A) coś oddaje i ma `cost`, czyli o tyle stopni `balanceOf` trudniejszy jest następny scenariusz (`burdenOf`, w ustawieniach gry `campaign.burden`; serwer sprawdza, że koszt zgadza się z decyzją, więc po wydaniu musi dostać nowy silnik). Wybory: `localStorage` `skd-campaign-choices`.
+- **Finał:** `finale: 1–5` w kampanii (`campaignOpen`: po wszystkich kampaniach frakcji, potem po kolei), `faction` w scenariuszu zmienia frakcję gracza (`leadOf`). Menu pokazuje kampanie frakcji, które gracz może wybrać (`openFactions`), a finał dopiero, gdy dostępne są wszystkie; w wersji deweloperskiej `?allFactions=1` pokazuje wszystko.
+
 ## Jak dodać albo zmienić scenariusz
 
-1. Popraw lub dopisz scenariusz w `scripts/kampanie/<frakcja>.py` (cel, poziom, bohater, wróg, teksty PL/EN, mapa, notatki: `(runda albo '*', None albo 'me', tytuł, tekst)`).
+1. Popraw lub dopisz scenariusz w `scripts/kampanie/<frakcja>.py` (cel, poziom, bohater, wróg, teksty PL/EN, mapa, notatki: `(runda albo '*', None albo 'me', tytuł, tekst)`; opcjonalnie `speaker`, `slide=dict(title, text=[...])`, `choice=dict(text, options=[dict(label, after, cost=1), dict(label, after)])`).
 2. `python3 scripts/kampanie/gen.py` (wypisze błędy map).
 3. `make check` (testy kampanii grają każdy scenariusz botami do końca); podgląd: `npx tsx scripts/browser/kampania.ts [id kampanii]`.
 

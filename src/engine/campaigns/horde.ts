@@ -9,6 +9,8 @@ export const HORDE_CAMPAIGN: Campaign = {
   tagline: "Ziemie Hordy obróciły się w popiół. Wilki, ogry i Czarny Smok idą po jedzenie, ciepło i nowy dom.",
   description: ["Wulkany na ziemiach Hordy wybuchają od trzech lat, a popiół zasypał pola i lasy. Watahy głodują, ogry jedzą kamienie, a starszyzna mówi, że to kara za zapomnianą przysięgę.", "Władca Wilkołaków, Ogr Żelazna Pięść i Czarny Smok prowadzą Hordę tam, gdzie jest jedzenie, ciepło i ziemia: do kupców z wybrzeża, krasnoludzkich przełęczy i bogatych dolin Przymierza. Czy Horda podbije świat, czy znajdzie w nim swoje miejsce?", "Doświadczenie, umiejętności, założone artefakty i czary każdego bohatera przechodzą z nim do kolejnych scenariuszy."],
   ending: ["Relikt Popiołu stanął na zgliszczach starego świata, a z popiołu wyrosła czarna, żyzna ziemia. Horda nie musi już nikogo grabić: ma własne pola, a wulkany zasypiają.", "Koniec kampanii Mrocznej Hordy. Spróbuj kampanii innej frakcji: każda opowiada ten świat z własnej strony."],
+  opening: { title: "Głód Popiołu", text: ["Wulkany na ziemiach Hordy wybuchają od trzech lat, a popiół zasypał pola i lasy. Watahy głodują, ogry jedzą kamienie, a starszyzna mówi, że to kara za zapomnianą przysięgę.", "Władca Wilkołaków, Ogr Żelazna Pięść i Czarny Smok prowadzą Hordę tam, gdzie jest jedzenie, ciepło i ziemia: do kupców z wybrzeża, krasnoludzkich przełęczy i bogatych dolin Przymierza. Czy Horda podbije świat, czy znajdzie w nim swoje miejsce?"] },
+  closing: { title: "Głód Popiołu", text: ["Relikt Popiołu stanął na zgliszczach starego świata, a z popiołu wyrosła czarna, żyzna ziemia. Horda nie musi już nikogo grabić: ma własne pola, a wulkany zasypiają."] },
   scenarios: [
     {
       id: "wilcza-zamiec",
@@ -55,6 +57,7 @@ export const HORDE_CAMPAIGN: Campaign = {
       objective: 'artifact',
       hero: 'werewolfLord',
       enemy: 'tides',
+      choice: { text: "Kompas zaprowadził watahę do portu pełnego zboża. Mieszkańcy stoją przy spichlerzu i nie uciekają, bo to ich jedzenie na całą zimę.", options: [{ label: "Zostawić im połowę", after: "Stary kupiec długo liczył worki, potem przeliczył jeszcze raz. „Pomyliliście się” – powiedział. „Nie” – odparł Władca Wilkołaków.", cost: 1 }, { label: "Zabrać wszystko", after: "Wataha pierwszy raz od trzech lat najadła się do syta. W porcie tej nocy nie zapalono ani jednego światła." }] },
       size: 'medium',
       map: {
         id: "kampania-glod-popiolu-2",

@@ -304,8 +304,8 @@ export interface SetupOptions {
    * (Normal's preset, or level 0's), and a table of people only plays with no difficulty at all. Missing = the old games: the level of the rules.
    */
   seatLevels?: boolean;
-  /** A game of the story campaign (campaign.ts): which campaign and scenario it is. */
-  campaign?: { id: string; scenario: string };
+  /** A game of the story campaign (campaign.ts): which campaign and scenario it is, and the cost of the player's choice before it (0 left out). */
+  campaign?: { id: string; scenario: string; burden?: number };
   /**
    * Heroes that do not start fresh (hero growth only): by hero id, the experience, skills, worn artifacts and spells they bring. The campaign carries a
    * hero's growth from one scenario to the next this way, and gives the computer's heroes a head start; nothing else sets it.

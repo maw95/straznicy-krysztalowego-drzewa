@@ -6,6 +6,7 @@ import { isBotLevel, type BotLevel, type HeroStart } from '../engine/types';
 
 const KEY = 'skd-campaign';
 const HEROES_KEY = 'skd-campaign-heroes';
+const CHOICES_KEY = 'skd-campaign-choices';
 const LEVEL_KEY = 'skd-campaign-level';
 const NAME_KEY = 'skd-campaign-name';
 const SCORES_KEY = 'skd-campaign-scores';
@@ -79,9 +80,25 @@ export function saveLevel(level: BotLevel): void {
   }
 }
 
-/** Starting again: the progress, the heroes, the name and the scores go; the run's line in the hall of fame stays as it was. */
+/** What the player chose after the scenarios of a campaign: the option taken (0 or 1), by scenario id. */
+export function readChoices(campaignId: string): Record<string, number> {
+  const c = readAll(CHOICES_KEY)[campaignId];
+  return c && typeof c === 'object' && !Array.isArray(c) ? (Object.fromEntries(Object.entries(c).filter(([, v]) => v === 0 || v === 1)) as Record<string, number>) : {};
+}
+
+export function saveChoice(campaignId: string, scenarioId: string, option: number): void {
+  writeAll(CHOICES_KEY, { ...readAll(CHOICES_KEY), [campaignId]: { ...readChoices(campaignId), [scenarioId]: option } });
+}
+
+/** Every scenario of the campaign is won. */
+export const isFinished = (campaign: Campaign): boolean => {
+  const done = readDone(campaign.id);
+  return campaign.scenarios.every((s) => done.includes(s.id));
+};
+
+/** Starting again: the progress, the heroes, the choices, the name and the scores go; the run's line in the hall of fame stays as it was. */
 export function resetProgress(campaignId: string): void {
-  for (const key of [KEY, HEROES_KEY, NAME_KEY, SCORES_KEY]) {
+  for (const key of [KEY, HEROES_KEY, NAME_KEY, SCORES_KEY, CHOICES_KEY]) {
     const all = readAll(key);
     delete all[campaignId];
     writeAll(key, all);

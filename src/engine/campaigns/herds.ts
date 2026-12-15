@@ -9,6 +9,8 @@ export const HERDS_CAMPAIGN: Campaign = {
   tagline: "Rzeki stepu wyschły. Stado rusza na drugi koniec świata, do Źródła Wszystkich Rzek.",
   description: ["Raz na sto lat rzeki stepu wysychają, a Dzikie Stado rusza w Wielką Wędrówkę do Źródła Wszystkich Rzek, gdzie starszyzna budzi wodę na nowo. Tym razem droga prowadzi przez ziemie, które przez sto lat zajęli inni.", "Pędziwiatr prowadzi zwiadowców, Satyr Rogogłos zna pieśni dawnych szlaków, a Wielki Tur prowadzi całe Stado. Po drodze czekają mosty Bractwa, kamienne kręgi w górach Klanu i pożary rozpalane przez Hordę.", "Doświadczenie, umiejętności, założone artefakty i czary każdego bohatera przechodzą z nim do kolejnych scenariuszy."],
   ending: ["Relikt stanął przy Źródle, a woda wystrzeliła spod ziemi i popłynęła na wszystkie strony świata. Za sto lat Stado znów tu przyjdzie, ale tym razem droga będzie wolna.", "Koniec kampanii Dzikiego Stada. Spróbuj kampanii innej frakcji: każda opowiada ten świat z własnej strony."],
+  opening: { title: "Wielka Wędrówka", text: ["Raz na sto lat rzeki stepu wysychają, a Dzikie Stado rusza w Wielką Wędrówkę do Źródła Wszystkich Rzek, gdzie starszyzna budzi wodę na nowo. Tym razem droga prowadzi przez ziemie, które przez sto lat zajęli inni.", "Pędziwiatr prowadzi zwiadowców, Satyr Rogogłos zna pieśni dawnych szlaków, a Wielki Tur prowadzi całe Stado. Po drodze czekają mosty Bractwa, kamienne kręgi w górach Klanu i pożary rozpalane przez Hordę."] },
+  closing: { title: "Wielka Wędrówka", text: ["Relikt stanął przy Źródle, a woda wystrzeliła spod ziemi i popłynęła na wszystkie strony świata. Za sto lat Stado znów tu przyjdzie, ale tym razem droga będzie wolna."] },
   scenarios: [
     {
       id: "suchy-wodopoj",
@@ -54,6 +56,7 @@ export const HERDS_CAMPAIGN: Campaign = {
       objective: 'artifact',
       hero: 'windAntelope',
       enemy: 'tides',
+      choice: { text: "Mgła się podniosła, a na środku brodu widać karawanę Bractwa: trzy wozy, stary krab i dzieci trytonów. Woda sięga im już do osi. Góry czekają, a Klan na pewno się szykuje.", options: [{ label: "Przeprowadzić karawanę", after: "Tury stanęły w nurcie jak mur, a wozy przejechały za nimi. Stary krab w podzięce ułożył na brzegu drogę z muszelek.", cost: 1 }, { label: "Iść dalej, póki jest mgła", after: "Stado zdążyło przed wieczorem. Pędziwiatr dwa razy obejrzał się na rzekę, ale nic nie powiedział." }] },
       size: 'medium',
       map: {
         id: "kampania-wielka-wedrowka-2",

@@ -9,6 +9,8 @@ export const CLANS_CAMPAIGN: Campaign = {
   tagline: "Ogień w sercu góry gaśnie. Klan szuka Odłamków Iskry, żeby rozpalić go na nowo.",
   description: ["W sercu Góry płonie Wielka Kuźnia, której ogień rozpaliła sama Pierwotna Iskra. Od tego ognia biorą żar wszystkie kuźnie Żelaznego Klanu. Teraz Wielka Kuźnia stygnie, a mechanizmy z brązu stają jeden po drugim.", "Strażniczka Przełęczy, Tan Żelaznobrody i Matka Run schodzą z gór w świat, którego krasnoludy od wieków unikały. Szukają runicznego młota, kupców, sojuszników i Odłamków, a po drodze odkrywają, kto podkrada żar Góry.", "Doświadczenie, umiejętności, założone artefakty i czary każdego bohatera przechodzą z nim do kolejnych scenariuszy."],
   ending: ["Relikt Kuźni stanął w sercu Góry i Wielka Kuźnia znów buchnęła ogniem. Mechanizmy z brązu ruszyły, a krasnoludy, które poznały świat na dole, otwierają bramy dla kupców i gości.", "Koniec kampanii Żelaznego Klanu. Spróbuj kampanii innej frakcji: każda opowiada ten świat z własnej strony."],
+  opening: { title: "Ostatnia Kuźnia", text: ["W sercu Góry płonie Wielka Kuźnia, której ogień rozpaliła sama Pierwotna Iskra. Od tego ognia biorą żar wszystkie kuźnie Żelaznego Klanu. Teraz Wielka Kuźnia stygnie, a mechanizmy z brązu stają jeden po drugim.", "Strażniczka Przełęczy, Tan Żelaznobrody i Matka Run schodzą z gór w świat, którego krasnoludy od wieków unikały. Szukają runicznego młota, kupców, sojuszników i Odłamków, a po drodze odkrywają, kto podkrada żar Góry."] },
+  closing: { title: "Ostatnia Kuźnia", text: ["Relikt Kuźni stanął w sercu Góry i Wielka Kuźnia znów buchnęła ogniem. Mechanizmy z brązu ruszyły, a krasnoludy, które poznały świat na dole, otwierają bramy dla kupców i gości."] },
   scenarios: [
     {
       id: "zawalona-sztolnia",
@@ -190,6 +192,7 @@ export const CLANS_CAMPAIGN: Campaign = {
       objective: 'conquest',
       hero: 'ironThane',
       enemy: 'herds',
+      choice: { text: "Najbogatsza żyła biegnie prosto pod łąką, na której Stado chowa cielęta. Górnicy już czują, że strop drży od ich kopyt. Kopać dalej czy zasypać szyb?", options: [{ label: "Zasypać szyb", after: "Tan Żelaznobrody sam wrzucił ostatnią łopatę ziemi. W księdze zapisał: „Strata: jedna żyła. Zysk: nie umiem policzyć”.", cost: 1 }, { label: "Kopać dalej", after: "Ruda była dokładnie taka, jak obiecywały runy. Trzeciej nocy łąka zapadła się o łokieć, a Stado zabrało cielęta i odeszło." }] },
       size: 'veryLong',
       map: {
         id: "kampania-ostatnia-kuznia-6",

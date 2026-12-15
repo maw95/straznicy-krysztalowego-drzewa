@@ -65,4 +65,12 @@ describe('the check of a campaign set-up', () => {
     expect(campaignSetupValid({ ...setup, heroStart: { ...setup.heroStart, [first.hero]: { xp: 999 } } })).toBe(false);
     expect(campaignSetupValid({ ...setup, campaign: undefined })).toBe(false);
   });
+
+  it('a burden passes only as the price of the choice before the scenario', () => {
+    const at = (i: number, burden: number) => campaignSetupValid(scenarioSetup(campaign, campaign.scenarios[i], 11, {}, 'normal', 'Ala', burden));
+    expect(at(3, 1)).toBe(true);
+    expect(at(3, 2)).toBe(false);
+    expect(at(3, -1)).toBe(false);
+    expect(at(1, 1)).toBe(false);
+  });
 });

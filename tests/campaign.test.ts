@@ -2,7 +2,7 @@
 // created and played to its end for every scenario, and the heroes' growth carried from one scenario to the next within the chapter's bounds.
 
 import { describe, expect, it } from 'vitest';
-import { CAMPAIGNS, CHAPTER_GROWTH, balanceOf, campaignById, campaignWon, carryFrom, heroStartFor, nextScenario, playerSide, scenarioOf, scenarioSetup } from '../src/engine/campaign';
+import { CAMPAIGNS, CHAPTER_GROWTH, balanceOf, burdenOf, campaignById, campaignOpen, campaignWon, carryFrom, heroStartFor, nextScenario, playerSide, scenarioOf, scenarioSetup } from '../src/engine/campaign';
 import { CUSTOM_MAPS, readyMaps, validateCustomMap } from '../src/engine/customMaps';
 import { createGame } from '../src/engine/game';
 import { FACTION_HEROES, UNITS } from '../src/engine/data';
@@ -31,6 +31,17 @@ describe.each(CAMPAIGNS)('campaign $id', (campaign) => {
     const ids = campaign.scenarios.map((s) => s.id);
     expect(new Set(ids).size).toBe(ids.length);
     expect(campaign.ending.length).toBeGreaterThan(0);
+    // The slides of the opening and the ending, and one decision of the player that gives something up for a price (never after the last scenario).
+    for (const slide of [campaign.opening, campaign.closing]) {
+      expect(slide.title.length).toBeGreaterThan(3);
+      expect(slide.text.join(' ').length).toBeGreaterThan(80);
+    }
+    const choices = campaign.scenarios.filter((s) => s.choice);
+    expect(choices).toHaveLength(1);
+    expect(nextScenario(campaign, choices[0])).not.toBeNull();
+    const [gives, keeps] = choices[0].choice!.options;
+    expect(gives.cost).toBeGreaterThan(0);
+    expect(keeps.cost).toBeUndefined();
     // More than one hero of the faction leads the campaign, and every level from Wyprawa to Imperium is played.
     expect(new Set(campaign.scenarios.map((s) => s.hero)).size).toBeGreaterThanOrEqual(2);
     expect(new Set(campaign.scenarios.map((s) => s.tier))).toEqual(new Set(['expedition', 'kingdom', 'economy', 'realm', 'empire']));
@@ -126,6 +137,47 @@ describe('the heroes\' growth between scenarios', () => {
     expect(Object.keys(carry)).toEqual([first.hero]);
     expect(carry[first.hero].xp).toBe(end.heroes[first.hero].xp ?? 0);
     expect(campaignWon(end)).toBe(end.winner === playerSide(end.setup));
+  });
+});
+
+describe('the player\'s choice', () => {
+  const campaign = campaignById('korzenie-switu')!;
+  const [before, after] = [campaign.scenarios[2], campaign.scenarios[3]];
+
+  it('makes the next scenario harder when it gave something up, and only that one', () => {
+    expect(burdenOf(campaign, after, {})).toBe(0);
+    expect(burdenOf(campaign, after, { [before.id]: 1 })).toBe(0);
+    expect(burdenOf(campaign, after, { [before.id]: 0 })).toBe(1);
+    expect(burdenOf(campaign, campaign.scenarios[4], { [before.id]: 0 })).toBe(0);
+    const enemyXp = (burden: number) => {
+      const setup = scenarioSetup(campaign, after, 5, {}, 'normal', 'Ala', burden);
+      return setup.heroStart![setup.seats.find((s) => s.controller === 'bot')!.heroId!].xp!;
+    };
+    expect(enemyXp(1)).toBeGreaterThan(enemyXp(0));
+    expect(scenarioSetup(campaign, after, 5).campaign).toEqual({ id: campaign.id, scenario: after.id });
+  });
+});
+
+describe('a finale campaign', () => {
+  const story = { ...CAMPAIGNS[0], id: 'a' };
+  const other = { ...CAMPAIGNS[1], id: 'b' };
+  const first = { ...CAMPAIGNS[0], id: 'f1', finale: 1 };
+  const second = { ...CAMPAIGNS[0], id: 'f2', finale: 2 };
+  const all = [story, other, first, second];
+  const open = (c: (typeof all)[number], ...done: string[]) => campaignOpen(c, (x) => done.includes(x.id), all);
+
+  it('opens after the campaigns of all factions, the next one after the finale before it', () => {
+    expect(open(story)).toBe(true);
+    expect(open(first, 'a')).toBe(false);
+    expect(open(first, 'a', 'b')).toBe(true);
+    expect(open(second, 'a', 'b')).toBe(false);
+    expect(open(second, 'a', 'b', 'f1')).toBe(true);
+  });
+
+  it('may give the player another faction in a scenario', () => {
+    const scenario = { ...first.scenarios[0], faction: 'herds' as const, hero: 'greatAurochs' };
+    const setup = scenarioSetup({ ...first, scenarios: [scenario] }, scenario, 5);
+    expect(setup.seats.find((s) => s.controller === 'human')).toMatchObject({ race: 'herds', heroId: 'greatAurochs' });
   });
 });
 

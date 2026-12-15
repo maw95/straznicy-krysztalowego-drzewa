@@ -1,7 +1,7 @@
 // The score of a won campaign scenario (backlog 110, author 2.12): the win, the speed, the hero kept alive and the army kept whole, times the
 // difficulty of the computer. The game and the server count it with this one function from the final state of the game.
 
-import { CAMPAIGN_LEVELS, playerSide, scenarioOf, scenarioSetup } from './campaign';
+import { CAMPAIGN_LEVELS, choiceBefore, playerSide, scenarioOf, scenarioSetup } from './campaign';
 import type { BotLevel, GameState, SetupOptions } from './types';
 
 /** The difficulty of the computer multiplies the whole score of a scenario. */
@@ -59,7 +59,10 @@ export function campaignSetupValid(setup: SetupOptions): boolean {
   const player = setup.seats.find((s) => s.controller === 'human');
   const bot = setup.seats.find((s) => s.controller === 'bot');
   if (!player || !bot?.botLevel || !CAMPAIGN_LEVELS.some((l) => l.level === bot.botLevel)) return false;
+  // A burden only makes the game harder, but it must be the price of the choice that stands before this scenario.
+  const burden = setup.campaign?.burden ?? 0;
+  if (burden && !choiceBefore(run.campaign, run.scenario)?.choice.options.some((o) => o.cost === burden)) return false;
   const carried = setup.heroStart?.[run.scenario.hero];
-  const expected = scenarioSetup(run.campaign, run.scenario, setup.seed, carried ? { [run.scenario.hero]: carried } : {}, bot.botLevel, player.name);
+  const expected = scenarioSetup(run.campaign, run.scenario, setup.seed, carried ? { [run.scenario.hero]: carried } : {}, bot.botLevel, player.name, burden);
   return JSON.stringify(expected) === JSON.stringify(setup);
 }

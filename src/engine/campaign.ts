@@ -19,6 +19,28 @@ import { HERDS_CAMPAIGN } from './campaigns/herds';
 import { CLANS_CAMPAIGN } from './campaigns/clans';
 import { TIDES_CAMPAIGN } from './campaigns/tides';
 
+/** A full-screen slide of the story (an opening, a turning point, an ending): a title and a few sentences. Its picture is the screen's business. */
+export interface StorySlide {
+  title: string;
+  text: string[];
+}
+
+/** One way out of a choice: the button, what is told after it, and its price: how much harder the next scenario gets (steps of `balanceOf`). */
+export interface ChoiceOption {
+  label: string;
+  after: string;
+  cost?: number;
+}
+
+/**
+ * A choice the player makes after winning a scenario. The game never says which way is right; the finale campaigns and the last slides of the story
+ * remember it (docs/KAMPANIE_FINALOWE.md, sections 13-14). By rule option 0 is the one that gives something up.
+ */
+export interface ScenarioChoice {
+  text: string;
+  options: [ChoiceOption, ChoiceOption];
+}
+
 export interface Scenario {
   id: string;
   title: string;
@@ -32,8 +54,16 @@ export interface Scenario {
   /** The rules of the game: a level of the ladder (with hero growth) and the goal. */
   tier: Exclude<Tier, 'adventure' | 'custom'>;
   objective: ObjectiveId;
-  /** The hero the player leads (a hero of the campaign's faction): its growth goes on through the campaign. */
+  /** The faction the player leads here, when it is not the campaign's (the finale campaigns change it between scenarios). */
+  faction?: FactionId;
+  /** The hero the player leads (a hero of the player's faction): its growth goes on through the campaign. */
   hero: string;
+  /** Whose portrait stands by the story told before the game (a unit id); the hero's without one. */
+  speaker?: string;
+  /** A slide shown before the game: the turning point of a campaign. */
+  slide?: StorySlide;
+  /** What the player decides after winning. */
+  choice?: ScenarioChoice;
   /** The faction of the computer. */
   enemy: FactionId;
   /** Goals with two roles (crystals, survival): the player takes the second one (the ritual at the Tree, the waves) instead of the first. */
@@ -50,7 +80,7 @@ export interface Scenario {
 
 export interface Campaign {
   id: string;
-  /** The faction the player leads in every scenario. */
+  /** The faction the player leads (a scenario may change it) and whose crest the campaign bears. */
   faction: FactionId;
   name: string;
   tagline: string;
@@ -59,7 +89,38 @@ export interface Campaign {
   scenarios: Scenario[];
   /** What is told when the last scenario is won. */
   ending: string[];
+  /** The slides before the first scenario and after the last one. */
+  opening: StorySlide;
+  closing: StorySlide;
+  /** A finale campaign and its place (1-5): it opens once every faction's campaign is finished, the next ones after the finale before them. */
+  finale?: number;
 }
+
+/** The faction the player leads in a scenario. */
+export const leadOf = (campaign: Campaign, scenario: Scenario): FactionId => scenario.faction ?? campaign.faction;
+
+/** Whether a campaign may be played: the factions' campaigns always, the finale once the story leads there. */
+export function campaignOpen(campaign: Campaign, finished: (c: Campaign) => boolean, all: readonly Campaign[] = CAMPAIGNS): boolean {
+  if (!campaign.finale) return true;
+  if (campaign.finale > 1) return all.some((c) => c.finale === campaign.finale! - 1 && finished(c));
+  return all.every((c) => Boolean(c.finale) || finished(c));
+}
+
+/** The choice that stands between a scenario and the one before it, with that scenario's id. */
+export function choiceBefore(campaign: Campaign, scenario: Scenario): { scenario: string; choice: ScenarioChoice } | null {
+  const before = campaign.scenarios[campaign.scenarios.indexOf(scenario) - 1];
+  return before?.choice ? { scenario: before.id, choice: before.choice } : null;
+}
+
+/** How much harder a scenario is for what the player chose before it (`picked`: the option taken after each scenario, by scenario id). */
+export function burdenOf(campaign: Campaign, scenario: Scenario, picked: Record<string, number>): number {
+  const before = choiceBefore(campaign, scenario);
+  return before?.choice.options[picked[before.scenario]]?.cost ?? 0;
+}
+
+/** The computer's lever of a scenario with the player's burden on it. */
+export const tuneOf = (campaign: Campaign, scenario: Scenario, burden = 0) =>
+  balanceOf(chapterOf(campaign, scenario).enemy, (scenario.balance ?? 0) - burden, Boolean(scenario.second));
 
 /** The campaigns of the game, one for each finished faction (the order of the buttons). */
 export const CAMPAIGNS: Campaign[] = [DAWN_CAMPAIGN, HORDE_CAMPAIGN, HERDS_CAMPAIGN, CLANS_CAMPAIGN, TIDES_CAMPAIGN];
@@ -104,13 +165,13 @@ export const CAMPAIGN_LEVELS: Array<{ level: BotLevel; name: string }> = [
 /**
  * The set-up of the game of a scenario: the rules of its level of the ladder on its own map, the player's faction and hero against a bot of the enemy
  * faction (a hero of it by the seed), the heroes' growth from `carry` (by hero id) bounded by the chapter. `playerName` is the name the player
- * signed the campaign with (the seat's name at the table).
+ * signed the campaign with (the seat's name at the table), `burden` the cost of the player's choice before this scenario (`burdenOf`).
  */
-export function scenarioSetup(campaign: Campaign, scenario: Scenario, seed: number, carry: Record<string, HeroStart> = {}, botLevel: BotLevel = 'normal', playerName = 'Gracz'): SetupOptions {
+export function scenarioSetup(campaign: Campaign, scenario: Scenario, seed: number, carry: Record<string, HeroStart> = {}, botLevel: BotLevel = 'normal', playerName = 'Gracz', burden = 0): SetupOptions {
   const preset = levelSettings('normal', 'pvp');
   const sw = resolveTier(scenario.tier, { objective: scenario.objective, shape: 'custom', customMapId: scenario.map.id, growth: true });
   const enemyHero = FACTION_HEROES[scenario.enemy][seed % FACTION_HEROES[scenario.enemy].length];
-  const player: SeatSetup = { name: playerName.trim() || 'Gracz', faction: 'dawn', race: campaign.faction, controller: 'human', heroId: scenario.hero };
+  const player: SeatSetup = { name: playerName.trim() || 'Gracz', faction: 'dawn', race: leadOf(campaign, scenario), controller: 'human', heroId: scenario.hero };
   const bot: SeatSetup = { name: FACTION_NAMES[scenario.enemy], faction: 'horde', race: scenario.enemy, controller: 'bot', heroId: enemyHero, botLevel };
   const base: SetupOptions = {
     mode: 'pvp',
@@ -122,12 +183,12 @@ export function scenarioSetup(campaign: Campaign, scenario: Scenario, seed: numb
     rules: preset.rules,
   };
   const setup = withRuleset(base, true, sw.objective, 'custom', scenario.map.id, sw.growth, sw.kingdom, sw.economy, sw.realm, sw.empire);
-  const tune = balanceOf(chapterOf(campaign, scenario).enemy, scenario.balance ?? 0, Boolean(scenario.second));
+  const tune = tuneOf(campaign, scenario, burden);
   const enemyXp = tune.enemyXp;
   return {
     ...setup,
     ...(tune.rules ? { rules: { ...setup.rules, ...tune.rules } } : {}),
-    campaign: { id: campaign.id, scenario: scenario.id },
+    campaign: { id: campaign.id, scenario: scenario.id, ...(burden ? { burden } : {}) },
     heroStart: { [scenario.hero]: heroStartFor(campaign, scenario, carry[scenario.hero]), ...(enemyXp ? { [enemyHero]: { xp: enemyXp } } : {}) },
   };
 }
@@ -165,9 +226,11 @@ export const campaignWon = (state: Pick<GameState, 'setup' | 'winner' | 'phase'>
  */
 export function carryFrom(state: GameState, campaign: Campaign): Record<string, HeroStart> {
   const out: Record<string, HeroStart> = {};
-  const hero = scenarioOf(state.setup)?.scenario.hero;
+  const scenario = scenarioOf(state.setup)?.scenario;
+  const hero = scenario?.hero;
+  const faction = scenario ? leadOf(campaign, scenario) : campaign.faction;
   for (const h of Object.values(state.heroes)) {
-    if (h.secondary || raceOf(state, h.faction) !== campaign.faction || (hero && h.id !== hero)) continue;
+    if (h.secondary || raceOf(state, h.faction) !== faction || (hero && h.id !== hero)) continue;
     const gear = Object.fromEntries(Object.entries(h.gear ?? {}).filter(([, id]) => Boolean(id)));
     out[h.id] = { xp: h.xp ?? 0, ...(h.skills?.length ? { skills: [...h.skills] } : {}), ...(Object.keys(gear).length ? { gear } : {}), ...(h.spells?.length ? { spells: [...h.spells] } : {}) };
   }

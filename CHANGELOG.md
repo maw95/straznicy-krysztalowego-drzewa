@@ -9,6 +9,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 - Nowe obrazy: ikona celu Artefakt (w tej samej ramce co pozostałe cele), własna ikona karty Trening i nowe Kryształowe Drzewo na pierwszym slajdzie wprowadzenia oraz na ekranie tytułowym telefonu.
 - Wprowadzenie i część tekstów fabularnych opowiadają teraz jedną, spójną historię: skąd wzięło się Kryształowe Drzewo, co wydarzyło się sto lat temu i dlaczego Horda wyszła z popiołów. Poprawione też opisy w kampaniach Przymierza i Klanu (po polsku i angielsku).
 - Trzej dowódcy z karczmy mają własne imiona zamiast ogólnych nazw: Jaromir Setna Próba (dawniej Rycerz Świtu, z nowym opisem), Arcydruid Sędziwój (dawniej Mędrzec Gaju) i Wódz Gniewosz (dawniej Wódz Hordy). Statystyki i zdolności bez zmian.
+- Kampanie: każda zaczyna się i kończy pełnoekranowym slajdem z opowieścią, obok tekstu stoi portret bohatera, a raz w kampanii po wygranym scenariuszu podejmujesz decyzję fabularną. Hojniejsze wyjście ma swoją cenę w następnym scenariuszu, a historia ją zapamięta.
 
 ## 3.11.0 — 2026-12-15
 
