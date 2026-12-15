@@ -64,13 +64,13 @@ Kolejność pisania: dowolna, ale Kompania najlepiej jako ostatnia, bo jej zako�
 Wilkołaków, potem dochodzą Król Jednorożców, Syrena Pieśniarka, Satyr Rogogłos, Matka Run, Zajęczyca Zielarka i następni. Każda kampania
 dokłada kogoś nowego. W kampanii V drogę do Źródła otwierają właśnie te znajomości, a nie siła.
 
-**Przeciwnicy: Straż Reliktów.** Tworzą ją ci, którym podział się opłaca: Mędrzec Gaju, Wódz Hordy, Lisz, Wielbłądzi Książę i podobni.
+**Przeciwnicy: Straż Reliktów.** Tworzą ją ci, którym podział się opłaca: Arcydruid Sędziwój, Wódz Gniewosz, Lisz, Wielbłądzi Książę i podobni.
 Na początku każdy podburza tylko swoich. W kampanii V wychodzi na jaw, że od dawna ze sobą współpracują. Świat dzieli się więc
 na dwie mieszane drużyny, a nie na dobre i złe ludy. Wszystkie te postacie: `UNIWERSUM.md`, sekcja 5a.
 
 **Złoty Smok** nie jest jednym z nich. Chce dobrze: widzi wojny o światło, więc postanawia skleić wszystkie kawałki Iskry w jedną,
 żeby nie było o co walczyć. Mówi „robimy to dla wszystkich”, ale **nikogo nie zapytał**, czego mu potrzeba. Kuźnia, Perła i Drzewo
-świeciły dzięki swoim kawałkom, więc gdy Smok je zabiera, wszędzie robi się ciemno. Mędrzec Gaju o tym wie i milczy. Smok naprawia błąd,
+świeciły dzięki swoim kawałkom, więc gdy Smok je zabiera, wszędzie robi się ciemno. Arcydruid Sędziwój o tym wie i milczy. Smok naprawia błąd,
 gdy pierwszy raz pyta i słucha odpowiedzi. **Czarny Smok** przechodzi drogę odwrotną: uchodzi za potwora, a pierwszy oddaje to, co ukradł.
 
 **Szarość.** Miejsca, z których światło odeszło całkiem: trawa bez koloru, ptaki bez głosu, kamień bez cienia. Nie jest potworem
@@ -100,10 +100,10 @@ Bohaterowie: Horda i Przymierze, na zmianę. Gracz prowadzi obie strony tej same
 | # | Scenariusz | Bohater | Wróg | Cel | Co się dzieje |
 |---|---|---|---|---|---|
 | 1 | Posłańcy | Władca Wilkołaków | Kompania | Artefakt | Horda dowiaduje się o liście i chce go zobaczyć, zanim spłonie. |
-| 2 | Sto Lat Wstydu | Król Jednorożców | Horda | Przetrwanie | Wódz Hordy dostał, czego chciał: powód do wojny. Przymierze się broni, choć Król Jednorożców wie, że krzywda Hordy była prawdziwa. |
+| 2 | Sto Lat Wstydu | Król Jednorożców | Horda | Przetrwanie | Wódz Gniewosz dostał, czego chciał: powód do wojny. Przymierze się broni, choć Król Jednorożców wie, że krzywda Hordy była prawdziwa. |
 | 3 | Cena Przeprosin | Prastary Niedźwiedź | Kompania | Kontrola | Niedźwiedź szuka posłańców, żeby ich ukarać. Znajduje przestraszonych prawnuków i Zajęczycę Zielarkę, która leczy rannych z obu stron. |
 | 4 | Rachunek za Głód | Ogr Żelazna Pięść | Przymierze | Podbój | Horda bierze, co jej się należy. Ogr rozbija bramę i widzi głodne źrebięta. Teraz on jest tym, który zabrał. |
-| 5 | Kryształy po Raz Drugi | Władca Wilkołaków | Przymierze | Kryształy | Wataha znów stoi przy Drzewie. Rytuał się udaje, a Władca sam przerywa go w połowie. Wódz nazywa go zdrajcą, Król Jednorożców podaje mu wodę. |
+| 5 | Kryształy po Raz Drugi | Władca Wilkołaków | Przymierze | Kryształy | Wataha znów stoi przy Drzewie. Rytuał się udaje, a Władca sam przerywa go w połowie. Gniewosz nazywa go zdrajcą, Król Jednorożców podaje mu wodę. |
 | 6 | Pod Wulkanem | Czarny Smok | Klan | Boss | Smok wraca do jaskini po resztę Łzy i musi pokonać to, co wyśnił przez sto lat. |
 | 7 | Dwa Smoki | Złoty Smok | Horda | Kontrola | Stare rodzeństwo spotyka się pod Koroną. Złoty pyta „dlaczego?”, a Czarny po raz pierwszy odpowiada. |
 | 8 | Ostatnia Kropla | Czarny Smok | Przymierze | Relikt | Czarny Smok oddaje Drzewu Łzę. Traci ogień, a wulkany gasną na dobre. |
@@ -138,8 +138,8 @@ Bohaterowie: Klan, Szron, Bractwo. Złoty Smok zbiera Relikty. Jedni oddają mu 
 | 1 | Dar dla Wszystkich | Tan Żelaznobrody | Przymierze | Kontrola | Smok prosi o Relikt Kuźni. Tan liczy, waży i pierwszy raz rachunek mu się nie zgadza. |
 | 2 | Morze pod Strażą | Król Trytonów | Przymierze | Przetrwanie | Bractwo oddało Relikt dobrowolnie. Teraz morze słucha Smoka, a nie księżyca. |
 | 3 | Zima na Żądanie | Marzanna | Horda | Artefakt | Serce Lodowca krąży z rąk do rąk. Marzanna mogłaby je zatrzymać i zamrozić świat w bezpiecznym pokoju. |
-| 4 | Próba Scalenia | Matka Run | Cesarstwo | Boss | Matka Run łączy na próbę dwa Odłamki i oba cuda gasną. Ostrzega Smoka, ale list przechwytuje Mędrzec Gaju. |
-| 5 | Bunt Uczciwych | Jarl Szronu | Przymierze | Podbój | Król Jednorożców otwiera bramę od środka i wpuszcza „wrogów”. Wychodzi na jaw, że Mędrzec Gaju od początku wiedział, kogo zgaszą latarnie i Scalenie. |
+| 4 | Próba Scalenia | Matka Run | Cesarstwo | Boss | Matka Run łączy na próbę dwa Odłamki i oba cuda gasną. Ostrzega Smoka, ale list przechwytuje Arcydruid Sędziwój. |
+| 5 | Bunt Uczciwych | Jarl Szronu | Przymierze | Podbój | Król Jednorożców otwiera bramę od środka i wpuszcza „wrogów”. Wychodzi na jaw, że Arcydruid Sędziwój od początku wiedział, kogo zgaszą latarnie i Scalenie. |
 | 6 | Pieśń bez Echa | Koralowy Żmij | Stado | Kontrola | Tam, skąd Smok zabrał światło, jest cicho. Żmij i satyrowie, dawni wrogowie, śpiewają razem, żeby ktokolwiek ich usłyszał. |
 | 7 | Ostatni Wolny Relikt | Ryś Śnieżny | Przymierze | Artefakt | Ryś ucieka z ostatnim Reliktem przez całą mapę. Straż zna każdą jego kryjówkę: zdradził je Borsuk Saper, bo grożono jego bliskim. |
 | 8 | Korona Jednej Iskry | Strażniczka Przełęczy | Przymierze | Relikt | Strażniczka broni ścieżki, jak zawsze. Tym razem wygrana bitwa nie wystarcza: Smok scala Iskrę. |
@@ -154,11 +154,11 @@ W każdym scenariuszu prowadzi ktoś inny, a pomaga mu ktoś, kto dawniej był j
 | # | Scenariusz | Bohater | Wróg | Cel | Co się dzieje |
 |---|---|---|---|---|---|
 | 1 | Latarnia | Latarniczka Mgieł | Szron | Przetrwanie | Jedyne światło świata to płomyk umarłych. Prowadzi idących do Źródła. |
-| 2 | Pierwsza Gościna | Władca Wilkołaków | Horda | Kontrola | Wataha przyjmuje pod dach uchodźców z Przymierza. Wódz Hordy przychodzi ich wyrzucić. Wilkołaki stają przeciw swoim. |
+| 2 | Pierwsza Gościna | Władca Wilkołaków | Horda | Kontrola | Wataha przyjmuje pod dach uchodźców z Przymierza. Wódz Gniewosz przychodzi ich wyrzucić. Wilkołaki stają przeciw swoim. |
 | 3 | Drogą Pod Ziemią | Królowa Modliszek | Cesarstwo | Artefakt | Rój przeprowadza dawnych wrogów własnymi korytarzami. Królowa czekała całe życie, aż ktoś się zachwieje, i pierwszy raz podaje takiemu łapę. |
 | 4 | Bród | Sefiran Plamisty | Stado | Kontrola | Bractwo odsłania zatopione brody. Płanetnik grozi powodzią, jeśli nikt mu nie zapłaci. Drogę przez wodę zna dwoje dzieci: wilczę i źrebię. Sefiran, który zawsze uciekał, zostaje na brodzie, aż przejdą wszyscy. |
 | 5 | Most z Tarcz | Tan Żelaznobrody | Horda | Boss | Bestia Najdłuższej Nocy przecina drogę. Klan staje murem, żeby inni przeszli. W ciemności Latarniczka oddaje swój płomyk, żeby widzieli drogę, i sama gaśnie. |
-| 6 | Ci, Którzy Nie Przyszli | Żbiczka Bajdurka | Przymierze | Podbój | W ostatniej twierdzy siedzą razem Mędrzec, Wódz, Lisz i Książę: ci, którzy straszyli ludy sobą nawzajem, od dawna jedzą przy jednym stole. Bajdurka opowiada o tym wszystkim na głos. |
+| 6 | Ci, Którzy Nie Przyszli | Żbiczka Bajdurka | Przymierze | Podbój | W ostatniej twierdzy siedzą razem Sędziwój, Gniewosz, Lisz i Książę: ci, którzy straszyli ludy sobą nawzajem, od dawna jedzą przy jednym stole. Bajdurka opowiada o tym wszystkim na głos. |
 | 7 | Rozmowa na Szczycie | Czarny Smok | Przymierze | Boss | Czarny Smok, już bez ognia, zatrzymuje Złotego i zadaje mu jedno pytanie: „Zapytałeś ich?”. |
 | 8 | Pęknięcie | Złoty Smok | Straże Reliktów | Relikt | Złoty Smok schodzi do ludów i pierwszy raz pyta, czego im trzeba. Potem niesie Iskrę do Źródła, żeby ją rozbić i oddać każdemu jego światło. Straż próbuje mu ją odebrać, a Czarny Smok zasłania go sobą i ginie. |
 
@@ -170,7 +170,7 @@ na kamieniu i uderza, dokładnie tak, jak sto lat temu Czarny Smok uderzył w Dr
 Iskra pęka. Nie na dziesięć kawałków, tylko na tyle, że nikt nie potrafi ich policzyć. Każdy z ludów bierze jeden i od razu
 podaje go sąsiadowi, bo tak brzmi Przysięga. Drzewo już nie świeci najjaśniej ze wszystkiego. Za to świeci wszystko po trochu.
 
-Nie wszyscy się zmieniają. Wódz pyta tylko, kiedy następna wojna, a Mędrzec do końca twierdzi, że miał słuszność. Co się z nimi stanie, decyduje gracz (sekcja 13). Ale nikt już
+Nie wszyscy się zmieniają. Gniewosz pyta tylko, kiedy następna wojna, a Sędziwój do końca twierdzi, że miał słuszność. Co się z nimi stanie, decyduje gracz (sekcja 13). Ale nikt już
 za nimi nie idzie.
 
 Umarli zdejmują hełmy i pierwszy raz kładą się spać. Horda sieje. Wolna Kompania dostaje własny okruch i po namyśle oddaje go pierwszemu
@@ -210,7 +210,14 @@ Stan kodu sprawdzony 15.12 (`src/engine/campaign.ts`):
 
 10. **Wybory i epilog:** okno z dwoma przyciskami po wygranym scenariuszu, zapis obok postępu kampanii i ekran slajdów (można oprzeć na `Intro.tsx`). Koszt wyboru najprościej potrącić na starcie następnego scenariusza, wtedy reguły gry zostają bez zmian. Do sprawdzenia przy projektowaniu.
 
-Nowe jednostki nie są potrzebne. Obrazy: po jednym na kampanię i do 10 na epilog (na start mogą wystarczyć obecne krajobrazy osad).
+Nowe jednostki nie są potrzebne.
+
+**Slajdy (decyzja autora 15.12), razem 45 obrazów:** początek i koniec każdej z 15 kampanii (30), środek każdej kampanii finałowej w chwili
+zwrotu akcji (5), epilog (10). Przed zwykłym scenariuszem wystarcza portret postaci obok tekstu. Na start obrazy zastępcze: krajobrazy osad.
+
+**Kolejność prac (decyzja autora 15.12):** (1) mechanizm: slajdy, wybory, portret przy tekście, odblokowywanie finału; (2) kampanie Umarłych,
+Szronu, Cesarstwa, Roju i Kompanii; (3) wybory, slajdy i zapowiedzi finału w pięciu starych kampaniach; (4) kampanie finałowe i epilog.
+Wydanie dopiero, gdy wszystkie frakcje będą gotowe; nowe frakcje i kampanie są do tego czasu ukryte przed graczami.
 
 ## 11. Przemiany i wątki postaci
 
@@ -227,7 +234,17 @@ Nowe jednostki nie są potrzebne. Obrazy: po jednym na kampanię i do 10 na epil
 | samotny postrach | ktoś zrozumiany | Bezgłowy Jeździec | wszyscy uciekają, a on tylko chce dokończyć zadanie gońca (III.5) |
 | „potwór” | bohater | Czarny Smok | patrz niżej |
 
-**Nie zmieniają się:** Mędrzec Gaju (nie żałuje do końca) i Wódz Hordy.
+**Praca zamiast talentu: Jaromir Setna Próba** (trop Rocka Lee). Elf, który jako jedyny urodził się bez magii. Arcydruid Sędziwój, najbardziej
+utalentowany mag Przymierza, odprawia go: „Nie masz daru”. W kolejnych kampaniach widać w tle, jak Jaromir ćwiczy: o świcie, w deszczu, w śniegu.
+W twierdzy Straży (V.6) staje naprzeciw Sędziwoja. Tamten nigdy nie musiał się starać. Jaromir pada i wstaje tyle razy, że to magowi kończą się siły.
+
+**Wytrwałość: Władca Wilkołaków** (trop Naruto). W każdej kampanii finałowej przychodzi do kogoś z propozycją pokoju i za każdym razem
+zamykają mu drzwi. W kampanii V to on otwiera drzwi tym, którzy jego nie wpuścili. **Wytrwałość to nie upór:** Złoty Smok też się nie
+poddaje, ale nikogo nie słucha, a Władca po każdej odmowie pyta dlaczego i próbuje inaczej.
+
+**Dzielna Kaczka** jest ukrytą postacią i **nie występuje w kampaniach** (decyzja autora). Drobny humor jest mile widziany.
+
+**Nie zmieniają się:** Arcydruid Sędziwój (nie żałuje do końca) i Wódz Gniewosz.
 
 **Tajemnica Czarnego Smoka.** Ukradł Łzę w gniewie, ale użył jej, żeby zamknąć w sobie ogień wulkanu i ochronić Hordę. Spał, bo go trzymał.
 Gdy Łza się kończyła, ogień zaczął uciekać i Horda uznała, że to sen Smoka budzi wulkany. Nikomu nie powiedział prawdy.
@@ -242,7 +259,7 @@ ogień, który miał ogrzać wilczęta i wymknął się spod kontroli.
 
 ## 12. Wilczę i źrebię
 
-Mały wilkołak i małe źrebię jednorożca (imiona robocze: **Szarek** i **Rosa**). Dorośli walczą, a oni się przyjaźnią. Są w tle, w krótkich notatkach na mapie:
+Mały wilkołak i małe źrebię jednorożca (**Kiełek** i **Rosa**; „kiełek” to mały kieł i kiełek rośliny, a historia kończy się kiełkiem wyrastającym z pękniętego nasienia). Dorośli walczą, a oni się przyjaźnią. Są w tle, w krótkich notatkach na mapie:
 
 1. *Horda, rozdział 1:* wilczęta zostają w legowisku (notatka już jest w grze). Jedno wymyka się za watahą.
 2. *Przymierze, rozdział 3:* po pożarze źrebię znajduje w popiele kogoś, kto też zgubił rodziców.
@@ -273,9 +290,9 @@ Skutki wracają dwa razy: w ostatniej bitwie (uratowani przychodzą z pomocą) i
 | Finał II | Wataha schwytała tego, kto ją skrzywdził. | puścić go | osądzić po swojemu |
 | Finał III | Wiadomo już, kto ukrył Przysięgę. | ogłosić prawdę, choć zawstydzi sojuszników | przemilczeć ją dla zgody |
 | Finał IV | Borsuk wraca i prosi o wybaczenie. | przyjąć go | odprawić |
-| Finał V | Mędrzec i Wódz są pokonani. | wypuścić ich | uwięzić |
+| Finał V | Sędziwój i Gniewosz są pokonani. | wypuścić ich | uwięzić |
 
-Nie każde A jest oczywiście lepsze: wypuszczony Wódz może wrócić, a prawda z finału III kogoś zaboli. Epilog ma to uczciwie pokazać.
+Nie każde A jest oczywiście lepsze: wypuszczony Gniewosz może wrócić, a prawda z finału III kogoś zaboli. Epilog ma to uczciwie pokazać.
 
 ## 14. Epilog: slajdy jak w Falloucie
 

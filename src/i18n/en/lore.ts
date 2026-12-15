@@ -12,12 +12,12 @@ register({
     "The Brave Duck does not know she is too small to be a hero, and so she is one. She always marches in front, and her quacking carries across the river.",
   "Srebrna Wilczyca poluje tylko przy świetle księżyca i nigdy nie zostawia swojej watahy. Jej wycie jest dla Przymierza sygnałem, że noc jest bezpieczna.":
     "The Silver She-Wolf hunts only by moonlight and never leaves her pack. To the Dawn Alliance her howl means the night is safe.",
-  "Rycerz Świtu złożył przysięgę przy pierwszym promieniu słońca nad Drzewem. Jego tarcza jest poobijana, ale przysięgi nie złamał nigdy.":
-    "The Dawn Knight swore his oath at the first ray of sun over the Tree. His shield is battered, but he has never broken his word.",
+  "Jaromir Setna Próba urodził się bez magii i dziewięćdziesiąt dziewięć razy oblał próbę do straży Drzewa. Przydomek miał być złośliwy, ale on nosi go z dumą i nadal ćwiczy co rano.":
+    "Jaromir Hundredth-Try was born without magic and failed the trial for the Tree's guard ninety-nine times. The nickname was meant to sting, but he wears it with pride and still trains every morning.",
   "Łowczyni Gaju zna każdą ścieżkę w lesie i każdą, której w nim jeszcze nie ma. Jej strzały trafiają tam, gdzie wróg dopiero zamierza stanąć.":
     "The Huntress of the Grove knows every path in the forest and every one that is not there yet. Her arrows land where the enemy is only about to stand.",
-  "Mędrzec Gaju czyta w korze starych drzew i szepcze z korzeniami. Jego rady są spokojne, a zaklęcia dobre, ale kto go lekceważy, ten szybko tego żałuje.":
-    "The Sage of the Grove reads the bark of old trees and whispers with the roots. His counsel is calm and his spells kind, but whoever underestimates him soon regrets it.",
+  "Arcydruid Sędziwój czyta w korze starych drzew i szepcze z korzeniami. Jego rady są spokojne, a zaklęcia dobre, ale kto go lekceważy, ten szybko tego żałuje.":
+    "Archdruid Sędziwój reads the bark of old trees and whispers with the roots. His counsel is calm and his spells kind, but whoever underestimates him soon regrets it.",
   "Mówią, że Czarny Smok wyrósł z popiołów dawno spalonego lasu i nienawidzi wszystkiego, co zielone. Dla Hordy jest żywą legendą, a dla jej wrogów powodem do ucieczki.":
     "The Black Dragon rose from the ashes of a long-burnt forest and hates everything green. To the Horde he is a living legend, and to its enemies a reason to run.",
   "Władca Wilkołaków przez dzień jest cichym przewodnikiem, a w nocy panem sfory. Nikt z Hordy nie pamięta, kiedy ostatni raz widział go w jednej postaci dłużej niż tydzień.":
@@ -26,8 +26,8 @@ register({
     "Ogre Ironfist got his name after he smashed the gate of a besieged city with his fist. Since then gates open before he can knock.",
   "Mantykora Zmierzchu pojawia się tuż przed nocą, kiedy cienie są najdłuższe. Jej ogon trafia szybciej, niż zdąży się zamrugać, a ryk słychać po obu stronach gór.":
     "The Dusk Manticore appears just before night, when shadows are longest. Her tail strikes faster than a blink, and her roar carries on both sides of the mountains.",
-  "Wódz Hordy zdobył swój szyk w stu bitwach i nie przegrał żadnej, w której sam stał na czele. Nie lubi długich przemówień, woli krótkie rozkazy i głośne okrzyki.":
-    "The Horde Warlord earned his place in a hundred battles and has lost none he led himself. He dislikes long speeches and prefers short orders and loud war cries.",
+  "Wódz Gniewosz zdobył swój szyk w stu bitwach i nie przegrał żadnej, w której sam stał na czele. Nie lubi długich przemówień, woli krótkie rozkazy i głośne okrzyki.":
+    "Warchief Gniewosz earned his place in a hundred battles and has lost none he led himself. He dislikes long speeches and prefers short orders and loud war cries.",
   "Kapitan Kuszników dowodzi tymi, którzy walczą z daleka i wolą nie poznawać wroga z imienia. Jego salwy zasłaniają niebo, zanim ktokolwiek zdąży się schować.":
     "The Crossbow Captain commands those who fight from afar and would rather not learn the enemy by name. His volleys block out the sky before anyone can take cover.",
   "Szaman Cieni rozmawia z duchami przodków Hordy i przekazuje ich złowrogie życzenia. Gdy się uśmiecha, lepiej uważać, bo to znaczy, że cienie już wiedzą, kogo wybrać.":

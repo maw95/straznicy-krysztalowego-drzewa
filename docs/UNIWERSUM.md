@@ -1,6 +1,6 @@
 # Uniwersum Gleamroot: biblia świata
 
-Stan: 15.12.2026. **Zatwierdzone przez autora:** jedna pęknięta Iskra i każdy lud ma swoją rację; nikt nie rozbił Iskry (była nasieniem); zaproszenie dla Hordy zgubili przodkowie Wolnej Kompanii; stają wszystkie Relikty, a kampanie opowiada Żbiczka Bajdurka; reputacja ludów (5a) i Mędrzec Gaju jako zła postać. Reszta to szkic, do którego autor nie zgłosił uwag.
+Stan: 15.12.2026. **Zatwierdzone przez autora:** jedna pęknięta Iskra i każdy lud ma swoją rację; nikt nie rozbił Iskry (była nasieniem); zaproszenie dla Hordy zgubili przodkowie Wolnej Kompanii; stają wszystkie Relikty, a kampanie opowiada Żbiczka Bajdurka; reputacja ludów (5a) i Arcydruid Sędziwój jako zła postać. Reszta to szkic, do którego autor nie zgłosił uwag.
 Fabuła nowych frakcji, finał i **morał całej historii**: `KAMPANIE_FINALOWE.md`.
 Oznaczenia: **[gra]** = jest już w tekstach gry, **[nowe]** = propozycja. Dokument zdradza tajemnice: nie kopiować go do gry w całości.
 
@@ -86,8 +86,8 @@ W każdym ludzie jest ktoś, kto wyciąga rękę, i ktoś, kto psuje lub ma na s
 
 | Lud | Wyciąga rękę | Ciemna albo szara postać |
 |---|---|---|
-| **Przymierze** | Król Jednorożców: pierwszy przyznaje, że Horda została skrzywdzona | **Mędrzec Gaju** (zły): zamówił latarnie i wiedział, że zabiją rafy. Uważa inne ludy za gorsze i mówi o tym bardzo uprzejmie |
-| **Horda** | **Władca Wilkołaków**: sam przychodzi do umarłych z pytaniem, jak pomóc, a potem bierze pod dach uchodźców | **Wódz Hordy** (zły): bez wojny byłby nikim, więc pilnuje, żeby się nie skończyła |
+| **Przymierze** | Król Jednorożców: pierwszy przyznaje, że Horda została skrzywdzona | **Arcydruid Sędziwój** (zły): zamówił latarnie i wiedział, że zabiją rafy. Uważa inne ludy za gorsze i mówi o tym bardzo uprzejmie |
+| **Horda** | **Władca Wilkołaków**: sam przychodzi do umarłych z pytaniem, jak pomóc, a potem bierze pod dach uchodźców | **Wódz Gniewosz** (zły): bez wojny byłby nikim, więc pilnuje, żeby się nie skończyła |
 | **Umarli** | **Latarniczka Mgieł**: prowadzi zgubionych z każdego ludu i o nic nie pyta | **Lisz** (zły): chce światła, żeby istnieć wiecznie; ukrył słowa Przysięgi przed własnym królem |
 | **Stado** | Satyr Rogogłos: uczy obcych swoich pieśni | Płanetnik (szary): deszcz dostaje ten, kto mu się podoba albo zapłaci |
 | **Klan** | Matka Run: słucha dzwonków w obcym lesie i słyszy swoje runy | Stary Górmistrz (szary): wiedział, że wierci w żywym korzeniu, i przemilczał to dla skarbów |
