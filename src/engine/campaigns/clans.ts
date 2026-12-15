@@ -39,7 +39,7 @@ export const CLANS_CAMPAIGN: Campaign = {
         story: [
         { id: "zawalona-sztolnia-1", title: "Gruzy", text: "Z sufitu sypie się pył, a w ciemności świecą runy na ścianach. Gdzieś w dole słychać głosy Hordy.", when: { round: 1 } },
         { id: "zawalona-sztolnia-2", title: "Wskazówka", text: "Kto niesie Młot, idzie wolniej. Strażniczka strzela daleko: osłaniaj drogę z dystansu.", when: { round: 3 } },
-        { id: "zawalona-sztolnia-3", title: "Komora Przodków", text: "Na ścianie komory wyryto pierwszych kowali Klanu. Ich oczy z rubinów patrzą na pusty kowadło.", when: { enter: [4, 6] } },
+        { id: "zawalona-sztolnia-3", title: "Komora Przodków", text: "Na ścianie komory wyryto pierwszych kowali Klanu. Ich oczy z rubinów patrzą na puste kowadło.", when: { enter: [4, 6] } },
         ],
       },
     },
@@ -147,7 +147,7 @@ export const CLANS_CAMPAIGN: Campaign = {
       id: "kolos-z-glebin",
       title: "Kolos z Głębin",
       tagline: "W głębinach Góry obudził się Kolos i pije żar Kuźni. Horda chce go dla siebie.",
-      intro: ["Kolos, którego przodkowie wykuli i uśpili w głębinach, obudził się i ssie żar z Wielkiej Kuźni. To on wychładza Górę. Horda dowiedziała się o nim i chce zadać mu ostatni cios, żeby zabrać jego serce z Odłamka.", "Kto zada ostatni cios, ten zabierze serce Kolosa. Kop rudę, buduj kuźnie i uderz z pełną drużyną."],
+      intro: ["Przodkowie wykuli Kolosa, żeby przechował światło Klanu, i uśpili go w głębinach. Teraz Kolos się obudził i ssie żar z Wielkiej Kuźni. To on wychładza Górę. Horda dowiedziała się o nim i chce zadać mu ostatni cios, żeby zabrać jego serce z Odłamka.", "Kto zada ostatni cios, ten zabierze serce Kolosa. Kop rudę, buduj kuźnie i uderz z pełną drużyną."],
       win: ["Kolos padł, a jego serce wróciło do Wielkiej Kuźni. Ogień buchnął, ale tylko na chwilę: Odłamek jest pęknięty. Trzeba więcej rudy niż Góra ma, a najlepsze żyły leżą pod stepem Stada."],
       lose: ["Horda zabrała serce Kolosa. Na Kolosa idź z armatą i runami na pomocnikach."],
       tier: 'economy',

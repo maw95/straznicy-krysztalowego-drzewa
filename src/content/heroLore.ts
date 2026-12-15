@@ -8,7 +8,7 @@ export const HERO_LORE: Record<string, string> = {
   dawnKnight: "Rycerz Świtu złożył przysięgę przy pierwszym promieniu słońca nad Drzewem. Jego tarcza jest poobijana, ale przysięgi nie złamał nigdy.",
   dawnHuntress: "Łowczyni Gaju zna każdą ścieżkę w lesie i każdą, której w nim jeszcze nie ma. Jej strzały trafiają tam, gdzie wróg dopiero zamierza stanąć.",
   dawnSage: "Mędrzec Gaju czyta w korze starych drzew i szepcze z korzeniami. Jego rady są spokojne, a zaklęcia dobre, ale kto go lekceważy, ten szybko tego żałuje.",
-  blackDragon: "Czarny Smok wyrósł z popiołów dawno spalonego lasu i nienawidzi wszystkiego, co zielone. Dla Hordy jest żywą legendą, a dla jej wrogów powodem do ucieczki.",
+  blackDragon: "Mówią, że Czarny Smok wyrósł z popiołów dawno spalonego lasu i nienawidzi wszystkiego, co zielone. Dla Hordy jest żywą legendą, a dla jej wrogów powodem do ucieczki.",
   werewolfLord: "Władca Wilkołaków przez dzień jest cichym przewodnikiem, a w nocy panem sfory. Nikt z Hordy nie pamięta, kiedy ostatni raz widział go w jednej postaci dłużej niż tydzień.",
   ironFistOgre: "Ogr Żelazna Pięść dostał swoje imię po tym, jak pięścią rozbił bramę oblężonego miasta. Od tamtej pory bramy otwierają się, zanim zdąży zapukać.",
   duskManticore: "Mantykora Zmierzchu pojawia się tuż przed nocą, kiedy cienie są najdłuższe. Jej ogon trafia szybciej, niż zdąży się zamrugać, a ryk słychać po obu stronach gór.",
