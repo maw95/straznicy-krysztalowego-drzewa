@@ -1,6 +1,6 @@
 # Kampanie finałowe: zwieńczenie historii
 
-Stan: **szkic fabuły z 15.12.2026, czeka na poprawki autora**. Kanon świata: `UNIWERSUM.md`. Jak powstają kampanie: `KAMPANIA.md`.
+Stan: 15.12.2026. **Zatwierdzone przez autora:** morał, Drużyna Latarni i Straż Reliktów, rola Złotego i Czarnego Smoka, dwie śmierci, przemiany bohaterów, wybory gracza i epilog ze slajdów (wzór: Fallout 1 i 2). Szczegóły wyborów i slajdów (sekcje 13–14) to szkic. Kanon świata: `UNIWERSUM.md`. Jak powstają kampanie: `KAMPANIA.md`.
 Dokument zdradza całe zakończenie.
 
 **Ustalone przez autora (15.12):** każda z 10 frakcji ma własną kampanię. Po ukończeniu wszystkich dziesięciu odblokowują się kolejno
@@ -20,6 +20,21 @@ Trzy myśli, które niosą fabułę:
 
 **Jak go podać:** nikt nie wygłasza morału wprost. Gracz poznaje dziesięć ludów od środka, więc gdy w finale ktoś mówi „to tylko potwory”,
 sam wie, że to nieprawda.
+
+### Mały morał każdej kampanii
+
+| Lud | Myśl |
+|---|---|
+| Przymierze | Można krzywdzić, będąc pewnym, że się pomaga. |
+| Horda | Kogo wszyscy nazywają potworem, ten w końcu sam w to wierzy. |
+| Stado | Od kłótni można odejść, ale ona pójdzie za tobą. |
+| Klan | Skarb, którego nikomu nie pokażesz, nikogo nie ogrzeje. |
+| Bractwo | Zanim się zemścisz, sprawdź, czy tamten w ogóle wiedział, że cię krzywdzi. |
+| Umarli | Przysięga bez zrozumienia to tylko przyzwyczajenie. |
+| Szron | „To nie moja sprawa” to też decyzja. |
+| Cesarstwo | Łatwiej poprosić o pomoc, niż całe życie udawać, że się jej nie potrzebuje. |
+| Rój | To, że ktoś jest dziwny, nie znaczy, że jest groźny. |
+| Kompania | Nie odpowiadasz za błędy przodków, ale możesz je naprawić. |
 
 ## 2. Pięć nowych kampanii frakcji
 
@@ -126,7 +141,7 @@ Bohaterowie: Klan, Szron, Bractwo. Złoty Smok zbiera Relikty. Jedni oddają mu 
 | 4 | Próba Scalenia | Matka Run | Cesarstwo | Boss | Matka Run łączy na próbę dwa Odłamki i oba cuda gasną. Ostrzega Smoka, ale list przechwytuje Mędrzec Gaju. |
 | 5 | Bunt Uczciwych | Jarl Szronu | Przymierze | Podbój | Król Jednorożców otwiera bramę od środka i wpuszcza „wrogów”. Wychodzi na jaw, że Mędrzec Gaju od początku wiedział, kogo zgaszą latarnie i Scalenie. |
 | 6 | Pieśń bez Echa | Koralowy Żmij | Stado | Kontrola | Tam, skąd Smok zabrał światło, jest cicho. Żmij i satyrowie, dawni wrogowie, śpiewają razem, żeby ktokolwiek ich usłyszał. |
-| 7 | Ostatni Wolny Relikt | Ryś Śnieżny | Przymierze | Artefakt | Ryś ucieka z ostatnim Reliktem przez całą mapę. |
+| 7 | Ostatni Wolny Relikt | Ryś Śnieżny | Przymierze | Artefakt | Ryś ucieka z ostatnim Reliktem przez całą mapę. Straż zna każdą jego kryjówkę: zdradził je Borsuk Saper, bo grożono jego bliskim. |
 | 8 | Korona Jednej Iskry | Strażniczka Przełęczy | Przymierze | Relikt | Strażniczka broni ścieżki, jak zawsze. Tym razem wygrana bitwa nie wystarcza: Smok scala Iskrę. |
 
 **Zakończenie:** Iskra jest znowu jedna, cała i piękna. W tej samej chwili gasną Drzewo, Kuźnia, Źródło i Perła.
@@ -141,11 +156,11 @@ W każdym scenariuszu prowadzi ktoś inny, a pomaga mu ktoś, kto dawniej był j
 | 1 | Latarnia | Latarniczka Mgieł | Szron | Przetrwanie | Jedyne światło świata to płomyk umarłych. Prowadzi idących do Źródła. |
 | 2 | Pierwsza Gościna | Władca Wilkołaków | Horda | Kontrola | Wataha przyjmuje pod dach uchodźców z Przymierza. Wódz Hordy przychodzi ich wyrzucić. Wilkołaki stają przeciw swoim. |
 | 3 | Drogą Pod Ziemią | Królowa Modliszek | Cesarstwo | Artefakt | Rój przeprowadza dawnych wrogów własnymi korytarzami. Królowa czekała całe życie, aż ktoś się zachwieje, i pierwszy raz podaje takiemu łapę. |
-| 4 | Bród | Król Trytonów | Stado | Kontrola | Bractwo odsłania zatopione brody. Płanetnik grozi powodzią, jeśli nikt mu nie zapłaci. Satyr i Syrena śpiewają razem i chmury słuchają ich, a nie jego. |
-| 5 | Most z Tarcz | Tan Żelaznobrody | Horda | Boss | Bestia Najdłuższej Nocy przecina drogę. Klan staje murem, żeby inni przeszli. |
+| 4 | Bród | Sefiran Plamisty | Stado | Kontrola | Bractwo odsłania zatopione brody. Płanetnik grozi powodzią, jeśli nikt mu nie zapłaci. Drogę przez wodę zna dwoje dzieci: wilczę i źrebię. Sefiran, który zawsze uciekał, zostaje na brodzie, aż przejdą wszyscy. |
+| 5 | Most z Tarcz | Tan Żelaznobrody | Horda | Boss | Bestia Najdłuższej Nocy przecina drogę. Klan staje murem, żeby inni przeszli. W ciemności Latarniczka oddaje swój płomyk, żeby widzieli drogę, i sama gaśnie. |
 | 6 | Ci, Którzy Nie Przyszli | Żbiczka Bajdurka | Przymierze | Podbój | W ostatniej twierdzy siedzą razem Mędrzec, Wódz, Lisz i Książę: ci, którzy straszyli ludy sobą nawzajem, od dawna jedzą przy jednym stole. Bajdurka opowiada o tym wszystkim na głos. |
 | 7 | Rozmowa na Szczycie | Czarny Smok | Przymierze | Boss | Czarny Smok, już bez ognia, zatrzymuje Złotego i zadaje mu jedno pytanie: „Zapytałeś ich?”. |
-| 8 | Pęknięcie | Złoty Smok | Straże Reliktów | Relikt | Złoty Smok schodzi do ludów i pierwszy raz pyta, czego im trzeba. Potem niesie Iskrę do Źródła, żeby ją rozbić i oddać każdemu jego światło. Straż próbuje mu ją odebrać. |
+| 8 | Pęknięcie | Złoty Smok | Straże Reliktów | Relikt | Złoty Smok schodzi do ludów i pierwszy raz pyta, czego im trzeba. Potem niesie Iskrę do Źródła, żeby ją rozbić i oddać każdemu jego światło. Straż próbuje mu ją odebrać, a Czarny Smok zasłania go sobą i ginie. |
 
 ### Zakończenie całej historii
 
@@ -161,11 +176,12 @@ za nimi nie idzie.
 Umarli zdejmują hełmy i pierwszy raz kładą się spać. Horda sieje. Wolna Kompania dostaje własny okruch i po namyśle oddaje go pierwszemu
 przechodniowi. Jedenasty kamień w kręgu zostaje pusty: jest dla tego, kto jeszcze nie przyszedł.
 
-Na koniec Żbiczka Bajdurka zamyka książkę. Ktoś pyta, czy to wszystko prawda i kto w takim razie rozbił Iskrę za pierwszym razem.
+Potem gra pokazuje epilog: slajdy zależne od wyborów gracza (sekcja 14). Ostatni jest zawsze ten sam: dorosły wilkołak i dorosły
+jednorożec opowiadają tę historię swoim dzieciom. Jedno z nich pyta, kto w takim razie rozbił Iskrę za pierwszym razem.
 
-> „Nikt, kocie. To było nasienie. Takie, co nie pęknie, zostaje całe. I nic z niego nie ma.”
-
-Ostatni obraz: z pęknięcia w kamieniu wyrasta kiełek. Pod kamieniami kręgu światło biegnie korzeniami we wszystkie strony.
+> „Nikt. To było nasienie. Takie, co nie pęknie, zostaje całe. I nic z niego nie ma.”
+> „A skąd to wiecie?”
+> „Opowiadała nam taka jedna żbiczka.”
 
 ## 9. Co warto podłożyć wcześniej
 
@@ -192,4 +208,91 @@ Stan kodu sprawdzony 15.12 (`src/engine/campaign.ts`):
 8. Poziom zasad: Królestwo i Imperium, bo gracz ma za sobą dziesięć kampanii.
 9. **Mieszana drużyna:** w finale pomocnicy z dwóch ludów w jednej drużynie pokazaliby współpracę w samej grze, a nie tylko w tekście. Do sprawdzenia w silniku; zapasowo tylko w fabule.
 
-Nowe jednostki nie są potrzebne. Obrazy: po jednym na kampanię i jeden na zakończenie.
+10. **Wybory i epilog:** okno z dwoma przyciskami po wygranym scenariuszu, zapis obok postępu kampanii i ekran slajdów (można oprzeć na `Intro.tsx`). Koszt wyboru najprościej potrącić na starcie następnego scenariusza, wtedy reguły gry zostają bez zmian. Do sprawdzenia przy projektowaniu.
+
+Nowe jednostki nie są potrzebne. Obrazy: po jednym na kampanię i do 10 na epilog (na start mogą wystarczyć obecne krajobrazy osad).
+
+## 11. Przemiany i wątki postaci
+
+**Serce historii to zwierzaki autora** (`frakcje/ZWIERZAKI_AUTORA.md`): Bajdurka opowiada, Bastia godzi zwaśnionych, Sefiran się zmienia.
+**Żadne z nich nie ginie.**
+
+| Od | Do | Kto | Jak |
+|---|---|---|---|
+| strachliwy | odważny | Sefiran Plamisty | zawsze ucieka, zrzucając skórę; na brodzie (V.4) pierwszy raz zostaje |
+| nieufny | przyjaciel | Prastary Niedźwiedź i Ogr Żelazna Pięść | Niedźwiedź kogoś przez Hordę stracił; nie przekonuje go przemowa, tylko wspólna zima (II.3–II.4, potem V.2) |
+| obojętny | zaangażowany | Jarl Szronu | „to nie nasza sprawa”, aż ktoś obcy ratuje jego ludzi i o nic nie prosi (kampania Szronu, potem IV.5) |
+| wyniosły | troskliwy | Królowa Modliszek | gardzi słabymi, aż sama się zachwieje (V.3) |
+| dobry | zdrajca, który wraca | Borsuk Saper | zdradza ze strachu o bliskich (IV.7); o powrocie decyduje gracz |
+| samotny postrach | ktoś zrozumiany | Bezgłowy Jeździec | wszyscy uciekają, a on tylko chce dokończyć zadanie gońca (III.5) |
+| „potwór” | bohater | Czarny Smok | patrz niżej |
+
+**Nie zmieniają się:** Mędrzec Gaju (nie żałuje do końca) i Wódz Hordy.
+
+**Tajemnica Czarnego Smoka.** Ukradł Łzę w gniewie, ale użył jej, żeby zamknąć w sobie ogień wulkanu i ochronić Hordę. Spał, bo go trzymał.
+Gdy Łza się kończyła, ogień zaczął uciekać i Horda uznała, że to sen Smoka budzi wulkany. Nikomu nie powiedział prawdy.
+Świat poznaje ją dopiero po jego śmierci. Do poprawy przy okazji: kampania Hordy, rozdział 6, powinna mówić „Horda wierzy, że to jego sen…”.
+
+**Dwie śmierci i ani jednej więcej:** Latarniczka Mgieł (V.5, spokojne pożegnanie) i Czarny Smok (V.8, zasłania brata sobą).
+
+**Łańcuch zemsty.** Wataha chwyta kogoś, kto ją skrzywdził. Zemsta byłaby zrozumiała, ale ktoś musi przerwać łańcuch (wybór w kampanii II).
+
+**Ta sama noc z dwóch stron.** Kampanie pokazują te same wydarzenia inaczej. Wzór: Przymierze widzi, jak Horda pali puszczę. Horda pamięta
+ogień, który miał ogrzać wilczęta i wymknął się spod kontroli.
+
+## 12. Wilczę i źrebię
+
+Mały wilkołak i małe źrebię jednorożca (imiona robocze: **Szarek** i **Rosa**). Dorośli walczą, a oni się przyjaźnią. Są w tle, w krótkich notatkach na mapie:
+
+1. *Horda, rozdział 1:* wilczęta zostają w legowisku (notatka już jest w grze). Jedno wymyka się za watahą.
+2. *Przymierze, rozdział 3:* po pożarze źrebię znajduje w popiele kogoś, kto też zgubił rodziców.
+3. *Bractwo i Stado:* ktoś widzi na brodzie dwa małe ślady obok siebie: łapy i kopytka.
+4. *Finał II:* dorośli zabraniają im się widywać.
+5. *Finał IV:* każde nosi po drugiej stronie frontu połowę tej samej muszli.
+6. *Finał V.4:* tylko one znają bród, bo tam się bawiły.
+7. *Ostatni slajd:* dorosłe, opowiadają tę historię własnym dzieciom.
+
+## 13. Wybory gracza
+
+Po jednym w każdej z 15 kampanii. Zasady: prosty wybór, prawdziwy koszt, **gra nie mówi, co jest dobre**, i nigdy nie pokazuje licznika.
+Skutki wracają dwa razy: w ostatniej bitwie (uratowani przychodzą z pomocą) i w epilogu.
+
+| Kampania | Sytuacja | A | B |
+|---|---|---|---|
+| Przymierze | W spalonym lesie siedzą głodne wilczęta. | oddać im zapasy | odesłać je za rzekę |
+| Horda | Port pełen zboża jest zdobyty. | zostawić połowę mieszkańcom | zabrać wszystko |
+| Stado | Na brodzie utknęła karawana Bractwa. | przeprowadzić ją i stracić czas | iść dalej |
+| Klan | Najlepsza żyła biegnie pod obozem cieląt Stada. | zasypać szyb | kopać dalej |
+| Bractwo | Woda wraca, a korzeń Drzewa usycha. | zostawić mu jezioro | zabrać całą wodę |
+| Umarli | Część Warty prosi o odpoczynek. | zwolnić ją z przysięgi | zatrzymać, bo wróg blisko |
+| Szron | Pod bramą stoją zabłąkane krasnoludy. | wpuścić je | zamknąć bramę |
+| Cesarstwo | Spragnieni pytają o prawdziwą oazę. | pokazać drogę | sprzedać im mapę |
+| Rój | Wioska boi się grzybni, która leczy jej pola. | wycofać się i poczekać na zaproszenie | rosnąć dalej, dla ich dobra |
+| Kompania | Skradziony Odłamek ogrzewał szpital. | oddać go | sprzedać |
+| Finał I | Ostatni ciepły okruch starczy dla jednej wioski. | dać go obcym | dać swoim |
+| Finał II | Wataha schwytała tego, kto ją skrzywdził. | puścić go | osądzić po swojemu |
+| Finał III | Wiadomo już, kto ukrył Przysięgę. | ogłosić prawdę, choć zawstydzi sojuszników | przemilczeć ją dla zgody |
+| Finał IV | Borsuk wraca i prosi o wybaczenie. | przyjąć go | odprawić |
+| Finał V | Mędrzec i Wódz są pokonani. | wypuścić ich | uwięzić |
+
+Nie każde A jest oczywiście lepsze: wypuszczony Wódz może wrócić, a prawda z finału III kogoś zaboli. Epilog ma to uczciwie pokazać.
+
+## 14. Epilog: slajdy jak w Falloucie
+
+Najwyżej 10 slajdów: obraz i 2–3 zdania, czyta je Bajdurka. Pierwszy i ostatni są stałe, osiem zmienia się zależnie od wyborów.
+Slajdy z dwoma ludami składają się z dwóch niezależnych zdań, więc nie trzeba pisać wszystkich kombinacji.
+
+| # | Slajd | Zależy od | Wersja A (przykład) | Wersja B (przykład) |
+|---|---|---|---|---|
+| 1 | Pęknięcie | stały | Iskra pękła i każdy podał swój okruch sąsiadowi. | |
+| 2 | Gaje | Przymierze, Finał III | Pod Drzewem śpią dziś wilczęta. Nikt już nie liczy, czyje. | Drzewo odżyło. Za rzeką ktoś do dziś pamięta, że go odesłano. |
+| 3 | Popielne pola | Horda, Finał II | Pierwszy chleb Hordy upiekł kupiec, któremu kiedyś zostawiono połowę zboża. | Horda ma pola, ale statki omijają jej port. |
+| 4 | Step i morze | Stado, Bractwo | Co wiosnę Bractwo wytycza Stadu bród kolorowymi muszlami. | Woda jest, brody są, ale każdy przechodzi sam. |
+| 5 | Góra i lodowiec | Klan, Szron | Na granicy lodu stoi karczma. Piec jest z Klanu, a lód do napojów ze Szronu. | Bramy po obu stronach są solidne i zamknięte. |
+| 6 | Oazy | Cesarstwo | Na mapach Cesarstwa nie ma już miraży. Przybyło za to gości. | Woda wróciła, ceny zostały. |
+| 7 | Pod ziemią | Rój, Umarli | Wioska sama poprosiła o grzybnię. Na kurhanach rosną kwiaty, a warty nie ma. | Pola rodzą, ale nikt nie dziękuje. Kilku wartowników wciąż stoi i nie pamięta po co. |
+| 8 | Kompania | Kompania, Finał IV | Borsuk wykopał tunel do szpitala, żeby zimą było bliżej. | Przy stole Kompanii jedno krzesło jest puste. Nikt o nim nie żartuje. |
+| 9 | Dwa Smoki | Finał I, Finał V | Złoty Smok co rano pyta kogoś, czego mu trzeba. Na grobie brata zawsze leżą świeże kwiaty. | Złoty Smok pilnuje więźniów i grobu. Mówi, że to jedno i to samo. |
+| 10 | Wilczę i źrebię | stały | Dwoje dawnych przyjaciół opowiada dzieciom tę historię. | |
+
+Gorsza wersja nie jest karą: świat i tak ocalał, tylko ktoś w nim został trochę bardziej sam. Przykłady to wzór tonu, nie gotowe teksty.

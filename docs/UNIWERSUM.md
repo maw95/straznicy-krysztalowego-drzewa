@@ -1,6 +1,6 @@
 # Uniwersum Gleamroot: biblia świata
 
-Stan: 15.12.2026. **Zatwierdzone przez autora:** jedna pęknięta Iskra i każdy lud ma swoją rację; nikt nie rozbił Iskry (była nasieniem); zaproszenie dla Hordy zgubili przodkowie Wolnej Kompanii; stają wszystkie Relikty, a kampanie opowiada Żbiczka Bajdurka. Reszta to szkic, do którego autor nie zgłosił uwag.
+Stan: 15.12.2026. **Zatwierdzone przez autora:** jedna pęknięta Iskra i każdy lud ma swoją rację; nikt nie rozbił Iskry (była nasieniem); zaproszenie dla Hordy zgubili przodkowie Wolnej Kompanii; stają wszystkie Relikty, a kampanie opowiada Żbiczka Bajdurka; reputacja ludów (5a) i Mędrzec Gaju jako zła postać. Reszta to szkic, do którego autor nie zgłosił uwag.
 Fabuła nowych frakcji, finał i **morał całej historii**: `KAMPANIE_FINALOWE.md`.
 Oznaczenia: **[gra]** = jest już w tekstach gry, **[nowe]** = propozycja. Dokument zdradza tajemnice: nie kopiować go do gry w całości.
 
