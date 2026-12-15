@@ -28,13 +28,23 @@ export const TIER_BONUS: Record<string, Partial<Record<FactionId, FactionBonus>>
 /**
  * Boss and Artefakt are played by the Przymierze and the Horde only, and that pair leans differently than the average above: on Wyprawa and Osada
  * these goals keep their own numbers (1.12, lustro.ts and raport-frakcji.ts, 2016 games: Przymierze 45-56 percent; with TIER_BONUS 35-46).
- * Missing level: TIER_BONUS.
+ * A goal's own entry ("<level>:<goal>") comes first; missing level: TIER_BONUS.
  */
 export const TIER_BONUS_DUEL: Record<string, Partial<Record<FactionId, FactionBonus>>> = {
-  expedition: { dawn: { hero: { hp: 0, attack: 0 }, support: { hp: 1, attack: 0 } } },
-  kingdom: { dawn: { hero: { hp: 0, attack: -1 }, support: { hp: -2, attack: -2 } }, horde: { hero: { hp: 0, attack: 0 }, support: { hp: 1, attack: 0 } } },
+  // Tuned 15.12 per goal (lustro.ts, two Normal bots, both seat orders, 1200 games a cell): the Przymierze 47-53 percent, before 27-58.
+  // Artefakt on Królestwo and Imperium keeps the level's numbers: there the Przymierze wins 56-58 percent whatever the supports have
+  // (tried down to Przymierze -7 Życie / -5 Atak and Horda +12 Życie), so its lead does not come from the units.
+  'adventure:boss': { dawn: { hero: { hp: 0, attack: 0 }, support: { hp: 4, attack: 0 } }, horde: { hero: { hp: 0, attack: 1 }, support: { hp: 6, attack: 2 } } },
+  'adventure:artifact': { dawn: { hero: { hp: 0, attack: 0 }, support: { hp: 8, attack: 0 } }, horde: { hero: { hp: 0, attack: 1 }, support: { hp: 3, attack: 1 } } },
+  'expedition:boss': { dawn: { hero: { hp: 0, attack: 0 }, support: { hp: 2, attack: 0 } }, horde: { hero: { hp: 0, attack: 1 }, support: { hp: 7, attack: 2 } } },
+  'expedition:artifact': { dawn: { hero: { hp: 0, attack: 0 }, support: { hp: 6, attack: 0 } }, horde: { hero: { hp: 0, attack: 1 }, support: { hp: 5, attack: 1 } } },
+  'kingdom:boss': { dawn: { hero: { hp: 0, attack: -1 }, support: { hp: 3, attack: -2 } }, horde: { hero: { hp: 0, attack: 0 }, support: { hp: -1, attack: -1 } } },
+  'kingdom:artifact': { dawn: { hero: { hp: 0, attack: -1 }, support: { hp: 1, attack: -2 } }, horde: { hero: { hp: 0, attack: 0 }, support: { hp: 0, attack: -1 } } },
+  'economy:boss': { dawn: { hero: { hp: 0, attack: -1 }, support: { hp: 6, attack: -2 } }, horde: { hero: { hp: 0, attack: 0 }, support: { hp: 2, attack: -1 } } },
+  'economy:artifact': { dawn: { hero: { hp: 0, attack: -1 }, support: { hp: 0, attack: -2 } }, horde: { hero: { hp: 0, attack: 0 }, support: { hp: 4, attack: 1 } } },
+  'realm:boss': { dawn: { hero: { hp: 0, attack: -1 }, support: { hp: 1, attack: -1 } }, horde: { hero: { hp: 0, attack: 1 }, support: { hp: 7, attack: 1 } } },
+  'empire:boss': { dawn: { hero: { hp: 0, attack: -1 }, support: { hp: -2, attack: -2 } }, horde: { hero: { hp: 0, attack: 1 }, support: { hp: 4, attack: 1 } } },
   empire: { dawn: { hero: { hp: 0, attack: -1 }, support: { hp: -5, attack: -2 } }, horde: { hero: { hp: 0, attack: 1 }, support: { hp: 5, attack: 1 } } },
-  economy: { dawn: { hero: { hp: 0, attack: -1 }, support: { hp: -3, attack: -2 } }, horde: { hero: { hp: 0, attack: 0 }, support: { hp: 5, attack: 1 } } },
 };
 
 export const FACTION_DIGITAL_BONUS: Partial<Record<FactionId, FactionBonus>> = {

@@ -110,7 +110,11 @@ export const bonusTier = (state: GameState, faction: TeamId): string | undefined
   if (state.setup.mode === 'arena' || !evenRivalry(state, goal)) return undefined;
   const tier = ruleTier(state.rules);
   const race = raceOf(state, faction);
-  if ((goal === 'boss' || goal === 'artifact') && TIER_BONUS_DUEL[tier]) return TIER_BONUS_DUEL[tier][race] ? `duel:${tier}` : undefined;
+  if (goal === 'boss' || goal === 'artifact') {
+    // A goal's own entry ("<level>:<goal>") comes before the level's.
+    const key = TIER_BONUS_DUEL[`${tier}:${goal}`] ? `${tier}:${goal}` : TIER_BONUS_DUEL[tier] ? tier : null;
+    if (key) return TIER_BONUS_DUEL[key][race] ? `duel:${key}` : undefined;
+  }
   return TIER_BONUS[tier]?.[race] ? tier : undefined;
 };
 

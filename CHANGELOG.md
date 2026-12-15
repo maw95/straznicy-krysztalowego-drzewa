@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Boss i Artefakt w Potyczce: Przymierze i Horda są wyrównane osobno dla każdego celu i poziomu złożoności. Przymierze wygrywało w nich od 27% (Artefakt na Przygodzie) do 46% gier, teraz 47–52%. Wyjątek to Artefakt na Królestwie i Imperium, gdzie Przymierze wygrywa ok. 56% gier niezależnie od siły jednostek (do zbadania).
 - Żbiczka Bajdurka ma 8 Życia zamiast 5: jako bohaterka główna walczy wręcz i ginęła w co drugiej bitwie (Kompania z nią wygrywała 40% gier, teraz ok. 47%).
 - Duża jednostka, której odskok albo podkop położyłby drugi heks na ukrytym wrogu (np. zakopanej Królowej Skorpionów), odsłania go i zostaje na miejscu, jak przy zwykłym ruchu (wcześniej gra zgłaszała błąd).
 - Ekspedycja: zapisany przebieg z Syreną Pieśniarką dalej gra Bractwem Przypływu (po jej zejściu do karczmy dostałby jednostki Przymierza). Instrukcja i opisy frakcji mają nowy podział na bohaterów i dowódców, a angielskie imiona Wolnej Kompanii są wszędzie takie same.

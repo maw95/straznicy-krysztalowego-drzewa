@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Boss i Artefakt w Potyczce: Przymierze i Horda są wyrównane osobno dla każdego celu i poziomu złożoności. Przymierze wygrywało w nich od 27% (Artefakt na Przygodzie) do 46% gier, teraz 47–52%. Wyjątek to Artefakt na Królestwie i Imperium, gdzie Przymierze wygrywa ok. 56% gier niezależnie od siły jednostek (do zbadania).":
+    "Boss and Artifact in a Skirmish: the Covenant and the Horde are balanced separately for each goal and complexity level. The Covenant used to win from 27% (Artifact on Adventure) to 46% of these games, now 47–52%. The exception is Artifact on Kingdom and Empire, where the Covenant wins about 56% of games whatever the strength of the units (to be looked into).",
   "Żbiczka Bajdurka ma 8 Życia zamiast 5: jako bohaterka główna walczy wręcz i ginęła w co drugiej bitwie (Kompania z nią wygrywała 40% gier, teraz ok. 47%).":
     "Wildcat Bajdurka has 8 Health instead of 5: as a main heroine she fights in melee and fell in every other battle (the Company won 40% of its games with her, now about 47%).",
   "Duża jednostka, której odskok albo podkop położyłby drugi heks na ukrytym wrogu (np. zakopanej Królowej Skorpionów), odsłania go i zostaje na miejscu, jak przy zwykłym ruchu (wcześniej gra zgłaszała błąd).":
