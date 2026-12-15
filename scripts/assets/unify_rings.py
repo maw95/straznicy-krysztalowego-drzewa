@@ -5,6 +5,7 @@ The icons of public/assets/ui/menu and public/assets/ikony/menu are medallions w
 canvas). For each icon the script finds the centre of the medallion, cuts out the picture inside the ring, and puts it under the ring of the pattern icon (which keeps the
 four lilies). Run from the repository root: `python3 scripts/assets/unify_rings.py` (needs Pillow). The originals stay in git history; running it twice changes nothing visible
 only if the first run's results are not the input of the second, so run it once on fresh icons (the pattern itself is left untouched).
+For new icons name only them: `python3 scripts/assets/unify_rings.py public/assets/ui/menu/artefakt.webp` (a square picture, already scaled down to 256 px).
 """
 import glob, math, os, sys
 from PIL import Image, ImageDraw, ImageFilter
@@ -63,7 +64,7 @@ def main():
     pattern = Image.open(PATTERN).convert('RGBA')
     ring = ring_of(pattern)
     mask = disc_mask()
-    for f in FILES:
+    for f in sys.argv[1:] or FILES:
         if os.path.abspath(f) == os.path.abspath(PATTERN):
             continue
         im = Image.open(f).convert('RGBA')

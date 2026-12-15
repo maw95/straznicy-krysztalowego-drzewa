@@ -126,7 +126,7 @@ const OBJECTIVE_ICON: Record<ObjectiveId, string> = {
   control: 'ui/menu/kontrola.webp',
   survival: 'ui/menu/przetrwanie.webp',
   boss: 'ui/menu/boss.webp',
-  artifact: 'ikony/artefakty/blade2.webp',
+  artifact: 'ui/menu/artefakt.webp',
   conquest: 'ui/menu/podboj.webp',
   relic: 'ui/menu/relikt.webp',
 };

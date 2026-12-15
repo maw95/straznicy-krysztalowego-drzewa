@@ -6,6 +6,8 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Nowe obrazy: ikona celu Artefakt (w tej samej ramce co pozostałe cele), własna ikona karty Trening i nowe Kryształowe Drzewo na pierwszym slajdzie wprowadzenia oraz na ekranie tytułowym telefonu.
+
 ## 3.11.0 — 2026-12-15
 
 - Szklany Dzwoneczek (Rusałka Szronu, frakcja w przygotowaniu) działa na miraż Pustynnego Cesarstwa tak jak na jednostkę, którą miraż udaje. Wcześniej gra zgłaszała błąd, który zdradzał miraż, a komputer się na nim zatrzymywał. (`00ad0d5`)

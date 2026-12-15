@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  'Nowe obrazy: ikona celu Artefakt (w tej samej ramce co pozostałe cele), własna ikona karty Trening i nowe Kryształowe Drzewo na pierwszym slajdzie wprowadzenia oraz na ekranie tytułowym telefonu.':
+    'New pictures: an icon for the Artifact goal (in the same ring as the other goals), an icon of its own for the Training card, and a new Crystal Tree on the first slide of the introduction and on the phone title screen.',
   "Szklany Dzwoneczek (Rusałka Szronu, frakcja w przygotowaniu) działa na miraż Pustynnego Cesarstwa tak jak na jednostkę, którą miraż udaje. Wcześniej gra zgłaszała błąd, który zdradzał miraż, a komputer się na nim zatrzymywał.":
     "Glass Bell (the Frost Rusalka, a faction in the making) works on a mirage of the Desert Empire as on the unit it imitates. The game used to report an error that gave the mirage away, and the computer stopped on it.",
   "Rój Puszczy (frakcja w przygotowaniu) jest lekko wzmocniony na Imperium: pomocnicy mają +1 Życia. W grach botów wygrywa teraz ok. 51% gier zamiast 49%.":

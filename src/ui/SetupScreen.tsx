@@ -430,7 +430,7 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
                   <span className="opt-card-text">Osiem bitew na arenie pod rząd, jedno życie i relikwie po każdej wygranej. Jest też wyprawa dnia z rankingiem.</span>
                 </button>
                 <button className="opt-card" data-training-open onClick={() => setStep('training')}>
-                  <span className="opt-card-img"><img src={asset('ikony/menu/kampania.webp')} alt="" /></span>
+                  <span className="opt-card-img"><img src={asset('ikony/menu/trening.webp')} alt="" /></span>
                   <span className="opt-card-title">Trening</span>
                   <span className="opt-card-text">Krótkie gry z prowadzeniem krok po kroku, po jednej na każdy poziom złożoności. Dobry początek, jeśli grasz pierwszy raz.</span>
                 </button>

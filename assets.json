@@ -11202,6 +11202,51 @@
       "data": "2026-11-26",
       "ai": true,
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+    },
+    {
+      "id": "ui/menu/artefakt",
+      "pliki": [
+        "public/assets/ui/menu/artefakt.webp"
+      ],
+      "typ": "ikona karty celu gry w kreatorze: Artefakt",
+      "opis": "Złota korona z fioletowym klejnotem na kamiennym postumencie w zarośniętej ruinie świątyni. 1024 px, przezroczyste tło, zmniejszona do 256 px; wspólna ramka z scripts/assets/unify_rings.py. Szablon promptu jak w ui/menu/cele-kontrola-boss.",
+      "prompt": "Round fantasy game icon in the painted style of Heroes of Might and Magic III: a circular medal with a thick antique-gold ring border and a dark bronze inner rim, fully transparent outside the circle. Inside the medal, filling the whole circle edge to edge: a full painted scene of a legendary artifact waiting to be found. In the centre, large and dominant, an ornate golden crown set with one big glowing violet gem rests on a carved stone pedestal in an overgrown ancient temple ruin; a bright shaft of warm golden sunlight falls on it from above, mossy broken columns and ivy frame it on both sides, a glimpse of misty green mountains between the columns. Rich detailed oil-painting rendering, deep natural colours with vivid accents, strong contrast between the bright crown and the darker ruin, bold simple silhouette readable at 64 px. One single medal, centred, perfectly round, the ring plain and even in width. No text, no letters, no people, no shadow outside the medal.",
+      "scenario_asset": "asset_9i6piFmKrHJv8hstNkjbovqs",
+      "narzedzie": "Scenario (plan płatny)",
+      "model": "GPT Image 2.5 Flare (model_openai-gpt-image-2-5-flare), jakość medium",
+      "data": "2026-12-15",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+    },
+    {
+      "id": "ikony/menu/trening",
+      "pliki": [
+        "public/assets/ikony/menu/trening.webp"
+      ],
+      "typ": "ikona karty „Trening” w menu trybów",
+      "opis": "Młody bohater w czerwonej pelerynie stawia pierwszy krok po kamiennych heksach ku świecącemu polu ze złotą strzałką; turkusowe tło. 1024 px, przezroczyste tło, zmniejszona do 256 px; wspólna ramka z scripts/assets/unify_rings.py. Szablon promptu jak w ikony/menu.",
+      "prompt": "Game UI icon, a single round medallion emblem centered on a transparent background. Ornate gold ring rim with subtle engraved detail, a deep teal-turquoise glowing enamel disc inside, a young adventurer in a brown leather tunic and a short red cloak, seen from behind at a three-quarter angle, taking a first step along a path of large flat hexagonal stone tiles; the next hexagonal tile right in front of him glows bright warm gold, and a bold shining golden arrow floats above that tile pointing down at it, soft warm glow. Only these few large elements, filling most of the disc. Dark-fantasy hand-painted style like Heroes of Might and Magic III, rich painterly shading, top-left lighting, bold simple silhouette readable at 64 px. No text, no shadow outside the medallion, nothing outside the circle.",
+      "scenario_asset": "asset_9zSqexzQ1EWo5JArRrYk46WT",
+      "narzedzie": "Scenario (plan płatny)",
+      "model": "GPT Image 2.5 Flare (model_openai-gpt-image-2-5-flare), jakość medium",
+      "data": "2026-12-15",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+    },
+    {
+      "id": "intro/01-drzewo",
+      "pliki": [
+        "public/assets/intro/01-drzewo.jpg"
+      ],
+      "typ": "obraz slajdu 1 wprowadzenia; także tło ekranu tytułowego na pionowym ekranie",
+      "opis": "Kryształowe Drzewo na szczycie góry o zmierzchu, kryształowe liście rozpraszają światło gwiazd na dolinę. 1600x912, przycięte do 1600x900, JPEG 86. Zastępuje obraz z 22.10. Prompt jest wzorem stylu dla slajdów 02-06.",
+      "prompt": "Wide 16:9 storybook illustration for the opening of a fantasy board game, hand-painted in oils with visible brushwork, in the style of classic high-fantasy card art. A colossal ancient tree stands on the rounded summit of the highest mountain in the world, exactly in the horizontal centre, its whole crown inside the upper two thirds of the picture with some sky above it. The trunk is real weathered bark, broad and gnarled, with thick roots gripping the rock and a soft golden glow in its deepest cracks. Its leaves are clear cut crystals in pale blue, aqua and a few touches of rose and gold; they catch the light of the stars and scatter it as soft, thin coloured rays that fall over the land below. Early blue twilight sky with large clear stars and a warm peach band of light along the horizon. Below the summit: fertile green valleys, a clean winding river, small forests and distant hills, touched by the coloured light; a few tiny deer graze on a meadow. The lowest quarter of the picture is calm and darker: simple shadowed meadow and soft mist without important details. Natural believable shapes, clear composition with one subject, rich but slightly muted colours with vivid accents, warm and cool light in balance, peaceful and full of wonder. Not a neon glow, not a digital 3D render, no snowflake shapes, no buildings, no people, no text, no letters, no signature, no border.",
+      "scenario_asset": "asset_RLcFfMDhyi9GTjB8gd5Zv6X1",
+      "narzedzie": "Scenario (plan płatny)",
+      "model": "GPT Image 2.5 Flare (model_openai-gpt-image-2-5-flare), jakość medium",
+      "data": "2026-12-15",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
     }
   ]
 }
