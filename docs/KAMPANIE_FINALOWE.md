@@ -42,7 +42,7 @@ Każda dokłada kawałek prawdy, którego potrzebuje finał. Nazwy robocze.
 
 | Frakcja | Kampania | O czym | Co odkrywa |
 |---|---|---|---|
-| **Królestwo Umarłych** | Ostatnia Warta | Dzwon sam bije na Zjazd. Król Kurhanu wstaje, żeby zwołać ludy, ale nikt już nie pamięta, po co. | że była Przysięga i że tylko umarli jej dotrzymują |
+| **Królestwo Umarłych** (napisana 15.12) | Ostatnia Warta | Dzwon sam bije na Zjazd. Król Kurhanu wstaje, żeby zwołać ludy, ale nikt już nie pamięta, po co. | że była Przysięga i że tylko umarli jej dotrzymują |
 | **Dwór Wiecznego Szronu** | Skradzione Serce | Ktoś wyrąbał z lodowca Serce Lodowca i zima nie chce odejść ani przyjść. Marzanna idzie po nie na południe. | że Serce przed tysiącem lat zabrało Przymierze, a Klan wziął je od złodzieja |
 | **Pustynne Cesarstwo** | Zagadka bez Odpowiedzi | Lampa Wezyra przygasa, a miraże zasłaniają oazy, których już nie ma. Bastia szuka prawdziwej wody. | że Sfinks wiedział o nadchodzącym nieszczęściu i milczał |
 | **Rój Puszczy** | Szept Grzybni | Grzybnia rośnie tam, gdzie coś gaśnie, i nagle rośnie wszędzie. Rój boi się własnej siły. | koło krzywd: tylko Rój widzi korzenie z dołu i wie, że wszystko jest połączone |

@@ -15,8 +15,10 @@ import { describeSave } from '../src/ui/saves';
 import { expeditionSetup, newRun } from '../src/engine/expedition';
 
 describe('the campaigns', () => {
-  it('one for each finished faction, with unique ids', () => {
-    expect(CAMPAIGNS.map((c) => c.faction).sort()).toEqual([...PLAYABLE_IDS].sort());
+  it('one a faction and one for each finished faction, with unique ids', () => {
+    const factions = CAMPAIGNS.filter((c) => !c.finale).map((c) => c.faction);
+    expect(new Set(factions).size).toBe(factions.length);
+    expect(factions).toEqual(expect.arrayContaining([...PLAYABLE_IDS]));
     expect(new Set(CAMPAIGNS.map((c) => c.id)).size).toBe(CAMPAIGNS.length);
     const all = CAMPAIGNS.flatMap((c) => c.scenarios.map((s) => s.map.id));
     expect(new Set(all).size).toBe(all.length);

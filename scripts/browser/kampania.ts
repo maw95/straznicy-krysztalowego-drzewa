@@ -3,8 +3,10 @@
 import { openGame, type View } from './game';
 
 const id = process.argv[2] ?? 'korzenie-switu';
+// ALL=1 shows the campaigns of the unfinished factions too.
+const query = process.env.ALL ? 'allFactions=1' : '';
 for (const view of (process.env.VIEWS?.split(',') ?? ['desktop', 'malypoziomo']) as View[]) {
-  const game = await openGame('', { view, scale: view === 'desktop' ? 0.6 : 1 });
+  const game = await openGame(query, { view, scale: view === 'desktop' ? 0.6 : 1 });
   const p = game.page;
   try {
     await p.waitForTimeout(800);

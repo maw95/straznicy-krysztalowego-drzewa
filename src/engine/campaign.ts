@@ -18,6 +18,7 @@ import { HORDE_CAMPAIGN } from './campaigns/horde';
 import { HERDS_CAMPAIGN } from './campaigns/herds';
 import { CLANS_CAMPAIGN } from './campaigns/clans';
 import { TIDES_CAMPAIGN } from './campaigns/tides';
+import { UNDEAD_CAMPAIGN } from './campaigns/undead';
 
 /** A full-screen slide of the story (an opening, a turning point, an ending): a title and a few sentences. Its picture is the screen's business. */
 export interface StorySlide {
@@ -122,8 +123,8 @@ export function burdenOf(campaign: Campaign, scenario: Scenario, picked: Record<
 export const tuneOf = (campaign: Campaign, scenario: Scenario, burden = 0) =>
   balanceOf(chapterOf(campaign, scenario).enemy, (scenario.balance ?? 0) - burden, Boolean(scenario.second));
 
-/** The campaigns of the game, one for each finished faction (the order of the buttons). */
-export const CAMPAIGNS: Campaign[] = [DAWN_CAMPAIGN, HORDE_CAMPAIGN, HERDS_CAMPAIGN, CLANS_CAMPAIGN, TIDES_CAMPAIGN];
+/** The campaigns of the game, one a faction (the order of the buttons). The menu leaves out those of factions a player may not pick yet. */
+export const CAMPAIGNS: Campaign[] = [DAWN_CAMPAIGN, HORDE_CAMPAIGN, HERDS_CAMPAIGN, CLANS_CAMPAIGN, TIDES_CAMPAIGN, UNDEAD_CAMPAIGN];
 for (const c of CAMPAIGNS) for (const s of c.scenarios) registerCustomMap(s.map);
 
 export const campaignById = (id: string): Campaign | undefined => CAMPAIGNS.find((c) => c.id === id);

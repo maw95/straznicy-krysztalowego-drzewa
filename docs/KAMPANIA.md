@@ -9,6 +9,7 @@ Stan: 29.11.2026. Każda z pięciu grywalnych frakcji ma własną kampanię z o�
 | Dzikie Stado | Wielka Wędrówka | Pędziwiatr, Satyr Rogogłos, Wielki Tur | Horda, Przypływy, Klan, Świt |
 | Żelazny Klan | Ostatnia Kuźnia | Strażniczka Przełęczy, Tan Żelaznobrody, Matka Run | Horda, Stado, Przypływy, Świt |
 | Bractwo Przypływu | Pieśń Głębin | Syrena Pieśniarka, Koralowy Żmij, Król Trytonów | Horda, Klan, Świt, Stado |
+| Królestwo Umarłych (ukryta do premiery frakcji) | Ostatnia Warta | Król Kurhanu, Bezgłowy Jeździec, Latarniczka Mgieł | Horda, Stado, Świt, Przypływy, Klan |
 
 Każda kampania idzie po drabinie poziomów: rozdziały 1–2 Wyprawa, 3–4 Osada, 5–6 Księstwo, 7 Królestwo, 8 Imperium (Relikt). Cele się zmieniają (artefakt, punkty kontrolne, przetrwanie, boss, podbój, Relikt; kryształy tylko w parze Świt–Horda, bo silnik tak wymaga: `checkSides` w `game.ts`). Dwa scenariusze Hordy dają graczowi drugą rolę celu (`second`: rytuał przy Drzewie, fale w przetrwaniu).
 

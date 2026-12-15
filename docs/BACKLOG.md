@@ -119,6 +119,7 @@ Pomiary, narzędzia i liczby: `docs/RAPORT_105_NOC.md`, CHANGELOG (3.5.0 i „W 
 - `wielka-wedrowka` — wielkie Stado (tury, żubry, antylopy, satyrowie z rogami) wędruje przez wyschnięty step ku dalekiemu źródłu na horyzoncie;
 - `ostatnia-kuznia` — wnętrze góry, ogromna przygasająca kuźnia z kowadłem, Tan Żelaznobrody, Matka Run i Strażniczka Przełęczy przy palenisku, mechanizmy z brązu w cieniu;
 - `piesn-glebin` — odsłonięte dno morza z wyschniętą rafą i perłami na piasku, Syrena Pieśniarka, Król Trytonów i Koralowy Żmij patrzą na cofnięte morze.
+- `ostatnia-warta` — otwierający: kurhany we mgle nocą, bijący stary dzwon bez dzwonnika, Król Kurhanu w koronie otrzepuje płaszcz, za nim równy szereg szkieletów; zamykający: kamienny stół z dziesięcioma krzesłami, płonący Relikt-latarnia, Król siedzi sam na jednym z krzeseł i czeka (ciepło i smutno, nie strasznie);
 
 Zastępcze pliki powstają skryptem `make placeholders` (`scripts/placeholders.ts` + `.py`), są małe (kilka KB), podpisane nazwą jednostki w kolorze frakcji i wpisane do `assets.json` z `"placeholder": true`. Skrypt nie nadpisuje istniejących plików; po wymianie na grafikę docelową usuń wpis z manifestu.
 
