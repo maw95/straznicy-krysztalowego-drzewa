@@ -6,23 +6,25 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
-- Szklany Dzwoneczek (Rusałka Szronu, frakcja w przygotowaniu) działa na miraż Pustynnego Cesarstwa tak jak na jednostkę, którą miraż udaje. Wcześniej gra zgłaszała błąd, który zdradzał miraż, a komputer się na nim zatrzymywał.
-- Rój Puszczy (frakcja w przygotowaniu) jest lekko wzmocniony na Imperium: pomocnicy mają +1 Życia. W grach botów wygrywa teraz ok. 51% gier zamiast 49%.
-- Boss i Artefakt w Potyczce: Przymierze i Horda są wyrównane osobno dla każdego celu i poziomu złożoności. Przymierze wygrywało w nich od 27% (Artefakt na Przygodzie) do 46% gier, teraz 47–52%. Wyjątek to Artefakt na Królestwie i Imperium, gdzie Przymierze wygrywa ok. 56% gier niezależnie od siły jednostek (do zbadania).
-- Żbiczka Bajdurka ma 8 Życia zamiast 5: jako bohaterka główna walczy wręcz i ginęła w co drugiej bitwie (Kompania z nią wygrywała 40% gier, teraz ok. 47%).
-- Duża jednostka, której odskok albo podkop położyłby drugi heks na ukrytym wrogu (np. zakopanej Królowej Skorpionów), odsłania go i zostaje na miejscu, jak przy zwykłym ruchu (wcześniej gra zgłaszała błąd).
-- Ekspedycja: zapisany przebieg z Syreną Pieśniarką dalej gra Bractwem Przypływu (po jej zejściu do karczmy dostałby jednostki Przymierza). Instrukcja i opisy frakcji mają nowy podział na bohaterów i dowódców, a angielskie imiona Wolnej Kompanii są wszędzie takie same.
-- Trzej dowódcy z karczmy awansowali na bohaterów do wyboru na starcie: Żbiczka Bajdurka (Wolna Kompania), Bastia Cienista (Pustynne Cesarstwo) i Sefiran Plamisty (Bractwo Przypływu). W ich miejsce do karczmy zeszli bohaterowie tego samego typu: Ruda Atamanka, Sfinks Strażnik i Syrena Pieśniarka (kampania Przypływów zostaje z Syreną jako bohaterką fabuły).
-- Wersja planszowa, pliki do druku: rewersy kafelków mapy mają ten sam spad co awersy (53 mm) i białą linię cięcia 50 mm, więc po przycięciu mają ten sam rozmiar (wcześniej rewersy wychodziły 56 mm, awersy 52 mm).
-- Rozmiary w bitwie (zgłoszenia testera): Opancerzony Niedźwiedź nieco mniejszy, Wół Piżmowy większy, Pogromca Olbrzymów wyraźnie większy (jego wysoka włócznia robiła z niego małą figurkę).
-- Karty Pegaza: kadr z szerszym niebem, głowa nie chowa się już pod sztandarem frakcji. Wersja planszowa: pomocnicy Hordy (Goblin Szaman, Pająk Jaskiniowy, Nietoperz Cienia) wracają na kartach do starych, jaśniejszych portretów; gra cyfrowa zostaje przy nowych.
-- Podgląd zasięgu po Ctrl: strzelec ma na niebiesko pola, do których może dojść, a na czerwono resztę swojej linii strzału (bez nakładania się kolorów).
+## 3.11.0 — 2026-12-15
 
-- Szarża Światła (i inne bonusy za ruch): gdy najedziesz kursorem na drugą stronę stojącego obok wroga, podgląd ataku liczy już ruch dookoła i pokazuje premię.
+- Szklany Dzwoneczek (Rusałka Szronu, frakcja w przygotowaniu) działa na miraż Pustynnego Cesarstwa tak jak na jednostkę, którą miraż udaje. Wcześniej gra zgłaszała błąd, który zdradzał miraż, a komputer się na nim zatrzymywał. (`00ad0d5`)
+- Rój Puszczy (frakcja w przygotowaniu) jest lekko wzmocniony na Imperium: pomocnicy mają +1 Życia. W grach botów wygrywa teraz ok. 51% gier zamiast 49%. (`c47b225`)
+- Boss i Artefakt w Potyczce: Przymierze i Horda są wyrównane osobno dla każdego celu i poziomu złożoności. Przymierze wygrywało w nich od 27% (Artefakt na Przygodzie) do 46% gier, teraz 47–52%. Wyjątek to Artefakt na Królestwie i Imperium, gdzie Przymierze wygrywa ok. 56% gier niezależnie od siły jednostek (do zbadania). (`545c485`)
+- Żbiczka Bajdurka ma 8 Życia zamiast 5: jako bohaterka główna walczy wręcz i ginęła w co drugiej bitwie (Kompania z nią wygrywała 40% gier, teraz ok. 47%). (`ccad67a`)
+- Duża jednostka, której odskok albo podkop położyłby drugi heks na ukrytym wrogu (np. zakopanej Królowej Skorpionów), odsłania go i zostaje na miejscu, jak przy zwykłym ruchu (wcześniej gra zgłaszała błąd). (`4c72259`)
+- Ekspedycja: zapisany przebieg z Syreną Pieśniarką dalej gra Bractwem Przypływu (po jej zejściu do karczmy dostałby jednostki Przymierza). Instrukcja i opisy frakcji mają nowy podział na bohaterów i dowódców, a angielskie imiona Wolnej Kompanii są wszędzie takie same. (`11ecb43`)
+- Trzej dowódcy z karczmy awansowali na bohaterów do wyboru na starcie: Żbiczka Bajdurka (Wolna Kompania), Bastia Cienista (Pustynne Cesarstwo) i Sefiran Plamisty (Bractwo Przypływu). W ich miejsce do karczmy zeszli bohaterowie tego samego typu: Ruda Atamanka, Sfinks Strażnik i Syrena Pieśniarka (kampania Przypływów zostaje z Syreną jako bohaterką fabuły). (`82fbd3c`)
+- Wersja planszowa, pliki do druku: rewersy kafelków mapy mają ten sam spad co awersy (53 mm) i białą linię cięcia 50 mm, więc po przycięciu mają ten sam rozmiar (wcześniej rewersy wychodziły 56 mm, awersy 52 mm). (`38ce783`)
+- Rozmiary w bitwie (zgłoszenia testera): Opancerzony Niedźwiedź nieco mniejszy, Wół Piżmowy większy, Pogromca Olbrzymów wyraźnie większy (jego wysoka włócznia robiła z niego małą figurkę). (`3fb2be0`)
+- Karty Pegaza: kadr z szerszym niebem, głowa nie chowa się już pod sztandarem frakcji. Wersja planszowa: pomocnicy Hordy (Goblin Szaman, Pająk Jaskiniowy, Nietoperz Cienia) wracają na kartach do starych, jaśniejszych portretów; gra cyfrowa zostaje przy nowych. (`a9f878f`)
+- Podgląd zasięgu po Ctrl: strzelec ma na niebiesko pola, do których może dojść, a na czerwono resztę swojej linii strzału (bez nakładania się kolorów). (`7ab10c0`)
 
-- Cel Boss w Potyczce: do wyboru są wszystkie frakcje (Stado, Klan, Bractwo i reszta), nie tylko Przymierze i Horda.
+- Szarża Światła (i inne bonusy za ruch): gdy najedziesz kursorem na drugą stronę stojącego obok wroga, podgląd ataku liczy już ruch dookoła i pokazuje premię. (`b8f8563`)
 
-- Cel Boss: pokonanie komputerowych rywali nie kończy już gry. Kto został, musi jeszcze pokonać Bossa; remis jest tylko wtedy, gdy polegną wszyscy bohaterowie wszystkich stron.
+- Cel Boss w Potyczce: do wyboru są wszystkie frakcje (Stado, Klan, Bractwo i reszta), nie tylko Przymierze i Horda. (`49103b1`)
+
+- Cel Boss: pokonanie komputerowych rywali nie kończy już gry. Kto został, musi jeszcze pokonać Bossa; remis jest tylko wtedy, gdy polegną wszyscy bohaterowie wszystkich stron. (`067cf89`)
 
 ## 3.10.0 — 2026-12-04
 
