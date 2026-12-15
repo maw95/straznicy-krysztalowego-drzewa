@@ -17,7 +17,7 @@ register({
   "Łowczyni Gaju zna każdą ścieżkę w lesie i każdą, której w nim jeszcze nie ma. Jej strzały trafiają tam, gdzie wróg dopiero zamierza stanąć.":
     "The Huntress of the Grove knows every path in the forest and every one that is not there yet. Her arrows land where the enemy is only about to stand.",
   "Arcydruid Sędziwój czyta w korze starych drzew i szepcze z korzeniami. Jego rady są spokojne, a zaklęcia dobre, ale kto go lekceważy, ten szybko tego żałuje.":
-    "Archdruid Sędziwój reads the bark of old trees and whispers with the roots. His counsel is calm and his spells kind, but whoever underestimates him soon regrets it.",
+    "Archdruid Sendivoy reads the bark of old trees and whispers with the roots. His counsel is calm and his spells kind, but whoever underestimates him soon regrets it.",
   "Mówią, że Czarny Smok wyrósł z popiołów dawno spalonego lasu i nienawidzi wszystkiego, co zielone. Dla Hordy jest żywą legendą, a dla jej wrogów powodem do ucieczki.":
     "The Black Dragon rose from the ashes of a long-burnt forest and hates everything green. To the Horde he is a living legend, and to its enemies a reason to run.",
   "Władca Wilkołaków przez dzień jest cichym przewodnikiem, a w nocy panem sfory. Nikt z Hordy nie pamięta, kiedy ostatni raz widział go w jednej postaci dłużej niż tydzień.":

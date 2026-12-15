@@ -194,7 +194,7 @@ register({
   "Tarcza Świtu": "Shield of Dawn",
   "Łowczyni Gaju": "Grove Huntress",
   "Strzała z Pnączy": "Arrow of Vines",
-  "Arcydruid Sędziwój": "Archdruid Sędziwój",
+  "Arcydruid Sędziwój": "Archdruid Sendivoy",
   "Wódz Gniewosz": "Warchief Gniewosz",
   "Żelazny Kark": "Iron Mace",
   "Kapitan Kuszników": "Crossbow Captain",
