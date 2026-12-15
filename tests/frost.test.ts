@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { applyAction, createGame, moveBreakdown } from '../src/engine/game';
 import { ABILITY, FACTION_HEROES, UNITS } from '../src/engine/data';
-import { arenaCell, attackDamage, frostThreshold, iceWallCells, predictDamage, reachableCells, refreshAuras, scaleOf, sparkFrost, unitSpeed } from '../src/engine/battle';
+import { arenaCell, attackDamage, frostThreshold, iceWallCells, makeMirage, predictDamage, reachableCells, refreshAuras, scaleOf, sparkFrost, unitSpeed } from '../src/engine/battle';
 import { assignSlots, teamsOf } from '../src/engine/teams';
 import { canBeMoved } from '../src/engine/primitives';
 import { botPurchase, resourceIncomeOf } from '../src/engine/kingdom';
@@ -260,6 +260,24 @@ describe('abilities of the units', () => {
     expect(at(out, 'ancientBear').status.stunned).toBe(true);
     expect(frostOf(out, 'ancientBear')).toBe(0);
     expect(() => cast(out, 'frostSprite', 'ancientBear')).toThrow();
+  });
+
+  it('Szklany Dzwoneczek on a mirage goes by the frost of the unit it copies (what the Court sees), so it does not give the mirage away', () => {
+    const s = fight([['frostSprite', 'dawn', 4, 8], BEAR], 0);
+    const b = s.battle!;
+    const m = makeMirage(s, b.units.ancientBear, arenaCell(6, 12))!;
+    const shown = b.mirageAlias?.[m.id] ?? m.id;
+    expect(() => cast(s, 'frostSprite', shown)).toThrow(/szron/);
+    // frost on the real one only: the mirage looks frosted
+    b.units.ancientBear.status.frost = 1;
+    const out = cast(s, 'frostSprite', shown);
+    expect(at(out, m.id).status.stunned).toBe(true);
+    expect(at(out, 'ancientBear').status.stunned).toBeFalsy();
+    expect(frostOf(out, 'ancientBear')).toBe(1);
+    // frost on the mirage only: it does not look frosted
+    b.units.ancientBear.status.frost = 0;
+    b.units[m.id].status.frost = 1;
+    expect(() => cast(s, 'frostSprite', shown)).toThrow(/szron/);
   });
 
   it('Zmrażający Uścisk (Młody Olbrzym): the target cannot move in its next activation and gets frost', () => {

@@ -32,6 +32,9 @@ export const realUnits = (b: BattleState, side: Side): BattleUnit[] => livingUni
 /** The mirages of a unit on the field. */
 export const miragesOf = (b: BattleState, realId: string): BattleUnit[] => Object.values(b.units).filter((x) => x.alive && x.status.mirage?.of === realId);
 
+/** The status the other sides see on the unit: a mirage shows that of the unit it copies (hidden.ts), so a rule about what an enemy's target has must read this. */
+export const shownStatus = (b: BattleState, u: BattleUnit): BattleUnit['status'] => (u.status.mirage && b.units[u.status.mirage.of]?.status) || u.status;
+
 /** How much a unit is worth guarding with a mirage (the bots and the default choice): its Życie and Atak, shooters a bit more. */
 const mirageWorth = (u: BattleUnit): number => u.maxHp + unitAttackBase(u) * 2 + (UNITS[u.defId].attackType === 'ranged' ? 2 : 0) + supportTier(u.defId);
 

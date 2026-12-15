@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Szklany Dzwoneczek (Rusałka Szronu, frakcja w przygotowaniu) działa na miraż Pustynnego Cesarstwa tak jak na jednostkę, którą miraż udaje. Wcześniej gra zgłaszała błąd, który zdradzał miraż, a komputer się na nim zatrzymywał.
 - Rój Puszczy (frakcja w przygotowaniu) jest lekko wzmocniony na Imperium: pomocnicy mają +1 Życia. W grach botów wygrywa teraz ok. 51% gier zamiast 49%.
 - Boss i Artefakt w Potyczce: Przymierze i Horda są wyrównane osobno dla każdego celu i poziomu złożoności. Przymierze wygrywało w nich od 27% (Artefakt na Przygodzie) do 46% gier, teraz 47–52%. Wyjątek to Artefakt na Królestwie i Imperium, gdzie Przymierze wygrywa ok. 56% gier niezależnie od siły jednostek (do zbadania).
 - Żbiczka Bajdurka ma 8 Życia zamiast 5: jako bohaterka główna walczy wręcz i ginęła w co drugiej bitwie (Kompania z nią wygrywała 40% gier, teraz ok. 47%).

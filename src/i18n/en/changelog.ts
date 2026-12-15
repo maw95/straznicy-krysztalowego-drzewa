@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Szklany Dzwoneczek (Rusałka Szronu, frakcja w przygotowaniu) działa na miraż Pustynnego Cesarstwa tak jak na jednostkę, którą miraż udaje. Wcześniej gra zgłaszała błąd, który zdradzał miraż, a komputer się na nim zatrzymywał.":
+    "Glass Bell (the Frost Rusalka, a faction in the making) works on a mirage of the Desert Empire as on the unit it imitates. The game used to report an error that gave the mirage away, and the computer stopped on it.",
   "Rój Puszczy (frakcja w przygotowaniu) jest lekko wzmocniony na Imperium: pomocnicy mają +1 Życia. W grach botów wygrywa teraz ok. 51% gier zamiast 49%.":
     "The Forest Swarm (a faction in the making) is slightly stronger on Empire: its supports have +1 Health. In bot games it now wins about 51% instead of 49%.",
   "Boss i Artefakt w Potyczce: Przymierze i Horda są wyrównane osobno dla każdego celu i poziomu złożoności. Przymierze wygrywało w nich od 27% (Artefakt na Przygodzie) do 46% gier, teraz 47–52%. Wyjątek to Artefakt na Królestwie i Imperium, gdzie Przymierze wygrywa ok. 56% gier niezależnie od siły jednostek (do zbadania).":

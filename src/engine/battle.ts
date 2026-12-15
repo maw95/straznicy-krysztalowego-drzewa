@@ -16,7 +16,7 @@ import { FACTION_MECHANICS, hasSpark, mechanicLevel, SPARK_NAMES } from './empir
 import { autoTrapCells, bestBlastTrap, damCell, enemyTrapAt, layDeployTraps, layTrap, leapOnlyCells, mayLayTrap, ravenEye, towerFire, trapSlots, trapsOf, triggerTraps, unveil, wildLeapReady } from './battleFree';
 import { bestSporeCell, claimCells, flies, groupMates, metamorphose, myceliumAtStart, myceliumHeal, myceliumLevel, myceliumOnDeath, myceliumPoisons, onOwnMycelium, puffballBurst, sporeArea, sporeCells, swarmPoison } from './battleSwarm';
 import { ebbPartner, ebbTargets, shedStatuses, swapCells, tidePull, tideWave } from './battleTides';
-import { ambushCells, buriesAtDeploy, dispelMirage, fadeMiragesOf, landPassenger, makeMirage, mirageMakeCells, neighboursOf, portalCells, purgeMirages, realUnits, rearrangeDue, setUpMirages, shuffleMirageTurns, steppedUp, swapPlaces, throwTargets, wake, wyrmRises } from './battleSands';
+import { ambushCells, buriesAtDeploy, dispelMirage, fadeMiragesOf, landPassenger, makeMirage, mirageMakeCells, neighboursOf, portalCells, purgeMirages, realUnits, rearrangeDue, setUpMirages, shownStatus, shuffleMirageTurns, steppedUp, swapPlaces, throwTargets, wake, wyrmRises } from './battleSands';
 export * from './battleFree';
 export * from './battleSwarm';
 export * from './battleTides';
@@ -2190,7 +2190,8 @@ export function battleAbility(state: GameState, targetId?: string, cell?: HexKey
   } else if (ab === 'bellOfGlass') {
     const t = targetId ? b.units[targetId] : undefined;
     if (!t || !t.alive || t.side === u.side || !t.pos || unitDistance(u, t) > ABILITY.bellRange) throw new Error(`Wybierz wroga w zasięgu ${ABILITY.bellRange} pól.`);
-    if (!(t.status.frost ?? 0)) throw new Error('Wybierz wroga, który ma szron.');
+    // A mirage freezes as the unit it looks like would: an error here would tell it apart (and stop the bot, which sees the frost of the real one).
+    if (!(shownStatus(b, t).frost ?? 0)) throw new Error('Wybierz wroga, który ma szron.');
     freezeUnit(state, u.side, t);
   } else if (ab === 'beardChill') {
     // Uścisk Mrozu: the icy beard touches an enemy close by (no flight): 2 frosts, and at the threshold it freezes.
