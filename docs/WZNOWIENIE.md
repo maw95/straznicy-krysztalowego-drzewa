@@ -1,3 +1,5 @@
+# AKTUALNIE (16.12.2026 wieczór): herby, ramki w kolorach i ikony zdolności Umarłych, Szronu, Cesarstwa i Roju zrobione; poprawki portretów Umarłych po uwagach autora zrobione. Autor nie sprawdził jeszcze pozostałych frakcji; czeka na odsłuch/obejrzenie (`make podglad`). Wij Podziemny przerobiony wg Gogola (do potwierdzenia). Nic nie działa w tle; po pracy komputer wyłączony na prośbę autora.
+
 # AKTUALNIE (16.12.2026): grafika 5 brakujących frakcji (polecenie autora, w toku)
 Kolejność: (1) animacje 14 postaci Wolnej Kompanii (źródła `.tmp/zrodla/<id>/`, pakowanie `.tmp/pack.sh`, wpisy `.tmp/asset_entry.py`); (2) portrety i karty Umarłych, Szronu, Piasków i Roju; (3) ich ekrany osad i budynki. Przegląd: `make podglad`. Pobieranie ze Scenario: `assets_list` z `include_urls=true, limit 100`, potem `python3 .tmp/sc_get.py plik=asset_id` (ścieżka sesji w skrypcie).
 

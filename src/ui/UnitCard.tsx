@@ -116,6 +116,11 @@ FRAMES.clans_support = { ...FRAMES.dawn_support, file: 'clans_support' };
 // The Free Company's frames are the Covenant's recoloured (burgundy), same layout (scripts/assets/free_frames.py).
 FRAMES.free_hero = { ...FRAMES.dawn_hero, file: 'free_hero' };
 FRAMES.free_support = { ...FRAMES.dawn_support, file: 'free_support' };
+// The Barrow Kingdom (ash), the Court of Everfrost (pearl), the Desert Empire (terracotta) and the Forest Swarm (olive): scripts/assets/faction_frames.py.
+for (const f of ['undead', 'frost', 'sands', 'swarm']) {
+  FRAMES[`${f}_hero`] = { ...FRAMES.dawn_hero, file: `${f}_hero` };
+  FRAMES[`${f}_support`] = { ...FRAMES.dawn_support, file: `${f}_support` };
+}
 
 const FRAME_W = 551;
 const SRC_H = 713;

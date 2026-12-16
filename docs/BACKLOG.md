@@ -131,17 +131,17 @@ Zastępcze pliki powstają skryptem `make placeholders` (`scripts/placeholders.t
 
 **Królestwo Umarłych (`undead`)** (paleta: kość, popiel, mech, wosk świec, stare srebro, rdza; poświata zielonkawo-żółta lub biała, nie niebieska; prompty bez słów *corpse, blood, kill*, raczej *ancient guardian, spectral, barrow*):
 - animacje 2D (`public/assets/jednostki/<folder>`, zestaw jak w `PRZEPIS_JEDNOSTKI.md`) dla tych samych 19; do czasu ich powstania w bitwie są żetony z portretami;
-- herb `cards/crests/undead.png`: latarnia nad kopcem, stare srebro;
-- ramki kart `cards/frames/undead_hero.png`, `undead_support.png` (dziś pożyczone z Przymierza w `UnitCard.tsx`);
-- ikony 14 zdolności (`cards/abilities/<id>.png` i `<id>_inner.png`): `barrowCall`, `dimLight`, `spectralCharge`, `bonesReturn`, `incorporeal`, `armorPierce`, `dread`, `hollow`, `wail`, `viyGaze`, `breathAgain`, `manaReap`, `graveBreath`, `toll` (dziś pożyczone w `ABILITY_ART` w `common.tsx`);
+- [x] herb `cards/crests/undead.png`: latarnia nad kopcem, stare srebro; **Zrobione 16.12.**
+- [x] ramki kart `cards/frames/undead_hero.png`, `undead_support.png` (dziś pożyczone z Przymierza w `UnitCard.tsx`); **Zrobione 16.12.**
+- [x] ikony 14 zdolności (`cards/abilities/<id>.png` i `<id>_inner.png`): `barrowCall`, `dimLight`, `spectralCharge`, `bonesReturn`, `incorporeal`, `armorPierce`, `dread`, `hollow`, `wail`, `viyGaze`, `breathAgain`, `manaReap`, `graveBreath`, `toll` (dziś pożyczone w `ABILITY_ART` w `common.tsx`); **Zrobione 16.12.**
 - arena cyfrowa `arena/cyfrowa/undead.webp` (kurhany we mgle, krzywe brzozy) i jej przeszkody: kurhany, brzozy, kamienne latarnie (dziś obrazy Przymierza w innym układzie, `WIDE_OBSTACLES.undead`);
 - kafle ziemi Umarłych (wrzosowisko, kurhany, cmentarz), zakryty rewers `tiles/back_undead.jpg`, baza i skarbiec (dziś kafle Przymierza w `undead.ts`, pole `terrain`);
 - muzyka frakcji (2–3 utwory: dzwony, chór bez słów, lira korbowa, cichy werbel).
 
 **Dwór Wiecznego Szronu (`frost`)** (paleta: biel, srebro, perłowa szarość, zimne złoto, ciemna zieleń świerków, blady róż zorzy; lód biały i srebrny, bez niebieskiego w figurach; tło do wycinania #0000FF):
 - animacje 2D dla tych samych 19 (do czasu ich powstania żetony z portretami);
-- herb `cards/crests/frost.png`: płatek śniegu w koronie; ramki kart `frost_hero.png`, `frost_support.png` (dziś pożyczone z Przymierza);
-- ikony 13 zdolności (`cards/abilities/<id>.png` i `<id>_inner.png`): `iceWall`, `iceBlow`, `blizzardTrail`, `frostSlow`, `crystalArrow`, `thickFur`, `frostArmor`, `bellOfGlass`, `frostGrip`, `beardChill` (Uścisk Mrozu; dawniej abduct), `hailStones`, `coldLight`, `longNight` (dziś pożyczone w `ABILITY_ART`);
+- [x] herb `cards/crests/frost.png`: płatek śniegu w koronie; ramki kart `frost_hero.png`, `frost_support.png` (dziś pożyczone z Przymierza); **Zrobione 16.12.**
+- [x] ikony 13 zdolności (`cards/abilities/<id>.png` i `<id>_inner.png`): `iceWall`, `iceBlow`, `blizzardTrail`, `frostSlow`, `crystalArrow`, `thickFur`, `frostArmor`, `bellOfGlass`, `frostGrip`, `beardChill` (Uścisk Mrozu; dawniej abduct), `hailStones`, `coldLight`, `longNight` (dziś pożyczone w `ABILITY_ART`); **Zrobione 16.12.**
 - znaczniki szronu na figurach i na polach śladu Zamieci (dziś tylko odznaka statusu w panelu);
 - arena cyfrowa `arena/cyfrowa/frost.webp` (zamarznięte jezioro, ośnieżone świerki, lodowe kolce) i jej przeszkody (dziś obrazy Przymierza i Hordy w innym układzie, `WIDE_OBSTACLES.frost`); obraz lodowej ściany (dziś `wall.webp`);
 - kafle ziemi Dworu (śnieg, lód, zamarznięte jeziora), rewers `tiles/back_frost.jpg`, baza i skarbiec (dziś kafle Przymierza, pole `terrain`);
@@ -151,8 +151,8 @@ Zastępcze pliki powstają skryptem `make placeholders` (`scripts/placeholders.t
 
 **Pustynne Cesarstwo (`sands`)** (paleta: piasek, ochra, terakota, złoto, kość słoniowa, zgaszony karmazyn, zieleń jadeitu zamiast turkusu i lapis lazuli; bez niebieskiego w figurach; tło do wycinania #0000FF; wygląd Bastii: `docs/frakcje/ZWIERZAKI_AUTORA.md`):
 - animacje 2D dla tych samych 19 (do czasu ich powstania żetony z portretami);
-- herb `cards/crests/sands.png`: złote oko nad piramidą (dziś zastępczy, z napisem starej nazwy „Imperium Piasków”); ramki kart `sands_hero.png`, `sands_support.png` (dziś pożyczone z Przymierza);
-- ikony 16 nowych zdolności (`cards/abilities/<id>.png` i `<id>_inner.png`): `sandPortal`, `riddle`, `sandAmbush`, `napWatch`, `jackalWatch`, `venomImmune`, `coverShot`, `daggerThrow`, `hypnosis`, `mirageMake`, `awakening`, `gateWard`, `rocLift`, `wyrmBurrow`, `decoy` (znak mirażu dla właściciela), oraz pożyczone dziś `runOn`, `standShot`, `giftOfLife`, `poisonClaw`, `grab`;
+- [x] herb `cards/crests/sands.png`: złote oko nad piramidą (dziś zastępczy, z napisem starej nazwy „Imperium Piasków”); ramki kart `sands_hero.png`, `sands_support.png` (dziś pożyczone z Przymierza); **Zrobione 16.12.**
+- [x] ikony 16 nowych zdolności (`cards/abilities/<id>.png` i `<id>_inner.png`): `sandPortal`, `riddle`, `sandAmbush`, `napWatch`, `jackalWatch`, `venomImmune`, `coverShot`, `daggerThrow`, `hypnosis`, `mirageMake`, `awakening`, `gateWard`, `rocLift`, `wyrmBurrow`, `decoy` (znak mirażu dla właściciela), oraz pożyczone dziś `runOn`, `standShot`, `giftOfLife`, `poisonClaw`, `grab`; **Zrobione 16.12.**
 - znacznik mirażu na figurze widoczny tylko dla właściciela (dziś odznaka statusu „Miraż”), efekt rozwiania mirażu, znacznik zakopanej Królowej dla właściciela (dziś odznaka „Ukryty”);
 - arena cyfrowa `arena/cyfrowa/sands.webp` (oaza z ruinami kolumn, wydmy, palmy) i jej przeszkody (dziś obrazy Przymierza i Hordy, `WIDE_OBSTACLES.sands`);
 - kafle ziemi Cesarstwa (wydmy, oazy, ruiny), rewers `tiles/back_sands.jpg`, baza i skarbiec (dziś kafle Przymierza, pole `terrain`);
@@ -161,8 +161,8 @@ Zastępcze pliki powstają skryptem `make placeholders` (`scripts/placeholders.t
 **Rój Puszczy (`swarm`)** (paleta: brąz, umbra, ochra, mech, kremowe blaszki, czerwień muchomora, bioluminescencja zielonożółta, fiolet tylko ciepły; bez obrzydliwości, chitynowe pancerze jak lakier; tło do wycinania #0000FF):
 - portret i figura **Motyla Korzennego** (gąsienica po przemianie, dziś ta sama figura z odznaką);
 - animacje 2D dla tych samych 19 (do czasu ich powstania żetony z portretami);
-- herb `cards/crests/swarm.png`: muchomor w kole z chrząszczy (dziś zastępczy); ramki kart `swarm_hero.png`, `swarm_support.png` (dziś pożyczone z Przymierza);
-- ikony 12 nowych zdolności (`cards/abilities/<id>.png` i `<id>_inner.png`): `lastCut`, `sleepSpores`, `chitinWall`, `puffball`, `anthill`, `metamorphosis`, `homeGround`, `airHunt`, `spreadSpores`, `coil`, `slimeTrail`, `greatChorus` (dziś pożyczone ikony innych zdolności, `ABILITY_ART` w `common.tsx`);
+- [x] herb `cards/crests/swarm.png`: muchomor w kole z chrząszczy (dziś zastępczy); ramki kart `swarm_hero.png`, `swarm_support.png` (dziś pożyczone z Przymierza); **Zrobione 16.12.**
+- [x] ikony 12 nowych zdolności (`cards/abilities/<id>.png` i `<id>_inner.png`): `lastCut`, `sleepSpores`, `chitinWall`, `puffball`, `anthill`, `metamorphosis`, `homeGround`, `airHunt`, `spreadSpores`, `coil`, `slimeTrail`, `greatChorus` (dziś pożyczone ikony innych zdolności, `ABILITY_ART` w `common.tsx`); **Zrobione 16.12.**
 - grzybnia na arenie (dziś przerywany sześciokąt w kolorze mchu; docelowo nakładka z grzybnią i kapeluszami, wersja „własna” i „wroga”), efekt Wielkiego Chóru i przemiany w motyla;
 - arena cyfrowa `arena/cyfrowa/swarm.webp` (grota pod korzeniami, grzyby wielkości drzew) i jej przeszkody (dziś martwe drzewa, głazy i jeżyny innych aren, `WIDE_OBSTACLES.swarm`);
 - kafle ziemi Roju (grzybowe polany, kopce, korzenie), rewers `tiles/back_swarm.jpg`, baza i skarbiec (dziś kafle Przymierza, pole `terrain`);

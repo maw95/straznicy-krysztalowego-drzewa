@@ -1,23 +1,23 @@
 """Card art (640x442) and portraits (256x256) of the Barrow Kingdom, Court of Everfrost, Desert Empire and Forest Swarm
 from the generated 1008x704 pictures (16.12.2026).
 Source: .tmp/zrodla/<faction>_cards/<id>.png (Scenario, GPT Image 2.5 Flare, medium, 3 CU each).
-The eight portraits approved at gate G3 stay as they are (their card art was generated with the portrait as reference).
+The portraits approved at gate G3 (except the two redone on 16.12) stay as they are (their card art was generated with the portrait as reference).
 Portrait = a square crop given as (centre x, centre y, side) in shares of the picture's width, height and height.
 card_crops.py takes these boxes over for src/ui/cardCrops.ts.
 Usage: python3 scripts/assets/faction_cards.py [outdir=public/assets/cards]"""
 import sys
 from PIL import Image
 
-KEEP_PORTRAIT = {'boneDragon', 'penitentShade', 'frostImp', 'frostMammoth', 'emperorCicada', 'sporeling',
+KEEP_PORTRAIT = {'frostImp', 'frostMammoth', 'emperorCicada', 'sporeling',
                  'pharaohMongoose', 'sandWyrm'}
 CROPS = {
     'undead': {
-        'barrowKing': (.47, .22, .46), 'bellKeeper': (.38, .20, .44), 'boneDragon': (.47, .26, .55),
-        'headlessKnight': (.45, .26, .54), 'hauntedArmor': (.47, .21, .45), 'kostucha': (.41, .22, .46),
-        'lanternWraith': (.52, .24, .48), 'lich': (.37, .23, .48), 'penitentMonk': (.46, .20, .42),
-        'penitentShade': (.45, .22, .48), 'scarecrow': (.47, .19, .44), 'skeletonArcher': (.42, .20, .48),
-        'skeletonSpear': (.43, .22, .44), 'spectralArcher': (.42, .23, .50), 'strzyga': (.43, .20, .44),
-        'vampire': (.43, .19, .44), 'viy': (.52, .38, .70), 'wardCaptain': (.34, .21, .46), 'willOWisp': (.49, .40, .60),
+        'barrowKing': (.47, .22, .46), 'bellKeeper': (.38, .20, .44), 'boneDragon': (0.480, 0.540, 0.680),
+        'headlessKnight': (.45, .26, .54), 'hauntedArmor': (.47, .21, .45), 'kostucha': (0.370, 0.500, 1.000),
+        'lanternWraith': (.52, .24, .48), 'lich': (0.450, 0.300, 0.560), 'penitentMonk': (0.500, 0.250, 0.500),
+        'penitentShade': (0.500, 0.280, 0.560), 'scarecrow': (.47, .19, .44), 'skeletonArcher': (.42, .20, .48),
+        'skeletonSpear': (0.565, 0.280, 0.560), 'spectralArcher': (.42, .23, .50), 'strzyga': (.43, .20, .44),
+        'vampire': (.43, .19, .44), 'viy': (0.530, 0.320, 0.660), 'wardCaptain': (0.430, 0.220, 0.460), 'willOWisp': (0.500, 0.370, 0.720),
     },
     'frost': {
         'auroraSpirit': (.50, .20, .48), 'blizzardWitch': (.55, .19, .46), 'courtPage': (.46, .18, .40),

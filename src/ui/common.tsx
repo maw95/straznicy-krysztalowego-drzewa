@@ -9,24 +9,10 @@ const BASE = import.meta.env?.BASE_URL ?? '/';
 export const asset = (path: string) => `${BASE}assets/${path}`;
 /** Id of the files (portrait, card art) a unit is drawn from: its own id. */
 export const artId = (unitId: string) => unitId;
-/** Id of the ability icon files. */
-/** Abilities that have no icon of their own yet borrow one (docs/BACKLOG.md, section 2a). */
-const ABILITY_ART: Record<string, string> = {
-  // Królestwo Umarłych (placeholders as well: docs/BACKLOG.md 2a).
-  barrowCall: 'giftOfLife', dimLight: 'curse', spectralCharge: 'backstab', bonesReturn: 'rebirth', incorporeal: 'hardHead', armorPierce: 'fireBreath', dread: 'curse', hollow: 'hardHead',
-  // Żelazny Klan has its own icons for all twelve abilities (public/assets/cards/abilities; the rest are shared: hardHead, pierce, burrow, giftOfLife).
-  // Dwór Wiecznego Szronu (placeholders: docs/BACKLOG.md 2a).
-  iceWall: 'runeGolem', iceBlow: 'boulder', blizzardTrail: 'airDash', frostSlow: 'entanglingRoots', crystalArrow: 'fireBreath', thickFur: 'hardHead', frostArmor: 'quills',
-  bellOfGlass: 'web', frostGrip: 'web', beardChill: 'web', hailStones: 'fireBreath', coldLight: 'curse', longNight: 'sunburst',
-  // Rój Puszczy (placeholders: docs/BACKLOG.md 2a).
-  lastCut: 'backstab', sleepSpores: 'poisonClaw', chitinWall: 'hardHead', puffball: 'shardBurst', anthill: 'packHunt', metamorphosis: 'rebirth', homeGround: 'bogRegrowth',
-  airHunt: 'dive', spreadSpores: 'treeRoots', coil: 'tentacles', slimeTrail: 'bogRegrowth', greatChorus: 'stormKing',
-  // Bractwo Przypływu has its own icons for all fifteen abilities (public/assets/cards/abilities).
-  wail: 'curse', viyGaze: 'web', breathAgain: 'giftOfLife', manaReap: 'giftOfLife', graveBreath: 'fireBreath', toll: 'sunburst',
-};
 /** Units whose ability has a picture of its own (the same ability on another unit keeps the shared one): `cards/abilities/u_<unit>.png`. */
-export const UNIT_ABILITY_ART: ReadonlySet<string> = new Set(['silverFox', 'dryadArcher', 'whiteStag', 'goblinSlinger', 'gargoyle', 'caveTroll', 'shadowWyvern', 'doomBehemoth']);
-export const abilityArt = (ability: string, unitId?: string) => (unitId && UNIT_ABILITY_ART.has(unitId) ? `u_${unitId}` : ABILITY_ART[ability] ?? ability);
+export const UNIT_ABILITY_ART: ReadonlySet<string> = new Set(['silverFox', 'dryadArcher', 'whiteStag', 'goblinSlinger', 'gargoyle', 'caveTroll', 'shadowWyvern', 'doomBehemoth',
+  'willOWisp', 'kostucha', 'wardCaptain', 'spectralArcher', 'ermine', 'blizzardWitch', 'iceKnight', 'camelPrince', 'sandScorpion', 'oasisCrocodile', 'caravanArcher', 'desertAstrologer', 'beeQueen', 'firefly', 'dustMoth', 'beetleGuard', 'fireflyArcher', 'mushroomSeer']);
+export const abilityArt = (ability: string, unitId?: string) => (unitId && UNIT_ABILITY_ART.has(unitId) ? `u_${unitId}` : ability);
 export const portrait = (unitId: string) => asset(`cards/portraits/${artId(unitId)}.jpg`);
 /**
  * Tile art made for the land of one faction (the rest of the factions share the Przymierze / Horda tiles): name of the picture without extension -> number of
