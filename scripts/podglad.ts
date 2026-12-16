@@ -1,4 +1,4 @@
-// A review page of the new factions (Dzikie Stado, Żelazny Klan, Bractwo Przypływu, Wolna Kompania): every character's card as the game draws it, all of its
+// A review page of the new factions (Wolna Kompania and the other four still being drawn, then the finished Bractwo, Klan and Stado): every character's card as the game draws it, all of its
 // animations in loops, buttons for its attack and death sounds, and the settlement screen with everything built, per faction.
 // Usage: npx tsx scripts/podglad.ts [faction ...]   -> .tmp/podglad/index.html (open it from the file system; it points at ../../public/assets)
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -6,7 +6,7 @@ import { openGame } from './browser/game';
 import { FACTION_NAMES, UNITS, type FactionId } from '../src/engine/data';
 import { SPRITES } from '../src/ui/sprites';
 
-const FACTIONS = (process.argv.slice(2).length ? process.argv.slice(2) : ['herds', 'clans', 'tides', 'free']) as FactionId[];
+const FACTIONS = (process.argv.slice(2).length ? process.argv.slice(2) : ['free', 'undead', 'frost', 'sands', 'swarm', 'tides', 'clans', 'herds']) as FactionId[];
 const OUT = '.tmp/podglad';
 const ASSETS = 'public/assets';
 mkdirSync(`${OUT}/karty`, { recursive: true });
@@ -16,11 +16,13 @@ const units = (f: FactionId) => Object.values(UNITS).filter((u) => u.side === f)
 
 // 1. Cards and settlements through the browser.
 const settlementShot = async (f: FactionId) => {
-  const g = await openGame(`dev=1&steps=1&mode=pvp&races=${f},horde&objective=control&seed=3&empire=1&size=medium&shape=rectangle`, { scale: 1 });
+  const g = await openGame(`dev=1&allFactions=1&steps=1&mode=pvp&races=${f},horde&objective=control&seed=3&empire=1&size=medium&shape=rectangle`, { scale: 1 });
   const p = g.page;
   try {
     await p.getByRole('button', { name: /Jestem G1/ }).click({ timeout: 3000 }).catch(() => undefined);
     await p.locator('[data-dev-scene="settlement"]').click({ timeout: 20000 });
+    // The hot-seat "pass the device" cover may come up after the scene and hide the button.
+    await p.locator('[data-handoff] button').first().click({ timeout: 4000 }).catch(() => undefined);
     await p.locator('[data-enter-settlement]').click({ timeout: 45000 });
     await p.locator('[data-settlement]').waitFor({ timeout: 30000 });
     await p.getByRole('button', { name: 'Zamknij', exact: true }).first().click({ timeout: 2000 }).catch(() => undefined); // the dev panel
@@ -33,13 +35,14 @@ const settlementShot = async (f: FactionId) => {
   await g.close();
 };
 
-const cardShots = async () => {
+// One browser session per faction: a single one stopped drawing cards after about 76 navigations.
+const cardShots = async (f: FactionId) => {
   const g = await openGame('cards=goldDragon&w=200', { scale: 1 });
   try {
-    for (const f of FACTIONS) for (const u of units(f)) {
+    for (const u of units(f)) {
       await g.page.goto(`http://localhost:5180/?cards=${u.id}&w=420`);
       const card = g.page.locator('.card-sheen').first();
-      await card.waitFor({ timeout: 10000 });
+      await card.waitFor({ timeout: 30000 });
       await g.page.evaluate(() => Promise.all([...document.images].map((i) => (i.complete ? null : new Promise((ok) => (i.onload = i.onerror = ok))))));
       await g.page.evaluate(() => document.fonts.ready);
       await g.page.waitForTimeout(200);
@@ -49,8 +52,10 @@ const cardShots = async () => {
 };
 
 if (!process.env.SKIP_SHOTS) {
-  await cardShots();
-  for (const f of FACTIONS) await settlementShot(f);
+  for (const f of FACTIONS) {
+    await cardShots(f);
+    await settlementShot(f);
+  }
 }
 
 // 2. The page.

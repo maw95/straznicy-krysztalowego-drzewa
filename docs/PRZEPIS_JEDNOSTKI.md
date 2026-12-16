@@ -129,6 +129,11 @@ dużych, ok. 70 px dla małych (`bodyW`).
 - **Latająca jednostka stojąca na ziemi:** trafienie robić z pozy stojącej (`stoi_ziemia`), nie z zawisu.
 - **Wgrywanie obrazu do Scenario:** `upload_asset` z prawdziwym `file_size`, `curl -X PUT -T plik '<url>'`, potem `upload_asset_complete`. Pobieranie równoległe: najpierw `mkdir`, dopiero potem `curl` w tle (inaczej wyścig i puste pliki).
 
+## Animacje Kompanii (16.12.2026)
+
+- **Zablokowany atak sztyletem** (9 CU): „draws the front hand with the dagger far back ... swings that dagger forward ... with a lunging step”. **Przeszło:** „leans back a little, then steps forward with the front foot and reaches the front hand straight forward toward the right at chest height in one long, quick, energetic motion” (bez słów *dagger* i *swings* przy broni, `lastFrameImage` = stoi).
+- Śmierć „lets go of what it is holding ... falls over sideways ... never kneels and never curls up” przeszła za pierwszym razem.
+
 ## Reguły ogólne autora (obowiązują każdą jednostkę)
 
 - **Atak:** wyraźny zamach z rozmachem i uderzenie w cel (nie samo podniesienie broni), agresywny i dynamiczny.
