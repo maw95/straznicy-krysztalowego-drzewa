@@ -136,7 +136,6 @@ Zastępcze pliki powstają skryptem `make placeholders` (`scripts/placeholders.t
 - ikony 14 zdolności (`cards/abilities/<id>.png` i `<id>_inner.png`): `barrowCall`, `dimLight`, `spectralCharge`, `bonesReturn`, `incorporeal`, `armorPierce`, `dread`, `hollow`, `wail`, `viyGaze`, `breathAgain`, `manaReap`, `graveBreath`, `toll` (dziś pożyczone w `ABILITY_ART` w `common.tsx`);
 - arena cyfrowa `arena/cyfrowa/undead.webp` (kurhany we mgle, krzywe brzozy) i jej przeszkody: kurhany, brzozy, kamienne latarnie (dziś obrazy Przymierza w innym układzie, `WIDE_OBSTACLES.undead`);
 - kafle ziemi Umarłych (wrzosowisko, kurhany, cmentarz), zakryty rewers `tiles/back_undead.jpg`, baza i skarbiec (dziś kafle Przymierza w `undead.ts`, pole `terrain`);
-- osada: tło ziemi `osady/land_undead.jpg`, obrazy budynków Kurhan Wiecznej Warty (poziomy 1–4), Ossuarium (1–2), Dzwonnica Zaduszna oraz siedlisk 9 jednostek (dziś zdjęcia osady i budynków Przymierza, `BORROWED` w `SettlementDialog.tsx`);
 - muzyka frakcji (2–3 utwory: dzwony, chór bez słów, lira korbowa, cichy werbel).
 
 **Dwór Wiecznego Szronu (`frost`)** (paleta: biel, srebro, perłowa szarość, zimne złoto, ciemna zieleń świerków, blady róż zorzy; lód biały i srebrny, bez niebieskiego w figurach; tło do wycinania #0000FF):
@@ -146,7 +145,6 @@ Zastępcze pliki powstają skryptem `make placeholders` (`scripts/placeholders.t
 - znaczniki szronu na figurach i na polach śladu Zamieci (dziś tylko odznaka statusu w panelu);
 - arena cyfrowa `arena/cyfrowa/frost.webp` (zamarznięte jezioro, ośnieżone świerki, lodowe kolce) i jej przeszkody (dziś obrazy Przymierza i Hordy w innym układzie, `WIDE_OBSTACLES.frost`); obraz lodowej ściany (dziś `wall.webp`);
 - kafle ziemi Dworu (śnieg, lód, zamarznięte jeziora), rewers `tiles/back_frost.jpg`, baza i skarbiec (dziś kafle Przymierza, pole `terrain`);
-- osada: tło `osady/land_frost.jpg`, obrazy budynków Pałac Szronu (1-4), Kryształowa Grota (1-2), Wieża Zamieci (1-2) i siedlisk 9 jednostek (dziś Przymierza, `BORROWED` w `SettlementDialog.tsx`);
 - muzyka frakcji (2-3 utwory: dzwoneczki, wiolonczela, chór żeński, wiatr).
 
 **Wolna Kompania (`free`)** (barwa frakcji: burgund `#6B1A33` na chorągwiach i proporcach; paleta: rude i brązowe futra, butelkowa zieleń płaszczy, skóra, mosiądz, len; zwierzoludzie w ubraniach, bez niebieskiego w figurach; tło do wycinania #0000FF):
@@ -158,7 +156,6 @@ Zastępcze pliki powstają skryptem `make placeholders` (`scripts/placeholders.t
 - znacznik mirażu na figurze widoczny tylko dla właściciela (dziś odznaka statusu „Miraż”), efekt rozwiania mirażu, znacznik zakopanej Królowej dla właściciela (dziś odznaka „Ukryty”);
 - arena cyfrowa `arena/cyfrowa/sands.webp` (oaza z ruinami kolumn, wydmy, palmy) i jej przeszkody (dziś obrazy Przymierza i Hordy, `WIDE_OBSTACLES.sands`);
 - kafle ziemi Cesarstwa (wydmy, oazy, ruiny), rewers `tiles/back_sands.jpg`, baza i skarbiec (dziś kafle Przymierza, pole `terrain`);
-- osada: tło `osady/land_sands.jpg`, obrazy budynków Pałac Mirażu (1-4), Szlak Karawan (1-2), Brama Wydm i siedlisk 9 jednostek (dziś Przymierza, `BORROWED` w `SettlementDialog.tsx`);
 - muzyka frakcji (2-3 utwory: oud, darbuka, ney, chór na jednym tonie).
 
 **Rój Puszczy (`swarm`)** (paleta: brąz, umbra, ochra, mech, kremowe blaszki, czerwień muchomora, bioluminescencja zielonożółta, fiolet tylko ciepły; bez obrzydliwości, chitynowe pancerze jak lakier; tło do wycinania #0000FF):
@@ -169,7 +166,6 @@ Zastępcze pliki powstają skryptem `make placeholders` (`scripts/placeholders.t
 - grzybnia na arenie (dziś przerywany sześciokąt w kolorze mchu; docelowo nakładka z grzybnią i kapeluszami, wersja „własna” i „wroga”), efekt Wielkiego Chóru i przemiany w motyla;
 - arena cyfrowa `arena/cyfrowa/swarm.webp` (grota pod korzeniami, grzyby wielkości drzew) i jej przeszkody (dziś martwe drzewa, głazy i jeżyny innych aren, `WIDE_OBSTACLES.swarm`);
 - kafle ziemi Roju (grzybowe polany, kopce, korzenie), rewers `tiles/back_swarm.jpg`, baza i skarbiec (dziś kafle Przymierza, pole `terrain`);
-- osada: tło `osady/land_swarm.jpg`, obrazy budynków Serce Grzybni (1-4), Ogród Grzybów (1-2), Podziemne Korytarze (1-2) i siedlisk 9 jednostek (dziś Przymierza, `BORROWED` w `SettlementDialog.tsx`);
 - muzyka frakcji (2-3 utwory: niski dron, klekot drewna, marimba, szept chóru).
 
 ## 3. Sprawdzenie na żywo
@@ -261,7 +257,7 @@ Nowe wpisy dopisuj na końcu z datą i numerem punktu:
 **Wydatki 25.11:** Przypływy (uwagi autora) ok. 334 CU; tło osady Hordy 3 CU; mury i fosa pięciu frakcji 30 CU; śmierć Wojownika Klanu 9 CU; **Wolna Kompania G4 bez animacji 292 CU** (karty i portrety 58, ikony zdolności 39, osada 93, herb 4, muzyka 60, dźwięki jednostek 38). Saldo podane przez autora przed Kompanią: 1 128 CU, po niej ok. 836 CU. **26.11:** poprawki kart Kompanii po uwagach autora (Kruk, Waran, Kocur) 10 CU; trzy próbne tła osady Kompanii (rozlewisko, jar, opactwo; `.tmp/zrodla/free_settlement/land_*.png`, zrzuty `.tmp/osada_free_*.jpg`) 13 CU, czekają na wybór autora; saldo ok. 813 CU. Kompanii zostały: animacje 19 postaci (autor wstrzymał), arena z przeszkodami i kafle mapy (ok. 80 CU), znaczniki sideł i oznaczenia.
 **Wydatki 26.11 (Wolna Kompania):** saldo podane przez autora przed pracą 404 CU. Arena i 7 przeszkód 33, kafle mapy (23 obrazy) 46, znaczniki 6, dźwięki mechanik 5, animacje 3 bohaterów ok. 214 (w tym powtórki 5 klipów i 1 zablokowany: 61); razem ok. 304 CU, szacowane saldo ok. 100 CU. Po przeglądzie autora 26.11 (animacje zaakceptowane) 7 poprawionych dźwięków: 7 CU, szacowane saldo ok. 93 CU. Muzyka (2 utwory) była gotowa od 25.11. Zostało: animacje 16 postaci (ok. 45–65 CU na postać) i opcjonalne efekty świetlne mechanik (ok. 13 CU za sztukę).
 **Wydatki 26.11, ostatnie kredyty (na polecenie autora):** animacje Wydry Przemytniczki 102 CU (obraz 12, klipy 90, w tym 1 zablokowany atak 9 CU i 5 odrzuconych lub próbnych klipów). Saldo ok. 0 CU. Kompanii zostały animacje 15 postaci (ok. 750–1 100 CU).
-**Wydatki 16.12 (nowe kredyty):** Łasica Nożowniczka (animacje i poprawki dźwięków) ok. 150 CU; animacje 14 postaci Kompanii ok. 700 CU; karty i portrety Umarłych, Dworu, Cesarstwa i Roju (76 obrazów) ok. 260 CU (obrazy bazowe 64, klipy szkicowe ok. 440, powtórki w pełnej jakości i pozy kluczowe ok. 200; 2 klipy zablokowane przez filtr).
+**Wydatki 16.12 (nowe kredyty):** Łasica Nożowniczka (animacje i poprawki dźwięków) ok. 150 CU; animacje 14 postaci Kompanii ok. 700 CU; karty i portrety Umarłych, Dworu, Cesarstwa i Roju (76 obrazów) ok. 260 CU (obrazy bazowe 64, klipy szkicowe ok. 440, powtórki w pełnej jakości i pozy kluczowe ok. 200; 2 klipy zablokowane przez filtr). Osady Umarłych, Dworu, Cesarstwa i Roju (124 obrazy) ok. 375 CU.
 
 **Wydatki 15.12 (ostatnie 9 CU przed odnowieniem puli, na polecenie autora):** ikona celu Artefakt 3, ikona karty Trening 3, slajd `01-drzewo` 3; bez powtórek. Saldo ok. 0 CU. Uwaga: obraz odniesienia podnosi cenę Flare `medium` z 3 do 4 CU; dla ikon wystarcza szablon promptu z `assets.json` i wspólna ramka z `scripts/assets/unify_rings.py <plik>`.
 

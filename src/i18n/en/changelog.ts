@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Królestwo Umarłych, Dwór Wiecznego Szronu, Pustynne Cesarstwo i Rój Puszczy mają własne ekrany osady: swoją ziemię, budynki, mury i siedliska jednostek.": "The Barrow Kingdom, the Court of Everfrost, the Desert Empire and the Forest Swarm have their own settlement screens: their own land, buildings, walls and unit dwellings.",
   "Karty i portrety wszystkich jednostek Królestwa Umarłych, Dworu Wiecznego Szronu, Pustynnego Cesarstwa i Roju Puszczy mają już malowane obrazy zamiast zastępczych.": "Every unit of the Barrow Kingdom, the Court of Everfrost, the Desert Empire and the Forest Swarm now has painted card art and a portrait instead of placeholders.",
   "Wolna Kompania: wszystkie 19 postaci ma już animacje chodu, ataku, trafienia i upadku (14 nowych, od Kuny Rębajło po Warana Wieżowego).": "Free Company: all nineteen characters now have walk, attack, hit and fall animations (14 new, from the Marten Slasher to the Tower Monitor).",
   "Wolna Kompania (frakcja w przygotowaniu): Łasica Nożowniczka ma animacje w bitwie, Wydra Przemytniczka i Łasica nowe dźwięki, a Borsuk Saper pada wolniej.": "Free Company (faction in preparation): the Weasel Knifer is animated in battle, the Otter Smuggler and the Weasel have new sounds, and the Badger Sapper falls more slowly.",

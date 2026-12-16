@@ -38,7 +38,7 @@ import { BuildingTree, COUNCIL, type ExtraNode } from './BuildingTree';
  */
 type Spot = { x: number; y: number; h: number };
 type SpotKey = BuildingId | 'council' | `dwelling-${number}`;
-const LAYOUTS: Record<'dawn' | 'horde' | 'herds' | 'clans' | 'tides' | 'free', Partial<Record<SpotKey, [number, number, number]>>> = {
+const LAYOUTS: Record<Exclude<FactionId, 'undead' | 'frost' | 'sands' | 'swarm'>, Partial<Record<SpotKey, [number, number, number]>>> = {
   dawn: { magic: [12, 47, 24], shrine: [26, 45, 18], council: [44, 48, 26], grove: [63, 51, 18], 'dwelling-6': [74, 48, 22], spark: [87, 51, 18], hospital: [9, 65, 15], tavern: [24, 63, 18], market: [37, 66, 21], forge: [51, 61, 18], 'dwelling-3': [70, 66, 17], 'dwelling-4': [82, 69, 18], 'dwelling-2': [18, 81, 16], treasury: [31, 81, 21], barracks: [49, 85, 27], 'dwelling-5': [64, 85, 18], nursery: [79, 82, 17], walls: [50, 104, 100] },
   horde: { magic: [13, 38, 24], bloodPit: [29, 36, 19], council: [50, 40, 27], wolfDen: [71, 37, 17], spark: [94, 41, 16], tavern: [60, 52, 15], hospital: [23, 57, 19], 'dwelling-2': [12, 80, 15], 'dwelling-3': [8, 58, 17], forge: [71, 59, 20], plunder: [93, 62, 17], 'dwelling-4': [81, 48, 18], treasury: [30, 80, 22], barracks: [50, 79, 30], 'dwelling-5': [70, 80, 22], 'dwelling-6': [88, 86, 27], market: [37, 55, 19], walls: [50, 104, 100] },
   herds: { magic: [15, 38, 28.8], hoofStone: [33, 36, 21.6], council: [50, 42, 32.4], refuge: [71, 43, 21.6], pastures: [88, 47, 19], tavern: [39, 52, 17], hospital: [24, 58, 22.8], spark: [91, 64, 18], forge: [63, 58, 24], 'dwelling-6': [78, 66, 25], 'dwelling-4': [10, 82, 22.8], 'dwelling-2': [25, 79, 18], treasury: [39, 80, 26.4], barracks: [56, 80, 36], 'dwelling-3': [70, 82, 19], 'dwelling-5': [8, 62, 22], walls: [50, 104, 100], market: [86, 82, 25] },
@@ -46,19 +46,26 @@ const LAYOUTS: Record<'dawn' | 'horde' | 'herds' | 'clans' | 'tides' | 'free', P
   tides: { lighthouse: [86, 27, 22], tideTemple: [37, 36, 19], spark: [66, 29, 17], 'dwelling-3': [20, 38, 17], council: [56, 42, 27], magic: [77, 45, 24], pearlBanks: [7, 47, 17], tavern: [12, 63, 15], hospital: [29, 58, 19], market: [43, 61, 21], forge: [66, 61, 20], 'dwelling-6': [85, 65, 24], treasury: [31, 79, 22], 'dwelling-2': [8, 80, 15], barracks: [55, 80, 30], 'dwelling-4': [75, 80, 19], 'dwelling-5': [92, 81, 21], walls: [50, 104, 100] },
   free: { magic: [18, 40, 24], trapWorkshop: [32, 36, 19], council: [50, 41, 27], fence: [67, 38, 17], smugglerTrails: [81, 43, 19], spark: [14, 63, 18], hospital: [27, 59, 19], tavern: [39, 55, 15], forge: [61, 57, 20], 'dwelling-6': [73, 62, 24], 'dwelling-5': [85, 65, 20], 'dwelling-4': [13, 82, 19], 'dwelling-2': [25, 79, 15], treasury: [38, 82, 22], barracks: [54, 81, 30], 'dwelling-3': [70, 80, 17], market: [83, 83, 22], walls: [50, 104, 100] },
 };
-const landOfPictures = (land: FactionId): keyof typeof LAYOUTS => (land in LAYOUTS ? (land as keyof typeof LAYOUTS) : 'dawn');
+/** The lands of the four later factions are flat and open, so the Company's spots fit them; only their three own buildings differ. */
+const flatLayout = (a: BuildingId, b: BuildingId, c: BuildingId): Partial<Record<SpotKey, [number, number, number]>> => {
+  const { trapWorkshop, fence, smugglerTrails, ...shared } = LAYOUTS.free;
+  return { ...shared, [a]: trapWorkshop, [b]: fence, [c]: smugglerTrails };
+};
+const ALL_LAYOUTS: Record<FactionId, Partial<Record<SpotKey, [number, number, number]>>> = {
+  ...LAYOUTS,
+  undead: flatLayout('barrow', 'ossuary', 'bellTower'),
+  frost: flatLayout('frostPalace', 'crystalGrotto', 'blizzardTower'),
+  sands: flatLayout('mirageHall', 'caravanRoad', 'sandGate'),
+  swarm: flatLayout('myceliumHeart', 'mushroomGarden', 'tunnels'),
+};
 const spotOf = (b: SpotKey, land: FactionId): Spot => {
-  const layout = LAYOUTS[landOfPictures(land)];
-  const t = layout[b] ?? layout[(BORROWED as Record<string, BuildingId | undefined>)[b] ?? b] ?? layout.council!;
+  const layout = ALL_LAYOUTS[land];
+  const t = layout[b] ?? layout.council!;
   return { x: t[0], y: t[1], h: t[2] };
 };
 /** Whose picture a building of one faction has (level 6: Kapliczka, Szkółka, Krąg for the Przymierze; Jama, Szabrownia, Legowisko for the Horde). */
-const UNIQUE_OWNER: Partial<Record<BuildingId, FactionId>> = { shrine: 'dawn', nursery: 'dawn', grove: 'dawn', bloodPit: 'horde', plunder: 'horde', wolfDen: 'horde', hoofStone: 'herds', pastures: 'herds', refuge: 'herds', tideTemple: 'tides', pearlBanks: 'tides', lighthouse: 'tides', shieldHall: 'clans', runeForge: 'clans', deepMine: 'clans', trapWorkshop: 'free', fence: 'free', smugglerTrails: 'free' };
-/** Placeholders (docs/BACKLOG.md 2a): the factions without pictures of their own yet borrow the land of Przymierze and its three unique buildings (the Herds, the Tides, the Clans and the Free Company have their own: osady/herds_*, tides_*, clans_*, free_*). */
-const BORROWED: Partial<Record<BuildingId, BuildingId>> = { barrow: 'shrine', ossuary: 'nursery', bellTower: 'grove', frostPalace: 'shrine', blizzardTower: 'grove', crystalGrotto: 'nursery', mirageHall: 'shrine', sandGate: 'grove', caravanRoad: 'nursery', myceliumHeart: 'shrine', tunnels: 'grove', mushroomGarden: 'nursery' };
-const buildingPicture = (landOf: FactionId, building: BuildingId, level: number) => {
-  const land: FactionId = landOf === 'undead' || landOf === 'frost' || landOf === 'sands' || landOf === 'swarm' ? 'dawn' : landOf;
-  const b = BORROWED[building] ?? building;
+const UNIQUE_OWNER: Partial<Record<BuildingId, FactionId>> = { shrine: 'dawn', nursery: 'dawn', grove: 'dawn', bloodPit: 'horde', plunder: 'horde', wolfDen: 'horde', hoofStone: 'herds', pastures: 'herds', refuge: 'herds', tideTemple: 'tides', pearlBanks: 'tides', lighthouse: 'tides', shieldHall: 'clans', runeForge: 'clans', deepMine: 'clans', trapWorkshop: 'free', fence: 'free', smugglerTrails: 'free', barrow: 'undead', ossuary: 'undead', bellTower: 'undead', frostPalace: 'frost', crystalGrotto: 'frost', blizzardTower: 'frost', mirageHall: 'sands', caravanRoad: 'sands', sandGate: 'sands', myceliumHeart: 'swarm', mushroomGarden: 'swarm', tunnels: 'swarm' };
+const buildingPicture = (land: FactionId, b: BuildingId, level: number) => {
   const own = UNIQUE_OWNER[b];
   if (own) return level === 0 ? `osady/${own}_plot.webp` : `osady/${own}_${b}1.webp`;
   return level === 0 ? `osady/${land}_plot.webp` : (b === 'treasury' ? `osady/${land}_treasury${Math.min(level, 2) === 2 ? 2 : ''}.webp` : `osady/${land}_${b}${b === 'tavern' || b === 'spark' ? 1 : Math.min(level, 2)}.webp`);
@@ -466,7 +473,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
         </div>
       );
     }
-    if (UNIQUE_OWNER[b] || BORROWED[b]) {
+    if (UNIQUE_OWNER[b]) {
       const lvl = buildingLevel(s, b);
       return (
         <div data-panel={b} style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>

@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Królestwo Umarłych, Dwór Wiecznego Szronu, Pustynne Cesarstwo i Rój Puszczy mają własne ekrany osady: swoją ziemię, budynki, mury i siedliska jednostek.
 - Karty i portrety wszystkich jednostek Królestwa Umarłych, Dworu Wiecznego Szronu, Pustynnego Cesarstwa i Roju Puszczy mają już malowane obrazy zamiast zastępczych.
 - Wolna Kompania: wszystkie 19 postaci ma już animacje chodu, ataku, trafienia i upadku (14 nowych, od Kuny Rębajło po Warana Wieżowego).
 - Wolna Kompania (frakcja w przygotowaniu): Łasica Nożowniczka ma animacje w bitwie, Wydra Przemytniczka i Łasica nowe dźwięki, a Borsuk Saper pada wolniej.
