@@ -6,6 +6,8 @@ import os
 
 from PIL import Image, ImageChops, ImageOps, ImageStat
 
+from faction_cards import CROPS as FACTION_CROPS
+
 ART, POR = 'public/assets/cards/art', 'public/assets/cards/portraits'
 SMALL = 96  # height of the art copy used for matching
 # Hand-set crops (backlog 63a) for portraits the matcher cannot find: they were brightened or redrawn, so they are not an exact crop of the art.
@@ -80,6 +82,11 @@ def match(art: Image.Image, por: Image.Image):
                     best = (e, (l, t, side))
     err, (l, t, side) = best
     return err, ((l + side / 2) / sw, (t + side / 2) / sh, side / sh)
+
+
+# The boxes the portraits of four later factions were cut with (scripts/assets/faction_cards.py).
+for _crops in FACTION_CROPS.values():
+    MANUAL.update(_crops)
 
 
 def main() -> None:
