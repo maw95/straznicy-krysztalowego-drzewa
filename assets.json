@@ -11301,6 +11301,17 @@
       "data": "2026-12-16",
       "ai": true,
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+    },
+    {
+      "id": "free/animacje-kompanii-1612",
+      "plik": "public/assets/jednostki/{kuna_rebajlo,zbiczka_bajdurka,zajeczyca_zielarka,wydra_zwiadowczyni,sroka_zlodziejka,wiewiorka_luczniczka,bobr_inzynier,tchorz_smrodnik,kocur_fechmistrz,rosomak_zabijaka,swistak_petardnik,ropuch_z_hakownica,jenot_szpieg,waran_wiezowy}/*",
+      "zrodlo": "Scenario: obrazy bazowe z kart postaci, klipy chód/atak/śmierć/trafienie; błysk hakownicy dorysowany skryptem",
+      "narzedzie": "Scenario",
+      "model": "openai-gpt-image-2-5-flare (obraz), pruna-p-video-2 (klipy)",
+      "prompt": "Side view; per unit: walk in place, weapon strike, fall flat, small startle",
+      "data": "2026-12-16",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
     }
   ]
 }

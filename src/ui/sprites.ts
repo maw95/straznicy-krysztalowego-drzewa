@@ -152,12 +152,26 @@ export const SPRITES: Record<string, SpriteSpec> = {
   clanWarrior: { dir: 'jednostki/wojownik_klanu', box: [74, 100] as const, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1.4 } },
   mountainCrossbow: { dir: 'jednostki/kusznik_gor', box: [78, 100] as const, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1.4 } },
   forgePriest: { dir: 'jednostki/kaplan_kuzni', box: [74, 100] as const, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1.0 } },
-  // Free Company (G4, 26.11): the four heroes so far; the other fifteen characters are portrait tokens until their clips exist.
+  // Free Company (G4): all nineteen characters are animated.
   foxCaptain: { dir: 'jednostki/ruda_atamanka', box: [76, 104] as const, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1.4 } },
   badgerSapper: { dir: 'jednostki/borsuk_saper', box: [76, 94] as const, speed: { chod: 1.4, atak: 1.5, smierc: 0.9, trafienie: 1.4 } },
   ravenSeer: { dir: 'jednostki/kruk_wieszczek', box: [74, 108] as const, speed: { wzbicie: 2, lot: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1.0 } },
   otterSmuggler: { dir: 'jednostki/wydra_przemytniczka', box: [82, 104] as const, speed: { chod: 1.2, atak: 1.5, smierc: 1.5, trafienie: 1.0 } },
   weaselKnife: { dir: 'jednostki/lasica_z_nozem', box: [76, 98] as const, speed: { chod: 1.4, atak: 1.0, smierc: 1.5, trafienie: 1.1 } },
+  martenSlasher: { dir: 'jednostki/kuna_rebajlo', box: [84, 104] as const, speed: { chod: 1.4, atak: 1.1, smierc: 0.9, trafienie: 1.1 } },
+  wildcatBajka: { dir: 'jednostki/zbiczka_bajdurka', box: [88, 100] as const, speed: { chod: 1.4, atak: 1.1, smierc: 0.9, trafienie: 1.1 } },
+  hareHerbalist: { dir: 'jednostki/zajeczyca_zielarka', box: [62, 112] as const, speed: { chod: 1.4, atak: 1.1, smierc: 0.9, trafienie: 1.1 } },
+  otterScout: { dir: 'jednostki/wydra_zwiadowczyni', box: [84, 80] as const, speed: { chod: 1.4, atak: 1.1, smierc: 0.9, trafienie: 1.1 } },
+  magpieThief: { dir: 'jednostki/sroka_zlodziejka', box: [94, 84] as const, speed: { chod: 1.4, atak: 1.1, smierc: 0.9, trafienie: 1.1 } },
+  squirrelArcher: { dir: 'jednostki/wiewiorka_luczniczka', box: [76, 88] as const, speed: { chod: 1.4, atak: 1.1, smierc: 0.9, trafienie: 1.1 } },
+  beaverEngineer: { dir: 'jednostki/bobr_inzynier', box: [72, 94] as const, speed: { chod: 1.4, atak: 1.1, smierc: 0.9, trafienie: 1.1 } },
+  polecatPoisoner: { dir: 'jednostki/tchorz_smrodnik', box: [68, 100] as const, speed: { chod: 1.4, atak: 1.1, smierc: 0.9, trafienie: 1.1 } },
+  catFencer: { dir: 'jednostki/kocur_fechmistrz', box: [96, 100] as const, speed: { chod: 1.4, atak: 1.1, smierc: 0.9, trafienie: 1.1 } },
+  wolverine: { dir: 'jednostki/rosomak_zabijaka', box: [86, 92] as const, speed: { chod: 1.4, atak: 1.1, smierc: 0.9, trafienie: 1.1 } },
+  marmotPetard: { dir: 'jednostki/swistak_petardnik', box: [66, 94] as const, speed: { chod: 1.4, atak: 1.1, smierc: 0.9, trafienie: 1.1 } },
+  toadGunner: { dir: 'jednostki/ropuch_z_hakownica', box: [146, 108] as const, speed: { chod: 1.4, atak: 1.1, smierc: 0.9, trafienie: 1.1 } },
+  raccoonDogSpy: { dir: 'jednostki/jenot_szpieg', box: [86, 82] as const, speed: { chod: 1.4, atak: 1.1, smierc: 0.9, trafienie: 1.1 } },
+  towerMonitor: { dir: 'jednostki/waran_wiezowy', box: [184, 140] as const, speed: { chod: 1.4, atak: 1.1, smierc: 0.9, trafienie: 1.1 } },
 };
 
 /** Whether the unit is drawn from sprites in the digital ruleset (otherwise: 3D figure or portrait token). */

@@ -146,3 +146,10 @@ dużych, ok. 70 px dla małych (`bodyW`).
 - Z samego opisu model rusza **obiema** rękami (4 próby), także przy „only one arm moves”.
 - Działa: obraz pozy ciosu (Flare `medium`, edycja `stoi`: „change only one arm”, ramię po prawej stronie wyprostowane, reszta bez zmian; 4 CU), klip 1 s draft z `image` = stoi i `lastFrameImage` = poza (3 CU), a powrót to te same klatki od tyłu (ffmpeg, 0 CU). Klatki z rozmytym ostrzem pominąć (po wycięciu tła są fioletowe, a `despill_blue.py` kasuje je razem z ostrzem). Razem 7 CU.
 - Poza dla ramienia po lewej stronie (przy ogonie) nie wyszła (2 próby): nie ponawiać.
+
+## Poprawki z serii 14 postaci Kompanii (16.12)
+- Zamach znad głowy w trybie `draft` rozmazuje całą figurę: atak rób z `draft: false` (ok. 6 CU/s), a chód, śmierć i trafienie zostają szkicowe.
+- Gdy model nie wykonuje ciosu (tylko unosi broń), wygeneruj obraz pozy końcowej (Flare medium, edycja obrazu bazowego) i daj go jako `lastFrameImage` klipu 1 s; powrót to te same klatki od tyłu (`.tmp/seq.py`).
+- Trafienie: „head and chest lean a little back toward the left while it keeps looking toward the right … never turns around … A small, smooth, subtle movement”. Krótsze opisy potrafią obrócić postać.
+- Błysku z lufy model nie rysuje czysto (dym przycięty do kwadratu): dorysuj błysk skryptem na klatkach odrzutu.
+- Pętle z `ffmpeg` w `while read` potrzebują `-nostdin`, inaczej zjadają wejście pętli.
