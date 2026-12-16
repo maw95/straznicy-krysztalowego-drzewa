@@ -154,9 +154,10 @@ export const SPRITES: Record<string, SpriteSpec> = {
   forgePriest: { dir: 'jednostki/kaplan_kuzni', box: [74, 100] as const, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1.0 } },
   // Free Company (G4, 26.11): the four heroes so far; the other fifteen characters are portrait tokens until their clips exist.
   foxCaptain: { dir: 'jednostki/ruda_atamanka', box: [76, 104] as const, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1.4 } },
-  badgerSapper: { dir: 'jednostki/borsuk_saper', box: [76, 94] as const, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1.4 } },
+  badgerSapper: { dir: 'jednostki/borsuk_saper', box: [76, 94] as const, speed: { chod: 1.4, atak: 1.5, smierc: 0.9, trafienie: 1.4 } },
   ravenSeer: { dir: 'jednostki/kruk_wieszczek', box: [74, 108] as const, speed: { wzbicie: 2, lot: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1.0 } },
   otterSmuggler: { dir: 'jednostki/wydra_przemytniczka', box: [82, 104] as const, speed: { chod: 1.2, atak: 1.5, smierc: 1.5, trafienie: 1.0 } },
+  weaselKnife: { dir: 'jednostki/lasica_z_nozem', box: [76, 98] as const, speed: { chod: 1.4, atak: 1.0, smierc: 1.5, trafienie: 1.1 } },
 };
 
 /** Whether the unit is drawn from sprites in the digital ruleset (otherwise: 3D figure or portrait token). */

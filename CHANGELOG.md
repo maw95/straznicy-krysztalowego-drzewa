@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Wolna Kompania (frakcja w przygotowaniu): Łasica Nożowniczka ma animacje w bitwie, Wydra Przemytniczka i Łasica nowe dźwięki, a Borsuk Saper pada wolniej.
 - Nowe obrazy: ikona celu Artefakt (w tej samej ramce co pozostałe cele), własna ikona karty Trening i nowe Kryształowe Drzewo na pierwszym slajdzie wprowadzenia oraz na ekranie tytułowym telefonu.
 - Wprowadzenie i część tekstów fabularnych opowiadają teraz jedną, spójną historię: skąd wzięło się Kryształowe Drzewo, co wydarzyło się sto lat temu i dlaczego Horda wyszła z popiołów. Poprawione też opisy w kampaniach Przymierza i Klanu (po polsku i angielsku).
 - Dowódcy z karczmy mają własne imiona zamiast ogólnych nazw. Przymierze: Jaromir Setna Próba (dawniej Rycerz Świtu), Kalina Cicha Cięciwa (Łowczyni Gaju) i Arcydruid Sędziwój (Mędrzec Gaju). Horda: Wódz Gniewosz (Wódz Hordy), Kapitan Zgrzyt (Kapitan Kuszników) i Szaman Morok (Szaman Cieni). Klan: Borgar Dwa Topory (Wojownik Klanu), Gundar Zza Tarczy (Kusznik Gór) i Ojciec Popielnik (Kapłan Kuźni). Bractwo: Koralin Strażnik Rafy (Trytoński Strażnik). Jaromir, Borgar i Gundar mają też nowe opisy. Statystyki i zdolności bez zmian.

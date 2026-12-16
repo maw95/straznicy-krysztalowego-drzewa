@@ -47,7 +47,7 @@ def main() -> None:
     boxes = [f.getchannel("A").point(lambda v: 255 if v > 8 else 0).filter(ImageFilter.MinFilter(7)).getbbox()
              for fs in clips.values() for f in fs]
     boxes = [b for b in boxes if b]
-    pad = 6
+    pad = int(os.environ.get("PAD", "6"))  # raise it when a thin blade at the edge gets cut off
     x0, y0 = max(0, min(b[0] for b in boxes) - pad), max(0, min(b[1] for b in boxes) - pad)
     x1, y1 = min(size, max(b[2] for b in boxes) + pad), min(size, max(b[3] for b in boxes) + pad)
     w, h = x1 - x0, y1 - y0

@@ -140,3 +140,9 @@ dużych, ok. 70 px dla małych (`bodyW`).
 - **Śmierć:** widoczny upadek albo pokonanie (nie siadanie ani kładzenie się); u maszyn i konstruktów widoczne ciężkie zniszczenie, kolos leży nieaktywny.
 - **Trafienie:** cofnięcie od ciosu z PRZODU (nie pochylanie do przodu, podskok ani potknięcie), spokojne i płynne, z powrotem do pozy „stoi”.
 - **Dźwięki:** dobierać do postaci (wiek, płeć, charakter), nie do „dziewczynki” czy „taniego” brzmienia.
+
+## Atak jedną ręką u postaci z dwiema broniami (16.12.2026, Łasica)
+
+- Z samego opisu model rusza **obiema** rękami (4 próby), także przy „only one arm moves”.
+- Działa: obraz pozy ciosu (Flare `medium`, edycja `stoi`: „change only one arm”, ramię po prawej stronie wyprostowane, reszta bez zmian; 4 CU), klip 1 s draft z `image` = stoi i `lastFrameImage` = poza (3 CU), a powrót to te same klatki od tyłu (ffmpeg, 0 CU). Klatki z rozmytym ostrzem pominąć (po wycięciu tła są fioletowe, a `despill_blue.py` kasuje je razem z ostrzem). Razem 7 CU.
+- Poza dla ramienia po lewej stronie (przy ogonie) nie wyszła (2 próby): nie ponawiać.

@@ -11247,6 +11247,60 @@
       "data": "2026-12-15",
       "ai": true,
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+    },
+    {
+      "id": "free/animacje-lasica-z-nozem",
+      "pliki": [
+        "public/assets/jednostki/lasica_z_nozem/anim.json",
+        "public/assets/jednostki/lasica_z_nozem/stoi.webp",
+        "public/assets/jednostki/lasica_z_nozem/martwy.webp",
+        "public/assets/jednostki/lasica_z_nozem/chod.webp",
+        "public/assets/jednostki/lasica_z_nozem/atak.webp",
+        "public/assets/jednostki/lasica_z_nozem/smierc.webp",
+        "public/assets/jednostki/lasica_z_nozem/trafienie.webp"
+      ],
+      "typ": "animowany sprite: Łasica Nożowniczka",
+      "opis": "Atak z trzech krótkich klipów między pozami kluczowymi (zamach, pchnięcie).",
+      "scenario_asset": {
+        "stoi": "asset_Sw9qrZQ8YBDLd9KCtGhQyBfG",
+        "chod": "asset_zRvq9izz9KvYPHYhJ2MaKBUT",
+        "smierc": "asset_g8y5DgrzBrfCvwQyiL9YnriM",
+        "trafienie": "asset_361KVYFnZ4VxVrBtMuiRFJV6",
+        "zamach": "asset_NEaYyyNe1s8f6ZTA9R6AWFfa",
+        "pchniecie": "asset_GP8nPDm6hkmkZKQfNnjvUs5J",
+        "atak1": "asset_3NfLgPPuVCPgB29kABhUft4A",
+        "atak2": "asset_hQzVk16S5BmYxbSa8B5TrLbU",
+        "atak3": "asset_ujJXT7gNNiTWruZ8NEpAhe3n"
+      },
+      "prompt": "Side view, locked static camera. (ruch) ... Plain solid blue background stays unchanged, no camera movement.",
+      "narzedzie": "Scenario + scripts/animacje/pack_unit.py",
+      "model": "model_openai-gpt-image-2-5-flare, model_pruna-p-video-2",
+      "data": "2026-12-16",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+    },
+    {
+      "id": "free/poprawki-dzwiekow-1612",
+      "pliki": [
+        "public/assets/dzwieki/jednostki/otterSmuggler_atak.mp3",
+        "public/assets/dzwieki/jednostki/otterSmuggler_smierc.mp3",
+        "public/assets/dzwieki/jednostki/weaselKnife_atak.mp3",
+        "public/assets/dzwieki/jednostki/weaselKnife_smierc.mp3"
+      ],
+      "typ": "nowe dźwięki Wydry Przemytniczki i Łasicy Nożowniczki (uwagi autora)",
+      "opis": "Śmierć Łasicy: pierwsza część dawnego dźwięku + upadek ciała.",
+      "scenario_asset": {
+        "otterSmuggler_atak": "asset_73obgYmdR2iUdG7gPgphYtdq",
+        "otterSmuggler_smierc": "asset_kVJdBmyqvkgJ3koSh9nZbEhF",
+        "weaselKnife_atak": "asset_sXKJM6x9rGKBv91esBmhkZoo",
+        "upadek": "asset_AALxGCT32hogQbWQswwqEgFJ"
+      },
+      "prompt": "Kusza; okrzyk bólu i upadek; świst i pchnięcie sztyletu; upadek ciała.",
+      "narzedzie": "Scenario + ffmpeg + scripts/assets/free_audio.py",
+      "model": "model_elevenlabs-sound-effects-v3",
+      "data": "2026-12-16",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
     }
   ]
 }
