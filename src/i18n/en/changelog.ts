@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Komputer nie zawiesza już bitwy, gdy zaplanował akcję na polu zajętym przez ukrytą jednostkę (miraż Cesarstwa, zakopana Królowa Skorpionów, ukryte jednostki): taka aktywność po prostu się kończy.":
+  "The computer no longer freezes a battle when it planned an action on a cell held by a hidden unit (a Desert Empire mirage, the buried Scorpion Queen, veiled units): that activation simply ends.",
   "Umarli, Szron, Cesarstwo i Rój mają muzykę ziemi i osady (po dwa utwory z wolnych licencji CC0); autorzy są w oknie „Autorzy”.":
   "The Dead, Frost, the Empire and the Swarm have music for their land and settlement (two tracks each, under free CC0 licences); the authors are in the Credits window.",
   "Królestwo Umarłych, Dwór Wiecznego Szronu, Pustynne Cesarstwo i Rój Puszczy mają własne areny z własnymi przeszkodami oraz własne kafle mapy (ziemia, baza, skarbiec, teren i obiekty), a ekran osady i tło mapy pokazują ich własne krajobrazy.":
