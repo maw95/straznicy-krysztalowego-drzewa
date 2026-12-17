@@ -30,14 +30,15 @@ def emblem(fid):
     d = np.sqrt(((a[..., :3] - cloth) ** 2).sum(-1))
     m = np.clip((d - 55) / 40, 0, 1) * (a[..., 3] / 255)
     yy, xx = np.mgrid[0:m.shape[0], 0:m.shape[1]]  # keep only the middle of the cloth: no frame corners, no cloth fringe
-    m *= (((xx - m.shape[1] / 2) / (m.shape[1] * .42)) ** 2 + ((yy - m.shape[0] * .52) / (m.shape[0] * .46)) ** 2 < 1)
+    rx, cy, ry = (.5, .5, .5) if fid == 'undead' else (.42, .52, .46)  # the barrow with its hanging lantern needs the whole height
+    m *= (((xx - m.shape[1] / 2) / (m.shape[1] * rx)) ** 2 + ((yy - m.shape[0] * cy) / (m.shape[0] * ry)) ** 2 < 1)
     out = np.dstack([a[..., :3], m * 255]).astype(np.uint8)
     im = Image.fromarray(out, 'RGBA')
     return im.crop(im.getchannel('A').getbbox())
 
 def paint(fid, debug=False):
     p = ROOT / f'public/assets/osady/town/{fid}/walls2.webp'
-    src = Image.open(io.BytesIO(subprocess.run(['git', 'show', f'HEAD:public/assets/osady/town/{fid}/walls2.webp'], cwd=ROOT, capture_output=True, check=True).stdout)).convert('RGBA')
+    src = Image.open(io.BytesIO(subprocess.run(['git', 'show', f'HEAD~1:public/assets/osady/town/{fid}/walls2.webp'], cwd=ROOT, capture_output=True, check=True).stdout)).convert('RGBA')
     im = src.copy(); em = emblem(fid)
     if debug:
         d = ImageDraw.Draw(im)
