@@ -8,7 +8,7 @@ import faction_frames
 from faction_frames import CREST_BOX, GREEN, OUT
 
 # target hue (PIL 0-255), saturation factor, brightness factor, brightness added (see faction_frames.recolour)
-SANDS = (30, 0.85, 1.65, 22)  # gold sand (the Covenant's green is at about 130)
+SANDS = (29, 0.7, 2.0, 50)  # gold sand (the Covenant's green is at about 130)
 CLANS_HUE, CLANS_SAT = 150, 0.20  # steel: a cold grey with a hint of blue
 
 
