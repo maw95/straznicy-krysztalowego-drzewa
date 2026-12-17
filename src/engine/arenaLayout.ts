@@ -142,16 +142,15 @@ export const WIDE_OBSTACLES: Record<ArenaId, ObstacleGroup[]> = {
     { art: 'thornbush', cells: [[7, 1]] },
     { art: 'boulders', cells: [[6, 7]] },
   ],
-  // Placeholder (docs/BACKLOG.md 2a): barrows in the mist want their own arena (mounds, crooked birches, stone lanterns); until then the pictures of Przymierze, rearranged.
   undead: [
-    { art: 'wall', cells: [[3, 1], [4, 1]] },
-    { art: 'ridge', cells: [[8, 6], [8, 7]] },
-    { art: 'log', cells: [[5, 4], [6, 4]] },
-    { art: 'statue', cells: [[9, 2]] },
-    { art: 'ruin', cells: [[3, 6]] },
-    { art: 'boulders', cells: [[10, 5]] },
-    { art: 'pine', cells: [[7, 1]] },
-    { art: 'brambles', cells: [[6, 7]] },
+    { art: 'lanternwall', cells: [[3, 1], [4, 1]] },
+    { art: 'barrowmound', cells: [[8, 6], [8, 7]] },
+    { art: 'fallengraves', cells: [[5, 4], [6, 4]] },
+    { art: 'stonelantern', cells: [[9, 2]] },
+    { art: 'bellpost', cells: [[3, 6]] },
+    { art: 'cagelantern', cells: [[10, 5]] },
+    { art: 'crookedbirch', cells: [[7, 1]] },
+    { art: 'angelstatue', cells: [[6, 7]] },
   ],
   // A mountain pass with statues of the ancestors and a stone bridge: a rock wall, granite, ancestors, an ore cart, an anvil, scree and a brazier (public/assets/arena/cyfrowa).
   clans: [
@@ -164,15 +163,15 @@ export const WIDE_OBSTACLES: Record<ArenaId, ObstacleGroup[]> = {
     { art: 'scree', cells: [[5, 3], [6, 3]] },
     { art: 'brazier', cells: [[7, 1]] },
   ],
-  // Placeholder (docs/BACKLOG.md 2a): a frozen lake with snowy firs and spikes of ice; until then the pictures of Przymierze and Horda, rearranged.
+  // The frozen lake: ice wall, frozen logs, snowdrift ridge, snow-laden spruce, ice spikes, a frozen statue and a silver bell post (public/assets/arena/cyfrowa).
   frost: [
-    { art: 'pine', cells: [[3, 2], [4, 2]] },
-    { art: 'crystals', cells: [[8, 5], [8, 6]] },
-    { art: 'spires', cells: [[6, 3]] },
-    { art: 'boulders', cells: [[10, 2]] },
-    { art: 'statue', cells: [[3, 6]] },
-    { art: 'ruin', cells: [[9, 7]] },
-    { art: 'brambles', cells: [[6, 7]] },
+    { art: 'icewall', cells: [[3, 2], [4, 2]] },
+    { art: 'frozenlogs', cells: [[8, 5], [8, 6]] },
+    { art: 'icespikes', cells: [[6, 3]] },
+    { art: 'snowspruce', cells: [[10, 2]] },
+    { art: 'frozenstatue', cells: [[3, 6]] },
+    { art: 'bellpost', cells: [[9, 7]] },
+    { art: 'driftridge', cells: [[6, 7]] },
   ],
   // A forest camp by a ruined watermill: a felled oak with stakes, a supply wagon, barrels, a palisade, millstones, firewood and a campfire (public/assets/arena/cyfrowa).
   free: [
@@ -184,25 +183,24 @@ export const WIDE_OBSTACLES: Record<ArenaId, ObstacleGroup[]> = {
     { art: 'woodpile', cells: [[6, 3]] },
     { art: 'campfire', cells: [[6, 7]] },
   ],
-  // Placeholder (docs/BACKLOG.md 2a): an oasis with ruined columns, dunes (boulders) and dry palms until the arena of its own is painted.
   sands: [
-    { art: 'ruin', cells: [[4, 1], [5, 1]] },
-    { art: 'statue', cells: [[8, 5], [8, 6]] },
-    { art: 'ruin', cells: [[3, 4]] },
-    { art: 'deadtree', cells: [[9, 2]] },
-    { art: 'boulders', cells: [[10, 7]] },
-    { art: 'boulders', cells: [[6, 3]] },
-    { art: 'deadtree', cells: [[6, 7]] },
+    { art: 'columnrow', cells: [[4, 1], [5, 1]] },
+    { art: 'hieroglyphwall', cells: [[8, 5], [8, 6]] },
+    { art: 'palm', cells: [[3, 4]] },
+    { art: 'obelisk', cells: [[9, 2]] },
+    { art: 'pharaohhead', cells: [[10, 7]] },
+    { art: 'dune', cells: [[6, 3]] },
+    { art: 'claywater', cells: [[6, 7]] },
   ],
-  // Placeholder (docs/BACKLOG.md 2a): a cave under old roots (dead trees for the roots, boulders, brambles for the mushrooms) until the arena of its own is painted.
+  // A cavern under the roots: a root wall, a fallen mushroom trunk, a ridge of giant mushrooms, a toadstool, spore pods, a beetle-shell mound and an anthill (public/assets/arena/cyfrowa).
   swarm: [
-    { art: 'deadtree', cells: [[4, 1], [5, 1]] },
-    { art: 'boulders', cells: [[8, 5], [8, 6]] },
-    { art: 'brambles', cells: [[3, 4]] },
-    { art: 'deadtree', cells: [[9, 2]] },
-    { art: 'brambles', cells: [[10, 7]] },
-    { art: 'boulders', cells: [[6, 3]] },
-    { art: 'log', cells: [[6, 7]] },
+    { art: 'rootwall', cells: [[4, 1], [5, 1]] },
+    { art: 'mushtrunk', cells: [[8, 5], [8, 6]] },
+    { art: 'toadstool', cells: [[3, 4]] },
+    { art: 'anthill', cells: [[9, 2]] },
+    { art: 'sporepods', cells: [[10, 7]] },
+    { art: 'capridge', cells: [[6, 3]] },
+    { art: 'beetleshell', cells: [[6, 7]] },
   ],
   // A beach by the reef at low tide: reef ledges, a wreck, a drying net, a sea stack, driftwood, a tide pool and kelp (public/assets/arena/cyfrowa).
   tides: [

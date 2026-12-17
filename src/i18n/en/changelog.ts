@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Królestwo Umarłych, Dwór Wiecznego Szronu, Pustynne Cesarstwo i Rój Puszczy mają własne areny z własnymi przeszkodami oraz własne kafle mapy (ziemia, baza, skarbiec, teren i obiekty), a ekran osady i tło mapy pokazują ich własne krajobrazy.":
+  "The Barrow Kingdom, the Court of Everfrost, the Desert Empire and the Forest Swarm have their own arenas with their own obstacles and their own map tiles (land, base, treasury, terrain and objects), and the settlement screen and the map backdrop show their own landscapes.",
   "Pustynne Cesarstwo i Rój Puszczy mają na planszy własne figury z animacjami chodu lub lotu, ataku i śmierci (wszystkie 38 postaci); trafienie pokazuje odrzut, a Lamassu atakuje wypadem zamiast osobnej animacji.":
   "The Desert Empire and the Forest Swarm have their own figures on the board with walking or flying, attack and death animations (all 38 characters); a hit shows a recoil, and the Lamassu attacks with a lunge instead of a clip of its own.",
   "Królestwo Umarłych i Dwór Wiecznego Szronu mają na planszy własne figury z animacjami chodu lub lotu, ataku i śmierci (wszystkie 38 postaci); trafienie pokazuje odrzut. Stary Gradowy i Chochlik Szronu atakują bez osobnej animacji (zamiast niej wypad).":
