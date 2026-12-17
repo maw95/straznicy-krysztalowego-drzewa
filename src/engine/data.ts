@@ -1035,17 +1035,27 @@ export const ARENA_RULES: { firstPicker: 'random' | TeamId; extraPicks: Record<F
   extraOffer: { dawn: 0, horde: 1, herds: 0, undead: 0, clans: 0, frost: 0, free: 0, sands: 0, swarm: 0, tides: 0 },
   /**
    * Digital arena only: Życie and Atak a faction's heroes and supports have on top of their cards, so that the factions beyond the first two
-   * keep up (the adventure's numbers are in factionBonus.ts). Found with scripts/sim/arena-frakcje.ts.
+   * keep up (all eight: retuned 18.12.2026 with scripts/sim/tuneArena.ts) (the adventure's numbers are in factionBonus.ts). Found with scripts/sim/arena-frakcje.ts.
    */
   bonus: {
     3: {
       herds: { hero: { hp: 1, attack: 0 }, support: { hp: 0, attack: 0 } },
+      undead: { hero: { hp: 0, attack: 0 }, support: { hp: 0, attack: 0 } },
       clans: { hero: { hp: 1, attack: 0 }, support: { hp: 0, attack: -1 } },
+      frost: { hero: { hp: -2, attack: 0 }, support: { hp: 0, attack: 0 } },
+      free: { hero: { hp: 0, attack: 0 }, support: { hp: 1, attack: 0 } },
+      sands: { hero: { hp: 1, attack: 0 }, support: { hp: 0, attack: 0 } },
+      swarm: { hero: { hp: 1, attack: 0 }, support: { hp: 2, attack: 0 } },
       tides: { hero: { hp: 1, attack: 0 }, support: { hp: 1, attack: 1 } },
     },
     6: {
       herds: { hero: { hp: 0, attack: 0 }, support: { hp: 1, attack: 2 } },
-      clans: { hero: { hp: -4, attack: 0 }, support: { hp: 1, attack: 0 } },
+      undead: { hero: { hp: 0, attack: 0 }, support: { hp: -2, attack: 0 } },
+      clans: { hero: { hp: -4, attack: 0 }, support: { hp: 0, attack: 0 } },
+      frost: { hero: { hp: 0, attack: 0 }, support: { hp: 0, attack: -1 } },
+      free: { hero: { hp: 0, attack: 0 }, support: { hp: 4, attack: 0 } },
+      sands: { hero: { hp: 0, attack: 0 }, support: { hp: 4, attack: 1 } },
+      swarm: { hero: { hp: 0, attack: 0 }, support: { hp: 5, attack: 0 } },
       tides: { hero: { hp: 5, attack: 0 }, support: { hp: 1, attack: 2 } },
     },
   },

@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Arena: premie do Życia i Ataku wyrównują teraz wszystkie dziesięć frakcji (3 na 3 w przedziale ok. 44–54%, 6 na 6 ok. 39–60%).":
+  "Arena: the bonuses to Health and Attack now even out all ten factions (3 on 3 about 44–54%, 6 on 6 about 39–60%).",
   "Komputer nie zawiesza już bitwy, gdy zaplanował akcję na polu zajętym przez ukrytą jednostkę (miraż Cesarstwa, zakopana Królowa Skorpionów, ukryte jednostki): taka aktywność po prostu się kończy.":
   "The computer no longer freezes a battle when it planned an action on a cell held by a hidden unit (a Desert Empire mirage, the buried Scorpion Queen, veiled units): that activation simply ends.",
   "Umarli, Szron, Cesarstwo i Rój mają muzykę ziemi i osady (po dwa utwory z wolnych licencji CC0); autorzy są w oknie „Autorzy”.":

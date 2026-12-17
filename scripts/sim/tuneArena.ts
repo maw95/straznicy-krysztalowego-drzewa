@@ -14,7 +14,7 @@ type Bonus = Record<string, Record<'hero' | 'support', { hp: number; attack: num
 const size = process.argv[2] === '6' ? '6' : '3';
 const games = Number(process.argv[3] ?? 150);
 const seconds = Number(process.argv[4] ?? 170);
-const free = ['herds', 'clans', 'tides'];
+const free = ['herds', 'undead', 'clans', 'frost', 'free', 'sands', 'swarm', 'tides'];
 const LIMITS = { hp: [-4, 8], attack: [-2, 3] } as const;
 const sim = fileURLToPath(new URL('./arena-frakcje.ts', import.meta.url));
 const file = `.tmp/sim/arena-bonus-${size}.json`;

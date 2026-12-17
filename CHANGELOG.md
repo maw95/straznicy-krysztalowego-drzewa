@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Arena: premie do Życia i Ataku wyrównują teraz wszystkie dziesięć frakcji (3 na 3 w przedziale ok. 44–54%, 6 na 6 ok. 39–60%).
 - Komputer nie zawiesza już bitwy, gdy zaplanował akcję na polu zajętym przez ukrytą jednostkę (miraż Cesarstwa, zakopana Królowa Skorpionów, ukryte jednostki): taka aktywność po prostu się kończy.
 - Umarli, Szron, Cesarstwo i Rój mają muzykę ziemi i osady (po dwa utwory z wolnych licencji CC0); autorzy są w oknie „Autorzy”.
 - Królestwo Umarłych, Dwór Wiecznego Szronu, Pustynne Cesarstwo i Rój Puszczy mają własne areny z własnymi przeszkodami oraz własne kafle mapy (ziemia, baza, skarbiec, teren i obiekty), a ekran osady i tło mapy pokazują ich własne krajobrazy.
