@@ -73,7 +73,7 @@ export const SPRITES: Record<string, SpriteSpec> = {
   kraken: { dir: 'jednostki/kraken', box: [184, 144] as const, speed: { atak: 1.5, smierc: 1.5, trafienie: 1.4 } },
   // Levels 5 and 6 (15.11): static stand-ins made by scripts/assets/figurki_statyczne.py: a standing and a lying picture, no clips yet
   // (the unit glides, its blow lands at once, a hit is a shake). The clips are on the list in docs/BACKLOG.md, section 2a.
-  dawnKnight: { dir: 'jednostki/rycerz_switu', box: [70, 104] as const, speed: {} },
+  dawnKnight: { dir: 'jednostki/rycerz_switu', box: [70, 104] as const, recoil: true, speed: {} },
   dawnHuntress: { dir: 'jednostki/lowczyni_gaju', box: [70, 100] as const, speed: {} },
   dawnSage: { dir: 'jednostki/medrzec_gaju', box: [70, 104] as const, speed: {} },
   hordeWarlord: { dir: 'jednostki/wodz_hordy', box: [80, 104] as const, speed: {} },

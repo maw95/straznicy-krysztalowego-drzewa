@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Jaromir Setna Próba ma na planszy tarczę (jak na portrecie), nowe figury i mocniejszą animację ataku: zamach mieczem na wysokości piersi z uniesioną tarczą.":
+  "Jaromir the Hundredth Trial now carries his shield on the board (as in the portrait), with new figures and a stronger attack animation: a sword swing at chest height with the shield raised.",
   "Pustynne Cesarstwo: Sfinks Strażnik jest teraz całym sfinksem (lwie ciało, skrzydła, ludzka twarz), Dżin Wezyr wyraźnie dżinem z dymnym ogonem i magią piasku, Królowa Skorpionów hybrydą kobiety i skorpiona, a Mangusta Faraona jest sama na portrecie (bez kobry).":
   "Desert Empire: the Sphinx Warden is now a whole sphinx (lion's body, wings, human face), the Djinn Vizier clearly a djinn with a smoke tail and sand magic, the Scorpion Queen a hybrid of woman and scorpion, and the Pharaoh's Mongoose is alone in its portrait (no cobra).",
   "Herszt Minotaurów na planszy nie jest już czerwony jak z filtra: kolory figury są stonowane do ciemnego żelaza i brązu, jak na portrecie.":

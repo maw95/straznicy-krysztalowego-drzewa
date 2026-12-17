@@ -12318,6 +12318,29 @@
       "data": "2026-12-17",
       "ai": true,
       "licencja": "wygenerowane AI w Scenario, użycie komercyjne wg warunków Scenario"
+    },
+    {
+      "id": "jednostki/rycerz_switu-1712",
+      "pliki": [
+        "public/assets/jednostki/rycerz_switu/stoi.webp",
+        "public/assets/jednostki/rycerz_switu/martwy.webp",
+        "public/assets/jednostki/rycerz_switu/chod.webp",
+        "public/assets/jednostki/rycerz_switu/atak.webp",
+        "public/assets/jednostki/rycerz_switu/smierc.webp"
+      ],
+      "typ": "nowe sprite'y Jaromira Setnej Próby z tarczą (jak na portrecie), nowa animacja ataku; trafienie w kodzie",
+      "scenario_asset": {
+        "stoi": "asset_YB61gvqGsMzDR5RD5dyfZAe1",
+        "chod": "asset_2AQm99qnnyE1K2nwM4pfMwNx",
+        "atak": "asset_6yzUs3XjdBRvzhbqaXPUKHvQ",
+        "smierc": "asset_CkhDPmSV693dMA2dPdG6m8nQ"
+      },
+      "prompt": "Use the reference image only for the character design (...elf knight, gold-and-green leaf plate armour, green cloak, long sword and a large green shield with a golden tree). Full-body game sprite, strict side view, facing right, sword in right hand, large shield on left arm, plain blue background (#0000FF). Clips: walk, sword swing at chest height with the shield raised, fall face down.",
+      "narzedzie": "Scenario + scripts/animacje/pack_unit.py + shrink_unit.py",
+      "model": "model_openai-gpt-image-2-5-flare (high, 1024²) + model_pruna-p-video-2 (draft)",
+      "data": "2026-12-17",
+      "ai": true,
+      "licencja": "wygenerowane AI w Scenario, użycie komercyjne wg warunków Scenario"
     }
   ]
 }
