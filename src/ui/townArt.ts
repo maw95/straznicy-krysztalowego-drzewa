@@ -17,6 +17,14 @@ const SLOTS = {
 
 export type TownSlot = keyof typeof SLOTS;
 
+/** Lands with a layout of their own (scripts/assets/town_art.py, LAND_SLOTS): the boxes overlap a little, the layers keep to their own building. */
+const LAND_SLOTS: Partial<Record<FactionId, Partial<Record<TownSlot, readonly number[]>>>> = {
+  herds: { magic: [180, 79, 430, 369], unique1: [564, 129, 788, 351], council: [859, 83, 1189, 407], unique3: [1341, 196, 1568, 418], unique2: [1691, 259, 1915, 456],
+    tavern: [708, 327, 890, 504], hospital: [370, 328, 613, 562], spark: [1771, 432, 1957, 620], forge: [1167, 316, 1413, 561], 'dwelling-6': [1466, 384, 1728, 639],
+    'dwelling-4': [110, 559, 299, 793], 'dwelling-2': [417, 576, 607, 765], treasury: [658, 505, 939, 772], barracks: [964, 413, 1331, 769], 'dwelling-3': [1323, 595, 1543, 793],
+    'dwelling-5': [47, 374, 280, 600], market: [1630, 538, 1892, 792] },
+};
+
 /** Lands whose level-2 wall is taller than the slot: the y its picture starts at. Only the slot itself takes clicks. */
 const TALL_WALLS: Partial<Record<FactionId, number>> = { herds: 560 };
 
@@ -28,9 +36,11 @@ export const tallWallStyle = (land: FactionId, level: number) => {
 };
 
 /** Where a slot lies on the stage, in percent. */
-export const slotStyle = (slot: TownSlot) => {
-  const [x0, y0, x1, y1] = SLOTS[slot];
-  return { left: `${x0 / 20.48}%`, top: `${y0 / 9.6}%`, width: `${(x1 - x0) / 20.48}%`, height: `${(y1 - y0) / 9.6}%`, zIndex: y1 };
+export const slotStyle = (slot: TownSlot, land?: FactionId) => {
+  const [x0, y0, x1, y1] = (land && LAND_SLOTS[land]?.[slot]) || SLOTS[slot];
+  // the forge stands over the barracks' upper right corner: the barracks give that corner up, so a click there reaches the forge
+  const clipPath = land === 'herds' && slot === 'barracks' ? 'polygon(0 0, 66% 0, 66% 24%, 100% 24%, 100% 100%, 0 100%)' : undefined;
+  return { clipPath, left: `${x0 / 20.48}%`, top: `${y0 / 9.6}%`, width: `${(x1 - x0) / 20.48}%`, height: `${(y1 - y0) / 9.6}%`, zIndex: y1 };
 };
 
 /** The slot of a faction's own building: its three stand in the same three places in every town. */

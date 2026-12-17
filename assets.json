@@ -11710,12 +11710,12 @@
       "narzedzie": "Scenario + scripts/assets/town_art.py (kolaż i cięcie warstw lokalnie)",
       "model": "GPT Image 2.6 Flare, 2048x960, medium",
       "scenario_asset": {
-        "pusta": "asset_9EPA7ecoDozTnn6Je8KQ6KU4",
-        "komplet": "asset_RCCFi3d7mbRssYqtKNhq7bfD",
-        "warianty": "asset_t3byzriWMoKYMmNBvKsPd7YP",
+        "pusta": "asset_JDwE99x1VDsgdx1XSsJJPQXB",
+        "komplet": "asset_7v9rY4SkjCw47Kd9JF9YrWcm",
+        "warianty": "asset_qRCsDk8keWX3AKivhcpHe7D9",
         "mur": "asset_1SzDpaPb4fQBSzrQeCJDmf2n"
       },
-      "prompt": "Pusta: przemalowanie krainy frakcji ze ścieżkami, bez budynków. Komplet i warianty: przemalowanie kolażu obecnych obrazków budynków na pustej osadzie tak, by stały się częścią obrazu (układ bez zmian, naturalne podłoże i cienie). Wysoki mur (17.12): przemalowanie dolnej krawędzi kompletu na palisadę z bramą i dwiema wieżami według obrazu z pilota, proporce ochrowe i beżowe.",
+      "prompt": "Pusta: przemalowanie krainy frakcji ze ścieżkami, bez budynków. Komplet i warianty: przemalowanie kolażu obecnych obrazków budynków na pustej osadzie tak, by stały się częścią obrazu (układ bez zmian, naturalne podłoże i cienie). Wysoki mur (17.12): przemalowanie dolnej krawędzi kompletu na palisadę z bramą i dwiema wieżami według obrazu z pilota, proporce ochrowe i beżowe. Układ z pilota (17.12): pusta osada = pilot bez budynków, komplet i warianty = przemalowanie kolażu na niej.",
       "data": "2026-12-17",
       "ai": true,
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"

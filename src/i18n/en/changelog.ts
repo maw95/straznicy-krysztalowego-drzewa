@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Osada Stad ma nowy układ budynków: stoją na gruncie w terenie, bez „wiszących” w górnym rzędzie.": "The Wild Herd settlement has a new building layout: the buildings stand on the ground, none hover in the top row.",
   "Obraz osady nie rozmywa się już i nie ciemnieje pod drzewkiem budowy i koszarami ani po bokach szerokiego ekranu.": "The settlement picture no longer blurs or darkens behind the building tree and the barracks, or at the sides of a wide screen.",
   "Osada Stad ma wysoką palisadę z bramą, wieżami i ochrowymi proporcami, a jej obraz żywsze kolory i ostrzejsze budynki.": "The Wild Herd settlement has a tall palisade with a gate, towers and ochre banners, and its picture has livelier colours and sharper buildings.",
   "Ekrany osad są jaśniejsze: zniknęło przyciemnienie od brzegów i u góry obrazu.": "Settlement screens are brighter: the darkening at the edges and the top of the picture is gone.",

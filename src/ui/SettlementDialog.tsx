@@ -588,7 +588,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
   );
   // The town is one painting: each building is its own layer in a fixed slot; a building painted for another land (a conqueror's own) stands there as a picture.
   const layer = (name: string) => `osady/town/${landRace}/${name}.webp`;
-  const placed = (slot: TownSlot, own: string | null, picture: string, level = 1) => ({ className: `settlement-bld${own ? '' : ' loose'}`, style: slotStyle(slot), img: <img src={asset(own ?? picture)} alt="" className="settlement-pic" style={own && slot === 'walls' ? tallWallStyle(landRace, level) : undefined} /> });
+  const placed = (slot: TownSlot, own: string | null, picture: string, level = 1) => ({ className: `settlement-bld${own ? '' : ' loose'}`, style: slotStyle(slot, landRace), img: <img src={asset(own ?? picture)} alt="" className="settlement-pic" style={own && slot === 'walls' ? tallWallStyle(landRace, level) : undefined} /> });
   const buildingPlace = (b: BuildingId, level: number) => {
     const owner = UNIQUE_OWNER[b];
     const slot: TownSlot = owner ? uniqueSlot(owner, b) : (b as TownSlot);

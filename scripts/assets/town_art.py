@@ -30,7 +30,34 @@ SLOTS = {
     'dwelling-4': (30, 575, 330, 778), 'dwelling-2': (340, 575, 640, 778), 'treasury': (650, 575, 950, 778),
     'barracks': (960, 440, 1430, 778), 'dwelling-3': (1440, 575, 1710, 778), 'market': (1720, 575, 2030, 778),
 }
+# Lands with their own layout (the author's pilot): slot -> (centre x %, bottom y %, height %) of its picture, and the box cut for it.
+# Must match LAND_SLOTS in src/ui/townArt.ts.
+PLACE = {'herds': {'magic': (15, 38, 28.8), 'unique1': (33, 36, 21.6), 'council': (50, 42, 32.4), 'unique3': (71, 43, 21.6), 'unique2': (88, 47, 19), 'tavern': (39, 52, 17),
+    'hospital': (24, 58, 22.8), 'spark': (91, 64, 18), 'forge': (63, 58, 24), 'dwelling-6': (78, 66, 25), 'dwelling-4': (10, 82, 22.8), 'dwelling-2': (25, 79, 18),
+    'treasury': (39, 80, 26.4), 'barracks': (56, 80, 36), 'dwelling-3': (70, 82, 19), 'dwelling-5': (8, 62, 22), 'market': (86, 82, 25)}}
+LAND_SLOTS = {'herds': {'magic': (180, 79, 430, 369), 'unique1': (564, 129, 788, 351), 'council': (859, 83, 1189, 407), 'unique3': (1341, 196, 1568, 418), 'unique2': (1691, 259, 1915, 456),
+    'tavern': (708, 327, 890, 504), 'hospital': (370, 328, 613, 562), 'spark': (1771, 432, 1957, 620), 'forge': (1167, 316, 1413, 561), 'dwelling-6': (1466, 384, 1728, 639),
+    'dwelling-4': (110, 559, 299, 793), 'dwelling-2': (417, 576, 607, 765), 'treasury': (658, 505, 939, 772), 'barracks': (964, 413, 1331, 769), 'dwelling-3': (1323, 595, 1543, 793),
+    'dwelling-5': (47, 374, 280, 600), 'market': (1630, 538, 1892, 792)}}
 LEVELLED = ['barracks', 'market', 'hospital', 'forge', 'magic', 'treasury']
+
+
+def slots_of(f: str) -> dict:
+    return LAND_SLOTS.get(f, SLOTS)
+
+
+def placed_sprite(f: str, slot: str, name: str) -> tuple[Image.Image, tuple[int, int]]:
+    """The sprite scaled and positioned in its slot: by the land's own placement, or fitted into the slot box."""
+    s = Image.open(ART / f'{name}.webp').convert('RGBA')
+    if f in PLACE:
+        cx, by, h = PLACE[f][slot]
+        hh = round(h / 100 * H)
+        s = s.resize((round(s.width * hh / s.height), hh), Image.LANCZOS)
+        return s, (round(cx / 100 * W - s.width / 2), round(by / 100 * H - hh))
+    x0, y0, x1, y1 = SLOTS[slot]
+    k = min(0.95 * (y1 - y0) / s.height, 0.92 * (x1 - x0) / s.width)
+    s = s.resize((round(s.width * k), round(s.height * k)), Image.LANCZOS)
+    return s, ((x0 + x1 - s.width) // 2, y1 - 6 - s.height)
 
 
 def sprite_names(f: str, variant: str) -> dict[str, tuple[str, str]]:
@@ -59,11 +86,8 @@ def compose(f: str) -> None:
     for variant in 'ab':
         im = base.copy()
         for slot, (_, name) in sprite_names(f, variant).items():
-            x0, y0, x1, y1 = SLOTS[slot]
-            s = Image.open(ART / f'{name}.webp').convert('RGBA')
-            k = min(0.95 * (y1 - y0) / s.height, 0.92 * (x1 - x0) / s.width)
-            s = s.resize((round(s.width * k), round(s.height * k)), Image.LANCZOS)
-            im.alpha_composite(s, ((x0 + x1 - s.width) // 2, y1 - 6 - s.height))
+            s, at = placed_sprite(f, slot, name)
+            im.alpha_composite(s, at)
         wall = Image.open(ART / f'{f}_walls{2 if variant == "a" else 1}.webp').convert('RGBA')
         wall = wall.resize((W, round(wall.height * W / wall.width)), Image.LANCZOS)
         layer = Image.new('RGBA', (W, H))
@@ -132,10 +156,17 @@ def layers(f: str) -> None:
     for variant in 'ab':
         painted = load(f, variant, base)
         scene = base.copy()
-        todo = [(key, SLOTS[slot]) for slot, (key, _) in sprite_names(f, variant).items()]
-        todo.append((f'walls{2 if variant == "a" else 1}', (0, WALL_TOP, W, H)))
-        for key, box in todo:
+        todo = [(key, slots_of(f)[slot], slot, name) for slot, (key, name) in sprite_names(f, variant).items()]
+        todo.append((f'walls{2 if variant == "a" else 1}', (0, WALL_TOP, W, H), None, None))
+        for key, box, slot, name in todo:
             alpha = mask_of(base, painted, box)
+            if f in PLACE and slot:
+                # the boxes of this layout overlap: a layer keeps only what lies near its own building, so a neighbour never leaves a ghost
+                sprite, at = placed_sprite(f, slot, name)
+                sil = Image.new('L', (W, H))
+                sil.paste(sprite.getchannel('A').point(lambda v: 255 if v > 40 else 0), at)
+                sil = sil.filter(ImageFilter.MaxFilter(35)).filter(ImageFilter.GaussianBlur(6)).crop(box)
+                alpha = ImageChops.multiply(alpha, sil)
             if key.startswith('walls'):
                 # the wall runs off the picture: only its upper edge is soft
                 fade = Image.new('L', alpha.size, 255)
@@ -146,7 +177,7 @@ def layers(f: str) -> None:
             layer.save(out / f'{key}.webp', quality=86, method=6)
             scene.paste(layer, box[:2], layer)
         previews.append(scene)
-    if f in TALL_WALLS:
+    if f in TALL_WALLS and (SRC / f / 'wall.png').exists() and not (SRC / f / 'keep_wall').exists():
         tall_wall(f, 'a')
     sheet = Image.new('RGB', (W, 2 * H))
     for i, p in enumerate(previews):
