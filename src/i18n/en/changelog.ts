@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Trzej główni bohaterowie Hordy (Wódz Gniewosz, Kapitan Zgrzyt, Szaman Morok) mają nowe, stonowane ilustracje i portrety w stylu Procarza i Mantykory; Szczurołak nie jest już ucięty, a Piekielny Ogar, Herszt Minotaurów, Wiwerna Cienia i Behemot są trochę dalej w kadrze.":
+  "The Horde's three main heroes (Warlord Gniewosz, Captain Zgrzyt, the Shaman Morok) have new, more subdued illustrations and portraits in the style of the Slinger and the Manticore; the Ratman is no longer cut off, and the Hellhound, the Minotaur Chief, the Shadow Wyvern and the Behemoth sit a little farther back in the frame.",
   "Brama w murze Żelaznego Klanu ma dokończone wieże z kopułkami i wieniec z klejnotem (była ucięta od góry), a koszary i kuźnia Klanu stoją tak, żeby jak najmniej się z nią nakładać.":
   "The gate in the Iron Clan's wall now has its towers with domes and the jewelled crown finished (it was cut off at the top), and the Clan's barracks and forge stand so that they overlap it as little as possible.",
   "Na murach osad (poziom 2) proporce niosą teraz godła własnych frakcji, wyhaftowane w tkaninę w barwach frakcji: rogi Stada, lis Kompanii, drzewo Przymierza, hełm Hordy, młot z kowadłem Klanu, trójząb z muszlą Przypływu, kurhan Umarłych, koronę Szronu, oko Piasków i grzyb Roju.":

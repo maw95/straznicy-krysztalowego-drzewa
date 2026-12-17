@@ -15,7 +15,7 @@ SMALL = 96  # height of the art copy used for matching
 # units whose portrait is simply the whole art (boar, dawnOwl, dawnPhoenix, doomBehemoth, dryadArcher, goblinShaman, hellhound, minotaurChief, ratman) need no entry. Units whose card art is still the grey 'ZASTĘPCZA GRAFIKA' plate (backlog 2a) have none:
 # re-run this script (and fill this table) when their real art arrives.
 MANUAL = {
-    'hedgehog': (.68, .55, .86), 'shadowWyvern': (.62, .5, .9), 'silverFox': (.6, .5, .88),
+    'hedgehog': (.68, .55, .86), 'silverFox': (.6, .5, .88),
     # Tides portraits re-framed by hand on 25.11 (the author: closer, centred); portraits cut from the art with these boxes.
     'sirenSinger': (0.45, 0.3, 0.552),
     'seaSerpent': (0.53, 0.4, 0.65),

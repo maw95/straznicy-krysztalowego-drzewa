@@ -2,7 +2,7 @@
 The square takes `ZOOM` of the art's width (1.0 = the whole width) centred on `cx`; where the scaled strip is lower than the square, the empty top and bottom are
 filled with the same picture blurred and darkened, and the strip's edges are feathered into it (no distortion, no black bars).
 The dark ones get a little more light and colour ("slightly more vivid", only a bit).
-Usage: python3 scripts/assets/horde_portraits.py [outdir]   (default: public/assets/cards/portraits, overwrites)"""
+Usage: python3 scripts/assets/horde_portraits.py [outdir] [unit ...]   (default: public/assets/cards/portraits, overwrites; with unit names only those are cut)"""
 import sys
 from PIL import Image, ImageEnhance, ImageFilter
 
@@ -17,10 +17,19 @@ CROPS = {
     'caveTroll': (0.72, 0.46, 0.5, 1.0, 1.0),
     'caveSpider': (0.95, 0.45, 0.5, 1.0, 1.0),
     'shadowBat': (1.0, 0.57, 0.5, 1.0, 1.0),
+    # 17.12: the three Horde heroes redrawn in the Slinger's style, and the Ratman, Hellhound, Minotaur, Wyvern and Behemoth zoomed out a little (new 640x442 art).
+    'hordeWarlord': (0.76, 0.47, 0.4, 1.0, 1.0),
+    'hordeCrossbow': (0.7, 0.5, 0.42, 1.0, 1.0),
+    'hordeShadow': (0.72, 0.5, 0.42, 1.0, 1.0),
+    'ratman': (0.85, 0.52, 0.5, 1.0, 1.0),
+    'hellhound': (0.95, 0.5, 0.5, 1.0, 1.0),
+    'minotaurChief': (0.85, 0.45, 0.5, 1.0, 1.0),
+    'shadowWyvern': (0.95, 0.55, 0.5, 1.0, 1.0),
+    'doomBehemoth': (0.85, 0.45, 0.52, 1.0, 1.0),
 }
 # Kept as in the first version of the portraits (commit before ff45b0e): the author liked that framing; only light and colour are lifted.
 # unit: (brightness, colour)
-FIRST_FRAMING = {'ratman': (1.30, 1.15), 'hellhound': (1.35, 1.15), 'minotaurChief': (1.30, 1.15)}
+FIRST_FRAMING: dict = {}  # (the Ratman, Hellhound and Minotaur have their own new art since 17.12)
 FIRST_REV = 'ff45b0e^'
 S = 256
 
@@ -62,6 +71,9 @@ def crop_square(art: Image.Image, side: float, cx: float, cy: float) -> Image.Im
 if __name__ == '__main__':
     import io, subprocess
     out = sys.argv[1] if len(sys.argv) > 1 else 'public/assets/cards/portraits'
+    only = set(sys.argv[2:])
+    UNITS = {k: v for k, v in UNITS.items() if not only or k in only}
+    CROPS = {k: v for k, v in CROPS.items() if not only or k in only}
     for name, (zoom, cx, bright, colour) in UNITS.items():
         art = Image.open(f'public/assets/cards/art/{name}.jpg').convert('RGB')
         img = ImageEnhance.Color(ImageEnhance.Brightness(portrait(art, zoom, cx)).enhance(bright)).enhance(colour)

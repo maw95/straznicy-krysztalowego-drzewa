@@ -40,7 +40,7 @@ const cardShots = async (f: FactionId) => {
   const g = await openGame('cards=goldDragon&w=200', { scale: 1 });
   try {
     for (const u of units(f)) {
-      await g.page.goto(`http://localhost:5180/?cards=${u.id}&w=420`);
+      await g.page.goto(`http://localhost:5180/?cards=${u.id}&w=420&digital=1`);
       const card = g.page.locator('.card-sheen').first();
       await card.waitFor({ timeout: 30000 });
       await g.page.evaluate(() => Promise.all([...document.images].map((i) => (i.complete ? null : new Promise((ok) => (i.onload = i.onerror = ok))))));

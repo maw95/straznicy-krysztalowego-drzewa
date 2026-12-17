@@ -12217,6 +12217,35 @@
       "data": "2026-12-17",
       "ai": true,
       "licencja": "własna, pochodna od murów i herbów (Scenario, plan płatny: pełna licencja komercyjna bez tantiem)"
+    },
+    {
+      "id": "karty/horda-bohaterowie-i-oddalone-1712",
+      "pliki": [
+        "public/assets/cards/art/hordeWarlord.jpg",
+        "public/assets/cards/portraits/hordeWarlord.jpg",
+        "public/assets/cards/art/hordeCrossbow.jpg",
+        "public/assets/cards/portraits/hordeCrossbow.jpg",
+        "public/assets/cards/art/hordeShadow.jpg",
+        "public/assets/cards/portraits/hordeShadow.jpg",
+        "public/assets/cards/art/ratman.jpg",
+        "public/assets/cards/portraits/ratman.jpg",
+        "public/assets/cards/art/hellhound.jpg",
+        "public/assets/cards/portraits/hellhound.jpg",
+        "public/assets/cards/art/minotaurChief.jpg",
+        "public/assets/cards/portraits/minotaurChief.jpg",
+        "public/assets/cards/art/shadowWyvern.jpg",
+        "public/assets/cards/portraits/shadowWyvern.jpg",
+        "public/assets/cards/art/doomBehemoth.jpg",
+        "public/assets/cards/portraits/doomBehemoth.jpg"
+      ],
+      "typ": "ilustracje kart i portrety: trzej bohaterowie Hordy w stylu Procarza i Mantykory; Szczurołak, Piekielny Ogar, Herszt Minotaurów, Wiwerna Cienia i Behemot lekko oddalone",
+      "opis": "Bohaterowie (Wódz Gniewosz, Kapitan Zgrzyt, Szaman Morok): nowe ilustracje 1008x704 (zmniejszone do 640x442) z dotychczasową ilustracją jako odniesieniem do wyglądu, a Procarzem i Mantykorą do stylu. Pozostałe pięć: obraz wstawiony na płótno 1008x704 w skali 80% (Szczurołak 68%) i rozszerzony przez edycję z maską (outpainting); pierwsza próba, przerysowanie z poleceniem „trochę dalej”, oddaliła zbyt mocno (50 CU, odrzucona). Portrety to wycinki: scripts/assets/horde_portraits.py. Razem 132 CU.",
+      "prompt": "Bohaterowie: Use the first reference image only for the character design ... Use the second and third reference images only for the painting style, level of detail, muted palette and the distance from the figure ... three-quarter view, about 80 percent of the frame height ... no text, no frame. Oddalenie: Extend this painting outwards into the blurred border, which is the masked area. Continue the existing scene seamlessly in the same dark realistic oil-painting style ... Keep the central picture exactly as it is ... no visible seam, no frame, no text.",
+      "narzedzie": "Scenario (plan płatny) + scripts/assets/horde_portraits.py",
+      "model": "GPT Image 2.6 Flare, jakość medium, 1008x704",
+      "data": "2026-12-17",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
     }
   ]
 }

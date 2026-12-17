@@ -1,6 +1,7 @@
 // Dev-only gallery: /?cards shows every unit card (used to check card layout).
 // /?cards=cyclops,cyclops:duel,sword&w=1100 shows the listed cards (":duel" = a guardian's duel card) at that width
-// (scripts/browser/karty.ts renders the print files from it).
+// (scripts/browser/karty.ts renders the print files from it). The cards are the printed board edition's (the Horde's first three helpers keep their old art);
+// add &digital=1 for the digital game's art (scripts/podglad.ts).
 import { ITEMS, UNITS, type ItemKind } from '../engine/data';
 import { TreasureCard } from './TreasureCard';
 import { CardBack } from './CardBack';
@@ -19,7 +20,7 @@ export function CardGallery() {
         return id in ITEMS ? (
           <TreasureCard key={id} kind={id as ItemKind} width={width} />
         ) : (
-          <UnitCard key={id} unitId={unitId} width={width} duel={variant === 'duel'} boardArt />
+          <UnitCard key={id} unitId={unitId} width={width} duel={variant === 'duel'} boardArt={params.get('digital') !== '1'} />
         );
       })}
     </div>

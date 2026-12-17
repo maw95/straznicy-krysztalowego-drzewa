@@ -265,6 +265,8 @@ Nowe wpisy dopisuj na końcu z datą i numerem punktu:
 
 **Wydatki 17.12 (godła na murach osad):** edycja z maską w GPT Image 2.6 Flare `medium`, 10 CU za mur: pilot Kompanii 20 CU (pierwsza próba z maską na całych proporcach dała zbyt duże, ucięte proporce), pozostałe 9 frakcji po 10 CU; razem 110 CU; potem dokończenie ściętej bramy Klanu na wyższym płótnie (mur 2048×480, `TALL_WALLS.clans` = 480) 10 CU, razem 120 CU. Skrypt: `scripts/assets/mury_godla_alfa.py`.
 
+**Wydatki 17.12 (portrety Hordy):** trzej bohaterowie 32 CU (pilot Gniewosza 10), pierwsza próba pięciu jednostek z poleceniem „trochę dalej” 50 CU (za daleko, odrzucona), rozszerzenie obrazów z maską (outpainting) 50 CU; razem 132 CU. Skrypt portretów: `scripts/assets/horde_portraits.py`.
+
 **Wydatki 17.11 (nocne zadanie):** ikony 5 czarów kręgu III i Przyspieszenia 7 CU; efekty 5 czarów (obraz 3 + klip 10 CU) 65 CU; medale poziomów Wyprawa, Osada, Księstwo 7 CU. Ozdobniki okien (narożnik ramki, tło Księgi czarów, tło skrzyni; po 2 warianty, jakość medium) 18 CU. Rada Osady (2 frakcje, po 2 warianty) 12 CU. Budynki frakcji poziomu 6 (6 obrazów po 2 warianty) 36 CU. Razem 145 CU.
 
 Wpisy autora z 17.11 (wieczór):
