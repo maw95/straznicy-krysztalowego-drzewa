@@ -24,20 +24,20 @@ FIELD = {
     'clans': (0.60, 0.20, 0.50),
     'free': (0.945, 0.82, 0.36),
     'frost': (0.57, 0.10, 0.64),
-    'sands': (0.115, 0.62, 0.58),
+    'sands': (0.118, 0.74, 0.72),
     'swarm': (0.17, 0.80, 0.40),
     'tides': (0.47, 0.82, 0.40),
 }
 # What belongs to the emblem: the gold (min saturation), whether to fill the glass/mushroom inside, the closing radius.
 EMBLEM = {
     'herds': dict(smin=0.55, fill=True, hmin=0.09, outline=dict(zone=(124, 330, 112, 313), cuts=[(285, 340, 100, 156), (285, 340, 270, 320)], vmax=0.34, gold=True)),  # orange cloth, gold horns
-    'undead': dict(smin=0.55, fill=True, stones=True, minarea=200),
-    'clans': dict(smin=0.55, fill=False),
-    'free': dict(smin=0.55, fill=False),
-    'frost': dict(smin=0.55, fill=False, minarea=700),  # bits of the frame's corners and the snow pattern
+    'undead': dict(smin=0.45, vmin=0.3, fill=True, minarea=200),
+    'clans': dict(smin=0.40, vmin=0.26, fill=False),
+    'free': dict(smin=0.45, vmin=0.36, fill=False),
+    'frost': dict(smin=0.45, vmin=0.36, fill=False, minarea=700),  # bits of the frame's corners and the snow pattern
     'sands': dict(smin=0.55, fill=True, outline=dict(zone=(124, 352, 122, 304), cuts=[], vmax=0.5, polys=[[(212, 252), (141, 335), (284, 335)]])),  # gold on a gold cloth: the emblem is what its dark outline encloses
     'swarm': dict(smin=0.55, fill=True),
-    'tides': dict(smin=0.55, fill=False),
+    'tides': dict(smin=0.45, vmin=0.36, fill=False),
 }
 
 
@@ -99,7 +99,7 @@ def emblem(key):
     p = EMBLEM[key]
     h, s, v = hsv(im[..., :3])
     opaque = im[..., 3] > 200
-    gold = (h > p.get('hmin', 0.075)) & (h < 0.165) & (s > p['smin']) & (v > 0.5) & opaque
+    gold = (h > p.get('hmin', 0.075)) & (h < 0.165) & (s > p['smin']) & (v > p.get('vmin', 0.5)) & opaque
     # the frame, the bar, the spears: gold connected to the left bar of the frame
     gl = gold.copy()
     n, lab = cv2.connectedComponents(gl.astype(np.uint8), connectivity=8)
@@ -140,6 +140,14 @@ def emblem(key):
         cv2.floodFill(pad, None, (0, 0), 2)
         em = ((pad[1:-1, 1:-1] != 2) | (ff > 0)).astype(np.uint8)
     em = em.astype(np.uint8)
+    em = cv2.morphologyEx(em, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5)))
+    # small holes in the shaded gold would show the field through the emblem: fill them (big gaps, like the cloth inside a crown, stay open)
+    inv = (1 - em).astype(np.uint8)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(inv, connectivity=4)
+    for i in range(1, n):
+        x, y, w, hh, area = st[i]
+        if area < 260 and x > 0 and y > 0 and x + w < em.shape[1] and y + hh < em.shape[0]:
+            em[lab == i] = 1
     if p.get('stones'):  # the barrow under the lantern: dull brown on the green cloth, next to the gold
         stones = ((np.abs(h - 0.30) > 0.09) & (v > 0.16) & opaque & zone & ~frame).astype(np.uint8)
         near = cv2.dilate(em, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31)))

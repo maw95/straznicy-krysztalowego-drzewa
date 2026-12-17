@@ -25,7 +25,6 @@ GUIDE = {
 }
 # gem: hue (0..1), saturation, value gain, darkest facet (0..1)
 GEMS = {
-    'undead': (0.30, 0.42, 1.0, 0.30),
     'free': (0.96, 0.9, 0.78, 0.20),
     'sands': (0.115, 0.92, 1.05, 0.58),
     'swarm': (0.16, 0.85, 0.95, 0.30),
@@ -33,7 +32,6 @@ GEMS = {
 }
 # cloth: hue, saturation, value offset, value gain (applied to the non-gold pixels of the field)
 CLOTH = {
-    'undead': (0.30, 0.26, 0.20, 1.5),
     'swarm': (0.17, 0.72, 0.0, 1.0),
 }
 
@@ -96,10 +94,7 @@ def recolor_cloth(im, key):
     rgb = im[..., :3]
     h, s, v = to_hsv(rgb)
     opaque = im[..., 3] > 200
-    if key == 'undead':  # black and grey cloth, stones of the barrow: anything dull and dark that is not the green glass
-        like = (s < 0.45) & (v < 0.55) & ~((h > 0.25) & (h < 0.55) & (s > 0.2))
-    else:  # the olive cloth
-        like = (h > 0.18) & (h < 0.34) & (s > 0.3) & (v < 0.7)
+    like = (h > 0.18) & (h < 0.34) & (s > 0.3) & (v < 0.7)
     ok = opaque & like & (v > 0.12)
     ok[:95] = False  # the crossbar and the gem
     ok[345:] = False
@@ -111,9 +106,7 @@ def recolor_cloth(im, key):
     for x, y in seeds:
         if lab[y, x]:
             cloth |= lab == lab[y, x]
-    if key == 'undead':
-        new = from_hsv(np.full_like(h, hue), np.full_like(s, sat), v * vgain + voff)
-    else:
+    if True:  # Roj: the olive cloth
         new = from_hsv(h + (hue - 0.25), s * 0.92, v * vgain + voff)
         # the red mushroom cap lies inside the ring of beetles, apart from the cloth: umber olive
         cap = (((h < 0.045) | (h > 0.93)) & (s > 0.45) & opaque)
@@ -137,9 +130,14 @@ def fix(key, img):
     return Image.fromarray(im)
 
 
-def clans_crest():
-    """The Iron Clans crest drawn anew (.tmp/zrodla/clans_herb/v2.png): the bare hammer on an anvil, big and centred, without the ring of runes."""
-    im = Image.open('.tmp/zrodla/clans_herb/v2.png').convert('RGBA')
+# Crests drawn anew (Scenario, 17.12), cut to the opaque box and fitted into 425x420:
+#  clans: the bare hammer on an anvil, big and centred, without the ring of runes;
+#  undead: a golden barrow with a stone doorway and a lantern on ash-green cloth, the whole emblem gold (the old one was green, brown and gold).
+NEW = {'clans': '.tmp/zrodla/clans_herb/v2.png', 'undead': '.tmp/zrodla/undead_herb/v2.png'}
+
+
+def new_crest(key):
+    im = Image.open(NEW[key]).convert('RGBA')
     im = im.crop(im.split()[3].point(lambda v: 255 if v > 8 else 0).getbbox())
     k = min(BOX[0] / im.width, BOX[1] / im.height)
     im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
@@ -173,8 +171,8 @@ def main():
         src = f'{ORIG}/{k}.png'
         if not os.path.exists(src):
             shutil.copy(f'{CRESTS}/{k}.png', src)
-    for k in ['clans'] + sorted(set(GEMS) | set(CLOTH)):
-        c = clans_crest() if k == 'clans' else fix(k, Image.open(f'{ORIG}/{k}.png'))
+    for k in sorted(set(NEW) | set(GEMS) | set(CLOTH)):
+        c = new_crest(k) if k in NEW else fix(k, Image.open(f'{ORIG}/{k}.png'))
         c.save(f'{CRESTS}/{k}.png', optimize=True)
         if '--frames' in sys.argv:
             patch_frames(k, c)

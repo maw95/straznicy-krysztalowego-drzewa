@@ -4,7 +4,7 @@ Frames: the Covenant's frames with the green recoloured into the faction's colou
 Usage: python3 scripts/assets/faction_frames.py"""
 from PIL import Image, ImageChops
 from free_frames import CREST_BOX, GREEN, OUT
-from crests_barwy import fix
+from crests_barwy import NEW, fix, new_crest
 
 # target hue (PIL 0-255), saturation factor, brightness factor, brightness added
 COLOURS = {
@@ -16,6 +16,8 @@ COLOURS = {
 
 
 def crest(faction: str) -> Image.Image:
+    if faction in NEW:  # drawn anew on 17.12 (the Barrow Kingdom)
+        return new_crest(faction)
     im = Image.open(f'.tmp/zrodla/crests_1612/{faction}.png').convert('RGBA')
     im = im.crop(im.split()[3].point(lambda v: 255 if v > 8 else 0).getbbox())
     k = min(CREST_BOX[0] / im.width, CREST_BOX[1] / im.height)

@@ -23,5 +23,6 @@ złoto (ramka herbu, ciernie na rewersie, godło) zostaje złote u wszystkich. H
   młot na kowadle, bez pierścienia run, wyśrodkowany). Skrypt: `scripts/assets/crests_barwy.py --frames` (poprawia też herby w rogach ramek kart).
 - Rewersy kafelków (`tiles/back_<id>.jpg`): układ jak u Hordy, godło wprost na polu, bez medalionu. Skrypt: `scripts/assets/rewersy_kafelkow.py`.
   Przymierze i Horda mają własne, ręcznie wybrane rewersy i skrypt ich nie rusza.
-- **Ramki kart** frakcji mają własne odcienie z 16.11–16.12 (Klan brąz, Pustynne Cesarstwo terakota) i nie zawsze zgadzają się z tabelą:
-  to osobna decyzja, jeszcze nie podjęta.
+- Herb Królestwa Umarłych (17.12, od nowa): złoty kurhan z kamiennym wejściem i wiszącą latarnią na popielatozielonej tkaninie; całe godło jest złote
+  (poprzedni miał zielony płomień, brązowe kamienie i czarną tkaninę). Kurhan i latarnia to Wieczna Warta oraz nazwy osad (Latarniany Gród, Siedem Kopców).
+- **Ramki kart** (`scripts/assets/ramki_barwy.py`): Klan stalowy, Pustynne Cesarstwo złoty; pozostałe frakcje w odcieniach z `faction_frames.py` i pokrewnych skryptów.
