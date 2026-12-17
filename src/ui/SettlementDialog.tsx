@@ -25,45 +25,9 @@ import { sfx } from './sfx';
 import { BarracksScreen, UnitControl } from './BarracksScreen';
 import { DWELLING_LORE } from '../content/dwellingLore';
 import { UnitCard } from './UnitCard';
-import { PAINTED_TOWNS, slotStyle, uniqueSlot, type TownSlot } from './townArt';
+import { slotStyle, uniqueSlot, type TownSlot } from './townArt';
 import { BuildingTree, COUNCIL, type ExtraNode } from './BuildingTree';
 
-/**
- * Where each building stands in the landscape of each faction (chosen with the author on 25.11, so nothing stands on water, rocks or in the air).
- * The landscape is a stage of a fixed shape (the picture's own), scaled to cover the screen, so a spot is a place on the terrain and not on the
- * screen: [x, y] (percent of the stage) is the foot of the building, h its height (percent of the stage's height). Bigger buildings for a higher
- * rank: the council and the barracks first, the dwellings grow with the tier of their unit ('dwelling-2' ... 'dwelling-6'). The factions
- * without a land of their own stand on the land of the Przymierze, their unique buildings on the spots of the ones whose pictures they borrow.
- * The walls (moat, then wall with a gate) run along the whole bottom edge as the entrance of the town: their third number is a width (percent of
- * the stage's width; the pictures are widened by scripts/assets/settlement_walls_widen.py), and their foot lies below the picture's edge, so only the top of the wall shows in front of the town.
- */
-type Spot = { x: number; y: number; h: number };
-type SpotKey = BuildingId | 'council' | `dwelling-${number}`;
-const LAYOUTS: Record<Exclude<FactionId, 'undead' | 'frost' | 'sands' | 'swarm'>, Partial<Record<SpotKey, [number, number, number]>>> = {
-  dawn: { magic: [12, 47, 24], shrine: [26, 45, 18], council: [44, 48, 26], grove: [63, 51, 18], 'dwelling-6': [74, 48, 22], spark: [87, 51, 18], hospital: [9, 65, 15], tavern: [24, 63, 18], market: [37, 66, 21], forge: [51, 61, 18], 'dwelling-3': [70, 66, 17], 'dwelling-4': [82, 69, 18], 'dwelling-2': [18, 81, 16], treasury: [31, 81, 21], barracks: [49, 85, 27], 'dwelling-5': [64, 85, 18], nursery: [79, 82, 17], walls: [50, 104, 100] },
-  horde: { magic: [13, 38, 24], bloodPit: [29, 36, 19], council: [50, 40, 27], wolfDen: [71, 37, 17], spark: [94, 41, 16], tavern: [60, 52, 15], hospital: [23, 57, 19], 'dwelling-2': [12, 80, 15], 'dwelling-3': [8, 58, 17], forge: [71, 59, 20], plunder: [93, 62, 17], 'dwelling-4': [81, 48, 18], treasury: [30, 80, 22], barracks: [50, 79, 30], 'dwelling-5': [70, 80, 22], 'dwelling-6': [88, 86, 27], market: [37, 55, 19], walls: [50, 104, 100] },
-  herds: { magic: [15, 38, 28.8], hoofStone: [33, 36, 21.6], council: [50, 42, 32.4], refuge: [71, 43, 21.6], pastures: [88, 47, 19], tavern: [39, 52, 17], hospital: [24, 58, 22.8], spark: [91, 64, 18], forge: [63, 58, 24], 'dwelling-6': [78, 66, 25], 'dwelling-4': [10, 82, 22.8], 'dwelling-2': [25, 79, 18], treasury: [39, 80, 26.4], barracks: [56, 80, 36], 'dwelling-3': [70, 82, 19], 'dwelling-5': [8, 62, 22], walls: [50, 104, 100], market: [86, 82, 25] },
-  clans: { deepMine: [19, 37, 19], shieldHall: [35, 36, 19], council: [50, 43, 27], runeForge: [65, 36, 19], magic: [81, 40, 24], tavern: [37, 55, 15], hospital: [24, 57, 19], spark: [9, 59, 17], forge: [63, 57, 20], 'dwelling-6': [79, 60, 24], treasury: [20, 80, 22], 'dwelling-2': [30, 76, 15], barracks: [50, 79, 30], 'dwelling-3': [69, 76, 17], market: [82, 78, 22], 'dwelling-4': [6, 79, 19], walls: [50, 104, 100], 'dwelling-5': [94, 82, 21] },
-  tides: { lighthouse: [86, 27, 22], tideTemple: [37, 36, 19], spark: [66, 29, 17], 'dwelling-3': [20, 38, 17], council: [56, 42, 27], magic: [77, 45, 24], pearlBanks: [7, 47, 17], tavern: [12, 63, 15], hospital: [29, 58, 19], market: [43, 61, 21], forge: [66, 61, 20], 'dwelling-6': [85, 65, 24], treasury: [31, 79, 22], 'dwelling-2': [8, 80, 15], barracks: [55, 80, 30], 'dwelling-4': [75, 80, 19], 'dwelling-5': [92, 81, 21], walls: [50, 104, 100] },
-  free: { magic: [18, 40, 24], trapWorkshop: [32, 36, 19], council: [50, 41, 27], fence: [67, 38, 17], smugglerTrails: [81, 43, 19], spark: [14, 63, 18], hospital: [27, 59, 19], tavern: [39, 55, 15], forge: [61, 57, 20], 'dwelling-6': [73, 62, 24], 'dwelling-5': [85, 65, 20], 'dwelling-4': [13, 82, 19], 'dwelling-2': [25, 79, 15], treasury: [38, 82, 22], barracks: [54, 81, 30], 'dwelling-3': [70, 80, 17], market: [83, 83, 22], walls: [50, 104, 100] },
-};
-/** The lands of the four later factions are flat and open, so the Company's spots fit them; only their three own buildings differ. */
-const flatLayout = (a: BuildingId, b: BuildingId, c: BuildingId): Partial<Record<SpotKey, [number, number, number]>> => {
-  const { trapWorkshop, fence, smugglerTrails, ...shared } = LAYOUTS.free;
-  return { ...shared, [a]: trapWorkshop, [b]: fence, [c]: smugglerTrails };
-};
-const ALL_LAYOUTS: Record<FactionId, Partial<Record<SpotKey, [number, number, number]>>> = {
-  ...LAYOUTS,
-  undead: flatLayout('barrow', 'ossuary', 'bellTower'),
-  frost: flatLayout('frostPalace', 'crystalGrotto', 'blizzardTower'),
-  sands: flatLayout('mirageHall', 'caravanRoad', 'sandGate'),
-  swarm: flatLayout('myceliumHeart', 'mushroomGarden', 'tunnels'),
-};
-const spotOf = (b: SpotKey, land: FactionId): Spot => {
-  const layout = ALL_LAYOUTS[land];
-  const t = layout[b] ?? layout.council!;
-  return { x: t[0], y: t[1], h: t[2] };
-};
 /** Whose picture a building of one faction has (level 6: Kapliczka, Szkółka, Krąg for the Przymierze; Jama, Szabrownia, Legowisko for the Horde). */
 const UNIQUE_OWNER: Partial<Record<BuildingId, FactionId>> = { shrine: 'dawn', nursery: 'dawn', grove: 'dawn', bloodPit: 'horde', plunder: 'horde', wolfDen: 'horde', hoofStone: 'herds', pastures: 'herds', refuge: 'herds', tideTemple: 'tides', pearlBanks: 'tides', lighthouse: 'tides', shieldHall: 'clans', runeForge: 'clans', deepMine: 'clans', trapWorkshop: 'free', fence: 'free', smugglerTrails: 'free', barrow: 'undead', ossuary: 'undead', bellTower: 'undead', frostPalace: 'frost', crystalGrotto: 'frost', blizzardTower: 'frost', mirageHall: 'sands', caravanRoad: 'sands', sandGate: 'sands', myceliumHeart: 'swarm', mushroomGarden: 'swarm', tunnels: 'swarm' };
 const buildingPicture = (land: FactionId, b: BuildingId, level: number) => {
@@ -127,7 +91,6 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
   const own = s.land === faction;
   /** The race whose land the settlement stands on (the pictures and the building names are the race's). */
   const landRace = raceOf(state, s.land);
-  const councilSpot = spotOf('council', landRace);
   const fs = state.factions[faction];
   const buyer = Object.values(state.heroes).find((h) => h.id === state.turnOrder[state.turnIndex] && h.faction === faction);
   const price = (b: BuildingId) => buildCost(state, s, b);
@@ -623,26 +586,22 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
       <ResourceStrip state={state} faction={faction} size={view === 'barracks' ? (compact ? 20 : 26) : compact ? 24 : 32} gold={{ have: gold, income: incomeOf(state, faction) }} />
     </div>
   );
-  // A painted town shows each building as its own layer in a fixed slot; a building painted for another land (a conqueror's own) stands there as a picture.
-  const painted = PAINTED_TOWNS.has(landRace);
+  // The town is one painting: each building is its own layer in a fixed slot; a building painted for another land (a conqueror's own) stands there as a picture.
   const layer = (name: string) => `osady/town/${landRace}/${name}.webp`;
-  const placed = (slot: TownSlot, spot: Spot, own: string | null, picture: string, style: React.CSSProperties) => {
-    if (!painted) return { className: 'settlement-bld', style: { left: `${spot.x}%`, top: `${spot.y}%`, zIndex: Math.round(spot.y * 10) }, img: <img src={asset(picture)} alt="" className="settlement-pic" style={style} /> };
-    return { className: `settlement-bld town-slot${own ? '' : ' loose'}`, style: slotStyle(slot), img: <img src={asset(own ?? picture)} alt="" className="settlement-pic" /> };
-  };
+  const placed = (slot: TownSlot, own: string | null, picture: string) => ({ className: `settlement-bld${own ? '' : ' loose'}`, style: slotStyle(slot), img: <img src={asset(own ?? picture)} alt="" className="settlement-pic" /> });
   const buildingPlace = (b: BuildingId, level: number) => {
     const owner = UNIQUE_OWNER[b];
     const slot: TownSlot = owner ? uniqueSlot(owner, b) : (b as TownSlot);
     const own = owner ? (owner === landRace ? layer(b) : null) : layer(b === 'tavern' || b === 'spark' ? b : `${b}${Math.min(level, 2)}`);
-    const style = b === 'walls' ? { width: `${spotOf(b, landRace).h}cqw` } : { height: `${b === 'treasury' && level >= 2 ? spotOf(b, landRace).h * 1.15 : spotOf(b, landRace).h}cqh` };
-    return placed(slot, spotOf(b, landRace), own, buildingPicture(landRace, b, level), style);
+    return placed(slot, own, buildingPicture(landRace, b, level));
   };
+  const townBase = `url(${asset(`osady/town/${landRace}/base.jpg`)})`;
   const landUnit = (id: string) => RECRUITS[landRace].some((r) => r.id === id);
 
   return (
     <div className="settlement-full" data-settlement={s.id} data-view={view}>
-      <div className="settlement-view">
-      <div className="settlement-stage" style={{ backgroundImage: `url(${asset(painted ? `osady/town/${landRace}/base.jpg` : `osady/land_${landRace}.jpg`)})` }}>
+      <div className="settlement-view" style={{ backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), ${townBase}` }}>
+      <div className="settlement-stage" style={{ backgroundImage: townBase }}>
         {view === 'town' && (
           <>
             {standing.map((b) => {
@@ -656,8 +615,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
             })}
             {dwellingsStanding.map((tier) => {
               const id = dwellingOf(state, faction, tier)!;
-              const spot = spotOf(`dwelling-${tier}`, landRace);
-              const { img, ...box } = placed(`dwelling-${tier}` as TownSlot, spot, landUnit(id) ? layer(`dw_${id}`) : null, `osady/dwelling_${id}.webp`, { height: `${spot.h}cqh` });
+              const { img, ...box } = placed(`dwelling-${tier}` as TownSlot, landUnit(id) ? layer(`dw_${id}`) : null, `osady/dwelling_${id}.webp`);
               return (
                 <button key={`dwelling-${tier}`} {...box} className={`${box.className} dwelling`} onClick={() => { setHover(null); setModal(`dwelling-${tier}`); }} aria-label={DWELLING_NAMES[id]} data-dwelling-site={tier} {...hoverProps(`dwelling-${tier}`)} {...details(() => info(`dwelling-${id}`))}>
                   {img}
@@ -665,7 +623,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
               );
             })}
             {(() => {
-              const { img, ...box } = placed('council', councilSpot, layer('council'), councilPic, { height: `${councilSpot.h}cqh` });
+              const { img, ...box } = placed('council', layer('council'), councilPic);
               return (
                 <button {...box} onClick={() => openBuilding('council')} aria-label="Rada Osady" data-building="council" data-level="1" {...hoverProps('council')} {...details(() => info(COUNCIL))}>
                   {img}

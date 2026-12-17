@@ -988,22 +988,23 @@ button.skill-card:hover, button.skill-card:focus-visible { transform: translateY
 /* Settlement window */
 .settlement-scene { position: relative; width: 100%; height: 320px; border-radius: 10px; background-size: cover; background-position: center; box-shadow: inset 0 0 0 2px #B88A35, inset 0 0 40px rgba(0, 0, 0, 0.6); overflow: hidden; }
 /* A building is a piece of the landscape: just its picture, no frame and no caption; hovering lights its silhouette with a golden glow. */
-.settlement-bld { position: absolute; transform: translate(-50%, -100%); display: block; padding: 0; border: 0; background: none; line-height: 0; cursor: pointer; }
-.settlement-pic { display: block; width: auto; max-width: none; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.55)); transition: filter 0.15s; }
-.settlement-bld:hover .settlement-pic, .settlement-bld:focus-visible .settlement-pic { filter: brightness(1.18) drop-shadow(0 0 2px #FFE08A) drop-shadow(0 0 6px #F3C24A) drop-shadow(0 0 14px rgba(243, 194, 74, 0.75)); }
+.settlement-bld { position: absolute; display: block; padding: 0; border: 0; background: none; line-height: 0; cursor: pointer; }
+.settlement-pic { display: block; width: 100%; height: 100%; transition: filter 0.15s; }
+/* A painted layer lights up without an outline glow: a glow would trace the patch of ground cut out with the building. */
+.settlement-bld:hover > .settlement-pic, .settlement-bld:focus-visible > .settlement-pic { filter: brightness(1.28) saturate(1.12); }
+.settlement-bld.loose:hover > .settlement-pic, .settlement-bld.loose:focus-visible > .settlement-pic { filter: brightness(1.18) drop-shadow(0 0 2px #FFE08A) drop-shadow(0 0 6px #F3C24A); }
+/* A picture that is not part of this town's painting (a conqueror's own building) keeps its own shadow. */
+.settlement-bld.loose > .settlement-pic { object-fit: contain; object-position: bottom; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.55)); }
 .settlement-bld:focus-visible { outline: none; }
-/* A painted town: the layer fills its slot and already carries its own shadows; a picture that is not painted into this land stands at the slot's foot. */
-.settlement-bld.town-slot { transform: none; }
-.town-slot > .settlement-pic { width: 100%; height: 100%; filter: none; }
-.town-slot.loose > .settlement-pic { object-fit: contain; object-position: bottom; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.55)); }
-.settlement-bld.town-slot:hover > .settlement-pic, .settlement-bld.town-slot:focus-visible > .settlement-pic { filter: brightness(1.18) drop-shadow(0 0 2px #FFE08A) drop-shadow(0 0 6px #F3C24A); }
 /* The modal wrapper's animation leaves a transform on its body, which would make `fixed` relative to it: the whole-screen settlement drops it. */
 .overlay:has(.settlement-full) { padding: 0; }
 .overlay > .modal-body:has(> .settlement-full) { animation: none; transform: none; margin: 0; max-width: none; width: 100%; height: 100%; }
 /* The settlement as a whole screen: a stage with the landscape's own shape (1280:600) scaled to cover the screen, so buildings keep their place on the terrain. */
 .settlement-full { position: fixed; inset: 0; z-index: 70; display: flex; flex-direction: column; overflow: hidden; background: #06100c; color: #3A2508; }
-.settlement-view { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; container-type: size; }
-.settlement-stage { position: absolute; left: 50%; top: 50%; width: max(100cqw, calc(100cqh * 1280 / 600)); aspect-ratio: 1280 / 600; transform: translate(-50%, -50%); background-size: 100% 100%; container-type: size; }
+.settlement-view { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; container-type: size; background-size: cover; background-position: center; }
+/* The town painting (2048x960) covers the view, but never so large that more than 16% of its height is cut off: on a wide screen (a phone held
+   sideways) the sides show the darkened empty town instead. The cut is taken mostly from the bottom (the walls), so the back row stays in sight. */
+.settlement-stage { --stage-w: min(max(100cqw, calc(100cqh * 32 / 15)), calc(100cqh * 32 / 15 / 0.84)); position: absolute; left: 50%; top: calc((100cqh - var(--stage-w) * 15 / 32) / 4); width: var(--stage-w); aspect-ratio: 32 / 15; transform: translateX(-50%); background-size: 100% 100%; container-type: size; mask-image: linear-gradient(90deg, transparent, #000 2.5%, #000 97.5%, transparent); }
 .settlement-full:not([data-view='town']) .settlement-stage { filter: brightness(0.5) blur(2px); }
 .settlement-view::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0) 40%, rgba(2, 6, 6, 0.7) 100%); }
 .settlement-top { position: relative; z-index: 2; flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 14px 14px; background: linear-gradient(rgba(4, 8, 8, 0.9), rgba(4, 8, 8, 0)); pointer-events: none; }
@@ -1110,6 +1111,7 @@ button.sb-slot:disabled { cursor: default; }
 .sb-exit:focus-visible { outline: 3px solid #9EE4FF; outline-offset: 2px; border-radius: 50%; }
 .sb-exit.back img { transform: scaleX(-1); }
 .sb-exit.small { width: 60px; height: 60px; }
+@media (max-height: 560px) and (max-width: 1100px) { .settlement-view > .settlement-top { padding: 2px 8px 4px; transform: scale(0.72); transform-origin: top center; } }
 @media (max-height: 560px) and (max-width: 1100px) { .tree-hint { display: none; } .tree-detail-in { padding: 6px 12px; gap: 10px; height: 92px; } .td-pic { width: 52px; height: 52px; } .td-title { font-size: 17px; } .td-desc { font-size: 13px; } .td-buy .btn { padding: 3px 14px; font-size: 15px; } .settlement-page .settlement-top { display: none; } .settlement-foot { padding-top: 8px; } .sb-hero > div, .sb-team .sb-sub { display: none; } .sb-hero, .sb-garrison { padding-right: 8px; } .sb-label { font-size: 13px; } .settlement-bar { gap: 10px; padding: 8px 12px 6px; font-size: 13px; min-height: 76px; } .sb-slot { width: 42px; height: 42px; } .sb-slot.small { width: 32px; height: 32px; } .sb-info { max-height: 64px; } .sb-exit { width: 58px; height: 58px; } .settlement-foot > .plate { max-height: 30vh; } }
 .building-tree { display: flex; flex-direction: column; justify-content: center; width: 100%; height: 100%; overflow: hidden; padding: 8px 14px; box-sizing: border-box; }
 .tree-stage { position: relative; flex: 0 1 auto; display: flex; flex-direction: column; min-height: 0; min-width: 0; }
