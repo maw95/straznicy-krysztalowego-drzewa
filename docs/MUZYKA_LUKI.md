@@ -99,3 +99,21 @@ Po przyjęciu: ffmpeg (przycięcie, wejście/wyciszenie, ściszenie do poziomu r
 | 9-12 | `FACTION_MUSIC.undead/frost/sands/swarm` | dopiero z „G4 dla frakcji X”, a w razie braku dopasowania (Rój) generowanie w Scenario |
 
 Wszystkie nowe pliki w `GAIN` ściszyć do poziomu reszty (utwory z OGA bywają różnie wysterowane); test w przeglądarce przejść i głośności, także na telefonie (punkt 4 backlogu 56).
+
+## 6. Drugie utwory dla Umarłych, Szronu, Cesarstwa i Roju (17.12.2026, CC0 z OpenGameArt, licencja przeczytana ze strony; nic nie trafiło do gry)
+
+Pliki w `.tmp/muzyka-kandydaci2/` (poza gitem), razem z pierwszymi wyborami z sekcji 3 (`.tmp/muzyka-kandydaci/`). Wszystko CC0 (nadaje się do użytku komercyjnego); autora i tak wpisujemy w „Autorzy”. Odsłuch należy do autora.
+
+| Frakcja | Utwór | Autor | Czas | Uwagi |
+|---|---|---|---|---|
+| Umarli | GloomeyCem (`gloomeycem`) | Tozan | 4:34 | opis mówi o „screeching bells”; sprawdzić, czy nie za ostry |
+| Umarli | Dark Urban Church Theme Loop (`dark-urban-church-theme-loop`) | beardalaxy | 0:26 | tylko pętla, bez chóru |
+| Szron | Beyond the Frozen Veil, wersja Loop (`beyond-the-frozen-veil`) | Synth-thetic | 2:22 | syntezator; FLAC 20 MB, do przekodowania |
+| Szron | Snowfall, wersja Looped (`snowfall`) | Kistol | 0:50 | krótki, pętla bez szwu wg autora |
+| Cesarstwo | Desert theme (`desert-theme`, plik caravan.ogg) | yd | 1:38 | minimalistyczny; inny wgrywający niż Retimer |
+| Cesarstwo | Desert_mystic, wariant 2 (`desertmystic-dynastic-egyptian-theme-cc0`) | PolygonDan | 0:56 | egipski motyw; trzy warianty, wszystkie CC0 |
+| Cesarstwo | Desert Loop (`desert-loop`) | iamoneabe | 1:04 | w stylu chiptune, opcjonalny |
+| Rój | Forest Ambience (`forest-ambience`) | TinyWorlds | 0:45 | raczej tło dźwiękowe niż muzyka |
+| Rój | A Dreamy Forest (`a-dreamy-forest`) | Sen | 0:45 | WAV 17 MB, spokojny, tajemniczy |
+
+Luki: nie znaleziono CC0 z lirą korbową ani chórem (Umarli), z wiolonczelą i srebrnymi dzwonkami (Szron), z oudem i neyem (Cesarstwo) ani nic o owadach i grzybach (Rój). Odrzucone: Kokopelli's Graveyard (opis przywołuje inne dzieła), Ice Shine Bells (też CC BY 3.0), First Snow i Forgotten Lullaby (CC BY).
