@@ -1,4 +1,4 @@
-// A review page of the new factions (Wolna Kompania and the other four still being drawn, then the finished Bractwo, Klan and Stado): every character's card as the game draws it, all of its
+// A review page of all factions (the new ones first, then Dawn and the Horde), with every settlement screen together at the top: every character's card as the game draws it, all of its
 // animations in loops, buttons for its attack and death sounds, and the settlement screen with everything built, per faction.
 // Usage: npx tsx scripts/podglad.ts [faction ...]   -> .tmp/podglad/index.html (open it from the file system; it points at ../../public/assets)
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -6,7 +6,7 @@ import { openGame } from './browser/game';
 import { FACTION_NAMES, UNITS, type FactionId } from '../src/engine/data';
 import { SPRITES } from '../src/ui/sprites';
 
-const FACTIONS = (process.argv.slice(2).length ? process.argv.slice(2) : ['free', 'undead', 'frost', 'sands', 'swarm', 'tides', 'clans', 'herds']) as FactionId[];
+const FACTIONS = (process.argv.slice(2).length ? process.argv.slice(2) : ['free', 'undead', 'frost', 'sands', 'swarm', 'tides', 'clans', 'herds', 'dawn', 'horde']) as FactionId[];
 const OUT = '.tmp/podglad';
 const ASSETS = 'public/assets';
 mkdirSync(`${OUT}/karty`, { recursive: true });
@@ -16,7 +16,7 @@ const units = (f: FactionId) => Object.values(UNITS).filter((u) => u.side === f)
 
 // 1. Cards and settlements through the browser.
 const settlementShot = async (f: FactionId) => {
-  const g = await openGame(`dev=1&allFactions=1&steps=1&mode=pvp&races=${f},horde&objective=control&seed=3&empire=1&size=medium&shape=rectangle`, { scale: 1 });
+  const g = await openGame(`dev=1&allFactions=1&steps=1&mode=pvp&races=${f},${f === 'horde' ? 'dawn' : 'horde'}&objective=control&seed=3&empire=1&size=medium&shape=rectangle`, { scale: 1 });
   const p = g.page;
   try {
     await p.getByRole('button', { name: /Jestem G1/ }).click({ timeout: 3000 }).catch(() => undefined);
@@ -108,9 +108,10 @@ button{background:#3a2e1a;color:#f0cf7a;border:1px solid #8a6a2f;border-radius:5
 button:hover{background:#4d3d22}
 .none{color:#d88;font-size:13px}
 </style>
-<header><b>Podgląd frakcji</b>${FACTIONS.map((f) => `<a href="#${f}">${FACTION_NAMES[f]}</a>`).join('')}
+<header><b>Podgląd frakcji</b><a href="#osady">Wszystkie osady</a>${FACTIONS.map((f) => `<a href="#${f}">${FACTION_NAMES[f]}</a>`).join('')}
 <label>Skala animacji <input type="range" id="zoom" min="0.3" max="1.2" step="0.05" value="0.6"></label>
 <label><input type="checkbox" id="mirror"> lustro (strona wroga)</label></header>
+<section id="osady"><h2>Wszystkie osady</h2>${FACTIONS.map((f) => `<div class="osada"><div class="meta" style="margin:14px 20px 6px">${FACTION_NAMES[f]}</div>${existsSync(`${OUT}/osady/${f}.jpg`) ? `<img loading="lazy" src="osady/${f}.jpg">` : '<div class="none" style="margin:0 20px">brak zrzutu osady</div>'}</div>`).join('')}</section>
 ${FACTIONS.map((f) => `<section id="${f}"><h2>${FACTION_NAMES[f]}</h2>
 <div class="osada"><div class="meta" style="margin:0 20px 6px">Ekran osady z wybudowanymi wszystkimi budynkami (scena panelu testowego)</div>${existsSync(`${OUT}/osady/${f}.jpg`) ? `<img loading="lazy" src="osady/${f}.jpg">` : '<div class="none" style="margin:0 20px">brak zrzutu osady</div>'}</div>
 ${entries[f].map((e) => `<div class="unit" data-id="${e.id}"><img loading="lazy" src="karty/${e.id}.png" alt="${e.name}"><div class="info"><h3>${e.name}</h3><div class="meta">${e.kind} · ${e.stats}${e.ability ? '<br>' + e.ability : ''}</div>
