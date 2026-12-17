@@ -5,7 +5,7 @@
 import { raceOf } from '../engine/teams';
 import { cloneElement, useEffect, useState, type ReactNode } from 'react';
 import { UNITS, type FactionId, type TeamId } from '../engine/data';
-import { artifactBill, fenceSellPrice, BUILDING_NAMES, BUILDING_TEXTS, buildBlock, buildCost, buildingLevel, buildingsFor, canPay, forgeLevel, goldOf, hasUnit, healPrice, incomeOf, refugeHere, refugeTargets, RUNE_NAMES, RUNES, runeBlock, runesOf, KINGDOM, marketStock, mayRecruit, recruitsOf, needsDwelling, dwellingOf, dwellingReady, DWELLING_COST, DWELLING_NAMES, DWELLING_TEXTS, resOf, spellPrice, type BuildingId } from '../engine/kingdom';
+import { artifactBill, fenceSellPrice, BUILDING_NAMES, BUILDING_TEXTS, buildBlock, buildCost, buildingLevel, buildingsFor, canPay, forgeLevel, goldOf, hasUnit, healPrice, incomeOf, refugeHere, refugeTargets, RUNE_NAMES, RUNES, runeBlock, runesOf, KINGDOM, marketStock, mayRecruit, RECRUITS, recruitsOf, needsDwelling, dwellingOf, dwellingReady, DWELLING_COST, DWELLING_NAMES, DWELLING_TEXTS, resOf, spellPrice, type BuildingId } from '../engine/kingdom';
 import { costText, ECONOMY, SIEGE, type Cost } from '../engine/economy';
 import { ARTIFACT_BY_ID, packOf, RARITY_NAMES, ALL_SETS as SETS } from '../engine/sites';
 import { ARCHETYPE_NAMES, archetypeOf, commanderOf, fallenOf, freeCommanders, heroLabel, mayRansom, ransomPrice, REALM } from '../engine/realm';
@@ -25,6 +25,7 @@ import { sfx } from './sfx';
 import { BarracksScreen, UnitControl } from './BarracksScreen';
 import { DWELLING_LORE } from '../content/dwellingLore';
 import { UnitCard } from './UnitCard';
+import { PAINTED_TOWNS, slotStyle, uniqueSlot, type TownSlot } from './townArt';
 import { BuildingTree, COUNCIL, type ExtraNode } from './BuildingTree';
 
 /**
@@ -622,35 +623,55 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
       <ResourceStrip state={state} faction={faction} size={view === 'barracks' ? (compact ? 20 : 26) : compact ? 24 : 32} gold={{ have: gold, income: incomeOf(state, faction) }} />
     </div>
   );
+  // A painted town shows each building as its own layer in a fixed slot; a building painted for another land (a conqueror's own) stands there as a picture.
+  const painted = PAINTED_TOWNS.has(landRace);
+  const layer = (name: string) => `osady/town/${landRace}/${name}.webp`;
+  const placed = (slot: TownSlot, spot: Spot, own: string | null, picture: string, style: React.CSSProperties) => {
+    if (!painted) return { className: 'settlement-bld', style: { left: `${spot.x}%`, top: `${spot.y}%`, zIndex: Math.round(spot.y * 10) }, img: <img src={asset(picture)} alt="" className="settlement-pic" style={style} /> };
+    return { className: `settlement-bld town-slot${own ? '' : ' loose'}`, style: slotStyle(slot), img: <img src={asset(own ?? picture)} alt="" className="settlement-pic" /> };
+  };
+  const buildingPlace = (b: BuildingId, level: number) => {
+    const owner = UNIQUE_OWNER[b];
+    const slot: TownSlot = owner ? uniqueSlot(owner, b) : (b as TownSlot);
+    const own = owner ? (owner === landRace ? layer(b) : null) : layer(b === 'tavern' || b === 'spark' ? b : `${b}${Math.min(level, 2)}`);
+    const style = b === 'walls' ? { width: `${spotOf(b, landRace).h}cqw` } : { height: `${b === 'treasury' && level >= 2 ? spotOf(b, landRace).h * 1.15 : spotOf(b, landRace).h}cqh` };
+    return placed(slot, spotOf(b, landRace), own, buildingPicture(landRace, b, level), style);
+  };
+  const landUnit = (id: string) => RECRUITS[landRace].some((r) => r.id === id);
+
   return (
     <div className="settlement-full" data-settlement={s.id} data-view={view}>
       <div className="settlement-view">
-      <div className="settlement-stage" style={{ backgroundImage: `url(${asset(`osady/land_${landRace}.jpg`)})` }}>
+      <div className="settlement-stage" style={{ backgroundImage: `url(${asset(painted ? `osady/town/${landRace}/base.jpg` : `osady/land_${landRace}.jpg`)})` }}>
         {view === 'town' && (
           <>
             {standing.map((b) => {
               const level = buildingLevel(s, b);
-              const at = spotOf(b, landRace);
-              // An empty plot for the walls stands just inside the picture (the wall itself has its foot below the edge).
-              const spot = b === 'walls' && level === 0 ? { ...at, y: Math.min(at.y, 97) } : at;
+              const { img, ...box } = buildingPlace(b, level);
               return (
-                <button key={b} className="settlement-bld" style={{ left: `${spot.x}%`, top: `${spot.y}%`, zIndex: Math.round(spot.y * 10) }} onClick={() => openBuilding(b)} aria-label={nameOf(b)} data-building={b} data-level={level} {...hoverProps(b)} {...details(() => info(b))}>
-                  <img src={asset(buildingPicture(landRace, b, level))} alt="" className="settlement-pic" style={b === 'walls' ? (level > 0 ? { width: `${spot.h}cqw` } : { height: '14cqh' }) : { height: `${b === 'treasury' && level >= 2 ? spot.h * 1.15 : spot.h}cqh` }} />
+                <button key={b} {...box} onClick={() => openBuilding(b)} aria-label={nameOf(b)} data-building={b} data-level={level} {...hoverProps(b)} {...details(() => info(b))}>
+                  {img}
                 </button>
               );
             })}
             {dwellingsStanding.map((tier) => {
               const id = dwellingOf(state, faction, tier)!;
               const spot = spotOf(`dwelling-${tier}`, landRace);
+              const { img, ...box } = placed(`dwelling-${tier}` as TownSlot, spot, landUnit(id) ? layer(`dw_${id}`) : null, `osady/dwelling_${id}.webp`, { height: `${spot.h}cqh` });
               return (
-                <button key={`dwelling-${tier}`} className="settlement-bld dwelling" style={{ left: `${spot.x}%`, top: `${spot.y}%`, zIndex: Math.round(spot.y * 10) }} onClick={() => { setHover(null); setModal(`dwelling-${tier}`); }} aria-label={DWELLING_NAMES[id]} data-dwelling-site={tier} {...hoverProps(`dwelling-${tier}`)} {...details(() => info(`dwelling-${id}`))}>
-                  <img src={asset(`osady/dwelling_${id}.webp`)} alt="" className="settlement-pic" style={{ height: `${spot.h}cqh` }} />
+                <button key={`dwelling-${tier}`} {...box} className={`${box.className} dwelling`} onClick={() => { setHover(null); setModal(`dwelling-${tier}`); }} aria-label={DWELLING_NAMES[id]} data-dwelling-site={tier} {...hoverProps(`dwelling-${tier}`)} {...details(() => info(`dwelling-${id}`))}>
+                  {img}
                 </button>
               );
             })}
-            <button className="settlement-bld" style={{ left: `${councilSpot.x}%`, top: `${councilSpot.y}%`, zIndex: Math.round(councilSpot.y * 10) }} onClick={() => openBuilding('council')} aria-label="Rada Osady" data-building="council" data-level="1" {...hoverProps('council')} {...details(() => info(COUNCIL))}>
-              <img src={asset(councilPic)} alt="" className="settlement-pic" style={{ height: `${councilSpot.h}cqh` }} />
-            </button>
+            {(() => {
+              const { img, ...box } = placed('council', councilSpot, layer('council'), councilPic, { height: `${councilSpot.h}cqh` });
+              return (
+                <button {...box} onClick={() => openBuilding('council')} aria-label="Rada Osady" data-building="council" data-level="1" {...hoverProps('council')} {...details(() => info(COUNCIL))}>
+                  {img}
+                </button>
+              );
+            })()}
           </>
         )}
       </div>

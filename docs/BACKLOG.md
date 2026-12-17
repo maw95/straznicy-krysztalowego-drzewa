@@ -261,6 +261,8 @@ Nowe wpisy dopisuj na końcu z datą i numerem punktu:
 
 **Wydatki 15.12 (ostatnie 9 CU przed odnowieniem puli, na polecenie autora):** ikona celu Artefakt 3, ikona karty Trening 3, slajd `01-drzewo` 3; bez powtórek. Saldo ok. 0 CU. Uwaga: obraz odniesienia podnosi cenę Flare `medium` z 3 do 4 CU; dla ikon wystarcza szablon promptu z `assets.json` i wspólna ramka z `scripts/assets/unify_rings.py <plik>`.
 
+**Wydatki 17.12 (pilot ekranu osady Stad: przemalowanie całości i wycinanie budynków):** 32 CU, GPT Image 2.6 Flare `medium`: całość 2048×960 11, usunięcie budynków 11, koszary 1. poziomu na wycinku 10; po uwadze autora mur 11 i fosa 11 (razem 54 CU). Pliki w `.tmp/pilot_osada/`, czeka na decyzję autora.
+
 **Wydatki 17.11 (nocne zadanie):** ikony 5 czarów kręgu III i Przyspieszenia 7 CU; efekty 5 czarów (obraz 3 + klip 10 CU) 65 CU; medale poziomów Wyprawa, Osada, Księstwo 7 CU. Ozdobniki okien (narożnik ramki, tło Księgi czarów, tło skrzyni; po 2 warianty, jakość medium) 18 CU. Rada Osady (2 frakcje, po 2 warianty) 12 CU. Budynki frakcji poziomu 6 (6 obrazów po 2 warianty) 36 CU. Razem 145 CU.
 
 Wpisy autora z 17.11 (wieczór):

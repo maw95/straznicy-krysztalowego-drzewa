@@ -992,6 +992,11 @@ button.skill-card:hover, button.skill-card:focus-visible { transform: translateY
 .settlement-pic { display: block; width: auto; max-width: none; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.55)); transition: filter 0.15s; }
 .settlement-bld:hover .settlement-pic, .settlement-bld:focus-visible .settlement-pic { filter: brightness(1.18) drop-shadow(0 0 2px #FFE08A) drop-shadow(0 0 6px #F3C24A) drop-shadow(0 0 14px rgba(243, 194, 74, 0.75)); }
 .settlement-bld:focus-visible { outline: none; }
+/* A painted town: the layer fills its slot and already carries its own shadows; a picture that is not painted into this land stands at the slot's foot. */
+.settlement-bld.town-slot { transform: none; }
+.town-slot > .settlement-pic { width: 100%; height: 100%; filter: none; }
+.town-slot.loose > .settlement-pic { object-fit: contain; object-position: bottom; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.55)); }
+.settlement-bld.town-slot:hover > .settlement-pic, .settlement-bld.town-slot:focus-visible > .settlement-pic { filter: brightness(1.18) drop-shadow(0 0 2px #FFE08A) drop-shadow(0 0 6px #F3C24A); }
 /* The modal wrapper's animation leaves a transform on its body, which would make `fixed` relative to it: the whole-screen settlement drops it. */
 .overlay:has(.settlement-full) { padding: 0; }
 .overlay > .modal-body:has(> .settlement-full) { animation: none; transform: none; margin: 0; max-width: none; width: 100%; height: 100%; }

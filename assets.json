@@ -11671,6 +11671,53 @@
       "ai": true,
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem",
       "model": "model_openai-gpt-image-2-5-flare (medium)"
+    },
+    {
+      "id": "osada_malowana/herds",
+      "pliki": [
+        "public/assets/osady/town/herds/barracks1.webp",
+        "public/assets/osady/town/herds/barracks2.webp",
+        "public/assets/osady/town/herds/base.jpg",
+        "public/assets/osady/town/herds/council.webp",
+        "public/assets/osady/town/herds/dw_arkar.webp",
+        "public/assets/osady/town/herds/dw_bullMoose.webp",
+        "public/assets/osady/town/herds/dw_drumElephant.webp",
+        "public/assets/osady/town/herds/dw_forestBison.webp",
+        "public/assets/osady/town/herds/dw_indrik.webp",
+        "public/assets/osady/town/herds/dw_muskOx.webp",
+        "public/assets/osady/town/herds/dw_steppeArcher.webp",
+        "public/assets/osady/town/herds/dw_steppeLamignat.webp",
+        "public/assets/osady/town/herds/dw_warRhino.webp",
+        "public/assets/osady/town/herds/forge1.webp",
+        "public/assets/osady/town/herds/forge2.webp",
+        "public/assets/osady/town/herds/hoofStone.webp",
+        "public/assets/osady/town/herds/hospital1.webp",
+        "public/assets/osady/town/herds/hospital2.webp",
+        "public/assets/osady/town/herds/magic1.webp",
+        "public/assets/osady/town/herds/magic2.webp",
+        "public/assets/osady/town/herds/market1.webp",
+        "public/assets/osady/town/herds/market2.webp",
+        "public/assets/osady/town/herds/pastures.webp",
+        "public/assets/osady/town/herds/refuge.webp",
+        "public/assets/osady/town/herds/spark.webp",
+        "public/assets/osady/town/herds/tavern.webp",
+        "public/assets/osady/town/herds/treasury1.webp",
+        "public/assets/osady/town/herds/treasury2.webp",
+        "public/assets/osady/town/herds/walls1.webp",
+        "public/assets/osady/town/herds/walls2.webp"
+      ],
+      "typ": "malowany ekran osady: pusta osada i warstwy budynków, poziomów, siedlisk, muru i fosy",
+      "narzedzie": "Scenario + scripts/assets/town_art.py (kolaż i cięcie warstw lokalnie)",
+      "model": "GPT Image 2.6 Flare, 2048x960, medium",
+      "scenario_asset": {
+        "pusta": "asset_9EPA7ecoDozTnn6Je8KQ6KU4",
+        "komplet": "asset_RCCFi3d7mbRssYqtKNhq7bfD",
+        "warianty": "asset_t3byzriWMoKYMmNBvKsPd7YP"
+      },
+      "prompt": "Pusta: przemalowanie krainy frakcji ze ścieżkami, bez budynków. Komplet i warianty: przemalowanie kolażu obecnych obrazków budynków na pustej osadzie tak, by stały się częścią obrazu (układ bez zmian, naturalne podłoże i cienie).",
+      "data": "2026-12-17",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
     }
   ]
 }
