@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Osady dziewięciu pozostałych frakcji mają układ budynków z pilota Stad, wysoki mur z bramą i wieżami w stylu swojej frakcji oraz żywsze kolory.
 - Osada Stad ma nowy układ budynków: stoją na gruncie w terenie, bez „wiszących” w górnym rzędzie.
 - Obraz osady nie rozmywa się już i nie ciemnieje pod drzewkiem budowy i koszarami ani po bokach szerokiego ekranu.
 - Osada Stad ma wysoką palisadę z bramą, wieżami i ochrowymi proporcami, a jej obraz żywsze kolory i ostrzejsze budynki.

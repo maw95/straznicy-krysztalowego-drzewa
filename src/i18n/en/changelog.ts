@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Osady dziewięciu pozostałych frakcji mają układ budynków z pilota Stad, wysoki mur z bramą i wieżami w stylu swojej frakcji oraz żywsze kolory.": "The settlements of the other nine factions have the Wild Herd pilot layout, a tall wall with a gate and towers in their own faction style, and livelier colours.",
   "Osada Stad ma nowy układ budynków: stoją na gruncie w terenie, bez „wiszących” w górnym rzędzie.": "The Wild Herd settlement has a new building layout: the buildings stand on the ground, none hover in the top row.",
   "Obraz osady nie rozmywa się już i nie ciemnieje pod drzewkiem budowy i koszarami ani po bokach szerokiego ekranu.": "The settlement picture no longer blurs or darkens behind the building tree and the barracks, or at the sides of a wide screen.",
   "Osada Stad ma wysoką palisadę z bramą, wieżami i ochrowymi proporcami, a jej obraz żywsze kolory i ostrzejsze budynki.": "The Wild Herd settlement has a tall palisade with a gate, towers and ochre banners, and its picture has livelier colours and sharper buildings.",
