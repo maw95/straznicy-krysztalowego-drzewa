@@ -22,7 +22,7 @@ export type TownSlot = keyof typeof SLOTS;
 const LAND_SLOTS = layout as Record<string, Partial<Record<TownSlot, readonly number[]>>>;
 
 /** Lands whose level-2 wall is taller than the slot: the y its picture starts at. Only the slot itself takes clicks. */
-const TALL_WALLS: Partial<Record<FactionId, number>> = { herds: 560, dawn: 560, horde: 560, clans: 560, tides: 560, free: 560, undead: 560, frost: 560, sands: 560, swarm: 560 };
+const TALL_WALLS: Partial<Record<FactionId, number>> = { herds: 560, dawn: 560, horde: 560, clans: 480, tides: 560, free: 560, undead: 560, frost: 560, sands: 560, swarm: 560 };
 
 /** How the wall's picture overflows its slot upwards, without covering the buildings behind it from the pointer. */
 export const tallWallStyle = (land: FactionId, level: number) => {

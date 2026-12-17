@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Brama w murze Żelaznego Klanu ma dokończone wieże z kopułkami i wieniec z klejnotem (była ucięta od góry), a koszary i kuźnia Klanu stoją tak, żeby jak najmniej się z nią nakładać.":
+  "The gate in the Iron Clan's wall now has its towers with domes and the jewelled crown finished (it was cut off at the top), and the Clan's barracks and forge stand so that they overlap it as little as possible.",
   "Na murach osad (poziom 2) proporce niosą teraz godła własnych frakcji, wyhaftowane w tkaninę w barwach frakcji: rogi Stada, lis Kompanii, drzewo Przymierza, hełm Hordy, młot z kowadłem Klanu, trójząb z muszlą Przypływu, kurhan Umarłych, koronę Szronu, oko Piasków i grzyb Roju.":
   "On the settlement walls (level 2) the banners now carry each faction's own emblem, embroidered into the cloth in the faction's colours: the Herds' horns, the Company's fox, the Alliance's tree, the Horde's helmet, the Clan's hammer and anvil, the Tides' trident and shell, the Undead's barrow, the Frost's crown, the Sands' eye and the Swarm's mushroom.",
   "W osadach Kompanii i Hordy kuźnia stoi dalej od koszar i nie nakłada się na nie, a z koszar zniknęły resztki kuźni (młyn Kompanii, palenisko Hordy); w osadzie Kompanii przesunięto też budynek unikalny z prawego górnego rogu.":
