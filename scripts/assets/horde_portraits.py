@@ -17,10 +17,10 @@ CROPS = {
     'caveTroll': (0.72, 0.46, 0.5, 1.0, 1.0),
     'caveSpider': (0.95, 0.45, 0.5, 1.0, 1.0),
     'shadowBat': (1.0, 0.57, 0.5, 1.0, 1.0),
-    # 17.12: the three Horde heroes redrawn in the Slinger's style, and the Ratman, Hellhound, Minotaur, Wyvern and Behemoth zoomed out a little (new 640x442 art).
-    'hordeWarlord': (0.76, 0.47, 0.4, 1.0, 1.0),
-    'hordeCrossbow': (0.7, 0.5, 0.42, 1.0, 1.0),
-    'hordeShadow': (0.72, 0.5, 0.42, 1.0, 1.0),
+    # 17.12: the Black Dragon, the Werewolf Lord and the Iron Fist Ogre redrawn in the Slinger's style, and the Ratman, Hellhound, Minotaur, Wyvern and Behemoth zoomed out a little (new 640x442 art).
+    'blackDragon': (0.95, 0.5, 0.5, 1.0, 1.0),
+    'werewolfLord': (0.85, 0.5, 0.45, 1.0, 1.0),
+    'ironFistOgre': (0.85, 0.5, 0.5, 1.0, 1.0),
     'ratman': (0.85, 0.52, 0.5, 1.0, 1.0),
     'hellhound': (0.95, 0.5, 0.5, 1.0, 1.0),
     'minotaurChief': (0.85, 0.45, 0.5, 1.0, 1.0),

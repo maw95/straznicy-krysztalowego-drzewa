@@ -87,6 +87,7 @@ export const CARD_CROPS: Record<string, [number, number, number]> = {
   hedgehog: [0.68, 0.55, 0.86],
   hordeCrossbow: [0.504, 0.432, 0.844],
   hordeShadow: [0.5, 0.438, 0.833],
+  hordeWarlord: [0.504, 0.432, 0.844],
   hydra: [0.496, 0.5, 1.0],
   iceKnight: [0.49, 0.21, 0.44],
   iceSentinel: [0.41, 0.21, 0.46],

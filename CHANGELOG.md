@@ -6,7 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
-- Trzej główni bohaterowie Hordy (Wódz Gniewosz, Kapitan Zgrzyt, Szaman Morok) mają nowe, stonowane ilustracje i portrety w stylu Procarza i Mantykory; Szczurołak nie jest już ucięty, a Piekielny Ogar, Herszt Minotaurów, Wiwerna Cienia i Behemot są trochę dalej w kadrze.
+- Czarny Smok, Władca Wilkołaków i Ogr Żelazna Pięść mają nowe, stonowane ilustracje i portrety w stylu Procarza i Mantykory; Szczurołak nie jest już ucięty, a Piekielny Ogar, Herszt Minotaurów, Wiwerna Cienia i Behemot są trochę dalej w kadrze.
 - Brama w murze Żelaznego Klanu ma dokończone wieże z kopułkami i wieniec z klejnotem (była ucięta od góry), a koszary i kuźnia Klanu stoją tak, żeby jak najmniej się z nią nakładać.
 - W osadach Kompanii i Hordy kuźnia stoi dalej od koszar i nie nakłada się na nie, a z koszar zniknęły resztki kuźni (młyn Kompanii, palenisko Hordy); w osadzie Kompanii przesunięto też budynek unikalny z prawego górnego rogu.
 - Na murach osad (poziom 2) proporce niosą teraz godła własnych frakcji, wyhaftowane w tkaninę w barwach frakcji: rogi Stada, lis Kompanii, drzewo Przymierza, hełm Hordy, młot z kowadłem Klanu, trójząb z muszlą Przypływu, kurhan Umarłych, koronę Szronu, oko Piasków i grzyb Roju.
