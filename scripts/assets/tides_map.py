@@ -70,5 +70,5 @@ if __name__ == '__main__':
     for n in OBJECTS:
         crop_tile(Image.open(f'{TILES_SRC}/{n}.png').convert('RGB')).save(f'{OUT}/tiles/tides_{n}.jpg', quality=88)
     crop_tile(Image.open(f'{TILES_SRC}/osada.png').convert('RGB')).save(f'{OUT}/tiles/tides_osada_1.jpg', quality=88)
-    back().save(f'{OUT}/tiles/back_tides.jpg', quality=90)
+    # (17.12: the reverse is made by rewersy_kafelkow.py now) back().save(f'{OUT}/tiles/back_tides.jpg', quality=90)
     print('done')

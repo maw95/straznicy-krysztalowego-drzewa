@@ -4,6 +4,7 @@ Frames: the Covenant's frames with the green recoloured into the faction's colou
 Usage: python3 scripts/assets/faction_frames.py"""
 from PIL import Image, ImageChops
 from free_frames import CREST_BOX, GREEN, OUT
+from crests_barwy import fix
 
 # target hue (PIL 0-255), saturation factor, brightness factor, brightness added
 COLOURS = {
@@ -21,7 +22,7 @@ def crest(faction: str) -> Image.Image:
     im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
     out = Image.new('RGBA', CREST_BOX, (0, 0, 0, 0))
     out.paste(im, ((CREST_BOX[0] - im.width) // 2, (CREST_BOX[1] - im.height) // 2), im)
-    return out
+    return fix(faction, out)  # one guide colour: the gem and the cloth (crests_barwy.py)
 
 
 def recolour(im: Image.Image, hue: int, sk: float, vk: float, va: int):

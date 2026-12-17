@@ -1,0 +1,27 @@
+# Barwy przewodnie frakcji
+
+Każda frakcja ma **jedną** barwę przewodnią. W niej jest tkanina herbu, klejnot na górze proporca i pole rewersu kafelków mapy;
+złoto (ramka herbu, ciernie na rewersie, godło) zostaje złote u wszystkich. Herb nie może być wielobarwny.
+Źródło wartości: `GUIDE` w `scripts/assets/crests_barwy.py` (strona poglądowa: `python3 scripts/assets/proporce_frakcji.py` → `.tmp/proporce/index.html`).
+
+| Frakcja (`id`) | Barwa | Hex | Skąd |
+|---|---|---|---|
+| Przymierze Świtu (`dawn`) | szmaragdowa zieleń | `#2F8F4E` | tabela w FRAKCJE_PROPOZYCJE.md |
+| Mroczna Horda (`horde`) | karmazyn | `#B22234` | j.w. (bordo), rozjaśnione |
+| Dzikie Stado (`herds`) | ochra / bursztyn | `#D08A2E` | j.w. |
+| Królestwo Umarłych (`undead`) | popielata zieleń | `#7F9C7A` | j.w. |
+| Żelazny Klan (`clans`) | stal | `#7C8896` | j.w. („stal / miedź”: miedź tylko na ramkach kart) |
+| Wolna Kompania (`free`) | burgund | `#6B1A33` | decyzja autora 26.11 (docs/frakcje/free.md) |
+| Dwór Wiecznego Szronu (`frost`) | perła / srebro | `#C9D6E2` | j.w. („biel / lodowy błękit”, lód nigdy niebieski w figurach) |
+| Pustynne Cesarstwo (`sands`) | złoto piasku | `#D9A93C` | j.w. („złoto / piasek”) |
+| Rój Puszczy (`swarm`) | mech i oliwka | `#8A8330` | `SEAT_TINT` (oliwka z umbrą); tabela mówi „fiolet-brąz”, ale herb i osada są oliwkowe |
+| Bractwo Przypływu (`tides`) | morska zieleń (jadeit) | `#20927C` | j.w. |
+
+## Co jest w tych barwach, a co jeszcze nie
+
+- Herby (`cards/crests/<id>.png`): tkanina i klejnot w barwie przewodniej (Umarli i Rój przebarwieni, herb Klanu narysowany od nowa:
+  młot na kowadle, bez pierścienia run, wyśrodkowany). Skrypt: `scripts/assets/crests_barwy.py --frames` (poprawia też herby w rogach ramek kart).
+- Rewersy kafelków (`tiles/back_<id>.jpg`): układ jak u Hordy, godło wprost na polu, bez medalionu. Skrypt: `scripts/assets/rewersy_kafelkow.py`.
+  Przymierze i Horda mają własne, ręcznie wybrane rewersy i skrypt ich nie rusza.
+- **Ramki kart** frakcji mają własne odcienie z 16.11–16.12 (Klan brąz, Pustynne Cesarstwo terakota) i nie zawsze zgadzają się z tabelą:
+  to osobna decyzja, jeszcze nie podjęta.

@@ -12142,6 +12142,58 @@
       "data": "2026-12-17",
       "ai": true,
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+    },
+    {
+      "id": "herby-barwy-1712",
+      "pliki": [
+        "public/assets/cards/crests/undead.png",
+        "public/assets/cards/crests/clans.png",
+        "public/assets/cards/crests/free.png",
+        "public/assets/cards/crests/sands.png",
+        "public/assets/cards/crests/swarm.png",
+        "public/assets/cards/crests/tides.png",
+        "public/assets/cards/frames/undead_hero.png",
+        "public/assets/cards/frames/undead_support.png",
+        "public/assets/cards/frames/clans_hero.png",
+        "public/assets/cards/frames/clans_support.png",
+        "public/assets/cards/frames/free_hero.png",
+        "public/assets/cards/frames/free_support.png",
+        "public/assets/cards/frames/sands_hero.png",
+        "public/assets/cards/frames/sands_support.png",
+        "public/assets/cards/frames/swarm_hero.png",
+        "public/assets/cards/frames/swarm_support.png",
+        "public/assets/cards/frames/tides_hero.png",
+        "public/assets/cards/frames/tides_support.png"
+      ],
+      "typ": "herby w jednej barwie przewodniej frakcji (klejnot i tkanina) oraz ich kopie w rogach ramek kart",
+      "opis": "Klejnot na górze proporca w barwie frakcji (Umarli, Kompania, Piaski, Rój, Przypływ), tkanina Umarłych (popielata zieleń) i Roju (oliwka, czerwony kapelusz muchomora na umbrę): przebarwienie kodem (scripts/assets/crests_barwy.py, bez CU). Herb Klanu narysowany od nowa: młot na kowadle, duży, wyśrodkowany, bez pierścienia run (wariant 2 z 2, asset_rSfPyXPPBtVrNuFhu3bKVYDr; 7 CU za dwa warianty). Kopie herbów w rogach ramek kart podmienione tym samym skryptem (--frames). Barwy: docs/frakcje/BARWY.md.",
+      "prompt": "Use the reference image only for the style and layout of the heraldic banner (...). Draw a new banner for the Iron Clans dwarf faction of the mountains: the cloth is polished steel-grey with subtle woven texture, with a thin brass trim, ONE single large golden emblem exactly in the centre of the cloth: a heavy smith's hammer resting on top of an anvil, the emblem is big and fills most of the width of the cloth, centred both horizontally and vertically. NO circle, NO ring, NO runes, NO text around the emblem. The gem at the top is steel-blue. Transparent background, no text.",
+      "narzedzie": "Scenario (herb Klanu) + scripts/assets/crests_barwy.py (Pillow, numpy, OpenCV)",
+      "model": "model_openai-gpt-image-2-5-flare, jakość medium, 1024x1024, przezroczyste tło, herb Hordy jako odniesienie (asset_89X4q4hfq34hSJoVs3cCXcv8)",
+      "data": "2026-12-17",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+    },
+    {
+      "id": "rewersy-kafelkow-1712",
+      "pliki": [
+        "public/assets/tiles/back_herds.jpg",
+        "public/assets/tiles/back_undead.jpg",
+        "public/assets/tiles/back_clans.jpg",
+        "public/assets/tiles/back_free.jpg",
+        "public/assets/tiles/back_frost.jpg",
+        "public/assets/tiles/back_sands.jpg",
+        "public/assets/tiles/back_swarm.jpg",
+        "public/assets/tiles/back_tides.jpg"
+      ],
+      "typ": "rewersy kafelków mapy ośmiu frakcji (nowe: Umarli, Szron, Piaski, Rój; przerobione: Stada, Klan, Kompania, Przypływ)",
+      "opis": "Układ jak rewers Hordy: pole z ciernistą ramką w barwie frakcji i godło wycięte z herbu wprost na polu, bez pierścienia i medalionu. Podstawa to rewers Hordy z wymazanym hełmem, przebarwiony kodem (scripts/assets/rewersy_kafelkow.py, bez CU). Rewersy Przymierza i Hordy bez zmian. W grze: REVERSE_ONLY w src/ui/common.tsx.",
+      "prompt": "brak (obróbka kodem z istniejących obrazów)",
+      "narzedzie": "scripts/assets/rewersy_kafelkow.py (Pillow, numpy, OpenCV)",
+      "model": "brak",
+      "data": "2026-12-17",
+      "ai": true,
+      "licencja": "własna, pochodna od rewersu Hordy i herbów (Scenario, plan płatny: pełna licencja komercyjna bez tantiem)"
     }
   ]
 }

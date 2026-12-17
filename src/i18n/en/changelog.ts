@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Herby frakcji mają jeden kolor przewodni: klejnot na górze proporca i tkanina pasują do frakcji (Umarli, Rój, Kompania, Piaski, Przypływ), a herb Żelaznego Klanu jest większy, wyśrodkowany i bez pierścienia.": "Faction crests now have a single guide colour: the gem at the top of the banner and the cloth match the faction (Barrow, Swarm, Company, Sands, Tides), and the Iron Clan crest is larger, centred and without the ring.",
+  "Rewersy kafelków mapy wszystkich frakcji mają układ jak u Hordy (godło wprost na polu, bez kółka); Królestwo Umarłych, Dwór Szronu, Pustynne Cesarstwo i Rój Puszczy dostały własne rewersy.": "The map tile reverses of all factions are laid out like the Horde's (the emblem straight on the field, no circle); the Barrow Kingdom, the Court of Frost, the Desert Empire and the Swarm of the Wilds got reverses of their own.",
   "Mury osad nie są już przezroczyste na końcach, a mury Klanu i Królestwa Umarłych mają własny wygląd zamiast czaszek byków.": "The settlement walls are no longer see-through at their ends, and the walls of the Clan and the Barrow Kingdom have their own look instead of bull skulls.",
   "Osady dziewięciu pozostałych frakcji mają układ budynków z pilota Stad, wysoki mur z bramą i wieżami w stylu swojej frakcji oraz żywsze kolory.": "The settlements of the other nine factions have the Wild Herd pilot layout, a tall wall with a gate and towers in their own faction style, and livelier colours.",
   "Osada Stad ma nowy układ budynków: stoją na gruncie w terenie, bez „wiszących” w górnym rzędzie.": "The Wild Herd settlement has a new building layout: the buildings stand on the ground, none hover in the top row.",

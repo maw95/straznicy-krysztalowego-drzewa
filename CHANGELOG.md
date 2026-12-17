@@ -6,6 +6,8 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Herby frakcji mają jeden kolor przewodni: klejnot na górze proporca i tkanina pasują do frakcji (Umarli, Rój, Kompania, Piaski, Przypływ), a herb Żelaznego Klanu jest większy, wyśrodkowany i bez pierścienia.
+- Rewersy kafelków mapy wszystkich frakcji mają układ jak u Hordy (godło wprost na polu, bez kółka); Królestwo Umarłych, Dwór Szronu, Pustynne Cesarstwo i Rój Puszczy dostały własne rewersy.
 - Mury osad nie są już przezroczyste na końcach, a mury Klanu i Królestwa Umarłych mają własny wygląd zamiast czaszek byków.
 - Osady dziewięciu pozostałych frakcji mają układ budynków z pilota Stad, wysoki mur z bramą i wieżami w stylu swojej frakcji oraz żywsze kolory.
 - Osada Stad ma nowy układ budynków: stoją na gruncie w terenie, bez „wiszących” w górnym rzędzie.
