@@ -11712,9 +11712,10 @@
       "scenario_asset": {
         "pusta": "asset_9EPA7ecoDozTnn6Je8KQ6KU4",
         "komplet": "asset_RCCFi3d7mbRssYqtKNhq7bfD",
-        "warianty": "asset_t3byzriWMoKYMmNBvKsPd7YP"
+        "warianty": "asset_t3byzriWMoKYMmNBvKsPd7YP",
+        "mur": "asset_1SzDpaPb4fQBSzrQeCJDmf2n"
       },
-      "prompt": "Pusta: przemalowanie krainy frakcji ze ścieżkami, bez budynków. Komplet i warianty: przemalowanie kolażu obecnych obrazków budynków na pustej osadzie tak, by stały się częścią obrazu (układ bez zmian, naturalne podłoże i cienie).",
+      "prompt": "Pusta: przemalowanie krainy frakcji ze ścieżkami, bez budynków. Komplet i warianty: przemalowanie kolażu obecnych obrazków budynków na pustej osadzie tak, by stały się częścią obrazu (układ bez zmian, naturalne podłoże i cienie). Wysoki mur (17.12): przemalowanie dolnej krawędzi kompletu na palisadę z bramą i dwiema wieżami według obrazu z pilota, proporce ochrowe i beżowe.",
       "data": "2026-12-17",
       "ai": true,
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"

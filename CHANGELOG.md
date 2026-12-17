@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Osada Stad ma wysoką palisadę z bramą, wieżami i ochrowymi proporcami, a jej obraz żywsze kolory i ostrzejsze budynki.
 - Ekrany osad są jaśniejsze: zniknęło przyciemnienie od brzegów i u góry obrazu.
 - Osady wszystkich dziesięciu frakcji są teraz malowanymi obrazami: budynki, siedliska, mur i fosa stoją w terenie, ze wspólnym światłem i cieniami.
 

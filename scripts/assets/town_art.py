@@ -9,12 +9,18 @@ The slots must match TOWN_SLOTS in src/ui/townArt.ts. They do not overlap, so an
 import json
 import sys
 from pathlib import Path
-from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageStat
+from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageStat
 
 W, H = 2048, 960
 SRC = Path('.tmp/town')
 ART = Path('public/assets/osady')
 WALL_TOP = 780
+# A land with a tall wall (painted separately into wall.png over a.png): where its layer starts. Must match TALL_WALLS in src/ui/townArt.ts.
+TALL_WALLS = {'herds': 560}
+# Its outline: towers at the two edges, the gate a little above the palisade.
+TALL_OUTLINE = [(0, 570), (175, 570), (175, 770), (800, 770), (800, 722), (1270, 722), (1270, 770), (1850, 770), (1850, 570), (2048, 570), (2048, 960), (0, 960)]
+# Lands whose layers get a touch more colour, contrast and sharpness (saturation, contrast, sharpness).
+GRADE = {'herds': (1.04, 1.04, 1.5)}
 # slot -> (x0, y0, x1, y1) in pixels of the 2048x960 picture
 SLOTS = {
     'magic': (50, 40, 360, 375), 'unique1': (370, 110, 690, 375), 'council': (700, 40, 1200, 375),
@@ -91,11 +97,37 @@ def load(f: str, name: str, base: Image.Image | None) -> Image.Image:
     return Image.merge('RGB', [c.point(lambda v, d=want[i] - got[i]: v + d) for i, c in enumerate(im.split())])
 
 
+def grade(f: str, im: Image.Image) -> Image.Image:
+    if f not in GRADE:
+        return im
+    for enhance, k in zip((ImageEnhance.Color, ImageEnhance.Contrast, ImageEnhance.Sharpness), GRADE[f]):
+        # contrast pivots on a fixed grey, so that every crop of the picture changes in the same way
+        if enhance is ImageEnhance.Contrast:
+            im = im.point(lambda v, k=k: round(110 + (v - 110) * k))
+        else:
+            im = enhance(im).enhance(k)
+    return im
+
+
+def tall_wall(f: str, under: Image.Image) -> None:
+    painted = load(f, 'wall', load(f, 'base', None))
+    under = load(f, under, load(f, 'base', None))
+    region = Image.new('L', (W, H))
+    ImageDraw.Draw(region).polygon(TALL_OUTLINE, fill=255)
+    d = ImageChops.difference(under, painted).split()
+    m = ImageChops.lighter(ImageChops.lighter(d[0], d[1]), d[2]).filter(ImageFilter.GaussianBlur(2))
+    m = m.point(lambda v: 255 if v > 30 else 0).filter(ImageFilter.MaxFilter(11)).filter(ImageFilter.MinFilter(7))
+    m = ImageChops.multiply(m, region).filter(ImageFilter.GaussianBlur(2))
+    layer = grade(f, painted).convert('RGBA')
+    layer.putalpha(m)
+    layer.crop((0, TALL_WALLS[f], W, H)).save(ART / 'town' / f / 'walls2.webp', quality=86, method=6)
+
+
 def layers(f: str) -> None:
     out = ART / 'town' / f
     out.mkdir(parents=True, exist_ok=True)
     base = load(f, 'base', None)
-    base.save(out / 'base.jpg', quality=84)
+    grade(f, base).save(out / 'base.jpg', quality=88)
     previews = []
     for variant in 'ab':
         painted = load(f, variant, base)
@@ -109,11 +141,13 @@ def layers(f: str) -> None:
                 fade = Image.new('L', alpha.size, 255)
                 ImageDraw.Draw(fade).rectangle((0, 0, alpha.width, 6), fill=0)
                 alpha = ImageChops.multiply(mask_of(base, painted, (-20, WALL_TOP, W + 20, H + 20)).crop((20, 0, W + 20, H - WALL_TOP)), fade.filter(ImageFilter.GaussianBlur(4)))
-            layer = painted.crop(box).convert('RGBA')
+            layer = grade(f, painted).crop(box).convert('RGBA')
             layer.putalpha(alpha)
-            layer.save(out / f'{key}.webp', quality=82, method=6)
+            layer.save(out / f'{key}.webp', quality=86, method=6)
             scene.paste(layer, box[:2], layer)
         previews.append(scene)
+    if f in TALL_WALLS:
+        tall_wall(f, 'a')
     sheet = Image.new('RGB', (W, 2 * H))
     for i, p in enumerate(previews):
         sheet.paste(p, (0, i * H))

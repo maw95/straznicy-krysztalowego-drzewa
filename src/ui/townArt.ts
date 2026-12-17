@@ -17,6 +17,16 @@ const SLOTS = {
 
 export type TownSlot = keyof typeof SLOTS;
 
+/** Lands whose level-2 wall is taller than the slot: the y its picture starts at. Only the slot itself takes clicks. */
+const TALL_WALLS: Partial<Record<FactionId, number>> = { herds: 560 };
+
+/** How the wall's picture overflows its slot upwards, without covering the buildings behind it from the pointer. */
+export const tallWallStyle = (land: FactionId, level: number) => {
+  const top = TALL_WALLS[land];
+  const [, y0, , y1] = SLOTS.walls;
+  return top !== undefined && level >= 2 ? ({ position: 'absolute', left: 0, bottom: 0, height: `${((y1 - top) / (y1 - y0)) * 100}%`, pointerEvents: 'none' } as const) : undefined;
+};
+
 /** Where a slot lies on the stage, in percent. */
 export const slotStyle = (slot: TownSlot) => {
   const [x0, y0, x1, y1] = SLOTS[slot];

@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Osada Stad ma wysoką palisadę z bramą, wieżami i ochrowymi proporcami, a jej obraz żywsze kolory i ostrzejsze budynki.": "The Wild Herd settlement has a tall palisade with a gate, towers and ochre banners, and its picture has livelier colours and sharper buildings.",
   "Ekrany osad są jaśniejsze: zniknęło przyciemnienie od brzegów i u góry obrazu.": "Settlement screens are brighter: the darkening at the edges and the top of the picture is gone.",
   "Osady wszystkich dziesięciu frakcji są teraz malowanymi obrazami: budynki, siedliska, mur i fosa stoją w terenie, ze wspólnym światłem i cieniami.": "The settlements of all ten factions are now painted pictures: buildings, dwellings, the wall and the moat stand in the land, under one light and with shadows of their own.",
   "Królestwo Umarłych, Dwór Wiecznego Szronu, Pustynne Cesarstwo i Rój Puszczy mają własne herby, ramki kart w kolorze frakcji i malowane ikony wszystkich umiejętności.": "The Barrow Kingdom, the Court of Everfrost, the Desert Empire and the Forest Swarm have their own crests, card frames in the faction colour and painted icons for every ability.",
