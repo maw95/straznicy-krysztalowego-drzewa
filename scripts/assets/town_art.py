@@ -159,6 +159,10 @@ def tall_wall(f: str, under: Image.Image) -> None:
     m = ImageChops.lighter(ImageChops.lighter(d[0], d[1]), d[2]).filter(ImageFilter.GaussianBlur(2))
     m = m.point(lambda v: 255 if v > 30 else 0).filter(ImageFilter.MaxFilter(11)).filter(ImageFilter.MinFilter(7))
     m = ImageChops.multiply(m, region).filter(ImageFilter.GaussianBlur(2))
+    # the filters weaken the mask within a few pixels of the picture's edge: repeat the column just inside it, so the wall ends are solid
+    for x0, x1, src in ((0, 24, 24), (W - 24, W, W - 25)):
+        col = m.crop((src, 0, src + 1, H)).resize((x1 - x0, H))
+        m.paste(col, (x0, 0))
     layer = grade(f, painted).convert('RGBA')
     layer.putalpha(m)
     layer.crop((0, TALL_WALLS[f], W, H)).save(ART / 'town' / f / 'walls2.webp', quality=86, method=6)

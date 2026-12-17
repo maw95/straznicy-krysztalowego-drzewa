@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Mury osad nie są już przezroczyste na końcach, a mury Klanu i Królestwa Umarłych mają własny wygląd zamiast czaszek byków.": "The settlement walls are no longer see-through at their ends, and the walls of the Clan and the Barrow Kingdom have their own look instead of bull skulls.",
   "Osady dziewięciu pozostałych frakcji mają układ budynków z pilota Stad, wysoki mur z bramą i wieżami w stylu swojej frakcji oraz żywsze kolory.": "The settlements of the other nine factions have the Wild Herd pilot layout, a tall wall with a gate and towers in their own faction style, and livelier colours.",
   "Osada Stad ma nowy układ budynków: stoją na gruncie w terenie, bez „wiszących” w górnym rzędzie.": "The Wild Herd settlement has a new building layout: the buildings stand on the ground, none hover in the top row.",
   "Obraz osady nie rozmywa się już i nie ciemnieje pod drzewkiem budowy i koszarami ani po bokach szerokiego ekranu.": "The settlement picture no longer blurs or darkens behind the building tree and the barracks, or at the sides of a wide screen.",
