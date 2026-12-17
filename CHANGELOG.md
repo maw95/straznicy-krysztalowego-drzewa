@@ -6,7 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
-- Osada Dzikiego Stada jest teraz jednym malowanym obrazem: budynki, siedliska, mur i fosa stoją w terenie, ze wspólnym światłem i cieniami.
+- Osady Przymierza, Hordy i Dzikiego Stada są teraz każda malowanym obrazem: budynki, siedliska, mur i fosa stoją w terenie, ze wspólnym światłem i cieniami.
 
 - Królestwo Umarłych, Dwór Wiecznego Szronu, Pustynne Cesarstwo i Rój Puszczy mają własne herby, ramki kart w kolorze frakcji i malowane ikony wszystkich umiejętności.
 - Królestwo Umarłych: poprawione karty i portrety (Kapitan Warty bez wąsów, Pokutny Mnich jako nieumarły, nowe Zjawa Pokutnika, Błędny Ognik i Wij Podziemny, lepiej wykadrowane portrety Halabardnika, Lisza, Kostuchy i Kościanego Smoka).

@@ -5,7 +5,7 @@ import { FACTION_BUILDINGS } from '../engine/kingdom';
 import type { FactionId } from '../engine/data';
 
 /** Lands whose town is painted; the others still show separate building pictures. */
-export const PAINTED_TOWNS: ReadonlySet<FactionId> = new Set<FactionId>(['herds']);
+export const PAINTED_TOWNS: ReadonlySet<FactionId> = new Set<FactionId>(['herds', 'dawn', 'horde']);
 
 /** x0, y0, x1, y1 in pixels of the 2048x960 town picture. The slots do not overlap. */
 const SLOTS = {
