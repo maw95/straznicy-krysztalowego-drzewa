@@ -42,7 +42,7 @@ const cardShots = async (f: FactionId) => {
     for (const u of units(f)) {
       await g.page.goto(`http://localhost:5180/?cards=${u.id}&w=420&digital=1`);
       const card = g.page.locator('.card-sheen').first();
-      await card.waitFor({ timeout: 30000 });
+      try { await card.waitFor({ timeout: 30000 }); } catch { console.log('card FAIL', u.id); continue; }
       await g.page.evaluate(() => Promise.all([...document.images].map((i) => (i.complete ? null : new Promise((ok) => (i.onload = i.onerror = ok))))));
       await g.page.evaluate(() => document.fonts.ready);
       await g.page.waitForTimeout(200);

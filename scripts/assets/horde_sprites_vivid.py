@@ -7,8 +7,8 @@ from PIL import Image, ImageEnhance
 
 BASE = 'dcd6796^'
 COLOUR, BRIGHT = 1.40, 1.10
-# Folders that need more than the rest (colour, brightness): the Minotaur Chief is almost black and brown.
-OVERRIDE = {'herszt_minotaurow': (1.90, 1.18)}
+# Folders that need other values than the rest (colour, brightness): the Minotaur Chief is dark red already; 1.9 made it glow red (17.12: toned down).
+OVERRIDE = {'herszt_minotaurow': (0.70, 1.25)}
 FOLDERS = ['szczurolak', 'piekielny_ogar', 'salamandra_popiolu', 'herszt_minotaurow', 'goblin_procarz', 'gargulec',
            'troll_jaskiniowy', 'wiwerna_cienia', 'behemot_zaglady']
 ROOT = 'public/assets/jednostki'

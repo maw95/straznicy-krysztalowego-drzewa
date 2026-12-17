@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Herszt Minotaurów na planszy nie jest już czerwony jak z filtra: kolory figury są stonowane do ciemnego żelaza i brązu, jak na portrecie.
 - Czarny Smok, Władca Wilkołaków i Ogr Żelazna Pięść mają nowe, stonowane ilustracje i portrety w stylu Procarza i Mantykory; Szczurołak nie jest już ucięty, a Piekielny Ogar, Herszt Minotaurów, Wiwerna Cienia i Behemot są trochę dalej w kadrze.
 - Brama w murze Żelaznego Klanu ma dokończone wieże z kopułkami i wieniec z klejnotem (była ucięta od góry), a koszary i kuźnia Klanu stoją tak, żeby jak najmniej się z nią nakładać.
 - W osadach Kompanii i Hordy kuźnia stoi dalej od koszar i nie nakłada się na nie, a z koszar zniknęły resztki kuźni (młyn Kompanii, palenisko Hordy); w osadzie Kompanii przesunięto też budynek unikalny z prawego górnego rogu.
