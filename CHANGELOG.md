@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- W osadach Kompanii i Hordy kuźnia stoi dalej od koszar i nie nakłada się na nie, a z koszar zniknęły resztki kuźni (młyn Kompanii, palenisko Hordy); w osadzie Kompanii przesunięto też budynek unikalny z prawego górnego rogu.
 - Na murach osad (poziom 2) proporce niosą teraz godła własnych frakcji: rogi Stada, lis Kompanii, drzewo Przymierza, hełm Hordy, młot z kowadłem Klanu, trójząb z muszlą Przypływu, kurhan Umarłych, koronę Szronu, oko Piasków i grzyba Roju.
 - Herb Królestwa Umarłych jest cały złoty (kurhan z latarnią) na popielatozielonej tkaninie, a ramki kart Klanu i Pustynnego Cesarstwa mają kolory przewodnie swoich frakcji (stal i złoto).
 - Rewersy kafelków Klanu, Kompanii i Szronu nie mają już szarych plam w złotych godłach, a rewers Pustynnego Cesarstwa jest złoty zamiast oliwkowego.
