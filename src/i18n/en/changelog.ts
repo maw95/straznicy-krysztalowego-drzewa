@@ -4,6 +4,10 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Herszt Minotaurów na planszy nie jest już czerwony jak z filtra: kolory figury są stonowane do ciemnego żelaza i brązu, jak na portrecie.":
+  "The Minotaur Chief on the board is no longer red as if under a filter: the figure's colours are toned down to dark iron and brown, as in the portrait.",
+  "Opiekun Drzewa, Odyniec, Centaur, Jeżozwierz, Szczurołak, Piekielny Ogar, Salamandra Popiołu i Herszt Minotaurów mają własne dźwięki ataku i śmierci.":
+  "The Tree Guardian, Boar, Centaur, Hedgehog, Ratman, Hellhound, Ash Salamander and Minotaur Chief have their own attack and death sounds.",
   "Czarny Smok, Władca Wilkołaków i Ogr Żelazna Pięść mają nowe, stonowane ilustracje i portrety w stylu Procarza i Mantykory; Szczurołak nie jest już ucięty, a Piekielny Ogar, Herszt Minotaurów, Wiwerna Cienia i Behemot są trochę dalej w kadrze.":
   "The Black Dragon, the Werewolf Lord and the Iron Fist Ogre have new, more subdued illustrations and portraits in the style of the Slinger and the Manticore; the Ratman is no longer cut off, and the Hellhound, the Minotaur Chief, the Shadow Wyvern and the Behemoth sit a little farther back in the frame.",
   "Brama w murze Żelaznego Klanu ma dokończone wieże z kopułkami i wieniec z klejnotem (była ucięta od góry), a koszary i kuźnia Klanu stoją tak, żeby jak najmniej się z nią nakładać.":
