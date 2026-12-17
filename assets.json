@@ -12194,6 +12194,18 @@
       "data": "2026-12-17",
       "ai": true,
       "licencja": "własna, pochodna od rewersu Hordy i herbów (Scenario, plan płatny: pełna licencja komercyjna bez tantiem)"
+    },
+    {
+      "id": "mury-godla-1712",
+      "pliki": ["public/assets/osady/town/herds/walls2.webp", "public/assets/osady/town/free/walls2.webp", "public/assets/osady/town/dawn/walls2.webp", "public/assets/osady/town/horde/walls2.webp", "public/assets/osady/town/clans/walls2.webp", "public/assets/osady/town/tides/walls2.webp", "public/assets/osady/town/undead/walls2.webp", "public/assets/osady/town/frost/walls2.webp", "public/assets/osady/town/sands/walls2.webp", "public/assets/osady/town/swarm/walls2.webp"],
+      "typ": "mury osad poziomu 2: proporce z godłami własnych frakcji",
+      "opis": "Na proporcach murów (tarcze, wieże, brama) wymazany ogólny znak i wklejone godło wycięte z herbu frakcji (cards/crests). Bez CU.",
+      "prompt": "brak (obróbka kodem z istniejących obrazów)",
+      "narzedzie": "scripts/assets/mury_godla.py (Pillow, numpy)",
+      "model": "brak",
+      "data": "2026-12-17",
+      "ai": true,
+      "licencja": "własna, pochodna od murów i herbów (Scenario, plan płatny: pełna licencja komercyjna bez tantiem)"
     }
   ]
 }

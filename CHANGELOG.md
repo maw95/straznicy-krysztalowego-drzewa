@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Na murach osad (poziom 2) proporce niosą teraz godła własnych frakcji: rogi Stada, lis Kompanii, drzewo Przymierza, hełm Hordy, młot z kowadłem Klanu, trójząb z muszlą Przypływu, kurhan Umarłych, koronę Szronu, oko Piasków i grzyba Roju.
 - Herb Królestwa Umarłych jest cały złoty (kurhan z latarnią) na popielatozielonej tkaninie, a ramki kart Klanu i Pustynnego Cesarstwa mają kolory przewodnie swoich frakcji (stal i złoto).
 - Rewersy kafelków Klanu, Kompanii i Szronu nie mają już szarych plam w złotych godłach, a rewers Pustynnego Cesarstwa jest złoty zamiast oliwkowego.
 - Herby frakcji mają jeden kolor przewodni: klejnot na górze proporca i tkanina pasują do frakcji (Umarli, Rój, Kompania, Piaski, Przypływ), a herb Żelaznego Klanu jest większy, wyśrodkowany i bez pierścienia.
