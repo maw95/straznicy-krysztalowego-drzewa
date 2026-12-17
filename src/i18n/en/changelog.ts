@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Królestwo Umarłych i Dwór Wiecznego Szronu mają na planszy własne figury z animacjami chodu lub lotu, ataku i śmierci (wszystkie 38 postaci); trafienie pokazuje odrzut. Stary Gradowy i Chochlik Szronu atakują bez osobnej animacji (zamiast niej wypad).":
+  "The Barrow Kingdom and the Court of Everfrost have their own figures on the board with walking or flying, attack and death animations (all 38 characters); a hit shows a recoil. The Old Hailer and the Frost Imp attack without a clip of their own (a lunge instead).",
   "Wszystkie jednostki Królestwa Umarłych, Dworu Wiecznego Szronu, Pustynnego Cesarstwa i Roju Puszczy mają własne dźwięki ataku i śmierci.":
   "Every unit of the Barrow Kingdom, the Court of Everfrost, the Desert Empire and the Forest Swarm has its own attack and death sounds.",
   "Jaromir Setna Próba ma na planszy tarczę (jak na portrecie), nowe figury i mocniejszą animację ataku: zamach mieczem na wysokości piersi z uniesioną tarczą.":

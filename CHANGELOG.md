@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Królestwo Umarłych i Dwór Wiecznego Szronu mają na planszy własne figury z animacjami chodu lub lotu, ataku i śmierci (wszystkie 38 postaci); trafienie pokazuje odrzut. Stary Gradowy i Chochlik Szronu atakują bez osobnej animacji (zamiast niej wypad).
 - Wszystkie jednostki Królestwa Umarłych, Dworu Wiecznego Szronu, Pustynnego Cesarstwa i Roju Puszczy mają własne dźwięki ataku i śmierci.
 - Jaromir Setna Próba ma na planszy tarczę (jak na portrecie), nowe figury i mocniejszą animację ataku: zamach mieczem na wysokości piersi z uniesioną tarczą.
 - Pustynne Cesarstwo: Sfinks Strażnik jest teraz całym sfinksem (lwie ciało, skrzydła, ludzka twarz), Dżin Wezyr wyraźnie dżinem z dymnym ogonem i magią piasku, Królowa Skorpionów hybrydą kobiety i skorpiona, a Mangusta Faraona jest sama na portrecie (bez kobry).
