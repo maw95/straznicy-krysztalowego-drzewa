@@ -1006,9 +1006,8 @@ button.skill-card:hover, button.skill-card:focus-visible { transform: translateY
    sideways) the sides show the darkened empty town instead. The cut is taken mostly from the bottom (the walls), so the back row stays in sight. */
 .settlement-stage { --stage-w: min(max(100cqw, calc(100cqh * 32 / 15)), calc(100cqh * 32 / 15 / 0.84)); position: absolute; left: 50%; top: calc((100cqh - var(--stage-w) * 15 / 32) / 4); width: var(--stage-w); aspect-ratio: 32 / 15; transform: translateX(-50%); background-size: 100% 100%; container-type: size; mask-image: linear-gradient(90deg, transparent, #000 2.5%, #000 97.5%, transparent); }
 .settlement-full:not([data-view='town']) .settlement-stage { filter: brightness(0.5) blur(2px); }
-.settlement-view::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0) 40%, rgba(2, 6, 6, 0.7) 100%); }
 .settlement-top { position: relative; z-index: 2; flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 14px 14px; background: linear-gradient(rgba(4, 8, 8, 0.9), rgba(4, 8, 8, 0)); pointer-events: none; }
-.settlement-view > .settlement-top { position: absolute; left: 0; right: 0; top: 0; z-index: 2; }
+.settlement-view > .settlement-top { position: absolute; left: 0; right: 0; top: 0; z-index: 2; background: none; }
 .settlement-info { text-align: center; font-size: 15px; color: #F6EBD0; text-shadow: 0 1px 3px #000, 0 0 6px rgba(0, 0, 0, 0.7); }
 .settlement-info b { color: #FFE9A8; }
 /* The tree and the barracks are pages of the same screen: header, a field that scrolls on its own, a foot. Nothing can push the exit button off the screen. */

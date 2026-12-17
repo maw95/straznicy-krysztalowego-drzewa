@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Ekrany osad są jaśniejsze: zniknęło przyciemnienie od brzegów i u góry obrazu.
 - Osady wszystkich dziesięciu frakcji są teraz malowanymi obrazami: budynki, siedliska, mur i fosa stoją w terenie, ze wspólnym światłem i cieniami.
 
 - Królestwo Umarłych, Dwór Wiecznego Szronu, Pustynne Cesarstwo i Rój Puszczy mają własne herby, ramki kart w kolorze frakcji i malowane ikony wszystkich umiejętności.
