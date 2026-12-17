@@ -9,7 +9,7 @@ import sys
 from PIL import Image
 
 KEEP_PORTRAIT = {'frostImp', 'frostMammoth', 'emperorCicada', 'sporeling',
-                 'pharaohMongoose', 'sandWyrm'}
+                 'sandWyrm'}
 CROPS = {
     'undead': {
         'barrowKing': (.47, .22, .46), 'bellKeeper': (.38, .20, .44), 'boneDragon': (0.480, 0.540, 0.680),
@@ -31,10 +31,10 @@ CROPS = {
     'sands': {
         'bastia': (.70, .26, .58), 'bedouinNomad': (.34, .20, .44), 'camelPrince': (.43, .20, .48),
         'caravanArcher': (.37, .18, .44), 'cobra': (.62, .22, .50), 'desertAstrologer': (.37, .19, .42),
-        'djinnVizier': (.45, .18, .44), 'duneArcher': (.37, .22, .46), 'jackalGuard': (.42, .21, .46),
+        'djinnVizier': (.46, .40, .85), 'duneArcher': (.37, .22, .46), 'jackalGuard': (.42, .21, .46),
         'lamassu': (.66, .23, .55), 'mirageDancer': (.40, .19, .44), 'oasisCrocodile': (.80, .38, .56),
-        'pharaohMongoose': (.66, .26, .55), 'roc': (.56, .32, .65), 'sandScorpion': (.52, .55, .76),
-        'sandWyrm': (.55, .27, .60), 'scorpionQueen': (.52, .21, .46), 'sphinxWarden': (.68, .23, .52),
+        'pharaohMongoose': (.54, .50, 1.0), 'roc': (.56, .32, .65), 'sandScorpion': (.52, .55, .76),
+        'sandWyrm': (.55, .27, .60), 'scorpionQueen': (.52, .45, 1.0), 'sphinxWarden': (.52, .42, 1.0),
         'ushabti': (.44, .19, .44),
     },
     'swarm': {

@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Pustynne Cesarstwo: Sfinks Strażnik jest teraz całym sfinksem (lwie ciało, skrzydła, ludzka twarz), Dżin Wezyr wyraźnie dżinem z dymnym ogonem i magią piasku, Królowa Skorpionów hybrydą kobiety i skorpiona, a Mangusta Faraona jest sama na portrecie (bez kobry).":
+  "Desert Empire: the Sphinx Warden is now a whole sphinx (lion's body, wings, human face), the Djinn Vizier clearly a djinn with a smoke tail and sand magic, the Scorpion Queen a hybrid of woman and scorpion, and the Pharaoh's Mongoose is alone in its portrait (no cobra).",
   "Herszt Minotaurów na planszy nie jest już czerwony jak z filtra: kolory figury są stonowane do ciemnego żelaza i brązu, jak na portrecie.":
   "The Minotaur Chief on the board is no longer red as if under a filter: the figure's colours are toned down to dark iron and brown, as in the portrait.",
   "Opiekun Drzewa, Odyniec, Centaur, Jeżozwierz, Szczurołak, Piekielny Ogar, Salamandra Popiołu i Herszt Minotaurów mają własne dźwięki ataku i śmierci.":

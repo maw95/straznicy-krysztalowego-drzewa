@@ -12292,6 +12292,32 @@
       "data": "2026-12-17",
       "ai": true,
       "licencja": "wygenerowane AI w Scenario, użycie komercyjne wg warunków Scenario"
+    },
+    {
+      "id": "karty/piaski-poprawki-1712",
+      "pliki": [
+        "public/assets/cards/art/sphinxWarden.jpg",
+        "public/assets/cards/portraits/sphinxWarden.jpg",
+        "public/assets/cards/art/djinnVizier.jpg",
+        "public/assets/cards/portraits/djinnVizier.jpg",
+        "public/assets/cards/art/scorpionQueen.jpg",
+        "public/assets/cards/portraits/scorpionQueen.jpg",
+        "public/assets/cards/art/pharaohMongoose.jpg",
+        "public/assets/cards/portraits/pharaohMongoose.jpg"
+      ],
+      "typ": "nowe karty i portrety: Sfinks Strażnik (cały sfinks), Dżin Wezyr (dymny dżin), Królowa Skorpionów (hybryda kobieta-skorpion), Mangusta Faraona (bez kobry) — uwagi autora 17.12",
+      "scenario_asset": {
+        "sphinxWarden": "asset_uZmztFvBB47qoPbq3zbN1uGB",
+        "djinnVizier": "asset_KedASSK2muCgQ5AhKduuGiad",
+        "scorpionQueen": "asset_9dRJbyH9BiYzZQvYXTrsmsn8",
+        "pharaohMongoose": "asset_29BM288dCcEUhUBASahK9RKe"
+      },
+      "prompt": "Heroic fantasy card painting, realistic oil, vivid accents, no text, no frame, no blue; desert palette; <opis postaci>",
+      "narzedzie": "Scenario + scripts/assets/faction_cards.py + card_crops.py",
+      "model": "model_openai-gpt-image-2-5-flare (medium, 1008×704, 2 warianty na postać)",
+      "data": "2026-12-17",
+      "ai": true,
+      "licencja": "wygenerowane AI w Scenario, użycie komercyjne wg warunków Scenario"
     }
   ]
 }
