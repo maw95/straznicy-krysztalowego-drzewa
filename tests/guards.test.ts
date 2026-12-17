@@ -23,9 +23,9 @@ const supportsOf = (f: FactionId): string[] => [...FACTION_PACKS[f].supports, ..
 const factionOf = (id: string): FactionId | undefined => PLAYABLE_IDS.find((f) => supportsOf(f).includes(id));
 
 describe('groups of a free faction on the map', () => {
-  it('the free factions are the finished ones nobody plays', () => {
-    expect(freeFactions(game(1, ['dawn', 'dawn']))).toEqual(['horde', 'herds', 'clans', 'tides']);
-    expect(freeFactions(game(1, ['dawn', 'horde', 'herds', 'clans']))).toEqual(['tides']);
+  it('the free factions are all the factions nobody plays', () => {
+    expect(freeFactions(game(1, ['dawn', 'dawn']))).toEqual(['horde', 'herds', 'undead', 'clans', 'frost', 'free', 'sands', 'swarm', 'tides']);
+    expect(freeFactions(game(1, ['dawn', 'horde', 'herds', 'clans']))).toEqual(['undead', 'frost', 'free', 'sands', 'swarm', 'tides']);
   });
 
   it('half of the groups are of a free faction, each of one faction only, the others neutral', () => {
@@ -37,7 +37,7 @@ describe('groups of a free faction on the map', () => {
         expect(factions.size).toBe(1);
         const f = [...factions][0];
         if (!f) expect(c.encounter!.every((id) => UNITS[id].side === 'neutral')).toBe(true);
-        else expect(['herds', 'clans', 'tides']).toContain(f);
+        else expect(['herds', 'undead', 'clans', 'frost', 'free', 'sands', 'swarm', 'tides']).toContain(f);
         expect(c.guardian).toBe(c.encounter![0]);
         return f;
       });

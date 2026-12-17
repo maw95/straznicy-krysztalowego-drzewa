@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Do gry wchodzi pięć nowych frakcji: Królestwo Umarłych, Dwór Wiecznego Szronu, Wolna Kompania, Pustynne Cesarstwo i Rój Puszczy. Można nimi grać w Potyczce, Arenie, Ekspedycji i online, każda ma własną kampanię, a ich pomocnicy spotykają bohaterów na mapie. Instrukcja opisuje je w rozdziale „Pozostałe frakcje”.":
+  "Five new factions join the game: the Barrow Kingdom, the Court of Everfrost, the Free Company, the Desert Empire and the Forest Swarm. You can play them in Skirmish, the Arena, the Expedition and online, each has its own campaign, and their helpers meet heroes on the map. The manual describes them in the chapter “The other factions”.",
   "Arena: premie do Życia i Ataku wyrównują teraz wszystkie dziesięć frakcji (3 na 3 w przedziale ok. 44–54%, 6 na 6 ok. 39–60%).":
   "Arena: the bonuses to Health and Attack now even out all ten factions (3 on 3 about 44–54%, 6 on 6 about 39–60%).",
   "Komputer nie zawiesza już bitwy, gdy zaplanował akcję na polu zajętym przez ukrytą jednostkę (miraż Cesarstwa, zakopana Królowa Skorpionów, ukryte jednostki): taka aktywność po prostu się kończy.":
