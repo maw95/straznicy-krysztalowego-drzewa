@@ -42,6 +42,10 @@ const PLAYLISTS: Record<Exclude<Theme, 'none' | `faction:${FactionId}`>, Playlis
  */
 export const FACTION_MUSIC: Partial<Record<FactionId, string[]>> = {
   // The Dawn Covenant has no entry: the map music is its music.
+  undead: [M('undead-casket'), M('undead-gloomeycem')],
+  frost: [M('frost-northern-winter'), M('frost-frozen-veil')],
+  sands: [M('sands-desert-caravan'), M('sands-desert-mystic')],
+  swarm: [M('swarm-dark-forest'), M('swarm-dreamy-forest')],
   horde: [M('horde-laments-of-the-war'), M('horde-colossus')],
   herds: [M('herds-steppe-drums'), M('herds-wandering-herd')],
   tides: [M('tides-tidewater-harp'), M('tides-conch-horn-march')],

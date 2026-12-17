@@ -13021,6 +13021,34 @@
       "data": "2026-12-17",
       "ai": true,
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+    },
+    {
+      "id": "muzyka/frakcje-cc0-1712",
+      "pliki": [
+        "public/assets/music/undead-casket.mp3",
+        "public/assets/music/undead-gloomeycem.mp3",
+        "public/assets/music/frost-northern-winter.mp3",
+        "public/assets/music/frost-frozen-veil.mp3",
+        "public/assets/music/sands-desert-caravan.mp3",
+        "public/assets/music/sands-desert-mystic.mp3",
+        "public/assets/music/swarm-dark-forest.mp3",
+        "public/assets/music/swarm-dreamy-forest.mp3"
+      ],
+      "typ": "muzyka ziemi i osady Umarłych, Szronu, Cesarstwa i Roju: gotowe utwory CC0 z OpenGameArt (nie AI)",
+      "zrodla": {
+        "Casket": "https://opengameart.org/content/casket (Snabisch, CC0)",
+        "GloomeyCem": "https://opengameart.org/content/gloomeycem (Tozan, CC0)",
+        "Frost in the Northern Winter": "https://opengameart.org/content/frost-in-the-northern-winter (the-oracle (kompozytor Kaiser wg opisu), CC0)",
+        "Beyond the Frozen Veil (Loop)": "https://opengameart.org/content/beyond-the-frozen-veil (Synth-thetic, CC0)",
+        "Desert theme": "https://opengameart.org/content/desert-theme (Retimer, CC0)",
+        "Desert_mystic (dynastic Egyptian theme)": "https://opengameart.org/content/desertmystic-dynastic-egyptian-theme-cc0 (PolygonDan, CC0)",
+        "Dark Forest Theme": "https://opengameart.org/content/dark-forest-theme (josepharaoh99, CC0)",
+        "A Dreamy Forest": "https://opengameart.org/content/a-dreamy-forest (Sen, CC0)"
+      },
+      "narzedzie": "ffmpeg (scripts/assets/faction_music_cc0.py): wyrównanie głośności, limiter, wejście i wyjście",
+      "data": "2026-12-17",
+      "ai": false,
+      "licencja": "CC0 wg strony utworu na OpenGameArt (deklaracja wgrywającego; do potwierdzenia przy publikacji, zwłaszcza Frost in the Northern Winter: pochodzenie Kaiser wg opisu)"
     }
   ]
 }

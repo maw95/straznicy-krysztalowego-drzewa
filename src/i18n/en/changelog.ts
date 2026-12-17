@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Umarli, Szron, Cesarstwo i Rój mają muzykę ziemi i osady (po dwa utwory z wolnych licencji CC0); autorzy są w oknie „Autorzy”.":
+  "The Dead, Frost, the Empire and the Swarm have music for their land and settlement (two tracks each, under free CC0 licences); the authors are in the Credits window.",
   "Królestwo Umarłych, Dwór Wiecznego Szronu, Pustynne Cesarstwo i Rój Puszczy mają własne areny z własnymi przeszkodami oraz własne kafle mapy (ziemia, baza, skarbiec, teren i obiekty), a ekran osady i tło mapy pokazują ich własne krajobrazy.":
   "The Barrow Kingdom, the Court of Everfrost, the Desert Empire and the Forest Swarm have their own arenas with their own obstacles and their own map tiles (land, base, treasury, terrain and objects), and the settlement screen and the map backdrop show their own landscapes.",
   "Pustynne Cesarstwo i Rój Puszczy mają na planszy własne figury z animacjami chodu lub lotu, ataku i śmierci (wszystkie 38 postaci); trafienie pokazuje odrzut, a Lamassu atakuje wypadem zamiast osobnej animacji.":

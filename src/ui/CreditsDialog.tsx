@@ -21,6 +21,14 @@ export const MUSIC: Track[] = [
   { title: 'A Legend Will Rise (Orchestral)', author: 'CodeManu', where: 'ekran końca gry', licence: 'CC0', url: 'https://opengameart.org/content/a-legend-will-rise-orchestral' },
   { title: 'Laments of the War', author: 'Cethiel', where: 'ziemia i osada Mrocznej Hordy', licence: 'CC0', url: 'https://opengameart.org/content/laments-of-the-war' },
   { title: 'Colossal Boss Battle Theme', author: 'Matthew Pablo (www.matthewpablo.com)', where: 'ziemia i osada Mrocznej Hordy', licence: 'CC BY 3.0', url: 'https://opengameart.org/content/colossal-boss-battle-theme' },
+  { title: 'Casket', author: 'Snabisch', where: 'ziemia i osada: Królestwo Umarłych', licence: 'CC0', url: 'https://opengameart.org/content/casket' },
+  { title: 'GloomeyCem', author: 'Tozan', where: 'ziemia i osada: Królestwo Umarłych', licence: 'CC0', url: 'https://opengameart.org/content/gloomeycem' },
+  { title: 'Frost in the Northern Winter', author: 'the-oracle (kompozytor Kaiser wg opisu)', where: 'ziemia i osada: Dwór Wiecznego Szronu', licence: 'CC0', url: 'https://opengameart.org/content/frost-in-the-northern-winter' },
+  { title: 'Beyond the Frozen Veil (Loop)', author: 'Synth-thetic', where: 'ziemia i osada: Dwór Wiecznego Szronu', licence: 'CC0', url: 'https://opengameart.org/content/beyond-the-frozen-veil' },
+  { title: 'Desert theme', author: 'Retimer', where: 'ziemia i osada: Pustynne Cesarstwo', licence: 'CC0', url: 'https://opengameart.org/content/desert-theme' },
+  { title: 'Desert_mystic (dynastic Egyptian theme)', author: 'PolygonDan', where: 'ziemia i osada: Pustynne Cesarstwo', licence: 'CC0', url: 'https://opengameart.org/content/desertmystic-dynastic-egyptian-theme-cc0' },
+  { title: 'Dark Forest Theme', author: 'josepharaoh99', where: 'ziemia i osada: Rój Puszczy', licence: 'CC0', url: 'https://opengameart.org/content/dark-forest-theme' },
+  { title: 'A Dreamy Forest', author: 'Sen', where: 'ziemia i osada: Rój Puszczy', licence: 'CC0', url: 'https://opengameart.org/content/a-dreamy-forest' },
 ];
 
 export function CreditsDialog({ onClose }: { onClose: () => void }) {
