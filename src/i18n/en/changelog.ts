@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Wszystkie jednostki Królestwa Umarłych, Dworu Wiecznego Szronu, Pustynnego Cesarstwa i Roju Puszczy mają własne dźwięki ataku i śmierci.":
+  "Every unit of the Barrow Kingdom, the Court of Everfrost, the Desert Empire and the Forest Swarm has its own attack and death sounds.",
   "Jaromir Setna Próba ma na planszy tarczę (jak na portrecie), nowe figury i mocniejszą animację ataku: zamach mieczem na wysokości piersi z uniesioną tarczą.":
   "Jaromir the Hundredth Trial now carries his shield on the board (as in the portrait), with new figures and a stronger attack animation: a sword swing at chest height with the shield raised.",
   "Pustynne Cesarstwo: Sfinks Strażnik jest teraz całym sfinksem (lwie ciało, skrzydła, ludzka twarz), Dżin Wezyr wyraźnie dżinem z dymnym ogonem i magią piasku, Królowa Skorpionów hybrydą kobiety i skorpiona, a Mangusta Faraona jest sama na portrecie (bez kobry).":
