@@ -600,7 +600,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
 
   return (
     <div className="settlement-full" data-settlement={s.id} data-view={view}>
-      <div className="settlement-view" style={{ backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), ${townBase}` }}>
+      <div className="settlement-view" style={{ backgroundImage: townBase }}>
       <div className="settlement-stage" style={{ backgroundImage: townBase }}>
         {view === 'town' && (
           <>
