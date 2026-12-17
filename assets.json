@@ -12246,6 +12246,52 @@
       "data": "2026-12-17",
       "ai": true,
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+    },
+    {
+      "id": "dzwieki-jednostek-1712",
+      "pliki": [
+        "public/assets/dzwieki/jednostki/treeGuardian_atak.mp3",
+        "public/assets/dzwieki/jednostki/treeGuardian_smierc.mp3",
+        "public/assets/dzwieki/jednostki/boar_atak.mp3",
+        "public/assets/dzwieki/jednostki/boar_smierc.mp3",
+        "public/assets/dzwieki/jednostki/centaur_atak.mp3",
+        "public/assets/dzwieki/jednostki/centaur_smierc.mp3",
+        "public/assets/dzwieki/jednostki/hedgehog_atak.mp3",
+        "public/assets/dzwieki/jednostki/hedgehog_smierc.mp3",
+        "public/assets/dzwieki/jednostki/ratman_atak.mp3",
+        "public/assets/dzwieki/jednostki/ratman_smierc.mp3",
+        "public/assets/dzwieki/jednostki/hellhound_atak.mp3",
+        "public/assets/dzwieki/jednostki/hellhound_smierc.mp3",
+        "public/assets/dzwieki/jednostki/salamander_atak.mp3",
+        "public/assets/dzwieki/jednostki/salamander_smierc.mp3",
+        "public/assets/dzwieki/jednostki/minotaurChief_atak.mp3",
+        "public/assets/dzwieki/jednostki/minotaurChief_smierc.mp3"
+      ],
+      "typ": "dźwięki ataku i śmierci 8 jednostek bez dźwięków (Stado, Horda)",
+      "scenario_asset": {
+        "treeGuardian_atak": "asset_QyYm4WHiRoXCSfrDqKNqGKkE",
+        "treeGuardian_smierc": "asset_GWizEsrQH9KKm6wTozF5mv7n",
+        "boar_atak": "asset_qSBsEfoBwyTxaeY98v6o7cKW",
+        "boar_smierc": "asset_CjrpETJhrCvJ15jP7p7VeayD",
+        "centaur_atak": "asset_Hxnn595ChQYBEKP3ZLFAFn6m",
+        "centaur_smierc": "asset_6JstgxN7B2HA6RCMVp7Ua1y1",
+        "hedgehog_atak": "asset_FA7uPb3ZjxFTQAWG7aXT45JD",
+        "hedgehog_smierc": "asset_pAU6bg3W1LnnjkUXHHYmUJ8G",
+        "ratman_atak": "asset_mc3dcDanK9g2zqH53DiTnKJB",
+        "ratman_smierc": "asset_mcJNkQhJakypn8wSih6nZQjG",
+        "hellhound_atak": "asset_2d8PiwRQXP9AqLDqBgifw5Ps",
+        "hellhound_smierc": "asset_z1W1fbcuvipFPw9QY8KaNJDg",
+        "salamander_atak": "asset_44yDvnSx5zDsPEDx2qU1gPEh",
+        "salamander_smierc": "asset_oc2oVf69BFPYWK9DJEPKKKtN",
+        "minotaurChief_atak": "asset_W6v5g4CjbYHsRDawjcLz5f2K",
+        "minotaurChief_smierc": "asset_hvwgrCm9WBtbNRioJCc3Vnms"
+      },
+      "prompt": "English SFX descriptions per unit (e.g. 'Wild boar attack: angry snorting and squeal, a short charge with hooves pounding and a tusk impact thud. No music.'), 1.5-2.5 s.",
+      "narzedzie": "Scenario + ffmpeg + scripts/assets/unit_sounds.py",
+      "model": "model_elevenlabs-sound-effects-v3",
+      "data": "2026-12-17",
+      "ai": true,
+      "licencja": "wygenerowane AI w Scenario, użycie komercyjne wg warunków Scenario"
     }
   ]
 }
