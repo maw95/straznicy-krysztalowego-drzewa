@@ -239,6 +239,8 @@ export const SPRITES: Record<string, SpriteSpec> = {
   soldierAnt: { dir: 'jednostki/mrowka_wojowniczka', box: SMALL, recoil: true, speed: { chod: 1.4, atak: 1.5, smierc: 1.5 } },
   firefly: { dir: 'jednostki/swietlik', box: [56, 60] as const, recoil: true, speed: { lot: 1.25, atak: 1.5, smierc: 1.5 } },
   rootCaterpillar: { dir: 'jednostki/gasienica_korzenna', box: SMALL, recoil: true, speed: { chod: 1.4, atak: 1.5, smierc: 1.5 } },
+  // The Root Caterpillar after its metamorphosis (status `winged`): drawn with these sprites, see spriteIdOf. Its attack clip barely moves forward.
+  rootButterfly: { dir: 'jednostki/motyl_korzenny', box: [68, 70] as const, recoil: true, lunge: { jabs: 1, reach: 0.25 }, speed: { lot: 1.25, atak: 1.5, smierc: 1.5 } },
   dustMoth: { dir: 'jednostki/cma_pylowa', box: [64, 70] as const, recoil: true, speed: { lot: 1.25, atak: 1.5, smierc: 1.5 } },
   mushroomGuard: { dir: 'jednostki/muchomor_gwardzista', box: SMALL, recoil: true, speed: { chod: 1.4, atak: 1.5, smierc: 1.5 } },
   bombardier: { dir: 'jednostki/zuk_bombardier', box: SMALL, recoil: true, speed: { chod: 1.4, atak: 1.5, smierc: 1.5 } },
@@ -261,6 +263,8 @@ export function lungeAt(jabs: number, t: number): number {
   return k < 0.3 ? Math.sin((k / 0.3) * (Math.PI / 2)) : 0.5 + 0.5 * Math.cos(((k - 0.3) / 0.7) * Math.PI);
 }
 
+/** The sprites and portrait a battle unit is drawn with: its own, or another form's (the Root Caterpillar turned into the Root Butterfly). */
+export const spriteIdOf = (u: { defId: string; status?: { winged?: true } }): string => (u.defId === 'rootCaterpillar' && u.status?.winged ? 'rootButterfly' : u.defId);
 export const hasSprites = (defId: string): boolean => defId in SPRITES;
 
 interface AnimJson {

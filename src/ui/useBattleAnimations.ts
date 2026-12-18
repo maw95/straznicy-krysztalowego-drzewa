@@ -9,6 +9,7 @@ import type { AttackRoll, GameState } from '../engine/types';
 import { geometryOf, TOKEN_H as H, TOKEN_W as W } from './arenaGeometry';
 import { sfx } from './sfx';
 import { scaledMs } from './animSpeed';
+import { spriteIdOf } from './sprites';
 
 /** The Cyclops' boulder leaves his hands 0.62 s after the blow is announced and flies for 0.5 s (styles.css, .projectile.boulder): the hit shows when it lands. */
 const BOULDER_LANDS_MS = 1120;
@@ -128,7 +129,7 @@ export function useBattleAnimations(state: GameState) {
         }
         if (delta < 0) hit.push(u.id);
       }
-      if (prev?.alive && !u.alive && !u.swappedOut && prev.pos) newGhosts.push({ key: Math.random(), defId: u.defId, side: u.side, pos: prev.pos });
+      if (prev?.alive && !u.alive && !u.swappedOut && prev.pos) newGhosts.push({ key: Math.random(), defId: spriteIdOf(u), side: u.side, pos: prev.pos });
       lastSeen.current[u.id] = { hp: u.hp, pos: u.pos ?? prev?.pos ?? null, alive: u.alive };
     }
     // A teleport: a burst of light where the unit leaves, and a later one where it lands (the sprite fades out, then in: SpriteLayer's blink).

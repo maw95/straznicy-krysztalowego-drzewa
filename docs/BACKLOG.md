@@ -158,7 +158,7 @@ Zastępcze pliki powstają skryptem `make placeholders` (`scripts/placeholders.t
 - muzyka frakcji (2-3 utwory: oud, darbuka, ney, chór na jednym tonie).
 
 **Rój Puszczy (`swarm`)** (paleta: brąz, umbra, ochra, mech, kremowe blaszki, czerwień muchomora, bioluminescencja zielonożółta, fiolet tylko ciepły; bez obrzydliwości, chitynowe pancerze jak lakier; tło do wycinania #0000FF):
-- portret i figura **Motyla Korzennego** (gąsienica po przemianie, dziś ta sama figura z odznaką);
+- [x] portret i figura **Motyla Korzennego**; **Zrobione 18.12** (`jednostki/motyl_korzenny`, `spriteIdOf` w `sprites.ts`; atak słaby, wspomagany wypadem w kodzie).
 - animacje 2D dla tych samych 19 (do czasu ich powstania żetony z portretami);
 - [x] herb `cards/crests/swarm.png`: muchomor w kole z chrząszczy (dziś zastępczy); ramki kart `swarm_hero.png`, `swarm_support.png` (dziś pożyczone z Przymierza); **Zrobione 16.12.**
 - [x] ikony 12 nowych zdolności (`cards/abilities/<id>.png` i `<id>_inner.png`): `lastCut`, `sleepSpores`, `chitinWall`, `puffball`, `anthill`, `metamorphosis`, `homeGround`, `airHunt`, `spreadSpores`, `coil`, `slimeTrail`, `greatChorus` (dziś pożyczone ikony innych zdolności, `ABILITY_ART` w `common.tsx`); **Zrobione 16.12.**
@@ -283,3 +283,4 @@ Wpisy autora z 17.11 (wieczór):
 **Wydatki 18.12 (polecenie autora: punkty 2, 3b i 4 listy grafik):** ikony magii eksperymentalnej, 9 arkuszy GPT Image 2.5 Flare `medium` z obrazem odniesienia po 4 CU = 36 CU, bez powtórek (arkusz 8 ikon zamiast pojedynczych ikon: ok. 0,5 CU za ikonę). Zużycie w okresie od 16.12 przed tą pracą: 6 791 CU (`consumption_limit_get`).
 
 Kafle obiektów Hordy (12, GPT Image 2.5 Flare `low`, 2 CU): 24 CU, bez powtórek (agent Sonnet).
+Motyl Korzenny (karta, sprite, klipy lotu, ataku i śmierci; agent Sonnet): 43 CU, bez powtórek. Razem 18.12: 103 CU.

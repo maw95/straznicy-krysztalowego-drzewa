@@ -13203,6 +13203,24 @@
       "data": "2026-12-18",
       "ai": true,
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+    },
+    {
+      "id": "swarm/motyl-korzenny-1812",
+      "pliki": [
+        "public/assets/cards/art/rootButterfly.jpg",
+        "public/assets/jednostki/motyl_korzenny",
+        "public/assets/cards/portraits/rootButterfly.jpg"
+      ],
+      "typ": "grafika karty Motyla Korzennego (forma po przepoczwarzeniu Gąsienicy Korzennej, frakcja swarm) oraz sprite'y i animacje (lot, atak, śmierć); trafienie rysowane w kodzie",
+      "narzedzie": "Scenario + scripts/animacje/pack_unit.py + shrink_unit.py",
+      "model": "model_openai-gpt-image-2-5-flare (karta z karty Gąsienicy, obraz bazowy z nowej karty) + model_pruna-p-video-2 (draft)",
+      "prompt": "w .tmp/zrodla/rootButterfly/prompts.txt (nie w repo); przepis: docs/PRZEPIS_JEDNOSTKI.md",
+      "scenario_asset": {
+        "rootButterfly": "karta asset_RKSZJAMXg7EwiGtnEzbooYNr, stoi asset_EGbjWELKDJcof4ge51vPs5ED, lot asset_XGVm2giBPfYt8AUePpH66zgc, atak asset_PLBMG6macLjPGEy1U3WvTVEu, smierc asset_ehspZVgoeBD2PHihrHjLfaYY"
+      },
+      "data": "2026-12-18",
+      "ai": true,
+      "licencja": "wygenerowane AI w Scenario, użycie komercyjne wg warunków Scenario"
     }
   ]
 }

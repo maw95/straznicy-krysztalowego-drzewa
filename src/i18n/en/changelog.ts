@@ -1140,4 +1140,6 @@ register({
     "Elemental magic (for now only in the test panel): each of the 34 new spells, 29 new artifacts and 4 Lores now has its own icon instead of a borrowed one.",
   "Ziemie Hordy mają własne obiekty na mapie (kapliczka, obóz, skrzynia, studnia, tartak, kopalnie, młyn i inne) na spalonej, popielatej ziemi zamiast zielonych obiektów Przymierza.":
     "The Horde's lands have their own map objects (shrine, camp, chest, well, sawmill, mines, mill and more) on scorched ash-grey ground instead of the Covenant's green ones.",
+  "Rój: Gąsienica Korzenna po przepoczwarzeniu wygląda w bitwie jak Motyl Korzenny (własna figura z animacjami lotu, ataku i upadku oraz własny portret).":
+    "Swarm: after its metamorphosis the Root Caterpillar looks like the Root Butterfly in battle (its own figure with flight, attack and fall animations, and its own portrait).",
 });
