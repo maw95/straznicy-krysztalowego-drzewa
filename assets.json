@@ -13164,6 +13164,45 @@
       "data": "2026-12-18",
       "ai": true,
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+    },
+    {
+      "id": "horde/obiekty-mapy-1812",
+      "pliki": [
+        "public/assets/tiles/horde_obj_shrine.jpg",
+        "public/assets/tiles/horde_obj_camp.jpg",
+        "public/assets/tiles/horde_obj_chest.jpg",
+        "public/assets/tiles/horde_obj_studnia.jpg",
+        "public/assets/tiles/horde_obj_tartak.jpg",
+        "public/assets/tiles/horde_obj_kopalnia.jpg",
+        "public/assets/tiles/horde_obj_kopalnia_ruda.jpg",
+        "public/assets/tiles/horde_obj_zrodlo_pylu.jpg",
+        "public/assets/tiles/horde_obj_chatka.jpg",
+        "public/assets/tiles/horde_obj_skladnica.jpg",
+        "public/assets/tiles/horde_obj_odlamek.jpg",
+        "public/assets/tiles/horde_obj_mlyn.jpg"
+      ],
+      "typ": "obiekty mapy Hordy (12 kafli: kapliczka, obóz najemników, skrzynia, studnia, tartak, kopalnia, kopalnia rudy, źródło pyłu, chatka, składnica, odłamek, młyn) na spalonej popielatej ziemi",
+      "opis": "Obrazy 1024x1024 jakość low (2 CU każdy, 24 CU razem), przycięte do 260x300 bez ramki (herds_tiles.crop_tile). Skrypt scripts/assets/horde_map.py.",
+      "scenario_asset": {
+        "obj_shrine": "asset_DUaNexGmwAU14ejyhgEHmsif",
+        "obj_camp": "asset_uuMdPYJY3aMkXW3rNzRSJowh",
+        "obj_chest": "asset_3j6mvysSX85KwSnvV8cXrRBH",
+        "obj_studnia": "asset_J741zAwdFMYjUd4fqDykySLM",
+        "obj_tartak": "asset_sRh4rHYEoRKR7GYfEmpgQ9aq",
+        "obj_kopalnia": "asset_5n87q5UrriVYvyP8jQxJ8DXa",
+        "obj_kopalnia_ruda": "asset_ZiUxzfzxzKsCPMLNYWKLN1NF",
+        "obj_zrodlo_pylu": "asset_5LAh3N6xJnEndp7Ntc7XgeHH",
+        "obj_chatka": "asset_x5tLhEs3GUgCH8UX7Xh9WgkE",
+        "obj_skladnica": "asset_41Nudb2z7zmCMGd3MSQxczxJ",
+        "obj_odlamek": "asset_QNZYUtDZPbBJogLtAWEoA1ne",
+        "obj_mlyn": "asset_jHBHjkhJGBmZr83mBQjC7TUT"
+      },
+      "prompt": "Isometric three-quarter top-down fantasy strategy map tile illustration, painterly and richly detailed: <opis obiektu, np. a ruined orc shrine: cracked black stone altar with a glowing ember-orange crystal, ring of leaning blackened standing stones with old bones and thorny brambles> on scorched ash-grey earth, thorny brambles, black volcanic rocks, dying grey trees, embers; palette of ash grey, charcoal, rust, dark crimson, ember orange and bone, dark red smoky sky glow, no green meadows, no blue. The object is centred and readable at small size. The scene fills the whole square image edge to edge, no border, no frame, no text, no characters.",
+      "narzedzie": "GPT Image 2.5 Flare (model_openai-gpt-image-2-5-flare) przez Scenario + skrypt Pillow scripts/assets/horde_map.py",
+      "model": "model_openai-gpt-image-2-5-flare",
+      "data": "2026-12-18",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
     }
   ]
 }

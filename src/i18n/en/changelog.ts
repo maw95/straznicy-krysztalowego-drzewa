@@ -1138,4 +1138,6 @@ register({
     "Arena: new mechanic markers: frost on a unit, the mirage and the buried Queen of Scorpions (visible to their owner), the painted mycelium of the Swarm and the Snow Lynx's Blizzard Trail on the arena cells.",
   "Magia żywiołów (na razie tylko w panelu testowym): każdy z 34 nowych czarów, 29 nowych artefaktów i 4 Wtajemniczenia mają już własną ikonę zamiast pożyczonej.":
     "Elemental magic (for now only in the test panel): each of the 34 new spells, 29 new artifacts and 4 Lores now has its own icon instead of a borrowed one.",
+  "Ziemie Hordy mają własne obiekty na mapie (kapliczka, obóz, skrzynia, studnia, tartak, kopalnie, młyn i inne) na spalonej, popielatej ziemi zamiast zielonych obiektów Przymierza.":
+    "The Horde's lands have their own map objects (shrine, camp, chest, well, sawmill, mines, mill and more) on scorched ash-grey ground instead of the Covenant's green ones.",
 });

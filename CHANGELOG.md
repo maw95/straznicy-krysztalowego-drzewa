@@ -10,6 +10,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 - Do gry wchodzi pięć nowych frakcji: Królestwo Umarłych, Dwór Wiecznego Szronu, Wolna Kompania, Pustynne Cesarstwo i Rój Puszczy. Można nimi grać w Potyczce, Arenie, Ekspedycji i online, każda ma własną kampanię, a ich pomocnicy spotykają bohaterów na mapie. Instrukcja opisuje je w rozdziale „Pozostałe frakcje”.
 - Arena: nowe znaczniki mechanik: szron na jednostce, miraż i zakopana Królowa Skorpionów (widoczne dla właściciela), malowana grzybnia Roju oraz Ślad Zamieci Rysia na polach areny.
 - Magia żywiołów (na razie tylko w panelu testowym): każdy z 34 nowych czarów, 29 nowych artefaktów i 4 Wtajemniczenia mają już własną ikonę zamiast pożyczonej.
+- Ziemie Hordy mają własne obiekty na mapie (kapliczka, obóz, skrzynia, studnia, tartak, kopalnie, młyn i inne) na spalonej, popielatej ziemi zamiast zielonych obiektów Przymierza.
 - Arena: premie do Życia i Ataku wyrównują teraz wszystkie dziesięć frakcji (3 na 3 w przedziale ok. 44–54%, 6 na 6 ok. 39–60%).
 - Komputer nie zawiesza już bitwy, gdy zaplanował akcję na polu zajętym przez ukrytą jednostkę (miraż Cesarstwa, zakopana Królowa Skorpionów, ukryte jednostki): taka aktywność po prostu się kończy.
 - Umarli, Szron, Cesarstwo i Rój mają muzykę ziemi i osady (po dwa utwory z wolnych licencji CC0); autorzy są w oknie „Autorzy”.

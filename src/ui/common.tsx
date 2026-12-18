@@ -62,6 +62,11 @@ export const FACTION_TILE_ART: Partial<Record<FactionId, Record<string, number>>
     obj_skladnica: 1, obj_odlamek: 1, obj_mlyn: 1,
   },
   // `scripts/assets/swarm_map.py`: own ground, base, treasury, shared ground replaced, objects and settlement (keyed by the shared terrain names; the back is `back_swarm.jpg`).
+  // `scripts/assets/horde_map.py`: the Horde's own pictures of the map objects (its ground, base, treasury and settlement are the older ones).
+  horde: {
+    obj_shrine: 1, obj_camp: 1, obj_chest: 1, obj_studnia: 1, obj_tartak: 1, obj_kopalnia: 1, obj_kopalnia_ruda: 1, obj_zrodlo_pylu: 1, obj_chatka: 1,
+    obj_skladnica: 1, obj_odlamek: 1, obj_mlyn: 1,
+  },
   swarm: {
     meadow: 2, baseDawn: 1, treasureDawn: 1, hill: 1, river: 1, bridge: 1, mountain: 1, chasm: 1, barren: 1, osada_1: 1,
     obj_shrine: 1, obj_camp: 1, obj_chest: 1, obj_studnia: 1, obj_tartak: 1, obj_kopalnia: 1, obj_kopalnia_ruda: 1, obj_zrodlo_pylu: 1, obj_chatka: 1,
