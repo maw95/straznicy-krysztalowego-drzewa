@@ -13049,6 +13049,31 @@
       "data": "2026-12-17",
       "ai": false,
       "licencja": "CC0 wg strony utworu na OpenGameArt (deklaracja wgrywającego; do potwierdzenia przy publikacji, zwłaszcza Frost in the Northern Winter: pochodzenie Kaiser wg opisu)"
+    },
+    {
+      "id": "nowe-frakcje/znaczniki-mechanik",
+      "pliki": [
+        "public/assets/markers/frost_chill.png",
+        "public/assets/markers/mirage.png",
+        "public/assets/markers/buried.png",
+        "public/assets/markers/swarm_mycelium.png",
+        "public/assets/markers/frost_trail.png"
+      ],
+      "typ": "znaczniki mechanik: szron na jednostce, miraż, zakopana Królowa Skorpionów, grzybnia Roju na polu, Ślad Zamieci na polu",
+      "opis": "Obrazy 768x768 medium na przezroczystym tle (3 CU każdy), przycięte i zmniejszone do 128 px (odznaki) i 192 px (nakładki na heks); źródła w .tmp/zrodla/new_markers/.",
+      "scenario_asset": {
+        "frost": "asset_z3xJPEepKBs4aKzCuucoXgHT",
+        "mirage": "asset_zvBZ6b4YfZ6Cepff8HRzCicW",
+        "buried": "asset_tNeD2TQBxKk3KJ6QzrhzDF3m",
+        "mycelium": "asset_Cr2d8pBeopmxxBnt65aXcDWG",
+        "trail": "asset_f6x4YidbmMc3NdVufpi6UKob"
+      },
+      "prompt": "Game status marker icon / game board overlay marker (snowflake with frost crack on slate disc; shimmering ghostly double figure on ochre disc; sand mound with scorpion tail and eyes on ochre disc; hex patch of mycelium with toadstools; hex patch of windblown snow with paw prints), painted fantasy style, no text.",
+      "narzedzie": "GPT Image 2.5 Flare (model_openai-gpt-image-2-5-flare) przez Scenario",
+      "model": "model_openai-gpt-image-2-5-flare",
+      "data": "2026-12-18",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
     }
   ]
 }

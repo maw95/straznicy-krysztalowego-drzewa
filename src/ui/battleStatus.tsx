@@ -39,16 +39,16 @@ export function statusList(u: BattleUnit): StatusInfo[] {
   if (s.battleSpeedBonus) out.push({ label: `+${s.battleSpeedBonus} S do końca bitwy`, glyph: 'sBoltG', marker: 'speed_up', buff: true, value: s.battleSpeedBonus !== 3 ? `+${s.battleSpeedBonus}` : undefined });
   // Dwór Wiecznego Szronu: frost builds up and freezes, a frozen unit loses an activation (and cracks with the third level of the Pałac Szronu).
   if (s.stunned) out.push({ label: 'Traci następną aktywację (zamrożony lub ogłuszony)', glyph: 'sRoot', buff: false });
-  if (s.frost) out.push({ label: `Szron: ${s.frost} (po zebraniu progu szronu jednostka zamarza)`, glyph: 'sRoot', buff: false, value: String(s.frost) });
+  if (s.frost) out.push({ label: `Szron: ${s.frost} (po zebraniu progu szronu jednostka zamarza)`, glyph: 'sRoot', marker: 'frost_chill', buff: false, value: String(s.frost) });
   if (s.brittle) out.push({ label: 'Kruchy lód: następny cios zada o 1 więcej obrażeń', glyph: 'sSkull', buff: false });
   if (s.auraChill) out.push({ label: `−${s.auraChill} S (Zimne Światło)`, glyph: 'sRoot', buff: false, value: `−${s.auraChill}` });
   // Wolna Kompania: a mark (every attack of the marker's side hits harder this round), a veiled unit (the enemy does not see it), the Okop, a unit held by a trap.
   if (s.marked) out.push({ label: 'Oznaczony do końca rundy: ataki Kompanii w tę jednostkę są silniejsze', glyph: 'sBlade', marker: 'free_mark', buff: false });
-  if (s.veiled) out.push({ label: 'Ukryty: wróg go nie widzi i nie może go wybrać na cel; pierwszy atak ma premię i go odsłania', glyph: 'sGuard', buff: true });
+  if (s.veiled) out.push({ label: 'Ukryty: wróg go nie widzi i nie może go wybrać na cel; pierwszy atak ma premię i go odsłania', glyph: 'sGuard', marker: u.defId === 'scorpionQueen' ? 'buried' : undefined, buff: true });
   if (s.dugIn) out.push({ label: 'Okop: pancerz i nie da się odepchnąć', glyph: 'sStone', buff: true });
   if (s.rootLater) out.push({ label: 'Złapany w sidła: nie ruszy się w swojej następnej aktywacji', glyph: 'sRoot', buff: false });
   // Pustynne Cesarstwo: a mirage (only its own side sees this), a puzzled enemy, a blinded one, a dormant stone guardian.
-  if (s.mirage) out.push({ label: 'Miraż: atrapa, której wróg nie odróżni od prawdziwej jednostki; nie atakuje, znika po trafieniu', glyph: 'sGuard', buff: true });
+  if (s.mirage) out.push({ label: 'Miraż: atrapa, której wróg nie odróżni od prawdziwej jednostki; nie atakuje, znika po trafieniu', glyph: 'sGuard', marker: 'mirage', buff: true });
   if (s.riddled) out.push({ label: 'Zagadka: nie zaatakuje w swojej następnej aktywacji', glyph: 'sRoot', buff: false });
   if (s.blindLater || s.blinded) out.push({ label: `Oślepiony: −${s.blinded ?? s.blindLater} A w następnej aktywacji (Pałac Mirażu)`, glyph: 'sBlade', buff: false });
   if (s.dormant) out.push({ label: 'Uśpiony: stoi, dopóki wróg nie stanie obok albo go nie trafi', glyph: 'sStone', buff: true });

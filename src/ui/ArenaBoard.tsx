@@ -51,6 +51,16 @@ const OBSTACLE_BOX = { w: 76, h: 92, base: 26 };
 /** The same for an obstacle that lies on two neighbouring cells of a row. */
 const OBSTACLE_BOX_DOUBLE = { w: 144, h: 86, base: 26 };
 
+/** A picture laid over one cell of the arena (its box is the bounding box of the cell's outline). */
+function HexImage({ points, href, opacity, filter }: { points: string; href: string; opacity?: number; filter?: string }) {
+  const pts = points.split(' ').map((q) => q.split(',').map(Number));
+  const xs = pts.map((q) => q[0]);
+  const ys = pts.map((q) => q[1]);
+  const x = Math.min(...xs);
+  const y = Math.min(...ys);
+  return <image href={href} x={x} y={y} width={Math.max(...xs) - x} height={Math.max(...ys) - y} preserveAspectRatio="none" opacity={opacity} style={filter ? { filter } : undefined} />;
+}
+
 export interface ArenaView {
   x: number;
   y: number;
@@ -335,10 +345,17 @@ export function ArenaBoard(p: Props) {
               const own = g.owner === (b.stage === 'deploy' ? deploySide : active?.side) || (!active && !deploySide);
               return (
                 <g key={`myc${g.owner}${g.cell}`} data-mycelium={g.cell} pointerEvents="none">
-                  <polygon points={hexPoints(g.cell, 6)} fill={own ? 'rgba(170,190,80,0.2)' : 'rgba(190,120,60,0.2)'} stroke={own ? 'rgba(200,220,110,0.55)' : 'rgba(220,150,90,0.55)'} strokeWidth="1.5" strokeDasharray="2 4" />
+                  <HexImage points={hexPoints(g.cell)} href={asset('markers/swarm_mycelium.png')} opacity={own ? 0.85 : 0.7} filter={own ? undefined : 'sepia(0.9) hue-rotate(-25deg) saturate(1.4)'} />
+                  <polygon points={hexPoints(g.cell, 6)} fill="none" stroke={own ? 'rgba(200,220,110,0.6)' : 'rgba(220,150,90,0.7)'} strokeWidth="1.5" strokeDasharray="2 4" />
                 </g>
               );
             })}
+            {/* Ślad Zamieci (the Dwór Szronu): the cells the Ryś Śnieżny has run through, until the round they last in. */}
+            {(b.trail ?? []).filter((t) => t.until >= b.round).map((t) => (
+              <g key={`trail${t.cell}`} data-frost-trail={t.cell} pointerEvents="none">
+                <HexImage points={hexPoints(t.cell)} href={asset('markers/frost_trail.png')} opacity={0.8} />
+              </g>
+            ))}
             {/* Sidła (the Free Companies): the traps this screen may know of (the state it is given has the hidden ones of the others left out), the ones being laid while deploying, the one picked up by Fortel. */}
             {[...(b.ground ?? []).filter((g) => g.kind === 'trap').map((g) => ({ k: g.cell, own: g.owner === (b.stage === 'deploy' ? deploySide : active?.side) })), ...(b.stage === 'deploy' ? deploy.traps.map((k) => ({ k, own: true })) : [])].filter(({ k }, i, all) => all.findIndex((x) => x.k === k) === i).map(({ k, own }) => (
               <g key={`trap${k}`} data-trap={k} pointerEvents="none">
