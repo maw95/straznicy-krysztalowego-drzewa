@@ -29,12 +29,13 @@ Pliki w `do_druku/`:
 | `06_kafelki_mapy_awersy.pdf` + `07_…_rewersy.pdf` | 9 + 8 | papier fotograficzny |
 | `08_arena_A3_na_4_arkuszach_A4.pdf` | 4 | papier fotograficzny |
 | `09_naklejki_znaczniki_kosc_tor_rund.pdf` | 2 | papier samoprzylepny (strona 2 — tylko gdy tor rund jest jednokolorowy) |
+| `12_naklejki_woreczki_kafelkow.pdf` | 1 | papier samoprzylepny, drukarka czarno-biała wystarczy; 4 naklejki S / M / L / XL dla każdego z 3 egzemplarzy (krok 4, pkt 8) |
 | `10_okladka_A4_pokrywa_i_segregator.pdf` | 1 (+1) | papier fotograficzny — wersja zapasowa; do segregatora użyj `okladki_przod_tyl_grzbiet.pdf` z tego folderu (niżej) |
 | `11_logo_etykiety_pudelka_i_grzbiet.pdf` | 3 | papier fotograficzny — logo na wieko (strona 1); grzbiety 35, 50 i 70 mm (strona 3) tylko do szerszego segregatora; strony 2 nie drukujemy |
 | `okladki_przod_tyl_grzbiet.pdf` (plik autora, kopiowany przez `make druk`) | 2 + pasek | papier fotograficzny — okładka segregatora: przód i tył A4 oraz pasek grzbietu 10 mm |
 | `logo_zolte_120mm.pdf` (plik autora, kopiowany przez `make druk`) | 1 | logo na wieko pudełka (patrz krok 8, „Grafiki”) |
 
-**Razem ok. 36 arkuszy papieru fotograficznego, 2 arkusze samoprzylepnego i 41 kartek zwykłego papieru na instrukcję.**
+**Razem ok. 36 arkuszy papieru fotograficznego, 3 arkusze samoprzylepnego i 41 kartek zwykłego papieru na instrukcję.**
 Z zapasem na pomyłki kupcie 50–60 arkuszy fotograficznego na egzemplarz (ilości na 3 egzemplarze: `ZAKUPY_3_EGZEMPLARZE.md`).
 
 ---
@@ -104,6 +105,20 @@ Arkusze 1–4 to talia Przymierza (zielony rewers), 5–8 talia Hordy (bordowy),
 6. Krawędzie można przyciemnić czarnym/brązowym markerem — kafelki wyglądają wtedy jak ze sklepu.
 7. Kontrola: 50 zielonych (po 7 z 7 rodzajów + 1 Polana), 49 bordowych (po 7 z 7 rodzajów), 16 skarbów (8 + 8),
    3 siedliska (Gryf — zielony; Cyklop, Hydra — bordowe), Drzewo, 2 bazy.
+8. **Rozłóż kafelki do 4 woreczków** z naklejkami (`12_naklejki_woreczki_kafelkow.pdf`, czarno-białe, 4 naklejki
+   S / M / L / XL na arkuszu, do wycięcia). Na mapę bierze się woreczki od S do swojego rozmiaru (krótka: S, średnia: S + M,
+   długa: S + M + L, bardzo długa: wszystkie). Każdy rodzaj terenu idzie do woreczków po **1 / 1 / 2 / 3**:
+
+   | Woreczek | Teren Przymierza | Teren Hordy | Skarby | Pozostałe | Razem |
+   |---|---|---|---|---|---:|
+   | S | po 1 z 7 rodzajów + dodatkowa Polana (8) | po 1 z 7 rodzajów (7) | 1 zielony, 1 bordowy | 3 siedliska, Drzewo, 2 bazy | 23 |
+   | M | po 1 z 7 rodzajów (7) | po 1 z 7 rodzajów (7) | 1 zielony, 1 bordowy | — | 16 |
+   | L | po 2 z 7 rodzajów (14) | po 2 z 7 rodzajów (14) | 1 zielony, 1 bordowy | — | 30 |
+   | XL | po 3 z 7 rodzajów (21) | po 3 z 7 rodzajów (21) | 5 zielonych, 5 bordowych (4 + 4 zapasu) | — | 52 |
+
+   Sprawdzone na najgorszy przypadek (3 siedliska bez Gryfa, skarby po połowie z każdego koloru): każdej mapie wystarcza
+   to, co w jej woreczkach, z kafelkami zapasu tylko na bardzo długiej. Woreczki strunowe 60 × 80 mm z zakupów są za małe
+   (kafelek ma 57,7 mm między rogami, XL to stos ok. 12 cm): potrzebne woreczki ok. 12 × 17 cm albo płócienne.
 
 ## Krok 5. Plansza areny (1–2 h)
 
@@ -156,11 +171,11 @@ bez zawiasów, zamknięć i łańcuszków (to dodatkowe gramy i robota).
 1. **Dno 4 mm** + **pianka EVA 10–12 mm** (kafel piankowych puzzli podłogowych) przyklejona do dna, z 15 gniazdami na figurki.
 2. **Półka 3 mm** wyjmowana, leży na szynach 10 × 10 przyklejonych do długich ścianek, 48 mm nad dnem
    (najwyższa figurka z podstawką 43 + luz 5; otwory w piance idą przez całą grubość, więc figurka stoi na dnie). Półka chroni figurki przed naciskiem.
-3. Na półce: karty, tor rund, woreczki i **stosy kafelków** (6 stosów po 20, każdy kafelek ok. 2,3 mm, czyli stos ok. 46 mm),
+3. Na półce: karty, tor rund, woreczki i **woreczki z kafelkami** (S, M, L, XL; w woreczku kafelki leżą stosami po najwyżej 20, każdy kafelek ok. 2,3 mm, czyli stos ok. 46 mm — razem 8 stosów: S 2, M 1, L 2, XL 3),
    na nich złożona plansza areny (ok. 5 mm).
 4. Na samej górze: **segregator** (leży płasko).
 
-Układ na półce (330 × 250 dla segregatora autora): w pierwszym rzędzie tor rund 150 × 144 i obie talie kart (po 63 × 88), razem ok. 280 × 144; w drugim rzędzie 6 stosów kafelków 3 × 2 (ok. 174 × 100). Razem ok. 244 mm głębokości —
+Układ na półce (330 × 250 dla segregatora autora): w pierwszym rzędzie tor rund 150 × 144 i obie talie kart (po 63 × 88), razem ok. 280 × 144; w drugim rzędzie 4 woreczki z kafelkami (8 stosów, 4 × 2, ok. 240 × 120 z woreczkami — więcej niż dawne 6 stosów, sprawdź na sucho). Razem ok. 244 mm głębokości —
 mieści się, ale ciasno; ułóż wszystko na sucho przed klejeniem szyn.
 
 Ta sama półka przy okazji obciąża tylko szyny, a nie figurki. Przy 3 mm ugięcie półki pod 2 kg to szacunkowo ok. 1–2 mm
@@ -269,7 +284,7 @@ Balsa jest jeszcze lżejsza (ok. 150 kg/m³), ale krucha: nadaje się najwyżej 
 ## Lista kontrolna kompletnego pudełka
 
 - [ ] Instrukcja (40 stron) w segregatorze, ze stroną od autora
-- [ ] 121 kafelków mapy (50 + 49 + 16 + 3 + Drzewo + 2 bazy)
+- [ ] 121 kafelków mapy (50 + 49 + 16 + 3 + Drzewo + 2 bazy), rozłożone w 4 woreczkach S / M / L / XL z naklejkami
 - [ ] Plansza areny, dwustronna, składana
 - [ ] 18 kart jednostek (6 + 6 + 3 + 3 do pojedynku), 20 kart skarbów
 - [ ] 15 figurek

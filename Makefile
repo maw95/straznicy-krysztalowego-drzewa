@@ -168,6 +168,7 @@ druk: node_modules ## Pliki do druku wersji planszowej -> docs/wersja_planszowa/
 	npx tsx scripts/browser/karty.ts >/dev/null
 	python3 scripts/assets/manual_build.py >/dev/null
 	npx tsx scripts/browser/instrukcja.ts
+	npx tsx scripts/browser/woreczki.ts
 	python3 scripts/assets/druk.py
 
 silnik: ## Silnik gry jako pakiet dla serwera, dołączony do wydania na GitHubie, np. make silnik TAG=1.3.0

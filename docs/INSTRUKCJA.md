@@ -82,6 +82,16 @@ Liczby wystarczają na najbardziej wymagającą partię: bardzo długą mapę i 
   - **16 kafelków skarbów**: 8 z zielonym i 8 z bordowym rewersem;
   - **3 siedliska strażników**: Gryfa (zielony rewers), Cyklopa i Hydry (bordowy rewers);
   - **Kryształowe Drzewo** i **dwie bazy**: Przymierza i Hordy.
+  - Kafelki leżą w **4 woreczkach** podpisanych według długości mapy: **S** (krótka), **M** (średnia), **L** (długa), **XL** (bardzo długa). Na dłuższą mapę bierze się kafelki ze wszystkich mniejszych woreczków (np. na długą: S, M i L). Każdy rodzaj terenu jest w woreczkach podzielony 1 / 1 / 2 / 3, więc każda mapa wychodzi tak samo różnorodna:
+
+    | Woreczek | Teren Przymierza | Teren Hordy | Skarby | Pozostałe | Razem |
+    |---|---|---|---|---|---:|
+    | S | po 1 z 7 rodzajów + dodatkowa Polana (8) | po 1 z 7 rodzajów (7) | 1 zielony, 1 bordowy | 3 siedliska strażników, Drzewo, 2 bazy | 23 |
+    | M | po 1 z 7 rodzajów (7) | po 1 z 7 rodzajów (7) | 1 zielony, 1 bordowy | — | 16 |
+    | L | po 2 z 7 rodzajów (14) | po 2 z 7 rodzajów (14) | 1 zielony, 1 bordowy | — | 30 |
+    | XL | po 3 z 7 rodzajów (21) | po 3 z 7 rodzajów (21) | 5 zielonych, 5 bordowych (w tym 4 + 4 zapasowe) | — | 52 |
+
+    Po partii odłóżcie kafelki do woreczków według tej tabeli.
 - **Dwustronna plansza areny** (A3, składana na pół) — z jednej strony zielona arena Przymierza, z drugiej ognista arena Hordy. Na każdej stronie jest 7 przeszkód, a skrajne kolumny to pola startowe.
 - **18 kart jednostek** (8 × 11,2 cm): 6 Przymierza (3 bohaterów, 3 pomocników), 6 Hordy (3 wodzów, 3 popleczników), 3 strażników (granatowy rewers) i 3 karty strażników do pojedynku (błękitny rewers, rozdział 9).
 - **15 figurek** — po jednej na każdą jednostkę (te same 15 postaci co na kartach). Każda stoi na podstawce 3 cm, która mieści się w polu areny i na kafelku mapy.
@@ -232,20 +242,20 @@ Na poziomie łatwym (w wersji planszowej: Łatwy, w cyfrowej: Spacer) zasady mie
    - **Rywalizacja** (2–6 graczy): jedni grają Przymierzem, drudzy Hordą; najwyżej 3 graczy na frakcję.
 2. **Wybierzcie długość mapy:**
 
-   | Mapa | Rzędy pól | Skarby na mapie | Skarby Przymierza na start | Limit rund |
-   |---|---:|---|---|---:|
-   | Krótka | 6 (21 pól) | 1 Eliksir Odrodzenia + 1 inny | — | 8 |
-   | Średnia | 8 (36 pól) | 1 Eliksir Odrodzenia + 3 inne | — | 12 |
-   | Długa | 11 (66 pól) | 2 Eliksiry Odrodzenia + 4 inne | 1 losowy (nie eliksir) | 18 |
-   | Bardzo długa | 14 (105 pól) | 3 Eliksiry Odrodzenia + 5 innych | 1 Eliksir Odrodzenia + 1 losowy | 24 |
+   | Mapa | Rzędy pól | Woreczki z kafelkami | Skarby na mapie | Skarby Przymierza na start | Limit rund |
+   |---|---:|---|---|---|---:|
+   | Krótka | 6 (21 pól) | S | 1 Eliksir Odrodzenia + 1 inny | — | 8 |
+   | Średnia | 8 (36 pól) | S, M | 1 Eliksir Odrodzenia + 3 inne | — | 12 |
+   | Długa | 11 (66 pól) | S, M, L | 2 Eliksiry Odrodzenia + 4 inne | 1 losowy (nie eliksir) | 18 |
+   | Bardzo długa | 14 (105 pól) | S, M, L, XL | 3 Eliksiry Odrodzenia + 5 innych | 1 Eliksir Odrodzenia + 1 losowy | 24 |
 
    Kryształów na mapie jest tyle, ile trzeba zanieść: 2, gdy Przymierze ma jednego bohatera, 3 — gdy dwóch.
 
 3. **Ułóżcie mapę** w kształcie trójkąta:
    - Drzewo na szczycie, baza Przymierza w lewym dolnym rogu, baza Hordy w prawym.
-   - Lewą połowę wypełnijcie zakrytymi kafelkami z zielonej talii, prawą — z bordowej. Pola na samym środku należą na zmianę do jednej i drugiej strony (zygzakiem).
+   - Wysypcie kafelki z woreczków podanych w tabeli i rozdzielcie je według koloru rewersu. Lewą połowę wypełnijcie zakrytymi kafelkami z zielonej talii, prawą — z bordowej. Kafelków jest trochę więcej, niż trzeba: nadmiarowe odłóżcie do pudełka. Pola na samym środku należą na zmianę do jednej i drugiej strony (zygzakiem).
    - Wmieszajcie między nie kafelki skarbów i **siedliska strażników** — tyle, ile kryształów jest na mapie. Gryf mieszka po stronie Przymierza, Cyklop i Hydra po stronie Hordy. Na każdym siedlisku połóżcie kryształ.
-   - Kafelków skarbów jest tyle, ile skarbów na mapie (tabela wyżej). **Stos skarbów mapy:** odłóżcie tyle Eliksirów Odrodzenia i losowych innych skarbów, ile podaje tabela, potasujcie je i połóżcie zakryte obok mapy. Kto wejdzie na kafelek skarbu, bierze wierzchnią kartę. Pozostałe karty skarbów to **talia skarbów** — z niej Przymierze dobiera skarby na start i skarby zostawione przez strażników.
+   - Kafelków skarbów jest tyle, ile skarbów na mapie (tabela wyżej): **połowa z zielonym rewersem** (na stronę Przymierza), **połowa z bordowym** (na stronę Hordy). **Stos skarbów mapy:** odłóżcie tyle Eliksirów Odrodzenia i losowych innych skarbów, ile podaje tabela, potasujcie je i połóżcie zakryte obok mapy. Kto wejdzie na kafelek skarbu, bierze wierzchnią kartę. Pozostałe karty skarbów to **talia skarbów** — z niej Przymierze dobiera skarby na start i skarby zostawione przez strażników.
 4. **Odkryjcie** Drzewo, obie bazy i pola sąsiadujące z bazami.
 5. **Każdy gracz wybiera bohatera** i stawia go w bazie swojej frakcji. Pomocnicy obu frakcji czekają przy planszy. Na mapie długiej i bardzo długiej Przymierze dobiera swoje skarby na start (tabela wyżej).
 6. Połóżcie **kryształowy znacznik** w gnieździe „1” toru rund. Zerknijcie, które gniazdo jest limitem waszej mapy (8, 12, 18 albo 24 — te gniazda są wyróżnione).

@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Wersja planszowa: kafelki mapy leżą w czterech woreczkach S, M, L i XL (na dłuższą mapę bierze się wszystkie mniejsze), a kafelki skarbów kładzie się po połowie z każdego koloru rewersu. Instrukcja do druku i naklejki na woreczki są gotowe.":
+  "Board edition: the map tiles are kept in four bags, S, M, L and XL (a longer map takes all the smaller ones too), and the treasure tiles are laid half from each back colour. The printed rulebook and the bag stickers are ready.",
   "Do gry wchodzi pięć nowych frakcji: Królestwo Umarłych, Dwór Wiecznego Szronu, Wolna Kompania, Pustynne Cesarstwo i Rój Puszczy. Można nimi grać w Potyczce, Arenie, Ekspedycji i online, każda ma własną kampanię, a ich pomocnicy spotykają bohaterów na mapie. Instrukcja opisuje je w rozdziale „Pozostałe frakcje”.":
   "Five new factions join the game: the Barrow Kingdom, the Court of Everfrost, the Free Company, the Desert Empire and the Forest Swarm. You can play them in Skirmish, the Arena, the Expedition and online, each has its own campaign, and their helpers meet heroes on the map. The manual describes them in the chapter “The other factions”.",
   "Arena: premie do Życia i Ataku wyrównują teraz wszystkie dziesięć frakcji (3 na 3 w przedziale ok. 44–54%, 6 na 6 ok. 39–60%).":

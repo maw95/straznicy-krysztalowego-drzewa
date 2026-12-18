@@ -233,6 +233,7 @@ sheet(f'''<div class="eyebrow">Rozdział 1</div><h1>Co jest w pudełku</h1>
  ['<b>Kafelki skarbów</b>', '16', '8 z zielonym i 8 z bordowym rewersem; wszystkie kafelki mają 5 cm'],
  ['<b>Siedliska strażników</b>', '3', 'Gryf (zielony rewers), Cyklop i Hydra (bordowy)'],
  ['<b>Drzewo i bazy</b>', '3', 'Kryształowe Drzewo, baza Przymierza, baza Hordy'],
+ ['<b>Woreczki na kafelki</b>', '4', 'S, M, L, XL — według długości mapy (rozdział 5)'],
  ['<b>Plansza areny</b> (dwustronna, A3)', '1', 'arena Przymierza i arena Hordy, po 7 przeszkód'],
  ['<b>Karty jednostek</b> (8 × 11,2 cm)', '18', 'Przymierze 6 · Horda 6 · strażnicy 3 + 3 do pojedynku (błękitny rewers)'],
  ['<b>Figurki</b>', '15', 'po jednej na każdą jednostkę, podstawka 3 cm'],
@@ -351,10 +352,10 @@ sheet(f'''<div class="eyebrow">Rozdział 5</div><h1>Przygotowanie</h1>
 <div class="step" style="min-height:0"><div class="number">2</div><h3>Wybierzcie długość mapy</h3><p>Dłuższa mapa to więcej pól do odkrycia, więcej skarbów i dłuższa wyprawa. Na pierwszą partię wybierzcie mapę krótką.</p></div>
 </div>
 <div style="margin:4mm 0">{table(maps, 'table')}</div>
-<div class="step" style="min-height:0"><div class="number">3</div><h3>Ułóżcie mapę</h3><p>Trójkąt: Drzewo na szczycie, baza Przymierza w lewym dolnym rogu, baza Hordy w prawym. Lewą połowę wypełnijcie zakrytymi kafelkami z zielonej talii, prawą — z bordowej. Pola na samym środku należą na zmianę do jednej i drugiej strony (zygzakiem).</p></div>
+<div class="step" style="min-height:0"><div class="number">3</div><h3>Ułóżcie mapę</h3><p>Trójkąt: Drzewo na szczycie, baza Przymierza w lewym dolnym rogu, baza Hordy w prawym. Weźcie kafelki z woreczków podanych w tabeli. Lewą połowę wypełnijcie zakrytymi kafelkami z zielonej talii, prawą — z bordowej. Pola na samym środku należą na zmianę do jednej i drugiej strony (zygzakiem). Nadmiarowe kafelki odłóżcie.</p></div>
 ''', left='Rozdział 5', right='Przygotowanie', foot='Przygotowanie', key='setup')
 sheet('''<div class="pic-left" style="grid-template-columns:1fr 92mm;gap:5mm;align-items:start"><div>
-<div class="step" style="min-height:0;margin-bottom:4mm"><div class="number">4</div><h3>Skarby i strażnicy</h3><p>Wmieszajcie między zakryte pola kafelki skarbów i <b>siedliska strażników</b> — tyle, ile kryształów jest na mapie. Gryf mieszka po stronie Przymierza, Cyklop i Hydra po stronie Hordy. Na każdym siedlisku połóżcie kryształ.</p>
+<div class="step" style="min-height:0;margin-bottom:4mm"><div class="number">4</div><h3>Skarby i strażnicy</h3><p>Wmieszajcie między zakryte pola kafelki skarbów (po połowie z każdego koloru rewersu) i <b>siedliska strażników</b> — tyle, ile kryształów jest na mapie. Gryf mieszka po stronie Przymierza, Cyklop i Hydra po stronie Hordy. Na każdym siedlisku połóżcie kryształ.</p>
 <p style="margin-top:1.5mm"><b>Stos skarbów mapy:</b> odłóżcie tyle Eliksirów Odrodzenia i losowych innych skarbów, ile podaje tabela, potasujcie i połóżcie zakryte obok mapy. Kto wejdzie na kafelek skarbu, bierze wierzchnią kartę. Reszta kart to <b>talia skarbów</b> (skarby na start i od strażników).</p></div>
 <div class="step" style="min-height:0"><div class="number">5</div><h3>Odkryjcie</h3><p>Drzewo, obie bazy i pola sąsiadujące z bazami.</p></div>
 </div><div><img src="assets/mapa_przyklad.png" alt="Przykładowa mapa średnia"><p class="caption">Przykład: mapa średnia (8 rzędów) — tu już cała odkryta. U góry Drzewo, w dolnych rogach bazy.</p></div></div>

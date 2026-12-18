@@ -39,6 +39,7 @@ Szczegóły „jak” są w planie, zakupy w `ZAKUPY_3_EGZEMPLARZE.md` — tu je
 | 2. Instrukcja w segregatorze + okładka | [ ] | [ ] | [ ] |
 | 3. Karty (druk, sklejenie, laminowanie, cięcie, rogi) | [ ] | [ ] | [ ] |
 | 4. Kafelki mapy (druk, klejenie, noc, cięcie) | [ ] | [ ] | [ ] |
+| 4a. Kafelki w woreczkach S / M / L / XL + naklejki (`12_…pdf`) | [ ] | [ ] | [ ] |
 | 5. Plansza areny (druk, klejenie, zawias) | [ ] | [ ] | [ ] |
 | 6. Znaczniki, krople, kość, tor rund (po druku 3D) | [ ] | [ ] | [ ] |
 | 7. Partia próbna / kontrola kompletności | [ ] | [ ] | [ ] |
@@ -143,6 +144,9 @@ piłka do listew i lakier akrylowy **w sprayu** na logo (kupiony Colorit jest w 
 
 ## Dziennik
 
+- **18.12.2026** — kafelki mapy dzielone na 4 woreczki S / M / L / XL (skład: plan, krok 4, pkt 8), skarby na mapie po połowie
+  z każdego koloru. Zmienione strony instrukcji: **7, 16 i 17** — w egz. 1 (wydrukowanym 10.12) wydrukować na nowo
+  kartki **7/8, 15/16 i 17/18** (dwustronnie). Naklejki na woreczki: `do_druku/12_naklejki_woreczki_kafelkow.pdf`.
 - **13.12.2026 (13:40)** — strona 1 areny po kolejnych dolewkach (żółty, czarny, niebieski) znów niebieska od 1/4 strony, mimo
   czystych testów na małych polach: żółty w tym wkładzie nie nadąża przy pełnej stronie. Nie zużywać więcej papieru foto.
 - **13.12.2026 (13:15)** — strona 1 areny: żółty skończył się po 1/4 strony, dolany (ilość niezapisana). Po dolewce cyjan był
