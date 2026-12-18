@@ -1136,4 +1136,6 @@ register({
     "Each of the 204 units has a measured combat potential: the result of over 400 thousand simulated duels, which also counts speed, flight, shooting and the ability. For now it is a table for balancing; the game does not use it yet.",
   "Arena: nowe znaczniki mechanik: szron na jednostce, miraż i zakopana Królowa Skorpionów (widoczne dla właściciela), malowana grzybnia Roju oraz Ślad Zamieci Rysia na polach areny.":
     "Arena: new mechanic markers: frost on a unit, the mirage and the buried Queen of Scorpions (visible to their owner), the painted mycelium of the Swarm and the Snow Lynx's Blizzard Trail on the arena cells.",
+  "Magia żywiołów (na razie tylko w panelu testowym): każdy z 34 nowych czarów, 29 nowych artefaktów i 4 Wtajemniczenia mają już własną ikonę zamiast pożyczonej.":
+    "Elemental magic (for now only in the test panel): each of the 34 new spells, 29 new artifacts and 4 Lores now has its own icon instead of a borrowed one.",
 });

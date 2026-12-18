@@ -107,9 +107,8 @@ export const spellPower = (hero: HeroState, spell?: SpellId): number =>
 const SCHOOL_FX: Record<School, SpellFx> = { fire: 'czar_fireball', water: 'czar_slow', air: 'czar_thunder', earth: 'czar_stoneskin' };
 export const spellFx = (spell: SpellId): SpellFx => (SPELLS[spell].experimental ? (SPELLS[spell].school ? SCHOOL_FX[SPELLS[spell].school!] : 'czar_bolt') : (`czar_${spell}` as SpellFx));
 
-/** The icon of a spell (public/assets/ikony/czary): an experimental spell has no picture yet and borrows one of an old spell of its school (backlog 2a). */
-const SCHOOL_ICON: Record<School, SpellId> = { fire: 'fireball', water: 'mend', air: 'thunder', earth: 'stoneskin' };
-export const spellIconId = (spell: SpellId): SpellId => (SPELLS[spell].experimental ? (SPELLS[spell].school ? SCHOOL_ICON[SPELLS[spell].school!] : 'bolt') : spell);
+/** The icon of a spell (public/assets/ikony/czary/<id>.webp): every spell, the experimental ones too, has its own. */
+export const spellIconId = (spell: SpellId): SpellId => spell;
 
 /** Wtajemniczenie (the school skills of experimental magic): the rank of the hero's skill of the school. */
 export const LORE_OF: Record<School, 'fireLore' | 'waterLore' | 'airLore' | 'earthLore'> = { fire: 'fireLore', water: 'waterLore', air: 'airLore', earth: 'earthLore' };

@@ -6,7 +6,7 @@ import { heroLabel } from '../engine/realm';
 import { useContext, useState } from 'react';
 import { abilityTextFor, FACTION_NAMES, raceOfHero, scaleText, UNITS, type FactionId } from '../engine/data';
 import { HERO_TYPE_NAMES, specialtyOf, TYPE_TEXTS } from '../engine/heroTypes';
-import { BRANCH_OF, isBranch, GROWTH, LORE_SKILLS, levelOf, MILESTONE_LEVELS, milestoneText, skillRank, skillText, SKILL_NAMES, xpToNext, type SkillId } from '../engine/growth';
+import { BRANCH_OF, isBranch, GROWTH, levelOf, MILESTONE_LEVELS, milestoneText, skillRank, skillText, SKILL_NAMES, xpToNext, type SkillId } from '../engine/growth';
 import { ARTIFACT_BY_ID, artifactIconId, gearOf, packOf, passTargets, RARITY_NAMES, ALL_SETS as SETS, setCount, type ArtifactDef, type Slot } from '../engine/sites';
 import type { Action, GameState, HeroState, LogEvent } from '../engine/types';
 import { abilityArt, asset, Ribbon, teamFaction } from './common';
@@ -17,7 +17,7 @@ import { details } from './details';
 /** The painted icon of a skill (public/assets/ikony/umiejetnosci, made with Scenario). */
 export function SkillIcon({ skill, size = 40 }: { skill: SkillId; size?: number }) {
   // A branch (level 5) is drawn with the medal of the skill it finishes.
-  return <img src={asset(`ikony/umiejetnosci/${isBranch(skill) ? BRANCH_OF[skill] : (LORE_SKILLS as string[]).includes(skill) ? 'scholar' : skill}.webp`)} alt="" width={size} height={size} style={{ flex: 'none', display: 'block' }} />;
+  return <img src={asset(`ikony/umiejetnosci/${isBranch(skill) ? BRANCH_OF[skill] : skill}.webp`)} alt="" width={size} height={size} style={{ flex: 'none', display: 'block' }} />;
 }
 
 export const SLOT_NAMES: Record<Slot, string> = { helmet: 'Hełm', weapon: 'Broń', armor: 'Zbroja', shield: 'Tarcza', boots: 'Buty' };

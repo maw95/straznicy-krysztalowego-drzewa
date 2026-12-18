@@ -190,9 +190,8 @@ export const setCount = (hero: Pick<HeroState, 'gear'> | undefined, id: SetId): 
 export const completeSets = (hero: Pick<HeroState, 'gear'> | undefined): SetDef[] => (Object.values(SETS) as SetDef[]).filter((d) => setCount(hero, d.id) >= d.pieces.length);
 export const ARTIFACT_BY_ID: Record<string, ArtifactDef> = Object.fromEntries([...ARTIFACTS, ...EXPERIMENTAL_ARTIFACTS].map((a) => [a.id, a]));
 
-/** The icon of an artifact (public/assets/ikony/artefakty): an experimental one has no picture yet and borrows the one of an old artifact of its slot and rarity (backlog 2a). */
-const STAND_IN_ICON: Record<Slot, [string, string, string]> = { helmet: ['helm1', 'scoutCrown', 'giantHelm'], weapon: ['blade1', 'hunterBlade', 'blade2'], armor: ['mail1', 'thornMail', 'mail2'], shield: ['buckler', 'watchShield', 'treeAegis'], boots: ['boots1', 'trapperBoots', 'boots2'] };
-export const artifactIconId = (art: ArtifactDef): string => (art.experimental ? STAND_IN_ICON[art.slot][art.rarity - 1] : art.id);
+/** The icon of an artifact (public/assets/ikony/artefakty/<id>.webp): every artifact, the experimental ones too, has its own. */
+export const artifactIconId = (art: ArtifactDef): string => art.id;
 
 
 /** How often each rarity turns up (common, rare, legendary), by where the artifact comes from. Provisional: tune with the simulations. */
