@@ -886,6 +886,10 @@ button.skill-card:hover, button.skill-card:focus-visible { transform: translateY
 .fx-battle.czar_goraczka { background-image: url('/assets/efekty/czar_haste.webp'); filter: hue-rotate(-40deg) saturate(1.5); }
 .fx-battle.czar_rosa { background-image: url('/assets/efekty/czar_mend.webp'); filter: hue-rotate(110deg) saturate(1.2); }
 .fx-battle.czar_korzenie { background-image: url('/assets/efekty/czar_slow.webp'); filter: hue-rotate(-100deg) saturate(1.2); }
+/* Faction moments: a mirage blown away (Pustynne Cesarstwo), the Great Choir and the caterpillar turning into a butterfly (Rój Puszczy) */
+.fx-battle.miraz_rozwiany { background-image: url('/assets/efekty/miraz_rozwiany.webp'); width: 180px; height: 180px; margin: -110px 0 0 -70px; }
+.fx-battle.wielki_chor { background-image: url('/assets/efekty/wielki_chor.webp'); width: 280px; height: 280px; margin: -140px 0 0 -140px; }
+.fx-battle.przemiana_motyl { background-image: url('/assets/efekty/przemiana_motyl.webp'); width: 180px; height: 180px; margin: -130px 0 0 -90px; }
 .fx-battle.oblezenie_kamien { background-image: url('/assets/efekty/oblezenie_kamien.webp'); width: 220px; height: 220px; margin: -110px 0 0 -110px; }
 .fx-battle.oblezenie_fosa { background-image: url('/assets/efekty/oblezenie_fosa.webp'); }
 .fx-battle.odrodzenie { background-image: url('/assets/efekty/odrodzenie.webp'); width: 230px; height: 230px; margin: -150px 0 0 -115px; }
@@ -1582,7 +1586,7 @@ html.no-motion .unfold { transition: none; }
 .campaign-side { padding: 12px 14px; min-width: 0; }
 .campaign-about, .campaign-orders { display: flex; flex-direction: column; gap: 9px; }
 .campaign-about p, .campaign-orders p { margin: 0; line-height: 1.45; }
-.campaign-art { width: 100%; height: auto; aspect-ratio: 1280 / 600; object-fit: cover; border-radius: 8px; border: 1px solid rgba(243,210,122,0.45); }
+.campaign-art { width: 100%; height: auto; aspect-ratio: 1280 / 600; object-fit: cover; object-position: center 35%; border-radius: 8px; border: 1px solid rgba(243,210,122,0.45); }
 .campaign-tagline { font-size: 18px; font-style: italic; color: #F3D27A; text-align: center; }
 .campaign-chapter { font-size: 14px; color: var(--muted); text-align: center; text-transform: uppercase; letter-spacing: 0.08em; }
 .campaign-intro { font-size: 16px; }

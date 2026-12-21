@@ -2288,6 +2288,7 @@ export function battleAbility(state: GameState, targetId?: string, cell?: HexKey
     // Wielki Chór: every enemy within the radius loses its next activation.
     const deaf = enemiesOf(b, u).filter((e) => e.pos && unitDistance(e, u) <= ABILITY.chorusRadius);
     log(state, 'ability', `${unitName(u)} śpiewa Wielki Chór.`);
+    battleFx(state, 'wielki_chor', u.pos);
     for (const e of deaf) {
       e.status.stunned = true;
       log(state, 'ability', `${unitName(e)} traci następną aktywację (${UNITS[u.defId].abilityName}).`);

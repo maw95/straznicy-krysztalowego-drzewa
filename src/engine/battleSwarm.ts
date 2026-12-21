@@ -7,7 +7,7 @@ import { log } from './log';
 import { ARENA_COLUMNS, columnCells, WIDE_COLUMNS, layoutCells, inLayout, wideColumnCells } from './arenaLayout';
 import { type BattleState, type BattleUnit, type GameState } from './types';
 import { FACTION_MECHANICS, hasSpark, SPARK_NAMES } from './empire';
-import { abilityActive, abilityOf, adjacent, cellsOf, deployCells, enemiesOf, hpScaleOf, livingUnits, mechLevel, obstacleSet, resistsPoison, scaleOf, unitName, unitsAdjacent } from './battle';
+import { abilityActive, abilityOf, adjacent, battleFx, cellsOf, deployCells, enemiesOf, hpScaleOf, livingUnits, mechLevel, obstacleSet, resistsPoison, scaleOf, unitName, unitsAdjacent } from './battle';
 
 /** The level of the Serce Grzybni (the Swarm's mechanic) a side has: 0 for any other faction or without the building. */
 export const myceliumLevel = (state: GameState, side: Side): number => (side !== 'neutral' && raceOf(state, side) === 'swarm' ? mechLevel(state, side) : 0);
@@ -96,6 +96,7 @@ export function metamorphose(state: GameState, u: BattleUnit): void {
   u.hp += healed;
   u.status.winged = true;
   log(state, 'ability', `${unitName(u)} przepoczwarza się w Motyla Korzennego: +${healed} Ż i od teraz lata.`);
+  battleFx(state, 'przemiana_motyl', u.pos);
   if (state.battle && healed > 0) (state.battle.heals ??= []).push({ unitId: u.id, amount: healed });
 }
 

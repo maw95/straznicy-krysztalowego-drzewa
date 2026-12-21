@@ -10,7 +10,7 @@ import { type BattleState, type BattleUnit, type GameState } from './types';
 import { taunter, canBeMoved, pushAway } from './primitives';
 import { FACTION_MECHANICS, hasSpark } from './empire';
 import { copyState } from './copy';
-import { abilityActive, abilityOf, adjacent, cellsOf, dealDamage, deployCells, deployHeads, endActivation, enemiesOf, fitsAt, footprintAt, hasLineOfSight, headCovered, isLarge, livingUnits, mechLevel, obstacleSet, occupancy, placeUnit, scaleOf, stepOnFields, unitAt, unitAttackBase, unitName, unitsAdjacent } from './battle';
+import { abilityActive, abilityOf, adjacent, battleFx, cellsOf, dealDamage, deployCells, deployHeads, endActivation, enemiesOf, fitsAt, footprintAt, hasLineOfSight, headCovered, isLarge, livingUnits, mechLevel, obstacleSet, occupancy, placeUnit, scaleOf, stepOnFields, unitAt, unitAttackBase, unitName, unitsAdjacent } from './battle';
 import { columnOf } from './battleFree';
 
 /** The level of the Pałac Mirażu (the Desert Empire's mechanic) a side has: 0 for any other faction or without the building. */
@@ -152,6 +152,7 @@ export function dispelMirage(state: GameState, m: BattleUnit, by: BattleUnit | n
   const b = state.battle!;
   if (!b.units[m.id]) return;
   log(state, 'ability', `To był miraż! ${unitName(m)} rozwiewa się w powietrzu.`);
+  battleFx(state, 'miraz_rozwiany', m.pos);
   if (by && by.alive && by.side !== m.side && mirageLevel(state, m.side) >= FACTION_MECHANICS.mirageBlindLevel) {
     by.status.blindLater = (by.status.blindLater ?? 0) + FACTION_MECHANICS.mirageBlind * scaleOf(state);
     log(state, 'ability', `${unitName(by)} jest oślepiony: −${FACTION_MECHANICS.mirageBlind * scaleOf(state)} A w następnej aktywacji (Pałac Mirażu).`);

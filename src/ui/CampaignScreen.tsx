@@ -26,7 +26,12 @@ const LEVEL_ANIMAL: Record<string, LevelIconKind> = { kids: 'rabbit', normal: 'w
 const newSeed = () => Math.floor(Math.random() * 1e6);
 
 /** The slides with a picture of their own: public/assets/ui/kampanie/<campaign id>-<opening | closing | scenario id>.webp. Add the name here with the file. */
-const SLIDE_ART = new Set<string>();
+const SLIDE_ART = new Set<string>(
+  ['korzenie-switu', 'glod-popiolu', 'wielka-wedrowka', 'ostatnia-kuznia', 'piesn-glebin', 'ostatnia-warta', 'skradzione-serce', 'zagadka-bez-odpowiedzi', 'szept-grzybni', 'dlug-poslancow'].flatMap((id) => [`${id}-opening`, `${id}-closing`]),
+);
+
+/** The campaign's picture in the menu and on its screen: its opening slide, or the land of its faction until that is painted. */
+const campaignPicture = (c: Campaign): string => (SLIDE_ART.has(`${c.id}-opening`) ? `ui/kampanie/${c.id}-opening.webp` : landPicture(c.faction));
 
 /** A slide of a campaign for the screen; until its picture is painted it shows the land of the faction (docs/BACKLOG.md 2a). */
 function slideOf(campaign: Campaign, slide: StorySlide, place: string): Slide {
@@ -82,7 +87,7 @@ function CampaignPicks({ onPick, onBack }: { onPick: (c: Campaign) => void; onBa
             const done = readDone(c.id).filter((id) => c.scenarios.some((s) => s.id === id)).length;
             const open = campaignOpen(c, isFinished);
             return (
-              <button key={c.id} className="campaign-pick" data-campaign={c.id} disabled={!open} title={open ? undefined : c.finale === 1 ? 'Ukończ kampanie wszystkich frakcji, żeby poznać dalszy ciąg.' : 'Ukończ poprzednią kampanię finałową.'} onClick={() => onPick(c)} style={{ backgroundImage: `linear-gradient(rgba(10,14,12,0.35), rgba(10,14,12,0.85)), url(${asset(landPicture(c.faction))})` }}>
+              <button key={c.id} className="campaign-pick" data-campaign={c.id} disabled={!open} title={open ? undefined : c.finale === 1 ? 'Ukończ kampanie wszystkich frakcji, żeby poznać dalszy ciąg.' : 'Ukończ poprzednią kampanię finałową.'} onClick={() => onPick(c)} style={{ backgroundImage: `linear-gradient(rgba(10,14,12,0.35), rgba(10,14,12,0.85)), url(${asset(campaignPicture(c))})` }}>
                 <img src={asset(`cards/crests/${c.faction}.png`)} alt="" className="campaign-pick-crest" />
                 <span className="campaign-pick-faction">{c.finale ? 'Finał historii' : FACTION_NAMES[c.faction]}</span>
                 <b className="campaign-pick-name">{c.name}</b>
@@ -171,7 +176,7 @@ function CampaignView({ campaign, onStart, onBack }: { campaign: Campaign; onSta
           <div className="campaign-side well">
             {picked ? <Orders key={picked.id} campaign={campaign} scenario={picked} signed={signed} onAbout={() => setPicked(null)} onGo={() => (slidesBefore(campaign, picked).length ? setTelling(picked) : go(picked))} /> : (
               <div className="campaign-about" data-campaign-about>
-                <img src={asset(landPicture(campaign.faction))} alt="" className="campaign-art" />
+                <img src={asset(campaignPicture(campaign))} alt="" className="campaign-art" />
                 <div className="campaign-tagline">{campaign.tagline}</div>
                 {campaign.description.map((p, i) => <p key={i}>{p}</p>)}
                 {finished && <p data-campaign-ending><b>Koniec kampanii.</b> {campaign.ending.join(' ')}</p>}

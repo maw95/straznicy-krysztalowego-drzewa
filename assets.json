@@ -13271,6 +13271,138 @@
       "data": "2026-12-18",
       "ai": true,
       "licencja": "wygenerowane AI w Scenario, użycie komercyjne wg warunków Scenario"
+    },
+    {
+      "id": "intro/02-06",
+      "pliki": [
+        "public/assets/intro/02-noc.jpg",
+        "public/assets/intro/03-straznicy.jpg",
+        "public/assets/intro/04-przymierze-horda.jpg",
+        "public/assets/intro/05-ludy.jpg",
+        "public/assets/intro/06-drzewo-czeka.jpg"
+      ],
+      "typ": "obrazy slajdów 2-6 wprowadzenia (Intro.tsx)",
+      "opis": "Noc Czarnego Smoka (zastępuje obraz z 22.10), trzy legowiska strażników, Przymierze i Horda, trzy ludy w drodze, Drzewo czekające o zmierzchu. 1600x912 przycięte do 1600x900, JPEG 86. Prompt = wspólny początek + opis sceny + wspólny koniec (02 ma własny, pełny prompt).",
+      "prompt": {
+        "02-noc": "Wide 16:9 storybook illustration for the opening of a fantasy board game, hand-painted in oils with visible brushwork, in the style of classic high-fantasy card art. A night one hundred years ago. A colossal ancient tree stands on the rounded summit of the highest mountain in the world, slightly left of centre, its crown inside the upper two thirds of the picture. Its leaves are clear crystals in pale blue, aqua, rose and gold, all still hanging on the branches and glowing softly. A huge black dragon with dark smoky wings spread wide has just landed against the trunk from the right side, its front legs gripping the bark, its head turned away into the dark; it looks proud and lonely rather than monstrous. Where the dragon touched the trunk a long jagged crack has opened in the bark, and from inside the crack pours a bright warm golden-white light that spills over the dragon and the rocks. Deep blue night sky with large clear stars and a thin pale moon, a few torn clouds lit from below by the light of the crack. Far below: dark valleys and a winding river reflecting the glow. The lowest quarter of the picture is calm and darker: shadowed rock and soft mist without important details. Natural believable shapes, clear composition, rich but slightly muted colours with vivid accents, dramatic but not violent, a moment of quiet shock and wonder. Not a neon glow, not a digital 3D render, no fire, no people, no text, no letters, no signature, no border.",
+        "_poczatek": "Wide 16:9 storybook illustration for a fantasy board game, hand-painted in oils with visible brushwork, in the style of classic high-fantasy card art. ",
+        "_koniec": " The most important subjects sit in the upper two thirds of the picture; the lowest quarter is calm and darker, simple ground and soft shadow without important details. Natural believable shapes, clear composition, rich but slightly muted colours with vivid accents, warm and cool light in balance. Not a digital 3D render, no text, no letters, no signature, no border.",
+        "03-straznicy": "Three lairs seen side by side in one wide landscape, like a triptych without frames. Left: a one-eyed giant cyclops sits greedily in the mouth of a rocky cave, holding a glowing pale-blue crystal close to his chest. Centre, high on a cliff: a griffin, eagle head and lion body, guards a huge nest woven from branches and full of shiny trinkets, coins and mirrors, with one glowing aqua crystal in the middle. Right: a many-headed green hydra coils among half-sunken marble ruins in a dark lake, one glowing rose crystal lying on a drowned column. Each crystal glows softly. Late afternoon light, misty distance. The guardians look watchful and possessive, not evil.",
+        "04-przymierze-horda": "Two sides of one land facing each other across a valley. On the left, in golden dawn light over green hills: a majestic golden dragon, a white unicorn king with a silver crown-like mane, and an ancient huge brown bear standing upright, calm and noble. On the right, coming out of grey ash and cold smoke from a burnt land: a black dragon, a tall grey werewolf lord in a fur cloak, and a big ogre with a heavy belt and patched leather, all of them looking cold, tired and stubborn rather than monstrous. The light changes from warm gold on the left to cold grey-violet on the right. Nobody fights; they only look at each other.",
+        "05-ludy": "Three peoples on the move in one wide panorama under a big sky. Left: a giant aurochs bull leads a herd of bison, antelopes and horned satyrs across a golden steppe. Centre: an iron-bearded dwarf king in bronze and iron armour with a crown of iron stands with his dwarves at the mouth of a mine in the mountainside, lanterns glowing. Right: a king of the tritons, a merman with a coral crown and a trident, rises from the incoming tide on a rocky shore with his people behind him in the surf. Bright morning light, dust and sea spray, a sense of journey.",
+        "06-drzewo-czeka": "A wide landscape at dusk. Far away on the summit of the highest mountain stands the colossal Crystal Tree, small in the distance, its crystal leaves dim and fading, only a weak golden glow at its trunk. Several winding roads lead towards it across the land from every side: through a golden steppe, along a sea coast, out of dark mountains and through green forest, each road with a tiny lantern or campfire on it. Purple and amber dusk sky with the first stars, long soft shadows. A quiet mood of waiting and hope."
+      },
+      "scenario_asset": {
+        "02-noc": "asset_WGuFsob46CfQEX5BFYPME9fv",
+        "03-straznicy": "asset_BWhVSKHFwgsc7q6hpidc9z4m",
+        "04-przymierze-horda": "asset_Y3YCiLzHTmzSKLLH1n7qFBRE",
+        "05-ludy": "asset_Kq13gpCecaxEwW3v9id7HSk4",
+        "06-drzewo-czeka": "asset_owZobCYPfHssrQzVu4Lo3zw1"
+      },
+      "narzedzie": "Scenario (plan płatny)",
+      "model": "GPT Image 2.5 Flare (model_openai-gpt-image-2-5-flare), jakość medium, 1600x912, 3 CU za obraz",
+      "data": "2026-12-21",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+    },
+    {
+      "id": "ui/kampanie/slajdy-2112",
+      "pliki": [
+        "public/assets/ui/kampanie/korzenie-switu-opening.webp",
+        "public/assets/ui/kampanie/korzenie-switu-closing.webp",
+        "public/assets/ui/kampanie/glod-popiolu-opening.webp",
+        "public/assets/ui/kampanie/glod-popiolu-closing.webp",
+        "public/assets/ui/kampanie/wielka-wedrowka-opening.webp",
+        "public/assets/ui/kampanie/wielka-wedrowka-closing.webp",
+        "public/assets/ui/kampanie/ostatnia-kuznia-opening.webp",
+        "public/assets/ui/kampanie/ostatnia-kuznia-closing.webp",
+        "public/assets/ui/kampanie/piesn-glebin-opening.webp",
+        "public/assets/ui/kampanie/piesn-glebin-closing.webp",
+        "public/assets/ui/kampanie/ostatnia-warta-opening.webp",
+        "public/assets/ui/kampanie/ostatnia-warta-closing.webp",
+        "public/assets/ui/kampanie/skradzione-serce-opening.webp",
+        "public/assets/ui/kampanie/skradzione-serce-closing.webp",
+        "public/assets/ui/kampanie/zagadka-bez-odpowiedzi-opening.webp",
+        "public/assets/ui/kampanie/zagadka-bez-odpowiedzi-closing.webp",
+        "public/assets/ui/kampanie/szept-grzybni-opening.webp",
+        "public/assets/ui/kampanie/szept-grzybni-closing.webp",
+        "public/assets/ui/kampanie/dlug-poslancow-opening.webp",
+        "public/assets/ui/kampanie/dlug-poslancow-closing.webp"
+      ],
+      "typ": "slajdy otwierające i zamykające 10 kampanii frakcji (CampaignScreen.tsx, SLIDE_ART); otwierający jest też obrazem kampanii w menu",
+      "opis": "20 obrazów 1600x912 przyciętych do 1600x900, WebP 78. Opisy scen: docs/BACKLOG.md 2a (Obrazy kampanii). Prompt = wspólny początek + opis sceny + wspólny koniec.",
+      "prompt": {
+        "_poczatek": "Wide 16:9 storybook illustration for a fantasy board game, hand-painted in oils with visible brushwork, in the style of classic high-fantasy card art. ",
+        "_koniec": " The most important subjects sit in the upper two thirds of the picture; the lowest quarter is calm and darker, simple ground and soft shadow without important details. Natural believable shapes, clear composition, rich but slightly muted colours with vivid accents, warm and cool light in balance. Not a digital 3D render, no text, no letters, no signature, no border.",
+        "korzenie-switu-opening": "Spring under the colossal Crystal Tree: crystal leaves in pale blue, aqua and rose fall slowly from its crown like snow. Its huge glowing golden roots run under the ground, shown in a cut-away view, beneath a steppe, under the sea and under mountains to the horizon. At the foot of the trunk stand an ancient huge brown bear, a white unicorn king and a majestic golden dragon, looking down at the dimming roots with worry. Soft morning light.",
+        "korzenie-switu-closing": "The colossal Crystal Tree in full bloom again, its crystal leaves shining bright in pale blue, aqua, rose and gold. At the foot of the trunk stands a glowing relic, a tall crystal lantern on a stone pedestal, and light flows from it along the roots. Around the roots gather many peoples in peace: a brown bear, a unicorn, a golden dragon, dwarves, mermen at a spring, satyrs, and a grey werewolf a little apart. Warm golden sunrise, celebration and calm.",
+        "glod-popiolu-opening": "A grey land buried in ash with smoking volcanoes on the horizon, a dull red glow under the smoke. On a ridge in the foreground stand, seen from behind and the side, a tall grey werewolf lord in a fur cloak, a big ogre with patched leather and a heavy belt, and a black dragon with folded wings. They look across the valley towards green, sunlit valleys far away. Their mood is hunger and longing, not cruelty. Cold grey and warm green contrast.",
+        "glod-popiolu-closing": "A wide land of black, rich soil after the ash, with the first young green wheat sprouting in long furrows. In the background the volcanoes are quiet, only thin white wisps rising from them, under a soft clear evening sky. A tall grey werewolf lord and a big ogre stand at the edge of the field holding simple farming tools, a few werewolf cubs play between the furrows. A glowing relic of dark crystal stands on a stone at the edge of the field. Peaceful and hopeful.",
+        "wielka-wedrowka-opening": "A great herd migrates across a dry, cracked steppe under a hot pale sky: giant aurochs, bison, antelopes, horses and horned satyrs walking together, dust rising behind them. Far away on the horizon a thin silver line of water and a few green trees mark a distant spring. Low sun, long shadows, a feeling of a long hard journey.",
+        "wielka-wedrowka-closing": "A spring bursts up from the ground in the middle of a steppe, a tall shining fountain of clear water spreading into streams in all directions, the grass already turning green around it. Aurochs, bison, antelopes and horned satyrs gather around, drinking and rejoicing. A glowing relic stone stands beside the spring. Bright golden afternoon light, rainbow in the spray.",
+        "ostatnia-kuznia-opening": "Inside a mountain: an enormous ancient forge hall carved in stone, a giant anvil and a great hearth whose fire is dying to dull red embers. By the hearth stand three dwarves: an iron-bearded dwarf king in iron armour, an old dwarf rune-mother with glowing runes on her staff, and a dwarf woman pass guard with a crossbow. Huge bronze gear mechanisms stand still in the shadows behind them. Warm dim ember light against cold blue darkness.",
+        "ostatnia-kuznia-closing": "The same enormous forge hall inside a mountain, now roaring with bright orange fire, sparks flying, giant bronze gears turning, molten metal glowing in channels. A glowing relic crystal sits on the great anvil. In the background the huge stone gates of the dwarf hall stand wide open to a sunny valley where merchants with carts arrive. Dwarves cheer. Warm, triumphant light.",
+        "piesn-glebin-opening": "The sea has drawn far back: an exposed sea floor with a dry, pale coral reef, stranded shells and pearls scattered on wet sand, the water only a distant line on the horizon. On a rock stand a mermaid singer with long hair, a king of the tritons with a coral crown and trident, and a long coral-red sea serpent coiled beside them, all looking at the retreated sea with sorrow. Overcast silver light.",
+        "piesn-glebin-closing": "The sea has returned: clear turquoise-green water over a reef in full bloom, coral in rose, orange and violet, shoals of fish, seen half above and half below the waterline. A glowing spiral shell relic rests on a rock at the surface. Mermaids and tritons swim joyfully around it. Bright sunlight through the water.",
+        "ostatnia-warta-opening": "Night over old grass-covered burial mounds in thick silver mist. A weathered stone bell tower with an old bronze bell that rings by itself, nobody pulling the rope. In front stands a barrow king in an old silver crown and a long dusty cloak, calmly brushing the dust off his cloak; he is an ancient guardian of pale old bone with a soft warm-white glow in his eyes. Behind him an orderly line of ancient guardians of bone in rusted armour holding lanterns. Solemn, not frightening; pale moonlight and warm candle glow.",
+        "ostatnia-warta-closing": "A long round stone table in a quiet hall with ten carved stone chairs, nine of them empty. A glowing relic lantern burns in the middle of the table with a warm golden light. The barrow king, an ancient guardian of pale old bone in an old silver crown and a dusty cloak, sits alone on one of the chairs, hands folded, patiently waiting for guests. Warm, gentle and a little sad, not scary.",
+        "skradzione-serce-opening": "A vast throne hall made of blue-white ice. In the ice wall behind the throne there is a perfectly round, neatly cut empty hole where something precious used to be. On the throne sits a frost jarl, a big bearded northern warrior king in furs with an ice crown, a single drop of melting water hanging from his crown. In the foreground the Lady of Winter, a pale stately woman in a white and silver gown with frost in her hair, is pulling on her travelling boots, ready to leave. Cold blue light with a warm touch from a brazier.",
+        "skradzione-serce-closing": "The ice throne glowing from within with a beating warm white light, a heart-shaped crystal set back in its place in the ice wall. The great ice gate of the winter court stands open; on its threshold the frost jarl, big and bearded in furs, stands looking out into a calm snowy night with soft falling snow and northern lights. Peaceful and quiet.",
+        "zagadka-bez-odpowiedzi-opening": "A sunlit desert of golden dunes. A plump black panther, round-bellied, lazy and very cute, lies stretched out in the sand looking up hopefully. Above her a palm tree and a small blue pond shimmer and dissolve into wavy heat haze and drifting golden sand, a mirage melting away. Hot ochre and gold light, gentle humour.",
+        "zagadka-bez-odpowiedzi-closing": "A real oasis in the desert: tall date palms, a clear green pond with reeds. A plump round-bellied black panther sleeps happily in the shade of a palm. Beside her sits a silent stone-coloured sphinx with a lion body and a calm human face, watching over her. In the background a great pyramid with a soft golden light glowing at its tip. Warm evening light.",
+        "szept-grzybni-opening": "A magical underground world under huge tree roots: glowing yellow-green mycelium threads spread like veins through the soil. A giant old fly agaric mushroom with a red cap and white spots opens two wise sleepy eyes in its stem. Beside it a huge goliath beetle with lacquered dark-brown armour and a slender green praying mantis queen look up towards a thin beam of light from above. Fairy-tale, cosy and wondrous, not creepy.",
+        "szept-grzybni-closing": "A mossy forest clearing among giant mushrooms. A huge goliath beetle with lacquered dark-brown armour draws a big circle in the soil with a stick, the circle made of simple symbols of different peoples: a leaf, a hoof, a hammer, a wave, a flame. Around the circle gathers the whole swarm: beetles, ants, moths, a praying mantis queen, mushroom folk with red caps, a big luminous butterfly. Soft golden-green glow, friendly and hopeful.",
+        "dlug-poslancow-opening": "A busy, warm tavern full of candlelight and pipe smoke. In the middle three customers sit with their backs to each other at one round table: a grumpy dwarf, a mermaid in a tub of water, and an old druid with a leaf crown. In the foreground a young energetic wildcat in a traveller's coat, a cat-folk adventurer with tabby stripes, winks at the viewer. Animal-folk in clothes fill the tavern: otters, martens, badgers, foxes. Warm amber light, playful mood.",
+        "dlug-poslancow-closing": "A dark stone corridor of a secret hideout. At its end an old wooden door without a handle, covered in carvings. Warm golden light of a relic lantern falls on the door. Before it stands a company of animal-folk adventurers in clothes and cloaks in silence: a tabby wildcat girl, an otter, a marten, a badger with a pickaxe on his back, a red fox, seen from behind. Mysterious and quiet, warm light against deep shadow."
+      },
+      "scenario_asset": {
+        "korzenie-switu-opening": "asset_qvL9ffEPGYJAe28PEZ7hSR7q",
+        "korzenie-switu-closing": "asset_6aMKUK4CDrvnxSiQe6ip7ZAz",
+        "glod-popiolu-opening": "asset_Dcf4zEBZ4MKGRwmWBbF7ywms",
+        "glod-popiolu-closing": "asset_2yTbbxPoCMbDtviS1umjixxQ",
+        "wielka-wedrowka-opening": "asset_AGmraUibUkRNsWkSK4qt131V",
+        "wielka-wedrowka-closing": "asset_zeQsChS1hNxv8n9UNSgaHLSe",
+        "ostatnia-kuznia-opening": "asset_tNxKzL1jv8tsge3p74HaW75h",
+        "ostatnia-kuznia-closing": "asset_NxTvTT1Zyr1dPSq6vSyEbRsk",
+        "piesn-glebin-opening": "asset_Z1oNZfdZTR71TdHrbGwefkVD",
+        "piesn-glebin-closing": "asset_W3o7T6YH8WEYrghDjvqdVRau",
+        "ostatnia-warta-opening": "asset_ZVBgab9sNiGk4mGYwuTnBDw8",
+        "ostatnia-warta-closing": "asset_ESmqvhFpBn8m9oswPFWH3BL7",
+        "skradzione-serce-opening": "asset_vqVohhb4iAn8K8i8rQURGJiF",
+        "skradzione-serce-closing": "asset_ytFpxJYQTJDNvUusu5VExAqo",
+        "zagadka-bez-odpowiedzi-opening": "asset_M7oUxgrXpHeKGy8fvaieYetg",
+        "zagadka-bez-odpowiedzi-closing": "asset_fRz4tvFXfBS8h8ECLUKyo62k",
+        "szept-grzybni-opening": "asset_uWQNxXofDRKUxT2HYDyXBBrP",
+        "szept-grzybni-closing": "asset_n6xvRYN5Tg74dkUeCtG8BmQa",
+        "dlug-poslancow-opening": "asset_icCNdoNyhyC2YE7mLNJdBqFc",
+        "dlug-poslancow-closing": "asset_5Vze5dzAoKPvVWAcwmANRdXV"
+      },
+      "narzedzie": "Scenario (plan płatny)",
+      "model": "GPT Image 2.5 Flare (model_openai-gpt-image-2-5-flare), jakość medium, 1600x912, 3 CU za obraz",
+      "data": "2026-12-21",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+    },
+    {
+      "id": "efekty/frakcje-2112",
+      "pliki": [
+        "public/assets/efekty/miraz_rozwiany.webp",
+        "public/assets/efekty/wielki_chor.webp",
+        "public/assets/efekty/przemiana_motyl.webp"
+      ],
+      "typ": "efekty świetlne w bitwie (arkusze 24 klatek po 192 px, mieszanie screen): rozwiany miraż (Pustynne Cesarstwo), Wielki Chór i przemiana w Motyla Korzennego (Rój Puszczy)",
+      "prompt": "Obraz startowy (Flare, medium, 1536x512, trzy kadry 512x512): Three separate glowing magic light effects for a fantasy game, side by side in a row... Pure solid black background... Left: a mirage dissolving: a shimmering vertical veil of warm golden and pale ochre light, like heat haze, breaking apart into thousands of drifting glittering sand grains... Centre: a great choir of sound: several glowing concentric rings of warm yellow-green and soft violet light... with small luminous spores... Right: a metamorphosis: a glowing cocoon of golden-green light opening at the top, a swirl of small luminous amber and green butterflies... Klipy (P-Video 2, draft, 2 s, 720p, bez dźwięku, bez rozszerzania promptu): A magic light effect on a pure solid black background: <efekt> breaks apart and drifts away / pulses and spreads outward / opens and butterflies flutter upward, then fades away completely to black. Light effect only, static camera.",
+      "scenario_asset": {
+        "obraz": "asset_zyGSCVVuhTjzbUcEkj2pVQxq",
+        "miraz_klip": "asset_ofr7Q1erHMns8RdjfieKRvHa",
+        "chor_klip": "asset_atexBihRnt1bdZ3UespHXLQU",
+        "motyl_klip": "asset_qzvHbEPcqMLLkMYwf1Q29rnq"
+      },
+      "model": "GPT Image 2.5 Flare medium + P-Video 2 draft; pakowanie scripts/animacje/pack_fx.py 192 px, 12 kl./s, klatki 1-24, potem alfa z progiem 24 i wygaszone brzegi klatki (20 px), żeby poświata nie urywała się na krawędzi; razem 21 CU",
+      "narzedzie": "Scenario (plan płatny)",
+      "data": "2026-12-21",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
     }
   ]
 }

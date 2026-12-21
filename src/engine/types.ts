@@ -793,7 +793,7 @@ export interface BattleState {
   soulTide?: string[];
   /** Jumps over the board (newest last): the screen plays a teleport instead of a walk. `kind`: Król Burzy, Podkop or the Zwój Teleportacji. */
   /** Light effects the screen plays (spells, the siege, a rebirth): `kind` is a sheet of public/assets/efekty, `cell` where it plays. Newest last. */
-  fx?: Array<{ kind: SpellFx | 'oblezenie_kamien' | 'oblezenie_fosa' | 'odrodzenie'; cell: HexKey }>;
+  fx?: Array<{ kind: SpellFx | 'oblezenie_kamien' | 'oblezenie_fosa' | 'odrodzenie' | 'miraz_rozwiany' | 'wielki_chor' | 'przemiana_motyl'; cell: HexKey }>;
   teleports?: Array<{ unitId: string; from: HexKey; to: HexKey; kind: 'storm' | 'burrow' | 'scroll' }>;
 }
 

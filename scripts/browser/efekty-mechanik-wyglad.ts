@@ -1,5 +1,5 @@
 // Looks of the mechanics' effects (BACKLOG 81) on a real arena: every effect is put on the board with its animation frozen on one frame -> .tmp/efekty-wyglad-<seed>.png.
-// Usage: npx tsx scripts/browser/efekty-mechanik-wyglad.ts [races=herds,tides] [seed=3] [frame=0.3]
+// Usage: [KINDS=a,b] npx tsx scripts/browser/efekty-mechanik-wyglad.ts [races=herds,tides] [seed=3] [frame=0.3]
 import { openGame } from './game';
 const races = process.argv[2] ?? 'herds,tides';
 const seed = process.argv[3] ?? '3';
@@ -10,7 +10,7 @@ try {
   await p.waitForTimeout(1500);
   await p.getByRole('button', { name: /^Jestem G/ }).first().click().catch(() => undefined);
   await p.waitForTimeout(800);
-  const kinds = ['herds_push', 'herds_collision', 'herds_charge', 'herds_roar', 'tides_wave', 'tides_pearl', 'tides_shell', 'tides_waterwall', 'tides_whirl', 'clans_rune', 'tides_rope'];
+  const kinds = process.env.KINDS?.split(',') ?? ['herds_push', 'herds_collision', 'herds_charge', 'herds_roar', 'tides_wave', 'tides_pearl', 'tides_shell', 'tides_waterwall', 'tides_whirl', 'clans_rune', 'tides_rope'];
   await p.evaluate(({ kinds, frame }) => {
     const polys = [...document.querySelectorAll('polygon[data-cell]')] as SVGPolygonElement[];
     const host = (document.querySelector('.arena-frame svg') as SVGElement).parentElement!;
