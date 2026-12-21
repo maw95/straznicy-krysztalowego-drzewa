@@ -153,3 +153,12 @@ dużych, ok. 70 px dla małych (`bodyW`).
 - Trafienie: „head and chest lean a little back toward the left while it keeps looking toward the right … never turns around … A small, smooth, subtle movement”. Krótsze opisy potrafią obrócić postać.
 - Błysku z lufy model nie rysuje czysto (dym przycięty do kwadratu): dorysuj błysk skryptem na klatkach odrzutu.
 - Pętle z `ffmpeg` w `while read` potrzebują `-nostdin`, inaczej zjadają wejście pętli.
+
+## Atak z pozą szczytową (21.12.2026, Jak lodowcowy; metoda dla backlogu 116)
+
+Powód: klip z samą klatką początkową (P-Video 2) wymyśla ruch po swojemu (jak skubał trawę zamiast uderzyć rogami). Teraz ruch wyznacza obraz szczytu ataku.
+1. **Kadr 16:9:** `stoi.png` (1024²) wklejony na niebieskie płótno 1820×1024 z lewym brzegiem kwadratu w x = 216 (środek jednostki na 40% szerokości, miejsce na wypad w prawo). Wgrać (`upload_asset`).
+2. **Poza szczytowa:** Flare, `width 1824`, `height 1024`, `quality medium`, `background opaque`, `referenceImages: [kadr 16:9]` (4 CU): „Edit the reference image. Keep exactly the same <postać> … the same position in the frame and the same plain solid pure blue background. Change only its pose to the peak of <atak> …”. Wynik od razu jest zasobem: nie wgrywać ponownie.
+3. **Klip:** `model_google-omni-1-2-flash`, `image` = kadr 16:9, `lastFrameImage` = poza szczytowa, `duration 3`, `resolution 360p`, `aspectRatio 16:9` (14 CU; 720p = 42 CU). **Najwyżej 2 obrazy** na zadanie: `referenceImages` obok obu klatek jest odrzucane (koszt zwrócony). Prompt: zamach (np. głowa w górę, ciężar na tył), potem jeden szybki ruch do pozy szczytowej i przytrzymanie; „hooves stay at the same spot, never walks forward, never turns toward the camera, alone in the picture”. Klip ma ścieżkę dźwięku (pomija ją packer).
+4. **Dopasowanie do `stoi`:** model przesuwa i powiększa postać o 2–3%: zmierzyć ramkę postaci w klatce 1 i w `stoi`, dobrać `pad` + `crop` + `scale` w ffmpeg, aż pokryją się co do piksela (Jak: `pad=640:470:0:97,crop=461:461:34:0,scale=960:960`). Gdy szczyt wychodzi poza dawny kwadrat, poszerzyć kadr całej jednostki: stare klipy i obrazy dostają niebieski margines (`pad=iw*1.25:ih*1.25:iw*0.1:ih*0.25`), pakować w 640 zamiast 512, żeby jednostka miała tyle samo pikseli.
+5. **Sekwencja:** klatki 0 → szczyt (początek zamachu co druga klatka), 4 klatki przytrzymania, potem te same klatki od tyłu **w tym samym tempie** (autor: przyspieszony powrót wygląda nierealistycznie), na końcu klatka 0. Źródła Jaka: `.tmp/zrodla/glacierYak/omni_2112/`.

@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Jak Lodowcowy atakuje teraz jak należy: bierze zamach głową i uderza rogami przed siebie, zamiast schylać się do ziemi.
 - Wersja planszowa: kafelki mapy leżą w czterech woreczkach S, M, L i XL (na dłuższą mapę bierze się wszystkie mniejsze), a kafelki skarbów kładzie się po połowie z każdego koloru rewersu. Instrukcja do druku i naklejki na woreczki są gotowe.
 - Do gry wchodzi pięć nowych frakcji: Królestwo Umarłych, Dwór Wiecznego Szronu, Wolna Kompania, Pustynne Cesarstwo i Rój Puszczy. Można nimi grać w Potyczce, Arenie, Ekspedycji i online, każda ma własną kampanię, a ich pomocnicy spotykają bohaterów na mapie. Instrukcja opisuje je w rozdziale „Pozostałe frakcje”.
 - Arena: nowe znaczniki mechanik: szron na jednostce, miraż i zakopana Królowa Skorpionów (widoczne dla właściciela), malowana grzybnia Roju oraz Ślad Zamieci Rysia na polach areny.

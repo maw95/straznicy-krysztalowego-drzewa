@@ -1134,6 +1134,8 @@ register({
     "Settlement window: the gems in the ornate frame of the bottom bar (garrison, gold) take the player's faction colour, like the frame corners, instead of always being blue.",
   "Każda z 204 jednostek ma zmierzony potencjał bojowy: wynik ponad 400 tysięcy symulowanych pojedynków, w którym liczą się też szybkość, latanie, strzał i zdolność. Na razie to tabela do balansu; gra jeszcze z niej nie korzysta.":
     "Each of the 204 units has a measured combat potential: the result of over 400 thousand simulated duels, which also counts speed, flight, shooting and the ability. For now it is a table for balancing; the game does not use it yet.",
+  "Jak Lodowcowy atakuje teraz jak należy: bierze zamach głową i uderza rogami przed siebie, zamiast schylać się do ziemi.":
+    "The Glacier Yak now attacks properly: it swings its head back and charges forward with its horns instead of bending down to the ground.",
   "Arena: nowe znaczniki mechanik: szron na jednostce, miraż i zakopana Królowa Skorpionów (widoczne dla właściciela), malowana grzybnia Roju oraz Ślad Zamieci Rysia na polach areny.":
     "Arena: new mechanic markers: frost on a unit, the mirage and the buried Queen of Scorpions (visible to their owner), the painted mycelium of the Swarm and the Snow Lynx's Blizzard Trail on the arena cells.",
   "Magia żywiołów (na razie tylko w panelu testowym): każdy z 34 nowych czarów, 29 nowych artefaktów i 4 Wtajemniczenia mają już własną ikonę zamiast pożyczonej.":
