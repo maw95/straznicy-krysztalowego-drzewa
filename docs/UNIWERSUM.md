@@ -1,33 +1,54 @@
 # Uniwersum Gleamroot: biblia świata
 
-Stan: 15.12.2026. **Zatwierdzone przez autora:** jedna pęknięta Iskra i każdy lud ma swoją rację; nikt nie rozbił Iskry (była nasieniem); zaproszenie dla Hordy zgubili przodkowie Wolnej Kompanii; stają wszystkie Relikty, a kampanie opowiada Żbiczka Bajdurka; reputacja ludów (5a) i Arcydruid Sędziwój jako zła postać. Reszta to szkic, do którego autor nie zgłosił uwag.
+Stan: 21.12.2026. **Zatwierdzone przez autora:** jedna pęknięta Iskra i każdy lud ma swoją rację; nikt nie rozbił Iskry (była nasionem); zaproszenie dla Hordy zgubili przodkowie Wolnej Kompanii; stają wszystkie Relikty, a kampanie opowiada Żbiczka Bajdurka; reputacja ludów (5a) i Arcydruid Sędziwój jako zła postać. **21.12:** sekcje 1–3 (słownik, prawa światła, Najdłuższa Noc, Łza, kamienie w kręgach). Reszta to szkic, który autor dopiero czyta (od sekcji 4).
 Fabuła nowych frakcji, finał i **morał całej historii**: `KAMPANIE_FINALOWE.md`.
 Oznaczenia: **[gra]** = jest już w tekstach gry, **[nowe]** = propozycja. Dokument zdradza tajemnice: nie kopiować go do gry w całości.
 
 ## 1. Świat w pięciu zdaniach
 
-Na początku była jedna Iskra i pękła. Z największego kawałka wyrosło Kryształowe Drzewo, a inne kawałki stały się cudami innych ludów.
-Światła w świecie jest zawsze tyle samo, więc gdy jeden cud płonie mocniej, inne gasną. Ludy przysięgły kiedyś dzielić się światłem
-co sto lat, ale ostatni zjazd został zerwany. Teraz gaśnie wszystko naraz, a każdy ratuje swoich cudzym kosztem.
+Na początku była Iskra, nasiono światła, które spadło z nieba i pękło w locie. Z największego okruchu wyrosło Kryształowe Drzewo,
+a inne okruchy stały się cudami innych ludów, połączonymi korzeniami Drzewa. Światła jest zawsze tyle samo i płynie do tego, kto
+mocniej ciągnie, więc co sto lat ludy wyrównywały je pieśnią w Najdłuższą Noc. Sto lat temu ten zjazd został zerwany. Teraz gaśnie
+wszystko naraz, a każdy ratuje swoich cudzym kosztem.
+
+### Słownik: co jest czym
+
+| Nazwa | Czym jest |
+|---|---|
+| **Iskra** (Pierwotna Iskra) | nasiono światła, które spadło z nieba. Musiało pęknąć, żeby coś z niego wyrosło |
+| **Światło** | siła życia świata: ciepło, płynąca woda, wzrost; nie zwykła jasność |
+| **Cuda** | większe okruchy Iskry; każdy upodobnił się do miejsca, w które upadł (w wulkanie Żar, w lodowcu Serce Lodowca, w morzu Perła Matka, w górze Wielka Kuźnia) |
+| **Korzenie** (*Gleamroot*) | korzenie Drzewa, którymi światło płynie między cudami |
+| **Odłamki** | pył Iskry, który nie stał się niczyim cudem [gra] |
+| **Ołtarz Iskry** | budynek, w którym lud składa wszystkie Odłamki; tak powstaje **Relikt**, który uzdrawia ziemię tego, kto go wzniósł, i nikogo więcej [w grze dziś: „budynek Pierwotnej Iskry”, do zmiany] |
+| **Kryształy Opieki** | owoce Drzewa: zastygłe światło, które rosną w koronie; jedyna postać światła, którą można nosić w rękach [gra] |
+| **Łza Drzewa** | żywica z serca pnia, ze światłem w środku. Drzewo cały czas ją dopełniało, jak źródło dopełnia wiadro, które w nim stoi; pełnej Łzy starcza na stulecie [gra: Świt, rozdział 7] |
 
 ## 2. Prawa świata
 
-1. **Światła nie przybywa.** Można je przelać, zamknąć albo oddać, ale nie stworzyć.
-2. **Cuda są połączone.** Pod całym światem biegną świecące korzenie Drzewa: to jest *Gleamroot* z tytułu gry. Płynie nimi światło, a za nim woda i ciepło. [nowe; korzenie pod stepem, rafą i kopalniami: gra]
-3. **Światło niczyje nie jest dobre ani złe.** Z tego samego światła jest liść Drzewa i ogień wulkanu.
-4. **Odłamek** to okruch Iskry, który nie stał się niczyim cudem. **Relikt** powstaje, gdy lud złoży Odłamki w Pierwotną Iskrę na swój sposób. Uzdrawia ziemię tego, kto go wzniósł, i nikogo więcej.
-5. **Nie ma złych ludów, są źli i dobrzy w każdym ludzie.** Większość krzywd bierze się ze strachu o swoich, ale są też tacy, którzy krzywdzą dla zysku albo z pychy. Neutralni strażnicy (Cyklop, Gryf, Hydra) też nie są źli: „po prostu nie oddają tego, co wpadło im w łapy” [gra].
+1. **Światła nie przybywa ani nie ubywa.** Iskra przyniosła całe światło świata naraz. Nikt go nie stworzy: ani mag, ani smok, ani Relikt. Można je przelać, zamknąć albo oddać. Każdy zysk jednego ludu to czyjaś strata, nawet gdy nikt jej nie chciał.
+2. **Cuda są połączone korzeniami Drzewa.** Drzewo to jedyny okruch, który żyje i rośnie, więc tylko ono ma korzenie. Okruchy jednego nasiona przyciągają się, więc korzenie przez tysiące lat szły do pozostałych cudów i dotarły do każdego. To jest *Gleamroot* z tytułu gry. Korzenie są zawsze otwarte; za światłem idzie w nich woda i ciepło: gdzie korzeń świeci, bije źródło i rośnie trawa. [korzenie pod stepem, rafą i kopalniami: gra]
+3. **Światło płynie do tego, kto mocniej ciągnie.** Ciągnąć znaczy mocno używać swojego cudu: palić kuźnie dzień i noc, wzywać morze do gajów, wiercić w korzeniu, wznosić Relikt. Sąsiadom ubywa powoli i często nie wiedzą dlaczego. Przykład: przez sto lat kuźnie Klanu płoną najjaśniej, a na stepie jest odrobinę suszej. Nikt nie chciał zła, nikt nie pytał, skąd ten żar.
+4. **Światło zamknięte nie płynie.** Zamknąć to wyjąć światło z korzeni i schować (w Kolosie, w wyrwanej Łzie, w Relikcie). Nie znika, ale nikomu nie płynie. Im więcej ludy chowają, tym ciemniejsze korzenie i gasną wszyscy naraz, choć światła jest tyle samo. Gdy stanie dziesięć Reliktów, korzenie staną: od tego zaczynają się kampanie finałowe.
+5. **Światło niczyje nie jest dobre ani złe.** Z tego samego światła jest liść Drzewa i ogień wulkanu.
+6. **Nie ma złych ludów, są źli i dobrzy w każdym ludzie.** Większość krzywd bierze się ze strachu o swoich, ale są też tacy, którzy krzywdzą dla zysku albo z pychy. Neutralni strażnicy (Cyklop, Gryf, Hydra) też nie są źli: „po prostu nie oddają tego, co wpadło im w łapy” [gra].
+
+**Najdłuższa Noc (zjazd).** Wszystkie korzenie spotykają się w Źródle Wszystkich Rzek. Co sto lat, w najdłuższą noc roku, ludy gaszą
+tam ognie i każdy śpiewa swoją zwrotkę Przysięgi. Na czas pieśni światło nie słucha tego, kto ciągnie, tylko pieśni: płynie od cudów
+najpełniejszych do najsłabszych, aż się wyrówna. **Do cudu, którego zwrotki nikt nie zaśpiewał, światło nie płynie.** Dzielenie się
+wymaga zaufania: przy zgaszonych ogniach każdy musi wierzyć, że inni nie oszukają. Dziś zjazdu nie da się powtórzyć, bo połowa pieśni
+przepadła (odeszła ze starszyzną Stada).
 
 ## 3. Oś czasu
 
 | Kiedy | Co się stało |
 |---|---|
-| Zanim ktokolwiek liczył lata | Iskra pęka. Na szczycie świata wyrasta Drzewo, rzeki dopiero szukają drogi do morza. Odłamki spadają do morza i rosną z nich wyspy. |
+| Zanim ktokolwiek liczył lata | Iskra spada z nieba i pęka w locie. Pierwszy okruch wybija **Krater Iskry** i rozsypuje się w pył: tam do dziś leży najwięcej Odłamków [gra: „Tu spadł pierwszy płomień Iskry”]. Największy okruch spada na najwyższą górę i wyrasta z niego Drzewo; rzeki dopiero szukają drogi do morza. Perła Matka wpada do morza między wyspy przyszłego archipelagu (zwykłe wyspy, nie z Iskry). Korzenie Drzewa przez wieki docierają do wszystkich cudów. |
 | Tysiąc lat temu: **Wielkie Pragnienie** [nowe] | Ludy pierwszy raz biją się o światło. Morze zatapia miasto Bractwa, Serce Lodowca zamarza, płonie las, w którym mieszkali przodkowie Hordy. [skutki: gra] |
-| Po wojnie: **Przysięga Kręgu** [nowe] | W kamiennych kręgach ludy przysięgają: „Co weźmiesz, oddasz”. Co sto lat spotykają się przy Źródle Wszystkich Rzek i wyrównują światło. Na kamieniach do dziś są kopyta i liście obok siebie [gra]. |
-| Sto lat temu: **Zerwany Zjazd** [nowe] | Horda nie dostaje zaproszenia. Czarny Smok uderza w Drzewo, kradnie Łzę Drzewa i zasypia pod wulkanem. Klan ukrywa swoje światło w Kolosie, druidzi rzucają na niego klątwę. Nikt niczego nie oddaje. |
-| Od trzech lat | Wulkany wybuchają, bo sen Smoka staje się płytki. |
-| **Teraz** | Mija kolejne sto lat. Kryształy wypadają z Drzewa, morze odpływa, Kuźnia stygnie, Stado rusza w Wielką Wędrówkę. Tu toczy się gra. |
+| Po wojnie: **Przysięga Kręgu** [nowe] | W kamiennych kręgach ludy przysięgają: „Co weźmiesz, oddasz”. W każdym kręgu stawiają **dziesięć kamieni**, po jednym na lud, każdy ze swoim znakiem: dziewięć ludów mających cud i posłańcy (przodkowie Wolnej Kompanii, ich znak to droga). Krąg na stepie należał do Stada i Przymierza, dlatego są tam kopyta i liście obok siebie [gra]. Co sto lat ludy spotykają się w Najdłuższą Noc przy Źródle Wszystkich Rzek. |
+| Sto lat temu: **Zerwany Zjazd** [nowe] | Posłańcy gubią zaproszenie dla Hordy. Nikt nie śpiewa zwrotki Hordy i Żar przez całe stulecie nic nie dostaje. Czarny Smok uznaje, że pominięto Hordę celowo: uderza w Drzewo i wyrywa z pnia Łzę jako „należną część” (rana po niej to pęknięcie w pniu [gra]). Kładzie się na Żarze w wulkanie jak kwoka na jajku i grzeje go światłem Łzy; tylko dzięki temu ziemie Hordy żyją. Klan, który przez sto lat ciągnął najwięcej, musiałby najwięcej oddać: zamiast tego chowa światło w Kolosie, wykutym jako skarbiec, i usypia go w głębinach. Druidzi Przymierza czują, że Drzewo słabnie, i rzucają na Kolosa klątwę snu („skoro nie nam, to nikomu”), zamiast porozmawiać. Nikt niczego nie oddaje. Pamięć o tym, czyj jest dziesiąty kamień, z czasem ginie. |
+| Od trzech lat | Łza jest prawie pusta, bo od wyrwania nic jej nie dopełnia. Smokowi robi się zimno, śpi niespokojnie i wierci się w wulkanie: każde poruszenie to wybuch, a popiół spada na pola Hordy. |
+| **Teraz** | Mija sto lat i dwa zegary wybijają naraz. Łza się kończy, więc głodna Horda rusza na sąsiadów. Klątwa druidów (mierzona, jak wszystko, na jedno stulecie) wygasa: Kolos budzi się i, skoro zrobiono go do przechowywania światła, pije żar z Wielkiej Kuźni, która stygnie. Klan szuka ciepła i wwierca się w korzeń Drzewa, a Drzewo zrzuca Kryształy przed czasem, jak chore drzewo niedojrzałe owoce. Druidzi przywołują do gajów morską wodę, więc morze odpływa od rafy. Rzekom brakuje wody i światła, Źródło słabnie, Stado rusza w Wielką Wędrówkę. Tu toczy się gra. |
 
 ## 4. Co się naprawdę dzieje: koło krzywd
 
@@ -102,18 +123,19 @@ Zła postać też ma powód, ale powód jej nie usprawiedliwia. Nie każda musi 
 ## 6. Miejsca
 
 - **Szczyt świata:** Przymierze mówi na niego Korona Świtu, Horda Korona Świata [obie nazwy: gra]. To ta sama góra i od tej różnicy zaczyna się każda rozmowa.
-- **Źródło Wszystkich Rzek:** środkowa wyspa archipelagu Bractwa, dawne miejsce zjazdów.
-- **Kamienne kręgi:** miejsca Przysięgi, dlatego stoją w ziemiach różnych ludów.
-- **Krater Iskry:** tu spadł pierwszy płomień. **Kamienny Las:** drzewa skamieniałe, gdy Iskra przygasła. **Wielka Biblioteka:** zalana, być może z zapisem Przysięgi.
+- **Źródło Wszystkich Rzek:** środkowa wyspa archipelagu Bractwa; tu spotykają się wszystkie korzenie i tu odbywała się Najdłuższa Noc.
+- **Kamienne kręgi:** miejsca Przysięgi, dlatego stoją w ziemiach różnych ludów. W każdym stoi dziesięć kamieni; dziś wszyscy pamiętają tylko dziewięć ludów z cudami, więc jeden kamień (ze znakiem drogi) wydaje się „za dużo” i nikt nie wie, czyj jest. W finale ludy stawiają jedenasty, pusty: dla tego, kto jeszcze nie przyszedł.
+- **Krater Iskry:** tu uderzył pierwszy okruch Iskry i rozsypał się w Odłamki. **Kamienny Las:** drzewa skamieniałe, gdy Iskra przygasła. **Wielka Biblioteka:** zalana, być może z zapisem Przysięgi.
 - **Drzewa w gajach:** gaje mają odrosty wielkiego Drzewa, dlatego na mapach Drzewo stoi w różnych miejscach. Koralowe Drzewo Bractwa to też odrost. [nowe]
 
 ## 7. Tajemnice
 
 **Odpowiedź znamy my, gracz dochodzi do niej powoli:**
 
-1. *Kto rozbił Iskrę?* Nikt. Iskra była nasieniem, a nasienie musi pęknąć, żeby coś wyrosło. Ludy od wieków szukają winnego.
+1. *Kto rozbił Iskrę?* Nikt. Iskra była nasionem, a nasiono musi pęknąć, żeby coś wyrosło. Ludy od wieków szukają winnego.
 2. *Dlaczego Czarny Smok uderzył w Drzewo?* Uznał, że Hordę celowo pominięto. Zaproszenie nigdy nie dotarło: nieotwarte leży w Skrytce Wolnej Kompanii.
-3. *Czy Relikt ratuje świat?* Tylko swój kawałek. Iskry nie trzeba sklejać, trzeba odnowić dzielenie się światłem.
+3. *Czyj jest kamień „za dużo”?* Posłańców, czyli przodków Wolnej Kompanii. Kompania mówi „nam nic nie dali”, a miała w kręgu swoje miejsce; dowiaduje się tego w finale razem z prawdą o zgubionym zaproszeniu.
+4. *Czy Relikt ratuje świat?* Tylko swój kawałek. Iskry nie trzeba sklejać, trzeba odnowić dzielenie się światłem.
 
 **Nie wyjaśniamy nigdy, nawet w odpowiedziach dla graczy:**
 

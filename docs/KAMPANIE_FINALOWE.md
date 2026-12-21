@@ -129,10 +129,10 @@ Bohaterowie: Stado, Cesarstwo, Umarli. Trzeba odtworzyć Przysięgę: pół znaj
 | 4 | Ci, Którzy Odeszli | Wielki Tur | Szron | Przetrwanie | Tur prowadzi Stado przez śnieg z powrotem tam, skąd przodkowie uciekli przed kłótnią. |
 | 5 | Nocny Gościniec | Bezgłowy Jeździec | Horda | Artefakt | Jeździec był gońcem Zjazdu. Nie szuka głowy, szuka wydartej karty. |
 | 6 | Miraż Pokoju | Królowa Skorpionów | Klan | Podbój | Królowa odsłania miraże i pokazuje, jak mało zostało wody. Wielbłądzi Książę sprzedawał tę prawdę wrogom po kropli. |
-| 7 | Dziesięć Kamieni | Pędziwiatr | Przymierze | Kontrola | W każdym kręgu stoi jeden kamień więcej, niż jest ludów. Nikt nie wie, czyj. |
+| 7 | Dziesięć Kamieni | Pędziwiatr | Przymierze | Kontrola | W każdym kręgu stoi dziesięć kamieni, a ludów z cudami jest dziewięć. Dziesiąty ma znak drogi: to kamień posłańców, przodków Kompanii. |
 | 8 | Cała Pieśń | Król Kurhanu | Przymierze | Relikt | Przysięga brzmi: „Co weźmiesz, oddasz. Zanim osądzisz, zapytaj”. Lisz znał te słowa od wieków i ukrywał je przed własnym królem. |
 
-**Zakończenie:** Zjazd musi odbyć się przed Najdłuższą Nocą. Do każdego ludu ruszają posłańcy, tym razem po dwóch. Do Złotego Smoka
+**Zakończenie:** Zjazd musi odbyć się w najbliższą Najdłuższą Noc, a ta jest za kilka tygodni. Do każdego ludu ruszają posłańcy, tym razem po dwóch. Do Złotego Smoka
 też docierają. Odpowiada: „Nie trzeba już się dzielić. Przyniosę wam jedną Iskrę”.
 
 ## 7. Kampania IV: Wielkie Scalenie
@@ -195,7 +195,7 @@ jednorożec opowiadają tę historię swoim dzieciom. Jedno z nich pyta, kto w t
 
 - Złoty Smok w każdym tekście mówi „dla wszystkich” i nigdy „dla nas”.
 - W każdej kampanii frakcji jest jedna scena, w której pomaga ktoś z „wrogiego” ludu, i jedna, w której szkodzi ktoś ze „swoich”.
-- W kamiennych kręgach stoi o jeden kamień za dużo (notatka na mapie, bez komentarza).
+- W kamiennych kręgach stoi o jeden kamień za dużo, ze znakiem drogi (notatka na mapie, bez komentarza; to kamień posłańców, `UNIWERSUM.md` sekcja 3).
 - Po każdym wzniesionym Relikcie coś gaśnie u sąsiada: jedno zdanie w epilogu kampanii.
 - Wolna Kompania żartuje z „listu, którego nikt nie otworzył”.
 - Bezgłowy Jeździec „wcale nie szuka głowy” (już jest w grze).
