@@ -5104,6 +5104,29 @@
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
     },
     {
+      "id": "efekty/magia-zywiolow-2112",
+      "pliki": [
+        "public/assets/efekty/czar_plomienie.webp",
+        "public/assets/efekty/czar_lod.webp",
+        "public/assets/efekty/czar_wicher.webp",
+        "public/assets/efekty/czar_krysztal.webp"
+      ],
+      "typ": "efekty świetlne czarów magii żywiołów (arkusze 24 klatek po 192 px, mieszanie screen): Ogień: pierścień płomieni; Woda: gwiazda lodowych odłamków; Powietrze: trąba powietrzna; Ziemia: fioletowe kryształy z ziemi",
+      "prompt": "Obraz startowy (Flare, medium, 1024x1024, jeden obraz 2x2 pocięty na cztery): A 2x2 grid of four separate glowing magic light effects for a fantasy game... Pure solid black background... Top left: a ring of bright orange and yellow flames rising upward in a circle, with embers. Top right: a burst of pale blue and white ice crystals and frost shards spreading outward like a snowflake star. Bottom left: a swirling pale white and silver-green whirlwind of wind streaks, a small tornado. Bottom right: sharp glowing violet and amethyst crystal spikes erupting upward from a small cracked patch of ground, with crystal sparkles. Klipy (P-Video 2, draft, 2 s, 720p, bez dźwięku): A magic light effect on a pure solid black background: <efekt> flares up / bursts outward / spins / shines brighter, then fades away completely to black. Light effect only, static camera.",
+      "scenario_asset": {
+        "obraz": "asset_NzcjVucTZdoicB5rii2BzGzr",
+        "plomienie_klip": "asset_Z5xCgRzQWVCxha1QFgHrCyfn",
+        "lod_klip": "asset_rfCRHmkWNdds4uiB5fDfRHDN",
+        "wicher_klip": "asset_fbPyrnCxRLB17kPQZp8EYdZK",
+        "krysztal_klip": "asset_6pgTtbickkKorNt2czPa9GFj"
+      },
+      "model": "GPT Image 2.5 Flare (model_openai-gpt-image-2-5-flare) medium + P-Video 2 draft; pakowanie scripts/animacje/pack_fx.py 192 px, 12 kl./s, klatki 1-24; razem 28 CU",
+      "narzedzie": "Scenario (plan płatny)",
+      "data": "2026-12-21",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+    },
+    {
       "id": "efekty/czar_curse",
       "pliki": [
         "public/assets/efekty/czar_curse.webp"

@@ -872,6 +872,20 @@ button.skill-card:hover, button.skill-card:focus-visible { transform: translateY
 .fx-battle.czar_stoneskin { background-image: url('/assets/efekty/czar_stoneskin.webp'); }
 .fx-battle.czar_fireball { background-image: url('/assets/efekty/czar_fireball.webp'); }
 .fx-battle.czar_haste { background-image: url('/assets/efekty/czar_haste.webp'); }
+.fx-battle.czar_thunder { background-image: url('/assets/efekty/czar_thunder.webp'); }
+.fx-battle.czar_curse { background-image: url('/assets/efekty/czar_curse.webp'); }
+.fx-battle.czar_shield { background-image: url('/assets/efekty/czar_shield.webp'); }
+.fx-battle.czar_inspire { background-image: url('/assets/efekty/czar_inspire.webp'); }
+/* The magic of the elements: one sheet per school, and tinted variants of the older sheets */
+.fx-battle.czar_plomienie { background-image: url('/assets/efekty/czar_plomienie.webp'); width: 200px; height: 200px; margin: -110px 0 0 -100px; }
+.fx-battle.czar_lod { background-image: url('/assets/efekty/czar_lod.webp'); }
+.fx-battle.czar_wicher { background-image: url('/assets/efekty/czar_wicher.webp'); width: 180px; height: 180px; margin: -110px 0 0 -90px; }
+.fx-battle.czar_krysztal { background-image: url('/assets/efekty/czar_krysztal.webp'); width: 180px; height: 180px; margin: -120px 0 0 -90px; }
+.fx-battle.czar_iskry { background-image: url('/assets/efekty/czar_bolt.webp'); filter: hue-rotate(170deg) saturate(1.4); }
+.fx-battle.czar_okrzyk { background-image: url('/assets/efekty/czar_inspire.webp'); filter: hue-rotate(-35deg) saturate(1.5); }
+.fx-battle.czar_goraczka { background-image: url('/assets/efekty/czar_haste.webp'); filter: hue-rotate(-40deg) saturate(1.5); }
+.fx-battle.czar_rosa { background-image: url('/assets/efekty/czar_mend.webp'); filter: hue-rotate(110deg) saturate(1.2); }
+.fx-battle.czar_korzenie { background-image: url('/assets/efekty/czar_slow.webp'); filter: hue-rotate(-100deg) saturate(1.2); }
 .fx-battle.oblezenie_kamien { background-image: url('/assets/efekty/oblezenie_kamien.webp'); width: 220px; height: 220px; margin: -110px 0 0 -110px; }
 .fx-battle.oblezenie_fosa { background-image: url('/assets/efekty/oblezenie_fosa.webp'); }
 .fx-battle.odrodzenie { background-image: url('/assets/efekty/odrodzenie.webp'); width: 230px; height: 230px; margin: -150px 0 0 -115px; }
