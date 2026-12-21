@@ -1134,6 +1134,8 @@ register({
     "Settlement window: the gems in the ornate frame of the bottom bar (garrison, gold) take the player's faction colour, like the frame corners, instead of always being blue.",
   "Każda z 204 jednostek ma zmierzony potencjał bojowy: wynik ponad 400 tysięcy symulowanych pojedynków, w którym liczą się też szybkość, latanie, strzał i zdolność. Na razie to tabela do balansu; gra jeszcze z niej nie korzysta.":
     "Each of the 204 units has a measured combat potential: the result of over 400 thousand simulated duels, which also counts speed, flight, shooting and the ability. For now it is a table for balancing; the game does not use it yet.",
+  "Opisy czarów pokazują obrażenia, które czar naprawdę zadaje: Magiczny Pocisk, Kula Ognia i Grom pisały o większych liczbach, niż zadawały, a odmiana się zgadza („3 punkty”, „6 punktów obrażeń”).":
+    "Spell descriptions show the damage the spell really deals: Magic Missile, Fireball and Thunder showed bigger numbers than they dealt, and the Polish word forms now agree with the number.",
   "Jak Lodowcowy atakuje teraz jak należy: bierze zamach głową i uderza rogami przed siebie, zamiast schylać się do ziemi.":
     "The Glacier Yak now attacks properly: it swings its head back and charges forward with its horns instead of bending down to the ground.",
   "Arena: nowe znaczniki mechanik: szron na jednostce, miraż i zakopana Królowa Skorpionów (widoczne dla właściciela), malowana grzybnia Roju oraz Ślad Zamieci Rysia na polach areny.":

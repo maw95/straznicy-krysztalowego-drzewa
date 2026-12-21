@@ -14,7 +14,14 @@ const DONE_MAX = 20000;
 /** Exact texts that hold numbers, keyed with the numbers taken out: the game scales its numbers ("+1 Ż" is "+5 Ż" on the big map), the sentence stays the same. */
 const numeric = new Map<string, { en: string; count: number }>();
 const digits = /\d+/g;
-const key = (text: string): string => text.replace(/\s+/g, ' ').trim();
+// The game scales its numbers and puts the noun after a number of damage in the form that number needs ("2 punkty obrażeń" is "6 punktów obrażeń" in a
+// scaled game): the dictionary and the screen texts are both read with one form, so a sentence keeps its English whatever the number.
+const key = (text: string): string =>
+  text
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/(\d+|\{\d+\}) (?:punkt(?:y|ów)?|punkcie) obrażeń/g, '$1 punktów obrażeń')
+    .replace(/(\d+|\{\d+\}) obrażeni[ea](?![a-ząćęłńóśźż])/g, '$1 obrażeń');
 
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 

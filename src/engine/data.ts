@@ -1284,9 +1284,24 @@ export const HP_SCALE = 5;
  */
 export function scaleText(text: string, scale: number, hpScale = scale): string {
   if (scale === 1 && hpScale === 1) return text;
-  // Życie (and the points a healing restores) go by the Życie scale, Atak and damage by the Atak scale.
-  return text.replace(/(\d+)(?= (?:maks\. )?Ż(?![a-ząćęłńóśźż]))|(\d+)(?= punktów obrażeń)|(\d+)(?= A(?![a-ząćęłńóśźż]))|(\d+)(?= (?:mniej |otrzymanych )?(?:obrażeń|obrażenia|obrażenie))|(?<=rani o )(\d+)/g, (_m, hp?: string, heal?: string, atk?: string, dmg?: string, hit?: string) => String(Number((hp ?? heal ?? atk ?? dmg ?? hit)!) * (hp !== undefined || heal !== undefined ? hpScale : scale)));
+  // Życie (and the points a healing restores: "usuwa do 3 punktów obrażeń") go by the Życie scale, Atak and damage by the Atak scale (the spells deal
+  // their damage times `statScale`). A scaled number of damage takes the noun in the form its new number needs ("2 punkty" becomes "6 punktów").
+  return text.replace(
+    /(\d+)(?= (?:maks\. )?Ż(?![a-ząćęłńóśźż]))|(?<=do )(\d+)(?= punktów obrażeń)|(\d+)(?= A(?![a-ząćęłńóśźż]))|(?<=do )(\d+)(?= obrażeń)|(\d+) (punkt(?:y|ów)? obrażeń|punkcie obrażeń|obrażeń|obrażenia|obrażenie)(?![a-ząćęłńóśźż])|(\d+)(?= (?:mniej |otrzymanych )obrażeń)|(?<=rani o )(\d+)/g,
+    (_m, hp?: string, heal?: string, atk?: string, upTo?: string, dmg?: string, noun?: string, less?: string, hit?: string) => {
+      if (hp !== undefined || heal !== undefined) return String(Number(hp ?? heal) * hpScale);
+      if (dmg !== undefined) {
+        const n = Number(dmg) * scale;
+        return `${n} ${noun!.startsWith('punk') ? `${polishPlural(n, noun!.startsWith('punkcie') ? 'punkcie' : 'punkt', 'punkty', 'punktów')} obrażeń` : polishPlural(n, 'obrażenie', 'obrażenia', 'obrażeń')}`;
+      }
+      return String(Number((atk ?? upTo ?? less ?? hit)!) * scale);
+    },
+  );
 }
+
+/** The Polish form of a noun after the number `n` (1 punkt, 2–4 punkty, 5 punktów; 22 punkty, 12 punktów). */
+export const polishPlural = (n: number, one: string, few: string, many: string): string =>
+  n === 1 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many;
 
 /** The hp, attack and speed of a unit in a battle: the board game's, or the digital ruleset's where they differ; Życie and Atak times `scale` (the digital Expedition plays with 3, see `scaleOf`). */
 export function battleStats(defId: string, digital: boolean | undefined, scale = 1, hpScale = scale, arena: boolean | 3 | 6 = false, share = 1, tier?: string): Pick<UnitDef, 'hp' | 'attack' | 'speed'> {

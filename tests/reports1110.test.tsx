@@ -40,7 +40,7 @@ describe('reports of 10.11.2026', () => {
     // The strongest blow of the hardest hitter (with a generous ability bonus) still leaves the most brittle hero standing.
     const hits = (a: string, d: string) => Math.ceil(battleStats(d, true, 1).hp * HP_SCALE / ((battleStats(a, true, 1).attack + 3) * STAT_SCALE));
     for (const a of heroes) for (const d of heroes) if (a !== d) expect(hits(a, d)).toBeGreaterThanOrEqual(2);
-    expect(scaleText('+2 Ż, +2 A, ignoruje 2 obrażenia, usuwa do 3 punktów obrażeń', 3, 5)).toBe('+10 Ż, +6 A, ignoruje 6 obrażenia, usuwa do 15 punktów obrażeń');
+    expect(scaleText('+2 Ż, +2 A, ignoruje 2 obrażenia, usuwa do 3 punktów obrażeń', 3, 5)).toBe('+10 Ż, +6 A, ignoruje 6 obrażeń, usuwa do 15 punktów obrażeń');
     expect(scaleText('+2 A', 3)).toBe('+6 A');
   });
 

@@ -71,13 +71,13 @@ const s = (id: ElementalSpellId, name: string, school: School | undefined, circl
 
 export const ELEMENTAL_SPELLS: Record<ElementalSpellId, SpellDef> = {
   // Fire: attack, damage, risk.
-  sparkSwarm: s('sparkSwarm', 'Rój Iskier', 'fire', 1, 2, 'enemy', `Wybrany wróg dostaje ${E.sparkDamage} punkty obrażeń, a każdy wróg obok niego ${E.sparkSplash}.`),
+  sparkSwarm: s('sparkSwarm', 'Rój Iskier', 'fire', 1, 2, 'enemy', `Wybrany wróg dostaje ${E.sparkDamage} punkty obrażeń, a każdy wróg obok niego ${E.sparkSplash} punkt obrażeń.`),
   wrathEmber: s('wrathEmber', 'Żar Gniewu', 'fire', 1, 1, 'any', `Wymiana: wybrana jednostka ma +${E.wrathAttack} A do końca bitwy, ale każdy cios w nią zadaje o ${E.wrathFrail} więcej.`),
   blazeRing: s('blazeRing', 'Płonący Krąg', 'fire', 2, 3, 'self', `Każdy wróg stojący obok bohatera dostaje ${E.blazeDamage} punkty obrażeń.`),
   flameCry: s('flameCry', 'Okrzyk Płomienia', 'fire', 2, 2, 'ally', `Wybrany sojusznik i sojusznicy obok niego mają +${E.flameCryAttack} A w swoim następnym ataku.`),
   ashBrand: s('ashBrand', 'Piętno Popiołu', 'fire', 3, 3, 'enemy', `Wybrany wróg płonie: na początku ${E.ashTicks} swoich następnych aktywacji traci po ${E.ashDamage} Ż.`),
   battleFever: s('battleFever', 'Gorączka Bitwy', 'fire', 3, 4, 'self', `Wszyscy sojusznicy mają +${E.feverAttack} A do końca bitwy, ale każdy traci ${E.feverCost} Ż (nikt od tego nie pada).`),
-  sunWrath: s('sunWrath', 'Gniew Słońca', 'fire', 4, 6, 'enemy', `Wybrany wróg i wrogowie obok niego dostają po ${E.sunDamage} punkty obrażeń, wrogowie dwa pola dalej po ${E.sunOuter}. Sojusznikom nic się nie dzieje.`),
+  sunWrath: s('sunWrath', 'Gniew Słońca', 'fire', 4, 6, 'enemy', `Wybrany wróg i wrogowie obok niego dostają po ${E.sunDamage} punkty obrażeń, wrogowie dwa pola dalej po ${E.sunOuter} punkty obrażeń. Sojusznikom nic się nie dzieje.`),
   emberRebirth: s('emberRebirth', 'Żar Odrodzenia', 'fire', 4, 5, 'self', 'Każdy sojusznik, który padnie w tej bitwie, raz wstaje z pełnym Ż.'),
   // Water: healing, cold, control.
   clearDew: s('clearDew', 'Czysta Rosa', 'water', 1, 2, 'ally', `Wybrany sojusznik odzyskuje ${E.dewHeal} Ż i pozbywa się spowolnień, korzeni, trucizny, płomieni, ogłuszenia i osłabień.`),

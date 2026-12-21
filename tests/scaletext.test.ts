@@ -4,7 +4,7 @@ import { scaleText, ITEMS, UNITS } from '../src/engine/data';
 describe('scaleText', () => {
   it('multiplies Życie and Atak numbers only', () => {
     expect(scaleText('+2 A do ataku wykonanego po ruchu o co najmniej 4 pola.', 3)).toBe('+6 A do ataku wykonanego po ruchu o co najmniej 4 pola.');
-    expect(scaleText('Raz na bitwę: przyjmuje cios i ignoruje 3 obrażenia.', 3)).toBe('Raz na bitwę: przyjmuje cios i ignoruje 9 obrażenia.');
+    expect(scaleText('Raz na bitwę: przyjmuje cios i ignoruje 3 obrażenia.', 3)).toBe('Raz na bitwę: przyjmuje cios i ignoruje 9 obrażeń.');
     expect(scaleText('Raz na bitwę: trafiony wróg ma −2 S w swojej następnej aktywacji.', 3)).toContain('−2 S');
     expect(scaleText('+4 maks. Ż jednej jednostce do końca bitwy.', 3)).toBe('+12 maks. Ż jednej jednostce do końca bitwy.');
     expect(scaleText('−1 otrzymanych obrażeń z każdego ataku do końca bitwy.', 3)).toBe('−3 otrzymanych obrażeń z każdego ataku do końca bitwy.');
@@ -17,5 +17,11 @@ describe('scaleText', () => {
   });
   it('leaves the text alone at scale 1', () => {
     for (const t of [...Object.values(ITEMS).map((i) => i.text), ...Object.values(UNITS).map((u) => u.abilityText)]) expect(scaleText(t, 1)).toBe(t);
+  });
+  it('scales spell damage by the Atak scale and puts the noun in the right form', () => {
+    expect(scaleText('Wybrany wróg dostaje 3 punktów obrażeń.', 3, 5)).toBe('Wybrany wróg dostaje 9 punktów obrażeń.');
+    expect(scaleText('Wróg dostaje 1 punkt obrażeń, a obok po 1 punkcie obrażeń.', 3, 5)).toBe('Wróg dostaje 3 punkty obrażeń, a obok po 3 punkty obrażeń.');
+    expect(scaleText('Wróg dostaje 1 punkt obrażeń.', 1, 1)).toBe('Wróg dostaje 1 punkt obrażeń.');
+    expect(scaleText('ignoruje do 1 obrażeń', 3)).toBe('ignoruje do 3 obrażeń');
   });
 });

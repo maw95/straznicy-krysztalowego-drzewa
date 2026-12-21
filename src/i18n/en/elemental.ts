@@ -6,6 +6,8 @@ register({
   // schools, the tower
   'Powietrze': 'Air', 'Ziemia': 'Earth', 'Kryształowa Iglica': 'Crystal Spire',
   'Szkoły tej wieży:': 'Schools of this tower:', '(i czary ogólne).': '(and the general spells).',
+  'Uczy bohaterów czarów {0} kręgu swoich dwóch szkół i czarów ogólnych.': 'Teaches heroes the spells of the {0} circle of its two schools and the general spells.',
+  'Uczy też czarów {0} kręgu swoich dwóch szkół i czarów ogólnych.': 'Also teaches the spells of the {0} circle of its two schools and the general spells.',
   // spells
   'Rój Iskier': 'Spark Swarm', 'Żar Gniewu': 'Wrath Ember', 'Płonący Krąg': 'Ring of Flame', 'Okrzyk Płomienia': 'Flame Cry', 'Piętno Popiołu': 'Ash Brand',
   'Gorączka Bitwy': 'Battle Fever', 'Gniew Słońca': 'Wrath of the Sun', 'Żar Odrodzenia': 'Ember Rebirth',
@@ -16,13 +18,13 @@ register({
   'Kamienne Stopy': 'Stone Feet', 'Uścisk Korzeni': 'Root Grip', 'Kryształowa Łuska': 'Crystal Scale', 'Pył Kryształu': 'Crystal Dust', 'Drżenie Ziemi': 'Ground Tremor',
   'Kryształowa Cytadela': 'Crystal Citadel', 'Wyrok Skały': 'Verdict of Stone', 'Zgaszenie Uroku': 'Unweave', 'Wyssanie Many': 'Mana Drain',
   // spell texts
-  'Wybrany wróg dostaje {0} punkty obrażeń, a każdy wróg obok niego {1}.': 'The chosen enemy takes {0} damage and every enemy next to it takes {1}.',
+  'Wybrany wróg dostaje {0} punkty obrażeń, a każdy wróg obok niego {1} punkt obrażeń.': 'The chosen enemy takes {0} damage and every enemy next to it takes {1}.',
   'Wymiana: wybrana jednostka ma +{0} A do końca bitwy, ale każdy cios w nią zadaje o {1} więcej.': 'Trade-off: the chosen unit has +{0} ATK until the end of the battle, but every blow against it deals {1} more.',
   'Każdy wróg stojący obok bohatera dostaje {0} punkty obrażeń.': 'Every enemy standing next to the hero takes {0} damage.',
   'Wybrany sojusznik i sojusznicy obok niego mają +{0} A w swoim następnym ataku.': 'The chosen ally and the allies next to it have +{0} ATK in their next attack.',
   'Wybrany wróg płonie: na początku {0} swoich następnych aktywacji traci po {1} Ż.': 'The chosen enemy burns: at the start of its next {0} activations it loses {1} HP each.',
   'Wszyscy sojusznicy mają +{0} A do końca bitwy, ale każdy traci {1} Ż (nikt od tego nie pada).': 'All allies have +{0} ATK until the end of the battle, but each loses {1} HP (nobody falls from it).',
-  'Wybrany wróg i wrogowie obok niego dostają po {0} punkty obrażeń, wrogowie dwa pola dalej po {1}. Sojusznikom nic się nie dzieje.': 'The chosen enemy and the enemies next to it take {0} damage each, enemies two hexes away take {1}. Allies are not harmed.',
+  'Wybrany wróg i wrogowie obok niego dostają po {0} punkty obrażeń, wrogowie dwa pola dalej po {1} punkty obrażeń. Sojusznikom nic się nie dzieje.': 'The chosen enemy and the enemies next to it take {0} damage each, enemies two hexes away take {1}. Allies are not harmed.',
   'Każdy sojusznik, który padnie w tej bitwie, raz wstaje z pełnym Ż.': 'Every ally that falls in this battle rises once with full HP.',
   'Wybrany sojusznik odzyskuje {0} Ż i pozbywa się spowolnień, korzeni, trucizny, płomieni, ogłuszenia i osłabień.': 'The chosen ally regains {0} HP and is freed of slows, roots, poison, flames, stun and weakening.',
   'Wymiana: wybrana jednostka ma −{0} A do końca bitwy (nie mniej niż 1), ale odzyskuje {1} Ż.': 'Trade-off: the chosen unit has −{0} ATK until the end of the battle (not below 1), but regains {1} HP.',
