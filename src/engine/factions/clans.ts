@@ -11,7 +11,7 @@ export const CLANS: FactionPack = {
   legend: 'clanColossus',
   mechanic: { name: 'Mur Tarcz', building: 'shieldHall' },
   buildings: ['shieldHall', 'runeForge', 'deepMine'],
-  sparkName: 'Kowadło Pierwotnej Iskry',
+  sparkName: 'Kowadło Iskry',
   short: 'Klan',
   genitive: 'Klanu',
   lead: 'dłużej miał',

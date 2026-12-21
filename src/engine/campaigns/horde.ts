@@ -284,7 +284,7 @@ export const HORDE_CAMPAIGN: Campaign = {
         ],
         story: [
         { id: "relikt-popiolu-1", title: "Pod Koroną Świata", text: "Po jednej stronie szczytu leży popiół, po drugiej zieleń. Odłamki Iskry błyszczą w obu.", when: { round: 1 } },
-        { id: "relikt-popiolu-2", title: "Wskazówka", text: "Relikt wymaga Odłamków i budynku Pierwotnej Iskry. Wróg może odebrać Odłamki w walce, więc nie noś ich samotnie.", when: { round: 4 } },
+        { id: "relikt-popiolu-2", title: "Wskazówka", text: "Relikt wymaga Odłamków i Ołtarza Iskry. Wróg może odebrać Odłamki w walce, więc nie noś ich samotnie.", when: { round: 4 } },
         { id: "relikt-popiolu-3", title: "Kiełek", text: "Z popiołu wyrasta pierwszy zielony kiełek. Czarny Smok pochyla się nad nim i długo patrzy.", when: { enter: [6, 9] } },
         ],
       },

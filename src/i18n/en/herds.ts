@@ -3,7 +3,7 @@ import { register } from '../translate';
 
 register({
   // faction
-  'Dzikie Stado': 'Wild Herd', 'Stado': 'the Herd', 'Stada': 'the Herd', 'dłużej miało': 'held', 'Tętent': 'Stampede', 'Ołtarz Rogów Pierwotnej Iskry': 'Altar of Horns of the Primal Spark',
+  'Dzikie Stado': 'Wild Herd', 'Stado': 'the Herd', 'Stada': 'the Herd', 'dłużej miało': 'held', 'Tętent': 'Stampede', 'Ołtarz Rogów Iskry': 'Altar of Horns of the Spark',
   // units
   'Wielki Tur, Ojciec Stada': 'Great Aurochs, Father of the Herd', 'Satyr Rogogłos': 'Satyr Hornlord', 'Pędziwiatr, Wódz Antylop': 'Windrunner, Chief of the Antelopes', 'Baran Gromowładny': 'Thunder Ram',
   'Satyr Dudziarz': 'Satyr Piper', 'Młody Tur': 'Young Aurochs', 'Kulan Stepowy': 'Steppe Kulan', 'Łucznik Stepowy': 'Steppe Archer', 'Żubr Puszczański': 'Forest Bison', 'Łamignat Stepowy': 'Steppe Lamignat',

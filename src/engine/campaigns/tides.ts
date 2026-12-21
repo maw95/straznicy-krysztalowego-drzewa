@@ -255,7 +255,7 @@ export const TIDES_CAMPAIGN: Campaign = {
       id: "powrot-morza",
       title: "Powrót Morza",
       tagline: "Relikt zdecyduje, gdzie popłynie woda. Klan chce, żeby popłynęła do jego kuźni.",
-      intro: ["Na archipelagu przy dawnym brzegu leżą Odłamki Pierwotnej Iskry. Bractwo chce wznieść Relikt Przypływu, który odda wodę morzu i podzieli się nią z korzeniami Drzewa. Klan chce Reliktu, który schłodzi jego kuźnie.", "Zbierz Odłamki z wysp, zbuduj Pierwotną Iskrę i wznieś Relikt przed Klanem."],
+      intro: ["Na archipelagu przy dawnym brzegu leżą Odłamki Pierwotnej Iskry. Bractwo chce wznieść Relikt Przypływu, który odda wodę morzu i podzieli się nią z korzeniami Drzewa. Klan chce Reliktu, który schłodzi jego kuźnie.", "Zbierz Odłamki z wysp, zbuduj Ołtarz Iskry i wznieś Relikt przed Klanem."],
       win: ["Relikt Przypływu stanął na archipelagu i morze wróciło z szumem, a pod ziemią popłynęła mała rzeka prosto do korzeni Drzewa."],
       lose: ["Klan wzniósł swój Relikt. Mosty między wyspami są wąskie: zbieraj Odłamki oboma bohaterami."],
       tier: 'empire',
@@ -283,7 +283,7 @@ export const TIDES_CAMPAIGN: Campaign = {
         ],
         story: [
         { id: "powrot-morza-1", title: "Dawny Brzeg", text: "Na horyzoncie widać linię wody. Wyspy archipelagu leżą na suchym, a Odłamki na nich świecą jak latarnie.", when: { round: 1 } },
-        { id: "powrot-morza-2", title: "Wskazówka", text: "Relikt wymaga Odłamków i budynku Pierwotnej Iskry. Wróg odbiera Odłamki w walce: nie noś ich samotnie.", when: { round: 4 } },
+        { id: "powrot-morza-2", title: "Wskazówka", text: "Relikt wymaga Odłamków i Ołtarza Iskry. Wróg odbiera Odłamki w walce: nie noś ich samotnie.", when: { round: 4 } },
         { id: "powrot-morza-3", title: "Pierwsza Fala", text: "Pod stopami Króla Trytonów przepływa pierwsza fala od wielu tygodni. Jest ciepła i pachnie domem.", when: { enter: [6, 9] } },
         ],
       },

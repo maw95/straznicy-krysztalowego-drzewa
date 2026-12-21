@@ -698,7 +698,7 @@ const IMPERIUM: Training = {
     },
     {
       id: 'iskra',
-      title: 'Pierwotna Iskra',
+      title: 'Ołtarz Iskry',
       text: 'Masz wszystkie Odłamki! Wróć podświetlonymi polami do stolicy, wejdź do osady i w Radzie Osady wznieś Sanktuarium: ceną są wszystkie Odłamki, a odtąd każda jednostka Przymierza ma więcej Życia w każdej bitwie.',
       target: (s) => (capital(s) ? stepTowards(s, capital(s)!.at) : null),
       allow: (a) => mapPlay(a) || anyBattle(a),

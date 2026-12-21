@@ -6,7 +6,7 @@ register({
   'Kto ma wstać z martwych?': 'Who is to rise from the dead?', 'Poziom {0} · Ż {1}/{2}': 'Tier {0} · HP {1}/{2}', 'Anuluj': 'Cancel',
   'Tego pomocnika nie można podnieść.': 'That support cannot be raised.',
   // faction
-  'Królestwo Umarłych': 'Barrow Kingdom', 'Umarłych': 'the Dead', 'dłużej miało': 'held', 'Wieczna Warta': 'Eternal Watch', 'Krypta Pierwotnej Iskry': 'Crypt of the Primal Spark',
+  'Królestwo Umarłych': 'Barrow Kingdom', 'Umarłych': 'the Dead', 'dłużej miało': 'held', 'Wieczna Warta': 'Eternal Watch', 'Krypta Iskry': 'Crypt of the Spark',
   // heroes, commanders, the fourth hero
   'Król Kurhanu': 'Barrow King', 'Latarniczka Mgieł': 'Lantern of the Mists', 'Bezgłowy Jeździec': 'Headless Rider', 'Duch Starego Dzwonnika': 'Ghost of the Old Bellringer',
   'Kapitan Warty': 'Captain of the Watch', 'Upiorna Łuczniczka': 'Spectral Archer', 'Pokutny Mnich': 'Penitent Monk',

@@ -11,7 +11,7 @@ export const UNDEAD: FactionPack = {
   legend: 'boneDragon',
   mechanic: { name: 'Wieczna Warta', building: 'barrow' },
   buildings: ['barrow', 'ossuary', 'bellTower'],
-  sparkName: 'Krypta Pierwotnej Iskry',
+  sparkName: 'Krypta Iskry',
   short: 'Umarłych',
   genitive: 'Umarłych',
   lead: 'dłużej miało',

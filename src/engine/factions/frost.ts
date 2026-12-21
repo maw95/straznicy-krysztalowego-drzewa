@@ -11,7 +11,7 @@ export const FROST: FactionPack = {
   legend: 'frostMammoth',
   mechanic: { name: 'Szron', building: 'frostPalace' },
   buildings: ['frostPalace', 'crystalGrotto', 'blizzardTower'],
-  sparkName: 'Lodowy Tron Pierwotnej Iskry',
+  sparkName: 'Lodowy Tron Iskry',
   short: 'Dwór',
   genitive: 'Dworu',
   lead: 'dłużej miał',

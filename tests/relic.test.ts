@@ -1,4 +1,4 @@
-// Level 6 "Imperium": the Relic. Shards on the map, carried by heroes, taken from a beaten hero, and the building of the Pierwotna Iskra.
+// Level 6 "Imperium": the Relic. Shards on the map, carried by heroes, taken from a beaten hero, and the Ołtarz Iskry building.
 
 import { describe, expect, it } from 'vitest';
 import { chooseAction } from '../src/engine/ai';
@@ -75,7 +75,7 @@ describe('level 6: shards', () => {
   });
 });
 
-describe('level 6: the building of the Pierwotna Iskra', () => {
+describe('level 6: the Ołtarz Iskry building', () => {
   const allShards = (s: GameState) => {
     for (const hex of Object.keys(s.kingdom!.shards!)) delete s.tiles[hex].place;
     s.kingdom!.shards = {};

@@ -866,7 +866,7 @@ describe('level VII: the dwellings in the tree of buildings', () => {
     expect(state('dwelling-centaur')).toBe('open');
     await act(async () => fireEvent.click(doc.querySelector('[data-tree-node="dwelling-silverFox"]')!));
     expect(doc.querySelector('[data-tree-detail="dwelling-silverFox"] [data-excluded]')!.textContent).toContain('wybrano alternatywne siedlisko tego poziomu');
-    // The Pierwotna Iskra is in the tree from the start (amber: no shards yet), as the only way to buy it.
+    // The Ołtarz Iskry is in the tree from the start (amber: no shards yet), as the only way to buy it.
     expect(state('spark')).toBe('poor');
   });
 });

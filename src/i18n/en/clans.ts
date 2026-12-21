@@ -3,7 +3,7 @@ import { register } from '../translate';
 
 register({
   // faction
-  'Żelazny Klan': 'Iron Clan', 'Klan': 'the Clan', 'Klanu': 'the Clan', 'Klanów': 'the Clans', 'dłużej miał': 'held', 'Mur Tarcz': 'Shield Wall', 'Kowadło Pierwotnej Iskry': 'Anvil of the Primal Spark',
+  'Żelazny Klan': 'Iron Clan', 'Klan': 'the Clan', 'Klanu': 'the Clan', 'Klanów': 'the Clans', 'dłużej miał': 'held', 'Mur Tarcz': 'Shield Wall', 'Kowadło Iskry': 'Anvil of the Spark',
   // heroes, commanders, the fourth hero
   'Tan Żelaznobrody': 'Ironbeard the Thane', 'Matka Run': 'Rune Matron', 'Strażniczka Przełęczy': 'Warden of the Pass', 'Stary Górmistrz': 'Old Mountain-Master',
   'Borgar Dwa Topory': 'Borgar Two-Axes', 'Gundar Zza Tarczy': 'Gundar Shieldback', 'Ojciec Popielnik': 'Father Ashpan',

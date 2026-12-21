@@ -26,7 +26,7 @@ function welcomeText(s: GameState): string {
     case 'artifact':
       return `Twoim celem jest Artefakt: ${OBJECTIVES.artifact.summary}`;
     case 'relic':
-      return 'Twoim celem jest Relikt: zbierz wszystkie Odłamki Pierwotnej Iskry (świecące kryształy na mapie), a potem stań bohaterem w swojej osadzie i wznieś tam budynek Pierwotnej Iskry. Bohater, który pokona innego, zabiera mu jego Odłamki.';
+      return 'Twoim celem jest Relikt: zbierz wszystkie Odłamki Pierwotnej Iskry (świecące kryształy na mapie), a potem stań bohaterem w swojej osadzie i wznieś tam Ołtarz Iskry. Bohater, który pokona innego, zabiera mu jego Odłamki.';
     case 'conquest':
       return `Twoim celem jest Podbój: zajmij wszystkie osady na ziemi Hordy (jej stolicę i osady na jej połowie mapy) i utrzymaj je do końca rundy. Pilnuj własnych: zostaw w nich garnizon (okno osady, zakładka Fosa), bo Horda chce tego samego.`;
     default:
@@ -107,7 +107,7 @@ const TIPS: Tip[] = [
   {
     id: 'empire',
     title: 'Odłamki, frakcje i siedliska',
-    text: 'Świecące kryształy na mapie to Odłamki Pierwotnej Iskry: wejdź na pole, żeby zabrać Odłamek, i pilnuj się, bo zwycięzca bitwy bohaterów zabiera Odłamki pokonanego. Z kompletem Odłamków stań we własnej osadzie i wznieś budynek Pierwotnej Iskry. W oknie osady rozwiniesz też drzewko swojej frakcji, a w koszarach wybierzesz siedliska: na każdym poziomie jednostek jedną z dwóch, druga odpada do końca gry.',
+    text: 'Świecące kryształy na mapie to Odłamki Pierwotnej Iskry: wejdź na pole, żeby zabrać Odłamek, i pilnuj się, bo zwycięzca bitwy bohaterów zabiera Odłamki pokonanego. Z kompletem Odłamków stań we własnej osadzie i wznieś Ołtarz Iskry. W oknie osady rozwiniesz też drzewko swojej frakcji, a w koszarach wybierzesz siedliska: na każdym poziomie jednostek jedną z dwóch, druga odpada do końca gry.',
     when: (s) => s.phase === 'adventure' && Boolean(s.rules.empire),
   },
   {

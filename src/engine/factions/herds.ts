@@ -11,7 +11,7 @@ export const HERDS: FactionPack = {
   legend: 'indrik',
   mechanic: { name: 'Tętent', building: 'hoofStone' },
   buildings: ['hoofStone', 'pastures', 'refuge'],
-  sparkName: 'Ołtarz Rogów Pierwotnej Iskry',
+  sparkName: 'Ołtarz Rogów Iskry',
   short: 'Stado',
   genitive: 'Stada',
   lead: 'dłużej miało',

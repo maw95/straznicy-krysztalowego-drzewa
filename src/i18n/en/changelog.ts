@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Budynek, który wznosi się z kompletu Odłamków, nazywa się teraz Ołtarz Iskry (np. Sanktuarium Iskry, Krypta Iskry), żeby nie mylił się z samą Pierwotną Iskrą z opowieści; w kampanii Świtu Łza Drzewa to żywica z serca pnia.": "The building raised from the full set of Shards is now called the Spark Altar (for example the Sanctuary of the Spark, the Crypt of the Spark), so it is not confused with the Primal Spark of the story; in the Dawn campaign the Tree's Tear is the resin from the heart of its trunk.",
   "Wersja planszowa: kafelki mapy leżą w czterech woreczkach S, M, L i XL (na dłuższą mapę bierze się wszystkie mniejsze), a kafelki skarbów kładzie się po połowie z każdego koloru rewersu. Instrukcja do druku i naklejki na woreczki są gotowe.":
   "Board edition: the map tiles are kept in four bags, S, M, L and XL (a longer map takes all the smaller ones too), and the treasure tiles are laid half from each back colour. The printed rulebook and the bag stickers are ready.",
   "Do gry wchodzi pięć nowych frakcji: Królestwo Umarłych, Dwór Wiecznego Szronu, Wolna Kompania, Pustynne Cesarstwo i Rój Puszczy. Można nimi grać w Potyczce, Arenie, Ekspedycji i online, każda ma własną kampanię, a ich pomocnicy spotykają bohaterów na mapie. Instrukcja opisuje je w rozdziale „Pozostałe frakcje”.":

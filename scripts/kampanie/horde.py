@@ -192,7 +192,7 @@ C = dict(
              intro=[('Pod Koroną Świata rozmowy się skończyły. Złoty Smok chce wznieść Relikt, który zgasi wulkany na zawsze, a Czarny Smok Relikt, który zamieni popiół w żyzną ziemię. Obu nie da się zbudować.',
                      'Beneath the Crown of the World the talks have ended. The Golden Dragon wants to raise a Relic that will put out the volcanoes for ever, the Black Dragon a Relic that will turn ash into fertile soil. Both cannot be built.'),
                     ('Zbierz Odłamki Pierwotnej Iskry, zbuduj w osadzie Pierwotną Iskrę i wznieś Relikt przed Przymierzem.',
-                     'Gather the Shards of the Primal Spark, build the Primal Spark in a settlement and raise the Relic before the Alliance does.')],
+                     'Gather the Shards of the Primal Spark, build the Spark Altar in a settlement and raise the Relic before the Alliance does.')],
              win=[('Relikt Popiołu rozbłysnął czerwonym światłem i popiół pod nim zaczął kiełkować. Horda ma swój dom.',
                    'The Relic of Ash has flared with red light, and the ash beneath it has begun to sprout. The Horde has its home.')],
              lose=[('Przymierze wzniosło swój Relikt. Odłamki rozsiane są daleko: zbieraj je oboma bohaterami naraz.',
@@ -210,7 +210,7 @@ C = dict(
                    '...#...........#...',
                    '...................'],
              notes=[(1, None, ('Pod Koroną Świata', 'Beneath the Crown of the World'), ('Po jednej stronie szczytu leży popiół, po drugiej zieleń. Odłamki Iskry błyszczą w obu.', 'On one side of the peak lies ash, on the other green. Shards of the Spark glitter in both.')),
-                    (4, None, ('Wskazówka', 'Hint'), ('Relikt wymaga Odłamków i budynku Pierwotnej Iskry. Wróg może odebrać Odłamki w walce, więc nie noś ich samotnie.', 'The Relic needs Shards and the building of the Primal Spark. The enemy can take Shards in battle, so do not carry them alone.')),
+                    (4, None, ('Wskazówka', 'Hint'), ('Relikt wymaga Odłamków i Ołtarza Iskry. Wróg może odebrać Odłamki w walce, więc nie noś ich samotnie.', 'The Relic needs Shards and the Spark Altar. The enemy can take Shards in battle, so do not carry them alone.')),
                     ('*', None, ('Kiełek', 'The Sprout'), ('Z popiołu wyrasta pierwszy zielony kiełek. Czarny Smok pochyla się nad nim i długo patrzy.', 'The first green sprout grows out of the ash. The Black Dragon bends over it and looks at it for a long time.'))]),
     ],
 )

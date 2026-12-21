@@ -12,7 +12,7 @@ export const FREE: FactionPack = {
   legend: 'towerMonitor',
   mechanic: { name: 'Sidła', building: 'trapWorkshop' },
   buildings: ['trapWorkshop', 'fence', 'smugglerTrails'],
-  sparkName: 'Skrytka Pierwotnej Iskry',
+  sparkName: 'Skrytka Iskry',
   short: 'Kompania',
   genitive: 'Kompanii',
   lead: 'dłużej miała',

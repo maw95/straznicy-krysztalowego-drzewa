@@ -106,7 +106,7 @@ const PLACES: Array<[string, string, number, string]> = [
   [OBJECT_NAMES.store, 'tiles/obj_skladnica.jpg', 4, 'Jednorazowy zapas surowców dla tego, kto pierwszy tu stanie.'],
   ['Mur, brama i wieżyczki', 'ikony/frakcje/garnizon.webp', 4, 'W bitwie o osadę z budynkiem „Mury” obrońcę chroni fosa, mur z bramą i dwie wieżyczki; napastnik ma katapultę i burzy bramę.'],
   ['Wieża maga i karczma', 'ikony/mapa/ksiega.webp', 5, 'Budynki osady: wieża maga uczy czarów w trzech kręgach, w karczmie najmuje się drugiego bohatera (dowódcę).'],
-  ['Odłamek Pierwotnej Iskry', 'tiles/obj_odlamek.jpg', 6, 'Leży na mapie od początku, widoczny dla obu stron. Bohater, który go podniesie, niesie go; komplet Odłamków przy jednym bohaterze w jego osadzie wznosi Pierwotną Iskrę.'],
+  ['Odłamek Pierwotnej Iskry', 'tiles/obj_odlamek.jpg', 6, 'Leży na mapie od początku, widoczny dla obu stron. Bohater, który go podniesie, niesie go; komplet Odłamków przy jednym bohaterze w jego osadzie wznosi Ołtarz Iskry.'],
 ].sort((a, b) => (a[2] as number) - (b[2] as number)) as Array<[string, string, number, string]>;
 
 

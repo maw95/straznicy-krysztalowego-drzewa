@@ -1,6 +1,6 @@
 // Level 6 "Imperium" (digital, rule `empire`, built on level 5): the Relic. Odłamki Pierwotnej Iskry (shards) lie on the map; a hero that steps on
 // one carries it (it cannot be worn; it is counted apart from the backpack). A hero that beats another hero takes its shards; shards of a hero
-// beaten by anybody else fall back onto the map. A faction whose living heroes hold every shard can raise the building of the Pierwotna Iskra in
+// beaten by anybody else fall back onto the map. A faction whose living heroes hold every shard can raise the Ołtarz Iskry building in
 // one of its settlements (the hero whose turn it is has to stand there): the shards are its price, it gives the faction a great bonus, and in the
 // goal 'relic' it wins the game. Every number is provisional. Design: docs/MECHANIKI_I_POZIOMY.md ("Poziom 6").
 
@@ -164,7 +164,7 @@ export const SPARK_TEXTS: Record<FactionId, string> = {
 export const shardTotal = (state: GameState): number => state.kingdom?.shardTotal ?? 0;
 /** Shards the living heroes of a faction carry. */
 export const shardsOf = (state: GameState, f: TeamId): number => Object.values(state.heroes).filter((h) => h.faction === f && h.alive).reduce((n, h) => n + (h.shards ?? 0), 0);
-/** The faction whose settlement holds the building of the Pierwotna Iskra, if it stands. */
+/** The faction whose settlement holds the Ołtarz Iskry building, if it stands. */
 export const sparkOwner = (state: GameState): TeamId | null => {
   const s = Object.values(state.kingdom?.settlements ?? {}).find((x) => (x.buildings.spark ?? 0) > 0);
   return s?.owner ?? null;

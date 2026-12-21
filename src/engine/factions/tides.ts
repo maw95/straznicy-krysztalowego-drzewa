@@ -12,7 +12,7 @@ export const TIDES: FactionPack = {
   legend: 'leviathan',
   mechanic: { name: 'Przypływ', building: 'tideTemple' },
   buildings: ['tideTemple', 'pearlBanks', 'lighthouse'],
-  sparkName: 'Perłowa Świątynia Pierwotnej Iskry',
+  sparkName: 'Perłowa Świątynia Iskry',
   short: 'Bractwo',
   genitive: 'Bractwa',
   lead: 'dłużej miało',

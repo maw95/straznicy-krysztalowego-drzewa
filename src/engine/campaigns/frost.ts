@@ -256,7 +256,7 @@ export const FROST_CAMPAIGN: Campaign = {
       id: "tron-z-lodu",
       title: "Tron z Lodu",
       tagline: "Pęknięte Serce trzeba złożyć na nowo z Odłamków. Złoty Smok uważa, że u niego byłyby bezpieczniejsze.",
-      intro: ["Serca nie da się skleić, ale można złożyć nowe, z Odłamków Pierwotnej Iskry. Złoty Smok przybył osobiście, z troską w głosie: zima w rękach jednego Dworu to wielka odpowiedzialność. Lepiej, żeby czuwało nad nią Przymierze. Dla wszystkich.", "„Tysiąc lat temu też tak mówiliście” – odpowiedział Jarl Szronu. Zbierz Odłamki, zbuduj Lodowy Tron Pierwotnej Iskry i wznieś Relikt Szronu. Pałac Szronu sprawi, że ciosy całego Dworu będą mrozić."],
+      intro: ["Serca nie da się skleić, ale można złożyć nowe, z Odłamków Pierwotnej Iskry. Złoty Smok przybył osobiście, z troską w głosie: zima w rękach jednego Dworu to wielka odpowiedzialność. Lepiej, żeby czuwało nad nią Przymierze. Dla wszystkich.", "„Tysiąc lat temu też tak mówiliście” – odpowiedział Jarl Szronu. Zbierz Odłamki, zbuduj Lodowy Tron Iskry i wznieś Relikt Szronu. Pałac Szronu sprawi, że ciosy całego Dworu będą mrozić."],
       win: ["Nowe Serce uderzyło raz i zaczął padać śnieg, równy i spokojny. Uderzyło drugi raz i przestał. Złoty Smok skłonił głowę. „Mam nadzieję, że się nie mylicie” – powiedział i było widać, że naprawdę się martwi. Martwił się jednak całą drogę do domu i nikomu nie powiedział czym."],
       lose: ["Przymierze zabrało Odłamki na przechowanie. Zbuduj Pałac Szronu wcześnie i noś Odłamki w dwóch: Przymierze jest szybkie i dopadnie samotnego."],
       tier: 'empire',
@@ -284,7 +284,7 @@ export const FROST_CAMPAIGN: Campaign = {
         ],
         story: [
         { id: "tron-z-lodu-1", title: "Cisza przed śniegiem", text: "Jarl wychodzi przed wojsko i, ku zdumieniu Dworu, mówi więcej niż jedno zdanie. „To jest nasza sprawa” – kończy. Gdzieś z tyłu Chochlik Szronu zaczyna klaskać i szybko przestaje.", when: { round: 1 } },
-        { id: "tron-z-lodu-2", title: "Wskazówka", text: "Relikt wymaga Odłamków i budynku Pierwotnej Iskry w osadzie. Szron zbiera się z każdym ciosem: bijcie wszyscy w jednego, a straci aktywację.", when: { round: 4 } },
+        { id: "tron-z-lodu-2", title: "Wskazówka", text: "Relikt wymaga Odłamków i Ołtarza Iskry w osadzie. Szron zbiera się z każdym ciosem: bijcie wszyscy w jednego, a straci aktywację.", when: { round: 4 } },
         { id: "tron-z-lodu-3", title: "Wycięte miejsce", text: "W starej ścianie tronu widać zagłębienie po pierwszym Sercu. Ktoś włożył tam zasuszony liść, dawno temu, jak zakładkę albo jak przeprosiny. Nikt na Dworze go dotąd nie zauważył, bo nikt nie patrzył.", when: { enter: [6, 9] } },
         ],
       },

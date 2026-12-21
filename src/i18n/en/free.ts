@@ -8,7 +8,7 @@ register({
   'Kompanii': 'the Company',
   'dłużej miały': 'held',
   'Sidła': 'Snares',
-  'Skrytka Pierwotnej Iskry': 'Primal Spark Stash',
+  'Skrytka Iskry': 'Spark Stash',
   // heroes, commanders, the fourth hero
   'Ruda Atamanka': 'Red Atamanka',
   'Borsuk Saper': 'Badger Sapper',

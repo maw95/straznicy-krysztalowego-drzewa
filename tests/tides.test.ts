@@ -135,7 +135,7 @@ describe('Przypływ: the swap of places of the Świątynia Pływów', () => {
   });
 });
 
-describe('the Spark: Perłowa Świątynia Pierwotnej Iskry', () => {
+describe('the Spark: Perłowa Świątynia Iskry', () => {
   it('gives every unit of the Tides a pearl shield that soaks up the blows, and nothing else', () => {
     const s = fight([['ratman', 'horde', 7, 9, 99], ['crabShield', 'dawn', 6, 8]]);
     const unit = makeBattleUnit('crabShield', 'dawn');

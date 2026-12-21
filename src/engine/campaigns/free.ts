@@ -255,7 +255,7 @@ export const FREE_CAMPAIGN: Campaign = {
       balance: 2,
       title: "Za Barem",
       tagline: "Wszystkie krainy mają już swoje światło. Kompania postanawia też mieć własne. Wódz Gniewosz ma inne plany.",
-      intro: ["„Każdy coś dostał: Drzewo, Kuźnię, Perłę. A nam co?” – zapytała Ruda Atamanka i w karczmie zrobiło się cicho, bo to było dobre pytanie. W workach mieliśmy dość Odłamków, żeby zrobić własny Relikt. Niestety worki były dziurawe i Odłamki leżą teraz po całej okolicy.", "Wódz Gniewosz usłyszał, że coś się rozsypało, i przyszedł pomóc sobie zebrać. Zbierz Odłamki, zbuduj Skrytkę Pierwotnej Iskry i wznieś Relikt Kompanii. Warsztat Sideł pozwoli ci ukryć na arenie pułapki: niech Horda sama w nie wejdzie."],
+      intro: ["„Każdy coś dostał: Drzewo, Kuźnię, Perłę. A nam co?” – zapytała Ruda Atamanka i w karczmie zrobiło się cicho, bo to było dobre pytanie. W workach mieliśmy dość Odłamków, żeby zrobić własny Relikt. Niestety worki były dziurawe i Odłamki leżą teraz po całej okolicy.", "Wódz Gniewosz usłyszał, że coś się rozsypało, i przyszedł pomóc sobie zebrać. Zbierz Odłamki, zbuduj Skrytkę Iskry i wznieś Relikt Kompanii. Warsztat Sideł pozwoli ci ukryć na arenie pułapki: niech Horda sama w nie wejdzie."],
       win: ["Mamy Relikt! Własny, prawie uczciwy. Gniewosz odszedł wściekły, a jego ludzie jacyś ucieszeni. Stara wilczyca zatrzymała się jeszcze przy szlabanie. „Sto lat temu czekaliśmy na list” – powiedziała. „Cała wataha siedziała przy drodze. Głupio, co?”. I poszła. Kruk Wieszczek zakrył głowę skrzydłem."],
       lose: ["Gniewosz pozbierał Odłamki i nawet nie podziękował. Zbuduj wcześnie Warsztat Sideł i czekaj na Hordę tam, gdzie leżą twoje sidła."],
       tier: 'empire',
@@ -283,7 +283,7 @@ export const FREE_CAMPAIGN: Campaign = {
         ],
         story: [
         { id: "za-barem-1", title: "Dziurawy worek", text: "„Kto pakował?” – pyta Atamanka. Wszyscy pokazują na wszystkich. Bajdurka pokazuje na narratorkę, po czym orientuje się, że to ona.", when: { round: 1 } },
-        { id: "za-barem-2", title: "Wskazówka", text: "Relikt wymaga Odłamków i budynku Pierwotnej Iskry w osadzie. Horda biegnie prosto na ciebie: sidła w pierwszym szeregu zatrzymają jej najmocniejszy cios.", when: { round: 4 } },
+        { id: "za-barem-2", title: "Wskazówka", text: "Relikt wymaga Odłamków i Ołtarza Iskry w osadzie. Horda biegnie prosto na ciebie: sidła w pierwszym szeregu zatrzymają jej najmocniejszy cios.", when: { round: 4 } },
         { id: "za-barem-3", title: "Stara droga", text: "Za karczmą biegnie zarośnięta droga na ziemie Hordy. Posłańcy chodzili nią kiedyś co tydzień. Stoi przy niej krąg kamieni, jedenaście sztuk. Bajdurka już otwiera pysk, żeby wymyślić dlaczego, i nagle wcale nie ma ochoty zmyślać.", when: { enter: [6, 9] } },
         ],
       },

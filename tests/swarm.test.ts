@@ -160,7 +160,7 @@ describe('Grzybnia: the mycelium of the Serce Grzybni', () => {
   });
 });
 
-describe('the Spark: Matecznik Pierwotnej Iskry', () => {
+describe('the Spark: Matecznik Iskry', () => {
   it('covers the deploy cells of the Swarm and the middle column of the arena from the start, even without the Serce; it gives the units nothing', () => {
     const s = begun(0, true);
     const own = new Set(myceliumOf(s.battle!, 'dawn'));

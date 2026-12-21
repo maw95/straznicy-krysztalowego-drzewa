@@ -1,4 +1,4 @@
-// Look check of level 6: shards on the map, the shard counter of the hero, the panel of the Pierwotna Iskra in the settlement window.
+// Look check of level 6: shards on the map, the shard counter of the hero, the panel of the Ołtarz Iskry in the settlement window.
 // Screenshots -> .tmp/relikt-mapa.png and .tmp/relikt-osada.png. Usage: npx tsx scripts/browser/relikt.ts
 import { openGame } from './game';
 

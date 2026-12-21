@@ -242,7 +242,7 @@ export const DEV_SCENES: DevScene[] = [
   {
     id: 'shards',
     label: 'Relikt: komplet Odłamków',
-    hint: 'Bohater niesie wszystkie Odłamki; w osadzie zbuduj Pierwotną Iskrę.',
+    hint: 'Bohater niesie wszystkie Odłamki; w osadzie zbuduj Ołtarz Iskry.',
     needs: 'empire',
     run: (state) => {
       giveAllShards(state, mainHero(state).id);

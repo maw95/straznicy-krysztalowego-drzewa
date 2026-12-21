@@ -257,7 +257,7 @@ export const UNDEAD_CAMPAIGN: Campaign = {
       id: "pusty-stol",
       title: "Pusty Stół",
       tagline: "Król Kurhanu czeka przy kamiennym stole. Zamiast gości przychodzi wojsko Przymierza.",
-      intro: ["Kamienny stół, dziesięć krzeseł, świeże obrusy. Król Kurhanu czekał trzy dni. Czwartego przyleciał poseł Złotego Smoka: Zjazdy nie są już potrzebne, bo Przymierze zajmie się światłem samo, „dla wszystkich”. Odłamki wokół stołu też zabierze, dla wszystkich.", "Wielka latarnia ledwo się tli, a bez niej Warta zapomni nawet, że czeka. Zbierz Odłamki, zbuduj Pierwotną Iskrę i wznieś Relikt Warty, zanim Przymierze wzniesie swój. Teraz umiesz już zbudować Kurhan Wiecznej Warty: polegli wstaną sami."],
+      intro: ["Kamienny stół, dziesięć krzeseł, świeże obrusy. Król Kurhanu czekał trzy dni. Czwartego przyleciał poseł Złotego Smoka: Zjazdy nie są już potrzebne, bo Przymierze zajmie się światłem samo, „dla wszystkich”. Odłamki wokół stołu też zabierze, dla wszystkich.", "Wielka latarnia ledwo się tli, a bez niej Warta zapomni nawet, że czeka. Zbierz Odłamki, zbuduj Ołtarz Iskry i wznieś Relikt Warty, zanim Przymierze wzniesie swój. Teraz umiesz już zbudować Kurhan Wiecznej Warty: polegli wstaną sami."],
       win: ["Relikt Warty rozbłysnął nad stołem i umarli jeden po drugim przypominają sobie imiona. Kapitan Warty śmieje się na głos: ma na imię Bogumił. Tylko po co tu stoją, tego wciąż nie pamięta nikt. Napis na stole, który to wyjaśniał, ktoś starannie zeskrobał."],
       lose: ["Przymierze zabrało Odłamki i bardzo uprzejmie podziękowało. Noś Odłamki z drużyną, a nie samotnie, i zbuduj Kurhan Wiecznej Warty, zanim zaczną się duże bitwy."],
       tier: 'empire',
@@ -285,7 +285,7 @@ export const UNDEAD_CAMPAIGN: Campaign = {
         ],
         story: [
         { id: "pusty-stol-1", title: "Dziesięć krzeseł", text: "Król własnoręcznie odkurza krzesła. Przy każdym jest znak ludu. Krzesło z kłem stoi trochę dalej od stołu niż inne, jakby ktoś je kiedyś odsunął.", when: { round: 1 } },
-        { id: "pusty-stol-2", title: "Wskazówka", text: "Relikt wymaga Odłamków i budynku Pierwotnej Iskry w osadzie. Kurhan Wiecznej Warty podnosi poległych w trakcie bitwy: długie bitwy są po twojej stronie.", when: { round: 4 } },
+        { id: "pusty-stol-2", title: "Wskazówka", text: "Relikt wymaga Odłamków i Ołtarza Iskry w osadzie. Kurhan Wiecznej Warty podnosi poległych w trakcie bitwy: długie bitwy są po twojej stronie.", when: { round: 4 } },
         { id: "pusty-stol-3", title: "Krąg za stołem", text: "Za stołem stoi kamienny krąg. Kapitan Warty liczy kamienie na głos, po jednym dla każdego ludu. Wychodzi mu jedenaście. Liczy jeszcze raz.", when: { enter: [6, 9] } },
         ],
       },

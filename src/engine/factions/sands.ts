@@ -12,7 +12,7 @@ export const SANDS: FactionPack = {
   legend: 'sandWyrm',
   mechanic: { name: 'Miraż', building: 'mirageHall' },
   buildings: ['mirageHall', 'caravanRoad', 'sandGate'],
-  sparkName: 'Złota Piramida Pierwotnej Iskry',
+  sparkName: 'Złota Piramida Iskry',
   short: 'Cesarstwo',
   genitive: 'Cesarstwa',
   lead: 'dłużej miało',

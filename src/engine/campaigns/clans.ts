@@ -256,7 +256,7 @@ export const CLANS_CAMPAIGN: Campaign = {
       id: "serce-gory",
       title: "Serce Góry",
       tagline: "Ostatnia bitwa w sercu Góry: Relikt Kuźni albo popiół.",
-      intro: ["Odłamki są w drodze, ale Horda też ich szuka: Czarny Smok chce rozpalić Wielką Kuźnię dla siebie i wykuć w niej pługi z żelaza Klanu. Wokół Góry leżą Odłamki rozsiane przez Kolosa.", "Zbierz Odłamki, zbuduj Pierwotną Iskrę i wznieś Relikt Kuźni, zanim zrobi to Horda."],
+      intro: ["Odłamki są w drodze, ale Horda też ich szuka: Czarny Smok chce rozpalić Wielką Kuźnię dla siebie i wykuć w niej pługi z żelaza Klanu. Wokół Góry leżą Odłamki rozsiane przez Kolosa.", "Zbierz Odłamki, zbuduj Ołtarz Iskry i wznieś Relikt Kuźni, zanim zrobi to Horda."],
       win: ["Relikt Kuźni zapłonął w sercu Góry. Tan Żelaznobrody wykuwa pierwszy przedmiot w nowym ogniu: pług, i posyła go Hordzie w darze."],
       lose: ["Horda wzniosła swój Relikt. Zbieraj Odłamki oboma bohaterami i chroń je szykiem."],
       tier: 'empire',
@@ -284,7 +284,7 @@ export const CLANS_CAMPAIGN: Campaign = {
         ],
         story: [
         { id: "serce-gory-1", title: "Serce Góry", text: "Wielka Kuźnia ledwo się żarzy. Wokół Góry błyszczą Odłamki, a na horyzoncie dymią ogniska Hordy.", when: { round: 1 } },
-        { id: "serce-gory-2", title: "Wskazówka", text: "Relikt wymaga Odłamków i budynku Pierwotnej Iskry. Runy i Mur Tarcz chronią tego, kto niesie Odłamki.", when: { round: 4 } },
+        { id: "serce-gory-2", title: "Wskazówka", text: "Relikt wymaga Odłamków i Ołtarza Iskry. Runy i Mur Tarcz chronią tego, kto niesie Odłamki.", when: { round: 4 } },
         { id: "serce-gory-3", title: "Kowadło Przodków", text: "Na kowadle przodków leży jeszcze ciepły Odłamek. Tan kładzie na nim dłoń i czuje, jak bije.", when: { enter: [6, 9] } },
         ],
       },

@@ -16,7 +16,7 @@ export interface FactionPack {
   /** The faction's mechanic (a name and the building that gives it), and all the buildings only it has (the mechanic's first). */
   mechanic: { name: string; building: string };
   buildings: string[];
-  /** The building of the Primal Spark (level 6). */
+  /** The Spark Altar (level 6). */
   sparkName: string;
   /** The name in the logs: short, in the genitive ("on the land of ..."), and the verb of a lead ("... dłużej miało/miała/miały przewagę"). */
   short: string;

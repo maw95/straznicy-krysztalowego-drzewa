@@ -3,7 +3,7 @@ import { register } from '../translate';
 
 register({
   // faction
-  'Dwór Wiecznego Szronu': 'Court of Everfrost', 'Dwór': 'the Court', 'Dworu': 'the Court', 'dłużej miał': 'held', 'Szron': 'Frost', 'Lodowy Tron Pierwotnej Iskry': 'Ice Throne of the Primal Spark',
+  'Dwór Wiecznego Szronu': 'Court of Everfrost', 'Dwór': 'the Court', 'Dworu': 'the Court', 'dłużej miał': 'held', 'Szron': 'Frost', 'Lodowy Tron Iskry': 'Ice Throne of the Spark',
   // heroes, commanders, the fourth hero
   'Marzanna, Pani Zimy': 'Marzanna, Lady of Winter', 'Jarl Szronu': 'Frost Jarl', 'Ryś Śnieżny': 'Snow Lynx', 'Stary Gradowy': 'Old Hailer',
   'Rycerz Lodowej Gwardii': 'Knight of the Ice Guard', 'Tropicielka Mroźnych Puszcz': 'Tracker of the Frostbound Wilds', 'Szronowa Wiedźma': 'Frost Witch',

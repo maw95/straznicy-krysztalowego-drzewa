@@ -214,7 +214,7 @@ export const BUILDING_NAMES: Record<BuildingId, string[]> = {
   walls: ['Fosa', 'Mury z wieżyczkami'],
   tavern: ['Karczma'],
   magic: ['Wieża maga', 'Wielka wieża maga', 'Arcywieża maga'],
-  spark: ['Pierwotna Iskra'],
+  spark: ['Ołtarz Iskry'],
   shrine: ['Kapliczka Świtu', 'Kapliczka Dwóch Promieni', 'Kapliczka Złotego Poranka', 'Wielka Kapliczka Świtu'],
   nursery: ['Szkółka Drzewa', 'Wielka szkółka Drzewa'],
   grove: ['Krąg Gaju'],
@@ -367,7 +367,7 @@ export const BUILDING_TEXTS: Record<BuildingId, string[]> = {
   smugglerTrails: [`Raz na rundę bohater Kompanii może przejść przez pole strażnika kryształu albo neutralnych bez walki.`],
   blizzardTower: [`Wrodzy bohaterowie w promieniu ${FACTION_MECHANICS.blizzardRadius[0]} pól od osady mają −${FACTION_MECHANICS.blizzardMove} punkt ruchu na mapie.`, `Promień ${FACTION_MECHANICS.blizzardRadius[1]} pola.`],
   bellTower: ['Po wygranej bitwie z neutralnymi jeden poległy pomocnik poziomu 1–2 wraca do drużyny bez szpitala (raz na rundę).'],
-  spark: ['Budynek Pierwotnej Iskry: jego ceną są wszystkie Odłamki z mapy. Daje frakcji wielką premię, a w celu „Relikt” wygrywa grę.'],
+  spark: ['Ołtarz Iskry: jego ceną są wszystkie Odłamki z mapy. Daje frakcji wielką premię, a w celu „Relikt” wygrywa grę.'],
   magic: circleTexts(),
   tavern: ['Tu najmiesz dowódcę: drugiego bohatera z własnym pionkiem, doświadczeniem i artefaktami. Tu też wykupisz dowódcę, który poległ.'],
   walls: ['W bitwie o osadę wroga zatrzymuje fosa z kolcami: kto w nią wejdzie, traci turę i dostaje 2 obrażenia. Przejście jest tylko po moście.', 'Za fosą staje mur z bramą i dwie wieżyczki, które co rundę strzelają do napastników. Mur burzy tylko katapulta atakującego.'],
@@ -993,10 +993,10 @@ export function kingdomAction(state: GameState, action: Action): void {
       const b = action.building;
       if (b === 'spark') {
         // Level 6: the Iskra costs every shard of the game, carried by the faction's heroes; the builder stands in the settlement.
-        if (!state.rules.empire) throw new Error('Pierwotna Iskra jest dopiero na poziomie Imperium.');
+        if (!state.rules.empire) throw new Error('Ołtarz Iskry jest dopiero na poziomie Imperium.');
         if (buildingLevel(s, 'spark') > 0) throw new Error('Ten budynek jest już w pełni rozbudowany.');
-        if (hero.pos !== s.at) throw new Error('Pierwotną Iskrę wznosi bohater stojący w osadzie.');
-        if (!mayBuildSpark(state, hero)) throw new Error('Do Pierwotnej Iskry potrzeba wszystkich Odłamków przy jednym bohaterze.');
+        if (hero.pos !== s.at) throw new Error('Ołtarz Iskry wznosi bohater stojący w osadzie.');
+        if (!mayBuildSpark(state, hero)) throw new Error('Do Ołtarza Iskry potrzeba wszystkich Odłamków przy jednym bohaterze.');
         spendShards(state, hero.faction);
         s.buildings.spark = 1;
         log(state, 'crystal', `${FACTION_NAMES[raceOf(state, hero.faction)]} wznosi w osadzie ${s.name} budynek: ${SPARK_NAMES[raceOf(state, hero.faction)]}.`, undefined, { type: 'fx', kind: 'iskra', hex: s.at });

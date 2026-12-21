@@ -7,7 +7,7 @@ register({
   'Cesarstwo': 'the Empire',
   'Cesarstwa': 'the Empire',
   'Miraż': 'Mirage',
-  'Złota Piramida Pierwotnej Iskry': 'Golden Pyramid of the Primal Spark',
+  'Złota Piramida Iskry': 'Golden Pyramid of the Spark',
   // heroes, commanders, the fourth hero
   'Dżin Wezyr': 'Djinn Vizier',
   'Sfinks Strażnik': 'Sphinx Warden',

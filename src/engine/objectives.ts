@@ -46,7 +46,7 @@ export interface Objective {
 export const objectiveOf = (state: Pick<GameState, 'rules'>): ObjectiveId => {
   const o = state.rules.objective;
   // Conquest is played for settlements: it needs level 4 (settlements, garrisons, walls).
-  // The Relic is the goal of level 6 (shards and the building of the Pierwotna Iskra).
+  // The Relic is the goal of level 6 (shards and the Ołtarz Iskry building).
   if (o === 'relic') return isDigital(state.rules) && state.rules.kingdom && state.rules.empire ? o : 'crystals';
   if (o === 'conquest') return isDigital(state.rules) && state.rules.kingdom && state.rules.economy ? o : 'crystals';
   return (o === 'control' || o === 'survival' || o === 'boss' || o === 'artifact') && isDigital(state.rules) ? o : 'crystals';
@@ -571,7 +571,7 @@ const conquest: Objective = {
 const relic: Objective = {
   id: 'relic',
   name: 'Relikt',
-  summary: 'Na mapie leżą Odłamki Pierwotnej Iskry. Kto zbierze wszystkie i wzniesie w swojej osadzie budynek Pierwotnej Iskry, wygrywa. Pokonany bohater oddaje swoje Odłamki zwycięzcy.',
+  summary: 'Na mapie leżą Odłamki Pierwotnej Iskry. Kto zbierze wszystkie i wzniesie w swojej osadzie Ołtarz Iskry, wygrywa. Pokonany bohater oddaje swoje Odłamki zwycięzcy.',
   init(state) {
     clearTree(state);
   },

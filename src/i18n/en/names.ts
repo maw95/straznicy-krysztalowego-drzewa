@@ -21,7 +21,7 @@ register({
   'Las Przymierza': 'Covenant Forest', 'Rzeka': 'River', 'Most': 'Bridge', 'Spalona Ziemia': 'Scorched Earth', 'Mroczne Bagno': 'Dark Swamp', 'Mroczna Jaskinia': 'Dark Cave',
   'Ponure Ruiny': 'Grim Ruins', 'Woda': 'Water', 'Baza Mrocznej Hordy': 'Dark Horde Base', 'Jaskinia Cyklopa': "Cyclops' Cave", 'Gryfie Gniazdo': "Griffin's Nest", 'Hydrzy Staw': "Hydra's Pond",
   'Skarbiec Przymierza': 'Covenant Treasury', 'Skarbiec Hordy': 'Horde Treasury', 'Skarbiec Stada': 'Herd Treasury', 'Odsłonięta Plaża': 'Exposed Beach', 'Górska Hala': 'Mountain Meadow', 'Twierdza Żelaznego Klanu': 'Stronghold of the Iron Clan', 'Skarbiec Klanu': 'Clan Treasury', 'Przystań Bractwa Przypływu': 'Harbour of the Tide Brotherhood', 'Skarbiec Bractwa': 'Brotherhood Treasury', 'Zbójecka Polana': "Outlaws' Glade", 'Kryjówka Wolnej Kompanii': 'Free Company Hideout', 'Skarbiec Kompanii': 'Company Treasury', 'Step Dzikiego Stada': 'Wild Herd Steppe', 'Obozowisko Dzikiego Stada': 'Wild Herd Camp', 'Ogromna': 'Huge', 'Gigantyczna': 'Giant', 'Okno skrzyni': 'Chest window', 'Tartak': 'Sawmill',
-  'Kopalnia rudy': 'Ore Mine', 'Sanktuarium Pierwotnej Iskry': 'Sanctuary of the Primal Spark', 'Wilcze Legowisko': 'Wolf Den', 'Wszyscy bohaterowie Przymierza polegli.': "All the Covenant's heroes have fallen.",
+  'Kopalnia rudy': 'Ore Mine', 'Sanktuarium Iskry': 'Sanctuary of the Spark', 'Wilcze Legowisko': 'Wolf Den', 'Wszyscy bohaterowie Przymierza polegli.': "All the Covenant's heroes have fallen.",
   'Nieznana akcja.': 'Unknown action.', 'Kapliczka': 'Shrine', 'Skrzynia': 'Chest', 'Wyspy': 'Islands',
   // skills and hero types
   'Hart Gaju': 'Grove Mettle', 'Sztuka Wojny': 'Art of War', 'Zwinny Szyk': 'Nimble Formation', 'Orle Oko': 'Eagle Eye', 'Skarbnik Gaju': 'Grove Treasurer', 'Furia Hordy': 'Fury of the Horde',
@@ -31,7 +31,7 @@ register({
   // buildings
   'Lisia Nora': 'Fox Burrow', 'Sowia Dziupla': 'Owl Hollow', 'Gaj Driad': 'Dryad Grove', 'Prastary Zagajnik': 'Ancient Copse', 'Polana Jeleni': 'Stag Glade', 'Szczurze Nory': 'Rat Burrows',
   'Popielna Jama': 'Ash Pit', 'Trollowa Pieczara': 'Troll Cavern', 'Gniazdo Wiwern': 'Wyvern Nest', 'Koszary': 'Barracks', 'Rozbudowane koszary': 'Expanded Barracks', 'Targ': 'Market',
-  'Szpital': 'Hospital', 'Ulepszony szpital': 'Upgraded Hospital', 'Skarbiec': 'Treasury', 'Karczma': 'Tavern', 'Pierwotna Iskra': 'Primal Spark', 'Jama Krwi': 'Blood Pit', 'Jama Uczty': 'Feast Pit',
+  'Szpital': 'Hospital', 'Ulepszony szpital': 'Upgraded Hospital', 'Skarbiec': 'Treasury', 'Karczma': 'Tavern', 'Ołtarz Iskry': 'Spark Altar', 'Jama Krwi': 'Blood Pit', 'Jama Uczty': 'Feast Pit',
   'Wielka Jama Krwi': 'Great Blood Pit', 'Szabrownia': 'Plunder House', 'Skarbiec ({0})': 'Treasury ({0})', 'Brakuje: {0}.': 'Missing: {0}.', 'Najpierw: {0}.': 'First: {0}.',
   // spells
   'Magiczny Pocisk': 'Magic Missile', 'Leczenie': 'Healing', 'Spowolnienie': 'Slow', 'Wizja': 'Vision', 'Kula Ognia': 'Fireball', 'Zryw': 'Surge', 'Przyspieszenie': 'Quicken', 'Grom': 'Thunder',

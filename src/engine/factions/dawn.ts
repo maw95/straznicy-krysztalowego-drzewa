@@ -10,7 +10,7 @@ export const DAWN: FactionPack = {
   legend: 'dawnPhoenix',
   mechanic: { name: 'Blask Świtu', building: 'shrine' },
   buildings: ['shrine', 'nursery', 'grove'],
-  sparkName: 'Sanktuarium Pierwotnej Iskry',
+  sparkName: 'Sanktuarium Iskry',
   short: 'Przymierze',
   genitive: 'Przymierza',
   lead: 'dłużej miało',

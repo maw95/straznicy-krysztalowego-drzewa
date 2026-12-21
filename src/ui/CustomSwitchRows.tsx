@@ -31,7 +31,7 @@ const LAYER_TIPS: Record<CustomLayer, string> = {
   kingdom: 'Poziom IV: osady, złoto, rekrutacja, targ z artefaktami.',
   economy: 'Poziom V: drewno, ruda i Pył, budynki za surowce, oblężenia osad.',
   realm: 'Poziom VI: drugi bohater najęty w karczmie, czary w bitwie i na mapie.',
-  empire: 'Poziom VII: Odłamki i budynek Pierwotnej Iskry, mechaniki frakcji, Relikt.',
+  empire: 'Poziom VII: Odłamki i Ołtarz Iskry, mechaniki frakcji, Relikt.',
 };
 
 /** A button with a tip, the same in every section. */

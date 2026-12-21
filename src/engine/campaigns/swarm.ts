@@ -256,7 +256,7 @@ export const SWARM_CAMPAIGN: Campaign = {
       balance: -3,
       title: "Matecznik",
       tagline: "Rój zna już całe koło, ale sam gaśnie. Przymierze uważa, że robactwu Odłamki nie są potrzebne.",
-      intro: ["My oddaliśmy trochę siebie stepowi, trochę Klanowi, trochę każdemu. Teraz w Mateczniku robi się ciemno i najmłodsi zapominają, że są nami. Potrzebujemy Odłamków. Widzieliśmy je: leżą w lesie, nikt ich nie podnosi.", "Arcydruid Sędziwój podnosi je od razu, gdy widzi, że my po nie idziemy. Zbierz Odłamki, zbuduj Matecznik Pierwotnej Iskry i wznieś Relikt. Serce Grzybni pozwoli nam zarastać arenę: na naszej ziemi jesteśmy silniejsi."],
+      intro: ["My oddaliśmy trochę siebie stepowi, trochę Klanowi, trochę każdemu. Teraz w Mateczniku robi się ciemno i najmłodsi zapominają, że są nami. Potrzebujemy Odłamków. Widzieliśmy je: leżą w lesie, nikt ich nie podnosi.", "Arcydruid Sędziwój podnosi je od razu, gdy widzi, że my po nie idziemy. Zbierz Odłamki, zbuduj Matecznik Iskry i wznieś Relikt. Serce Grzybni pozwoli nam zarastać arenę: na naszej ziemi jesteśmy silniejsi."],
       win: ["W Mateczniku zrobiło się jasno. Sędziwój odszedł, otrzepując rękawy, jakby coś po nim chodziło. Nic nie chodziło, sprawdziliśmy. Został elf z poobijaną tarczą. Podszedł do Goliata, wyprostował się i powiedział bardzo wyraźnie: „Dzień dobry”. Goliat popłakał się wszystkimi oczami naraz."],
       lose: ["Przymierze zebrało Odłamki i posypało ścieżki solą. Zbuduj wcześnie Serce Grzybni i walcz w jednym miejscu: im dłużej tam stoimy, tym więcej ziemi jest nasze."],
       tier: 'empire',
@@ -284,7 +284,7 @@ export const SWARM_CAMPAIGN: Campaign = {
         ],
         story: [
         { id: "matecznik-1", title: "Najmłodsi", text: "Mała larwa pyta: „A kto to jest my?”. Cały Rój odwraca się do niej naraz. Goliat bierze ją na grzbiet, żeby widziała, ile nas jest.", when: { round: 1 } },
-        { id: "matecznik-2", title: "Wskazówka", text: "Relikt wymaga Odłamków i budynku Pierwotnej Iskry w osadzie. Długie bitwy są po naszej stronie: grzybnia rośnie z każdą rundą.", when: { round: 4 } },
+        { id: "matecznik-2", title: "Wskazówka", text: "Relikt wymaga Odłamków i Ołtarza Iskry w osadzie. Długie bitwy są po naszej stronie: grzybnia rośnie z każdą rundą.", when: { round: 4 } },
         { id: "matecznik-3", title: "List pod kamieniem", text: "Pod kamieniem my znajdujemy szkic listu, porwany. „...latarnie zgaszą morze, owszem, ale to tylko ryby...”. Pismo jest piękne, z zawijasem w kształcie liścia. Śniący Muchomor czyta to dwa razy i robi mu się zimno.", when: { enter: [6, 9] } },
         ],
       },

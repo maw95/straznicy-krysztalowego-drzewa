@@ -10,7 +10,7 @@ export const HORDE: FactionPack = {
   legend: 'doomBehemoth',
   mechanic: { name: 'Żądza Krwi', building: 'bloodPit' },
   buildings: ['bloodPit', 'plunder', 'wolfDen'],
-  sparkName: 'Czarna Kuźnia Pierwotnej Iskry',
+  sparkName: 'Czarna Kuźnia Iskry',
   short: 'Horda',
   genitive: 'Hordy',
   lead: 'dłużej miała',

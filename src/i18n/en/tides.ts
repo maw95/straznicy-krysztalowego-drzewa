@@ -8,7 +8,7 @@ register({
   'Bractwo': 'the Brotherhood',
   'Bractwa': 'the Brotherhood',
   'Przypływ': 'Flood Tide',
-  'Perłowa Świątynia Pierwotnej Iskry': 'Pearl Temple of the Primal Spark',
+  'Perłowa Świątynia Iskry': 'Pearl Temple of the Spark',
   // heroes, commanders, the fourth hero
   'Król Trytonów': 'Triton King',
   'Syrena Pieśniarka': 'Siren Singer',

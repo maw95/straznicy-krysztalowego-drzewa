@@ -12,7 +12,7 @@ export const SWARM: FactionPack = {
   legend: 'emperorCicada',
   mechanic: { name: 'Grzybnia', building: 'myceliumHeart' },
   buildings: ['myceliumHeart', 'mushroomGarden', 'tunnels'],
-  sparkName: 'Matecznik Pierwotnej Iskry',
+  sparkName: 'Matecznik Iskry',
   short: 'Rój',
   genitive: 'Roju',
   lead: 'dłużej miał',

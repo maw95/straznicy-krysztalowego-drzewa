@@ -1279,7 +1279,7 @@ function startBattle(state: GameState, s: BattleStart) {
   }
   // Strój Łowcy Czarów (experimental sets): the enemy hero starts the battle with less mana.
   if (state.rules.experimental && defenderHero) for (const [h, foe] of [[attacker, defenderHero], [defenderHero, attacker]] as const) if (manaDrainOf(h)) drainMana(state, foe.id, manaDrainOf(h));
-  // Level 6: the building of the Pierwotna Iskra strengthens every unit of its faction.
+  // Level 6: the Ołtarz Iskry building strengthens every unit of its faction.
   for (const h of [attacker, defenderHero]) if (h && hasSpark(state, h.faction)) sparkBonus(state, b.units[h.id]);
   for (const h of [attacker, defenderHero]) if (h) dawnTreeBonus(state, b.units[h.id]);
   for (const h of [attacker, defenderHero]) if (h && isChildHero(state, h)) {

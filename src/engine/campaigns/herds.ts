@@ -256,7 +256,7 @@ export const HERDS_CAMPAIGN: Campaign = {
       id: "zrodlo-rzek",
       title: "Źródło Wszystkich Rzek",
       tagline: "Na wyspach Bractwa bije Źródło. Kto wzniesie przy nim Relikt, ten rozdzieli wodę świata.",
-      intro: ["Źródło Wszystkich Rzek leży na archipelagu Bractwa Przypływu. Trytoni chcą wznieść przy nim Relikt, który odda całą wodę morzu. Stado chce Reliktu, który pośle ją z powrotem rzekami na step.", "Zbierz Odłamki Pierwotnej Iskry z wysp, zbuduj Pierwotną Iskrę i wznieś Relikt pierwszy."],
+      intro: ["Źródło Wszystkich Rzek leży na archipelagu Bractwa Przypływu. Trytoni chcą wznieść przy nim Relikt, który odda całą wodę morzu. Stado chce Reliktu, który pośle ją z powrotem rzekami na step.", "Zbierz Odłamki Pierwotnej Iskry z wysp, zbuduj Ołtarz Iskry i wznieś Relikt pierwszy."],
       win: ["Relikt Stada stanął przy Źródle i rzeki znów popłynęły na step. Wielki Tur zanurza pysk w wodzie i pije pierwszy."],
       lose: ["Bractwo wzniosło swój Relikt. Mosty między wyspami są wąskie: zbieraj Odłamki oboma bohaterami."],
       tier: 'empire',
@@ -284,7 +284,7 @@ export const HERDS_CAMPAIGN: Campaign = {
         ],
         story: [
         { id: "zrodlo-rzek-1", title: "Archipelag", text: "Wyspy połączone są mostami, a na środkowej bije Źródło: woda tryska z niego słodka, choć dookoła jest morze.", when: { round: 1 } },
-        { id: "zrodlo-rzek-2", title: "Wskazówka", text: "Relikt wymaga Odłamków i budynku Pierwotnej Iskry w osadzie. Nie noś Odłamków samotnie przez mosty.", when: { round: 4 } },
+        { id: "zrodlo-rzek-2", title: "Wskazówka", text: "Relikt wymaga Odłamków i Ołtarza Iskry w osadzie. Nie noś Odłamków samotnie przez mosty.", when: { round: 4 } },
         { id: "zrodlo-rzek-3", title: "Słodka Woda", text: "Z kamienia na plaży sączy się słodka woda. Krowy Stada piją ją, choć dookoła szumi słone morze.", when: { enter: [7, 12] } },
         ],
       },

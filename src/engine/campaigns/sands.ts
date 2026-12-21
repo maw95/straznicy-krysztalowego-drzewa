@@ -255,7 +255,7 @@ export const SANDS_CAMPAIGN: Campaign = {
       id: "ostatni-miraz",
       title: "Ostatni Miraż",
       tagline: "Lampa dogasa. Trzeba zdjąć wszystkie miraże naraz i pokazać światu, ile Cesarstwa zostało.",
-      intro: ["Miraże też świecą światłem Lampy, każdy po trochu. Żeby starczyło go na źródła, trzeba zgasić złote kopuły, ogrody i dziewięć dziesiątych wojska. „Zobaczą, że jesteśmy słabi” – szepnął Dżin Wezyr. „Zobaczą, że jesteśmy” – ziewnęła Bastia. I miraże zgasły.", "Żelazny Klan zobaczył od razu. Wielka Kuźnia stygnie, a tu bez obrony leżą Odłamki, których żar ogrzałby całą Górę. Zbierz je przed Klanem, zbuduj Złotą Piramidę Pierwotnej Iskry i wznieś Relikt Lampy. Parę miraży do walki możesz sobie zostawić."],
+      intro: ["Miraże też świecą światłem Lampy, każdy po trochu. Żeby starczyło go na źródła, trzeba zgasić złote kopuły, ogrody i dziewięć dziesiątych wojska. „Zobaczą, że jesteśmy słabi” – szepnął Dżin Wezyr. „Zobaczą, że jesteśmy” – ziewnęła Bastia. I miraże zgasły.", "Żelazny Klan zobaczył od razu. Wielka Kuźnia stygnie, a tu bez obrony leżą Odłamki, których żar ogrzałby całą Górę. Zbierz je przed Klanem, zbuduj Złotą Piramidę Iskry i wznieś Relikt Lampy. Parę miraży do walki możesz sobie zostawić."],
       win: ["Lampa buchnęła światłem i w dwudziestu siedmiu studniach podniosła się woda, potem w trzydziestu, potem w stu. Tan Żelaznobrody stał i patrzył, jak pije pierwszy wielbłąd. „U nas zimno” – powiedział cicho, do nikogo. Bastia usłyszała. Nie wiedziała, co odpowiedzieć, i to ją zmartwiło."],
       lose: ["Klan zabrał Odłamki do swojej Kuźni. Zbuduj Pałac Mirażu: gdy krasnoludy uderzą w atrapę, stracą cios, a są zbyt powolne, żeby szybko to nadrobić."],
       tier: 'empire',
@@ -283,7 +283,7 @@ export const SANDS_CAMPAIGN: Campaign = {
         ],
         story: [
         { id: "ostatni-miraz-1", title: "Ile nas jest", text: "Gdy opadł blask, wojsko rozejrzało się po sobie. „A myślałem, że stoję w trzecim szeregu” – zdziwił się strażnik. Stał w jedynym. Wyprostował się więc za trzech.", when: { round: 1 } },
-        { id: "ostatni-miraz-2", title: "Wskazówka", text: "Relikt wymaga Odłamków i budynku Pierwotnej Iskry w osadzie. Pałac Mirażu stawia w bitwie atrapy: cios w atrapę przepada.", when: { round: 4 } },
+        { id: "ostatni-miraz-2", title: "Wskazówka", text: "Relikt wymaga Odłamków i Ołtarza Iskry w osadzie. Pałac Mirażu stawia w bitwie atrapy: cios w atrapę przepada.", when: { round: 4 } },
         { id: "ostatni-miraz-3", title: "Zwój Sfinksa", text: "Pod łapą posągu leży zwój sprzed stu lat: „Nie oddadzą światła. Wszystko zgaśnie za sto lat. Ostrzec ich?”. Pod spodem tym samym pismem: „Zadam im zagadkę. Mądry zrozumie”. Nikt nie zrozumiał.", when: { enter: [6, 9] } },
         ],
       },

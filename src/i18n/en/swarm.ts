@@ -7,7 +7,7 @@ register({
   'Rój': 'the Swarm',
   'Roju': 'the Swarm',
   'Grzybnia': 'Mycelium',
-  'Matecznik Pierwotnej Iskry': 'Brood Chamber of the Primal Spark',
+  'Matecznik Iskry': 'Brood Chamber of the Spark',
   // heroes, commanders, the fourth hero
   'Królowa Modliszek': 'Mantis Queen',
   'Śniący Muchomor': 'Dreaming Toadstool',
