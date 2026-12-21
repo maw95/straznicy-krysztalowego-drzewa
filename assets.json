@@ -12366,6 +12366,33 @@
       "licencja": "wygenerowane AI w Scenario, użycie komercyjne wg warunków Scenario"
     },
     {
+      "id": "dzwieki-jednostek-poprawki-2112",
+      "pliki": [
+        "public/assets/dzwieki/jednostki/frostWitch_atak.mp3",
+        "public/assets/dzwieki/jednostki/frostImp_atak.mp3",
+        "public/assets/dzwieki/jednostki/iceSentinel_atak.mp3",
+        "public/assets/dzwieki/jednostki/frostSprite_smierc.mp3",
+        "public/assets/dzwieki/jednostki/youngGiant_atak.mp3",
+        "public/assets/dzwieki/jednostki/dziadMroz_atak.mp3",
+        "public/assets/dzwieki/jednostki/desertAstrologer_atak.mp3",
+        "public/assets/dzwieki/jednostki/duneArcher_smierc.mp3",
+        "public/assets/dzwieki/jednostki/sandScorpion_atak.mp3",
+        "public/assets/dzwieki/jednostki/mantisQueen_smierc.mp3",
+        "public/assets/dzwieki/jednostki/goliathBeetle_atak.mp3",
+        "public/assets/dzwieki/jednostki/beetleGuard_atak.mp3",
+        "public/assets/dzwieki/jednostki/fireflyArcher_smierc.mp3",
+        "public/assets/dzwieki/jednostki/soldierAnt_atak.mp3",
+        "public/assets/dzwieki/jednostki/mycoMother_atak.mp3"
+      ],
+      "typ": "poprawione dźwięki ataku i śmierci 15 jednostek Szronu, Cesarstwa i Roju po uwagach autora (po 2 warianty, wybór autora)",
+      "prompt": "pełne teksty w scripts/assets/unit_sounds_prompts.py (REDONE), np. 'A spear thrust: one quick swish and a sharp hard spear point impact on a shield. Only the spear strike, no voice. No music.'",
+      "narzedzie": "Scenario + scripts/assets/unit_sounds.py",
+      "model": "model_elevenlabs-sound-effects-v3 (promptInfluence 0.6, 1,5–2 s)",
+      "data": "2026-12-21",
+      "ai": true,
+      "licencja": "wygenerowane AI w Scenario, użycie komercyjne wg warunków Scenario"
+    },
+    {
       "id": "dzwieki-jednostek-nowe-frakcje-1712",
       "pliki": [
         "public/assets/dzwieki/jednostki/barrowKing_atak.mp3",

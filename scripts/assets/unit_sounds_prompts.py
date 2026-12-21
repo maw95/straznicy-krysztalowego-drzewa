@@ -77,6 +77,28 @@ U = {
  'fireflyArcher': ('Firefly archer', 'a soft bowstring twang with a glowing zap', 'a faint buzz and a tiny chime fading'),
  'mushroomSeer': ('Mushroom seer', 'a mystical whispering chant and a spore puff', 'a whispering sigh and a soft puff'),
 }
+# Sounds redone after the author's review of 21.12.2026 (chosen from two variants each): the full text used, '<id>_<kind>'.
+REDONE = {
+ 'frostWitch_atak': 'Frost witch casting an attack spell: a forceful commanding female incantation shout, then a sharp blast of freezing magic, ice crystals shooting forward. Aggressive and powerful, not pained. No music.',
+ 'frostImp_atak': 'Small frost imp attack: a quick mischievous giggle, then a sharp hard icy impact, a punch of cracking ice landing on a target. No music.',
+ 'iceSentinel_atak': 'Armoured knight attack: a fast halberd swing whoosh ending in one hard heavy impact, steel and ice clanging on a target. Only the swing and the impact, no rattling armour. No music.',
+ 'frostSprite_smierc': 'Tiny frost fairy dying: a soft fading sigh and delicate glassy ice crystals breaking and tinkling down to silence. No electricity, no buzzing, no zap. No music.',
+ 'youngGiant_atak': 'A huge wooden club slamming down: one massive heavy impact with snow and ice crunching. No voice, no shout, no roar. No music.',
+ 'dziadMroz_atak': "Old frost wizard casting a spell: a low old man's magical murmur, a swelling shimmer of freezing magic and a crystalline burst of frost blasting forward with icy chimes. Clearly magical. No music.",
+ 'desertAstrologer_atak': 'Desert astrologer casting a spell: a short male mystical incantation, a rising shimmering whoosh of starlight magic ending in a bright sparkling burst. No music.',
+ 'duneArcher_smierc': 'A man dying: a short pained cry and a soft fall onto loose sand, a gentle sandy rustle. No heavy thud, no impact. No music.',
+ 'sandScorpion_atak': 'Giant scorpion tail sting attack: a fast whip-like swish of a chitin tail and a sharp piercing stab with a short hiss. No pincer clicks. No music.',
+ 'mantisQueen_smierc': 'Giant insect dying: a shrill chittering insect screech fading away, rapid clicking mandibles, chitin legs clattering down. No human voice, no sigh. No music.',
+ 'goliathBeetle_atak': 'Giant beetle attack: a low buzzing hiss, then a heavy horn ram ending in a loud hard impact, chitin crashing into a target. No music.',
+ 'beetleGuard_atak': 'A spear thrust: one quick swish and a sharp hard spear point impact on a shield. Only the spear strike, no voice. No music.',
+ 'fireflyArcher_smierc': 'Small firefly creature dying: a faint insect wing buzz slowing down and fading, a soft glow fizzling out with a gentle dim shimmer, a tiny body landing softly on leaves. No music.',
+ 'soldierAnt_atak': 'Giant ant attack: a short quick click of mandibles followed by one solid hard impact. No music.',
+ 'mycoMother_atak': 'Mushroom sorceress attack: a magical shimmering whoosh as a glowing orb releases a soft burst of golden spores, an airy puff and sparkling magic drifting forward. No voice. No music.',
+}
+
+
 def prompt(i, kind):
+    if f'{i}_{kind}' in REDONE:
+        return REDONE[f'{i}_{kind}']
     n, a, d = U[i]
     return f"{n} {'attack' if kind == 'atak' else 'dying'}: {a if kind == 'atak' else d}. No music."
