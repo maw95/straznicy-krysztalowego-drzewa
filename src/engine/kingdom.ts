@@ -260,6 +260,16 @@ export const buildingsFor = (state: GameState, f: TeamId): BuildingId[] => [...b
 
 export const buildingLevel = (s: Settlement, b: BuildingId): number => s.buildings[b] ?? 0;
 
+/** The names of a building's levels in this game: with the magic of the elements the mage tower has a fourth, the Kryształowa Iglica. */
+export const buildingNames = (state: Pick<GameState, 'rules'>, b: BuildingId): string[] =>
+  b === 'magic' && state.rules.experimental ? [...BUILDING_NAMES.magic, ELEM.tower4Name] : BUILDING_NAMES[b];
+
+/** What each level of a building does in this game: with the magic of the elements a tower teaches its two schools and the general spells, up to circle IV. */
+export const buildingTexts = (state: Pick<GameState, 'rules'>, b: BuildingId): string[] =>
+  b === 'magic' && state.rules.experimental
+    ? CIRCLE_WORDS.slice(0, 4).map((w, i) => (i ? `Uczy też czarów ${w} kręgu swoich dwóch szkół i czarów ogólnych.` : `Uczy bohaterów czarów ${w} kręgu swoich dwóch szkół i czarów ogólnych.`))
+    : BUILDING_TEXTS[b];
+
 /** The best forge among the faction's settlements (0: none). */
 export const forgeLevel = (state: GameState, f: TeamId): number => (state.rules.economy ? Math.max(0, ...settlementsOf(state, f).map((s) => buildingLevel(s, 'forge'))) : 0);
 
@@ -1000,7 +1010,7 @@ export function kingdomAction(state: GameState, action: Action): void {
       if (block) throw new Error(block);
       payCost(state, hero.faction, price);
       s.buildings[b] = buildingLevel(s, b) + 1;
-      log(state, 'info', `${FACTION_NAMES[raceOf(state, hero.faction)]}: ${BUILDING_NAMES[b][s.buildings[b] - 1]} w osadzie ${s.name} (${costText(price)}).`);
+      log(state, 'info', `${FACTION_NAMES[raceOf(state, hero.faction)]}: ${buildingNames(state, b)[s.buildings[b] - 1]} w osadzie ${s.name} (${costText(price)}).`);
       break;
     }
     case 'kingdomRecruit': {

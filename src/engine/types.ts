@@ -113,7 +113,7 @@ export interface RulesConfig {
   unitsBlockSight?: boolean;
   /**
    * Experimental content (backlog 96, 97, docs/MAGIA_ZYWIOLOW.md): the schools of magic, the new spells, the fourth level of the mage tower, the school
-   * skills, the new artifacts and sets. Only the simulations (EXPERIMENTAL=1) and the test panel turn it on; no screen of the game sets it.
+   * skills, the new artifacts and sets. On from level 5 (Królestwo) with magic (`withRuleset`); the simulations turn it on with EXPERIMENTAL=1.
    */
   experimental?: boolean;
   /** Digital ruleset: heroes earn experience, reach levels and choose skills (growth.ts). Off = as before. */

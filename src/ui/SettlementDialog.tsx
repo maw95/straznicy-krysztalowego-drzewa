@@ -5,7 +5,7 @@
 import { raceOf } from '../engine/teams';
 import { cloneElement, useEffect, useState, type ReactNode } from 'react';
 import { UNITS, type FactionId, type TeamId } from '../engine/data';
-import { artifactBill, fenceSellPrice, BUILDING_NAMES, BUILDING_TEXTS, buildBlock, buildCost, buildingLevel, buildingsFor, canPay, forgeLevel, goldOf, hasUnit, healPrice, incomeOf, refugeHere, refugeTargets, RUNE_NAMES, RUNES, runeBlock, runesOf, KINGDOM, marketStock, mayRecruit, RECRUITS, recruitsOf, needsDwelling, dwellingOf, dwellingReady, DWELLING_COST, DWELLING_NAMES, DWELLING_TEXTS, resOf, spellPrice, type BuildingId } from '../engine/kingdom';
+import { artifactBill, fenceSellPrice, BUILDING_NAMES, BUILDING_TEXTS, buildingNames, buildingTexts, buildBlock, buildCost, buildingLevel, buildingsFor, canPay, forgeLevel, goldOf, hasUnit, healPrice, incomeOf, refugeHere, refugeTargets, RUNE_NAMES, RUNES, runeBlock, runesOf, KINGDOM, marketStock, mayRecruit, RECRUITS, recruitsOf, needsDwelling, dwellingOf, dwellingReady, DWELLING_COST, DWELLING_NAMES, DWELLING_TEXTS, resOf, spellPrice, type BuildingId } from '../engine/kingdom';
 import { costText, ECONOMY, SIEGE, type Cost } from '../engine/economy';
 import { ARTIFACT_BY_ID, packOf, RARITY_NAMES, ALL_SETS as SETS } from '../engine/sites';
 import { ARCHETYPE_NAMES, archetypeOf, commanderOf, fallenOf, freeCommanders, heroLabel, mayRansom, ransomPrice, REALM } from '../engine/realm';
@@ -111,7 +111,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
     const poor = !canPay(state, faction, cost);
     return (
       <button className="btn prim" disabled={poor || blocked} title={parentBlock ? parentBlock : blocked ? 'Koszary buduje się tylko w osadzie własnej frakcji.' : poor ? `Za mało: potrzeba ${costText(cost)}.` : undefined} data-build={b} onClick={() => act({ type: 'kingdomBuild', settlementId: s.id, building: b })} style={{ padding: '4px 16px', fontSize: 17 }}>
-        {level === 0 ? 'Zbuduj' : 'Rozbuduj'}: {BUILDING_NAMES[b][level]} <CostIcons cost={cost} size={16} light />
+        {level === 0 ? 'Zbuduj' : 'Rozbuduj'}: {buildingNames(state, b)[level]} <CostIcons cost={cost} size={16} light />
       </button>
     );
   };
@@ -155,7 +155,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
     if (buildingLevel(s, b) === 0 && b !== 'spark') {
       return (
         <div data-panel={b} style={{ display: 'flex', flexDirection: 'column', gap: 8, alignItems: 'flex-start' }}>
-          <div><RuleText text={BUILDING_TEXTS[b][0]} /></div>
+          <div><RuleText text={buildingTexts(state, b)[0]} /></div>
           {buildButton(b)}
         </div>
       );
@@ -163,7 +163,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
     // Building and upgrading belong to the Rada Osady only: here the next level is just described.
     const upgrade = price(b) !== null ? (
       <div data-upgrade-hint style={{ marginTop: 8, display: 'flex', flexDirection: 'column', gap: 4 }}>
-        <span style={{ fontSize: 14, color: '#6B4A22' }}><RuleText text={BUILDING_TEXTS[b][1] ?? ''} /></span>
+        <span style={{ fontSize: 14, color: '#6B4A22' }}><RuleText text={buildingTexts(state, b)[1] ?? ''} /></span>
         <i style={{ fontSize: 14, color: '#8A5A3A' }}>Rozbudowa: w Radzie Osady.</i>
       </div>
     ) : null;
@@ -262,7 +262,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
       return (
         <div data-panel="magic" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           <span data-tower-help style={{ fontSize: 14, color: '#6B4A22' }}>
-            Czary nie przychodzą same: kupujesz je tu przyciskiem „Naucz się”. Bohater nie musi stać w osadzie, ale wieża musi być w osadzie Twojej frakcji (wieże wroga i neutralne niczego nie uczą). {towerLevel < 3 ? `Ta wieża uczy czarów do kręgu ${towerLevel}; wyższe kręgi otwiera jej ulepszenie.` : 'Ta wieża uczy czarów wszystkich trzech kręgów.'} Kupiony czar trafia do księgi czarów bohatera i rzucasz go w bitwie za manę.
+            Czary nie przychodzą same: kupujesz je tu przyciskiem „Naucz się”. Bohater nie musi stać w osadzie, ale wieża musi być w osadzie Twojej frakcji (wieże wroga i neutralne niczego nie uczą). {towerLevel < buildingNames(state, 'magic').length ? `Ta wieża uczy czarów do kręgu ${towerLevel}; wyższe kręgi otwiera jej ulepszenie.` : state.rules.experimental ? 'Ta wieża uczy czarów wszystkich czterech kręgów.' : 'Ta wieża uczy czarów wszystkich trzech kręgów.'} Kupiony czar trafia do księgi czarów bohatera i rzucasz go w bitwie za manę.
           </span>
           {state.rules.experimental && <span data-tower-schools style={{ fontSize: 14, color: '#6B4A22' }}>Szkoły tej wieży: <b>{towerSchools(state, s.id).map((x) => SCHOOL_NAMES[x]).join(', ')}</b> (i czary ogólne).</span>}
           {buyer ? <span style={{ fontSize: 14, color: '#6B4A22' }}>Uczy się {heroLabel(buyer)} (bohater, którego jest tura). Mana: <b data-mana>{manaOf(buyer)}</b> / {maxMana(buyer)}, wraca po {MAGIC.regen} na rundę.</span> : <i>Czarów uczy się bohater w swojej turze.</i>}
@@ -441,7 +441,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
       const lvl = buildingLevel(s, b);
       return (
         <div data-panel={b} style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-          {BUILDING_TEXTS[b].slice(0, lvl).map((t, i) => (
+          {buildingTexts(state, b).slice(0, lvl).map((t, i) => (
             <div key={i} data-effect-level={i + 1} style={{ display: 'flex', gap: 8 }}><b style={{ color: '#2E7A32' }}>{i + 1}.</b><RuleText text={t} /></div>
           ))}
           {upgrade}
@@ -508,12 +508,12 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
     const blocked = (b === 'barracks' && !own) || Boolean(parentBlock);
     const poor = cost !== null && !canPay(state, faction, cost);
     // A building that stands is shown as it stands now, with its upgrade described in the note; one that does not yet, as it will be.
-    const shown = Math.max(0, Math.min(level, BUILDING_NAMES[b].length) - 1);
-    const note = blocked ? (parentBlock ?? 'Koszary buduje się tylko w osadzie własnej frakcji.') : cost !== null && level > 0 ? `Rozbudowa na „${BUILDING_NAMES[b][level]}”: ${BUILDING_TEXTS[b][level] ?? ''}` : undefined;
+    const shown = Math.max(0, Math.min(level, buildingNames(state, b).length) - 1);
+    const note = blocked ? (parentBlock ?? 'Koszary buduje się tylko w osadzie własnej frakcji.') : cost !== null && level > 0 ? `Rozbudowa na „${buildingNames(state, b)[level]}”: ${buildingTexts(state, b)[level] ?? ''}` : undefined;
     const action = cost === null ? <b className="td-ok">Gotowe</b> : (
       <button className="btn prim" disabled={poor || blocked} title={poor && !blocked ? `Za mało: potrzeba ${costText(cost)}.` : undefined} data-build={b} onClick={() => act({ type: 'kingdomBuild', settlementId: s.id, building: b })}>{level === 0 ? 'Zbuduj' : 'Rozbuduj'}</button>
     );
-    return <DetailPlate id={b} picture={buildingPicture(landRace, b, Math.max(level, 1))} title={BUILDING_NAMES[b][shown]} text={BUILDING_TEXTS[b][shown] ?? ''} note={note} blocked={blocked} cost={cost === null ? undefined : <CostIcons cost={cost} have={{ gold, res: resOf(state, faction) }} size={26} />} action={action} />;
+    return <DetailPlate id={b} picture={buildingPicture(landRace, b, Math.max(level, 1))} title={buildingNames(state, b)[shown]} text={buildingTexts(state, b)[shown] ?? ''} note={note} blocked={blocked} cost={cost === null ? undefined : <CostIcons cost={cost} have={{ gold, res: resOf(state, faction) }} size={26} />} action={action} />;
   };
   // The window of the right button (a long press on a phone) on a building, in the landscape and in the tree: what it is, its level, the price and effect of the next level.
   const info = (n: string): ReactNode => {
@@ -547,11 +547,11 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
     }
     const b = n as BuildingId;
     const level = buildingLevel(s, b);
-    const max = BUILDING_NAMES[b].length;
+    const max = buildingNames(state, b).length;
     const cost = price(b);
     const shown = Math.max(0, Math.min(level, max) - 1);
-    const next = cost === null ? { label: 'Najwyższy poziom: nic więcej nie da się rozbudować.' } : level === 0 ? { label: 'Koszt budowy', cost: <CostIcons cost={cost} have={have} size={24} /> } : { label: `Następny poziom: ${BUILDING_NAMES[b][level]}`, text: BUILDING_TEXTS[b][level], cost: <CostIcons cost={cost} have={have} size={24} /> };
-    return plate(buildingPicture(landRace, b, Math.max(level, 1)), BUILDING_NAMES[b][shown], level === 0 ? 'jeszcze nie zbudowane' : `poziom ${level} z ${max}`, BUILDING_TEXTS[b][shown] ?? '', next);
+    const next = cost === null ? { label: 'Najwyższy poziom: nic więcej nie da się rozbudować.' } : level === 0 ? { label: 'Koszt budowy', cost: <CostIcons cost={cost} have={have} size={24} /> } : { label: `Następny poziom: ${buildingNames(state, b)[level]}`, text: buildingTexts(state, b)[level], cost: <CostIcons cost={cost} have={have} size={24} /> };
+    return plate(buildingPicture(landRace, b, Math.max(level, 1)), buildingNames(state, b)[shown], level === 0 ? 'jeszcze nie zbudowane' : `poziom ${level} z ${max}`, buildingTexts(state, b)[shown] ?? '', next);
   };
   const detail = pick?.startsWith('dwelling-') ? dwellingDetail(pick.slice(9)) : pick === 'spark' ? sparkDetail() : pick && pick !== COUNCIL ? buildingDetail(pick as BuildingId) : (
     <DetailPlate id="council" picture={councilPic} title="Rada Osady" text="Rada stoi w każdej osadzie od początku i nic nie kosztuje. Z niej wychodzą wszystkie budynki: kliknij budynek w drzewku, żeby zobaczyć jego cenę i działanie, a potem go zbudować." />
@@ -559,7 +559,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
   // What the landscape shows: only what stands (the Iskra's plot appears once the faction holds a shard, as it is built by the shards and not from the council).
   const standing = ORDER.filter((b) => buildingLevel(s, b) > 0);
   const dwellingsStanding = mayHireHere && state.rules.empire ? [2, 3, 4, 5, 6].filter((tier) => dwellingOf(state, faction, tier)) : [];
-  const nameOf = (b: BuildingId) => { const level = buildingLevel(s, b); return level ? BUILDING_NAMES[b][Math.min(level, BUILDING_NAMES[b].length) - 1] : BUILDING_NAMES[b][0]; };
+  const nameOf = (b: BuildingId) => { const level = buildingLevel(s, b); return level ? buildingNames(state, b)[Math.min(level, buildingNames(state, b).length) - 1] : buildingNames(state, b)[0]; };
   const openBuilding = (b: BuildingId | 'council') => {
     setHover(null);
     if (b === 'council') { setView('tree'); setPick(null); } else if (b === 'barracks') setView('barracks'); else setModal(b);
@@ -569,7 +569,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
     if (hover === 'council') return { name: 'Rada Osady', text: 'Tu buduje się i rozbudowuje wszystko: drzewko budynków z cenami i działaniem.' };
     if (hover.startsWith('dwelling-')) { const id = dwellingOf(state, faction, Number(hover.slice(9))); return id ? { name: DWELLING_NAMES[id], text: `Siedlisko poziomu ${hover.slice(9)}: rekrutuje ${UNITS[id].name}.` } : null; }
     const b = hover as BuildingId;
-    return { name: nameOf(b), text: BUILDING_TEXTS[b][Math.min(Math.max(buildingLevel(s, b), 1), BUILDING_TEXTS[b].length) - 1] ?? '' };
+    return { name: nameOf(b), text: buildingTexts(state, b)[Math.min(Math.max(buildingLevel(s, b), 1), buildingTexts(state, b).length) - 1] ?? '' };
   })();
   const hoverProps = (id: string) => ({ onMouseEnter: () => setHover(id), onMouseLeave: () => setHover((h) => (h === id ? null : h)), onFocus: () => setHover(id), onBlur: () => setHover((h) => (h === id ? null : h)) });
   const modalTitle = modal && !modal.startsWith('dwelling-') ? nameOf(modal as BuildingId) : '';

@@ -241,4 +241,4 @@ brak EN dla nowych tekstów; ikony zastępcze (BACKLOG 2a).
   `EXPERIMENTAL=1` (`scripts/sim/core.ts`, `raport-frakcji.ts`, `botLevels.ts`).
 - Panel testowy (`?dev=1`): przycisk „Włącz eksperyment”, scena „Nowe czary żywiołów w bitwie”, wszystkie artefakty na liście;
   sprawdzenie kliknięć: `npx tsx scripts/browser/czary-eksperyment.ts`.
-- Do zrobienia przed włączeniem w grze: ikony (Scenario), tłumaczenie EN, instrukcja PL/EN, decyzje z punktu „Do decyzji autora” (sekcja 4).
+- **Włączone w grze 21.12.2026** od poziomu Królestwo (z magią): `withRuleset` w `src/engine/presets.ts` dokłada `experimental` do `realm`; testowe adresy `?realm=1` też (wyłączenie: `&experimental=0`). Ikony, EN i instrukcja PL/EN są w grze. Przy włączeniu poprawione: nazwa i opis 4. poziomu wieży (`buildingNames`, `buildingTexts` w `kingdom.ts`), liczby obrażeń w opisach czarów (`scaleText`).

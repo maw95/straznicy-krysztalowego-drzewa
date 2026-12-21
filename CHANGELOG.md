@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Magia żywiołów wchodzi do gry od poziomu Królestwo: cztery szkoły (Ogień, Woda, Powietrze, Ziemia), 34 nowe czary, czwarty krąg i czwarty poziom wieży maga (Kryształowa Iglica), umiejętność Wtajemniczenie oraz 29 nowych artefaktów i 5 zestawów, które działają już od dwóch części. Każda wieża uczy dwóch szkół. Instrukcja opisuje wszystko w rozdziałach „Magia” i „Bohaterowie i rozwój”.
 - Opisy czarów pokazują obrażenia, które czar naprawdę zadaje: Magiczny Pocisk, Kula Ognia i Grom pisały o większych liczbach, niż zadawały, a odmiana się zgadza („3 punkty”, „6 punktów obrażeń”).
 - Jak Lodowcowy atakuje teraz jak należy: bierze zamach głową i uderza rogami przed siebie, zamiast schylać się do ziemi.
 - Wersja planszowa: kafelki mapy leżą w czterech woreczkach S, M, L i XL (na dłuższą mapę bierze się wszystkie mniejsze), a kafelki skarbów kładzie się po połowie z każdego koloru rewersu. Instrukcja do druku i naklejki na woreczki są gotowe.

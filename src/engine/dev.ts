@@ -11,7 +11,7 @@ import { arenaObstacles } from './arenaLayout';
 import { seeHex, tileCost } from './map';
 import { ARTIFACT_BY_ID, giveArtifact } from './sites';
 import { ALL_SPELL_IDS, SPELL_IDS, SPELLS, type SpellId } from './magic';
-import { BUILDING_NAMES, buildingsFor, recruitsOf, type BuildingId } from './kingdom';
+import { buildingNames, buildingsFor, recruitsOf, type BuildingId } from './kingdom';
 import { shardTotal } from './empire';
 import type { GameState, HeroState } from './types';
 
@@ -90,7 +90,7 @@ export function buildEverything(state: GameState, faction: TeamId, variant = 0):
   if (!state.kingdom) throw new Error('Osady są od poziomu IV.');
   for (const s of Object.values(state.kingdom.settlements)) {
     if (s.owner !== faction) continue;
-    for (const b of buildingsFor(state, faction)) if (b !== 'spark') s.buildings[b] = Math.min(BUILDING_NAMES[b].length, b === 'magic' ? (state.rules.experimental ? 4 : 3) : b === 'shrine' || b === 'bloodPit' || b === 'hoofStone' || b === 'barrow' || b === 'shieldHall' || b === 'frostPalace' || b === 'trapWorkshop' || b === 'mirageHall' || b === 'myceliumHeart' || b === 'tideTemple' ? 4 : 2);
+    for (const b of buildingsFor(state, faction)) if (b !== 'spark') s.buildings[b] = Math.min(buildingNames(state, b).length, b === 'magic' ? (state.rules.experimental ? 4 : 3) : b === 'shrine' || b === 'bloodPit' || b === 'hoofStone' || b === 'barrow' || b === 'shieldHall' || b === 'frostPalace' || b === 'trapWorkshop' || b === 'mirageHall' || b === 'myceliumHeart' || b === 'tideTemple' ? 4 : 2);
    }
   // Level 6: a dwelling for every unit tier (the first unit of each tier; `variant` 1 picks the second, to see the other pictures).
   if (state.rules.empire) {

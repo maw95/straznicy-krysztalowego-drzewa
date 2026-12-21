@@ -6,7 +6,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { TeamId } from '../engine/data';
-import { BUILDING_NAMES, BUILDING_PARENT, buildBlock, buildCost, buildingLevel, canPay, goldOf, resOf, type BuildingId, type Settlement } from '../engine/kingdom';
+import { buildingNames, BUILDING_PARENT, buildBlock, buildCost, buildingLevel, canPay, goldOf, resOf, type BuildingId, type Settlement } from '../engine/kingdom';
 import { mayBuildSpark, shardsOf, shardTotal } from '../engine/empire';
 import type { Cost } from '../engine/economy';
 import type { GameState } from '../engine/types';
@@ -267,7 +267,7 @@ export function BuildingTree({ state, s, faction, order, picture, selected, onSe
     const cost = buildCost(state, s, bid);
     if (st === 'blocked') return <span className="tn-sub">{buildBlock(s, bid) ?? 'Tylko w osadzie własnej frakcji.'}</span>;
     if (st === 'full') return <span className="tn-sub">poziom {level}, gotowe</span>;
-    if (level > 0) return <span style={{ display: 'flex', flexDirection: 'column', gap: 2 }}><span className="tn-sub tn-up">▲ {BUILDING_NAMES[bid][level]}</span><CostIcons cost={cost!} have={have} size={COST_ICON} fontSize={COST_FONT} wrap /></span>;
+    if (level > 0) return <span style={{ display: 'flex', flexDirection: 'column', gap: 2 }}><span className="tn-sub tn-up">▲ {buildingNames(state, bid)[level]}</span><CostIcons cost={cost!} have={have} size={COST_ICON} fontSize={COST_FONT} wrap /></span>;
     return <span><CostIcons cost={cost!} have={have} size={COST_ICON} fontSize={COST_FONT} wrap /></span>;
   };
   const renderNode = (n: NodeId, { x, y }: { x: number; y: number }) => {
@@ -276,7 +276,7 @@ export function BuildingTree({ state, s, faction, order, picture, selected, onSe
     const st: NodeState = n === COUNCIL ? 'built' : ex ? ex.state : nodeState(state, s, faction, bid);
     const level = n === COUNCIL || ex ? 1 : buildingLevel(s, bid);
     const pic = n === COUNCIL ? council.picture : ex ? ex.picture : picture(bid, level);
-    const name = n === COUNCIL ? council.name : ex ? ex.name : level ? BUILDING_NAMES[bid][Math.min(level, BUILDING_NAMES[bid].length) - 1] : BUILDING_NAMES[bid][0];
+    const name = n === COUNCIL ? council.name : ex ? ex.name : level ? buildingNames(state, bid)[Math.min(level, buildingNames(state, bid).length) - 1] : buildingNames(state, bid)[0];
     return (
       <button key={n} className={`tree-node ${st} ${selected === n ? 'on' : ''}`} data-tree-node={n} data-node-state={st} style={{ left: x, top: y, width: NODE_W, height: NODE_H }} onClick={() => onSelect(n)} {...(info ? details(() => info(n)) : {})}>
         <img src={asset(pic)} alt="" className="tn-pic" />
