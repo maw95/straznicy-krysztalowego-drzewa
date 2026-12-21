@@ -1,15 +1,16 @@
-"""Faction music from CC0 tracks of OpenGameArt (17.12.2026): levelled to the rest of the game's music (mean about -21 dB), limiter, fade in and out, mp3 128 kbps.
-Sources: .tmp/muzyka-kandydaci/ and .tmp/muzyka-kandydaci2/ (see docs/MUZYKA_LUKI.md, section 6). Usage: python3 scripts/assets/faction_music_cc0.py"""
+"""Faction music from CC0 and CC BY tracks of OpenGameArt (17.12.2026, the author's picks of 21.12.2026): levelled to the rest of the game's music (mean about -21 dB), limiter, fade in and out, mp3 128 kbps.
+Sources: .tmp/muzyka-kandydaci3/ (originals from the track pages, see assets.json 'muzyka/frakcje-oga-2112') and .tmp/muzyka-kandydaci/. Usage: python3 scripts/assets/faction_music_cc0.py"""
 import re, subprocess
 SRC = {
-    'undead-casket': '.tmp/muzyka-kandydaci/undead-casket.ogg',
-    'undead-gloomeycem': '.tmp/muzyka-kandydaci2/undead-gloomeycem.ogg',
-    'frost-northern-winter': '.tmp/muzyka-kandydaci/frost-frost-in-the-northern-winter.ogg',
-    'frost-frozen-veil': '.tmp/muzyka-kandydaci2/frost-beyond-the-frozen-veil.flac',
-    'sands-desert-caravan': '.tmp/muzyka-kandydaci/sands-desert-theme-caravan.ogg',
-    'sands-desert-mystic': '.tmp/muzyka-kandydaci2/sands-desert-mystic.mp3',
+    'undead-graveyard': '.tmp/muzyka-kandydaci3/undead-graveyard.mp3',
+    'undead-kokopelli': '.tmp/muzyka-kandydaci3/undead-kokopelli.mp3',
+    'frost-snow-ashes': '.tmp/muzyka-kandydaci3/frost-snow-ashes.ogg',
+    'frost-rising-moon': '.tmp/muzyka-kandydaci3/frost-rising-moon.mp3',
+    'sands-eternal-sands': '.tmp/muzyka-kandydaci3/sands-eternal-sands.ogg',
+    'sands-ma-kali': '.tmp/muzyka-kandydaci3/sands-ma-kali.mp3',
+    'swarm-mystery-forest': '.tmp/muzyka-kandydaci3/swarm-mystery-forest.mp3',
     'swarm-dark-forest': '.tmp/muzyka-kandydaci/swarm-dark-forest-theme.mp3',
-    'swarm-dreamy-forest': '.tmp/muzyka-kandydaci2/swarm-a-dreamy-forest.wav',
+    'free-enchanted-festival': '.tmp/muzyka-kandydaci3/free-enchanted-festival.mp3',
 }
 TARGET = -21.0
 def probe(f, af=None):

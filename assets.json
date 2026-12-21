@@ -10563,10 +10563,10 @@
       "id": "free/muzyka",
       "pliki": [
         "public/assets/music/free-campfire-lute.mp3",
-        "public/assets/music/free-outlaw-ballad.mp3"
+        "public/assets/music/free-enchanted-festival.mp3"
       ],
-      "typ": "muzyka frakcji: dwa utwory Wolnej Kompanii (mapa na ziemi Kompanii i osada)",
-      "opis": "Dwa instrumentalne utwory po 60 s (spokojny: lutnia, flet, skrzypki, ognisko; mocniejszy: zbójnicka ballada ze skrzypkami i bębnami). Wyrównane do średnio ok. -21 dB, wejście 0,3 s, wyjście 2,5 s, mp3 128 kbps (scripts/assets/free_audio.py). Rejestr: FACTION_MUSIC w src/ui/music.ts. Koszt 2 x 30 CU.",
+      "typ": "muzyka frakcji: dwa utwory Wolnej Kompanii (mapa na ziemi Kompanii i osada): Campfire Lute (AI) i Enchanted Festival (OpenGameArt, nie AI)",
+      "opis": "Dwa instrumentalne utwory po 60 s (spokojny: lutnia, flet, skrzypki, ognisko; mocniejszy: zbójnicka ballada ze skrzypkami i bębnami). Wyrównane do średnio ok. -21 dB, wejście 0,3 s, wyjście 2,5 s, mp3 128 kbps (scripts/assets/free_audio.py). Rejestr: FACTION_MUSIC w src/ui/music.ts. Koszt 2 x 30 CU. 21.12.2026: Outlaw Ballad zastąpiony przez Enchanted Festival (Matthew Pablo, CC BY 3.0, https://opengameart.org/content/enchanted-festival), obrobiony tak samo skryptem scripts/assets/faction_music_cc0.py; plik free-outlaw-ballad.mp3 usunięty.",
       "scenario_asset": {
         "free-campfire-lute": "asset_wFg2eGyJzfp56CRmhymp1mXV",
         "free-outlaw-ballad": "asset_Cjp22HsonN6i4iM4XUTTPseN"
@@ -13046,32 +13046,32 @@
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
     },
     {
-      "id": "muzyka/frakcje-cc0-1712",
+      "id": "muzyka/frakcje-oga-2112",
       "pliki": [
-        "public/assets/music/undead-casket.mp3",
-        "public/assets/music/undead-gloomeycem.mp3",
-        "public/assets/music/frost-northern-winter.mp3",
-        "public/assets/music/frost-frozen-veil.mp3",
-        "public/assets/music/sands-desert-caravan.mp3",
-        "public/assets/music/sands-desert-mystic.mp3",
-        "public/assets/music/swarm-dark-forest.mp3",
-        "public/assets/music/swarm-dreamy-forest.mp3"
+        "public/assets/music/undead-graveyard.mp3",
+        "public/assets/music/undead-kokopelli.mp3",
+        "public/assets/music/frost-snow-ashes.mp3",
+        "public/assets/music/frost-rising-moon.mp3",
+        "public/assets/music/sands-eternal-sands.mp3",
+        "public/assets/music/sands-ma-kali.mp3",
+        "public/assets/music/swarm-mystery-forest.mp3",
+        "public/assets/music/swarm-dark-forest.mp3"
       ],
-      "typ": "muzyka ziemi i osady Umarłych, Szronu, Cesarstwa i Roju: gotowe utwory CC0 z OpenGameArt (nie AI)",
+      "typ": "muzyka ziemi i osady Umarłych, Szronu, Cesarstwa i Roju: gotowe utwory z OpenGameArt (nie AI), wybór autora z 21.12.2026",
       "zrodla": {
-        "Casket": "https://opengameart.org/content/casket (Snabisch, CC0)",
-        "GloomeyCem": "https://opengameart.org/content/gloomeycem (Tozan, CC0)",
-        "Frost in the Northern Winter": "https://opengameart.org/content/frost-in-the-northern-winter (the-oracle (kompozytor Kaiser wg opisu), CC0)",
-        "Beyond the Frozen Veil (Loop)": "https://opengameart.org/content/beyond-the-frozen-veil (Synth-thetic, CC0)",
-        "Desert theme": "https://opengameart.org/content/desert-theme (Retimer, CC0)",
-        "Desert_mystic (dynastic Egyptian theme)": "https://opengameart.org/content/desertmystic-dynastic-egyptian-theme-cc0 (PolygonDan, CC0)",
-        "Dark Forest Theme": "https://opengameart.org/content/dark-forest-theme (josepharaoh99, CC0)",
-        "A Dreamy Forest": "https://opengameart.org/content/a-dreamy-forest (Sen, CC0)"
+        "RPG - The Graveyard": "https://opengameart.org/content/rpg-the-graveyard (HitCtrl, CC BY 3.0)",
+        "Kokopelli's Graveyard Theme": "https://opengameart.org/content/kokopellis-graveyard-theme (CleytonKauffman, CC0)",
+        "When Snow Become Ashes": "https://opengameart.org/content/when-snow-become-ashes (Alexandr Zhelanov, CC BY 4.0)",
+        "Fantasy: Rising Moon": "https://opengameart.org/content/fantasy-rising-moon (RandomMind, CC0)",
+        "Fantasy Music - The Eternal Sands": "https://opengameart.org/content/fantasy-music-the-eternal-sands (HitCtrl, CC BY 3.0)",
+        "Shifting Sands of Ma-Kali": "https://opengameart.org/content/shifting-sands-of-ma-kali (HitCtrl, CC BY 3.0)",
+        "Mystery Forest": "https://opengameart.org/content/mystery-forest (Alexandr Zhelanov, CC BY 3.0)",
+        "Dark Forest Theme": "https://opengameart.org/content/dark-forest-theme (josepharaoh99, CC0; plik z 17.12)"
       },
-      "narzedzie": "ffmpeg (scripts/assets/faction_music_cc0.py): wyrównanie głośności, limiter, wejście i wyjście",
-      "data": "2026-12-17",
+      "narzedzie": "ffmpeg (scripts/assets/faction_music_cc0.py): wyrównanie głośności do ok. -21 dB, limiter, wejście 0,3 s i wyjście 2,5 s, mp3 128 kbps",
+      "data": "2026-12-21",
       "ai": false,
-      "licencja": "CC0 wg strony utworu na OpenGameArt (deklaracja wgrywającego; do potwierdzenia przy publikacji, zwłaszcza Frost in the Northern Winter: pochodzenie Kaiser wg opisu)"
+      "licencja": "CC0 albo CC BY wg strony utworu na OpenGameArt; utwory CC BY podpisane w oknie Autorzy (CreditsDialog.tsx)"
     },
     {
       "id": "nowe-frakcje/znaczniki-mechanik",

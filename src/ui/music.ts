@@ -24,6 +24,8 @@ interface Playlist {
   loop: string[];
   /** Play the list once and stop. */
   once?: boolean;
+  /** Always start with the first track (no rotation between visits): the later tracks are only a continuation. */
+  fromStart?: boolean;
 }
 
 const M = (f: string) => `music/${f}.mp3`;
@@ -42,19 +44,22 @@ const PLAYLISTS: Record<Exclude<Theme, 'none' | `faction:${FactionId}`>, Playlis
  */
 export const FACTION_MUSIC: Partial<Record<FactionId, string[]>> = {
   // The Dawn Covenant has no entry: the map music is its music.
-  undead: [M('undead-casket'), M('undead-gloomeycem')],
-  frost: [M('frost-northern-winter'), M('frost-frozen-veil')],
-  sands: [M('sands-desert-caravan'), M('sands-desert-mystic')],
-  swarm: [M('swarm-dark-forest'), M('swarm-dreamy-forest')],
+  undead: [M('undead-graveyard'), M('undead-kokopelli')],
+  frost: [M('frost-snow-ashes'), M('frost-rising-moon')],
+  sands: [M('sands-eternal-sands'), M('sands-ma-kali')],
+  // Mystery Forest is the theme; Dark Forest only follows it after its four minutes.
+  swarm: [M('swarm-mystery-forest'), M('swarm-dark-forest')],
   horde: [M('horde-laments-of-the-war'), M('horde-colossus')],
   herds: [M('herds-steppe-drums'), M('herds-wandering-herd')],
   tides: [M('tides-tidewater-harp'), M('tides-conch-horn-march')],
   clans: [M('clans-anvil-hall'), M('clans-hammer-march')],
-  free: [M('free-campfire-lute'), M('free-outlaw-ballad')],
+  free: [M('free-campfire-lute'), M('free-enchanted-festival')],
 };
 /** The theme of a faction's land, or null when the faction has no music of its own. */
 export const factionTheme = (race: FactionId): Theme | null => (FACTION_MUSIC[race]?.length ? `faction:${race}` : null);
-const playlistOf = (theme: Exclude<Theme, 'none'>): Playlist => (theme.startsWith('faction:') ? { loop: FACTION_MUSIC[theme.slice(8) as FactionId] ?? [] } : PLAYLISTS[theme as keyof typeof PLAYLISTS]);
+/** Factions whose land music always starts with its first track. */
+const FROM_START: ReadonlySet<FactionId> = new Set<FactionId>(['swarm']);
+const playlistOf = (theme: Exclude<Theme, 'none'>): Playlist => (theme.startsWith('faction:') ? { loop: FACTION_MUSIC[theme.slice(8) as FactionId] ?? [], fromStart: FROM_START.has(theme.slice(8) as FactionId) } : PLAYLISTS[theme as keyof typeof PLAYLISTS]);
 
 /** The file a theme starts with (for preloading it before it is needed). */
 export function firstTrack(theme: Exclude<Theme, 'none'>): string {
@@ -176,7 +181,7 @@ class MusicPlayer {
     this.stopCurrent(SWITCH_MS);
     if (list.intro) this.start(list.intro, -1, SWITCH_MS);
     else {
-      const pos = (this.rotation[theme] ?? 0) % list.loop.length;
+      const pos = list.fromStart ? 0 : (this.rotation[theme] ?? 0) % list.loop.length;
       this.start(list.loop[pos], pos, SWITCH_MS);
     }
   }

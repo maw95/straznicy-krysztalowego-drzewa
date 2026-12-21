@@ -21,14 +21,15 @@ export const MUSIC: Track[] = [
   { title: 'A Legend Will Rise (Orchestral)', author: 'CodeManu', where: 'ekran końca gry', licence: 'CC0', url: 'https://opengameart.org/content/a-legend-will-rise-orchestral' },
   { title: 'Laments of the War', author: 'Cethiel', where: 'ziemia i osada Mrocznej Hordy', licence: 'CC0', url: 'https://opengameart.org/content/laments-of-the-war' },
   { title: 'Colossal Boss Battle Theme', author: 'Matthew Pablo (www.matthewpablo.com)', where: 'ziemia i osada Mrocznej Hordy', licence: 'CC BY 3.0', url: 'https://opengameart.org/content/colossal-boss-battle-theme' },
-  { title: 'Casket', author: 'Snabisch', where: 'ziemia i osada: Królestwo Umarłych', licence: 'CC0', url: 'https://opengameart.org/content/casket' },
-  { title: 'GloomeyCem', author: 'Tozan', where: 'ziemia i osada: Królestwo Umarłych', licence: 'CC0', url: 'https://opengameart.org/content/gloomeycem' },
-  { title: 'Frost in the Northern Winter', author: 'the-oracle (kompozytor Kaiser wg opisu)', where: 'ziemia i osada: Dwór Wiecznego Szronu', licence: 'CC0', url: 'https://opengameart.org/content/frost-in-the-northern-winter' },
-  { title: 'Beyond the Frozen Veil (Loop)', author: 'Synth-thetic', where: 'ziemia i osada: Dwór Wiecznego Szronu', licence: 'CC0', url: 'https://opengameart.org/content/beyond-the-frozen-veil' },
-  { title: 'Desert theme', author: 'Retimer', where: 'ziemia i osada: Pustynne Cesarstwo', licence: 'CC0', url: 'https://opengameart.org/content/desert-theme' },
-  { title: 'Desert_mystic (dynastic Egyptian theme)', author: 'PolygonDan', where: 'ziemia i osada: Pustynne Cesarstwo', licence: 'CC0', url: 'https://opengameart.org/content/desertmystic-dynastic-egyptian-theme-cc0' },
+  { title: 'RPG - The Graveyard', author: 'HitCtrl', where: 'ziemia i osada: Królestwo Umarłych', licence: 'CC BY 3.0', url: 'https://opengameart.org/content/rpg-the-graveyard' },
+  { title: 'Kokopelli’s Graveyard Theme', author: 'CleytonKauffman', where: 'ziemia i osada: Królestwo Umarłych', licence: 'CC0', url: 'https://opengameart.org/content/kokopellis-graveyard-theme' },
+  { title: 'When Snow Become Ashes', author: 'Alexandr Zhelanov', where: 'ziemia i osada: Dwór Wiecznego Szronu', licence: 'CC BY 4.0', url: 'https://opengameart.org/content/when-snow-become-ashes' },
+  { title: 'Fantasy: Rising Moon', author: 'RandomMind', where: 'ziemia i osada: Dwór Wiecznego Szronu', licence: 'CC0', url: 'https://opengameart.org/content/fantasy-rising-moon' },
+  { title: 'Fantasy Music – The Eternal Sands', author: 'HitCtrl', where: 'ziemia i osada: Pustynne Cesarstwo', licence: 'CC BY 3.0', url: 'https://opengameart.org/content/fantasy-music-the-eternal-sands' },
+  { title: 'Shifting Sands of Ma-Kali', author: 'HitCtrl', where: 'ziemia i osada: Pustynne Cesarstwo', licence: 'CC BY 3.0', url: 'https://opengameart.org/content/shifting-sands-of-ma-kali' },
+  { title: 'Mystery Forest', author: 'Alexandr Zhelanov', where: 'ziemia i osada: Rój Puszczy', licence: 'CC BY 3.0', url: 'https://opengameart.org/content/mystery-forest' },
   { title: 'Dark Forest Theme', author: 'josepharaoh99', where: 'ziemia i osada: Rój Puszczy', licence: 'CC0', url: 'https://opengameart.org/content/dark-forest-theme' },
-  { title: 'A Dreamy Forest', author: 'Sen', where: 'ziemia i osada: Rój Puszczy', licence: 'CC0', url: 'https://opengameart.org/content/a-dreamy-forest' },
+  { title: 'Enchanted Festival', author: 'Matthew Pablo (www.matthewpablo.com)', where: 'ziemia i osada: Wolna Kompania', licence: 'CC BY 3.0', url: 'https://opengameart.org/content/enchanted-festival' },
 ];
 
 export function CreditsDialog({ onClose }: { onClose: () => void }) {
@@ -60,7 +61,7 @@ export function CreditsDialog({ onClose }: { onClose: () => void }) {
         <section data-credits="ai">
           <h3 className="credits-h">Grafika, animacje i dźwięki</h3>
           <p>
-            Obrazy jednostek, animacje, ikony, znaczniki, kursory, efekty dźwiękowe i muzyka Dzikiego Stada, Bractwa Przypływu i Żelaznego Klanu zostały wygenerowane z użyciem narzędzi sztucznej inteligencji (platforma Scenario: GPT Image 2.5, P-Video 2, ElevenLabs Sound Effects i Music),
+            Obrazy jednostek, animacje, ikony, znaczniki, kursory, efekty dźwiękowe i muzyka Dzikiego Stada, Bractwa Przypływu, Żelaznego Klanu i utwór Campfire Lute Wolnej Kompanii zostały wygenerowane z użyciem narzędzi sztucznej inteligencji (platforma Scenario: GPT Image 2.5, P-Video 2, ElevenLabs Sound Effects i Music),
             pod kierunkiem autora i z ręczną obróbką. Pełny wykaz plików wraz z narzędziem, modelem i opisem użytym do wygenerowania każdego z nich jest w pliku <code>assets.json</code> w repozytorium gry.
           </p>
         </section>

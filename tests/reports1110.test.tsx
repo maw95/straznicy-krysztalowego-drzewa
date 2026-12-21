@@ -46,11 +46,15 @@ describe('reports of 10.11.2026', () => {
 
   it('the credits name every CC BY track of assets.json with its author', () => {
     const { container } = render(<CreditsDialog onClose={() => {}} />);
-    const ccBy = (assets as { assets: Array<{ id: string; zrodlo?: string; licencja?: string }> }).assets.filter((a) => a.id.startsWith('muzyka/') && /CC BY/.test(a.licencja ?? ''));
+    const ccBy = (assets as { assets: Array<{ id: string; zrodlo?: string; zrodla?: Record<string, string>; licencja?: string }> }).assets.filter((a) => a.id.startsWith('muzyka/') && /CC BY/.test(a.licencja ?? ''));
     expect(ccBy.length).toBeGreaterThan(0);
     for (const a of ccBy) {
-      const url = (a.zrodlo ?? '').match(/https:\/\/\S+/)?.[0];
-      expect(MUSIC.some((t) => t.url === url), `${a.id}: ${url}`).toBe(true);
+      // One source (zrodlo) or several (zrodla: title -> "url (author, licence)"); every CC BY one must be credited.
+      const sources = a.zrodla ? Object.values(a.zrodla).filter((z) => /CC BY/.test(z)) : [a.zrodlo ?? ''];
+      for (const z of sources) {
+        const url = z.match(/https:\/\/\S+/)?.[0];
+        expect(MUSIC.some((t) => t.url === url), `${a.id}: ${url}`).toBe(true);
+      }
     }
     for (const t of MUSIC) expect(container.textContent).toContain(t.author);
   });
