@@ -20,7 +20,7 @@ wszystko naraz, a każdy ratuje swoich cudzym kosztem.
 | **Cuda** | większe okruchy Iskry; każdy upodobnił się do miejsca, w które upadł (w wulkanie Żar, w lodowcu Serce Lodowca, w morzu Perła Matka, w górze Wielka Kuźnia) |
 | **Korzenie** (*Gleamroot*) | korzenie Drzewa, którymi światło płynie między cudami |
 | **Odłamki** | pył Iskry, który nie stał się niczyim cudem [gra] |
-| **Ołtarz Iskry** | budynek, w którym lud składa wszystkie Odłamki; tak powstaje **Relikt**, który uzdrawia ziemię tego, kto go wzniósł, i nikogo więcej [w grze dziś: „budynek Pierwotnej Iskry”, do zmiany] |
+| **Ołtarz Iskry** | budynek, w którym lud składa wszystkie Odłamki; tak powstaje **Relikt**, który uzdrawia ziemię tego, kto go wzniósł, i nikogo więcej [gra, od 21.12; frakcje mają własne nazwy: Sanktuarium Iskry, Krypta Iskry…] |
 | **Kryształy Opieki** | owoce Drzewa: zastygłe światło, które rosną w koronie; jedyna postać światła, którą można nosić w rękach [gra] |
 | **Łza Drzewa** | żywica z serca pnia, ze światłem w środku. Drzewo cały czas ją dopełniało, jak źródło dopełnia wiadro, które w nim stoi; pełnej Łzy starcza na stulecie [gra: Świt, rozdział 7] |
 
