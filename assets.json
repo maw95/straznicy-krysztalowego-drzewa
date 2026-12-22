@@ -13403,6 +13403,21 @@
       "data": "2026-12-21",
       "ai": true,
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+    },
+    {
+      "id": "mapa_swiata",
+      "pliki": [
+        "docs/grafika/mapa_swiata.webp"
+      ],
+      "typ": "ilustracja mapy świata (dokumentacja, pilot)",
+      "narzedzie": "Scenario (plan Starter)",
+      "model": "GPT Image 2.5 Flare, jakość medium, 1536x1152, obraz wzorcowy: docs/grafika/mapa_swiata.svg; zapis WebP 82",
+      "prompt": "Turn this schematic into a hand-painted fantasy world map on aged parchment, in the style of an old illuminated atlas, slightly vivid colours. Keep exactly the same coastline, positions of all lands, mountains and rivers as in the reference. (...) No text, no letters, no labels anywhere.",
+      "data": "2026-12-22",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem",
+      "scenario_asset": "asset_SMdB3ivd4LAJVQ89bWaQgpoi",
+      "koszt_cu": 4
     }
   ]
 }

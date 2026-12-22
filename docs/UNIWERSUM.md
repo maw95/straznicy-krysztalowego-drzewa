@@ -232,7 +232,7 @@ Codzienne zagadki Sfinksa dla Bastii w kampanii Cesarstwa to inne zagadki.
 ## 10. Mapa świata
 
 Jeden kontynent otoczony morzem. Pośrodku **Korona Świata**, najwyższa góra; jedna nazwa dla wszystkich (bez „Korony Świtu”). Jej zbocza
-należą do różnych ludów, a szczyt do nikogo. Schemat: `docs/grafika/mapa_swiata.svg`.
+należą do różnych ludów, a szczyt do nikogo. Schemat: `docs/grafika/mapa_swiata.svg`, ilustracja bez napisów: `docs/grafika/mapa_swiata.webp`.
 
 ```
                          DWÓR WIECZNEGO SZRONU (daleka północ, lodowce)
@@ -322,4 +322,4 @@ Szczegóły dopisane przy przepisywaniu kampanii; obowiązują jak reszta kanonu
 - [ ] Kronika w grze: ludy, postacie, miejsca, odkrywane przez granie.
 - [ ] Lore w trakcie gry: cytaty na kartach i artefaktach, odzywki bohaterów zależne od przeciwnika.
 - [ ] Pięć kampanii finałowych po 8 scenariuszy (`KAMPANIE_FINALOWE.md`).
-- [ ] Mapa świata: ilustracja (pilot w Scenario na podstawie schematu SVG).
+- [x] Mapa świata: schemat `docs/grafika/mapa_swiata.svg` i ilustracja `docs/grafika/mapa_swiata.webp` (pilot w Scenario, 4 CU, 22.12). Do decyzji autora: czy mapa trafia do gry (np. do Kroniki albo wstępu).
