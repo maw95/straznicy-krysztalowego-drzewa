@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" font-family="Georgia, 'Times New Roman', serif">
+  <!-- Schematic world map of Gleamroot (canon: docs/UNIWERSUM.md, section 10). Not to scale. -->
+  <defs>
+    <pattern id="waves" width="40" height="20" patternUnits="userSpaceOnUse">
+      <path d="M0 10 q10 -6 20 0 t20 0" fill="none" stroke="#7fa9b8" stroke-width="1"/>
+    </pattern>
+    <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+    <style>
+      .land{font-size:22px;font-weight:bold;letter-spacing:2px;fill:#3b2f22;text-anchor:middle}
+      .sub{font-size:14px;font-style:italic;fill:#4a3d2c;text-anchor:middle}
+      .place{font-size:13px;fill:#2c241a}
+      .river{fill:none;stroke:#4f8fb3;stroke-width:4;stroke-linecap:round}
+      .rlabel{font-size:12px;font-style:italic;fill:#2f6a8c}
+      .route{fill:none;stroke:#8a5a1f;stroke-width:2.5;stroke-dasharray:8 6}
+      .dot{stroke:#2c241a;stroke-width:1.5}
+    </style>
+  </defs>
+
+  <!-- sea -->
+  <rect width="1200" height="900" fill="#a9cbd6"/>
+  <rect width="1200" height="900" fill="url(#waves)" opacity="0.6"/>
+
+  <!-- continent -->
+  <path d="M120 120 C260 40 520 30 700 60 C820 80 880 140 860 200 C900 230 960 260 960 330 C980 420 940 470 990 540
+           C1010 620 960 700 900 760 C820 830 640 860 480 850 C320 845 180 800 110 720 C60 650 70 560 60 470
+           C50 380 80 300 70 230 C65 170 90 140 120 120 Z" fill="#e8dbb6" stroke="#6e5b3e" stroke-width="3"/>
+
+  <!-- faction lands (soft colour fields) -->
+  <g filter="url(#soft)" opacity="0.55">
+    <ellipse cx="560" cy="105" rx="260" ry="55" fill="#C9D6E2"/>   <!-- Szron -->
+    <ellipse cx="575" cy="245" rx="110" ry="55" fill="#7F9C7A"/>   <!-- Umarli -->
+    <ellipse cx="260" cy="370" rx="170" ry="120" fill="#B22234"/>  <!-- Horda -->
+    <ellipse cx="790" cy="400" rx="150" ry="120" fill="#2F8F4E"/>  <!-- Przymierze -->
+    <ellipse cx="575" cy="560" rx="70" ry="110" fill="#7C8896"/>   <!-- Klan -->
+    <ellipse cx="240" cy="680" rx="160" ry="110" fill="#D9A93C"/>  <!-- Cesarstwo -->
+    <ellipse cx="580" cy="760" rx="200" ry="70" fill="#D08A2E"/>   <!-- Stado -->
+    <ellipse cx="830" cy="630" rx="110" ry="90" fill="#8A8330"/>   <!-- Rój -->
+    <ellipse cx="1060" cy="420" rx="110" ry="200" fill="#20927C"/> <!-- Bractwo -->
+    <ellipse cx="440" cy="545" rx="45" ry="35" fill="#6B1A33"/>    <!-- Kompania -->
+  </g>
+
+  <!-- bay of guests (north-east inlet) -->
+  <path d="M860 200 C820 205 760 200 735 215 C720 230 745 248 780 246 C830 244 880 236 920 250 Z" fill="#a9cbd6" stroke="#6e5b3e" stroke-width="2"/>
+
+  <!-- rivers from the Source -->
+  <path class="river" d="M575 330 C540 340 480 360 420 370 C330 385 220 380 70 400"/>             <!-- Popielna W -->
+  <path class="river" d="M590 330 C660 350 720 360 790 385 C860 410 920 400 975 410"/>           <!-- Rzeka Świtu E -->
+  <path class="river" d="M580 318 C590 290 620 270 660 250 C690 238 715 228 740 224"/>           <!-- Zimny Potok N -->
+  <path class="river" d="M570 340 C540 400 510 440 485 500 C460 560 470 640 520 700
+                        C580 760 700 760 800 770 C850 775 880 780 905 790"/>                     <!-- Wielka Rzeka S -->
+
+  <!-- Herd migration route -->
+  <path class="route" d="M560 790 C540 740 520 720 520 700 C540 650 560 620 600 600 C660 560 690 520 690 480 C680 430 620 400 585 345"/>
+
+  <!-- mountains: the Crown and the Clan range -->
+  <g fill="#b8a888" stroke="#4a3d2c" stroke-width="2">
+    <path d="M520 360 L578 268 L640 360 Z" fill="#cbbd9c"/>
+    <path d="M548 420 L572 380 L598 420 Z"/><path d="M552 470 L578 428 L604 470 Z"/>
+    <path d="M548 520 L574 478 L600 520 Z"/><path d="M556 570 L582 528 L608 570 Z"/>
+    <path d="M550 620 L576 580 L602 620 Z"/>
+  </g>
+  <!-- volcano of the Ember -->
+  <path d="M150 400 L185 345 L195 345 L230 400 Z" fill="#5a4038" stroke="#2c241a" stroke-width="2"/>
+  <path d="M188 345 C180 320 200 310 192 290" fill="none" stroke="#8b8b8b" stroke-width="3"/>
+  <!-- the Tree on the summit -->
+  <g transform="translate(578 262)">
+    <rect x="-3" y="-4" width="6" height="16" fill="#6b4a2a"/>
+    <circle r="16" cy="-14" fill="#7fd6c4" stroke="#2c6e60" stroke-width="2"/>
+  </g>
+
+  <!-- archipelago -->
+  <g fill="#e8dbb6" stroke="#6e5b3e" stroke-width="2">
+    <ellipse cx="1040" cy="330" rx="26" ry="14"/><ellipse cx="1095" cy="390" rx="20" ry="12"/>
+    <ellipse cx="1030" cy="450" rx="30" ry="15"/><ellipse cx="1110" cy="480" rx="16" ry="10"/>
+    <ellipse cx="1060" cy="540" rx="22" ry="12"/>
+  </g>
+
+  <!-- land names -->
+  <text class="land" x="560" y="100">DWÓR WIECZNEGO SZRONU</text>
+  <text class="sub" x="560" y="122">daleka północ, lodowy tron</text>
+  <text class="land" x="590" y="218" style="font-size:17px">KURHANY UMARŁYCH</text>
+  <text class="land" x="270" y="300">MROCZNA HORDA</text>
+  <text class="sub" x="270" y="320">popiół, dawniej las</text>
+  <text class="land" x="800" y="375">PRZYMIERZE ŚWITU</text>
+  <text class="sub" x="800" y="428">wschodnie zbocze, gaje do morza</text>
+  <text class="land" x="680" y="525" style="font-size:17px">ŻELAZNY KLAN</text>
+  <text class="sub" x="680" y="543">Góra, Wielka Kuźnia</text>
+  <text class="land" x="230" y="660">PUSTYNNE CESARSTWO</text>
+  <text class="land" x="590" y="828">STEP DZIKIEGO STADA</text>
+  <text class="land" x="850" y="625" style="font-size:18px">PUSZCZA</text>
+  <text class="sub" x="850" y="643">Rój, Matecznik pod ziemią</text>
+  <text class="land" x="1075" y="250" style="font-size:18px">BRACTWO</text>
+  <text class="land" x="1075" y="272" style="font-size:18px">PRZYPŁYWU</text>
+  <text class="sub" x="1075" y="600">morze i archipelag</text>
+  <text class="land" x="580" y="402" style="font-size:16px;fill:#1f1a12">KORONA ŚWIATA</text>
+
+  <!-- key places -->
+  <g class="place">
+    <circle class="dot" cx="578" cy="322" r="6" fill="#4f8fb3"/>
+    <text x="602" y="318">Drzewo, Źródło Wszystkich Rzek,</text>
+    <text x="602" y="334">Krąg Przysięgi, Kamienny Stół</text>
+
+    <circle class="dot" cx="190" cy="380" r="6" fill="#B22234"/><text x="120" y="425">wulkan z Żarem</text>
+    <circle class="dot" cx="92" cy="520" r="6" fill="#fff"/><text x="104" y="515">Port, latarnia na skale</text>
+    <circle class="dot" cx="330" cy="205" r="5" fill="#C9D6E2"/><text x="270" y="190">przełęcz Szronu</text>
+    <circle class="dot" cx="450" cy="545" r="6" fill="#6B1A33"/><text x="320" y="575">Rozstaje,</text><text x="320" y="591">Karczma Pod Sową</text>
+    <circle class="dot" cx="750" cy="235" r="5" fill="#7F9C7A"/><text x="760" y="190">Zatoka Gości, Kaplica Gości</text>
+    <circle class="dot" cx="600" cy="250" r="5" fill="#7F9C7A"/><text x="455" y="258">dzwon, Wielka Latarnia</text>
+    <circle class="dot" cx="690" cy="300" r="5" fill="#C9D6E2"/><text x="700" y="296">lodowiec nad świątynnym lasem</text>
+    <circle class="dot" cx="780" cy="450" r="5" fill="#2F8F4E"/><text x="790" y="456">gaje z młodymi Drzewami</text>
+    <circle class="dot" cx="575" cy="470" r="5" fill="#7C8896"/>
+    <circle class="dot" cx="690" cy="490" r="5" fill="#B22234"/><text x="702" y="478">Ostoja</text>
+    <circle class="dot" cx="560" cy="790" r="6" fill="#D08A2E"/><text x="575" y="775">Kamień Deszczu, najstarszy wodopój</text>
+    <circle class="dot" cx="220" cy="720" r="6" fill="#D9A93C"/><text x="140" y="745">piramida z Lampą, oazy</text>
+    <circle class="dot" cx="905" cy="790" r="5" fill="#20927C"/><text x="830" y="815">delta Wielkiej Rzeki</text>
+    <circle class="dot" cx="975" cy="520" r="5" fill="#20927C"/><text x="880" y="505">zatopione miasto</text>
+    <circle class="dot" cx="760" cy="560" r="5" fill="#8A8330"/><text x="770" y="575">olbrzym na skraju Puszczy</text>
+  </g>
+
+  <!-- river labels -->
+  <text class="rlabel" x="300" y="398">Popielna</text>
+  <text class="rlabel" x="660" y="345" transform="rotate(12 660 345)">Rzeka Świtu</text>
+  <text class="rlabel" x="630" y="270" transform="rotate(-25 630 270)">Zimny Potok</text>
+  <text class="rlabel" x="455" y="640" transform="rotate(75 455 640)">Wielka Rzeka</text>
+  <text class="rlabel" x="680" y="760">Wielka Rzeka</text>
+
+  <!-- legend -->
+  <g transform="translate(40 820)" font-size="13" fill="#2c241a">
+    <rect x="-10" y="-22" width="380" height="66" fill="#f4ecd4" stroke="#6e5b3e" opacity="0.9"/>
+    <line x1="0" y1="-5" x2="40" y2="-5" class="river"/><text x="50" y="0">cztery rzeki ze Źródła</text>
+    <line x1="0" y1="20" x2="40" y2="20" class="route"/><text x="50" y="25">szlak Wielkiej Wędrówki Stada</text>
+    <text x="250" y="0" font-style="italic">schemat, nie w skali</text>
+  </g>
+</svg>
