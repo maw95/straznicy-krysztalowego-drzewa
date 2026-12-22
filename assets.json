@@ -13407,16 +13407,17 @@
     {
       "id": "mapa_swiata",
       "pliki": [
-        "docs/grafika/mapa_swiata.webp"
+        "docs/grafika/mapa_swiata.webp",
+        "docs/grafika/mapa_swiata_herby.webp"
       ],
-      "typ": "ilustracja mapy świata (dokumentacja, pilot)",
-      "narzedzie": "Scenario (plan Starter)",
-      "model": "GPT Image 2.5 Flare, jakość medium, 1536x1152, obraz wzorcowy: docs/grafika/mapa_swiata.svg; zapis WebP 82",
-      "prompt": "Turn this schematic into a hand-painted fantasy world map on aged parchment, in the style of an old illuminated atlas, slightly vivid colours. Keep exactly the same coastline, positions of all lands, mountains and rivers as in the reference. (...) No text, no letters, no labels anywhere.",
+      "typ": "ilustracja mapy świata (dokumentacja); wersja z herbami i granicami nakładana skryptem",
+      "narzedzie": "Scenario (plan Starter) + scripts/assets/mapa_swiata.py (szkic wzorcowy, ziemie Hordy w popiele, granice, herby z public/assets/cards/crests)",
+      "model": "GPT Image 2.5 Flare, jakość medium, 1536x1152, obraz wzorcowy: .tmp/mapa_ref.png ze skryptu; zapis WebP 82",
+      "prompt": "Turn this colour schematic into a hand-painted fantasy map of a VAST continent on aged parchment, in the style of an old illuminated atlas, slightly vivid colours. Keep exactly the same coastline, bays, fjords, peninsulas, islands, lakes (...) everything is painted small and fine, with many tiny details - dozens of small villages, hamlets, towers, bridges, winding roads (...) No text, no letters, no labels, no borders between countries anywhere.",
       "data": "2026-12-22",
       "ai": true,
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem",
-      "scenario_asset": "asset_SMdB3ivd4LAJVQ89bWaQgpoi",
+      "scenario_asset": "asset_T7BAnn9fDojnxr2y3MXWRhEi",
       "koszt_cu": 4
     }
   ]

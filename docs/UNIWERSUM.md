@@ -232,7 +232,8 @@ Codzienne zagadki Sfinksa dla Bastii w kampanii Cesarstwa to inne zagadki.
 ## 10. Mapa świata
 
 Jeden kontynent otoczony morzem. Pośrodku **Korona Świata**, najwyższa góra; jedna nazwa dla wszystkich (bez „Korony Świtu”). Jej zbocza
-należą do różnych ludów, a szczyt do nikogo. Schemat: `docs/grafika/mapa_swiata.svg`, ilustracja bez napisów: `docs/grafika/mapa_swiata.webp`.
+należą do różnych ludów, a szczyt do nikogo. Schemat: `docs/grafika/mapa_swiata.svg`, ilustracja bez napisów: `docs/grafika/mapa_swiata.webp`, z herbami i granicami: `docs/grafika/mapa_swiata_herby.webp`
+(wszystkie z jednego skryptu `scripts/assets/mapa_swiata.py`). Wolna Kompania nie ma ziemi: jej herb stoi przy Karczmie Pod Sową na Rozstajach.
 
 ```
                          DWÓR WIECZNEGO SZRONU (daleka północ, lodowce)
