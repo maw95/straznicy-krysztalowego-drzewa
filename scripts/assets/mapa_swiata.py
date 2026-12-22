@@ -68,7 +68,8 @@ TRIBUTARIES = [  # smaller rivers flowing into the big ones (or the sea)
 HERD_ROUTE = [(760, 1010), (735, 940), (770, 880), (880, 820), (960, 700), (930, 600),
               (850, 530), (775, 470)]
 
-MOUNTAINS = [(735, 540), (780, 585), (740, 630), (790, 675), (745, 720), (800, 760), (760, 810), (815, 850)]
+MOUNTAINS = [(750, 585), (790, 625), (745, 665), (795, 705), (750, 750), (805, 790), (765, 830), (815, 860)]  # a saddle
+# separates the range from the Crown
 VOLCANO = (215, 500)
 
 # id (crest file), name, reference colour, crest position, land polygon
@@ -104,7 +105,9 @@ LANDS = [
      [(545, 555), (630, 520), (690, 490), (690, 580), (675, 690), (630, 705), (565, 660)]),
 ]
 TIDES = ('tides', 'Bractwo Przypływu', '#20927C', (1400, 165))
-TIDES_SEA = [(1300, 255), (1495, 255), (1495, 860), (1430, 860), (1375, 700), (1350, 520), (1335, 400), (1310, 320)]
+# the Brotherhood's waters: the archipelago and the beaches of the Dawn coast, not the Forest nor the southern sea
+TIDES_SEA = [(1310, 225), (1525, 215), (1530, 625), (1485, 640), (1435, 598), (1365, 568),
+             (1330, 545), (1345, 495), (1295, 448), (1325, 385), (1290, 315)]
 
 BORDERS = [  # polylines between lands; the summit belongs to nobody, so they stop short of it
     [(120, 245), (330, 250), (560, 255), (700, 250), (880, 230), (1040, 225), (1060, 210)],  # Frost
@@ -244,12 +247,47 @@ ISLANDS_R = [blob(*isl, seed=100 + i) for i, isl in enumerate(ISLANDS)]
 LAKES_R = [blob(*lk, seed=200 + i) for i, lk in enumerate(LAKES)]
 RIVERS_R = {k: meander(p, a, 500 + i) for i, (k, (p, a)) in enumerate(RIVERS.items())}
 TRIBS_R = [meander(p, a, 600 + i) for i, (p, a) in enumerate(TRIBUTARIES)]
-BORDERS_R = [rough(b, closed=False, depth=3, amp=0.12, seed=300 + i) for i, b in enumerate(BORDERS)]
+CROWN_R = 82  # the summit ring belongs to nobody; borders that come near it end on it
+
+
+def to_ring(b):
+    sx, sy = SUMMIT
+    out = list(b)
+    for k in (0, -1):
+        x, y = out[k]
+        d = math.hypot(x - sx, y - sy)
+        if d < 130:
+            out[k] = (sx + (x - sx) / d * CROWN_R, sy + (y - sy) / d * CROWN_R)
+    return out
+
+
+BORDERS_R = [rough(to_ring(b), closed=False, depth=3, amp=0.12, seed=300 + i) for i, b in enumerate(BORDERS)]
+CROWN_RING = [(SUMMIT[0] + CROWN_R * math.cos(t * math.tau / 72), SUMMIT[1] + CROWN_R * math.sin(t * math.tau / 72))
+              for t in range(73)]
 SEA_R = rough(TIDES_SEA, depth=3, amp=0.08, seed=400)
 
 
 def hexrgb(h, a=255):
     return (int(h[1:3], 16), int(h[3:5], 16), int(h[5:7], 16), a)
+
+
+def dashed(d, line, colour, dash=13, gap=8, width=4):
+    """A hand-inked dashed line (dashes follow the curve)."""
+    period, acc, run = dash + gap, 0.0, []
+    for (x0, y0), (x1, y1) in zip(line, line[1:]):
+        seg = math.hypot(x1 - x0, y1 - y0)
+        for k in range(max(1, int(seg / 2))):
+            t = k / max(1, int(seg / 2))
+            p = (x0 + (x1 - x0) * t, y0 + (y1 - y0) * t)
+            if (acc + seg * t) % period < dash:
+                run.append(p)
+            elif run:
+                if len(run) > 1:
+                    d.line(run, fill=colour, width=width, joint='curve')
+                run = []
+        acc += seg
+    if len(run) > 1:
+        d.line(run, fill=colour, width=width, joint='curve')
 
 
 def dotted(d, line, colour, r=2.6, gap=13):
@@ -303,14 +341,17 @@ def make_ref(path):
     for x, y in MOUNTAINS:
         d.polygon([(x - 27, y + 22), (x, y - 24), (x + 27, y + 22)], fill=hexrgb('#8d8478'))
     sx, sy = SUMMIT
-    d.polygon([(sx - 76, sy + 62), (sx, sy - 62), (sx + 76, sy + 62)], fill=hexrgb('#a59a88'))
-    d.ellipse([sx - 20, sy - 90, sx + 20, sy - 50], fill=hexrgb('#9fe6f0'))
+    d.polygon([(sx - 58, sy + 52), (sx, sy - 70), (sx + 58, sy + 52)], fill=hexrgb('#9c917f'))  # tall, lone peak
+    d.polygon([(sx - 26, sy - 15), (sx, sy - 70), (sx + 26, sy - 15), (sx + 10, sy - 24), (sx - 4, sy - 12),
+               (sx - 14, sy - 22)], fill=hexrgb('#ffffff'))                                        # snow cap
+    d.ellipse([sx - 16, sy - 96, sx + 16, sy - 64], fill=hexrgb('#9fe6f0'))
     vx, vy = VOLCANO
     d.polygon([(vx - 54, vy + 40), (vx - 9, vy - 36), (vx + 9, vy - 36), (vx + 54, vy + 40)], fill=hexrgb('#3a2a26'))
     d.ellipse([vx - 8, vy - 42, vx + 8, vy - 30], fill=hexrgb('#e2531c'))
     for ln in BORDERS_R:
-        dotted(d, ln, hexrgb('#3a1d14'))
-    dotted(d, SEA_R + [SEA_R[0]], hexrgb('#123f38'))
+        dashed(d, ln, hexrgb('#3a1d14'))
+    dashed(d, CROWN_RING, hexrgb('#3a1d14'))
+    dashed(d, SEA_R + [SEA_R[0]], hexrgb('#123f38'))
     for x, y, _t, _s in PLACES:
         d.ellipse([x - 6, y - 6, x + 6, y + 6], outline=hexrgb('#2a1a10'), width=3, fill=hexrgb('#b8342a'))
     for cid, (x, y) in all_crests():
@@ -346,7 +387,7 @@ def make_napisy(src, dst):
     for cid, (x, y) in all_crests():
         ink_text(ink, halo, (x, y + CREST_SIZE / 2 + 4), names[cid], big, 'mt')
     sx, sy = SUMMIT
-    ink_text(ink, halo, (sx + 4, sy + 22), 'Korona Świata', crown, 'mt')
+    ink_text(ink, halo, (sx, sy + CROWN_R + 6), 'Korona Świata', crown, 'mt')
     off = {'r': ((11, 0), 'lm'), 'l': ((-11, 0), 'rm'), 'b': ((0, 10), 'mt'), 't': ((0, -10), 'mb')}
     for x, y, t, side in PLACES:
         (dx, dy), anchor = off[side]
@@ -380,7 +421,7 @@ def make_svg(path):
          '.river{fill:none;stroke:#4f8fb3;stroke-width:3.5;stroke-linejoin:round}'
          '.trib{fill:none;stroke:#4f8fb3;stroke-width:2}'
          '.route{fill:none;stroke:#8a5a1f;stroke-width:2.5;stroke-dasharray:8 6}'
-         '.border{fill:none;stroke:#5a1f1f;stroke-width:2.5;stroke-dasharray:3 5;stroke-linecap:round}</style></defs>',
+         '.border{fill:none;stroke:#5a1f1f;stroke-width:2.5;stroke-dasharray:10 6}</style></defs>',
          f'  <rect width="{W}" height="{H}" fill="#a9cbd6"/>',
          f'  <polygon points="{pts_attr(COAST_R)}" fill="#e8dbb6" stroke="#6e5b3e" stroke-width="3"/>']
     o += [f'  <polygon points="{pts_attr(i)}" fill="#e8dbb6" stroke="#6e5b3e" stroke-width="2"/>' for i in ISLANDS_R]
@@ -390,6 +431,7 @@ def make_svg(path):
     o += [f'  <polygon points="{pts_attr(lk)}" fill="#a9cbd6" stroke="#6e5b3e" stroke-width="1.5"/>' for lk in LAKES_R]
     o += [f'  <polyline class="border" points="{pts_attr(b)}"/>' for b in BORDERS_R]
     o.append(f'  <polygon class="border" points="{pts_attr(SEA_R)}" style="stroke:#1f6f60"/>')
+    o.append(f'  <polyline class="border" points="{pts_attr(CROWN_RING)}"/>')
     o += [f'  <polyline class="trib" points="{pts_attr(p)}"/>' for p in TRIBS_R]
     o += [f'  <polyline class="river" points="{pts_attr(p)}"/>' for p in RIVERS_R.values()]
     o.append(f'  <polyline class="route" points="{pts_attr(smooth_line(HERD_ROUTE))}"/>')

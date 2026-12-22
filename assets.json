@@ -13413,12 +13413,12 @@
       "typ": "ilustracja mapy świata (dokumentacja): granice, herby i znaczniki miejsc malowane przez model ze szkicu wzorcowego; nazwy fontem Eagle Lake nakładane skryptem",
       "narzedzie": "Scenario (plan Starter) + scripts/assets/mapa_swiata.py (szkic wzorcowy z meandrującymi rzekami, granicami, herbami z public/assets/cards/crests i znacznikami; napisy)",
       "model": "GPT Image 2.5 Flare, jakość medium, 1536x1152, obraz wzorcowy: .tmp/mapa_ref.png ze skryptu; zapis WebP 82",
-      "prompt": "Turn this colour schematic into a hand-painted fantasy map of a VAST continent on aged parchment, in the style of an old hand-coloured illuminated atlas (...) The whole continent is visible, surrounded by sea (...) Rivers are natural and strongly meandering (...) paint [the dotted lines] as fine hand-inked dotted borders with a soft watercolour wash (...) repaint each [banner] in the same hand-painted watercolour, ink and gold-leaf style (...) No text, no letters, no labels, no writing anywhere.",
+      "prompt": "Turn this colour schematic into a hand-painted fantasy map of a VAST continent on aged parchment, in the style of an old hand-coloured illuminated atlas (...) The whole continent is visible, surrounded by sea (...) Rivers are natural and strongly meandering (...) paint [the dotted lines] as fine hand-inked DASHED borders with a soft watercolour wash (...) repaint each [banner] in the same hand-painted watercolour, ink and gold-leaf style (...) THE CROWN (...) a single tall, lone, majestic snow-capped peak (...) a low saddle separates it from the range (...) No text, no letters, no labels, no writing anywhere.",
       "data": "2026-12-22",
       "ai": true,
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem",
-      "scenario_asset": "asset_zvDhaHMNTTF9P2BiQ7j8VUvt",
-      "koszt_cu": 8
+      "scenario_asset": "asset_MtXbw59yNMtqKxNF3Jr9zfwp",
+      "koszt_cu": 12
     },
     {
       "id": "font_mapy_swiata",
