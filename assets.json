@@ -13417,8 +13417,8 @@
       "data": "2026-12-22",
       "ai": true,
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem",
-      "scenario_asset": "asset_MtXbw59yNMtqKxNF3Jr9zfwp",
-      "koszt_cu": 12
+      "scenario_asset": "asset_MtXbw59yNMtqKxNF3Jr9zfwp (malunek), asset_LQJV9VL8LHvG13WPnjPhxUXH (poprawka maską: granice, miejsca po herbach); dalej scripts/assets/mapa_swiata_poprawki.py: herby Klanu i Bractwa przeniesione z malunku, brakujące granice Kompanii i łuk pierścienia Korony dorysowane tuszem",
+      "koszt_cu": 16
     },
     {
       "id": "font_mapy_swiata",

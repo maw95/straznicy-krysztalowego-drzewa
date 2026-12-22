@@ -73,12 +73,12 @@
   <text class="land" x="949" y="295">KURHANY UMARŁYCH</text>
   <text class="land" x="444" y="387">MROCZNA HORDA</text>
   <text class="land" x="1084" y="409">PRZYMIERZE ŚWITU</text>
-  <text class="land" x="896" y="695">ŻELAZNY KLAN</text>
+  <text class="land" x="798" y="713">ŻELAZNY KLAN</text>
   <text class="land" x="449" y="842">PUSTYNNE CESARSTWO</text>
   <text class="land" x="927" y="959">STEP DZIKIEGO STADA</text>
   <text class="land" x="1191" y="690">RÓJ PUSZCZY</text>
   <text class="land" x="614" y="570">WOLNA KOMPANIA</text>
-  <text class="land" x="1343" y="203">BRACTWO PRZYPŁYWU</text>
+  <text class="land" x="1352" y="351">BRACTWO PRZYPŁYWU</text>
   <text class="land" x="771" y="525" style="font-size:17px">KORONA ŚWIATA</text>
   <g class="place">
     <circle cx="762" cy="413" r="5" fill="#b8342a" stroke="#2c241a"/><text x="753" y="417" text-anchor="end">Drzewo i Źródło</text>

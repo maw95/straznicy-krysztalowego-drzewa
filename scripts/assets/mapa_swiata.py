@@ -87,7 +87,7 @@ LANDS = [
     ('dawn', 'Przymierze Świtu', '#2F8F4E', (1110, 395),
      [(1075, 300), (1185, 285), (1260, 320), (1295, 390), (1250, 440), (1265, 475), (1320, 505),
       (1300, 580), (1180, 600), (1040, 610), (900, 590), (845, 520), (800, 470), (840, 390), (960, 360)]),
-    ('clans', 'Żelazny Klan', '#7C8896', (900, 715),
+    ('clans', 'Żelazny Klan', '#7C8896', (790, 735),  # in the range
      [(690, 490), (800, 470), (845, 520), (900, 590), (880, 700), (870, 820), (850, 880),
       (760, 870), (700, 820), (675, 690), (690, 580)]),
     ('sands', 'Pustynne Cesarstwo', '#D9A93C', (400, 880),
@@ -104,7 +104,7 @@ LANDS = [
     ('free', 'Wolna Kompania', '#6B1A33', (585, 575),  # the Crossroads at the south-west foot of the Crown
      [(545, 555), (630, 520), (690, 490), (690, 580), (675, 690), (630, 705), (565, 660)]),
 ]
-TIDES = ('tides', 'Bractwo Przypływu', '#20927C', (1400, 165))
+TIDES = ('tides', 'Bractwo\nPrzypływu', '#20927C', (1410, 330))  # among the islands
 # the Brotherhood's waters: the archipelago and the beaches of the Dawn coast, not the Forest nor the southern sea
 TIDES_SEA = [(1310, 225), (1525, 215), (1530, 625), (1485, 640), (1435, 598), (1365, 568),
              (1330, 545), (1345, 495), (1295, 448), (1325, 385), (1290, 315)]
@@ -366,9 +366,12 @@ INK = (58, 34, 18)
 
 
 def ink_text(layer_ink, layer_halo, xy, text, f, anchor):
-    ImageDraw.Draw(layer_halo).text(xy, text, font=f, anchor=anchor, fill=(246, 234, 204, 255), stroke_width=5,
-                                    stroke_fill=(246, 234, 204, 255))
-    ImageDraw.Draw(layer_ink).text(xy, text, font=f, anchor=anchor, fill=INK + (255,))
+    x, y = xy
+    for k, line in enumerate(text.split('\n')):  # one line at a time: old Pillow has no anchors for multiline
+        p = (x, y + k * f.size * 1.05)
+        ImageDraw.Draw(layer_halo).text(p, line, font=f, anchor=anchor, fill=(246, 234, 204, 255), stroke_width=5,
+                                        stroke_fill=(246, 234, 204, 255))
+        ImageDraw.Draw(layer_ink).text(p, line, font=f, anchor=anchor, fill=INK + (255,))
 
 
 def make_base(src, dst):
@@ -380,14 +383,14 @@ def make_napisy(src, dst):
     ink = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     halo = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     big = ImageFont.truetype(str(FONTS / 'EagleLake-Regular.ttf'), 25)
-    crown = ImageFont.truetype(str(FONTS / 'EagleLake-Regular.ttf'), 22)
+    crown = ImageFont.truetype(str(FONTS / 'EagleLake-Regular.ttf'), 19)
     small = ImageFont.truetype(str(FONTS / 'EagleLake-Regular.ttf'), 14)
     names = {i: n for i, n, _c, _p, _poly in LANDS}
     names[TIDES[0]] = TIDES[1]
     for cid, (x, y) in all_crests():
         ink_text(ink, halo, (x, y + CREST_SIZE / 2 + 4), names[cid], big, 'mt')
     sx, sy = SUMMIT
-    ink_text(ink, halo, (sx, sy + CROWN_R + 6), 'Korona Świata', crown, 'mt')
+    ink_text(ink, halo, (sx, sy + 36), 'Korona Świata', crown, 'mt')  # inside the ring
     off = {'r': ((11, 0), 'lm'), 'l': ((-11, 0), 'rm'), 'b': ((0, 10), 'mt'), 't': ((0, -10), 'mb')}
     for x, y, t, side in PLACES:
         (dx, dy), anchor = off[side]
@@ -443,7 +446,7 @@ def make_svg(path):
     o.append(f'  <path d="M{vx - 40:.0f} {vy + 32:.0f} L{vx - 7:.0f} {vy - 27:.0f} L{vx + 7:.0f} {vy - 27:.0f} L{vx + 40:.0f} {vy + 32:.0f} Z" '
              'fill="#5a4038" stroke="#2c241a" stroke-width="2"/>')
     for _i, name, _c, (x, y), _p in LANDS + [(TIDES[0], TIDES[1], TIDES[2], TIDES[3], None)]:
-        o.append(f'  <text class="land" x="{x:.0f}" y="{y + 8:.0f}">{name.upper()}</text>')
+        o.append(f'  <text class="land" x="{x:.0f}" y="{y + 8:.0f}">{name.replace(chr(10), " ").upper()}</text>')
     o.append(f'  <text class="land" x="{sx:.0f}" y="{sy + 84:.0f}" style="font-size:17px">KORONA ŚWIATA</text>')
     o.append('  <g class="place">')
     for x, y, t, side in PLACES:
