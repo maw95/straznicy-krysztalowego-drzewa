@@ -996,7 +996,7 @@ describe('the story campaign in the menu', () => {
     cleanup();
     const last = render(<CampaignOver state={won(7)} onStart={() => undefined} onMenu={() => undefined} />);
     await act(async () => fireEvent.click(last.container.querySelector('[data-campaign-closing]')!));
-    expect(document.querySelector('[data-slides]')!.textContent).toContain('Relikt Świtu stanął przy pniu');
+    expect(document.querySelector('[data-slides]')!.textContent).toContain('Łza wróciła do pnia');
     await act(async () => fireEvent.keyDown(window, { key: 'Enter' }));
     expect(document.querySelector('[data-slides]')).toBeNull();
     cleanup();

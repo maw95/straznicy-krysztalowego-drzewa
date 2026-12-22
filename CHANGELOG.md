@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Opowieści wszystkich dziesięciu kampanii frakcji są poprawione tak, żeby świat był spójny: wspólna mapa wokół Korony Świata, dziesięć kamieni w kręgach, Źródło pod Drzewem na szczycie, każdy lud ma swój Relikt, a każde zakończenie mówi, co tej samej nocy zgasło u sąsiada.
 - Budynek, który wznosi się z kompletu Odłamków, nazywa się teraz Ołtarz Iskry (np. Sanktuarium Iskry, Krypta Iskry), żeby nie mylił się z samą Pierwotną Iskrą z opowieści; w kampanii Świtu Łza Drzewa to żywica z serca pnia.
 - Magia żywiołów wchodzi do gry od poziomu Królestwo: cztery szkoły (Ogień, Woda, Powietrze, Ziemia), 34 nowe czary, czwarty krąg i czwarty poziom wieży maga (Kryształowa Iglica), umiejętność Wtajemniczenie oraz 29 nowych artefaktów i 5 zestawów, które działają już od dwóch części. Każda wieża uczy dwóch szkół. Instrukcja opisuje wszystko w rozdziałach „Magia” i „Bohaterowie i rozwój”.
 - Opisy czarów pokazują obrażenia, które czar naprawdę zadaje: Magiczny Pocisk, Kula Ognia i Grom pisały o większych liczbach, niż zadawały, a odmiana się zgadza („3 punkty”, „6 punktów obrażeń”).

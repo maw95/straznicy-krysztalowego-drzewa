@@ -7,10 +7,10 @@ export const UNDEAD_CAMPAIGN: Campaign = {
   faction: 'undead',
   name: "Ostatnia Warta",
   tagline: "Dzwon sam zabił na Zjazd. Umarli wstają, żeby zwołać ludy, ale nikt już nie pamięta po co.",
-  description: ["Co sto lat nad kurhanami bije dzwon i umarli wstają na wartę. Tym razem wstali i stoją sami. Płomień w wielkiej latarni przygasa, a razem z nim gasną wspomnienia: Kapitan Warty od rana szuka własnego imienia.", "Król Kurhanu pamięta tylko tyle, że była jakaś Przysięga i że trzeba zwołać wszystkie ludy. Rusza więc z Latarniczką Mgieł i Bezgłowym Jeźdźcem pukać do drzwi żywych. Uprzejmie, jak wypada. Żywi na ogół uciekają.", "Doświadczenie, umiejętności, założone artefakty i czary każdego bohatera przechodzą z nim do kolejnych scenariuszy."],
-  ending: ["Relikt Warty stanął przy kamiennym stole i latarnie zapłonęły na wszystkich kurhanach. Umarli znów pamiętają swoje imiona, tylko dziewięć krzeseł przy stole zostało pustych.", "Koniec kampanii Królestwa Umarłych. Spróbuj kampanii innej frakcji: każda opowiada ten świat z własnej strony."],
-  opening: { title: "Ostatnia Warta", text: ["Dzwon na kurhanach nie ma dzwonnika od trzystu lat. Tej nocy zabił sam, dziesięć razy: po jednym dla każdego ludu.", "Król Kurhanu wstał, otrzepał płaszcz z ziemi i ustawił wartę. Czekali do świtu. Nikt nie przyszedł. „Pewnie zabłądzili” – powiedział Król. „Trzeba po nich wyjść”."] },
-  closing: { title: "Dziewięć pustych krzeseł", text: ["Relikt Warty płonie i żaden umarły nie zapomni już swojego imienia. Tej samej nocy w porcie za wzgórzem zgasła latarnia morska, ale z kurhanów tego nie widać.", "Król Kurhanu siada przy stole, na jednym z dziesięciu krzeseł. „Nie przyszli” – mówi Kapitan Warty. „Jeszcze nie przyszli” – poprawia Król. „Zaczekamy. Umiemy”."] },
+  description: ["Co sto lat, przed Zjazdem, dzwon na kurhanach bije sam i umarli wstają na wartę. Tym razem wstali i stoją sami. Pod koniec każdego stulecia Płomień w Wielkiej Latarni przygasa, a razem z nim gasną wspomnienia; po Zjeździe zawsze rozpalał się na nowo, ale tym razem Zjazdu nikt nie zwołał i Kapitan Warty od rana szuka własnego imienia.", "Król Kurhanu pamięta tylko tyle, że była jakaś Przysięga i że trzeba zwołać wszystkie ludy. Rusza więc z Latarniczką Mgieł i Bezgłowym Jeźdźcem pukać do drzwi żywych. Uprzejmie, jak wypada. Żywi na ogół uciekają.", "Doświadczenie, umiejętności, założone artefakty i czary każdego bohatera przechodzą z nim do kolejnych scenariuszy."],
+  ending: ["Na Ołtarzu Iskry w Krypcie Iskry umarli stopili Odłamki i oddali je Płomieniowi w Wielkiej Latarni. Łańcuch latarni płonie od kurhanów aż po Kamienny Stół na szczycie Korony, a umarli znów pamiętają swoje imiona. Tylko dziewięć krzeseł przy Stole zostało pustych.", "Koniec kampanii Królestwa Umarłych. Spróbuj kampanii innej frakcji: każda opowiada ten świat z własnej strony."],
+  opening: { title: "Ostatnia Warta", text: ["Dzwon na kurhanach nie potrzebuje dzwonnika: co sto lat, przed Zjazdem, bije sam. Tej nocy zabił dziesięć razy, raz za każdy lud, który ma przyjść.", "Król Kurhanu wstał, otrzepał płaszcz z ziemi i ustawił wartę. Po dzwonie zawsze przychodził posłaniec z zaproszeniem, a za nim pierwsi goście. Tym razem nie przyszedł nikt. „Pewnie zabłądzili” – powiedział Król. „Trzeba po nich wyjść”."] },
+  closing: { title: "Dziewięć pustych krzeseł", text: ["Płomień w Wielkiej Latarni płonie i żaden umarły nie zapomni już swojego imienia. Tej samej nocy w halach Klanu wystygł jeszcze jeden piec, ale z kurhanów tego nie widać.", "Król Kurhanu siada przy Stole, na jednym z dziesięciu krzeseł. „Nie przyszli” – mówi Kapitan Warty. „Jeszcze nie przyszli” – poprawia Król. „Zaczekamy. Umiemy”."] },
   scenarios: [
     {
       id: "serce-dzwonu",
@@ -42,15 +42,15 @@ export const UNDEAD_CAMPAIGN: Campaign = {
         story: [
         { id: "serce-dzwonu-1", title: "Dziesięć uderzeń", text: "Mgła leży między kopcami jak mleko. Kapitan Warty melduje: „Wszyscy wstali, najjaśniejszy panie. Oprócz Zenona, on zawsze wstaje drugi”.", when: { round: 1 } },
         { id: "serce-dzwonu-2", title: "Wskazówka", text: "Wieczna Warta nie działa, dopóki nie zbudujesz jej Kurhanu, a tego jeszcze nie umiesz. Na razie szanuj pomocników: polegli nie wstaną sami.", when: { round: 3 } },
-        { id: "serce-dzwonu-3", title: "Dzwonnica", text: "Na belce wyryto dziesięć znaków: liść, kieł, kopyto, młot, falę i pięć innych. Pod spodem jest jeszcze jedno miejsce, puste i gładkie.", when: { enter: [4, 6] } },
+        { id: "serce-dzwonu-3", title: "Dzwonnica", text: "Na belce dzwonnicy wyryto dziesięć znaków. Dziewięć Król zna: liść, kieł, kopyto, młot, fala, płatek śniegu, lampa, płomień i grzyb. Dziesiąty, torba z listami i skrzydło, nic mu nie mówi. Kapitan Warty też go nie pamięta.", when: { enter: [4, 6] } },
         ],
       },
     },
     {
       id: "kamienie-drogi",
       title: "Kamienie Drogi",
-      tagline: "Bezgłowy Jeździec ma obudzić stare kamienie gościńca. Stado boi się go bardziej niż burzy.",
-      intro: ["Przed każdym Zjazdem goniec objeżdżał gościniec i zapalał kamienie drogowe, żeby goście trafili po ciemku. Bezgłowy Jeździec robi to i teraz. Nie pamięta, kto go wysłał, ale konia prowadzi bez pytania o drogę.", "Dzikie Stado rozbiło przy kamieniach obozowisko i na widok jeźdźca bez głowy chwyciło za rogi. Trudno mu się dziwić. Kamienie to punkty kontrolne: utrzymaj ich więcej niż Stado przez kilka rund."],
+      tagline: "Bezgłowy Jeździec ma zapalić stare kamienie Nocnego Gościńca. Stado boi się go bardziej niż burzy.",
+      intro: ["Przed każdym Zjazdem goniec Umarłych zapalał kamienie Nocnego Gościńca, który biegnie od kurhanów na szczyt Korony, żeby goście trafili na górę po ciemku. Bezgłowy Jeździec robi to i teraz. Nie pamięta, kto go wysłał, ale konia prowadzi bez pytania o drogę.", "Gromada Dzikiego Stada szuka na zboczach Korony wody, której na stepie już nie ma, i rozbiła obóz przy kamieniach. Na widok jeźdźca bez głowy chwyciła za rogi; trudno jej się dziwić. Kamienie to punkty kontrolne: utrzymaj ich więcej niż Stado przez kilka rund."],
       win: ["Kamienie świecą wzdłuż całego gościńca. Stary satyr podszedł do ostatniego z nich, popatrzył na jeźdźca i powiedział: „Babka mi o tobie śpiewała. Myślałem, że zmyśla”. Zagrał kawałek melodii i urwał w połowie. Dalej nie znał."],
       lose: ["Stado zgasiło kamienie i przepędziło jeźdźca. Jesteś szybki: zajmuj kamienie, których nikt nie pilnuje, zamiast walczyć o wszystkie naraz."],
       tier: 'expedition',
@@ -61,7 +61,7 @@ export const UNDEAD_CAMPAIGN: Campaign = {
       map: {
         id: "kampania-ostatnia-warta-2",
         name: "Kamienie Drogi",
-        summary: "Stary gościniec przez step; kamienie drogowe po obu stronach skał.",
+        summary: "Nocny Gościniec na północnym zboczu Korony; kamienie po obu stronach skał.",
         campaign: true,
         rows: [
           "...........",
@@ -84,7 +84,7 @@ export const UNDEAD_CAMPAIGN: Campaign = {
       balance: 7,
       title: "Dobre Chęci",
       tagline: "Przymierze przyszło dać umarłym wieczny odpoczynek. Nikt nie zapytał umarłych, czy go chcą.",
-      intro: ["Druidzi Przymierza usłyszeli dzwon i przybyli z pomocą. Arcydruid Sędziwój wyjaśnia to bardzo łagodnie: umarli cierpią, więc trzeba zgasić im latarnie i pozwolić zasnąć. „Robimy to dla waszego dobra” – mówi i nie czeka na odpowiedź.", "Latarniczka Mgieł staje przed wielką latarnią. Jeśli zgaśnie, umarli nie zasną, tylko zapomną, kim byli. Wytrwaj do końca. Osady za plecami dają złoto na nowych wartowników."],
+      intro: ["Druidzi Przymierza zobaczyli, że na kurhanach znów ktoś chodzi, i przybyli z pomocą. Arcydruid Sędziwój wyjaśnia to bardzo łagodnie: umarli cierpią, więc trzeba zgasić im latarnie i pozwolić zasnąć. „Robimy to dla waszego dobra” – mówi i nie czeka na odpowiedź.", "Latarniczka Mgieł staje przed Wielką Latarnią. Wie, że jeśli Płomień zgaśnie, umarli nie zasną, tylko zapomną, kim byli, a jego światło popłynie do tych, którzy zużywają więcej, choćby do Drzewa; tego druidzi nie mówią. Wytrwaj do końca. Osady za plecami dają złoto na nowych wartowników."],
       win: ["Przymierze odeszło, zasmucone taką niewdzięcznością. Został tylko jeden elf z poobijaną tarczą. „Czy wy naprawdę cierpicie?” – zapytał. „Tylko gdy pada” – odpowiedziała Latarniczka. Zasalutował i pobiegł za swoimi."],
       lose: ["Latarnia zgasła i Kapitan Warty zapomniał, po której stronie stoi. Przymierze przychodzi falami: między nimi lecz drużynę i dokupuj wartowników."],
       tier: 'kingdom',
@@ -95,7 +95,7 @@ export const UNDEAD_CAMPAIGN: Campaign = {
       map: {
         id: "kampania-ostatnia-warta-3",
         name: "Dobre Chęci",
-        summary: "Kurhany nad strumieniem; do wielkiej latarni prowadzą tylko dwa mosty.",
+        summary: "Kurhany nad strumieniem; do Wielkiej Latarni prowadzą tylko dwa mosty.",
         campaign: true,
         rows: [
           "......#......",
@@ -116,9 +116,9 @@ export const UNDEAD_CAMPAIGN: Campaign = {
     {
       id: "ksiega-gosci",
       title: "Księga Gości",
-      tagline: "W kaplicy na dnie zatoki leży księga wszystkich Zjazdów. Morze ją odsłoniło, a Bractwo jej pilnuje.",
-      intro: ["Król pamięta, że goście Zjazdu wpisywali się do księgi. Trzymano ją w kaplicy nad zatoką, zanim zatoka podeszła bliżej. Teraz morze się cofnęło i widać dach, dzwonniczkę i drzwi, a za nimi suchą posadzkę.", "Bractwo Przypływu uważa kaplicę za swoją, skoro tyle lat leżała w jego wodzie. Zdobądź Księgę Gości i donieś ją do swojej bazy."],
-      win: ["Atrament się nie rozpłynął. Na ostatniej stronie jest dziewięć podpisów z wszystkich krain i jeden pusty wiersz: „Horda”. Ktoś dopisał obok drobnym pismem: „Zaproszeni. Nie odpowiedzieli”."],
+      tagline: "W zalanej Kaplicy Gości leży księga wszystkich Zjazdów. Morze ją odsłoniło, a Bractwo jej pilnuje.",
+      intro: ["Król pamięta, że goście Zjazdu wpisywali się do księgi w Kaplicy Gości, nad Zatoką Gości u stóp Korony. Sto lat temu morze nagle podeszło wyżej i przykryło kaplicę; Król słyszał, że zawołało je Bractwo. Teraz morze się cofnęło i widać dach, dzwonniczkę i drzwi, a za nimi suchą posadzkę.", "Bractwo Przypływu uważa kaplicę za swoją, skoro tyle lat leżała w jego wodzie. Zdobądź Księgę Gości i donieś ją do swojej bazy."],
+      win: ["Atrament się nie rozpłynął. Na ostatniej stronie jest dziewięć podpisów i jeden pusty wiersz: „Horda”. Obok ktoś dopisał drobnym, starannym pismem: „Zaproszeni. Nie odpowiedzieli”."],
       lose: ["Trytoni zamknęli księgę w skrzyni z perłowym zamkiem. Nie wracaj przez otwarte dno: między ruinami łatwiej osłonić tego, kto niesie księgę."],
       tier: 'kingdom',
       objective: 'artifact',
@@ -128,7 +128,7 @@ export const UNDEAD_CAMPAIGN: Campaign = {
       map: {
         id: "kampania-ostatnia-warta-4",
         name: "Księga Gości",
-        summary: "Odsłonięte dno zatoki; kaplica między rafami, wąskie przejścia po obu stronach.",
+        summary: "Odsłonięte dno Zatoki Gości; kaplica między rafami, wąskie przejścia po obu stronach.",
         campaign: true,
         rows: [
           ".............",
@@ -151,7 +151,7 @@ export const UNDEAD_CAMPAIGN: Campaign = {
       balance: 2,
       title: "Gość w Piwnicy",
       tagline: "Coś pod kryptą zjada światło latarni. Klan też na to poluje, bo przez to stygną jego kuźnie.",
-      intro: ["Latarnie gasną po kolei, od piwnicy w górę. Bezgłowy Jeździec schodzi sprawdzić i słyszy mlaskanie. Pod kryptą urosła bestia, która żywi się światłem, i jest już większa od krypty.", "Krasnoludy Żelaznego Klanu przyszły tu własnym tunelem, po śladach gasnących pieców. Kto zada bestii ostatni cios, ten zabierze światło, które zjadła. Rozbuduj osadę, zbierz wartę i uderz w porę."],
+      intro: ["Latarnie gasną po kolei, od piwnicy w górę. Bezgłowy Jeździec schodzi sprawdzić i słyszy mlaskanie: pod kryptą urosła bestia, która żywi się światłem, i jest już większa od krypty. Lisz z biblioteki mówi, że takie bestie rodzą się tam, gdzie światło długo stoi zamknięte, i że nie ma pojęcia, kto by tu cokolwiek zamykał.", "Krasnoludy Żelaznego Klanu szukają ciepła dla stygnącej Kuźni i przyszły tu własnym tunelem, bo ich runy wyczuły pod kurhanami dużo światła. Kto zada bestii ostatni cios, ten zabierze światło, które zjadła. Rozbuduj osadę, zbierz wartę i uderz w porę."],
       win: ["Bestia pękła jak bańka, a światło wróciło do latarni. W jej legowisku leżą miski, podpisane i równo ustawione, a obok notatki: „Dzień 211. Je coraz chętniej”. Pismo jest drobne i staranne. Lisz z biblioteki mówi, że pierwszy raz je widzi."],
       lose: ["Krasnoludy zabrały światło do swoich pieców. Liczy się ostatni cios: poczekaj, aż bestia będzie osłabiona, ale nie za długo."],
       tier: 'economy',
@@ -185,8 +185,8 @@ export const UNDEAD_CAMPAIGN: Campaign = {
     {
       id: "rzepa-na-kurhanach",
       title: "Rzepa na Kurhanach",
-      tagline: "Horda osiedliła się na starych kurhanach. To jedyna ziemia, której nie zasypał popiół.",
-      intro: ["Na południowych kurhanach stoją chaty, a między nagrobkami rośnie rzepa. Horda uciekła tu przed popiołem, bo umarli nie zajmują dużo miejsca i nie skarżą się na hałas. Teraz się skarżą.", "Król Kurhanu potrzebuje południowych strażnic, żeby zapalić latarnie dla gości. Prosił trzy razy, na piśmie. Zajmij osady Hordy i utrzymaj je."],
+      tagline: "Horda osiedliła się na starych kurhanach. Mówi, że to jedyna ziemia w okolicy, której nie zasypał popiół.",
+      intro: ["Na zachodnich kurhanach, najbliżej popiołu, stoją chaty, a między nagrobkami rośnie rzepa. Horda uciekła tu przed popiołem, bo umarli nie zajmują dużo miejsca i nie skarżą się na hałas. Teraz się skarżą.", "Król Kurhanu potrzebuje tamtejszych strażnic, żeby zapalić latarnie dla gości. Prosił trzy razy, na piśmie. Zajmij osady Hordy i utrzymaj je."],
       win: ["Strażnice znów należą do Warty. Przy ostatniej chacie staje przed Królem mała goblinka z rzepą w rękach. „To dla pana” – mówi. „Za dziadka. Bo on tu leży, a pan go pilnował”. Król pierwszy raz od stuleci nie wie, jaka jest właściwa odpowiedź."],
       lose: ["Horda odbiła osady i zasiała więcej rzepy. Zdobytą osadę trzeba utrzymać: zostaw w niej załogę."],
       tier: 'economy',
@@ -198,7 +198,7 @@ export const UNDEAD_CAMPAIGN: Campaign = {
       map: {
         id: "kampania-ostatnia-warta-6",
         name: "Rzepa na Kurhanach",
-        summary: "Pola i kopce na południu; strażnice Hordy przy drogach.",
+        summary: "Pola i kopce na zachodnim skraju kurhanów; strażnice Hordy przy drogach.",
         campaign: true,
         rows: [
           "...............",
@@ -222,7 +222,7 @@ export const UNDEAD_CAMPAIGN: Campaign = {
       id: "lancuch-latarni",
       title: "Łańcuch Latarni",
       tagline: "Latarnie na wzgórzach mają wskazać ludom drogę na Zjazd. Klan gasi je jedną po drugiej.",
-      intro: ["Od kurhanów do kamiennego stołu biegnie łańcuch latarni. Gdy zapłoną wszystkie, widać je z każdej krainy. Ale każda pije światło z korzeni pod ziemią, a w halach Żelaznego Klanu robi się wtedy zimniej. Krasnoludy to policzyły, zważyły i zapisały.", "Latarniczka Mgieł najmuje w karczmie drugiego bohatera i uczy się czarów. Utrzymaj więcej latarni niż Klan przez kilka rund. Lisz radzi jej nie przejmować się krasnoludami. Radzi jej to trochę zbyt chętnie."],
+      intro: ["Od kurhanów do Kamiennego Stołu na szczycie Korony biegnie łańcuch latarni. Gdy zapłoną wszystkie, widać je z każdej krainy. Ale każda pije światło z korzeni pod ziemią, a w halach Żelaznego Klanu robi się wtedy zimniej. Krasnoludy to policzyły, zważyły i zapisały.", "Latarniczka Mgieł najmuje w karczmie drugiego bohatera i uczy się czarów. Utrzymaj więcej latarni niż Klan przez kilka rund. Lisz radzi jej nie przejmować się krasnoludami. Radzi jej to trochę zbyt chętnie."],
       win: ["Łańcuch płonie od kurhanów po horyzont. Matka Run patrzy na niego z progu zimnej hali i pyta Latarniczkę, czy naprawdę warto. „Nie wiem” – odpowiada Latarniczka. „Nikt już nie pamięta, po co to robimy”. Matka Run długo milczy. „To się dowiedzcie” – mówi."],
       lose: ["Klan zgasił latarnie i zamknął bramy. Masz dwóch bohaterów: jeden niech pilnuje środkowej latarni, drugi zajmuje te na skraju."],
       tier: 'realm',
@@ -256,9 +256,9 @@ export const UNDEAD_CAMPAIGN: Campaign = {
     {
       id: "pusty-stol",
       title: "Pusty Stół",
-      tagline: "Król Kurhanu czeka przy kamiennym stole. Zamiast gości przychodzi wojsko Przymierza.",
-      intro: ["Kamienny stół, dziesięć krzeseł, świeże obrusy. Król Kurhanu czekał trzy dni. Czwartego przyleciał poseł Złotego Smoka: Zjazdy nie są już potrzebne, bo Przymierze zajmie się światłem samo, „dla wszystkich”. Odłamki wokół stołu też zabierze, dla wszystkich.", "Wielka latarnia ledwo się tli, a bez niej Warta zapomni nawet, że czeka. Zbierz Odłamki, zbuduj Ołtarz Iskry i wznieś Relikt Warty, zanim Przymierze wzniesie swój. Teraz umiesz już zbudować Kurhan Wiecznej Warty: polegli wstaną sami."],
-      win: ["Relikt Warty rozbłysnął nad stołem i umarli jeden po drugim przypominają sobie imiona. Kapitan Warty śmieje się na głos: ma na imię Bogumił. Tylko po co tu stoją, tego wciąż nie pamięta nikt. Napis na stole, który to wyjaśniał, ktoś starannie zeskrobał."],
+      tagline: "Król Kurhanu czeka przy Kamiennym Stole na szczycie Korony. Zamiast gości przychodzi wojsko Przymierza.",
+      intro: ["Kamienny Stół, dziesięć krzeseł, świeże obrusy. Król Kurhanu czekał trzy dni. Czwartego przyleciał poseł Złotego Smoka: Zjazdy nie są już potrzebne, bo Przymierze zajmie się światłem samo, „dla wszystkich”. Odłamki wokół Stołu też zabierze, dla wszystkich.", "Płomień w Wielkiej Latarni ledwo się tli, a bez niego Warta zapomni nawet, że czeka. Zbierz Odłamki, zbuduj Ołtarz Iskry i wznieś Relikt: oddaj Odłamki Płomieniowi, zanim Przymierze odda je swojemu Drzewu. Teraz umiesz już zbudować Kurhan Wiecznej Warty: polegli wstaną sami."],
+      win: ["Płomień w Wielkiej Latarni buchnął i łańcuch latarni zapłonął od kurhanów aż po Stół. Umarli jeden po drugim przypominają sobie imiona; Kapitan Warty śmieje się na głos: ma na imię Bogumił. Tylko po co tu stoją, tego wciąż nie pamięta nikt: napis na Stole, który to wyjaśniał, ktoś starannie zeskrobał."],
       lose: ["Przymierze zabrało Odłamki i bardzo uprzejmie podziękowało. Noś Odłamki z drużyną, a nie samotnie, i zbuduj Kurhan Wiecznej Warty, zanim zaczną się duże bitwy."],
       tier: 'empire',
       objective: 'relic',
@@ -268,7 +268,7 @@ export const UNDEAD_CAMPAIGN: Campaign = {
       map: {
         id: "kampania-ostatnia-warta-8",
         name: "Pusty Stół",
-        summary: "Rozległe wrzosowiska wokół kamiennego stołu; Odłamki między kręgami.",
+        summary: "Szczyt Korony wokół Kamiennego Stołu, Kręgu i Źródła; Odłamki między skałami.",
         campaign: true,
         rows: [
           "...................",
@@ -284,9 +284,9 @@ export const UNDEAD_CAMPAIGN: Campaign = {
           "...................",
         ],
         story: [
-        { id: "pusty-stol-1", title: "Dziesięć krzeseł", text: "Król własnoręcznie odkurza krzesła. Przy każdym jest znak ludu. Krzesło z kłem stoi trochę dalej od stołu niż inne, jakby ktoś je kiedyś odsunął.", when: { round: 1 } },
+        { id: "pusty-stol-1", title: "Dziesięć krzeseł", text: "Król własnoręcznie odkurza krzesła. Przy każdym jest znak ludu. Krzesło z kłem stoi trochę dalej od Stołu niż inne, jakby ktoś je kiedyś odsunął.", when: { round: 1 } },
         { id: "pusty-stol-2", title: "Wskazówka", text: "Relikt wymaga Odłamków i Ołtarza Iskry w osadzie. Kurhan Wiecznej Warty podnosi poległych w trakcie bitwy: długie bitwy są po twojej stronie.", when: { round: 4 } },
-        { id: "pusty-stol-3", title: "Krąg za stołem", text: "Za stołem stoi kamienny krąg. Kapitan Warty liczy kamienie na głos, po jednym dla każdego ludu. Wychodzi mu jedenaście. Liczy jeszcze raz.", when: { enter: [6, 9] } },
+        { id: "pusty-stol-3", title: "Krąg za Stołem", text: "Za Stołem, przy Źródle, stoi kamienny krąg. Kapitan Warty liczy kamienie na głos: dziesięć. Potem liczy na palcach ludy, które pamięta: dziewięć. Liczy jeszcze raz. Wychodzi tak samo.", when: { enter: [6, 9] } },
         ],
       },
     },
