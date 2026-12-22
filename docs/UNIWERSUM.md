@@ -233,7 +233,7 @@ Codzienne zagadki Sfinksa dla Bastii w kampanii Cesarstwa to inne zagadki.
 
 Jeden kontynent otoczony morzem. Pośrodku **Korona Świata**, najwyższa góra; jedna nazwa dla wszystkich (bez „Korony Świtu”). Jej zbocza
 należą do różnych ludów, a szczyt do nikogo. Schemat: `docs/grafika/mapa_swiata.svg`, ilustracja bez napisów: `docs/grafika/mapa_swiata.webp`, z herbami i granicami: `docs/grafika/mapa_swiata_herby.webp`
-(wszystkie z jednego skryptu `scripts/assets/mapa_swiata.py`). Wolna Kompania nie ma ziemi: jej herb stoi przy Karczmie Pod Sową na Rozstajach.
+(wszystkie z jednego skryptu `scripts/assets/mapa_swiata.py`). Wolna Kompania nie ma Reliktu, ale ma własną małą krainę: Rozstaje między Hordą, pustynią i pasmem Klanu (decyzja autora 22.12).
 
 ```
                          DWÓR WIECZNEGO SZRONU (daleka północ, lodowce)
@@ -264,7 +264,7 @@ należą do różnych ludów, a szczyt do nikogo. Schemat: `docs/grafika/mapa_sw
 | **Pustynia** | południowy zachód | piramida z Lampą, oazy, Wielka Wydma z targiem, kręgi na granicy ze stepem |
 | **Puszcza** | południowy wschód, między stepem, dolinami Przymierza i morzem | Matecznik pod ziemią; uśpiony olbrzym na skraju |
 | **Morze i archipelag** | wschód | miasta Bractwa, rafy, zatopione miasto z Wielką Biblioteką przy dawnym brzegu, delta Wielkiej Rzeki |
-| **Rozstaje, Karczma Pod Sową** | południowo-zachodnie podnóże Korony, nad Wielką Rzeką | tu schodzą się drogi z Hordy, pustyni, stepu i przełęczy; za karczmą zarośnięta droga posłańców na ziemie Hordy; Zbójecki Wąwóz, krąg drogowy przy drodze |
+| **Rozstaje, Karczma Pod Sową** (ziemia Kompanii) | południowo-zachodnie podnóże Korony, nad Wielką Rzeką, między Hordą, pustynią i pasmem Klanu | tu schodzą się drogi z Hordy, pustyni, stepu i przełęczy; za karczmą zarośnięta droga posłańców na ziemie Hordy; Zbójecki Wąwóz, krąg drogowy przy drodze |
 | **Krater Iskry** | tylko nazwa mapy w grze | miejsce, gdzie jeden kawałek Iskry rozbił się w Odłamki; w powieści nie występuje |
 
 ## 11. Tajemnice
