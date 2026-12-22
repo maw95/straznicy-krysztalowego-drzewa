@@ -53,7 +53,8 @@ i pychy. Neutralni strażnicy (Cyklop, Gryf, Hydra) też nie są źli: „po pro
 
 ## 4. Zjazd: jak działało wyrównywanie
 
-**Kiedy.** Co sto lat, w najdłuższą noc roku. Lat pilnuje dzwon na kurhanach Umarłych: jesienią przed Zjazdem bije sam. Wtedy lud, który
+**Kiedy.** Co sto lat, w najdłuższą noc roku. Lat pilnuje dzwon na kurhanach Umarłych: wiosną roku Zjazdu bije sam, dziesięć razy, po jednym uderzeniu
+na każdy lud (stąd „ta wiosna” kampanii: dzwon bije, a Zjazd przypada na najdłuższą noc tego samego roku). Wtedy lud, który
 w tym stuleciu jest gospodarzem (gospodarze zmieniają się co Zjazd), pisze dziesięć zaproszeń ze swoją pieczęcią, a posłańcy roznoszą je
 do wszystkich ludów. Bez zaproszenia lud nie wie, którego roku jest Zjazd: mało kto liczy lata, a dzwonu nie słychać dalej niż za trzecim
 wzgórzem.
@@ -284,6 +285,25 @@ końca świata”; która z opowieści Bajdurki jest prawdziwa; dla kogo jest je
 W kanonie wszystkie dziesięć ludów napełnia swoje Relikty, a po każdym tej samej nocy coś gaśnie u sąsiada (jedno zdanie na końcu kampanii).
 Tak samo nazywamy rzeczy we wszystkich kampaniach: słownik w sekcji 2.
 
+### Uzupełnienia z kampanii (22.12)
+
+Szczegóły dopisane przy przepisywaniu kampanii; obowiązują jak reszta kanonu.
+
+- **Serce Lodowca pęka w Kuźni od żaru:** urosło w zimnie i nie znosi ognia. Klan bierze je za „wielki Odłamek lodowy”. W starej księdze Klanu
+  jest wpis sprzed tysiąca lat: druidzi zamówili u Klanu wykucie niszy w lodowcu o wymiarach Serca. W lodzie zostały odciski bosych stóp
+  i liście z gajów. Druidzi wzięli Serce, bo lodowiec z Sercem poił latem ich gaje.
+- **Odłamek w sercu Kolosa** pęka od nici klątwy (osobna sprawa niż Serce Lodowca). Kiedy Kolos pada, światło, które w nim było, rozsypuje się
+  wokół Góry jako Odłamki.
+- **Kamień Deszczu zostaje w wodopoju.** Stado stapia Kryształy Deszczu z Odłamkami na Ołtarzu przy Źródle, a światło spływa korzeniami do
+  Kamienia. Olbrzyma na skraju Puszczy usypiała zawsze przechodząca Wędrówka; sto lat temu Stado wróciło w milczeniu i nikt mu nie zaśpiewał.
+  Stado po stu latach suszy jest za małe, żeby jego tętent rozstąpił chmury: potrzebuje echa dawnej Wędrówki z Kryształowego Dzwonu.
+- **Rytuał przy młodym Drzewie** (Horda, scen. 1) działa według prawa 3: ogniska przy korzeniu zużywają światło, więc płynie ono do Hordy.
+- **Młode Drzewa** stoją w gajach Przymierza (zachodnie zbocze przy granicy z Hordą, południowe doliny); piją z tych samych korzeni co Drzewo
+  na szczycie, więc chorują razem z nim.
+- **Kraken** (Przymierze) przypłynął podziemną wodą za światłem sączącym się z odwiertów Klanu. **Gryf** (Bractwo) to dziki strażnik jeziora.
+- **Łza** wyjęta przez Przymierze z kaplicy jest prawie pusta; druidzi wierzą, że w pniu znów zacznie się dopełniać, i mają rację.
+- **Plakietka numer siedem:** posłaniec nr 7 po tamtej nocy poszedł nad morze i łowił ryby do końca życia; plakietkę oddało cofnięte morze.
+
 ## 13. Zasady pisania
 
 1. Najwyżej 2–3 zdania naraz na ekranie, reszta w Kronice.
@@ -297,7 +317,7 @@ Tak samo nazywamy rzeczy we wszystkich kampaniach: słownik w sekcji 2.
 ## 14. Plan
 
 - [x] Kanon świata przepisany po uwagach autora (22.12).
-- [x] Powieść przepisana według kanonu (22.12).
+- [x] Powieść przepisana według kanonu (22.12, wersja druga).
 - [x] Teksty dziesięciu kampanii frakcji zgodne z kanonem (22.12).
 - [ ] Kronika w grze: ludy, postacie, miejsca, odkrywane przez granie.
 - [ ] Lore w trakcie gry: cytaty na kartach i artefaktach, odzywki bohaterów zależne od przeciwnika.

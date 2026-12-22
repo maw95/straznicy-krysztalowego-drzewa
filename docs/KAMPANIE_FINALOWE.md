@@ -1,6 +1,6 @@
 # Kampanie finałowe: zwieńczenie historii
 
-Stan: 15.12.2026. **Zatwierdzone przez autora:** morał, Drużyna Latarni i Straż Reliktów, rola Złotego i Czarnego Smoka, dwie śmierci, przemiany bohaterów, wybory gracza i epilog ze slajdów (wzór: Fallout 1 i 2). Szczegóły wyborów i slajdów (sekcje 13–14) to szkic. Kanon świata: `UNIWERSUM.md`. Jak powstają kampanie: `KAMPANIA.md`.
+Stan: 15.12.2026, uzgodnione z nowym kanonem 22.12 (Relikty, dziesięć kamieni, Źródło na Koronie, zagadka Sfinksa, zwrotka Stada). **Zatwierdzone przez autora:** morał, Drużyna Latarni i Straż Reliktów, rola Złotego i Czarnego Smoka, dwie śmierci, przemiany bohaterów, wybory gracza i epilog ze slajdów (wzór: Fallout 1 i 2). Szczegóły wyborów i slajdów (sekcje 13–14) to szkic. Kanon świata: `UNIWERSUM.md`. Jak powstają kampanie: `KAMPANIA.md`.
 Dokument zdradza całe zakończenie.
 
 **Ustalone przez autora (15.12):** każda z 10 frakcji ma własną kampanię. Po ukończeniu wszystkich dziesięciu odblokowują się kolejno
@@ -46,23 +46,23 @@ Każda dokłada kawałek prawdy, którego potrzebuje finał. Nazwy robocze.
 | **Dwór Wiecznego Szronu** (napisana) | Skradzione Serce | Ktoś wyrąbał z lodowca Serce Lodowca i zima nie chce odejść ani przyjść. Marzanna idzie po nie na południe. | że Serce przed tysiącem lat zabrało Przymierze, a Klan wziął je od złodzieja |
 | **Pustynne Cesarstwo** (napisana) | Zagadka bez Odpowiedzi | Lampa Wezyra przygasa, a miraże zasłaniają oazy, których już nie ma. Bastia szuka prawdziwej wody. | że Sfinks wiedział o nadchodzącym nieszczęściu i milczał |
 | **Rój Puszczy** (napisana) | Szept Grzybni | Grzybnia rośnie tam, gdzie coś gaśnie, i nagle rośnie wszędzie. Rój boi się własnej siły. | koło krzywd: tylko Rój widzi korzenie z dołu i wie, że wszystko jest połączone |
-| **Wolna Kompania** (napisana) | Dług Posłańców | Wszyscy naraz wynajmują Kompanię, żeby kradła Odłamki wszystkim innym. Bajdurka liczy zyski, aż trafia do zamkniętej Skrytki przodków. | że leży tam list z pieczęcią liścia. Kampania kończy się, zanim ktoś go otworzy. |
+| **Wolna Kompania** (napisana) | Dług Posłańców | Wszyscy naraz wynajmują Kompanię, żeby kradła Odłamki wszystkim innym. Bajdurka liczy zyski, aż trafia do zamkniętej Skrytki przodków. | że za drzwiami z napisem „Przepraszamy” leży skrzynka. Kampania kończy się, zanim ktoś ją otworzy. |
 
 **Wątki podłożone w kampaniach, do których finał musi nawiązać:**
 
-- *Umarli:* pusty podpis Hordy w Księdze Gości; notatki Lisza o świetle dla jednego; Latarniczka blednie; obiecała Syrenie przeczytać wpis prababki; zeskrobany napis na stole.
+- *Umarli:* pusty podpis Hordy w Księdze Gości; notatki Lisza o świetle dla jednego; Latarniczka blednie; obiecała Syrenie przeczytać wpis prababki; dziesięć kamieni i dziewięć ludów; zeskrobany napis na stole.
 - *Szron:* ogr, który odkopał straż Jarla i powiedział „Zimno im było”; zasuszony liść w tronie; Złoty Smok się martwi i nikomu nie mówi czym; Król Jednorożców przyznaje, że znał prawdę.
 - *Cesarstwo:* Książę nasłał Bractwo na Lampę i odjechał z Gniewoszem (początek Straży Reliktów); zwój Sfinksa; Tan mówi „U nas zimno”.
 - *Rój:* koło krzywd narysowane w ziemi, którego nikt nie chce oglądać; pod wulkanem ktoś śni „Nie puścić”; szkic listu Sędziwoja o latarniach; „Dzień dobry” Jaromira.
-- *Kompania:* drzwi z napisem „Przepraszamy” i skrzynką w środku; plakietki posłańców; wilczyca „Czekaliśmy na list”; pięcioro młodych Borsuka; Kiełek i Rosa słuchają Bajdurki za beczkami (stąd znają historię w ostatniej scenie gry).
+- *Kompania:* drzwi z napisem „Przepraszamy” i skrzynką w środku; plakietki posłańców; wilczyca „Czekaliśmy na list”; pięcioro młodych Borsuka; Kiełek i Rosa słuchają Bajdurki za beczkami (stąd znają historię w ostatniej scenie gry); plakietka numer siedem; mchem zarośnięty znak na dziesiątym kamieniu.
 
 ## 3. Finał w skrócie
 
 | # | Kampania | Główne pytanie | Odpowiedź |
 |---|---|---|---|
 | I | **Szare Lato** | Dlaczego gaśnie, skoro wszyscy wygrali? | właśnie dlatego, że wszyscy wygrali |
-| II | **Nieotwarty List** | Kto zaczął? | nikt; prawda nie kończy wojny, tylko daje jej nowy powód |
-| III | **Pieśń Kamieni** | Co obiecali przodkowie? | nie pokój, tylko oddawanie |
+| II | **Nieotwarty List** | Kto zaczął? | wszyscy po trochu; prawda nie kończy wojny, tylko daje jej nowy powód |
+| III | **Pieśń Kamieni** | Co obiecali przodkowie? | nie pokój, tylko oddawanie, pytanie i miejsce dla następnych |
 | IV | **Wielkie Scalenie** | Czy można uratować wszystkich bez pytania ich o zdanie? | nie, nawet mając najlepsze chęci |
 | V | **Ostatni Zjazd** | Kto wyciągnie rękę pierwszy? | ci, po których nikt się tego nie spodziewał |
 
@@ -79,7 +79,7 @@ na dwie mieszane drużyny, a nie na dobre i złe ludy. Wszystkie te postacie: `U
 świeciły dzięki swoim kawałkom, więc gdy Smok je zabiera, wszędzie robi się ciemno. Arcydruid Sędziwój o tym wie i milczy. Smok naprawia błąd,
 gdy pierwszy raz pyta i słucha odpowiedzi. **Czarny Smok** przechodzi drogę odwrotną: uchodzi za potwora, a pierwszy oddaje to, co ukradł.
 
-**Szarość.** Miejsca, z których światło odeszło całkiem: trawa bez koloru, ptaki bez głosu, kamień bez cienia. Nie jest potworem
+**Szarość.** Skutek tego, że wszystkie ludy naraz zebrały Odłamki z ziem pomiędzy i napełniły nimi swoje Relikty (prawo 1: światła nie przybywa; prawo 3: płynie do najpełniejszych). Miejsca, z których światło odeszło całkiem: trawa bez koloru, ptaki bez głosu, kamień bez cienia. Nie jest potworem
 i nikogo nie ściga, po prostu zostaje tam, gdzie wszystko zabrano.
 
 ## 4. Kampania I: Szare Lato
@@ -90,12 +90,12 @@ Bohaterowie: Kompania, Rój, Umarli. Dziesięć Reliktów stoi, dziesięć ludó
 |---|---|---|---|---|---|
 | 1 | Święto Dziesięciu Świateł | Żbiczka Bajdurka | Klan | Artefakt | Na święcie Kompania kradnie dla zakładu jeden Odłamek. Tej nocy gaśnie wioska za miedzą. |
 | 2 | Wioska bez Koloru | Kruk Wieszczek | Cesarstwo | Kontrola | Pierwsza Szarość. Kruk nie widzi w niej żadnej przyszłości, ani złej, ani dobrej. |
-| 3 | Pod Korzeniami | Śniący Muchomor | Szron | Przetrwanie | Rój pokazuje Kompanii korzenie: światło płynie już tylko do dziesięciu miejsc. |
+| 3 | Pod Korzeniami | Śniący Muchomor | Szron | Przetrwanie | Rój pokazuje Kompanii korzenie: światło płynie już tylko do dziesięciu Reliktów, a ziemie pomiędzy nimi gasną, bo zabrano z nich Odłamki. |
 | 4 | Dzwon w Południe | Król Kurhanu | Przymierze | Kontrola | Umarli proszą, żeby oddać choć trochę. Wszyscy odmawiają. Wieczorem do ich ogniska dosiada się jeden wilkołak i pyta, jak pomóc. Tak powstaje Drużyna Latarni. |
-| 5 | Ten, Który Się Najadł | Chrząszcz Goliat | Stado | Boss | Bestia spod Reliktu jest wielka i nieszczęśliwa: od nadmiaru światła też się choruje. |
+| 5 | Ten, Który Się Najadł | Chrząszcz Goliat | Stado | Boss | Pod przepełnionym Reliktem światło stoi i dziczeje (prawo 5). Bestia jest wielka i nieszczęśliwa: od nadmiaru światła też się choruje. |
 | 6 | Straż Reliktu | Latarniczka Mgieł | Klan | Podbój | Klan zamyka bramy. Za murami kuźnie płoną tak mocno, że kowale mdleją. |
-| 7 | Skrytka | Borsuk Saper | Horda | Artefakt | Każdy chce zawartości Skrytki. Borsuk wynosi ją pierwszy: to tylko stary list. |
-| 8 | Pieczęć w Kształcie Liścia | Żbiczka Bajdurka | Przymierze | Relikt | Kompania mogłaby wznieść drugi Relikt. Bajdurka otwiera list: to zaproszenie dla Hordy sprzed stu lat. |
+| 7 | Skrytka | Borsuk Saper | Horda | Artefakt | Każdy chce zawartości skrzynki zza drzwi „Przepraszamy”. Borsuk wynosi ją pierwszy: to tylko stary list i plakietka numer siedem w Księdze Zleceń. |
+| 8 | Pieczęć w Kształcie Liścia | Żbiczka Bajdurka | Przymierze | Relikt | Kompania mogłaby napełnić drugi Relikt. Bajdurka otwiera list: to zaproszenie dla Hordy na ostatni Zjazd, z pieczęcią gospodarza, Przymierza. |
 
 **Zakończenie:** pierwszy raz w życiu Bajdurka nie wie, jak opowiedzieć historię, bo to prawda i dotyczy jej samej.
 
@@ -110,29 +110,29 @@ Bohaterowie: Horda i Przymierze, na zmianę. Gracz prowadzi obie strony tej same
 | 3 | Cena Przeprosin | Prastary Niedźwiedź | Kompania | Kontrola | Niedźwiedź szuka posłańców, żeby ich ukarać. Znajduje przestraszonych prawnuków i Zajęczycę Zielarkę, która leczy rannych z obu stron. |
 | 4 | Rachunek za Głód | Ogr Żelazna Pięść | Przymierze | Podbój | Horda bierze, co jej się należy. Ogr rozbija bramę i widzi głodne źrebięta. Teraz on jest tym, który zabrał. |
 | 5 | Kryształy po Raz Drugi | Władca Wilkołaków | Przymierze | Kryształy | Wataha znów stoi przy Drzewie. Rytuał się udaje, a Władca sam przerywa go w połowie. Gniewosz nazywa go zdrajcą, Król Jednorożców podaje mu wodę. |
-| 6 | Pod Wulkanem | Czarny Smok | Klan | Boss | Smok wraca do jaskini po resztę Łzy i musi pokonać to, co wyśnił przez sto lat. |
+| 6 | Pod Wulkanem | Czarny Smok | Klan | Boss | Smok wraca pod wulkan. Żar jest pełny i spokojny, ale przez sto lat trzymania odpadło od niego to, co najbardziej dzikie, i czeka w jaskini: Smok musi pokonać to, co wyśnił. |
 | 7 | Dwa Smoki | Złoty Smok | Horda | Kontrola | Stare rodzeństwo spotyka się pod Koroną. Złoty pyta „dlaczego?”, a Czarny po raz pierwszy odpowiada. |
-| 8 | Ostatnia Kropla | Czarny Smok | Przymierze | Relikt | Czarny Smok oddaje Drzewu Łzę. Traci ogień, a wulkany gasną na dobre. |
+| 8 | Ostatnia Kropla | Czarny Smok | Przymierze | Relikt | Czarny Smok przez sto lat pił Łzę, żeby mieć siłę trzymać Żar; jej światło jest w nim. Oddaje je Drzewu, do ostatniej kropli. Traci ogień, a wulkany, przy pełnym Żarze, gasną na dobre. |
 
 **Zakończenie:** jeden liść na Drzewie zielenieje. Nikt nie wygrał, a pierwszy raz od stu lat coś nie zgasło. Złoty Smok wyciąga
 z tego własny wniosek: skoro jedna kropla tyle dała, trzeba zebrać wszystko.
 
 ## 6. Kampania III: Pieśń Kamieni
 
-Bohaterowie: Stado, Cesarstwo, Umarli. Trzeba odtworzyć Przysięgę: pół znają satyrowie, resztę znają ci, którzy wolą milczeć.
+Bohaterowie: Stado, Cesarstwo, Umarli. Trzeba odtworzyć Przysięgę. Pierwsze słowa refrenu zna każde dziecko, swoje zwrotki pamiętają długowieczni (elfy, smoki, umarli, Sfinks), zwrotka Stada przepadła, a pełny zapis schował Lisz.
 
 | # | Scenariusz | Bohater | Wróg | Cel | Co się dzieje |
 |---|---|---|---|---|---|
-| 1 | Druga Zwrotka | Satyr Rogogłos | Rój | Kontrola | Pieśń urywa się w połowie. Kręgi odpowiadają, ale porosła je grzybnia. |
-| 2 | Suche Półki | Dżin Wezyr | Bractwo | Artefakt | W Zatopionej Bibliotece ocalała jedna księga. Karta z Przysięgą jest wydarta. |
-| 3 | Pytanie do Sfinksa | Bastia Cienista | Cesarstwo | Boss | Sfinks odpowie temu, kto go pokona. Wyznaje: „zadałem zagadkę, bo bałem się, że nikt nie posłucha ostrzeżenia”. |
-| 4 | Ci, Którzy Odeszli | Wielki Tur | Szron | Przetrwanie | Tur prowadzi Stado przez śnieg z powrotem tam, skąd przodkowie uciekli przed kłótnią. |
+| 1 | Zgubiona Zwrotka | Satyr Rogogłos | Rój | Kontrola | Satyr szuka zwrotki Stada w kręgach drogowych, bo przy nich starszyzna kiedyś ćwiczyła. Porosła je grzybnia, a Rój pilnuje jej, bo tylko ona trzyma wilgoć na stepie. |
+| 2 | Księga Gości | Dżin Wezyr | Bractwo | Artefakt | Morze znów odsłania Kaplicę Gości nad Zatoką. Na pierwszej karcie Księgi Gości spisywano Przysięgę. Karta jest wydarta, równo i starannie. |
+| 3 | Pytanie do Sfinksa | Bastia Cienista | Cesarstwo | Boss | Sfinks odpowie temu, kto go pokona. Wyznaje: „zadałem zagadkę, bo bałem się, że nikt nie posłucha ostrzeżenia”. Odpowiedź brzmi „światło”, a Sfinks pamięta zwrotkę Cesarstwa. |
+| 4 | Ci, Którzy Odeszli | Wielki Tur | Szron | Przetrwanie | Tur prowadzi Stado przez śnieg na szczyt, do Kręgu, z którego starszyzna wyszła przed stu laty. Przy kamieniu z kopytem rozumie, za co się wstydził, nie wiedząc dlaczego. |
 | 5 | Nocny Gościniec | Bezgłowy Jeździec | Horda | Artefakt | Jeździec był gońcem Zjazdu. Nie szuka głowy, szuka wydartej karty. |
 | 6 | Miraż Pokoju | Królowa Skorpionów | Klan | Podbój | Królowa odsłania miraże i pokazuje, jak mało zostało wody. Wielbłądzi Książę sprzedawał tę prawdę wrogom po kropli. |
-| 7 | Dziesięć Kamieni | Pędziwiatr | Przymierze | Kontrola | W każdym kręgu stoi dziesięć kamieni, a ludów z cudami jest dziewięć. Dziesiąty ma znak drogi: to kamień posłańców, przodków Kompanii. |
-| 8 | Cała Pieśń | Król Kurhanu | Przymierze | Relikt | Przysięga brzmi: „Co weźmiesz, oddasz. Zanim osądzisz, zapytaj”. Lisz znał te słowa od wieków i ukrywał je przed własnym królem. |
+| 7 | Dziesięć Kamieni | Pędziwiatr | Przymierze | Kontrola | W każdym kręgu stoi dziesięć kamieni, a ludów z Reliktami jest dziewięć. Dziesiąty ma znak torby i skrzydła: to kamień posłańców, przodków Kompanii. |
+| 8 | Cała Pieśń | Król Kurhanu | Przymierze | Relikt | Lisz ma wydartą kartę: refren i wszystkie dziesięć zwrotek, także zwrotkę Stada. Refren brzmi: „Co weźmiesz, oddasz. Zanim osądzisz, zapytaj. Zostaw miejsce dla tego, kto przyjdzie”. Lisz ukrył go, bo trzeci wers każe umarłym kiedyś ustąpić żywym. |
 
-**Zakończenie:** Zjazd musi odbyć się w najbliższą Najdłuższą Noc, a ta jest za kilka tygodni. Do każdego ludu ruszają posłańcy, tym razem po dwóch. Do Złotego Smoka
+**Zakończenie:** Zjazd musi odbyć się w najbliższą Najdłuższą Noc, a ta jest za kilka tygodni. Gospodarzem jest tym razem Horda: zaproszenia mają pieczęć z kłem. Do każdego ludu ruszają posłańcy z Kompanii, tym razem po dwóch. Do Złotego Smoka
 też docierają. Odpowiada: „Nie trzeba już się dzielić. Przyniosę wam jedną Iskrę”.
 
 ## 7. Kampania IV: Wielkie Scalenie
@@ -141,16 +141,16 @@ Bohaterowie: Klan, Szron, Bractwo. Złoty Smok zbiera Relikty. Jedni oddają mu 
 
 | # | Scenariusz | Bohater | Wróg | Cel | Co się dzieje |
 |---|---|---|---|---|---|
-| 1 | Dar dla Wszystkich | Tan Żelaznobrody | Przymierze | Kontrola | Smok prosi o Relikt Kuźni. Tan liczy, waży i pierwszy raz rachunek mu się nie zgadza. |
-| 2 | Morze pod Strażą | Król Trytonów | Przymierze | Przetrwanie | Bractwo oddało Relikt dobrowolnie. Teraz morze słucha Smoka, a nie księżyca. |
+| 1 | Dar dla Wszystkich | Tan Żelaznobrody | Przymierze | Kontrola | Smok prosi o ogień Kuźni. Tan liczy, waży i pierwszy raz rachunek mu się nie zgadza. |
+| 2 | Morze pod Strażą | Król Trytonów | Przymierze | Przetrwanie | Bractwo oddało Perłę Matkę dobrowolnie. Teraz morze słucha Smoka i nie pamięta, gdzie jest jego brzeg. |
 | 3 | Zima na Żądanie | Marzanna | Horda | Artefakt | Serce Lodowca krąży z rąk do rąk. Marzanna mogłaby je zatrzymać i zamrozić świat w bezpiecznym pokoju. |
-| 4 | Próba Scalenia | Matka Run | Cesarstwo | Boss | Matka Run łączy na próbę dwa Odłamki i oba cuda gasną. Ostrzega Smoka, ale list przechwytuje Arcydruid Sędziwój. |
+| 4 | Próba Scalenia | Matka Run | Cesarstwo | Boss | Matka Run łączy na próbę światło dwóch Reliktów i obie krainy gasną. Ostrzega Smoka, ale list przechwytuje Arcydruid Sędziwój. |
 | 5 | Bunt Uczciwych | Jarl Szronu | Przymierze | Podbój | Król Jednorożców otwiera bramę od środka i wpuszcza „wrogów”. Wychodzi na jaw, że Arcydruid Sędziwój od początku wiedział, kogo zgaszą latarnie i Scalenie. |
 | 6 | Pieśń bez Echa | Koralowy Żmij | Stado | Kontrola | Tam, skąd Smok zabrał światło, jest cicho. Żmij i satyrowie, dawni wrogowie, śpiewają razem, żeby ktokolwiek ich usłyszał. |
-| 7 | Ostatni Wolny Relikt | Ryś Śnieżny | Przymierze | Artefakt | Ryś ucieka z ostatnim Reliktem przez całą mapę. Straż zna każdą jego kryjówkę: zdradził je Borsuk Saper, bo grożono jego bliskim. |
+| 7 | Ostatni Wolny Relikt | Ryś Śnieżny | Przymierze | Artefakt | Ryś ucieka z nowym Sercem Lodowca, ostatnim Reliktem, który da się unieść, przez całą mapę. Straż zna każdą jego kryjówkę: zdradził je Borsuk Saper, bo grożono jego bliskim. |
 | 8 | Korona Jednej Iskry | Strażniczka Przełęczy | Przymierze | Relikt | Strażniczka broni ścieżki, jak zawsze. Tym razem wygrana bitwa nie wystarcza: Smok scala Iskrę. |
 
-**Zakończenie:** Iskra jest znowu jedna, cała i piękna. W tej samej chwili gasną Drzewo, Kuźnia, Źródło i Perła.
+**Zakończenie:** Iskra jest znowu jedna, cała i piękna. Światło wszystkich Reliktów jest w niej zamknięte (prawo 4), więc korzenie ciemnieją. W tej samej chwili gasną Drzewo, Kuźnia i Perła, a Źródło na Koronie przestaje bić, bo woda idzie za światłem.
 Zapada Najdłuższa Noc. Złoty Smok patrzy w ciemność i nie rozumie: przecież zrobił to dla wszystkich.
 
 ## 8. Kampania V: Ostatni Zjazd
@@ -162,25 +162,27 @@ W każdym scenariuszu prowadzi ktoś inny, a pomaga mu ktoś, kto dawniej był j
 | 1 | Latarnia | Latarniczka Mgieł | Szron | Przetrwanie | Jedyne światło świata to płomyk umarłych. Prowadzi idących do Źródła. |
 | 2 | Pierwsza Gościna | Władca Wilkołaków | Horda | Kontrola | Wataha przyjmuje pod dach uchodźców z Przymierza. Wódz Gniewosz przychodzi ich wyrzucić. Wilkołaki stają przeciw swoim. |
 | 3 | Drogą Pod Ziemią | Królowa Modliszek | Cesarstwo | Artefakt | Rój przeprowadza dawnych wrogów własnymi korytarzami. Królowa czekała całe życie, aż ktoś się zachwieje, i pierwszy raz podaje takiemu łapę. |
-| 4 | Bród | Sefiran Plamisty | Stado | Kontrola | Bractwo odsłania zatopione brody. Płanetnik grozi powodzią, jeśli nikt mu nie zapłaci. Drogę przez wodę zna dwoje dzieci: wilczę i źrebię. Sefiran, który zawsze uciekał, zostaje na brodzie, aż przejdą wszyscy. |
+| 4 | Bród | Sefiran Plamisty | Stado | Kontrola | Bractwo cofa morze i odsłania brody na Wielkiej Rzece, zatopione sto lat temu. Płanetnik grozi powodzią, jeśli nikt mu nie zapłaci. Drogę przez wodę zna dwoje dzieci: wilczę i źrebię. Sefiran, który zawsze uciekał, zostaje na brodzie, aż przejdą wszyscy. |
 | 5 | Most z Tarcz | Tan Żelaznobrody | Horda | Boss | Bestia Najdłuższej Nocy przecina drogę. Klan staje murem, żeby inni przeszli. W ciemności Latarniczka oddaje swój płomyk, żeby widzieli drogę, i sama gaśnie. |
 | 6 | Ci, Którzy Nie Przyszli | Żbiczka Bajdurka | Przymierze | Podbój | W ostatniej twierdzy siedzą razem Sędziwój, Gniewosz, Lisz i Książę: ci, którzy straszyli ludy sobą nawzajem, od dawna jedzą przy jednym stole. Bajdurka opowiada o tym wszystkim na głos. |
 | 7 | Rozmowa na Szczycie | Czarny Smok | Przymierze | Boss | Czarny Smok, już bez ognia, zatrzymuje Złotego i zadaje mu jedno pytanie: „Zapytałeś ich?”. |
-| 8 | Pęknięcie | Złoty Smok | Straże Reliktów | Relikt | Złoty Smok schodzi do ludów i pierwszy raz pyta, czego im trzeba. Potem niesie Iskrę do Źródła, żeby ją rozbić i oddać każdemu jego światło. Straż próbuje mu ją odebrać, a Czarny Smok zasłania go sobą i ginie. |
+| 8 | Pęknięcie | Złoty Smok | Straże Reliktów | Relikt | Złoty Smok schodzi do ludów i pierwszy raz pyta, czego im trzeba. Potem niesie Iskrę do Źródła, do Kręgu, żeby ją rozbić w czasie pieśni i oddać każdemu jego światło. Straż próbuje mu ją odebrać, a Czarny Smok zasłania go sobą i ginie. |
 
 ### Zakończenie całej historii
 
 Złoty Smok ma w łapach wszystko, czego pragnął: Iskrę bez jednej rysy. Wokół stoją ci, dla których ją skleił, i marzną. Kładzie Iskrę
 na kamieniu i uderza, dokładnie tak, jak sto lat temu Czarny Smok uderzył w Drzewo.
 
-Iskra pęka. Nie na dziesięć kawałków, tylko na tyle, że nikt nie potrafi ich policzyć. Każdy z ludów bierze jeden i od razu
-podaje go sąsiadowi, bo tak brzmi Przysięga. Drzewo już nie świeci najjaśniej ze wszystkiego. Za to świeci wszystko po trochu.
+Wszystkie ludy zgasiły ognie, bo i tak było ciemno, a na horyzoncie płonie dziesięć ognisk posłańców. Śpiewa dziesięć ludów, ze zwrotką
+Stada i zwrotką Hordy. Iskra pęka w czasie pieśni: światło Reliktów wraca korzeniami do każdego po równo, a reszta rozsypuje się w Odłamki,
+tyle, że nikt nie potrafi ich policzyć. Każdy lud bierze garść i zanosi do ziem pomiędzy, do sąsiada, tam, gdzie jest Szarość, bo tak brzmi
+Przysięga. Drzewo już nie świeci najjaśniej ze wszystkiego. Za to świeci wszystko po trochu, a Źródło znów bije.
 
 Nie wszyscy się zmieniają. Gniewosz pyta tylko, kiedy następna wojna, a Sędziwój do końca twierdzi, że miał słuszność. Co się z nimi stanie, decyduje gracz (sekcja 13). Ale nikt już
 za nimi nie idzie.
 
-Umarli zdejmują hełmy i pierwszy raz kładą się spać. Horda sieje. Wolna Kompania dostaje własny okruch i po namyśle oddaje go pierwszemu
-przechodniowi. Jedenasty kamień w kręgu zostaje pusty: jest dla tego, kto jeszcze nie przyszedł.
+Umarli zdejmują hełmy i pierwszy raz kładą się spać. Horda sieje. Wolna Kompania dostaje własną garść Odłamków i po namyśle zanosi ją do
+wioski za miedzą, tej, która zgasła pierwsza. Ludy stawiają w Kręgu jedenasty kamień, gładki, bez znaku: jest dla tego, kto jeszcze nie przyszedł.
 
 Potem gra pokazuje epilog: slajdy zależne od wyborów gracza (sekcja 14). Ostatni jest zawsze ten sam: dorosły wilkołak i dorosły
 jednorożec opowiadają tę historię swoim dzieciom. Jedno z nich pyta, kto w takim razie rozbił Iskrę za pierwszym razem.
@@ -195,7 +197,7 @@ jednorożec opowiadają tę historię swoim dzieciom. Jedno z nich pyta, kto w t
 
 - Złoty Smok w każdym tekście mówi „dla wszystkich” i nigdy „dla nas”.
 - W każdej kampanii frakcji jest jedna scena, w której pomaga ktoś z „wrogiego” ludu, i jedna, w której szkodzi ktoś ze „swoich”.
-- W kamiennych kręgach stoi o jeden kamień za dużo, ze znakiem drogi (notatka na mapie, bez komentarza; to kamień posłańców, `UNIWERSUM.md` sekcja 3).
+- W kamiennych kręgach stoi dziesięć kamieni, a ludów z Reliktami jest dziewięć; dziesiąty ma znak torby i skrzydła, którego nikt nie zna (notatka na mapie, bez komentarza; to kamień posłańców, `UNIWERSUM.md`). Jedenasty kamień pojawia się dopiero w finale.
 - Po każdym wzniesionym Relikcie coś gaśnie u sąsiada: jedno zdanie w epilogu kampanii.
 - Wolna Kompania żartuje z „listu, którego nikt nie otworzył”.
 - Bezgłowy Jeździec „wcale nie szuka głowy” (już jest w grze).
@@ -252,9 +254,10 @@ poddaje, ale nikogo nie słucha, a Władca po każdej odmowie pyta dlaczego i pr
 
 **Nie zmieniają się:** Arcydruid Sędziwój (nie żałuje do końca) i Wódz Gniewosz.
 
-**Tajemnica Czarnego Smoka.** Ukradł Łzę w gniewie, ale użył jej, żeby zamknąć w sobie ogień wulkanu i ochronić Hordę. Spał, bo go trzymał.
-Gdy Łza się kończyła, ogień zaczął uciekać i Horda uznała, że to sen Smoka budzi wulkany. Nikomu nie powiedział prawdy.
-Świat poznaje ją dopiero po jego śmierci. Do poprawy przy okazji: kampania Hordy, rozdział 6, powinna mówić „Horda wierzy, że to jego sen…”.
+**Tajemnica Czarnego Smoka.** Ukradł Łzę w gniewie, ale użył jej, żeby utrzymać Żar: odcięty od pieśni Żar dziczał (prawo 5) i chciał się wyrwać spod wulkanu. Smok
+leżał na nim i pił Łzę, żeby mieć siłę go trzymać („Nie puścić”). Spał, bo trzymał. Gdy Łza się skończyła, ogień zaczął uciekać i Horda
+uznała, że to sen Smoka budzi wulkany. Nikomu nie powiedział prawdy. Świat poznaje ją dopiero po jego śmierci. Kampania Hordy mówi już
+„Horda wierzy, że to jego sen…” (22.12).
 
 **Dwie śmierci i ani jednej więcej:** Latarniczka Mgieł (V.5, spokojne pożegnanie) i Czarny Smok (V.8, zasłania brata sobą).
 
@@ -292,7 +295,7 @@ Skutki wracają dwa razy: w ostatniej bitwie (uratowani przychodzą z pomocą) i
 | Cesarstwo | Spragnieni pytają o prawdziwą oazę. | pokazać drogę | sprzedać im mapę |
 | Rój | Wioska boi się grzybni, która leczy jej pola. | wycofać się i poczekać na zaproszenie | rosnąć dalej, dla ich dobra |
 | Kompania | Skradziony Odłamek ogrzewał szpital. | oddać go | sprzedać |
-| Finał I | Ostatni ciepły okruch starczy dla jednej wioski. | dać go obcym | dać swoim |
+| Finał I | Ostatni ciepły Odłamek starczy dla jednej wioski. | dać go obcym | dać swoim |
 | Finał II | Wataha schwytała tego, kto ją skrzywdził. | puścić go | osądzić po swojemu |
 | Finał III | Wiadomo już, kto ukrył Przysięgę. | ogłosić prawdę, choć zawstydzi sojuszników | przemilczeć ją dla zgody |
 | Finał IV | Borsuk wraca i prosi o wybaczenie. | przyjąć go | odprawić |
@@ -307,7 +310,7 @@ Slajdy z dwoma ludami składają się z dwóch niezależnych zdań, więc nie tr
 
 | # | Slajd | Zależy od | Wersja A (przykład) | Wersja B (przykład) |
 |---|---|---|---|---|
-| 1 | Pęknięcie | stały | Iskra pękła i każdy podał swój okruch sąsiadowi. | |
+| 1 | Pęknięcie | stały | Iskra pękła w czasie pieśni i każdy zaniósł swoją garść Odłamków sąsiadowi. | |
 | 2 | Gaje | Przymierze, Finał III | Pod Drzewem śpią dziś wilczęta. Nikt już nie liczy, czyje. | Drzewo odżyło. Za rzeką ktoś do dziś pamięta, że go odesłano. |
 | 3 | Popielne pola | Horda, Finał II | Pierwszy chleb Hordy upiekł kupiec, któremu kiedyś zostawiono połowę zboża. | Horda ma pola, ale statki omijają jej port. |
 | 4 | Step i morze | Stado, Bractwo | Co wiosnę Bractwo wytycza Stadu bród kolorowymi muszlami. | Woda jest, brody są, ale każdy przechodzi sam. |
