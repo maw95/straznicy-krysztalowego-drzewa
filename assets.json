@@ -13430,6 +13430,18 @@
       "data": "2026-12-22",
       "ai": false,
       "licencja": "SIL Open Font License 1.1 (scripts/assets/fonts/OFL-EagleLake.txt)"
+    },
+    {
+      "id": "font_ksiegi_swiata",
+      "pliki": [
+        "scripts/assets/fonts/EBGaramond.ttf",
+        "scripts/assets/fonts/EBGaramond-Italic.ttf"
+      ],
+      "typ": "font tekstu w PDF z opisem świata i powieścią (scripts/docs/ksiega_pdf.py)",
+      "narzedzie": "Google Fonts (github.com/google/fonts)",
+      "data": "2026-12-22",
+      "ai": false,
+      "licencja": "SIL Open Font License 1.1 (scripts/assets/fonts/OFL-EBGaramond.txt)"
     }
   ]
 }
