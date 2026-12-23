@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Kampanie finału i epilog mają własne malowane obrazy: 25 nowych scen, od nocy dziesięciu świateł nad Koroną po nasiono, które kiełkuje przy brodzie.":
+    "The finale campaigns and the epilogue have their own painted pictures: 25 new scenes, from the night of ten lights over the Crown to the seed sprouting by the ford.",
   "Pierwsze rozmowy postaci w trakcie gry są w kampaniach Korzenie Świtu i Głód Popiołu: po dwie w każdym scenariuszu, w tym jedna po pokonaniu bohatera wroga.":
     "The first conversations of characters during a game are in the campaigns Roots of Dawn and Hunger of Ash: two in every scenario, one of them after the enemy hero is defeated.",
   "Finał historii: pięć nowych kampanii po osiem scenariuszy (Szare Lato, Nieotwarty List, Pieśń Kamieni, Wielkie Scalenie, Ostatni Zjazd), otwieranych po wygraniu dziesięciu kampanii frakcji. Prowadzą je na zmianę bohaterowie wszystkich frakcji, w ostatniej bitwie pomagają ci, którym wcześniej pomogłeś, a historię zamyka epilog z dziesięciu slajdów zależny od wszystkich decyzji gracza.":

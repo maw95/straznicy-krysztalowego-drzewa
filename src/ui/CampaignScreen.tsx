@@ -27,9 +27,12 @@ const LEVEL_ANIMAL: Record<string, LevelIconKind> = { kids: 'rabbit', normal: 'w
 const newSeed = () => Math.floor(Math.random() * 1e6);
 
 /** The slides with a picture of their own: public/assets/ui/kampanie/<campaign id>-<opening | closing | scenario id>.webp. Add the name here with the file. */
-const SLIDE_ART = new Set<string>(
-  ['korzenie-switu', 'glod-popiolu', 'wielka-wedrowka', 'ostatnia-kuznia', 'piesn-glebin', 'ostatnia-warta', 'skradzione-serce', 'zagadka-bez-odpowiedzi', 'szept-grzybni', 'dlug-poslancow'].flatMap((id) => [`${id}-opening`, `${id}-closing`]),
-);
+const SLIDE_ART = new Set<string>([
+  ...['korzenie-switu', 'glod-popiolu', 'wielka-wedrowka', 'ostatnia-kuznia', 'piesn-glebin', 'ostatnia-warta', 'skradzione-serce', 'zagadka-bez-odpowiedzi', 'szept-grzybni', 'dlug-poslancow'].flatMap((id) => [`${id}-opening`, `${id}-closing`]),
+  // The finale: a turning point in each campaign as well, and the ten slides of the epilogue.
+  ...Object.entries({ 'szare-lato': 'ktory-sie-najadl', 'nieotwarty-list': 'ostatnia-kropla', 'piesn-kamieni': 'cala-piesn', 'wielkie-scalenie': 'bunt-uczciwych', 'ostatni-zjazd': 'ktorzy-nie-przyszli' }).flatMap(([id, turn]) => [`${id}-opening`, `${id}-${turn}`, `${id}-closing`]),
+  ...['pekniecie', 'gaje', 'pola', 'step-i-morze', 'gora-i-lodowiec', 'oazy', 'pod-ziemia', 'kompania', 'dwa-smoki', 'nasiono'].map((id) => `ostatni-zjazd-epilog-${id}`),
+]);
 
 /** The campaign's picture in the menu and on its screen: its opening slide, or the land of its faction until that is painted. */
 const campaignPicture = (c: Campaign): string => (SLIDE_ART.has(`${c.id}-opening`) ? `ui/kampanie/${c.id}-opening.webp` : landPicture(c.faction));
