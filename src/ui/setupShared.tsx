@@ -129,10 +129,10 @@ export const SEAT_TINT: Record<TeamId | FactionId | 'random', string> = {
   fourth: 'linear-gradient(100deg, rgba(92, 52, 138, 0.62), rgba(38, 20, 62, 0.58))',
   // Dzikie Stado: ochre and straw.
   herds: 'linear-gradient(100deg, rgba(176, 136, 48, 0.62), rgba(84, 60, 18, 0.58))',
-  // Królestwo Umarłych: ash green.
   // Żelazny Klan: steel and brass.
   clans: 'linear-gradient(100deg, rgba(112, 120, 134, 0.62), rgba(46, 50, 60, 0.58))',
-  undead: 'linear-gradient(100deg, rgba(112, 128, 104, 0.62), rgba(46, 56, 44, 0.58))',
+  // Królestwo Umarłych: graphite, nearly black.
+  undead: 'linear-gradient(100deg, rgba(62, 65, 72, 0.72), rgba(20, 21, 25, 0.68))',
   // Dwór Wiecznego Szronu: pearl white and ice (the UI may be pale blue, the figures may not).
   frost: 'linear-gradient(100deg, rgba(160, 196, 220, 0.62), rgba(58, 80, 96, 0.58))',
   // Wolna Kompania: rusty orange and leather.

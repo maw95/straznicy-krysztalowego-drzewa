@@ -9,7 +9,7 @@ złoto (ramka herbu, ciernie na rewersie, godło) zostaje złote u wszystkich. H
 | Przymierze Świtu (`dawn`) | szmaragdowa zieleń | `#2F8F4E` | tabela w FRAKCJE_PROPOZYCJE.md |
 | Mroczna Horda (`horde`) | karmazyn | `#B22234` | j.w. (bordo), rozjaśnione |
 | Dzikie Stado (`herds`) | ochra / bursztyn | `#D08A2E` | j.w. |
-| Królestwo Umarłych (`undead`) | popielata zieleń | `#7F9C7A` | j.w. |
+| Królestwo Umarłych (`undead`) | grafit, prawie czerń | `#3A3A3E` | decyzja autora 23.12 (jak sztandary na murze osady); wcześniej popielata zieleń |
 | Żelazny Klan (`clans`) | stal | `#7C8896` | j.w. („stal / miedź”: miedź tylko na ramkach kart) |
 | Wolna Kompania (`free`) | burgund | `#6B1A33` | decyzja autora 26.11 (docs/frakcje/free.md) |
 | Dwór Wiecznego Szronu (`frost`) | perła / srebro | `#C9D6E2` | j.w. („biel / lodowy błękit”, lód nigdy niebieski w figurach) |
@@ -23,10 +23,10 @@ złoto (ramka herbu, ciernie na rewersie, godło) zostaje złote u wszystkich. H
   młot na kowadle, bez pierścienia run, wyśrodkowany). Skrypt: `scripts/assets/crests_barwy.py --frames` (poprawia też herby w rogach ramek kart).
 - Rewersy kafelków (`tiles/back_<id>.jpg`): układ jak u Hordy, godło wprost na polu, bez medalionu. Skrypt: `scripts/assets/rewersy_kafelkow.py`.
   Przymierze i Horda mają własne, ręcznie wybrane rewersy i skrypt ich nie rusza.
-- Herb Królestwa Umarłych (17.12, od nowa): złoty kurhan z kamiennym wejściem i wiszącą latarnią na popielatozielonej tkaninie; całe godło jest złote
+- Herb Królestwa Umarłych (17.12, od nowa): złoty kurhan z kamiennym wejściem i wiszącą latarnią na grafitowej tkaninie (do 23.12 popielatozielonej); całe godło jest złote
   (poprzedni miał zielony płomień, brązowe kamienie i czarną tkaninę). Kurhan i latarnia to Wieczna Warta oraz nazwy osad (Latarniany Gród, Siedem Kopców).
 - **Ramki kart, wstążki, przyciski** (23.12, uwagi autora): jeden skrypt `scripts/assets/barwy_ui.py`. Proporzec w rogu karty to u wszystkich proporzec
   Przymierza (ten sam kształt, rozmiar i miejsce) w barwie frakcji, z samym godłem z herbu; nic nie jest naklejane na stary proporzec. Wstążki (`ui/wstazka_<id>.webp`),
   materiał przycisków (`ui/cloth_<id>.jpg`), obwódki portretów (`FACTION_RING` w `src/ui/common.tsx`) i klejnoty narożników mają te same barwy: Szron perłowy
-  z ciemnymi literami (był granat), Umarli popielatozieloni (był fiolet), Rój oliwkowy (był morski), Przypływ jadeitowy (był błękit), Klan stalowy.
+  z ciemnymi literami (był granat), Umarli grafitowi (był fiolet; obwódka portretu jaśniejsza, `#62666F`, żeby było ją widać na ciemnym tle; klejnoty z onyksu), Rój oliwkowy (był morski), Przypływ jadeitowy (był błękit), Klan stalowy.
 - Dzikie Stado: tkanina herbu, wstążka i ramki są trochę bardziej rude (`#C46F24`) niż wartość z tabeli, żeby nie zlewały się ze złotem Cesarstwa.

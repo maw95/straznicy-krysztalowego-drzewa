@@ -5,7 +5,7 @@
  - the ribbons (ui/wstazka_<id>.webp), the cloth of the primary buttons (ui/cloth_<id>.jpg) and the Free Company's corner gems.
 
 The Covenant and the Horde keep their painted originals. No Scenario credits. Replaces the frame part of herds/clans/tides/free/faction_frames.py, ramki_barwy.py,
-ribbon_tints.py and cloth_tints.py. Usage: uv run --no-project --with numpy --with opencv-python-headless --with pillow python scripts/assets/barwy_ui.py [frames] [ribbons] [cloth]   (default: all)"""
+ribbon_tints.py and cloth_tints.py. Usage: uv run --no-project --with numpy --with opencv-python-headless --with pillow python scripts/assets/barwy_ui.py [frames] [ribbons] [cloth]   (default: all three; `onyx` first when the crest of Umarli is drawn anew)"""
 import sys
 
 import cv2
@@ -19,9 +19,9 @@ CARDS, UI = 'public/assets/cards', 'public/assets/ui'
 COLOUR = {**GUIDE, 'herds': '#C46F24'}
 FACTIONS = [f for f in GUIDE if f not in ('dawn', 'horde')]
 # How bright the fields of a card frame are against the guide colour: the names on them are cream, so the pale colours are darkened more.
-FIELD = {'herds': 0.8, 'undead': 0.72, 'clans': 0.72, 'free': 1.0, 'frost': 0.58, 'sands': 0.78, 'swarm': 0.85, 'tides': 0.8}
+FIELD = {'herds': 0.8, 'undead': 0.9, 'clans': 0.72, 'free': 1.0, 'frost': 0.58, 'sands': 0.78, 'swarm': 0.85, 'tides': 0.8}
 # The ribbons and buttons: the middle of the cloth against the guide colour. Pearl keeps dark letters (styles.css), so it stays pale.
-CLOTH = {'herds': 0.85, 'undead': 0.78, 'clans': 0.8, 'free': 0.95, 'frost': 0.98, 'sands': 0.86, 'swarm': 0.88, 'tides': 0.88}
+CLOTH = {'herds': 0.85, 'undead': 0.7, 'clans': 0.8, 'free': 0.95, 'frost': 0.98, 'sands': 0.86, 'swarm': 0.88, 'tides': 0.88}
 
 
 def rgb(hexa):
@@ -164,8 +164,20 @@ def cloth():
         Image.fromarray(out).convert('RGB').save(f'{UI}/cloth_{f}.jpg', quality=90)
 
 
+def onyx():
+    """Umarli in graphite, the author's choice of 23.12 (as the banners on their walls): the ash-green cloth and gem of the crest and the green corner gems lose
+    their colour. Safe to run again: what is grey already is left alone."""
+    for path, gain in [(f'{CARDS}/crests/undead.png', 0.62)] + [(f'{UI}/corner_undead_{c}.webp', 0.62) for c in ('tl', 'tr', 'bl', 'br')]:
+        im = np.array(Image.open(path).convert('RGBA'))
+        h, s, v = to_hsv(im[..., :3])
+        w = smooth(h, 0.17, 0.23) * (1 - smooth(h, 0.56, 0.6)) * smooth(s, 0.03, 0.08)
+        out = from_hsv(np.full_like(h, 0.61), np.full_like(s, 0.12), v * gain)
+        im[..., :3] = (out * w[..., None] + im[..., :3] * (1 - w[..., None]) + 0.5).astype(np.uint8)
+        Image.fromarray(im).save(path, **({'optimize': True} if path.endswith('png') else {'quality': 90, 'method': 6}))
+
+
 if __name__ == '__main__':
     todo = sys.argv[1:] or ['frames', 'ribbons', 'cloth']
     for step in todo:
-        {'frames': frames, 'ribbons': ribbons, 'cloth': cloth}[step]()
+        {'frames': frames, 'ribbons': ribbons, 'cloth': cloth, 'onyx': onyx}[step]()
         print(step)

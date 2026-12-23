@@ -21,7 +21,7 @@ BOX = (425, 420)
 
 # Guide colour of each faction (hex) and the gem/cloth recolour: (hue 0..1, saturation, value gain) of the gem.
 GUIDE = {
-    'dawn': '#2F8F4E', 'horde': '#B22234', 'herds': '#D08A2E', 'undead': '#7F9C7A', 'clans': '#7C8896',
+    'dawn': '#2F8F4E', 'horde': '#B22234', 'herds': '#D08A2E', 'undead': '#3A3A3E', 'clans': '#7C8896',
     'free': '#6B1A33', 'frost': '#C9D6E2', 'sands': '#D9A93C', 'swarm': '#8A8330', 'tides': '#20927C',
 }
 # gem: hue (0..1), saturation, value gain, darkest facet (0..1)
@@ -34,7 +34,7 @@ GEMS = {
 # cloth: hue, saturation, value offset, value gain (applied to the non-gold pixels of the field)
 CLOTH = {
     'swarm': (0.17, 0.72, 0.0, 1.0),
-}
+}  # (the graphite of Umarli: barwy_ui.py onyx)
 
 
 def to_hsv(rgb):  # rgb uint8 HxWx3 -> float32 h 0..1, s, v
