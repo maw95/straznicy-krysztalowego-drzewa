@@ -5,6 +5,7 @@ as one PDF with a clickable table of contents (with page numbers) and PDF bookma
   python3 scripts/docs/ksiega_pdf.py            -> docs/Gleamroot_swiat_i_opowiesc.pdf (the author's book: world description and novel)
   python3 scripts/docs/ksiega_pdf.py --powiesc  -> the players' edition, the novel alone: public/assets/powiesc/Gleamroot_Opowiesc_o_peknietej_Iskrze.pdf
                                                    and src/content/powiesc.pl.md (the reader in the game, NovelDialog.tsx)
+  … --powiesc --en                              -> the same in English, from src/content/powiesc.en.md: public/assets/powiesc/Gleamroot_The_Tale_of_the_Cracked_Spark.pdf
 
 Left out on purpose (working notes, not for readers): the canon's status preamble, sections 12 (except
 „Uzupełnienia z kampanii”), 13 and 14, the novel's note for the author, its own contents list and „Uwagi dla autora”.
@@ -25,6 +26,16 @@ TMP = ROOT / '.tmp/ksiega'
 OUT = ROOT / 'docs/Gleamroot_swiat_i_opowiesc.pdf'
 NOVEL_OUT = ROOT / 'public/assets/powiesc/Gleamroot_Opowiesc_o_peknietej_Iskrze.pdf'
 NOVEL_MD = ROOT / 'src/content/powiesc.pl.md'
+NOVEL_EN_OUT = ROOT / 'public/assets/powiesc/Gleamroot_The_Tale_of_the_Cracked_Spark.pdf'
+NOVEL_EN_MD = ROOT / 'src/content/powiesc.en.md'
+EN = '--en' in sys.argv
+WORDS = {
+    'title': 'Gleamroot: The Tale of the Cracked Spark', 'sub': 'The Tale of the Cracked Spark', 'map': 'Map of the world', 'contents': 'Contents',
+    'motto': 'Ten peoples, one mountain, and a Spark that was a seed.<br>Written down from the tales of Bajdurka the Wildcat of the Free Company.',
+} if EN else {
+    'title': 'Gleamroot: opowieść o pękniętej Iskrze', 'sub': 'Opowieść o pękniętej Iskrze', 'map': 'Mapa świata', 'contents': 'Spis treści',
+    'motto': 'Dziesięć ludów, jedna góra i Iskra, która była nasionem.<br>Spisane z opowieści Żbiczki Bajdurki z Wolnej Kompanii.',
+}
 FONTS = ROOT / 'scripts/assets/fonts'
 NODE = Path.home() / '.local/node/bin/node'
 CRESTS = ['dawn', 'clans', 'horde', 'tides', 'herds', 'frost', 'sands', 'undead', 'swarm', 'free']
@@ -52,6 +63,8 @@ def universe_md():
 
 
 def novel_md():
+    if EN:
+        return NOVEL_EN_MD.read_text(encoding='utf-8')
     t = (ROOT / 'docs/POWIESC.md').read_text(encoding='utf-8')
     head = t[:t.index('\n> **Dla autora')]
     head = head.replace('# Gleamroot. Opowieść o pękniętej Iskrze', '')
@@ -95,7 +108,7 @@ def crest_files():
         im.save(p, optimize=True)
         out.append(p)
     mp = TMP / 'mapa.jpg'
-    Image.open(ROOT / 'docs/grafika/mapa_swiata_herby.webp').convert('RGB').save(mp, quality=88)
+    Image.open(ROOT / f"docs/grafika/mapa_swiata_herby{'_en' if EN else ''}.webp").convert('RGB').save(mp, quality=88)
     return out, mp
 
 
@@ -159,7 +172,7 @@ def build_html(pages, markers=True, novel=False):
     nov = number_headings(md_html(novel_md()), 'p', toc, 'Opowieść o pękniętej Iskrze', ('h1', 'h2'))
     # the novel's subtitle line (italic) becomes an epigraph
     if novel:  # the players' edition has it on the cover
-        nov = re.sub(r'<p><em>Spisane.*?</p>', '', nov, count=1, flags=re.S)
+        nov = re.sub(r'<p><em>(?:Spisane|Written down).*?</p>', '', nov, count=1, flags=re.S)
     nov = nov.replace('<p><em>Spisane', '<p class="wstep"><em>Spisane', 1)
 
     def entry(cls, text, href, num):
@@ -167,7 +180,7 @@ def build_html(pages, markers=True, novel=False):
         return (f'<div class="poz {cls}"><a href="#{href}">{html.escape(text)}</a><span class="kropki"></span>'
                 f'<a class="nr" href="#{href}">{n}</a></div>')
     rows, part = [], None
-    rows.append(entry('h1', 'Mapa świata', 'mapa', pages.get('mapa')))
+    rows.append(entry('h1', WORDS['map'], 'mapa', pages.get('mapa')))
     for ptitle, tag, text, hid in toc:
         if ptitle != part and not novel:
             part = ptitle
@@ -177,15 +190,15 @@ def build_html(pages, markers=True, novel=False):
 
     herby = ''.join(f'<img src="file://{p}">' for p in crests)
     world = '' if novel else f'<section class="ksiega"><h1 class="tyt" id="swiat">Świat Gleamroot</h1>{uni}</section>'
-    title, sub = ('Gleamroot: opowieść o pękniętej Iskrze', 'Opowieść o pękniętej Iskrze') if novel else ('Gleamroot: świat i opowieść', 'Świat i opowieść o pękniętej Iskrze')
+    title, sub = (WORDS['title'], WORDS['sub']) if novel else ('Gleamroot: świat i opowieść', 'Świat i opowieść o pękniętej Iskrze')
     tale = nov if novel else f'<h1 class="tyt" id="opowiesc">Opowieść o pękniętej Iskrze</h1>{nov}'
-    out = f"""<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><title>{title}</title>
+    out = f"""<!DOCTYPE html><html lang="{'en' if EN else 'pl'}"><head><meta charset="utf-8"><title>{title}</title>
 <style>{CSS.replace('{F}', str(FONTS))}</style></head><body>
 <section class="tytul"><div class="nazwa">Gleamroot</div><div class="pod">{sub}</div>
 <div class="herby">{herby}</div>
-<div class="motto">Dziesięć ludów, jedna góra i Iskra, która była nasionem.<br>Spisane z opowieści Żbiczki Bajdurki z Wolnej Kompanii.</div></section>
-<section class="mapa" id="mapa"><span class="mk">@@mapa@@</span><img src="file://{mapa}" alt="Mapa świata"></section>
-<section class="spis"><h1>Spis treści</h1>{''.join(rows)}</section>
+<div class="motto">{WORDS['motto']}</div></section>
+<section class="mapa" id="mapa"><span class="mk">@@mapa@@</span><img src="file://{mapa}" alt="{WORDS['map']}"></section>
+<section class="spis"><h1>{WORDS['contents']}</h1>{''.join(rows)}</section>
 {world}
 <section class="ksiega">{tale}</section>
 </body></html>"""
@@ -211,11 +224,14 @@ def heading_pages(pdf):
 
 def main():
     novel = '--powiesc' in sys.argv
-    out = NOVEL_OUT if novel else OUT
+    if EN and not novel:
+        sys.exit('--en works only with --powiesc: the description of the world is in Polish only')
+    out = (NOVEL_EN_OUT if EN else NOVEL_OUT) if novel else OUT
     TMP.mkdir(parents=True, exist_ok=True)
     if novel:
         out.parent.mkdir(parents=True, exist_ok=True)
-        NOVEL_MD.write_text('<!-- Generated from docs/POWIESC.md by scripts/docs/ksiega_pdf.py --powiesc: change the text there. -->\n\n' + novel_md(), encoding='utf-8')
+        if not EN:
+            NOVEL_MD.write_text('<!-- Generated from docs/POWIESC.md by scripts/docs/ksiega_pdf.py --powiesc: change the text there. -->\n\n' + novel_md(), encoding='utf-8')
     first = TMP / 'pass1.pdf'
     render(build_html({}, novel=novel), first)
     pages = heading_pages(first)

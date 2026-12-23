@@ -1,12 +1,13 @@
 // The Chronicle and the words before a battle: closed and open entries, the "new" marks, the bubbles of two heroes that let clicks through. Pictures in .tmp/.
-// npx tsx scripts/browser/kronika.ts
+// npx tsx scripts/browser/kronika.ts [en]
 import { openGame, startServer, type View } from './game';
 
 const OPEN = ['people:dawn', 'people:horde', 'secrets', 'unit:goldDragon', 'unit:blackDragon', 'unit:braveDuck', 'unit:hedgehog', 'place:crown', 'place:source', 'place:circle', 'place:glacier', 'place:tavern'];
+const LANG = process.argv[2] === 'en' ? 'en' : 'pl';
 const stop = await startServer();
 
 async function chronicle(view: View) {
-  const game = await openGame('', { view });
+  const game = await openGame(`lang=${LANG}`, { view });
   const p = game.page;
   if (view === 'telefon') await p.locator('button', { hasText: 'Graj w pionie' }).click({ timeout: 4000 }).catch(() => undefined);
   await p.evaluate((ids) => localStorage.setItem('skd-chronicle', JSON.stringify(ids)), OPEN);
@@ -42,7 +43,7 @@ async function chronicle(view: View) {
 }
 
 async function banter(view: View) {
-  const game = await openGame('steps=400&until=battle&seed=3&mode=arena', { view });
+  const game = await openGame(`steps=400&until=battle&seed=3&mode=arena&lang=${LANG}`, { view });
   const p = game.page;
   await p.waitForTimeout(2300);
   const said = await p.locator('[data-banter]').allInnerTexts();

@@ -599,7 +599,7 @@ The scenarios unlock one after another: a win opens the next. You set the **diff
 ## The novel and the Chronicle
 @words: novel, chronicle, story, world, history, peoples, characters, places, creatures, world map, crown of the world, quotes, lines, bubbles, discovering, lore, relic, pdf
 
-**The novel** (a button in the main menu and on the list of campaigns) tells the whole story of the game's world, chapter by chapter. The game remembers where you stopped, and you can also download the book as a PDF. The novel gives away how the campaigns end, so if you would rather discover the story by playing, start with the campaigns.
+**The novel** (a button in the main menu and on the list of campaigns) tells the whole story of the game's world, chapter by chapter. The game remembers where you stopped, and you can also download the book as a PDF. The book exists in Polish and in English and follows the language of the game. The novel gives away how the campaigns end, so if you would rather discover the story by playing, start with the campaigns.
 
 **The Chronicle** (a button in the main menu) fills up by itself as you play. It has four tabs:
 - **World map:** the pins are places. A question mark is a place you do not know yet; click it and the Chronicle tells you which campaign leads there. A place is opened by a won campaign scenario, and the seat of a people (where its Relic lies) also by any game won with that people.

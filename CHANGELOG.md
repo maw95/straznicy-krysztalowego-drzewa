@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Powieść jest też po angielsku: w grze i jako PDF, z mapą świata po angielsku. Język książki zmienia się razem z językiem gry.
 - Każda postać w grze ma teraz własną animację trafienia: 47 postaci, które dotąd tylko lekko się przechylały, odchyla się od ciosu i wraca do pozy. Młody Olbrzym Szronu ma trafienie zrobione od nowa.
 - Instrukcja w grze ma nowy rozdział „Nietypowe mechaniki krok po kroku”: szron, miraż, sidła, grzybnia, odepchnięcie, mur tarcz, przypływ i Wieczna Warta wyjaśnione na przykładach, z radą, jak z nimi walczyć, i słowniczkiem stanów.
 - Kronika w menu głównym: mapa świata, dziesięć ludów, bohaterowie i istoty, odkrywane w trakcie gry. Wygrane wcześniej scenariusze kampanii też się liczą.

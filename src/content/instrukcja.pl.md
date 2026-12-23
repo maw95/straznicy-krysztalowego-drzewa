@@ -599,7 +599,7 @@ Scenariusze odblokowują się po kolei: wygrana otwiera następny. **Trudność*
 ## Powieść i Kronika
 @słowa: powieść, kronika, fabuła, świat, historia, ludy, postacie, miejsca, istoty, mapa świata, korona świata, cytaty, kwestie, dymki, odkrywanie, lore, relikt, pdf
 
-**Powieść** (przycisk w menu głównym i na liście kampanii) opowiada całą historię świata gry, rozdział po rozdziale. Gra pamięta, gdzie skończyłeś, a książkę możesz też pobrać jako PDF. Powieść zdradza zakończenie kampanii, więc jeśli wolisz odkrywać historię w grze, zacznij od kampanii.
+**Powieść** (przycisk w menu głównym i na liście kampanii) opowiada całą historię świata gry, rozdział po rozdziale. Gra pamięta, gdzie skończyłeś, a książkę możesz też pobrać jako PDF. Książka jest po polsku i po angielsku, w języku ustawionym w grze. Powieść zdradza zakończenie kampanii, więc jeśli wolisz odkrywać historię w grze, zacznij od kampanii.
 
 **Kronika** (przycisk w menu głównym) zapełnia się sama, gdy grasz. Ma cztery zakładki:
 - **Mapa świata:** szpilki to miejsca. Znak zapytania to miejsce, którego jeszcze nie znasz; po kliknięciu Kronika podpowie, która kampania do niego prowadzi. Miejsce odkrywa wygrany scenariusz kampanii, a siedzibę ludu (tam, gdzie leży jego Relikt) także każda wygrana tym ludem.

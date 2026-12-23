@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Powieść jest też po angielsku: w grze i jako PDF, z mapą świata po angielsku. Język książki zmienia się razem z językiem gry.":
+    "The novel is now in English too: in the game and as a PDF, with an English map of the world. The language of the book changes together with the language of the game.",
   "Każda postać w grze ma teraz własną animację trafienia: 47 postaci, które dotąd tylko lekko się przechylały, odchyla się od ciosu i wraca do pozy. Młody Olbrzym Szronu ma trafienie zrobione od nowa.":
     "Every character in the game now has its own hit animation: 47 characters that used to only tilt a little lean back from the blow and return to their stance. The Young Frost Giant's hit has been made anew.",
   "Instrukcja w grze ma nowy rozdział „Nietypowe mechaniki krok po kroku”: szron, miraż, sidła, grzybnia, odepchnięcie, mur tarcz, przypływ i Wieczna Warta wyjaśnione na przykładach, z radą, jak z nimi walczyć, i słowniczkiem stanów.":

@@ -1,6 +1,7 @@
 // The novel in the menu: cut into chapters, in step with its source (docs/POWIESC.md), without the notes for the author.
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import en from '../src/content/powiesc.en.md?raw';
 import md from '../src/content/powiesc.pl.md?raw';
 import { NOVEL_PDF } from '../src/ui/NovelDialog';
 import { parseNovel } from '../src/ui/novelDoc';
@@ -17,7 +18,8 @@ describe('the novel', () => {
   it('shows pictures that exist and has its PDF', () => {
     expect(chapters.filter((c) => c.art)).toHaveLength(15);
     for (const c of chapters) if (c.art) expect(existsSync(`public/assets/${c.art}`), c.art).toBe(true);
-    expect(existsSync(`public/assets/${NOVEL_PDF}`)).toBe(true);
+    expect(existsSync(`public/assets/${NOVEL_PDF.pl}`)).toBe(true);
+    expect(existsSync(`public/assets/${NOVEL_PDF.en}`)).toBe(true);
   });
 
   it('is the text of docs/POWIESC.md (after a change: python3 scripts/docs/ksiega_pdf.py --powiesc)', () => {
@@ -26,5 +28,13 @@ describe('the novel', () => {
     const body = source.slice(start, source.indexOf('## Uwagi dla autora')).replace(/\n---\s*$/, '').trimEnd();
     expect(md).toContain(body);
     expect(md).not.toMatch(/Dla autora|Uwagi dla autora/);
+  });
+
+  it('has the same chapters in English, paragraph for paragraph', () => {
+    const english = parseNovel(en);
+    expect(english.map((c) => c.title.match(/^\d+/)?.[0])).toEqual(chapters.map((c) => c.title.match(/^\d+/)?.[0]));
+    expect(english.map((c) => c.art)).toEqual(chapters.map((c) => c.art));
+    expect(english.map((c) => [!!c.part, c.lead.length, c.paragraphs.length])).toEqual(chapters.map((c) => [!!c.part, c.lead.length, c.paragraphs.length]));
+    expect(en).not.toMatch(/[ąćęłńóśźżĄĆĘŁŃÓŚŹŻ„]/);
   });
 });

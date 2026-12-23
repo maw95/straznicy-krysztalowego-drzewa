@@ -6,6 +6,7 @@
   python3 scripts/assets/mapa_swiata.py baza P     -> docs/grafika/mapa_swiata.webp from the painter's PNG
   python3 scripts/assets/mapa_swiata.py napisy     -> docs/grafika/mapa_swiata_herby.webp: the painted map
                                                      with faction names and places lettered in ink
+  python3 scripts/assets/mapa_swiata.py napisy-en  -> docs/grafika/mapa_swiata_herby_en.webp: the same in English (for the English novel)
   python3 scripts/assets/mapa_swiata.py svg        -> docs/grafika/mapa_swiata.svg (schematic)
 
 Canon: docs/UNIWERSUM.md, section 10. Canvas 1536x1152 (the painter's output size). Coordinates below are
@@ -143,6 +144,16 @@ PLACES = [  # (x, y, label, anchor side: r/l/b/t)
     (965, 860, 'Uśpiony olbrzym', 'r'),
     (1150, 800, 'Matecznik', 'b'),
 ]
+
+ENGLISH = {
+    'Dwór Wiecznego Szronu': 'Court of Everfrost', 'Kurhany Umarłych': 'Barrow Kingdom', 'Mroczna Horda': 'Dark Horde', 'Przymierze Świtu': 'Dawn Covenant',
+    'Żelazny Klan': 'Iron Clan', 'Pustynne Cesarstwo': 'Desert Empire', 'Step Dzikiego Stada': 'Steppe of the Wild Herd', 'Rój Puszczy': 'Forest Swarm',
+    'Wolna Kompania': 'Free Company', 'Bractwo\nPrzypływu': 'Brotherhood\nof the Tide', 'Korona Świata': 'Crown of the World',
+    'Drzewo i Źródło': 'The Tree and the Source', 'Wulkan Żaru': 'Volcano of the Ember', 'Port': 'Port', 'Przełęcz Szronu': 'Frost Pass', 'Lodowy Tron': 'Ice Throne',
+    'Kaplica Gości': "Guests' Chapel", 'Wielka Latarnia': 'Great Lantern', 'Lodowiec z Sercem': 'Glacier of the Heart', 'Gaje młodych Drzew': 'Groves of young Trees',
+    'Wielka Kuźnia': 'Great Forge', 'Ostoja': 'Refuge', 'Karczma Pod Sową': 'Owl Tavern', 'Kamień Deszczu': 'Rain Stone', 'Piramida z Lampą': 'Pyramid of the Lamp',
+    'Wielka Wydma': 'Great Dune', 'Delta': 'Delta', 'Zatopione miasto': 'Sunken city', 'Uśpiony olbrzym': 'Sleeping giant', 'Matecznik': 'Brood Chamber',
+}
 
 # ---------------------------------------------------------------- fit to the frame
 
@@ -378,7 +389,8 @@ def make_base(src, dst):
     Image.open(src).convert('RGB').resize((W, H), Image.LANCZOS).save(dst, 'WEBP', quality=82, method=6)
 
 
-def make_napisy(src, dst):
+def make_napisy(src, dst, words=None):
+    say = lambda t: words[t] if words else t  # a missing translation stops the script
     img = Image.open(src).convert('RGBA').resize((W, H), Image.LANCZOS)
     ink = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     halo = Image.new('RGBA', (W, H), (0, 0, 0, 0))
@@ -388,13 +400,13 @@ def make_napisy(src, dst):
     names = {i: n for i, n, _c, _p, _poly in LANDS}
     names[TIDES[0]] = TIDES[1]
     for cid, (x, y) in all_crests():
-        ink_text(ink, halo, (x, y + CREST_SIZE / 2 + 4), names[cid], big, 'mt')
+        ink_text(ink, halo, (x, y + CREST_SIZE / 2 + 4), say(names[cid]), big, 'mt')
     sx, sy = SUMMIT
-    ink_text(ink, halo, (sx, sy + 36), 'Korona Świata', crown, 'mt')  # inside the ring
+    ink_text(ink, halo, (sx, sy + 36), say('Korona Świata'), crown, 'mt')  # inside the ring
     off = {'r': ((11, 0), 'lm'), 'l': ((-11, 0), 'rm'), 'b': ((0, 10), 'mt'), 't': ((0, -10), 'mb')}
     for x, y, t, side in PLACES:
         (dx, dy), anchor = off[side]
-        ink_text(ink, halo, (x + dx, y + dy), t, small, anchor)
+        ink_text(ink, halo, (x + dx, y + dy), say(t), small, anchor)
     # the halo is a faint wash of parchment, the ink sinks into the paper (multiply), slightly soft
     halo = halo.filter(ImageFilter.GaussianBlur(4))
     halo.putalpha(halo.split()[3].point(lambda a: int(a * 0.55)))
@@ -472,3 +484,5 @@ if __name__ == '__main__':
     elif what == 'napisy':
         src = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / 'docs/grafika/mapa_swiata.webp'
         make_napisy(src, ROOT / 'docs/grafika/mapa_swiata_herby.webp')
+    elif what == 'napisy-en':
+        make_napisy(ROOT / 'docs/grafika/mapa_swiata.webp', ROOT / 'docs/grafika/mapa_swiata_herby_en.webp', ENGLISH)
