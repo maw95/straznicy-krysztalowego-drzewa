@@ -117,7 +117,7 @@ pamięta Wędrówkę, ale nie pamięta, że chodziło na Zjazd.
    „Stado nie zostawia nikogo na szlaku” – powiedziała starszyzna i wyszła z Kręgu, pewna, że bez jej zwrotki inni zaczekają. Nie
    zaczekali. Starszyzna wstydziła się potem tej nocy i nigdy nie nauczyła młodych swojej zwrotki. Gdy umarła, zwrotka Stada przepadła.
 5. **Pieśń przechylona.** Siedem ludów zaśpiewało. Żelazny Klan, który przez stulecie zużył najwięcej i musiałby najwięcej oddać, przelał
-   przed Zjazdem nadwyżkę Kuźni do **Kolosa**, olbrzyma z brązu pustego w środku jak skarbiec, i uśpił go w głębinach Góry. Pieśń nie widziała
+   przed Zjazdem nadwyżkę światła do **Kolosa**, olbrzyma z brązu pustego w środku jak skarbiec, i uśpił go w głębinach Góry. Pieśń nie widziała
    zamkniętego światła i Kuźnia dostała, zamiast oddać. Drzewo oddało za dużo. Druidzi poczuli, że gdzieś pod Górą schowano światło.
 6. **Każdy robi jedną rzecz, której potem się wstydzi:**
    - **Druidzi Przymierza**, zamiast iść do krasnoludów i zapytać, rzucają na Kolosa klątwę snu, żeby Klan nigdy go nie obudził i nie odzyskał
