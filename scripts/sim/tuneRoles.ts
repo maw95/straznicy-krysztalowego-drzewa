@@ -127,7 +127,7 @@ export function setupOf(c: Cell, step: number, seed: number): SetupOptions {
     ...(c.growth ? { heroGrowth: true } : {}),
     ...(at >= 1 ? { kingdom: true } : {}),
     ...(at >= 2 ? { economy: true } : {}),
-    ...(at >= 3 ? { realm: true } : {}),
+    ...(at >= 3 ? { realm: true, ...(process.env.EXPERIMENTAL !== '0' ? { experimental: true } : {}) } : {}),
     ...(at >= 4 ? { empire: true } : {}),
     ...lever(c, step),
   };

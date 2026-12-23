@@ -23,7 +23,7 @@ function play(tier: string, goal: string, variant: string, k: number) {
   const base = levelSettings('normal', 'pvp');
   const s = createGame({ mode: 'pvp', mapSize: 'medium', battleMode: base.battleMode, seed: k + 1, seatLevels: true,
     seats: races.map((race, i) => ({ name: race + i, faction: slots[i], race, controller: 'bot', heroId: hero(race), botLevel: 'normal' })),
-    rules: { ...base.rules, ruleset: 'digital', objective: goal, ...(at >= 1 ? { heroGrowth: true } : {}), ...(at >= 2 ? { kingdom: true } : {}), ...(at >= 3 ? { economy: true } : {}), ...(at >= 4 ? { realm: true } : {}), ...(at >= 5 ? { empire: true } : {}) } } as any);
+    rules: { ...base.rules, ruleset: 'digital', objective: goal, ...(at >= 1 ? { heroGrowth: true } : {}), ...(at >= 2 ? { kingdom: true } : {}), ...(at >= 3 ? { economy: true } : {}), ...(at >= 4 ? { realm: true, ...(process.env.EXPERIMENTAL !== '0' ? { experimental: true } : {}) } : {}), ...(at >= 5 ? { empire: true } : {}) } } as any);
   for (let i = 0; i < 30000 && s.phase !== 'over'; i++) { const a = chooseAction(s); if (!a) break; try { applyActionInPlace(s, a); } catch { applyActionInPlace(s, s.phase === 'battle' ? { type: 'endActivation' } : { type: 'endTurn' }); } }
   const first = !s.winner ? 0.5 : s.winner === slots[0] ? 1 : 0;
   const dawnRace = !s.winner ? 0.5 : raceOf(s, s.winner as TeamId) === 'dawn' ? 1 : 0;

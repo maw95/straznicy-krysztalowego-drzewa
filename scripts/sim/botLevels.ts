@@ -47,7 +47,7 @@ export function levelSetup(objective: ObjectiveId, mapSize: MapSize, level: BotL
     ...(at >= 1 ? { heroGrowth: true } : {}),
     ...(at >= 2 ? { kingdom: true } : {}),
     ...(at >= 3 ? { economy: true } : {}),
-    ...(at >= 4 ? { realm: true } : {}),
+    ...(at >= 4 ? { realm: true, ...(process.env.EXPERIMENTAL !== '0' ? { experimental: true } : {}) } : {}),
     ...(at >= 5 ? { empire: true } : {}),
     ...(process.env.EXPERIMENTAL ? { experimental: true } : {}),
   };

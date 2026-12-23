@@ -28,7 +28,7 @@ function play(tier: string, players: number, size: string, k: number): Game {
   const base = levelSettings('normal', 'pvp');
   const seats = Array.from({ length: players }, (_, p) => races.map((race, i) => ({ name: `${race}${i}${p}`, faction: slots[i], race, controller: 'bot' as const, heroId: hero(race), botLevel: 'normal' as const }))).flat();
   const s = createGame({ mode: 'pvp', mapSize: size, battleMode: base.battleMode, seed: k + 1, seatLevels: true, seats,
-    rules: { ...base.rules, ruleset: 'digital', objective: 'boss', ...(at >= 1 ? { heroGrowth: true } : {}), ...(at >= 2 ? { kingdom: true } : {}), ...(at >= 3 ? { economy: true } : {}), ...(at >= 4 ? { realm: true } : {}), ...(at >= 5 ? { empire: true } : {}) } } as never);
+    rules: { ...base.rules, ruleset: 'digital', objective: 'boss', ...(at >= 1 ? { heroGrowth: true } : {}), ...(at >= 2 ? { kingdom: true } : {}), ...(at >= 3 ? { economy: true } : {}), ...(at >= 4 ? { realm: true, ...(process.env.EXPERIMENTAL !== '0' ? { experimental: true } : {}) } : {}), ...(at >= 5 ? { empire: true } : {}) } } as never);
   let fights = 0;
   let inBoss = false;
   let firstCut = 0;

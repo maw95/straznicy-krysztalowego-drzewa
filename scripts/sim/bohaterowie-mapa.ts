@@ -33,7 +33,7 @@ function play(a: H, b: H, games: number, goal: ObjectiveId, map: MapSize, tier: 
       heroGrowth: true,
       ...(goal !== 'crystals' ? { objective: goal } : {}),
       ...(tier === 'economy' || tier === 'realm' || tier === 'empire' ? { kingdom: true, economy: true } : {}),
-      ...(tier === 'realm' || tier === 'empire' ? { realm: true } : {}),
+      ...(tier === 'realm' || tier === 'empire' ? { realm: true, ...(process.env.EXPERIMENTAL !== '0' ? { experimental: true } : {}) } : {}),
       ...(tier === 'empire' ? { empire: true } : {}),
     };
     const s = createGame({ mode: 'pvp', mapSize: map, battleMode: base.battleMode, seed: 1 + g * 7919, seats, rules, seatLevels: true });
