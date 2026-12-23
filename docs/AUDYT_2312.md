@@ -2,6 +2,8 @@
 
 Wydajność, stabilność i bezpieczeństwo są poprawione (część 1). Interfejs, wygoda i rozgrywka (części 2–5) to **propozycje: nic z nich nie jest zrobione**. Wystarczy odpisać numery, np. „B wszystkie, U1, X2–X4”.
 
+**Decyzja autora (23.12): zatwierdzone wszystkie punkty B, U, X i G.** Do G4: oprócz zwykłych znalezisk mają być też znaleziska strzeżone przez strażników. Zrobione punkty są oznaczane ✔ przy numerze.
+
 Rozmiar: S = do godziny, M = kilka godzin, L = dzień lub więcej. ★ = polecam zrobić najpierw.
 
 **Co sprawdziłem:** 26 ekranów na monitorze 1600×900 i telefonie poziomo 844×390 (obejrzane zrzuty), wcześniej automatyczny przegląd 301 ekranów w 6 rozmiarach okna oraz partie samych botów.

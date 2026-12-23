@@ -34,7 +34,7 @@ Zrobione punkty są usuwane (numery nie są ponownie używane, więc w kolejce s
 
 ### Nowe punkty (uwagi autora 26.11.2026)
 
-**117. Propozycje z audytu 23.12 (S–L; czeka na decyzję autora).** Lista z numerami B, U, X i G: `docs/AUDYT_2312.md`. Robić tylko numery, które autor zatwierdzi; zmiany z grupy G z pomiarem przed i po oraz golden `-u` w osobnym commicie.
+**117. Propozycje z audytu 23.12 (S–L; wszystkie zatwierdzone przez autora 23.12).** Lista z numerami B, U, X i G: `docs/AUDYT_2312.md` (✔ = zrobione; G4 także ze znaleziskami strzeżonymi). Kolejność: część 6 dokumentu; zmiany z grupy G z pomiarem przed i po oraz golden `-u` w osobnym commicie.
 
 **116. Poprawki animacji jednostek pięciu nowych frakcji (uwagi autora 21.12.2026). ZROBIONE 23.12, czeka na przegląd autora (`make podglad`).** Metoda i lekcje: `docs/PRZEPIS_JEDNOSTKI.md` („Atak z pozą szczytową”, „Skrypt peak.py”). Zostało, do decyzji po przeglądzie:
 - **Trafienia:** od 23.12 każda postać ma własny klip (47 nowych, 361 CU; `recoil: true` nie ma już nikt). Do obejrzenia: szybki powrót Łuczniczki Karawany, Astrologa, Skolopendry i Gąsienicy; mały ruch Ptaka Rok, Kościanego Smoka, Jaka, Ważki i Cykady; lekki fioletowy brzeg u Upiornej Łuczniczki, Królowej Modliszek i Żuka Gwardzisty.

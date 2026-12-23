@@ -1,5 +1,5 @@
 # AKTUALNIE (23.12.2026 wieczór): audyt gry; niewypchnięte
-Wydajność, stabilność i bezpieczeństwo wdrożone (serwer też wypchnięty i na Fly). **Czeka na autora:** wybór numerów z propozycji UI, wygody i rozgrywki w `docs/AUDYT_2312.md` (nic z części 2–5 nie jest zrobione). Umarli są teraz grafitowi.
+Wydajność, stabilność i bezpieczeństwo wdrożone (serwer też wypchnięty i na Fly). **W toku:** wszystkie propozycje z `docs/AUDYT_2312.md` zatwierdzone przez autora 23.12 (backlog 117); ✔ w dokumencie = zrobione. Umarli są teraz grafitowi.
 
 # AKTUALNIE (23.12.2026): fabuła, animacje, balans, rozmiar repo i interfejs zrobione; niewypchnięte
 Zrobione: dialogi pozostałych 13 kampanii, powieść w menu z PDF, poprawki animacji pięciu nowych frakcji (backlog 116, ok. 1535 CU), strojenie 10 frakcji (47–53%), decyzja o repozytorium (`docs/INFRASTRUKTURA.md`), interfejs: przewijanie wszystkich okien, nowy krzyżyk zamykania, układ telefonu (`src/ui/phone.css`). Sprawdzanie układu: `scripts/browser/telefon.ts` i `scripts/browser/dotyk.ts`. Kronika w menu, cytaty i rozmowy bohaterów przed bitwą, powieść po angielsku, trafienia dla wszystkich postaci, rozdział instrukcji o nietypowych mechanikach. Nic nie działa w tle.
