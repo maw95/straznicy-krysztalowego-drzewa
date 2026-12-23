@@ -1,7 +1,11 @@
 /* Visual kit taken from the approved style samples: slate panels, gold frames
    with painted corners, cloth ribbons, parchment plates, medallion icons. */
 
-@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,500;0,600;0,700;0,800;0,900;1,500&display=swap');
+/* The letters of the world map and of the book: EB Garamond for the text, Eagle Lake for titles (--title). `size-adjust` gives both the width of the
+   font the layouts were drawn with (Crimson Pro), so a title fits where it fitted before. Files: assets.json, fonty_gry. */
+@font-face { font-family: 'Garamond Gry'; src: url('/assets/fonts/EBGaramond.woff2') format('woff2'); font-weight: 400 800; font-display: swap; size-adjust: 105%; }
+@font-face { font-family: 'Garamond Gry'; src: url('/assets/fonts/EBGaramond-Italic.woff2') format('woff2'); font-style: italic; font-weight: 400 800; font-display: swap; size-adjust: 105%; }
+@font-face { font-family: 'Eagle Lake'; src: url('/assets/fonts/EagleLake-Regular.woff2') format('woff2'); font-weight: 400 900; font-display: swap; size-adjust: 84%; }
 
 :root {
   --ink: #2b1d10;
@@ -11,12 +15,16 @@
   --text: #ede0c2;
   --muted: #cfe3e6;
   --label: #e7cf8f;
+  --body: 'Garamond Gry', 'EB Garamond', Georgia, serif;
+  --title: 'Eagle Lake', 'Garamond Gry', Georgia, serif;
 }
 
 * { box-sizing: border-box; }
 html, body, #root { margin: 0; height: 100%; }
 body {
-  font-family: 'Crimson Pro', Georgia, serif;
+  font-family: var(--body);
+  font-weight: 500;
+  font-variant-numeric: lining-nums;
   color: var(--text);
   background: #0a1416;
   overflow: hidden;
@@ -398,6 +406,7 @@ html[data-faction='tides'] .prim:not(.r):not(.b) { background-image: url('/asset
   .act-btn span { font-size: 13px !important; }
   .setup-row { flex-direction: column; }
   .rib-text { font-size: 18px; }
+  .rib-text.long { font-size: 16px; }
   .crest { width: 112px; height: 53px; margin-left: -56px; top: -36.5px; }
   .items-float { right: 12px !important; bottom: 132px !important; position: fixed !important; }
 }
@@ -928,7 +937,7 @@ button.skill-card:hover, button.skill-card:focus-visible { transform: translateY
   /* A medal: gold rim (gradient border), deep red enamel, cream serif figure, a glint on top. */
   border: 2.5px solid transparent;
   background: radial-gradient(circle at 35% 25%, #E4575C 0%, #A5232A 45%, #5E0F16 100%) padding-box, linear-gradient(135deg, #FFF0B0 0%, #E2B04A 35%, #8E6214 65%, #F0CF78 100%) border-box;
-  color: #FFF3D2; font-family: 'Crimson Pro', Georgia, serif; font-weight: 800; font-size: 17px; line-height: 21px; text-align: center; letter-spacing: 0.02em;
+  color: #FFF3D2; font-family: var(--body); font-weight: 800; font-size: 17px; line-height: 21px; text-align: center; letter-spacing: 0.02em;
   text-shadow: 0 1px 1px #2A0508, 0 0 3px rgba(0, 0, 0, 0.7);
   box-shadow: 0 0 0 1.5px #1E1204, 0 2px 5px rgba(0, 0, 0, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.35);
 }
@@ -1664,6 +1673,9 @@ html.no-motion .unfold { transition: none; }
   .exp-faction-label { flex-basis: 100%; min-width: 0; text-align: center; }
   .exp-hero { flex: 0 0 30% !important; flex-direction: column; padding: 4px 2px; font-size: 12px; line-height: 1.15; gap: 2px !important; min-width: 0 !important; }
 }
+
+/* Titles in the letters of the world map. */
+.rib-text, .intro-text h2, .manual-body h2, .manual-body h3, .changelog-release h3, .campaign-pick-name, .revive-dialog h2, .talk-name, .story-initial::first-letter { font-family: var(--title); }
 
 /* The story during a game (StoryWindow.tsx): a parchment page of the narrator, and scenes of characters with their portraits. */
 .story-page, .talk-sheet { color: var(--ink); border: 3px solid #8E6214; outline: 1px solid rgba(243, 210, 122, 0.75); outline-offset: -8px; border-radius: 12px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.75), inset 0 0 60px rgba(110, 66, 12, 0.38); }

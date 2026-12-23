@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Gra ma nowe pismo, to samo co mapa świata i książka z powieścią: EB Garamond w tekstach i ozdobne Eagle Lake w tytułach. Fonty są teraz częścią gry, więc działają też bez internetu.":
+    "The game has new lettering, the same as on the world map and in the book of the novel: EB Garamond for texts and the ornate Eagle Lake for titles. The fonts are now part of the game, so they work without the internet too.",
   "Kampanie finału i epilog mają własne malowane obrazy: 25 nowych scen, od nocy dziesięciu świateł nad Koroną po nasiono, które kiełkuje przy brodzie.":
     "The finale campaigns and the epilogue have their own painted pictures: 25 new scenes, from the night of ten lights over the Crown to the seed sprouting by the ford.",
   "Pierwsze rozmowy postaci w trakcie gry są w kampaniach Korzenie Świtu i Głód Popiołu: po dwie w każdym scenariuszu, w tym jedna po pokonaniu bohatera wroga.":

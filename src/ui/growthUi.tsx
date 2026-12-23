@@ -149,7 +149,7 @@ export function HeroGrowth({ hero, compact = false, onOpenPack }: { hero: HeroSt
     <div className="well" style={{ padding: '8px 10px', display: 'flex', flexDirection: 'column', gap: 8 }} data-growth>
       <XpBar hero={hero} />
       <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-        <span className="lbl" style={{ width: 108, flex: 'none' }}>Umiejętności</span>
+        <span className="lbl" style={{ minWidth: 108, flex: 'none' }}>Umiejętności</span>
         {skills.length === 0 && <span style={{ fontSize: 13, color: 'var(--muted)' }}>brak</span>}
         {skills.map((s) => (
           <span key={s} title={`${SKILL_NAMES[raceOfHero(hero.id)][s]} ${ROMAN[skillRank(hero, s)]}: ${scaleText(skillText(s, skillRank(hero, s)), scale[0], scale[1])}`} style={{ position: 'relative' }}>

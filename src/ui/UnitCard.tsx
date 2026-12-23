@@ -243,7 +243,7 @@ export function UnitCard({ unitId, width = 300, hp, attack, speed, duel = false,
   const scale = width / FRAME_W;
   const { at, circle, kx, ky, X, Y } = cardSpace(L.bounds);
   const nameW = L.name.x1 - L.name.x0;
-  const nameSize = Math.min(40, (nameW / Math.max(8, def.name.length)) * 2.05);
+  const nameSize = Math.min(40, (nameW / Math.max(8, def.name.length)) * 2);
   const stats = card ? def : battleStats(unitId, digital, statScale, hpScale, inArena, shares[base.side]?.share ?? 1, shares[base.side]?.tier);
   // In the digital ruleset a shooter hits one harder than the printed Atak says; the card shows what the unit really deals.
   const shooterBonus = def.attackType === 'ranged' ? (digital ? DIGITAL_RANGED_BONUS : boardRangedBonus(unitId)) * statScale : 0;
@@ -253,7 +253,7 @@ export function UnitCard({ unitId, width = 300, hp, attack, speed, duel = false,
   const descSize = fitFont(def.abilityText, (desc.x1 - desc.x0) * kx - 16, (desc.y1 - desc.y0) * ky);
   return (
     <div className="card-sheen" style={{ position: 'relative', width, height: CARD_H * scale, flex: 'none', filter: 'drop-shadow(0 14px 20px rgba(0,0,0,0.6))', ...(card ? { borderRadius: 12 * scale, boxShadow: `0 0 0 ${Math.max(2, 4 * scale)}px ${DUEL_BLUE}` } : {}) }}>
-      <div style={{ position: 'absolute', left: 0, top: 0, width: FRAME_W, height: CARD_H, overflow: 'hidden', transform: `scale(${scale})`, transformOrigin: '0 0', fontFamily: "'Crimson Pro', Georgia, serif" }}>
+      <div style={{ position: 'absolute', left: 0, top: 0, width: FRAME_W, height: CARD_H, overflow: 'hidden', transform: `scale(${scale})`, transformOrigin: '0 0', fontFamily: "var(--body)" }}>
         <CardArt src={asset(`cards/${boardArt && BOARD_ART.has(unitId) ? 'art_board' : 'art'}/${artId(unitId)}.jpg`)} alt={def.name} box={at(L.art)} crop={boardArt && BOARD_ART.has(unitId) ? undefined : CARD_CROPS[artId(unitId)]} />
         <img src={asset(`cards/frames/${L.file}.png`)} alt="" style={{ position: 'absolute', left: X(0), top: Y(0), width: FRAME_W * kx, height: SRC_H * ky }} />
 

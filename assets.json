@@ -13533,6 +13533,19 @@
       "data": "2026-12-22",
       "ai": false,
       "licencja": "SIL Open Font License 1.1 (scripts/assets/fonts/OFL-EBGaramond.txt)"
+    },
+    {
+      "id": "fonty_gry",
+      "pliki": [
+        "public/assets/fonts/EBGaramond.woff2",
+        "public/assets/fonts/EBGaramond-Italic.woff2",
+        "public/assets/fonts/EagleLake-Regular.woff2"
+      ],
+      "typ": "fonty gry: EB Garamond (tekst), Eagle Lake (tytuły); te same co na mapie świata i w PDF z powieścią",
+      "narzedzie": "Google Fonts; podzbiór znaków łacińskich do WOFF2 (pyftsubset) z scripts/assets/fonts/*.ttf",
+      "data": "2026-12-23",
+      "ai": false,
+      "licencja": "SIL Open Font License 1.1 (scripts/assets/fonts/OFL-*.txt)"
     }
   ]
 }
