@@ -198,8 +198,8 @@ describe('a finale campaign', () => {
 describe('scenes of the characters', () => {
   const scenes = CAMPAIGNS.flatMap((c) => c.scenarios.flatMap((s) => (s.map.story ?? []).filter((n) => n.lines).map((n) => ({ id: n.id, lines: n.lines! }))));
 
-  it('the first two campaigns have two scenes in every scenario', () => {
-    for (const c of CAMPAIGNS.slice(0, 2)) for (const s of c.scenarios) expect(s.map.story!.filter((n) => n.lines), s.id).toHaveLength(2);
+  it('every scenario of every campaign has two scenes', () => {
+    for (const c of CAMPAIGNS) for (const s of c.scenarios) expect(s.map.story!.filter((n) => n.lines), s.id).toHaveLength(2);
   });
 
   it.each(scenes)('$id: short lines, everyone who speaks exists and has a portrait', ({ lines }) => {

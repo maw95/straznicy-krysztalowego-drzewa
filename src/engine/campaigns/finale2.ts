@@ -46,6 +46,26 @@ export const FINALE_2: Campaign = {
         story: [
         { id: "poslancy-1", title: "Odświętne futra", text: "Stara wilkołaczka przynosi Władcy futro pradziadka. „Tamtej nocy go nie zniszczył” – mówi. „Siedział bardzo prosto”.", when: { round: 1 } },
         { id: "poslancy-2", title: "Kamień przy drodze", text: "Przy drodze leży płaski kamień, wysiedziany gładko przez tych, którzy czekali. Obok, w trawie, zardzewiały guzik od torby posłańca. Dzieliło ich dwadzieścia kroków.", when: { enter: [2, 7] } },
+        {
+          id: "poslancy-scena-1",
+          when: { round: 2 },
+          lines: [
+            { who: 'horde', text: "Trzy sakiewki i list jest twój. Za cztery dorzucę kopertę." },
+            { who: 'dawn', text: "Nie zapłacimy za list, który był do nas." },
+            { who: 'horde', text: "Sto lat przechowywania, kochany. Magazyn kosztuje." },
+            { who: 'goblinShaman', text: "Szefie, z tym magazynem to trochę ma rację..." },
+          ],
+        },
+        {
+          id: "poslancy-scena-2",
+          when: { beaten: 'horde' },
+          lines: [
+            { who: 'horde', text: "Myślisz, że handluję tym papierem dla zabawy? Mam pod dachem gromadę pysków i żaden nic nie zawinił." },
+            { who: 'dawn', text: "Moi przy tamtej drodze też nie." },
+            { who: 'horde', text: "Jak to się rozniesie, ktoś przyjdzie po moich." },
+            { who: 'dawn', text: "To stań przed nimi. Ja tak robię." },
+          ],
+        },
         ],
       },
     },
@@ -82,6 +102,26 @@ export const FINALE_2: Campaign = {
         story: [
         { id: "sto-lat-wstydu-1", title: "Mają rację", text: "„Oni mają rację, prawda?” – pyta młody strażnik. „Tak” – mówi Król. „To dlaczego się bronimy?”. „Bo rację można mieć i mimo to rozdeptać gniazdo”.", when: { round: 1 } },
         { id: "sto-lat-wstydu-2", title: "Dwie przemowy", text: "Za paprociami ktoś dorosły tłumaczy źrebięciu, że tamci są inni i nie wolno się z nimi widywać. Rosa słucha bardzo grzecznie. W nocy jej posłanie jest puste, a ślady prowadzą na bród.", when: { enter: [6, 7] } },
+        {
+          id: "sto-lat-wstydu-scena-1",
+          when: { round: 2 },
+          lines: [
+            { who: 'horde', text: "Sto lat mówiliście, że to my nie przyszliśmy! Teraz ja mówię!" },
+            { who: 'dawn', text: "Słucham. Tylko po co ci do tego taran?" },
+            { who: 'horde', text: "Bo bez tarana nikt u was nie słucha." },
+            { text: "Król chciał zaprzeczyć. Przypomniał sobie, ile listów z zachodu przeczytał w życiu, i nie zaprzeczył." },
+          ],
+        },
+        {
+          id: "sto-lat-wstydu-scena-2",
+          when: { beaten: 'horde' },
+          lines: [
+            { who: 'horde', text: "Bronisz bramy, a sam wiesz, że racja jest po mojej stronie." },
+            { who: 'dawn', text: "Wiem." },
+            { who: 'horde', text: "To otwórz." },
+            { who: 'dawn', text: "Twojej racji otworzę. Toporom nie." },
+          ],
+        },
         ],
       },
     },
@@ -117,6 +157,25 @@ export const FINALE_2: Campaign = {
         story: [
         { id: "cena-przeprosin-1", title: "Lista winnych", text: "Niedźwiedź ma listę winnych. Są na niej dwa numery, siedem i osiem, i żadnego imienia.", when: { round: 1 } },
         { id: "cena-przeprosin-2", title: "Dwa łóżka", text: "W szopie za karczmą stoją dwa łóżka obok siebie. W jednym śpi druid, w drugim ork. Trzymają się za ręce, bo Zajęczyca powiedziała, że tak mniej boli.", when: { enter: [6, 7] } },
+        {
+          id: "cena-przeprosin-scena-1",
+          when: { round: 2 },
+          lines: [
+            { who: 'horde', text: "Kosmaty panie, tu nie ma winnych! Tu jest zupa, przeciąg i pięcioro moich młodych." },
+            { who: 'dawn', text: "Przez tamten list straciłem kogoś bliskiego. Ktoś ma mi spojrzeć w oczy." },
+            { who: 'horde', text: "Młode mogą. One się tak gapią na każdego." },
+          ],
+        },
+        {
+          id: "cena-przeprosin-scena-2",
+          when: { beaten: 'horde' },
+          lines: [
+            { who: 'horde', text: "Przeprosić mogę od ręki. W rodzinie ćwiczymy to od stu lat. Tylko czy to ci kogoś odda?" },
+            { who: 'dawn', text: "Nie." },
+            { who: 'horde', text: "To po co ci ta kara?" },
+            { text: "Niedźwiedź miał na ten dzień gotową przemowę. Jakoś nie pasowała do połatanego kaftana." },
+          ],
+        },
         ],
       },
     },
@@ -153,6 +212,26 @@ export const FINALE_2: Campaign = {
         story: [
         { id: "rachunek-za-glod-1", title: "Rachunek", text: "Gniewosz niesie przed wojskiem rachunek długi na trzy ogry. Na samym dole jest pozycja „odsetki”. Ogr pyta, co to. „Zemsta” – mówi Gniewosz.", when: { round: 1 } },
         { id: "rachunek-za-glod-2", title: "Pusta miska", text: "W spichlerzu, na belce, stoi drewniana miska z wydrapanym kłem. Ktoś z Przymierza trzymał ją sto lat i nie wiedział, skąd się wzięła. Ogr chowa ją za pas.", when: { enter: [2, 7] } },
+        {
+          id: "rachunek-za-glod-scena-1",
+          when: { round: 2 },
+          lines: [
+            { who: 'horde', text: "Ogrze, odłóż pięść. Przyślę wam tyle zboża, ile uznam za słuszne." },
+            { who: 'dawn', text: "A ile uznasz?" },
+            { who: 'horde', text: "Rozważę to. Potem ogłoszę." },
+            { who: 'dawn', text: "Ogr zna to „potem”. Dziadek ogra też czekał." },
+          ],
+        },
+        {
+          id: "rachunek-za-glod-scena-2",
+          when: { beaten: 'horde' },
+          lines: [
+            { who: 'horde', text: "Mój brat też zaczął od tego, że coś mu się należy." },
+            { who: 'dawn', text: "A należało się?" },
+            { who: 'horde', text: "Nie wiem. Nie słuchałem do końca." },
+            { text: "Złoty Smok sam się zdziwił, że to powiedział. Odleciał, zanim ogr zdążył zapytać o więcej." },
+          ],
+        },
         ],
       },
     },
@@ -191,6 +270,26 @@ export const FINALE_2: Campaign = {
         story: [
         { id: "krysztaly-po-raz-drugi-1", title: "Te same ślady", text: "W zaschniętym błocie są odciski łap z wiosny. Obok największych biegną całkiem małe. Kiełek też tu był, choć obiecał, że został w legowisku.", when: { round: 1 } },
         { id: "krysztaly-po-raz-drugi-2", title: "List za pasem", text: "Władca wyjmuje zza pasa pogniecioną kartkę: „Nie wszyscy w Hordzie to potwory”. Czyta ją zawsze przed bitwą. Dziś czyta dwa razy.", when: { enter: [6, 7] } },
+        {
+          id: "krysztaly-po-raz-drugi-scena-1",
+          when: { round: 2 },
+          lines: [
+            { who: 'dawn', text: "Znowu to Drzewo? Raz wam nie wystarczyło?" },
+            { who: 'horde', text: "Wystarczyło. Na jedną zimę." },
+            { who: 'dawn', text: "A za rok?" },
+            { who: 'horde', text: "Za rok staniemy tu znowu. Mnie też się to nie podoba." },
+          ],
+        },
+        {
+          id: "krysztaly-po-raz-drugi-scena-2",
+          when: { beaten: 'dawn' },
+          lines: [
+            { who: 'dawn', text: "Moi zwiadowcy mówią, że twoja wataha nie zostawia rannych. To prawda?" },
+            { who: 'horde', text: "Prawda." },
+            { who: 'dawn', text: "Szkoda. Łatwiej mi było was nie lubić." },
+            { text: "Niedźwiedź odszedł bez pożegnania, ale obejrzał się przez ramię." },
+          ],
+        },
         ],
       },
     },
@@ -227,6 +326,25 @@ export const FINALE_2: Campaign = {
         story: [
         { id: "pod-wulkanem-1", title: "Kształt w skale", text: "W skale został odcisk Smoka: skrzydła, ogon, pysk oparty na łapach. Pod brodą kamień jest wytarty do gładka, jak poręcz.", when: { round: 1 } },
         { id: "pod-wulkanem-2", title: "Nie puścić", text: "Na ścianie przy samym Żarze wydrapano pazurem dwa słowa, setki razy, jedno pod drugim: „Nie puścić”. Krasnoludy pytają, czego. Smok nie odpowiada.", when: { enter: [2, 7] } },
+        {
+          id: "pod-wulkanem-scena-1",
+          when: { round: 2 },
+          lines: [
+            { who: 'horde', text: "Obiekt waży na oko trzysta cetnarów, z czego połowa to złość. Bierzemy go do pieca." },
+            { who: 'dawn', text: "To nie jest ruda." },
+            { who: 'horde', text: "Wszystko jest rudą, jeśli ma się dość duży piec." },
+            { who: 'dawn', text: "Ten piec by pękł. Razem z górą." },
+          ],
+        },
+        {
+          id: "pod-wulkanem-scena-2",
+          when: { beaten: 'horde' },
+          lines: [
+            { who: 'horde', text: "Zwijamy się. Powiedz tylko jedno: skąd ciągle wiesz, gdzie to coś uderzy?" },
+            { who: 'dawn', text: "Bo ja bym tam uderzył." },
+            { who: 'horde', text: "Zanotuję: nie stawać między wami." },
+          ],
+        },
         ],
       },
     },
@@ -262,6 +380,26 @@ export const FINALE_2: Campaign = {
         story: [
         { id: "dwa-smoki-1", title: "Bębny", text: "„Głośniej!” – krzyczy Gniewosz do bębniarzy. Jeden pyta, po co, skoro wroga jeszcze nie ma. „Żeby nikt nie usłyszał, co powiedzą” – mówi Gniewosz.", when: { round: 1 } },
         { id: "dwa-smoki-2", title: "Dwa odciski", text: "Na skale są odciski dwóch małych smoczych łap, jedna przy drugiej, starsze niż Przymierze i Horda. Złoty Smok przykrywa je skrzydłem przed śniegiem.", when: { enter: [6, 7] } },
+        {
+          id: "dwa-smoki-scena-1",
+          when: { round: 2 },
+          lines: [
+            { who: 'horde', text: "Gadanie! Sto lat był spokój, a teraz im się na rozmowy zebrało!" },
+            { who: 'dawn', text: "To mój brat. Daj nam jeden wieczór." },
+            { who: 'horde', text: "Jak się dogadacie, to komu będzie potrzebny wódz?" },
+            { who: 'dawn', text: "Hm. To akurat dobre pytanie." },
+          ],
+        },
+        {
+          id: "dwa-smoki-scena-2",
+          when: { beaten: 'horde' },
+          lines: [
+            { who: 'horde', text: "Moi poszli za mną, bo obiecałem, że ktoś im zapłaci. Co ja im teraz powiem?" },
+            { who: 'dawn', text: "Może to, co usłyszymy." },
+            { who: 'horde', text: "Słowami się nikt nie naje." },
+            { who: 'dawn', text: "Nie. O jedzeniu też trzeba będzie porozmawiać." },
+          ],
+        },
         ],
       },
     },
@@ -301,6 +439,26 @@ export const FINALE_2: Campaign = {
         story: [
         { id: "ostatnia-kropla-1", title: "Rana w pniu", text: "Rana w pniu nie zarosła przez sto lat. Ma dokładnie kształt smoczej łapy. Smok patrzy na nią i liczy oddechy.", when: { round: 1 } },
         { id: "ostatnia-kropla-2", title: "Kwiaty z popiołu", text: "Pod korzeniem ktoś zostawia co kilka dni świeże kwiaty, polne i małe, takie, jakie rosną tylko na popiele. Druidzi nie wiedzą kto. Smok udaje, że ich nie widzi.", when: { enter: [2, 9] } },
+        {
+          id: "ostatnia-kropla-scena-1",
+          when: { round: 2 },
+          lines: [
+            { who: 'horde', text: "Złodziej wraca na miejsce. Jakie to wzruszające. Zatrzymać go!" },
+            { who: 'dawn', text: "Przyniosłem to, co wziąłem." },
+            { who: 'horde', text: "Drzewo nie przyjmuje darów od byle kogo." },
+            { who: 'dawn', text: "A pytałeś je?" },
+          ],
+        },
+        {
+          id: "ostatnia-kropla-scena-2",
+          when: { beaten: 'horde' },
+          lines: [
+            { who: 'horde', text: "Jeśli to się uda, będą mówić, że potwór zrobił dla Drzewa więcej niż druidzi." },
+            { who: 'dawn', text: "Tego się boisz?" },
+            { who: 'horde', text: "A ty się nie boisz, że zgaśniesz?" },
+            { who: 'dawn', text: "Trochę. Ale jestem już bardzo zmęczony." },
+          ],
+        },
         ],
       },
     },

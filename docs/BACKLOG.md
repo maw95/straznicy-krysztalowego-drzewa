@@ -81,7 +81,8 @@ Pomiary, narzędzia i liczby: `docs/RAPORT_105_NOC.md`, CHANGELOG (3.5.0 i „W 
 - [ ] **2. Pięć nowych kampanii** (Umarli, Szron, Cesarstwo, Rój, Kompania), tak samo; autor gra pierwszy scenariusz każdej, Claude sprawdza przechodzenie automatem (`scripts/browser/kampania.ts`, symulacja).
 - [ ] **3. Obrazy z 21.12** (5 slajdów wprowadzenia, 20 slajdów kampanii) obok ich tekstów: przyjąć / poprawić / od nowa.
 - [ ] **4. Kampanie finałowe:** **wdrożone 23.12** (40 scenariuszy, epilog, pomoc w ostatniej bitwie; `KAMPANIE_FINALOWE.md` sekcja 15). Zostaje przegląd tekstów przez autora, po jednej kampanii na sesję.
-- [ ] **4a. Rozmowy w trakcie gry** (pomysł autora 23.12): okna narratora i postaci gotowe, sceny napisane dla Korzeni Świtu i Głodu Popiołu (`scripts/kampanie/talks.py`). Po akceptacji stylu: pozostałe 13 kampanii, po dwie sceny na scenariusz.
+- [x] **4a. Rozmowy w trakcie gry:** autor zaakceptował styl 23.12; wszystkie 15 kampanii mają po dwie sceny na scenariusz (`scripts/kampanie/talks.py`, `talks_<kampania>.py`).
+- [x] **4b. Powieść w menu** (23.12): czytnik i PDF bez opisu uniwersum; po zmianie `docs/POWIESC.md` uruchomić `python3 scripts/docs/ksiega_pdf.py --powiesc`. Po angielsku jej nie ma.
 - [x] **5. Epilog i slajdy finałów** (10 + 15 obrazów), 23.12.
 - [ ] **6. (osobno) Kronika i lore w trakcie gry** (`UNIWERSUM.md` sekcja 10).
 
@@ -99,7 +100,7 @@ Pomiary, narzędzia i liczby: `docs/RAPORT_105_NOC.md`, CHANGELOG (3.5.0 i „W 
   - **Pustynne Cesarstwo** (`sands`) i **Rój Puszczy** (`swarm`): G1 i G2 (2.12: premia cyfrowa, średnia 47–53% przeciw grywalnym; `scripts/sim/stroj-nowa.ts`) zrobione. Zostaje: G4 (lista w sekcji 2a), G5 (szkice instrukcji PL i EN tych frakcji i Kompanii gotowe 4.12: `docs/instrukcja_frakcje/`, z listą „Do sprawdzenia” w README).
   - **G2 z 2.12 (wszystkie pięć niegrywalnych, także Umarli i Kompania)** : Imperium i niższe poziomy (`TIER_BONUS`, 2.12), średnia przeciw grywalnym; kontr nie stroimy (decyzja 2.12).
   - Wszystkie nowe grafiki nieco żywsze (`docs/STYL_JEDNOSTEK.md`); G4 dopiero po poleceniu autora.
-  - **17.12.2026: G4 wszystkich pięciu (Umarli, Szron, Cesarstwo, Rój, Kompania) zrobione i frakcje włączone w grze** (zob. `docs/WZNOWIENIE.md`): sprite'y z animacjami, dźwięki, areny i kafle, muzyka CC0 (do odsłuchu), instrukcja. Zostaje: znaczniki mechanik, przegląd autora, wydanie.
+  - **17.12.2026: G4 wszystkich pięciu (Umarli, Szron, Cesarstwo, Rój, Kompania) zrobione i frakcje włączone w grze** (zob. `docs/WZNOWIENIE.md`): sprite'y z animacjami, dźwięki, areny i kafle, muzyka CC0 (do odsłuchu), instrukcja. Znaczniki mechanik zrobione (`ffb65428`). Zostaje: przegląd autora, wydanie.
 
 **56. Rozszerzenie listy utworów i motywów muzycznych (M).** **4.12: kroki (1) i (2) zrobione w `docs/MUZYKA_LUKI.md`** (12 luk, kandydaci CC0 z OpenGameArt pobrani do `.tmp/muzyka-kandydaci/`, proponowane podpięcie; czeka na odsłuch i decyzję autora). Dziś w `public/assets/music/` są motywy ogólne (menu, mapa, bitwa, strażnicy, rytuał, wygrana) i po 2 utwory dla Hordy, Stad, Przypływów, Klanu i Kompanii (`FACTION_MUSIC` w `src/ui/music.ts`; lista autorów w `src/ui/CreditsDialog.tsx`). Do zrobienia: (1) rozpisać, czego brakuje (np. własny motyw Przymierza, motywy frakcji w bitwie, osada i gospodarka od poziomu IV, walka z Bossem, arena, kampania i Ekspedycja, porażka Przymierza, krótkie sygnały: początek tury, zwycięstwo w bitwie); (2) źródło: wolne licencje (OpenGameArt, CC0 lub CC BY, autorzy trafiają do okna „Autorzy”) albo generowanie w Scenario (ElevenLabs Music, ok. 30 CU za utwór, więc budżet z sekcji 8); (3) każdy przyjęty utwór do repo w tej samej sesji (mp3 małe, pętle bez szwu), wpis w `assets.json` i w `MUSIC`, przypisanie do momentów gry w logice odtwarzania; (4) test w przeglądarce, że przejścia między utworami i głośność działają, także na telefonie. Decyzję o liczbie utworów i o tym, które momenty dostają własną muzykę, podejmuje autor.
 
@@ -165,7 +166,6 @@ Zastępcze pliki powstają skryptem `make placeholders` (`scripts/placeholders.t
 - animacje 2D dla tych samych 19 (do czasu ich powstania żetony z portretami);
 - [x] herb `cards/crests/frost.png`: płatek śniegu w koronie; ramki kart `frost_hero.png`, `frost_support.png` (dziś pożyczone z Przymierza); **Zrobione 16.12.**
 - [x] ikony 13 zdolności (`cards/abilities/<id>.png` i `<id>_inner.png`): `iceWall`, `iceBlow`, `blizzardTrail`, `frostSlow`, `crystalArrow`, `thickFur`, `frostArmor`, `bellOfGlass`, `frostGrip`, `beardChill` (Uścisk Mrozu; dawniej abduct), `hailStones`, `coldLight`, `longNight` (dziś pożyczone w `ABILITY_ART`); **Zrobione 16.12.**
-- znaczniki szronu na figurach i na polach śladu Zamieci (dziś tylko odznaka statusu w panelu);
 - arena cyfrowa `arena/cyfrowa/frost.webp` (zamarznięte jezioro, ośnieżone świerki, lodowe kolce) i jej przeszkody (dziś obrazy Przymierza i Hordy w innym układzie, `WIDE_OBSTACLES.frost`); obraz lodowej ściany (dziś `wall.webp`);
 - kafle ziemi Dworu (śnieg, lód, zamarznięte jeziora), rewers `tiles/back_frost.jpg`, baza i skarbiec (dziś kafle Przymierza, pole `terrain`);
 - muzyka frakcji (2-3 utwory: dzwoneczki, wiolonczela, chór żeński, wiatr).
@@ -176,7 +176,6 @@ Zastępcze pliki powstają skryptem `make placeholders` (`scripts/placeholders.t
 - animacje 2D dla tych samych 19 (do czasu ich powstania żetony z portretami);
 - [x] herb `cards/crests/sands.png`: złote oko nad piramidą (dziś zastępczy, z napisem starej nazwy „Imperium Piasków”); ramki kart `sands_hero.png`, `sands_support.png` (dziś pożyczone z Przymierza); **Zrobione 16.12.**
 - [x] ikony 16 nowych zdolności (`cards/abilities/<id>.png` i `<id>_inner.png`): `sandPortal`, `riddle`, `sandAmbush`, `napWatch`, `jackalWatch`, `venomImmune`, `coverShot`, `daggerThrow`, `hypnosis`, `mirageMake`, `awakening`, `gateWard`, `rocLift`, `wyrmBurrow`, `decoy` (znak mirażu dla właściciela), oraz pożyczone dziś `runOn`, `standShot`, `giftOfLife`, `poisonClaw`, `grab`; **Zrobione 16.12.**
-- znacznik mirażu na figurze widoczny tylko dla właściciela (dziś odznaka statusu „Miraż”; efekt rozwiania mirażu zrobiony 21.12), znacznik zakopanej Królowej dla właściciela (dziś odznaka „Ukryty”);
 - arena cyfrowa `arena/cyfrowa/sands.webp` (oaza z ruinami kolumn, wydmy, palmy) i jej przeszkody (dziś obrazy Przymierza i Hordy, `WIDE_OBSTACLES.sands`);
 - kafle ziemi Cesarstwa (wydmy, oazy, ruiny), rewers `tiles/back_sands.jpg`, baza i skarbiec (dziś kafle Przymierza, pole `terrain`);
 - muzyka frakcji (2-3 utwory: oud, darbuka, ney, chór na jednym tonie).
@@ -186,7 +185,6 @@ Zastępcze pliki powstają skryptem `make placeholders` (`scripts/placeholders.t
 - animacje 2D dla tych samych 19 (do czasu ich powstania żetony z portretami);
 - [x] herb `cards/crests/swarm.png`: muchomor w kole z chrząszczy (dziś zastępczy); ramki kart `swarm_hero.png`, `swarm_support.png` (dziś pożyczone z Przymierza); **Zrobione 16.12.**
 - [x] ikony 12 nowych zdolności (`cards/abilities/<id>.png` i `<id>_inner.png`): `lastCut`, `sleepSpores`, `chitinWall`, `puffball`, `anthill`, `metamorphosis`, `homeGround`, `airHunt`, `spreadSpores`, `coil`, `slimeTrail`, `greatChorus` (dziś pożyczone ikony innych zdolności, `ABILITY_ART` w `common.tsx`); **Zrobione 16.12.**
-- grzybnia na arenie (dziś przerywany sześciokąt w kolorze mchu; docelowo nakładka z grzybnią i kapeluszami, wersja „własna” i „wroga”; efekty Wielkiego Chóru i przemiany w motyla zrobione 21.12);
 - arena cyfrowa `arena/cyfrowa/swarm.webp` (grota pod korzeniami, grzyby wielkości drzew) i jej przeszkody (dziś martwe drzewa, głazy i jeżyny innych aren, `WIDE_OBSTACLES.swarm`);
 - kafle ziemi Roju (grzybowe polany, kopce, korzenie), rewers `tiles/back_swarm.jpg`, baza i skarbiec (dziś kafle Przymierza, pole `terrain`);
 - muzyka frakcji (2-3 utwory: niski dron, klekot drewna, marimba, szept chóru).

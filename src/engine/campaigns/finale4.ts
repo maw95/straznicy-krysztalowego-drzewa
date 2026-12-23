@@ -46,6 +46,26 @@ export const FINALE_4: Campaign = {
         story: [
         { id: "dar-dla-wszystkich-1", title: "Liczydło", text: "Matka Run przesuwa ostatni koralik i cofa go. „Brakuje pytania” – mówi. „W całej tej umowie nie ma ani jednego pytania”.", when: { round: 1 } },
         { id: "dar-dla-wszystkich-2", title: "Słoma", text: "Przy bramie leżą już skrzynie wyłożone słomą, z karteczkami: „Kuźnia, ostrożnie”. Podpisał ktoś, kto był pewien, że się zgodzicie.", when: { enter: [6, 7] } },
+        {
+          id: "dar-dla-wszystkich-scena-1",
+          when: { round: 2 },
+          lines: [
+            { who: 'runeMatron', text: "Smok przysłał kosz pomarańczy. Na zgodę." },
+            { who: 'ironThane', text: "Zważyć, spisać i odesłać. Co do jednej." },
+            { who: 'runeMatron', text: "Jedną już zjadł młody kowal." },
+            { who: 'ironThane', text: "To pestki też odesłać." },
+          ],
+        },
+        {
+          id: "dar-dla-wszystkich-scena-2",
+          when: { beaten: 'horde' },
+          lines: [
+            { who: 'horde', text: "Czemu walczycie? Niczego wam nie zabieram. U mnie ogień będzie bezpieczniejszy." },
+            { who: 'ironThane', text: "Bezpieczniejszy przed kim?" },
+            { who: 'horde', text: "Przed wami. Przed wszystkimi." },
+            { text: "Tan chciał to zapisać, ale pióro stanęło mu nad kartką. Nie wiedział, w której rubryce." },
+          ],
+        },
         ],
       },
     },
@@ -82,6 +102,25 @@ export const FINALE_4: Campaign = {
         story: [
         { id: "morze-pod-straza-1", title: "Zgubione morze", text: "Fala podchodzi pod próg chaty, wącha go i cofa się. Za chwilę próbuje przy następnej.", when: { round: 1 } },
         { id: "morze-pod-straza-2", title: "Pół muszli", text: "Na skale siedzi tryton z wartownikiem Przymierza i pokazują sobie znaleziska. Obaj widzieli dziś to samo: wilczę po jednej stronie frontu i źrebię po drugiej noszą na szyi po połowie tej samej muszli.", when: { enter: [2, 7] } },
+        {
+          id: "morze-pod-straza-scena-1",
+          when: { round: 2 },
+          lines: [
+            { who: 'sirenSinger', text: "Śpiewałam morzu, żeby wracało do siebie. Słuchało grzecznie i poszło w drugą stronę." },
+            { who: 'tritonKing', text: "Gniewa się na mnie?" },
+            { who: 'sirenSinger', text: "Gorzej. Pyta, kim jesteś." },
+          ],
+        },
+        {
+          id: "morze-pod-straza-scena-2",
+          when: { beaten: 'horde' },
+          lines: [
+            { who: 'horde', text: "Oddaliście mi ją sami. Pamiętam, jak się cieszyliście." },
+            { who: 'tritonKing', text: "Cieszyliśmy się. Dar można też poprosić z powrotem." },
+            { who: 'horde', text: "A jeśli oddam Perłę tobie, to co powiem pozostałym?" },
+            { text: "Król nie umiał mu pomóc. Sam dopiero układał, co powie własnemu ludowi." },
+          ],
+        },
         ],
       },
     },
@@ -118,6 +157,26 @@ export const FINALE_4: Campaign = {
         story: [
         { id: "zima-na-zadanie-1", title: "Cennik zimy", text: "Gniewosz ustalił cennik: mróz lekki, sakiewka; mróz tęgi, dwie; odwilż, do uzgodnienia. „To nie tak działa” – mówi Marzanna. „Skąd wiesz?” – pyta Gniewosz.", when: { round: 1 } },
         { id: "zima-na-zadanie-2", title: "Śpiący pies", text: "W śniegu śpi pies zamarznięty w pół ziewnięcia, bardzo spokojny. Marzanna patrzy na niego długo, a potem chucha. Pies kończy ziewać i liże ją po ręce.", when: { enter: [2, 7] } },
+        {
+          id: "zima-na-zadanie-scena-1",
+          when: { round: 2 },
+          lines: [
+            { who: 'hordeWarlord', text: "Pani od mrozu! Kup pani kawałek zimy, tanio. Świeża, z wczoraj." },
+            { who: 'marzanna', text: "To moja zima." },
+            { who: 'hordeWarlord', text: "Była twoja. Masz na nią kwit?" },
+            { who: 'marzanna', text: "Mam tysiąc lat sopli. Policz sobie." },
+          ],
+        },
+        {
+          id: "zima-na-zadanie-scena-2",
+          when: { beaten: 'horde' },
+          lines: [
+            { who: 'horde', text: "Ty ją chcesz po to, żeby schować. Ja przynajmniej bym jej używał." },
+            { who: 'marzanna', text: "Do straszenia." },
+            { who: 'horde', text: "A do czego jeszcze jest zima?" },
+            { who: 'marzanna', text: "Do spania. Pod śniegiem ziemia odpoczywa. Nawet twoja." },
+          ],
+        },
         ],
       },
     },
@@ -154,6 +213,26 @@ export const FINALE_4: Campaign = {
         story: [
         { id: "proba-scalenia-1", title: "Rzetelność", text: "„Może po prostu mu zaufajmy” – mówi młody kowal. „Ufam mu” – odpowiada Matka Run. „I dlatego sprawdzam”.", when: { round: 1 } },
         { id: "proba-scalenia-2", title: "Rysunek", text: "Na stole leży szkic: dziesięć kółek i strzałki do jednego, wielkiego, w środku. Od dużego kółka nie odchodzi żadna strzałka. Matka Run podkreśliła to puste miejsce dwa razy.", when: { enter: [6, 7] } },
+        {
+          id: "proba-scalenia-scena-1",
+          when: { round: 2 },
+          lines: [
+            { who: 'camelPrince', text: "Czcigodna Matko, ile za okruszki z kowadła? Płacę od sztuki." },
+            { who: 'runeMatron', text: "To nie towar. To dowód." },
+            { who: 'camelPrince', text: "Czyż dowód nie jest towarem, za który ktoś bardzo dobrze zapłaci, żeby go nikt nie zobaczył?" },
+            { text: "Matka Run przestawiła kowadło bliżej siebie." },
+          ],
+        },
+        {
+          id: "proba-scalenia-scena-2",
+          when: { beaten: 'horde' },
+          lines: [
+            { who: 'horde', text: "A jeśli masz rację? Czy wiesz, ile będzie kosztowała woda, gdy zostanie tylko jedno źródło światła?" },
+            { who: 'runeMatron', text: "Nie będzie wody." },
+            { who: 'horde', text: "Żadnej? Nawet mojej?" },
+            { text: "Książę pierwszy raz tego dnia o niczym się nie targował. Poszedł policzyć beczki." },
+          ],
+        },
         ],
       },
     },
@@ -192,6 +271,26 @@ export const FINALE_4: Campaign = {
         story: [
         { id: "bunt-uczciwych-1", title: "Nasza sprawa", text: "„To nie nasza sprawa” – przypomina Jarlowi stary lodowy rycerz. Jarl kiwa głową i idzie dalej. Po chwili rycerz go dogania.", when: { round: 1 } },
         { id: "bunt-uczciwych-2", title: "Trzysta", text: "W śniegu za murem elf z poobijaną tarczą robi pompki. „Trzysta” – mówi, widząc Szron. „Nie mam daru, więc muszę zacząć wcześniej”. I odsuwa się z drogi.", when: { enter: [2, 7] } },
+        {
+          id: "bunt-uczciwych-scena-1",
+          when: { round: 2 },
+          lines: [
+            { who: 'dawnSage', text: "Mój drogi, zmarzłeś pewnie w drodze. Wracaj do domu, my tu wszystkim się zajmiemy." },
+            { who: 'frostJarl', text: "Nie zmarzłem." },
+            { who: 'dawnSage', text: "Naturalnie. To czego właściwie chcesz?" },
+            { text: "Jarl długo szukał słów. Arcydruid nie czekał i życzył mu miłego wieczoru." },
+          ],
+        },
+        {
+          id: "bunt-uczciwych-scena-2",
+          when: { beaten: 'horde' },
+          lines: [
+            { who: 'horde', text: "Dziwne. Przez tysiąc lat nic was nie obchodziło. Z takimi sąsiadami było bardzo wygodnie." },
+            { who: 'frostJarl', text: "Wiem." },
+            { who: 'horde', text: "I kto cię tak odmienił? Krasnoludy?" },
+            { who: 'frostJarl', text: "Ktoś nam pomógł. Nic nie chciał." },
+          ],
+        },
         ],
       },
     },
@@ -228,6 +327,26 @@ export const FINALE_4: Campaign = {
         story: [
         { id: "piesn-bez-echa-1", title: "Cisza", text: "Żmij ryczy na powitanie. Widać, że ryczy. Nic nie słychać. Żmij zamyka paszczę i pierwszy raz w życiu czuje się głupio.", when: { round: 1 } },
         { id: "piesn-bez-echa-2", title: "Ktoś słucha", text: "Pod kamieniem siedzi Władca Wilkołaków z ręką przy uchu. Przyszedł prosić obie strony o rozejm i znów nikt go nie usłyszał, tym razem dosłownie. „Nie szkodzi” – pokazuje na migi. „Poczekam”.", when: { enter: [6, 7] } },
+        {
+          id: "piesn-bez-echa-scena-1",
+          when: { round: 2 },
+          lines: [
+            { who: 'satyrPiper', text: "(pisze patykiem na piasku) WĄŻ, ODDAJ WODĘ." },
+            { who: 'seaSerpent', text: "(pisze ogonem) NIE WĄŻ. ŻMIJ." },
+            { who: 'satyrPiper', text: "ŻMIJU, ODDAJ WODĘ." },
+            { text: "Żmij chciał odpisać, że sam ma wody ledwie po brzuch, ale skończył mu się piasek." },
+          ],
+        },
+        {
+          id: "piesn-bez-echa-scena-2",
+          when: { beaten: 'horde' },
+          lines: [
+            { who: 'horde', text: "(z bardzo bliska, prosto do ucha) Głośno gram, a sam siebie nie słyszę. Myślałem, że to przez was." },
+            { who: 'seaSerpent', text: "My myśleliśmy, że przez was." },
+            { who: 'horde', text: "Czyli walczymy, bo nikt nie dosłyszał?" },
+            { text: "Żmij pokiwał łbem. Sam zdążył się już obrazić za trzy rzeczy, których nikt nie powiedział." },
+          ],
+        },
         ],
       },
     },
@@ -265,6 +384,26 @@ export const FINALE_4: Campaign = {
         story: [
         { id: "ostatni-wolny-relikt-1", title: "Nowa kryjówka", text: "Ryś zagląda do dziupli. W środku siedzi strażnik i macha. „Mówili, że pan przyjdzie około ósmej” – tłumaczy.", when: { round: 1 } },
         { id: "ostatni-wolny-relikt-2", title: "Kopalniany gwizdek", text: "W śniegu leży gwizdek Borsuka, ten, którym ostrzegał przyjaciół przed zawałem. Jest pęknięty. Ktoś próbował w niego dmuchnąć i zabrakło mu odwagi.", when: { enter: [2, 7] } },
+        {
+          id: "ostatni-wolny-relikt-scena-1",
+          when: { round: 2 },
+          lines: [
+            { who: 'ancientBear', text: "Stój, mały. Oddaj to po dobroci. Mam chore łapy i nie chcę cię gonić." },
+            { who: 'snowLynx', text: "To nie goń." },
+            { who: 'ancientBear', text: "Smok mówi, że jak zbierze wszystko, nikt już nie zginie w żadnej wojnie." },
+            { who: 'snowLynx', text: "A mówił, co będzie z zimą?" },
+          ],
+        },
+        {
+          id: "ostatni-wolny-relikt-scena-2",
+          when: { beaten: 'horde' },
+          lines: [
+            { who: 'horde', text: "Idź. Nie widziałem, w którą stronę." },
+            { who: 'snowLynx', text: "Widziałeś." },
+            { who: 'horde', text: "Jestem stary. Oczy mam słabe, kiedy chcę." },
+            { text: "Ryś obejrzał się jeszcze raz. Niedźwiedź siedział w śniegu i patrzył całkiem gdzie indziej." },
+          ],
+        },
         ],
       },
     },
@@ -302,6 +441,26 @@ export const FINALE_4: Campaign = {
         story: [
         { id: "korona-jednej-iskry-1", title: "Zmiana warty", text: "„Kiedy ktoś panią zmieni?” – pyta młody krasnolud. Strażniczka zastanawia się uczciwie. „Nikt jeszcze nie pytał” – mówi.", when: { round: 1 } },
         { id: "korona-jednej-iskry-2", title: "Cień na śniegu", text: "Po śniegu przesuwa się cień skrzydeł. W środku cienia świeci dziewięć świateł. Są bardzo piękne i wszystkie lecą w jedną stronę.", when: { enter: [6, 9] } },
+        {
+          id: "korona-jednej-iskry-scena-1",
+          when: { round: 2 },
+          lines: [
+            { who: 'goldDragon', text: "Strażniczko, przepuść mnie. Robię to także dla ciebie. Odpoczęłabyś." },
+            { who: 'passWarden', text: "Nie prosiłam." },
+            { who: 'goldDragon', text: "Nie trzeba prosić. Sam widzę, czego komu brakuje." },
+            { who: 'passWarden', text: "Tak? To jaki mam numer buta?" },
+          ],
+        },
+        {
+          id: "korona-jednej-iskry-scena-2",
+          when: { beaten: 'horde' },
+          lines: [
+            { who: 'horde', text: "Widziałem sto wojen. Po każdej ktoś mi mówił, że była ostatnia." },
+            { who: 'passWarden', text: "I dlatego bierzesz wszystkim?" },
+            { who: 'horde', text: "Dlatego nie mogę patrzeć na następną." },
+            { text: "Strażniczce zrobiło się go żal. Ze ścieżki nie zeszła." },
+          ],
+        },
         ],
       },
     },

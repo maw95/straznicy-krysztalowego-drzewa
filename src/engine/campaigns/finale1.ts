@@ -44,6 +44,26 @@ export const FINALE_1: Campaign = {
         story: [
         { id: "swieto-swiatel-1", title: "Zakład", text: "„O co się zakładamy?” – pyta Bajdurka. „O nic” – mówi Wydra. „O honor”. Obie wybuchają śmiechem.", when: { round: 1 } },
         { id: "swieto-swiatel-2", title: "Karteczka", text: "Pod szkłem leży karteczka od krasnoludów: „Miejsce wydobycia: studnia, wieś bez nazwy. Właściciel: brak”. Bajdurka czyta to dopiero w drodze powrotnej.", when: { enter: [6, 7] } },
+        {
+          id: "swieto-swiatel-scena-1",
+          when: { round: 2 },
+          lines: [
+            { who: 'otterSmuggler', text: "Przypominam zasady: jak cię złapią, to się nie znamy." },
+            { who: 'dawn', text: "A kto mi wypłaci wygraną?" },
+            { who: 'otterSmuggler', text: "Jak wygrasz, znamy się od dziecka." },
+            { who: 'hammerGuard', text: "Na tym jarmarku nic nie ginie. Mamy na to specjalną rubrykę i jest pusta." },
+          ],
+        },
+        {
+          id: "swieto-swiatel-scena-2",
+          when: { beaten: 'horde' },
+          lines: [
+            { who: 'horde', text: "Ten Odłamek miał w przyszłym tygodniu trafić do Kuźni. Po co on wam?" },
+            { who: 'dawn', text: "Żeby wygrać zakład." },
+            { who: 'horde', text: "I nic więcej?" },
+            { text: "Wtedy brzmiało to jak świetny powód." },
+          ],
+        },
         ],
       },
     },
@@ -79,6 +99,25 @@ export const FINALE_1: Campaign = {
         story: [
         { id: "wioska-bez-koloru-1", title: "Cisza", text: "Nikt nie szczeka, nikt nie trzaska drzwiami. Bajdurka opowiada swój najlepszy żart. Ludzie kiwają głowami i mówią: „Tak, to było śmieszne”.", when: { round: 1 } },
         { id: "wioska-bez-koloru-2", title: "Kolorowa plama", text: "Za ostatnią chatą, na szarej trawie, jest zielone kółko wielkości miski, a w nim dwa odciski: łapa i kopytko. Ktoś mały siedział tu długo i się śmiał.", when: { enter: [2, 7] } },
+        {
+          id: "wioska-bez-koloru-scena-1",
+          when: { round: 2 },
+          lines: [
+            { who: 'horde', text: "Miedziak za studnię to uczciwa cena. Z szarej wody nie ma żadnego pożytku." },
+            { who: 'dawn', text: "To po co ją kupujesz?" },
+            { who: 'horde', text: "A czy wielbłąd pyta, po co mu drugi garb?" },
+            { who: 'dawn', text: "Nie. Ale wielbłąd nie spisuje umów drobnym drukiem." },
+          ],
+        },
+        {
+          id: "wioska-bez-koloru-scena-2",
+          when: { beaten: 'horde' },
+          lines: [
+            { who: 'horde', text: "Dziwne miejsce. Płacę, a nikt nawet nie przelicza monet." },
+            { who: 'dawn', text: "Czyli interes życia." },
+            { who: 'horde', text: "Właśnie. I pierwszy raz w życiu jakoś nie mam ochoty nic kupować." },
+          ],
+        },
         ],
       },
     },
@@ -114,6 +153,26 @@ export const FINALE_1: Campaign = {
         story: [
         { id: "pod-korzeniami-1", title: "Słuchanie", text: "„Przyłóż ucho” – mówi Muchomor. Bajdurka przykłada. Korzeń szumi, a potem, w pół dźwięku, milknie.", when: { round: 1 } },
         { id: "pod-korzeniami-2", title: "Suchy korzeń", text: "Ten korzeń prowadził do wioski za miedzą. Jest lekki jak słoma. Kruk siada przy nim i nic nie mówi, i tym razem nikt go nie pyta, co widzi.", when: { enter: [6, 7] } },
+        {
+          id: "pod-korzeniami-scena-1",
+          when: { round: 2 },
+          lines: [
+            { who: 'wildcatBajka', text: "Czy tu na dole zawsze jest tak ciemno?" },
+            { who: 'dawn', text: "Nie. Zimą korzenie świecą tak jasno, że można czytać. My czytamy." },
+            { who: 'wildcatBajka', text: "Rój czyta? Co?" },
+            { who: 'dawn', text: "Ziemię. Powoli. Teraz są w niej puste strony." },
+          ],
+        },
+        {
+          id: "pod-korzeniami-scena-2",
+          when: { beaten: 'horde' },
+          lines: [
+            { who: 'horde', text: "Te korzenie płyną tuż obok naszego Serca. Jeśli ich nie skujemy, zabiorą nam resztę zimy." },
+            { who: 'dawn', text: "Korzenie nic nie biorą. One niosą. Teraz niosą tylko w jedną stronę." },
+            { who: 'horde', text: "To nie nasza sprawa, dokąd nie niosą." },
+            { who: 'dawn', text: "Wasze korzenie też idą aż tutaj. Widzimy je. Robią się cienkie." },
+          ],
+        },
         ],
       },
     },
@@ -150,6 +209,26 @@ export const FINALE_1: Campaign = {
         story: [
         { id: "dzwon-w-poludnie-1", title: "Dwanaście uderzeń", text: "Kapitan Warty liczy uderzenia i przy dwunastym się myli, bo dzwon nigdy nie bił tyle razy za dnia. Zaczyna od nowa, z przyjemnością.", when: { round: 1 } },
         { id: "dzwon-w-poludnie-2", title: "Sto trzy", text: "Za murem elf z poobijaną tarczą robi przysiady i liczy na głos: sto jeden, sto dwa, sto trzy. Widzi umarłych i kłania się. „Przepraszam” – mówi. „Dziś jestem z tamtymi. Ale latarnia ładna”.", when: { enter: [2, 7] } },
+        {
+          id: "dzwon-w-poludnie-scena-1",
+          when: { round: 2 },
+          lines: [
+            { who: 'horde', text: "Wasza Królewska Mość, latarnie w biały dzień? Ludzie gotowi pomyśleć, że coś jest nie tak." },
+            { who: 'dawn', text: "Bo coś jest nie tak." },
+            { who: 'horde', text: "Właśnie. I po co mają o tym wiedzieć?" },
+            { who: 'wardCaptain', text: "Panie, czy mogę zadzwonić jeszcze raz? Tak głośniej, dla arcydruida." },
+          ],
+        },
+        {
+          id: "dzwon-w-poludnie-scena-2",
+          when: { beaten: 'horde' },
+          lines: [
+            { who: 'horde', text: "Drzewo dopiero co odżyło. Każda garść, którą oddamy, to liść mniej." },
+            { who: 'dawn', text: "A każda studnia mniej to dla wsi wszystko." },
+            { who: 'horde', text: "Umarli liczą cudze studnie. Urocze." },
+            { text: "Sędziwój otrzepał rękaw i odjechał. O wioskę nie zapytał ani razu." },
+          ],
+        },
         ],
       },
     },
@@ -186,6 +265,26 @@ export const FINALE_1: Campaign = {
         story: [
         { id: "ktory-sie-najadl-1", title: "Płacz", text: "W nocy step niesie dziwny dźwięk. Cielęta myślą, że to deszcz. Goliat wie, że to ktoś, kogo boli brzuch.", when: { round: 1 } },
         { id: "ktory-sie-najadl-2", title: "Wylizana studnia", text: "Studnia jest wylizana do sucha, a obok leżą porządnie ułożone kamyki. Bestia próbowała oddać. Nie umiała.", when: { enter: [6, 7] } },
+        {
+          id: "ktory-sie-najadl-scena-1",
+          when: { round: 2 },
+          lines: [
+            { who: 'horde', text: "Z drogi, żuku! To coś wylizało nam studnie do dna!" },
+            { who: 'dawn', text: "Wiem. I teraz boli ją po nich brzuch." },
+            { who: 'horde', text: "A nam z pragnienia zaschło w gardłach. Kogo mam żałować najpierw?" },
+            { text: "Goliat długo szukał odpowiedzi. Nie znalazł, więc tymczasem poszedł dalej za bestią." },
+          ],
+        },
+        {
+          id: "ktory-sie-najadl-scena-2",
+          when: { beaten: 'horde' },
+          lines: [
+            { who: 'horde', text: "No dobrze, próbuj po swojemu. A co zrobisz, jak ona nie przestanie jeść?" },
+            { who: 'dawn', text: "Usiądę obok." },
+            { who: 'horde', text: "To cały twój plan?" },
+            { who: 'dawn', text: "Jestem ciężki. Umiem długo siedzieć." },
+          ],
+        },
         ],
       },
     },
@@ -222,6 +321,26 @@ export const FINALE_1: Campaign = {
         story: [
         { id: "straz-reliktu-1", title: "Dzwonek przy bramie", text: "Latarniczka dzwoni dzwonkiem przy bramie. Uchyla się okienko, wysuwa się formularz i okienko się zamyka.", when: { round: 1 } },
         { id: "straz-reliktu-2", title: "Kowal na progu", text: "Na progu bocznych drzwi siedzi młody kowal z nogami w śniegu. „Nie mówcie nikomu” – prosi. „Ja tylko na chwilę. Tam jest tak dobrze, że nie da się oddychać”.", when: { enter: [2, 7] } },
+        {
+          id: "straz-reliktu-scena-1",
+          when: { round: 2 },
+          lines: [
+            { who: 'horde', text: "Pani z latarnią, ile to jest „choć trochę”? Proszę podać w sztukach." },
+            { who: 'dawn', text: "Tyle, żeby dziecko widziało próg własnego domu." },
+            { who: 'horde', text: "To nie jest jednostka miary." },
+            { who: 'dawn', text: "Jest, mości krasnoludzie. Najstarsza, jaką znam." },
+          ],
+        },
+        {
+          id: "straz-reliktu-scena-2",
+          when: { beaten: 'horde' },
+          lines: [
+            { who: 'horde', text: "Myślisz, że nie chcę przygasić pieców? Mój bratanek śpi przy kowadle, bo nie ma siły dojść do łóżka." },
+            { who: 'dawn', text: "To czemu ich nie przygasisz?" },
+            { who: 'horde', text: "Bo nikt tu tego nie umie. Od małego uczymy się tylko dokładać." },
+            { text: "Latarniczka umiała przykręcać płomień. Pomyślała, że kiedyś mu pokaże." },
+          ],
+        },
         ],
       },
     },
@@ -258,6 +377,26 @@ export const FINALE_1: Campaign = {
         story: [
         { id: "skrytka-1", title: "Cisza, kopię", text: "Borsuk przykłada ucho do ściany. Z góry słychać Gniewosza, który przemawia do drzwi. Drzwi słuchają cierpliwie.", when: { round: 1 } },
         { id: "skrytka-2", title: "Skrobanie", text: "Na ścianie starego korytarza ktoś wydrapał pazurem kreski, po jednej na każdy dzień wstydu. Kończą się na trzydziestu sześciu tysiącach. Potem jest tylko „przepraszamy”.", when: { enter: [6, 7] } },
+        {
+          id: "skrytka-scena-1",
+          when: { round: 2 },
+          lines: [
+            { who: 'horde', text: "Otwierać! W imieniu całej Hordy i jeszcze paru osób!" },
+            { who: 'dawn', text: "Niech krzyczy. Jak krzyczy, to nie słyszy łopaty." },
+            { who: 'horde', text: "Zaraz! Słyszę drapanie pod podłogą! Kto tam?" },
+            { who: 'dawn', text: "Korniki." },
+          ],
+        },
+        {
+          id: "skrytka-scena-2",
+          when: { beaten: 'horde' },
+          lines: [
+            { who: 'horde', text: "Za tymi drzwiami jest odpowiedź, kto nam to wszystko zrobił. Ktoś w końcu musi być winny." },
+            { who: 'dawn', text: "A jak tam nikogo takiego nie ma?" },
+            { who: 'horde', text: "To poszukam za innymi drzwiami. Moi chcą nazwiska, nie łamigłówki." },
+            { text: "Borsuk pomyślał o pięciorgu młodych i o tym, że ktoś tak zły może nie sprawdzać, do czyich drzwi puka. Zaczął kopać szybciej." },
+          ],
+        },
         ],
       },
     },
@@ -295,6 +434,26 @@ export const FINALE_1: Campaign = {
         story: [
         { id: "pieczec-lisc-1", title: "Najdłuższa Noc", text: "„Co to jest Najdłuższa Noc?” – pyta ktoś młody. Umarli przy sąsiednim stoliku wstają, wszyscy naraz, i nie wiedzą dlaczego.", when: { round: 1 } },
         { id: "pieczec-lisc-2", title: "Zajęte miejsce", text: "W kręgu za karczmą, na dziesiątym kamieniu, mech zarósł jakiś znak. Bajdurka wyciąga łapę, żeby go zdrapać, i ją cofa. Jeszcze nie.", when: { enter: [6, 9] } },
+        {
+          id: "pieczec-lisc-scena-1",
+          when: { round: 2 },
+          lines: [
+            { who: 'horde', text: "Dziecko, lubisz opowiadać, wiem. Ale są historie, których lepiej nie zaczynać." },
+            { who: 'dawn', text: "Nie znam takich." },
+            { who: 'horde', text: "Jeszcze." },
+            { who: 'foxCaptain', text: "A ile dajesz, żeby tej akurat nie zaczęła? Pytam z ciekawości. Zawodowej." },
+          ],
+        },
+        {
+          id: "pieczec-lisc-scena-2",
+          when: { beaten: 'horde' },
+          lines: [
+            { who: 'horde', text: "Ten list wyszedł z gaju. Chyba wolno nam go odzyskać?" },
+            { who: 'dawn', text: "Posłaniec oddaje list adresatowi, nie nadawcy." },
+            { who: 'horde', text: "Od kiedy Kompania zna takie zasady?" },
+            { text: "Bajdurka sama się zdziwiła. Zabrzmiało to jak coś, co mówiłby ktoś porządny." },
+          ],
+        },
         ],
       },
     },

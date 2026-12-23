@@ -44,6 +44,9 @@ problems = 0
 present = [f for f in FILES if os.path.exists(os.path.join(os.path.dirname(__file__), f + '.py'))]
 from talks import T
 talks = dict(T)
+# The first two campaigns are in talks.py, every other one has a file of its own (talks_<campaign>.py).
+for f in present:
+    if os.path.exists(os.path.join(os.path.dirname(__file__), f'talks_{f}.py')): talks.update(importlib.import_module('talks_' + f).T)
 for f in present:
     C = importlib.import_module(f).C
     out = []

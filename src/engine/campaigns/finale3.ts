@@ -46,6 +46,26 @@ export const FINALE_3: Campaign = {
         story: [
         { id: "zgubiona-zwrotka-1", title: "Fujarka", text: "Satyr gra to, co zna, i urywa w pół taktu. „Dalej był mój dziadek” – mówi. „To znaczy, dalej śpiewał dziadek”.", when: { round: 1 } },
         { id: "zgubiona-zwrotka-2", title: "Propozycja", text: "Przy ścieżce siedzi Władca Wilkołaków z dwoma kubkami herbaty: przyszedł pogodzić Rój ze Stadem. Obie strony mu odmówiły. „Zapytałem, dlaczego” – mówi pogodnie. „Jutro zapytam inaczej”.", when: { enter: [2, 7] } },
+        {
+          id: "zgubiona-zwrotka-scena-1",
+          when: { round: 2 },
+          lines: [
+            { who: 'horde', text: "Koziołku, bez nas twoje stado pije piasek. Grzeczniej." },
+            { who: 'dawn', text: "Za wodę dziękuję. A teraz się posuń, tam pod spodem może być piosenka mojego dziadka." },
+            { who: 'horde', text: "Piosenka, której nikt nie pamięta, jest słaba. Po co wam coś słabego?" },
+            { who: 'dawn', text: "Cielęta też są słabe. Jakoś ich nie wyrzucamy." },
+          ],
+        },
+        {
+          id: "zgubiona-zwrotka-scena-2",
+          when: { beaten: 'horde' },
+          lines: [
+            { who: 'horde', text: "Czy w tej waszej pieśni jest coś o nas?" },
+            { who: 'dawn', text: "Dziesięć zwrotek, dziesięć ludów. To chyba jest." },
+            { who: 'horde', text: "Nikt nas nigdy nie prosi, żebyśmy śpiewali." },
+            { who: 'dawn', text: "To zacznijcie ćwiczyć. Fałszować nauczę was za darmo." },
+          ],
+        },
         ],
       },
     },
@@ -82,6 +102,25 @@ export const FINALE_3: Campaign = {
         story: [
         { id: "wydarta-karta-1", title: "Suche buty", text: "Dżin nie ma nóg, więc nie zamoczył butów. Mówi o tym każdemu po kolei, bardzo zadowolony.", when: { round: 1 } },
         { id: "wydarta-karta-2", title: "Wpis prababki", text: "Na ławce leży zakładka z muszli, przy wpisie prababki Syreny. Obok stoi dopisek: „Dla Latarniczki. Obiecałaś mi to kiedyś przeczytać na głos”.", when: { enter: [6, 7] } },
+        {
+          id: "wydarta-karta-scena-1",
+          when: { round: 2 },
+          lines: [
+            { who: 'horde', text: "Dżinie, wytrzyj nogi, zanim wejdziesz do Kaplicy. Aha. No to chociaż ręce." },
+            { who: 'dawn', text: "Czy może być gość czystszy od tego, który nie dotyka podłogi?" },
+            { who: 'horde', text: "Może. Taki, który niczego nie wynosi." },
+          ],
+        },
+        {
+          id: "wydarta-karta-scena-2",
+          when: { beaten: 'horde' },
+          lines: [
+            { who: 'horde', text: "Przez dziewięćset lat nic stąd nie zginęło. Tak nam się przynajmniej zdaje." },
+            { who: 'dawn', text: "Zdaje się?" },
+            { who: 'horde', text: "Od stu lat nikt tu nie zaglądał. Morze nie prowadzi spisu." },
+            { text: "Dżin przycisnął Księgę do piersi. Z niepokojem odkrył, że naprawdę chce ją oddać w całości." },
+          ],
+        },
         ],
       },
     },
@@ -118,6 +157,25 @@ export const FINALE_3: Campaign = {
         story: [
         { id: "pytanie-do-sfinksa-1", title: "Puste skrzynie", text: "„Po co ci tyle skrzyń, skoro przyjechałeś po jedną odpowiedź?” – pyta Bastia. Lisz poprawia okulary. „Na zapas” – mówi.", when: { round: 1 } },
         { id: "pytanie-do-sfinksa-2", title: "Ciepły kamień", text: "Na jednym ze stopni jest wygrzane miejsce wielkości kota. Bastia kładzie się na nim tylko na chwilę. Budzi się w następnej rundzie i twierdzi, że myślała.", when: { enter: [6, 7] } },
+        {
+          id: "pytanie-do-sfinksa-scena-1",
+          when: { round: 2 },
+          lines: [
+            { who: 'horde', text: "Odpowiedź to cenna rzecz. Szkoda, żeby się poniewierała po głowach. W szafie będzie bezpieczna." },
+            { who: 'dawn', text: "A będzie ją można wypożyczyć?" },
+            { who: 'horde', text: "Ja przyjmuję. Nie wydaję." },
+          ],
+        },
+        {
+          id: "pytanie-do-sfinksa-scena-2",
+          when: { beaten: 'horde' },
+          lines: [
+            { who: 'horde', text: "Pytaj go, o co chcesz. Tylko zastanów się, czy chcesz to potem wiedzieć." },
+            { who: 'dawn', text: "Nie chcę. Wolałabym spać." },
+            { who: 'horde', text: "Widzisz, w gruncie rzeczy się zgadzamy. Najlepiej, żeby nic się nie zmieniało." },
+            { who: 'dawn', text: "O nie. Ja lubię się obudzić i żeby było śniadanie." },
+          ],
+        },
         ],
       },
     },
@@ -154,6 +212,26 @@ export const FINALE_3: Campaign = {
         story: [
         { id: "ktorzy-odeszli-1", title: "Para z nozdrzy", text: "Tysiąc krów oddycha naraz i nad zboczem robi się mgła. Jarl patrzy na nią z góry i pierwszy raz widzi ciepłą mgłę.", when: { round: 1 } },
         { id: "ktorzy-odeszli-2", title: "Pakunek w śniegu", text: "Pod śniegiem leży zawiniątko: suszone zioła i mała drewniana łyżka, zostawione dla kogoś, kto miał wrócić za chwilę. Sto lat temu starszyzna myślała, że wychodzi tylko trzasnąć drzwiami.", when: { enter: [2, 7] } },
+        {
+          id: "ktorzy-odeszli-scena-1",
+          when: { round: 2 },
+          lines: [
+            { who: 'horde', text: "Zawróćcie. W moim śniegu nikt nie ma żadnego interesu." },
+            { who: 'dawn', text: "Interesu nie mamy. Mamy drogę." },
+            { who: 'horde', text: "Dokąd?" },
+            { who: 'dawn', text: "Jak dojdziemy, to ci powiem. Kto stoi, ten gubi szlak." },
+          ],
+        },
+        {
+          id: "ktorzy-odeszli-scena-2",
+          when: { beaten: 'horde' },
+          lines: [
+            { who: 'horde', text: "Idźcie. Pod szczytem trzymajcie się lewej grani. Prawa się osypuje." },
+            { who: 'dawn', text: "Czemu mi to mówisz?" },
+            { who: 'horde', text: "Bo nie chcę was potem odkopywać." },
+            { text: "Jarl powiedział to bardzo chłodno. Ale powiedział." },
+          ],
+        },
         ],
       },
     },
@@ -190,6 +268,26 @@ export const FINALE_3: Campaign = {
         story: [
         { id: "goniec-bez-glowy-1", title: "Uprzejmy ukłon", text: "Jeździec kłania się wartownikowi. Przy ukłonie widać, że nad kołnierzem nic nie ma. Wartownik oddaje mu hełm, sakiewkę i buty, choć Jeździec o nic nie prosił.", when: { round: 1 } },
         { id: "goniec-bez-glowy-2", title: "Kamienie przy drodze", text: "Wzdłuż Gościńca stoją kamienie z dołkiem na płomień. Kiedyś goniec zapalał je jeden po drugim, żeby inni trafili za nim. Jeździec dotyka każdego, jakby sprawdzał, czy są jeszcze suche.", when: { enter: [2, 7] } },
+        {
+          id: "goniec-bez-glowy-scena-1",
+          when: { round: 2 },
+          lines: [
+            { who: 'horde', text: "Stój! Czego tu chcesz? Gadaj!" },
+            { text: "Jeździec grzecznie rozłożył ręce." },
+            { who: 'horde', text: "Aha. Po głowę? Zapasowej nie mam!" },
+            { text: "Nie po głowę. Po torbę. Tylko jak to wytłumaczyć bez ust?" },
+          ],
+        },
+        {
+          id: "goniec-bez-glowy-scena-2",
+          when: { beaten: 'horde' },
+          lines: [
+            { who: 'horde', text: "Ty naprawdę chcesz to tylko dowieźć? Żadnej zemsty, żadnego łupu?" },
+            { text: "Jeździec przytaknął całym tułowiem." },
+            { who: 'horde', text: "Sto lat roboty i nic z tego dla siebie. Dziwak." },
+            { text: "Gniewosz długo patrzył w ślad za nim. Sam też od lat coś ze sobą nosi i wcale nie chce tego nigdzie dowieźć." },
+          ],
+        },
         ],
       },
     },
@@ -226,6 +324,26 @@ export const FINALE_3: Campaign = {
         story: [
         { id: "miraz-pokoju-1", title: "Pół stawu", text: "Miraż znika z cichym westchnieniem. Zostaje pół stawu i jedna żaba. Żaba patrzy na wszystkich z wyrzutem.", when: { round: 1 } },
         { id: "miraz-pokoju-2", title: "Cennik Księcia", text: "Cennik Wielbłądziego Księcia: prawda o wodzie, dwa złote; prawda o sąsiedzie, trzy złote; prawda o kliencie, tylko dla sąsiada, pięć złotych. Przy ostatniej pozycji jest dziewięć kresek.", when: { enter: [6, 7] } },
+        {
+          id: "miraz-pokoju-scena-1",
+          when: { round: 2 },
+          lines: [
+            { who: 'horde', text: "Mamy akt kupna, z pieczęcią i trzema podpisami. Woda jest nasza od czwartku." },
+            { who: 'dawn', text: "A widzieliście, ile jej jest?" },
+            { who: 'horde', text: "W akcie stoi: „dużo”." },
+            { who: 'dawn', text: "To chodź, pokażę ci to „dużo”." },
+          ],
+        },
+        {
+          id: "miraz-pokoju-scena-2",
+          when: { beaten: 'horde' },
+          lines: [
+            { who: 'horde', text: "U nas zimno, u was sucho. A ja myślałem, że chociaż wody macie pod dostatkiem." },
+            { who: 'dawn', text: "Wszyscy tak myśleli. O to nam chodziło." },
+            { who: 'horde', text: "Świetna robota. Nabraliście nawet tych, którzy mogliby wam pomóc." },
+            { text: "Królowa miała na to gotową odpowiedź. Przyjrzała się jej i wolała jej nie mówić." },
+          ],
+        },
         ],
       },
     },
@@ -263,6 +381,26 @@ export const FINALE_3: Campaign = {
         story: [
         { id: "dziesiec-kamieni-1", title: "Liczenie", text: "„Dziesięć” – mówi Pędziwiatr. „Dziewięć” – poprawia druid. Liczą jeszcze raz, razem. „Dziesięć” – mówi druid i natychmiast tego żałuje.", when: { round: 1 } },
         { id: "dziesiec-kamieni-2", title: "Dwieście dziewięć", text: "W deszczu, na skraju kręgu, elf z poobijaną tarczą wstaje z błota. „Dwieście dziewięć” – mówi i znów się przewraca. Pędziwiatr pyta, czy pomóc. „Dziękuję” – mówi elf. „Policz ze mną”.", when: { enter: [4, 6] } },
+        {
+          id: "dziesiec-kamieni-scena-1",
+          when: { round: 2 },
+          lines: [
+            { who: 'horde', text: "Te kamienie są bardzo stare. Nie powinno się ich oglądać w biegu." },
+            { who: 'dawn', text: "To kamienie przy drodze. Kto ma je oglądać, jak nie ten, kto biegnie?" },
+            { who: 'horde', text: "Ktoś odpowiedzialny. Po złożeniu wniosku do druidów." },
+            { who: 'dawn', text: "Zanim napiszę wniosek, obiegnę jeszcze ze trzy kręgi." },
+          ],
+        },
+        {
+          id: "dziesiec-kamieni-scena-2",
+          when: { beaten: 'horde' },
+          lines: [
+            { who: 'horde', text: "Licz sobie do dziesięciu. Potem ktoś zechce to dziesiąte miejsce zająć. Chcesz tu byle kogo?" },
+            { who: 'dawn', text: "U wodopoju nie ma byle kogo. Każdy, kto przychodzi, chce pić." },
+            { who: 'horde', text: "Jakie to proste. Takie stepowe." },
+            { text: "Miało zaboleć, ale Pędziwiatr wziął to za pochwałę." },
+          ],
+        },
         ],
       },
     },
@@ -302,6 +440,25 @@ export const FINALE_3: Campaign = {
         story: [
         { id: "cala-piesn-1", title: "Próba", text: "Kapitan Warty Bogumił dyryguje włócznią. Kościotrupy śpiewają równo, tylko jednemu przy wysokich nutach wypada szczęka.", when: { round: 1 } },
         { id: "cala-piesn-2", title: "Miejsce przy stole", text: "W kurhanie Króla stół jest nakryty dla dziesięciu gości. Od dziś stoi tam jedenasty talerz. Król postawił go i nie umie powiedzieć dla kogo.", when: { enter: [2, 9] } },
+        {
+          id: "cala-piesn-scena-1",
+          when: { round: 2 },
+          lines: [
+            { who: 'horde', text: "Umarli jako chór? Z całym szacunkiem, Wasza Królewska Mość, brakuje wam płuc." },
+            { who: 'dawn', text: "Mamy za to czas na próby." },
+            { who: 'wardCaptain', text: "I jednego barytona, panie. Prawie całego." },
+          ],
+        },
+        {
+          id: "cala-piesn-scena-2",
+          when: { beaten: 'horde' },
+          lines: [
+            { who: 'horde', text: "„Zostaw miejsce”. Dziś jedno miejsce, a jutro obcy w połowie gaju. Tego chcesz?" },
+            { who: 'dawn', text: "A pojutrze może sąsiedzi." },
+            { who: 'horde', text: "Łatwo ci mówić. Ty nie masz nic do stracenia." },
+            { who: 'dawn', text: "Mam. Ta pieśń każe mi kiedyś odejść. Mimo to chcę ją śpiewać." },
+          ],
+        },
         ],
       },
     },

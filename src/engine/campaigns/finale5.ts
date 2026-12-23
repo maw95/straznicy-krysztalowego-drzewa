@@ -47,6 +47,26 @@ export const FINALE_5: Campaign = {
         story: [
         { id: "latarnia-1", title: "Za ręce", text: "„Kto idzie za mną?” – pyta w ciemności krasnolud. „Nie wiem” – odpowiada czyjś głos. „Ale masz ciepłą rękę”. Rano okazało się, że to był wampir.", when: { round: 1 } },
         { id: "latarnia-2", title: "Obietnica", text: "Syrena niesie pod płaszczem Księgę Gości. „Obiecałaś mi przeczytać wpis prababki” – przypomina. „Przeczytam” – mówi Latarniczka. „Tylko dojdźmy jeszcze kawałek”.", when: { enter: [6, 7] } },
+        {
+          id: "latarnia-scena-1",
+          when: { round: 2 },
+          lines: [
+            { who: 'lanternWraith', text: "Proszę się nie pchać. Światła starczy dla każdego, nóg przed panem też." },
+            { who: 'shieldDwarf', text: "Daleko jeszcze?" },
+            { who: 'lanternWraith', text: "Prowadziłam już takich, co szli trzysta lat." },
+            { who: 'shieldDwarf', text: "A my dojdziemy szybciej?" },
+          ],
+        },
+        {
+          id: "latarnia-scena-2",
+          when: { beaten: 'horde' },
+          lines: [
+            { who: 'horde', text: "Zawsze lubiłam patrzeć, jak inni marzną. Ciekawe to było." },
+            { who: 'lanternWraith', text: "A teraz?" },
+            { who: 'horde', text: "Teraz nie ma na co patrzeć. Ciemno. I coś mnie boli w palcach." },
+            { who: 'lanternWraith', text: "To właśnie to, moja droga. Niech pani chucha." },
+          ],
+        },
         ],
       },
     },
@@ -84,6 +104,26 @@ export const FINALE_5: Campaign = {
         story: [
         { id: "pierwsza-goscina-1", title: "Wycieraczka", text: "Kiełek pokazuje źrebiętom, gdzie się śpi, gdzie się je i gdzie nie wolno siusiać. Bierze to bardzo poważnie. To jego pierwsi goście.", when: { round: 1 } },
         { id: "pierwsza-goscina-2", title: "Dwa imiona", text: "Na ścianie groty wataha wypisuje imiona tych, których straciła. Niedźwiedź patrzy na nie długo, a potem dopisuje pazurem jedno swoje. Nikt nie pyta. Ktoś przesuwa się, żeby zrobić mu miejsce.", when: { enter: [2, 7] } },
+        {
+          id: "pierwsza-goscina-scena-1",
+          when: { round: 2 },
+          lines: [
+            { who: 'werewolfLord', text: "Źrebięta pytają, czy w nocy zjemy którąś z druidek." },
+            { who: 'ancientBear', text: "A zjecie?" },
+            { who: 'werewolfLord', text: "Jest zupa. Cienka, ale dla wszystkich." },
+            { text: "Niedźwiedź powąchał kocioł dwa razy. Potem usiadł tak, żeby mieć za plecami ścianę, i wyciągnął miskę." },
+          ],
+        },
+        {
+          id: "pierwsza-goscina-scena-2",
+          when: { beaten: 'horde' },
+          lines: [
+            { who: 'horde', text: "Niedźwiedziu, od lat nie znosisz Hordy. A wilkołaków nagle bronisz?" },
+            { who: 'ancientBear', text: "Bronię drzwi." },
+            { who: 'horde', text: "Bez wrogów nie będzie wiadomo, kto jest kto. Kim ja wtedy będę?" },
+            { text: "Niedźwiedź nie znał odpowiedzi. Zdziwił się tylko, że w tym pytaniu słychać strach." },
+          ],
+        },
         ],
       },
     },
@@ -121,6 +161,26 @@ export const FINALE_5: Campaign = {
         story: [
         { id: "droga-pod-ziemia-1", title: "Po zapachu", text: "„Czym pachnie droga na szczyt?” – pyta tryton. „Mokrym kamieniem i sosną” – mówi Królowa. „A my?”. Królowa długo milczy, z uprzejmości.", when: { round: 1 } },
         { id: "droga-pod-ziemia-2", title: "Rachunek dla czterech", text: "W bocznej komorze leży rachunek z zajazdu, na cztery osoby: druid, wódz, bibliotekarz i kupiec. Zupa, zupa, nic, najdroższe wino. Data sprzed roku. Jadali razem od dawna.", when: { enter: [2, 7] } },
+        {
+          id: "droga-pod-ziemia-scena-1",
+          when: { round: 2 },
+          lines: [
+            { who: 'mantisQueen', text: "Dwunożni hałasują. Dwunożni potykają się. Czy wy nie macie czułków?" },
+            { who: 'shieldDwarf', text: "Nie mamy. Mamy kaski." },
+            { who: 'mantisQueen', text: "My rozumiemy. To wiele tłumaczy." },
+            { text: "Królowa szła odtąd trochę wolniej. Oczywiście przypadkiem." },
+          ],
+        },
+        {
+          id: "droga-pod-ziemia-scena-2",
+          when: { beaten: 'horde' },
+          lines: [
+            { who: 'horde', text: "Czyż owad może komuś zarzucać, że sprzedaje drogę? Co ty dostajesz za przewodnictwo?" },
+            { who: 'mantisQueen', text: "Nic." },
+            { who: 'horde', text: "Nic? To skąd będziesz wiedziała, ile ci są winni?" },
+            { who: 'mantisQueen', text: "My nie będziemy wiedzieć. To nowe. Trochę łaskocze." },
+          ],
+        },
         ],
       },
     },
@@ -157,6 +217,26 @@ export const FINALE_5: Campaign = {
         story: [
         { id: "brod-1", title: "Trzy kroki w lewo", text: "„Trzy kroki w lewo, potem skok, potem uważaj na raka” – mówi Rosa. „Ma na imię Szczypek” – dodaje Kiełek. Za nimi czterysta osób powtarza szeptem: „uważaj na raka”.", when: { round: 1 } },
         { id: "brod-2", title: "Stara skóra", text: "Na kamieniu leży wężowa skóra, zostawiona tu wiosną, kiedy Sefiran ostatni raz uciekał. Mija ją i nie patrzy. No dobrze, patrzy, ale tylko raz.", when: { enter: [6, 7] } },
+        {
+          id: "brod-scena-1",
+          when: { round: 2 },
+          lines: [
+            { who: 'planetnik', text: "Przejście płatne! Miedziak od nogi. Stonogi proszę o kontakt osobisty." },
+            { who: 'sefiran', text: "A ode mnie ile? Nie mam nóg." },
+            { who: 'planetnik', text: "To od metra." },
+            { who: 'sefiran', text: "To ja się zwinę." },
+          ],
+        },
+        {
+          id: "brod-scena-2",
+          when: { beaten: 'horde' },
+          lines: [
+            { who: 'horde', text: "Wiecie, ile chmur wyżyje dziś bez światła? Jedna. Moja. Też mam kogo karmić." },
+            { who: 'sefiran', text: "Chmurę się karmi?" },
+            { who: 'horde', text: "Mgłą, dwa razy dziennie. Schudła, biedna." },
+            { text: "Sefiran obiecał, że zapyta nad rzeką o trochę mgły. Sam się zdziwił, że obiecał." },
+          ],
+        },
         ],
       },
     },
@@ -193,6 +273,26 @@ export const FINALE_5: Campaign = {
         story: [
         { id: "most-z-tarcz-1", title: "Środek muru", text: "W murze z tarcz jest luka na jednego. Staje w niej ogr z Hordy, bez słowa, z drzwiami od spichlerza zamiast tarczy. „Mogą być” – mówi Tan.", when: { round: 1 } },
         { id: "most-z-tarcz-2", title: "Zimny kamień", text: "Przy ścieżce stoi kamień z dołkiem na płomień, taki sam jak na Nocnym Gościńcu. I następny. I jeszcze jeden, aż po szczyt. Wszystkie są zgaszone. Latarniczka patrzy na nie i coś liczy.", when: { enter: [2, 7] } },
+        {
+          id: "most-z-tarcz-scena-1",
+          when: { round: 2 },
+          lines: [
+            { who: 'hordeWarlord', text: "Krasnale! Ile bierzecie za stanie w przeciągu?" },
+            { who: 'ironThane', text: "Nic." },
+            { who: 'hordeWarlord', text: "Klan i nic? Nie ze mną te numery. Czego chcecie naprawdę?" },
+            { who: 'ironThane', text: "Żeby ostatni przeszedł." },
+          ],
+        },
+        {
+          id: "most-z-tarcz-scena-2",
+          when: { beaten: 'horde' },
+          lines: [
+            { who: 'horde', text: "Gdyby oni zawrócili, znów byłaby wojna. Na wojnie mnie słuchają." },
+            { who: 'ironThane', text: "Twój ogr stoi u mnie w murze." },
+            { who: 'horde', text: "Który?" },
+            { text: "Gniewosz patrzył długo. Znał tego ogra od dziecka. Nigdy nie widział, żeby stał tak spokojnie." },
+          ],
+        },
         ],
       },
     },
@@ -230,6 +330,26 @@ export const FINALE_5: Campaign = {
         story: [
         { id: "ktorzy-nie-przyszli-1", title: "Zapach pieczeni", text: "Z komina twierdzy pachnie pieczenią. Wojownicy Gniewosza i druidzi Sędziwoja wąchają po dwóch stronach tego samego muru i pierwszy raz myślą o tym samym.", when: { round: 1 } },
         { id: "ktorzy-nie-przyszli-2", title: "Tarcza", text: "Elf z poobijaną tarczą dociąga paski. „Boisz się?” – pyta Bajdurka. „Bardzo” – mówi. „Ale strach też ćwiczyłem”.", when: { enter: [6, 7] } },
+        {
+          id: "ktorzy-nie-przyszli-scena-1",
+          when: { round: 2 },
+          lines: [
+            { who: 'dawnSage', text: "Dziecko, kto uwierzy komuś, kto opowiadał, że ma w rodzinie trzy królowe i jednego wieloryba?" },
+            { who: 'wildcatBajka', text: "Dwie królowe. Nie przekręcaj." },
+            { who: 'dawnSage', text: "No właśnie. Nikt cię nie posłucha, maleńka." },
+            { text: "Bajdurce zrobiło się nieswojo. To akurat mogła być prawda." },
+          ],
+        },
+        {
+          id: "ktorzy-nie-przyszli-scena-2",
+          when: { beaten: 'horde' },
+          lines: [
+            { who: 'horde', text: "Myślisz, że oni chcą wiedzieć? Przez sto lat spali spokojnie, bo wiedzieli, kto jest potworem." },
+            { who: 'wildcatBajka', text: "Spali marnie. Pytałam. Ja ze wszystkimi gadam." },
+            { who: 'horde', text: "Ze wszystkimi?" },
+            { text: "Arcydruid zamilkł. Przez całe życie z połową z nich nie zamienił ani słowa." },
+          ],
+        },
         ],
       },
     },
@@ -265,6 +385,25 @@ export const FINALE_5: Campaign = {
         story: [
         { id: "rozmowa-na-szczycie-1", title: "Bez ognia", text: "Czarny Smok nabiera powietrza i zionie. Wychodzi para. „Też dobrze” – mówi i idzie dalej.", when: { round: 1 } },
         { id: "rozmowa-na-szczycie-2", title: "Dwa miejsca", text: "Pod korzeniem Drzewa są dwa zagłębienia, wyleżane przez dwoje smoczych piskląt, zanim ktokolwiek liczył lata. Oba są małe. Czarny Smok kładzie w swoim jedną łapę. Więcej się nie mieści.", when: { enter: [2, 7] } },
+        {
+          id: "rozmowa-na-szczycie-scena-1",
+          when: { round: 2 },
+          lines: [
+            { who: 'goldDragon', text: "Schudłeś." },
+            { who: 'blackDragon', text: "Sto lat bez obiadu z tobą." },
+            { who: 'goldDragon', text: "Siadaj i ogrzej się przy Iskrze. Tylko o nic nie pytaj." },
+            { who: 'blackDragon', text: "Zawsze tak było. Ty dawałeś koc, a ja miałem być cicho." },
+          ],
+        },
+        {
+          id: "rozmowa-na-szczycie-scena-2",
+          when: { beaten: 'horde' },
+          lines: [
+            { who: 'horde', text: "Ty uderzyłeś w Drzewo. Kto jak kto, ale ty nie będziesz mnie uczył." },
+            { who: 'blackDragon', text: "Uderzyłem. Byłem pewien, że wiem, co się stało. Znasz to?" },
+            { text: "Złoty Smok chciał powiedzieć, że to co innego. Otworzył pysk i szukał, co w tym było innego." },
+          ],
+        },
         ],
       },
     },
@@ -305,6 +444,26 @@ export const FINALE_5: Campaign = {
         story: [
         { id: "pekniecie-1", title: "Nowe słowo", text: "„Czego ci trzeba?” – pyta Złoty Smok najmłodsze cielę. „Siusiu” – mówi cielę. Smok kiwa głową i przesuwa skrzydło. To była pierwsza prośba, którą spełnił naprawdę.", when: { round: 1 } },
         { id: "pekniecie-2", title: "Kartka Lisza", text: "Wielki Tur trzyma kartę z Przysięgą i ćwiczy zwrotkę Stada pod nosem. Fałszuje strasznie. Stoi za to dokładnie tam, gdzie sto lat temu zostało puste miejsce.", when: { enter: [6, 9] } },
+        {
+          id: "pekniecie-scena-1",
+          when: { round: 2 },
+          lines: [
+            { who: 'hareHerbalist', text: "Smoku, nie jadłeś od tygodnia. Czego ci trzeba?" },
+            { who: 'goldDragon', text: "Mnie?" },
+            { who: 'hareHerbalist', text: "Widzisz tu innego smoka, który niesie cały świat w łapach?" },
+            { who: 'goldDragon', text: "Żeby ktoś szedł obok. Boję się, że po drodze zmienię zdanie." },
+          ],
+        },
+        {
+          id: "pekniecie-scena-2",
+          when: { beaten: 'horde' },
+          lines: [
+            { who: 'horde', text: "Rozbijesz ją i co? Za sto lat znowu się pobiją, a ciebie nikt nie będzie pamiętał." },
+            { who: 'goldDragon', text: "Może. Wtedy znowu będzie Zjazd." },
+            { who: 'horde', text: "A jak ktoś nie przyjdzie?" },
+            { who: 'goldDragon', text: "To ktoś po niego pójdzie. Po ciebie też." },
+          ],
+        },
         ],
       },
     },
