@@ -543,6 +543,20 @@ export function BattleView({ state: liveState, canAct: canActNow, onAction: send
     else if (tailReach.has(k)) onAction({ type: 'battleMove', to: tailReach.get(k)!, tail: k });
   }
 
+  /** A tap on a cell with nothing to do, within a finger's width of a unit that can be attacked: that unit is meant (the units are small on a phone). */
+  function touchTarget(k: HexKey, e: React.MouseEvent): BattleUnit | null {
+    if ((e.nativeEvent as PointerEvent).pointerType !== 'touch' || !myTurn || deploySide || spellNow || targeting || freeAbility || tideOn) return null;
+    if (unitAt(b, k) || moves.has(k) || hops.includes(k) || tailReach.has(k)) return null;
+    let best: { u: BattleUnit; d: number } | null = null;
+    for (const t of targets) {
+      const r = document.querySelector(`[data-unit="${t.id}"]`)?.getBoundingClientRect();
+      if (!r) continue;
+      const d = Math.hypot(Math.max(r.left - e.clientX, 0, e.clientX - r.right), Math.max(r.top - e.clientY, 0, e.clientY - r.bottom));
+      if (d <= 16 && (!best || d < best.d)) best = { u: t, d };
+    }
+    return best?.u ?? null;
+  }
+
   /** Right click on a cell the active large unit can move to: show the next possible tail cell. */
   function altCell(k: HexKey) {
     if (moves.has(k) && active && isLarge(state, active)) {
@@ -638,6 +652,7 @@ export function BattleView({ state: liveState, canAct: canActNow, onAction: send
           previewOf={previewOf}
           aimApproach={aimApproach}
           onCell={clickCell}
+          touchTarget={touchTarget}
           attackNow={attackNow}
           acting={acting}
           onCellAlt={altCell}

@@ -670,7 +670,7 @@ The game is also prepared for playing with a child (from age 5):
 @words: save, save game, load, autosave, options, log, language, polish, english, flag, animations, music, full screen, installation, PWA, phone, bug report
 
 - **Save:** the game saves itself (**autosave**) and you can save it under your own name (**Options → Save game**). You load in the main menu ("Load a game"): the last game, a save under a name, or a game from a file. A save is the settings plus a list of moves, so after loading the state is exactly the same.
-- **Options** (the **O** key): the speed of animations (faster ones shorten fights), language, the Autoplay mode, the look of portraits (you can go back to round ones on a weaker device), rules and cards, the log, and leaving the game.
+- **Options** (the **O** key): the speed of animations (faster ones shorten fights), language, the Autoplay mode, the heroes' words before a battle (they can be switched off), the look of portraits (you can go back to round ones on a weaker device), rules and cards, the log, and leaving the game.
 - **Log** (the **D** key): a list of the game's events that helps you understand what happened. It shows your faction's entries, the battles you took part in and what everybody shares (the rounds, the goal's progress, the end of the game); other factions' moves and finds are not shown.
 - **Language:** Polish and English. The game picks it from the browser's settings, and you can change it with the flags in the top right corner of the menu or in the options; the choice is remembered. The English version has its own logo.
 - **Phone and installation:** the game can be installed like an app (the options show an installation hint), and after installation it runs full screen.

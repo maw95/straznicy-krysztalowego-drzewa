@@ -221,7 +221,7 @@ html[data-faction='tides'] .prim:not(.r):not(.b) { background-image: url('/asset
 }
 .overlay.clear { background: transparent; }
 .overlay > .gf { margin: auto; }
-.overlay > .modal-body { margin: auto; animation: pop-in 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.15) both; max-width: 100%; }
+.overlay > .modal-body { position: relative; margin: auto; animation: pop-in 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.15) both; max-width: 100%; }
 .overlay.leaving { animation: fade-out 0.2s ease-in both; }
 .overlay.leaving > .modal-body { animation: pop-out 0.2s ease-in both; }
 
@@ -968,7 +968,8 @@ button.skill-card:hover, button.skill-card:focus-visible { transform: translateY
 .milestones-item { display: flex; align-items: center; gap: 4px; }
 .milestones-arrow { color: #6B4A22; font-weight: 800; }
 .milestone { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 118px; padding: 5px 6px; border-radius: 8px; background: rgba(120, 80, 20, 0.12); text-align: center; font-size: 12px; line-height: 1.2; }
-.milestone.off { filter: grayscale(1); opacity: 0.5; }
+.milestone.off { background: rgba(120, 80, 20, 0.06); }
+.milestone.off .milestone-icon { filter: grayscale(1); opacity: 0.5; }
 .milestone-icon { position: relative; display: block; width: 44px; height: 44px; }
 .milestone-num { position: absolute; right: -8px; bottom: -4px; min-width: 18px; padding: 0 3px; box-sizing: border-box; border-radius: 9px; background: #1E1204; color: #F3D27A; font-weight: 800; font-size: 12px; line-height: 18px; text-align: center; }
 .milestone-need { color: #6B4A22; font-weight: 700; }
@@ -1199,7 +1200,7 @@ img[src*='_walls']:not(.settlement-pic) { object-fit: cover !important; border-r
 .tree-node.excluded b { text-decoration: line-through; }
 .tree-node.excluded .tn-pic { filter: grayscale(0.6) drop-shadow(0 2px 2px rgba(0, 0, 0, 0.4)); opacity: 0.8; }
 .tree-or { position: absolute; transform: translate(-50%, -50%); z-index: 2; padding: 1px 9px; border-radius: 10px; border: 2px solid #E2B04A; background: linear-gradient(#7A5A22, #3A2508); color: #FFE9A8; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; box-shadow: 0 0 0 1.5px #1E1204; }
-.tree-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; margin-top: 8px; font-size: 13px; color: #F6EBD0; text-shadow: 0 1px 3px #000; }
+.tree-legend { align-self: center; width: fit-content; max-width: 100%; box-sizing: border-box; margin-inline: auto; padding: 5px 16px; border-radius: 10px; background: rgba(20, 13, 6, 0.78); box-shadow: 0 0 0 1px rgba(199, 154, 63, 0.55); display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; margin-top: 8px; font-size: 13px; color: #F6EBD0; text-shadow: 0 1px 3px #000; }
 .tree-legend span { display: inline-flex; align-items: center; gap: 6px; }
 .tree-swatch { width: 16px; height: 16px; border-radius: 4px; border: 2px solid #D9B45A; background: linear-gradient(#F3E6C4, #D9C592); }
 .tree-swatch.open { border-color: #1F6B2A; background: linear-gradient(#E3F5CC, #BDE29B); }
@@ -1242,6 +1243,8 @@ img[src*='_walls']:not(.settlement-pic) { object-fit: cover !important; border-r
 .close-seal > i { position: absolute; left: 50%; top: 50%; width: 15%; height: 15%; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--gem-light, #EEF6FF), var(--gem-mid, #4C9BFF) 45%, var(--gem-dark, #123F86)); }
 .close-seal:hover { transform: scale(1.12) rotate(90deg); filter: drop-shadow(0 0 6px rgba(243, 210, 122, 0.8)) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.7)); }
 .close-seal:active { transform: scale(0.94); }
+/* The windows' common cross (Modal): not where the window paints its own, nor in the full-screen town (its door is the way out). */
+.modal-body:has(.close-seal:not(.modal-x)) > .modal-x, .modal-body:has(> .settlement-full) > .modal-x { display: none; }
 .close-seal:focus-visible { outline: 2px solid #F3D27A; border-radius: 8px; }
 @media (prefers-reduced-motion: reduce) { .close-seal, .close-seal:hover { transform: none; transition: none; } }
 .pager { display: flex; align-items: center; justify-content: center; gap: 12px; color: #F3D27A; font-weight: 800; font-size: 16px; text-shadow: 0 1px 2px #000; }
@@ -1399,7 +1402,7 @@ img[src*='_walls']:not(.settlement-pic) { object-fit: cover !important; border-r
 .bk-tier { font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #F3D27A; font-size: 13px; text-shadow: 0 1px 2px #000; }
 .bk-unit { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 5px; border-radius: 10px; cursor: pointer; border: 2px solid transparent; background: rgba(0, 0, 0, 0.22); }
 .bk-unit { position: relative; }
-.bk-need { position: absolute; left: 7px; top: 7px; display: grid; place-items: center; border-radius: 50%; overflow: hidden; border: 2px solid #8A6A2C; background: #1A120A; box-shadow: 0 2px 5px #000; pointer-events: auto; }
+.bk-need { position: absolute; left: 7px; top: 7px; display: grid; place-items: center; border-radius: 50%; overflow: hidden; border: 2px solid #8A6A2C; background: #1A120A; box-shadow: 0 2px 5px #000; pointer-events: none; }
 .bk-need img { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: cover; opacity: 0.75; }
 .bk-need b { grid-area: 1 / 1; position: relative; font-size: 1em; color: #FFF4D0; text-shadow: 0 0 3px #000, 0 1px 2px #000; }
 .bk-need.no { border-color: #D9534F; }
@@ -1707,10 +1710,11 @@ html.no-motion .unfold { transition: none; }
 .settlement-more { align-self: flex-start; padding: 2px 8px; border: 0; background: none; color: #F3D27A; font: inherit; font-size: 15px; font-weight: 700; text-decoration: underline dotted; cursor: pointer; text-shadow: inherit; }
 
 /* Expedition: the heroes of the run's choice in rows by faction; on a phone the faction's name stands over its row and the buttons are small. */
-.exp-faction-label { min-width: 120px; text-align: right; }
+.exp-faction-label { min-width: 215px; display: flex; align-items: center; justify-content: flex-end; gap: 8px; color: #F6EBD0; text-shadow: 0 1px 2px #000; }
+.exp-faction-label img { width: 30px; height: 30px; object-fit: contain; }
 .exp-hero { padding: 4px 12px; }
 @media (max-width: 900px), (max-height: 560px) and (max-width: 1100px) {
-  .exp-faction-label { flex-basis: 100%; min-width: 0; text-align: center; }
+  .exp-faction-label { flex-basis: 100%; min-width: 0; justify-content: center; }
   .exp-hero { flex: 0 0 30% !important; flex-direction: column; padding: 4px 2px; font-size: 12px; line-height: 1.15; gap: 2px !important; min-width: 0 !important; }
 }
 
@@ -1862,6 +1866,45 @@ html[lang='en'] .lore-quote::before { content: '“'; }
   .banter img { width: 38px; height: 38px; border-width: 2px; }
   .banter-words { padding: 4px 8px; font-size: 13px; line-height: 1.2; }
   .banter-words b { font-size: 11px; }
-  .banter.second { margin-top: 0; }
+  .banter.second { margin-top: 0; animation-delay: 0s; }
+  .banter { max-width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .banter { animation: none; } }
+
+/* The council house of a settlement glows while something can be built. */
+.settlement-bld.calls > img { animation: council-call 2.4s ease-in-out infinite; }
+@keyframes council-call { 0%, 100% { filter: drop-shadow(0 0 3px rgba(255, 224, 130, 0.5)); } 50% { filter: drop-shadow(0 0 14px rgba(255, 224, 130, 1)) brightness(1.08); } }
+@media (prefers-reduced-motion: reduce) { .settlement-bld.calls > img { animation: none; filter: drop-shadow(0 0 10px rgba(255, 224, 130, 0.9)); } }
+
+/* "Start here": the training's place on the menu of a player who has not finished a game yet. */
+.opt-card.start-here { box-shadow: inset 0 0 0 2px #F3D27A, 0 0 16px rgba(243, 210, 122, 0.55); }
+.opt-card-start { padding: 2px 12px; border-radius: 10px; background: #2E7D4F; color: #FFF6DC; font-size: 14px; font-weight: 800; }
+
+/* Once, on a touch screen: how to see what a thing is. */
+.touch-hint { position: fixed; z-index: 60; left: 50%; top: 12px; transform: translateX(-50%); max-width: min(460px, 88vw); padding: 8px 16px; border: 2px solid #8E6214; border-radius: 12px; font: inherit; font-size: 16px; line-height: 1.3; text-align: center; cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6); }
+
+/* The next few units in the battle's bar on a phone (the full queue is on wider screens). */
+.queue-mini { align-items: center; gap: 5px; flex: none; }
+.queue-mini > span { flex: none; line-height: 0; }
+.queue-mini > .later { opacity: 0.55; }
+
+/* A bigger target for a finger than the button looks: the ring around it presses it too. */
+@media (pointer: coarse) {
+  .menu-links .btn, .music-btn, .fullscreen-btn, .lang-flag, .app-version, .queue-mini > span, .treasure-btn, .overlay .btn { position: relative; }
+  .music-btn, .fullscreen-btn { position: fixed; }
+  .menu-links .btn::before, .music-btn::before, .fullscreen-btn::before, .app-version::before { content: ''; position: absolute; inset: -7px -3px; }
+  /* These two stand next to each other: they grow downwards and outwards only. */
+  .music-btn::before { inset: -6px -6px -12px 0; }
+  .fullscreen-btn::before { inset: -6px 0 -12px -8px; }
+}
+
+/* A window that is not tall (a laptop, a 900 px monitor): lower cards, so every choice of a menu page is seen at once. */
+@media (min-width: 1101px) and (max-height: 960px) {
+  .setup-screen:not([data-step="home"]) .menu-top h1 svg, .setup-screen:not([data-step="home"]) .menu-top h1 img { max-height: 64px; }
+  .setup-screen .opt-grid { gap: 10px; }
+  .setup-screen .opt-grid .opt-card:not(.home-card) { padding: 8px 12px 10px; gap: 3px; }
+  .setup-screen .opt-grid .opt-card:not(.home-card) .opt-card-img { height: 76px; }
+  .setup-screen .opt-grid.compact .opt-card .opt-card-img { height: 60px; }
+  .setup-screen .opt-grid .opt-card-title { font-size: 21px; line-height: 1.1; }
+  .setup-screen .opt-grid .opt-card-text { font-size: 14px; line-height: 1.25; }
+}

@@ -111,6 +111,8 @@ interface Props {
   onCellAlt: (k: HexKey) => void;
   /** Where the tail of the active large unit would lie if it moved to the cell under the pointer. */
   previewTail: HexKey | null;
+  /** A finger that missed: the lit target right beside an empty cell where nothing can be done. */
+  touchTarget: (k: HexKey, e: React.MouseEvent) => BattleUnit | null;
   /** The tail cell of a large attacker that walks up to its target (next to the lit approach cell). */
   approachTail: HexKey | null;
   onUnit: (u: BattleUnit) => void;
@@ -308,7 +310,7 @@ export function ArenaBoard(p: Props) {
                   fill={fill}
                   stroke={moves.has(k) || hops.includes(k) ? 'rgba(190,240,255,0.75)' : 'none'}
                   strokeWidth="1.5"
-                  onClick={() => p.onCell(k)}
+                  onClick={(e) => { const near = p.touchTarget(k, e); if (near) p.onUnit(near); else p.onCell(k); }}
                   onContextMenu={(e) => {
                     e.preventDefault();
                     p.onCellAlt(k);

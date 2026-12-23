@@ -6,6 +6,9 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Poprawione nieaktualne teksty: podstawowe zasady znają wszystkie siedem poziomów, dziesięć frakcji, Podbój i Relikt, a kampanii jest dziesięć i pięć finałowych.
+- Czytelniejsze menu i okna: krzyżyk w rogu każdego okna, wszystkie kafle wyboru widać bez przewijania, nowi gracze mają Trening na pierwszym miejscu, Rada Osady świeci, gdy można coś zbudować, a nazwy frakcji w Ekspedycji, dochód w osadzie, legenda budynków i przyszłe kamienie milowe są wyraźne. „Twoje partie” liczą wygrane każdą frakcją.
+- Telefon: w bitwie widać pięć następnych jednostek, przyciski mapy i skarby nie wchodzą pod ramkę, przyciski mają większe pole dotyku, dotknięcie tuż obok wroga go atakuje, a kwestie bohaterów nie zasłaniają areny (można je też wyłączyć w Opcjach). Przy pierwszej grze pojawia się podpowiedź o przytrzymaniu palca.
 - Poprawki bezpieczeństwa w pakietach, z których budowana jest gra.
 - Gra szybciej się wczytuje i pobiera mniej danych: obrazki kart i ikon są cztery razy lżejsze, gra nie pobiera części 3D, gdy jej nie pokazuje, a po nowej wersji ściąga się tylko to, co się zmieniło, a nie wszystko od nowa.
 - Gra jest odporniejsza: błąd ruchu komputera nie zatrzymuje już partii, zamiast pustej strony po awarii jest okno z przyciskiem „Odśwież grę”, rozpoczęcie nowej gry nie kasuje niedokończonej (trafia do zapisów jako „Poprzednia partia”), a gdy brakuje miejsca na zapis, gra o tym mówi.

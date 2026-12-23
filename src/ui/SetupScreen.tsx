@@ -320,6 +320,16 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
         </div>
       </div>
   );
+  /** Nobody has finished a game in this browser yet: the training comes first on the menu. */
+  const newcomer = stats.finished === 0;
+  const trainingCard = (
+    <button className={`opt-card${newcomer ? ' start-here' : ''}`} data-training-open onClick={() => setStep('training')}>
+      <span className="opt-card-img"><img src={asset('ikony/menu/trening.webp')} alt="" /></span>
+      <span className="opt-card-title">Trening</span>
+      {newcomer && <span className="opt-card-start">Zacznij tutaj</span>}
+      <span className="opt-card-text">Krótkie gry z prowadzeniem krok po kroku, po jednej na każdy poziom złożoności. Dobry początek, jeśli grasz pierwszy raz.</span>
+    </button>
+  );
   const stepName = step === 'table' ? `Miejsca przy stole${digital ? '' : ' · wersja planszowa'}` : '';
 
   return (
@@ -376,7 +386,7 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
                   </b>
                   <span>Potyczka</span>
                   <b>
-                    <span className="win">Przymierze {stats.pvp.dawn}</span> · <span className="loss">Horda {stats.pvp.horde}</span>
+                    <span className="win">{stats.skirmish.won} wygr.</span> · <span className="loss">{stats.skirmish.lost} przegr.</span>
                   </b>
                   {stats.arena.won + stats.arena.lost > 0 && (
                     <>
@@ -414,6 +424,7 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
           <Ribbon style={{ width: 'min(520px, 90vw)', alignSelf: 'center' }}>Jaki tryb gry?</Ribbon>
           {!digital && <div style={{ fontSize: 14, color: 'var(--muted)', textAlign: 'center', marginTop: -6 }}>Wersja planszowa</div>}
           <div className={`opt-grid compact ${digital ? 'two' : 'three'}`} data-wizard-page="mode">
+            {digital && newcomer && trainingCard}
             {((digital ? [['pvp', 'Potyczka', 'rywal', TIPS.skirmish], ['arena', 'Arena', 'arena', TIPS.arenaMode]] : [['pvp', 'Rywalizacja', 'rywal', TIPS.pvp], ['coop', 'Kooperacja', 'koop', TIPS.coop], ['arena', 'Arena', 'arena', TIPS.arenaMode]]) as ReadonlyArray<readonly [Mode, string, string, string]>).map(([m, title, img, text]) => (
               <button key={m} className="opt-card" data-mode={m} onClick={() => { setWizardMode(m); setLastTable(null); setStep('where'); }}>
                 <span className="opt-card-img"><img src={asset(`ui/menu/${img}.webp`)} alt="" /></span>
@@ -426,18 +437,14 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
                 <button className="opt-card" data-campaign-open onClick={() => setStep('campaign')}>
                   <span className="opt-card-img"><img src={asset('ikony/menu/kampania.webp')} alt="" /></span>
                   <span className="opt-card-title">Kampania</span>
-                  <span className="opt-card-text">Pięć frakcji, pięć opowieści po osiem scenariuszy. Bohaterowie zachowują doświadczenie, umiejętności, artefakty i czary między scenariuszami.</span>
+                  <span className="opt-card-text">Dziesięć frakcji i dziesięć opowieści po osiem scenariuszy, a po nich pięć kampanii finałowych. Bohaterowie zachowują doświadczenie, umiejętności, artefakty i czary między scenariuszami.</span>
                 </button>
                 <button className="opt-card" data-expedition-open onClick={() => setStep('expedition')}>
                   <span className="opt-card-img"><img src={asset('ikony/menu/ekspedycja.webp')} alt="" /></span>
                   <span className="opt-card-title">Ekspedycja</span>
                   <span className="opt-card-text">Osiem bitew na arenie pod rząd, jedno życie i relikwie po każdej wygranej. Jest też wyprawa dnia z rankingiem.</span>
                 </button>
-                <button className="opt-card" data-training-open onClick={() => setStep('training')}>
-                  <span className="opt-card-img"><img src={asset('ikony/menu/trening.webp')} alt="" /></span>
-                  <span className="opt-card-title">Trening</span>
-                  <span className="opt-card-text">Krótkie gry z prowadzeniem krok po kroku, po jednej na każdy poziom złożoności. Dobry początek, jeśli grasz pierwszy raz.</span>
-                </button>
+                {!newcomer && trainingCard}
               </>
             )}
           </div>
@@ -528,7 +535,6 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
       {step === 'table' && (
         <div className="main-row setup-row" style={{ position: 'relative', width: '100%', maxWidth: 1400 }}>
           <Frame crest className="grow" innerClass="slate scroll" innerStyle={{ padding: '20px 26px', display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <div className="lbl">Miejsca przy stole</div>
             {roleGoal ? (
               <div className="role-columns" data-role-columns>
                 {(['dawn', 'horde'] as const).map((side) => (

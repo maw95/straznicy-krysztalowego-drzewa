@@ -196,6 +196,14 @@ export function ActivationBar({ state, active, hint, myTurn, deploySide, placing
           </div>
         ))}
       </div>
+      {/* On a phone the next few units only: the one acting is on the arena with its blue glow. */}
+      <div className="show-mobile queue-mini" data-queue-mini aria-label="Następne jednostki">
+        {[...queue.filter((q) => !q.done && !q.current).map((q) => ({ id: q.id, next: false })), ...nextRound.map((id) => ({ id, next: true }))].slice(0, 5).map((q, i) => (
+          <span key={`${q.id}:${q.next}`} className={q.next ? 'later' : ''} title={`${i + 1}. ${UNITS[b.units[q.id].defId].name}${q.next ? ' — następna runda' : ''}`}>
+            <Portrait unitId={spriteIdOf(b.units[q.id])} size={i === 0 ? 40 : 34} ring={sideRing(state, b.units[q.id].side)} preview={false} />
+          </span>
+        ))}
+      </div>
       <div className="footer-slot" style={{ flex: 1, minWidth: 0 }}>{footer}</div>
     </Frame>
   );

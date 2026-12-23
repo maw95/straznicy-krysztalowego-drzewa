@@ -1,8 +1,8 @@
 // "Dokładne dane": the player's games in this browser per mode, map size and level, with win rates.
 
-import { MAP_SIZE_NAMES } from '../engine/data';
+import { FACTION_NAMES, MAP_SIZE_NAMES } from '../engine/data';
 import { Frame, Ribbon } from './common';
-import { journalBreakdown, journalStats, LEVEL_NAMES } from './journal';
+import { journalBreakdown, journalFactions, journalStats, LEVEL_NAMES } from './journal';
 import { ARENA_POINTS, MAX_POINTS } from '../engine/scoring';
 
 const MODE_NAMES = { coop: 'Kooperacja', pvp: 'Potyczka', arena: 'Arena' } as const;
@@ -11,6 +11,7 @@ const pct = (v: number | null) => (v === null ? '—' : `${v}%`);
 export function StatsDialog({ onClose }: { onClose: () => void }) {
   const rows = journalBreakdown();
   const total = journalStats();
+  const factions = journalFactions();
 
   return (
     <div>
@@ -57,6 +58,32 @@ export function StatsDialog({ onClose }: { onClose: () => void }) {
                   <td className="num">{total.points}</td>
                 </tr>
               </tfoot>
+            </table>
+          </div>
+        )}
+        {factions.length > 0 && (
+          <div style={{ overflowX: 'auto' }}>
+            <table className="stats-table" aria-label="Według frakcji" data-stats-factions>
+              <thead>
+                <tr>
+                  <th>Twoja frakcja</th>
+                  <th className="num">Rozegrane</th>
+                  <th className="num">Wygrane</th>
+                  <th className="num">Przegrane</th>
+                  <th className="num">% zwycięstw</th>
+                </tr>
+              </thead>
+              <tbody>
+                {factions.map((r) => (
+                  <tr key={r.faction}>
+                    <td>{FACTION_NAMES[r.faction]}</td>
+                    <td className="num">{r.played}</td>
+                    <td className="num win">{r.won}</td>
+                    <td className="num loss">{r.lost}</td>
+                    <td className="num">{pct(r.winRate)}</td>
+                  </tr>
+                ))}
+              </tbody>
             </table>
           </div>
         )}

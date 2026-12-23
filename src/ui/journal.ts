@@ -2,7 +2,7 @@
 // kept in localStorage. "INFO DLA TESTERÓW" turns it into one file the tester sends to the designer;
 // scripts/testers.ts reads such files back (live-player win rates, feedback, bug reports).
 
-import { MAP_SIZE_ORDER, type TeamId, type MapSize } from '../engine/data';
+import { MAP_SIZE_ORDER, type FactionId, type TeamId, type MapSize } from '../engine/data';
 import { levelOf, pointsFor, type LevelName } from '../engine/scoring';
 import type { GameState, SetupOptions } from '../engine/types';
 import type { SaveFile } from './saves';
@@ -95,6 +95,8 @@ export interface JournalStats {
   finished: number;
   coop: { won: number; lost: number };
   pvp: { dawn: number; horde: number };
+  /** Skirmishes against the computer, whichever faction was played. */
+  skirmish: { won: number; lost: number };
   /** Arena matches against the computer (two people at one screen count only as played). */
   arena: { won: number; lost: number };
   /** Finished games against the automaton or bots, where the humans played one side only. */
@@ -128,7 +130,7 @@ export const gamePoints = (g: JournalGame) => (outcomeOf(g) === 'won' ? pointsFo
 const rate = (won: number, lost: number) => (won + lost ? Math.round((100 * won) / (won + lost)) : null);
 
 export function journalStats(j: Journal = readJournal()): JournalStats {
-  const s: JournalStats = { played: j.games.length, finished: 0, coop: { won: 0, lost: 0 }, pvp: { dawn: 0, horde: 0 }, arena: { won: 0, lost: 0 }, won: 0, lost: 0, winRate: null, points: 0, reports: 0 };
+  const s: JournalStats = { played: j.games.length, finished: 0, coop: { won: 0, lost: 0 }, pvp: { dawn: 0, horde: 0 }, skirmish: { won: 0, lost: 0 }, arena: { won: 0, lost: 0 }, won: 0, lost: 0, winRate: null, points: 0, reports: 0 };
   for (const g of j.games) {
     s.reports += g.save.reports?.length ?? 0;
     if (!g.result) continue;
@@ -140,8 +142,11 @@ export function journalStats(j: Journal = readJournal()): JournalStats {
     } else if (g.save.setup.mode === 'arena') {
       if (o === 'won') s.arena.won++;
       else if (o === 'lost') s.arena.lost++;
-    } else if (g.result.winner === 'dawn') s.pvp.dawn++;
-    else s.pvp.horde++;
+    } else {
+      if (g.result.winner === 'dawn') s.pvp.dawn++;
+      else s.pvp.horde++;
+      if (o) s.skirmish[o]++;
+    }
     if (o === 'won') {
       s.won++;
       s.points += gamePoints(g);
@@ -187,6 +192,24 @@ export function journalBreakdown(j: Journal = readJournal()): BreakdownRow[] {
   }
   const order = (r: BreakdownRow) => ({ coop: 0, pvp: 100, arena: 200 })[r.mode] + MAP_ORDER.indexOf(r.mapSize) * 10 + (r.arena6 ? 5 : 0) + LEVEL_ORDER.indexOf(r.level);
   return [...rows.values()].map((r) => ({ ...r, winRate: rate(r.won, r.lost) })).sort((a, b) => order(a) - order(b));
+}
+
+export interface FactionRow { faction: FactionId; played: number; won: number; lost: number; winRate: number | null }
+
+/** Finished games of the humans' side by the faction it played (a side of several factions counts for each), the most played first. */
+export function journalFactions(j: Journal = readJournal()): FactionRow[] {
+  const rows = new Map<FactionId, FactionRow>();
+  for (const g of j.games) {
+    const o = outcomeOf(g);
+    if (!o) continue;
+    for (const f of new Set(g.save.setup.seats.filter((s) => s.controller === 'human').map((s) => (s.race ?? s.faction) as FactionId))) {
+      const row = rows.get(f) ?? { faction: f, played: 0, won: 0, lost: 0, winRate: null };
+      row.played++;
+      row[o]++;
+      rows.set(f, row);
+    }
+  }
+  return [...rows.values()].map((r) => ({ ...r, winRate: rate(r.won, r.lost) })).sort((a, b) => b.played - a.played);
 }
 
 export function buildExport(name: string, feedback: string): TesterExport {

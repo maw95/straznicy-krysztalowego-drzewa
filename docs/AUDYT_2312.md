@@ -32,37 +32,37 @@ Rozmiar: S = do godziny, M = kilka godzin, L = dzień lub więcej. ★ = polecam
 
 | Nr | Co jest źle | Poprawka | Rozmiar |
 |---|---|---|---|
-| **B1** ★ | Kafel Kampania mówi „Pięć frakcji, pięć opowieści”, a kampanii jest dziesięć i finał. | Nowy tekst PL i EN. | S |
-| **B2** ★ | „Podstawowe zasady” twierdzą, że Osada i kolejne poziomy „dopiero się pojawią”, nie znają Podboju, Reliktu ani 10 frakcji, a Wyprawę nazywają raz poziomem III, raz 2. | Przepisać zakładkę według instrukcji. | S |
-| **B3** ★ | Licznik kroków zmienia się w trakcie: „Krok 1 z 2”, potem „Krok 2 z 3”. | Przed wyborem poziomu pokazać „Krok 1”, a „z 3” dopiero potem. | S |
-| **B4** | „Twoje partie” liczą Potyczkę jako „Przymierze 0 · Horda 0”, choć frakcji jest dziesięć. | Pokazać wygrane i przegrane gracza, a w „Dokładnych danych” podział na frakcje. | S–M |
-| **B5** | Na niskim telefonie (740×320) w Koszarach plakietka „1” zasłania przycisk „Pegaz”. | Przesunąć plakietkę. | S |
-| **B6** | Kilka tekstów zostaje po polsku w wersji EN: „dochód na rundę”, „Stała:” i „za każde 2 brakujące Ż” w niektórych opisach. | Dopisać do słownika. | S |
-| **B7** | Na ekranie graczy „Miejsca przy stole” jest napisane dwa razy, jedno pod drugim. | Zostawić jeden napis. | S |
+| ✔ **B1** ★ | Kafel Kampania mówi „Pięć frakcji, pięć opowieści”, a kampanii jest dziesięć i finał. | Nowy tekst PL i EN. | S |
+| ✔ **B2** ★ | „Podstawowe zasady” twierdzą, że Osada i kolejne poziomy „dopiero się pojawią”, nie znają Podboju, Reliktu ani 10 frakcji, a Wyprawę nazywają raz poziomem III, raz 2. | Przepisać zakładkę według instrukcji. | S |
+| ✔ **B3** ★ | Licznik kroków zmienia się w trakcie: „Krok 1 z 2”, potem „Krok 2 z 3”. | Przed wyborem poziomu pokazać „Krok 1”, a „z 3” dopiero potem. | S |
+| ✔ **B4** | „Twoje partie” liczą Potyczkę jako „Przymierze 0 · Horda 0”, choć frakcji jest dziesięć. | Pokazać wygrane i przegrane gracza, a w „Dokładnych danych” podział na frakcje. | S–M |
+| ✔ **B5** | Na niskim telefonie (740×320) w Koszarach plakietka „1” zasłania przycisk „Pegaz”. | Przesunąć plakietkę. | S |
+| ✔ **B6** | Kilka tekstów zostaje po polsku w wersji EN: „dochód na rundę”, „Stała:” i „za każde 2 brakujące Ż” w niektórych opisach. | Dopisać do słownika. | S |
+| ✔ **B7** | Na ekranie graczy „Miejsca przy stole” jest napisane dwa razy, jedno pod drugim. | Zostawić jeden napis. | S |
 
 ## 3. Interfejs (U)
 
 | Nr | Problem | Propozycja | Rozmiar |
 |---|---|---|---|
-| **U1** ★ | W Ekspedycji nazwy Wolnej Kompanii, Umarłych, Hordy i Przymierza są ciemne na ciemnym tle, prawie nieczytelne. | Nazwy jasne (kremowe), kolor frakcji w małym herbie obok. | S |
-| **U2** ★ | W osadzie dochód „(+2)” przy surowcach jest prawie niewidoczny. | Jaśniejszy; „+0” może zostać przygaszone. | S |
-| **U3** ★ | Legenda drzewka budynków leży wprost na trawie i zlewa się z tłem. | Ciemny pasek pod legendą. | S |
-| **U4** | Na karcie bohatera przyszłe kamienie milowe są tak blade, że trudno je przeczytać, a to one mówią, po co zdobywać poziomy. | Przygasić ikonę, tekst zostawić ciemny. | S |
-| **U5** | Menu, tryby, poziomy i cele nie mieszczą się na ekranie 1600×900: „Trening” oraz dolny rząd celów są ucięte ramką. | Niższe kafle na niskich ekranach albo wyraźny cień „jest więcej” na dole. | M |
-| **U6** | Pusta osada to niemal sama łąka; tylko drobny tekst mówi, że buduje się w Radzie Osady. | Delikatna poświata Rady, dopóki można coś zbudować, i większy tekst. | S |
-| **U7** | Na telefonie przycisk przybliżenia mapy „+” wchodzi pod górną ramkę, a „Skarby” zasłaniają pole. | Przesunąć oba na pasek boczny. | S |
-| **U8** | Na telefonie w bitwie nie widać kolejki jednostek, więc nie wiadomo, kto ruszy następny. Miejsce na dolnym pasku jest. | Pokazać 4–5 najbliższych portretów. Same chipy bez zmian, zgodnie z decyzją z 17.11. | M |
+| ✔ **U1** ★ | W Ekspedycji nazwy Wolnej Kompanii, Umarłych, Hordy i Przymierza są ciemne na ciemnym tle, prawie nieczytelne. | Nazwy jasne (kremowe), kolor frakcji w małym herbie obok. | S |
+| ✔ **U2** ★ | W osadzie dochód „(+2)” przy surowcach jest prawie niewidoczny. | Jaśniejszy; „+0” może zostać przygaszone. | S |
+| ✔ **U3** ★ | Legenda drzewka budynków leży wprost na trawie i zlewa się z tłem. | Ciemny pasek pod legendą. | S |
+| ✔ **U4** | Na karcie bohatera przyszłe kamienie milowe są tak blade, że trudno je przeczytać, a to one mówią, po co zdobywać poziomy. | Przygasić ikonę, tekst zostawić ciemny. | S |
+| ✔ **U5** | Menu, tryby, poziomy i cele nie mieszczą się na ekranie 1600×900: „Trening” oraz dolny rząd celów są ucięte ramką. | Niższe kafle na niskich ekranach albo wyraźny cień „jest więcej” na dole. | M |
+| ✔ **U6** | Pusta osada to niemal sama łąka; tylko drobny tekst mówi, że buduje się w Radzie Osady. | Delikatna poświata Rady, dopóki można coś zbudować, i większy tekst. | S |
+| ✔ **U7** | Na telefonie przycisk przybliżenia mapy „+” wchodzi pod górną ramkę, a „Skarby” zasłaniają pole. | Przesunąć oba na pasek boczny. | S |
+| ✔ **U8** | Na telefonie w bitwie nie widać kolejki jednostek, więc nie wiadomo, kto ruszy następny. Miejsce na dolnym pasku jest. | Pokazać 4–5 najbliższych portretów. Same chipy bez zmian, zgodnie z decyzją z 17.11. | M |
 
 ## 4. Wygoda (X)
 
 | Nr | Problem | Propozycja | Rozmiar |
 |---|---|---|---|
-| **X1** ★ | Trening, najlepszy start dla nowej osoby, jest ostatnim kaflem i na monitorze jest ucięty. | Dopóki gracz nie skończył żadnej partii: Trening na pierwszym miejscu z plakietką „Zacznij tutaj”. | S |
+| ✔ **X1** ★ | Trening, najlepszy start dla nowej osoby, jest ostatnim kaflem i na monitorze jest ucięty. | Dopóki gracz nie skończył żadnej partii: Trening na pierwszym miejscu z plakietką „Zacznij tutaj”. | S |
 | **X2** ★ | Do gry prowadzi 6 ekranów: tryb, miejsce, poziom, mapa, cel, gracze. | „Zagraj ponownie z tymi ustawieniami” w menu: od razu ekran graczy z ostatnim wyborem. | M |
-| **X3** | Przyciski menu mają na telefonie 38 px, dźwięk i pełny ekran 34×30, a jednostki na arenie ok. 28×34 (zalecane minimum to 44). | Większe pole dotyku bez zmiany wyglądu; na arenie dotknięcie wybiera najbliższą jednostkę. | S–M |
-| **X4** | Część objaśnień pokazuje się po najechaniu myszą; na telefonie trzeba wiedzieć o przytrzymaniu palca. | Jednorazowa podpowiedź „przytrzymaj, żeby zobaczyć opis” na mapie i w pierwszej bitwie. | S |
-| **X5** | Na telefonie karta bohatera i Opcje są dłuższe niż ekran, a „Zamknij” i „Wyjdź z gry” są na samym dole. | Stały krzyżyk w rogu każdego okna. | S |
-| **X6** | Dymki bohaterów zasłaniają na telefonie część areny. | Jeden krótki dymek w pasku dolnym i wyłącznik w Opcjach. | S |
+| ✔ **X3** | Przyciski menu mają na telefonie 38 px, dźwięk i pełny ekran 34×30, a jednostki na arenie ok. 28×34 (zalecane minimum to 44). | Większe pole dotyku bez zmiany wyglądu; na arenie dotknięcie wybiera najbliższą jednostkę. | S–M |
+| ✔ **X4** | Część objaśnień pokazuje się po najechaniu myszą; na telefonie trzeba wiedzieć o przytrzymaniu palca. | Jednorazowa podpowiedź „przytrzymaj, żeby zobaczyć opis” na mapie i w pierwszej bitwie. | S |
+| ✔ **X5** | Na telefonie karta bohatera i Opcje są dłuższe niż ekran, a „Zamknij” i „Wyjdź z gry” są na samym dole. | Stały krzyżyk w rogu każdego okna. | S |
+| ✔ **X6** | Dymki bohaterów zasłaniają na telefonie część areny. | Jeden krótki dymek w pasku dolnym i wyłącznik w Opcjach. | S |
 | **X7** | Mapy i areny nie da się obsłużyć samą klawiaturą. | Strzałki i Enter do wyboru pola. Warto dopiero przed wydaniem na Steam. | L |
 | **X8** | Konto online: nie da się zmienić hasła, wylogować wszystkich urządzeń ani usunąć konta. | Ekran „Moje konto” z tymi trzema rzeczami. Usuwanie konta przyda się przed szerszym udostępnieniem gry. | M |
 | **X9** | Zapis lokalny nie przenosi się na inne urządzenie: jest „Wczytaj z pliku”, ale nie ma przycisku, który taki plik tworzy. | „Pobierz plik” przy każdym zapisie. | S |

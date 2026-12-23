@@ -636,7 +636,7 @@ register({
   "Poziom IV: Osada": "Level IV: Settlement",
   "Wyprawa plus osady, złoto i rekrutacja: dochód z osad i kopalni, budynki (koszary, targ, szpital, skarbiec), artefakty na targu i drużyna, która rośnie do pięciu pomocników.": "Expedition plus settlements, gold and recruiting: income from settlements and mines, buildings (barracks, market, hospital, treasury), artifacts at the market and a team that grows to five supports.",
   "Poziom V: Księstwo": "Level V: Principality",
-  "Osada plus gospodarka: drewno, ruda i Gwiezdny Pył z kopalni i osad, budynki za surowce (jeden na rundę), legendarne artefakty za Pył.": "Settlement plus an economy: wood, ore and Star Dust from mines and settlements, buildings paid in resources (one per round), legendary artifacts for Dust.",
+  "Osada plus gospodarka: drewno, ruda i Gwiezdny Pył z kopalni i osad, budynki za surowce, legendarne artefakty za Pył.": "Settlement plus an economy: wood, ore and Star Dust from mines and settlements, buildings paid in resources (one per round), legendary artifacts for Dust.",
   "Poziom VI: Królestwo": "Level VI: Kingdom",
   "Księstwo plus bohaterowie i magia: drugi bohater-dowódca najęty w karczmie, czary w bitwie i na mapie, specjalności bohaterów.": "Principality plus heroes and magic: a second hero-commander hired in the tavern, spells in battle and on the map, hero specialities.",
   "Poziom VII: Imperium": "Level VII: Empire",

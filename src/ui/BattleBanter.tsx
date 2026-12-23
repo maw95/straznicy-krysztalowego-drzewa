@@ -6,15 +6,33 @@ import { banterOf } from '../content/banter';
 import { UNITS, type FactionId } from '../engine/data';
 import type { BattleState } from '../engine/types';
 import { scaledMs } from './animSpeed';
-import { asset, FACTION_RING } from './common';
+import { asset, COMPACT_QUERY, FACTION_RING, useMedia } from './common';
+import { store } from './storage';
 
 const SHOWN_MS = 7500;
+const KEY = 'skd-banter';
+
+/** Whether the heroes speak before a battle (Opcje). */
+export function banterOn(): boolean {
+  try {
+    return localStorage.getItem(KEY) !== 'off';
+  } catch {
+    return true;
+  }
+}
+
+export const setBanterOn = (on: boolean): void => void store(KEY, on ? 'on' : 'off');
 
 export function BattleBanter({ battle }: { battle: BattleState }) {
-  const [gone, setGone] = useState(false);
+  const [gone, setGone] = useState(() => !banterOn());
+  /** On a phone one bubble at a time, in the bar under the arena: the attacker first, then the answer. */
+  const phone = useMedia(COMPACT_QUERY);
+  const [answer, setAnswer] = useState(false);
   useEffect(() => {
-    const t = window.setTimeout(() => setGone(true), Math.max(4000, scaledMs(SHOWN_MS)));
-    return () => window.clearTimeout(t);
+    const all = Math.max(4000, scaledMs(SHOWN_MS));
+    const t = window.setTimeout(() => setGone(true), all);
+    const half = window.setTimeout(() => setAnswer(true), all / 2);
+    return () => { window.clearTimeout(t); window.clearTimeout(half); };
   }, []);
   const [a, d] = [battle.attackerHero, battle.defenderHero];
   if (gone || !d || battle.kind !== 'heroes') return null;
@@ -31,8 +49,8 @@ export function BattleBanter({ battle }: { battle: BattleState }) {
   );
   return (
     <div className="banter-row" aria-live="polite">
-      {line(a, d, 'first')}
-      {line(d, a, 'second')}
+      {(!phone || !answer) && line(a, d, 'first')}
+      {(!phone || answer) && line(d, a, 'second')}
     </div>
   );
 }

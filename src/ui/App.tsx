@@ -50,6 +50,7 @@ import { BugReportDialog } from './BugReportDialog';
 import { TesterDialog } from './TesterDialog';
 import { isTestRun, recordGame } from './journal';
 import { BattleBanter } from './BattleBanter';
+import { TouchHint } from './TouchHint';
 import { discover, entriesIn, unreadCount } from './chronicle';
 import { testGameFromUrl } from './testGame';
 import { useGameAudio, useMusicTheme } from './useGameAudio';
@@ -1093,6 +1094,7 @@ export function App() {
           Utracono połączenie z serwerem — łączę ponownie…
         </div>
       )}
+      {!arenaShown && !game.battle?.duel && <TouchHint key={game.phase === 'battle' ? 'battle' : 'map'} place={game.phase === 'battle' ? 'battle' : 'map'} />}
       <Modal open={showChat && isOnline} onClose={() => setShowChat(false)}>
         {showChat && online && session && (
           <Frame crest style={{ width: 'min(460px, 94vw)' }} innerStyle={{ padding: 18, display: 'flex', flexDirection: 'column', gap: 10 }}>

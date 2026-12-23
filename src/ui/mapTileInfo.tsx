@@ -288,7 +288,7 @@ function GoldDetails({ state, faction }: { state: GameState; faction: TeamId }) 
   const rows = incomeBreakdown(state, faction);
   return (
     <div className="plate parch" style={{ width: 280, padding: '10px 14px', display: 'flex', flexDirection: 'column', gap: 3 }}>
-      <b style={{ fontSize: 18 }}>Złoto: dochód na rundę +{rows.reduce((s, r) => s + r.gold, 0)}<ThingIcon word="zł" /></b>
+      <b style={{ fontSize: 18 }}>{`Złoto: dochód na rundę +${rows.reduce((s, r) => s + r.gold, 0)}`}<ThingIcon word="zł" /></b>
       {rows.map((r, i) => (
         <div key={i} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 15 }}><span>{r.label}</span><b>+{r.gold}</b></div>
       ))}

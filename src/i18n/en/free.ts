@@ -84,7 +84,7 @@ register({
   'Smrodliwa Mikstura': 'Stink Potion',
   'Raz na bitwę: trafiony i jego sąsiedzi są zatruci (tracą {0} Ż na początku {1} następnych aktywacji).': 'Once per battle: the unit hit and its neighbours are poisoned (they lose {0} HP at the start of their next {1} activations).',
   'Furia Ran': 'Fury of Wounds',
-  'Stała: +1 A za każde {0} brakujące Ż (najwyżej +{1}).': 'Passive: +1 ATK for every {0} missing HP (at most +{1}).',
+  'Stała: +{0} A za każde {1} brakujące Ż (najwyżej +{2}).': 'Passive: +{0} ATK for every {1} missing HP (at most +{2}).',
   'Huk Hakownicy': 'Blast of the Arquebus',
   'Raz na bitwę: trafiony traci następną aktywację (ogłuszony hukiem).': 'Once per battle: the unit hit loses its next activation (deafened by the blast).',
   'Tama': 'Dam',

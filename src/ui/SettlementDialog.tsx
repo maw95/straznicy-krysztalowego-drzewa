@@ -599,6 +599,9 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
   const townBase = `url(${asset(`osady/town/${landRace}/base.jpg`)})`;
   const landUnit = (id: string) => RECRUITS[landRace].some((r) => r.id === id);
 
+  /** Something can be started here now: the council house glows, because everything is built there. */
+  const canBuild = heroHere && ORDER.some((b) => { if (b === 'barracks' && !own) return false; const c = buildCost(state, s, b); return c !== null && !buildBlock(s, b) && canPay(state, faction, c); });
+
   return (
     <div className="settlement-full" data-settlement={s.id} data-view={view}>
       <div className="settlement-view" style={{ backgroundImage: townBase }}>
@@ -626,7 +629,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
             {(() => {
               const { img, ...box } = placed('council', layer('council'), councilPic);
               return (
-                <button {...box} onClick={() => openBuilding('council')} aria-label="Rada Osady" data-building="council" data-level="1" {...hoverProps('council')} {...details(() => info(COUNCIL))}>
+                <button {...box} className={`${box.className}${canBuild ? ' calls' : ''}`} onClick={() => openBuilding('council')} aria-label="Rada Osady" data-building="council" data-level="1" {...hoverProps('council')} {...details(() => info(COUNCIL))}>
                   {img}
                 </button>
               );
@@ -647,7 +650,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
             )}
             {garrisonPanel}
             <div className="sb-info" data-hover-info>
-              {hoverInfo ? <><b>{hoverInfo.name}</b><RuleText text={hoverInfo.text} /></> : <span className="sb-sub">Najedź na budynek, żeby zobaczyć jego działanie; kliknij, żeby go otworzyć. Buduje się w Radzie Osady.</span>}
+              {hoverInfo ? <><b>{hoverInfo.name}</b><RuleText text={hoverInfo.text} /></> : <><b>Buduje się w Radzie Osady.</b><span className="sb-sub">Najedź na budynek, żeby zobaczyć jego działanie; kliknij, żeby go otworzyć.</span></>}
             </div>
             {goldLine}
             {exitButton}

@@ -10,7 +10,7 @@ import type { GameState, SetupOptions } from '../engine/types';
 import type { SaveFile } from './saves';
 import { fetchDaily, savedToken, submitDaily } from '../online/api';
 import type { RankingRow } from '../online/api';
-import { FACTION_RING, Frame, Portrait, Ribbon } from './common';
+import { asset, Frame, Portrait, Ribbon } from './common';
 import { dailyDone, finishRun, readBattle, readProfile, readRun, saveRun } from './expeditionRun';
 
 const heroName = (id: string) => UNITS[id]?.name ?? id;
@@ -40,7 +40,7 @@ export function ExpeditionScreen({ onStart, onLoad, onBack }: { onStart: (setup:
 
   return (
     <div data-expedition>
-      <Frame crest style={{ width: 'min(960px, 96vw)' }} innerClass="slate scroll" innerStyle={{ padding: '18px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <Frame crest style={{ width: 'min(1060px, 96vw)' }} innerClass="slate scroll" innerStyle={{ padding: '18px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}>
         <Ribbon style={{ width: 'min(520px, 90vw)', alignSelf: 'center' }}>Ekspedycja</Ribbon>
         <div style={{ textAlign: 'center', fontSize: 17, color: 'var(--muted)' }}>
           Osiem bitew na arenie 6 na 6 pod rząd, jedno życie. Po każdej wygranej wybierasz jedną z trzech relikwii, a komputer z każdą bitwą rośnie w siłę. Grasz dowolnym bohaterem, a na każdym etapie stajesz przeciw losowej innej frakcji. Ostatnia bitwa to boss: przywódca jednej z nich.
@@ -53,7 +53,7 @@ export function ExpeditionScreen({ onStart, onLoad, onBack }: { onStart: (setup:
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }} data-expedition-heroes>
           {groups.map(([f, list]) => (
             <div key={f} data-expedition-faction={f} style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center', justifyContent: 'center' }}>
-              <b className="exp-faction-label" style={{ color: FACTION_RING[f], textShadow: '0 1px 2px #000' }}>{factionName(f)}</b>
+              <b className="exp-faction-label"><span>{factionName(f)}</span><img src={asset(`cards/crests/${f}.png`)} alt="" /></b>
               {list.map((h) => (
                 <button key={h} className="btn plate parch exp-hero" aria-pressed={hero === h} data-hero={h} onClick={() => setHero(h)} style={{ display: 'flex', alignItems: 'center', gap: 8, outline: hero === h ? '3px solid #9EE4FF' : undefined }}>
                   <Portrait unitId={h} size={40} preview={false} />
@@ -81,7 +81,7 @@ function RunPage({ run, battleKept, onFight, onAbandon, onBack }: { run: Run; ba
   const foe = opponentOf(run, stage.index);
   return (
     <div data-expedition-run>
-      <Frame crest style={{ width: 'min(960px, 96vw)' }} innerClass="slate scroll" innerStyle={{ padding: '18px 24px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <Frame crest style={{ width: 'min(1060px, 96vw)' }} innerClass="slate scroll" innerStyle={{ padding: '18px 24px', display: 'flex', flexDirection: 'column', gap: 12 }}>
         <Ribbon style={{ width: 'min(520px, 90vw)', alignSelf: 'center' }}>{run.daily ? `Wyprawa dnia ${run.daily}` : 'Wyprawa'}</Ribbon>
         <div style={{ display: 'flex', gap: 6, justifyContent: 'center', flexWrap: 'wrap' }}>
           {Array.from({ length: STAGES }, (_, i) => (

@@ -16,7 +16,7 @@ export function ResourceDetails({ state, faction, res }: { state: GameState; fac
   return (
     <div className="plate parch" style={{ width: 280, padding: '10px 14px', display: 'flex', flexDirection: 'column', gap: 3 }} data-resource-details={res}>
       <b style={{ fontSize: 18, display: 'flex', alignItems: 'center', gap: 6 }}>
-        {RESOURCE_TITLES[res]}: dochód na rundę +{rows.reduce((s, r) => s + r.amount, 0)}
+        {`${RESOURCE_TITLES[res]}: dochód na rundę +${rows.reduce((s, r) => s + r.amount, 0)}`}
         <img src={asset(RESOURCE_ICON[res])} alt="" width={22} height={22} />
       </b>
       {rows.length === 0 && <div style={{ fontSize: 15, fontStyle: 'italic' }}>Na razie nic nie przynosi.</div>}
@@ -36,21 +36,22 @@ export function ResourceStrip({ state, faction, size = 26, light = false, bubble
   if (!res && !gold) return null;
   const have = resOf(state, faction);
   const income = resourceIncomeOf(state, faction);
-  const incomeColour = light ? '#E8D5A8' : '#6B4A22';
+  // The strip always lies on a dark bar: an income reads as well as the stock, and only "+0" steps back.
+  const incomeStyle = (n: number) => ({ fontSize: size * 0.55, color: '#F1DDA6', opacity: n > 0 ? 1 : 0.6 });
   return (
     <span className="res-strip" style={{ display: 'inline-flex', alignItems: 'center', flexWrap: 'nowrap', gap: light ? 16 : Math.round(size * 0.5) }}>
       {gold && (
         <span data-res="gold" title={`Złoto: ${gold.have} (+${gold.income} na rundę)`} style={{ display: 'inline-flex', alignItems: 'center', gap: 4, whiteSpace: 'nowrap' }}>
           <ThingIcon word="zł" size={size} />
           <b data-gold style={{ fontSize: size * 0.75 }}>{gold.have}</b>
-          <span style={{ fontSize: size * 0.55, color: incomeColour }}>(+{gold.income})</span>
+          <span style={incomeStyle(gold.income)}>(+{gold.income})</span>
         </span>
       )}
       {res && RESOURCE_IDS.map((r) => (
         <span key={r} data-res={r} {...(bubble ? details(() => <ResourceDetails state={state} faction={faction} res={r} />) : {})} title={`${RESOURCE_TITLES[r]}: ${have[r]} (+${income[r]} na rundę)`} style={{ display: 'inline-flex', alignItems: 'center', gap: 4, whiteSpace: 'nowrap' }}>
           <img src={asset(RESOURCE_ICON[r])} alt={RESOURCE_TITLES[r]} width={size} height={size} style={light ? { filter: 'drop-shadow(0 2px 3px #000)' } : undefined} />
           <b style={{ fontSize: size * 0.75 }}>{have[r]}</b>
-          <span style={{ fontSize: size * 0.55, color: incomeColour }}>(+{income[r]})</span>
+          <span style={incomeStyle(income[r])}>(+{income[r]})</span>
         </span>
       ))}
     </span>

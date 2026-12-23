@@ -670,7 +670,7 @@ Gra jest przygotowana także do grania z dzieckiem (od 5 lat):
 @słowa: zapis, zapisz grę, wczytaj, autozapis, opcje, dziennik, język, polski, angielski, flaga, animacje, muzyka, pełny ekran, instalacja, PWA, telefon, zgłoszenie błędu
 
 - **Zapis:** gra zapisuje się sama (**autozapis**) i możesz zapisać ją pod własną nazwą (**Opcje → Zapisz grę**). Wczytujesz w menu głównym („Wczytaj grę”): ostatnią partię, zapis pod nazwą albo grę z pliku. Zapis to ustawienia plus lista ruchów, więc po wczytaniu stan jest dokładnie taki sam.
-- **Opcje** (klawisz **O**): szybkość animacji (szybsze skracają walki), język, tryb Autoplay, wygląd portretów (można wrócić do okrągłych na słabszym urządzeniu), zasady i karty, dziennik oraz wyjście z gry.
+- **Opcje** (klawisz **O**): szybkość animacji (szybsze skracają walki), język, tryb Autoplay, rozmowy bohaterów przed bitwą (można je wyłączyć), wygląd portretów (można wrócić do okrągłych na słabszym urządzeniu), zasady i karty, dziennik oraz wyjście z gry.
 - **Dziennik** (klawisz **D**): lista zdarzeń gry, ułatwiająca zrozumienie, co się stało. Pokazuje wpisy twojej frakcji, bitwy, w których brałeś udział, i to, co wspólne (rundy, postęp celu, koniec gry); cudzych ruchów i znalezisk nie widać.
 - **Język:** polski i angielski. Gra wybiera go z ustawień przeglądarki, a ty możesz zmienić flagami w prawym górnym rogu menu albo w opcjach; wybór jest zapamiętywany. Angielska wersja ma własne logo i własny tekst tej instrukcji (instrukcja do druku jest tylko po polsku).
 - **Telefon i instalacja:** grę można zainstalować jak aplikację (opcje pokazują podpowiedź instalacji), a po instalacji działa na pełnym ekranie.

@@ -118,6 +118,8 @@ export const sideRing = (state: unknown, side: Side): string => (side === 'neutr
 export const SIDE_RIBBON: Record<Side, 'g' | 'r' | 'b'> = { dawn: 'g', horde: 'r', third: 'g', fourth: 'r', neutral: 'b' };
 
 /** The phone layout (the same condition as the media query in styles.css). */
+/** A phone held sideways. */
+export const SIDEWAYS_QUERY = '(max-height: 560px) and (max-width: 1100px) and (orientation: landscape)';
 export const COMPACT_QUERY = '(max-width: 900px), (max-height: 560px) and (max-width: 1100px)';
 
 function mediaMatches(query: string): boolean {
@@ -245,6 +247,13 @@ export function Modal({ open, onClose, children, dim = true }: { open: boolean; 
       }}
     >
       <div ref={body} className="modal-body" onClick={(e) => e.stopPropagation()}>
+        {/* The cross in the corner, always in sight however long the window is; a window with a cross of its own hides this one (styles.css). */}
+        {onClose && (
+          <button className="close-seal modal-x" data-modal-x aria-label="Zamknij okno" title="Zamknij okno" onClick={onClose}>
+            <img src={asset('ui/zamknij.webp')} alt="" draggable={false} />
+            <i aria-hidden="true" />
+          </button>
+        )}
         {open ? children : content.current}
       </div>
     </div>

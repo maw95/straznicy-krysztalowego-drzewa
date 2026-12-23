@@ -37,13 +37,15 @@ const TABS: Array<[Tab, string]> = [
 const RULES: Array<[string, string[]]> = [
   ['Wersje i poziomy', [
     'Wersja cyfrowa jest domyślna: jednostki w grafice 2D z animacjami, arena z poziomymi heksami, duże jednostki na dwóch polach. Wersja planszowa to wierna planszówka (figurki 3D, zasady bez zmian).',
-    'Poziom II „Przygoda”: zasady z planszówki. Poziom III „Wyprawa”: rozwój bohatera, artefakty, obiekty na mapie, neutralni i wybór celu oraz mapy. Poziom IV „Osada” (osady, złoto, rekrutacja) i kolejne dopiero się pojawią. „Własne ustawienia” pozwalają przełączać zasady osobno.',
-    'Tryby: potyczka (pełna gra na mapie, 1–8 graczy, najwyżej 3 na stronę; Hordę może prowadzić komputer) i arena (jedna bitwa 3 na 3). Gra lokalna z botami, hot-seat przy jednym ekranie albo online z kontem.',
+    'Siedem poziomów, każdy dodaje coś do poprzedniego: I „Spacer” (krótkie pojedynki dla najmłodszych), II „Przygoda” (zasady z planszówki), III „Wyprawa” (rozwój bohatera, artefakty, obiekty na mapie, neutralni, wybór celu i mapy), IV „Osada” (osady, złoto, rekrutacja), V „Księstwo” (drewno, ruda, Gwiezdny Pył i oblężenia), VI „Królestwo” (czary i drugi bohater), VII „Imperium” (mechaniki i legendarne jednostki frakcji, Relikt). „Własne ustawienia” pozwalają przełączać zasady osobno.',
+    'Frakcji jest dziesięć: Przymierze Świtu, Mroczna Horda, Dzikie Stado, Żelazny Klan, Bractwo Przypływu, Królestwo Umarłych, Dwór Wiecznego Szronu, Pustynne Cesarstwo, Rój Puszczy i Wolna Kompania. W celach dla dwóch ról (Kryształy, Przetrwanie) dowolna z nich może ratować Drzewo albo odprawiać rytuał.',
+    'Tryby: potyczka (pełna gra na mapie, 1–8 graczy, najwyżej 3 na stronę; Hordę może prowadzić komputer) i arena (jedna bitwa 3 na 3 albo 6 na 6), a do tego kampanie, Ekspedycja (osiem bitew pod rząd) i Trening. Gra lokalna z botami, hot-seat przy jednym ekranie albo online z kontem.',
   ]],
   ['Cel gry', [
     'Kryształy do Drzewa (domyślny): Przymierze Świtu wygrywa, gdy zaniesie do Kryształowego Drzewa wszystkie potrzebne kryształy (2 przy jednym bohaterze, 3 przy dwóch lub trzech). Pokonanie bohaterów Hordy nie wystarczy.',
     'Mroczna Horda wygrywa, gdy minie limit rund (8 / 12 / 18 / 24 i więcej na największych mapach), gdy polegną wszyscy bohaterowie Przymierza albo gdy ukończy rytuał przy Drzewie.',
     'Od poziomu III do wyboru: Punkty kontrolne (kto utrzyma więcej punktów przez kilka rund), Przetrwanie (fale Hordy), Boss (legowisko pośrodku mapy, wygrywa zadający ostatni cios) i Artefakt (kto zaniesie go do swojej bazy).',
+    'Od poziomu V: Podbój (kto trzyma wszystkie osady na ziemi wroga). Na poziomie VII: Relikt (kto zbierze Odłamki Pierwotnej Iskry i wzniesie z nich budynek w swojej osadzie).',
   ]],
   ['Runda i ruch', [
     'W każdej rundzie każdy żyjący bohater ma jedną turę: 3 punkty ruchu (rozwój, artefakty i umiejętności mogą je zwiększyć). Teren łatwy kosztuje 1, trudny 2; góry, woda, przepaści, martwy gąszcz i ciernie są nieprzejezdne. Niewykorzystane punkty przepadają.',
@@ -57,7 +59,7 @@ const RULES: Array<[string, string[]]> = [
     'Kryształ oddaje się, wchodząc z nim na pole Drzewa. Jeśli stoi tam bohater Hordy, najpierw trzeba go pokonać. Kryształy poległego bohatera zostają na polu bitwy.',
     'Eliksir Odrodzenia wypity na mapie wskrzesza bohatera na wybranym wolnym polu obok pijącego albo przywraca pomocnika.',
   ]],
-  ['Rozwój bohatera (poziom 2 „Wyprawa”)', [
+  ['Rozwój bohatera (od poziomu III „Wyprawa”)', [
     'Punkty doświadczenia (PD): 3 za pokonanego strażnika, 2 za wygraną walkę z bohaterem, 1 za przegraną, którą bohater przeżył, 1 za skarb, 2 za kapliczkę. Horda dostaje dodatkowo 1 PD na koniec każdej rundy.',
     'Progi poziomów to 3, 7, 12, 18, 26, 38, 56, 84 i 128 PD (poziomy 2–10). Na każdym nowym poziomie bohater wybiera jedną z trzech umiejętności; ta sama wybrana ponownie rośnie o stopień (do III).',
     'Kamienie milowe: na poziomach 3, 6 i 9 ulepsza się zdolność specjalna bohatera (cyfra II, III, IV na jej ikonie). Widać je na Karcie bohatera, którą otwiera kliknięcie portretu.',

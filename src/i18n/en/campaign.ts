@@ -79,7 +79,7 @@ register({
   "Bohaterowie zabierają ze sobą": "The heroes take along",
   "Rozkazy na tę bitwę": "Orders for this battle",
   "Wybierz scenariusz po lewej, żeby zobaczyć rozkazy.": "Choose a scenario on the left to see the orders.",
-  "Pięć frakcji, pięć opowieści po osiem scenariuszy. Bohaterowie zachowują doświadczenie, umiejętności, artefakty i czary między scenariuszami.": "Five factions, five stories of eight scenarios each. Heroes keep their experience, skills, artifacts and spells between scenarios.",
+  "Dziesięć frakcji i dziesięć opowieści po osiem scenariuszy, a po nich pięć kampanii finałowych. Bohaterowie zachowują doświadczenie, umiejętności, artefakty i czary między scenariuszami.": "Ten factions and ten stories of eight scenarios each, then five finale campaigns. Heroes keep their experience, skills, artifacts and spells between scenarios.",
   "Pomiń rozmowę": "Skip the conversation",
   "Łatwy": "Easy",
   "Normalny": "Normal",

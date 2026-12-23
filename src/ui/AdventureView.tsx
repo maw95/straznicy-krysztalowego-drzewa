@@ -28,7 +28,7 @@ import { figureFor, FigureLayer, type Piece } from './FigureLayer';
 import { StatText } from './markers';
 import { RoundTrack } from './RoundTrack';
 import { roundWarning, roundExplained } from './roundWarning';
-import { ACTIVE_FIGURE_RING, asset, COMPACT_QUERY, FACTION_RING, Frame, landPicture, Medal, Modal, Pips, Portrait, Ribbon, SIDE_RING, tileImage, useMedia } from './common';
+import { ACTIVE_FIGURE_RING, asset, COMPACT_QUERY, SIDEWAYS_QUERY, FACTION_RING, Frame, landPicture, Medal, Modal, Pips, Portrait, Ribbon, SIDE_RING, tileImage, useMedia } from './common';
 import { ControlFlag, OwnerBanner, placeOwner, placeTitle, showsCrystal, TileDetails, TileStrip, tileArt, tileName, typeBadge } from './mapTileInfo';
 
 interface Props {
@@ -107,6 +107,7 @@ const SETTLEMENTS_SHOWN = 3;
 export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowCard, footer, hintHex, loot = [], mapFx = [], onSettlementRace }: Props) {
   const detailsShown = useDetailsShown();
   const compact = useMedia(COMPACT_QUERY);
+  const sideways = useMedia(SIDEWAYS_QUERY);
   // A finger has no hover: the tapped hex is described in a strip instead of a note beside it.
   const touch = useMedia('(hover: none)');
   const boardRef = useRef<HTMLDivElement>(null);
@@ -555,12 +556,13 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
             </div>
           </div>
           {compact && (
-            <div style={{ position: 'absolute', right: 10, top: 10, display: 'flex', flexDirection: 'column', gap: 6, zIndex: 5 }}>
+            // Sideways the buttons lie in a row in the bottom corner: at the top they went under the frame.
+            <div data-map-zoom style={{ position: 'absolute', right: sideways ? 14 : 10, ...(sideways ? { bottom: 14, flexDirection: 'row-reverse' } : { top: 14, flexDirection: 'column' }), display: 'flex', gap: 6, zIndex: 5 }}>
               <button className="btn plate parch zoom-btn" aria-label="Przybliż mapę" disabled={W >= MAX_HEX_W} onClick={() => zoomTo(W * 1.3)}>+</button>
               <button className="btn plate parch zoom-btn" aria-label="Oddal mapę" disabled={W <= fitW + 0.5} onClick={() => zoomTo(W / 1.3)}>−</button>
             </div>
           )}
-          {viewer && (
+          {viewer && !sideways && (
             <div style={{ position: 'absolute', right: 10, bottom: 10, zIndex: 5 }}>
               <TreasureButton count={inventory.length} onClick={() => setTreasuresOpen(true)} open={treasuresOpen} />
             </div>
@@ -789,10 +791,14 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
             </button>
           ))}
           </div>
-          <button className="btn prim" disabled={!canAct} style={{ height: 52, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, fontSize: 21, flex: 'none' }} onClick={() => onAction({ type: 'endTurn' })}>
-            <Medal fill="mGreen" glyph="gHourglass" size={32} />
-            Zakończ turę
-          </button>
+          <div className="end-row" style={{ display: 'flex', flexDirection: sideways ? 'row' : 'column', alignItems: sideways ? 'center' : 'stretch', gap: 10, flex: 'none' }}>
+            <button className="btn prim" disabled={!canAct} style={{ height: 52, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, fontSize: 21, flex: sideways ? '1 1 0' : 'none' }} onClick={() => onAction({ type: 'endTurn' })}>
+              <Medal fill="mGreen" glyph="gHourglass" size={32} />
+              Zakończ turę
+            </button>
+            {/* On a phone held sideways the chest stands here, off the map's tiles. */}
+            {viewer && sideways && <TreasureButton count={inventory.length} onClick={() => setTreasuresOpen(true)} open={treasuresOpen} />}
+          </div>
         </Frame>
       </div>
       <Modal open={treasuresOpen} onClose={() => setTreasuresOpen(false)}>

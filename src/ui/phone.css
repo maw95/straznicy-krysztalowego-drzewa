@@ -9,10 +9,12 @@
   .rib { height: 40px; border-width: 0 26px; border-image-width: 0 26px; }
   .rib-text, .rib-text.long { font-size: 16px; margin-top: -4px; }
   .close-seal { width: 40px; height: 40px; top: 2px; right: 2px; }
+  /* A window longer than the screen scrolls under its cross. */
+  .modal-body > .modal-x { position: sticky; display: block; margin: 0 2px -40px auto; }
   /* The keys of a keyboard mean nothing here. */
   .key-hints { display: none; }
   /* The menu scrolls: its corner buttons go with the page instead of lying on the cards; they are on the first page (the music and the language also in the options). */
-  .music-btn, .fullscreen-btn, .lang-switch:not(.inline) { position: absolute; }
+  .music-btn, .fullscreen-btn, .lang-switch:not(.inline) { position: absolute !important; }
   body:has(.setup-screen:not([data-step="home"])) :is(.lang-switch:not(.inline), .music-btn, .fullscreen-btn) { display: none; }
   /* Under an open window they would cover its cross. */
   body:has(.overlay) :is(.music-btn, .fullscreen-btn, .lang-switch:not(.inline)) { display: none; }
@@ -75,6 +77,10 @@
   .screen.play .bar.adv-bar [data-gold-box] :is(b ~ span, b > span + span) { font-size: 17px !important; }
   .screen.play .bar:not(.adv-bar) > .gi { padding-left: 26px !important; padding-right: 26px !important; }
   .play-row .side-adv > .gi { padding: 34px 8px 8px !important; }
+  /* The heroes' words lie in the bar, over the queue, never over the arena. */
+  .banter-row { top: auto; bottom: 8px; left: auto; right: 84px; transform: none; width: min(400px, 46vw); justify-content: flex-end; }
+  .banter-words { font-size: 12px; line-height: 1.15; max-height: 50px; box-sizing: border-box; overflow: hidden; }
+  .end-row .btn.prim { font-size: 17px !important; gap: 6px !important; padding: 0 6px; }
   .items-float { right: 16px !important; bottom: 78px !important; }
 
   /* The settlement: nothing is told by hovering (a held finger shows it), so the bar keeps the garrison, the treasury and the way out. */
@@ -88,7 +94,7 @@
   .settlement-bar .res-strip { display: grid !important; grid-template-columns: auto auto; gap: 2px 14px !important; }
   .settlement-bar .res-strip img { width: 26px; height: 26px; }
   .tree-detail-in { height: 92px; padding: 4px 12px; }
-  .tree-legend { gap: 2px 10px !important; font-size: 11px !important; padding: 0 !important; }
+  .tree-legend { gap: 2px 10px !important; font-size: 11px !important; padding: 2px 10px !important; }
   .settlement-foot { padding: 4px 6px 6px; }
   .settlement-foot .td-trailing .res-strip { display: grid !important; grid-template-columns: auto auto; gap: 2px 12px !important; }
   .settlement-foot .td-trailing .res-strip img { width: 24px; height: 24px; }

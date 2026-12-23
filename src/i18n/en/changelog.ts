@@ -4,6 +4,12 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Poprawione nieaktualne teksty: podstawowe zasady znają wszystkie siedem poziomów, dziesięć frakcji, Podbój i Relikt, a kampanii jest dziesięć i pięć finałowych.":
+    "Outdated texts corrected: the basic rules know all seven levels, the ten factions, Conquest and the Relic, and there are ten campaigns and five finales.",
+  "Czytelniejsze menu i okna: krzyżyk w rogu każdego okna, wszystkie kafle wyboru widać bez przewijania, nowi gracze mają Trening na pierwszym miejscu, Rada Osady świeci, gdy można coś zbudować, a nazwy frakcji w Ekspedycji, dochód w osadzie, legenda budynków i przyszłe kamienie milowe są wyraźne. „Twoje partie” liczą wygrane każdą frakcją.":
+    "Clearer menus and windows: a cross in the corner of every window, every choice card is seen without scrolling, new players find Training first, the Settlement Council glows when something can be built, and the faction names in the Expedition, the income in a settlement, the legend of the buildings and the coming milestones are easy to read. \"Your games\" count wins with every faction.",
+  "Telefon: w bitwie widać pięć następnych jednostek, przyciski mapy i skarby nie wchodzą pod ramkę, przyciski mają większe pole dotyku, dotknięcie tuż obok wroga go atakuje, a kwestie bohaterów nie zasłaniają areny (można je też wyłączyć w Opcjach). Przy pierwszej grze pojawia się podpowiedź o przytrzymaniu palca.":
+    "Phone: a battle shows the next five units, the map buttons and the treasures no longer slip under the frame, buttons are easier to press, a tap right beside an enemy attacks it, and the heroes' words do not cover the arena (they can also be switched off in the Options). In the first game a hint tells you to hold your finger on things.",
   "Poprawki bezpieczeństwa w pakietach, z których budowana jest gra.":
     "Security fixes in the packages the game is built with.",
   "Gra szybciej się wczytuje i pobiera mniej danych: obrazki kart i ikon są cztery razy lżejsze, gra nie pobiera części 3D, gdy jej nie pokazuje, a po nowej wersji ściąga się tylko to, co się zmieniło, a nie wszystko od nowa.":
