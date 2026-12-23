@@ -23,6 +23,11 @@ import { FROST_CAMPAIGN } from './campaigns/frost';
 import { SANDS_CAMPAIGN } from './campaigns/sands';
 import { SWARM_CAMPAIGN } from './campaigns/swarm';
 import { FREE_CAMPAIGN } from './campaigns/free';
+import { FINALE_1 } from './campaigns/finale1';
+import { FINALE_2 } from './campaigns/finale2';
+import { FINALE_3 } from './campaigns/finale3';
+import { FINALE_4 } from './campaigns/finale4';
+import { FINALE_5 } from './campaigns/finale5';
 
 /** A full-screen slide of the story (an opening, a turning point, an ending): a title and a few sentences. Its picture is the screen's business. */
 export interface StorySlide {
@@ -67,10 +72,12 @@ export interface Scenario {
   speaker?: string;
   /** A slide shown before the game: the turning point of a campaign. */
   slide?: StorySlide;
-  /** What the player decides after winning. */
+  /** What the player decides after winning (after the last scenario of the whole story it costs nothing: only the epilogue remembers it). */
   choice?: ScenarioChoice;
   /** The faction of the computer. */
   enemy: FactionId;
+  /** The hero the computer leads (a unit id of the enemy faction, a commander or a lieutenant too) when the story names one; without it a hero by the seed. */
+  foe?: string;
   /** Goals with two roles (crystals, survival): the player takes the second one (the ritual at the Tree, the waves) instead of the first. */
   second?: boolean;
   /** The map of the scenario (registered in `CUSTOM_MAPS`, flagged `campaign`) and the size its numbers (guardians, treasures, rounds) follow. */
@@ -117,6 +124,28 @@ export function choiceBefore(campaign: Campaign, scenario: Scenario): { scenario
   return before?.choice ? { scenario: before.id, choice: before.choice } : null;
 }
 
+/** The last scenario of the whole story: those the player helped on the way come to help there. */
+const isLastBattle = (campaign: Campaign, scenario: Scenario): boolean => campaign.finale === FINALES && !nextScenario(campaign, scenario);
+
+/** The finale campaigns of the story. */
+export const FINALES = 5;
+/** The most help (steps of `balanceOf`) the last battle gives, and how many times the player gave something up for one step of it. */
+export const LAST_AID = { max: 3, per: 4 } as const;
+
+/** The help in the last battle for the player's choices in all the campaigns (by campaign id, then scenario id): 0 in every other scenario. */
+export function aidFor(campaign: Campaign, scenario: Scenario, choices: (campaignId: string) => Record<string, number>): number {
+  if (!isLastBattle(campaign, scenario)) return 0;
+  const given = CAMPAIGNS.filter((c) => c !== campaign && c.scenarios.some((s) => s.choice && choices(c.id)[s.id] === 0)).length;
+  return Math.min(LAST_AID.max, Math.floor(given / LAST_AID.per));
+}
+
+/** Whether a set-up may carry this burden: the price of the choice before the scenario, or (below zero) the help of the last battle. */
+export const burdenAllowed = (campaign: Campaign, scenario: Scenario, burden: number): boolean =>
+  burden === 0 ||
+  (burden > 0
+    ? Boolean(choiceBefore(campaign, scenario)?.choice.options.some((o) => o.cost === burden))
+    : Number.isInteger(burden) && -burden <= LAST_AID.max && isLastBattle(campaign, scenario));
+
 /** How much harder a scenario is for what the player chose before it (`picked`: the option taken after each scenario, by scenario id). */
 export function burdenOf(campaign: Campaign, scenario: Scenario, picked: Record<string, number>): number {
   const before = choiceBefore(campaign, scenario);
@@ -127,8 +156,8 @@ export function burdenOf(campaign: Campaign, scenario: Scenario, picked: Record<
 export const tuneOf = (campaign: Campaign, scenario: Scenario, burden = 0) =>
   balanceOf(chapterOf(campaign, scenario).enemy, (scenario.balance ?? 0) - burden, Boolean(scenario.second));
 
-/** The campaigns of the game, one a faction (the order of the buttons). The menu leaves out those of factions a player may not pick yet. */
-export const CAMPAIGNS: Campaign[] = [DAWN_CAMPAIGN, HORDE_CAMPAIGN, HERDS_CAMPAIGN, CLANS_CAMPAIGN, TIDES_CAMPAIGN, UNDEAD_CAMPAIGN, FROST_CAMPAIGN, SANDS_CAMPAIGN, SWARM_CAMPAIGN, FREE_CAMPAIGN];
+/** The campaigns of the game, one a faction (the order of the buttons), then the finale of the story in five campaigns. The menu leaves out those of factions a player may not pick yet. */
+export const CAMPAIGNS: Campaign[] = [DAWN_CAMPAIGN, HORDE_CAMPAIGN, HERDS_CAMPAIGN, CLANS_CAMPAIGN, TIDES_CAMPAIGN, UNDEAD_CAMPAIGN, FROST_CAMPAIGN, SANDS_CAMPAIGN, SWARM_CAMPAIGN, FREE_CAMPAIGN, FINALE_1, FINALE_2, FINALE_3, FINALE_4, FINALE_5];
 for (const c of CAMPAIGNS) for (const s of c.scenarios) registerCustomMap(s.map);
 
 export const campaignById = (id: string): Campaign | undefined => CAMPAIGNS.find((c) => c.id === id);
@@ -147,7 +176,21 @@ export const CHAPTER_GROWTH: Array<{ cap: number; floor: number; enemy: number }
   { cap: 8, floor: 26, enemy: 38 },
   { cap: 9, floor: 38, enemy: 56 },
 ];
-export const chapterOf = (campaign: Campaign, scenario: Scenario) => CHAPTER_GROWTH[Math.min(campaign.scenarios.indexOf(scenario), CHAPTER_GROWTH.length - 1)];
+/** The same for the finale campaigns: their heroes come grown up from the campaigns of their factions (`carryBefore` in campaignProgress.ts). */
+export const FINALE_GROWTH: Array<{ cap: number; floor: number; enemy: number }> = [
+  { cap: 6, floor: 18, enemy: 18 },
+  { cap: 7, floor: 18, enemy: 18 },
+  { cap: 7, floor: 26, enemy: 26 },
+  { cap: 8, floor: 26, enemy: 26 },
+  { cap: 8, floor: 38, enemy: 38 },
+  { cap: 9, floor: 38, enemy: 38 },
+  { cap: 9, floor: 38, enemy: 56 },
+  { cap: 10, floor: 56, enemy: 56 },
+];
+export function chapterOf(campaign: Campaign, scenario: Scenario) {
+  const growth = campaign.finale ? FINALE_GROWTH : CHAPTER_GROWTH;
+  return growth[Math.min(campaign.scenarios.indexOf(scenario), growth.length - 1)];
+}
 
 /** Experience a hero needs for a level (0 for level 1). */
 const xpFor = (level: number) => (level <= 1 ? 0 : GROWTH.thresholds[level - 2]);
@@ -169,13 +212,13 @@ export const CAMPAIGN_LEVELS: Array<{ level: BotLevel; name: string }> = [
 
 /**
  * The set-up of the game of a scenario: the rules of its level of the ladder on its own map, the player's faction and hero against a bot of the enemy
- * faction (a hero of it by the seed), the heroes' growth from `carry` (by hero id) bounded by the chapter. `playerName` is the name the player
+ * faction (the scenario's `foe`, or a hero of it by the seed), the heroes' growth from `carry` (by hero id) bounded by the chapter. `playerName` is the name the player
  * signed the campaign with (the seat's name at the table), `burden` the cost of the player's choice before this scenario (`burdenOf`).
  */
 export function scenarioSetup(campaign: Campaign, scenario: Scenario, seed: number, carry: Record<string, HeroStart> = {}, botLevel: BotLevel = 'normal', playerName = 'Gracz', burden = 0): SetupOptions {
   const preset = levelSettings('normal', 'pvp');
   const sw = resolveTier(scenario.tier, { objective: scenario.objective, shape: 'custom', customMapId: scenario.map.id, growth: true });
-  const enemyHero = FACTION_HEROES[scenario.enemy][seed % FACTION_HEROES[scenario.enemy].length];
+  const enemyHero = scenario.foe ?? FACTION_HEROES[scenario.enemy][seed % FACTION_HEROES[scenario.enemy].length];
   const player: SeatSetup = { name: playerName.trim() || 'Gracz', faction: 'dawn', race: leadOf(campaign, scenario), controller: 'human', heroId: scenario.hero };
   const bot: SeatSetup = { name: FACTION_NAMES[scenario.enemy], faction: 'horde', race: scenario.enemy, controller: 'bot', heroId: enemyHero, botLevel };
   const base: SetupOptions = {

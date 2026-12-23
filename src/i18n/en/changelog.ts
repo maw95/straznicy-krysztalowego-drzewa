@@ -4,6 +4,10 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Pierwsze rozmowy postaci w trakcie gry są w kampaniach Korzenie Świtu i Głód Popiołu: po dwie w każdym scenariuszu, w tym jedna po pokonaniu bohatera wroga.":
+    "The first conversations of characters during a game are in the campaigns Roots of Dawn and Hunger of Ash: two in every scenario, one of them after the enemy hero is defeated.",
+  "Finał historii: pięć nowych kampanii po osiem scenariuszy (Szare Lato, Nieotwarty List, Pieśń Kamieni, Wielkie Scalenie, Ostatni Zjazd), otwieranych po wygraniu dziesięciu kampanii frakcji. Prowadzą je na zmianę bohaterowie wszystkich frakcji, w ostatniej bitwie pomagają ci, którym wcześniej pomogłeś, a historię zamyka epilog z dziesięciu slajdów zależny od wszystkich decyzji gracza.":
+    "The finale of the story: five new campaigns of eight scenarios each (The Grey Summer, The Unopened Letter, The Song of the Stones, The Great Merging, The Last Gathering), opened by winning the ten faction campaigns. Heroes of all the factions lead them in turn, in the last battle those you helped before help you, and the story closes with an epilogue of ten slides that depends on all the player's decisions.",
   "Fabuła może teraz toczyć się także w trakcie gry: narrator opowiada z pergaminu, a postacie rozmawiają ze sobą w okienkach z imieniem i portretem mówiącego.":
     "The story can now go on during a game too: the narrator speaks from a parchment, and the characters talk to each other in windows with the name and portrait of whoever is speaking.",
   "Kampanie frakcji zgadzają się z powieścią o świecie gry: w Hordzie są wilkołaki, nie wilki, Łza Drzewa świeci na zielono, pożar w kampanii Dzikiego Stada wybucha na łąkach w dolinie między Puszczą a gajami Przymierza, a tętent z Kryształowego Dzwonu rozsuwa chmury nad zboczem Korony.":

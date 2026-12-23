@@ -1,7 +1,7 @@
 // The player's progress in the story campaigns, kept in this browser (localStorage): which scenarios are won, what the heroes took out of each won
 // scenario (their growth goes on into the next ones), and the difficulty of the computer. A scenario opens when the one before it is won.
 
-import type { Campaign, Scenario } from '../engine/campaign';
+import { aidFor, burdenOf, CAMPAIGNS, type Campaign, type Scenario } from '../engine/campaign';
 import { isBotLevel, type BotLevel, type HeroStart } from '../engine/types';
 
 const KEY = 'skd-campaign';
@@ -54,10 +54,16 @@ export function saveCarry(campaignId: string, scenarioId: string, heroes: Record
   writeAll(HEROES_KEY, { ...readAll(HEROES_KEY), [campaignId]: { ...readCarried(campaignId), [scenarioId]: heroes } });
 }
 
-/** The heroes' growth going into a scenario: what each hero took out of the latest won scenario before this one in which it fought. */
+/** The heroes' growth going into a scenario: what each hero took out of the latest won scenario before this one in which it fought. In the finale the
+ * heroes come from the campaigns of their factions and from the finale campaigns before this one. */
 export function carryBefore(campaign: Campaign, scenario: Scenario): Record<string, HeroStart> {
-  const carried = readCarried(campaign.id);
   const out: Record<string, HeroStart> = {};
+  if (campaign.finale)
+    for (const c of CAMPAIGNS.slice(0, CAMPAIGNS.indexOf(campaign))) {
+      const before = readCarried(c.id);
+      for (const s of c.scenarios) Object.assign(out, before[s.id] ?? {});
+    }
+  const carried = readCarried(campaign.id);
   for (const s of campaign.scenarios.slice(0, Math.max(0, campaign.scenarios.indexOf(scenario)))) Object.assign(out, carried[s.id] ?? {});
   return out;
 }
@@ -89,6 +95,10 @@ export function readChoices(campaignId: string): Record<string, number> {
 export function saveChoice(campaignId: string, scenarioId: string, option: number): void {
   writeAll(CHOICES_KEY, { ...readAll(CHOICES_KEY), [campaignId]: { ...readChoices(campaignId), [scenarioId]: option } });
 }
+
+/** What the player's choices do to a scenario: the price of the one before it, or the help in the last battle of the story (below zero). */
+export const burdenBefore = (campaign: Campaign, scenario: Scenario): number =>
+  burdenOf(campaign, scenario, readChoices(campaign.id)) - aidFor(campaign, scenario, readChoices);
 
 /** Every scenario of the campaign is won. */
 export const isFinished = (campaign: Campaign): boolean => {

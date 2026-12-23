@@ -10,6 +10,12 @@ for (const view of (process.env.VIEWS?.split(',') ?? ['desktop', 'malypoziomo'])
   const p = game.page;
   try {
     await p.waitForTimeout(800);
+    // A finale campaign is locked until the ones before it are won: pretend they are.
+    await p.evaluate(async (id) => {
+      const { CAMPAIGNS } = await import('/src/engine/campaign.ts' as string);
+      const at = CAMPAIGNS.findIndex((c: { id: string }) => c.id === id);
+      if (CAMPAIGNS[at].finale) localStorage.setItem('skd-campaign', JSON.stringify(Object.fromEntries(CAMPAIGNS.slice(0, at).map((c: { id: string; scenarios: { id: string }[] }) => [c.id, c.scenarios.map((s) => s.id)]))));
+    }, id);
     await p.evaluate((id) => localStorage.setItem('skd-campaign-hall', JSON.stringify([
       { run: 'a', campaign: id, name: 'Babcia Zosia', won: 8, points: 812, at: 1 },
       { run: 'b', campaign: id, name: 'Kuba', won: 3, points: 245, at: 2 },
@@ -47,9 +53,14 @@ for (const view of (process.env.VIEWS?.split(',') ?? ['desktop', 'malypoziomo'])
       const { campaignById } = await import('/src/engine/campaign.ts' as string);
       const c = campaignById(id);
       const i = c.scenarios.findIndex((x: { choice?: unknown }) => x.choice);
-      localStorage.setItem('skd-campaign', JSON.stringify({ [id]: c.scenarios.slice(0, i + 1).map((x: { id: string }) => x.id) }));
-      return c.scenarios[i + 1].id as string;
+      localStorage.setItem('skd-campaign', JSON.stringify({ ...JSON.parse(localStorage.getItem('skd-campaign') ?? '{}'), [id]: c.scenarios.slice(0, i + 1).map((x: { id: string }) => x.id) }));
+      return (c.scenarios[i + 1]?.id ?? null) as string | null;
     }, id);
+    // The last campaign decides after its last battle: no orders to wait in.
+    if (!at) {
+      console.log(view, 'the decision comes after the last scenario; errors', game.errors);
+      continue;
+    }
     await p.reload();
     await p.waitForTimeout(800);
     await p.locator('[data-new-game]').click();

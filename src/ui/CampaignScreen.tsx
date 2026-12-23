@@ -1,8 +1,9 @@
 // The story campaigns in the menu: a button for each faction's campaign (its crest and name), then the campaign in two columns: its scenarios on the
 // left, on the right its picture and story or, once a scenario is picked, the orders for that scenario (story, goal, enemy, the hero and what it brings).
 
-import { useEffect, useState } from 'react';
-import { burdenOf, CAMPAIGN_LEVELS, CAMPAIGNS, campaignOpen, campaignWon, carryFrom, chapterOf, choiceBefore, heroStartFor, leadOf, nextScenario, scenarioOf, scenarioSetup, tuneOf, type Campaign, type Scenario, type ScenarioChoice, type StorySlide } from '../engine/campaign';
+import { Fragment, useEffect, useState } from 'react';
+import { CAMPAIGN_LEVELS, CAMPAIGNS, campaignOpen, campaignWon, carryFrom, chapterOf, choiceBefore, FINALES, heroStartFor, leadOf, nextScenario, scenarioOf, scenarioSetup, tuneOf, type Campaign, type Scenario, type ScenarioChoice, type StorySlide } from '../engine/campaign';
+import { epilogueSlides } from '../engine/epilogue';
 import { FACTION_NAMES, MAP_SIZE_NAMES, UNITS, type FactionId } from '../engine/data';
 import { PACK_IDS } from '../engine/factions';
 import { GROWTH, SKILL_NAMES } from '../engine/growth';
@@ -14,7 +15,7 @@ import type { GameState, HeroStart, SetupOptions } from '../engine/types';
 import { scenarioScore } from '../engine/campaignScore';
 import { currentUser, fetchCampaignHall, savedToken, type CampaignHallRow } from '../online/api';
 import { asset, Frame, landPicture, Ribbon } from './common';
-import { carryBefore, cleanName, hallOf, isFinished, isOpen, NAME_MAX, NAME_MIN, readChoices, readDone, readLevel, readScores, readSignature, rename, resetProgress, saveChoice, saveLevel, type HallEntry } from './campaignProgress';
+import { burdenBefore, carryBefore, cleanName, hallOf, isFinished, isOpen, NAME_MAX, NAME_MIN, readChoices, readDone, readLevel, readScores, readSignature, rename, resetProgress, saveChoice, saveLevel, type HallEntry } from './campaignProgress';
 import { LevelIcon, type LevelIconKind } from './LevelIcons';
 import { ScenarioMiniMap } from './ScenarioPicker';
 import { chip, openFactions } from './setupShared';
@@ -34,15 +35,21 @@ const SLIDE_ART = new Set<string>(
 const campaignPicture = (c: Campaign): string => (SLIDE_ART.has(`${c.id}-opening`) ? `ui/kampanie/${c.id}-opening.webp` : landPicture(c.faction));
 
 /** A slide of a campaign for the screen; until its picture is painted it shows the land of the faction (docs/BACKLOG.md 2a). */
-function slideOf(campaign: Campaign, slide: StorySlide, place: string): Slide {
+function slideOf(campaign: Campaign, slide: StorySlide, place: string, land: FactionId = campaign.faction): Slide {
   const id = `${campaign.id}-${place}`;
-  return { ...slide, id, ...(SLIDE_ART.has(id) ? { art: `ui/kampanie/${id}.webp` } : {}), stand: [landPicture(campaign.faction)], pan: ['scale(1.02)', 'scale(1.12)'], focus: 'center 40%' };
+  return { ...slide, id, ...(SLIDE_ART.has(id) ? { art: `ui/kampanie/${id}.webp` } : {}), stand: [landPicture(land)], pan: ['scale(1.02)', 'scale(1.12)'], focus: 'center 40%' };
 }
 
 /** The slides told before a scenario: the campaign's opening before the first one, a turning point where the story has it. */
 const slidesBefore = (campaign: Campaign, scenario: Scenario): Slide[] => [
   ...(campaign.scenarios[0] === scenario ? [slideOf(campaign, campaign.opening, 'opening')] : []),
-  ...(scenario.slide ? [slideOf(campaign, scenario.slide, scenario.id)] : []),
+  ...(scenario.slide ? [slideOf(campaign, scenario.slide, scenario.id, leadOf(campaign, scenario))] : []),
+];
+
+/** The slides after the last scenario of a campaign; the last campaign of the story goes on with the epilogue, told by the player's choices. */
+const slidesAfter = (campaign: Campaign): Slide[] => [
+  slideOf(campaign, campaign.closing, 'closing'),
+  ...(campaign.finale === FINALES ? epilogueSlides(readChoices).map((s) => slideOf(campaign, s, `epilog-${s.id}`, s.land)) : []),
 ];
 
 /** The campaigns the menu shows: those of the factions a player may pick, and the finale once every faction is in the game. */
@@ -82,14 +89,17 @@ function CampaignPicks({ onPick, onBack }: { onPick: (c: Campaign) => void; onBa
       <Frame crest style={{ width: 'min(1100px, 96vw)' }} innerClass="slate scroll" innerStyle={{ padding: '18px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}>
         <Ribbon style={{ width: 'min(520px, 90vw)', alignSelf: 'center' }}>Wybierz kampanię</Ribbon>
         <div style={{ textAlign: 'center', fontSize: 16, color: 'var(--muted)' }}>Każda frakcja ma własną kampanię: osiem scenariuszy na ręcznie rysowanych mapach. Bohaterowie zachowują doświadczenie, umiejętności, artefakty i czary między scenariuszami.</div>
-        <div className="campaign-picks">
-          {shownCampaigns().map((c) => {
+        {[false, true].filter((finale) => shownCampaigns().some((c) => Boolean(c.finale) === finale)).map((finale) => (
+        <Fragment key={String(finale)}>
+        {finale && <div className="campaign-orders-head" style={{ textAlign: 'center' }}>Finał historii: pięć kampanii, które prowadzą bohaterowie wszystkich frakcji</div>}
+        <div className="campaign-picks" data-finale={finale || undefined}>
+          {shownCampaigns().filter((c) => Boolean(c.finale) === finale).map((c) => {
             const done = readDone(c.id).filter((id) => c.scenarios.some((s) => s.id === id)).length;
             const open = campaignOpen(c, isFinished);
             return (
               <button key={c.id} className="campaign-pick" data-campaign={c.id} disabled={!open} title={open ? undefined : c.finale === 1 ? 'Ukończ kampanie wszystkich frakcji, żeby poznać dalszy ciąg.' : 'Ukończ poprzednią kampanię finałową.'} onClick={() => onPick(c)} style={{ backgroundImage: `linear-gradient(rgba(10,14,12,0.35), rgba(10,14,12,0.85)), url(${asset(campaignPicture(c))})` }}>
                 <img src={asset(`cards/crests/${c.faction}.png`)} alt="" className="campaign-pick-crest" />
-                <span className="campaign-pick-faction">{c.finale ? 'Finał historii' : FACTION_NAMES[c.faction]}</span>
+                <span className="campaign-pick-faction">{c.finale ? `Finał: część ${c.finale} z ${FINALES}` : FACTION_NAMES[c.faction]}</span>
                 <b className="campaign-pick-name">{c.name}</b>
                 <span className="campaign-pick-percent" data-campaign-percent>{`${Math.round((done / c.scenarios.length) * 100)}%`}</span>
                 {done === c.scenarios.length && <span className="campaign-pick-progress">Ukończona</span>}
@@ -97,6 +107,8 @@ function CampaignPicks({ onPick, onBack }: { onPick: (c: Campaign) => void; onBa
             );
           })}
         </div>
+        </Fragment>
+        ))}
         <div>
           <button className="btn plate parch wizard-nav" onClick={onBack}>← Wstecz</button>
         </div>
@@ -127,15 +139,15 @@ function CampaignView({ campaign, onStart, onBack }: { campaign: Campaign; onSta
   const scores = readScores(campaign.id);
   const finished = campaign.scenarios.every((s) => done.includes(s.id));
   // The slides told before a scenario start its game when they end.
-  const [telling, setTelling] = useState<Scenario | null>(null);
-  const go = (s: Scenario) => onStart(scenarioSetup(campaign, s, newSeed(), carryBefore(campaign, s), level, cleanName(name), burdenOf(campaign, s, readChoices(campaign.id))));
+  const [telling, setTelling] = useState<Scenario | 'closing' | null>(null);
+  const go = (s: Scenario) => onStart(scenarioSetup(campaign, s, newSeed(), carryBefore(campaign, s), level, cleanName(name), burdenBefore(campaign, s)));
   const pick = (s: Scenario) => {
     setPicked(s);
     if (window.matchMedia?.('(max-width: 900px)').matches) requestAnimationFrame(() => document.querySelector('.campaign-side')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   };
   return (
     <div data-campaign={campaign.id}>
-      {telling && <SlideShow label={campaign.name} slides={slidesBefore(campaign, telling)} onClose={() => go(telling)} />}
+      {telling && <SlideShow label={campaign.name} slides={telling === 'closing' ? slidesAfter(campaign) : slidesBefore(campaign, telling)} onClose={() => (telling === 'closing' ? setTelling(null) : go(telling))} />}
       <Frame crest style={{ width: 'min(1180px, 97vw)' }} innerClass="slate scroll" innerStyle={{ padding: '16px 22px', display: 'flex', flexDirection: 'column', gap: 12 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12 }}>
           <img src={asset(`cards/crests/${campaign.faction}.png`)} alt={FACTION_NAMES[campaign.faction]} style={{ height: 54, width: 'auto' }} />
@@ -165,7 +177,10 @@ function CampaignView({ campaign, onStart, onBack }: { campaign: Campaign; onSta
                 <button key={s.id} className={`campaign-scenario ${picked === s ? 'on' : ''}`} data-scenario={s.id} data-state={won ? 'done' : open ? 'open' : 'locked'} disabled={!open} aria-pressed={picked === s} onClick={() => pick(s)}>
                   <b className="campaign-scenario-no" style={{ color: won ? '#7BD67F' : '#F3D27A' }}>{won ? '✓' : i + 1}</b>
                   <span style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 }}>
-                    <b style={{ fontSize: 18 }}>{s.title}</b>
+                    <b style={{ fontSize: 18 }}>
+                      {campaign.finale && <img src={asset(`cards/crests/${leadOf(campaign, s)}.png`)} alt="" title={FACTION_NAMES[leadOf(campaign, s)]} style={{ height: 20, width: 'auto', verticalAlign: '-3px', marginRight: 6 }} />}
+                      {s.title}
+                    </b>
                     <span style={{ fontSize: 14, opacity: 0.85 }}>{s.tagline}</span>
                   </span>
                   <span className="campaign-scenario-state">{won ? (scores[s.id] != null ? `${scores[s.id]} pkt` : 'Ukończony') : open ? 'Do zagrania' : 'Zablokowany'}</span>
@@ -180,6 +195,7 @@ function CampaignView({ campaign, onStart, onBack }: { campaign: Campaign; onSta
                 <div className="campaign-tagline">{campaign.tagline}</div>
                 {campaign.description.map((p, i) => <p key={i}>{p}</p>)}
                 {finished && <p data-campaign-ending><b>Koniec kampanii.</b> {campaign.ending.join(' ')}</p>}
+                {finished && <button className="btn plate parch" data-campaign-again style={{ alignSelf: 'flex-start', padding: '6px 16px' }} onClick={() => setTelling('closing')}>{campaign.finale === FINALES ? 'Zakończenie i epilog' : 'Zakończenie'}</button>}
                 <p style={{ color: 'var(--muted)', fontStyle: 'italic' }}>Wybierz scenariusz po lewej, żeby zobaczyć rozkazy.</p>
                 <HallOfFame campaign={campaign} />
               </div>
@@ -204,7 +220,8 @@ function Orders({ campaign, scenario, signed, onAbout, onGo }: { campaign: Campa
   const [picks, setPicks] = useState(() => readChoices(campaign.id));
   const [pending] = useState(() => { const b = choiceBefore(campaign, scenario); return b && readChoices(campaign.id)[b.scenario] === undefined ? b : null; });
   const undecided = Boolean(pending && picks[pending.scenario] === undefined);
-  const enemy = tuneOf(campaign, scenario, burdenOf(campaign, scenario, picks)).enemyXp;
+  const burden = burdenBefore(campaign, scenario);
+  const enemy = tuneOf(campaign, scenario, burden).enemyXp;
   const level = levelOfXp(start.xp ?? 0);
   const missing = level - 1 > (start.skills?.length ?? 0);
   const fresh = !start.xp && !start.skills?.length;
@@ -237,6 +254,7 @@ function Orders({ campaign, scenario, signed, onAbout, onGo }: { campaign: Campa
           <img src={asset(`cards/portraits/${scenario.hero}.jpg`)} alt="" />
           <span style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
             <b>{`${UNITS[scenario.hero].name} · poziom ${level}`}{cap > 1 ? ` (do poziomu ${cap} w tym rozdziale)` : ''}</b>
+            {burden < 0 && <span>Idą z tobą ci, którym kiedyś pomogłeś.</span>}
             {fresh ? <span>{at === 1 ? 'Bohater zaczyna od poziomu 1.' : 'Pierwszy raz w kampanii: zaczyna od nowa.'}</span> : null}
             {heroLines(leadOf(campaign, scenario), start).map((l) => <span key={l}>{l}</span>)}
             {missing && <span style={{ fontStyle: 'italic' }}>Brakujące umiejętności wybierzesz na początku gry.</span>}
@@ -288,7 +306,7 @@ export function CampaignOver({ state, rankingNote, onStart, onMenu }: { state: G
   const won = campaignWon(state);
   const next = won ? nextScenario(run.campaign, run.scenario) : null;
   const name = state.setup.seats.find((s) => s.controller === 'human')?.name;
-  const go = (s: Scenario) => onStart(scenarioSetup(run.campaign, s, newSeed(), carryBefore(run.campaign, s), readLevel(), name, burdenOf(run.campaign, s, readChoices(run.campaign.id))));
+  const go = (s: Scenario) => onStart(scenarioSetup(run.campaign, s, newSeed(), carryBefore(run.campaign, s), readLevel(), name, burdenBefore(run.campaign, s)));
   const choice = won ? run.scenario.choice : undefined;
   const [picked, setPicked] = useState(() => readChoices(run.campaign.id)[run.scenario.id]);
   const undecided = Boolean(choice && picked === undefined);
@@ -302,12 +320,12 @@ export function CampaignOver({ state, rankingNote, onStart, onMenu }: { state: G
       {telling && (
         <SlideShow
           label={run.campaign.name}
-          slides={telling === 'closing' ? [slideOf(run.campaign, run.campaign.closing, 'closing')] : slidesBefore(run.campaign, telling)}
+          slides={telling === 'closing' ? slidesAfter(run.campaign) : slidesBefore(run.campaign, telling)}
           onClose={() => { setTelling(null); if (telling !== 'closing') go(telling); }}
         />
       )}
       <Frame crest style={{ width: 'min(760px, 94vw)' }} innerStyle={{ padding: '22px 26px', display: 'flex', flexDirection: 'column', gap: 14 }}>
-        <Ribbon side={run.campaign.faction} style={{ width: 'min(480px, 88vw)', alignSelf: 'center' }}>{won ? `${run.scenario.title}: zwycięstwo` : `${run.scenario.title}: porażka`}</Ribbon>
+        <Ribbon side={leadOf(run.campaign, run.scenario)} style={{ width: 'min(480px, 88vw)', alignSelf: 'center' }}>{won ? `${run.scenario.title}: zwycięstwo` : `${run.scenario.title}: porażka`}</Ribbon>
         <div className="campaign-told">
           <Speaker unitId={run.scenario.speaker ?? run.scenario.hero} />
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 19, lineHeight: 1.45, minWidth: 0 }}>
@@ -342,7 +360,7 @@ export function CampaignOver({ state, rankingNote, onStart, onMenu }: { state: G
           <button className="btn plate parch" data-campaign-menu style={{ padding: '6px 20px' }} onClick={onMenu}>Do menu</button>
           <button className="btn plate parch" data-campaign-again style={{ padding: '6px 20px' }} onClick={() => go(run.scenario)}>Zagraj jeszcze raz</button>
           {next && <button className="btn prim btn-big" data-enter data-campaign-next disabled={undecided} title={undecided ? 'Najpierw podejmij decyzję.' : undefined} onClick={() => (slidesBefore(run.campaign, next).length ? setTelling(next) : go(next))}>Następny scenariusz →</button>}
-          {won && !next && <button className="btn prim btn-big" data-enter data-campaign-closing onClick={() => setTelling('closing')}>Zakończenie →</button>}
+          {won && !next && <button className="btn prim btn-big" data-enter data-campaign-closing disabled={undecided} title={undecided ? 'Najpierw podejmij decyzję.' : undefined} onClick={() => setTelling('closing')}>Zakończenie →</button>}
         </div>
       </Frame>
     </div>

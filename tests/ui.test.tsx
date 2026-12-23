@@ -926,7 +926,10 @@ describe('the story campaign in the menu', () => {
     const { container } = render(<App />);
     const doc = container.ownerDocument;
     await click(doc, 'Nowa gra', 'Kampania');
-    expect(doc.querySelectorAll('.campaign-pick')).toHaveLength(10);
+    // Ten campaigns of the factions, then the five of the finale: locked until the ten are won.
+    expect(doc.querySelectorAll('.campaign-pick')).toHaveLength(15);
+    const finale = [...doc.querySelectorAll<HTMLButtonElement>('[data-finale] .campaign-pick')];
+    expect(finale.map((b) => b.disabled)).toEqual([true, true, true, true, true]);
     await act(async () => fireEvent.click(doc.querySelector('button[data-campaign="korzenie-switu"]')!));
     expect(doc.querySelector('[data-campaign-about]')!.textContent).toContain('Prastary Niedźwiedź');
     const state = (id: string) => doc.querySelector(`[data-scenario="${id}"]`)!.getAttribute('data-state');
@@ -999,6 +1002,31 @@ describe('the story campaign in the menu', () => {
     expect(document.querySelector('[data-slides]')!.textContent).toContain('Łza wróciła do pnia');
     await act(async () => fireEvent.keyDown(window, { key: 'Enter' }));
     expect(document.querySelector('[data-slides]')).toBeNull();
+    cleanup();
+  });
+
+  it('the last battle of the story: a decision, the ending and the epilogue told by the choices', async () => {
+    const { CampaignOver } = await import('../src/ui/CampaignScreen');
+    const { saveChoice } = await import('../src/ui/campaignProgress');
+    const { campaignById, scenarioSetup } = await import('../src/engine/campaign');
+    localStorage.clear();
+    saveChoice('wielkie-scalenie', 'ostatni-wolny-relikt', 1);
+    const campaign = campaignById('ostatni-zjazd')!;
+    const s = Object.assign(createGame(scenarioSetup(campaign, campaign.scenarios[7], 3)), { phase: 'over', winner: 'dawn' });
+    const { container } = render(<CampaignOver state={s} onStart={() => undefined} onMenu={() => undefined} />);
+    const closing = () => container.querySelector('[data-campaign-closing]') as HTMLButtonElement;
+    expect(closing().disabled).toBe(true);
+    await act(async () => fireEvent.click(container.querySelector('[data-choice-option="1"]')!));
+    await act(async () => fireEvent.click(closing()));
+    const told: string[] = [];
+    while (document.querySelector('[data-slides]')) {
+      told.push(document.querySelector('[data-slides] .intro-text')!.textContent!);
+      await act(async () => fireEvent.keyDown(window, { key: 'Enter' }));
+    }
+    expect(told).toHaveLength(11);
+    expect(told[8]).toContain('jedno krzesło jest puste');
+    expect(told[9]).toContain('pilnuje więźniów');
+    expect(told[10]).toContain('To było nasiono');
     cleanup();
   });
 

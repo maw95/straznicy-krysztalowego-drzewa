@@ -1,7 +1,7 @@
 // The campaigns after a change of the bots or the numbers (backlog 106 E): every scenario of every campaign, the player's seat played by a Normal bot
 // (the author's stand-in for a person) against the enemy at a campaign level. Shows the player's wins per scenario (draws a half) and how the games
 // end, so a scenario that has become a sure loss or a walkover stands out.
-// Usage: npx tsx scripts/sim/kampania.ts [games per scenario = 20] [enemy level = normal] (SIM_WORKERS=n processes, default 80% of the cores)
+// Usage: npx tsx scripts/sim/kampania.ts [games per scenario = 20] [enemy level = normal] [campaigns: all | finale | a campaign id] (SIM_WORKERS=n processes, default 80% of the cores)
 import './override';
 import { execFile } from 'node:child_process';
 import { cpus } from 'node:os';
@@ -37,7 +37,9 @@ if (process.env.CELL) {
 } else {
   const n = Number(process.argv[2] ?? 20);
   const level = (process.argv[3] ?? 'normal') as BotLevel;
-  const jobs = CAMPAIGNS.flatMap((c, ci) => c.scenarios.flatMap((_, si) => Array.from({ length: Math.ceil(n / 5) }, (_, k) => [ci, si, k * 5, Math.min(n, (k + 1) * 5), level].join(':'))));
+  const only = process.argv[4] ?? 'all';
+  const wanted = CAMPAIGNS.map((c) => only === 'all' || c.id === only || (only === 'finale' && Boolean(c.finale)));
+  const jobs = CAMPAIGNS.flatMap((c, ci) => !wanted[ci] ? [] : c.scenarios.flatMap((_, si) => Array.from({ length: Math.ceil(n / 5) }, (_, k) => [ci, si, k * 5, Math.min(n, (k + 1) * 5), level].join(':'))));
   const res = new Map<string, Result[]>();
   let next = 0;
   const t0 = Date.now();
@@ -51,6 +53,7 @@ if (process.env.CELL) {
   }));
   console.log(`Kampanie: zastępca gracza (bot Normalny) przeciw botowi ${level}, ${n} gier na scenariusz, ${Math.round((Date.now() - t0) / 1000)} s`);
   CAMPAIGNS.forEach((c, ci) => {
+    if (!wanted[ci]) return;
     console.log(`\n${c.name}`);
     c.scenarios.forEach((sc, si) => {
       const g = res.get(`${ci}:${si}`) ?? [];

@@ -80,7 +80,8 @@ Pomiary, narzędzia i liczby: `docs/RAPORT_105_NOC.md`, CHANGELOG (3.5.0 i „W 
 - [ ] **1. Pięć starych kampanii** (Świt, Horda, Stada, Klan, Przypływy), po jednej na sesję: Claude przygotowuje plik do czytania (wszystkie teksty po kolei, decyzja, zakończenie, propozycje własnych slajdów i zapowiedzi finału z `KAMPANIE_FINALOWE.md` sekcja 9), autor poprawia, Claude nanosi w `scripts/kampanie/*.py` z EN. Commit na kampanię.
 - [ ] **2. Pięć nowych kampanii** (Umarli, Szron, Cesarstwo, Rój, Kompania), tak samo; autor gra pierwszy scenariusz każdej, Claude sprawdza przechodzenie automatem (`scripts/browser/kampania.ts`, symulacja).
 - [ ] **3. Obrazy z 21.12** (5 slajdów wprowadzenia, 20 slajdów kampanii) obok ich tekstów: przyjąć / poprawić / od nowa.
-- [ ] **4. Kampanie finałowe:** najpierw domknąć wybory i epilog (`KAMPANIE_FINALOWE.md` sekcje 13–14), zmiany silnika z sekcji 10 (Opus), potem finały I–V po jednym na sesję.
+- [ ] **4. Kampanie finałowe:** **wdrożone 23.12** (40 scenariuszy, epilog, pomoc w ostatniej bitwie; `KAMPANIE_FINALOWE.md` sekcja 15). Zostaje przegląd tekstów przez autora, po jednej kampanii na sesję.
+- [ ] **4a. Rozmowy w trakcie gry** (pomysł autora 23.12): okna narratora i postaci gotowe, sceny napisane dla Korzeni Świtu i Głodu Popiołu (`scripts/kampanie/talks.py`). Po akceptacji stylu: pozostałe 13 kampanii, po dwie sceny na scenariusz.
 - [ ] **5. Epilog i slajdy finałów** (10 + 15 obrazów).
 - [ ] **6. (osobno) Kronika i lore w trakcie gry** (`UNIWERSUM.md` sekcja 10).
 
@@ -138,6 +139,14 @@ Pomiary, narzędzia i liczby: `docs/RAPORT_105_NOC.md`, CHANGELOG (3.5.0 i „W 
 - `zagadka-bez-odpowiedzi` — otwierający: Bastia (gruba czarna pantera) leży w piasku, a palma i staw nad nią rozpływają się jak miraż; zamykający: prawdziwa oaza, Bastia śpi w cieniu palmy, obok milczący Sfinks, w tle piramida ze światłem;
 - `szept-grzybni` — otwierający: świecąca grzybnia pod korzeniami, Śniący Muchomor otwiera oczy, Goliat i Królowa Modliszek patrzą w górę (baśniowo, bez obrzydliwości); zamykający: Goliat patykiem rysuje w ziemi koło ze znaków ludów, wokół cały Rój;
 - `dlug-poslancow` — otwierający: gwarna karczma, trzech klientów (krasnolud, syrena, druid) tyłem do siebie, Bajdurka mruga do widza; zamykający: ciemny korytarz kryjówki, światło Reliktu pada na stare drzwi bez klamki, Kompania stoi w ciszy;
+
+**Obrazy finału i epilogu (25, do wygenerowania; dopóki ich nie ma, gra pokazuje krajobraz osady frakcji):** `public/assets/ui/kampanie/<nazwa>.webp`, 1600×900, bez napisów, ważne rzeczy w górnej połowie, malowany styl kart, trochę żywsze kolory; nazwę dopisz do `SLIDE_ART` i `assets.json`. Koszt szacowany: ok. 75 CU (3 CU za obraz, GPT Image 2.5 Flare `medium`). Treść sceny: tekst slajdu w `scripts/kampanie/finale1–5.py` i `epilogue.py`.
+- `szare-lato-opening` („Szare Lato”), `szare-lato-ktory-sie-najadl` („Ognisko Latarniczki”), `szare-lato-closing` („Pieczęć w Kształcie Liścia”);
+- `nieotwarty-list-opening` („Każdy przeczytał po swojemu”), `nieotwarty-list-ostatnia-kropla` („„Bo nie zapytałeś””), `nieotwarty-list-closing` („Jeden Liść”);
+- `piesn-kamieni-opening` („Pierwsze Słowa Refrenu”), `piesn-kamieni-cala-piesn` („Trzy Wersy”), `piesn-kamieni-closing` („Zaproszenia z Kłem”);
+- `wielkie-scalenie-opening` („Dla Wszystkich”), `wielkie-scalenie-bunt-uczciwych` („List w Rękawie”), `wielkie-scalenie-closing` („Jedna Iskra”);
+- `ostatni-zjazd-opening` („Najdłuższa Noc”), `ostatni-zjazd-ktorzy-nie-przyszli` („Płomyk”), `ostatni-zjazd-closing` („Dziesięć Ognisk”);
+- epilog: `ostatni-zjazd-epilog-pekniecie` („Każdy sąsiadowi”), `ostatni-zjazd-epilog-gaje` („Gaje”), `ostatni-zjazd-epilog-pola` („Popielne Pola”), `ostatni-zjazd-epilog-step-i-morze` („Step i Morze”), `ostatni-zjazd-epilog-gora-i-lodowiec` („Góra i Lodowiec”), `ostatni-zjazd-epilog-oazy` („Oazy”), `ostatni-zjazd-epilog-pod-ziemia` („Pod Ziemią”), `ostatni-zjazd-epilog-kompania` („Pod Sową”), `ostatni-zjazd-epilog-dwa-smoki` („Dwa Smoki”), `ostatni-zjazd-epilog-nasiono` („Za Beczkami”).
 
 Zastępcze pliki powstają skryptem `make placeholders` (`scripts/placeholders.ts` + `.py`), są małe (kilka KB), podpisane nazwą jednostki w kolorze frakcji i wpisane do `assets.json` z `"placeholder": true`. Skrypt nie nadpisuje istniejących plików; po wymianie na grafikę docelową usuń wpis z manifestu.
 

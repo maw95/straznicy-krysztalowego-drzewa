@@ -1,8 +1,12 @@
 // The story campaigns (src/engine/campaign.ts, campaigns/*.ts): one per finished faction, complete data, valid maps and story notes, a game that can be
 // created and played to its end for every scenario, and the heroes' growth carried from one scenario to the next within the chapter's bounds.
 
+import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { CAMPAIGNS, CHAPTER_GROWTH, balanceOf, burdenOf, campaignById, campaignOpen, campaignWon, carryFrom, heroStartFor, nextScenario, playerSide, scenarioOf, scenarioSetup } from '../src/engine/campaign';
+import { CAMPAIGNS, CHAPTER_GROWTH, balanceOf, burdenOf, campaignById, campaignOpen, campaignWon, carryFrom, heroStartFor, FINALES, LAST_AID, aidFor, leadOf, nextScenario, playerSide, scenarioOf, scenarioSetup } from '../src/engine/campaign';
+import { campaignSetupValid } from '../src/engine/campaignScore';
+import { EPILOGUE } from '../src/engine/campaigns/epilogue';
+import { epilogueSlides } from '../src/engine/epilogue';
 import { CUSTOM_MAPS, readyMaps, validateCustomMap } from '../src/engine/customMaps';
 import { createGame } from '../src/engine/game';
 import { FACTION_HEROES, UNITS } from '../src/engine/data';
@@ -39,24 +43,32 @@ describe.each(CAMPAIGNS)('campaign $id', (campaign) => {
     }
     const choices = campaign.scenarios.filter((s) => s.choice);
     expect(choices).toHaveLength(1);
-    expect(nextScenario(campaign, choices[0])).not.toBeNull();
     const [gives, keeps] = choices[0].choice!.options;
-    expect(gives.cost).toBeGreaterThan(0);
+    // The very last decision of the story comes after its last battle: only the epilogue remembers it.
+    if (campaign.finale === FINALES) expect(nextScenario(campaign, choices[0])).toBeNull();
+    else {
+      expect(nextScenario(campaign, choices[0])).not.toBeNull();
+      expect(gives.cost).toBeGreaterThan(0);
+    }
     expect(keeps.cost).toBeUndefined();
     // More than one hero of the faction leads the campaign, and every level from Wyprawa to Imperium is played.
     expect(new Set(campaign.scenarios.map((s) => s.hero)).size).toBeGreaterThanOrEqual(2);
-    expect(new Set(campaign.scenarios.map((s) => s.tier))).toEqual(new Set(['expedition', 'kingdom', 'economy', 'realm', 'empire']));
+    // The finale is for those who have played the ten campaigns: the two highest levels only, and a turning-point slide on the way.
+    expect(new Set(campaign.scenarios.map((s) => s.tier))).toEqual(new Set(campaign.finale ? ['realm', 'empire'] : ['expedition', 'kingdom', 'economy', 'realm', 'empire']));
+    expect(campaign.scenarios.filter((s) => s.slide)).toHaveLength(campaign.finale ? 1 : 0);
   });
 
   describe.each(campaign.scenarios)('scenario $id', (scenario) => {
+    const lead = leadOf(campaign, scenario);
     it('is told: title, line, intro, a win and a loss; a hero of the faction against another faction', () => {
       expect(scenario.title.trim().length).toBeGreaterThan(3);
       for (const t of [scenario.tagline, ...scenario.intro, ...scenario.win, ...scenario.lose]) expect(t.trim().length, t).toBeGreaterThan(10);
       expect(UNITS[scenario.hero]?.kind).toBe('hero');
       // The Tides' story is led by the Siren Singer, who is a tavern commander now (Sefiran took her place among the three heroes).
-      expect([...FACTION_HEROES[campaign.faction], ...Object.values(COMMANDERS[campaign.faction])]).toContain(scenario.hero);
+      expect([...FACTION_HEROES[lead], ...Object.values(COMMANDERS[lead])]).toContain(scenario.hero);
       expect(PLAYABLE_IDS).toContain(scenario.enemy);
-      expect(scenario.enemy).not.toBe(campaign.faction);
+      expect(scenario.enemy).not.toBe(lead);
+      if (scenario.foe) expect(UNITS[scenario.foe]?.side).toBe(UNITS[FACTION_HEROES[scenario.enemy][0]].side);
     });
 
     it('has a valid map of its own, registered for the engine and kept off the lists of the wizard', () => {
@@ -78,7 +90,8 @@ describe.each(CAMPAIGNS)('campaign $id', (campaign) => {
       expect(setup.seats).toHaveLength(2);
       const human = setup.seats.find((s) => s.controller === 'human')!;
       const bot = setup.seats.find((s) => s.controller === 'bot')!;
-      expect(raceOf({ setup }, human.faction)).toBe(campaign.faction);
+      expect(raceOf({ setup }, human.faction)).toBe(lead);
+      if (scenario.foe) expect(bot.heroId).toBe(scenario.foe);
       expect(human.heroId).toBe(scenario.hero);
       expect(raceOf({ setup }, bot.faction)).toBe(scenario.enemy);
       expect(bot.botLevel).toBe('hard');
@@ -179,6 +192,59 @@ describe('a finale campaign', () => {
     const scenario = { ...first.scenarios[0], faction: 'herds' as const, hero: 'greatAurochs' };
     const setup = scenarioSetup({ ...first, scenarios: [scenario] }, scenario, 5);
     expect(setup.seats.find((s) => s.controller === 'human')).toMatchObject({ race: 'herds', heroId: 'greatAurochs' });
+  });
+});
+
+describe('scenes of the characters', () => {
+  const scenes = CAMPAIGNS.flatMap((c) => c.scenarios.flatMap((s) => (s.map.story ?? []).filter((n) => n.lines).map((n) => ({ id: n.id, lines: n.lines! }))));
+
+  it('the first two campaigns have two scenes in every scenario', () => {
+    for (const c of CAMPAIGNS.slice(0, 2)) for (const s of c.scenarios) expect(s.map.story!.filter((n) => n.lines), s.id).toHaveLength(2);
+  });
+
+  it.each(scenes)('$id: short lines, everyone who speaks exists and has a portrait', ({ lines }) => {
+    expect(lines.length).toBeGreaterThan(1);
+    for (const l of lines) {
+      expect(l.text.length).toBeLessThanOrEqual(200);
+      if (!l.who || l.who === 'dawn' || l.who === 'horde') continue;
+      expect(UNITS[l.who], l.who).toBeDefined();
+      expect(existsSync(`public/assets/cards/portraits/${l.who}.jpg`), l.who).toBe(true);
+    }
+  });
+});
+
+describe('the end of the story', () => {
+  const last = CAMPAIGNS.find((c) => c.finale === FINALES)!;
+  const battle = last.scenarios[last.scenarios.length - 1];
+  /** Every choice of every campaign answered with one option. */
+  const all = (option: 0 | 1) => (id: string) => Object.fromEntries(campaignById(id)!.scenarios.filter((s) => s.choice).map((s) => [s.id, option]));
+
+  it('has five finale campaigns, the last in the list, in order', () => {
+    expect(CAMPAIGNS.slice(-FINALES).map((c) => c.finale)).toEqual([1, 2, 3, 4, 5]);
+  });
+
+  it('those the player helped come to the last battle, and only there', () => {
+    expect(aidFor(last, battle, () => ({}))).toBe(0);
+    expect(aidFor(last, battle, all(1))).toBe(0);
+    expect(aidFor(last, battle, all(0))).toBe(LAST_AID.max);
+    expect(aidFor(last, last.scenarios[6], all(0))).toBe(0);
+    const setup = scenarioSetup(last, battle, 3, {}, 'normal', 'Ala', -LAST_AID.max);
+    expect(campaignSetupValid(setup)).toBe(true);
+    expect(campaignSetupValid(scenarioSetup(last, battle, 3, {}, 'normal', 'Ala', -LAST_AID.max - 1))).toBe(false);
+    expect(campaignSetupValid(scenarioSetup(last, last.scenarios[6], 3, {}, 'normal', 'Ala', -1))).toBe(false);
+    expect(setup.heroStart![battle.foe!]?.xp ?? 0).toBeLessThan(scenarioSetup(last, battle, 3).heroStart![battle.foe!].xp!);
+  });
+
+  it('the epilogue has ten slides: the first and the last fixed, the others by the choices of all fifteen campaigns', () => {
+    const [good, other] = [epilogueSlides(all(0)), epilogueSlides(all(1))];
+    expect(good).toHaveLength(10);
+    good.forEach((s, i) => {
+      const same = s.text.join() === other[i].text.join();
+      expect(same, s.id).toBe(i === 0 || i === 9);
+    });
+    const asked = EPILOGUE.flatMap((s) => s.parts.flatMap((p) => ('campaign' in p ? [p.campaign] : [])));
+    expect([...asked].sort()).toEqual(CAMPAIGNS.map((c) => c.id).sort());
+    expect(epilogueSlides(() => ({}))).toEqual(good);
   });
 });
 

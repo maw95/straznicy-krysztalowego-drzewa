@@ -2,7 +2,7 @@
 import importlib, json, sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-FILES = ['dawn', 'horde', 'herds', 'clans', 'tides', 'undead', 'frost', 'sands', 'swarm', 'free']
+FILES = ['dawn', 'horde', 'herds', 'clans', 'tides', 'undead', 'frost', 'sands', 'swarm', 'free', 'finale1', 'finale2', 'finale3', 'finale4', 'finale5']
 SIZE = {'expedition': 'medium', 'kingdom': 'long', 'economy': 'veryLong', 'realm': 'veryLong', 'empire': 'huge'}
 q = lambda x: json.dumps(x, ensure_ascii=False)
 
@@ -10,6 +10,10 @@ def nb(r, c):
     out = [(r, c - 1), (r, c + 1)]
     out += [(r - 1, c - 1), (r - 1, c), (r + 1, c - 1), (r + 1, c)] if r % 2 == 0 else [(r - 1, c), (r - 1, c + 1), (r + 1, c), (r + 1, c + 1)]
     return out
+
+# Which faction each hero belongs to (src/engine/factions/*.ts): a finale campaign changes the player's faction with the hero.
+import re, glob
+HERO_FACTION = {h: os.path.basename(f)[:-3] for f in glob.glob(os.path.join(ROOT, 'src/engine/factions/*.ts')) for m in re.findall(r'^\s*heroes: \[(.*?)\]', open(f).read(), re.M) for h in re.findall(r"'(\w+)'", m)}
 
 en = {}
 def pl(pair):
@@ -22,10 +26,12 @@ def slide(d):
     """A story slide: dict(title=(pl, en), text=[(pl, en), ...])."""
     return f"{{ title: {q(pl(d['title']))}, text: [{', '.join(q(pl(x)) for x in d['text'])}] }}"
 
-def extras(s):
+def extras(s, home):
     """The optional parts of a scenario: the player's faction, the speaker, the slide before it and the choice after it."""
     out = ''
-    if s.get('faction'): out += f"\n      faction: '{s['faction']}',"
+    lead = HERO_FACTION.get(s['hero'], home)
+    if lead != home: out += f"\n      faction: '{lead}',"
+    if s.get('foe'): out += f"\n      foe: '{s['foe']}',"
     if s.get('speaker'): out += f"\n      speaker: '{s['speaker']}',"
     if s.get('slide'): out += f"\n      slide: {slide(s['slide'])},"
     if s.get('choice'):
@@ -36,6 +42,8 @@ def extras(s):
 
 problems = 0
 present = [f for f in FILES if os.path.exists(os.path.join(os.path.dirname(__file__), f + '.py'))]
+from talks import T
+talks = dict(T)
 for f in present:
     C = importlib.import_module(f).C
     out = []
@@ -71,6 +79,12 @@ for f in present:
                 when.append(f'round: {trig}')
             if fl == 'me': when.append(f"faction: '{me}'")
             notes.append(f"        {{ id: {q(s['id'] + '-' + str(j + 1))}, title: {q(pl(title))}, text: {q(pl(text))}, when: {{ {', '.join(when)} }} }},")
+        # The scenes of the characters (talks.py): 'me' and 'foe' become the two sides of the table.
+        teams = {'me': me, 'foe': 'dawn' if me == 'horde' else 'horde'}
+        for j, (trig, lines) in enumerate(talks.pop(s['id'], [])):
+            when = f"beaten: '{teams[trig]}'" if trig in teams else f'round: {trig}'
+            said = ''.join('            { ' + (f"who: '{teams.get(who, who)}', " if who else '') + f"text: {q(pl(text))} }},\n" for who, text in lines)
+            notes.append(f"        {{\n          id: {q(s['id'] + '-scena-' + str(j + 1))},\n          when: {{ {when} }},\n          lines: [\n{said}          ],\n        }},")
         rws = ''.join(f'          {q(r)},\n' for r in rows)
         out.append(f"""    {{
       id: {q(s['id'])},{chr(10) + f"      balance: {s['balance']}," if s.get('balance') else ''}
@@ -82,7 +96,7 @@ for f in present:
       tier: '{s['tier']}',
       objective: '{s['obj']}',
       hero: '{s['hero']}',
-      enemy: '{s['enemy']}',{chr(10) + "      second: true," if s.get('second') else ''}{extras(s)}
+      enemy: '{s['enemy']}',{chr(10) + "      second: true," if s.get('second') else ''}{extras(s, C['faction'])}
       size: '{s.get('size', SIZE[s['tier']])}',
       map: {{
         id: {q('kampania-' + C['id'] + '-' + str(i + 1))},
@@ -97,7 +111,7 @@ for f in present:
       }},
     }},""")
     # Campaigns without slides of their own: the description (but its last paragraph, on the rules) and the first paragraph of the ending.
-    body = f"""// The campaign of {C['faction']} (src/engine/campaign.ts, docs/KAMPANIA.md). Generated from the story data; English texts in src/i18n/en/campaign.ts.
+    body = f"""// {'Finale campaign ' + str(C['finale']) + ' of the story' if C.get('finale') else 'The campaign of ' + C['faction']} (src/engine/campaign.ts, {'docs/KAMPANIE_FINALOWE.md' if C.get('finale') else 'docs/KAMPANIA.md'}). Generated from the story data; English texts in src/i18n/en/campaign.ts.
 
 import type {{ Campaign }} from '../campaign';
 
@@ -116,6 +130,23 @@ export const {C['var']}: Campaign = {{
 }};
 """
     open(os.path.join(ROOT, 'src/engine/campaigns', f + '.ts'), 'w').write(body)
+
+if talks: print('scenes of unknown scenarios:', list(talks)); problems += len(talks)
+
+# The epilogue: the slides after the last campaign (docs/KAMPANIE_FINALOWE.md, section 14). Each part of a slide is a fixed text or a pair of texts by
+# the choice of a campaign.
+import epilogue
+def part(p):
+    if 'text' in p: return '{ text: ' + q(pl(p['text'])) + ' }'
+    return "{ campaign: " + q(p['campaign']) + ", options: [" + ', '.join(q(pl(x)) for x in p['options']) + '] }'
+slides = ''.join(f"  {{\n    id: {q(s['id'])},\n    title: {q(pl(s['title']))},\n    land: '{s['land']}',\n    parts: [\n" + ''.join(f'      {part(p)},\n' for p in s['parts']) + '    ],\n  },\n' for s in epilogue.E)
+open(os.path.join(ROOT, 'src/engine/campaigns/epilogue.ts'), 'w').write(f"""// The slides of the epilogue (src/engine/epilogue.ts, docs/KAMPANIE_FINALOWE.md). Generated from the story data; English texts in src/i18n/en/campaign.ts.
+
+import type {{ EpilogueSlide }} from '../epilogue';
+
+export const EPILOGUE: EpilogueSlide[] = [
+{slides}];
+""")
 
 UI = [
     ('Kampania', 'Campaign'),
@@ -155,7 +186,11 @@ UI = [
     ('W następnym scenariuszu bohater wroga zacznie z większym doświadczeniem.', 'In the next scenario the enemy hero will start with more experience.'),
     ('Najpierw podejmij decyzję.', 'Make your decision first.'),
     ('Zakończenie →', 'The ending →'),
-    ('Finał historii', 'The finale of the story'),
+    ('Finał: część {0} z {1}', 'Finale: part {0} of {1}'),
+    ('Finał historii: pięć kampanii, które prowadzą bohaterowie wszystkich frakcji', 'The finale of the story: five campaigns led by heroes of all the factions'),
+    ('Idą z tobą ci, którym kiedyś pomogłeś.', 'Those you once helped are marching with you.'),
+    ('Zakończenie', 'The ending'),
+    ('Zakończenie i epilog', 'The ending and the epilogue'),
     ('Ukończ kampanie wszystkich frakcji, żeby poznać dalszy ciąg.', 'Finish the campaigns of all factions to learn what happens next.'),
     ('Ukończ poprzednią kampanię finałową.', 'Finish the finale campaign before this one.'),
     ('Wyrusz', 'Set out'),
@@ -192,6 +227,7 @@ UI = [
     ('Rozkazy na tę bitwę', 'Orders for this battle'),
     ('Wybierz scenariusz po lewej, żeby zobaczyć rozkazy.', 'Choose a scenario on the left to see the orders.'),
     ('Pięć frakcji, pięć opowieści po osiem scenariuszy. Bohaterowie zachowują doświadczenie, umiejętności, artefakty i czary między scenariuszami.', 'Five factions, five stories of eight scenarios each. Heroes keep their experience, skills, artifacts and spells between scenarios.'),
+    ('Pomiń rozmowę', 'Skip the conversation'),
     ('Łatwy', 'Easy'), ('Normalny', 'Normal'), ('Trudny', 'Hard'),
     # Used elsewhere too (training, settlements, data): kept from the old campaign file.
     ('Gryfie Gniazdo', "The Griffin's Nest"), ('Doświadczenie', 'Experience'), ('Flagi', 'Flags'), ('Osady', 'Settlements'),

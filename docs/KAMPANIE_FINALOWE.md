@@ -322,3 +322,12 @@ Slajdy z dwoma ludami składają się z dwóch niezależnych zdań, więc nie tr
 | 10 | Wilczę i źrebię | stały | Dwoje dawnych przyjaciół opowiada dzieciom tę historię. | |
 
 Gorsza wersja nie jest karą: świat i tak ocalał, tylko ktoś w nim został trochę bardziej sam. Przykłady to wzór tonu, nie gotowe teksty.
+
+## 15. Wdrożenie (23.12.2026)
+
+Pięć kampanii i epilog są w grze, według `docs/POWIESC.md` (rozdziały 16–20 i epilog). Odstępstwa od szkicu, wymuszone przez silnik:
+- przy stole muszą być dwie różne frakcje, więc w „Pierwszej Gościnie” (V.2) obroną legowiska watahy dowodzi Prastary Niedźwiedź, a mówi Władca Wilkołaków; w „Pytaniu do Sfinksa” (III.3) przeciwnikiem są Umarli Lisza;
+- bohaterem wroga jest konkretna postać z opowieści (np. Wódz Gniewosz, Arcydruid Sędziwój, Wielbłądzi Książę);
+- decyzja o Sędziwoju i Gniewoszu jest po ostatniej bitwie, więc nie ma kosztu: pamięta ją tylko epilog;
+- pomoc w ostatniej bitwie zależy od decyzji z wcześniejszych kampanii i słychać ją w rozkazach jednym zdaniem, bez licznika.
+Balans (bot Normalny za gracza, 60 gier na strojony scenariusz): ok. 35–65% wygranych.
