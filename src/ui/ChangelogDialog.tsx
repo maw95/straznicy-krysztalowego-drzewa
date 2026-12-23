@@ -1,8 +1,8 @@
 // "Historia zmian": the versions from CHANGELOG.md (read at build time), newest first, with their
 // dates and changes. Opened by clicking the version number in the main menu.
 
-import changelog from '../../CHANGELOG.md?raw';
-import { useLang, type Lang } from '../i18n/lang';
+import { useEffect, useState } from 'react';
+import { getLang, useLang, type Lang } from '../i18n/lang';
 import { Frame, Ribbon } from './common';
 
 export interface Release {
@@ -10,6 +10,12 @@ export interface Release {
   version: string | null;
   date: string | null;
   changes: string[];
+}
+
+/** The whole CHANGELOG.md (200 kB, and as much of its English): files of their own, fetched when a window shows them. */
+export async function loadChangelog(): Promise<string> {
+  const [text] = await Promise.all([import('../../CHANGELOG.md?raw'), getLang() === 'en' ? import('../i18n/en/changelog') : null]);
+  return text.default;
 }
 
 const MONTHS = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
@@ -65,12 +71,20 @@ export function newsSince(text: string, since: string | null, upTo: string): Rel
 
 export function ChangelogDialog({ onClose }: { onClose: () => void }) {
   const [lang] = useLang();
-  const releases = parseChangelog(changelog);
+  const [text, setText] = useState('');
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    let live = true;
+    loadChangelog().then((t) => live && setText(t), () => live && setFailed(true));
+    return () => void (live = false);
+  }, [lang]);
+  const releases = parseChangelog(text);
   const latest = releases.find((r) => r.version)?.version;
   return (
     <div>
       <Frame crest style={{ width: 'min(760px, 96vw)' }} innerClass="slate scroll" innerStyle={{ padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: 16, fontSize: 17, maxHeight: '86vh' }}>
         <Ribbon>Historia zmian</Ribbon>
+        {failed && <div style={{ textAlign: 'center' }}>Nie udało się pobrać historii zmian. Sprawdź połączenie z internetem albo odśwież grę.</div>}
         {releases.map((r) => (
           <section key={r.version ?? 'next'} className="changelog-release" aria-label={r.version ? `Wersja ${r.version}` : 'W przygotowaniu'}>
             <h3>

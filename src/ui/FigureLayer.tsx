@@ -312,7 +312,16 @@ class Stage {
 }
 
 /** The figures for `pieces`, on a transparent canvas the size of the board (it lets clicks through). */
-export function FigureLayer({ width, height, pieces, style }: { width: number; height: number; pieces: Piece[]; style?: React.CSSProperties }) {
+interface LayerProps { width: number; height: number; pieces: Piece[]; style?: React.CSSProperties }
+
+/** The 3D layer, once there is a figure to show: the digital edition draws its units as pictures and needs neither three.js (750 kB) nor a second drawing context. */
+export function FigureLayer(props: LayerProps) {
+  const used = useRef(false);
+  used.current ||= props.pieces.length > 0;
+  return used.current ? <FigureCanvas {...props} /> : null;
+}
+
+function FigureCanvas({ width, height, pieces, style }: LayerProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const stage = useRef<Stage | null>(null);
   const latest = useRef(pieces);

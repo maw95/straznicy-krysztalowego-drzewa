@@ -6,7 +6,9 @@ import { SVG_DEFS } from './svgDefs';
 import { hoverCard } from './hover';
 
 const BASE = import.meta.env?.BASE_URL ?? '/';
-export const asset = (path: string) => `${BASE}assets/${path}`;
+export const asset = (path: string) => `${BASE}assets/${LIGHT.test(path) ? path.replace(/\.png$/, '.webp') : path}`;
+/** Pictures drawn from a WebP copy a third of the PNG's size; the PNG next to it is the source the scripts work on (scripts/assets/lekkie_webp.py makes the copies). */
+export const LIGHT = /^(cards\/(abilities|crests|frames)\/[^/]+|ui\/(logo|logo_en|round_track))\.png$/;
 /** Id of the files (portrait, card art) a unit is drawn from: its own id. */
 export const artId = (unitId: string) => unitId;
 /** Units whose ability has a picture of its own (the same ability on another unit keeps the shared one): `cards/abilities/u_<unit>.png`. */

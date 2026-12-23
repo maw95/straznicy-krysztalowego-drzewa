@@ -19,6 +19,6 @@ import './names';
 import './chronicle';
 import './campaign';
 import './training';
-import './changelog';
+// './changelog' is fetched with the changelog itself (src/ui/ChangelogDialog.tsx).
 import './expedition';
 import './scenarios';

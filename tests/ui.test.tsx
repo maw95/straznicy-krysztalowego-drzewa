@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { StrictMode } from 'react';
-import { act, cleanup, fireEvent, render } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { App } from '../src/ui/App';
 import { getLang, setLang } from '../src/i18n/lang';
@@ -416,7 +416,7 @@ describe('what is new after a release', () => {
     const { pendingNews } = await import('../src/ui/WhatsNew');
     localStorage.removeItem('skd-last-version');
     localStorage.removeItem('skd-intro');
-    expect(pendingNews()).toBeNull();
+    expect(await pendingNews()).toBeNull();
 
     // A returning player: saw the intro, last saw version 1.3.0.
     localStorage.setItem('skd-intro', 'seen');
@@ -424,11 +424,11 @@ describe('what is new after a release', () => {
     window.history.replaceState(null, '', '/');
     const { container } = render(<App />);
     const doc = container.ownerDocument;
-    expect(doc.body.textContent).toContain('Nowa wersja — co nowego');
+    await waitFor(() => expect(doc.body.textContent).toContain('Nowa wersja — co nowego'));
     const close = [...doc.querySelectorAll('button')].find((b) => b.textContent === 'Do gry!')!;
     await act(async () => fireEvent.click(close));
     expect(localStorage.getItem('skd-last-version')).toBe(__APP_VERSION__);
-    expect(pendingNews()).toBeNull();
+    expect(await pendingNews()).toBeNull();
   });
 });
 
@@ -450,7 +450,7 @@ describe('changelog', () => {
     const doc = container.ownerDocument;
     const version = [...doc.querySelectorAll('button')].find((b) => b.textContent?.startsWith('Wersja '))!;
     await act(async () => fireEvent.click(version));
-    const v110 = doc.querySelector('[aria-label="Wersja 1.1.0"]')!;
+    const v110 = await waitFor(() => doc.querySelector('[aria-label="Wersja 1.1.0"]') ?? Promise.reject(new Error('not yet')));
     expect(v110.textContent).toContain('22 października 2026');
     expect(v110.textContent).not.toMatch(/51f6d15/);
     expect(doc.querySelector('[aria-label="Wersja 1.0.0"]')).not.toBeNull();

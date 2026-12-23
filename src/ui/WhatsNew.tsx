@@ -3,8 +3,7 @@
 // someone who played before this window existed sees the newest release.
 
 import { useEffect, useRef } from 'react';
-import changelog from '../../CHANGELOG.md?raw';
-import { newerThan, newsSince, type Release } from './ChangelogDialog';
+import { loadChangelog, newerThan, newsSince, type Release } from './ChangelogDialog';
 import { Frame, Ribbon } from './common';
 
 const KEY = 'skd-last-version';
@@ -18,14 +17,19 @@ function read(key: string): string | null {
 }
 
 /** The releases to show now, or null when there is nothing new for this player. */
-export function pendingNews(current: string = __APP_VERSION__): Release[] | null {
+export async function pendingNews(current: string = __APP_VERSION__): Promise<Release[] | null> {
+  if (!newsDue(current)) return null;
+  const news = newsSince(await loadChangelog(), read(KEY), current);
+  return news.length ? news : null;
+}
+
+/** Whether there may be something to show (then the changelog has to be fetched). */
+export function newsDue(current: string = __APP_VERSION__): boolean {
   const seen = read(KEY);
-  if (seen && !newerThan(current, seen)) return null;
+  if (seen) return newerThan(current, seen);
   // No version remembered: a player from before this window (they saw the intro or played), or a new one.
   const playedBefore = read('skd-intro') === 'seen' || read('skd-journal') !== null || read('skd-autosave') !== null;
-  if (!seen && !playedBefore) return null;
-  const news = newsSince(changelog, seen, current);
-  return news.length ? news : null;
+  return playedBefore;
 }
 
 /** This version's news has been seen (or there was none): the window waits for the next release. */

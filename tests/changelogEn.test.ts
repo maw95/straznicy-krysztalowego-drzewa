@@ -2,6 +2,7 @@
 // Every line of CHANGELOG.md has an English text in the dictionary (the windows "Historia zmian" and "Nowa wersja" show the lines as parsed).
 
 import { describe, expect, it } from 'vitest';
+import '../src/i18n/en/changelog';
 import changelog from '../CHANGELOG.md?raw';
 import '../src/i18n/en';
 import { longDate, parseChangelog } from '../src/ui/ChangelogDialog';

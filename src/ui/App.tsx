@@ -63,9 +63,9 @@ import { Intro, introSeen } from './Intro';
 import { TitleScreen, titlePending } from './TitleScreen';
 import { ErrorBoundary } from './ErrorBoundary';
 import { StatsDialog } from './StatsDialog';
-import { ChangelogDialog } from './ChangelogDialog';
+import { ChangelogDialog, type Release } from './ChangelogDialog';
 import { CreditsDialog } from './CreditsDialog';
-import { markNewsSeen, pendingNews, WhatsNew } from './WhatsNew';
+import { markNewsSeen, newsDue, pendingNews, WhatsNew } from './WhatsNew';
 import { ArenaPrep, DraftDialog, GearDialog, SpellPickDialog } from './ArenaPrep';
 import { DEV_TOOLS_ALLOWED, DevPanel } from './DevPanel';
 import { useAutoFullscreen } from './fullscreen';
@@ -124,9 +124,15 @@ export function App() {
   const [showTitle, setShowTitle] = useState(() => titlePending() && !isTestRun());
   const [showReport, setShowReport] = useState(false);
   /** "Nowa wersja — co nowego": the releases since the version this player last saw (never in ?steps= test games). */
-  const [news, setNews] = useState(() => (isTestRun() ? null : pendingNews()));
+  const [news, setNews] = useState<Release[] | null>(null);
+  /** The news are on their way: other windows of the first screen wait for them. */
+  const [newsWait, setNewsWait] = useState(() => !isTestRun() && newsDue());
   useEffect(() => {
-    if (!news) markNewsSeen();
+    if (!newsWait) return markNewsSeen();
+    let live = true;
+    // Not fetched (no connection): the window waits for the next visit.
+    pendingNews().then((n) => live && (n ? setNews(n) : markNewsSeen())).catch(() => undefined).finally(() => live && setNewsWait(false));
+    return () => void (live = false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const closeNews = () => {
@@ -958,7 +964,7 @@ export function App() {
             />
           )}
         </Modal>
-        <Modal open={showWelcome && !showTitle && !showIntro && !news} onClose={closeWelcome}>
+        <Modal open={showWelcome && !showTitle && !showIntro && !news && !newsWait} onClose={closeWelcome}>
           {showWelcome && <WelcomeDialog onTraining={() => { closeWelcome(); start(trainingSetup(trainingById('przygoda')!, Math.floor(Math.random() * 1e6))); }} onClose={closeWelcome} />}
         </Modal>
         {showIntro && !showTitle && <Intro onClose={() => setShowIntro(false)} />}

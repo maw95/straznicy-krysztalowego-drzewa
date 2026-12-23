@@ -145,3 +145,44 @@ describe('the online connection', () => {
     s.close();
   });
 });
+
+describe('the service worker after a new release', () => {
+  // The worker's own code, run on a small stand-in for the browser's caches.
+  const run = async (before: object | null, now: object | null) => {
+    const { readFileSync } = await import('node:fs');
+    const root = 'https://gra.test/';
+    const stores = new Map<string, Map<string, unknown>>();
+    const open = async (name: string) => {
+      const m = stores.get(name) ?? stores.set(name, new Map()).get(name)!;
+      return {
+        match: async (k: string) => m.get(k),
+        put: async (k: string, v: unknown) => void m.set(k, v),
+        keys: async () => [...m.keys()].map((url) => ({ url })),
+        delete: async (r: { url: string }) => m.delete(r.url),
+      };
+    };
+    const json = (v: object) => ({ ok: true, json: async () => v, clone: () => json(v) });
+    const assets = await open('skd-assets');
+    for (const f of ['assets/a.webp', 'assets/b.webp', 'assets/gone.webp']) await assets.put(root + f, 'file');
+    if (before) await assets.put(`${root}asset-hashes.json`, json(before));
+    await open('skd-1.0.0');
+    const on: Record<string, (e: object) => void> = {};
+    const self = { location: { href: `${root}sw.js?v=2.0.0`, origin: root }, addEventListener: (t: string, f: (e: object) => void) => (on[t] = f), skipWaiting() {}, clients: { claim: async () => undefined } };
+    const caches = { open, keys: async () => [...stores.keys()], delete: async (n: string) => stores.delete(n) };
+    new Function('self', 'caches', 'fetch', readFileSync('public/sw.js', 'utf8'))(self, caches, async () => (now ? json(now) : { ok: false, status: 404 }));
+    let done: Promise<unknown> = Promise.resolve();
+    on.activate({ waitUntil: (p: Promise<unknown>) => (done = p) });
+    await done;
+    expect(stores.has('skd-1.0.0')).toBe(false);
+    return [...(stores.get('skd-assets')?.keys() ?? [])].map((k) => k.slice(root.length)).filter((k) => k !== 'asset-hashes.json');
+  };
+
+  it('keeps the unchanged files and forgets the changed and the removed ones', async () => {
+    expect(await run({ 'assets/a.webp': '1', 'assets/b.webp': '1', 'assets/gone.webp': '1' }, { 'assets/a.webp': '1', 'assets/b.webp': '2' })).toEqual(['assets/a.webp']);
+  });
+
+  it('forgets everything when it cannot tell what changed', async () => {
+    expect(await run(null, { 'assets/a.webp': '1' })).toEqual([]);
+    expect(await run({ 'assets/a.webp': '1' }, null)).toEqual([]);
+  });
+});

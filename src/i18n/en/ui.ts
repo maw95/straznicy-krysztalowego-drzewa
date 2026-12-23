@@ -1029,4 +1029,5 @@ register({
   "Szczegóły błędu": "Error details",
   "Graj tutaj": "Play here",
   "Poprzednia partia": "Previous game",
+  "Nie udało się pobrać historii zmian. Sprawdź połączenie z internetem albo odśwież grę.": "Could not download the changelog. Check your internet connection or refresh the game.",
 });

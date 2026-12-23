@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Gra szybciej się wczytuje i pobiera mniej danych: obrazki kart i ikon są cztery razy lżejsze, gra nie pobiera części 3D, gdy jej nie pokazuje, a po nowej wersji ściąga się tylko to, co się zmieniło, a nie wszystko od nowa.
 - Gra jest odporniejsza: błąd ruchu komputera nie zatrzymuje już partii, zamiast pustej strony po awarii jest okno z przyciskiem „Odśwież grę”, rozpoczęcie nowej gry nie kasuje niedokończonej (trafia do zapisów jako „Poprzednia partia”), a gdy brakuje miejsca na zapis, gra o tym mówi.
 - Gra online sama zauważa zerwane połączenie (np. po uśpieniu telefonu) i łączy się ponownie, a gdy otworzysz ją w drugiej karcie, w pierwszej jest przycisk „Graj tutaj”.
 - Bitwy na telefonie zajmują dużo mniej pamięci: postacie z poprzedniej bitwy są od razu zwalniane, a na małym ekranie animacje są trzymane w mniejszym rozmiarze, więc przeglądarka nie powinna już zamykać gry.

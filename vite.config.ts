@@ -1,4 +1,5 @@
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Connect, Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
@@ -35,19 +36,42 @@ function bugReports(): Plugin {
   };
 }
 
+/**
+ * asset-hashes.json in the built game: the hash of every picture, sound and model. The service worker (public/sw.js) compares it with the one of the version
+ * before and forgets only the files that changed, so a new release does not make players download everything again.
+ */
+function assetHashes(): Plugin {
+  let out = 'dist';
+  return {
+    name: 'asset-hashes',
+    apply: 'build',
+    configResolved: (config) => void (out = config.build.outDir),
+    closeBundle() {
+      const hashes: Record<string, string> = {};
+      for (const file of readdirSync('public/assets', { recursive: true, withFileTypes: true })) {
+        if (!file.isFile() || /\.(html|js|css)$/.test(file.name)) continue;
+        const path = join(file.parentPath, file.name);
+        hashes[path.replace(/^public\//, '')] = createHash('sha1').update(readFileSync(path)).digest('base64url').slice(0, 8);
+      }
+      writeFileSync(join(out, 'asset-hashes.json'), JSON.stringify(hashes));
+    },
+  };
+}
+
 const { version } = JSON.parse(readFileSync('package.json', 'utf8')) as { version: string };
 
 export default defineConfig({
   base: './',
   // The game version (package.json), shown in the main menu.
   define: { __APP_VERSION__: JSON.stringify(version) },
-  plugins: [react(), bugReports()],
+  plugins: [react(), bugReports(), assetHashes()],
   build: {
     rollupOptions: {
       output: {
         // Rarely changing parts get their own files, so a returning player keeps them cached after a release.
         manualChunks: (id) => {
           if (id.includes('tuningAuto')) return 'tuning';
+          if (id.includes('CHANGELOG.md') || id.includes('/src/i18n/en/changelog')) return undefined;
           // The English dictionary, fetched only for English (src/main.tsx).
           if (id.includes('/src/i18n/en/')) return 'english';
           // The translator itself is used by the game in both languages: kept out of the dictionary's file (else Polish players download it too).
