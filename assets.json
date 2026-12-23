@@ -13629,6 +13629,35 @@
       "prompt": "Attack pose (gpt-image-2-5-flare 1824x1024 medium): \"Edit the reference image. Keep exactly the same <character>, same size, same position, same painting style, same plain solid pure blue background. Change only its pose to the peak of <chop | pounce | staff thrown forward | deep spear lunge | dive with needle | fencing lunge | frost spell with white and silver glow | overarm throw, ball still in hand> ... Facing right, strict side view, no text.\" Attack clip (omni-1-2-flash 3s 360p, image=kadr, lastFrameImage=poza): \"Side view. <wind-up>. Then in ONE fast motion <into the final pose> and holds it. Feet stay at the same spot, never walks forward, never turns toward the camera, alone, locked static camera, plain blue background unchanged.\" Hit pose (flare 1024 medium, ref=stoi): \"... Change only its pose: hit from the front, head and chest rocked back toward the left by a clear but moderate amount, still facing right, feet at the same spot. No effects, no text.\" Hit clip (p-video-2 draft 1s, lastFrameImage=pose): \"Side view, locked static camera. The <X> leans its upper body smoothly back toward the left, as if startled, while it keeps looking to the right. Stays at the same spot, never turns around. A small, smooth movement. Plain solid blue background stays unchanged, no camera movement.\"",
       "ai": true,
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+    },
+    {
+      "id": "swarm/animacje-poprawki-2312",
+      "pliki": "public/assets/jednostki/{grzybowy_wrozbita,chrzaszcz_goliat,krolowa_pszczol,zuk_gwardzista,purchawka,mrowka_wojowniczka,swietlik,muchomor_gwardzista,wazka_lowczyni,zuk_bombardier,slimak_pancerny,gasienica_korzenna,cykada_cesarska,skolopendra_glebin,snity_muchomor}/*",
+      "typ": "animacje 2D",
+      "opis": "Poprawione ataki, trafienia i śmierci: Rój Puszczy (poza szczytowa, powrót tymi samymi klatkami; scripts/animacje/peak.py)",
+      "narzedzie": "Scenario + scripts/animacje/peak.py",
+      "model": "model_openai-gpt-image-2-5-flare, model_google-omni-1-2-flash, model_pruna-p-video-2",
+      "data": "2026-12-23",
+      "scenario_asset": {
+        "grzybowy_wrozbita": "",
+        "chrzaszcz_goliat": "kadr=asset_g1o6g7Jdsud5bMMz1RnwdtQG poza=asset_JxpTsrjizwWJMZPEWx32zsCo clip=asset_GFag11v48kAyFoXQrwT2D6Fi",
+        "krolowa_pszczol": "kadr=asset_fbw4s7GH3NHrDzyU5L7D7kDF poza=asset_e8EZZc1Ni2KYjDZBYcwSNRUk clip=asset_PH7nH3vz71jVuroVaf8XP5FL",
+        "zuk_gwardzista": "kadr=asset_uXHqJJBRRDFM3HnPqHxtsDzV poza=asset_msiHv9QeD5mCfVWeYHwLa3xS clip=asset_5dQnezFQxvTGSwyNQdz4javS",
+        "purchawka": "kadr=asset_hPABHYCvoRfsTzCyvCdc5m9U poza=asset_ky2TZRYicQZRU1z8M3rwqSkK clip=asset_QtEGWKQJv97vehbj1b7vAbvi",
+        "mrowka_wojowniczka": "kadr=asset_CVZay4XiMSCfzF6uTxVQQroL poza=asset_qX68zsPGmuNSpfss668snkkg clip=asset_JBtwz9qLHbXo1xzUHMSGqrtK",
+        "swietlik": "kadr=asset_88LVmsC5JGCCAujagkajpD3T poza=asset_WDqACw42ibNyd7HnQLPooSYx clip=asset_qvYoAoXJf6k7AKtLCM6gxrxz",
+        "muchomor_gwardzista": "kadr=asset_q1uUrBEpDGdWSSnWi9beBSrh poza=asset_SCdiwQBGE1jXYKZ5fMmuX82G atak=asset_XYj99QrP7ExSK5vy4v31qtPa smierc=asset_29tyXqWVqy4Sudb3pnWa9jqG",
+        "wazka_lowczyni": "kadr=asset_cZYh9oGevbEfDkrjLNcQQ9rD poza=asset_hdBtbn8TaA3gouiZMUUQxej1 clip=asset_bo9j89p2zs27NyLyJCCyfTJF",
+        "zuk_bombardier": "kadr=asset_5xWcXg4S16Rq9gLT88e6vxJq poza=asset_9gPCGEAsYArgX2HWFXmUsB8Y clip=asset_cNajPjr8nhEJSFNCxGPh3HQZ",
+        "slimak_pancerny": "kadr=asset_L9p25dRzfptKY3ZtX9KZzfK7 poza=asset_d5DcmdreDvRHUpvjaBcjkCrw clip=asset_bffG4kDBuNmHZCMuM9ApaSyE",
+        "gasienica_korzenna": "poza=asset_dYXAXMUxKg1UyNTdopzJXJ27 smierc=asset_VrgL6oth4ZS9JXDUXgA6uK17",
+        "cykada_cesarska": "stoi=asset_xd8QSV1dUGChoLcE7UoDAb9u poza=asset_jBWhBv7AG47ELhB27ETAJTqC lot=asset_rfnQ2imxcAeVwmv1UzHCUSE2 atak=asset_dyvgxMsMCXatfd9aMuvwNtKc smierc=asset_iroyj4prvW5Vfu95sKBtkCJB card=asset_ARXMYPuPszxUQdwzYvj328xZ",
+        "skolopendra_glebin": "stoi=asset_7p3g8tqFhLdAGXxHE2Zen8Jy card=asset_kUfDgWqez3LKeU1rHimRHfJq chod=asset_sWQAx5YBVKRm2cW5SC4NHL4D poza=asset_FQ4n8aR3FPbRazcoFrSQiDZL atak=asset_QMX7Eh3kHZFidX3cqVrbxuKn poza=asset_XP14BRUojpYWGC8i15Uuickb smierc=asset_dm9SZeyHjbYyQKv5jMzWoFC9",
+        "snity_muchomor": "stoi=asset_cJveJpYk7VjEfVWFqxmbaSNy poza=asset_3Vcv7JNyBLPQ7znKaUZjvT2X trafienie=asset_oxNagaKCormZttJspWKdwyvh"
+      },
+      "prompt": "elderMycelium | snity_muchomor | trafienie (attack/death: speed only) | 4+3=7 | stoi=asset_cJveJpYk7VjEfVWFqxmbaSNy poza=asset_3Vcv7JNyBLPQ7znKaUZjvT2X trafienie=asset_oxNagaKCormZttJspWKdwyvh | pose prompt: brief hit-pose template (\"...old toadstool mushroom sage with his staff...\"); clip: \"Side view, locked static camera. The old mushroom sage leans his upper body smoothly back toward the left, as if startled, and stays facing right; his feet stay completely still. Plain solid blue background stays unchanged, no camera movement.\" | speed atak 0.9, smierc 0.8",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
     }
   ]
 }
