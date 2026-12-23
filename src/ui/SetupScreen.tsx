@@ -46,7 +46,7 @@ export const PLAYER_NAME_MAX = 16;
 /** The pages of the menu: the first choice, the mode, where to play, the new-game wizard, the saved games, the seats at the table. */
 type Step = 'home' | 'mode' | 'where' | 'wizard' | 'load' | 'table' | 'campaign' | 'expedition' | 'training';
 
-export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosave, onRules, onTesters, onStats, onIntro, onChangelog, onCredits, start }: { /** The page the menu opens on (the list of trainings, after one of them); missing = the first page. */ start?: 'training'; session: boolean; online: { label: string; title: string }; onOnline: (intent: 'new' | 'load', table?: { mode: Mode; digital: boolean }) => void; onStart: (s: SetupOptions) => void; onLoad: (s: SaveFile) => void; autosave: SaveFile | null; onRules: () => void; onTesters: () => void; onStats: () => void; onIntro: () => void; onChangelog: () => void; onCredits: () => void }) {
+export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosave, onRules, onTesters, onStats, onIntro, onChangelog, onCredits, onNovel, start }: { /** The page the menu opens on (the list of trainings, after one of them); missing = the first page. */ start?: 'training'; session: boolean; online: { label: string; title: string }; onOnline: (intent: 'new' | 'load', table?: { mode: Mode; digital: boolean }) => void; onStart: (s: SetupOptions) => void; onLoad: (s: SaveFile) => void; autosave: SaveFile | null; onRules: () => void; onTesters: () => void; onStats: () => void; onIntro: () => void; onChangelog: () => void; onCredits: () => void; onNovel: () => void }) {
   const cover = useCoverArt();
   // Both read and replay saved games: once per visit to the menu, not on every hover and keystroke.
   const stats = useMemo(journalStats, []);
@@ -254,6 +254,7 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
     <div className="menu-links" data-menu-links>
       <button className="btn plate parch" style={{ padding: '6px 14px', fontSize: 16 }} onClick={onRules}>Zasady i karty</button>
       <button className="btn plate parch" style={{ padding: '6px 14px', fontSize: 16 }} onClick={onIntro}>Wprowadzenie</button>
+      <button className="btn plate parch" style={{ padding: '6px 14px', fontSize: 16 }} onClick={onNovel} data-novel-open>Powieść</button>
       <button className="btn plate parch btn-testers" style={{ padding: '6px 14px', fontSize: 16 }} onClick={onTesters} title="Informacje dla testerów, statystyki i uwagi dla twórcy">Dla testerów</button>
     </div>
   );
@@ -402,7 +403,7 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
         </div>
       )}
 
-      {step === 'campaign' && <CampaignScreen onStart={onStart} onBack={() => setStep('mode')} />}
+      {step === 'campaign' && <CampaignScreen onStart={onStart} onBack={() => setStep('mode')} onNovel={onNovel} />}
       {step === 'training' && <TrainingScreen onStart={onStart} onBack={() => setStep('mode')} />}
       {step === 'expedition' && <ExpeditionScreen onStart={onStart} onLoad={onLoad} onBack={() => setStep('mode')} />}
       {step === 'mode' && (

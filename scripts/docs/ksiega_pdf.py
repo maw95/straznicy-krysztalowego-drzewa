@@ -2,7 +2,9 @@
 """The book of the world: docs/UNIWERSUM.md (world description) + docs/POWIESC.md (the novel) + the world map,
 as one PDF with a clickable table of contents (with page numbers) and PDF bookmarks.
 
-  python3 scripts/docs/ksiega_pdf.py   -> docs/Gleamroot_swiat_i_opowiesc.pdf
+  python3 scripts/docs/ksiega_pdf.py            -> docs/Gleamroot_swiat_i_opowiesc.pdf (the author's book: world description and novel)
+  python3 scripts/docs/ksiega_pdf.py --powiesc  -> the players' edition, the novel alone: public/assets/powiesc/Gleamroot_Opowiesc_o_peknietej_Iskrze.pdf
+                                                   and src/content/powiesc.pl.md (the reader in the game, NovelDialog.tsx)
 
 Left out on purpose (working notes, not for readers): the canon's status preamble, sections 12 (except
 „Uzupełnienia z kampanii”), 13 and 14, the novel's note for the author, its own contents list and „Uwagi dla autora”.
@@ -21,6 +23,8 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]
 TMP = ROOT / '.tmp/ksiega'
 OUT = ROOT / 'docs/Gleamroot_swiat_i_opowiesc.pdf'
+NOVEL_OUT = ROOT / 'public/assets/powiesc/Gleamroot_Opowiesc_o_peknietej_Iskrze.pdf'
+NOVEL_MD = ROOT / 'src/content/powiesc.pl.md'
 FONTS = ROOT / 'scripts/assets/fonts'
 NODE = Path.home() / '.local/node/bin/node'
 CRESTS = ['dawn', 'clans', 'horde', 'tides', 'herds', 'frost', 'sands', 'undead', 'swarm', 'free']
@@ -148,12 +152,14 @@ hr::after { content: '❦'; color: #a8865a; font-size: 14pt; }
 """
 
 
-def build_html(pages, markers=True):
+def build_html(pages, markers=True, novel=False):
     crests, mapa = crest_files()
     toc = []
-    uni = number_headings(md_html(universe_md()), 'u', toc, 'Świat Gleamroot', ('h2',))
+    uni = '' if novel else number_headings(md_html(universe_md()), 'u', toc, 'Świat Gleamroot', ('h2',))
     nov = number_headings(md_html(novel_md()), 'p', toc, 'Opowieść o pękniętej Iskrze', ('h1', 'h2'))
     # the novel's subtitle line (italic) becomes an epigraph
+    if novel:  # the players' edition has it on the cover
+        nov = re.sub(r'<p><em>Spisane.*?</p>', '', nov, count=1, flags=re.S)
     nov = nov.replace('<p><em>Spisane', '<p class="wstep"><em>Spisane', 1)
 
     def entry(cls, text, href, num):
@@ -163,22 +169,25 @@ def build_html(pages, markers=True):
     rows, part = [], None
     rows.append(entry('h1', 'Mapa świata', 'mapa', pages.get('mapa')))
     for ptitle, tag, text, hid in toc:
-        if ptitle != part:
+        if ptitle != part and not novel:
             part = ptitle
             pid = 'swiat' if hid.startswith('u') else 'opowiesc'
             rows.append(f'<div class="czesc"><a href="#{pid}">{ptitle}</a></div>')
         rows.append(entry(f'{tag} {hid[0]}', text, hid, pages.get(hid)))
 
     herby = ''.join(f'<img src="file://{p}">' for p in crests)
-    out = f"""<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><title>Gleamroot: świat i opowieść</title>
+    world = '' if novel else f'<section class="ksiega"><h1 class="tyt" id="swiat">Świat Gleamroot</h1>{uni}</section>'
+    title, sub = ('Gleamroot: opowieść o pękniętej Iskrze', 'Opowieść o pękniętej Iskrze') if novel else ('Gleamroot: świat i opowieść', 'Świat i opowieść o pękniętej Iskrze')
+    tale = nov if novel else f'<h1 class="tyt" id="opowiesc">Opowieść o pękniętej Iskrze</h1>{nov}'
+    out = f"""<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><title>{title}</title>
 <style>{CSS.replace('{F}', str(FONTS))}</style></head><body>
-<section class="tytul"><div class="nazwa">Gleamroot</div><div class="pod">Świat i opowieść o pękniętej Iskrze</div>
+<section class="tytul"><div class="nazwa">Gleamroot</div><div class="pod">{sub}</div>
 <div class="herby">{herby}</div>
 <div class="motto">Dziesięć ludów, jedna góra i Iskra, która była nasionem.<br>Spisane z opowieści Żbiczki Bajdurki z Wolnej Kompanii.</div></section>
 <section class="mapa" id="mapa"><span class="mk">@@mapa@@</span><img src="file://{mapa}" alt="Mapa świata"></section>
 <section class="spis"><h1>Spis treści</h1>{''.join(rows)}</section>
-<section class="ksiega"><h1 class="tyt" id="swiat">Świat Gleamroot</h1>{uni}</section>
-<section class="ksiega"><h1 class="tyt" id="opowiesc">Opowieść o pękniętej Iskrze</h1>{nov}</section>
+{world}
+<section class="ksiega">{tale}</section>
 </body></html>"""
     if not markers:  # absolutely positioned, so dropping them does not move anything
         out = re.sub(r'<span class="mk">@@\w+@@</span>', '', out)
@@ -201,19 +210,24 @@ def heading_pages(pdf):
 
 
 def main():
+    novel = '--powiesc' in sys.argv
+    out = NOVEL_OUT if novel else OUT
     TMP.mkdir(parents=True, exist_ok=True)
+    if novel:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        NOVEL_MD.write_text('<!-- Generated from docs/POWIESC.md by scripts/docs/ksiega_pdf.py --powiesc: change the text there. -->\n\n' + novel_md(), encoding='utf-8')
     first = TMP / 'pass1.pdf'
-    render(build_html({}), first)
+    render(build_html({}, novel=novel), first)
     pages = heading_pages(first)
     # pass 2: same layout (the contents lines only gain their numbers), markers stay invisible
     second = TMP / 'pass2.pdf'
-    render(build_html(pages), second)
+    render(build_html(pages, novel=novel), second)
     check = heading_pages(second)
     moved = {k: (pages[k], check.get(k)) for k in pages if check.get(k) != pages[k]}
     if moved:
         sys.exit(f'page numbers moved in pass 2: {moved}')
-    render(build_html(pages, markers=False), OUT)
-    print(OUT, f'{OUT.stat().st_size / 1e6:.1f} MB,', max(check.values()), 'pages')
+    render(build_html(pages, markers=False, novel=novel), out)
+    print(out, f'{out.stat().st_size / 1e6:.1f} MB,', max(check.values()), 'pages')
 
 
 if __name__ == '__main__':

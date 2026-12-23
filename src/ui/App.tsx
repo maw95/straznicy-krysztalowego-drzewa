@@ -10,7 +10,7 @@ import { markTrained, markWelcomeSeen, welcomeSeen } from './trainingProgress';
 import { ExpeditionOver } from './ExpeditionScreen';
 import { markDone, recordScore, saveCarry } from './campaignProgress';
 import { scenarioScore } from '../engine/campaignScore';
-import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { heroLabel } from '../engine/realm';
 import { chooseAction } from '../engine/ai';
 import { describeAction } from './hint';
@@ -70,6 +70,9 @@ import { figuresOn, setFiguresEdition, setFiguresOn } from './FigureLayer';
 import { savedToken, submitDaily, submitResult, type BotSpeed, type Invitation, type OnlineSession, type OnlineState } from '../online/api';
 import { useOnline } from '../online/useOnline';
 
+// The novel (~170 kB of text) is a file of its own, fetched when it is opened.
+const NovelDialog = lazy(() => import('./NovelDialog').then((m) => ({ default: m.NovelDialog })));
+
 /** Milliseconds between two bot moves at each pace. */
 const SPEEDS: Record<BotSpeed, number> = { wolno: 900, normalnie: 450, szybko: 120 };
 
@@ -94,6 +97,7 @@ export function App() {
   const [showStats, setShowStats] = useState(false);
   const [showChangelog, setShowChangelog] = useState(false);
   const [showCredits, setShowCredits] = useState(false);
+  const [showNovel, setShowNovel] = useState(false);
   /** Arena draft at one screen: the side whose cards were last uncovered. */
   const [draftRevealed, setDraftRevealed] = useState<TeamId | null>(null);
   /** The Free Companies at a shared screen: the side that uncovered the deployment (its Sidła) and whether its own traps are peeked at now. */
@@ -803,6 +807,7 @@ export function App() {
         [showStats, () => setShowStats(false)],
         [showChangelog, () => setShowChangelog(false)],
         [showCredits, () => setShowCredits(false)],
+        [showNovel, () => setShowNovel(false)],
         [showTesters, () => setShowTesters(false)],
         [showChat, () => setShowChat(false)],
       ];
@@ -810,7 +815,7 @@ export function App() {
       top?.[1]();
       return Boolean(top);
     },
-    anyOpen: Boolean(confirm || card || eliminations.length || found || storyNews.length || artifactNews.length || showLog || showDebug || showRules || showReport || summary !== null || showStats || showChangelog || showCredits || showTesters || showChat),
+    anyOpen: Boolean(confirm || card || eliminations.length || found || storyNews.length || artifactNews.length || showLog || showDebug || showRules || showReport || summary !== null || showStats || showChangelog || showCredits || showNovel || showTesters || showChat),
     undo,
     fastForward,
     humanAction,
@@ -899,7 +904,7 @@ export function App() {
             setPlaysOffline(false);
             setOnlineScreen(true);
           }}
-          onStart={start} onLoad={load} autosave={menuAutosave} onRules={() => setShowRules(true)} onTesters={() => setShowTesters(true)} onStats={() => setShowStats(true)} onIntro={() => setShowIntro(true)} onChangelog={() => setShowChangelog(true)} onCredits={() => setShowCredits(true)} />
+          onStart={start} onLoad={load} autosave={menuAutosave} onRules={() => setShowRules(true)} onTesters={() => setShowTesters(true)} onStats={() => setShowStats(true)} onIntro={() => setShowIntro(true)} onChangelog={() => setShowChangelog(true)} onCredits={() => setShowCredits(true)} onNovel={() => setShowNovel(true)} />
         )}
         {overlay}
         <Modal open={showTesters} onClose={() => setShowTesters(false)}>
@@ -907,6 +912,9 @@ export function App() {
         </Modal>
         <Modal open={showStats} onClose={() => setShowStats(false)}>
           {showStats && <StatsDialog onClose={() => setShowStats(false)} />}
+        </Modal>
+        <Modal open={showNovel} onClose={() => setShowNovel(false)}>
+          {showNovel && <Suspense fallback={null}><NovelDialog onClose={() => setShowNovel(false)} /></Suspense>}
         </Modal>
         <Modal open={showCredits} onClose={() => setShowCredits(false)}>
           {showCredits && <CreditsDialog onClose={() => setShowCredits(false)} />}

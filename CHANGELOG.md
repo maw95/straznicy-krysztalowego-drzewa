@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- W menu głównym i na liście kampanii jest teraz „Powieść”: cała historia świata gry do czytania w grze, rozdział po rozdziale, z obrazami kampanii i zapamiętanym miejscem, a także do pobrania jako PDF.
 - Gra ma nowe pismo, to samo co mapa świata i książka z powieścią: EB Garamond w tekstach i ozdobne Eagle Lake w tytułach. Fonty są teraz częścią gry, więc działają też bez internetu.
 - Kampanie finału i epilog mają własne malowane obrazy: 25 nowych scen, od nocy dziesięciu świateł nad Koroną po nasiono, które kiełkuje przy brodzie.
 - Pierwsze rozmowy postaci w trakcie gry są w kampaniach Korzenie Świtu i Głód Popiołu: po dwie w każdym scenariuszu, w tym jedna po pokonaniu bohatera wroga.

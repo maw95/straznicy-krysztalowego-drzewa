@@ -2,6 +2,14 @@
 import { register } from '../translate';
 
 register({
+  "Powieść": "The novel",
+  "Pobierz PDF": "Download PDF",
+  "Czytaj": "Read",
+  "Czytaj dalej": "Read on",
+  "← Poprzedni": "← Previous",
+  "Następny →": "Next →",
+  "Cała historia świata gry, opowiedziana przez Żbiczkę Bajdurkę z Wolnej Kompanii.": "The whole story of the world of the game, told by Bajdurka the Wildcat of the Free Company.",
+  "Uwaga: powieść zdradza przebieg i zakończenie wszystkich kampanii. Jeśli wolisz odkrywać je w grze, przeczytaj na razie tylko część pierwszą.": "Beware: the novel gives away the course and the ending of every campaign. If you would rather discover them in the game, read only the first part for now.",
   "Strzał katapulty (jeden na rundę): {0}": "Catapult shot (one a round): {0}",
   "brama, wytrzyma jeszcze {0}": "the gate, it can take {0} more",
   "mur": "the wall",

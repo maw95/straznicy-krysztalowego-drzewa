@@ -80,13 +80,13 @@ function heroLines(faction: FactionId, start: HeroStart): string[] {
   return out;
 }
 
-export function CampaignScreen({ onStart, onBack }: { onStart: (setup: SetupOptions) => void; onBack: () => void }) {
+export function CampaignScreen({ onStart, onBack, onNovel }: { onStart: (setup: SetupOptions) => void; onBack: () => void; onNovel?: () => void }) {
   const [campaign, setCampaign] = useState<Campaign | null>(null);
-  return campaign ? <CampaignView campaign={campaign} onStart={onStart} onBack={() => setCampaign(null)} /> : <CampaignPicks onPick={setCampaign} onBack={onBack} />;
+  return campaign ? <CampaignView campaign={campaign} onStart={onStart} onBack={() => setCampaign(null)} /> : <CampaignPicks onPick={setCampaign} onBack={onBack} onNovel={onNovel} />;
 }
 
 /** The first page: one button for each faction's campaign. */
-function CampaignPicks({ onPick, onBack }: { onPick: (c: Campaign) => void; onBack: () => void }) {
+function CampaignPicks({ onPick, onBack, onNovel }: { onPick: (c: Campaign) => void; onBack: () => void; onNovel?: () => void }) {
   return (
     <div data-campaigns>
       <Frame crest style={{ width: 'min(1100px, 96vw)' }} innerClass="slate scroll" innerStyle={{ padding: '18px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}>
@@ -112,8 +112,9 @@ function CampaignPicks({ onPick, onBack }: { onPick: (c: Campaign) => void; onBa
         </div>
         </Fragment>
         ))}
-        <div>
+        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
           <button className="btn plate parch wizard-nav" onClick={onBack}>← Wstecz</button>
+          {onNovel && <button className="btn plate parch wizard-nav" onClick={onNovel}>Powieść</button>}
         </div>
       </Frame>
     </div>
