@@ -22,9 +22,11 @@ export function withTransition(change: () => void, ms?: number) {
   if (!supported() || !motionEnabled()) return change();
   const root = document.documentElement;
   if (ms) root.style.setProperty('--vt-ms', `${ms}ms`);
-  const t = (document as Document & { startViewTransition: (cb: () => void) => { finished: Promise<void> } }).startViewTransition(() => flushSync(change));
+  const t = (document as Document & { startViewTransition: (cb: () => void) => { finished: Promise<void>; ready?: Promise<void> } }).startViewTransition(() => flushSync(change));
   const clear = () => root.style.removeProperty('--vt-ms');
   t.finished.then(clear, clear);
+  // A quick second click starts the next fade before this one is ready: the browser then drops this one and reports it here; nothing is wrong.
+  t.ready?.catch(() => undefined);
 }
 
 applyMotionClass();
