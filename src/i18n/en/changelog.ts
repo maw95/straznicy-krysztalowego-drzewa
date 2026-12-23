@@ -8,6 +8,8 @@ register({
     "The game has new lettering, the same as on the world map and in the book of the novel: EB Garamond for texts and the ornate Eagle Lake for titles. The fonts are now part of the game, so they work without the internet too.",
   "Kampanie finału i epilog mają własne malowane obrazy: 25 nowych scen, od nocy dziesięciu świateł nad Koroną po nasiono, które kiełkuje przy brodzie.":
     "The finale campaigns and the epilogue have their own painted pictures: 25 new scenes, from the night of ten lights over the Crown to the seed sprouting by the ford.",
+  "Królestwo Umarłych: jedenaście postaci ma nowe ataki, dziewięć prawdziwe trafienia. Wampir i Kościany Smok stoją na ziemi, wzbijają się do lotu i lądują, a pokonany smok rozsypuje się na własne kości.":
+    "Barrow Kingdom: eleven characters have new attacks and nine have real hits. The Vampire and the Bone Dragon stand on the ground, take off, fly and land, and the defeated dragon falls apart into its own bones.",
   "Wolna Kompania: ośmioro postaci ma nowe ataki z zamachem i prawdziwym ciosem, a dziesięcioro po trafieniu wyraźnie odchyla się do tyłu.":
     "Free Company: eight characters have new attacks with a wind-up and a real blow, and ten lean back clearly when they are hit.",
   "Postacie rozmawiają w trakcie gry we wszystkich piętnastu kampaniach: po dwie sceny w każdym scenariuszu, w tym jedna po pokonaniu bohatera wroga. Można się z nich dowiedzieć, czego naprawdę chce druga strona.":

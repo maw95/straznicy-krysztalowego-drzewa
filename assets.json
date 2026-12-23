@@ -13572,6 +13572,31 @@
       "prompt": "Templates (team/project from the brief). ATTACK pose: model_openai-gpt-image-2-5-flare 1824x1024 medium opaque, ref=kadr: \"Edit the reference image. Keep exactly the same <character>, same size, same position in the frame, same painting style and the same plain solid pure blue background. Change only its pose to the peak of <POSE>. Facing right, strict side view, feet at the same spot, alone in the picture, no effects, no text.\" ATTACK clip: model_google-omni-1-2-flash image=kadr lastFrameImage=pose duration 3, 360p, 16:9: \"Side view. <X> first winds up ... Then in ONE fast motion ... and holds that pose. Feet stay at the same spot, never walks forward, never turns toward the camera, alone in the picture, [no motion lines,] locked static camera, plain blue background unchanged.\" HIT pose: same Flare, 1824x1024, ref=kadr (not the square stoi): \"... Change only its pose: recoiling from something that reached it from the front, its head and chest rocked back toward the left by a clear but moderate amount, still facing right, feet at exactly the same spot, <props> still held.\" HIT clip: model_pruna-p-video-2 draft, image=kadr lastFrameImage=pose, duration 1, 720p, 24fps, saveAudio false, promptUpsampling false: \"Side view, locked static camera. The <X> leans its upper body smoothly back toward the left, a small calm movement, still looking right, feet stay still, <props stay>, never turns around. Plain solid blue background stays unchanged, no camera movement.\"",
       "ai": true,
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+    },
+    {
+      "id": "undead/animacje-poprawki-2312",
+      "pliki": "public/assets/jednostki/{krol_kurhanu,szkielet_halabardnik,zjawa_pokutnika,szkielet_lucznik,nawiedzona_zbroja,wij_podziemny,strach_na_wroble,strzyga,kostucha,wampir,kosciany_smok}/*",
+      "typ": "animacje 2D",
+      "opis": "Poprawione ataki, trafienia i śmierci: Królestwo Umarłych (poza szczytowa, powrót tymi samymi klatkami; scripts/animacje/peak.py)",
+      "narzedzie": "Scenario + scripts/animacje/peak.py",
+      "model": "model_openai-gpt-image-2-5-flare, model_google-omni-1-2-flash, model_pruna-p-video-2",
+      "data": "2026-12-23",
+      "scenario_asset": {
+        "krol_kurhanu": "kadr=asset_Mhb4Z6GkbXYRUybg8vn74vkP pose=asset_rFQty8HZeAQme1gT6f82mEVg atak=asset_Gi8rub2VrqYD52utFZ4LzNp9 hitpose=asset_4mb4JXVs94JqQuT5nU4iHDoc hit=asset_ExMjmt2Y9pkKNm19UkBh2ELy",
+        "szkielet_halabardnik": "kadr=asset_wLzQvwkybgmLdLJ9SCpyqv6k pose=asset_65t8SkNg4dtVVA6xTrzoXeJW atak=asset_WHj9gEwB3EJ14mT8Y71nD94h hitpose=asset_3odNRUHt9t6cKcZfP4oVfyMk hit=asset_HSn9GYNri4SbiXbmmTXfGJ7a",
+        "zjawa_pokutnika": "kadr=asset_cj25w5mn1uYTfBFsoFz9Md4b pose=asset_27pNc9rHNqjbNoMzUhAwXVuW atak=asset_8N8WJoh3spXcJKzivFvvx97Y hitpose=asset_ErC9pdVwmWXWppGwK5SYkhT9 hit=asset_e8RmwGf4W3jWsvgNkEyRukXM",
+        "szkielet_lucznik": "hitpose=asset_nD7KuwYdjGgQzFxd9cTgCxPE hit=asset_zKca7YFXDwRQrierSZfVjwt9 stoi=asset_rp5nE9TcCEd4HnbwU3oV3r3v",
+        "nawiedzona_zbroja": "kadr=asset_dVMeyTHffU6c39KrioW7K4aJ pose=asset_HCCmx5ts2dVrXLBKMnLp51dy atak=asset_o9bT7dznpsqhV27GUPhCKNv1 hitpose=asset_EUaTVgFMsQ5hkf5nJaydv4eZ hit=asset_U1HhmvrrxPrT9eM237T6fTHd",
+        "wij_podziemny": "kadr=asset_JRt9ibBmxsEerQCmTUv2wvDn pose=asset_naB4iFkqe87JgBKDXupg5Uei atak=asset_jXDf4v8FnRtn2yFkhmYs4a2y hitpose=asset_gDWZZEdKeE4hkNin8B2TJBbX hit=asset_2KtZqiDKLfYsrniavMvmGb8W",
+        "strach_na_wroble": "kadr=asset_BFY4dt8SqaTyLJncy1DMvmtU pose=asset_GV6VfycsmgnkdsaBxtVn5Btt atak=asset_hJzAAwWD4kM1iybC4hZ1W1Aw hitpose=asset_ZWCdqD8VGCJpBqjJuJUbMYjy hit=asset_YYaV31DkjLfEDmfgSNFm23Ae",
+        "strzyga": "kadr=asset_DFoY7gpeYSzWS7mPfXqH4ca2 pose=asset_JRcPzHobd2rwrpe8VBy9fhWD atak=asset_Zf7oq49W1e2k2niUegobh3iK hitpose=asset_1dwqHH2eqpsQPoD2LEp8VyQ6 hit=asset_CnzuoWPDYHFUzRTFWNixehcv",
+        "kostucha": "kadr=asset_rpwX2AgujF7rc6nTLPpJ4zFB pose=asset_hxNzPqTW3RXiAzcSAayFB2xm atak=asset_HDCHy37VfoK8w9ySYVnYnfF8 hitpose=asset_bZFqXbRodTzTuhf59PWTHP9S hit=asset_HAkSABre1EU1sMhs6C3SwwqG",
+        "wampir": "stoi=asset_ME8dZKA7tSw9fCBHGdLfpeoF kadr=asset_NJUEFs3WXWxC55UKARm6gDEx wzbicie=asset_a83mPihaF6GUUzML5EptScQB pose=asset_FrUH4inzHHjY8sZrSysUEayq atak=asset_Qg4NEov3fmXpUVQpFPRqNHyc smierc=asset_j5ESKh1B6hWM6ACMKQR7Lmym",
+        "kosciany_smok": "stoi=asset_6gMNiwrCSH6BZUPUXFCCNrQt kadr=asset_PuCBB9VuEyXf47VJev58UJRT wzbicie=asset_cgs7KM24rPd4MsKgyYJLR7Em pose=asset_VsWcDzc64DMAKTHMaX1pG6mU atak=asset_ZNcfdezGDNURUAYkEZSNxn2Y heap=asset_Uz5ay9nRUChh5NXi8qBQjxWJ smierc=asset_VxrSSXhhJgpooJCy7iMUjTn9"
+      },
+      "prompt": "Common prompts. Pose (Flare medium 1824x1024, ref = kadr): \"Edit the reference image. Keep exactly the same <character>, same size, same position, same painting style, same plain solid pure blue background. Change only its pose to the peak of <attack> ...\" Attack clip (Omni 1.2 Flash, 3 s, 360p, 16:9, image=kadr, lastFrameImage=pose): \"Side view, locked static camera. <wind-up back>, then in ONE fast motion <blow toward the right> into the final pose and holds it. Feet stay at the same spot, never walks forward, never turns toward the camera, alone in the picture, plain blue background unchanged.\" Hit pose: \"... Change only its pose: startled, its head and chest rocked back toward the left by a clear but moderate amount, still facing right, feet at the same spot, alone, no effects, no text.\" Hit clip (P-Video 2 draft, 1 s, 720p, image=kadr, lastFrameImage=pose): \"Side view, locked static camera. The <X> leans its upper body smoothly back toward the left, feet staying at the same spot, no step, no jump, still facing right, alone in the picture. Plain solid blue background stays unchanged, no camera movement.\"",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
     }
   ]
 }
