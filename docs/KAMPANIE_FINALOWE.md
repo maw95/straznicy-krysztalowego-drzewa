@@ -54,7 +54,7 @@ Każda dokłada kawałek prawdy, którego potrzebuje finał. Nazwy robocze.
 - *Szron:* ogr, który odkopał straż Jarla i powiedział „Zimno im było”; zasuszony liść w tronie; Złoty Smok się martwi i nikomu nie mówi czym; Król Jednorożców przyznaje, że znał prawdę.
 - *Cesarstwo:* Książę nasłał Bractwo na Lampę i odjechał z Gniewoszem (początek Straży Reliktów); zwój Sfinksa; Tan mówi „U nas zimno”.
 - *Rój:* koło krzywd narysowane w ziemi, którego nikt nie chce oglądać; pod wulkanem ktoś śni „Nie puścić”; szkic listu Sędziwoja o latarniach; „Dzień dobry” Jaromira.
-- *Kompania:* drzwi z napisem „Przepraszamy” i skrzynką w środku; plakietki posłańców; wilczyca „Czekaliśmy na list”; pięcioro młodych Borsuka; Kiełek i Rosa słuchają Bajdurki za beczkami (stąd znają historię w ostatniej scenie gry); plakietka numer siedem; mchem zarośnięty znak na dziesiątym kamieniu.
+- *Kompania:* drzwi z napisem „Przepraszamy” i skrzynką w środku; plakietki posłańców; wilkołaczka „Czekaliśmy na list”; pięcioro młodych Borsuka; Kiełek i Rosa słuchają Bajdurki za beczkami (stąd znają historię w ostatniej scenie gry); plakietka numer siedem; mchem zarośnięty znak na dziesiątym kamieniu.
 
 ## 3. Finał w skrócie
 

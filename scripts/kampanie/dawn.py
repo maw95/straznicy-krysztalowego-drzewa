@@ -185,7 +185,7 @@ C = dict(
                    '...#...*...#...',
                    '.#...#####...#.',
                    '...............'],
-             notes=[(1, None, ('Ruiny', 'The Ruins'), ('Mury ruin są czarne od sadzy smoczego oddechu. W środku, między kolumnami, tli się coś złotego, słabo jak węgielek w wystygłym piecu.', 'The walls of the ruins are black with the soot of dragon breath. In the middle, between the columns, something golden smoulders, faint as an ember in a cold stove.')),
+             notes=[(1, None, ('Ruiny', 'The Ruins'), ('Mury ruin są czarne od sadzy smoczego oddechu. W środku, między kolumnami, świeci coś zielonego jak młody liść.', 'The walls of the ruins are black with the soot of dragon breath. In the middle, between the columns, something shines, green as a young leaf.')),
                     (3, None, ('Wskazówka', 'Hint'), ('Masz dwóch bohaterów i czary. Jeden może nieść Łzę, drugi osłaniać drogę albo zajmować osady wroga.', 'You have two heroes and spells. One can carry the Tear, the other cover the road or take the enemy\'s settlements.')),
                     ('*', None, ('Stara Kaplica', 'The Old Chapel'), ('Kaplica Świtu pamięta czasy, gdy na zachodnim zboczu rósł jeszcze las. Na ołtarzu ktoś zostawił świeże kwiaty, przyniesione z daleka, bo w popiele nic nie kwitnie: ktoś w Hordzie jeszcze pamięta tamte czasy.', 'The chapel of Dawn remembers the days when a forest still grew on the western slope. Someone has left fresh flowers on the altar, brought from far away, for nothing blooms in the ash: someone in the Horde still remembers those days.'))]),
         dict(id='korona-switu', tier='empire', obj='relic', hero='goldDragon', enemy='horde',

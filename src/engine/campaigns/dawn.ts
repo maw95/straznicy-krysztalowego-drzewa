@@ -244,7 +244,7 @@ export const DAWN_CAMPAIGN: Campaign = {
           "...............",
         ],
         story: [
-        { id: "lza-drzewa-1", title: "Ruiny", text: "Mury ruin są czarne od sadzy smoczego oddechu. W środku, między kolumnami, tli się coś złotego, słabo jak węgielek w wystygłym piecu.", when: { round: 1 } },
+        { id: "lza-drzewa-1", title: "Ruiny", text: "Mury ruin są czarne od sadzy smoczego oddechu. W środku, między kolumnami, świeci coś zielonego jak młody liść.", when: { round: 1 } },
         { id: "lza-drzewa-2", title: "Wskazówka", text: "Masz dwóch bohaterów i czary. Jeden może nieść Łzę, drugi osłaniać drogę albo zajmować osady wroga.", when: { round: 3 } },
         { id: "lza-drzewa-3", title: "Stara Kaplica", text: "Kaplica Świtu pamięta czasy, gdy na zachodnim zboczu rósł jeszcze las. Na ołtarzu ktoś zostawił świeże kwiaty, przyniesione z daleka, bo w popiele nic nie kwitnie: ktoś w Hordzie jeszcze pamięta tamte czasy.", when: { enter: [6, 7] } },
         ],

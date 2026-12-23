@@ -256,7 +256,7 @@ export const FREE_CAMPAIGN: Campaign = {
       title: "Za Barem",
       tagline: "Wszystkie krainy mają już swoje światło. Kompania postanawia też mieć własne. Wódz Gniewosz ma inne plany.",
       intro: ["„Każdy coś dostał: Drzewo, Kuźnię, Perłę. A nam co?” – zapytała Ruda Atamanka i w karczmie zrobiło się cicho, bo to było dobre pytanie. W workach mieliśmy dość Odłamków, żeby złożyć z nich na Ołtarzu Iskry własny Relikt, taki, którego nikt nam nie musiał dawać. Niestety worki były dziurawe i Odłamki leżą teraz po całej okolicy.", "Wódz Gniewosz usłyszał, że coś się rozsypało, i przyszedł pomóc sobie zebrać. Zbierz Odłamki, zbuduj Skrytkę Iskry, nasz Ołtarz Iskry, i wznieś Relikt Kompanii. Warsztat Sideł pozwoli ci ukryć na arenie pułapki: niech Horda sama w nie wejdzie."],
-      win: ["Mamy Relikt! Własny, prawie uczciwy. Gniewosz odszedł wściekły, a jego ludzie jacyś ucieszeni. Stara wilczyca zatrzymała się jeszcze przy szlabanie. „Sto lat temu czekaliśmy na list” – powiedziała. „Cała wataha siedziała przy drodze. Głupio, co?”. I poszła. Kruk Wieszczek zakrył głowę skrzydłem."],
+      win: ["Mamy Relikt! Własny, prawie uczciwy. Gniewosz odszedł wściekły, a jego ludzie jacyś ucieszeni. Stara wilkołaczka zatrzymała się jeszcze przy szlabanie. „Sto lat temu czekaliśmy na list” – powiedziała. „Cała wataha siedziała przy drodze. Głupio, co?”. I poszła. Kruk Wieszczek zakrył głowę skrzydłem."],
       lose: ["Gniewosz pozbierał Odłamki i nawet nie podziękował. Zbuduj wcześnie Warsztat Sideł i czekaj na Hordę tam, gdzie leżą twoje sidła."],
       tier: 'empire',
       objective: 'relic',
