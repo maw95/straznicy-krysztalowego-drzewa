@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Poprawki bezpieczeństwa w pakietach, z których budowana jest gra.":
+    "Security fixes in the packages the game is built with.",
   "Gra szybciej się wczytuje i pobiera mniej danych: obrazki kart i ikon są cztery razy lżejsze, gra nie pobiera części 3D, gdy jej nie pokazuje, a po nowej wersji ściąga się tylko to, co się zmieniło, a nie wszystko od nowa.":
     "The game loads faster and downloads less: the pictures of cards and icons are four times lighter, the 3D part is not downloaded when it is not shown, and after a new release only what has changed is fetched again, not everything.",
   "Gra jest odporniejsza: błąd ruchu komputera nie zatrzymuje już partii, zamiast pustej strony po awarii jest okno z przyciskiem „Odśwież grę”, rozpoczęcie nowej gry nie kasuje niedokończonej (trafia do zapisów jako „Poprzednia partia”), a gdy brakuje miejsca na zapis, gra o tym mówi.":
