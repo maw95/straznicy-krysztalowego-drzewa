@@ -4,8 +4,10 @@ import { register } from '../translate';
 
 // In preparation
 register({
-  "Punkty kontrolne: punkt środkowy daje trzymającej go stronie co rundę 1 PD i 1 złoto, na punktach nie stoją już strażnicy, a boty walczą o nie do końca. Starć między stronami jest znacznie więcej.":
-    "Control points: the middle point gives the side holding it 1 XP and 1 gold every round, guards no longer stand on the points, and the bots fight for them to the end. The sides clash much more often.",
+  "Siła frakcji w Potyczce wyrównana na nowo na każdym poziomie od Wyprawy do Imperium (każda wygrywa ok. 47–53% gier), bo częstsze bitwy wzmocniły silniejsze armie.":
+    "Faction strength in a Skirmish balanced again on every level from Expedition to Empire (each wins about 47–53% of games), because more frequent battles favoured the stronger armies.",
+  "Punkty kontrolne: punkt środkowy daje trzymającej go stronie co rundę 1 PD (od Osady także 1 złoto), na punktach nie stoją już strażnicy, a boty walczą o nie do końca. Starć między stronami jest znacznie więcej.":
+    "Control points: the middle point gives the side holding it 1 XP every round (from Settlement on also 1 gold), guards no longer stand on the points, and the bots fight for them to the end. The sides clash much more often.",
   "Wyprawa: na mapie są nowe znaleziska: ognisko (+1 PD), porzucony wóz ze skarbem i skrzynie pilnowane przez strażników.":
     "Expedition: new finds on the map: a campfire (+1 XP), an abandoned wagon with a treasure, and chests kept by guards.",
   "Boss: gdy mija limit rund albo polegną wszyscy bohaterowie, wygrywa strona, która zadała Bossowi więcej ran (dotąd remis).":

@@ -1,3 +1,8 @@
+# AKTUALNIE (24.12.2026, noc): wszystkie propozycje audytu (B, U, X, G) wdrożone; niewypchnięte; autor kazał po skończeniu wyłączyć komputer
+Nic nie działa w tle. Wyniki pomiarów: `docs/AUDYT_2312.md` („Wyniki po wdrożeniu”).
+**Serwer (repo obok): zmiany NIEZATWIERDZONE i NIEWDROŻONE.** Adresy konta (`/auth/password`, `/auth/logout-all`, `/auth/delete`, plik `src/auth/account.ts`) i vitest 5 leżą w katalogu roboczym, 110 testów przechodzi. Automatyczna kontrola zablokowała commit + push + `make deploy`: trzeba zgody autora. **Do wdrożenia przed wydaniem gry**, bo okno „Moje konto” bez tych adresów pokaże błąd.
+**Czeka na autora:** zgoda na wdrożenie serwera, decyzja o remisach (Artefakt na Królestwie 37–40% gier, Podbój ok. 20%), ikony zastępcze ogniska i wozu (BACKLOG 2a), `make podglad`, próba na prawdziwym telefonie, wydanie.
+
 # AKTUALNIE (23.12.2026 wieczór): audyt gry; niewypchnięte
 Wydajność, stabilność i bezpieczeństwo wdrożone (serwer też wypchnięty i na Fly). **W toku:** wszystkie propozycje z `docs/AUDYT_2312.md` zatwierdzone przez autora 23.12 (backlog 117); ✔ w dokumencie = zrobione. Umarli są teraz grafitowi.
 

@@ -6,7 +6,8 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
-- Punkty kontrolne: punkt środkowy daje trzymającej go stronie co rundę 1 PD i 1 złoto, na punktach nie stoją już strażnicy, a boty walczą o nie do końca. Starć między stronami jest znacznie więcej.
+- Siła frakcji w Potyczce wyrównana na nowo na każdym poziomie od Wyprawy do Imperium (każda wygrywa ok. 47–53% gier), bo częstsze bitwy wzmocniły silniejsze armie.
+- Punkty kontrolne: punkt środkowy daje trzymającej go stronie co rundę 1 PD (od Osady także 1 złoto), na punktach nie stoją już strażnicy, a boty walczą o nie do końca. Starć między stronami jest znacznie więcej.
 - Wyprawa: na mapie są nowe znaleziska: ognisko (+1 PD), porzucony wóz ze skarbem i skrzynie pilnowane przez strażników.
 - Boss: gdy mija limit rund albo polegną wszyscy bohaterowie, wygrywa strona, która zadała Bossowi więcej ran (dotąd remis).
 - Kreator gry pokazuje plakietkę **Polecane** przy jednym celu każdego poziomu.

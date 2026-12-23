@@ -67,7 +67,7 @@ Rozmiar: S = do godziny, M = kilka godzin, L = dzień lub więcej. ★ = polecam
 | ✔ **X8** | Konto online: nie da się zmienić hasła, wylogować wszystkich urządzeń ani usunąć konta. | Ekran „Moje konto” z tymi trzema rzeczami. Usuwanie konta przyda się przed szerszym udostępnieniem gry. | M |
 | ✔ **X9** | Zapis lokalny nie przenosi się na inne urządzenie: jest „Wczytaj z pliku”, ale nie ma przycisku, który taki plik tworzy. | „Pobierz plik” przy każdym zapisie. | S |
 | ✔ **X10** | Podgląd ciosu pokazuje wynik („−5 → 7 Ż”), ale nie mówi, skąd się wziął. | Rozpisać składniki: atak, premie, pancerz, osłona. | M |
-| **X11** | Narzędzie do testów (vitest) i Playwright mają starsze wersje z ostrzeżeniami. Graczy to nie dotyczy. | Aktualizacja w osobnym commicie. | M |
+| ✔ **X11** | Narzędzie do testów (vitest) i Playwright mają starsze wersje z ostrzeżeniami. Graczy to nie dotyczy. | Aktualizacja w osobnym commicie. | M |
 
 ## 5. Rozgrywka (G)
 
@@ -86,11 +86,12 @@ Każda zmiana z grupy G przesuwa wyniki botów, więc dostanie osobny commit, po
 
 ### Wyniki po wdrożeniu (23.12)
 
-- **G1:** punkt środkowy co rundę daje trzymającemu 1 PD i 1 złoto, na punktach nie stoją już strażnicy, a boty walczą o punkt, gdy przeciwnik jest o krok od wygranej. Gry bez starcia stron, mapa średnia: Wyprawa 77 → 40%, Osada 76 → 58%, Księstwo 76 → 48%, Królestwo 45 → 28%. Remisy zniknęły. Częstsze bitwy wzmocniły silniejsze armie, dlatego premie frakcji na Wyprawie i Osadzie są przestrojone.
+- **G1:** punkt środkowy co rundę daje trzymającemu 1 PD i 1 złoto, na punktach nie stoją już strażnicy, a boty walczą o punkt, gdy przeciwnik jest o krok od wygranej. Gry bez starcia stron, mapa średnia: Wyprawa 77 → 40%, Osada 76 → 58%, Księstwo 76 → 48%, Królestwo 45 → 28%. Remisy zniknęły. Częstsze bitwy wzmocniły silniejsze armie, dlatego premie frakcji są przestrojone na wszystkich poziomach od Wyprawy do Imperium.
 - **G2:** bez zmiany zasad. Wykup za pół ceny nic nie dał: zwycięzca pierwszej bitwy wygrywa 77 → 74% gier (różnica w granicach błędu), więc to skutek przewagi, a nie kary za porażkę.
 - **G3:** remis z Bossem rozstrzyga liczba zadanych mu ran; remis zostaje tylko przy równej liczbie.
 - **G4:** na Wyprawie są ogniska (+1 PD), porzucone wozy (skarb) i skrzynie pilnowane przez strażników. Tury bez wydarzeń: 75 → 55%.
 - **G5:** bez zmiany zasad. Na większej próbie Prastary Niedźwiedź wygrywa 52–55% (nie 65%); wcześniejszy wynik był przypadkiem małej próby.
+- **X11:** vitest 5, jsdom 31 i Playwright 1.66: `npm audit` nie zgłasza nic.
 - **G6:** plakietka „Polecane” przy jednym celu każdego poziomu.
 - **Nowe spostrzeżenie, do decyzji:** na Królestwie 37–40% gier w Artefakt i ok. 20% w Podbój kończy się limitem rund albo remisem.
 
