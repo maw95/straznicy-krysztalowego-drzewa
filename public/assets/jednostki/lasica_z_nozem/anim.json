@@ -1,26 +1,26 @@
 {
- "source_frame": 512,
+ "source_frame": 576,
  "crop": [
-  10,
-  63,
-  502,
-  410
+  32,
+  94,
+  544,
+  357
  ],
  "frame": [
-  376,
-  308
+  408,
+  268
  ],
  "cols": 8,
  "fps": 12.0,
  "clips": {
-  "atak": 18,
+  "atak": 16,
   "chod": 13,
   "smierc": 37,
   "trafienie": 25
  },
- "feet": 0.8488,
- "cx": 0.4193,
- "body": 0.5637,
+ "feet": 0.888,
+ "cx": 0.3428,
+ "body": 0.5129,
  "step": 2,
  "scale": 0.75
 }

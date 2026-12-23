@@ -13546,6 +13546,32 @@
       "data": "2026-12-23",
       "ai": false,
       "licencja": "SIL Open Font License 1.1 (scripts/assets/fonts/OFL-*.txt)"
+    },
+    {
+      "id": "free/animacje-poprawki-2312",
+      "pliki": "public/assets/jednostki/{kuna_rebajlo,zbiczka_bajdurka,zajeczyca_zielarka,wydra_zwiadowczyni,sroka_zlodziejka,wiewiorka_luczniczka,lasica_z_nozem,tchorz_smrodnik,ropuch_z_hakownica,bobr_inzynier,kocur_fechmistrz,waran_wiezowy}/*",
+      "typ": "animacje 2D",
+      "opis": "Poprawione ataki, trafienia i śmierci: Wolna Kompania (poza szczytowa, powrót tymi samymi klatkami; scripts/animacje/peak.py)",
+      "narzedzie": "Scenario + scripts/animacje/peak.py",
+      "model": "model_openai-gpt-image-2-5-flare, model_google-omni-1-2-flash, model_pruna-p-video-2",
+      "data": "2026-12-23",
+      "scenario_asset": {
+        "kuna_rebajlo": "kadr=asset_S9jtjziWGYjW4CpnStvuFyny pose=asset_GySjXSDN23Qbapgh4iCG8R4e atak=asset_yQmdACp5LxqPjxmKaFErSiBx hitpose=asset_yVC4i32DUf4aqpqrvgxX4cXE trafienie=asset_UCb53yQ3JZPJS2Eac1F4iuQU",
+        "zbiczka_bajdurka": "kadr=asset_LEL3Ke8xR9a6hVcFvTQxGwU6 pose=asset_kx4n9h8BBjaKPVVsypn4NNjw atak=asset_iuecDqnVmR2qjLuhw4uam53u hitpose=asset_frv91td8LyF1Q81s3s9eygbF trafienie=asset_7rJzs14fSJ9HbnzYvrRc3EvV",
+        "zajeczyca_zielarka": "kadr=asset_hgLk1hi8xdT8qYoXb3TyQFWV pose=asset_fuEQnzC3vNEfMEhPCoZk2PNS atak=asset_qcsBsQndM6HwtcxQ7RqKT4kQ hitpose=asset_K3Yo6aoToGyjMgtRE1j73mCg trafienie=asset_aT8uyFDdU3EFTRqsH49Jvotj",
+        "wydra_zwiadowczyni": "kadr=asset_WuH89bCb3P68BPvGHvsfx2U4 pose=asset_kCLpiXTJwqdLasxguSzoxHmY atak=asset_WPUCxWEEJw2uM4zJqVM9nx87",
+        "sroka_zlodziejka": "kadr=asset_Na5fyzZLYkTHHnG2HmUapcA2 pose=asset_Bws8QxwjLVp5hgg5eJiVAUVn atak=asset_vddsV33JZr7jXHECwuCe8FgJ hitpose=asset_H5o7Y9Rc8puG9HAfCJYTQXXF trafienie=asset_9UgnT43sLZA718yrj7inFS8P",
+        "wiewiorka_luczniczka": "kadr=asset_KGjzo63RQyVqrYE4JdhueZr3 hitpose=asset_dzGn6iQLPW3XaZz9zzAi2Yw4 trafienie=asset_RmNkCr61zdu3mpcXKhB2UnoW",
+        "lasica_z_nozem": "kadr=asset_5MibuLbH3Puq9A6cQRzSXPww pose=asset_SwWCrBvX3eyhnwJ4JjZm32WH atak=asset_xeLuczYJGz1tWuabFqtQTtuS",
+        "tchorz_smrodnik": "kadr=asset_hVQnxaz8Bg8d5ZrnqtPg7XE4 hitpose=asset_rDbY39Cgkwvaz2i6SHKwQCfv trafienie=asset_TcUCrKuJpQQ3xwuVG6Fn6KJi",
+        "ropuch_z_hakownica": "kadr=asset_46uNXNyzhJi2qPfPNDTt9ckJ hitpose=asset_2aA7FN1tEJhNisLqT37cG3h4 trafienie=asset_FoESSXQWk8c3n8AmqWD72WJa",
+        "bobr_inzynier": "kadr=asset_JzPV9FdpGz9dut9sPpFzX2pK pose=asset_3KngrLabvQcvY841PbEWqajg atak=asset_HNF9KfxfcwCNNUMjzas6Y15F hitpose=asset_tNu8CzaC9Zsmjb2FUDxJT6da trafienie=asset_w2KkiNnREsyvjPqyetwBiHHZ",
+        "kocur_fechmistrz": "kadr=asset_Ch9dmVovqfseJ3CwqyRHoyha hitpose=asset_3EeK96keU4j3iinMhp426Y2B trafienie=asset_LQZ7q3BHuFoiTFWt5gwL6iCj",
+        "waran_wiezowy": "kadr=asset_qN9QbbgyA6BZ6wZynyng9EMD pose=asset_9Cd9pQgBvSnfBZ3bQ3vA8M1J atak=asset_afzBn2ofN7heSeRau1PUPotv hitpose=asset_7TrHorfpTrcPoKrLyA2pvcCQ trafienie=asset_bhm1DVrqPjcRRFocKf4gu4B4"
+      },
+      "prompt": "Templates (team/project from the brief). ATTACK pose: model_openai-gpt-image-2-5-flare 1824x1024 medium opaque, ref=kadr: \"Edit the reference image. Keep exactly the same <character>, same size, same position in the frame, same painting style and the same plain solid pure blue background. Change only its pose to the peak of <POSE>. Facing right, strict side view, feet at the same spot, alone in the picture, no effects, no text.\" ATTACK clip: model_google-omni-1-2-flash image=kadr lastFrameImage=pose duration 3, 360p, 16:9: \"Side view. <X> first winds up ... Then in ONE fast motion ... and holds that pose. Feet stay at the same spot, never walks forward, never turns toward the camera, alone in the picture, [no motion lines,] locked static camera, plain blue background unchanged.\" HIT pose: same Flare, 1824x1024, ref=kadr (not the square stoi): \"... Change only its pose: recoiling from something that reached it from the front, its head and chest rocked back toward the left by a clear but moderate amount, still facing right, feet at exactly the same spot, <props> still held.\" HIT clip: model_pruna-p-video-2 draft, image=kadr lastFrameImage=pose, duration 1, 720p, 24fps, saveAudio false, promptUpsampling false: \"Side view, locked static camera. The <X> leans its upper body smoothly back toward the left, a small calm movement, still looking right, feet stay still, <props stay>, never turns around. Plain solid blue background stays unchanged, no camera movement.\"",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
     }
   ]
 }

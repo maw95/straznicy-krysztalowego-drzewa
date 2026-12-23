@@ -9,6 +9,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 - W menu głównym i na liście kampanii jest teraz „Powieść”: cała historia świata gry do czytania w grze, rozdział po rozdziale, z obrazami kampanii i zapamiętanym miejscem, a także do pobrania jako PDF.
 - Gra ma nowe pismo, to samo co mapa świata i książka z powieścią: EB Garamond w tekstach i ozdobne Eagle Lake w tytułach. Fonty są teraz częścią gry, więc działają też bez internetu.
 - Kampanie finału i epilog mają własne malowane obrazy: 25 nowych scen, od nocy dziesięciu świateł nad Koroną po nasiono, które kiełkuje przy brodzie.
+- Wolna Kompania: ośmioro postaci ma nowe ataki z zamachem i prawdziwym ciosem, a dziesięcioro po trafieniu wyraźnie odchyla się do tyłu.
 - Postacie rozmawiają w trakcie gry we wszystkich piętnastu kampaniach: po dwie sceny w każdym scenariuszu, w tym jedna po pokonaniu bohatera wroga. Można się z nich dowiedzieć, czego naprawdę chce druga strona.
 - Finał historii: pięć nowych kampanii po osiem scenariuszy (Szare Lato, Nieotwarty List, Pieśń Kamieni, Wielkie Scalenie, Ostatni Zjazd), otwieranych po wygraniu dziesięciu kampanii frakcji. Prowadzą je na zmianę bohaterowie wszystkich frakcji, w ostatniej bitwie pomagają ci, którym wcześniej pomogłeś, a historię zamyka epilog z dziesięciu slajdów zależny od wszystkich decyzji gracza.
 - Fabuła może teraz toczyć się także w trakcie gry: narrator opowiada z pergaminu, a postacie rozmawiają ze sobą w okienkach z imieniem i portretem mówiącego.
