@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Gra online sama zauważa zerwane połączenie (np. po uśpieniu telefonu) i łączy się ponownie, a gdy otworzysz ją w drugiej karcie, w pierwszej jest przycisk „Graj tutaj”.":
+    "The online game notices a dead connection by itself (for example after the phone slept) and connects again; when you open it in a second tab, the first one has a “Play here” button.",
   "Bitwy na telefonie zajmują dużo mniej pamięci: postacie z poprzedniej bitwy są od razu zwalniane, a na małym ekranie animacje są trzymane w mniejszym rozmiarze, więc przeglądarka nie powinna już zamykać gry.":
     "Battles on a phone take much less memory: the characters of the previous battle are let go at once, and on a small screen the animations are kept in a smaller size, so the browser should no longer close the game.",
   "Karty wszystkich frakcji mają w rogach taki sam proporzec jak karty Przymierza i Hordy (dotąd spod nowego herbu wystawał stary), a każda frakcja ma jedną barwę na herbie, karcie, wstążce i przyciskach: Szron jest perłowy, Umarli popielatozieloni, Rój oliwkowy, Przypływ jadeitowy.":

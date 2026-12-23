@@ -154,10 +154,13 @@ function saveToken(token: string | null) {
 /** A refusal from the server, with its Polish message. */
 export class ServerError extends Error {}
 
-async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
+/** An abort signal after `ms` (undefined in an old browser that has none: the request then waits as before). */
+const timeout = (ms: number): AbortSignal | undefined => (typeof AbortSignal !== 'undefined' && 'timeout' in AbortSignal ? AbortSignal.timeout(ms) : undefined);
+
+async function request<T>(path: string, init: RequestInit = {}, ms = REQUEST_MS): Promise<T> {
   let response: Response;
   try {
-    response = await fetch(`${SERVER_URL}${path}`, { ...init, headers: { 'content-type': 'application/json', ...init.headers } });
+    response = await fetch(`${SERVER_URL}${path}`, { signal: timeout(ms), ...init, headers: { 'content-type': 'application/json', ...init.headers } });
   } catch {
     throw new ServerError('Brak połączenia z serwerem gry. Spróbuj za chwilę.');
   }
@@ -176,7 +179,7 @@ export async function signIn(kind: 'login' | 'register', nick: string, password:
 export async function currentUser(): Promise<User | null> {
   const token = savedToken();
   if (!token) return null;
-  const response = await fetch(`${SERVER_URL}/auth/me`, { headers: { authorization: `Bearer ${token}` } }).catch(() => {
+  const response = await fetch(`${SERVER_URL}/auth/me`, { signal: timeout(REQUEST_MS), headers: { authorization: `Bearer ${token}` } }).catch(() => {
     throw new ServerError('Brak połączenia z serwerem gry. Spróbuj za chwilę.');
   });
   if (response.status === 401) {
@@ -196,6 +199,7 @@ export async function signOut() {
 // ------------------------------------------------------------------ the connection
 
 export type ClientMessage =
+  | { type: 'ping' }
   | { type: 'createRoom' }
   | { type: 'joinRoom'; code: string }
   | { type: 'leaveRoom' }
@@ -244,10 +248,17 @@ export interface OnlineState {
   notices: Array<{ id: number; text: string }>;
   /** The server closed the connection after a long time without activity; reconnect() opens it again. */
   idle: boolean;
+  /** The same account connected in another tab or on another device, which took the game over; reconnect() takes it back. */
+  replaced: boolean;
   error: string | null;
 }
 
 const RECONNECT_MS = [500, 1000, 2000, 4000, 8000];
+/** During an online game the connection is checked this often, and an answer to a check is waited for this long (a sleeping server is woken only by a new connection). */
+const HEARTBEAT_MS = 25_000;
+const ANSWER_MS = 10_000;
+/** A request with no answer for this long has failed (the server may first have to wake up). */
+const REQUEST_MS = 25_000;
 
 /**
  * The open connection to the server. It reconnects by itself after a drop (or a server restart),
@@ -261,8 +272,14 @@ export class OnlineSession {
   private closed = false;
 
   constructor(user: User) {
-    this.state = { user, connected: false, reconnecting: false, room: null, game: null, chat: [], chatReceived: 0, saves: null, players: [], generalChat: [], invitations: [], notices: [], idle: false, error: null };
+    this.state = { user, connected: false, reconnecting: false, room: null, game: null, chat: [], chatReceived: 0, saves: null, players: [], generalChat: [], invitations: [], notices: [], idle: false, replaced: false, error: null };
     this.open();
+    // A phone back from sleep or on another network may hold a connection that only looks open.
+    if (typeof window !== 'undefined') {
+      document.addEventListener('visibilitychange', this.wake);
+      window.addEventListener('online', this.wake);
+      this.heartbeat = window.setInterval(() => this.state.room?.status === 'playing' && this.check(), HEARTBEAT_MS);
+    }
   }
 
   subscribe(listener: () => void) {
@@ -289,12 +306,43 @@ export class OnlineSession {
   close() {
     this.closed = true;
     this.socket?.close();
+    window.clearInterval(this.heartbeat);
+    window.clearTimeout(this.silence);
+    document.removeEventListener('visibilitychange', this.wake);
+    window.removeEventListener('online', this.wake);
+  }
+
+  private heartbeat = 0;
+  /** Runs out when the server has not answered a ping; any message from it stops it. */
+  private silence = 0;
+  private readonly wake = () => {
+    if (document.visibilityState === 'visible') this.check();
+  };
+
+  /** Asks the server for a sign of life; without one the connection is dropped and opened again (the browser itself may take minutes to notice). */
+  private check() {
+    const socket = this.socket;
+    if (this.closed || this.silence || socket?.readyState !== WebSocket.OPEN) return;
+    socket.send(JSON.stringify({ type: 'ping' } satisfies ClientMessage));
+    this.silence = window.setTimeout(() => {
+      this.silence = 0;
+      if (this.closed || this.socket !== socket) return;
+      this.socket = null;
+      socket.close();
+      this.retry();
+    }, ANSWER_MS);
+  }
+
+  private retry() {
+    const delay = RECONNECT_MS[Math.min(this.attempts++, RECONNECT_MS.length - 1)];
+    this.update({ connected: false, reconnecting: true });
+    window.setTimeout(() => !this.closed && this.open(), delay);
   }
 
   /** After the idle disconnect: connect again (the server puts the player back where they were). */
   reconnect() {
     if (this.state.connected) return;
-    this.update({ idle: false, error: null });
+    this.update({ idle: false, replaced: false, error: null });
     this.open();
   }
 
@@ -337,18 +385,25 @@ export class OnlineSession {
       // 4401: the session expired; 4000: the same account connected elsewhere (another tab).
       if (this.closed) return;
       if (event.code === 4401) return this.update({ error: 'Sesja wygasła — zaloguj się ponownie.' });
-      if (event.code === 4000) return this.update({ error: 'Gra jest otwarta w innej karcie albo na innym urządzeniu.' });
+      if (event.code === 4000) return this.update({ replaced: true, error: 'Gra jest otwarta w innej karcie albo na innym urządzeniu.' });
       // 4002: nothing happened for a long time (outside a game) — the player reconnects with one click.
       if (event.code === 4002) return this.update({ idle: true, players: [], invitations: [] });
-      const delay = RECONNECT_MS[Math.min(this.attempts++, RECONNECT_MS.length - 1)];
-      this.update({ reconnecting: true });
-      window.setTimeout(() => !this.closed && this.open(), delay);
+      this.retry();
     };
   }
 
+  /** Between the server's greeting and its list of players: whether it has put the player back into a room. */
+  private back: 'waiting' | 'inside' | null = null;
+
   private receive(message: ServerMessage) {
+    window.clearTimeout(this.silence);
+    this.silence = 0;
     switch (message.type) {
+      case 'hello':
+        this.back = 'waiting';
+        return;
       case 'room':
+        if (this.back) this.back = 'inside';
         return this.update({ room: message.room, game: message.room.status === 'lobby' ? null : this.state.game });
       case 'game':
         for (const l of [...this.gameListeners]) l(message.state);
@@ -363,8 +418,12 @@ export class OnlineSession {
         return this.notice(`Zapisano: ${message.name}.`);
       case 'error':
         return this.update({ error: message.message });
-      case 'players':
-        return this.update({ players: message.players });
+      case 'players': {
+        // The greeting is followed by the player's room, if they still have one, and then by this list: no room means it was left or closed meanwhile.
+        const gone = this.back === 'waiting' && this.state.room !== null;
+        this.back = null;
+        return this.update({ players: message.players, ...(gone ? { room: null, game: null, chat: [], error: 'Pokój został zamknięty podczas przerwy w połączeniu.' } : {}) });
+      }
       case 'generalChat':
         return this.update({ generalChat: message.messages });
       case 'generalChatMessage':
@@ -472,5 +531,6 @@ export async function submitReport(kind: 'bug' | 'feedback', data: object, roomC
     method: 'POST',
     headers: token ? { authorization: `Bearer ${token}` } : {},
     body: JSON.stringify({ kind, version: __APP_VERSION__, data, ...(roomCode ? { roomCode } : {}) }),
-  });
+    // A journal of games is a few megabytes: a slow connection needs its time.
+  }, 120_000);
 }

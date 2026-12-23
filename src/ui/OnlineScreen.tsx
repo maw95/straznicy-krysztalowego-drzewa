@@ -162,7 +162,7 @@ function Home({ intent, preset, session, onSignOut, onLocalGame, links }: { inte
           Zalogowano jako <b style={{ color: '#F3D27A' }}>{user.nick}</b>
         </span>
         <span title={online.connected ? 'Połączono z serwerem' : 'Łączenie z serwerem…'} style={{ color: online.connected ? '#8FE3A0' : '#F0B35A' }}>
-          {online.connected ? '● połączono' : online.idle ? '● rozłączono' : '● łączenie…'}
+          {online.connected ? '● połączono' : online.idle || online.replaced ? '● rozłączono' : '● łączenie…'}
         </span>
         <button
           className="btn plate parch"
@@ -591,11 +591,11 @@ export function OnlineOverlay({ session, onAccept }: { session: OnlineSession; o
           {n.text}
         </div>
       ))}
-      {online.idle && (
+      {(online.idle || online.replaced) && (
         <div className="plate parch" role="status" style={{ padding: '8px 14px', fontSize: 16, display: 'flex', gap: 10, alignItems: 'center', pointerEvents: 'auto' }}>
-          Rozłączono po dłuższej bezczynności.
+          {online.replaced ? 'Gra jest otwarta w innej karcie albo na innym urządzeniu.' : 'Rozłączono po dłuższej bezczynności.'}
           <button className="btn prim" style={{ padding: '3px 12px', fontSize: 15 }} onClick={() => session.reconnect()}>
-            Połącz ponownie
+            {online.replaced ? 'Graj tutaj' : 'Połącz ponownie'}
           </button>
         </div>
       )}
