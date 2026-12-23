@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Bitwy na telefonie zajmują dużo mniej pamięci: postacie z poprzedniej bitwy są od razu zwalniane, a na małym ekranie animacje są trzymane w mniejszym rozmiarze, więc przeglądarka nie powinna już zamykać gry.
 - Karty wszystkich frakcji mają w rogach taki sam proporzec jak karty Przymierza i Hordy (dotąd spod nowego herbu wystawał stary), a każda frakcja ma jedną barwę na herbie, karcie, wstążce i przyciskach: Szron jest perłowy, Umarli popielatozieloni, Rój oliwkowy, Przypływ jadeitowy.
 - Powieść jest też po angielsku: w grze i jako PDF, z mapą świata po angielsku. Język książki zmienia się razem z językiem gry.
 - Każda postać w grze ma teraz własną animację trafienia: 47 postaci, które dotąd tylko lekko się przechylały, odchyla się od ciosu i wraca do pozy. Młody Olbrzym Szronu ma trafienie zrobione od nowa.

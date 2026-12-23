@@ -44,6 +44,8 @@ export function threeLib() {
     loader.setMeshoptDecoder(MeshoptDecoder);
     return { THREE, RoomEnvironment, load: async (url: string) => (await loader.loadAsync(url)).scene };
   })();
+  // A failed download is tried again the next time.
+  lib.catch(() => (lib = null));
   return lib;
 }
 
@@ -112,6 +114,7 @@ export async function loadFigure(unitId: string): Promise<Object3D> {
       return figure;
     })();
     models.set(unitId, model);
+    model.catch(() => models.delete(unitId));
   }
   return (await model).clone();
 }

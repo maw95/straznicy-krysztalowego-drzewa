@@ -40,7 +40,7 @@ function ClipView({ set, clip, slow }: { set: SpriteSet; clip: string; slow: num
         const n = set.frames[clip];
         if (sheet && n) {
           const i = Math.floor(((now - t0) / 1000) * set.fps * (set.spec.speed[clip] ?? 1) * slowRef.current) % n;
-          g.drawImage(sheet, (i % set.cols) * set.frameW, Math.floor(i / set.cols) * set.frameH, set.frameW, set.frameH, 0, 0, dw, dh);
+          g.drawImage(sheet, (i % set.cols) * set.sheetW, Math.floor(i / set.cols) * set.sheetH, set.sheetW, set.sheetH, 0, 0, dw, dh);
         }
       }
       raf = requestAnimationFrame(draw);

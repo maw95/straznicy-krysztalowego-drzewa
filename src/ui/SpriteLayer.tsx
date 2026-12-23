@@ -119,7 +119,8 @@ class Stage {
     this.pieces = pieces;
     // A different set of units on the board (a new battle): the decoded sheets of units that are gone are let go, tens of megabytes each.
     const ids = new Set(pieces.map((p) => p.defId));
-    if (ids.size && [...this.sets.keys()].some((id) => !ids.has(id))) {
+    // The first units of a stage too: the battle before had a stage of its own, and the settlement's barracks leave theirs behind.
+    if (ids.size && (!this.sets.size || [...this.sets.keys()].some((id) => !ids.has(id)))) {
       releaseSpritesExcept(ids);
       for (const id of [...this.sets.keys()]) if (!ids.has(id)) this.sets.delete(id);
     }
@@ -302,7 +303,7 @@ class Stage {
   }
 
   private drawUnit(ctx: CanvasRenderingContext2D, l: Live, set: SpriteSet, now: number) {
-    const { frameW, frameH, cols } = set;
+    const { frameW, frameH, sheetW, sheetH, cols } = set;
     let x = l.x;
     let y = l.y;
     /** A teleport in progress: how visible the unit is and how much of its size it keeps. */
@@ -374,11 +375,11 @@ class Stage {
         const next = looped ? (frame + 1) % n : Math.min(n - 1, frame + 1);
         const idx = at(frame);
         img = sheet;
-        sx = (idx % cols) * frameW;
-        sy = Math.floor(idx / cols) * frameH;
-        sw = frameW;
-        sh = frameH;
-        if (fade > 0.02 && next !== frame) blend = { sx: (at(next) % cols) * frameW, sy: Math.floor(at(next) / cols) * frameH, alpha: fade };
+        sx = (idx % cols) * sheetW;
+        sy = Math.floor(idx / cols) * sheetH;
+        sw = sheetW;
+        sh = sheetH;
+        if (fade > 0.02 && next !== frame) blend = { sx: (at(next) % cols) * sheetW, sy: Math.floor(at(next) / cols) * sheetH, alpha: fade };
       }
     }
     const dw = set.width;

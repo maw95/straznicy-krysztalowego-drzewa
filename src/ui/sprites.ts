@@ -288,8 +288,12 @@ export interface SpriteSet {
   body: number;
   /** The clip that carries it over the board: the flight loop, the walk loop, or none. */
   moveClip: 'lot' | 'chod' | null;
+  /** One frame of the standing picture (and of the source files). */
   frameW: number;
   frameH: number;
+  /** One frame in the decoded sheets: smaller on phones (`SHEET_SCALE`). */
+  sheetW: number;
+  sheetH: number;
   cols: number;
   fps: number;
   /** Frames per clip. */
@@ -343,10 +347,15 @@ const image = (src: string) =>
  * stall in the middle of an attack); an ImageBitmap is decoded before it is needed. The first draw (the upload to the graphics card) is
  * done here too, on a one-pixel canvas, one sheet at a time.
  */
-async function decodedSheet(url: string): Promise<CanvasImageSource> {
+async function decodedSheet(url: string, frame: [number, number], small: [number, number]): Promise<CanvasImageSource> {
   if (typeof createImageBitmap !== 'function') return image(url);
   const blob = await (await fetch(url)).blob();
-  const bitmap = await createImageBitmap(blob);
+  let bitmap = await createImageBitmap(blob);
+  if (small[0] !== frame[0]) {
+    const full = bitmap;
+    bitmap = await createImageBitmap(full, { resizeWidth: Math.round(full.width / frame[0]) * small[0], resizeHeight: Math.round(full.height / frame[1]) * small[1], resizeQuality: 'medium' });
+    full.close();
+  }
   await new Promise((ok) => window.setTimeout(ok, 0));
   try {
     warm ??= document.createElement('canvas').getContext('2d');
@@ -358,6 +367,18 @@ async function decodedSheet(url: string): Promise<CanvasImageSource> {
 }
 let warm: CanvasRenderingContext2D | null | undefined;
 
+/**
+ * The size the sheets are kept in: a unit's decoded sheets take about 70 MB (up to 300), a battle has 8 to 14 units, and a phone closes a page that takes too much.
+ * On a small screen, or a device that says it has little memory, two thirds of the size (under half of the memory); the units there are drawn smaller than that.
+ */
+const SHEET_SCALE = (): number => {
+  if (typeof window === 'undefined' || typeof createImageBitmap !== 'function') return 1;
+  const memory = (navigator as { deviceMemory?: number }).deviceMemory;
+  return Math.min(window.screen?.width || 9999, window.screen?.height || 9999) <= 500 || (memory !== undefined && memory <= 4) ? 2 / 3 : 1;
+};
+/** Sheets let go while they were still coming in: what arrives later is closed at once. */
+const released = new WeakSet<object>();
+
 /** Drops the decoded sheets of every unit not in `keep` (a new battle began): decoded sheets are tens of megabytes each. */
 export function releaseSpritesExcept(keep: Iterable<string>) {
   const stay = new Set(keep);
@@ -365,6 +386,7 @@ export function releaseSpritesExcept(keep: Iterable<string>) {
     if (stay.has(id)) continue;
     cache.delete(id);
     void p.then((set) => {
+      released.add(set.sheets);
       for (const s of Object.values(set.sheets)) if (typeof ImageBitmap !== 'undefined' && s instanceof ImageBitmap) s.close();
       set.sheets = {};
     }, () => undefined);
@@ -396,10 +418,15 @@ export function loadSprites(defId: string): Promise<SpriteSet> {
       const sheets: Record<string, CanvasImageSource> = {};
       const order = ['atak', 'atak_wrecz', 'trafienie', 'smierc', 'wzbicie', 'zanurzenie', 'lot', 'chod'];
       const loading: Record<string, Promise<void>> = {};
+      const k = SHEET_SCALE();
+      const small: [number, number] = [Math.round(meta.frame[0] * k), Math.round(meta.frame[1] * k)];
       const loadSheet = (n: string): Promise<void> =>
         (loading[n] ??= (async () => {
           try {
-            sheets[n] = await decodedSheet(url(`${n}.webp`));
+            if (released.has(sheets)) return;
+            const sheet = await decodedSheet(url(`${n}.webp`), meta.frame, small);
+            if (released.has(sheets)) (sheet as ImageBitmap).close?.();
+            else sheets[n] = sheet;
           } catch {
             /* a sheet that fails to load: that clip is not drawn */
           }
@@ -419,6 +446,8 @@ export function loadSprites(defId: string): Promise<SpriteSet> {
         moveClip: meta.clips.lot ? 'lot' : meta.clips.chod ? 'chod' : null,
         frameW: meta.frame[0],
         frameH: meta.frame[1],
+        sheetW: small[0],
+        sheetH: small[1],
         cols: meta.cols,
         fps: meta.fps,
         frames: meta.clips,

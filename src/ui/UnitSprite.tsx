@@ -86,7 +86,7 @@ export function UnitSprite({ unitId, size = 220, height = size, zoom }: { unitId
         const n = set.frames[clip];
         const f = Math.min(n - 1, Math.floor(at * set.fps * (set.spec.speed[clip] ?? 1)) % Math.max(n, 1));
         const i = backwards ? n - 1 - f : f;
-        g.drawImage(sheet, (i % set.cols) * set.frameW, Math.floor(i / set.cols) * set.frameH, set.frameW, set.frameH, (size - dw) / 2, dy, dw, dh);
+        g.drawImage(sheet, (i % set.cols) * set.sheetW, Math.floor(i / set.cols) * set.sheetH, set.sheetW, set.sheetH, (size - dw) / 2, dy, dw, dh);
       } else g.drawImage(set.stoi, (size - dw) / 2, dy, dw, dh);
       raf = requestAnimationFrame(draw);
     };
