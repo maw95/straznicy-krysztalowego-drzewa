@@ -17,6 +17,10 @@ export const VIEWS = {
   /** The smallest phones held sideways (iPhone SE class) and a big one (Pro Max class). */
   malypoziomo: { width: 667, height: 375, mobile: true },
   duzypoziomo: { width: 932, height: 430, mobile: true },
+  /** The same phones with the browser's address bar still on the screen: the lowest windows the game meets. */
+  niskipoziomo: { width: 740, height: 320, mobile: true },
+  /** A small laptop with the browser's bars. */
+  laptop: { width: 1366, height: 640, mobile: false },
 } as const;
 export type View = keyof typeof VIEWS;
 
@@ -25,6 +29,14 @@ export interface Game {
   /** Page errors and console errors collected so far. */
   errors: string[];
   close: () => Promise<void>;
+}
+
+/** Starts the test server once, for scripts that open many games at the same time; gives back the function that stops it. */
+export async function startServer(): Promise<() => Promise<void>> {
+  if (await fetch(`http://localhost:${PORT}/`).then((r) => r.ok, () => false)) return async () => undefined;
+  const vite = await createServer({ server: { port: PORT, strictPort: true, watch: { ignored: ['**/src/engine/tuningRolesData.ts'] } }, logLevel: 'error' });
+  await vite.listen();
+  return () => vite.close();
 }
 
 /**

@@ -162,3 +162,11 @@ Powód: klip z samą klatką początkową (P-Video 2) wymyśla ruch po swojemu (
 3. **Klip:** `model_google-omni-1-2-flash`, `image` = kadr 16:9, `lastFrameImage` = poza szczytowa, `duration 3`, `resolution 360p`, `aspectRatio 16:9` (14 CU; 720p = 42 CU). **Najwyżej 2 obrazy** na zadanie: `referenceImages` obok obu klatek jest odrzucane (koszt zwrócony). Prompt: zamach (np. głowa w górę, ciężar na tył), potem jeden szybki ruch do pozy szczytowej i przytrzymanie; „hooves stay at the same spot, never walks forward, never turns toward the camera, alone in the picture”. Klip ma ścieżkę dźwięku (pomija ją packer).
 4. **Dopasowanie do `stoi`:** model przesuwa i powiększa postać o 2–3%: zmierzyć ramkę postaci w klatce 1 i w `stoi`, dobrać `pad` + `crop` + `scale` w ffmpeg, aż pokryją się co do piksela (Jak: `pad=640:470:0:97,crop=461:461:34:0,scale=960:960`). Gdy szczyt wychodzi poza dawny kwadrat, poszerzyć kadr całej jednostki: stare klipy i obrazy dostają niebieski margines (`pad=iw*1.25:ih*1.25:iw*0.1:ih*0.25`), pakować w 640 zamiast 512, żeby jednostka miała tyle samo pikseli.
 5. **Sekwencja:** klatki 0 → szczyt (początek zamachu co druga klatka), 4 klatki przytrzymania, potem te same klatki od tyłu **w tym samym tempie** (autor: przyspieszony powrót wygląda nierealistycznie), na końcu klatka 0. Źródła Jaka: `.tmp/zrodla/glacierYak/omni_2112/`.
+
+## Skrypt `scripts/animacje/peak.py` i lekcje z 60 postaci (23.12.2026, backlog 116)
+
+Kroki 1, 4 i 5 z rozdziału wyżej robi skrypt: `peak.py frame` (kadr 16:9), `peak.py clip` (dopasowanie i sekwencja tam i z powrotem), `peak.py pack` (arkusze do gry). Nie uruchamiać ponownie `clip` dla postaci z ręcznie wybranymi klatkami (raporty `.tmp/zrodla/REPORT_2312_*.txt`).
+- **Rozmazane klatki ostrza:** wycinanie niebieskiego tła zjada rozmytą broń (miecz znika w połowie cięcia). Obejrzeć arkusz na zielonym tle i wyrzucić te klatki: szybki przeskok wygląda lepiej niż znikająca broń.
+- **Cienkie ostrza (rapier, igła, grot):** kadrowanie potrafi je uciąć; pakować z większym zapasem (`PAD=`).
+- **Trafienie:** sama poza odchylenia (4 CU) + krótki klip draft (3 CU), razem 7 CU.
+- **Czas ataku:** do ok. 3 s przy szybkości 1; w `sprites.ts` szybkość 1,1–1,4.

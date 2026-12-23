@@ -4,22 +4,24 @@
   29,
   52,
   477,
-  416
+  418
  ],
  "frame": [
   358,
-  312
+  314
  ],
  "cols": 8,
  "fps": 12.0,
  "clips": {
   "atak": 37,
   "chod": 37,
-  "smierc": 37
+  "smierc": 37,
+  "trafienie": 13,
+  "zanurzenie": 23
  },
- "feet": 0.9808,
- "cx": 0.5,
- "body": 0.4172,
+ "feet": 0.9761,
+ "cx": 0.501,
+ "body": 0.4193,
  "step": 2,
  "scale": 0.75
 }

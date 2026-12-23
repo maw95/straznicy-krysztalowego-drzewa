@@ -214,21 +214,21 @@ export const SPRITES: Record<string, SpriteSpec> = {
   // Desert Empire and Forest Swarm (17.12.2026): same clips as above.
   djinnVizier: { dir: 'jednostki/dzin_wezyr', box: [70, 96] as const, recoil: true, speed: { lot: 1.25, atak: 1.5, smierc: 1.5 } },
   sphinxWarden: { dir: 'jednostki/sfinks_straznik', box: LARGE, recoil: true, speed: { chod: 1.4, atak: 1.5, smierc: 1.5 } },
-  scorpionQueen: { dir: 'jednostki/krolowa_skorpionow', box: SMALL, recoil: true, speed: { chod: 1.4, atak: 1.5, smierc: 1.5 } },
-  camelPrince: { dir: 'jednostki/ksiaze_na_wielbladzie', box: SMALL, recoil: true, speed: { chod: 1.4, atak: 1.5, smierc: 1.5 } },
-  jackalGuard: { dir: 'jednostki/szakal_straznik', box: SMALL, recoil: true, speed: { chod: 1.4, atak: 1.5, smierc: 1.5 } },
-  pharaohMongoose: { dir: 'jednostki/mangusta_faraona', box: SMALL, recoil: true, speed: { chod: 1.4, atak: 1.5, smierc: 1.5 } },
+  scorpionQueen: { dir: 'jednostki/krolowa_skorpionow', box: SMALL, speed: { chod: 1.4, atak: 1.2, smierc: 1.5, trafienie: 1.2 } },
+  camelPrince: { dir: 'jednostki/ksiaze_na_wielbladzie', box: SMALL, speed: { chod: 1.4, atak: 1.2, smierc: 1.5, trafienie: 1.2 } },
+  jackalGuard: { dir: 'jednostki/szakal_straznik', box: SMALL, speed: { chod: 1.4, atak: 1.2, smierc: 1, trafienie: 1.2 } },
+  pharaohMongoose: { dir: 'jednostki/mangusta_faraona', box: SMALL, speed: { chod: 1.4, atak: 1.2, smierc: 1.5, trafienie: 1.2 } },
   duneArcher: { dir: 'jednostki/lucznik_wydm', box: SMALL, recoil: true, speed: { chod: 1.4, atak: 1.5, smierc: 1.5 } },
-  bedouinNomad: { dir: 'jednostki/beduin_wedrowiec', box: SMALL, recoil: true, speed: { chod: 1.4, atak: 1.5, smierc: 1.5 } },
-  sandScorpion: { dir: 'jednostki/skorpion_piaskowy', box: SMALL, recoil: true, speed: { chod: 1.4, atak: 1.5, smierc: 1.5 } },
-  cobra: { dir: 'jednostki/kobra', box: SMALL, recoil: true, speed: { chod: 1.4, atak: 1.5, smierc: 1.5 } },
-  mirageDancer: { dir: 'jednostki/tancerka_fata_morgany', box: SMALL, recoil: true, speed: { chod: 1.4, atak: 1.5, smierc: 1.5 } },
-  ushabti: { dir: 'jednostki/kamienny_straznik_grobowca', box: SMALL, recoil: true, speed: { chod: 1.4, atak: 1.5, smierc: 1.5 } },
-  lamassu: { dir: 'jednostki/lamassu', box: [150, 130] as const, recoil: true, lunge: { jabs: 1, reach: 0.25 }, speed: { lot: 1.25, smierc: 1.5 } },
-  oasisCrocodile: { dir: 'jednostki/krokodyl_oazowy', box: [160, 80] as const, recoil: true, speed: { chod: 1.4, atak: 1.5, smierc: 1.5 } },
-  roc: { dir: 'jednostki/ptak_rok', box: [172, 140] as const, recoil: true, speed: { lot: 1.25, atak: 1.5, smierc: 1.5 } },
-  sandWyrm: { dir: 'jednostki/czerw_pustyni', box: [130, 130] as const, recoil: true, speed: { chod: 1.4, atak: 1.5, smierc: 1.5 } },
-  bastia: { dir: 'jednostki/bastia_cienista', box: SMALL, recoil: true, speed: { chod: 1.4, atak: 1.5, smierc: 1.5 } },
+  bedouinNomad: { dir: 'jednostki/beduin_wedrowiec', box: SMALL, speed: { chod: 1.4, atak: 1.2, smierc: 1.5, trafienie: 1.2 } },
+  sandScorpion: { dir: 'jednostki/skorpion_piaskowy', box: SMALL, speed: { chod: 1.4, atak: 1.2, smierc: 1.5, trafienie: 1.2 } },
+  cobra: { dir: 'jednostki/kobra', box: SMALL, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1.2 } },
+  mirageDancer: { dir: 'jednostki/tancerka_fata_morgany', box: SMALL, speed: { chod: 1.4, atak: 1.2, smierc: 1, trafienie: 1.2 } },
+  ushabti: { dir: 'jednostki/kamienny_straznik_grobowca', box: SMALL, speed: { chod: 1.4, atak: 1.2, smierc: 1.5, trafienie: 1.2 } },
+  lamassu: { dir: 'jednostki/lamassu', box: [150, 130] as const, speed: { lot: 1.25, smierc: 1.5, trafienie: 1.2, atak: 1.2 } },
+  oasisCrocodile: { dir: 'jednostki/krokodyl_oazowy', box: [160, 80] as const, speed: { chod: 1.4, atak: 1.2, smierc: 1.5, trafienie: 1.2 } },
+  roc: { dir: 'jednostki/ptak_rok', box: [172, 140] as const, recoil: true, speed: { lot: 1.25, atak: 1.3, smierc: 1.2, wzbicie: 1.5 } },
+  sandWyrm: { dir: 'jednostki/czerw_pustyni', box: [130, 130] as const, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1.2, zanurzenie: 1.8 } },
+  bastia: { dir: 'jednostki/bastia_cienista', box: SMALL, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1.2 } },
   caravanArcher: { dir: 'jednostki/lucznica_karawany', box: SMALL, recoil: true, speed: { chod: 1.4, atak: 1.5, smierc: 1.5 } },
   desertAstrologer: { dir: 'jednostki/astrolog_pustyni', box: SMALL, recoil: true, speed: { chod: 1.4, atak: 1.5, smierc: 1.5 } },
   mantisQueen: { dir: 'jednostki/krolowa_modliszek', box: SMALL, recoil: true, speed: { chod: 1.4, atak: 1.5, smierc: 1.5 } },
@@ -394,7 +394,7 @@ export function loadSprites(defId: string): Promise<SpriteSet> {
       const dy = lying ? 2 - scale * (lying.y1 / meta.frame[1] - feet) * dh : 0;
       // The sheets come in one after another, the ones a fight needs first (a blow, a hit, a death), while the unit already stands on the board.
       const sheets: Record<string, CanvasImageSource> = {};
-      const order = ['atak', 'atak_wrecz', 'trafienie', 'smierc', 'wzbicie', 'lot', 'chod'];
+      const order = ['atak', 'atak_wrecz', 'trafienie', 'smierc', 'wzbicie', 'zanurzenie', 'lot', 'chod'];
       const loading: Record<string, Promise<void>> = {};
       const loadSheet = (n: string): Promise<void> =>
         (loading[n] ??= (async () => {

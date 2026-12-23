@@ -13658,6 +13658,34 @@
       "prompt": "elderMycelium | snity_muchomor | trafienie (attack/death: speed only) | 4+3=7 | stoi=asset_cJveJpYk7VjEfVWFqxmbaSNy poza=asset_3Vcv7JNyBLPQ7znKaUZjvT2X trafienie=asset_oxNagaKCormZttJspWKdwyvh | pose prompt: brief hit-pose template (\"...old toadstool mushroom sage with his staff...\"); clip: \"Side view, locked static camera. The old mushroom sage leans his upper body smoothly back toward the left, as if startled, and stays facing right; his feet stay completely still. Plain solid blue background stays unchanged, no camera movement.\" | speed atak 0.9, smierc 0.8",
       "ai": true,
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+    },
+    {
+      "id": "sands/animacje-poprawki-2312",
+      "pliki": "public/assets/jednostki/{krolowa_skorpionow,ksiaze_na_wielbladzie,szakal_straznik,mangusta_faraona,beduin_wedrowiec,skorpion_piaskowy,kobra,tancerka_fata_morgany,kamienny_straznik_grobowca,lamassu,krokodyl_oazowy,ptak_rok,czerw_pustyni,bastia_cienista}/*",
+      "typ": "animacje 2D",
+      "opis": "Poprawione ataki, trafienia i śmierci: Pustynne Cesarstwo (poza szczytowa, powrót tymi samymi klatkami; scripts/animacje/peak.py)",
+      "narzedzie": "Scenario + scripts/animacje/peak.py",
+      "model": "model_openai-gpt-image-2-5-flare, model_google-omni-1-2-flash, model_pruna-p-video-2",
+      "data": "2026-12-23",
+      "scenario_asset": {
+        "krolowa_skorpionow": "kadr=asset_Ji81cHJqpQhJqCA6F8e2uebD poza=asset_WsPfYfHigAciYcSDMXyJdJnk atak=asset_rx8LzXpnd5UcPSutYknzgztz hitpose=asset_FvMgEfoeyfQTUNjvDW3RRZVY hit=asset_Yx9CjNNCrK2EcfAnhANviVUd",
+        "ksiaze_na_wielbladzie": "kadr=asset_P66WiTX8eHEXULEpQREf1i23 poza=asset_N7EgkZoJLZN6KRkC6X1LbRxL atak=asset_GYq1TENDdXZUX8vTRZrF7mnp hitpose=asset_QSPtgbJWDZdYXr1Awz6iRjrC hit=asset_akPU31KrJo7iDVNdXCGWpQDV",
+        "szakal_straznik": "kadr=asset_PtySPTyX6vB5PAh7tyke2poF poza=asset_fbUsJpbgPVsayM6eXnQ73oRJ atak=asset_xk9GKeWuUHUQHY6axNxAxrEC hitpose=asset_1SctNxJHcFcfaPTFgsnBL7bo hit=asset_GiM8P4o6iEWYHrRSzXmZHt4J",
+        "mangusta_faraona": "kadr=asset_ZwfygKkPhERS7EhnUtJbSFLL poza=asset_Sn3MRVr5kAqsAsuzjZh54CaU atak=asset_pUELF2dzU7iSpUZ1Bz4pgPbD hitpose=asset_i2EX1SFL51JDKPiea1EDghns hit=asset_5SRoEGBo7kKVNUH9s7jj11BA",
+        "beduin_wedrowiec": "kadr=asset_o2hmtPdntAu4NmrB82BQghXd poza=asset_Mo1DEGvQgvasvYMvmWtHcA8r atak=asset_fv9oxpn2C2KyyCFgbjFPU6qG hitpose=asset_73E2FNv9mmn1fYSQPiqDRQew hit=asset_96doGbZ6BqjcpxNmkmHKY8ov",
+        "skorpion_piaskowy": "kadr=asset_yQ9PUsjM7yjDGtmKCvBKep8n poza=asset_ucPuHX5XkhtYKj6sbDriT8jw atak=asset_SK34CnYD7kg9J2zWxQ4JS9QW hitpose=asset_Lm9ppZSUFT3rUDhPKWUucqz9 hit=asset_sB8qBFW62oWWfwMSDHfRndxc",
+        "kobra": "stoi=asset_36dZbDbaYAaxtmzdBhb7sQnW chod_try1=asset_6b9mcV8TZ9RHPThzr8NTQN8c pelza=asset_oVuey6TxLXS4xkZrcCjFSjBd chod=asset_EUBpNVPeVpuADtVAySS1qsix hitpose=asset_3TKujRBXucGebfVjU8Zr65WZ hit=asset_PNNk8GBVVsrHkURauupata2D",
+        "tancerka_fata_morgany": "kadr=asset_Be3RM1XnuQ1p9fLrmyXndfDa stoi=asset_73XkUWDNomsvSoWwejcRsecp smierc=asset_sYSU7koUG3NWrKDQMZnf1Z6s poza=asset_Vsu357bSs35XstCyj8nTPShE atak=asset_WWMo6U2wLFjAezLWLFt2ysXD hitpose=asset_8cwfLVZPEMdsqtTLQ3YhqPEo hit=asset_hmSmzMRk9WCgBBJfJUwcJtRu",
+        "kamienny_straznik_grobowca": "kadr=asset_SHn7RfXnh3GnLZEYm5F2UC5g poza=asset_UZeeZkGxNajwQQUCzkvxH6pT atak=asset_HdhWiibADKKGZVvnKaJ1bs3v hitpose=asset_TzMn1fqU3Kitk9v2w9VFpErB hit=asset_uM6WCukwfPeL4AG9mmcVnjg2",
+        "lamassu": "kadr=asset_6zbnEqawPfU5sVkqJaAR2vSF poza=asset_7dTHiQaCPn6D8fc5TR13cMm3 atak=asset_JdKjETk89sUN3N7PCqCDhZ22 hitpose=asset_hbRdUdGYbV9VKXAwvCTmoCP1 hit=asset_3jGhpAC6iDmdbSvMgASESdt7",
+        "krokodyl_oazowy": "kadr=asset_d5BBZ1RrnUFzJht89YxF2RXq poza=asset_urBZjPn5vcGxE6oKE5xmuo8d atak=asset_mCnfZ6aSDSdgX7vixWctZs4c hitpose=asset_9g5eDCjstHeGb5NmiKS3WxwF hit=asset_kPp82xRG1oALGLtTZLpjWNzf",
+        "ptak_rok": "hover_stoi=asset_FZTAL63cFEWCSHeoQ3Qnb4Dk newstoi=asset_QqTTAdQdiqUhgh6ZrawD5Jp1 wzbicie=asset_uaHdF14YyrtpryCbAAJxx6cS kadr=asset_CLGF4J5AnbJfCbsGhBgc3VBF poza=asset_dm2ytprqm54RbqaznG8Us2Z6 atak=asset_ZY4JoNEMMARCLnWWPsVWoVTk smierc=asset_jLdspTD3ASJ5WZygK8GQzHuK hitpose=asset_1T4MzdzWbYGZQ9us4NBU9LM2 hit=asset_1ZrJ5LWPv7ZwAJXmfr2wxaxh",
+        "czerw_pustyni": "stoi=asset_YMdeWCXAJgj4cM8Kpto62rM6 zanurzenie=asset_Vju29FEvcuhjigUHKUSHXWG1 hitpose=asset_hkYeEN1PMrQp1n79j9sYGi7F hit=asset_HQkYARtJDFLcBGfLaLx3N5zk",
+        "bastia_cienista": "kadr=asset_RKNxToBLM5t5e4ZVEkoL35tL hitpose=asset_GuRTQwKUMEMNGGeJFunKqob7 hit=asset_nhCH8etMpDuVKJ8u9daCqg9c"
+      },
+      "prompt": "scorpionQueen | krolowa_skorpionow | atak,trafienie | 25 | kadr=asset_Ji81cHJqpQhJqCA6F8e2uebD poza=asset_WsPfYfHigAciYcSDMXyJdJnk atak=asset_rx8LzXpnd5UcPSutYknzgztz hitpose=asset_FvMgEfoeyfQTUNjvDW3RRZVY hit=asset_Yx9CjNNCrK2EcfAnhANviVUd | poza: \"Edit the reference image. Keep exactly the same scorpion queen (woman's upper body with golden horned crown and long black hair, on a large red-brown scorpion body with pincers, holding her thin golden spear), same size, same position in the frame, same painting style and the same plain solid pure blue background. Change only its pose to the peak of a stinger attack: the big segmented scorpion tail arches high over her head and reaches far forward toward the right, its sharp sting tip pointing forward and slightly down at the height of her chest, clearly to the right of her face; she leans a little forward and points her spear forward toward the right. All legs stay standing at the same spot, one tail only, facing right, strict side view, alone in the picture, no effects, no text.\" ;; atak: \"2D game attack animation, side view. The scorpion queen first winds up: her big scorpion tail draws back toward the left and she leans back a little. Then in ONE fast motion the tail darts forward over her head toward the right with the sting tip, and she points her spear forward. She holds that pose. All legs stay at the same spot, never walks forward, never turns toward the camera, only one tail, alone in the picture, locked static camera, plain blue background unchanged, no effects.\" ;; hitpose: \"Edit the reference image. Keep exactly the same scorpion queen, same size, same position in the frame, same painting style and the same plain solid pure blue background. Change only her pose: recoiling from the front, her upper body, head and",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
     }
   ]
 }

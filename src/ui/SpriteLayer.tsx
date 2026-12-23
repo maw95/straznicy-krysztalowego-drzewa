@@ -72,7 +72,7 @@ type Seg =
   | { kind: 'turn'; to: boolean; ms: number }
   | { kind: 'clip'; clip: string; reverse: boolean; ms: number; then?: 'corpse' | 'stand'; /** An attack clip: announces its blow (once) when it gets there. */ impact?: { unit: string; done: boolean } }
   | { kind: 'blink'; from: { x: number; y: number }; to: { x: number; y: number }; ms: number }
-  | { kind: 'glide'; from: { x: number; y: number }; to: { x: number; y: number }; ms: number; /** Stops of a walker's way (from first to last), when it is not a straight line. */ path?: Array<{ x: number; y: number }>; walk?: boolean };
+  | { kind: 'glide'; from: { x: number; y: number }; to: { x: number; y: number }; ms: number; /** Stops of a walker's way (from first to last), when it is not a straight line. */ path?: Array<{ x: number; y: number }>; walk?: boolean; /** Goes under the ground (Czerw Pustyni): only the mound at the end of this clip is seen on the way. */ under?: string };
 
 interface Live {
   piece: SpritePiece;
@@ -184,9 +184,12 @@ class Stage {
           const ms = Math.max(MIN_GLIDE_MS, (length / (flies ? FLY_SPEED : WALK_SPEED)) * 1000);
           // A unit always faces the way it goes: it turns first (a flyer too: it used to take off facing the enemy and fly backwards).
           if (Math.abs(to.x - from.x) > 4) this.faceTo(l, to.x < from.x);
-          if (flies) l.queue.push({ kind: 'clip', clip: 'wzbicie', reverse: false, ms: clipMs(set, 'wzbicie') });
-          l.queue.push({ kind: 'glide', from, to, ms, path: stops, walk: !flies });
-          if (flies) l.queue.push({ kind: 'clip', clip: 'wzbicie', reverse: true, ms: clipMs(set, 'wzbicie') });
+          // A flyer takes off, flies and lands; a burrower dives into the sand, travels under it and comes up at the end.
+          const under = set.frames.zanurzenie ? 'zanurzenie' : undefined;
+          const leave = flies ? 'wzbicie' : under;
+          if (leave) l.queue.push({ kind: 'clip', clip: leave, reverse: false, ms: clipMs(set, leave) });
+          l.queue.push({ kind: 'glide', from, to, ms, path: stops, walk: !flies, under });
+          if (leave) l.queue.push({ kind: 'clip', clip: leave, reverse: true, ms: clipMs(set, leave) });
         }
         l.endX = p.x;
         l.endY = p.y;
@@ -357,14 +360,14 @@ class Stage {
         turnLift = swing * 7;
         turnLean = (t < 0.5 ? 1 : -1) * swing * 0.1 * (l.flip ? -1 : 1);
       }
-      const clip = seg.kind === 'glide' ? set.moveClip ?? '' : seg.kind === 'turn' || seg.kind === 'blink' ? '' : seg.clip;
+      const clip = seg.kind === 'glide' ? seg.under ?? set.moveClip ?? '' : seg.kind === 'turn' || seg.kind === 'blink' ? '' : seg.clip;
       const n = set.frames[clip];
       const sheet = set.sheets[clip];
       if (n && sheet) {
         // Glide: the loop repeats for as long as it moves (its phase follows the clock, so a walk path does not restart the stride
         // at every turn); a clip plays once (a reversed one backwards).
-        const looped = seg.kind === 'glide';
-        const pos = looped ? ((now / 1000) * set.fps * (set.spec.speed[clip] ?? 1)) % n : Math.min(n - 1, t * (n - 1));
+        const looped = seg.kind === 'glide' && !seg.under;
+        const pos = seg.kind === 'glide' && seg.under ? n - 1 : looped ? ((now / 1000) * set.fps * (set.spec.speed[clip] ?? 1)) % n : Math.min(n - 1, t * (n - 1));
         const frame = Math.floor(pos);
         const fade = pos - frame;
         const at = (f: number) => (seg.kind === 'clip' && seg.reverse ? n - 1 - f : f);

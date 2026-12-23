@@ -28,7 +28,7 @@ export function UnitSprite({ unitId, size = 220, height = size, zoom }: { unitId
       if (!live) return;
       setSet(s);
       // Only the clips this screen plays, all at once (the rest of the sheets keep arriving behind them).
-      void s.ensure(['atak', 'atak_wrecz', 'lot', 'chod', 'wzbicie']).then(() => live && setClips(true));
+      void s.ensure(['atak', 'atak_wrecz', 'lot', 'chod', 'wzbicie', 'zanurzenie']).then(() => live && setClips(true));
     }, () => undefined);
     return () => { live = false; };
   }, [unitId]);
@@ -49,10 +49,12 @@ export function UnitSprite({ unitId, size = 220, height = size, zoom }: { unitId
     const walkSecs = cycle ? Math.max(1, Math.round(MOVE_SECS / cycle)) * cycle : MOVE_SECS;
     // A flyer takes off before the flight and lands after it (the takeoff clip played forwards and then backwards, as in the arena), then stands, strikes and recovers.
     const flies = Boolean(move === 'lot' && set.frames.wzbicie && set.sheets.wzbicie);
+    // A burrower dives into the sand and comes up again instead of walking.
+    const dives = Boolean(set.frames.zanurzenie && set.sheets.zanurzenie);
     type Part = { clip: string | null; secs: number; reverse?: boolean };
     const roundOf = (blow: string | null): Part[] => [
       ...(flies ? [{ clip: 'wzbicie', secs: clipSecs('wzbicie') }] : []),
-      { clip: move, secs: walkSecs },
+      ...(dives ? [{ clip: 'zanurzenie', secs: clipSecs('zanurzenie') }, { clip: 'zanurzenie', secs: clipSecs('zanurzenie'), reverse: true }] : [{ clip: move, secs: walkSecs }]),
       ...(flies ? [{ clip: 'wzbicie', secs: clipSecs('wzbicie'), reverse: true }] : []),
       ...(blow ? [{ clip: null, secs: WIND_UP }, { clip: blow, secs: clipSecs(blow) }, { clip: null, secs: RECOVER }] : []),
     ];
