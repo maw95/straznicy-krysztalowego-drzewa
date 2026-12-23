@@ -4,12 +4,15 @@
 import { scenarioOf } from '../engine/campaign';
 import { applyAction, createGame } from '../engine/game';
 import type { Action, GameState, SetupOptions } from '../engine/types';
+import { store } from './storage';
 
 export interface SaveFile {
   setup: SetupOptions;
   actions: Action[];
   /** Bug reports written during this game (they do not affect the replay). */
   reports?: BugReport[];
+  /** The game's version that wrote it (missing in older saves): a later one may play the same moves differently. */
+  version?: string;
 }
 
 /** A problem described by a player, pinned to the moment of the game it happened in. */
@@ -36,12 +39,35 @@ export function replay(save: SaveFile): GameState {
 }
 
 export function writeAutosave(save: SaveFile | null) {
+  if (save) {
+    keepPrevious(save);
+    store(KEY, JSON.stringify(save));
+    return;
+  }
+  autosaved = null;
   try {
-    if (save) localStorage.setItem(KEY, JSON.stringify(save));
-    else localStorage.removeItem(KEY);
+    localStorage.removeItem(KEY);
   } catch {
     // storage unavailable: the game just isn't kept across reloads
   }
+}
+
+/** The game the autosave holds now (its seed), as far as this page knows. */
+let autosaved: number | null = null;
+/** An unfinished game shorter than this is not worth keeping when another one begins. */
+const WORTH_KEEPING = 20;
+export const PREVIOUS_GAME = 'Poprzednia partia';
+
+/** There is one autosave: when another game takes it over (a new game or a training, or a second tab), the unfinished game it held goes to the named saves. */
+function keepPrevious(save: SaveFile) {
+  if (autosaved === save.setup.seed) return;
+  autosaved = save.setup.seed;
+  const old = readAutosave();
+  // The Expedition keeps its own battle, and a training is started again.
+  if (!old || old.setup.seed === save.setup.seed || old.actions.length < WORTH_KEEPING || old.setup.expedition || old.setup.training) return;
+  // Kept already under a name of the player's own ("Zapisz i wyjdź").
+  if (listNamedSaves().some((n) => n.save.setup.seed === old.setup.seed && n.save.actions.length >= old.actions.length)) return;
+  saveNamed(PREVIOUS_GAME, old);
 }
 
 export function readAutosave(): SaveFile | null {
@@ -75,20 +101,13 @@ export function listNamedSaves(): NamedSave[] {
   }
 }
 
-function writeNamed(list: NamedSave[]) {
-  try {
-    localStorage.setItem(NAMED_KEY, JSON.stringify(list.slice(0, MAX_NAMED_SAVES)));
-  } catch {
-    // storage unavailable or full: the save is simply not kept
-  }
-}
+const writeNamed = (list: NamedSave[]): boolean => store(NAMED_KEY, JSON.stringify(list.slice(0, MAX_NAMED_SAVES)));
 
-/** Keeps the game under `name` (an empty name becomes "Zapis"); returns the stored save. */
-export function saveNamed(name: string, save: SaveFile): NamedSave {
+/** Keeps the game under `name` (an empty name becomes "Zapis"); returns the stored save, or null when the browser would not keep it. */
+export function saveNamed(name: string, save: SaveFile): NamedSave | null {
   const clean = name.trim().slice(0, 40) || 'Zapis';
   const entry: NamedSave = { id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, name: clean, savedAt: new Date().toISOString(), save };
-  writeNamed([entry, ...listNamedSaves().filter((x) => x.name.toLowerCase() !== clean.toLowerCase())]);
-  return entry;
+  return writeNamed([entry, ...listNamedSaves().filter((x) => x.name.toLowerCase() !== clean.toLowerCase())]) ? entry : null;
 }
 
 export function deleteNamedSave(id: string) {
@@ -102,10 +121,18 @@ export function parseSave(text: string): SaveFile {
   if (!Array.isArray(data.setup.seats) || typeof data.setup.seed !== 'number') throw new Error('Plik zapisu jest uszkodzony.');
   // Saves from before the rule switches (abilities/treasures) replay differently: refuse them clearly.
   if (typeof data.setup.rules?.abilities !== 'boolean') throw new Error('Zapis pochodzi ze starszej wersji gry i nie da się go wczytać.');
-  return { setup: data.setup, actions: data.actions, reports: Array.isArray(data.reports) ? data.reports : [] };
+  return { setup: data.setup, actions: data.actions, reports: Array.isArray(data.reports) ? data.reports : [], ...(typeof data.version === 'string' ? { version: data.version } : {}) };
 }
 
+/** Each description replays the whole game: made once per save. */
+const described = new WeakMap<SaveFile, string>();
 export function describeSave(save: SaveFile): string {
+  let text = described.get(save);
+  if (text === undefined) described.set(save, (text = describe(save)));
+  return text;
+}
+
+function describe(save: SaveFile): string {
   try {
     const s = replay(save);
     const heroes = save.setup.seats.map((x) => x.name).join(', ');

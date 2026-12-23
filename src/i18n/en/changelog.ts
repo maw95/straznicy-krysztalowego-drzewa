@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Gra jest odporniejsza: błąd ruchu komputera nie zatrzymuje już partii, zamiast pustej strony po awarii jest okno z przyciskiem „Odśwież grę”, rozpoczęcie nowej gry nie kasuje niedokończonej (trafia do zapisów jako „Poprzednia partia”), a gdy brakuje miejsca na zapis, gra o tym mówi.":
+    "The game is sturdier: an error in the computer's move no longer stops a game, instead of a blank page after a failure there is a window with a “Refresh the game” button, starting a new game does not erase an unfinished one (it goes to the saves as “Previous game”), and the game tells you when there is no room for a save.",
   "Gra online sama zauważa zerwane połączenie (np. po uśpieniu telefonu) i łączy się ponownie, a gdy otworzysz ją w drugiej karcie, w pierwszej jest przycisk „Graj tutaj”.":
     "The online game notices a dead connection by itself (for example after the phone slept) and connects again; when you open it in a second tab, the first one has a “Play here” button.",
   "Bitwy na telefonie zajmują dużo mniej pamięci: postacie z poprzedniej bitwy są od razu zwalniane, a na małym ekranie animacje są trzymane w mniejszym rozmiarze, więc przeglądarka nie powinna już zamykać gry.":

@@ -1,6 +1,7 @@
-import { Component, lazy, StrictMode, Suspense, type ReactNode } from 'react';
+import { lazy, StrictMode, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './ui/App';
+import { ErrorBoundary } from './ui/ErrorBoundary';
 import { SvgDefs } from './ui/common';
 import './ui/styles.css';
 import './ui/phone.css';
@@ -16,23 +17,6 @@ const SpriteGallery = lazy(() => import('./ui/SpriteGallery').then((m) => ({ def
 // The English dictionary is a file of its own too: fetched before the first screen in English, or when a player picks English.
 const loadEnglish = () => import('./i18n/en');
 setDictionaryLoader(loadEnglish);
-
-class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
-  state = { error: null as Error | null };
-  static getDerivedStateFromError(error: Error) {
-    return { error };
-  }
-  render() {
-    if (!this.state.error) return this.props.children;
-    return (
-      <pre style={{ color: '#f3d27a', padding: 24, whiteSpace: 'pre-wrap' }}>
-        Błąd interfejsu: {this.state.error.message}
-        {'\n'}
-        {this.state.error.stack}
-      </pre>
-    );
-  }
-}
 
 // The right button belongs to the game (details under it, as in Heroes): the browser's menu never opens.
 // Text fields keep copying and pasting with Ctrl+C / Ctrl+V.

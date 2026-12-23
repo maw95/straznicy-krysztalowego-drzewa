@@ -20,8 +20,9 @@ export function useGameAudio(): void {
   }, []);
   useEffect(() => {
     const unlock = () => music.unlock();
-    window.addEventListener('pointerdown', unlock, { once: true });
-    window.addEventListener('keydown', unlock, { once: true });
+    // Kept for the whole game: a refused or failed track (music.ts locks itself again) is retried with the next gesture.
+    window.addEventListener('pointerdown', unlock);
+    window.addEventListener('keydown', unlock);
     return () => {
       window.removeEventListener('pointerdown', unlock);
       window.removeEventListener('keydown', unlock);

@@ -3,6 +3,7 @@
 import { ARTIFACT_QUOTES } from '../content/quotes';
 import { StatText, RuleText } from './markers';
 import { lazy, Suspense, useContext, useState } from 'react';
+import { ErrorBoundary } from './ErrorBoundary';
 import { FACTION_NAMES, GUARDIANS, ITEMS, type FactionId, type ItemKind } from '../engine/data';
 import { ARTIFACTS, RARITY_NAMES, SETS, SITE } from '../engine/sites';
 import { KINGDOM } from '../engine/kingdom';
@@ -160,9 +161,11 @@ export function RulesDialog({ onClose }: { onClose: () => void }) {
           </div>
         )}
         {tab === 'manual' && (
-          <Suspense fallback={null}>
-            <ManualView />
-          </Suspense>
+          <ErrorBoundary>
+            <Suspense fallback={null}>
+              <ManualView />
+            </Suspense>
+          </ErrorBoundary>
         )}
         {tab === 'units' && (
           <>

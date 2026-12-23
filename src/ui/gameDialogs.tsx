@@ -254,7 +254,8 @@ export function OptionsDialog(props: {
   onRules: () => void;
   onLog: () => void;
   /** Keeps the game under a name (offline games only; undefined online). */
-  onSaveGame?: (name: string) => void;
+  /** False: the save was not kept. */
+  onSaveGame?: (name: string) => boolean | void;
   defaultSaveName: string;
   onLeave: () => void;
   onReport: () => void;
@@ -309,7 +310,7 @@ export function OptionsDialog(props: {
           {props.onSaveGame && (
             <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
               <input type="text" value={saveName} maxLength={40} placeholder={props.defaultSaveName} aria-label="Nazwa zapisu" onChange={(e) => { setSaveName(e.target.value); setSaved(null); }} style={{ flex: 1, minWidth: 160, fontSize: 17, padding: '5px 10px' }} />
-              <button className="btn plate parch" style={{ padding: '6px 14px' }} data-save-game onClick={() => { const n = saveName.trim() || props.defaultSaveName; props.onSaveGame!(n); setSaved(n); }}>Zapisz grę</button>
+              <button className="btn plate parch" style={{ padding: '6px 14px' }} data-save-game onClick={() => { const n = saveName.trim() || props.defaultSaveName; if (props.onSaveGame!(n) !== false) setSaved(n); }}>Zapisz grę</button>
               {saved && <span style={{ color: '#8FE3A0', fontSize: 15 }}>Zapisano: {saved}</span>}
             </div>
           )}

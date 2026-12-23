@@ -6,8 +6,10 @@ import { MAP_SIZE_ORDER, type TeamId, type MapSize } from '../engine/data';
 import { levelOf, pointsFor, type LevelName } from '../engine/scoring';
 import type { GameState, SetupOptions } from '../engine/types';
 import type { SaveFile } from './saves';
+import { JOURNAL_KEY as KEY, trimJournal } from './storage';
 
-const KEY = 'skd-journal';
+/** The journal takes at most this much of the browser's storage (about 5 million characters for everything): the saves need the rest. */
+const JOURNAL_MAX = 1_500_000;
 
 export type { LevelName };
 export { levelOf };
@@ -54,15 +56,13 @@ export function readJournal(): Journal {
 }
 
 function writeJournal(j: Journal) {
-  for (let attempt = 0; attempt < 50; attempt++) {
+  // Over the limit, or the storage is full: the older games lose their move lists (their results and reports stay).
+  for (const max of [JOURNAL_MAX, JOURNAL_MAX / 4, 0]) {
     try {
-      localStorage.setItem(KEY, JSON.stringify(j));
+      localStorage.setItem(KEY, JSON.stringify(trimJournal(j, max)));
       return;
     } catch {
-      // Storage full: drop the move list of the oldest finished game (its result and reports stay).
-      const old = j.games.find((g) => g.result && g.save.actions.length);
-      if (!old) return;
-      old.save = { ...old.save, actions: [] };
+      // tried again with less
     }
   }
 }

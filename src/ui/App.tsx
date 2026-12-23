@@ -13,6 +13,7 @@ import { scenarioScore } from '../engine/campaignScore';
 import { Fragment, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { heroLabel } from '../engine/realm';
 import { chooseAction } from '../engine/ai';
+import { machineMove } from '../engine/ai/safe';
 import { describeAction } from './hint';
 import { FACTION_NAMES, UNITS, type FactionId, type TeamId, type ItemKind } from '../engine/data';
 import { activeHero, applyAction, battlePlayers, bonusShare, bonusTier, createGame, currentActor, legalHeroMoves, switchTargets } from '../engine/game';
@@ -60,6 +61,7 @@ import { roundWarning, roundWarningSound, roundExplained } from './roundWarning'
 import { Tutorial } from './Tutorial';
 import { Intro, introSeen } from './Intro';
 import { TitleScreen, titlePending } from './TitleScreen';
+import { ErrorBoundary } from './ErrorBoundary';
 import { StatsDialog } from './StatsDialog';
 import { ChangelogDialog } from './ChangelogDialog';
 import { CreditsDialog } from './CreditsDialog';
@@ -75,6 +77,9 @@ import { useOnline } from '../online/useOnline';
 // The novel (~170 kB of text) is a file of its own, fetched when it is opened.
 const NovelDialog = lazy(() => import('./NovelDialog').then((m) => ({ default: m.NovelDialog })));
 const ChronicleDialog = lazy(() => import('./ChronicleDialog').then((m) => ({ default: m.ChronicleDialog })));
+
+const MACHINE_STUCK = 'Komputer nie może wykonać ruchu przez błąd w grze. Zgłoś go w Opcjach („Zgłoś błąd”), partia dołączy się sama.';
+const SAVE_FAILED = 'Przeglądarka nie ma miejsca na zapis gry. Usuń stare zapisy w menu „Wczytaj grę” i spróbuj jeszcze raz.';
 
 /** Milliseconds between two bot moves at each pace. */
 const SPEEDS: Record<BotSpeed, number> = { wolno: 900, normalnie: 450, szybko: 120 };
@@ -130,7 +135,7 @@ export function App() {
   };
   /** Bug reports written in this game; saved and exported with it. */
   const reports = useRef<BugReport[]>([]);
-  const saveFile = (g: GameState): SaveFile => ({ setup: g.setup, actions: [...history.current], reports: reports.current });
+  const saveFile = (g: GameState): SaveFile => ({ setup: g.setup, actions: [...history.current], reports: reports.current, version: __APP_VERSION__ });
   const [confirm, setConfirm] = useState<Confirmation | null>(null);
   const [summary, setSummary] = useState<number | null>(null);
   // A person who has dropped out for good is told after the battle's result. Which seats are people at this screen is known further down.
@@ -404,17 +409,16 @@ export function App() {
       t = window.setTimeout(() => {
         let g = gameRef.current;
         if (!g) return;
-        try {
-          for (let i = 0; i < 5000 && g.phase === 'battle'; i++) {
-            const who = currentActor(g);
-            if (who.kind !== 'bot' && who.kind !== 'automaton') break;
-            const a = chooseAction(g);
-            if (!a) break;
-            g = applyAction(g, a);
-            history.current.push(a);
+        for (let i = 0; i < 5000 && g.phase === 'battle'; i++) {
+          const who = currentActor(g);
+          if (who.kind !== 'bot' && who.kind !== 'automaton') break;
+          const m = machineMove(g);
+          if (!m) {
+            setError(MACHINE_STUCK);
+            break;
           }
-        } catch (e) {
-          setError((e as Error).message);
+          g = m.next;
+          history.current.push(m.action);
         }
         undoStack.current = [];
         gameRef.current = g;
@@ -429,8 +433,10 @@ export function App() {
         t = window.setTimeout(tick, wait);
         return;
       }
-      const a = chooseAction(game);
-      if (a) dispatch(a);
+      const m = machineMove(game);
+      if (m?.fault) console.error('the computer could not make its move and passed', m.fault);
+      if (m) dispatch(m.action);
+      else setError(MACHINE_STUCK);
     };
     t = window.setTimeout(tick, SPEEDS[speed]);
     return () => window.clearTimeout(t);
@@ -485,7 +491,7 @@ export function App() {
       forgetSeen();
       setGame(g);
     } catch (e) {
-      setError(`Nie udało się wczytać zapisu: ${(e as Error).message}`);
+      setError(save.version && save.version !== __APP_VERSION__ ? `Nie udało się wczytać zapisu z wersji ${save.version}: zasady gry zmieniły się od tamtej pory.` : `Nie udało się wczytać zapisu: ${(e as Error).message}`);
     }
   };
 
@@ -526,6 +532,7 @@ export function App() {
   }, [isOnline]);
 
   const undo = useCallback(() => {
+    if (sessionRef.current) return;
     const last = undoStack.current.pop();
     if (!last) return;
     history.current.length = last.historyLength;
@@ -538,14 +545,15 @@ export function App() {
   /** Lets bots and the automaton finish their moves at once. */
   const fastForward = useCallback(() => {
     let g = gameRef.current;
-    if (!g) return;
+    // Online the server plays the computer's moves (the F key works on the local copy only).
+    if (!g || sessionRef.current) return;
     for (let i = 0; i < 3000 && g.phase !== 'over'; i++) {
       const who = currentActor(g);
       if (who.kind !== 'bot' && who.kind !== 'automaton') break;
-      const a = chooseAction(g);
-      if (!a) break;
-      g = applyAction(g, a);
-      history.current.push(a);
+      const m = machineMove(g);
+      if (!m) break;
+      g = m.next;
+      history.current.push(m.action);
     }
     undoStack.current = [];
     gameRef.current = g;
@@ -927,10 +935,10 @@ export function App() {
           {showStats && <StatsDialog onClose={() => setShowStats(false)} />}
         </Modal>
         <Modal open={showNovel} onClose={() => setShowNovel(false)}>
-          {showNovel && <Suspense fallback={null}><NovelDialog onClose={() => setShowNovel(false)} /></Suspense>}
+          {showNovel && <ErrorBoundary onClose={() => setShowNovel(false)}><Suspense fallback={null}><NovelDialog onClose={() => setShowNovel(false)} /></Suspense></ErrorBoundary>}
         </Modal>
         <Modal open={showChronicle} onClose={() => setShowChronicle(false)}>
-          {showChronicle && <Suspense fallback={null}><ChronicleDialog onClose={() => setShowChronicle(false)} /></Suspense>}
+          {showChronicle && <ErrorBoundary onClose={() => setShowChronicle(false)}><Suspense fallback={null}><ChronicleDialog onClose={() => setShowChronicle(false)} /></Suspense></ErrorBoundary>}
         </Modal>
         <Modal open={showCredits} onClose={() => setShowCredits(false)}>
           {showCredits && <CreditsDialog onClose={() => setShowCredits(false)} />}
@@ -1184,7 +1192,12 @@ export function App() {
           }}
           onSaveAndLeave={(name) => {
             if (isOnline) session!.send({ type: 'saveGame', name });
-            else saveNamed(name, saveFile(game));
+            else if (!saveNamed(name, saveFile(game))) {
+              // Not kept: better to stay in the game than to lose it.
+              setError(SAVE_FAILED);
+              setShowLeave(false);
+              return;
+            }
             setShowLeave(false);
             leaveGame();
           }}
@@ -1253,7 +1266,7 @@ export function App() {
           setShowReport(true);
         }}
         defaultSaveName={defaultSaveName}
-        onSaveGame={isOnline ? (isOnlineOwner ? (name) => session!.send({ type: 'saveGame', name }) : undefined) : game.setup.expedition ? undefined : (name) => saveNamed(name, saveFile(game))}
+        onSaveGame={isOnline ? (isOnlineOwner ? (name) => session!.send({ type: 'saveGame', name }) : undefined) : game.setup.expedition ? undefined : (name) => { if (saveNamed(name, saveFile(game))) return true; setError(SAVE_FAILED); return false; }}
         onLeave={() => {
           setShowDebug(false);
           setShowLeave(true);

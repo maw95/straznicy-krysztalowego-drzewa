@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Gra jest odporniejsza: błąd ruchu komputera nie zatrzymuje już partii, zamiast pustej strony po awarii jest okno z przyciskiem „Odśwież grę”, rozpoczęcie nowej gry nie kasuje niedokończonej (trafia do zapisów jako „Poprzednia partia”), a gdy brakuje miejsca na zapis, gra o tym mówi.
 - Gra online sama zauważa zerwane połączenie (np. po uśpieniu telefonu) i łączy się ponownie, a gdy otworzysz ją w drugiej karcie, w pierwszej jest przycisk „Graj tutaj”.
 - Bitwy na telefonie zajmują dużo mniej pamięci: postacie z poprzedniej bitwy są od razu zwalniane, a na małym ekranie animacje są trzymane w mniejszym rozmiarze, więc przeglądarka nie powinna już zamykać gry.
 - Karty wszystkich frakcji mają w rogach taki sam proporzec jak karty Przymierza i Hordy (dotąd spod nowego herbu wystawał stary), a każda frakcja ma jedną barwę na herbie, karcie, wstążce i przyciskach: Szron jest perłowy, Umarli popielatozieloni, Rój oliwkowy, Przypływ jadeitowy.
