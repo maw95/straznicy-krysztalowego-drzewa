@@ -12,6 +12,8 @@ register({
     "Barrow Kingdom: eleven characters have new attacks and nine have real hits. The Vampire and the Bone Dragon stand on the ground, take off, fly and land, and the defeated dragon falls apart into its own bones.",
   "Dwór Wiecznego Szronu: Stary Gradowy i Chochlik mają pierwsze prawdziwe ataki, sześć innych postaci nowe, Dziad Mróz i Młody Olbrzym nową śmierć, a siedemnaście postaci odchyla się po trafieniu.":
     "Court of Everfrost: the Old Hailer and the Frost Imp have their first real attacks, six other characters new ones, Father Frost and the Young Giant a new death, and seventeen characters lean back when hit.",
+  "Balans: siły wszystkich dziesięciu frakcji wyrównane od nowa na poziomach Osada, Księstwo, Królestwo i Imperium, już z magią żywiołów. Najwięcej zyskuje Rój Puszczy na Królestwie. Cztery scenariusze kampanii są bliżej równej walki.":
+    "Balance: the ten factions evened out again on the levels Settlement, Principality, Kingdom and Empire, now with the magic of the elements. The Forest Swarm gains the most, on Kingdom. Four campaign scenarios are closer to an even fight.",
   "Wolna Kompania: ośmioro postaci ma nowe ataki z zamachem i prawdziwym ciosem, a dziesięcioro po trafieniu wyraźnie odchyla się do tyłu.":
     "Free Company: eight characters have new attacks with a wind-up and a real blow, and ten lean back clearly when they are hit.",
   "Postacie rozmawiają w trakcie gry we wszystkich piętnastu kampaniach: po dwie sceny w każdym scenariuszu, w tym jedna po pokonaniu bohatera wroga. Można się z nich dowiedzieć, czego naprawdę chce druga strona.":

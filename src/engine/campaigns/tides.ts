@@ -176,6 +176,7 @@ export const TIDES_CAMPAIGN: Campaign = {
     },
     {
       id: "zmij-i-gryf",
+      balance: -3,
       title: "Żmij i Gryf",
       tagline: "Nad jeziorem w gaju Przymierza zagnieździł się Gryf. Żmij chce uwolnić rzekę.",
       intro: ["Podziemna rzeka wypływa w gaju Przymierza, w jeziorze, nad którym zagnieździł się dziki Gryf. Nie służy nikomu: po prostu nie oddaje tego, co wpadło mu w łapy, a tym razem wpadło mu całe jezioro.", "Kto pokona Gryfa, ten zabierze jego skarb i zdecyduje o rzece. Przymierze też chce go zabić, żeby zatrzymać wodę w swoich gajach. Rozbuduj osady i uderz z pełną drużyną."],

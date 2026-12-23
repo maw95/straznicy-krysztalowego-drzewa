@@ -85,7 +85,7 @@ C = dict(
              notes=[(1, None, ('Dym nad Rafą', 'Smoke over the Reef'), ('Nad rafami unosi się gryzący dym. Młode trytonów chowają się w lagunie, a Król staje na grobli.', 'Acrid smoke rises over the reefs. The young of the tritons hide in the lagoon, and the King stands on the causeway.')),
                     (4, None, ('Wskazówka', 'Hint'), ('Wygrywasz, gdy przetrwasz do końca. Ściana Wody Króla odpycha wrogów z grobli.', 'You win if you survive to the end. The King\'s Wall of Water pushes enemies off the causeway.')),
                     ('*', None, ('Spalona Rafa', 'The Burnt Reef'), ('Koral jest tu biały i kruchy jak kość. Pod nim błyszczy jeszcze jedna mała perła.', 'The coral here is white and brittle as bone. Beneath it one more small pearl still gleams.'))]),
-        dict(id='zmij-i-gryf', tier='kingdom', obj='boss', hero='seaSerpent', enemy='dawn',
+        dict(id='zmij-i-gryf', balance=-3, tier='kingdom', obj='boss', hero='seaSerpent', enemy='dawn',
              title=('Żmij i Gryf', 'The Serpent and the Griffin'),
              tagline=('Nad jeziorem w gaju Przymierza zagnieździł się Gryf. Żmij chce uwolnić rzekę.', 'A Griffin has made its nest by a lake in an Alliance grove. The Serpent wants to free the river.'),
              intro=[('Podziemna rzeka wypływa w gaju Przymierza, w jeziorze, nad którym zagnieździł się dziki Gryf. Nie służy nikomu: po prostu nie oddaje tego, co wpadło mu w łapy, a tym razem wpadło mu całe jezioro.',

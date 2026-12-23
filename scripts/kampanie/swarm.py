@@ -53,7 +53,7 @@ C = dict(
              notes=[(1, None, ('Próba generalna', 'Dress Rehearsal'), ('„Dzień dobry” – mówi Goliat do paproci. Paproć się nie przewraca. My uważamy to za dobry znak.', '"Good morning," says Goliath to a fern. The fern does not fall over. We take it as a good sign.')),
                     (3, None, ('Wskazówka', 'Hint'), ('Trzymajmy się razem. Jednostki Roju są tanie i słabe osobno, ale obok siebie biją mocniej.', 'Let us keep together. Units of the Swarm are cheap and weak apart, but side by side they hit harder.')),
                     ('*', None, ('Grzybowe kółko', 'A Fairy Ring'), ('Muchomory wyrosły tu w równe kółko. W środku ktoś zostawił miseczkę mleka i dwa małe siedziska z mchu: jedno porysowane pazurkami, drugie z odciskiem kopytka.', 'Toadstools have grown here in a neat ring. Inside someone has left a saucer of milk and two little seats of moss: one scratched by claws, the other with the print of a small hoof.'))]),
-        dict(id='kto-wierci', tier='expedition', obj='artifact', hero='mantisQueen', enemy='clans',
+        dict(id='kto-wierci', balance=1, tier='expedition', obj='artifact', hero='mantisQueen', enemy='clans',
              title=('Kto Wierci', 'Who Is Drilling'),
              tagline=('Wiertło Klanu tkwi w korzeniu świata. Trzeba je wyjąć, zanim pęknie coś więcej.', 'A drill of the Clan is stuck in a root of the world. It must be pulled out before something more breaks.'),
              intro=[('My czujemy to wszyscy naraz, jak drzazgę: w korzeń wgryza się wiertło Żelaznego Klanu. Królowa Modliszek poszła zobaczyć z bliska. Krasnoludy też nas widzą, ale uważają za szkodniki i sypią proszkiem.',

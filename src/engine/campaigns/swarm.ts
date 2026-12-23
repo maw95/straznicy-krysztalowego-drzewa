@@ -67,6 +67,7 @@ export const SWARM_CAMPAIGN: Campaign = {
     },
     {
       id: "kto-wierci",
+      balance: 1,
       title: "Kto Wierci",
       tagline: "Wiertło Klanu tkwi w korzeniu świata. Trzeba je wyjąć, zanim pęknie coś więcej.",
       intro: ["My czujemy to wszyscy naraz, jak drzazgę: w korzeń wgryza się wiertło Żelaznego Klanu. Królowa Modliszek poszła zobaczyć z bliska. Krasnoludy też nas widzą, ale uważają za szkodniki i sypią proszkiem.", "Wyjmij Wiertło i zanieś je do swojej bazy. Bez niego zrobi się cicho i usłyszymy, dlaczego krasnoludy w ogóle tu kopią."],

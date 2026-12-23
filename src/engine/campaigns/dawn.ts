@@ -387,6 +387,7 @@ export const DAWN_CAMPAIGN: Campaign = {
     },
     {
       id: "korona-switu",
+      balance: 2,
       title: "Korona Świata",
       tagline: "Ostatnia bitwa: napełnij Drzewo Odłamkami, zanim Czarny Smok odda je Żarowi.",
       intro: ["Złoty Smok przynosi Łzę na szczyt Korony Świata, pod pień Drzewa. Wierzy, że Łza w pniu znów zacznie się dopełniać, a Odłamki ze zboczy, stopione na Ołtarzu Iskry, napełnią Drzewo i uleczą je na zawsze. Robi to, jak mówi, dla wszystkich.", "Czarny Smok chce tych samych Odłamków dla Żaru, a na zboczach starczy ich tylko dla jednego Reliktu. Zbierz Odłamki rozsiane po zboczach, zbuduj Ołtarz Iskry i wznieś Relikt pierwszy."],

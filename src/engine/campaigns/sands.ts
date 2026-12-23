@@ -228,7 +228,7 @@ export const SANDS_CAMPAIGN: Campaign = {
     },
     {
       id: "ten-ktory-pije",
-      balance: 2,
+      balance: 3,
       title: "Ten, Który Pije",
       tagline: "Pod ostatnią wielką oazą coś wypija wodę od dołu. Stado przyszło po to samo.",
       intro: ["Ostatnia wielka oaza opada co noc o palec. Królowa Skorpionów przyłożyła ucho do piasku i usłyszała łykanie. Odkąd Lampa przygasła, woda pod oazą przestała płynąć i stała w ciemności, a światło, które stoi, dziczeje. Urodziła się z niego bestia: szuka światła Lampy i pije wszystko, co po drodze.", "Dzikie Stado stoi po drugiej stronie wody i też słyszy. Kto zada bestii ostatni cios, ten decyduje o oazie. Zbierz surowce, rozbuduj osadę i uderz, gdy będzie słabsza."],

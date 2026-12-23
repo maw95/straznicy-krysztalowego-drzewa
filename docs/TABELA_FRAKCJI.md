@@ -1,10 +1,10 @@
 # Kto z kim: procent wygranych frakcji z wiersza przeciw frakcji z kolumny
 
-Stan z 2.12.2026, po strojeniu wszystkich frakcji na wszystkich poziomach (premie cyfrowe `src/engine/factionBonus.ts`). Kontr nie stroimy (decyzja autora 2.12): cel to średnio 47–53% na każdym poziomie, a pary wychodzą, jak wyjdą.
+Stan z 23.12.2026 (Osada, Księstwo, Królestwo, Imperium; dwa ostatnie z magią żywiołów; 240 gier na parę, błąd pary ok. ±6 pkt, średniej ±2,1 pkt) i z 2.12.2026 (Wyprawa), po strojeniu wszystkich frakcji (premie cyfrowe `src/engine/factionBonus.ts`). Kontr nie stroimy (decyzja autora 2.12): cel to średnio 47–53% na każdym poziomie, a pary wychodzą, jak wyjdą.
 
 **Jak mierzone:** pełne gry botów Normalnych, każda para 504 gry (błąd pary ok. ±4 pkt, średniej ±1,4 pkt), Potyczka dwóch stron, mapy średnia, długa i bardzo długa, prostokąt i pierścień, miejsca przy stole zamieniane co drugą grę, remis liczony jako pół. Cele: Kontrola (od Wyprawy) i Podbój (od Księstwa). Polecenie: `SIM_TIER=<poziom> npx tsx scripts/sim/raport-frakcji.ts 504 --all` (ok. 3–9 min na poziom).
 
-**Pogrubione:** ≥ 57% (frakcja z wiersza wyraźnie wygrywa) i ≤ 43% (wyraźnie przegrywa). *Kursywą* frakcje jeszcze niegrywalne (czekają na grafikę). Średnia w ostatniej kolumnie liczy wszystkie 9 przeciwników; strojenie nowych frakcji liczyło tylko pięć grywalnych, dlatego niektóre średnie tu wychodzą poza 47–53.
+**Pogrubione:** ≥ 57% (frakcja z wiersza wyraźnie wygrywa) i ≤ 43% (wyraźnie przegrywa). *Kursywą* (tylko tabela Wyprawy) frakcje niegrywalne w dniu pomiaru. Średnia w ostatniej kolumnie liczy wszystkie 9 przeciwników; strojenie nowych frakcji liczyło tylko pięć grywalnych, dlatego niektóre średnie tu wychodzą poza 47–53.
 
 ## Wyprawa
 
@@ -23,85 +23,72 @@ Stan z 2.12.2026, po strojeniu wszystkich frakcji na wszystkich poziomach (premi
 
 ## Osada
 
-| | Przymierze | Horda | Stado | *Umarli* | Klan | *Szron* | *Kompania* | *Piaski* | *Rój* | Bractwo | średnio |
+| | Przymierze | Horda | Stado | Umarli | Klan | Szron | Kompania | Piaski | Rój | Bractwo | średnio |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| **Przymierze** | · | 53 | 50 | 51 | 45 | 50 | 53 | 50 | 46 | 50 | 49,8 |
-| **Horda** | 47 | · | 46 | 47 | 48 | **43** | **43** | 48 | 46 | 52 | 46,5 |
-| **Stado** | 50 | 54 | · | 50 | 49 | 54 | 54 | 47 | 47 | 49 | 50,4 |
-| ***Umarli*** | 49 | 53 | 50 | · | 47 | 50 | 51 | 47 | 52 | 53 | 50,1 |
-| **Klan** | 55 | 52 | 51 | 53 | · | 51 | 53 | 47 | 52 | 54 | 52,2 |
-| ***Szron*** | 50 | **57** | 46 | 50 | 49 | · | 52 | 51 | 53 | 56 | 51,5 |
-| ***Kompania*** | 47 | **57** | 46 | 49 | 47 | 48 | · | 48 | 56 | 54 | 50,3 |
-| ***Piaski*** | 50 | 52 | 53 | 53 | 53 | 49 | 52 | · | 53 | **58** | 52,8 |
-| ***Rój*** | 54 | 54 | 53 | 48 | 48 | 47 | 44 | 47 | · | 52 | 49,6 |
-| **Bractwo** | 50 | 48 | 51 | 47 | 46 | 44 | 46 | **42** | 48 | · | 46,8 |
+| **Przymierze** | · | 47 | 54 | 51 | 46 | 51 | 53 | 47 | 49 | 45 | 49,3 |
+| **Horda** | 53 | · | 50 | 51 | 50 | 56 | 50 | 46 | 53 | 48 | 50,8 |
+| **Stado** | 46 | 50 | · | 44 | 48 | 53 | 51 | 46 | 47 | 44 | 47,5 |
+| **Umarli** | 49 | 49 | 56 | · | 52 | 56 | 54 | 49 | 48 | 47 | 51,0 |
+| **Klan** | 54 | 50 | 52 | 48 | · | 51 | 55 | 51 | 51 | 46 | 50,9 |
+| **Szron** | 49 | 44 | 48 | 44 | 49 | · | 54 | 47 | 48 | 47 | 47,6 |
+| **Kompania** | 47 | 50 | 49 | 46 | 45 | 46 | · | 51 | 50 | 48 | 48,1 |
+| **Piaski** | 53 | 54 | 54 | 51 | 49 | 53 | 49 | · | 49 | 45 | 50,8 |
+| **Rój** | 51 | 47 | 53 | 53 | 49 | 53 | 50 | 51 | · | 51 | 50,7 |
+| **Bractwo** | 55 | 52 | 56 | 53 | 54 | 53 | 52 | 55 | 49 | · | 53,2 |
 
 ## Księstwo
 
-| | Przymierze | Horda | Stado | *Umarli* | Klan | *Szron* | *Kompania* | *Piaski* | *Rój* | Bractwo | średnio |
+| | Przymierze | Horda | Stado | Umarli | Klan | Szron | Kompania | Piaski | Rój | Bractwo | średnio |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| **Przymierze** | · | 54 | 51 | 52 | 48 | 53 | 50 | 51 | 53 | 54 | 51,8 |
-| **Horda** | 46 | · | 47 | 46 | 45 | **43** | 51 | 50 | 47 | 51 | 47,3 |
-| **Stado** | 49 | 53 | · | 52 | 53 | 56 | 51 | 52 | 52 | 53 | 52,4 |
-| ***Umarli*** | 48 | 54 | 48 | · | 52 | 53 | 45 | 51 | 52 | 56 | 51,0 |
-| **Klan** | 52 | 55 | 47 | 48 | · | 53 | 51 | 52 | 49 | **58** | 51,7 |
-| ***Szron*** | 47 | **57** | 44 | 47 | 47 | · | 47 | 47 | 54 | **59** | 49,9 |
-| ***Kompania*** | 50 | 49 | 49 | 55 | 49 | 53 | · | 51 | 53 | 53 | 51,5 |
-| ***Piaski*** | 49 | 50 | 48 | 49 | 48 | 53 | 49 | · | 51 | 52 | 49,8 |
-| ***Rój*** | 47 | 53 | 48 | 48 | 51 | 46 | 47 | 49 | · | **57** | 49,6 |
-| **Bractwo** | 46 | 49 | 47 | 44 | **42** | **41** | 47 | 48 | **43** | · | 45,2 |
+| **Przymierze** | · | 50 | 51 | 54 | **43** | 54 | 51 | 50 | 48 | 51 | 50,1 |
+| **Horda** | 50 | · | 53 | 45 | 51 | 47 | 46 | 53 | 53 | 48 | 49,4 |
+| **Stado** | 49 | 47 | · | 48 | 46 | 55 | 47 | **43** | 49 | 48 | 48,1 |
+| **Umarli** | 46 | 55 | 52 | · | 50 | 47 | 45 | 49 | 52 | 49 | 49,5 |
+| **Klan** | **57** | 49 | 54 | 50 | · | 53 | 51 | 53 | 49 | 49 | 51,5 |
+| **Szron** | 46 | 53 | 45 | 53 | 48 | · | 47 | 44 | 48 | 52 | 48,3 |
+| **Kompania** | 49 | 54 | 53 | 55 | 49 | 53 | · | 55 | 52 | 52 | 52,5 |
+| **Piaski** | 50 | 48 | **57** | 51 | 48 | 56 | 45 | · | 49 | 48 | 50,2 |
+| **Rój** | 52 | 47 | 51 | 48 | 51 | 52 | 48 | 51 | · | 50 | 50,0 |
+| **Bractwo** | 49 | 53 | 52 | 51 | 51 | 48 | 48 | 52 | 50 | · | 50,3 |
 
 ## Królestwo
 
-| | Przymierze | Horda | Stado | *Umarli* | Klan | *Szron* | *Kompania* | *Piaski* | *Rój* | Bractwo | średnio |
+| | Przymierze | Horda | Stado | Umarli | Klan | Szron | Kompania | Piaski | Rój | Bractwo | średnio |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| **Przymierze** | · | 54 | 51 | 50 | 49 | 47 | 50 | 47 | 56 | 48 | 50,1 |
-| **Horda** | 46 | · | 52 | 48 | 49 | 45 | 50 | 45 | 53 | 51 | 48,8 |
-| **Stado** | 49 | 48 | · | 51 | 52 | 51 | 54 | 45 | 53 | 51 | 50,5 |
-| ***Umarli*** | 50 | 52 | 49 | · | 48 | 47 | 46 | **43** | **58** | 52 | 49,5 |
-| **Klan** | 51 | 51 | 48 | 52 | · | 47 | 49 | **41** | 55 | 54 | 49,8 |
-| ***Szron*** | 53 | 55 | 49 | 53 | 53 | · | 51 | 47 | **61** | 56 | 53,1 |
-| ***Kompania*** | 50 | 50 | 46 | 54 | 51 | 49 | · | 49 | **60** | 52 | 51,3 |
-| ***Piaski*** | 53 | 55 | 55 | **57** | **59** | 53 | 51 | · | **59** | **57** | 55,3 |
-| ***Rój*** | 44 | 47 | 47 | **42** | 45 | **39** | **40** | **41** | · | 49 | 43,7 |
-| **Bractwo** | 52 | 49 | 49 | 48 | 46 | 44 | 48 | **43** | 51 | · | 47,8 |
+| **Przymierze** | · | **57** | 51 | 48 | 48 | 53 | 54 | 49 | 45 | 49 | 50,5 |
+| **Horda** | **43** | · | 51 | 47 | 51 | **43** | 52 | 50 | 45 | 50 | 47,8 |
+| **Stado** | 49 | 49 | · | 50 | 50 | 48 | 51 | 51 | 48 | 47 | 49,3 |
+| **Umarli** | 52 | 53 | 50 | · | 50 | 49 | 50 | 47 | 52 | 50 | 50,4 |
+| **Klan** | 52 | 49 | 50 | 50 | · | 48 | 50 | 51 | 46 | 49 | 49,5 |
+| **Szron** | 47 | **57** | 52 | 51 | 52 | · | 47 | 50 | 48 | 49 | 50,3 |
+| **Kompania** | 46 | 48 | 49 | 50 | 50 | 53 | · | 51 | 46 | 54 | 49,7 |
+| **Piaski** | 51 | 50 | 49 | 53 | 49 | 50 | 49 | · | 46 | 46 | 49,2 |
+| **Rój** | 55 | 55 | 52 | 48 | 54 | 52 | 54 | 54 | · | 53 | 52,9 |
+| **Bractwo** | 51 | 50 | 53 | 50 | 51 | 51 | 46 | 54 | 47 | · | 50,3 |
 
 ## Imperium
 
-| | Przymierze | Horda | Stado | *Umarli* | Klan | *Szron* | *Kompania* | *Piaski* | *Rój* | Bractwo | średnio |
+| | Przymierze | Horda | Stado | Umarli | Klan | Szron | Kompania | Piaski | Rój | Bractwo | średnio |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| **Przymierze** | · | 53 | 53 | 55 | 50 | 50 | 56 | 51 | 51 | 51 | 52,2 |
-| **Horda** | 47 | · | 51 | 49 | 52 | **43** | 47 | 46 | 47 | 47 | 47,6 |
-| **Stado** | 47 | 49 | · | 56 | 53 | 52 | **57** | 54 | **57** | 56 | 53,5 |
-| ***Umarli*** | 45 | 51 | 44 | · | 49 | **42** | 46 | 49 | 52 | 51 | 47,7 |
-| **Klan** | 50 | 48 | 47 | 51 | · | 50 | 56 | 52 | 52 | 53 | 51,1 |
-| ***Szron*** | 50 | **57** | 48 | **58** | 50 | · | **59** | **57** | 56 | **58** | 54,7 |
-| ***Kompania*** | 44 | 53 | **43** | 54 | 44 | **41** | · | 49 | 51 | 54 | 48,2 |
-| ***Piaski*** | 49 | 54 | 46 | 51 | 48 | **43** | 51 | · | 48 | 52 | 49,0 |
-| ***Rój*** | 49 | 53 | **43** | 48 | 48 | 44 | 49 | 52 | · | 55 | 49,1 |
-| **Bractwo** | 49 | 53 | 44 | 49 | 47 | **42** | 46 | 48 | 45 | · | 46,9 |
+| **Przymierze** | · | 49 | 51 | 45 | 50 | 55 | 53 | **57** | 53 | 50 | 51,4 |
+| **Horda** | 51 | · | 54 | **43** | 51 | 49 | 50 | 50 | 49 | 52 | 49,8 |
+| **Stado** | 49 | 46 | · | 53 | 50 | 55 | 50 | 50 | 50 | 51 | 50,5 |
+| **Umarli** | 55 | **57** | 47 | · | 52 | 46 | 48 | 49 | 47 | 50 | 50,2 |
+| **Klan** | 50 | 49 | 50 | 48 | · | 52 | 49 | 49 | 46 | 47 | 48,8 |
+| **Szron** | 45 | 51 | 45 | 54 | 48 | · | 49 | 51 | 52 | 45 | 48,9 |
+| **Kompania** | 47 | 50 | 50 | 52 | 51 | 51 | · | 50 | 51 | 52 | 50,5 |
+| **Piaski** | **43** | 50 | 50 | 51 | 51 | 49 | 50 | · | 55 | 47 | 49,5 |
+| **Rój** | 47 | 51 | 50 | 53 | 54 | 48 | 49 | 45 | · | 52 | 49,9 |
+| **Bractwo** | 50 | 48 | 49 | 50 | 53 | 55 | 48 | 53 | 48 | · | 50,3 |
 
-## Najbardziej jednostronne pary (wszystkie poziomy; zwycięzca pierwszy)
+## Najbardziej jednostronne pary (zwycięzca pierwszy)
 
-- Królestwo: Szron – Rój: 61%
-- Królestwo: Kompania – Rój: 60%
-- Wyprawa: Klan – Rój: 59%
-- Księstwo: Szron – Bractwo: 59%
-- Królestwo: Piaski – Rój: 59%
-- Królestwo: Piaski – Klan: 59%
-- Imperium: Szron – Kompania: 59%
-- Wyprawa: Piaski – Stado: 58%
-- Osada: Piaski – Bractwo: 58%
-- Księstwo: Klan – Bractwo: 58%
-- Królestwo: Umarli – Rój: 58%
-- Imperium: Szron – Umarli: 58%
+- Wyprawa (2.12): Klan – Rój 59%, Piaski – Stado 58%.
+- Osada, Księstwo, Królestwo, Imperium (23.12): żadna para nie przekracza 57%.
 
-## Średnie poza 47–53% (przeciw wszystkim 9 frakcjom)
+## Średnie poza 47–53%
 
-- Wyprawa: Piaski 55,1, Klan 53,4
-- Osada: Horda 46,5, Bractwo 46,8
-- Księstwo: Bractwo 45,2
-- Królestwo: Piaski 55,3, Rój 43,7
-- Imperium: Szron 54,7, Stado 53,5, Bractwo 46,9
+- Wyprawa (2.12): Piaski 55,1, Klan 53,4.
+- Osada (23.12): Bractwo 53,2 (w granicach błędu). Pozostałe poziomy: nikt.
 
-Wśród samych pięciu grywalnych frakcji wszystkie średnie są w 47–53% (`make raport-frakcji`, 1.12). Odchylenia wyżej biorą się głównie z par z frakcjami niegrywalnymi. Do tego dochodzi szum: Piaski na Wyprawie przy strojeniu (1500 gier przeciw grywalnym) miały 52,0%, a tu przeciw tym samym pięciu wychodzi 55,2%; Rój na Królestwie 48,3% przy strojeniu, tu 46,4%. Przy wejściu frakcji do gry zmierzyć ją jeszcze raz większą liczbą gier (`scripts/sim/stroj-nowa.ts`, `SIM_TIER`).
+Przed strojeniem 23.12 na Królestwie Rój wygrywał 37,6%, Horda 46,3%, Kompania 55,7%, Cesarstwo 54,4%; na Imperium Rój 44,4%.
