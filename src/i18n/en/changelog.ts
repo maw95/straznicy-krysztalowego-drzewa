@@ -4,6 +4,12 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Balans celu Artefakt: Król Jednorożców nie ma w nim dodatkowego punktu ruchu na mapie, bo na Imperium ten jeden krok zbyt często rozstrzygał wyścig. W pozostałych celach nic się nie zmienia.":
+    "Balance of the Artifact goal: the Unicorn King does not have his extra movement point on the map there, because on Empire that one step decided the race too often. Nothing changes in the other goals.",
+  "Kronika w menu głównym: mapa świata, dziesięć ludów, bohaterowie i istoty, odkrywane w trakcie gry. Wygrane wcześniej scenariusze kampanii też się liczą.":
+    "The Chronicle in the main menu: the map of the world, ten peoples, heroes and creatures, discovered as you play. Campaign scenarios you won earlier count too.",
+  "Każda jednostka i każdy artefakt ma swój cytat, a bohaterowie na początku bitwy odzywają się do siebie zależnie od tego, kto stoi naprzeciwko.":
+    "Every unit and every artifact has a quote of its own, and at the start of a battle the heroes speak to each other depending on who is facing them.",
   "Gra ma nowe pismo, to samo co mapa świata i książka z powieścią: EB Garamond w tekstach i ozdobne Eagle Lake w tytułach. Fonty są teraz częścią gry, więc działają też bez internetu.":
     "The game has new lettering, the same as on the world map and in the book of the novel: EB Garamond for texts and the ornate Eagle Lake for titles. The fonts are now part of the game, so they work without the internet too.",
   "Kampanie finału i epilog mają własne malowane obrazy: 25 nowych scen, od nocy dziesięciu świateł nad Koroną po nasiono, które kiełkuje przy brodzie.":

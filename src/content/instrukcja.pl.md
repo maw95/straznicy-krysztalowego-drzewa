@@ -28,7 +28,7 @@ W pierwszej partii pojawia się krótki samouczek z podpowiedziami; wyłączysz 
 - Karty jednostek, skarbów i artefaktów, lista czarów oraz opisy miejsc na mapie są w pozostałych zakładkach okna „Zasady i karty”. Ta instrukcja ich nie powtarza.
 
 ## Menu główne
-@słowa: menu, przyciski, nowa gra, kampania, ekspedycja, wczytaj, autorzy, wprowadzenie, dla testerów, ekran startowy, flaga, język
+@słowa: menu, przyciski, powieść, kronika, nowa gra, kampania, ekspedycja, wczytaj, autorzy, wprowadzenie, dla testerów, ekran startowy, flaga, język
 
 Menu główne ma dwa duże przyciski:
 - **Nowa gra:** druga strona pyta o **tryb**: potyczka, arena ([Tryby gry](#tryby-gry)), **Kampania** (dziesięć kampanii frakcji po osiem scenariuszy, [Kampania](#kampania)) albo **Ekspedycja** (osiem bitew na arenie pod rząd, jedno życie, [Ekspedycja](#ekspedycja)). Potyczka i arena prowadzą dalej do kreatora partii (rozdział [Kreator nowej gry](#kreator-nowej-gry)); Kampania i Ekspedycja mają własne ekrany.
@@ -36,7 +36,7 @@ Menu główne ma dwa duże przyciski:
 
 U dołu menu jest mały link **Wersja planszowa**: prowadzi tą samą ścieżką (tryb, miejsce, kreator), ale gra się w wersji planszowej ([Kreator nowej gry](#kreator-nowej-gry)).
 
-U góry są trzy mniejsze przyciski: **Zasady i karty** (to okno), **Wprowadzenie** (krótka opowieść o świecie gry) oraz **Dla testerów** (informacje dla testerów, statystyki twoich gier i okno na uwagi, które trafiają do twórcy). W prawym górnym rogu: **flagi** zmieniające język (polski i angielski), pełny ekran i muzyka. W prawym dolnym rogu menu widać twoje statystyki z tej przeglądarki, a w lewym dolnym numer wersji: kliknięcie otwiera historię zmian. Przycisk **Autorzy** pokazuje twórców gry, autorów muzyki wraz z licencjami i informację, że grafika, animacje i dźwięki powstały z użyciem narzędzi AI.
+U góry jest pięć mniejszych przycisków: **Zasady i karty** (to okno), **Wprowadzenie** (krótka opowieść o świecie gry), **Powieść** (cała historia świata do czytania i w PDF), **Kronika** (ludy, postacie i miejsca, które już znasz; liczba na przycisku to nowe wpisy, [Powieść i Kronika](#powiesc-i-kronika)) oraz **Dla testerów** (informacje dla testerów, statystyki twoich gier i okno na uwagi, które trafiają do twórcy). W prawym górnym rogu: **flagi** zmieniające język (polski i angielski), pełny ekran i muzyka. W prawym dolnym rogu menu widać twoje statystyki z tej przeglądarki, a w lewym dolnym numer wersji: kliknięcie otwiera historię zmian. Przycisk **Autorzy** pokazuje twórców gry, autorów muzyki wraz z licencjami i informację, że grafika, animacje i dźwięki powstały z użyciem narzędzi AI.
 
 ## Kreator nowej gry
 @słowa: kreator, nowa gra, ustawienia, wersja, poziom, tryb, cel, mapa, gracze, trudność, kształt mapy, wielkość mapy, boty, hot-seat, poziom bota, podpowiedzi
@@ -511,6 +511,20 @@ Scenariusze odblokowują się po kolei: wygrana otwiera następny. **Trudność*
 **Finał historii.** Po wygraniu wszystkich dziesięciu kampanii otwiera się pięć **kampanii finałowych**, jedna po drugiej: **Szare Lato**, **Nieotwarty List**, **Pieśń Kamieni**, **Wielkie Scalenie** i **Ostatni Zjazd**. Każda ma osiem scenariuszy na dwóch najwyższych poziomach zasad, a w każdym rozdziale możesz prowadzić bohatera innej frakcji (herb stoi przy tytule scenariusza). Bohaterowie przychodzą z tym, co zdobyli w swoich kampaniach i we wcześniejszych częściach finału. W ostatniej bitwie pomagają ci ci, którym wcześniej pomogłeś swoimi decyzjami: bohater wroga zaczyna wtedy słabszy. Historię zamyka **epilog**: dziesięć slajdów, których treść zależy od wszystkich twoich decyzji. Obejrzysz go ponownie ze strony ostatniej kampanii.
 
 **Imię i tablica sławy.** Przed pierwszym scenariuszem wpisz po lewej **swoje imię** (2–16 znaków; zalogowanym gra podpowiada nick): podpisuje ono całe przejście kampanii i stoi przy stole. Bez imienia przycisk **Wyrusz** jest nieaktywny. Każdy wygrany scenariusz daje **punkty**: **50** za zwycięstwo, do **20** za szybkość (pełna premia, gdy zostało co najmniej pół limitu rund; w pierwszej roli Przetrwania zawsze 10), **15**, gdy żaden twój bohater nie poległ, i do **15** za armię (1,5 mniej za każdą straconą jednostkę). Suma razy **trudność**: Łatwy ×0,75, Normalny ×1, Trudny ×1,5. Ekran po wygranej rozpisuje punkty, a lista scenariuszy pokazuje wynik przy każdym wygranym. Scenariusz można rozegrać ponownie: liczy się najlepszy wynik. **Tablica sławy** (po prawej, gdy żaden scenariusz nie jest wybrany) ma dwie kolumny: przejścia kampanii **na tym urządzeniu**, także niedokończone (liczba wygranych scenariuszy i punkty), oraz **wszystkich graczy online**: po zalogowaniu serwer odtwarza każdą wygraną partię kampanii i wpisuje najlepszy wynik każdego scenariusza pod twoim nickiem. **Zacznij kampanię od nowa** kasuje też imię i punkty, ale stary wpis zostaje na tablicy tego urządzenia.
+
+## Powieść i Kronika
+@słowa: powieść, kronika, fabuła, świat, historia, ludy, postacie, miejsca, istoty, mapa świata, korona świata, cytaty, kwestie, dymki, odkrywanie, lore, relikt, pdf
+
+**Powieść** (przycisk w menu głównym i na liście kampanii) opowiada całą historię świata gry, rozdział po rozdziale. Gra pamięta, gdzie skończyłeś, a książkę możesz też pobrać jako PDF. Powieść zdradza zakończenie kampanii, więc jeśli wolisz odkrywać historię w grze, zacznij od kampanii.
+
+**Kronika** (przycisk w menu głównym) zapełnia się sama, gdy grasz. Ma cztery zakładki:
+- **Mapa świata:** szpilki to miejsca. Znak zapytania to miejsce, którego jeszcze nie znasz; po kliknięciu Kronika podpowie, która kampania do niego prowadzi. Miejsce odkrywa wygrany scenariusz kampanii, a siedzibę ludu (tam, gdzie leży jego Relikt) także każda wygrana tym ludem.
+- **Ludy:** kim są, czego strzegą i jak mówią. Lud odkrywasz, gdy nim zagrasz albo spotkasz jego bohatera w bitwie. Druga część wpisu, „Sto lat temu”, otwiera się po wygraniu kampanii finałowej **Pieśń Kamieni**.
+- **Postacie** i **Istoty:** bohaterowie i jednostki, z cytatem i opowieścią. Wpis otwiera się, gdy postać stanie z tobą na arenie, po twojej stronie albo naprzeciwko.
+
+Kropka przy wpisie znaczy, że jeszcze go nie czytałeś. Kronika zapisuje się w tej przeglądarce i liczy też scenariusze kampanii wygrane, zanim się pojawiła.
+
+**Cytaty i rozmowy.** Każda jednostka i każdy artefakt ma swój cytat: pod dużą kartą jednostki i w oknie artefaktu (prawy przycisk myszy). Gdy spotykają się dwaj bohaterowie, na początku bitwy zamieniają po zdaniu, zależnie od tego, kto przed kim stoi. Dymki znikają same i nie blokują klikania.
 
 ## Ekspedycja
 @słowa: ekspedycja, wyprawa dnia, roguelike, relikwie, osiem bitew, jedno życie, boss, czarny smok, wybór bohatera, losowa frakcja, ranking dnia, kryształ many, źródło many, zapasowa księga, skrzynia mistrza

@@ -6,6 +6,8 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Kronika w menu głównym: mapa świata, dziesięć ludów, bohaterowie i istoty, odkrywane w trakcie gry. Wygrane wcześniej scenariusze kampanii też się liczą.
+- Każda jednostka i każdy artefakt ma swój cytat, a bohaterowie na początku bitwy odzywają się do siebie zależnie od tego, kto stoi naprzeciwko.
 - Balans celu Artefakt: Król Jednorożców nie ma w nim dodatkowego punktu ruchu na mapie, bo na Imperium ten jeden krok zbyt często rozstrzygał wyścig. W pozostałych celach nic się nie zmienia.
 - W menu głównym i na liście kampanii jest teraz „Powieść”: cała historia świata gry do czytania w grze, rozdział po rozdziale, z obrazami kampanii i zapamiętanym miejscem, a także do pobrania jako PDF.
 - Gra ma nowe pismo, to samo co mapa świata i książka z powieścią: EB Garamond w tekstach i ozdobne Eagle Lake w tytułach. Fonty są teraz częścią gry, więc działają też bez internetu.

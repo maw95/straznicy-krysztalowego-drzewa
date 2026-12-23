@@ -16,6 +16,7 @@ import './elemental';
 import './lore';
 import './dwellings';
 import './names';
+import './chronicle';
 import './campaign';
 import './training';
 import './changelog';

@@ -28,7 +28,7 @@ In your first game a short tutorial with hints appears; you can switch it off wi
 - The cards of units, treasures and artifacts, the list of spells, and the descriptions of places on the map, are in the other tabs of the "Rules and cards" window. This manual does not repeat them.
 
 ## Main menu
-@words: menu, buttons, new game, campaign, roguelike run, load, credits, introduction, for testers, start screen, flag, language
+@words: menu, buttons, novel, chronicle, new game, campaign, roguelike run, load, credits, introduction, for testers, start screen, flag, language
 
 The main menu has two big buttons:
 - **New game:** the second page asks for the **mode**: skirmish, arena ([Game modes](#game-modes)), the **Campaign** (ten faction campaigns of eight scenarios each, [Campaign](#campaign)) or the **Roguelike Run** (eight arena battles in a row, one life, [Roguelike Run](#roguelike-run)). Skirmish and arena lead on to the game wizard (chapter [New game wizard](#new-game-wizard)); the Campaign and the Roguelike Run have screens of their own.
@@ -36,7 +36,7 @@ The main menu has two big buttons:
 
 At the bottom of the menu there is a small **Board version** link: it follows the same path (mode, place, wizard), but you play the board version ([New game wizard](#new-game-wizard)).
 
-At the top there are three smaller buttons: **Rules and cards** (this window), **Introduction** (a short story of the game world) and **For testers** (information for testers, statistics of your games and a window for remarks that go to the author). In the top right corner: the **flags** that change the language (Polish and English), full screen and music. In the bottom right corner of the menu you see your statistics from this browser, and in the bottom left the version number: a click opens the history of changes. The **Credits** button shows the creators of the game, the authors of the music with their licences, and a note that the graphics, animations and sounds were made with the help of AI tools.
+At the top there are five smaller buttons: **Rules and cards** (this window), **Introduction** (a short story of the game world), **The novel** (the whole story of the world, to read here or as a PDF), **Chronicle** (the peoples, characters and places you already know; the number on the button counts new entries, [The novel and the Chronicle](#the-novel-and-the-chronicle)) and **For testers** (information for testers, statistics of your games and a window for remarks that go to the author). In the top right corner: the **flags** that change the language (Polish and English), full screen and music. In the bottom right corner of the menu you see your statistics from this browser, and in the bottom left the version number: a click opens the history of changes. The **Credits** button shows the creators of the game, the authors of the music with their licences, and a note that the graphics, animations and sounds were made with the help of AI tools.
 
 ## New game wizard
 @words: wizard, new game, settings, version, level, mode, goal, map, players, difficulty, map shape, map size, bots, bot level, hints
@@ -511,6 +511,20 @@ The scenarios unlock one after another: a win opens the next. You set the **diff
 **The finale of the story.** When all ten campaigns are won, five **finale campaigns** open, one after another: **The Grey Summer**, **The Unopened Letter**, **The Song of the Stones**, **The Great Merging** and **The Last Gathering**. Each has eight scenarios on the two highest rules levels, and in every chapter you may lead a hero of another faction (its crest stands by the scenario's title). The heroes bring what they gained in their own campaigns and in the earlier parts of the finale. In the last battle those you helped with your decisions help you: the enemy hero then starts weaker. The story closes with an **epilogue**: ten slides whose text depends on all your decisions. You can watch it again from the page of the last campaign.
 
 **Name and hall of fame.** Before the first scenario write **your name** on the left (2–16 characters; a logged-in player gets the nick suggested): it signs the whole run of the campaign and stands at the table. Without a name the **Set out** button is inactive. Every won scenario gives **points**: **50** for the victory, up to **20** for speed (the full bonus when at least half of the round limit is left; always 10 in the first role of Survival), **15** when none of your heroes fell, and up to **15** for the army (1.5 less for each unit lost). The sum is multiplied by the **difficulty**: Easy ×0.75, Normal ×1, Hard ×1.5. The screen after a win breaks the points down, and the list of scenarios shows the result next to each won one. A scenario can be played again: the best result counts. The **hall of fame** (on the right, when no scenario is chosen) has two columns: the runs of the campaign **on this device**, unfinished ones too (scenarios won and points), and **all players online**: when you are logged in, the server replays every won campaign game and records the best result of each scenario under your nick. **Start the campaign again** also clears the name and the points, but the old line stays in this device's hall of fame.
+
+## The novel and the Chronicle
+@words: novel, chronicle, story, world, history, peoples, characters, places, creatures, world map, crown of the world, quotes, lines, bubbles, discovering, lore, relic, pdf
+
+**The novel** (a button in the main menu and on the list of campaigns) tells the whole story of the game's world, chapter by chapter. The game remembers where you stopped, and you can also download the book as a PDF. The novel gives away how the campaigns end, so if you would rather discover the story by playing, start with the campaigns.
+
+**The Chronicle** (a button in the main menu) fills up by itself as you play. It has four tabs:
+- **World map:** the pins are places. A question mark is a place you do not know yet; click it and the Chronicle tells you which campaign leads there. A place is opened by a won campaign scenario, and the seat of a people (where its Relic lies) also by any game won with that people.
+- **Peoples:** who they are, what they guard and how they speak. You open a people by playing as it or by meeting one of its heroes in battle. The second part of the entry, "A hundred years ago", opens once you have won the finale campaign **The Song of the Stones**.
+- **Characters** and **Creatures:** heroes and units, with a quote and a story. An entry opens when the character stands on the arena with you, on your side or across the field.
+
+A dot by an entry means you have not read it yet. The Chronicle is saved in this browser, and it also counts the campaign scenarios you won before it existed.
+
+**Quotes and exchanges.** Every unit and every artifact has a quote of its own: under the large card of a unit and in an artifact's window (right mouse button). When two heroes meet, they exchange a sentence at the start of the battle, depending on who is facing whom. The bubbles go away by themselves and do not block clicks.
 
 ## Roguelike Run
 @words: roguelike run, run of the day, roguelike, relics, eight battles, one life, boss, black dragon, choice of hero, random faction, ranking of the day, mana crystal, mana spring, spare book, master's chest

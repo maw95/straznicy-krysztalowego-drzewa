@@ -11,7 +11,7 @@ register({
   "Dzielna Kaczka nie wie, że jest za mała na bohaterkę, i dzięki temu nią jest. Zawsze maszeruje na przedzie, a jej kwakanie słychać aż po drugiej stronie rzeki.":
     "The Brave Duck does not know she is too small to be a hero, and so she is one. She always marches in front, and her quacking carries across the river.",
   "Srebrna Wilczyca poluje tylko przy świetle księżyca i nigdy nie zostawia swojej watahy. Jej wycie jest dla Przymierza sygnałem, że noc jest bezpieczna.":
-    "The Silver She-Wolf hunts only by moonlight and never leaves her pack. To the Dawn Alliance her howl means the night is safe.",
+    "The Silver She-Wolf hunts only by moonlight and never leaves her pack. To the Dawn Covenant her howl means the night is safe.",
   "Jaromir Setna Próba urodził się bez magii i dziewięćdziesiąt dziewięć razy oblał próbę do straży Drzewa. Przydomek miał być złośliwy, ale on nosi go z dumą i nadal ćwiczy co rano.":
     "Jaromir Hundredth-Try was born without magic and failed the trial for the Tree's guard ninety-nine times. The nickname was meant to sting, but he wears it with pride and still trains every morning.",
   "Kalina Cicha Cięciwa zna każdą ścieżkę w lesie i każdą, której w nim jeszcze nie ma. Jej strzały trafiają tam, gdzie wróg dopiero zamierza stanąć.":

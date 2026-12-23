@@ -13499,7 +13499,8 @@
       "id": "mapa_swiata",
       "pliki": [
         "docs/grafika/mapa_swiata.webp",
-        "docs/grafika/mapa_swiata_herby.webp"
+        "docs/grafika/mapa_swiata_herby.webp",
+        "public/assets/ui/kronika/mapa.webp"
       ],
       "typ": "ilustracja mapy świata (dokumentacja): granice, herby i znaczniki miejsc malowane przez model ze szkicu wzorcowego; nazwy fontem Eagle Lake nakładane skryptem",
       "narzedzie": "Scenario (plan Starter) + scripts/assets/mapa_swiata.py (szkic wzorcowy z meandrującymi rzekami, granicami, herbami z public/assets/cards/crests i znacznikami; napisy)",

@@ -1,5 +1,6 @@
 // In-game rules reference: summary of the rules, all unit cards, all treasure cards, shortcuts.
 
+import { ARTIFACT_QUOTES } from '../content/quotes';
 import { StatText, RuleText } from './markers';
 import { lazy, Suspense, useContext, useState } from 'react';
 import { FACTION_NAMES, GUARDIANS, ITEMS, type FactionId, type ItemKind } from '../engine/data';
@@ -209,6 +210,7 @@ export function RulesDialog({ onClose }: { onClose: () => void }) {
                     <div style={{ fontSize: 16, lineHeight: 1.3 }}>
                       <b>{a.name}</b> <span className={`rarity r${a.rarity}`}>{RARITY_NAMES[a.rarity]}</span>
                       <div><RuleText text={a.text} /></div>
+                      {ARTIFACT_QUOTES[a.id] && <i className="lore-quote">{ARTIFACT_QUOTES[a.id]}</i>}
                     </div>
                   </div>
                 ))}

@@ -46,7 +46,7 @@ export const PLAYER_NAME_MAX = 16;
 /** The pages of the menu: the first choice, the mode, where to play, the new-game wizard, the saved games, the seats at the table. */
 type Step = 'home' | 'mode' | 'where' | 'wizard' | 'load' | 'table' | 'campaign' | 'expedition' | 'training';
 
-export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosave, onRules, onTesters, onStats, onIntro, onChangelog, onCredits, onNovel, start }: { /** The page the menu opens on (the list of trainings, after one of them); missing = the first page. */ start?: 'training'; session: boolean; online: { label: string; title: string }; onOnline: (intent: 'new' | 'load', table?: { mode: Mode; digital: boolean }) => void; onStart: (s: SetupOptions) => void; onLoad: (s: SaveFile) => void; autosave: SaveFile | null; onRules: () => void; onTesters: () => void; onStats: () => void; onIntro: () => void; onChangelog: () => void; onCredits: () => void; onNovel: () => void }) {
+export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosave, onRules, onTesters, onStats, onIntro, onChangelog, onCredits, onNovel, onChronicle, chronicleNews = 0, start }: { /** The page the menu opens on (the list of trainings, after one of them); missing = the first page. */ start?: 'training'; session: boolean; online: { label: string; title: string }; onOnline: (intent: 'new' | 'load', table?: { mode: Mode; digital: boolean }) => void; onStart: (s: SetupOptions) => void; onLoad: (s: SaveFile) => void; autosave: SaveFile | null; onRules: () => void; onTesters: () => void; onStats: () => void; onIntro: () => void; onChangelog: () => void; onCredits: () => void; onNovel: () => void; onChronicle: () => void; /** Chronicle entries opened and not read yet. */ chronicleNews?: number }) {
   const cover = useCoverArt();
   // Both read and replay saved games: once per visit to the menu, not on every hover and keystroke.
   const stats = useMemo(journalStats, []);
@@ -255,6 +255,9 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
       <button className="btn plate parch" style={{ padding: '6px 14px', fontSize: 16 }} onClick={onRules}>Zasady i karty</button>
       <button className="btn plate parch" style={{ padding: '6px 14px', fontSize: 16 }} onClick={onIntro}>Wprowadzenie</button>
       <button className="btn plate parch" style={{ padding: '6px 14px', fontSize: 16 }} onClick={onNovel} data-novel-open>Powieść</button>
+      <button className="btn plate parch" style={{ padding: '6px 14px', fontSize: 16 }} onClick={onChronicle} data-chronicle-open title={chronicleNews ? `Nowe wpisy: ${chronicleNews}` : 'Ludy, postacie i miejsca, które już znasz'}>
+        <span>Kronika</span>{chronicleNews > 0 && <b className="chron-count">{chronicleNews}</b>}
+      </button>
       <button className="btn plate parch btn-testers" style={{ padding: '6px 14px', fontSize: 16 }} onClick={onTesters} title="Informacje dla testerów, statystyki i uwagi dla twórcy">Dla testerów</button>
     </div>
   );

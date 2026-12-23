@@ -96,6 +96,9 @@ const campaignTo = async (p: Page, id?: string, orders?: boolean) => {
   await p.locator('[data-scenario-intro]').waitFor();
 };
 
+/** A Chronicle of a player who has met half of the world. */
+const fillChronicle = (p: Page) => p.evaluate(() => localStorage.setItem('skd-chronicle', JSON.stringify(['people:dawn', 'people:horde', 'secrets', 'unit:goldDragon', 'unit:blackDragon', 'unit:braveDuck', 'place:crown', 'place:source', 'place:circle', 'place:glacier'])));
+
 const SCREENS: Screen[] = [
   { id: 'menu', query: '', views: [...LANDSCAPE, 'telefon'] },
   { id: 'kreator-tryby', query: '', go: async (p) => { await p.locator('[data-new-game]').click(); await p.locator('[data-wizard-page="mode"]').waitFor(); } },
@@ -103,6 +106,9 @@ const SCREENS: Screen[] = [
   { id: 'kampania-opis', query: 'allFactions=1', go: async (p) => { await campaignTo(p, 'korzenie-switu'); }, views: [...LANDSCAPE, 'telefon'] },
   { id: 'kampania-rozkazy', query: 'allFactions=1', go: async (p) => { await campaignTo(p, 'korzenie-switu', true); }, views: [...LANDSCAPE, 'telefon'] },
   { id: 'powiesc', query: '', go: async (p) => { await p.locator('[data-novel-open], button:has-text("Powieść")').first().click(); await p.waitForTimeout(500); } },
+  { id: 'kronika', query: '', go: async (p) => { await fillChronicle(p); await p.locator('[data-chronicle-open]').click(); await p.waitForTimeout(700); }, views: [...LANDSCAPE, 'telefon'] },
+  { id: 'kronika-lud', query: '', go: async (p) => { await fillChronicle(p); await p.locator('[data-chronicle-open]').click(); await p.locator('[data-chron-tab="peoples"]').click(); await p.locator('[data-chron-entry="people:horde"]').click(); await p.waitForTimeout(400); }, views: [...LANDSCAPE, 'telefon'] },
+  { id: 'kronika-postacie', query: '', go: async (p) => { await fillChronicle(p); await p.locator('[data-chronicle-open]').click(); await p.locator('[data-chron-tab="heroes"]').click(); await p.waitForTimeout(500); }, views: [...LANDSCAPE, 'telefon'] },
   { id: 'kreator-gdzie', query: '', go: async (p) => { await wizardTo(p, 'where'); } },
   { id: 'kreator-poziom', query: '', go: async (p) => { await wizardTo(p, 'tier'); } },
   { id: 'kreator-cel', query: '', go: async (p) => { await wizardTo(p, 'objective'); } },

@@ -2,6 +2,7 @@
 // every screen has, and the small game dialogs (confirm, "since your last turn", a found treasure,
 // a card, the options) and the end-of-game effects.
 
+import { UNIT_QUOTES } from '../content/quotes';
 import { StatText } from './markers';
 import { InstallHint } from './InstallHint';
 import { LanguageSwitch } from './LanguageSwitch';
@@ -214,6 +215,7 @@ export function CardDialog({ card, onClose }: { card: string | null; onClose: ()
       {card && (
         <div onClick={onClose}>
           {card.startsWith('item:') ? <TreasureCard kind={card.slice(5) as ItemKind} width={Math.min(360, window.innerWidth - 40)} /> : <UnitCard unitId={card} width={Math.min(360, window.innerWidth - 40)} />}
+          {UNIT_QUOTES[card] && <blockquote className="lore-quote on-dark" data-unit-quote>{UNIT_QUOTES[card]}</blockquote>}
         </div>
       )}
     </Modal>

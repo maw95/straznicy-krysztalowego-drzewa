@@ -1,6 +1,7 @@
 // Hero growth on the screen (digital ruleset, "Wyprawa"): the level and experience bar, the skills as cards with icons, the five
 // gear slots laid out like a hero's sheet (helmet on top, weapon - armour - shield, boots below), the hero sheet itself, and the notices that tell the player what just happened (experience gained, an artifact found).
 
+import { ARTIFACT_QUOTES } from '../content/quotes';
 import { RuleText, StatText } from './markers';
 import { heroLabel } from '../engine/realm';
 import { useContext, useState } from 'react';
@@ -38,6 +39,7 @@ function artifactDetails(art: ArtifactDef, scale: [number, number]) {
         <span style={{ color: '#6B4A22' }}>{SLOT_NAMES[art.slot]} · {RARITY_NAMES[art.rarity]}</span>
         <StatText text={scaleText(art.text, scale[0], scale[1])} />
         {set && <span style={{ color: '#6B4A22' }}>Zestaw: <b>{set.name}</b>. <StatText text={set.bonusText} /></span>}
+        {ARTIFACT_QUOTES[art.id] && <i className="lore-quote">{ARTIFACT_QUOTES[art.id]}</i>}
       </div>
     </div>
   );
@@ -334,6 +336,7 @@ export function ArtifactFound({ event, faction }: { event: Extract<LogEvent, { t
           Artefakt · {SLOT_NAMES[art.slot]} · <span className={`rarity r${art.rarity}`}>{RARITY_NAMES[art.rarity]}</span>
         </div>
         <div className="skill-card-text"><RuleText text={art.text} /></div>
+        {ARTIFACT_QUOTES[art.id] && <i className="lore-quote">{ARTIFACT_QUOTES[art.id]}</i>}
       </div>
       <div style={{ fontSize: 18 }}>
         <b>{UNITS[event.heroId].name}</b> — {event.source}.

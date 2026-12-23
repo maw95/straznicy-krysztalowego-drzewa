@@ -48,6 +48,8 @@ import { readAutosave, replay, saveNamed, writeAutosave, type BugReport, type Sa
 import { BugReportDialog } from './BugReportDialog';
 import { TesterDialog } from './TesterDialog';
 import { isTestRun, recordGame } from './journal';
+import { BattleBanter } from './BattleBanter';
+import { discover, entriesIn, unreadCount } from './chronicle';
 import { testGameFromUrl } from './testGame';
 import { useGameAudio, useMusicTheme } from './useGameAudio';
 import { BattleSummary } from './BattleSummary';
@@ -72,6 +74,7 @@ import { useOnline } from '../online/useOnline';
 
 // The novel (~170 kB of text) is a file of its own, fetched when it is opened.
 const NovelDialog = lazy(() => import('./NovelDialog').then((m) => ({ default: m.NovelDialog })));
+const ChronicleDialog = lazy(() => import('./ChronicleDialog').then((m) => ({ default: m.ChronicleDialog })));
 
 /** Milliseconds between two bot moves at each pace. */
 const SPEEDS: Record<BotSpeed, number> = { wolno: 900, normalnie: 450, szybko: 120 };
@@ -98,6 +101,7 @@ export function App() {
   const [showChangelog, setShowChangelog] = useState(false);
   const [showCredits, setShowCredits] = useState(false);
   const [showNovel, setShowNovel] = useState(false);
+  const [showChronicle, setShowChronicle] = useState(false);
   /** Arena draft at one screen: the side whose cards were last uncovered. */
   const [draftRevealed, setDraftRevealed] = useState<TeamId | null>(null);
   /** The Free Companies at a shared screen: the side that uncovered the deployment (its Sidła) and whether its own traps are peeked at now. */
@@ -685,6 +689,14 @@ export function App() {
     const training = game ? trainingOf(game.setup) : null;
     if (game?.phase === 'over' && training && game.winner === 'dawn') markTrained(training.id);
   }, [game?.phase, game?.winner]);
+  // The Chronicle: the peoples, heroes and creatures this player has now met (what the player may see, so nothing hidden is given away).
+  const met = game?.battle ? `${game.battle.mapHex}:${game.battle.attackerHero}:${game.battle.stage}:${Object.keys(game.battle.units).length}` : '';
+  useEffect(() => {
+    if (!game || isTestRun()) return;
+    const mine = isOnline ? humans.map((p) => p.faction) : game.players.filter(atThisScreen).map((p) => p.faction);
+    discover(entriesIn(redactHidden(game, mine), mine));
+  }, [game?.setup.seed, game?.phase, met]);
+  const chronicleNews = useMemo(() => (game || showChronicle ? 0 : unreadCount()), [game === null, showChronicle]);
   const endSound = useRef<string | null>(null);
   useEffect(() => {
     if (!game || game.phase !== 'over' || held || reportPending) return;
@@ -808,6 +820,7 @@ export function App() {
         [showChangelog, () => setShowChangelog(false)],
         [showCredits, () => setShowCredits(false)],
         [showNovel, () => setShowNovel(false)],
+        [showChronicle, () => setShowChronicle(false)],
         [showTesters, () => setShowTesters(false)],
         [showChat, () => setShowChat(false)],
       ];
@@ -815,7 +828,7 @@ export function App() {
       top?.[1]();
       return Boolean(top);
     },
-    anyOpen: Boolean(confirm || card || eliminations.length || found || storyNews.length || artifactNews.length || showLog || showDebug || showRules || showReport || summary !== null || showStats || showChangelog || showCredits || showNovel || showTesters || showChat),
+    anyOpen: Boolean(confirm || card || eliminations.length || found || storyNews.length || artifactNews.length || showLog || showDebug || showRules || showReport || summary !== null || showStats || showChangelog || showCredits || showNovel || showChronicle || showTesters || showChat),
     undo,
     fastForward,
     humanAction,
@@ -904,7 +917,7 @@ export function App() {
             setPlaysOffline(false);
             setOnlineScreen(true);
           }}
-          onStart={start} onLoad={load} autosave={menuAutosave} onRules={() => setShowRules(true)} onTesters={() => setShowTesters(true)} onStats={() => setShowStats(true)} onIntro={() => setShowIntro(true)} onChangelog={() => setShowChangelog(true)} onCredits={() => setShowCredits(true)} onNovel={() => setShowNovel(true)} />
+          onStart={start} onLoad={load} autosave={menuAutosave} onRules={() => setShowRules(true)} onTesters={() => setShowTesters(true)} onStats={() => setShowStats(true)} onIntro={() => setShowIntro(true)} onChangelog={() => setShowChangelog(true)} onCredits={() => setShowCredits(true)} onNovel={() => setShowNovel(true)} onChronicle={() => setShowChronicle(true)} chronicleNews={chronicleNews} />
         )}
         {overlay}
         <Modal open={showTesters} onClose={() => setShowTesters(false)}>
@@ -915,6 +928,9 @@ export function App() {
         </Modal>
         <Modal open={showNovel} onClose={() => setShowNovel(false)}>
           {showNovel && <Suspense fallback={null}><NovelDialog onClose={() => setShowNovel(false)} /></Suspense>}
+        </Modal>
+        <Modal open={showChronicle} onClose={() => setShowChronicle(false)}>
+          {showChronicle && <Suspense fallback={null}><ChronicleDialog onClose={() => setShowChronicle(false)} /></Suspense>}
         </Modal>
         <Modal open={showCredits} onClose={() => setShowCredits(false)}>
           {showCredits && <CreditsDialog onClose={() => setShowCredits(false)} />}
@@ -1075,7 +1091,10 @@ export function App() {
       {arenaPrep ? (
         <ArenaPrep state={game} />
       ) : (arenaShown && !arenaShown.battle?.duel) || (!arenaShown && game.phase === 'battle' && !foreign && b && !b.duel && b.stage !== 'select') ? (
-        <BattleView state={battleShown} attack={held?.attack ?? null} canAct={humanTurn && !arenaShown} onAction={dispatch} onShowCard={setCard} footer={footer} />
+        <>
+          <BattleView state={battleShown} attack={held?.attack ?? null} canAct={humanTurn && !arenaShown} onAction={dispatch} onShowCard={setCard} footer={footer} />
+          {battleShown.battle && <BattleBanter key={`${game.setup.seed}:${battleShown.battle.mapHex}:${battleShown.battle.attackerHero}:${battleShown.battle.defenderHero}`} battle={battleShown.battle} />}
+        </>
       ) : (
         <AdventureView state={mapShown!} loot={lootFloats} mapFx={mapFxs} hintHex={hintNow?.hex ?? (coachTarget && 'hex' in coachTarget ? coachTarget.hex : null)} viewer={viewer} canAct={humanTurn && game.phase === 'adventure' && !steps.length && !reportPending} onAction={humanAction} onPath={walk} onShowCard={setCard} onSettlementRace={setTownRace} footer={adventureFooter} />
       )}
