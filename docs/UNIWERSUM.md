@@ -104,7 +104,7 @@ pamięta Wędrówkę, ale nie pamięta, że chodziło na Zjazd.
 ## 6. Zerwany Zjazd (sto lat temu)
 
 1. **List.** Gospodarzem było Przymierze; dziesięć zaproszeń miało pieczęć liścia. Dziewięć doszło. Posłaniec z plakietką numer siedem
-   doszedł z listem dla Hordy do skraju popiołu. Przy drodze siedziała cała wataha: czekała na list. Posłaniec przestraszył się wilków,
+   doszedł z listem dla Hordy do skraju popiołu. Przy drodze siedziała cała wataha: czekała na list. Posłaniec przestraszył się wilkołaków,
    zawrócił „żeby pójść jutro” i nie zdążył. Wataha czekała jeszcze dzień, a potem uznała, że ją pominięto. Przy Żarze nie stanął żaden
    świadek.
 2. **Ciemne ognisko.** Na Koronie zebrało się dziewięć ludów. Na horyzoncie zapłonęło dziewięć ognisk; na zachodzie, nad Żarem, było

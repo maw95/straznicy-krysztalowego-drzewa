@@ -45,9 +45,9 @@ Zimą Karczma Pod Sową pachnie mokrym futrem, piwem i cudzymi tajemnicami. Stoi
 drogi z popielnych równin, z pustyni, ze stepu i z przełęczy, i dlatego wszyscy prędzej czy później przez nią przechodzą. Tego wieczoru
 pachniała jeszcze strachem, ale małym, takim na dwoje dzieci.
 
-Siedziały za beczkami, tam gdzie Ruda Atamanka trzyma kiszone ogórki. Jedno było wilczęciem: szare, chude, z uszami za dużymi na resztę.
-Drugie było źrebięciem jednorożca, z guzkiem na czole zamiast rogu i kopytkami, które jeszcze nie umiały chodzić cicho. Uciekły z dwóch
-obozów, które stały naprzeciw siebie po dwóch stronach Wielkiej Rzeki i szykowały się do wojny. Każde z nich powinno było bać się
+Siedziały za beczkami, tam gdzie Ruda Atamanka trzyma kiszone ogórki. Jedno było wilczęciem, czyli małym wilkołakiem: szare, chude, z uszami za
+dużymi na resztę. Drugie było źrebięciem jednorożca, z guzkiem na czole zamiast rogu i kopytkami, które jeszcze nie umiały chodzić cicho. Uciekły
+z dwóch obozów, które stały naprzeciw siebie po dwóch stronach Wielkiej Rzeki i szykowały się do wojny. Każde z nich powinno było bać się
 drugiego. Nikt im tego jeszcze nie zdążył porządnie wytłumaczyć, a one najwyraźniej nie zamierzały czekać, aż ktoś spróbuje.
 
 Powinnam była je odprowadzić. Taki był plan. Ale wilczę wychyliło się zza beczki, popatrzyło na mnie i zapytało:
@@ -148,10 +148,10 @@ A w sercu pnia zbierała się żywica, złota i gęsta. Nazwano ją Łzą Drzewa
 dopełnia wiadro, które w nim stoi. To był zapas na złe czasy. Złe czasy przyszły, ale o tym później.
 
 Wokół Reliktów zamieszkały ludy. Nie wyrosły z Iskry, po prostu przyszły tam, gdzie było ciepło i woda. Na wschodnich zboczach Korony, przy
-Drzewie, zamieszkały elfy, jednorożce, niedźwiedzie i druidzi: to Przymierze Świtu. Przy Żarze, w lasach, które wtedy jeszcze rosły na
-zachodzie, zamieszkały wilki, ogry i gobliny. W Górze przy Kuźni zamieszkały krasnoludy, przy Perle trytoni i syreny, na stepie, przy Kamieniu
-Deszczu, Dzikie Stado: tury, antylopy, satyrowie. Na północy, przy Sercu Lodowca, osiadł Dwór Wiecznego Szronu, na pustyni przy Lampie
-Cesarstwo, na kurhanach przy Płomieniu umarli, którzy nie chcieli jeszcze odejść, a w grzybni pod Puszczą, przy Mateczniku, Rój.
+Drzewie, zamieszkały elfy, jednorożce, niedźwiedzie i druidzi: to Przymierze Świtu. Przy Żarze, w lasach, które wtedy jeszcze rosły na zachodzie,
+zamieszkały wilkołaki, ogry i gobliny. W Górze przy Kuźni zamieszkały krasnoludy, przy Perle trytoni i syreny, na stepie, przy Kamieniu Deszczu,
+Dzikie Stado: tury, antylopy, satyrowie. Na północy, przy Sercu Lodowca, osiadł Dwór Wiecznego Szronu, na pustyni przy Lampie Cesarstwo, na
+kurhanach przy Płomieniu umarli, którzy nie chcieli jeszcze odejść, a w grzybni pod Puszczą, przy Mateczniku, Rój.
 
 Nad Drzewem od czasów, kiedy wyrastały z niego pierwsze liście, czuwał Złoty Smok. Jego brat, Czarny Smok, wybrał wulkan i Żar. Ktoś musiał
 pilnować ognia, którego nikt nie kocha, a Czarny Smok nigdy nie lubił być kochany. Tak przynajmniej mówił.
@@ -163,12 +163,12 @@ głębsze kuźnie, trytoni budowali miasta z koralu, i każdy zużywał trochę 
 rzecz o świetle: płynie tam, gdzie się go najwięcej zużywa. Więc każdy, kto zużywał więcej, dostawał więcej, a im więcej dostawał, tym
 więcej mógł zużyć. Ci, którzy zużywali mało, zaczęli wysychać.
 
-Tysiąc lat temu zabrakło. Tę wojnę nazywa się dziś Wielkim Pragnieniem i nikt nie lubi o niej opowiadać, bo wszyscy wypadają w niej źle.
-Ludy pierwszy raz walczyły ze sobą o światło. Każdy wołał je do siebie najmocniej, jak umiał, a korzenie nie wiedziały, kogo słuchać.
-Morze, wołane przez wszystkich naraz, wylało i zatopiło największe miasto Bractwa Przypływu razem z Wielką Biblioteką, w której spisano
-wszystko, co wtedy wiedziano. Las, w którym mieszkali przodkowie Hordy, wysechł i spłonął w jedną noc, a wilki, ogry i gobliny uciekły pod
-sam wulkan, na czarną, ciepłą ziemię przy Żarze. Ta ziemia grzała, ale niewiele rodziła. Od tamtej pory reszta świata nazywa ich Hordą
-i mówi o nich „ci z popiołu”, i nie jest to komplement.
+Tysiąc lat temu zabrakło. Tę wojnę nazywa się dziś Wielkim Pragnieniem i nikt nie lubi o niej opowiadać, bo wszyscy wypadają w niej źle. Ludy
+pierwszy raz walczyły ze sobą o światło. Każdy wołał je do siebie najmocniej, jak umiał, a korzenie nie wiedziały, kogo słuchać. Morze, wołane
+przez wszystkich naraz, wylało i zatopiło największe miasto Bractwa Przypływu razem z Wielką Biblioteką, w której spisano wszystko, co wtedy
+wiedziano. Las, w którym mieszkali przodkowie Hordy, wysechł i spłonął w jedną noc, a wilkołaki, ogry i gobliny uciekły pod sam wulkan, na
+czarną, ciepłą ziemię przy Żarze. Ta ziemia grzała, ale niewiele rodziła. Od tamtej pory reszta świata nazywa ich Hordą i mówi o nich „ci z
+popiołu”, i nie jest to komplement.
 
 A druidzi Przymierza zrobili wtedy rzecz, o której ich kroniki milczą przez tysiąc lat. Ich gaje schły, Drzewo traciło liście, a druidom
 brakowało zimna i wody. Na dalekiej północy, w lodowym tronie Dworu Wiecznego Szronu, biło Serce Lodowca. Druidzi przyszli nocą, wyjęli
@@ -275,10 +275,10 @@ Sto lat temu dzwon na kurhanach zabił jak zawsze. Gospodarzem było tym razem P
 w kształcie liścia. Posłańcy wyruszyli. Dziewięć zaproszeń doszło.
 
 Dziesiąte, dla Hordy, niósł posłaniec z plakietką numer siedem. Doszedł z nim do skraju popiołu, tam, gdzie droga schodzi z Rozstajów na
-zachodnie równiny. I zobaczył przy drodze wilki. Całą watahę: siedziały w rzędzie na poboczu, duże, szare i milczące. Czekały na list,
-bo wiedziały, że to już czas, tylko nie wiedziały, którego dnia. Ale posłaniec tego nie wiedział. Zobaczył wilki, które na niego patrzą,
-i bał się. Zawrócił do gospody, „żeby pójść jutro, w dzień, kiedy będzie odważniej”. Jutro zrobiło się jeszcze jutro. Kiedy wreszcie zebrał
-się na odwagę, było za późno.
+zachodnie równiny. I zobaczył przy drodze wilkołaki. Całą watahę: siedziały w rzędzie na poboczu, wielkie, szare i milczące. Czekały na list, bo
+wiedziały, że to już czas, tylko nie wiedziały, którego dnia. Ale posłaniec tego nie wiedział. Zobaczył wilkołaki, które na niego patrzą, i bał
+się. Zawrócił do gospody i obiecał sobie, że pójdzie nazajutrz, za dnia, kiedy będzie miał więcej odwagi. Nazajutrz obiecał sobie to samo, i
+następnego dnia też. Kiedy wreszcie się przemógł, było za późno.
 
 Wataha czekała przy drodze jeszcze dzień. Potem jeszcze jeden. Potem przestała czekać i uznała, że ją pominięto. Nie wiem, czy wy byście
 uznali inaczej.
@@ -287,31 +287,32 @@ Na Koronie zebrało się dziewięć ludów. W najdłuższą noc goście stanęli
 na wschodzie nad gajami, na południu nad Górą i nad stepem, nad pustynią, nad morzem, na północy, pod ziemią w Puszczy przez szczelinę
 w skale. Dziewięć ognisk. Na zachodzie, tam, gdzie leży Żar, było ciemno.
 
-Przy Żarze nie stał żaden posłaniec, bo numer siedem siedział w gospodzie i się wstydził. Posłańcy na Koronie myśleli, że stoi tam, gdzie
-powinien, więc nikt nie powiedział: „Czekajcie, może nasz człowiek nie doszedł”. W Kaplicy Gości, przy pustym wierszu „Horda”, bibliotekarz
-Umarłych, Lisz, który pilnował Księgi, dopisał drobnym, starannym pismem: „Zaproszeni. Nie odpowiedzieli”. Wyglądało to jak urzędowa
-notatka. Było kłamstwem, bo Lisz wiedział tylko tyle, że Horda nie przyszła. Dlaczego to napisał, dowiecie się pod koniec.
+Przy Żarze nie stał żaden posłaniec, bo numer siedem siedział w gospodzie z listem w torbie i ze wstydu nie śmiał nikomu spojrzeć w oczy.
+Posłańcy na Koronie myśleli, że stoi tam, gdzie powinien, więc nikt nie powiedział: „Czekajcie, może nasz człowiek nie doszedł”. W Kaplicy Gości,
+przy pustym wierszu „Horda”, bibliotekarz Umarłych, Lisz, który pilnował Księgi, dopisał drobnym, starannym pismem: „Zaproszeni. Nie
+odpowiedzieli”. Wyglądało to jak urzędowa notatka. Było kłamstwem, bo Lisz wiedział tylko tyle, że Horda nie przyszła. Dlaczego to napisał,
+dowiecie się pod koniec.
 
-Ciemne ognisko wszyscy odczytali tak samo. Skoro nad Żarem nie zapłonął ogień, to znaczy, że Horda nie zgasiła swojego. Czyli nie chce
-oddawać. Czyli chce oszukać. Nikt tego nie powiedział od razu wprost, bo to nie wypadało, ale wszyscy to pomyśleli, a potem zaczęli mówić
-naokoło. Krasnolud przypomniał, że w Wielkim Pragnieniu Horda pierwsza paliła cudze lasy. Ktoś z Bractwa dodał, że ogień w wulkanie i tak
-płonie zawsze, więc może Horda w ogóle nie umie zgasić. Ktoś z Cesarstwa zapytał bardzo uprzejmie, czy na pewno wszyscy chcą śpiewać
-z ludem, który nawet nie odpowiada na listy. I w końcu ktoś, nie pamięta się już kto, powiedział na głos to, co myśleli wszyscy:
-„Z tymi z popiołu zawsze tak było. Oni palą, a my płacimy”.
+Ciemne ognisko wszyscy odczytali tak samo. Skoro nad Żarem nie zapłonął ogień, to znaczy, że Horda nie zgasiła swojego. Czyli nie chce oddawać.
+Czyli chce oszukać. Nikt tego nie powiedział od razu wprost, bo to nie wypadało, ale wszyscy to pomyśleli, a potem zaczęli mówić naokoło.
+Krasnolud przypomniał, że w Wielkim Pragnieniu Horda pierwsza paliła cudze lasy. Ktoś z Bractwa dodał, że ogień w wulkanie i tak płonie zawsze,
+więc może Horda w ogóle nie umie zgasić. Ktoś z Cesarstwa zapytał bardzo uprzejmie, czy na pewno wszyscy chcą śpiewać z ludem, który nawet nie
+odpowiada na listy. I w końcu ktoś, nie pamięta się już kto, powiedział na głos to, co myśleli wszyscy: „Z tymi z popiołu zawsze tak było. Oni
+palą, a my za to płacimy”.
 
-Przymierze jako gospodarz zaproponowało śpiewać bez Hordy. Mówili rozsądnie, jak zawsze: najdłuższa noc jest jedna, następna dopiero za rok,
-a Zjazd za sto lat, nie można czekać. Relikt Hordy zostanie po prostu zamknięty na tę noc, nic nie odda i nic nie dostanie, „więc Horda nic nie
-straci”. Nikt nie powiedział na głos, że Żar był tego stulecia najsłabszy ze wszystkich i najbardziej potrzebował dostać.
+Przymierze jako gospodarz zaproponowało śpiewać bez Hordy. Mówili rozsądnie, jak zawsze: najdłuższa noc jest jedna, następna dopiero za rok, a
+Zjazd za sto lat, nie można czekać. Relikt Hordy zostanie po prostu zamknięty na tę noc, nic nie odda i nic nie dostanie, „więc Horda nic nie
+straci”. Nikt nie powiedział na głos, że Żar był tego stulecia najsłabszy ze wszystkich i najbardziej potrzebował dostać światło.
 
-Wtedy wstała starszyzna Stada. Stado miało tego roku wyschnięte rzeki i wiedziało lepiej niż ktokolwiek, co znaczy zostać na sto lat bez
-swojej części. Starsza krowa, najstarsza na stepie, powiedziała, że trzeba posłać kogoś na zachód i zapytać, zanim się kogoś osądzi.
-Odpowiedziano jej, że nie ma czasu, że do Żaru jest daleko, że noc jest jedna. Starszyzna stała jeszcze chwilę. Potem stara krowa powiedziała:
-„Stado nie zostawia nikogo na szlaku”, odwróciła się i wyszła z Kręgu, a za nią reszta starszyzny. Była pewna, że bez zwrotki Stada inni
-nie zaczną i będą musieli zaczekać.
+Wtedy wstała starszyzna Stada. Stado miało tego roku wyschnięte rzeki i wiedziało lepiej niż ktokolwiek, co znaczy zostać na sto lat bez swojej
+części. Siwa turzyca, najstarsza na stepie, powiedziała, że trzeba posłać kogoś na zachód i zapytać, zanim się kogoś osądzi. Odpowiedziano jej,
+że nie ma czasu, że do Żaru jest daleko, że noc jest jedna. Starszyzna stała jeszcze chwilę. Potem stara turzyca powiedziała: „Stado nie zostawia
+nikogo na szlaku”, odwróciła się i wyszła z Kręgu, a za nią reszta starszyzny. Była pewna, że bez zwrotki Stada inni nie zaczną i będą musieli
+zaczekać.
 
 Nie zaczekali. Zaczęli śpiewać bez Stada i bez Hordy.
 
-– To źle zrobiła ta krowa? – zapytało źrebię. – Przecież miała rację.
+– To źle zrobiła ta turzyca? – zapytało źrebię. – Przecież miała rację.
 
 – Miała rację i źle zrobiła – powiedziałam. – Tak też bywa, i to częściej, niż byście chcieli. Gdyby została i kłóciła się dalej, może
 ktoś by ustąpił. Odeszła i zabrała ze sobą swoją zwrotkę. Starszyzna wstydziła się potem tej nocy tak bardzo, że nigdy nie nauczyła młodych
@@ -319,10 +320,10 @@ słów. Zwrotkę śpiewa się tylko na Zjeździe, a Zjazdów już nie było. Kie
 
 Siedem ludów zaśpiewało. I tu dochodzimy do piątego sposobu, tego najsprytniejszego.
 
-Żelazny Klan przez całe stulecie zużył najwięcej ze wszystkich. Kuźnie płonęły dzień i noc, mechanizmy chodziły po halach, a światło
-płynęło do Góry z całego świata. Na Zjeździe Klan musiałby więc oddać najwięcej. Krasnoludy to policzyły, zważyły i zapisały. A potem,
-jeszcze przed Zjazdem, wykuły Kolosa: olbrzyma z brązu i kamienia, pustego w środku jak skarbiec. Przelały do niego nadwyżkę Kuźni, uśpiły
-go w głębinach Góry na wielkim łożu z łańcuchami i przyszły na Koronę z wygaszoną Kuźnią i bardzo uczciwymi twarzami.
+Żelazny Klan przez całe stulecie zużył najwięcej ze wszystkich. Kuźnie płonęły dzień i noc, mechanizmy chodziły po halach, a światło płynęło do
+Góry z całego świata. Na Zjeździe Klan musiałby więc oddać najwięcej. Krasnoludy to policzyły, zważyły i zapisały. A potem, jeszcze przed
+Zjazdem, wykuły Kolosa: olbrzyma z brązu i kamienia, pustego w środku jak skarbiec. Przelały do niego nadwyżkę światła, uśpiły go w głębinach
+Góry na wielkim łożu z łańcuchami i przyszły na Koronę z wygaszoną Kuźnią i bardzo uczciwymi twarzami.
 
 Pamiętacie czwartą rzecz o świetle: zamknięte nie płynie. Pieśń go nie widziała. Wyglądało na to, że Góra jest biedna, więc w czasie pieśni
 światło popłynęło do Kuźni, zamiast z niej. Pieśń się przechyliła. Drzewo, które było najpełniejsze, oddało za dużo. Ludzie z Przymierza
@@ -334,15 +335,18 @@ z Korony w milczeniu, każdy swoją drogą.
 
 I wtedy każdy lud zrobił jedną rzecz, której potem się wstydził albo powinien był się wstydzić.
 
-Druidzi Przymierza mogli zejść do Góry i zapytać krasnoludy, co schowały. Nie zeszli. Uznali, że jeśli Klan schował światło, żeby go nie
-oddać, to Klan też go nie dostanie z powrotem. Rzucili na Kolosa klątwę snu, żeby krasnoludy nigdy nie zdołały go obudzić i wyjąć swojego
-skarbu. Skoro nie nam, to nikomu. Klątwa nie trzyma się sama, trzeba ją czymś karmić, więc druidzi postawili w swoim świątynnym lesie czarny
-kamień, Kamień Klątw. To był ołtarz. Pił cienką nić światła z korzenia Drzewa i tą nicią, pod ziemią, przez korzenie, trzymał Kolosa we śnie.
-Przez sto lat druidzi karmili więc swoją urazę światłem własnego Drzewa i nawet o tym nie myśleli, bo nić była bardzo cienka.
+Druidzi Przymierza mogli zejść do Góry i zapytać krasnoludy, co schowały. Nie zeszli. Uznali, że jeśli Klan schował światło, żeby go nie oddać,
+to Klan też go nie dostanie z powrotem. Rzucili na Kolosa klątwę snu, żeby krasnoludy nigdy nie zdołały go obudzić i wyjąć swojego skarbu. Skoro
+my nie możemy mieć tego światła, pomyśleli, to oni też nie powinni. Klątwa nie trzyma się sama, trzeba ją czymś karmić, więc druidzi postawili w
+swoim świątynnym lesie czarny kamień, Kamień Klątw. To był ołtarz. Pił cienką nić światła z korzenia Drzewa i tą nicią, pod ziemią, przez
+korzenie, trzymał Kolosa we śnie. Przez sto lat druidzi karmili więc swoją urazę światłem własnego Drzewa i nawet o tym nie myśleli, bo nić była
+bardzo cienka.
 
-Dwór Wiecznego Szronu wrócił na północ i zamknął bramy. Nie jego sprawa.
+Dwór Wiecznego Szronu wrócił na północ i zamknął bramy. Uznano tam, że cały ten konflikt to nie sprawa Dworu, i nikt nie zamierzał się w niego
+mieszać.
 
-Bractwo Przypływu przestraszyło się, że skłócone ludy z lądu ruszą teraz na jego miasta, bo ktoś zawsze idzie na tych, co mają wodę. Trytoni
+Bractwo Przypływu przestraszyło się, że skłócone ludy z lądu ruszą teraz na podbój jego miast, bo w czasach wojny i głodu mało co jest tak cenne
+jak dostęp do morza: daje ryby i sól, a statkiem można przywieźć zboże nawet wtedy, kiedy wszystkie drogi na lądzie są zamknięte. Trytoni
 zawołali morze wyżej, wzdłuż całego wybrzeża. Pod wodą zniknęły brody na Wielkiej Rzece, którymi chodziło się z południa na wschód, i grobla
 przez Zatokę Gości, a razem z nią mała kaplica z Księgą Gości. Żeby obcy nie trafili.
 
@@ -387,16 +391,16 @@ spada. Rój zebrał te krople do Matecznika, żeby się nie zmarnowały, i poczu
 w korzeniach przestało płynąć jak dawniej, że gdzieś stoi, a gdzieś go brakuje. Rój wiedział to pierwszy ze wszystkich. Nikomu nie powiedział.
 Rój próbował kiedyś mówić ludziom z góry różne rzeczy i zwykle kończyło się to pochodniami.
 
-Posłańcy dowiedzieli się ostatni, co narobili. Kiedy wrócili z Korony do swojej gospody, zastali w niej numer siedem z nieotwartym listem
-w torbie. I dopiero wtedy złożyli wszystko w całość: ciemne ognisko, Hordę, która nie przyszła, bo nikt jej nie zawołał, pieśń bez dwóch
+Posłańcy dowiedzieli się ostatni, co narobili. Kiedy wrócili z Korony do swojej gospody, zastali w niej posłańca numer siedem z nieotwartym
+listem w torbie. I dopiero wtedy złożyli wszystko w całość: ciemne ognisko, Hordę, która nie przyszła, bo nikt jej nie zawołał, pieśń bez dwóch
 zwrotek, zamieszanie, Smoka nad Drzewem. Jeden list, którego nie donieśli, i jeden strach, który był ważniejszy od obowiązku. Schowali list
-nieotwarty w skrzynce, skrzynkę za drzwiami w swojej kryjówce, a na drzwiach napisali jedno słowo. Przez sto lat nikt z nas go nie przeczytał,
-bo litery zarosły kurzem i wstydem. Powiem wam, jakie to słowo, kiedy sama je przeczytam.
+nieotwarty w skrzynce, skrzynkę za drzwiami w swojej kryjówce, a na drzwiach napisali jedno słowo. Przez sto lat nikt z nas go nie przeczytał, bo
+litery zarosły kurzem i wstydem. Powiem wam, jakie to słowo, kiedy sama je przeczytam.
 
-Potem porzucili fach. Uznali, że skoro nie umieli donieść jednego listu, nie mają prawa nosić cudzych, i zmienili herb: zamiast torby
-i skrzydła wzięli wytrych. Ich wnuki, czyli my, powtarzają odtąd, że „nam nigdy nikt nic nie dał, więc sami sobie bierzemy”. To prawda.
-Nie cała, ale prawda. Najgorsze było co innego: od tej pory nie było już nikogo, kto roznosiłby zaproszenia. Nawet gdyby ktoś chciał
-zwołać następny Zjazd, nie miałby kogo posłać.
+Potem porzucili fach. Uznali, że skoro nie umieli donieść jednego listu, nie mają prawa nazywać się posłańcami, i zmienili herb: zamiast torby i
+skrzydła wzięli wytrych. Ich wnuki, czyli my, powtarzają odtąd, że „nam nigdy nikt nic nie dał, więc sami sobie bierzemy”. To prawda. Nie cała,
+ale prawda. Najgorsze było co innego: od tej pory nie było już nikogo, kto roznosiłby zaproszenia. Nawet gdyby ktoś chciał zwołać następny Zjazd,
+nie miałby kogo posłać.
 
 Tak skończył się ostatni Zjazd. Nikt niczego nie oddał.
 
@@ -416,9 +420,9 @@ zapominali po trochu własne imiona, bo Płomień w Wielkiej Latarni świecił c
 W lodowcu nad świątynnym lasem Przymierza biło cudze Serce, a druidzi zapomnieli, że jest cudze. Pamiętał tylko jeden z nich: Arcydruid
 Sędziwój, najzdolniejszy mag Przymierza, który zawsze mówi bardzo łagodnie i nigdy nie czeka na odpowiedź.
 
-Pod wulkanem spał Czarny Smok. Łza Drzewa, wyrwana z pnia, już się nie dopełniała, a pełnej Łzy starcza dokładnie na sto lat. Smok o tym
-wiedział. Trzy lata temu Łza zaczęła się kończyć. Wulkany na ziemiach Hordy zaczęły wybuchać, raz, potem drugi, potem co miesiąc, a popiół
-zasypał ostatnie pola. Ziemia Hordy nigdy nie była bogata: rosło na niej tyle, ile pozwalało ciepło Żaru, i tylko tam, gdzie ktoś się
+Pod wulkanem spał Czarny Smok. Łza Drzewa, wyrwana z pnia, już się nie dopełniała, a światła z pełnej Łzy starcza dokładnie na sto lat. Smok o
+tym wiedział. Trzy lata temu światło z Łzy zaczęło się kończyć. Wulkany na ziemiach Hordy zaczęły wybuchać, raz, potem drugi, potem co miesiąc, a
+popiół zasypał ostatnie pola. Ziemia Hordy nigdy nie była bogata: rosło na niej tyle, na ile pozwalało ciepło Żaru, i tylko tam, gdzie ktoś się
 bardzo napracował. Teraz nie rosło nic. Starszyzna Hordy mówiła, że to sen Smoka zrobił się płytki i że to kara za zapomnianą przysięgę.
 Starszyzna nie pamiętała, jaka to była przysięga. Wiedziała tylko, że jakaś była, i że ktoś ich z niej wykluczył.
 
@@ -426,15 +430,15 @@ A potem minęło sto lat i wszystko pękło naraz.
 
 – Jak to naraz? – zapytało wilczę. – Samo?
 
-– Nie samo – powiedziałam. – Wszystko pękło naraz, bo wszystko psuło się od tej samej przyczyny. Przez sto lat nikt niczego nie wyrównał
-i każdy coś schował. Kiedy coś psuje się sto lat po trochu, to w końcu przychodzi dzień, kiedy trochę wystarczy.
+– Nie samo – powiedziałam. – Wszystko pękło naraz, bo wszystko psuło się od tej samej przyczyny. Przez sto lat nikt niczego nie wyrównał i każdy
+coś schował. Kiedy coś przez sto lat psuje się po trochu, to w końcu przychodzi dzień, w którym z wielu „trochę” robi się jedno „bardzo”.
 
 Drzewo słabło od tamtej nocy: oddało za dużo w przechylonej pieśni, nie miało już Łzy, a Kamień Klątw przez sto lat pił z niego swoją nić.
 Słabnące Drzewo dawało Kamieniowi coraz mniej, aż Kamień przestał wystarczać do klątwy. Kolos otworzył oczy w głębinach Góry. Zrobiono go
 do przechowywania światła, a przez sto lat klątwa wysysała z niego to, co miał w środku, więc obudził się wygłodzony. Zrobił to, co umiał:
 zaczął pić z najbliższego światła, z Wielkiej Kuźni, i Kuźnia zaczęła stygnąć już nie o trochę, tylko naprawdę.
 
-Łza pod wulkanem skończyła się zupełnie. Rzeki na stepie wyschły, bo po stu latach bez Zjazdu step był najbiedniejszy ze wszystkich,
+Światło z Łzy pod wulkanem skończyło się zupełnie. Rzeki na stepie wyschły, bo po stu latach bez Zjazdu step był najbiedniejszy ze wszystkich,
 a w najstarszym wodopoju, przy Kamieniu Deszczu, stała ostatnia woda. Stała tak długo, że światło w niej zdziczało, i coś zaczęło się w niej
 ruszać. A tej wiosny dzwon na kurhanach zabił sam, dziesięć razy, po jednym uderzeniu na każdy lud, bo minęło sto lat i przyszedł rok Zjazdu. Usłyszeli
 go tylko umarli, a umarli nie pamiętali już, co znaczy.
@@ -476,12 +480,12 @@ spały, nie trzęsąc się.
 Ale ciepło jednego młodego Drzewa nie wykarmi całego ludu. Ciepło to nie chleb.
 
 Wzdłuż zachodniego wybrzeża płynęły statki Bractwa Przypływu z ładowniami pełnymi zboża. Przed sztormem schowały się przy skalistej wyspie,
-połączonej z lądem wąskimi mostami. Wataha zaatakowała w deszczu, na mostach, na których mieści się jeden wilk i pół trytona. W walce jeden
+połączonej z lądem wąskimi mostami. Wataha zaatakowała w deszczu, na mostach, na których mieści się jeden wilkołak i pół trytona. W walce jeden
 ze statków zerwał cumy i fala wyrzuciła go na plażę. We wraku, w kajucie kapitana, leżała Księga Ładunków: gruby dziennik, w którym kapitan
-zapisywał każdy port na trasie, każdy spichlerz i każdy worek, jaki gdzie zostawił albo zabrał. Kto miał tę księgę, ten wiedział, gdzie na
-całym wybrzeżu jest jedzenie. W ładowni wraku był jeszcze worek mąki i list, wsunięty między worki, jakby ktoś chciał, żeby znalazł go ten,
-kto po te worki przyjdzie. Ktoś napisał w nim: „Nie wszyscy w Hordzie to potwory”. Nie wiadomo kto, nie wiadomo do kogo. Władca Wilkołaków
-przeczytał to dwa razy, schował list za pas i nikomu go nie pokazał.
+zapisywał każdy port na trasie, każdy spichlerz i każdy worek, jaki gdzie zostawił albo zabrał. Kto miał tę księgę, ten wiedział, gdzie na całym
+wybrzeżu jest jedzenie. W ładowni wraku był jeszcze worek mąki i list, wsunięty między worki, jakby ktoś chciał, żeby znalazł go ten, kto po te
+worki przyjdzie. Ktoś napisał w nim: „Nie wszyscy w Hordzie to potwory”. Nie wiadomo kto, nie wiadomo do kogo. Władca Wilkołaków przeczytał to
+dwa razy, schował list za pas i nikomu go nie pokazał.
 
 Księga zaprowadziła ich do portu na zachodnim wybrzeżu, między popiołem a pustynią. Port należał do drobnego ludu, który nie ma Reliktu
 i żyje z handlu, a spichlerz stał przy samym nabrzeżu. Mieszkańcy stali przy spichlerzu i nie uciekali, bo to było ich jedzenie na całą zimę,
@@ -513,12 +517,12 @@ falami, jedną po drugiej, aż obrona pękła. Gaj padł, a Przymierze uciekło 
 Ogr stanął pod Drzewem i nagle nie wiedział, co dalej. Wygrał. Tylko że Drzewo nie daje jedzenia, a doliny bez rąk, które je obrabiają,
 nie dają go od razu. Wojownicy przy ogniskach liczyli zapasy i znowu wychodziło na trzy dni.
 
-Wtedy z zachodu przyszła wieść. Stara wilczyca, najstarsza w Hordzie, umiała słuchać snów Czarnego Smoka: kładła się przy wulkanie z uchem
+Wtedy z zachodu przyszła wieść. Stara wilkołaczka, najstarsza w Hordzie, umiała słuchać snów Czarnego Smoka: kładła się przy wulkanie z uchem
 przy skale i słyszała, co śni ten, kto śpi pod spodem. Powiedziała, że Smok przewraca się we śnie i śni o stepach pełnych zwierzyny. Na stepie
-Dzikiego Stada, na południe od gór, grasowała bestia tak wielka, że jej mięso wykarmiłoby watahę przez rok. Przyszła z wyschniętych jarów,
-głodna jak wszyscy tej wiosny, i zjadała cielęta Stada i wilki Hordy, nie wybierając. Wataha zapolowała na nią razem ze Stadem, choć nikt
-nie nazwałby tego współpracą: każdy chciał zadać ostatni cios, a drugiego miał za konkurenta. Wilki zadały ostatni cios. A potem Wielki Tur,
-wódz Stada, przyszedł do ich ogniska i powiedział, że bestia zjadała też jego cielęta, i podziękował.
+Dzikiego Stada, na południe od gór, grasowała bestia tak wielka, że jej mięso wykarmiłoby watahę przez rok. Przyszła z wyschniętych jarów, głodna
+jak wszyscy tej wiosny, i zjadała cielęta Stada i wilkołaki Hordy, nie wybierając. Wataha zapolowała na nią razem ze Stadem, choć nikt nie
+nazwałby tego współpracą: każdy chciał zadać ostatni cios, a drugiego miał za konkurenta. Wilkołaki zadały ostatni cios. A potem Wielki Tur, wódz
+Stada, przyszedł do ich ogniska i powiedział, że bestia zjadała też jego cielęta, i podziękował.
 
 Pierwszy raz ktoś podziękował Hordzie. Ogr Żelazna Pięść podobno odwrócił się do ognia i bardzo długo poprawiał drewno.
 
@@ -608,8 +612,8 @@ na której Stado chowa cielęta. Górnicy czuli, jak strop drży od ich kopyt, i
 razem z tym, co na niej stoi. Stary Górmistrz mówił, żeby kopać dalej. Ten sam Górmistrz, który od lat wiedział, że wiertła Klanu w innych
 miejscach wchodzą w żywy korzeń Drzewa, i przemilczał to dla skarbów, bo z korzenia sączył się kryształowy sok, cenniejszy od złota.
 
-W mojej wersji Tan kazał zasypać szyb. Krasnoludy straciły najlepszą rudę, a cielęta nie straciły łąki. W innych wersjach kopali dalej,
-i to też się da opowiedzieć, tylko wtedy ta łąka wraca potem w gorszym miejscu.
+W mojej wersji Tan kazał zasypać szyb. Krasnoludy straciły najlepszą rudę, a cielęta nie straciły łąki. W innych wersjach kopali dalej. Ruda była
+dokładnie taka, jak obiecywały runy, ale trzeciej nocy łąka się zapadła, a Stado zabrało cielęta, odeszło i długo Klanowi tego nie zapomniało.
 
 Matka Run wyczytała z runów jeszcze jedno. Odłamek w sercu Kolosa pękł od klątwy. Sto lat temu ktoś rzucił na Kolosa klątwę snu, żeby nigdy
 się nie obudził, a klątwę trzeba czymś karmić. Runy pokazały czym: w świątynnym lesie Przymierza stoi czarny kamień, ołtarz, który pije
@@ -670,7 +674,7 @@ z uszami za dużymi na resztę, i nie chciało odejść. Zapasów w osadach ledw
 
 – Wiem – powiedziałam. – Dlatego wam to opowiadam.
 
-W innych wersjach Król odesłał wilczęta za rzekę, a źrebię płakało całą noc. Tak też się zdarza i potem długo się pamięta.
+W innych wersjach Król odesłał wilczęta za rzekę, a źrebię płakało całą noc. Takich nocy długo się nie zapomina.
 
 Przy dymiących pniach Król Jednorożców spotkał Wielkiego Tura. Zanim zawarli przymierze, Stado chciało sprawdzić, czy Przymierze jest silne
 jak oni, więc według prawa stepu Król musiał przez kilka dni utrzymać jego wodopoje. Satyrowie dęli w rogi, walczyło się naprawdę, choć to
@@ -701,9 +705,9 @@ góry i czarne gniazdo na zachodnim horyzoncie. Złoty Smok przyniósł tam Łz�
 na zawsze, a zdrowe Drzewo uleczy korzenie, a zdrowe korzenie uleczą wszystkich. Robił to, jak mówił, dla wszystkich. Złoty Smok zawsze
 mówi „dla wszystkich”. Nigdy „dla nas”.
 
-W opowieści Przymierza wygrał Złoty. Odłamki stopiono w Sanktuarium Iskry, Łzę wlano z powrotem w pień, a Drzewo rozbłysnęło nad szczytem.
-Czarny Smok odleciał w noc, w której nie było już czego pić. Blask spłynął po korzeniach na drugi koniec świata. Drzewo znów rośnie, a ludy,
-które spotkały się przy jego korzeniach, pamiętają, że przez chwilę walczyły po jednej stronie.
+W opowieści Przymierza wygrał Złoty. Odłamki stopiono w Sanktuarium Iskry, Łzę wlano z powrotem w pień, a Drzewo rozbłysnęło nad szczytem. Czarny
+Smok odleciał na zachód z pustymi łapami i nikt nie zapytał, co teraz będzie z jego ogniem. Blask spłynął po korzeniach na drugi koniec świata.
+Drzewo znów rośnie, a ludy, które spotkały się przy jego korzeniach, pamiętają, że przez chwilę walczyły po jednej stronie.
 
 Tej samej nocy na zachodnich zboczach wystygły ostatnie ciepłe kamienie Hordy i wilczęta w legowisku znów zaczęły marznąć. W gajach nikt
 o tym nie wiedział.
@@ -1389,7 +1393,7 @@ nazywa się skrytką. Worki były dziurawe. Kto pakował, nie wiadomo: wszyscy p
 zorientowałam się, że to ja. Odłamki leżały po całej okolicy i Wódz Gniewosz przyszedł pomóc sobie je zebrać. Rozstawiliśmy sidła. Mamy Relikt!
 Własny, prawie uczciwy. Gniewosz odszedł wściekły, a jego ludzie jacyś ucieszeni.
 
-Stara wilczyca zatrzymała się jeszcze przy szlabanie.
+Stara wilkołaczka zatrzymała się jeszcze przy szlabanie.
 
 – Sto lat temu czekaliśmy na list – powiedziała. – Cała wataha siedziała przy drodze. Głupio, co?
 
@@ -1506,7 +1510,7 @@ zaśpiewać swoją zwrotkę. Czekamy na was”.
 
 – Ale list nie doszedł – powiedział ktoś inny.
 
-– Bo nasz pradziadek się wystraszył wilków – powiedziałam. Głos mi się trochę załamał w połowie, więc dokończyłam drugi raz, głośniej.
+– Bo nasz pradziadek się wystraszył wilkołaków – powiedziałam. Głos mi się trochę załamał w połowie, więc dokończyłam drugi raz, głośniej.
 
 Ostatni ciepły Odłamek, jaki mieliśmy, mógł ogrzać jedną wioskę. W mojej wersji zanieśliśmy go do tej za miedzą, tej obcej, która zgasła
 przez nas. W innej zostawiliśmy go dla swoich i tak też dałoby się żyć, tylko nie przy tamtej miedzy.
@@ -1515,10 +1519,10 @@ przez nas. W innej zostawiliśmy go dla swoich i tak też dałoby się żyć, ty
 
 Prawda nie kończy wojny. Prawda daje jej nowy powód. To pierwsza rzecz, którą zrozumiałam tamtego lata, i najmniej przyjemna.
 
-List rozszedł się po świecie w jeden tydzień, bo plotka chodzi szybciej niż posłańcy, a zwłaszcza szybciej niż posłańcy, którzy się
-boją wilków. Każdy lud przeczytał go po swojemu. Horda przeczytała: zaproszono nas, a potem kłamano przez sto lat, że nie odpowiedzieliśmy.
-Przymierze przeczytało: wysłaliśmy zaproszenie, nic złego nie zrobiliśmy, to posłańcy zawiedli. Klan przeczytał: obie strony nie
-dopilnowały formalności. Każdy miał trochę racji, a z kawałków racji robi się najdłuższe wojny.
+List rozszedł się po świecie w jeden tydzień, bo plotka chodzi szybciej niż posłańcy, a zwłaszcza szybciej niż posłańcy, którzy się boją
+wilkołaków. Każdy lud przeczytał go po swojemu. Horda przeczytała: zaproszono nas, a potem kłamano przez sto lat, że nie odpowiedzieliśmy.
+Przymierze przeczytało: wysłaliśmy zaproszenie, nic złego nie zrobiliśmy, to posłańcy zawiedli. Klan przeczytał: obie strony nie dopilnowały
+formalności. Każdy miał trochę racji, a z kawałków racji robi się najdłuższe wojny.
 
 Wódz Gniewosz dostał, czego chciał. Stał na kamieniu przy granicy z kartką w ręce i krzyczał, że Przymierze przez sto lat jadło chleb Hordy
 i opowiadało, że Horda go ukradła. Wojownicy słuchali, bo to była prawda, a Gniewosz zawsze mówi prawdę wtedy, kiedy się do czegoś przydaje.
@@ -1720,8 +1724,8 @@ A krainy, z których je wzięła, zgasły w jednej chwili, jak zdmuchnięte. Pra
 się wszystko, nie będzie świecić nikomu poza sobą. Matka Run napisała to do Smoka, czarno na białym, z rysunkiem. List przechwycił Arcydruid
 Sędziwój. Przeczytał go, złożył i schował do rękawa.
 
-Jarl Szronu poprowadził bunt uczciwych. Tak go potem nazwano, choć on sam nazwałby to inaczej, gdyby w ogóle mówił. Szli na twierdzę
-Przymierza, gdzie Smok zbierał Relikty, krasnoludy, trytoni, Szron i kilka wilków. Bramy trzymał Sędziwój. Otworzył je od środka Król Jednorożców.
+Jarl Szronu poprowadził bunt uczciwych. Tak go potem nazwano, choć on sam nazwałby to inaczej, gdyby w ogóle mówił. Szli na twierdzę Przymierza,
+gdzie Smok zbierał Relikty, krasnoludy, trytoni, Szron i kilka wilkołaków. Bramy trzymał Sędziwój. Otworzył je od środka Król Jednorożców.
 Wpuścił „wrogów” i stanął obok nich.
 
 Wtedy wyszło na jaw, że Sędziwój wiedział. Wiedział tej wiosny, kogo zgaszą latarnie na wybrzeżu, i zostawił po sobie szkic listu o „tylko
@@ -1762,10 +1766,10 @@ malutkie światło, to, którym istnieją, i Latarniczka niosła swoje na czele.
 Szli ze wszystkich stron naraz, do Źródła, choć nikt ich tam nie zaprosił, bo zaproszenia z pieczęcią kła były w torbach posłańców, którzy
 też szli w ciemności. Szli wszyscy, którzy mieli dość: Drużyna Latarni, i ci, którzy do Drużyny nigdy nie należeli, tylko zmarzli.
 
-Władca Wilkołaków przyjął pod dach w swoim legowisku uchodźców z Przymierza, bo legowisko było w skale, a skała jeszcze trzymała resztki
-ciepła Żaru. Przyszedł Wódz Gniewosz z wojownikami i kazał ich wyrzucić. Wilkołaki stanęły przeciw swoim. Gniewosz odszedł, a Prastary Niedźwiedź,
-który stracił kiedyś przez Hordę kogoś bliskiego i nigdy tego nie powiedział głośno, spał tej nocy w wilczym legowisku i wstał rano bez
-słowa, i poszedł z wilkami dalej.
+Władca Wilkołaków przyjął pod dach w swoim legowisku uchodźców z Przymierza, bo legowisko było w skale, a skała jeszcze trzymała resztki ciepła
+Żaru. Przyszedł Wódz Gniewosz z wojownikami i kazał ich wyrzucić. Wilkołaki stanęły przeciw swoim. Gniewosz odszedł, a Prastary Niedźwiedź, który
+stracił kiedyś przez Hordę kogoś bliskiego i nigdy tego nie powiedział głośno, spał tej nocy w wilczym legowisku i wstał rano bez słowa, i
+poszedł z wilkołakami dalej.
 
 Rój przeprowadził dawnych wrogów własnymi korytarzami pod ziemią. Pod ziemią było ciemno tak samo jak na górze, ale Rój zna drogę po zapachu.
 Królowa Modliszek przez całe życie czekała, aż ktoś się zachwieje, żeby nim pogardzić. Kiedy w korytarzu zachwiał się stary krasnolud,
@@ -1819,10 +1823,10 @@ Iskry.
 I wtedy wszystko poszło tak, jak powinno było pójść sto lat temu.
 
 Wszystkie ludy zgasiły ognie. To było łatwe, bo i tak było ciemno. Posłańcy, po dwóch, stali przy każdym Relikcie, a raczej tam, gdzie Relikty
-powinny być, i zapalili ogniska na wzgórzach. Ze szczytu Korony widać cały świat. Ludzie w Kręgu patrzyli na horyzont i liczyli. Na wschodzie
-nad gajami. Na południu nad Górą i nad stepem. Nad pustynią. Nad morzem. Na północy. W Puszczy przez szczelinę w skale. Na kurhanach. Przy
-naszej karczmie na Rozstajach. I na zachodzie, nad Żarem, tam gdzie sto lat temu było ciemno, zapłonęło dziesiąte ognisko. Przy nim stał
-posłaniec z Kompanii i wilk z Hordy, i podobno przez całą noc rozmawiali o pogodzie, bo nie wiedzieli, o czym innym.
+powinny być, i zapalili ogniska na wzgórzach. Ze szczytu Korony widać cały świat. Ludzie w Kręgu patrzyli na horyzont i liczyli. Na wschodzie nad
+gajami. Na południu nad Górą i nad stepem. Nad pustynią. Nad morzem. Na północy. W Puszczy przez szczelinę w skale. Na kurhanach. Przy naszej
+karczmie na Rozstajach. I na zachodzie, nad Żarem, tam gdzie sto lat temu było ciemno, zapłonęło dziesiąte ognisko. Przy nim stał posłaniec z
+Kompanii i wilkołak z Hordy, i podobno przez całą noc rozmawiali o pogodzie, bo nie wiedzieli, o czym innym.
 
 Śpiewało dziesięć ludów. Ze zwrotką Hordy i ze zwrotką Stada, którą Wielki Tur śpiewał z kartki Lisza, fałszując, a najmłodsze cielę stało przy
 kamieniu z kopytem i nie fałszowało wcale. I ze zwrotką posłańców. My też mieliśmy zwrotkę. Była na karcie Lisza, dziesiąta, i śpiewałam ją
@@ -1910,7 +1914,7 @@ po dwóch stronach brodu. Któregoś wieczoru jedno z dzieci zapytało, kto w ta
 6. **Przysięga ma dwa warunki** (zgasić i zaśpiewać), a rozdział 3 opisuje wszystkie cztery kombinacje i piąty sposób, czyli schowanie
    nadwyżki przed Nocą (Kolos). Posłańcy byli świadkami: zapalali ogniska, a goście w Kręgu liczyli dziesięć świateł. Stąd posłańcy mieli
    kamień, choć nie mieli Reliktu, i stąd ciemne ognisko nad Żarem oskarżyło Hordę.
-7. **Zerwany Zjazd** jest opisany scena po scenie: posłaniec nr 7 i wilki przy drodze, ciemne ognisko, wpis Lisza, „ci z popiołu zawsze
+7. **Zerwany Zjazd** jest opisany scena po scenie: posłaniec nr 7 i wilkołaki przy drodze, ciemne ognisko, wpis Lisza, „ci z popiołu zawsze
    palą” w pełnym kontekście, starszyzna Stada wychodzi z sensownego powodu (chciała zapytać Hordę, zanim ją osądzą), zwrotka Stada przepada,
    bo nikt jej nie nauczył młodych. „Ludy pierwszy raz walczyły ze sobą o światło” jest w rozdziale 2.
 8. **Kolos i Kamień Klątw.** Klan schował w Kolosie nadwyżkę, żeby wyglądać na biednego. Druidzi rzucili klątwę snu, a Kamień Klątw to ołtarz,
