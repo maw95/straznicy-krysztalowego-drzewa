@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""The book of the world: docs/UNIWERSUM.md (world description) + docs/POWIESC.md (the novel) + the world map,
+"""The book of the world: the world map, docs/POWIESC.md (the novel) and docs/UNIWERSUM.md (world description),
 as one PDF with a clickable table of contents (with page numbers) and PDF bookmarks.
 
-  python3 scripts/docs/ksiega_pdf.py            -> docs/Gleamroot_swiat_i_opowiesc.pdf (the author's book: world description and novel)
+  python3 scripts/docs/ksiega_pdf.py            -> docs/Gleamroot_swiat_i_opowiesc.pdf (the author's book: large map, novel, world description)
   python3 scripts/docs/ksiega_pdf.py --powiesc  -> the players' edition, the novel alone: public/assets/powiesc/Gleamroot_Opowiesc_o_peknietej_Iskrze.pdf
                                                    and src/content/powiesc.pl.md (the reader in the game, NovelDialog.tsx)
   … --powiesc --en                              -> the same in English, from src/content/powiesc.en.md: public/assets/powiesc/Gleamroot_The_Tale_of_the_Cracked_Spark.pdf
@@ -20,6 +20,9 @@ from pathlib import Path
 
 import markdown
 from PIL import Image
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'assets'))
+import mapa_swiata  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 TMP = ROOT / '.tmp/ksiega'
@@ -98,7 +101,7 @@ def number_headings(h, prefix, toc, part_title, levels):
     return HEAD_RE.sub(repl, h)
 
 
-def crest_files():
+def crest_files(novel):
     TMP.mkdir(parents=True, exist_ok=True)
     out = []
     for c in CRESTS:
@@ -108,7 +111,10 @@ def crest_files():
         im.save(p, optimize=True)
         out.append(p)
     mp = TMP / 'mapa.jpg'
-    Image.open(ROOT / f"docs/grafika/mapa_swiata_herby{'_en' if EN else ''}.webp").convert('RGB').save(mp, quality=88)
+    if novel:
+        Image.open(ROOT / f"docs/grafika/mapa_swiata_herby{'_en' if EN else ''}.webp").convert('RGB').save(mp, quality=88)
+    else:  # the author's book: the enlarged painting (4608 px), lettered at full sharpness
+        mapa_swiata.make_napisy(ROOT / 'docs/grafika/mapa_swiata_duza.webp', mp, s=3)
     return out, mp
 
 
@@ -119,6 +125,7 @@ CSS = """
 @page { size: A4; margin: 22mm 22mm 24mm 22mm; }
 @page mapa { size: A4 landscape; margin: 0; }
 @page tytul { margin: 0; }
+@page wielka { size: 420mm 315mm; margin: 0; }  /* the map's own 4:3, prints on A3 */
 html { font-family: Garamond, serif; font-size: 11.6pt; line-height: 1.5; color: #2b2118; }
 body { margin: 0; }
 p { margin: 0 0 .55em; text-align: justify; hyphens: auto; }
@@ -149,6 +156,8 @@ hr::after { content: '❦'; color: #a8865a; font-size: 14pt; }
 .tytul .motto { font-style: italic; font-size: 12.5pt; max-width: 130mm; color: #4a3a2a; }
 .mapa { page: mapa; height: 210mm; break-after: page; display: flex; align-items: center; justify-content: center; background: #1d2b33; }
 .mapa img { max-width: 297mm; max-height: 210mm; }
+.mapa.duza { page: wielka; height: 315mm; }
+.mapa.duza img { width: 420mm; max-width: none; max-height: none; }
 .spis h1 { text-align: center; }
 .spis .czesc { font-family: Eagle, serif; font-size: 13pt; color: #4a2a14; margin: .8em 0 .25em; }
 .spis { font-size: 10.4pt; line-height: 1.25; }
@@ -166,10 +175,10 @@ hr::after { content: '❦'; color: #a8865a; font-size: 14pt; }
 
 
 def build_html(pages, markers=True, novel=False):
-    crests, mapa = crest_files()
+    crests, mapa = crest_files(novel)
     toc = []
-    uni = '' if novel else number_headings(md_html(universe_md()), 'u', toc, 'Świat Gleamroot', ('h2',))
     nov = number_headings(md_html(novel_md()), 'p', toc, 'Opowieść o pękniętej Iskrze', ('h1', 'h2'))
+    uni = '' if novel else number_headings(md_html(universe_md()), 'u', toc, 'Świat Gleamroot', ('h2',))
     # the novel's subtitle line (italic) becomes an epigraph
     if novel:  # the players' edition has it on the cover
         nov = re.sub(r'<p><em>(?:Spisane|Written down).*?</p>', '', nov, count=1, flags=re.S)
@@ -190,17 +199,17 @@ def build_html(pages, markers=True, novel=False):
 
     herby = ''.join(f'<img src="file://{p}">' for p in crests)
     world = '' if novel else f'<section class="ksiega"><h1 class="tyt" id="swiat">Świat Gleamroot</h1>{uni}</section>'
-    title, sub = (WORDS['title'], WORDS['sub']) if novel else ('Gleamroot: świat i opowieść', 'Świat i opowieść o pękniętej Iskrze')
+    title, sub = (WORDS['title'], WORDS['sub']) if novel else ('Gleamroot: opowieść i świat', 'Opowieść o pękniętej Iskrze i jej świat')
     tale = nov if novel else f'<h1 class="tyt" id="opowiesc">Opowieść o pękniętej Iskrze</h1>{nov}'
     out = f"""<!DOCTYPE html><html lang="{'en' if EN else 'pl'}"><head><meta charset="utf-8"><title>{title}</title>
 <style>{CSS.replace('{F}', str(FONTS))}</style></head><body>
 <section class="tytul"><div class="nazwa">Gleamroot</div><div class="pod">{sub}</div>
 <div class="herby">{herby}</div>
 <div class="motto">{WORDS['motto']}</div></section>
-<section class="mapa" id="mapa"><span class="mk">@@mapa@@</span><img src="file://{mapa}" alt="{WORDS['map']}"></section>
+<section class="mapa{'' if novel else ' duza'}" id="mapa"><span class="mk">@@mapa@@</span><img src="file://{mapa}" alt="{WORDS['map']}"></section>
 <section class="spis"><h1>{WORDS['contents']}</h1>{''.join(rows)}</section>
-{world}
 <section class="ksiega">{tale}</section>
+{world}
 </body></html>"""
     if not markers:  # absolutely positioned, so dropping them does not move anything
         out = re.sub(r'<span class="mk">@@\w+@@</span>', '', out)

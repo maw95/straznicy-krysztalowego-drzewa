@@ -376,11 +376,11 @@ def make_ref(path):
 INK = (58, 34, 18)
 
 
-def ink_text(layer_ink, layer_halo, xy, text, f, anchor):
-    x, y = xy
+def ink_text(layer_ink, layer_halo, xy, text, f, anchor, s=1):
+    x, y = xy[0] * s, xy[1] * s
     for k, line in enumerate(text.split('\n')):  # one line at a time: old Pillow has no anchors for multiline
         p = (x, y + k * f.size * 1.05)
-        ImageDraw.Draw(layer_halo).text(p, line, font=f, anchor=anchor, fill=(246, 234, 204, 255), stroke_width=5,
+        ImageDraw.Draw(layer_halo).text(p, line, font=f, anchor=anchor, fill=(246, 234, 204, 255), stroke_width=round(5 * s),
                                         stroke_fill=(246, 234, 204, 255))
         ImageDraw.Draw(layer_ink).text(p, line, font=f, anchor=anchor, fill=INK + (255,))
 
@@ -389,33 +389,38 @@ def make_base(src, dst):
     Image.open(src).convert('RGB').resize((W, H), Image.LANCZOS).save(dst, 'WEBP', quality=82, method=6)
 
 
-def make_napisy(src, dst, words=None):
+def make_napisy(src, dst, words=None, s=1):
+    """Letter the painted map. s > 1: the same layout on an enlarged painting, the lettering drawn at full
+    sharpness (for the book PDF)."""
     say = lambda t: words[t] if words else t  # a missing translation stops the script
-    img = Image.open(src).convert('RGBA').resize((W, H), Image.LANCZOS)
-    ink = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-    halo = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-    big = ImageFont.truetype(str(FONTS / 'EagleLake-Regular.ttf'), 25)
-    crown = ImageFont.truetype(str(FONTS / 'EagleLake-Regular.ttf'), 19)
-    small = ImageFont.truetype(str(FONTS / 'EagleLake-Regular.ttf'), 14)
+    img = Image.open(src).convert('RGBA').resize((W * s, H * s), Image.LANCZOS)
+    ink = Image.new('RGBA', (W * s, H * s), (0, 0, 0, 0))
+    halo = Image.new('RGBA', (W * s, H * s), (0, 0, 0, 0))
+    big = ImageFont.truetype(str(FONTS / 'EagleLake-Regular.ttf'), 25 * s)
+    crown = ImageFont.truetype(str(FONTS / 'EagleLake-Regular.ttf'), 19 * s)
+    small = ImageFont.truetype(str(FONTS / 'EagleLake-Regular.ttf'), 14 * s)
     names = {i: n for i, n, _c, _p, _poly in LANDS}
     names[TIDES[0]] = TIDES[1]
     for cid, (x, y) in all_crests():
-        ink_text(ink, halo, (x, y + CREST_SIZE / 2 + 4), say(names[cid]), big, 'mt')
+        ink_text(ink, halo, (x, y + CREST_SIZE / 2 + 4), say(names[cid]), big, 'mt', s)
     sx, sy = SUMMIT
-    ink_text(ink, halo, (sx, sy + 36), say('Korona Świata'), crown, 'mt')  # inside the ring
+    ink_text(ink, halo, (sx, sy + 36), say('Korona Świata'), crown, 'mt', s)  # inside the ring
     off = {'r': ((11, 0), 'lm'), 'l': ((-11, 0), 'rm'), 'b': ((0, 10), 'mt'), 't': ((0, -10), 'mb')}
     for x, y, t, side in PLACES:
         (dx, dy), anchor = off[side]
-        ink_text(ink, halo, (x + dx, y + dy), say(t), small, anchor)
+        ink_text(ink, halo, (x + dx, y + dy), say(t), small, anchor, s)
     # the halo is a faint wash of parchment, the ink sinks into the paper (multiply), slightly soft
-    halo = halo.filter(ImageFilter.GaussianBlur(4))
+    halo = halo.filter(ImageFilter.GaussianBlur(4 * s))
     halo.putalpha(halo.split()[3].point(lambda a: int(a * 0.55)))
     img.alpha_composite(halo)
-    ink = ink.filter(ImageFilter.GaussianBlur(0.5))
+    ink = ink.filter(ImageFilter.GaussianBlur(0.5 * s))
     a = ink.split()[3].point(lambda v: int(v * 0.92))
-    mult = ImageChops.multiply(img.convert('RGB'), Image.new('RGB', (W, H), INK))
+    mult = ImageChops.multiply(img.convert('RGB'), Image.new('RGB', (W * s, H * s), INK))
     img = Image.composite(mult.convert('RGBA'), img, a)
-    img.convert('RGB').save(dst, 'WEBP', quality=84, method=6)
+    if s > 1:
+        img.convert('RGB').save(dst, 'JPEG', quality=86, optimize=True, progressive=True)
+    else:
+        img.convert('RGB').save(dst, 'WEBP', quality=84, method=6)
 
 
 # ---------------------------------------------------------------- schematic SVG

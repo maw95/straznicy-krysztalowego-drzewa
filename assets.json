@@ -13510,7 +13510,8 @@
         "docs/grafika/mapa_swiata.webp",
         "docs/grafika/mapa_swiata_herby.webp",
         "public/assets/ui/kronika/mapa.webp",
-        "docs/grafika/mapa_swiata_herby_en.webp"
+        "docs/grafika/mapa_swiata_herby_en.webp",
+        "docs/grafika/mapa_swiata_duza.webp"
       ],
       "typ": "ilustracja mapy świata (dokumentacja): granice, herby i znaczniki miejsc malowane przez model ze szkicu wzorcowego; nazwy fontem Eagle Lake nakładane skryptem",
       "narzedzie": "Scenario (plan Starter) + scripts/assets/mapa_swiata.py (szkic wzorcowy z meandrującymi rzekami, granicami, herbami z public/assets/cards/crests i znacznikami; napisy)",
@@ -13520,7 +13521,8 @@
       "ai": true,
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem",
       "scenario_asset": "asset_MtXbw59yNMtqKxNF3Jr9zfwp (malunek), asset_LQJV9VL8LHvG13WPnjPhxUXH (poprawka maską: granice, miejsca po herbach); dalej scripts/assets/mapa_swiata_poprawki.py: herby Klanu i Bractwa przeniesione z malunku, brakujące granice Kompanii i łuk pierścienia Korony dorysowane tuszem",
-      "koszt_cu": 16
+      "powiekszenie": "mapa_swiata_duza.webp: Kandinsky Image Upscale 2.0, 4x, creativity 1, z .tmp/mapa_v5c.png, zmniejszone do 4608x3456 (23.12, asset_y4LDZCmMMXsEZLothmWer6Ng, 6 CU)",
+      "koszt_cu": 22
     },
     {
       "id": "font_mapy_swiata",
