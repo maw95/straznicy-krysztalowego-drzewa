@@ -7,7 +7,7 @@ from PIL import Image
 # faction: (hue in degrees, saturation factor, brightness factor)
 GEMS = {
     'dawn': (140, 1.0, 1.0), 'horde': (355, 1.1, 1.0), 'herds': (32, 1.0, 1.1), 'undead': (140, 0.55, 1.0), 'clans': (215, 0.35, 1.15),
-    'frost': (190, 0.6, 1.25), 'free': (22, 1.1, 1.05), 'sands': (45, 0.8, 1.2), 'swarm': (75, 0.9, 0.95), 'tides': (170, 1.0, 1.0),
+    'frost': (208, 0.16, 1.5), 'free': (342, 0.95, 0.9), 'sands': (45, 0.8, 1.2), 'swarm': (75, 0.9, 0.95), 'tides': (170, 1.0, 1.0),
 }
 
 
@@ -27,6 +27,9 @@ def recolour(im: Image.Image, hue: float, sat: float, val: float) -> Image.Image
 
 
 if __name__ == '__main__':
+  import sys
   for fid, (hue, sat, val) in GEMS.items():
+    if sys.argv[1:] and fid not in sys.argv[1:]:
+      continue
     for pos in ('tl', 'tr', 'bl', 'br'):
       recolour(Image.open(f'public/assets/ui/corner_gold_{pos}.webp'), hue, sat, val).save(f'public/assets/ui/corner_{fid}_{pos}.webp', quality=90, method=6)

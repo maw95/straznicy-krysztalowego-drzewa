@@ -25,4 +25,8 @@ złoto (ramka herbu, ciernie na rewersie, godło) zostaje złote u wszystkich. H
   Przymierze i Horda mają własne, ręcznie wybrane rewersy i skrypt ich nie rusza.
 - Herb Królestwa Umarłych (17.12, od nowa): złoty kurhan z kamiennym wejściem i wiszącą latarnią na popielatozielonej tkaninie; całe godło jest złote
   (poprzedni miał zielony płomień, brązowe kamienie i czarną tkaninę). Kurhan i latarnia to Wieczna Warta oraz nazwy osad (Latarniany Gród, Siedem Kopców).
-- **Ramki kart** (`scripts/assets/ramki_barwy.py`): Klan stalowy, Pustynne Cesarstwo złoty; pozostałe frakcje w odcieniach z `faction_frames.py` i pokrewnych skryptów.
+- **Ramki kart, wstążki, przyciski** (23.12, uwagi autora): jeden skrypt `scripts/assets/barwy_ui.py`. Proporzec w rogu karty to u wszystkich proporzec
+  Przymierza (ten sam kształt, rozmiar i miejsce) w barwie frakcji, z samym godłem z herbu; nic nie jest naklejane na stary proporzec. Wstążki (`ui/wstazka_<id>.webp`),
+  materiał przycisków (`ui/cloth_<id>.jpg`), obwódki portretów (`FACTION_RING` w `src/ui/common.tsx`) i klejnoty narożników mają te same barwy: Szron perłowy
+  z ciemnymi literami (był granat), Umarli popielatozieloni (był fiolet), Rój oliwkowy (był morski), Przypływ jadeitowy (był błękit), Klan stalowy.
+- Dzikie Stado: tkanina herbu, wstążka i ramki są trochę bardziej rude (`#C46F24`) niż wartość z tabeli, żeby nie zlewały się ze złotem Cesarstwa.

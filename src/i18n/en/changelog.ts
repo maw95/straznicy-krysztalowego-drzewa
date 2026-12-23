@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Karty wszystkich frakcji mają w rogach taki sam proporzec jak karty Przymierza i Hordy (dotąd spod nowego herbu wystawał stary), a każda frakcja ma jedną barwę na herbie, karcie, wstążce i przyciskach: Szron jest perłowy, Umarli popielatozieloni, Rój oliwkowy, Przypływ jadeitowy.":
+    "The cards of every faction have the same corner banner as those of the Covenant and the Horde (an old one used to stick out from under the new crest), and each faction has one colour on its crest, cards, ribbon and buttons: Everfrost is pearl, the Barrow Kingdom ash green, the Swarm olive and the Tide jade.",
   "Powieść jest też po angielsku: w grze i jako PDF, z mapą świata po angielsku. Język książki zmienia się razem z językiem gry.":
     "The novel is now in English too: in the game and as a PDF, with an English map of the world. The language of the book changes together with the language of the game.",
   "Każda postać w grze ma teraz własną animację trafienia: 47 postaci, które dotąd tylko lekko się przechylały, odchyla się od ciosu i wraca do pozy. Młody Olbrzym Szronu ma trafienie zrobione od nowa.":

@@ -87,8 +87,8 @@ html[data-faction='horde'] { --gem-light: #FFE9EA; --gem-mid: #F23847; --gem-dar
 html[data-faction='herds'] { --gem-light: #FFF5EB; --gem-mid: #FFAC4D; --gem-dark: #814B0D; --gem-edge: #4C2C08; }
 html[data-faction='undead'] { --gem-light: #F4FFF8; --gem-mid: #95F2B4; --gem-dark: #3B754F; --gem-edge: #23452E; }
 html[data-faction='clans'] { --gem-light: #F8FBFF; --gem-mid: #C1DBFF; --gem-dark: #5C6E87; --gem-edge: #36414F; }
-html[data-faction='frost'] { --gem-light: #F3FDFF; --gem-mid: #94EDFF; --gem-dark: #438593; --gem-edge: #284E56; }
-html[data-faction='free'] { --gem-light: #FFF1E9; --gem-mid: #FE823B; --gem-dark: #7B2E01; --gem-edge: #481B01; }
+html[data-faction='frost'] { --gem-light: #FFFFFF; --gem-mid: #DCE8F2; --gem-dark: #7C8B9A; --gem-edge: #47525E; }
+html[data-faction='free'] { --gem-light: #FFE9F0; --gem-mid: #D8386B; --gem-dark: #6B1A33; --gem-edge: #3C0C1B; }
 html[data-faction='sands'] { --gem-light: #FFFBEF; --gem-mid: #FFDB70; --gem-dark: #8D7327; --gem-edge: #534417; }
 html[data-faction='swarm'] { --gem-light: #FAFFED; --gem-mid: #C2E655; --gem-dark: #596F15; --gem-edge: #34410C; }
 html[data-faction='tides'] { --gem-light: #EBFFFC; --gem-mid: #49F2D6; --gem-dark: #0C7564; --gem-edge: #07453B; }
@@ -100,7 +100,8 @@ html[data-faction='tides'] { --gem-light: #EBFFFC; --gem-mid: #49F2D6; --gem-dar
 .rib.g { --rib-img: url('/assets/ui/wstazka_g.webp'); }
 .rib.r { --rib-img: url('/assets/ui/wstazka_r.webp'); }
 .rib.b { --rib-img: url('/assets/ui/wstazka_b.webp'); }
-.rib.p { --rib-img: url('/assets/ui/wstazka_p.webp'); }
+.rib.undead { --rib-img: url('/assets/ui/wstazka_undead.webp'); }
+.rib.frost { --rib-img: url('/assets/ui/wstazka_frost.webp'); }
 .rib.herds { --rib-img: url('/assets/ui/wstazka_herds.webp'); }
 .rib.clans { --rib-img: url('/assets/ui/wstazka_clans.webp'); }
 .rib.free { --rib-img: url('/assets/ui/wstazka_free.webp'); }
@@ -111,8 +112,8 @@ html[data-faction='tides'] { --gem-light: #EBFFFC; --gem-mid: #49F2D6; --gem-dar
 .rib.auto { --rib-img: url('/assets/ui/wstazka_g.webp'); }
 html[data-faction='dawn'] .rib.auto { --rib-img: url('/assets/ui/wstazka_g.webp'); }
 html[data-faction='horde'] .rib.auto { --rib-img: url('/assets/ui/wstazka_r.webp'); }
-html[data-faction='frost'] .rib.auto { --rib-img: url('/assets/ui/wstazka_b.webp'); }
-html[data-faction='undead'] .rib.auto { --rib-img: url('/assets/ui/wstazka_p.webp'); }
+html[data-faction='frost'] .rib.auto { --rib-img: url('/assets/ui/wstazka_frost.webp'); }
+html[data-faction='undead'] .rib.auto { --rib-img: url('/assets/ui/wstazka_undead.webp'); }
 html[data-faction='herds'] .rib.auto { --rib-img: url('/assets/ui/wstazka_herds.webp'); }
 html[data-faction='clans'] .rib.auto { --rib-img: url('/assets/ui/wstazka_clans.webp'); }
 html[data-faction='free'] .rib.auto { --rib-img: url('/assets/ui/wstazka_free.webp'); }
@@ -121,6 +122,7 @@ html[data-faction='swarm'] .rib.auto { --rib-img: url('/assets/ui/wstazka_swarm.
 html[data-faction='tides'] .rib.auto { --rib-img: url('/assets/ui/wstazka_tides.webp'); }
 .rib-text { margin-top: -6px; padding: 0 6px; font-weight: 700; font-size: 20px; color: var(--cream); text-shadow: 0 2px 0 rgba(0, 0, 0, 0.6), 0 0 6px rgba(0, 0, 0, 0.5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .rib-text.long { font-size: 17px; }
+.rib.frost .rib-text, html[data-faction='frost'] .rib.auto .rib-text { color: #1c2733; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65), 0 0 6px rgba(255, 255, 255, 0.5); }
 
 .plate {
   border: 2px solid #b88a35;
@@ -166,7 +168,8 @@ html[data-faction='tides'] .rib.auto { --rib-img: url('/assets/ui/wstazka_tides.
 /* In a game the primary buttons and the ribbons without a side of their own take the colour of the faction at the screen (html[data-faction], App.tsx). */
 html[data-faction='dawn'] .prim:not(.r):not(.b) { background-image: url('/assets/ui/cloth_g.jpg'); }
 html[data-faction='horde'] .prim:not(.r):not(.b) { background-image: url('/assets/ui/cloth_r.jpg'); }
-html[data-faction='frost'] .prim:not(.r):not(.b) { background-image: url('/assets/ui/cloth_b.jpg'); }
+/* Pearl is a pale cloth: dark letters on it. */
+html[data-faction='frost'] .prim:not(.r):not(.b) { background-image: url('/assets/ui/cloth_frost.jpg'); color: #1c2733; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55); }
 html[data-faction='undead'] .prim:not(.r):not(.b) { background-image: url('/assets/ui/cloth_undead.jpg'); }
 html[data-faction='herds'] .prim:not(.r):not(.b) { background-image: url('/assets/ui/cloth_herds.jpg'); }
 html[data-faction='clans'] .prim:not(.r):not(.b) { background-image: url('/assets/ui/cloth_clans.jpg'); }

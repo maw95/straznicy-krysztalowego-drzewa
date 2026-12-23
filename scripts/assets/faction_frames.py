@@ -1,4 +1,5 @@
-"""Crests and card frames of the Barrow Kingdom, Court of Everfrost, Desert Empire and Forest Swarm (16.12.2026).
+"""(The card frames now come from barwy_ui.py, 23.12.2026: do not run the frame part of this script.)
+Crests and card frames of the Barrow Kingdom, Court of Everfrost, Desert Empire and Forest Swarm (16.12.2026).
 Crest: the generated banner (.tmp/zrodla/crests_1612/<faction>.png) cut to its opaque box and fitted into 425x420 like the other crests.
 Frames: the Covenant's frames with the green recoloured into the faction's colour, the two corner banners replaced by the crest.
 Usage: python3 scripts/assets/faction_frames.py"""

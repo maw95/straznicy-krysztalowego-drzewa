@@ -98,13 +98,13 @@ export const tileImage = (t: Tile, art?: string, race?: FactionId) => {
 export const SIDE_RING: Record<Side, string> = { dawn: '#2C7048', horde: '#9A2226', third: '#B9801A', fourth: '#6A3E98', neutral: '#2A5E9A' };
 /** The thin outline round the base of the active 3D figure (the only mark a figure gets). */
 export const ACTIVE_FIGURE_RING = '#F3C842';
-/** Every faction has a ribbon of its own colour (`wstazka_<faction>.webp`; the Covenant, the Horde, the Dead and Szron use the four originals, see scripts/assets/ribbon_tints.py for the rest). */
+/** Every faction has a ribbon in its guide colour (docs/frakcje/BARWY.md); the Covenant and the Horde use the painted originals, the rest come from scripts/assets/barwy_ui.py. */
 export const FACTION_RIBBON: Record<FactionId, string> = {
-  dawn: 'g', horde: 'r', undead: 'p', frost: 'b', herds: 'herds', clans: 'clans', free: 'free', sands: 'sands', swarm: 'swarm', tides: 'tides',
+  dawn: 'g', horde: 'r', undead: 'undead', frost: 'frost', herds: 'herds', clans: 'clans', free: 'free', sands: 'sands', swarm: 'swarm', tides: 'tides',
 };
 /** The ring round a portrait that belongs to a faction (the hero pickers of the setup screens): the colour of the faction, whatever seat it sits in. */
 export const FACTION_RING: Record<FactionId, string> = {
-  dawn: '#2C7048', horde: '#9A2226', herds: '#B8731E', undead: '#6A3E98', clans: '#8B8478', frost: '#3E8FB8', free: '#6B1A33', sands: '#C79A1E', swarm: '#2A8A80', tides: '#2BB3C0',
+  dawn: '#2C7048', horde: '#9A2226', herds: '#C46F24', undead: '#7F9C7A', clans: '#7C8896', frost: '#C9D6E2', free: '#6B1A33', sands: '#D9A93C', swarm: '#8A8330', tides: '#20927C',
 };
 /** The ribbon (or ring) key of a team seat: the faction that sits there, not the seat itself (a Covenant player in the second seat does not get the Horde's red). */
 export const teamFaction = (state: unknown, team: Side | FactionId | 'draw' | null | undefined): Side | FactionId => (!team || team === 'draw' || team === 'neutral' ? 'neutral' : raceOf(state, team as TeamId));
@@ -166,7 +166,7 @@ export function Frame(props: {
   );
 }
 
-/** Heraldic ribbon: a painted silk band with gold embroidery (Scenario), one colour per faction (green Przymierze, red Horda, blue neutral, purple for the next ones). */
+/** Heraldic ribbon: a painted silk band with gold embroidery (Scenario), one colour per faction (the neutral creatures are blue). */
 export function Ribbon({ side, children, style }: { side?: Side | FactionId; children: ReactNode; style?: CSSProperties }) {
   // Without a side the ribbon follows the faction at the screen (css `.rib.auto`).
   const cls = side === undefined ? 'auto' : side in FACTION_RIBBON ? FACTION_RIBBON[side as FactionId] : SIDE_RIBBON[side as Side];

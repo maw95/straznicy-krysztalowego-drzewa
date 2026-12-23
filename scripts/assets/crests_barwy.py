@@ -1,4 +1,5 @@
-"""Faction colours of the crests (17.12.2026): every crest has ONE guide colour, and its cloth and the gem at the top are in it.
+"""(The card frames now come from barwy_ui.py, 23.12.2026: do not run the frame part of this script.)
+Faction colours of the crests (17.12.2026): every crest has ONE guide colour, and its cloth and the gem at the top are in it.
 The guide colours are the table GUIDE below (the same as docs/frakcje/BARWY.md and the review page .tmp/proporce).
 
 Recolours (no Scenario credits, only Pillow + numpy + OpenCV):
