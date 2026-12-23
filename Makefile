@@ -10,7 +10,7 @@ OPTIONS ?= full
 BATTLE ?= arena
 
 .DEFAULT_GOAL := help
-.PHONY: placeholders frakcja-lista help install dev build preview test test-engine test-ui test-slow test-watch typecheck check sim sim-all sim-matrix sim-battles sim-kraken sim-bossy sim-supports sim-arena sim-tabele sim-trudnosc sim-krolestwo sim-magia sim-czary sim-artefakty sim-nowe sim-diagnoza raport-frakcji report zgloszenia modele figurki druk silnik clean
+.PHONY: rozmiar placeholders frakcja-lista help install dev build preview test test-engine test-ui test-slow test-watch typecheck check sim sim-all sim-matrix sim-battles sim-kraken sim-bossy sim-supports sim-arena sim-tabele sim-trudnosc sim-krolestwo sim-magia sim-czary sim-artefakty sim-nowe sim-diagnoza raport-frakcji report zgloszenia modele figurki druk silnik clean
 
 help: ## Lista komend
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[33m%-12s\033[0m %s\n", $$1, $$2}'
@@ -62,6 +62,9 @@ zrzut: node_modules ## Zrzut ekranu gry (mały), np. make zrzut Q='steps=400&unt
 
 podglad: node_modules ## Strona przeglądu frakcji: karty, animacje, dźwięki, osady (.tmp/podglad/index.html; make podglad F='herds clans')
 	npx tsx scripts/podglad.ts $(F)
+
+rozmiar: ## Rozmiar pusha, gry na Pages i całego repo wobec limitów GitHuba (przed wydaniem)
+	@bash scripts/rozmiar.sh
 
 placeholders: node_modules ## Zastępcze grafiki dla jednostek frakcji bez grafiki (scripts/placeholders.ts)
 	npx tsx scripts/placeholders.ts

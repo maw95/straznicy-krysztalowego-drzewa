@@ -115,7 +115,7 @@ W repo gry, np. dla wersji `1.4.0`:
 1. `CHANGELOG.md`: sekcję „W przygotowaniu” zamienić na `## 1.4.0 — RRRR-MM-DD` (gra czyta ten nagłówek),
    uzupełnić brakujące skróty commitów na końcu wpisów, nad nią zostawić pustą sekcję „W przygotowaniu”.
 2. Wersja: `npm version 1.4.0 --no-git-tag-version` (zmienia `package.json` i `package-lock.json`).
-3. `make check`, potem commit `Release 1.4.0`.
+3. `make check` i `make rozmiar` (limity GitHuba, niżej), potem commit `Release 1.4.0`.
 4. Tag z adnotacją: `git tag -a 1.4.0 -m "Release 1.4.0"`.
 5. Push: `git push origin master 1.4.0` — workflow `Pages` publikuje grę (ok. 1–2 min; podgląd: `gh run list`).
 6. Wydanie na GitHubie: `gh release create 1.4.0 --generate-notes` (albo przez stronę repo → Releases).
@@ -123,6 +123,14 @@ W repo gry, np. dla wersji `1.4.0`:
 
 Przed wypchnięciem warto sprawdzić `git status`: duże pliki (np. modele 3D w `docs/wersja_planszowa/druk3d/`) nie mogą trafić
 do commita — GitHub odrzuca pliki powyżej 100 MB.
+
+**Rozmiar repozytorium (decyzja z 23.12.2026: zostaje zwykły git, bez Git LFS i bez przepisywania historii).** Zmierzone: do wypchnięcia
+ok. 300 MB (limit pusha 2 GB), gra na Pages 677 MB (limit 1 GB), całe `.git` ok. 2 GB (zalecane poniżej 5 GB). Wcześniejsza notatka
+„paczka ponad 2 GiB” była błędna. LFS ma darmowo 10 GiB transferu miesięcznie, a każda publikacja pobierałaby całą grafikę;
+skrócenie historii wymaga wymuszonego pusha i zmienia skróty wszystkich commitów, także tych w CHANGELOG-u. Żeby nie urosło:
+- `make rozmiar` przed wydaniem: ostrzega od 1,5 GB pusha, 850 MB gry i 4 GB historii, a po przekroczeniu limitu kończy się błędem;
+- sprite'y zmieniamy partiami, jednym commitem po poprawkach, a nie po każdej próbie (459 MB historii to stare wersje postaci);
+- gdy gra dojdzie do 850 MB: najpierw mocniejsza kompresja sprite'ów (`WEBP_Q`), potem grafika na osobnym hostingu plików.
 
 ### Aktualizacja silnika w serwerze (po wydaniu gry)
 
