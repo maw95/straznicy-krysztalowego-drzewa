@@ -110,7 +110,7 @@ function Welcome({ problem, onRetry, onUser, onOffline }: { problem: string | nu
           Hasło
           <input type="password" value={password} autoComplete={kind === 'login' ? 'current-password' : 'new-password'} onChange={(e) => setPassword(e.target.value)} style={{ fontSize: 18, padding: '6px 10px' }} />
         </label>
-        {kind === 'register' && <div style={{ fontSize: 15, color: 'var(--muted)' }}>Nick: 3–16 znaków (litery, cyfry, „_”, „-”). Hasło: co najmniej 4 znaki. Konta nie da się odzyskać — zapamiętaj hasło.</div>}
+        {kind === 'register' && <div style={{ fontSize: 15, color: 'var(--muted)' }}>Nick: 3–16 znaków (litery, cyfry, „_”, „-”). Hasło: co najmniej 8 znaków. Konta nie da się odzyskać — zapamiętaj hasło.</div>}
         {error && (
           <div role="alert" style={{ color: '#F08A7A', fontWeight: 700 }}>
             {error}{' '}
