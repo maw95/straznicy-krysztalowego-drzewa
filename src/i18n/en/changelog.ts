@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Każda postać w grze ma teraz własną animację trafienia: 47 postaci, które dotąd tylko lekko się przechylały, odchyla się od ciosu i wraca do pozy. Młody Olbrzym Szronu ma trafienie zrobione od nowa.":
+    "Every character in the game now has its own hit animation: 47 characters that used to only tilt a little lean back from the blow and return to their stance. The Young Frost Giant's hit has been made anew.",
   "Instrukcja w grze ma nowy rozdział „Nietypowe mechaniki krok po kroku”: szron, miraż, sidła, grzybnia, odepchnięcie, mur tarcz, przypływ i Wieczna Warta wyjaśnione na przykładach, z radą, jak z nimi walczyć, i słowniczkiem stanów.":
     "The manual in the game has a new chapter, “Unusual mechanics step by step”: frost, mirages, snares, mycelium, pushes, the shield wall, the tide and the Eternal Watch explained with examples, with advice on how to fight them and a glossary of states.",
   "Balans celu Artefakt: Król Jednorożców nie ma w nim dodatkowego punktu ruchu na mapie, bo na Imperium ten jeden krok zbyt często rozstrzygał wyścig. W pozostałych celach nic się nie zmienia.":

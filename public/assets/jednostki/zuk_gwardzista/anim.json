@@ -15,7 +15,8 @@
  "clips": {
   "atak": 30,
   "chod": 37,
-  "smierc": 37
+  "smierc": 37,
+  "trafienie": 11
  },
  "feet": 0.9333,
  "cx": 0.3461,

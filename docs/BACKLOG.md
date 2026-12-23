@@ -35,7 +35,7 @@ Zrobione punkty są usuwane (numery nie są ponownie używane, więc w kolejce s
 ### Nowe punkty (uwagi autora 26.11.2026)
 
 **116. Poprawki animacji jednostek pięciu nowych frakcji (uwagi autora 21.12.2026). ZROBIONE 23.12, czeka na przegląd autora (`make podglad`).** Metoda i lekcje: `docs/PRZEPIS_JEDNOSTKI.md` („Atak z pozą szczytową”, „Skrypt peak.py”). Zostało, do decyzji po przeglądzie:
-- **Bez nowego trafienia** (nadal odchylenie w kodzie, `recoil: true` w `src/ui/sprites.ts`): Rój poza Śniącym Muchomorem, u Umarłych Latarniczka Mgieł, Bezgłowy Jeździec, Dzwonnik, Błędny Ognik, Lisz, Wampir, Kościany Smok, Kapitan Warty, Upiorna Łuczniczka, Pokutny Mnich, w Szronie Chochlik i Jak, w Cesarstwie Ptak Rok, Dżinn, Sfinks i łucznicy. Koszt 7 CU za postać.
+- **Trafienia:** od 23.12 każda postać ma własny klip (47 nowych, 361 CU; `recoil: true` nie ma już nikt). Do obejrzenia: szybki powrót Łuczniczki Karawany, Astrologa, Skolopendry i Gąsienicy; mały ruch Ptaka Rok, Kościanego Smoka, Jaka, Ważki i Cykady; lekki fioletowy brzeg u Upiornej Łuczniczki, Królowej Modliszek i Żuka Gwardzisty.
 - **Znane wady:** Wampir pada głową w lewo (poprawkę zablokował filtr); Młody Olbrzym siada, zanim się położy, i też leży głową w lewo; Tchórz ma w ataku 1–2 słabsze klatki; martwa Skolopendra leży minimalnie nad ziemią; Cesarska Cykada słabo macha skrzydłami.
 
 **96–97. Magia żywiołów (czary, artefakty, zestawy; projekt w `docs/MAGIA_ZYWIOLOW.md`).** **Włączona w grze 21.12.2026** od poziomu Królestwo (`withRuleset`: `realm` niesie `experimental`), instrukcja PL i EN wklejona, ikony gotowe (18.12). **Zostało:** (a) ~~własne efekty czarów~~ zrobione 21.12 (4 arkusze szkół + zabarwione warianty, `ELEMENTAL_FX` w `src/engine/magic.ts`); (b) gra online dostanie magię żywiołów dopiero z nowym wydaniem silnika (serwer buduje grę przez `withRuleset` z wydanego pakietu, `../straznicy-krysztalowego-drzewa-backend`: po wydaniu podbić `straznicy-engine` i `make deploy`).
@@ -78,9 +78,9 @@ Pomiary, narzędzia i liczby: `docs/RAPORT_105_NOC.md`, CHANGELOG (3.5.0 i „W 
 - [x] **4. Kampanie finałowe:** **wdrożone 23.12** (40 scenariuszy, epilog, pomoc w ostatniej bitwie; `KAMPANIE_FINALOWE.md` sekcja 15). Zostaje przegląd tekstów przez autora, po jednej kampanii na sesję.
 - **23.12: autor zaakceptował całą fabułę** (powieść, teksty 15 kampanii, 50 obrazów); przegląd etapów 0–5 zamknięty.
 - [x] **4a. Rozmowy w trakcie gry:** autor zaakceptował styl 23.12; wszystkie 15 kampanii mają po dwie sceny na scenariusz (`scripts/kampanie/talks.py`, `talks_<kampania>.py`).
-- [x] **4b. Powieść w menu** (23.12): czytnik i PDF bez opisu uniwersum; po zmianie `docs/POWIESC.md` uruchomić `python3 scripts/docs/ksiega_pdf.py --powiesc`. Po angielsku jej nie ma.
+- [x] **4b. Powieść w menu** (23.12): czytnik i PDF bez opisu uniwersum; po zmianie `docs/POWIESC.md` uruchomić `python3 scripts/docs/ksiega_pdf.py --powiesc`. Po angielsku (23.12): `src/content/powiesc.en.md` (edytowana wprost, te same akapity co po polsku, pilnuje `tests/novel.test.ts`), PDF: `… --powiesc --en`, mapa z angielskimi podpisami: `scripts/assets/mapa_swiata.py napisy-en`.
 - [x] **5. Epilog i slajdy finałów** (10 + 15 obrazów), 23.12.
-- [ ] **6. (osobno) Kronika i lore w trakcie gry** (`UNIWERSUM.md` sekcja 10). Rozpoznanie 23.12: (a) *Kronika*: ekran w menu z ludami, postaciami i miejscami odkrywanymi w grze; teksty w większości są (powieść, `src/content/heroLore.ts`, `dwellingLore.ts`, notatki scenariuszy), brakuje ekranu, zasad odkrywania i zapisu postępu; (b) *lore w grze*: cytaty na kartach i artefaktach, kwestie bohaterów zależne od przeciwnika; (c) decyzja, czy mapa świata wchodzi do gry.
+- [x] **6. Kronika i lore w trakcie gry** (`UNIWERSUM.md` sekcja 10), zrobione 23.12: `src/content/chronicle.ts`, `quotes.ts`, `banter.ts`, `src/ui/ChronicleDialog.tsx`; mapa świata jest w Kronice. Dawne rozpoznanie: (a) *Kronika*: ekran w menu z ludami, postaciami i miejscami odkrywanymi w grze; teksty w większości są (powieść, `src/content/heroLore.ts`, `dwellingLore.ts`, notatki scenariuszy), brakuje ekranu, zasad odkrywania i zapisu postępu; (b) *lore w grze*: cytaty na kartach i artefaktach, kwestie bohaterów zależne od przeciwnika; (c) decyzja, czy mapa świata wchodzi do gry.
 
 ### Starsze punkty
 
@@ -201,7 +201,7 @@ Wyczyszczone 17.11: autor sam sprawdza grę i zgłasza błędy (`make zgloszenia
 **Cel balansu frakcji (decyzja autora 2.12, zastępuje kontry z 20.11):** każda frakcja wygrywa średnio 47–53% z pozostałymi na każdym poziomie złożoności; kontr nie stroimy (mogą powstać same). Tabela par: `docs/TABELA_FRAKCJI.md`.
 
 **Strojenie 23.12 (10 frakcji, z magią żywiołów):** na Osadzie, Księstwie, Królestwie i Imperium wszystkie frakcje 47–53%. Symulacje Królestwa i Imperium wcześniej nie włączały magii żywiołów; teraz włączają same (`EXPERIMENTAL=0` wyłącza). Trudność botów z magią: Łatwy 71–72%, Normalny 47–52%, Trudny 38–41%, Bardzo trudny 22–23%. Kampanie: 120 scenariuszy bez zawieszeń, 4 podstrojone (`balance`).
-**Artefakt, przyczyna przewagi Przymierza (57–59% na Królestwie i Imperium; `scripts/sim/artefakt-wyscig.ts`):** wyścig wygrywa Król Jednorożców, bo jego specjalność daje +1 ruchu na mapie (65%; Złoty Smok i Niedźwiedź 54–55%). Do decyzji autora: zostawić jako cechę postaci (tak jest teraz) albo osłabić ją w tym celu.
+**Artefakt, przyczyna przewagi Przymierza (57–59% na Królestwie i Imperium; `scripts/sim/artefakt-wyscig.ts`):** wyścig wygrywa Król Jednorożców, bo jego specjalność daje +1 ruchu na mapie (65%; Złoty Smok i Niedźwiedź 54–55%). **Decyzja autora 23.12, zrobione:** w celu Artefakt Król nie ma tego ruchu. Pomiar: Imperium 55,6 → 53,7% dla Przymierza (Król 60,5 → 54,7), Królestwo 56,8 → 56,5%, bo tam przewagę daje Prastary Niedźwiedź (ok. 65%).
 
 **Trudność przy botach (decyzja 26.11):** zakładamy, że człowiek gra jak bot Normalny (`BOT_PROXY`). Pasma jak niżej, Bardzo trudny 15–30%. Pomiar: `scripts/sim/botLevels.ts`; stoły z dwiema rolami stroi `scripts/sim/tuneRoles.ts` (ponownie tylko złe: `TUNE_ONLY_BAD=1`).
 
@@ -305,6 +305,7 @@ Wpisy autora z 17.11 (wieczór):
 **Wydatki 21.12 (polecenie autora: slajdy i efekty):** 25 slajdów (5 wprowadzenia, 20 kampanii) GPT Image 2.5 Flare `medium` 1600×912 po 3 CU = 75 CU, bez powtórek (najpierw próbny 02-noc); efekty rozwianego mirażu, Wielkiego Chóru i przemiany w motyla: obraz startowy 3 CU + 3 klipy P-Video 2 draft 2 s po 6 CU = 21 CU. Razem 96 CU.
 
 **Wydatki 23.12 (animacje, backlog 116; zgoda autora do ok. 1600 CU):** Kompania 214, Umarli ok. 337, Szron 297, Rój 327, Cesarstwo 360 = ok. 1535 CU (5 agentów Sonnet; w tym kilka prób zablokowanych przez filtr lub odrzuconych).
+**Wydatki 23.12 (trafienia 47 postaci, polecenie autora):** 150 + 137 + 74 = 361 CU (3 agenty Sonnet, 7 CU za postać).
 
 Kafle obiektów Hordy (12, GPT Image 2.5 Flare `low`, 2 CU): 24 CU, bez powtórek (agent Sonnet).
 Motyl Korzenny (karta, sprite, klipy lotu, ataku i śmierci; agent Sonnet): 43 CU, bez powtórek. Razem 18.12: 103 CU.

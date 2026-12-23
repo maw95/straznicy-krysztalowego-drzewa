@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Każda postać w grze ma teraz własną animację trafienia: 47 postaci, które dotąd tylko lekko się przechylały, odchyla się od ciosu i wraca do pozy. Młody Olbrzym Szronu ma trafienie zrobione od nowa.
 - Instrukcja w grze ma nowy rozdział „Nietypowe mechaniki krok po kroku”: szron, miraż, sidła, grzybnia, odepchnięcie, mur tarcz, przypływ i Wieczna Warta wyjaśnione na przykładach, z radą, jak z nimi walczyć, i słowniczkiem stanów.
 - Kronika w menu głównym: mapa świata, dziesięć ludów, bohaterowie i istoty, odkrywane w trakcie gry. Wygrane wcześniej scenariusze kampanii też się liczą.
 - Każda jednostka i każdy artefakt ma swój cytat, a bohaterowie na początku bitwy odzywają się do siebie zależnie od tego, kto stoi naprzeciwko.

@@ -2,22 +2,23 @@
  "source_frame": 512,
  "crop": [
   20,
-  135,
+  67,
   491,
-  259
+  327
  ],
  "frame": [
   368,
-  194
+  245
  ],
  "cols": 8,
  "fps": 12.0,
  "clips": {
   "atak": 37,
   "chod": 37,
-  "smierc": 23
+  "smierc": 23,
+  "trafienie": 11
  },
- "feet": 0.9266,
+ "feet": 0.9419,
  "cx": 0.4868,
  "body": 0.9002,
  "step": 2,

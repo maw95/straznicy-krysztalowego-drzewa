@@ -169,4 +169,5 @@ Kroki 1, 4 i 5 z rozdziału wyżej robi skrypt: `peak.py frame` (kadr 16:9), `pe
 - **Rozmazane klatki ostrza:** wycinanie niebieskiego tła zjada rozmytą broń (miecz znika w połowie cięcia). Obejrzeć arkusz na zielonym tle i wyrzucić te klatki: szybki przeskok wygląda lepiej niż znikająca broń.
 - **Cienkie ostrza (rapier, igła, grot):** kadrowanie potrafi je uciąć; pakować z większym zapasem (`PAD=`).
 - **Trafienie:** sama poza odchylenia (4 CU) + krótki klip draft (3 CU), razem 7 CU.
+- **Jeden klip do gotowej postaci:** `scripts/animacje/add_clip.py` (`still` robi obraz startowy ze spakowanego `stoi.webp`, `add` dokłada klip). Reszta arkuszy zostaje; gdy ruch wychodzi poza kadr, wszystkie dostają większą ramkę, więc w commicie muszą być razem. Rozmazane klatki wyrzuca `--drop`.
 - **Czas ataku:** do ok. 3 s przy szybkości 1; w `sprites.ts` szybkość 1,1–1,4.
