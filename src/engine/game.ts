@@ -1089,7 +1089,7 @@ export function moveBreakdown(state: GameState): Array<{ label: string; points: 
   const hero = activeHero(state) ?? undefined;
   const parts = [{ label: 'podstawa', points: state.rules.heroMovePoints }];
   const add = (label: string, points: number) => points && parts.push({ label, points });
-  add('Leśny Tropiciel (umiejętność)', moveBonus(hero));
+  add('Leśny Tropiciel (umiejętność)', moveBonus(hero, objectiveOf(state) === 'artifact'));
   add('pomoc dla dziecka', hero && isChildHero(state, hero) ? FAMILY.extraMove : 0);
   add('artefakty (buty)', gearMoveBonus(hero));
   add('Wilcze Legowisko', hero && state.rules.empire && raceOf(state, hero.faction) === 'horde' && Object.values(state.kingdom?.settlements ?? {}).some((s) => s.owner === hero.faction && (s.buildings.wolfDen ?? 0) >= 1) ? 1 : 0);

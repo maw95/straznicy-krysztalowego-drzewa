@@ -46,6 +46,8 @@ export interface Specialty {
   spellPower?: number;
   /** Move points on the map. */
   move?: number;
+  /** The move points do not count in games for the Artefakt: a race that one extra step a turn decides (author's decision 23.12.2026). */
+  noMoveInRace?: boolean;
   /** Życie of the supports that fight under the hero. */
   supportHp?: number;
   /** Atak of the shooters that fight under the hero. */
@@ -62,7 +64,7 @@ export interface Specialty {
 
 export const SPECIALTIES: Record<string, Specialty> = {
   goldDragon: { name: 'Słoneczna Aura', text: 'Czary Smoka zadają i leczą o 1 więcej.', spellPower: 1 },
-  unicornKing: { name: 'Jeździec Wiatru', text: '+1 punkt ruchu na mapie.', move: 1 },
+  unicornKing: { name: 'Jeździec Wiatru', text: '+1 punkt ruchu na mapie (nie działa, gdy celem gry jest Artefakt).', move: 1, noMoveInRace: true },
   ancientBear: { name: 'Ojciec Gaju', text: 'Pomocnicy Niedźwiedzia mają +1 Ż w bitwie.', supportHp: 1 },
   braveDuck: { name: 'Zadziora', text: '+1 PD za każdą wygraną walkę.', xp: 1 },
   blackDragon: { name: 'Pożoga', text: 'Czary Smoka zadają i leczą o 1 więcej.', spellPower: 1 },

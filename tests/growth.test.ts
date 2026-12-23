@@ -57,7 +57,10 @@ describe('hero growth (digital ruleset, rule heroGrowth)', () => {
     };
     expect([bonus(['might']), bonus(['might', 'might']), bonus(['might', 'might', 'might'])]).toEqual([1, 2, 3]);
     expect(skillRank({ skills: ['might', 'might', 'vigor'] }, 'might')).toBe(2);
-    expect(moveBonus({ ...hero, skills: ['pathfinder', 'pathfinder'] })).toBe(2);
+    expect(moveBonus({ ...hero, skills: ['pathfinder', 'pathfinder'] }, false)).toBe(2);
+    // The King's own point does not count in the race for the Artefakt; learned skills do.
+    const king = { ...hero, id: 'unicornKing', kind: 'hunter' as const, skills: ['pathfinder'] as SkillId[] };
+    expect([moveBonus(king, false), moveBonus(king, true)]).toEqual([2, 1]);
     const s = grown();
     const h = activeHero(s)!;
     h.skills = Array(MAX_RANK).fill('might');

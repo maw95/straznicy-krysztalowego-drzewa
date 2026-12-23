@@ -304,5 +304,9 @@ export const deployDepthOf = (hero: HeroState | undefined) => (hero ? rankValue(
 /** Radius of the hexes a hero reveals (0 = no Zwiadowca; the step itself always reveals the neighbours). */
 export const scoutRadiusOf = (hero: HeroState | undefined) => (hero ? rankValue(SKILL_RANKS.scout, hero, 'scout') : 0);
 
-/** Extra move points on the map. */
-export const moveBonus = (hero: HeroState | undefined) => (hero ? rankValue(SKILL_RANKS.pathfinder, hero, 'pathfinder') + (specialtyOf(hero)?.move ?? 0) : 0);
+/** Extra move points on the map. `race` = the goal is the Artefakt. */
+export function moveBonus(hero: HeroState | undefined, race: boolean) {
+  if (!hero) return 0;
+  const spec = specialtyOf(hero);
+  return rankValue(SKILL_RANKS.pathfinder, hero, 'pathfinder') + (race && spec?.noMoveInRace ? 0 : spec?.move ?? 0);
+}

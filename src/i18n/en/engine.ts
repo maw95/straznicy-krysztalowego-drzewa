@@ -417,6 +417,7 @@ register({
   "Słoneczna Aura": "Sun Aura",
   "Czary Smoka zadają i leczą o 1 więcej.": "The Dragon's spells deal and heal 1 more.",
   "Jeździec Wiatru": "Wind Rider",
+  "+1 punkt ruchu na mapie (nie działa, gdy celem gry jest Artefakt).": "+1 movement point on the map (does not work when the goal of the game is the Artifact).",
   "Pomocnicy Niedźwiedzia mają +1 Ż w bitwie.": "The Bear's supports have +1 HP in battle.",
   "+1 PD za każdą wygraną walkę.": "+1 XP for every fight won.",
   "+1 zł dla frakcji za każdą wygraną bitwę.": "+1 gold for the faction for every battle won.",
