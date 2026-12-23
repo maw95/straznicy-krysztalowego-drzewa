@@ -320,7 +320,9 @@ Szczegóły dopisane przy przepisywaniu kampanii; obowiązują jak reszta kanonu
 - [x] Kanon świata przepisany po uwagach autora (22.12).
 - [x] Powieść przepisana według kanonu (22.12, wersja druga).
 - [x] Teksty dziesięciu kampanii frakcji zgodne z kanonem (22.12).
-- [ ] Kronika w grze: ludy, postacie, miejsca, odkrywane przez granie.
+- [ ] Kronika w grze: ludy, postacie, miejsca, odkrywane przez granie. Materiał jest (powieść, `heroLore.ts`, `dwellingLore.ts`, notatki ze scenariuszy); zostaje ekran, zasady odkrywania i zapis postępu.
+- [x] Rozmowy postaci w trakcie scenariuszy, wszystkie 15 kampanii (23.12, styl zaakceptowany przez autora).
+- [x] Powieść w menu z PDF-em, bez opisu uniwersum (23.12).
 - [ ] Lore w trakcie gry: cytaty na kartach i artefaktach, odzywki bohaterów zależne od przeciwnika.
-- [ ] Pięć kampanii finałowych po 8 scenariuszy (`KAMPANIE_FINALOWE.md`).
+- [x] Pięć kampanii finałowych po 8 scenariuszy (`KAMPANIE_FINALOWE.md`), 23.12.
 - [x] Mapa świata: schemat `docs/grafika/mapa_swiata.svg` i ilustracja `docs/grafika/mapa_swiata.webp` (pilot w Scenario, 4 CU, 22.12). Do decyzji autora: czy mapa trafia do gry (np. do Kroniki albo wstępu).
