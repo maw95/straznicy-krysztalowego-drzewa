@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Instrukcja w grze ma nowy rozdział „Nietypowe mechaniki krok po kroku”: szron, miraż, sidła, grzybnia, odepchnięcie, mur tarcz, przypływ i Wieczna Warta wyjaśnione na przykładach, z radą, jak z nimi walczyć, i słowniczkiem stanów.":
+    "The manual in the game has a new chapter, “Unusual mechanics step by step”: frost, mirages, snares, mycelium, pushes, the shield wall, the tide and the Eternal Watch explained with examples, with advice on how to fight them and a glossary of states.",
   "Balans celu Artefakt: Król Jednorożców nie ma w nim dodatkowego punktu ruchu na mapie, bo na Imperium ten jeden krok zbyt często rozstrzygał wyścig. W pozostałych celach nic się nie zmienia.":
     "Balance of the Artifact goal: the Unicorn King does not have his extra movement point on the map there, because on Empire that one step decided the race too often. Nothing changes in the other goals.",
   "Kronika w menu głównym: mapa świata, dziesięć ludów, bohaterowie i istoty, odkrywane w trakcie gry. Wygrane wcześniej scenariusze kampanii też się liczą.":

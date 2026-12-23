@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Instrukcja w grze ma nowy rozdział „Nietypowe mechaniki krok po kroku”: szron, miraż, sidła, grzybnia, odepchnięcie, mur tarcz, przypływ i Wieczna Warta wyjaśnione na przykładach, z radą, jak z nimi walczyć, i słowniczkiem stanów.
 - Kronika w menu głównym: mapa świata, dziesięć ludów, bohaterowie i istoty, odkrywane w trakcie gry. Wygrane wcześniej scenariusze kampanii też się liczą.
 - Każda jednostka i każdy artefakt ma swój cytat, a bohaterowie na początku bitwy odzywają się do siebie zależnie od tego, kto stoi naprzeciwko.
 - Balans celu Artefakt: Król Jednorożców nie ma w nim dodatkowego punktu ruchu na mapie, bo na Imperium ten jeden krok zbyt często rozstrzygał wyścig. W pozostałych celach nic się nie zmienia.

@@ -46,7 +46,7 @@ Przed kreatorem wybierasz **tryb** (druga strona menu: potyczka albo arena) i **
 1. **Poziom złożoności** (poza areną): od Spaceru do Imperium ([Poziomy złożoności](#poziomy-zlozonosci)) albo **Własne ustawienia** ([Własne ustawienia](#wlasne-ustawienia)).
 2. **Mapa** (poza areną): w potyczce cyfrowej dwa przyciski, **Losowa** i **Gotowy scenariusz**. Przy losowej mapie wybierasz kształt (trójkąt, prostokąt, pierścień, wyspy) i **wielkość**. Kilka połączeń celu z mapą jest zbyt nierównych (pomiar po 400 gier na każde połączenie: jedna strona wygrywa o ponad 10 punktów procentowych za często, licząc z marginesem pomiaru). Cel, który na wybranej mapie jest nierówny przy każdej liczbie graczy, jest wyszarzony (na przykład Przetrwanie na Małej i Średniej mapie w kształcie trójkąta albo Artefakt na Małym pierścieniu). Cel nierówny tylko przy jednym graczu na stronę (albo tylko przy dwóch i więcej) ma na karcie dopisek, a strona miejsc przy stole wstrzymuje start, dopóki stół się nie zmieni: przycisk **Dodaj bota do każdej strony** robi to jednym kliknięciem. Dotyczy to na przykład Podboju na Małej mapie i Kryształów na Ogromnych i Gigantycznych wyspach przy jednym graczu na stronę. Przy **Własnych ustawieniach** nic nie jest blokowane, gra tylko ostrzega. **Gotowy scenariusz** (w potyczce) pokazuje listę ręcznie narysowanych map tego poziomu, każda z własnym celem, jak w klasycznych grach strategicznych: po lewej filtr wielkości i tabela, po prawej podgląd mapy, opis i warunki zwycięstwa; scenariusz ma własny cel, więc po nim od razu przechodzisz do miejsc przy stole. Każdy cel ma co najmniej pięć scenariuszy; Spacer i Przygoda mają własne, małe mapy z kryształami. Przy losowej mapie Spacer, Przygoda i wersja planszowa wybierają tylko wielkość ([Mapa przygody](#mapa-przygody)).
 3. **Cel gry** (od poziomu Wyprawa, po losowej mapie, [Cele gry](#cele-gry)).
-4. **Gracze** (na ostatnim ekranie, „Miejsca przy stole”): na początku są dwa miejsca, człowiek i komputer. Przyciskiem **+ Dodaj gracza** dodajesz kolejne (komputery), a małym krzyżykiem przy graczu usuwasz go (pierwszego gracza ani ostatnich dwóch miejsc rywalizacji nie da się usunąć). Frakcję i bohatera wybierasz klikając ikony; **kostka** (pierwsza z lewej, domyślnie wybrana tam, gdzie grają wszystkie frakcje) oznacza losowanie przy starcie gry (losowa frakcja zawsze oznacza też losowego bohatera); miejsce z losową frakcją ma niebieskie tło. Prawy klik na ikonie frakcji pokazuje jej opis i wszystkich jej pomocników. Przy graczu-człowieku jest pole **Dziecko** ([Tryb rodzinny](#tryb-rodzinny)), a przy bocie w potyczce **poziom bota** ([Poziomy trudności](#poziomy-trudnosci)). W celach **Kryształy do Drzewa** i **Przetrwanie** strony mają różne zadania, więc miejsca stoją w dwóch kolumnach podpisanych rolą („Ratują Drzewo” i „Odprawiają rytuał”, „Obrońcy” i „Napastnicy”). Pod nagłówkiem kolumny wybierasz herb jej frakcji: w potyczce cyfrowej każda rola może przypaść dowolnej z pięciu frakcji (wybranie frakcji drugiej kolumny zamienia je miejscami). **+ Dodaj gracza** pod kolumną dopisuje do niej bota, a przycisk **⇄** przenosi gracza do drugiej drużyny. W grze online liczbę graczy ustawia się w kreatorze.
+4. **Gracze** (na ostatnim ekranie, „Miejsca przy stole”): na początku są dwa miejsca, człowiek i komputer. Przyciskiem **+ Dodaj gracza** dodajesz kolejne (komputery), a małym krzyżykiem przy graczu usuwasz go (pierwszego gracza ani ostatnich dwóch miejsc rywalizacji nie da się usunąć). Frakcję i bohatera wybierasz klikając ikony; **kostka** (pierwsza z lewej, domyślnie wybrana tam, gdzie grają wszystkie frakcje) oznacza losowanie przy starcie gry (losowa frakcja zawsze oznacza też losowego bohatera); miejsce z losową frakcją ma niebieskie tło. Prawy klik na ikonie frakcji pokazuje jej opis i wszystkich jej pomocników. Przy graczu-człowieku jest pole **Dziecko** ([Tryb rodzinny](#tryb-rodzinny)), a przy bocie w potyczce **poziom bota** ([Poziomy trudności](#poziomy-trudnosci)). W celach **Kryształy do Drzewa** i **Przetrwanie** strony mają różne zadania, więc miejsca stoją w dwóch kolumnach podpisanych rolą („Ratują Drzewo” i „Odprawiają rytuał”, „Obrońcy” i „Napastnicy”). Pod nagłówkiem kolumny wybierasz herb jej frakcji: w potyczce cyfrowej każda rola może przypaść dowolnej z dziesięciu frakcji (wybranie frakcji drugiej kolumny zamienia je miejscami). **+ Dodaj gracza** pod kolumną dopisuje do niej bota, a przycisk **⇄** przenosi gracza do drugiej drużyny. W grze online liczbę graczy ustawia się w kreatorze.
 5. **Trudność** komputera: w potyczce wybiera się ją przy każdym bocie (punkt wyżej), na arenie i w wersji planszowej w kreatorze ([Poziomy trudności](#poziomy-trudnosci)).
 
 **Wersja:** domyślnie gra się w wersji **cyfrowej** (jednostki w grafice 2D z animacjami, heksowa arena, wszystkie poziomy złożoności). **Wersja planszowa** (wierna planszówka: figurki 3D, zasady bez zmian i cztery rozmiary mapy; bez poziomów złożoności i wyboru celu) to link na pierwszej stronie menu. Wybór wersji obowiązuje tylko dla tej partii.
@@ -230,7 +230,7 @@ Od poziomu Wyprawa na mapie stoją też **grupy neutralnych**, nagradzające do�
 - rzadkie: strażnik i 2 słabi, w połowie drogi,
 - legendarne: boss i 2 słabi, najgłębiej.
 
-**Pomocnicy wolnych frakcji:** połowa tych grup (także obrońców neutralnych osad) to nie neutralni, tylko pomocnicy jednej z frakcji, którą w tej partii nikt nie gra (spośród pięciu grywalnych). Grupa jest zawsze z jednej frakcji, mniej więcej tak silna jak neutralni tego samego stopnia, i daje tę samą nagrodę. Legenda frakcji może przewodzić tylko najsilniejszej grupie. Takimi strażnikami steruje komputer; używają swoich zdolności, ale nie mają mechaniki frakcji. Arena zależy od krainy pola, na którym toczy się walka.
+**Pomocnicy wolnych frakcji:** połowa tych grup (także obrońców neutralnych osad) to nie neutralni, tylko pomocnicy jednej z frakcji, którą w tej partii nikt nie gra (z dziesięciu grywalnych). Grupa jest zawsze z jednej frakcji, mniej więcej tak silna jak neutralni tego samego stopnia, i daje tę samą nagrodę. Legenda frakcji może przewodzić tylko najsilniejszej grupie. Takimi strażnikami steruje komputer; używają swoich zdolności, ale nie mają mechaniki frakcji. Arena zależy od krainy pola, na którym toczy się walka.
 
 **Słabi neutralni:** Kruszyniec, Podkopnik, Orzeł Skalny, Harpia, Szczypiec, Bagienny Pełzacz. **Bossowie** (dwuheksowi): Kamienny Golem, Król Burzy, Kraken (z mackami). Wszystkie ich zdolności opisują karty w zakładce „Jednostki”. Neutralnymi steruje komputer.
 
@@ -301,7 +301,7 @@ W osadzie można postawić **karczmę** (5 zł i 3 drewna). Każdy gracz najmuje
 Poległy bohater, główny albo dowódca, traci artefakty (zabiera je zwycięzca), ale zachowuje poziom, umiejętności i czary. Od następnej rundy możesz go **wykupić w karczmie**, ile razy chcesz: dowódcę za 3 zł i 2 zł za każdy jego poziom, **bohatera głównego za 8 zł i 3 zł za każdy jego poziom**. Wykupiony staje w osadzie i rusza od następnej rundy. Gdy żyje dowódca, grasz nim dalej; gdy nie żyje nikt, w turze bohatera głównego możesz tylko wykupić bohatera, nająć dowódcę albo budować (np. karczmę, jeśli jej nie masz). Dopóki twoja strona ma osadę, jest w grze.
 
 ### Typ i specjalność bohatera
-Każdy bohater ma **typ**, który wzmacnia go przy każdym awansie: **wojownik** (+1 Życia za poziom), **łowca** (+1 Ataku co dwa poziomy), **mędrzec** (+1 many za poziom i mocniejsze czary). Ma też **specjalność**, czyli jedną własną premię (na przykład Król Jednorożców ma +1 punkt ruchu, a Ogr dostaje 1 zł za każdą wygraną bitwę). Widać je na Karcie bohatera.
+Każdy bohater ma **typ**, który wzmacnia go przy każdym awansie: **wojownik** (+1 Życia za poziom), **łowca** (+1 Ataku co dwa poziomy), **mędrzec** (+1 many za poziom i mocniejsze czary). Ma też **specjalność**, czyli jedną własną premię (na przykład Król Jednorożców ma +1 punkt ruchu, tylko nie w celu Artefakt, a Ogr dostaje 1 zł za każdą wygraną bitwę). Widać je na Karcie bohatera.
 
 ### Rozgałęzienia umiejętności
 Cztery umiejętności (Moc, Hart, Lekkość, Dowódca) można dokończyć na dwa sposoby. Gdy masz taką umiejętność na II stopniu i pojawia się jej III stopień, obok leży dodatkowa karta, **rozgałęzienie**: zamiast ostatniego punktu dla bohatera dostajesz coś innego (premię dla pomocników, leczenie co rundę albo dalsze rozstawienie). Wybór jest ostateczny.
@@ -412,7 +412,7 @@ Jednostka 6 poziomu też ma swoje **siedlisko** (Gniazdo Feniksa, Jaskinia Zagł
 ## Pozostałe frakcje
 @słowa: frakcje, dzikie stado, żelazny klan, bractwo przypływu, stada, klany, przypływy, odepchnięcie, zderzenie, tętent, mur tarcz, runiczna kuźnia, runa, przypływ, perłowa tarcza, zamiana miejsc, ściana wody, harpun, skorupa, wir, kamień tętentu, sala tarcz, świątynia pływów, rogi, szarża, pancerz, kuźnia run, królestwo umarłych, umarli, wieczna warta, kurhan, kości wracają, ossuarium, dzwonnica zaduszna, krypta pierwotnej iskry, szkielet, odporność na statusy, dwór wiecznego szronu, dwór, szron, zamarzanie, lodowa ściana, pałac szronu, kryształowa grota, wieża zamieci, lodowy tron pierwotnej iskry, mamut, wolna kompania, kompania, sidła, pułapka, oznaczenie, ukrycie, paserka, szlaki przemytnicze, skrytka pierwotnej iskry, zwierzoludzie, pustynne cesarstwo, cesarstwo, piaski, miraż, atrapa, zakopanie, pałac mirażu, szlak karawan, brama wydm, złota piramida pierwotnej iskry, przestawianie, rój puszczy, rój, grzybnia, serce grzybni, ogród grzybów, podziemne korytarze, matecznik pierwotnej iskry, trucizna, mrowisko, przepoczwarzenie
 
-Oprócz Przymierza Świtu i Hordy w Potyczce możesz grać ośmioma dodatkowymi frakcjami. Każda ma **własnych bohaterów, trzech dowódców z karczmy, czwartego bohatera, dwanaście jednostek** (po jednej lub dwie na poziom, jak w [Imperium](#imperium)), **własną ziemię, osadę i muzykę** oraz jedną **mechanikę frakcji**, którą daje budynek mechaniki. Zasady rozwoju, ekonomii i bitwy są takie same jak u Przymierza i Hordy; poniżej tylko to, co się różni. Frakcje wybierasz w kreatorze (wylosowana frakcja jest domyślna wszędzie tam, gdzie cel gry dopuszcza wszystkie).
+Oprócz Przymierza Świtu i Hordy w Potyczce możesz grać ośmioma dodatkowymi frakcjami. Każda ma **własnych bohaterów, trzech dowódców z karczmy, czwartego bohatera, dwanaście jednostek** (po jednej lub dwie na poziom, jak w [Imperium](#imperium)), **własną ziemię, osadę i muzykę** oraz jedną **mechanikę frakcji**, którą daje budynek mechaniki. Zasady rozwoju, ekonomii i bitwy są takie same jak u Przymierza i Hordy; poniżej tylko to, co się różni. Szron, miraż, sidła i inne nietypowe zasady tłumaczy na przykładach rozdział [Nietypowe mechaniki krok po kroku](#nietypowe-mechaniki-krok-po-kroku). Frakcje wybierasz w kreatorze (wylosowana frakcja jest domyślna wszędzie tam, gdzie cel gry dopuszcza wszystkie).
 
 ### Dzikie Stado
 Wędrowne stada stepów i puszcz: tury, żubry, nosorożce i łosie prowadzone przez satyrów z rogami i dudami. Walczą **rozpędem**: kto stoi na drodze stada, ląduje na skale. Mocne strony: inicjatywa, szybkie dojście do strzelców, podbój mapy. Słabe: brak leczenia, słabi strzelcy, mury osad (bez Nosorożca) i jednostki, których nie da się odepchnąć.
@@ -480,6 +480,90 @@ Podziemne królestwo grzybni, chrząszczy i modliszek pod korzeniami starego las
 
 ### Gdzie można nimi grać
 Wszystkie dziesięć frakcji jest dostępnych w trybie **Potyczka** w celach Kontrola, Boss, Podbój i Relikt, w **Arenie**, przy stole online (każde miejsce wybiera własną frakcję) oraz w **Ekspedycji**; każda ma też własną **kampanię**.
+
+## Nietypowe mechaniki krok po kroku
+@słowa: szron, zamarzanie, zamrożenie, miraż, atrapa, sidła, pułapka, oznaczenie, ukrycie, grzybnia, trucizna, zatrucie, odepchnięcie, zderzenie, tętent, mur tarcz, runy, przypływ, perłowa tarcza, wieczna warta, blask świtu, żądza krwi, stan, statusy, jak walczyć z, kontra, spowolnienie, unieruchomienie, ogłuszenie, klątwa, przykład
+
+Tu jest to samo, co w opisach frakcji, tylko wolniej: co się dzieje na arenie, przykład i **jak z tym walczyć**. Mechaniki frakcji działają na poziomie Imperium, gdy stoi już odpowiedni budynek. Życie i obrażenia w przykładach są podane w małych liczbach z kart; na dużej mapie gra je powiększa, ale zasada zostaje ta sama. Dokładne wartości masz zawsze na karcie jednostki i w oknie budynku, a stan jednostki w bitwie pokazuje przytrzymany na niej prawy przycisk myszy (na telefonie palec).
+
+### Szron i zamarzanie (Dwór Wiecznego Szronu)
+Szron to licznik na jednostce. Sam nie rani. Gdy dojdzie do progu, jednostka **zamarza**: traci swoją następną aktywację, a licznik wraca do zera i wszystko zaczyna się od nowa.
+1. Dwór ma Pałac Szronu I poziomu, więc próg wynosi 3.
+2. Trzy różne jednostki Dworu trafiają twojego Ogra w jednej rundzie. Po każdym ciosie licznik rośnie: 1/3, 2/3, 3/3.
+3. Ogr zamarza. Gdy przychodzi jego kolej, nic nie robi. Potem gra normalnie, z licznikiem od zera.
+
+Szron **nie topnieje sam**: zostaje do końca bitwy, więc dwa punkty z pierwszej rundy dalej czekają na trzeci. Cios nakłada go tylko wtedy, gdy cel stracił Życie i przeżył. Od II poziomu Pałacu próg spada do 2, a na IV każdy szron dodatkowo spowalnia.
+
+**Jak z tym walczyć:** skróć bitwę i zacznij od łuczników, bo to oni najłatwiej dokładają szron. Nie wystawiaj wciąż tej samej dużej jednostki na wszystkie ciosy: rozłożony na kilka celów szron nie dojdzie do progu. Rycerza Lodowej Zbroi bij z dystansu (kto uderzy go wręcz, sam dostaje szron). Odporność Umarłych na statusy przed szronem **nie chroni**.
+
+### Miraż (Pustynne Cesarstwo)
+Miraż to atrapa jednostki: wygląda tak samo, ma ten sam pasek Życia i stoi w kolejce, ale nie atakuje i **znika od pierwszego trafienia**, a cios w niego przepada. Właściciel wie, który jest prawdziwy, przeciwnik nie.
+1. Cesarstwo rozstawia Lamassu i jego miraż na dwóch końcach strefy.
+2. Bijesz w lewego Lamassu najmocniejszą jednostką. Znika: to był miraż, a twój cios poszedł na marne.
+3. Prawy jest już na pewno prawdziwy. Miraż znika też sam, gdy padnie jednostka, którą udawał.
+
+**Jak z tym walczyć:** sprawdzaj podejrzane jednostki **najsłabszym** ciosem, a dopiero potem bij najmocniejszym. Kto zaatakował, ten jest prawdziwy. Czary i zdolności „raz na bitwę” zostaw na cel, który już coś zrobił. Na IV poziomie Pałacu rozbicie mirażu osłabia następny atak, więc tym bardziej nie rozbijaj go bohaterem. **Grając Cesarstwem**, stawiaj miraż tam, gdzie wróg go dosięgnie, i ruszaj nim tak, jak ruszałbyś prawdziwą jednostką.
+
+### Sidła, oznaczenie i ukrycie (Wolna Kompania)
+**Sidła** to pułapki, których przeciwnik nie widzi. Leżą na połowie areny Kompanii, poza jej kolumnami rozstawienia. Kto na nie wejdzie, dostaje obrażenia i **kończy ruch w tym miejscu**; pułapka znika. **Oznaczony** wróg do końca rundy obrywa mocniej od każdego ataku Kompanii. **Ukrytej** jednostki nie da się wybrać na cel, dopóki nie zaatakuje albo ktoś na nią nie wejdzie.
+
+**Przykład:** Władca Wilkołaków biegnie do Wiewiórki Łuczniczki. Na trzecim polu wchodzi w Sidła: traci Życie i staje, a w następnej kolejce strzela do niego cała Kompania.
+
+**Jak z tym walczyć:** wyślij przodem wytrzymałą jednostkę, a cenne prowadź jej śladem, bo rozbrojona pułapka już nie wraca. Latający i skaczący ryzykują tylko pole, na którym lądują. Możesz też poczekać na swojej połowie: tam Sideł nie ma. Własnych pułapek Kompania się nie boi.
+
+### Grzybnia i trucizna (Rój Puszczy)
+**Grzybnia** to grunt, na którym Rój bije mocniej. Rośnie w jego strefie rozstawienia i wszędzie tam, gdzie ktoś zginął, więc z każdą rundą jest jej więcej. **Trucizna** zabiera Życie na początku dwóch następnych aktywacji zatrutego. Kolejne zatrucie nie sumuje się z poprzednim, tylko odnawia licznik.
+
+**Przykład:** wygrywasz starcie na środku i dobijasz Mrówkę. Pole, na którym padła, porasta grzybnia. Następna Mrówka staje właśnie tam i ma +1 Ataku, a jeśli obok są jej siostry, jeszcze więcej za Mrowisko.
+
+**Jak z tym walczyć:** nie idź do strefy Roju, niech Rój przyjdzie do ciebie. Nie kończ ruchu na grzybni (od III poziomu Serca zatruwa). Rozbijaj grupę po jednej jednostce od brzegu: premia za sąsiadów maleje z każdym poległym. Purchawkę zabijaj z daleka, bo padając zatruwa wszystkich obok.
+
+### Odepchnięcie i zderzenie (Dzikie Stado)
+Cios Stada przesuwa cel o 1 lub 2 pola. Jeśli za celem jest **wolne pole**, nic więcej się nie dzieje. Jeśli jest tam głaz, krawędź areny albo inna jednostka, dochodzi do **zderzenia** i dodatkowych obrażeń; obrywa też ten, w kogo cel uderzył.
+
+**Przykład:** twój Druid stoi tuż przed Niedźwiedziem. Baran uderza Druida: ten nie ma się gdzie cofnąć, więc zderza się z Niedźwiedziem i obaj tracą Życie.
+
+**Jak z tym walczyć:** zostawiaj wolne pole za plecami i nie stawiaj jednostek gęsiego. Stój z dala od skał i brzegu areny. Duże, dwupolowe jednostki nie dają się odepchnąć, więc nadają się na pierwszą linię. Stado uderza mocniej po rozbiegu: stań tak blisko, żeby go nie nabrało.
+
+### Mur Tarcz i runy (Żelazny Klan)
+Krasnolud, który stoi **obok sojusznika**, przyjmuje mniej obrażeń, a między dwoma sojusznikami jeszcze mniej. Premia liczy się w chwili ciosu, więc zależy tylko od tego, kto teraz stoi obok. **Runy** kuje się w osadzie: to stałe +1 do Ataku, Życia albo pancerza jednego pomocnika, które zostaje mu na całą grę.
+
+**Przykład:** trzech Tarczowników stoi w rzędzie. Środkowy przyjmuje o 2 obrażenia mniej z każdego ciosu, skrajni o 1 mniej.
+
+**Jak z tym walczyć:** bij skrajnego, nigdy środkowego. Rozsuń szyk odepchnięciem albo przyciągnięciem. Jeden mocny cios jest lepszy niż trzy słabe, bo mur odejmuje od każdego osobno. Klan jest powolny: strzelcy mają na niego dużo czasu.
+
+### Przypływ i perłowa tarcza (Bractwo Przypływu)
+Na początku rundy **fala** leczy najciężej ranną jednostkę Bractwa stojącą przy wrogu, a jeśli jest mocno poraniona, zamienia ją miejscami ze zdrowym sojusznikiem z tyłu. **Perłowa tarcza** pochłania określoną liczbę obrażeń i znika; to, co się w niej nie zmieści, rani już normalnie.
+
+**Przykład:** ranny Krabolud stoi przy twoim Ogrze i ma 2 Życia. Zaczyna się nowa runda: Krabolud ląduje z tyłu, a na jego miejscu stoi zdrowy Żółw.
+
+**Jak z tym walczyć:** **dobijaj w tej samej rundzie**. Rannego zostawionego „na potem” zabierze fala. Perłową tarczę zdejmuj słabym ciosem, a mocny zostaw na następny. Strzelców trzymaj daleko: Harpunnik i Syrena przyciągną ich, jeśli dosięgną.
+
+### Wieczna Warta (Królestwo Umarłych)
+Na końcu rundy Kurhan podnosi **najtańszego** poległego pomocnika Umarłych. Wstaje tam, gdzie padł, zwykle osłabiony. Bohaterowie nie wstają, a liczba powrotów w bitwie zależy od poziomu Kurhanu.
+
+**Przykład:** w tej samej rundzie zabijasz Błędnego Ognika i Lisza. Kurhan I poziomu podniesie Ognika, bo jest tańszy, a Lisz nie wróci.
+
+**Jak z tym walczyć:** licz się z tym, że pierwszy zabity pomocnik wróci, i zostaw kogoś obok jego trupa. Najlepiej, żeby Warta zużyła się na najsłabszego. Pokonaj bohatera, bo on nie wstaje. Trucizny, klątwy i spowolnienia zachowaj dla innych: część Umarłych jest na nie odporna, a z Ołtarzem Iskry wszyscy.
+
+### Blask Świtu i Żądza Krwi (Przymierze i Horda)
+**Blask Świtu** leczy na początku rundy najciężej ranną jednostkę Przymierza. **Żądza Krwi** działa odwrotnie: każda śmierć po drugiej stronie dodaje +1 Ataku całej Hordzie, do końca bitwy, najwyżej kilka razy.
+
+**Jak z tym walczyć:** Przymierze trzeba dobijać, a nie ranić po trochu. Przeciw Hordzie nie wystawiaj na pierwszy ogień najsłabszych pomocników: każdy poległy wzmacnia wszystkich jej wojowników, więc lepiej stracić jedną jednostkę późno niż dwie na początku.
+
+### Słowniczek stanów
+| Stan | Co robi | Kiedy mija |
+|---|---|---|
+| Szron | licznik, przy progu jednostka zamarza | po zamarznięciu albo po bitwie |
+| Zamrożenie | traci następną aktywację | po straconej aktywacji |
+| Trucizna | zabiera Życie na początku aktywacji | po 2 aktywacjach |
+| Unieruchomienie | nie rusza się, ale może atakować to, co ma w zasięgu | po następnej aktywacji |
+| Spowolnienie | mniejsza Szybkość | po następnej aktywacji |
+| Klątwa, lament | −1 Ataku przy następnym ataku | po tym ataku |
+| Oznaczenie | mocniejsze ciosy Kompanii | na końcu rundy |
+| Ukrycie, zakopanie | nie można wybrać na cel | po ataku, ruchu spod ziemi albo wejściu wroga na pole |
+| Pancerz | mniej obrażeń z każdego ciosu | stały albo do końca podanego czasu |
+| Perłowa tarcza | pochłania obrażenia | gdy się wyczerpie |
 
 ## Automat zła i boty
 @słowa: automat zła, bot, komputer, sztuczna inteligencja, horda, przeciwnik, posiłki, podpowiedź, autoplay
@@ -580,7 +664,7 @@ Gra jest przygotowana także do grania z dzieckiem (od 5 lat):
 | O | opcje |
 | Esc | zamknij okno |
 
-**Mysz:** lewy przycisk wybiera i wykonuje, **prawy przycisk przytrzymany** pokazuje szczegóły i wyjaśnienia (na dużych jednostkach prawy klik obraca ogon). Samo najechanie kursorem nie otwiera żadnych dymków. **Telefon:** gra działa na telefonie **poziomo** (w pionie pokazuje prośbę o obrócenie). Szczegóły i wyjaśnienia pokazuje przytrzymanie palca. Przyciski dolnego paska i okien mają powiększone pola dotyku.
+**Mysz:** lewy przycisk wybiera i wykonuje, **prawy przycisk przytrzymany** pokazuje szczegóły i wyjaśnienia (na dużych jednostkach prawy klik obraca ogon). Samo najechanie kursorem nie otwiera żadnych dymków. **Telefon:** gra działa na telefonie **poziomo** (w pionie pokazuje prośbę o obrócenie). Szczegóły i wyjaśnienia pokazuje przytrzymanie palca. Przyciski dolnego paska i okien mają powiększone pola dotyku. Mapę przesuwasz palcem, a okno, w którym coś się nie mieści, przewijasz. **Okna** zamyka złoty krzyżyk z klejnotem w rogu, klawisz Esc albo kliknięcie obok okna.
 
 ## Zapisy, opcje i język
 @słowa: zapis, zapisz grę, wczytaj, autozapis, opcje, dziennik, język, polski, angielski, flaga, animacje, muzyka, pełny ekran, instalacja, PWA, telefon, zgłoszenie błędu

@@ -46,7 +46,7 @@ Before the wizard you choose the **mode** (the menu's second page: skirmish or a
 1. **Complexity level** (except in the arena): from Walk to Empire ([Complexity levels](#complexity-levels)) or **Custom settings** ([Custom settings](#custom-settings)).
 2. **Map** (except in the arena): in a digital skirmish two buttons, **Random** and **Ready scenario**. With a random map you choose the shape (triangle, rectangle, ring, islands) and the **size**. A few combinations of a goal and a map are too uneven (measured over 400 games each: one side wins more than 10 percentage points too often, counting the measurement's margin). A goal that is uneven on the chosen map for any number of players is greyed out (for example Survival on the Small and Medium triangle, or Artifact on the Small ring). A goal that is uneven only with one player a side (or only with two or more) has a note on its card, and the seats page holds the start until the table changes: the **Add a bot to every side** button does it in one click. This holds for example for Conquest on the Small map and for Crystals on the Huge and Giant islands with one player a side. With **Custom settings** nothing is blocked; the game only warns. **Ready scenario** (in a skirmish) shows a list of hand-drawn maps of that level, each with a goal of its own, as in the classic strategy games: a size filter and a table on the left, the map preview, the story and the victory conditions on the right; a scenario has its own goal, so after it you go straight to the seats. Every goal has at least five scenarios; Walk and Adventure have small crystal maps of their own. With a random map, Walk, Adventure and the board version choose only the size ([Adventure map](#adventure-map)).
 3. **Goal of the game** (from the Expedition level, after a random map, [Goals of the game](#goals-of-the-game)).
-4. **Players** (on the last screen, "Seats at the table"): there are two seats at first, a person and a computer. The **+ Add player** button adds more (computers) and the small cross beside a player removes one (the first player and the last two seats of a rivalry cannot be removed). You choose the faction and the hero by clicking icons; the **die** (first from the left, selected by default where every faction plays) means a draw when the game starts (a random faction always means a random hero too); a place with a random faction has a blue background. A right click on a faction's icon shows its description and all its supports. For a human player there is a **Child** field ([Family mode](#family-mode)), and for a bot in a skirmish the **bot level** ([Difficulty levels](#difficulty-levels)). In the goals **Crystals to the Tree** and **Survival** the sides have different tasks, so the seats stand in two columns named by the role ("Save the Tree" and "Perform the ritual", "Defenders" and "Attackers"). Under a column's heading you choose its faction's crest: in a digital skirmish each role may go to any of the five factions (choosing the other column's faction swaps the two). **+ Add player** under a column adds a bot to it, and the **⇄** button moves a player to the other team. In an online game the number of players is set in the wizard.
+4. **Players** (on the last screen, "Seats at the table"): there are two seats at first, a person and a computer. The **+ Add player** button adds more (computers) and the small cross beside a player removes one (the first player and the last two seats of a rivalry cannot be removed). You choose the faction and the hero by clicking icons; the **die** (first from the left, selected by default where every faction plays) means a draw when the game starts (a random faction always means a random hero too); a place with a random faction has a blue background. A right click on a faction's icon shows its description and all its supports. For a human player there is a **Child** field ([Family mode](#family-mode)), and for a bot in a skirmish the **bot level** ([Difficulty levels](#difficulty-levels)). In the goals **Crystals to the Tree** and **Survival** the sides have different tasks, so the seats stand in two columns named by the role ("Save the Tree" and "Perform the ritual", "Defenders" and "Attackers"). Under a column's heading you choose its faction's crest: in a digital skirmish each role may go to any of the ten factions (choosing the other column's faction swaps the two). **+ Add player** under a column adds a bot to it, and the **⇄** button moves a player to the other team. In an online game the number of players is set in the wizard.
 5. **Difficulty** of the computer: in a skirmish it is chosen at each bot (the point above), on the arena and in the board version in the wizard ([Difficulty levels](#difficulty-levels)).
 
 **Version:** you play the **digital** version by default (units in 2D graphics with animations, a hex arena, all complexity levels). The **board version** (a faithful board game: 3D figures, unchanged rules and four map sizes; no complexity levels and no goal choice) is a link on the menu's first page. The choice of the version holds for that game only.
@@ -230,7 +230,7 @@ From the level Run on, the map also has **groups of neutrals**, rewarding experi
 - rare: a guardian and 2 weak ones, halfway,
 - legendary: a boss and 2 weak ones, deepest.
 
-**Supports of the free factions:** half of these groups (the defenders of neutral settlements too) are not neutrals but supports of a faction nobody plays in this game (one of the five playable ones). A group is always of one faction, about as strong as neutrals of the same rank, and gives the same reward. The faction's legend may lead only the strongest group. The computer controls these guards; they use their abilities, without the faction's mechanic. The arena follows the land of the tile the fight is on.
+**Supports of the free factions:** half of these groups (the defenders of neutral settlements too) are not neutrals but supports of a faction nobody plays in this game (one of the ten playable ones). A group is always of one faction, about as strong as neutrals of the same rank, and gives the same reward. The faction's legend may lead only the strongest group. The computer controls these guards; they use their abilities, without the faction's mechanic. The arena follows the land of the tile the fight is on.
 
 **Weak neutrals:** Crumbler, Burrower, Rock Eagle, Harpy, Pincer, Swamp Crawler. **Bosses** (two hexes): Stone Golem, Storm King, Kraken (with tentacles). All their abilities are described by the cards in the "Units" tab. The neutrals are controlled by the computer.
 
@@ -301,7 +301,7 @@ In a settlement you can build a **tavern** (5 gold and 3 wood). Each player hire
 A fallen hero, the main one or the commander, loses their artifacts (the winner takes them) but keeps their level, skills and spells. From the next round you can **ransom them in the tavern**, as many times as you like: the commander for 3 gold plus 2 gold per level of theirs, **the main hero for 8 gold plus 3 gold per level**. A ransomed hero stands in the settlement and moves from the next round. While the commander lives you play on with them; when nobody lives, in the main hero's turn you may only ransom a hero, hire a commander or build (a tavern, say, if you have none). As long as your side holds a settlement, it stays in the game.
 
 ### Hero type and speciality
-Each hero has a **type** that strengthens them on every promotion: **warrior** (+1 Health per level), **hunter** (+1 Attack every two levels), **sage** (+1 mana per level and stronger spells). They also have a **speciality**, one bonus of their own (for example the Unicorn King has +1 movement point, and the Ogre gets 1 gold for every won battle). They are visible on the Hero card.
+Each hero has a **type** that strengthens them on every promotion: **warrior** (+1 Health per level), **hunter** (+1 Attack every two levels), **sage** (+1 mana per level and stronger spells). They also have a **speciality**, one bonus of their own (for example the Unicorn King has +1 movement point, except in the Artifact goal, and the Ogre gets 1 gold for every won battle). They are visible on the Hero card.
 
 ### Skill branches
 Four skills (Power, Mettle, Lightness, Commander) can be finished in two ways. When you have such a skill at rank II and its rank III appears, an extra card lies next to it, a **branch**: instead of the last point for the hero you get something else (a bonus for supports, healing every round or placement further forward). The choice is final.
@@ -412,7 +412,7 @@ The tier 6 unit has a **dwelling** of its own too (Phoenix Nest, Cavern of Doom;
 ## The other factions
 @words: factions, wild herd, iron clan, tide brotherhood, herds, clans, tides, push, collision, stampede, shield wall, rune forge, rune, tide, pearl shield, swap places, water wall, harpoon, shell, whirlpool, stampede stone, shield hall, temple of tides, horns, charge, armor, forge of runes, barrow kingdom, undead, eternal watch, barrow, bones return, ossuary, all souls' belfry, crypt of the primal spark, skeleton, status immunity, court of everfrost, the court, frost, freezing, ice wall, frost palace, crystal grotto, blizzard tower, ice throne of the primal spark, mammoth, free company, the company, snares, trap, mark, hidden, fence, smugglers' trails, snare workshop, primal spark stash, animal folk, desert empire, the empire, sands, mirage, decoy, burrowing, mirage palace, caravan road, dune gate, golden pyramid of the primal spark, rearranging, forest swarm, the swarm, mycelium, mycelium heart, mushroom garden, underground tunnels, brood chamber of the primal spark, poison, anthill, metamorphosis
 
-Besides the Dawn Covenant and the Horde, you can play eight more factions in Skirmish. Each has **its own heroes, three tavern commanders, a fourth hero, twelve units** (one or two per level, as in [Empire](#empire)), **its own land, settlement and music**, and one **faction mechanic** granted by the mechanic building. The rules of growth, economy and battle are the same as for the Covenant and the Horde; below is only what differs. You choose factions in the wizard (a random faction is the default wherever the goal allows all of them).
+Besides the Dawn Covenant and the Horde, you can play eight more factions in Skirmish. Each has **its own heroes, three tavern commanders, a fourth hero, twelve units** (one or two per level, as in [Empire](#empire)), **its own land, settlement and music**, and one **faction mechanic** granted by the mechanic building. The rules of growth, economy and battle are the same as for the Covenant and the Horde; below is only what differs. Frost, mirages, snares and the other unusual rules are explained with examples in the chapter [Unusual mechanics step by step](#unusual-mechanics-step-by-step). You choose factions in the wizard (a random faction is the default wherever the goal allows all of them).
 
 ### Wild Herd
 Wandering herds of the steppes and forests: aurochs, bison, rhinos and elk led by satyrs with horns and pipes. They fight by **momentum**: whoever stands in the herd's way ends up on the rocks. Strengths: initiative, quick reach to shooters, conquering the map. Weaknesses: no healing, weak shooters, settlement walls (without the Rhino) and units that cannot be pushed.
@@ -480,6 +480,90 @@ An underground kingdom of mycelium, beetles and mantises beneath the roots of an
 
 ### Where you can play them
 All ten factions are available in **Skirmish** in the goals Control, Boss, Conquest and Relic, in the **Arena**, at an online table (each seat picks its own faction) and in the **Expedition**; each also has its own **campaign**.
+
+## Unusual mechanics step by step
+@words: frost, freezing, frozen, mirage, decoy, snares, trap, mark, hidden, mycelium, poison, poisoned, push, collision, stampede, shield wall, runes, tide, pearl shield, eternal watch, light of dawn, bloodlust, state, statuses, how to fight, counter, slow, root, stun, curse, example
+
+This is the same as in the descriptions of the factions, only slower: what happens on the arena, an example, and **how to fight it**. The faction mechanics work on the Empire level, once the right building stands. Health and damage in the examples are given in the small numbers of the cards; on the big map the game enlarges them, but the rule stays the same. The exact values are always on the unit's card and in the building's window, and the state of a unit in battle is shown by the right mouse button held on it (a finger on a phone).
+
+### Frost and freezing (Court of Everfrost)
+Frost is a counter on a unit. By itself it does no harm. When it reaches the threshold, the unit **freezes**: it loses its next activation, the counter goes back to zero and everything starts again.
+1. The Court has a first-level Frost Palace, so the threshold is 3.
+2. Three different units of the Court hit your Ogre in one round. After each blow the counter grows: 1/3, 2/3, 3/3.
+3. The Ogre freezes. When its turn comes, it does nothing. After that it plays normally, with the counter at zero.
+
+Frost **does not melt by itself**: it stays until the end of the battle, so two points from the first round are still waiting for the third. A blow puts it on only if the target lost Health and survived. From the second level of the Palace the threshold drops to 2, and at the fourth each frost also slows.
+
+**How to fight it:** keep the battle short and start with the archers, for they add frost most easily. Do not expose the same large unit to every blow: spread over several targets, the frost will not reach the threshold. Hit the Ice-Armoured Knight from a distance (whoever strikes it in melee gets frost). The status immunity of the Barrow Kingdom does **not** protect against frost.
+
+### Mirage (Desert Empire)
+A mirage is a decoy of a unit: it looks the same, has the same Health bar and stands in the queue, but it does not attack and **vanishes at the first hit**, and the blow is wasted. Its owner knows which one is real, the opponent does not.
+1. The Empire deploys a Lamassu and its mirage at two ends of its zone.
+2. You hit the Lamassu on the left with your strongest unit. It vanishes: it was the mirage, and your blow was wasted.
+3. The one on the right is now certainly real. A mirage also vanishes by itself when the unit it imitated falls.
+
+**How to fight it:** test suspicious units with your **weakest** blow, and only then use the strongest. Whoever has attacked is real. Keep spells and "once per battle" abilities for a target that has already done something. At the fourth level of the Palace breaking a mirage weakens the next attack, which is one more reason not to break it with your hero. **When you play the Empire**, put the mirage where the enemy can reach it, and move it the way you would move the real unit.
+
+### Snares, mark and hiding (Free Company)
+**Snares** are traps the opponent cannot see. They lie on the Company's half of the arena, outside its deployment columns. Whoever steps on one takes damage and **ends its move there**; the trap is gone. A **marked** enemy takes more from every attack of the Company until the end of the round. A **hidden** unit cannot be chosen as a target until it attacks or somebody walks into it.
+
+**Example:** the Werewolf Lord runs for the Squirrel Archer. On the third hex it steps into a Snare: it loses Health and stops, and then the whole Company shoots at it.
+
+**How to fight it:** send a tough unit ahead and lead the valuable ones in its tracks, for a trap that has gone off does not come back. Flyers and jumpers risk only the hex they land on. You can also wait on your own half: there are no Snares there. The Company does not fear its own traps.
+
+### Mycelium and poison (Forest Swarm)
+**Mycelium** is ground on which the Swarm hits harder. It grows in its deployment zone and wherever somebody has died, so there is more of it every round. **Poison** takes Health at the start of the next two activations of the poisoned unit. Another poisoning does not add to the first, it only renews the counter.
+
+**Example:** you win a fight in the middle and finish off an Ant. The hex where it fell is overgrown with mycelium. The next Ant stands right there and has +1 Attack, and with its sisters next to it even more for the Anthill.
+
+**How to fight it:** do not go into the Swarm's zone, let the Swarm come to you. Do not end a move on the mycelium (from the third level of the Heart it poisons). Break the group one unit at a time, from the edge: the bonus for neighbours shrinks with everyone who falls. Kill the Puffball from afar, because it poisons everybody next to it as it dies.
+
+### Push and collision (Wild Herd)
+A blow of the Herd moves the target by 1 or 2 hexes. If there is a **free hex** behind the target, nothing more happens. If there is a boulder, the edge of the arena or another unit, there is a **collision** and extra damage; the one the target ran into is hurt too.
+
+**Example:** your Druid stands right in front of the Bear. The Ram hits the Druid: there is nowhere to go, so the Druid crashes into the Bear and both lose Health.
+
+**How to fight it:** leave a free hex behind your units and do not line them up one behind another. Stay away from rocks and the edge of the arena. Large, two-hex units cannot be pushed, so they make a good front line. The Herd hits harder after a run-up: stand so close that it cannot gather speed.
+
+### Shield Wall and runes (Iron Clan)
+A dwarf standing **next to an ally** takes less damage, and between two allies even less. The bonus is counted at the moment of the blow, so it depends only on who is standing beside it now. **Runes** are forged in the settlement: a permanent +1 to the Attack, Health or armour of one support, kept for the whole game.
+
+**Example:** three Shieldbearers stand in a row. The middle one takes 2 damage less from every blow, the outer ones 1 less.
+
+**How to fight it:** hit an outer one, never the middle one. Break the line with a push or a pull. One strong blow is better than three weak ones, because the wall takes its share off each of them. The Clan is slow: shooters have plenty of time.
+
+### Tide and pearl shield (Tide Brotherhood)
+At the start of a round the **wave** heals the most wounded unit of the Brotherhood standing next to an enemy, and if it is badly hurt, swaps it with a healthy ally from the back. A **pearl shield** absorbs a set amount of damage and disappears; whatever does not fit in it hurts as usual.
+
+**Example:** a wounded Crab Shieldbearer stands next to your Ogre with 2 Health left. A new round begins: the Crab Shieldbearer is at the back, and a healthy Turtle stands in its place.
+
+**How to fight it:** **finish off in the same round**. A wounded unit left "for later" will be taken away by the wave. Take off a pearl shield with a weak blow and keep the strong one for the next. Hold your shooters far away: the Harpooner and the Siren will pull them in if they reach them.
+
+### Eternal Watch (Barrow Kingdom)
+At the end of a round the Barrow raises the **cheapest** fallen support of the Kingdom. It gets up where it fell, usually weakened. Heroes do not get up, and the number of returns in a battle depends on the level of the Barrow.
+
+**Example:** in the same round you kill a Will-o-the-Wisp and the Lich. A first-level Barrow will raise the Will-o-the-Wisp, because it is cheaper, and the Lich will not come back.
+
+**How to fight it:** expect the first support you kill to return, and leave somebody next to its corpse. It is best when the Watch is spent on the weakest one. Defeat the hero, for the hero does not get up. Save poisons, curses and slows for others: some of the dead are immune to them, and with the Spark Altar all of them are.
+
+### Light of Dawn and Bloodlust (the Covenant and the Horde)
+**The Light of Dawn** heals the most wounded unit of the Covenant at the start of a round. **Bloodlust** works the other way round: every death on the other side gives the whole Horde +1 Attack until the end of the battle, a few times at most.
+
+**How to fight it:** the Covenant must be finished off, not wounded a little here and there. Against the Horde do not send your weakest supports first: each one that falls strengthens all its warriors, so it is better to lose one unit late than two at the beginning.
+
+### Glossary of states
+| State | What it does | When it passes |
+|---|---|---|
+| Frost | a counter, at the threshold the unit freezes | after freezing or after the battle |
+| Frozen | loses the next activation | after the lost activation |
+| Poison | takes Health at the start of an activation | after 2 activations |
+| Rooted | does not move, but can attack what is in reach | after the next activation |
+| Slowed | less Speed | after the next activation |
+| Curse, lament | −1 Attack with the next attack | after that attack |
+| Marked | stronger blows of the Company | at the end of the round |
+| Hidden, buried | cannot be chosen as a target | after an attack, a move from underground or an enemy stepping in |
+| Armour | less damage from every blow | permanent, or until the stated time |
+| Pearl shield | absorbs damage | when it is used up |
 
 ## Evil automaton and bots
 @words: evil automaton, bot, computer, artificial intelligence, horde, opponent, reinforcements, hint, autoplay
@@ -580,7 +664,7 @@ The game is also prepared for playing with a child (from age 5):
 | O | options |
 | Esc | close the window |
 
-**Mouse:** the left button selects and acts, the **right button held** shows details and explanations (on large units a right click turns the tail). Merely hovering opens no tooltips. **Phone:** the game works on a phone **in landscape** (in portrait it asks you to rotate). Holding a finger shows details and explanations. The buttons of the bottom bar and windows have enlarged touch areas.
+**Mouse:** the left button selects and acts, the **right button held** shows details and explanations (on large units a right click turns the tail). Merely hovering opens no tooltips. **Phone:** the game works on a phone **in landscape** (in portrait it asks you to rotate). Holding a finger shows details and explanations. The buttons of the bottom bar and windows have enlarged touch areas. You move the map with a finger, and a window that does not fit scrolls. **Windows** are closed by the golden cross with a gem in the corner, the Esc key or a click beside the window.
 
 ## Saves, options and language
 @words: save, save game, load, autosave, options, log, language, polish, english, flag, animations, music, full screen, installation, PWA, phone, bug report
