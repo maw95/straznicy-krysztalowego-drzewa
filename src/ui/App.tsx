@@ -1,4 +1,5 @@
 import { raceOf, sideName, teamsOf } from '../engine/teams';
+import { StoryWindow, storyPages, type StoryPage } from './StoryWindow';
 import { StatText } from './markers';
 import { campaignWon, carryFrom, scenarioOf } from '../engine/campaign';
 import { CampaignOver } from './CampaignScreen';
@@ -161,7 +162,14 @@ export function App() {
     ?? (game && game.phase !== 'battle' && (summaryPending || eliminations.length > 0) && arenaKept.current?.key === `${game.setup.seed}:${game.lastBattle?.id}` ? arenaKept.current.view : null);
   // A freshly found treasure, story pages and artifacts (filled further down) wait in line with the battle summary.
   const [found, setFound] = useState<ItemKind | null>(null);
-  const [storyNews, setStoryNews] = useState<Array<Extract<LogEvent, { type: 'story' }>>>([]);
+  const [storyNews, setStoryNews] = useState<StoryPage[]>([]);
+  /** Who has spoken on the pages turned so far (the scene keeps the last speaker in view). */
+  const storySpoken = useRef<string[]>([]);
+  const turnStoryPage = () => {
+    const who = storyNews[0]?.who;
+    storySpoken.current = !storyNews[1]?.page ? [] : who ? [...storySpoken.current, who] : storySpoken.current;
+    setStoryNews((a) => a.slice(1));
+  };
   const [artifactNews, setArtifactNews] = useState<Array<Extract<LogEvent, { type: 'artifact' }>>>([]);
   // One window at a time: the battle result, who dropped out, then a found treasure, a story page, an artifact; only then the hero's offers and the end of the game.
   const reportPending = summaryPending || eliminations.length > 0 || Boolean(found) || storyNews.length > 0 || artifactNews.length > 0;
@@ -624,7 +632,7 @@ export function App() {
       // A story note for the very start of a fresh game opens with it (a loaded game does not repeat its notes).
       if (game.actionCount === 0) {
         const opening = game.log.flatMap((l) => (l.event?.type === 'story' ? [l.event] : []));
-        if (opening.length) setStoryNews(opening);
+        if (opening.length) setStoryNews(storyPages(opening));
       }
       return;
     }
@@ -639,7 +647,7 @@ export function App() {
       window.setTimeout(() => setMapFxs((l) => l.filter((x) => !mapFx.includes(x))), 1900);
     }
     const stories = events.flatMap((ev) => (ev.type === 'story' ? [ev] : []));
-    if (stories.length) setStoryNews((n) => [...n, ...stories]);
+    if (stories.length) setStoryNews((n) => [...n, ...storyPages(stories)]);
     const notes = fresh.flatMap((ev) => (ev.type === 'xp' ? [{ key: Math.random(), text: xpNote(ev) }] : []));
     // The arena's artifact was chosen by the player a moment ago: no "Artefakt!" notice for it.
     const arts = game.setup.mode === 'arena' ? [] : fresh.flatMap((ev) => (ev.type === 'artifact' ? [ev] : []));
@@ -762,13 +770,14 @@ export function App() {
     : summaryPending ? () => setSummary(null)
       : eliminations.length ? dismissElimination
         : found ? () => setFound(null)
-          : storyNews.length ? () => setStoryNews((a) => a.slice(1))
+          : storyNews.length ? turnStoryPage
             : artifactNews.length ? () => setArtifactNews((a) => a.slice(1))
               : null;
   const autoCloseKey = autoClose ? `${summary !== null ? 's' : eliminations.length ? `e${eliminations.length}` : found ? 'f' : storyNews.length ? `n${storyNews.length}` : `a${artifactNews.length}`}` : '';
   useEffect(() => {
     if (!autoClose) return;
-    const t = window.setTimeout(autoClose, scaledMs(2800));
+    // A page of the story takes longer to read than a number.
+    const t = window.setTimeout(autoClose, scaledMs(storyNews.length && !summaryPending && !eliminations.length && !found ? 4500 : 2800));
     return () => window.clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [autoCloseKey]);
@@ -783,7 +792,7 @@ export function App() {
         [confirm, () => setConfirm(null)],
         [card, () => setCard(null)],
         [found, () => setFound(null)],
-        [storyNews.length ? storyNews : null, () => setStoryNews((a) => a.slice(1))],
+        [storyNews.length ? storyNews : null, turnStoryPage],
         [artifactNews.length ? artifactNews : null, () => setArtifactNews((a) => a.slice(1))],
         [showLog, () => setShowLog(false)],
         [showDebug, () => setShowDebug(false)],
@@ -1103,13 +1112,19 @@ export function App() {
           <div key={n.key} className="xp-toast">{n.text.includes(' PD') ? <>{n.text.split(' PD')[0]}<XpIcon size={22} />{n.text.split(' PD').slice(1).join(' PD')}</> : <StatText text={n.text} />}</div>
         ))}
       </div>
-      <Modal open={storyNews.length > 0 && !summary && !held && !eliminations.length && !found} onClose={() => setStoryNews((a) => a.slice(1))}>
+      <Modal open={storyNews.length > 0 && !summary && !held && !eliminations.length && !found} onClose={turnStoryPage}>
         {storyNews[0] && (
-          <Frame crest style={{ width: 'min(560px, 94vw)' }} innerStyle={{ padding: '22px 24px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}>
-            {storyNews[0].title && <Ribbon style={{ width: 'min(420px, 90vw)' }}>{storyNews[0].title}</Ribbon>}
-            <div data-story style={{ fontSize: 19, lineHeight: 1.45, whiteSpace: 'pre-line' }}>{storyNews[0].text}</div>
-            <button className="btn prim" data-enter style={{ padding: '6px 28px', fontSize: 20 }} onClick={() => setStoryNews((a) => a.slice(1))}>Dalej</button>
-          </Frame>
+          <StoryWindow
+            page={storyNews[0]}
+            mine={game.setup.seats.filter((seat) => seat.controller === 'human').map((seat) => seat.heroId)}
+            earlier={storySpoken.current}
+            onNext={turnStoryPage}
+            onSkip={() => {
+              storySpoken.current = [];
+              // The rest of this scene; what waits behind it stays.
+              setStoryNews((a) => a.slice(a[0].pages - a[0].page));
+            }}
+          />
         )}
       </Modal>
       <Modal open={artifactNews.length > 0 && !summary && !held && !eliminations.length && !found} onClose={() => setArtifactNews((a) => a.slice(1))}>

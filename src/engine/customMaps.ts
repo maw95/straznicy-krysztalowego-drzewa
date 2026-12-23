@@ -49,9 +49,9 @@ export function validateCustomMap(map: CustomMap): void {
   for (const n of map.story ?? []) {
     if (!n.id || ids.has(n.id)) throw new Error(`Mapa ${map.id}: fabuła ma pusty albo powtórzony identyfikator „${n.id}”.`);
     ids.add(n.id);
-    if (!n.text?.trim()) throw new Error(`Mapa ${map.id}: notatka fabularna „${n.id}” nie ma tekstu.`);
+    if (n.lines ? !n.lines.length || n.lines.some((l) => !l.text?.trim()) : !n.text?.trim()) throw new Error(`Mapa ${map.id}: notatka fabularna „${n.id}” nie ma tekstu.`);
     const w = n.when ?? {};
-    if (w.round === undefined && !w.faction && !w.enter && !w.defeated) throw new Error(`Mapa ${map.id}: notatka „${n.id}” nie ma wyzwalacza.`);
+    if (w.round === undefined && !w.faction && !w.enter && !w.defeated && !w.beaten) throw new Error(`Mapa ${map.id}: notatka „${n.id}” nie ma wyzwalacza.`);
     if (w.enter && (map.rows[w.enter[0]]?.[w.enter[1]] ?? ' ') === ' ') throw new Error(`Mapa ${map.id}: notatka „${n.id}” wskazuje pole poza mapą.`);
   }
 }

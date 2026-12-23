@@ -5,6 +5,7 @@ import { registerCustomMap, validateCustomMap, CUSTOM_MAPS } from '../src/engine
 import { activeHero, applyAction, createGame } from '../src/engine/game';
 import { key } from '../src/engine/hex';
 import { setup } from './helpers/engine';
+import { storyPages, storySides } from '../src/ui/StoryWindow';
 import type { GameState } from '../src/engine/types';
 
 registerCustomMap({
@@ -21,6 +22,47 @@ registerCustomMap({
 
 const game = (): GameState => createGame({ ...setup({}, { ruleset: 'digital', heroGrowth: true }), mapShape: 'custom', customMapId: 'testowa-fabula' });
 const stories = (s: GameState) => s.log.flatMap((l) => (l.event?.type === 'story' ? [l.event.id] : []));
+
+describe('scenes of characters', () => {
+  const scene = [{ who: 'horde', text: 'Oddaj!' }, { who: 'elfDruid', text: 'Nie.' }, { text: 'Zapadła cisza.' }];
+  registerCustomMap({
+    id: 'testowa-scena',
+    name: 'Scena',
+    summary: '',
+    rows: ['.....', '.....', 'D.T.H', '.....', '.....'],
+    story: [
+      { id: 'rozmowa', lines: scene, when: { round: 1 } },
+      { id: 'pokonany', lines: [{ text: 'Padł.' }], when: { beaten: 'horde' } },
+    ],
+  });
+  const start = () => createGame({ ...setup({}, { ruleset: 'digital', heroGrowth: true }), mapShape: 'custom', customMapId: 'testowa-scena' });
+  const events = (s: GameState) => s.log.flatMap((l) => (l.event?.type === 'story' ? [l.event] : []));
+
+  it('a side stands for the hero it plays with; the log keeps the scene line by line, one event opens it', () => {
+    const s = start();
+    const foe = Object.values(s.heroes).find((h) => h.faction === 'horde')!.id;
+    expect(events(s)).toHaveLength(1);
+    expect(events(s)[0].lines).toEqual([{ who: foe, text: 'Oddaj!' }, { who: 'elfDruid', text: 'Nie.' }, { text: 'Zapadła cisza.' }]);
+    expect(s.log.some((l) => l.text === 'Elf Druid: Nie.')).toBe(true);
+  });
+
+  it('`beaten` fires when the hero of that side falls in a battle of heroes', () => {
+    const s = start();
+    const battle = (loser: string) => {
+      const units = Object.values(s.heroes).map((h) => ({ defId: h.id, side: h.faction, hp: 0, maxHp: 9, alive: h.faction !== loser, damage: 0 }));
+      return applyAction({ ...s, lastBattle: { id: 1, kind: 'heroes', duel: false, attacker: 'dawn', defender: 'horde', winner: 'draw', rounds: 1, units } } as GameState, { type: 'endTurn' });
+    };
+    expect(events(battle('dawn')).map((e) => e.id)).toEqual(['rozmowa']);
+    expect(events(battle('horde')).map((e) => e.id)).toEqual(['rozmowa', 'pokonany']);
+  });
+
+  it('the pages: the player on the left, whoever spoke last of the others on the right', () => {
+    const [a, b, c] = storyPages([{ type: 'story', id: 'x', lines: [{ who: 'werewolfLord', text: '1' }, { who: 'elfDruid', text: '2' }, { text: '3' }] }]);
+    expect([a.pages, c.page, c.who]).toEqual([3, 2, undefined]);
+    expect(storySides(a, ['elfDruid'])).toEqual(['elfDruid', 'werewolfLord']);
+    expect(storySides(b, [], ['werewolfLord'])).toEqual(['werewolfLord', 'elfDruid']);
+  });
+});
 
 describe('story notes', () => {
   it('a note for round 1 fires with the game, once', () => {

@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Fabuła może teraz toczyć się także w trakcie gry: narrator opowiada z pergaminu, a postacie rozmawiają ze sobą w okienkach z imieniem i portretem mówiącego.
 - Kampanie frakcji zgadzają się z powieścią o świecie gry: w Hordzie są wilkołaki, nie wilki, Łza Drzewa świeci na zielono, pożar w kampanii Dzikiego Stada wybucha na łąkach w dolinie między Puszczą a gajami Przymierza, a tętent z Kryształowego Dzwonu rozsuwa chmury nad zboczem Korony.
 - Opowieści wszystkich dziesięciu kampanii frakcji są poprawione tak, żeby świat był spójny: wspólna mapa wokół Korony Świata, dziesięć kamieni w kręgach, Źródło pod Drzewem na szczycie, każdy lud ma swój Relikt, a każde zakończenie mówi, co tej samej nocy zgasło u sąsiada.
 - Budynek, który wznosi się z kompletu Odłamków, nazywa się teraz Ołtarz Iskry (np. Sanktuarium Iskry, Krypta Iskry), żeby nie mylił się z samą Pierwotną Iskrą z opowieści; w kampanii Świtu Łza Drzewa to żywica z serca pnia.

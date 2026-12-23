@@ -4,6 +4,10 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Fabuła może teraz toczyć się także w trakcie gry: narrator opowiada z pergaminu, a postacie rozmawiają ze sobą w okienkach z imieniem i portretem mówiącego.":
+    "The story can now go on during a game too: the narrator speaks from a parchment, and the characters talk to each other in windows with the name and portrait of whoever is speaking.",
+  "Kampanie frakcji zgadzają się z powieścią o świecie gry: w Hordzie są wilkołaki, nie wilki, Łza Drzewa świeci na zielono, pożar w kampanii Dzikiego Stada wybucha na łąkach w dolinie między Puszczą a gajami Przymierza, a tętent z Kryształowego Dzwonu rozsuwa chmury nad zboczem Korony.":
+    "The faction campaigns now agree with the novel about the world of the game: the Horde has werewolves, not wolves, the Tear of the Tree glows green, the fire in the Wild Herd's campaign breaks out on the meadows in the valley between the Forest and the groves of the Alliance, and the hoofbeats of the Crystal Bell part the clouds above the slope of the Crown.",
   "Opowieści wszystkich dziesięciu kampanii frakcji są poprawione tak, żeby świat był spójny: wspólna mapa wokół Korony Świata, dziesięć kamieni w kręgach, Źródło pod Drzewem na szczycie, każdy lud ma swój Relikt, a każde zakończenie mówi, co tej samej nocy zgasło u sąsiada.":
   "The stories of all ten faction campaigns are revised so the world holds together: one shared map around the Crown of the World, ten stones in the circles, the Source under the Tree on the summit, every people has its own Relic, and every ending tells what went dark at a neighbour's that same night.",
   "Budynek, który wznosi się z kompletu Odłamków, nazywa się teraz Ołtarz Iskry (np. Sanktuarium Iskry, Krypta Iskry), żeby nie mylił się z samą Pierwotną Iskrą z opowieści; w kampanii Świtu Łza Drzewa to żywica z serca pnia.": "The building raised from the full set of Shards is now called the Spark Altar (for example the Sanctuary of the Spark, the Crypt of the Spark), so it is not confused with the Primal Spark of the story; in the Dawn campaign the Tree's Tear is the resin from the heart of its trunk.",

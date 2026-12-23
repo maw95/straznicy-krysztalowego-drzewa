@@ -470,7 +470,9 @@ Gotowa mapa (`src/engine/customMaps.ts`, także z pliku JSON przez `parseCustomM
 - `round` – gra doszła do tej rundy (1 = od początku gry),
 - `faction` – trwa tura tej frakcji (w przygodzie), a razem z `enter` – na polu stoi bohater tej frakcji,
 - `enter: [rząd, kolumna]` – bohater stoi na polu o tych współrzędnych w `rows` mapy,
+- `beaten` (23.12) – ostatnia bitwa była między bohaterami i poległ w niej bohater tej strony (`dawn` / `horde`),
 - `defeated` – ostatnia bitwa skończyła się porażką jednostki o tym `defId` (np. `hydra`, `cyclops`, `stoneGolem`).
+**Sceny (23.12):** zamiast `text` notatka może mieć `lines`: kolejne strony `{ who?, text }`. `who` to id jednostki albo strona (`dawn` / `horde` = bohater, którym ta strona gra w tej partii); bez `who` mówi narrator. Okno: `src/ui/StoryWindow.tsx` (narrator na pergaminie, w scenie dwa portrety naprzeciw siebie, świeci ten, kto mówi).
 Silnik (`story.ts`, `fireStory` po każdej akcji i przy starcie gry) odpala każdą notatkę najwyżej raz, zapisuje jej id w `state.storyFired` i wpis w dzienniku ze zdarzeniem `story`; ekran pokazuje okienko z przyciskiem „Dalej” (przy wczytaniu zapisu notatki się nie powtarzają). Błędna notatka (brak wyzwalacza, powtórzone id, pole poza mapą) odrzuca całą mapę przy rejestracji.
 
 ## Poziom 3 „Osada” (13.11.2026)

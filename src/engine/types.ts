@@ -820,7 +820,7 @@ export type LogEvent =
   | { type: 'loot'; heroId: string; gold?: number; res?: Partial<Record<'wood' | 'ore' | 'dust', number>> }
   | { type: 'artifact'; heroId: string; artifactId: string; source: string; kept: boolean; packed?: boolean }
   /** A story note of a hand-made map (story.ts). */
-  | { type: 'story'; id: string; title?: string; text: string };
+  | { type: 'story'; id: string; title?: string; text?: string; lines?: Array<{ who?: string; text: string }> };
 
 export interface LogEntry {
   round: number;
