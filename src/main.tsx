@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { App } from './ui/App';
 import { SvgDefs } from './ui/common';
 import './ui/styles.css';
+import './ui/phone.css';
 import { installDomTranslator } from './i18n/dom';
 import { getLang, setDictionaryLoader } from './i18n/lang';
 import { registerPwa } from './pwa';

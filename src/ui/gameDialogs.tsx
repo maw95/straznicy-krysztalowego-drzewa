@@ -255,6 +255,7 @@ export function OptionsDialog(props: {
   onSaveGame?: (name: string) => void;
   defaultSaveName: string;
   onLeave: () => void;
+  onReport: () => void;
 }) {
   const { room } = props;
   const [animLevel, setAnimLevel] = useState(animSpeedLevel());
@@ -302,7 +303,7 @@ export function OptionsDialog(props: {
               <input type="checkbox" checked={props.figures} onChange={(e) => props.onFigures(e.target.checked)} /> Figurki 3D na planszy
             </label>
           )}
-          <div style={{ fontSize: 14, color: 'var(--muted)' }}>Skróty: Spacja — koniec tury/aktywacji · U — cofnij · F — przewiń boty · D — dziennik · R — zasady · Z — zdolność · S — skarby · Ctrl na jednostce — jej zasięg · Esc — zamknij</div>
+          <div className="key-hints" style={{ fontSize: 14, color: 'var(--muted)' }}>Skróty: Spacja — koniec tury/aktywacji · U — cofnij · F — przewiń boty · D — dziennik · R — zasady · Z — zdolność · S — skarby · Ctrl na jednostce — jej zasięg · Esc — zamknij</div>
           {props.onSaveGame && (
             <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
               <input type="text" value={saveName} maxLength={40} placeholder={props.defaultSaveName} aria-label="Nazwa zapisu" onChange={(e) => { setSaveName(e.target.value); setSaved(null); }} style={{ flex: 1, minWidth: 160, fontSize: 17, padding: '5px 10px' }} />
@@ -310,9 +311,10 @@ export function OptionsDialog(props: {
               {saved && <span style={{ color: '#8FE3A0', fontSize: 15 }}>Zapisano: {saved}</span>}
             </div>
           )}
-          <div style={{ display: 'flex', gap: 10, alignSelf: 'flex-start' }}>
+          <div style={{ display: 'flex', gap: 10, alignSelf: 'flex-start', flexWrap: 'wrap' }}>
             <button className="btn plate parch" style={{ padding: '6px 14px' }} onClick={props.onRules}>Zasady i karty</button>
             <button className="btn plate parch" data-open-log title="Dziennik zdarzeń (D)" style={{ padding: '6px 14px' }} onClick={props.onLog}>Dziennik</button>
+            <button className="btn plate parch" title="Opisz błąd — zapisze się razem z partią (B)" data-open-report style={{ padding: '6px 14px' }} onClick={props.onReport}>Zgłoś błąd</button>
           </div>
           <button className="btn prim r" data-leave style={{ padding: '12px 20px', fontSize: 22, width: '100%' }} onClick={props.onLeave}>Wyjdź z gry</button>
           <button className="btn plate parch" data-enter style={{ padding: '6px 14px', alignSelf: 'flex-end' }} onClick={props.onClose}>Zamknij</button>

@@ -712,7 +712,7 @@ register({
   "Coś nie działa albo dziwnie wygląda?": "Something not working or looking odd?",
   "Od razu kliknij": "Click right away",
   "„Zgłoś błąd”": "\"Report a bug\"",
-  "na dolnym pasku gry i opisz, co się stało. Zgłoszenie idzie prosto do twórcy razem z całą partią, więc da się dokładnie odtworzyć ten moment.": "on the bottom bar of the game and describe what happened. The report goes straight to the author together with the whole game, so that exact moment can be reproduced.",
+  "na dolnym pasku gry (na telefonie: w Opcjach) i opisz, co się stało. Zgłoszenie idzie prosto do twórcy razem z całą partią, więc da się dokładnie odtworzyć ten moment.": "on the bottom bar of the game (on a phone: in the Options) and describe what happened. The report goes straight to the author together with the whole game, so that exact moment can be reproduced.",
   ": różne tryby, mapy i poziomy. Statystyki partii poniżej zapisują się w tej przeglądarce.": ": different modes, maps and levels. The game statistics below are saved in this browser.",
   "Ogólne wrażenia": "General impressions",
   "(co się podobało, co było niejasne, za łatwe, za trudne) wpisz poniżej i kliknij": "(what you liked, what was unclear, too easy, too hard) type below and click",

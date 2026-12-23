@@ -4,13 +4,13 @@
 // fully upgraded (beige), has a next level (turquoise, with its name and price; the price turns red where something is missing), can be built now (green),
 // only resources missing for a new building (orange), a required building missing (grey stone), shut out for good (red).
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import type { TeamId } from '../engine/data';
 import { buildingNames, BUILDING_PARENT, buildBlock, buildCost, buildingLevel, canPay, goldOf, resOf, type BuildingId, type Settlement } from '../engine/kingdom';
 import { mayBuildSpark, shardsOf, shardTotal } from '../engine/empire';
 import type { Cost } from '../engine/economy';
 import type { GameState } from '../engine/types';
-import { asset } from './common';
+import { asset, COMPACT_QUERY, useMedia } from './common';
 import { CostIcons } from './resources';
 import { details } from './details';
 import { useZoomPan } from './useZoomPan';
@@ -24,6 +24,8 @@ const GAP_CHOICE = 30;
 const RADIUS = 10;
 /** The closest the tree can be zoomed to: a tile this many times its drawn size. */
 const MAX_SCALE = 1.5;
+/** On a phone the tree opens at this scale (the texts can be read) and a finger moves it; the minus button shows the whole tree. */
+const PHONE_SCALE = 0.72;
 /** Room around the tree inside its scrolled view, so a lit or raised tile at the edge is not cut. */
 const EDGE = 6;
 /** The price on a tile: the icons are big, the numbers beside them as well (a price of four things may wrap to a second line). */
@@ -303,11 +305,21 @@ export function BuildingTree({ state, s, faction, order, picture, selected, onSe
     ro.observe(el);
     return () => ro.disconnect();
   }, [width, height]);
+  const compact = useMedia(COMPACT_QUERY);
   const view = useRef<HTMLDivElement>(null);
   const zoomed = useRef<HTMLDivElement>(null);
   const maxZoom = Math.max(1, MAX_SCALE / fit);
-  const { zoom, zoomTo } = useZoomPan(view, zoomed, maxZoom);
+  const { zoom, zoomTo } = useZoomPan(view, zoomed, maxZoom, compact ? Math.max(1, PHONE_SCALE / fit) : 1);
   const scale = fit * zoom;
+  // A tree larger than its view opens at its root: the left edge, half way down.
+  const opened = useRef(false);
+  useLayoutEffect(() => {
+    const el = view.current;
+    if (!el || opened.current || zoom <= 1) return;
+    el.scrollLeft = 0;
+    el.scrollTop = (el.scrollHeight - el.clientHeight) / 2;
+    opened.current = el.scrollHeight > el.clientHeight;
+  }, [zoom, scale]);
   const legend: Array<[string, string]> = [['built', 'w pełni rozbudowany'], ['upgrade', 'można ulepszyć'], ['open', 'można zbudować'], ['poor', 'brakuje surowców'], ['blocked', 'brakuje budynku'], ['excluded', 'zablokowany']];
   return (
     <div className="building-tree" data-building-tree ref={outer}>

@@ -995,7 +995,7 @@ export function App() {
       )}
       <button className="btn plate parch hide-mobile btn-bar" title="Zasady i karty (R)" onClick={() => setShowRules(true)}>Zasady</button>
       <button className="btn plate parch btn-bar" title="Opcje (O)" onClick={() => setShowDebug(true)}>Opcje</button>
-      <button className="btn plate parch btn-bar" title="Opisz błąd — zapisze się razem z partią (B)" onClick={() => setShowReport(true)}>Zgłoś błąd</button>
+      <button className="btn plate parch hide-mobile btn-bar" title="Opisz błąd — zapisze się razem z partią (B)" onClick={() => setShowReport(true)}>Zgłoś błąd</button>
     </div>
   );
 
@@ -1228,6 +1228,10 @@ export function App() {
         onLog={() => {
           setShowDebug(false);
           setShowLog(true);
+        }}
+        onReport={() => {
+          setShowDebug(false);
+          setShowReport(true);
         }}
         defaultSaveName={defaultSaveName}
         onSaveGame={isOnline ? (isOnlineOwner ? (name) => session!.send({ type: 'saveGame', name }) : undefined) : game.setup.expedition ? undefined : (name) => saveNamed(name, saveFile(game))}

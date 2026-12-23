@@ -147,7 +147,12 @@ function CampaignView({ campaign, onStart, onBack }: { campaign: Campaign; onSta
   const go = (s: Scenario) => onStart(scenarioSetup(campaign, s, newSeed(), carryBefore(campaign, s), level, cleanName(name), burdenBefore(campaign, s)));
   const pick = (s: Scenario) => {
     setPicked(s);
-    if (window.matchMedia?.('(max-width: 900px)').matches) requestAnimationFrame(() => document.querySelector('.campaign-side')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    // The orders open where the player looks: when the story's column is out of sight (a phone, a long list), the page goes to it.
+    requestAnimationFrame(() => {
+      const side = document.querySelector('.campaign-side');
+      const top = side?.getBoundingClientRect().top ?? 0;
+      if (side?.scrollIntoView && (top < -20 || top > window.innerHeight * 0.5)) side.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
   };
   return (
     <div data-campaign={campaign.id}>

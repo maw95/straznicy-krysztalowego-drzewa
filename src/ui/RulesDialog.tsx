@@ -8,6 +8,7 @@ import { KINGDOM } from '../engine/kingdom';
 import { circleSpells, MAGIC, SPELL_CIRCLES, SPELLS, spellIconId } from '../engine/magic';
 import { MINE_NAMES, OBJECT_NAMES, SIEGE } from '../engine/economy';
 import { asset, Frame, Ribbon } from './common';
+import { CloseSeal } from './TreasureButton';
 import { ArtifactMedal, SLOT_NAMES } from './growthUi';
 import { DigitalContext } from './statScale';
 import { savedDigital } from './NewGameWizard';
@@ -133,7 +134,7 @@ export function RulesDialog({ onClose }: { onClose: () => void }) {
   // Cards sit at most three to a row.
   const cardRow = { display: 'flex', flexWrap: 'wrap', gap: 14, justifyContent: 'center', margin: '0 auto' } as const;
   return (
-    <Frame crest className={tab === 'manual' ? 'rules-manual' : undefined} style={{ width: 'min(1080px, 96vw)', height: '86vh' }} innerStyle={{ padding: '18px 16px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+    <Frame crest className={`rules-frame ${tab === 'manual' ? 'rules-manual' : ''}`} style={{ width: 'min(1080px, 96vw)', height: '86vh' }} innerStyle={{ padding: '18px 16px', display: 'flex', flexDirection: 'column', gap: 12 }}>
       <Ribbon style={{ width: 'min(420px, 100%)', alignSelf: 'center' }}>Zasady i karty</Ribbon>
       <div className="rules-tabs" style={{ display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap' }}>
         {TABS.map(([id, label]) => (
@@ -273,7 +274,8 @@ export function RulesDialog({ onClose }: { onClose: () => void }) {
           </div>
         )}
       </div>
-      <button className="btn prim" data-enter style={{ alignSelf: 'center', padding: '6px 26px', fontSize: 18 }} onClick={onClose}>
+      <CloseSeal onClose={onClose} />
+      <button className="btn prim rules-close" style={{ alignSelf: 'center', padding: '6px 26px', fontSize: 18 }} onClick={onClose}>
         Zamknij
       </button>
     </Frame>

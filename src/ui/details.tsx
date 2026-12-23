@@ -89,6 +89,8 @@ export function DetailsLayer() {
     let rightUp: ((e: PointerEvent) => void) | null = null;
 
     const onDown = (e: PointerEvent) => {
+      // A long press on a touch screen often ends without a click: what it left behind must not swallow this tap.
+      suppressClick = false;
       // Any press closes a window left open by a short right click.
       if (shown && pinned) {
         show(null);

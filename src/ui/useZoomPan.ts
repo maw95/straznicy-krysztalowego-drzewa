@@ -3,8 +3,10 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
 
-export function useZoomPan(view: RefObject<HTMLElement>, content: RefObject<HTMLElement>, maxZoom: number) {
-  const [wanted, setWanted] = useState(1);
+export function useZoomPan(view: RefObject<HTMLElement>, content: RefObject<HTMLElement>, maxZoom: number, start = 1) {
+  // `start`: the zoom it opens with (a phone sees a readable part of the tree first); once the player zooms, the choice is theirs.
+  const [chosen, setWanted] = useState<number | null>(null);
+  const wanted = chosen ?? start;
   const zoom = Math.max(1, Math.min(maxZoom, wanted));
   // The point of the content under the cursor (or in the middle of the view) stays where it was.
   const anchor = useRef<{ fx: number; fy: number; x: number; y: number } | null>(null);

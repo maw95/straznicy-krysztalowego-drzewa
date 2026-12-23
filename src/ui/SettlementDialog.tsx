@@ -15,6 +15,7 @@ import { MAGIC, manaOf, maxMana, SPELLS, teachableSpells, spellIconId, towerScho
 import { SCHOOL_NAMES } from '../engine/spellsElemental';
 import type { Action, GameState } from '../engine/types';
 import { asset, COMPACT_QUERY, Modal, Portrait, Ribbon, teamFaction, useMedia } from './common';
+import { CloseSeal } from './TreasureButton';
 import { ArtifactMedal } from './growthUi';
 import { StatIcon, StatText, RuleText } from './markers';
 import { CostIcons, ResourceStrip } from './resources';
@@ -676,9 +677,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
           <div className="settlement-modal" data-service>
             <Ribbon side={teamFaction(state, faction)} style={{ width: 'min(440px, 86vw)' }}>{modal.startsWith('dwelling-') ? DWELLING_NAMES[dwellingOf(state, faction, Number(modal.slice(9))) ?? ''] ?? '' : modalTitle}</Ribbon>
             <div className="gf">
-              <button className="modal-x" aria-label="Zamknij" title="Zamknij" data-modal-close onClick={() => setModal(null)}>
-                <svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><path d="M6.5 6.5 L17.5 17.5 M17.5 6.5 L6.5 17.5" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" /></svg>
-              </button>
+              <CloseSeal onClose={() => setModal(null)} />
               <div className="gi parch" style={{ padding: '14px 18px' }}>
               {modal.startsWith('dwelling-') ? dwellingDetail(dwellingOf(state, faction, Number(modal.slice(9))) ?? '', true) : (
                 <>

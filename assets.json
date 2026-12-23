@@ -13686,6 +13686,20 @@
       "prompt": "scorpionQueen | krolowa_skorpionow | atak,trafienie | 25 | kadr=asset_Ji81cHJqpQhJqCA6F8e2uebD poza=asset_WsPfYfHigAciYcSDMXyJdJnk atak=asset_rx8LzXpnd5UcPSutYknzgztz hitpose=asset_FvMgEfoeyfQTUNjvDW3RRZVY hit=asset_Yx9CjNNCrK2EcfAnhANviVUd | poza: \"Edit the reference image. Keep exactly the same scorpion queen (woman's upper body with golden horned crown and long black hair, on a large red-brown scorpion body with pincers, holding her thin golden spear), same size, same position in the frame, same painting style and the same plain solid pure blue background. Change only its pose to the peak of a stinger attack: the big segmented scorpion tail arches high over her head and reaches far forward toward the right, its sharp sting tip pointing forward and slightly down at the height of her chest, clearly to the right of her face; she leans a little forward and points her spear forward toward the right. All legs stay standing at the same spot, one tail only, facing right, strict side view, alone in the picture, no effects, no text.\" ;; atak: \"2D game attack animation, side view. The scorpion queen first winds up: her big scorpion tail draws back toward the left and she leans back a little. Then in ONE fast motion the tail darts forward over her head toward the right with the sting tip, and she points her spear forward. She holds that pose. All legs stay at the same spot, never walks forward, never turns toward the camera, only one tail, alone in the picture, locked static camera, plain blue background unchanged, no effects.\" ;; hitpose: \"Edit the reference image. Keep exactly the same scorpion queen, same size, same position in the frame, same painting style and the same plain solid pure blue background. Change only her pose: recoiling from the front, her upper body, head and",
       "ai": true,
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+    },
+    {
+      "id": "ui/zamknij",
+      "pliki": [
+        "public/assets/ui/zamknij.webp"
+      ],
+      "typ": "krzyżyk zamykania okien (malowane złoto, puste gniazdo na klejnot; klejnot w barwie frakcji dokłada CSS)",
+      "opis": "Jeden arkusz z 4 wariantami, w grze wariant 2 (krótkie ramiona z ostrymi końcami), zmniejszony do 128 px.",
+      "narzedzie": "Scenario",
+      "model": "model_openai-gpt-image-2-5-flare (medium)",
+      "data": "2026-12-23",
+      "prompt": "A sheet of four separate painted icons in a 2 by 2 grid ... Every icon is a diagonal cross made of rich polished gold with warm highlights, engraved details and a thin dark brown outline ... In the exact centre of each cross sits an empty round golden socket ... Top right: the arms are short flared medieval cross arms with pointed ends like a jeweller's fleuron",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
     }
   ]
 }

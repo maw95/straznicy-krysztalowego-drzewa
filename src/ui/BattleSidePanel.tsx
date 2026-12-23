@@ -21,7 +21,7 @@ export function SidePanel({ s, state, active, onUnit }: Props) {
   const b = state.battle!;
   const units = Object.values(b.units).filter((u) => u.side === s && !u.swappedOut);
   return (
-    <Frame className="side side-battle" innerStyle={{ padding: '16px 14px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+    <Frame className="side side-battle" innerClass="slate scroll" innerStyle={{ padding: '16px 14px', display: 'flex', flexDirection: 'column', gap: 12 }}>
       {/* The faction's crest instead of a ribbon with its name (the name did not fit): the name is in the hint. */}
       <img data-side-crest={s} src={asset(`cards/crests/${s === 'neutral' ? 'neutral' : raceOf(state, s)}.png`)} alt={sideName(state, s)} title={sideName(state, s)} onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }}
         style={{ display: 'block', alignSelf: 'center', width: 'min(84px, 12vh)', height: 'min(84px, 12vh)', objectFit: 'contain', filter: 'drop-shadow(0 3px 5px rgba(0,0,0,0.55))' }} />

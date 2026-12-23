@@ -70,7 +70,7 @@ export function TesterDialog({ onClose, download }: { onClose: () => void; downl
         </div>
         <ul style={{ margin: 0, paddingLeft: 22, display: 'flex', flexDirection: 'column', gap: 6 }}>
           <li>
-            <b>Coś nie działa albo dziwnie wygląda?</b> Od razu kliknij <b>„Zgłoś błąd”</b> na dolnym pasku gry i opisz, co się stało. Zgłoszenie idzie prosto do twórcy razem z całą partią, więc da się dokładnie odtworzyć ten moment.
+            <b>Coś nie działa albo dziwnie wygląda?</b> Od razu kliknij <b>„Zgłoś błąd”</b> na dolnym pasku gry (na telefonie: w Opcjach) i opisz, co się stało. Zgłoszenie idzie prosto do twórcy razem z całą partią, więc da się dokładnie odtworzyć ten moment.
           </li>
           <li>
             <b>Graj normalnie</b>: różne tryby, mapy i poziomy. Statystyki partii poniżej zapisują się w tej przeglądarce.

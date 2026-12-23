@@ -1,3 +1,7 @@
+# AKTUALNIE (23.12.2026): fabuła, animacje, balans, rozmiar repo i interfejs zrobione; niewypchnięte
+Zrobione: dialogi pozostałych 13 kampanii, powieść w menu z PDF, poprawki animacji pięciu nowych frakcji (backlog 116, ok. 1535 CU), strojenie 10 frakcji (47–53%), decyzja o repozytorium (`docs/INFRASTRUKTURA.md`), interfejs: przewijanie wszystkich okien, nowy krzyżyk zamykania, układ telefonu (`src/ui/phone.css`). Sprawdzanie układu: `scripts/browser/telefon.ts` i `scripts/browser/dotyk.ts`. Nic nie działa w tle.
+**Czeka na autora:** obejrzenie animacji (`make podglad`), próba na prawdziwym telefonie, decyzja o celu Artefakt (Przymierze wygrywa 57–59% przez dodatkowy ruch Króla Jednorożców), Kronika (BACKLOG 115 punkt 6), wydanie.
+
 # AKTUALNIE (18.12.2026 popołudnie): zrobione punkty 2, 3b i 4 listy grafik (commity `147b52a`, `cd4baf4`, `0532918`): ikony magii eksperymentalnej, kafle obiektów Hordy, Motyl Korzenny. Wydano 103 CU. Motyl nie był oglądany w prawdziwej bitwie (bot nie trafił na Gąsienicę), tylko w galerii `?sprity=motyl`. Nic nie działa w tle; komputer wyłączony na prośbę autora.
 
 # AKTUALNIE (17.12.2026 wieczór): pięć nowych frakcji (Umarli, Szron, Kompania, Cesarstwo, Rój) włączonych do gry (`PLAYABLE_IDS` = wszystkie 10), niewydane

@@ -40,16 +40,12 @@ export function useEscapeClose(onClose: () => void) {
   }, [onClose]);
 }
 
-/** The round close button of the chest and the spell book: a gold ring with a gold cross on a dark disc. */
+/** The close button of every window: a painted gold cross with a gem of the faction's colour in the middle (as the corners of the frames have). */
 export function CloseSeal({ onClose, label = 'Zamknij' }: { onClose: () => void; label?: string }) {
   return (
     <button className="close-seal" data-enter data-modal-close aria-label={label} title={label} onClick={onClose}>
-      <svg viewBox="0 0 40 40" width="100%" height="100%" aria-hidden="true">
-        <circle cx="20" cy="20" r="19" fill="url(#mRing)" stroke="#1E1204" strokeWidth="1.2" />
-        <circle cx="20" cy="20" r="15.2" fill="#241505" stroke="#1E1204" strokeWidth="1" />
-        <path d="M13.5 13.5 L26.5 26.5 M26.5 13.5 L13.5 26.5" stroke="#F3D27A" strokeWidth="3.2" strokeLinecap="round" />
-        <path d="M13.5 13.5 L26.5 26.5 M26.5 13.5 L13.5 26.5" stroke="#B88A35" strokeWidth="0.9" strokeLinecap="round" />
-      </svg>
+      <img src={asset('ui/zamknij.webp')} alt="" draggable={false} />
+      <i aria-hidden="true" />
     </button>
   );
 }

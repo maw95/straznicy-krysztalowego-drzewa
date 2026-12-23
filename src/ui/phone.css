@@ -1,0 +1,127 @@
+/* The game on a phone held sideways (and the menus upright). Loaded after styles.css, so its rules win over the desktop's.
+   Principles: the frames are thin (the map and the arena get the room), the ribbons low, nothing is said by hovering, texts are at least 11-12 px and a
+   finger gets about 40 px. Checked with scripts/browser/telefon.ts (also at 740x320, a phone with the browser's address bar). */
+
+/* ---------------------------------------------------------------- both ways up */
+@media (max-width: 900px), (max-height: 560px) and (max-width: 1100px) {
+  .gf { padding: 4px; border-radius: 7px; }
+  .gf::after { inset: -6px; background-size: 30px 30px !important; }
+  .rib { height: 40px; border-width: 0 26px; border-image-width: 0 26px; }
+  .rib-text, .rib-text.long { font-size: 16px; margin-top: -4px; }
+  .close-seal { width: 40px; height: 40px; top: 2px; right: 2px; }
+  /* The keys of a keyboard mean nothing here. */
+  .key-hints { display: none; }
+  /* The menu scrolls: its corner buttons go with the page instead of lying on the cards; they are on the first page (the music and the language also in the options). */
+  .music-btn, .fullscreen-btn, .lang-switch:not(.inline) { position: absolute; }
+  body:has(.setup-screen:not([data-step="home"])) :is(.lang-switch:not(.inline), .music-btn, .fullscreen-btn) { display: none; }
+  /* Under an open window they would cover its cross. */
+  body:has(.overlay) :is(.music-btn, .fullscreen-btn, .lang-switch:not(.inline)) { display: none; }
+  /* Past the first page the logo and the links give their room to the choices. */
+  .setup-screen:not([data-step="home"]):not([data-step="table"]) .menu-top { display: none !important; }
+  .setup-screen:not([data-step="home"]) { padding-top: 12px !important; gap: 10px !important; }
+  .rules-frame .rib, .rules-frame .rules-close { display: none; }
+  .rules-frame > .gi { padding: 8px 10px !important; gap: 8px !important; }
+  .rules-tabs { flex-wrap: nowrap !important; justify-content: flex-start !important; overflow-x: auto; flex: none; margin-right: 44px; padding: 3px; scrollbar-width: none; }
+  .rules-tabs .btn { flex: none; min-height: 38px; padding: 4px 12px !important; font-size: 15px !important; }
+  .overlay .btn:not(.btn-bare):not(.zoom-btn):not(.pick-btn) { min-height: 38px; }
+}
+
+/* ---------------------------------------------------------------- held sideways */
+@media (max-height: 560px) and (max-width: 1100px) and (orientation: landscape) {
+  .gf { padding: 3px; }
+  .gf::after { inset: -4px; background-size: 24px 24px !important; }
+  .crest { display: none; }
+  .rib { height: 34px; border-width: 0 22px; border-image-width: 0 22px; }
+  .rib-text, .rib-text.long { font-size: 15px; margin-top: -3px; }
+  .overlay { padding: 5px 6px; }
+  .overlay .gf > .gi:not(.parch) { padding: 8px 12px !important; }
+  .overlay .rib { max-width: calc(100% - 90px); align-self: center; margin-left: auto; margin-right: auto; }
+  .zoom-btn { width: 38px !important; height: 38px !important; }
+
+  /* The menus: a card is a row (picture, name, text), two cards side by side. */
+  .screen.setup-screen { padding: 8px 10px 10px !important; }
+  .setup-screen .gf > .gi { padding: 8px 12px 10px !important; gap: 8px !important; }
+  .setup-screen .rib { max-width: 340px; }
+  .opt-grid, .opt-grid.compact, .opt-grid.two, .opt-grid.three { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-width: none; width: 100%; }
+  .opt-grid .opt-card, .opt-grid.two .opt-card, .opt-grid.three .opt-card, .opt-grid.compact .opt-card { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 10px; row-gap: 0; align-content: center; justify-items: start; text-align: left; max-width: none; padding: 7px 10px; }
+  .opt-grid .opt-card .opt-card-img { grid-column: 1; grid-row: 1 / span 4; align-self: center; width: 56px !important; height: 56px !important; }
+  .opt-grid .opt-card > :not(.opt-card-img) { grid-column: 2; }
+  .opt-grid .opt-card-title { font-size: 18px; line-height: 1.15; }
+  .opt-grid .opt-card-text { font-size: 13px; line-height: 1.25; }
+  .opt-grid .opt-card .opt-card-badge { grid-column: 1 / -1; grid-row: 1; left: 4px; top: 4px; transform: none; width: 26px; height: 26px; font-size: 11px; }
+  .setup-screen .wizard-nav { height: 40px; width: 150px; font-size: 17px; }
+  .campaign-picks { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .campaign-pick { min-height: 128px; padding: 6px 6px 8px; gap: 1px; }
+  .campaign-pick-crest { width: 46px; height: 46px; margin-bottom: auto; }
+  .campaign-pick-faction { font-size: 12px; }
+  .campaign-pick-name { font-size: 16px; }
+  .campaign-pick-percent { font-size: 18px; }
+  /* A campaign: the scenarios on the left, the story on the right, each scrolling by itself. */
+  [data-campaign]:not(button) .campaign-cols { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 10px; align-items: start; }
+  [data-campaign]:not(button) .campaign-list, [data-campaign]:not(button) .campaign-side { max-height: calc(100dvh - 116px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: #b88a35 transparent; }
+  .campaign-scenario { padding: 7px 8px; gap: 8px; }
+  .campaign-list .level-btn { flex: 1 1 44%; width: auto; min-width: 0; height: 40px; flex-direction: row; gap: 6px; padding: 2px 6px; font-size: 14px; }
+  .campaign-list .level-btn-icon, .campaign-list .level-btn-icon svg, .campaign-list .level-btn-icon img { width: 24px !important; height: 24px !important; margin: 0; }
+
+  /* The map: one low bar (the goal, the round, the treasury, the options); "Zakończ turę" is in the side panel. */
+  .screen.play { padding: 5px 6px; gap: 5px; }
+  .play-row { gap: 6px; }
+  .screen.play .bar.adv-bar .show-mobile.btn { display: none !important; }
+  .screen.play .bar.adv-bar > .gi { zoom: 0.74; padding: 1px 22px !important; gap: 18px !important; justify-content: space-between; }
+  .screen.play .bar.adv-bar .footer-slot { min-width: 0; }
+  .screen.play .bar.adv-bar :is(.res-strip, [data-gold-box]) { gap: 16px !important; }
+  .screen.play .bar.adv-bar [data-gold-box] img { width: 30px; height: 30px; }
+  .screen.play .bar.adv-bar [data-gold-box] b { font-size: 22px !important; }
+  .screen.play .bar.adv-bar [data-gold-box] :is(b ~ span, b > span + span) { font-size: 17px !important; }
+  .screen.play .bar:not(.adv-bar) > .gi { padding-left: 26px !important; padding-right: 26px !important; }
+  .play-row .side-adv > .gi { padding: 34px 8px 8px !important; }
+  .items-float { right: 16px !important; bottom: 78px !important; }
+
+  /* The settlement: nothing is told by hovering (a held finger shows it), so the bar keeps the garrison, the treasury and the way out. */
+  .sb-info { display: none; }
+  .settlement-bar { justify-content: space-between; }
+  .settlement-bar .sb-garrison { display: grid; grid-template-columns: auto auto; align-items: center; gap: 2px 10px; }
+  .settlement-bar .sb-label { grid-column: 1 / -1; }
+  .settlement-bar .sb-label img { width: 18px; height: 18px; }
+  .settlement-bar .sb-slot { width: 40px; height: 40px; }
+  .settlement-bar .sb-team { gap: 3px; }
+  .settlement-bar .res-strip { display: grid !important; grid-template-columns: auto auto; gap: 2px 14px !important; }
+  .settlement-bar .res-strip img { width: 26px; height: 26px; }
+  .tree-detail-in { height: 92px; padding: 4px 12px; }
+  .tree-legend { gap: 2px 10px !important; font-size: 11px !important; padding: 0 !important; }
+  .settlement-foot { padding: 4px 6px 6px; }
+  .settlement-foot .td-trailing .res-strip { display: grid !important; grid-template-columns: auto auto; gap: 2px 12px !important; }
+  .settlement-foot .td-trailing .res-strip img { width: 24px; height: 24px; }
+  .settlement-foot .td-trailing { padding-left: 8px; gap: 6px; }
+  .settlement-foot .sb-exit { width: 58px; height: 58px; }
+  .settlement-modal .close-seal { top: 6px; right: 8px; }
+
+  .tree-zoom { bottom: auto; top: 4px; left: 4px; }
+  .tree-legend { justify-content: center; }
+  /* The barracks: the chosen unit and the way out in a narrow column, the cards get the rest. */
+  .barracks-inner { gap: 8px; padding: 4px 6px !important; }
+  .bk-unit { padding: 4px; }
+  .bk-legend { gap: 0 10px; font-size: 11px; }
+  .bk-legend .dot { width: 9px; height: 9px; margin-right: 4px; }
+  .bk-detail { flex-basis: 214px; padding-left: 8px; justify-content: flex-start; gap: 3px; }
+  .bk-detail .bk-tier-line { display: none; }
+  .bk-footer { padding: 4px 0 0; background: #0F2A1C; box-shadow: 0 -6px 8px #0F2A1C; }
+  .bk-footer .settlement-actions { flex-wrap: nowrap; }
+  .bk-footer .res-strip { display: grid !important; grid-template-columns: auto auto; justify-content: start; gap: 0 10px !important; }
+  .bk-footer .res-strip img { width: 22px; height: 22px; }
+  .bk-footer .sb-exit { width: 50px; height: 50px; }
+
+  .bk-detail > :first-child:not(.bk-name) { flex: 0 1 auto; min-height: 0; }
+  .spellbook { width: min(96vw, 110vh); }
+  .spellbook .close-seal { width: 40px; height: 40px; }
+
+  .rules-frame { height: calc(100dvh - 10px) !important; width: 98vw !important; }
+  .hero-sheet { max-height: calc(100dvh - 10px); padding: 8px 12px; gap: 8px; }
+  /* The equipment on the left, the backpack and its buttons on the right. */
+  [data-pack-dialog] { width: min(640px, 96vw) !important; }
+  [data-pack-dialog] .hero-sheet-col { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; align-items: start; }
+  [data-pack-dialog] .hero-sheet-col > * { grid-column: 2; }
+  [data-pack-dialog] .hero-sheet-col > .lbl:first-child, [data-pack-dialog] .hero-sheet-doll { grid-column: 1; }
+  [data-pack-dialog] .hero-sheet-doll { grid-row: 2 / span 4; padding: 6px 10px; }
+  [data-pack-dialog] .hero-sheet-doll ~ .lbl { grid-row: 1; }
+}
