@@ -508,7 +508,7 @@ export function initKingdom(state: GameState): void {
   const all = () => teams.flatMap((t) => picked[t]);
   for (const [clear, gap] of [[1, 2], [1, 1], [0, 1]] as const) {
     for (const land of teams) {
-      for (const t of free(clear).filter((x) => x.side === land)) {
+      for (const t of free(clear).filter((x) => x.side === land && !state.control?.points.includes(x.key))) { // a control point is never guarded
         if (picked[land].length >= want) break;
         if (all().some((c) => distance(parseKey(c), parseKey(t.key)) <= gap - 1 + (gap > 1 ? 1 : 0))) continue;
         if (!stillConnected(state, new Set([...blocked, ...all(), t.key]))) continue;

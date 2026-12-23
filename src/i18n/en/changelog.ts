@@ -4,6 +4,22 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Punkty kontrolne: punkt środkowy daje trzymającej go stronie co rundę 1 PD i 1 złoto, na punktach nie stoją już strażnicy, a boty walczą o nie do końca. Starć między stronami jest znacznie więcej.":
+    "Control points: the middle point gives the side holding it 1 XP and 1 gold every round, guards no longer stand on the points, and the bots fight for them to the end. The sides clash much more often.",
+  "Wyprawa: na mapie są nowe znaleziska: ognisko (+1 PD), porzucony wóz ze skarbem i skrzynie pilnowane przez strażników.":
+    "Expedition: new finds on the map: a campfire (+1 XP), an abandoned wagon with a treasure, and chests kept by guards.",
+  "Boss: gdy mija limit rund albo polegną wszyscy bohaterowie, wygrywa strona, która zadała Bossowi więcej ran (dotąd remis).":
+    "Boss: when the round limit passes or all heroes have fallen, the side that dealt the Boss more wounds wins (it used to be a draw).",
+  "Kreator gry pokazuje plakietkę Polecane przy jednym celu każdego poziomu.":
+    "The new-game wizard marks one goal of each level as Recommended.",
+  "Zagraj ponownie z tymi ustawieniami w menu: od razu miejsca przy stole, z ostatnim trybem, poziomem, mapą, celem i graczami. Przy każdym zapisie jest też Pobierz plik, żeby przenieść grę na inne urządzenie.":
+    "Play again with these settings in the menu: straight to the seats, with the last mode, level, map, goal and players. Every save also has Download file, to take the game to another device.",
+  "Podgląd ciosu mówi, skąd wziął się wynik: atak, premie albo kary i to, co zatrzymała osłona celu.":
+    "The preview of a blow says where the number comes from: the attack, bonuses or penalties, and what the target's protection stopped.",
+  "Mapę i arenę można obsłużyć klawiaturą: strzałki wybierają pole, Enter działa jak kliknięcie.":
+    "The map and the arena can be played from the keyboard: the arrows choose a hex, Enter works like a click.",
+  "Moje konto (gra online): zmiana hasła, wylogowanie na wszystkich urządzeniach i usunięcie konta razem z zapisami i punktami.":
+    "My account (online play): change the password, log out on all devices, and delete the account with its saves and points.",
   "Poprawione nieaktualne teksty: podstawowe zasady znają wszystkie siedem poziomów, dziesięć frakcji, Podbój i Relikt, a kampanii jest dziesięć i pięć finałowych.":
     "Outdated texts corrected: the basic rules know all seven levels, the ten factions, Conquest and the Relic, and there are ten campaigns and five finales.",
   "Czytelniejsze menu i okna: krzyżyk w rogu każdego okna, wszystkie kafle wyboru widać bez przewijania, nowi gracze mają Trening na pierwszym miejscu, Rada Osady świeci, gdy można coś zbudować, a nazwy frakcji w Ekspedycji, dochód w osadzie, legenda budynków i przyszłe kamienie milowe są wyraźne. „Twoje partie” liczą wygrane każdą frakcją.":

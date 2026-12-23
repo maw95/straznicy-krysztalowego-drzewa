@@ -3,13 +3,41 @@ import { makeBattleUnit, predictDamage } from '../src/engine/battle';
 import { activeHero, applyAction, createGame, legalHeroMoves } from '../src/engine/game';
 import { itemDef } from '../src/engine/data';
 import { tileCost } from '../src/engine/map';
-import { applyGear, applySupportGear, ARTIFACT_BY_ID, ARTIFACTS, captureGear, passTargets, gearMoveBonus, gearReveal, giveArtifact, heroTileCost, SITE, SLOTS, visitSite } from '../src/engine/sites';
+import { applyGear, applySupportGear, ARTIFACT_BY_ID, ARTIFACTS, captureGear, passTargets, gearMoveBonus, gearReveal, giveArtifact, heroTileCost, isFind, SITE, SLOTS, visitSite } from '../src/engine/sites';
 import { playOut, setup } from './helpers/engine';
 
 const grown = (over: Parameters<typeof setup>[0] = {}, growth = true) => createGame(setup(over, { ruleset: 'digital', ...(growth ? { heroGrowth: true } : {}) }));
-const sitesOf = (s: ReturnType<typeof grown>) => Object.values(s.tiles).filter((t) => t.site);
+const sitesOf = (s: ReturnType<typeof grown>) => Object.values(s.tiles).filter((t) => t.site && !isFind(t.site.kind) && !t.crystalId);
 
 describe('sites on the map and hero gear (hero growth)', () => {
+  it('Wyprawa adds campfires, wagons and a guarded chest; Osada and a training have none', () => {
+    for (const size of ['short', 'medium', 'long'] as const) {
+      const s = grown({ mapSize: size });
+      const finds = Object.values(s.tiles).filter((t) => t.site && isFind(t.site.kind));
+      expect(finds.length).toBeGreaterThan(0);
+      expect(finds.length).toBeLessThanOrEqual(SITE.finds[size]);
+      for (const t of finds) expect(t.home || t.tree || t.crystalId || t.treasureId).toBeFalsy();
+      const kept = Object.values(s.crystals).filter((c) => c.id.startsWith('find'));
+      expect(kept.length).toBeLessThanOrEqual(SITE.guarded[size]);
+      for (const c of kept) expect(s.tiles[c.at].site).toEqual({ kind: 'chest', used: false });
+    }
+    const osada = createGame(setup({}, { ruleset: 'digital', heroGrowth: true, kingdom: true }));
+    expect(Object.values(osada.tiles).some((t) => t.site && isFind(t.site.kind))).toBe(false);
+  });
+
+  it('a campfire gives experience, a wagon a treasure, once', () => {
+    const s = grown();
+    const hero = activeHero(s)!;
+    const tile = (kind: 'fire' | 'wagon') => ({ ...Object.values(s.tiles)[0], site: { kind, used: false } });
+    visitSite(s, hero, tile('fire'));
+    expect(hero.xp).toBe(SITE.fireXp);
+    const before = s.factions[hero.faction].inventory.length;
+    const wagon = tile('wagon');
+    visitSite(s, hero, wagon);
+    visitSite(s, hero, wagon);
+    expect(s.factions[hero.faction].inventory.length).toBe(before + 1);
+  });
+
   it('has none without hero growth; with it a few per map, never on a base, the Tree, a treasure or a lair', () => {
     expect(sitesOf(grown({}, false))).toHaveLength(0);
     for (const size of ['short', 'medium', 'long', 'veryLong'] as const) {

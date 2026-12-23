@@ -1,3 +1,6 @@
+import { OBJECTIVES } from '../engine/objectives';
+import { downloadFile, fileName } from './download';
+import { readLastTable, saveLastTable } from './lastTable';
 import { TrainingScreen } from './TrainingScreen';
 import { CampaignScreen } from './CampaignScreen';
 import { ExpeditionScreen } from './ExpeditionScreen';
@@ -46,6 +49,11 @@ export const PLAYER_NAME_MAX = 16;
 /** The pages of the menu: the first choice, the mode, where to play, the new-game wizard, the saved games, the seats at the table. */
 type Step = 'home' | 'mode' | 'where' | 'wizard' | 'load' | 'table' | 'campaign' | 'expedition' | 'training';
 
+
+const TIER_NAMES: Record<TableConfig['tier'], string> = { adventure: 'Przygoda', expedition: 'Wyprawa', kingdom: 'Osada', economy: 'Księstwo', realm: 'Królestwo', empire: 'Imperium', custom: 'Własne ustawienia' };
+/** What the last table was, in a few words. */
+const againLabel = (t: TableConfig): string => (t.mode === 'arena' ? 'Arena' : `${t.level === 'zero' ? 'Spacer' : TIER_NAMES[t.tier]} · ${OBJECTIVES[t.objective].name}`);
+
 export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosave, onRules, onTesters, onStats, onIntro, onChangelog, onCredits, onNovel, onChronicle, chronicleNews = 0, start }: { /** The page the menu opens on (the list of trainings, after one of them); missing = the first page. */ start?: 'training'; session: boolean; online: { label: string; title: string }; onOnline: (intent: 'new' | 'load', table?: { mode: Mode; digital: boolean }) => void; onStart: (s: SetupOptions) => void; onLoad: (s: SaveFile) => void; autosave: SaveFile | null; onRules: () => void; onTesters: () => void; onStats: () => void; onIntro: () => void; onChangelog: () => void; onCredits: () => void; onNovel: () => void; onChronicle: () => void; /** Chronicle entries opened and not read yet. */ chronicleNews?: number }) {
   const cover = useCoverArt();
   // Both read and replay saved games: once per visit to the menu, not on every hover and keystroke.
@@ -72,6 +80,8 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
   /** What the first page was clicked for: a new game or a saved one (both then ask where to play). */
   const [intent, setIntent] = useState<'new' | 'load'>('new');
   const [lastTable, setLastTable] = useState<TableConfig | null>(null);
+  /** The table of the last game started in this browser: the first page offers it again. */
+  const [again] = useState(readLastTable);
   const [named, setNamed] = useState<NamedSave[]>(listNamedSaves);
   const [rules, setRules] = useState({ ...DEFAULT_RULES });
   const [level, setLevel] = useState<Level | 'custom'>('normal');
@@ -206,6 +216,7 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
     (mode === 'coop' || drawing || new Set(seats.map(raceAt)).size >= 2) &&
     (drawing || playing.every((f) => table.filter((s) => s.faction === f).length <= 3));
   const startGame = () => {
+    if (lastTable) saveLastTable({ table: lastTable, seats });
     const r = resolveTier(tier, { objective, shape, customMapId: customId, growth, ...(tier === 'custom' && growth ? layerSwitches(layer) : {}) });
     // The seats left to chance are drawn now.
     const drawn = resolveRandomSeats(seats, { offered, heroesOf: heroPoolOf, twoFactions: mode !== 'coop', maxFactions });
@@ -249,6 +260,16 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
     setArenaSize(t.arenaSize === 6 ? 6 : 3);
     setStep('table');
   };
+  const playAgain = () => {
+    if (!again) return;
+    setIntent('new');
+    setWizardMode(again.table.mode);
+    applyWizard(again.table);
+    setSeats(again.seats);
+    // The columns of the goals with two roles show the factions of the seats.
+    const raceOn = (side: 'dawn' | 'horde') => again.seats.find((s) => (s.faction === 'horde' ? 'horde' : 'dawn') === side)?.race ?? side;
+    setRoleRace({ dawn: raceOn('dawn'), horde: raceOn('horde') });
+  };
   const backBtn = (to: Step) => <button className="btn plate parch" style={{ height: 52, padding: '0 28px', fontSize: 20 }} onClick={() => setStep(to)}>← Wstecz</button>;
   const menuLinks = (
     <div className="menu-links" data-menu-links>
@@ -261,6 +282,8 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
       <button className="btn plate parch btn-testers" style={{ padding: '6px 14px', fontSize: 16 }} onClick={onTesters} title="Informacje dla testerów, statystyki i uwagi dla twórcy">Dla testerów</button>
     </div>
   );
+  /** The save as a file: to take a game to another device ("Wczytaj z pliku" there). */
+  const fileBtn = (name: string, save: SaveFile) => <button className="btn plate parch" data-save-file style={{ padding: '6px 12px', fontSize: 15 }} aria-label={`Pobierz plik zapisu ${name}`} title="Plik z zapisem: wczytasz go na innym urządzeniu przyciskiem „Wczytaj z pliku”." onClick={() => downloadFile(`${fileName(name)}.json`, JSON.stringify(save))}>Pobierz plik</button>;
   const pickWhere = (where: 'here' | 'online') => {
     if (where === 'online') return onOnline(intent, { mode: wizardMode, digital });
     setStep(intent === 'new' ? 'wizard' : 'load');
@@ -361,6 +384,11 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
                 <span className="opt-card-text">Wróć do zapisanej partii.</span>
               </button>
             </div>
+            {again && (
+              <button className="btn plate parch play-again" data-play-again onClick={playAgain} title="Od razu miejsca przy stole, z ostatnim trybem, poziomem, mapą, celem i graczami.">
+                Zagraj ponownie z tymi ustawieniami <small>{againLabel(again.table)}</small>
+              </button>
+            )}
             {loadError && <div style={{ fontSize: 15, color: '#F08A7A', textAlign: 'center' }}>{loadError}</div>}
             {/* The tester's record in this browser sits on the first page: it is the place a returning player lands on. */}
             <div className="home-foot">
@@ -494,6 +522,7 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
                   <div style={{ fontSize: 14, color: 'var(--muted)' }}>{saveLabel}</div>
                 </div>
                 <button className="btn prim" style={{ padding: '6px 18px', fontSize: 17 }} onClick={() => onLoad(autosave)}>Wczytaj</button>
+                {fileBtn('Ostatnia partia', autosave)}
               </div>
             )}
             {named.map((n) => (
@@ -503,6 +532,7 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
                   <div style={{ fontSize: 14, color: 'var(--muted)' }}>{new Date(n.savedAt).toLocaleString('pl-PL', { dateStyle: 'short', timeStyle: 'short' })} · {describeSave(n.save)}</div>
                 </div>
                 <button className="btn prim" style={{ padding: '6px 18px', fontSize: 17 }} onClick={() => onLoad(n.save)}>Wczytaj</button>
+                {fileBtn(n.name, n.save)}
                 <button className="btn plate parch" style={{ padding: '6px 12px', fontSize: 15 }} aria-label={`Usuń zapis ${n.name}`} onClick={() => { deleteNamedSave(n.id); setNamed(listNamedSaves()); }}>Usuń</button>
               </div>
             ))}

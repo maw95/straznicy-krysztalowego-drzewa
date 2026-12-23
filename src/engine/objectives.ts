@@ -4,6 +4,8 @@
 // others belong to the digital ruleset. Result of a game under 'crystals' must never change (tests/golden.test.ts).
 
 import { FACTION_PACKS, terrainOf } from './factions';
+import { awardXp } from './growth';
+import { isAutomaton } from './kingdom';
 import { byTeam, raceOf, teamsOf } from './teams';
 import { BOSS, CONTROL, ENCOUNTERS, FACTION_NAMES, NEUTRAL_BOSSES, SURVIVAL, TERRAIN_COST, TERRAIN_VARIANTS, TILE_POOLS, UNITS, type TeamId, type Terrain } from './data';
 import { hpScaleOf } from './battle';
@@ -307,21 +309,42 @@ function placeControlPointsMulti(state: GameState): HexKey[] {
   return chosen;
 }
 
+/** What the middle point gives at the end of a round to the hero who stands on it. */
+function rewardCentre(state: GameState) {
+  const at = state.control!.points[0];
+  const side = controlHolder(state, at);
+  const hero = side && heroesAt(state, at).find((h) => h.faction === side);
+  if (!side || !hero) return;
+  if (state.kingdom && !isAutomaton(state, side) && CONTROL.centreGold) {
+    state.kingdom.gold[side] += CONTROL.centreGold;
+    log(state, 'info', `Środkowy punkt: +${CONTROL.centreGold} zł.`, side);
+  }
+  awardXp(state, hero, CONTROL.centreXp, 'środkowy punkt');
+}
+
 const control: Objective = {
   id: 'control',
   name: 'Punkty kontrolne',
-  summary: 'Na mapie leżą trzy punkty kontrolne: środkowy wart 2, boczne po 1. Kto utrzyma więcej (bohater stoi na punkcie na koniec rundy) przez kilka rund z rzędu, wygrywa.',
+  summary: 'Na mapie leżą trzy punkty kontrolne: środkowy wart 2, boczne po 1. Kto utrzyma więcej (bohater stoi na punkcie na koniec rundy) przez kilka rund z rzędu, wygrywa. Środkowy daje też co rundę 1 PD, a tam, gdzie jest złoto, także 1 zł.',
   init(state) {
     clearTree(state);
     const points = placeControlPoints(state);
     // Everybody knows where the points are; the land around them has to be explored (author 1.12, as round the Boss's lair).
     for (const k of points) seeHex(state, k);
+    // Nobody guards a point: it is held by standing on it (a guardian of the crystals game drawn on the same hex leaves).
+    for (const k of points) {
+      const lair = state.tiles[k].crystalId;
+      if (!lair) continue;
+      delete state.crystals[lair];
+      state.tiles[k].crystalId = null;
+    }
     state.control = { points, lead: null, streak: 0, led: byTeam(teamsOf(state), () => 0) };
   },
   checkVictory() {},
   onRoundEnd(state) {
     const c = state.control!;
     const n = controlCounts(state);
+    rewardCentre(state);
     const leader: TeamId | null = bestTeam(n);
     c.streak = leader && leader === c.lead ? c.streak + 1 : leader ? 1 : 0;
     c.lead = leader;
@@ -433,10 +456,18 @@ const survival: Objective = {
 /** The lair art of the neutral bosses (no pictures of their own yet): the lair of the guardian of their motif. */
 const BOSS_LAIR: Record<string, Terrain> = { stoneGolem: 'lairCyclops', stormKing: 'lairGriffin', kraken: 'lairHydra' };
 
+/** Nobody slew the Boss (a rivalry): the side that wounded it most wins; equal wounds, or none, are a draw (audit of 23.12, G3: 11-18% of the games were draws). */
+export function endByWounds(state: GameState, why: string) {
+  const { hits } = state.boss!;
+  const best = bestTeam(hits);
+  if (best) finish(state, best, `${why} ${FACTION_NAMES[raceOf(state, best)]}: najwięcej ran zadanych Bossowi (${teamsOf(state).map((t) => hits[t]).sort((a, b) => b - a).join(' : ')}).`);
+  else finishDraw(state, `${why} Wszyscy zranili Bossa tak samo.`);
+}
+
 const boss: Objective = {
   id: 'boss',
   name: 'Boss',
-  summary: 'W środku mapy jest legowisko Bossa. Obie strony mogą go wyzywać, a rany zostają między walkami. Kto zada ostatni cios, wygrywa.',
+  summary: 'W środku mapy jest legowisko Bossa. Obie strony mogą go wyzywać, a rany zostają między walkami. Kto zada ostatni cios, wygrywa. Gdy Boss przeżyje, w Potyczce wygrywa strona, która zadała mu więcej ran.',
   init(state) {
     clearTree(state);
     const rng = new Rng((state.setup.seed ^ 0x5bd1e995) | 0);
@@ -466,8 +497,8 @@ const boss: Objective = {
     return false;
   },
   onRoundLimit(state) {
-    // PvP: nobody beat the Boss, a draw; in coop the players lose (the Horde is the computer).
-    if (state.setup.mode !== 'coop') finishDraw(state, 'Upłynął limit rund: nikt nie pokonał Bossa.');
+    // PvP: nobody beat the Boss, the wounds decide; in coop the players lose (the Horde is the computer).
+    if (state.setup.mode !== 'coop') endByWounds(state, 'Upłynął limit rund, a Boss żyje.');
     else finish(state, 'horde', state.rules.noHorde ? 'Upłynął limit rund: Boss nie został pokonany.' : 'Upłynął limit rund: nikt nie pokonał Bossa.');
   },
   progress(state) {

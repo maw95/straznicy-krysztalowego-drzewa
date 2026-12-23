@@ -10,7 +10,7 @@ import type { FightLevel } from '../engine/difficulty';
 import { BUILDING_NAMES, goldOf, incomeBreakdown, incomeOf } from '../engine/kingdom';
 import { ECONOMY, MINE_NAMES, OBJECT_NAMES, OBJECTS, objectReady, RESOURCE_NAMES, thingsText } from '../engine/economy';
 import { ResourceStrip } from './resources';
-import { SITE } from '../engine/sites';
+import { isFind, SITE } from '../engine/sites';
 import { controlHolder, controlWeight, objectiveOf } from '../engine/objectives';
 import type { HexKey } from '../engine/hex';
 import type { GameState, Tile } from '../engine/types';
@@ -209,7 +209,8 @@ export function tileArt(state: GameState, t: Tile): string | undefined {
     return hasTileArt(raceOf(state, land), 'osada_1') ? 'osada_1' : `osada${land === 'dawn' ? 'Dawn' : 'Horde'}_1`;
   }
   if (t.place && state.kingdom) return `obj_${placeIcon(state, t.key)}`;
-  if (t.site && !t.site.used) return `obj_${t.site.kind}`;
+  // A campfire and a wagon stand on the plain ground (AdventureView draws their picture on it).
+  if (t.site && !t.site.used && !isFind(t.site.kind)) return `obj_${t.site.kind}`;
   return undefined;
 }
 

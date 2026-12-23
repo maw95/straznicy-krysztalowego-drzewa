@@ -93,13 +93,15 @@ const PLACES: Array<[string, string, number, string]> = [
   ['Baza', 'ui/ico_oboz.png', 1, 'Stąd startują bohaterowie frakcji. W bazie może stać kilku bohaterów naraz; w grze o Artefakt trzeba tu zanieść cel.'],
   ['Kryształ ze strażnikiem', 'ui/ico_krysztal.png', 1, 'Kryształu pilnuje strażnik: Cyklop, Gryf albo Hydra. Pokonany zostawia kryształ i skarb.'],
   ['Skarb', 'ikony/mapa/treasure.webp', 1, 'Kto wejdzie na pole, zabiera skarb do wspólnego ekwipunku frakcji. Skarb to jednorazowa karta (zakładka „Skarby”).'],
-  ['Punkt kontrolny', 'ikony/mapa/kontrola_none.webp', 1, 'W grze o punkty kontrolne: punkt trzyma ten, czyj bohater stoi na nim na koniec rundy. Środkowy jest wart 2, boczne po 1.'],
+  ['Punkt kontrolny', 'ikony/mapa/kontrola_none.webp', 1, 'W grze o punkty kontrolne: punkt trzyma ten, czyj bohater stoi na nim na koniec rundy. Środkowy jest wart 2 i co rundę daje 1 PD (od Osady też 1 zł), boczne są warte po 1.'],
   ['Neutralni', 'ui/ico_jama.png', 1, 'Grupa neutralnych jednostek strzeże pola. Walka z nimi daje PD i nagrodę; im dalej od baz, tym silniejsi.'],
   ['Legowisko Bossa', 'ui/ico_gory.png', 1, 'W grze o Bossa: obie strony mogą go wyzywać, a jego rany zostają między walkami.'],
   ['Teren', 'ui/ico_las.png', 1, 'Łatwy teren (polana, las, droga) kosztuje 1 punkt ruchu, trudny (bagno, jama) 2. Góry, woda i ciernie są nieprzejezdne, a przez wodę prowadzą mosty.'],
   ['Kapliczka', 'tiles/obj_shrine.jpg', 2, SITE.texts.shrine],
   ['Obóz najemników', 'tiles/obj_camp.jpg', 2, SITE.texts.camp],
   ['Skrzynia', 'tiles/obj_chest.jpg', 2, SITE.texts.chest],
+  ['Ognisko', 'ikony/mapa/fire.webp', 2, 'Tylko na Wyprawie. Pierwszy bohater, który tu stanie, dostaje 1 PD.'],
+  ['Porzucony wóz', 'ikony/mapa/wagon.webp', 2, 'Tylko na Wyprawie. Pierwszy bohater, który tu stanie, znajduje skarb (albo 1 PD, gdy skarbów już zabrakło).'],
   ['Osada', 'ikony/mapa/osada_neutral.webp', 3, `Daje ${KINGDOM.incomeSettlement} zł dochodu na rundę, jest bazą rekrutacji i budynków (koszary, targ, szpital, skarbiec; od poziomu V kuźnia i mury, od VI karczma i wieża maga). Neutralną osadę strzeże grupa neutralnych; zdobytą broni garnizon (do ${SIEGE.garrisonMax} jednostek).`],
   [MINE_NAMES.gold, 'tiles/obj_kopalnia.jpg', 3, `Daje ${KINGDOM.incomeMine} zł na rundę temu, kto ją trzyma (stoi na niej jego bohater albo osada obok).`],
   ['Chatka', 'tiles/obj_chatka.jpg', 3, 'Zadanie: przynieś to, o co prosi (złoto, surowce albo artefakt z plecaka), a dostaniesz nagrodę. Każda chatka tylko raz.'],
@@ -116,6 +118,8 @@ const PLACES: Array<[string, string, number, string]> = [
 
 
 const KEYS: Array<[string, string]> = [
+  ['Strzałki', 'wybierz pole na mapie albo na arenie'],
+  ['Enter', 'zrób to, co kliknięcie w wybrane pole'],
   ['Spacja / E', 'zakończ turę (na mapie)'],
   ['Spacja', 'zakończ aktywację (w bitwie)'],
   ['U lub Ctrl+Z', 'cofnij ostatni krok na mapie'],

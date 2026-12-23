@@ -1,3 +1,4 @@
+import { downloadFile } from './download';
 import { raceOf, sideName, teamsOf } from '../engine/teams';
 import { StoryWindow, storyPages, type StoryPage } from './StoryWindow';
 import { StatText } from './markers';
@@ -936,7 +937,7 @@ export function App() {
         )}
         {overlay}
         <Modal open={showTesters} onClose={() => setShowTesters(false)}>
-          {showTesters && <TesterDialog onClose={() => setShowTesters(false)} download={download} />}
+          {showTesters && <TesterDialog onClose={() => setShowTesters(false)} download={downloadFile} />}
         </Modal>
         <Modal open={showStats} onClose={() => setShowStats(false)}>
           {showStats && <StatsDialog onClose={() => setShowStats(false)} />}
@@ -1308,14 +1309,6 @@ function turnLabel(game: GameState, actor: ReturnType<typeof currentActor>): str
   if (actor.kind === 'automaton') return 'Ruch automatu zła…';
   const p = game.players.find((x) => x.id === actor.playerId);
   return `${p?.name ?? ''}${actor.kind === 'bot' ? ' (bot)' : ''} — ${sideName(game, actor.faction)}`;
-}
-
-function download(name: string, text: string) {
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
-  a.download = name;
-  a.click();
-  URL.revokeObjectURL(a.href);
 }
 
 function SupportSelect({ state, faction, onPick }: { state: GameState; faction: TeamId; onPick: (ids: string[]) => void }) {

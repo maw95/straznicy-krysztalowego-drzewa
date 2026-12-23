@@ -1,6 +1,6 @@
 # Audyt gry (23.12.2026)
 
-Wydajność, stabilność i bezpieczeństwo są poprawione (część 1). Interfejs, wygoda i rozgrywka (części 2–5) to **propozycje: nic z nich nie jest zrobione**. Wystarczy odpisać numery, np. „B wszystkie, U1, X2–X4”.
+Wydajność, stabilność i bezpieczeństwo są poprawione (część 1). Interfejs, wygoda i rozgrywka (części 2–5) zatwierdził autor 23.12 w całości; ✔ przy numerze = zrobione.
 
 **Decyzja autora (23.12): zatwierdzone wszystkie punkty B, U, X i G.** Do G4: oprócz zwykłych znalezisk mają być też znaleziska strzeżone przez strażników. Zrobione punkty są oznaczane ✔ przy numerze.
 
@@ -58,15 +58,15 @@ Rozmiar: S = do godziny, M = kilka godzin, L = dzień lub więcej. ★ = polecam
 | Nr | Problem | Propozycja | Rozmiar |
 |---|---|---|---|
 | ✔ **X1** ★ | Trening, najlepszy start dla nowej osoby, jest ostatnim kaflem i na monitorze jest ucięty. | Dopóki gracz nie skończył żadnej partii: Trening na pierwszym miejscu z plakietką „Zacznij tutaj”. | S |
-| **X2** ★ | Do gry prowadzi 6 ekranów: tryb, miejsce, poziom, mapa, cel, gracze. | „Zagraj ponownie z tymi ustawieniami” w menu: od razu ekran graczy z ostatnim wyborem. | M |
+| ✔ **X2** ★ | Do gry prowadzi 6 ekranów: tryb, miejsce, poziom, mapa, cel, gracze. | „Zagraj ponownie z tymi ustawieniami” w menu: od razu ekran graczy z ostatnim wyborem. | M |
 | ✔ **X3** | Przyciski menu mają na telefonie 38 px, dźwięk i pełny ekran 34×30, a jednostki na arenie ok. 28×34 (zalecane minimum to 44). | Większe pole dotyku bez zmiany wyglądu; na arenie dotknięcie wybiera najbliższą jednostkę. | S–M |
 | ✔ **X4** | Część objaśnień pokazuje się po najechaniu myszą; na telefonie trzeba wiedzieć o przytrzymaniu palca. | Jednorazowa podpowiedź „przytrzymaj, żeby zobaczyć opis” na mapie i w pierwszej bitwie. | S |
 | ✔ **X5** | Na telefonie karta bohatera i Opcje są dłuższe niż ekran, a „Zamknij” i „Wyjdź z gry” są na samym dole. | Stały krzyżyk w rogu każdego okna. | S |
 | ✔ **X6** | Dymki bohaterów zasłaniają na telefonie część areny. | Jeden krótki dymek w pasku dolnym i wyłącznik w Opcjach. | S |
-| **X7** | Mapy i areny nie da się obsłużyć samą klawiaturą. | Strzałki i Enter do wyboru pola. Warto dopiero przed wydaniem na Steam. | L |
-| **X8** | Konto online: nie da się zmienić hasła, wylogować wszystkich urządzeń ani usunąć konta. | Ekran „Moje konto” z tymi trzema rzeczami. Usuwanie konta przyda się przed szerszym udostępnieniem gry. | M |
-| **X9** | Zapis lokalny nie przenosi się na inne urządzenie: jest „Wczytaj z pliku”, ale nie ma przycisku, który taki plik tworzy. | „Pobierz plik” przy każdym zapisie. | S |
-| **X10** | Podgląd ciosu pokazuje wynik („−5 → 7 Ż”), ale nie mówi, skąd się wziął. | Rozpisać składniki: atak, premie, pancerz, osłona. | M |
+| ✔ **X7** | Mapy i areny nie da się obsłużyć samą klawiaturą. | Strzałki i Enter do wyboru pola. Warto dopiero przed wydaniem na Steam. | L |
+| ✔ **X8** | Konto online: nie da się zmienić hasła, wylogować wszystkich urządzeń ani usunąć konta. | Ekran „Moje konto” z tymi trzema rzeczami. Usuwanie konta przyda się przed szerszym udostępnieniem gry. | M |
+| ✔ **X9** | Zapis lokalny nie przenosi się na inne urządzenie: jest „Wczytaj z pliku”, ale nie ma przycisku, który taki plik tworzy. | „Pobierz plik” przy każdym zapisie. | S |
+| ✔ **X10** | Podgląd ciosu pokazuje wynik („−5 → 7 Ż”), ale nie mówi, skąd się wziął. | Rozpisać składniki: atak, premie, pancerz, osłona. | M |
 | **X11** | Narzędzie do testów (vitest) i Playwright mają starsze wersje z ostrzeżeniami. Graczy to nie dotyczy. | Aktualizacja w osobnym commicie. | M |
 
 ## 5. Rozgrywka (G)
@@ -75,14 +75,24 @@ Liczby pochodzą z partii botów: 2 strony, prostokątna mapa, poziom Normalny, 
 
 | Nr | Obserwacja | Propozycja | Rozmiar |
 |---|---|---|---|
-| **G1** ★ | **Punkty kontrolne często kończą się bez starcia graczy.** Na mapie XS od Wyprawy do Księstwa w 76–77% gier bohaterowie stron ani razu nie walczą ze sobą, na Królestwie w 45%, na Imperium w 41%. Partia trwa 5–6 rund (10 na Królestwie i Imperium). W Podboju na mapie S bez takiej bitwy jest 32% gier na Księstwie i 3–7% na Królestwie i Imperium. | Punkt środkowy co rundę daje nagrodę temu, kto go trzyma, a bot chętniej atakuje bohatera stojącego na punkcie. Najpierw próba na symulacjach. | L |
-| **G2** | **Kto wygra pierwszą bitwę bohaterów, zwykle wygrywa grę.** Na Królestwie i Imperium: 82–85% w Punktach kontrolnych, 82–84% w Podboju i 90% w Relikcie (Imperium); na Księstwie 69% w Podboju. Część wynika z tego, że silniejszy wygrywa jedno i drugie, więc nie wiem, ile z tego to efekt samej porażki. | Najpierw pomiar: te same partie z wykupem bohatera tańszym po pierwszej porażce. Zmiana zasad tylko, jeśli wyraźnie to wyrówna. | L |
-| **G3** | **Boss czasem kończy się remisem.** 11% gier na Wyprawie i 18% na Księstwie (mapa XS, po 150 gier): polegli wszyscy bohaterowie albo minął limit rund. Obie strony wygrywają poza tym równie często. | Przy remisie wygrywa strona, która zadała Bossowi więcej ran. Gra już je liczy i pokazuje. | S–M |
-| **G4** | **Wiele tur bez wydarzeń.** Bez bitwy i bez znaleziska mija ok. 85% tur na Wyprawie, 75% od Osady do Królestwa i 58% na Imperium. Od Osady lukę wypełniają budowanie i rekrutacja; na Wyprawie nie ma czym. | Więcej drobnych znalezisk na mapach Wyprawy (ognisko, porzucony wóz, mały skarb). | M |
-| **G5** | Prastary Niedźwiedź wygrywa ok. 65% w celu Artefakt na Królestwie. | Najpierw ustalić przyczynę, potem jedna mała zmiana tylko w tym celu. | S–M |
-| **G6** | Siedem poziomów i siedem celów to dla nowej osoby dużo naraz. | Plakietka „Polecane” na jednym celu każdego poziomu, np. Podbój na Księstwie i Królestwie, Relikt na Imperium. | S |
+| ✔ **G1** ★ | **Punkty kontrolne często kończą się bez starcia graczy.** Na mapie XS od Wyprawy do Księstwa w 76–77% gier bohaterowie stron ani razu nie walczą ze sobą, na Królestwie w 45%, na Imperium w 41%. Partia trwa 5–6 rund (10 na Królestwie i Imperium). W Podboju na mapie S bez takiej bitwy jest 32% gier na Księstwie i 3–7% na Królestwie i Imperium. | Punkt środkowy co rundę daje nagrodę temu, kto go trzyma, a bot chętniej atakuje bohatera stojącego na punkcie. Najpierw próba na symulacjach. | L |
+| ✔ **G2** | **Kto wygra pierwszą bitwę bohaterów, zwykle wygrywa grę.** Na Królestwie i Imperium: 82–85% w Punktach kontrolnych, 82–84% w Podboju i 90% w Relikcie (Imperium); na Księstwie 69% w Podboju. Część wynika z tego, że silniejszy wygrywa jedno i drugie, więc nie wiem, ile z tego to efekt samej porażki. | Najpierw pomiar: te same partie z wykupem bohatera tańszym po pierwszej porażce. Zmiana zasad tylko, jeśli wyraźnie to wyrówna. | L |
+| ✔ **G3** | **Boss czasem kończy się remisem.** 11% gier na Wyprawie i 18% na Księstwie (mapa XS, po 150 gier): polegli wszyscy bohaterowie albo minął limit rund. Obie strony wygrywają poza tym równie często. | Przy remisie wygrywa strona, która zadała Bossowi więcej ran. Gra już je liczy i pokazuje. | S–M |
+| ✔ **G4** | **Wiele tur bez wydarzeń.** Bez bitwy i bez znaleziska mija ok. 85% tur na Wyprawie, 75% od Osady do Królestwa i 58% na Imperium. Od Osady lukę wypełniają budowanie i rekrutacja; na Wyprawie nie ma czym. | Więcej drobnych znalezisk na mapach Wyprawy (ognisko, porzucony wóz, mały skarb). | M |
+| ✔ **G5** | Prastary Niedźwiedź wygrywa ok. 65% w celu Artefakt na Królestwie. | Najpierw ustalić przyczynę, potem jedna mała zmiana tylko w tym celu. | S–M |
+| ✔ **G6** | Siedem poziomów i siedem celów to dla nowej osoby dużo naraz. | Plakietka „Polecane” na jednym celu każdego poziomu, np. Podbój na Księstwie i Królestwie, Relikt na Imperium. | S |
 
 Każda zmiana z grupy G przesuwa wyniki botów, więc dostanie osobny commit, pomiar przed i po oraz przestrojenie.
+
+### Wyniki po wdrożeniu (23.12)
+
+- **G1:** punkt środkowy co rundę daje trzymającemu 1 PD i 1 złoto, na punktach nie stoją już strażnicy, a boty walczą o punkt, gdy przeciwnik jest o krok od wygranej. Gry bez starcia stron, mapa średnia: Wyprawa 77 → 40%, Osada 76 → 58%, Księstwo 76 → 48%, Królestwo 45 → 28%. Remisy zniknęły. Częstsze bitwy wzmocniły silniejsze armie, dlatego premie frakcji na Wyprawie i Osadzie są przestrojone.
+- **G2:** bez zmiany zasad. Wykup za pół ceny nic nie dał: zwycięzca pierwszej bitwy wygrywa 77 → 74% gier (różnica w granicach błędu), więc to skutek przewagi, a nie kary za porażkę.
+- **G3:** remis z Bossem rozstrzyga liczba zadanych mu ran; remis zostaje tylko przy równej liczbie.
+- **G4:** na Wyprawie są ogniska (+1 PD), porzucone wozy (skarb) i skrzynie pilnowane przez strażników. Tury bez wydarzeń: 75 → 55%.
+- **G5:** bez zmiany zasad. Na większej próbie Prastary Niedźwiedź wygrywa 52–55% (nie 65%); wcześniejszy wynik był przypadkiem małej próby.
+- **G6:** plakietka „Polecane” przy jednym celu każdego poziomu.
+- **Nowe spostrzeżenie, do decyzji:** na Królestwie 37–40% gier w Artefakt i ok. 20% w Podbój kończy się limitem rund albo remisem.
 
 ## 6. Polecana kolejność
 

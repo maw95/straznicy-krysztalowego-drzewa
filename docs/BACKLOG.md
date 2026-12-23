@@ -118,6 +118,10 @@ Pomiary, narzędzia i liczby: `docs/RAPORT_105_NOC.md`, CHANGELOG (3.5.0 i „W 
 
 ## 2a. Zastępcza grafika do wygenerowania (lista dla autora; reguła: każda zastępcza grafika ma tu dokładny opis)
 
+**Znaleziska na mapie Wyprawy (23.12, audyt G4), 2 ikony do wymiany:** teraz są proste rysunki wektorowe. Docelowo malowane medaliony 128×128 WebP z przezroczystym tłem, taki sam styl i złota obręcz jak `ikony/mapa/chest.webp` (prompt w `assets.json`, wpis `ikony/mapa`):
+- `public/assets/ikony/mapa/fire.webp` — ognisko z kamiennym kręgiem i kociołkiem, ciepły blask, tło emalii ciemnopomarańczowe;
+- `public/assets/ikony/mapa/wagon.webp` — porzucony kupiecki wóz z podartą plandeką i złamanym dyszlem, tło emalii ciemnozielone.
+
 **Magia eksperymentalna (2.12, backlog 96–97):** ikony zrobione 18.12, efekty czarów w bitwie 21.12 (`czar_plomienie/lod/wicher/krysztal.webp`, `assets.json`, wpis `efekty/magia-zywiolow-2112`). Graficznie gotowe.
 
 **Wprowadzenie, obrazy slajdów:** **zrobione 21.12** (wszystkie 6 slajdów `src/ui/Intro.tsx` mają własne obrazy; 02 przemalowany; prompty w `assets.json`, wpisy `intro/01-drzewo` i `intro/02-06`). Czeka na ocenę autora. Opisy, z których powstały: `public/assets/intro/<id>.jpg`, 1600×900 JPEG, kadr 16:9 bez tekstu, malowany styl kart gry (trochę żywsze kolory), ważne rzeczy w górnej połowie (na dole jest panel z tekstem):
@@ -203,7 +207,7 @@ Wyczyszczone 17.11: autor sam sprawdza grę i zgłasza błędy (`make zgloszenia
 **Cel balansu frakcji (decyzja autora 2.12, zastępuje kontry z 20.11):** każda frakcja wygrywa średnio 47–53% z pozostałymi na każdym poziomie złożoności; kontr nie stroimy (mogą powstać same). Tabela par: `docs/TABELA_FRAKCJI.md`.
 
 **Strojenie 23.12 (10 frakcji, z magią żywiołów):** na Osadzie, Księstwie, Królestwie i Imperium wszystkie frakcje 47–53%. Symulacje Królestwa i Imperium wcześniej nie włączały magii żywiołów; teraz włączają same (`EXPERIMENTAL=0` wyłącza). Trudność botów z magią: Łatwy 71–72%, Normalny 47–52%, Trudny 38–41%, Bardzo trudny 22–23%. Kampanie: 120 scenariuszy bez zawieszeń, 4 podstrojone (`balance`).
-**Artefakt, przyczyna przewagi Przymierza (57–59% na Królestwie i Imperium; `scripts/sim/artefakt-wyscig.ts`):** wyścig wygrywa Król Jednorożców, bo jego specjalność daje +1 ruchu na mapie (65%; Złoty Smok i Niedźwiedź 54–55%). **Decyzja autora 23.12, zrobione:** w celu Artefakt Król nie ma tego ruchu. Pomiar: Imperium 55,6 → 53,7% dla Przymierza (Król 60,5 → 54,7), Królestwo 56,8 → 56,5%, bo tam przewagę daje Prastary Niedźwiedź (ok. 65%).
+**Artefakt, przyczyna przewagi Przymierza (57–59% na Królestwie i Imperium; `scripts/sim/artefakt-wyscig.ts`):** wyścig wygrywa Król Jednorożców, bo jego specjalność daje +1 ruchu na mapie (65%; Złoty Smok i Niedźwiedź 54–55%). **Decyzja autora 23.12, zrobione:** w celu Artefakt Król nie ma tego ruchu. Pomiar: Imperium 55,6 → 53,7% dla Przymierza (Król 60,5 → 54,7), Królestwo 56,8 → 56,5%, bo tam przewagę daje Prastary Niedźwiedź (ok. 65%). **23.12:** na większej próbie Prastary Niedźwiedź wygrywa 52–55% (120 i 60 gier), nie 65%: nic nie zmieniamy.
 
 **Trudność przy botach (decyzja 26.11):** zakładamy, że człowiek gra jak bot Normalny (`BOT_PROXY`). Pasma jak niżej, Bardzo trudny 15–30%. Pomiar: `scripts/sim/botLevels.ts`; stoły z dwiema rolami stroi `scripts/sim/tuneRoles.ts` (ponownie tylko złe: `TUNE_ONLY_BAD=1`).
 

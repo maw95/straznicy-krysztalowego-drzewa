@@ -2007,6 +2007,19 @@
       "skrypt": "scripts/assets/growth_art.py (czarne tło → przezroczystość, przycięcie, zmniejszenie)"
     },
     {
+      "id": "ikony/mapa/znaleziska",
+      "pliki": [
+        "public/assets/ikony/mapa/fire.webp",
+        "public/assets/ikony/mapa/wagon.webp"
+      ],
+      "typ": "zastępcze ikony znalezisk Wyprawy: ognisko i porzucony wóz (do wymiany na malowane, BACKLOG 2a)",
+      "narzedzie": "rysunek wektorowy SVG napisany w kodzie, zrzut do WebP 128 px",
+      "model": "Claude (kod SVG)",
+      "data": "2026-12-23",
+      "ai": true,
+      "licencja": "własna praca, bez ograniczeń"
+    },
+    {
       "id": "ikony/mapa",
       "pliki": [
         "public/assets/ikony/mapa/shrine.webp",

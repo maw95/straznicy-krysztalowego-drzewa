@@ -100,7 +100,9 @@ interface Props {
   approachCells: (u: BattleUnit) => HexKey[];
   unitCursor: (u: BattleUnit) => string;
   aimedOver: (u: BattleUnit) => string | null;
-  previewOf: (u: BattleUnit) => { text: string; lethal: boolean } | null;
+  /** The cell under the keyboard's cursor (keyCursor.ts). */
+  keyCell: HexKey | null;
+  previewOf: (u: BattleUnit) => { text: string; lethal: boolean; parts?: string } | null;
   aimApproach: (u: BattleUnit, pointer: { x: number; y: number; box: DOMRect } | null, origin?: HexKey) => void;
   onCell: (k: HexKey) => void;
   /** The attack of a unit with sprites being animated (its damage shows when the blow lands). */
@@ -365,6 +367,7 @@ export function ArenaBoard(p: Props) {
                 <image href={asset('markers/free_snare.png')} x={cellCenter(k).x - 23} y={cellCenter(k).y - 23} width="46" height="46" />
               </g>
             ))}
+            {p.keyCell && <polygon data-key-cursor={p.keyCell} points={hexPoints(p.keyCell, 1)} fill="none" stroke="#FFF6DC" strokeWidth="3.5" pointerEvents="none" />}
             {p.previewTail && <polygon points={hexPoints(p.previewTail, 3)} fill="rgba(158,228,255,0.2)" stroke="#9EE4FF" strokeWidth="2" strokeDasharray="5 4" pointerEvents="none" />}
             {approach && <polygon points={hexPoints(approach.cell, 2)} fill="rgba(243,210,122,0.35)" stroke="#F3D27A" strokeWidth="3.5" pointerEvents="none" />}
             {approach && p.approachTail && <polygon points={hexPoints(p.approachTail, 2)} fill="rgba(243,210,122,0.25)" stroke="#F3D27A" strokeWidth="2.5" strokeDasharray="6 4" pointerEvents="none" />}
@@ -500,9 +503,10 @@ export function ArenaBoard(p: Props) {
                 {preview && (
                   <div
                     className="plate parch"
-                    style={{ position: 'absolute', left: '50%', top: -34, transform: 'translateX(-50%)', padding: '1px 8px', whiteSpace: 'nowrap', fontWeight: 800, fontSize: 15, color: preview.lethal ? '#8A1A1A' : '#2B1D10', boxShadow: preview.lethal ? '0 0 0 2px #E0503C, 0 0 10px rgba(224,80,60,0.6)' : undefined, pointerEvents: 'none', zIndex: 5 }}
+                    style={{ position: 'absolute', left: '50%', top: preview.parts ? -48 : -34, transform: 'translateX(-50%)', padding: '1px 8px', whiteSpace: 'nowrap', fontWeight: 800, fontSize: 15, color: preview.lethal ? '#8A1A1A' : '#2B1D10', boxShadow: preview.lethal ? '0 0 0 2px #E0503C, 0 0 10px rgba(224,80,60,0.6)' : undefined, pointerEvents: 'none', zIndex: 5 }}
                   >
                     <StatText text={preview.text} />
+                    {preview.parts && <div data-blow-parts style={{ fontSize: 11.5, fontWeight: 700, lineHeight: 1.1, color: '#5A4420', paddingBottom: 2 }}>{preview.parts}</div>}
                   </div>
                 )}
               </button>

@@ -202,6 +202,27 @@ describe('objective survival (digital ruleset, coop)', () => {
   });
 });
 
+describe('objective control: the middle point', () => {
+  const control = (rules = {}, seed = 1) => createGame({ ...setup({ mode: 'pvp', mapSize: 'medium', seed }, { ruleset: 'digital', objective: 'control', heroGrowth: true, ...rules }), mapShape: 'rectangle' });
+
+  it('teaches the hero who holds it and, with settlements, pays', () => {
+    const s = control({ kingdom: true });
+    const hero = Object.values(s.heroes).find((h) => h.faction === 'dawn')!;
+    hero.pos = s.control!.points[0];
+    const [xp, gold] = [hero.xp ?? 0, s.kingdom!.gold.dawn];
+    OBJECTIVES.control.onRoundEnd(s);
+    expect(hero.xp).toBe(xp + CONTROL.centreXp);
+    expect(s.kingdom!.gold.dawn).toBe(gold + CONTROL.centreGold);
+  });
+
+  it('no guards stand on a point', () => {
+    for (let seed = 1; seed <= 25; seed++) for (const rules of [{}, { kingdom: true }]) {
+      const s = control(rules, seed);
+      for (const c of Object.values(s.crystals)) expect(s.control!.points).not.toContain(c.at);
+    }
+  });
+});
+
 describe('objective boss (digital ruleset)', () => {
   const boss = (over: Parameters<typeof setup>[0] = {}, shape?: 'rectangle' | 'ring') => createGame({ ...setup(over, { ruleset: 'digital', objective: 'boss' }), ...(shape ? { mapShape: shape } : {}) });
 
@@ -233,6 +254,13 @@ describe('objective boss (digital ruleset)', () => {
     OBJECTIVES.boss.onRoundLimit(pvp);
     expect(pvp.phase).toBe('over');
     expect(pvp.winner).toBeNull();
+    // The side that wounded the Boss more wins when nobody slew it.
+    const hurt = boss({ mode: 'pvp' });
+    hurt.boss!.hits.horde = 7;
+    hurt.boss!.hits.dawn = 4;
+    OBJECTIVES.boss.onRoundLimit(hurt);
+    expect(hurt.winner).toBe('horde');
+    expect(hurt.endReason).toContain('7 : 4');
     const coop = boss({ mode: 'coop' });
     OBJECTIVES.boss.onRoundLimit(coop);
     expect(coop.winner).toBe('horde');

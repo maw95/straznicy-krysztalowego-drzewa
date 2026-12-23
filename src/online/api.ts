@@ -196,6 +196,23 @@ export async function signOut() {
   if (token) await request('/auth/logout', { method: 'POST', headers: { authorization: `Bearer ${token}` } }).catch(() => undefined);
 }
 
+const withToken = (): RequestInit => ({ method: 'POST', headers: { authorization: `Bearer ${savedToken() ?? ''}` } });
+
+/** Another password; the other devices are logged out, this one stays. */
+export const changePassword = (password: string, newPassword: string): Promise<void> => request('/auth/password', { ...withToken(), body: JSON.stringify({ password, newPassword }) });
+
+/** Ends every session of the player, this one too. */
+export async function signOutEverywhere(): Promise<void> {
+  await request('/auth/logout-all', { ...withToken(), body: '{}' });
+  saveToken(null);
+}
+
+/** Removes the account with its saves and results. */
+export async function deleteAccount(password: string): Promise<void> {
+  await request('/auth/delete', { ...withToken(), body: JSON.stringify({ password }) });
+  saveToken(null);
+}
+
 // ------------------------------------------------------------------ the connection
 
 export type ClientMessage =

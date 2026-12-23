@@ -6,6 +6,14 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Punkty kontrolne: punkt środkowy daje trzymającej go stronie co rundę 1 PD i 1 złoto, na punktach nie stoją już strażnicy, a boty walczą o nie do końca. Starć między stronami jest znacznie więcej.
+- Wyprawa: na mapie są nowe znaleziska: ognisko (+1 PD), porzucony wóz ze skarbem i skrzynie pilnowane przez strażników.
+- Boss: gdy mija limit rund albo polegną wszyscy bohaterowie, wygrywa strona, która zadała Bossowi więcej ran (dotąd remis).
+- Kreator gry pokazuje plakietkę **Polecane** przy jednym celu każdego poziomu.
+- **Zagraj ponownie z tymi ustawieniami** w menu: od razu miejsca przy stole, z ostatnim trybem, poziomem, mapą, celem i graczami. Przy każdym zapisie jest też **Pobierz plik**, żeby przenieść grę na inne urządzenie.
+- Podgląd ciosu mówi, skąd wziął się wynik: atak, premie albo kary i to, co zatrzymała osłona celu.
+- Mapę i arenę można obsłużyć **klawiaturą**: strzałki wybierają pole, Enter działa jak kliknięcie.
+- **Moje konto** (gra online): zmiana hasła, wylogowanie na wszystkich urządzeniach i usunięcie konta razem z zapisami i punktami.
 - Poprawione nieaktualne teksty: podstawowe zasady znają wszystkie siedem poziomów, dziesięć frakcji, Podbój i Relikt, a kampanii jest dziesięć i pięć finałowych.
 - Czytelniejsze menu i okna: krzyżyk w rogu każdego okna, wszystkie kafle wyboru widać bez przewijania, nowi gracze mają Trening na pierwszym miejscu, Rada Osady świeci, gdy można coś zbudować, a nazwy frakcji w Ekspedycji, dochód w osadzie, legenda budynków i przyszłe kamienie milowe są wyraźne. „Twoje partie” liczą wygrane każdą frakcją.
 - Telefon: w bitwie widać pięć następnych jednostek, przyciski mapy i skarby nie wchodzą pod ramkę, przyciski mają większe pole dotyku, dotknięcie tuż obok wroga go atakuje, a kwestie bohaterów nie zasłaniają areny (można je też wyłączyć w Opcjach). Przy pierwszej grze pojawia się podpowiedź o przytrzymaniu palca.

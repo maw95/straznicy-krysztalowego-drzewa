@@ -4,11 +4,11 @@
 import { STAT_SCALE, UNITS } from './data';
 import { distance, parseKey } from './hex';
 import { awardXp, growthOn } from './growth';
-import { activeHero, scoutAround } from './game';
+import { activeHero, findTreasure, scoutAround } from './game';
 import { log } from './log';
 import { Rng } from './rng';
 import { tileCost } from './map';
-import type { BattleGear, BattleUnit, GameState, HeroState, Tile } from './types';
+import { isDigital, type BattleGear, type BattleUnit, type GameState, type HeroState, type Tile } from './types';
 import type { School } from './spellsElemental';
 import { EXPERIMENTAL_ARTIFACTS, EXPERIMENTAL_SETS, gearMagic, setTiers } from './artifactsElemental';
 export { EXPERIMENTAL_ARTIFACTS, EXPERIMENTAL_SETS, gearMagic, setTiers };
@@ -16,7 +16,9 @@ export { EXPERIMENTAL_ARTIFACTS, EXPERIMENTAL_SETS, gearMagic, setTiers };
 export type Slot = 'helmet' | 'weapon' | 'armor' | 'shield' | 'boots';
 /** The five places of a hero's gear, in the order of the hero's sheet: the helmet on top, weapon - armour - shield in the middle, the boots below. */
 export const SLOTS: Slot[] = ['helmet', 'weapon', 'armor', 'shield', 'boots'];
-export type SiteKind = 'shrine' | 'camp' | 'chest';
+export type SiteKind = 'shrine' | 'camp' | 'chest' | 'fire' | 'wagon';
+/** The small finds of the level Wyprawa. */
+export const isFind = (kind: SiteKind): boolean => kind === 'fire' || kind === 'wagon';
 /** 1 common (zwykły), 2 rare (rzadki), 3 legendary (legendarny). */
 export type Rarity = 1 | 2 | 3;
 export const RARITY_NAMES: Record<Rarity, string> = { 1: 'zwykły', 2: 'rzadki', 3: 'legendarny' };
@@ -211,11 +213,18 @@ export const SITE = {
   count: { short: 2, medium: 3, long: 5, veryLong: 7, huge: 9, giant: 11, colossal: 14 } as Record<string, number>,
   /** Experience from a shrine. */
   shrineXp: 2,
-  names: { shrine: 'Kapliczka', camp: 'Obóz najemników', chest: 'Skrzynia' } as Record<SiteKind, string>,
+  /** Wyprawa only, where nothing is built or hired between the fights (audit of 23.12, G4): small finds on free hexes, and chests kept by a weak group of guards. */
+  finds: { short: 3, medium: 5, long: 9, veryLong: 13, huge: 18, giant: 24, colossal: 32 } as Record<string, number>,
+  guarded: { short: 1, medium: 1, long: 2, veryLong: 3, huge: 4, giant: 5, colossal: 7 } as Record<string, number>,
+  /** Experience from a campfire, and from a wagon when no treasure is left in the box. */
+  fireXp: 1,
+  names: { shrine: 'Kapliczka', camp: 'Obóz najemników', chest: 'Skrzynia', fire: 'Ognisko', wagon: 'Porzucony wóz' } as Record<SiteKind, string>,
   texts: {
     shrine: 'Pierwszy bohater, który tu stanie, dostaje 2 PD.',
     camp: 'Pierwszy bohater, który tu stanie, przywraca jednego poległego pomocnika swojej frakcji (albo dostaje 1 PD, gdy nikt nie poległ).',
     chest: 'Pierwszy bohater, który tu stanie, dostaje artefakt (albo skarb, gdy nie ma co założyć).',
+    fire: 'Pierwszy bohater, który tu stanie, dostaje 1 PD.',
+    wagon: 'Pierwszy bohater, który tu stanie, znajduje skarb (albo 1 PD, gdy skarbów już zabrakło).',
   } as Record<SiteKind, string>,
 };
 
@@ -232,6 +241,19 @@ export function placeSites(state: GameState): void {
   const n = Math.min(SITE.count[state.setup.mapSize] ?? 2, free.length);
   for (let i = 0; i < n; i++) free[i].site = { kind: kinds[i % kinds.length], used: false };
 }
+
+/** Wyprawa: the small finds, campfires and wagons in turn, on free hexes (after the encounters, from a stream of their own: nothing else on the map moves). */
+export function placeFinds(state: GameState): void {
+  if (!hasFinds(state)) return;
+  const rng = new Rng((state.setup.seed ^ 0x3c6ef35f) | 0);
+  const free = rng.shuffle(Object.values(state.tiles).filter((t) => !t.home && !t.tree && !t.crystalId && !t.treasureId && !t.site && !t.place && t.terrain !== 'bridge' && !state.control?.points.includes(t.key) && tileCost(t) !== null));
+  const n = Math.min(SITE.finds[state.setup.mapSize] ?? 3, free.length);
+  for (let i = 0; i < n; i++) free[i].site = { kind: i % 2 ? 'wagon' : 'fire', used: false };
+}
+
+/** The level Wyprawa of the digital game: heroes grow, and there are no settlements yet. A training map is laid out by hand. */
+export const hasFinds = (state: GameState): boolean =>
+  growthOn(state) && isDigital(state.rules) && !state.rules.kingdom && state.setup.mode !== 'arena' && state.setup.battleMode === 'arena' && !state.setup.training;
 
 /** What a hero finds on arriving at a hex with an unused site. */
 export function visitSite(state: GameState, hero: HeroState, tile: Tile): void {
@@ -253,6 +275,12 @@ export function visitSite(state: GameState, hero: HeroState, tile: Tile): void {
       log(state, 'info', `${name} zagląda do obozu najemników, ale nikt nie poległ.`);
       awardXp(state, hero, 1 + siteXpBonus(hero), 'obóz najemników');
     }
+  } else if (site.kind === 'fire') {
+    log(state, 'info', `${name} odpoczywa przy ognisku i słucha opowieści wędrowców.`);
+    awardXp(state, hero, SITE.fireXp + siteXpBonus(hero), 'ognisko');
+  } else if (site.kind === 'wagon') {
+    log(state, 'info', `${name} przeszukuje porzucony wóz.`);
+    if (!findTreasure(state, hero)) awardXp(state, hero, SITE.fireXp + siteXpBonus(hero), 'porzucony wóz');
   } else if (state.kingdom) {
     // Level 3: the player chooses what the chest gives, an artifact or gold (kingdom.ts, action chestTake).
     state.kingdom.chest = { heroId: hero.id };

@@ -9,7 +9,7 @@ import { objectReady } from '../economy';
 import { mayBuildSpark, shardCollector, shardsOf, shardTotal } from '../empire';
 import { distance, parseKey, type Hex, type HexKey } from '../hex';
 import { mapNeighbors, shortestPaths, tileCost, homeOf, treeOf, type PathResult } from '../map';
-import { heroTileCost } from '../sites';
+import { hasFinds, heroTileCost } from '../sites';
 import { activeHero, currentActor, defenderAt, heroesAt, hordeMayFightGuardian, legalHeroMoves, livingEnemies, livingHeroes, reviveSpots, ritualFormed, ritualSpot, sneakMoves, gateMoves } from '../game';
 import { BOT_SKILL_ORDER, type SkillId } from '../growth';
 import { LORE_OF, schoolOf } from '../magic';
@@ -27,7 +27,7 @@ function experimentalSkillOrder(hero: HeroState): SkillId[] {
   return [...BOT_SKILL_ORDER.slice(0, at), ...lore, ...BOT_SKILL_ORDER.slice(at)];
 }
 import { DRAFT_VALUE } from './battleAi';
-import { artifactCarrier, objectiveOf } from '../objectives';
+import { artifactCarrier, controlRoundsToWin, objectiveOf } from '../objectives';
 import type { Action, Crystal, GameState, HeroState } from '../types';
 import { slipPick, slips } from './slips';
 import { supportWorth } from '../supportWorth';
@@ -299,7 +299,7 @@ function mapItemAction(state: GameState): Action | null {
 /** Revealed treasures the hero could pick up, for bots that go out of their way for them. */
 function treasureSpots(state: GameState): HexKey[] {
   return Object.values(state.tiles)
-    .filter((t) => t.revealed && (t.treasureId || (t.site && !t.site.used)))
+    .filter((t) => t.revealed && (t.treasureId || (t.site && !t.site.used && !t.crystalId)))
     .map((t) => t.key);
 }
 
@@ -600,6 +600,12 @@ function hordeBotAction(state: GameState, memo: Memo): Action {
 
 // ------------------------------------------------------------------ control points
 
+/** The enemy leads and wins within a few rounds unless somebody drives it off a point: the game is lost without a fight, so a hero has nothing left to spare. */
+function pointsNearlyLost(state: GameState, hero: HeroState): boolean {
+  const c = state.control;
+  return Boolean(c?.lead && c.lead !== hero.faction && c.streak >= controlRoundsToWin(state, c.lead) - BOT_FIGHT.controlLastRounds);
+}
+
 /**
  * Objective 'control' (both sides, and the coop automaton): strike a beatable enemy next to us, hold the point we stand on,
  * otherwise walk to the nearest point nobody of ours is nearer to (a point held by a beatable enemy is a goal too: the fight is the way in).
@@ -616,7 +622,9 @@ function controlAction(state: GameState, memo: Memo): Action {
   // The automaton follows the rulebook and always attacks; a player's bot picks its fights.
   const behind = state.control!.lead !== null && state.control!.lead !== hero.faction;
   const needRatio = behind ? AI_TUNING.behindRatio : huntRatio(state);
-  const beatable = (e: HeroState) => automaton || memo.ratio(hero, e) >= needRatio;
+  // The other side is about to win by holding the points: whoever stands on one has to be driven off, whatever the odds.
+  const lost = pointsNearlyLost(state, hero);
+  const beatable = (e: HeroState) => automaton || (lost && points.includes(e.pos)) || memo.ratio(hero, e) >= needRatio;
   const prey = foes.find((e) => distance(parseKey(e.pos), parseKey(hero.pos)) === 1 && beatable(e));
   if (prey && legalHeroMoves(state).some((m) => m.to === prey.pos)) return { type: 'moveHero', to: prey.pos };
   const dist = (a: HexKey, b: HexKey) => distance(parseKey(a), parseKey(b));
@@ -892,6 +900,20 @@ function kingdomDetour(state: GameState, hero: HeroState, memo: Memo): Action | 
   return legalHeroMoves(state).some((m) => m.to === next) ? { type: 'moveHero', to: next } : null;
 }
 
+/** Wyprawa: a campfire or a wagon right beside the way (sites.ts placeFinds). */
+function findDetour(state: GameState, hero: HeroState, memo: Memo): Action | null {
+  if (!hasFinds(state) || isDesperate(state) || state.turnBattleDone || hero.crystals.length) return null;
+  if (state.control?.points.includes(hero.pos)) return null;
+  const goals = new Set(Object.values(state.tiles).filter((t) => t.revealed && t.site && !t.site.used && !t.crystalId && distance(parseKey(t.key), parseKey(hero.pos)) <= BOT_FIGHT.findCost && !heroesAt(state, t.key).length).map((t) => t.key));
+  if (!goals.size) return null;
+  const paths = memo.paths(hero, 'finds', { goals, avoidGuardians: true, danger: true, maxCost: BOT_FIGHT.findCost });
+  for (const g of goals) {
+    const p = paths.get(g);
+    if (p && p.path.length >= 2 && p.cost <= BOT_FIGHT.findCost && legalHeroMoves(state).some((m) => m.to === p.path[1])) return { type: 'moveHero', to: p.path[1] };
+  }
+  return null;
+}
+
 function encounterDetour(state: GameState, hero: HeroState, memo: Memo): Action | null {
   if (!Object.values(state.crystals).some((c) => c.encounter)) return null;
   if (objectiveOf(state) === 'control' && !controlLetsDetour(state, hero)) return null;
@@ -902,6 +924,9 @@ function encounterDetour(state: GameState, hero: HeroState, memo: Memo): Action 
       .filter((c) => c.encounter && state.tiles[c.at]?.revealed && supports >= 1 && (isGood(state, hero) || hordeMayFightGuardian(state, c.id)) && memo.fightOk(hero, c.at))
       .map((c) => c.at),
   );
+  if (!goals.size) return null;
+  // Only a group it would really fight when it gets there (worthFight): a bot used to walk up to one, turn it down and walk back, round after round.
+  if (BOT_FIGHT.sureDetour) for (const g of [...goals]) if (!worthFight(state, g)) goals.delete(g);
   if (!goals.size) return null;
   const paths = memo.paths(hero, 'encounter', { goals, avoidGuardians: true, danger: true, encounters: true, maxCost: ENCOUNTER_BOT.maxCost });
   let best: { cost: number; path: HexKey[] } | null = null;
@@ -951,6 +976,12 @@ export const BOT_FIGHT = {
   safeHeroKept: 0.4,
   /** Kontrola: how many hexes farther from the middle than the hero every enemy must be for a detour to neutrals (controlLetsDetour). */
   controlDetourMargin: 4,
+  /** Kontrola: an enemy side this many rounds from winning is attacked on its points at any odds. */
+  controlLastRounds: 2,
+  /** A detour to neutral guards only when the fight would be taken on arrival. */
+  sureDetour: true,
+  /** Wyprawa: a campfire or a wagon at most this far (path cost) is worth stepping aside for. */
+  findCost: 1,
 };
 
 /** A living ally of `hero` near enough to the Boss's lair to finish it after a fight that only wounds it (106 C). */
@@ -986,6 +1017,7 @@ function worthFight(state: GameState, to: HexKey): boolean {
   const crystal = tile.crystalId ? state.crystals[tile.crystalId] : undefined;
   if (!defenderAt(state, to, hero.faction) && !crystal?.guardian && !garrisonAt(state, to, hero.faction)) return true;
   if (state.setup.battleMode === 'board') return true;
+  if (state.control?.points.includes(to) && pointsNearlyLost(state, hero)) return true;
   // A slip of judgement or the last rounds take a risk; before Królestwo (a fallen hero does not come back) never a fight the hero dies in
   // (author 1.12: a player keeps the hero alive first). In the goals with two roles the last rounds still take any odds: the limit loses there too.
   const permanent = !state.rules.realm;
@@ -1079,7 +1111,7 @@ function plainAdventureAction(state: GameState): Action {
   }
   const memo = new Memo(state);
   if (currentActor(state).kind !== 'automaton') {
-    const detour = kingdomDetour(state, hero, memo) ?? encounterDetour(state, hero, memo);
+    const detour = kingdomDetour(state, hero, memo) ?? findDetour(state, hero, memo) ?? encounterDetour(state, hero, memo);
     if (detour) return detour;
   }
   if (objectiveOf(state) === 'control') return controlAction(state, memo);

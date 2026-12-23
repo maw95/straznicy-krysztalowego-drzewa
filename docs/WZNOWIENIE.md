@@ -3,7 +3,7 @@ Wydajność, stabilność i bezpieczeństwo wdrożone (serwer też wypchnięty i
 
 # AKTUALNIE (23.12.2026): fabuła, animacje, balans, rozmiar repo i interfejs zrobione; niewypchnięte
 Zrobione: dialogi pozostałych 13 kampanii, powieść w menu z PDF, poprawki animacji pięciu nowych frakcji (backlog 116, ok. 1535 CU), strojenie 10 frakcji (47–53%), decyzja o repozytorium (`docs/INFRASTRUKTURA.md`), interfejs: przewijanie wszystkich okien, nowy krzyżyk zamykania, układ telefonu (`src/ui/phone.css`). Sprawdzanie układu: `scripts/browser/telefon.ts` i `scripts/browser/dotyk.ts`. Kronika w menu, cytaty i rozmowy bohaterów przed bitwą, powieść po angielsku, trafienia dla wszystkich postaci, rozdział instrukcji o nietypowych mechanikach. Nic nie działa w tle.
-**Czeka na autora:** obejrzenie animacji (`make podglad`), próba na prawdziwym telefonie, Prastary Niedźwiedź w celu Artefakt na Królestwie (ok. 65%, BACKLOG „Artefakt”), wydanie.
+**Czeka na autora:** obejrzenie animacji (`make podglad`), próba na prawdziwym telefonie, wydanie.
 
 # AKTUALNIE (18.12.2026 popołudnie): zrobione punkty 2, 3b i 4 listy grafik (commity `147b52a`, `cd4baf4`, `0532918`): ikony magii eksperymentalnej, kafle obiektów Hordy, Motyl Korzenny. Wydano 103 CU. Motyl nie był oglądany w prawdziwej bitwie (bot nie trafił na Gąsienicę), tylko w galerii `?sprity=motyl`. Nic nie działa w tle; komputer wyłączony na prośbę autora.
 

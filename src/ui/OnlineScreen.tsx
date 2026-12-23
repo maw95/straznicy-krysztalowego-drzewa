@@ -9,6 +9,7 @@ import { currentUser, fetchRanking, OnlineSession, savedToken, signIn, signOut, 
 import { useOnline } from '../online/useOnline';
 import { Logo, useCoverArt } from './Logo';
 import { asset, FACTION_RING, Frame, Portrait, Ribbon } from './common';
+import { AccountDialog } from './AccountDialog';
 import { BotLevelPicker } from './BotLevelPicker';
 import { BOARD_LEVELS, choice, LEVELS, openFactions, ROLE_NAMES, SEAT_TINT, SHAPE_NAMES, Tip } from './setupShared';
 import { NewGameWizard } from './NewGameWizard';
@@ -137,6 +138,7 @@ function Welcome({ problem, onRetry, onUser, onOffline }: { problem: string | nu
 
 function Home({ intent, preset, session, onSignOut, onLocalGame, links }: { intent: 'new' | 'load'; preset?: { mode: Mode; digital: boolean }; session: OnlineSession; onSignOut: () => void; onLocalGame: () => void; links: MenuLinks }) {
   const online = useOnline(session);
+  const [account, setAccount] = useState(false);
   const [code, setCode] = useState('');
   const [joining, setJoining] = useState(false);
   /** The saved games of this account instead of the table menu ("Wczytaj grę" → "Przez internet"). */
@@ -164,6 +166,7 @@ function Home({ intent, preset, session, onSignOut, onLocalGame, links }: { inte
         <span title={online.connected ? 'Połączono z serwerem' : 'Łączenie z serwerem…'} style={{ color: online.connected ? '#8FE3A0' : '#F0B35A' }}>
           {online.connected ? '● połączono' : online.idle || online.replaced ? '● rozłączono' : '● łączenie…'}
         </span>
+        <button className="btn plate parch" data-my-account style={{ padding: '3px 12px', fontSize: 15 }} onClick={() => setAccount(true)}>Moje konto</button>
         <button
           className="btn plate parch"
           style={{ padding: '3px 12px', fontSize: 15 }}
@@ -176,6 +179,7 @@ function Home({ intent, preset, session, onSignOut, onLocalGame, links }: { inte
           Wyloguj
         </button>
       </div>
+      <AccountDialog open={account} nick={user.nick} onClose={() => setAccount(false)} onGone={() => { session.close(); onSignOut(); }} />
       {online.error && (
         <div className="plate parch" role="alert" style={{ padding: '6px 14px', fontWeight: 700, color: '#8A1A1A', cursor: 'pointer' }} onClick={() => session.clearError()}>
           {online.error}

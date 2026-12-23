@@ -1905,6 +1905,12 @@ html[lang='en'] .lore-quote::before { content: '“'; }
   .setup-screen .opt-grid .opt-card:not(.home-card) { padding: 8px 12px 10px; gap: 3px; }
   .setup-screen .opt-grid .opt-card:not(.home-card) .opt-card-img { height: 76px; }
   .setup-screen .opt-grid.compact .opt-card .opt-card-img { height: 60px; }
+  .setup-screen .opt-grid .opt-card-start { font-size: 12px; padding: 0 10px; }
   .setup-screen .opt-grid .opt-card-title { font-size: 21px; line-height: 1.1; }
   .setup-screen .opt-grid .opt-card-text { font-size: 14px; line-height: 1.25; }
 }
+
+/* The keyboard's cursor on the map: a bright rim of the hex. */
+.key-cursor { position: absolute; inset: 0; z-index: 5; pointer-events: none; background: #FFF6DC; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%, 50% 0, 50% 5%, 4.5% 27.5%, 4.5% 72.5%, 50% 95%, 95.5% 72.5%, 95.5% 27.5%, 50% 5%); }
+.play-again { align-self: center; padding: 10px 26px; font-size: 19px; display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; justify-content: center; }
+.play-again small { font-size: 15px; font-weight: 600; opacity: 0.8; }

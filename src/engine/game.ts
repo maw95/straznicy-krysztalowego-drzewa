@@ -67,7 +67,7 @@ import { knowsHex } from './hidden';
 import { log, logFor, logPublic } from './log';
 import { unmaskId } from './hidden';
 import { applyHeroSkills, applyHeroType, applyMilestones, applySupportSkill, awardXp, chooseSkill, chooseTreasure, deployDepthOf, GROWTH, huntOf, MAX_LEVEL, moveBonus, scholarXp, scoutRadiusOf, SKILL_EFFECT } from './growth';
-import { objectiveOf, OBJECTIVES } from './objectives';
+import { endByWounds, objectiveOf, OBJECTIVES } from './objectives';
 import { fireStory } from './story';
 import { ARENA_POOL, bestLevel, buildingLevel, collectIncome, isAutomaton, enterPlace, forgeLevel, garrisonAt, initKingdom, kingdomAction, supportSlots } from './kingdom';
 import { ECONOMY } from './economy';
@@ -77,7 +77,7 @@ import { ARENA_SPELL_PICKS, ARENA_SPELL_POOL, battleSpell, mapSpell, regenMana, 
 import { HERO_TYPES, specialtyOf } from './heroTypes';
 import { EMPIRE, FACTION_MECHANICS, hasSpark, loseShards, mechanicLevel, summedLevel } from './empire';
 import { drainMana } from './primitives';
-import { applyGear, ARTIFACT_BY_ID, arenaGearOffer, gearOf, applySupportGear, ARTIFACT_ODDS, ARTIFACTS, captureGear, drawArtifact, manaDrainOf, equipArtifact, gearMoveBonus, gearReveal, giveArtifact, COMPUTER_ARTIFACT_ODDS, heroTileCost, passArtifact, passShards, placeSites, SHARDS_ID, unequipArtifact, visitSite } from './sites';
+import { applyGear, ARTIFACT_BY_ID, arenaGearOffer, gearOf, applySupportGear, ARTIFACT_ODDS, ARTIFACTS, captureGear, drawArtifact, manaDrainOf, equipArtifact, gearMoveBonus, gearReveal, giveArtifact, COMPUTER_ARTIFACT_ODDS, heroTileCost, passArtifact, passShards, placeFinds, placeSites, SHARDS_ID, unequipArtifact, visitSite } from './sites';
 import { Rng } from './rng';
 import { digitalRules } from './tuning';
 import { advantagedFaction, bossStartTreasures, computerFaction, isDigital, type Action, type BattleReport, type BattleState, type GameState, type HeroStart, type HeroState, type ItemInstance, type Player, type SetupOptions } from './types';
@@ -267,6 +267,7 @@ export function createGame(setup: SetupOptions): GameState {
   state.rng = rng.state;
   placeSites(state);
   placeEncounters(state);
+  placeFinds(state);
   if (state.rules.kingdom && state.rules.heroGrowth && setup.mode !== 'arena' && setup.battleMode === 'arena') initKingdom(state);
   if (setup.training) setUpTraining(state);
   state.turnOrder = computeTurnOrder(state);
@@ -1143,10 +1144,10 @@ function checkVictory(state: GameState) {
   if ((state.phase as GameState['phase']) === 'over') return; // the objective may have finished the game
   const teams = teamsOf(state);
   // The Boss in a rivalry: beating the other sides does not end the game (author 4.12), whoever is left still has to slay the Boss.
-  // It is a draw only when no side has a hero left to do it.
+  // When no side has a hero left to do it, the wounds decide.
   if (objectiveOf(state) === 'boss' && state.setup.mode === 'pvp') {
     const standing = teams.some((t) => Object.values(state.heroes).some((h) => h.faction === t && h.alive) || mayComeBack(state, t));
-    if (!standing) finishDraw(state, 'Wszyscy bohaterowie polegli, a Boss żyje.');
+    if (!standing) endByWounds(state, 'Wszyscy bohaterowie polegli, a Boss żyje.');
     return;
   }
   // More than two teams: the last team with a living hero wins (a team without one is out; an Eliksir Odrodzenia needs a living hero to drink it).
@@ -1612,6 +1613,22 @@ function guardianHoard(state: GameState, heroId: string) {
   state.stats.treasuresCollected[hero.faction] += 1;
   log(state, 'item', `Strażnik zostawia swój skarb.`);
   log(state, 'item', `Skarb strażnika (${UNITS[hero.id].name}): ${itemDef(kind, isDigital(state.rules)).name}.`, hero.faction);
+}
+
+/** A treasure not yet in play for a hero who searched a wagon; false when the box is empty (or the game has no treasures). */
+export function findTreasure(state: GameState, hero: HeroState): boolean {
+  if (!state.rules.treasures) return false;
+  const used = new Set(simItems(state).map((i) => i.kind));
+  const left = NON_RESURRECTION_ITEMS.filter((k) => !used.has(k) && ITEMS[k].usableIn.includes('battle'));
+  if (!left.length) return false;
+  const rng = new Rng(state.rng);
+  const kind = rng.pick(left);
+  state.rng = rng.state;
+  giveItem(state, newItem(state, kind), hero.faction, hero.id);
+  state.stats.treasuresCollected[hero.faction] += 1;
+  log(state, 'item', `${UNITS[hero.id].name} znajduje skarb.`);
+  log(state, 'item', `Skarb (${UNITS[hero.id].name}): ${itemDef(kind, isDigital(state.rules)).name}.`, hero.faction);
+  return true;
 }
 
 function chooseTreasureNow(state: GameState, hero: HeroState, kind: ItemKind) {

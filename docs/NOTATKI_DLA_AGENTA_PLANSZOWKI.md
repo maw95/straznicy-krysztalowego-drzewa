@@ -921,3 +921,12 @@ Tylko Potyczka cyfrowa online, co najmniej dwie strony z człowiekiem, bez fabu�
 
 ## 33. Magia żywiołów w grze od poziomu Królestwo (21.12.2026, decyzja autora, tylko wersja cyfrowa)
 - Szkoły żywiołów, 34 nowe czary, czwarty krąg (Kryształowa Iglica), Wtajemniczenia, 29 nowych artefaktów i 5 zestawów z progami działają w każdej grze z magią (Królestwo, Imperium, scenariusze kampanii na tych poziomach, Własne ustawienia z warstwą magii, gra online po nowym wydaniu silnika). Niższe poziomy, Arena, Ekspedycja i wersja planszowa bez zmian. Liczby: `docs/MAGIA_ZYWIOLOW.md`, kod `spellsElemental.ts`, `artifactsElemental.ts`.
+
+
+## 34. Rozgrywka po audycie (23.12.2026, zgoda autora na wszystkie punkty, tylko wersja cyfrowa)
+- **Boss (G3):** gdy Boss przeżyje (limit rund albo polegli wszyscy), w Potyczce wygrywa strona, która zadała mu więcej ran (`endByWounds`); remis tylko przy równych ranach. W kooperacji bez zmian (przegrana graczy).
+- **Punkty kontrolne (G1):** środkowy punkt daje na koniec rundy bohaterowi, który na nim stoi, +1 PD (`CONTROL.centreXp`) i od Osady +1 zł (`centreGold`). Na punktach nie stoją strażnicy ani neutralne osady (dotąd na średniej mapie środek był zajęty przez strażników w 22 z 60 partii, a boty do nich nie wchodziły).
+- **Bot (G1):** gdy przeciwnikowi brakuje najwyżej 2 rund do wygranej punktami, atakuje jego bohatera na punkcie przy każdych szansach (`BOT_FIGHT.controlLastRounds`). Do neutralnych strażników idzie tylko wtedy, gdy naprawdę podejmie walkę (`sureDetour`).
+- **Znaleziska Wyprawy (G4):** ogniska, porzucone wozy i skrzynie pod strażą (opis w ZASADY_CYFROWE.md).
+- **Pomiar, mapa średnia (prostokąt), Punkty kontrolne, gry bez starcia stron, przed → po:** Wyprawa 77 → 40%, Osada 76 → 58%, Księstwo 76 → 48%, Królestwo 45 → 28% (40–60 gier na poziom).
+- **Wykup bohatera (G2):** bez zmian zasad. Wykup za pół ceny: zwycięzca pierwszej bitwy wygrywa grę w 74% zamiast 77% partii (Podbój, Królestwo, po 70 gier), czyli w granicach szumu.

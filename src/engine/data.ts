@@ -527,6 +527,9 @@ export const DIGITAL_STATS: Record<string, Partial<Pick<UnitDef, 'hp' | 'attack'
 export const CONTROL = {
   points: 3,
   centreWeight: 2,
+  /** The hero who stands on the middle point at the end of a round learns a little and, from Osada up, collects a toll (audit of 23.12, G1: a reason to go and fight for it). */
+  centreXp: 1,
+  centreGold: 1,
   /** Extra rounds in a row the Przymierze needs: it moves first in a round, so it reaches the middle first (a side that holds the middle from its first turn would otherwise win too often). */
   dawnExtraRounds: 1,
   /** Extra rounds in a row on the levels Królestwo and Imperium, where a fallen hero comes back (author 1.12, backlog 105: longer games). */

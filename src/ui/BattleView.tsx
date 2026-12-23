@@ -1,3 +1,5 @@
+import { blowParts } from './blowParts';
+import { useKeyCursor } from './keyCursor';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ABILITY, UNITS, type TeamId, type Side } from '../engine/data';
 import {
@@ -5,7 +7,7 @@ import {
   abilityOf,
   ATTACK_ABILITIES,
   ramCharged,
-  predictDamage,
+  predictDamage, unitAttackBase,
   attackTargets,
   breathSecondTarget,
   isBreath,
@@ -422,15 +424,16 @@ export function BattleView({ state: liveState, canAct: canActNow, onAction: send
   const reach = useMemo(() => (reachOf?.pos ? unitReach(state, reachOf) : { walk: new Set<HexKey>(), hit: new Set<HexKey>() }), [reachOf, state]);
 
   /** Predicted result of attacking `t` now (shown on hover). */
-  function attackPreview(t: BattleUnit, moved = act?.movedDistance ?? 0): { text: string; lethal: boolean } {
+  function attackPreview(t: BattleUnit, moved = act?.movedDistance ?? 0): { text: string; lethal: boolean; parts?: string } {
     if (!active) return { text: '', lethal: false };
     // The engine's own reckoning (reactions in its order), so the preview and the blow always agree.
     const p = predictDamage(state, active, t, { useAbility: useAbility && attackAbility, movedDistance: moved });
     if (p.shield) return { text: 'Tarcza zablokuje', lethal: false };
     const note = p.bearGuard === 'ally' ? ` (${UNITS[p.victim.defId].name} przyjmie cios)` : p.bearGuard === 'self' ? ' (Opiekun Gaju)' : p.hardHead !== null ? ' (Twardogłowy)' : '';
-    if (p.bearGuard === 'ally') return { text: `−${p.damage}${note}`, lethal: false };
+    const parts = blowParts(unitAttackBase(active), p.base, p.damage);
+    if (p.bearGuard === 'ally') return { text: `−${p.damage}${note}`, lethal: false, parts };
     const left = Math.max(0, t.hp - p.damage);
-    return p.lethal ? { text: `−${p.damage} · pokona${note}`, lethal: true } : { text: `−${p.damage} → ${left} Ż${note}`, lethal: false };
+    return p.lethal ? { text: `−${p.damage} · pokona${note}`, lethal: true, parts } : { text: `−${p.damage} → ${left} Ż${note}`, lethal: false, parts };
   }
 
   // ---------------------------------------------------------------- deployment
@@ -597,8 +600,21 @@ export function BattleView({ state: liveState, canAct: canActNow, onAction: send
   const approachTail = approach && active && isLarge(state, active) ? (approachTailAt(approach.cell, cellsOf(b.units[approach.targetId])) ?? null) : null;
   const breathPreview = useAbility && ab !== null && isBreath(ab) && active ? targets.map((t) => breathSecondTarget(state, active, t)).filter(Boolean) : [];
 
+  const keyCell = useKeyCursor({
+    enabled: myTurn || Boolean(deploySide),
+    start: () => active?.pos ?? [...deploy.deployable][0] ?? geo.cells[Math.floor(geo.cells.length / 2)],
+    has: (k) => geo.cellPoints.has(k),
+    onMove: setHover,
+    // A unit stands over its cells, so the pointer always clicks the unit there, not the cell.
+    onEnter: (k) => {
+      const unit = livingUnits(b).find((u) => (deploySide ? posOf(u) : u.pos) === k || (!deploySide && u.tail === k));
+      if (unit) clickUnit(unit);
+      else clickCell(k);
+    },
+  });
+
   /** The note over a unit under the pointer: the blow it would take, or why it cannot be shot. */
-  const previewOf = (u: BattleUnit): { text: string; lethal: boolean } | null => {
+  const previewOf = (u: BattleUnit): { text: string; lethal: boolean; parts?: string } | null => {
     const approaching = approach?.targetId === u.id && active ? approach.cell : null;
     if (hover !== u.pos && !approaching) return null;
     // Aiming a spell: the spell's own result, never the active unit's weapon blow.
@@ -651,6 +667,7 @@ export function BattleView({ state: liveState, canAct: canActNow, onAction: send
           aimedOver={aimedOver}
           previewOf={previewOf}
           aimApproach={aimApproach}
+          keyCell={keyCell}
           onCell={clickCell}
           touchTarget={touchTarget}
           attackNow={attackNow}

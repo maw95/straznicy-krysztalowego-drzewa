@@ -1,3 +1,4 @@
+import { useKeyCursor } from './keyCursor';
 import { raceOf } from '../engine/teams';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { MAX_HEX_W, useMapZoom } from './mapZoom';
@@ -16,7 +17,7 @@ import { RESOURCE_ICON } from './resources';
 import { ManaIcon } from './SpellBook';
 import { sfx } from './sfx';
 import { ARTIFACT_BY_ID } from '../engine/sites';
-import { heroTileCost, passTargets, SHARDS_ID, SITE } from '../engine/sites';
+import { heroTileCost, passTargets, SHARDS_ID, isFind, SITE } from '../engine/sites';
 import { controlHolder, objectiveOf, OBJECTIVES } from '../engine/objectives';
 import { parseKey, type HexKey } from '../engine/hex';
 import { mapNeighbors } from '../engine/map';
@@ -204,6 +205,19 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
   }, [state, canAct, reviveAt, hero]);
   /** Hexes the hero may step on next, and whether stepping there is a walk or a fight. */
   const legal = useMemo(() => new Map(legalHeroMoves(state).map((m) => [m.to, m.kind])), [state]);
+  // The arrows and Enter: the cursor hovers like the pointer does (the way there is shown), Enter clicks. An own settlement opens on Enter
+  // when the hero stands on it; else the hero walks there.
+  const keyHex = useKeyCursor({
+    enabled: canAct,
+    start: () => hero?.pos,
+    has: (k) => Boolean(state.tiles[k]),
+    onMove: setHover,
+    onEnter: (k) => {
+      const place = state.tiles[k].place;
+      if (place?.kind === 'settlement' && hero?.pos === k && viewer && state.kingdom?.settlements[place.id]?.owner === viewer) setSettlementOpen(place.id);
+      else clickTile(k);
+    },
+  });
   const preview = hover && reach.get(hover) ? reach.get(hover)!.path : null;
   const tiles = Object.values(state.tiles);
   const pos = (t: Tile) => ({ x: (parseKey(t.key).q + parseKey(t.key).r / 2 - extent.x0) * W, y: (parseKey(t.key).r - extent.r0) * 0.75 * H });
@@ -423,7 +437,11 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
                         <img src={asset('ikony/mapa/treasure.webp')} alt="" width={W * 0.34} height={W * 0.34} style={{ display: 'block' }} />
                       </div>
                     )}
+                    {keyHex === t.key && <div className="key-cursor" data-key-cursor={t.key} />}
                     {hintHex === t.key && <div className="hint-ring" data-hint="hex" style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 5 }} />}
+                    {t.revealed && t.site && !t.site.used && isFind(t.site.kind) && (
+                      <img src={asset(`ikony/mapa/${t.site.kind}.webp`)} alt="" data-find={t.site.kind} style={{ position: 'absolute', left: W * 0.29, top: H * 0.34, width: W * 0.42, height: W * 0.42, pointerEvents: 'none', filter: 'drop-shadow(0 3px 3px rgba(0, 0, 0, 0.55))' }} />
+                    )}
                     {t.revealed && t.site && !t.site.used && !t.place && (
                       <div style={{ position: 'absolute', left: W * 0.27, top: H * 0.42, width: W * 0.46, height: W * 0.46, pointerEvents: 'none' }} title={`${SITE.names[t.site.kind]}: ${SITE.texts[t.site.kind]}`} data-site={t.site.kind} />
                     )}

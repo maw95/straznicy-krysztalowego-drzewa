@@ -104,12 +104,13 @@ const TITLES: Record<Page, string> = {
 };
 
 /** A big choice: a picture, a name and a sentence. */
-function Card({ img, title, text, on, onClick, disabled, wide, badge, note }: { img: React.ReactNode; title: string; badge?: string; text: string; on?: boolean; onClick: () => void; disabled?: boolean; wide?: boolean; /** A short warning under the text (a goal that is uneven for some tables). */ note?: string }) {
+function Card({ img, title, text, on, onClick, disabled, wide, badge, note, recommended }: { recommended?: boolean; img: React.ReactNode; title: string; badge?: string; text: string; on?: boolean; onClick: () => void; disabled?: boolean; wide?: boolean; /** A short warning under the text (a goal that is uneven for some tables). */ note?: string }) {
   return (
     <button className={`opt-card ${on ? 'on' : ''} ${wide ? 'wide' : ''}`} aria-pressed={on} disabled={disabled} onClick={onClick}>
       {badge && <span className="opt-card-badge" aria-hidden="true">{badge}</span>}
       <span className="opt-card-img">{img}</span>
       <span className="opt-card-title">{title}</span>
+      {recommended && <span className="opt-card-start" data-recommended>Polecane</span>}
       <span className="opt-card-text">{text}</span>
       {note && <span className="opt-card-note" data-card-note>{note}</span>}
     </button>
@@ -120,6 +121,9 @@ function Card({ img, title, text, on, onClick, disabled, wide, badge, note }: { 
 const LEVEL_ANIMAL: Record<string, LevelIconKind> = { zero: 'rabbit', kids: 'rabbit', normal: 'wolf', hard: 'bear', veryHard: 'dragon' };
 
 const pic = (src: string) => <img src={src} alt="" />;
+
+/** The goal that shows a level best, for whoever does not know which one to take (audit of 23.12, G6). */
+const RECOMMENDED_GOAL: Partial<Record<string, ObjectiveId>> = { expedition: 'control', kingdom: 'control', economy: 'conquest', realm: 'conquest', empire: 'relic' };
 
 const OBJECTIVE_ICON: Record<ObjectiveId, string> = {
   crystals: 'ui/menu/krysztaly.webp',
@@ -307,7 +311,7 @@ export function NewGameWizard({ online, onBack, onFinish, links, initial, mode: 
         <>
           <div className="opt-grid" data-wizard-page="objective">
             {(['crystals', 'control', 'survival', 'boss', 'artifact', 'conquest', 'relic'] as const).filter((o) => (o !== 'conquest' || ['economy', 'realm', 'empire'].includes(d.tier)) && (o !== 'relic' || d.tier === 'empire')).map((o) => (
-              <Card key={o} disabled={hardBlock(o)} on={picked.objective && d.objective === o} title={OBJECTIVES[o].name} text={hardBlock(o) ? 'Niedostępny na tej mapie.' : OBJECTIVES[o].summary} note={!hardBlock(o) && blockAt(o) ? (d.tier === 'custom' ? 'nierówny na tej mapie' : playersNote(blockAt(o)!)) : undefined} img={pic(asset(OBJECTIVE_ICON[o]))} onClick={() => (d.mode === 'coop' && o === 'boss' ? patch({ objective: o }) : choose({ objective: o }))} />
+              <Card key={o} recommended={!hardBlock(o) && !blockAt(o) && RECOMMENDED_GOAL[d.tier] === o} disabled={hardBlock(o)} on={picked.objective && d.objective === o} title={OBJECTIVES[o].name} text={hardBlock(o) ? 'Niedostępny na tej mapie.' : OBJECTIVES[o].summary} note={!hardBlock(o) && blockAt(o) ? (d.tier === 'custom' ? 'nierówny na tej mapie' : playersNote(blockAt(o)!)) : undefined} img={pic(asset(OBJECTIVE_ICON[o]))} onClick={() => (d.mode === 'coop' && o === 'boss' ? patch({ objective: o }) : choose({ objective: o }))} />
             ))}
           </div>
           {d.mode === 'coop' && d.objective === 'boss' && (

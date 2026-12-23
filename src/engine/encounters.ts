@@ -11,6 +11,7 @@ import { distance, parseKey } from './hex';
 import { growthOn, GROWTH } from './growth';
 import { mapNeighbors, tileCost, treeOf } from './map';
 import { Rng } from './rng';
+import { hasFinds, SITE } from './sites';
 import { raceOf, teamsOf } from './teams';
 import { isDigital, type Crystal, type GameState } from './types';
 
@@ -140,7 +141,9 @@ export function placeEncounters(state: GameState): void {
   const depthOf = (k: string) => Math.min(...homes.map((h) => distance(h, parseKey(k))));
   // Guardians and their lairs already block hexes: a road must stay open past them as well.
   const blocked = new Set<string>(Object.values(state.crystals).filter((c) => c.guardian && state.tiles[c.at]).map((c) => c.at));
-  const candidates = rng.shuffle(Object.values(state.tiles).filter((t) => !t.home && !t.tree && !nearBase(t.key) && !t.crystalId && !t.treasureId && !t.site && t.terrain !== 'bridge' && tileCost(t) !== null));
+  // Nor on a control point: it is held by standing on it, and no bot walks into a group of guards on the way (audit of 23.12: on 22 of 60 small maps the middle stayed empty).
+  const points = new Set<string>(state.control?.points ?? []);
+  const candidates = rng.shuffle(Object.values(state.tiles).filter((t) => !t.home && !t.tree && !nearBase(t.key) && !t.crystalId && !t.treasureId && !t.site && !points.has(t.key) && t.terrain !== 'bridge' && tileCost(t) !== null));
   const chosen: string[] = [];
   const want = ENCOUNTERS.count[state.setup.mapSize] ?? 2;
   for (const t of candidates) {
@@ -151,6 +154,7 @@ export function placeEncounters(state: GameState): void {
     if (!stillConnected(state, next)) continue;
     chosen.push(t.key);
   }
+  const guardedFinds = hasFinds(state) ? placeGuardedFinds() : [];
   const byDepth = [...chosen].sort((a, b) => depthOf(a) - depthOf(b));
   const guards = guardRng(state, 0x517cc1b7);
   const share = factionShare(byDepth.length, guards);
@@ -162,4 +166,22 @@ export function placeEncounters(state: GameState): void {
     state.crystals[id] = crystal;
     state.tiles[k].crystalId = id;
   });
+  // Wyprawa: a chest kept by a weak group; it opens for whoever beats the guards (the winner stands on the hex).
+  guardedFinds.forEach((k, i) => {
+    const units = neutralGroup(0, guards);
+    const id = `find${i + 1}`;
+    state.crystals[id] = { id, guardian: units[0], at: k, decoy: true, encounter: units, tier: 0 };
+    state.tiles[k].crystalId = id;
+    state.tiles[k].site = { kind: 'chest', used: false };
+  });
+
+  function placeGuardedFinds(): string[] {
+    const out: string[] = [];
+    for (const t of candidates) {
+      if (out.length >= (SITE.guarded[state.setup.mapSize] ?? 1)) break;
+      if ([...chosen, ...out].some((k) => distance(parseKey(k), parseKey(t.key)) <= 1)) continue;
+      if (stillConnected(state, new Set([...blocked, ...chosen, ...out, t.key]))) out.push(t.key);
+    }
+    return out;
+  }
 }
