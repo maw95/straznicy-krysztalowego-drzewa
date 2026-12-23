@@ -13597,6 +13597,38 @@
       "prompt": "Common prompts. Pose (Flare medium 1824x1024, ref = kadr): \"Edit the reference image. Keep exactly the same <character>, same size, same position, same painting style, same plain solid pure blue background. Change only its pose to the peak of <attack> ...\" Attack clip (Omni 1.2 Flash, 3 s, 360p, 16:9, image=kadr, lastFrameImage=pose): \"Side view, locked static camera. <wind-up back>, then in ONE fast motion <blow toward the right> into the final pose and holds it. Feet stay at the same spot, never walks forward, never turns toward the camera, alone in the picture, plain blue background unchanged.\" Hit pose: \"... Change only its pose: startled, its head and chest rocked back toward the left by a clear but moderate amount, still facing right, feet at the same spot, alone, no effects, no text.\" Hit clip (P-Video 2 draft, 1 s, 720p, image=kadr, lastFrameImage=pose): \"Side view, locked static camera. The <X> leans its upper body smoothly back toward the left, feet staying at the same spot, no step, no jump, still facing right, alone in the picture. Plain solid blue background stays unchanged, no camera movement.\"",
       "ai": true,
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+    },
+    {
+      "id": "frost/animacje-poprawki-2312",
+      "pliki": "public/assets/jednostki/{jarl_szronu,rys_sniezny,stary_gradowy,rycerz_lodowej_gwardii,chochlik_szronu,gronostaj_dworski,dziad_mroz,olbrzym_gradu,mlody_olbrzym_szronu,szronowy_paz,marzanna,szronowa_wiedzma,wiedzma_zamieci,rycerz_lodowej_zbroi,tropicielka_mroznych_puszcz,mamut_wiecznej_zimy,rusalka_szronu,duch_zorzy}/*",
+      "typ": "animacje 2D",
+      "opis": "Poprawione ataki, trafienia i śmierci: Dwór Wiecznego Szronu (poza szczytowa, powrót tymi samymi klatkami; scripts/animacje/peak.py)",
+      "narzedzie": "Scenario + scripts/animacje/peak.py",
+      "model": "model_openai-gpt-image-2-5-flare, model_google-omni-1-2-flash, model_pruna-p-video-2",
+      "data": "2026-12-23",
+      "scenario_asset": {
+        "jarl_szronu": "kadr=asset_Aj6PbDZsQHMDiAhyhGUotCAC poza=asset_shwEkEyJniXHpxaCkzN4oL5X atak=asset_19gDQtntvJdSmBtkwzYLZU5V hitpose=asset_Aw46Wg4wxWFNCSZr76ERMBGR hit=asset_YV7kqGCFCFdjxT9fRK49tmAk",
+        "rys_sniezny": "kadr=asset_LGLDpFKgFxVhuFFfUu7pra4a poza=asset_7jYg74W13C19iyAwpFJJXhuo atak=asset_T5bYhRTMrfFvT1mocxk1r3nd hitpose=asset_vcEFS4Dub15qHQctXbvvVAPB hit=asset_56V47LAXDddqmpcyUoexQiDA",
+        "stary_gradowy": "kadr=asset_czNdpFvUVgiKxpTiv92c1f8w poza=asset_FZgF9U9F4yPWGrRKdardVmWP atak=asset_Q5u3frVDyFrbRwxFMXyV8Tak hitpose=asset_WwVFMpLxbSwpb9FpGoaMjzhK hit=asset_wkuHbQdBgQ3uiGpp15JaXgGv",
+        "rycerz_lodowej_gwardii": "kadr=asset_HevXWRwMSqxEgpKU8brkjcv3 poza=asset_3zdBHHwjUDxGMBpzt3YmJCVt atak=asset_GrMi6pQdah4umyzyKSsCVzBX hitpose=asset_VKe1nwUdJUv9inpxVw9EWexf hit=asset_k9s8tabmiMfUK4FDDamuiL3v",
+        "chochlik_szronu": "kadr=asset_EcZy6SMfqhtr7vq8GDDJZhoL poza=asset_AjVEbWVCUZgsa9Sw3joQixJY atak=asset_77hxiMXWEbDZYy2hyWDppAns hitpose=asset_XAk1jKg6GNVa6kNMtZP2svge",
+        "gronostaj_dworski": "kadr=asset_bMKdwDsnUjGHSzaEzvDBSn9e poza=asset_uTHDkYsPH9D4t7FF1TvBScS2 atak=asset_qkQ9V34CdzwNkbwUWHzNFHMf hitpose=asset_6eoMbTDfAVXhicHjB3A1faME hit=asset_DAAxLQjgg5VV1jtXWmRcuSrU",
+        "dziad_mroz": "kadr=asset_X7ZwnRkLAqnUpqw2YbK2VY5K poza=asset_AVEQqQwSJfWGqxkwJiBoYhW1 atak=asset_xQEBXW9pUwVoBsb5AGSZ3e4X smierc=asset_SLxw3WTF4baLuJNPN6qvdHGZ hitpose=asset_TtaPpBjpZpNueHirdpS948EW hit=asset_uHAE3HzXtJvbm7XUNwxWuqKg",
+        "olbrzym_gradu": "kadr=asset_NvNTGnNiWYBQscPdC6VRrN7u poza=asset_HYMZ4hyrSB2DZ8EiPd2Bdq4g atak=asset_EQvgJHo5mHxebnpxuQVpNWSe hitpose=asset_AqpU82RQV1XMAxCKtQZrp9jV hit=asset_1hEtmAYFDhL9VjXhNLX5oqVY",
+        "mlody_olbrzym_szronu": "smierc=asset_AZ3w3FSgZkdxPcoTQQb9fpwV hitpose=asset_Jd2eMwQTCkzpQyb1HTpSNRpF hit=asset_yavQdDgbF74Rv9pZhfQrFkYL",
+        "szronowy_paz": "hitpose=asset_GDTUX3zDEfZAUtUugAi7SmA4 hit=asset_npoiouPLyKnrk8DGvnqGSx66",
+        "marzanna": "hitpose=asset_3QVKeh2E9PNMDuZU8D5onMTp hit=asset_bDFvvo6Bi6vRh4kyvdUQQF5W",
+        "szronowa_wiedzma": "hitpose=asset_jaoKJ9fBs5AsTWt6XsAkiZxR hit=asset_UmAx8dUYQDeSUPCde9NAiUNu",
+        "wiedzma_zamieci": "hitpose=asset_2nTK3vnUE9JVnZtn38kH5YgG hit=asset_c1iivjKu6ythquaXE5EKXWNW",
+        "rycerz_lodowej_zbroi": "hitpose=asset_SYFBJD6B2mYFAq7xz4fsASMm hit=asset_uLJXr945LLSybBJF7UyfyE3M",
+        "tropicielka_mroznych_puszcz": "hitpose=asset_maDfjRxXvdYDUDBagRkcqMsD hit=asset_JhkHcGKbnFm4Vcg5vtab7Jx5",
+        "mamut_wiecznej_zimy": "hitpose=asset_qBM7rHNVmn5XpwZHEKmoWNhs hit=asset_QBUPc81oDrsqRdTxek7MEYro",
+        "rusalka_szronu": "hitpose=asset_YJijtnAnYyRfUqmMUhvWRMv4 hit=asset_Lqopf3YtnFTTJCNgfu24eofZ",
+        "duch_zorzy": "hitpose=asset_b9sTieRvqUTu3s4iibMfLaN8 hit=asset_V2xkqPgnLvzERiHV7HqNnTz6"
+      },
+      "prompt": "Attack pose (gpt-image-2-5-flare 1824x1024 medium): \"Edit the reference image. Keep exactly the same <character>, same size, same position, same painting style, same plain solid pure blue background. Change only its pose to the peak of <chop | pounce | staff thrown forward | deep spear lunge | dive with needle | fencing lunge | frost spell with white and silver glow | overarm throw, ball still in hand> ... Facing right, strict side view, no text.\" Attack clip (omni-1-2-flash 3s 360p, image=kadr, lastFrameImage=poza): \"Side view. <wind-up>. Then in ONE fast motion <into the final pose> and holds it. Feet stay at the same spot, never walks forward, never turns toward the camera, alone, locked static camera, plain blue background unchanged.\" Hit pose (flare 1024 medium, ref=stoi): \"... Change only its pose: hit from the front, head and chest rocked back toward the left by a clear but moderate amount, still facing right, feet at the same spot. No effects, no text.\" Hit clip (p-video-2 draft 1s, lastFrameImage=pose): \"Side view, locked static camera. The <X> leans its upper body smoothly back toward the left, as if startled, while it keeps looking to the right. Stays at the same spot, never turns around. A small, smooth movement. Plain solid blue background stays unchanged, no camera movement.\"",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
     }
   ]
 }
