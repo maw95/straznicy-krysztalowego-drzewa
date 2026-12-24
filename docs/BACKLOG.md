@@ -61,16 +61,33 @@ Zrobione punkty są usuwane (numery nie są ponownie używane, więc w kolejce s
   - [ ] 119s Pełna gra zgłoszona do 25.06, zamrożenie zmian 5.07, premiera 13–14.07.
 
 **121. Animacje: nienaturalny ruch części postaci (uwaga autora 24.12.2026: „dla niektórych jest ok, dla innych średnio lub źle”). Przed zwiastunem i demem, bo to je widać.** Diagnoza (wszystkie 205 folderów, `.tmp/anim/`):
+- **Najgorsze są atak i trafienie, nie chód (autor, 24.12.2026 wieczorem): od nich zaczynamy.** Analiza 205 ataków i 202 trafień (pomiar sylwetek i przegląd nieruchomych klatek, bez oglądania w ruchu; miejsce szczytu to przybliżenie, bo przy zamachu znad głowy największa zmiana sylwetki bywa zamachem, a nie ciosem):
+  - **Cios i trafienie się nie zgrywają:** `IMPACT_AT = 0.45` (`SpriteLayer.tsx`) jest wspólne dla wszystkich, a szczyt ataku wypada między 25% a 58% klipu. U 122 z 205 rozjazd przekracza 150 ms, u 53 przekracza 300 ms.
+  - **Trafienie jest za wolne:** mediana 476 ms do pełnego odchylenia (u 54 postaci ponad 600 ms), cały klip ok. 1,5 s. Wygląda jak powolny ukłon zamiast szarpnięcia. Cel: szczyt po 80–120 ms, całość ok. 500–600 ms.
+  - **Atak ma równe tempo:** mediana 778 ms do szczytu i 2,06 s całości, bez wolnego zamachu i szybkiego ciosu.
+  - **Trafienie kończy się w innej pozie niż stojąca** u 35 postaci (przeskok na końcu), atak u 13.
+  - **Ruch prawie niewidoczny:** trafienie u 24 postaci (m.in. Wampir, Jarl Szronu, Tan Żelaznobrody, Ptak Rok, Jak, Wół Piżmowy), atak u 20 (część to strzelcy i magowie, u których to normalne; do poprawy na pewno Jeżozwierz, Odyniec, Wół Piżmowy, Żółw).
+  - **Zły rysunek ataku, kandydaci do nowych klipów** (do potwierdzenia oceną autora): broń znika lub nie bierze udziału: Troll Jaskiniowy, Rycerz Świtu, Wódz Gniewosz, Herszt Minotaurów, Tan Żelaznobrody, Gwardia Młota, Stary Górmistrz, Stary Mors, Szaman Morok, Kruk Wieszczek; ciało się rozmywa lub zmienia kształt: Władca Wilkołaków, Płanetnik, Ćma Pyłowa, Motyl Korzenny, Albatros, Homar, Krabolud; kadr ucina broń lub efekt: Szczypiec, Ogr, Goblin Szaman, Strażniczka Przełęczy. Trafienie: Mosiężny Pająk przewraca się na grzbiet.
 - **Chód przeskakuje:** pętla to cały klip 3 s z ruszaniem z miejsca. W 48 ze 162 zmierzonych chodów skok na styku przekracza 2,5 zwykłego kroku klatki. Lepszy wycinek (mediana 16 klatek) zmniejsza medianę skoku z 2,0 do 0,9; źle tnie się 17 postaci: armata_klanow, dziad_mroz, gasienica_korzenna, hydra, indrik, lewiatan, mamut_wiecznej_zimy, morska_wiedzma, mosiezny_pajak, osmiornica_atramentowa, rosomak_zabijaka, sefiran_plamisty, slimak_pancerny, szaman_cieni, tur_olbrzymi, waz_morski, wol_pizmowy.
 - **Stopy ślizgają się:** `WALK_SPEED` (300 px/s) i tempo klipu (prawie zawsze 1,4) są wspólne dla krasnoluda i mamuta.
 - **Atak wymyślony przez model:** klip z samą klatką początkową. Troll wyciąga pustą rękę zamiast uderzyć maczugą; Rycerzowi Świtu miecz znika w zamachu.
 - **Obraz w ruchu:** 12 kl./s z przenikaniem dwóch klatek może dawać półprzezroczyste „duchy” przy szybkim ruchu; żółto-fioletowe plamy po wycięciu tła (Troll, Władca Wilkołaków, Król Jednorożców).
 Zadania:
+- [ ] 121c (M, 0 CU) **PIERWSZE. Atak i trafienie w kodzie:** moment ciosu osobno dla każdej postaci (pole w `anim.json`, propozycja z pomiaru, poprawiana ręcznie); krzywa czasu zamiast równego tempa (zamach, szybki cios, zatrzymanie 60–90 ms, powrót); trafienie szarpnięciem ze szczytem po ok. 100 ms, z odrzutem i łagodnym powrotem do pozy stojącej (bez przeskoku); próba bez przenikania klatek; usunięcie plam po tle. Porównanie „przed / po” na 6 postaciach dla autora.
 - [ ] 121a (S) Strona oceny: chód, atak, trafienie i śmierć każdej postaci w tempie z gry, przyciski „dobrze / średnio / źle” i pole uwag, zapis do pliku. Ocenia autor.
 - [ ] 121b (M, 0 CU) Chód: najlepszy wycinek pętli na postać, start zawsze od tej samej klatki, tempo i prędkość dobrane do długości kroku.
-- [ ] 121c (S, 0 CU) Atak i trafienie: tempo z wyrazem (wolniejszy zamach, szybki cios, krótkie zatrzymanie przy trafieniu), próba bez przenikania klatek, usunięcie plam po tle.
 - [ ] 121d (pilot, za zgodą autora) Trzy złe postacie o różnej budowie (Troll z bronią, czworonóg, latająca), po trzy metody ataku: poza szczytowa + Omni (jak w 116), przeniesienie ruchu z nagrania na postać dwunożną (P-Video Animate 19 CU, Kling Motion Control 46 CU za klip 3 s, wycena 24.12), 5–6 rysowanych póz kluczowych bez wideo. Autor wybiera metodę dla każdej budowy.
 - [ ] 121e Poprawa tylko postaci ocenionych „źle”: najpierw jednostki z dema i zwiastuna, reszta do premiery. „Średnio” dopiero, gdy zostanie budżet.
+
+**122. Nowi neutralni (wybór autora 24.12.2026; praca dopiero po pilocie animacji 121d).** Wybrane:
+- Kamień i góry: **Bazyliszek** (trafiony wróg traci następny ruch).
+- Woda i bagno: **Utopiec** (wciąga trafionego na sąsiednie pole), **Topielica** (zwabia najbliższego wroga o 1 pole).
+- Las (nowy motyw): **Leszy**, boss (co kilka rund wyrasta przeszkoda), **Bies** (duży, szarża w linii prostej), **Kikimora** (kradnie premię na jedną rundę).
+- Ogień (nowy motyw): **Raróg** (szybki, mocniejszy pierwszy cios), **Lawowy Ślimak**, boss (powolny, jego pola parzą).
+- Dzikie światło (nowy motyw, `docs/UNIWERSUM.md`): **Światłożerca**, boss (rośnie po każdym czarze rzuconym obok).
+- [ ] 122a **Rozwinąć motyw dzikiego światła** (prośba autora, „nie na dzisiaj”): więcej pomysłów na jednostki, do wyboru przez autora. Punkt wyjścia z pierwszej listy: Zdziczały Korzeń, Szarak z Szarości, Odłamkowy Sobowtór, Zabłąkana Latarnia (autor ich nie wybrał, ale motyw mu się podoba).
+- [ ] 122b Sprawdzić, czy zdolności nie dublują jednostek frakcji; układ motywów (`ENCOUNTER_MOTIFS`: 2 słabe, strażnik, boss): las i ogień mają za mało jednostek na komplet, więc albo dobrać, albo rozluźnić układ.
+- [ ] 122c Silnik, karty, animacje, dźwięki, instrukcja PL i EN, słownik, strojenie spotkań. Gotowe do końca marca 2027 albo po premierze.
 
 **120. Kreator map dla graczy: zrobiony 24.12.2026, wydany w 3.13.0, czeka na ocenę autora.** Menu „Nowa gra” → „Moje mapy”: rysowanie (teren, bazy, obiekty, lustro, cofanie), kontrola mapy, próba 20 partii botów, kod i plik, stół online, mapy na koncie. Decyzje: NOTATKI sekcja 36. Serwer wdrożony na silniku 3.13.0. Sprawdzenia: `scripts/browser/kreator-map.ts`, `scripts/browser/mapa-online.ts`. Pomysły na później: więcej niż dwie bazy, opowieści w trakcie gry, publiczna lista map.
 
