@@ -71,6 +71,10 @@ export function firstTrack(theme: Exclude<Theme, 'none'>): string {
 const CROSSFADE_MS = 3000;
 /** Files mastered louder than the rest of the music are played quieter. */
 const GAIN: Record<string, number> = {
+  // The battle and guardian tracks brought to the level of the quietest of them (about -14 LUFS, measured 24.12.2026), so the rotation does not jump.
+  'music/battle-fantasy-choir-2.mp3': 0.71,
+  'music/guardian-fantasy-choir-3.mp3': 0.76,
+  'music/guardian-determined-pursuit.mp3': 0.87,
   'music/dawn-victory-a-legend-will-rise.mp3': 0.56,
   'music/ritual-defeat-loop.mp3': 0.52,
 };
