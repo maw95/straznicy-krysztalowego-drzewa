@@ -1,6 +1,7 @@
 // Hero gear (artifacts in five slots, three rarities, a backpack for the ones not worn) and sites on the adventure map (shrines, mercenary camps, chests); both belong to hero growth
 // (rule `heroGrowth`, growth.ts) and are off without it. A site is used once, by the first hero that steps on it.
 
+import { planned, plannedHexes } from './customMaps';
 import { STAT_SCALE, UNITS } from './data';
 import { distance, parseKey } from './hex';
 import { awardXp, growthOn } from './growth';
@@ -230,23 +231,33 @@ export const SITE = {
 
 export const gearOf = (hero: Pick<HeroState, 'gear'>): ArtifactDef[] => Object.values(hero.gear ?? {}).map((id) => ARTIFACT_BY_ID[id]).filter(Boolean);
 
+const SITE_KINDS = ['chest', 'shrine', 'camp'] as const;
+
 /** Puts the sites on free passable hexes (not the bases, the Tree, a treasure or a lair), drawn from the game's seed. */
 export function placeSites(state: GameState): void {
   if (!growthOn(state) || state.setup.mode === 'arena') return;
   const rng = new Rng((state.setup.seed ^ 0x7f4a7c15) | 0);
   const blocked = new Set<string>();
   for (const t of Object.values(state.tiles)) if (t.home || t.tree || t.crystalId || t.treasureId || tileCost(t) === null) blocked.add(t.key);
+  // A player's own map: its sites stand where it says, and nothing drawn takes the place of what comes later.
+  const own = SITE_KINDS.flatMap((kind) => planned(state.setup, kind).map((k) => ({ k, kind })));
+  for (const { k, kind } of own) state.tiles[k].site = { kind, used: false };
+  if (own.length) return;
+  for (const k of plannedHexes(state.setup)) blocked.add(k);
   const free = rng.shuffle(Object.values(state.tiles).filter((t) => !blocked.has(t.key)));
-  const kinds: SiteKind[] = ['chest', 'shrine', 'camp'];
   const n = Math.min(SITE.count[state.setup.mapSize] ?? 2, free.length);
-  for (let i = 0; i < n; i++) free[i].site = { kind: kinds[i % kinds.length], used: false };
+  for (let i = 0; i < n; i++) free[i].site = { kind: SITE_KINDS[i % SITE_KINDS.length], used: false };
 }
 
 /** Wyprawa: the small finds, campfires and wagons in turn, on free hexes (after the encounters, from a stream of their own: nothing else on the map moves). */
 export function placeFinds(state: GameState): void {
   if (!hasFinds(state)) return;
+  const own = (['fire', 'wagon'] as const).flatMap((kind) => planned(state.setup, kind).map((k) => ({ k, kind })));
+  for (const { k, kind } of own) state.tiles[k].site = { kind, used: false };
+  if (own.length) return;
+  const kept = plannedHexes(state.setup);
   const rng = new Rng((state.setup.seed ^ 0x3c6ef35f) | 0);
-  const free = rng.shuffle(Object.values(state.tiles).filter((t) => !t.home && !t.tree && !t.crystalId && !t.treasureId && !t.site && !t.place && t.terrain !== 'bridge' && !state.control?.points.includes(t.key) && tileCost(t) !== null));
+  const free = rng.shuffle(Object.values(state.tiles).filter((t) => !t.home && !t.tree && !t.crystalId && !t.treasureId && !t.site && !t.place && !kept.has(t.key) && t.terrain !== 'bridge' && !state.control?.points.includes(t.key) && tileCost(t) !== null));
   const n = Math.min(SITE.finds[state.setup.mapSize] ?? 3, free.length);
   for (let i = 0; i < n; i++) free[i].site = { kind: i % 2 ? 'wagon' : 'fire', used: false };
 }

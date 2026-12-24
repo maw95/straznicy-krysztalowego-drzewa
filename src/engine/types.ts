@@ -1,3 +1,4 @@
+import type { CustomMap } from './customMaps';
 import type { SkillId } from './growth';
 import type { SpellId } from './magic';
 /** The light effect sheets of the spells (public/assets/efekty). */
@@ -293,6 +294,8 @@ export interface SetupOptions {
   mapShape?: MapShape;
   /** Shape 'custom': the id of a hand-made map (src/engine/customMaps.ts). */
   customMapId?: string;
+  /** Shape 'custom': a player's own map (playerMaps.ts), whole, so saves and rooms need nothing else. */
+  customMap?: CustomMap;
   /** Arena: unused (the map is generated but never shown). */
   mapSize: MapSize;
   battleMode: BattleMode;

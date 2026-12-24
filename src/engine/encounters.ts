@@ -4,6 +4,7 @@
 // Half of the groups are supports of a free faction (a finished one nobody at the table plays), picked to be about as strong as a neutral group
 // of the same tier; they guard like neutrals (the same side, behaviour and reward).
 
+import { planned, plannedHexes } from './customMaps';
 import { UNIT_CARD_POTENTIAL, UNIT_POTENTIAL } from './unitPotential';
 import { ENCOUNTERS, ENCOUNTER_GUARDS, ENCOUNTER_MOTIFS, UNITS, type EncounterMotif, type FactionId } from './data';
 import { FACTION_PACKS, PLAYABLE_IDS } from './factions';
@@ -142,10 +143,12 @@ export function placeEncounters(state: GameState): void {
   // Guardians and their lairs already block hexes: a road must stay open past them as well.
   const blocked = new Set<string>(Object.values(state.crystals).filter((c) => c.guardian && state.tiles[c.at]).map((c) => c.at));
   // Nor on a control point: it is held by standing on it, and no bot walks into a group of guards on the way (audit of 23.12: on 22 of 60 small maps the middle stayed empty).
-  const points = new Set<string>(state.control?.points ?? []);
+  const points = new Set<string>([...(state.control?.points ?? []), ...plannedHexes(state.setup)]);
+  // A player's own map places the groups itself, each with its strength.
+  const own = ([0, 1, 2] as const).flatMap((tier) => planned(state.setup, (['guard1', 'guard2', 'guard3'] as const)[tier]).map((k) => ({ k, tier })));
   const candidates = rng.shuffle(Object.values(state.tiles).filter((t) => !t.home && !t.tree && !nearBase(t.key) && !t.crystalId && !t.treasureId && !t.site && !points.has(t.key) && t.terrain !== 'bridge' && tileCost(t) !== null));
   const chosen: string[] = [];
-  const want = ENCOUNTERS.count[state.setup.mapSize] ?? 2;
+  const want = own.length ? 0 : ENCOUNTERS.count[state.setup.mapSize] ?? 2;
   for (const t of candidates) {
     if (chosen.length >= want) break;
     // Not next to another encounter (they would form a wall) and not where it would cut the map.
@@ -154,12 +157,12 @@ export function placeEncounters(state: GameState): void {
     if (!stillConnected(state, next)) continue;
     chosen.push(t.key);
   }
-  const guardedFinds = hasFinds(state) ? placeGuardedFinds() : [];
-  const byDepth = [...chosen].sort((a, b) => depthOf(a) - depthOf(b));
+  const guardedFinds = hasFinds(state) && !own.length && !planned(state.setup, 'chest').length ? placeGuardedFinds() : [];
+  const byDepth = own.length ? own.map((g) => g.k) : [...chosen].sort((a, b) => depthOf(a) - depthOf(b));
   const guards = guardRng(state, 0x517cc1b7);
   const share = factionShare(byDepth.length, guards);
   byDepth.forEach((k, i) => {
-    const tier = Math.min(2, Math.floor((i * 3) / byDepth.length)) as EncounterTier;
+    const tier: EncounterTier = own.length ? own[i].tier : (Math.min(2, Math.floor((i * 3) / byDepth.length)) as EncounterTier);
     const units = guardUnits(state, tier, neutralGroup(tier, rng), share[i], guards);
     const id = `enc${i + 1}`;
     const crystal: Crystal = { id, guardian: units[0], at: k, decoy: true, encounter: units, tier };

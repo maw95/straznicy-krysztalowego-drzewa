@@ -2,6 +2,7 @@
 // recruitment of supports and a team that grows. Design: docs/POZIOM_3_KROLESTWO.md (the author's decisions of 13.11.2026). Every number here is
 // provisional: the simulations tune them. Gold is small (the cheapest thing costs 1) and shared by the whole faction.
 
+import { planned, plannedHexes } from './customMaps';
 import { ALL_TEAM_IDS, byTeam, raceOf, teamsOf } from './teams';
 import { byPack } from './factions';
 import { ABILITY, FACTION_NAMES, itemDef, NON_RESURRECTION_ITEMS, SUPPORTS_PER_BATTLE, UNITS, supportTier, type FactionId, type TeamId } from './data';
@@ -500,10 +501,13 @@ export function initKingdom(state: GameState): void {
   const blocked = new Set<string>(Object.values(state.crystals).filter((c) => c.guardian && state.tiles[c.at]).map((c) => c.at));
   // A hex with a treasure may hold a settlement or a mine too (the maps are small): whoever steps there takes both. The first pass keeps a hex clear of the
   // bases and the Tree; a small map that cannot hold everything that way gets a second, looser pass.
-  const free = (clear: number) => rng.shuffle(Object.values(state.tiles).filter((t) => !t.home && !t.tree && !t.crystalId && !t.site && !t.place && t.terrain !== 'bridge' && tileCost(t) !== null && !near(t.key, clear)));
+  // A player's own map: what it places stands there, and nothing drawn takes a hex it has given to something.
+  const kept = plannedHexes(state.setup);
+  const free = (clear: number) => rng.shuffle(Object.values(state.tiles).filter((t) => !t.home && !t.tree && !t.crystalId && !t.site && !t.place && !kept.has(t.key) && t.terrain !== 'bridge' && tileCost(t) !== null && !near(t.key, clear)));
 
   // Settlements to conquer: half on each side's land (the same number on both), spread apart, each guarded by a group a little stronger than a crystal's guardian.
-  const want = (KINGDOM.settlements[state.setup.mapSize] ?? 2) / 2;
+  const own = planned(state.setup, 'settlement');
+  const want = own.length ? 0 : (KINGDOM.settlements[state.setup.mapSize] ?? 2) / 2;
   const picked = byTeam(teams, (): string[] => []);
   const all = () => teams.flatMap((t) => picked[t]);
   for (const [clear, gap] of [[1, 2], [1, 1], [0, 1]] as const) {
@@ -518,7 +522,7 @@ export function initKingdom(state: GameState): void {
   }
   // Both sides get the same number.
   const each = Math.min(...teams.map((t) => picked[t].length));
-  const chosen = teams.flatMap((t) => picked[t].slice(0, each));
+  const chosen = own.length ? own : teams.flatMap((t) => picked[t].slice(0, each));
   const guards = guardRng(state, 0x27220a95);
   const share = factionShare(chosen.length, guards);
   chosen.forEach((hex, i) => {
@@ -535,13 +539,20 @@ export function initKingdom(state: GameState): void {
   placeShards(state);
 
   // Gold mines: free hexes, not next to a settlement or a guardian.
-  const wantMines = KINGDOM.mines[state.setup.mapSize] ?? 2;
-  const taken: string[] = [...chosen];
+  const ownMines = { gold: planned(state.setup, 'gold'), wood: planned(state.setup, 'wood'), ore: planned(state.setup, 'ore'), dust: planned(state.setup, 'dust') };
+  for (const kind of ['gold', ...(k.res ? RESOURCE_IDS : [])] as const) {
+    for (const at of ownMines[kind]) {
+      k.mines[at] = { owner: null, ...(kind === 'gold' ? {} : { res: kind }) };
+      state.tiles[at].place = { kind: 'mine', id: at };
+    }
+  }
+  const wantMines = ownMines.gold.length ? 0 : KINGDOM.mines[state.setup.mapSize] ?? 2;
+  const taken: string[] = [...chosen, ...Object.keys(k.mines)];
   // Level 4: every side has a sawmill and an ore mine not far from its starting settlement (the nearest free hex of its own land, at least 2 away).
   if (k.res) {
-    const open = Object.values(state.tiles).filter((t) => !t.home && !t.tree && !t.crystalId && !t.site && !t.place && t.terrain !== 'bridge' && tileCost(t) !== null && !near(t.key, 1));
+    const open = Object.values(state.tiles).filter((t) => !t.home && !t.tree && !t.crystalId && !t.site && !t.place && !kept.has(t.key) && t.terrain !== 'bridge' && tileCost(t) !== null && !near(t.key, 1));
     const spread = (key: string) => [...key].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, state.setup.seed | 0);
-    for (const res of ['wood', 'ore'] as const) {
+    for (const res of (['wood', 'ore'] as const).filter((x) => !ownMines[x].length)) {
       for (const team of teams) {
         const home = parseKey(Object.values(state.tiles).find((t) => t.home === team)!.key);
         const options = open
@@ -567,7 +578,7 @@ export function initKingdom(state: GameState): void {
   }
   // Level 4: mines of wood, ore and Gwiezdny Pył, placed like the gold ones.
   if (k.res) {
-    for (const res of RESOURCE_IDS) {
+    for (const res of RESOURCE_IDS.filter((x) => !ownMines[x].length)) {
       const want = res === 'dust' ? ECONOMY.mines[res][state.setup.mapSize] ?? 1 : Math.max(ECONOMY.mines[res][state.setup.mapSize] ?? 1, teams.length);
       let placed = Object.values(k.mines).filter((m) => m.res === res).length;
       // Three passes, looser each time: the small maps hold few free hexes.
@@ -586,7 +597,13 @@ export function initKingdom(state: GameState): void {
   // Level 4: huts with a quest (bring something, get something worth half as much again), placed like the mines.
   if (k.res) {
     k.huts = {};
-    const want = ECONOMY.huts[state.setup.mapSize] ?? 1;
+    const ownHuts = planned(state.setup, 'hut');
+    for (const at of ownHuts) {
+      k.huts[at] = makeHut(rng);
+      state.tiles[at].place = { kind: 'hut', id: at };
+      taken.push(at);
+    }
+    const want = ownHuts.length || (ECONOMY.huts[state.setup.mapSize] ?? 1);
     for (const [clear, gap] of [[1, 1], [0, 1], [0, 0]] as const) {
       for (const t of free(clear)) {
         if (Object.keys(k.huts).length >= want) break;
@@ -600,17 +617,21 @@ export function initKingdom(state: GameState): void {
   // Level 4: the map's own objects (a mill, a store of a resource, a well), placed like the huts.
   if (k.res) {
     k.objects = {};
-    const want = OBJECTS.count[state.setup.mapSize] ?? 1;
+    const put = (at: string, kind: MapObject['kind']) => {
+      const res = kind === 'store' ? rng.pick(RESOURCE_IDS) : undefined;
+      k.objects![at] = kind === 'store' ? { kind, res, amount: OBJECTS.store[res!] } : { kind };
+      state.tiles[at].place = { kind: 'object', id: at };
+      taken.push(at);
+    };
+    for (const kind of OBJECTS.order) for (const at of planned(state.setup, kind)) put(at, kind);
+    const want = Object.keys(k.objects).length || (OBJECTS.count[state.setup.mapSize] ?? 1);
     for (const [clear, gap] of [[1, 1], [0, 1], [0, 0]] as const) {
       for (const t of free(clear)) {
         const n = Object.keys(k.objects).length;
         if (n >= want) break;
         if (taken.some((c) => distance(parseKey(c), parseKey(t.key)) <= gap) || (gap > 0 && mapNeighbors(state.tiles, t.key).some((x) => state.tiles[x].crystalId))) continue;
         const kind = OBJECTS.order[n % OBJECTS.order.length];
-        const res = kind === 'store' ? rng.pick(RESOURCE_IDS) : undefined;
-        k.objects[t.key] = kind === 'store' ? { kind, res, amount: OBJECTS.store[res!] } : { kind };
-        state.tiles[t.key].place = { kind: 'object', id: t.key };
-        taken.push(t.key);
+        put(t.key, kind);
       }
     }
   }

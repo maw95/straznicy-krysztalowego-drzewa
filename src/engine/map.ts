@@ -5,7 +5,7 @@ import { distance, key, neighborKeys, parseKey, triToHex, type Hex, type HexKey 
 import { terrainOf } from './factions';
 import { Rng } from './rng';
 import { byTeam, raceOf, TEAM_IDS } from './teams';
-import { CUSTOM_MAPS } from './customMaps';
+import { CUSTOM_MAPS, cellKey, thingsOf, type CustomMap } from './customMaps';
 import type { GameState, MapShape, Tile } from './types';
 import { fogOn } from './hidden';
 
@@ -185,6 +185,11 @@ export interface GeneratedMap {
   homes: Record<TeamId, HexKey>;
 }
 
+type Forced = 'wall' | 'bridge' | 'water' | 'easy' | 'hard';
+const FORCED: Record<string, Forced> = { '#': 'wall', '=': 'bridge', '~': 'water', ',': 'easy', ';': 'hard' };
+/** Nothing is put on these (a guardian or a treasure on a bridge would block the road). */
+const closed = (f: Forced) => f === 'wall' || f === 'bridge' || f === 'water';
+
 /** The hexes of a map shape in the order they are generated, with the Tree and the bases (the triangle's order is what the golden test hashes). */
 interface Layout {
   cells: Array<{ row: number; col: number; hex: { q: number; r: number } }>;
@@ -192,8 +197,8 @@ interface Layout {
   tree: HexKey;
   /** Bases of the first two teams; a shape for more teams also has 'third' and 'fourth'. */
   homes: Pick<Record<TeamId, HexKey>, 'dawn' | 'horde'> & Partial<Record<TeamId, HexKey>>;
-  /** Hexes whose terrain is fixed by the map ('#' impassable, '=' bridge); the others are drawn from the side's tile pool. */
-  forced?: Record<HexKey, 'wall' | 'bridge'>;
+  /** Hexes whose terrain is fixed by the map ('#' impassable, '=' bridge, and the ground a player painted); the others are drawn from the side's tile pool. */
+  forced?: Record<HexKey, Forced>;
   /** What the '#' hexes are: water (always visible, so the islands can be seen) instead of the side's own obstacle tile. */
   wallTerrain?: 'water';
   /** Bases for 3 or 4 teams, as far from each other as the map allows (a shape that has room for more than two sides). */
@@ -270,7 +275,7 @@ function ringLayout(size: MapSize): Layout {
 /** A map drawn as text (see customMaps.ts): rows of pointy-topped hexes, odd rows shifted half a hex to the right. */
 function gridLayout(rows: string[]): Layout {
   const cells: Layout['cells'] = [];
-  const forced: Record<HexKey, 'wall' | 'bridge'> = {};
+  const forced: Record<HexKey, Forced> = {};
   const found: Record<string, HexKey> = {};
   rows.forEach((line, row) => {
     for (let col = 0; col < line.length; col++) {
@@ -278,8 +283,7 @@ function gridLayout(rows: string[]): Layout {
       if (ch === ' ') continue;
       const hex = { q: col - Math.floor(row / 2), r: row };
       cells.push({ row, col, hex });
-      if (ch === '#') forced[key(hex)] = 'wall';
-      else if (ch === '=') forced[key(hex)] = 'bridge';
+      if (FORCED[ch]) forced[key(hex)] = FORCED[ch];
       else if (ch === 'T' || ch === 'D' || ch === 'H') found[ch] = key(hex);
     }
   });
@@ -310,13 +314,13 @@ function islandsLayout(size: MapSize, rng: Rng): Layout {
   return { ...gridLayout(rows), wallTerrain: 'water' };
 }
 
-function customLayout(id: string | undefined): Layout {
-  const map = CUSTOM_MAPS[id ?? ''];
-  if (!map) throw new Error(`Nie ma takiej mapy: ${id}.`);
+function customLayout(of: string | CustomMap | undefined): Layout {
+  const map = typeof of === 'object' ? of : CUSTOM_MAPS[of ?? ''];
+  if (!map) throw new Error(`Nie ma takiej mapy: ${of}.`);
   return gridLayout(map.rows);
 }
 
-const layoutOf = (shape: MapShape, size: MapSize, rng: Rng, customMapId?: string): Layout =>
+const layoutOf = (shape: MapShape, size: MapSize, rng: Rng, customMapId?: string | CustomMap): Layout =>
   shape === 'rectangle' ? rectangleLayout(size) : shape === 'ring' ? ringLayout(size) : shape === 'islands' ? islandsLayout(size, rng) : shape === 'custom' ? customLayout(customMapId) : triangleLayout(size);
 
 /**
@@ -437,7 +441,7 @@ export interface MapTeams {
   rerollBlocked?: number;
 }
 
-export function generateMap(size: MapSize, rng: Rng, treasureCount: number, crystalCount: number, shape: MapShape = 'triangle', customMapId?: string, opts: MapTeams = {}): GeneratedMap {
+export function generateMap(size: MapSize, rng: Rng, treasureCount: number, crystalCount: number, shape: MapShape = 'triangle', customMapId?: string | CustomMap, opts: MapTeams = {}): GeneratedMap {
   const layout = layoutOf(shape, size, rng, customMapId);
   const { rows } = layout;
   const teams = opts.teams ?? TEAM_IDS;
@@ -452,6 +456,10 @@ export function generateMap(size: MapSize, rng: Rng, treasureCount: number, crys
   const starts = teams.map((t) => homes[t]);
   const zones = shape === 'triangle' ? null : splitZones(layout.cells, starts);
   const sideAt = (i: number, row: number, col: number): TileSide => (zones ? teams[zones[i]] : sideOf(row, col));
+  // A player's own map: the hexes that must be walkable because something stands there, and the ones whose guards close the road.
+  const things = typeof customMapId === 'object' ? thingsOf(customMapId).map((t) => ({ k: cellKey(t.row, t.col), kind: t.kind })) : [];
+  const thingAt = new Set(things.map((t) => t.k));
+  const spots = (kind: string) => things.filter((t) => t.kind === kind).map((t) => t.k);
   for (let attempt = 0; attempt < 400; attempt++) {
     const tiles: Record<HexKey, Tile> = {};
     for (const [i, { row, col, hex }] of layout.cells.entries()) {
@@ -462,7 +470,9 @@ export function generateMap(size: MapSize, rng: Rng, treasureCount: number, crys
       if (opts.rerollBlocked && TERRAIN_COST[drawn] === null && rng.int(100) < opts.rerollBlocked) drawn = rng.pick(TILE_POOLS[race(side)]);
       setTerrain(tile, drawn, rng);
       const fixed = layout.forced?.[k];
-      if (fixed) setTerrain(tile, fixed === 'bridge' ? 'bridge' : layout.wallTerrain ?? land(side).wall, rng);
+      if (fixed === 'easy' || fixed === 'hard') setTerrain(tile, rng.pick(TILE_POOLS[race(side)].filter((t) => t !== 'bridge' && TERRAIN_COST[t] === (fixed === 'easy' ? 1 : 2))), rng);
+      else if (fixed) setTerrain(tile, fixed === 'wall' ? layout.wallTerrain ?? land(side).wall : fixed, rng);
+      else if (thingAt.has(k) && TERRAIN_COST[tile.terrain] === null) setTerrain(tile, land(side).land, rng);
       // Water has nothing hidden under it: it is on the map from the start, which is what shows the islands.
       if (tile.terrain === 'water') tile.revealed = true;
       tiles[k] = tile;
@@ -487,10 +497,16 @@ export function generateMap(size: MapSize, rng: Rng, treasureCount: number, crys
     // Guardians: Cyclops and Hydra live on Horda land, the Griffin on Przymierze land.
     const guardians = rng.shuffle(Object.keys(GUARDIAN_LAIRS)).slice(0, crystalCount);
     // Bridges stay bridges (a guardian or a treasure there would also block the road).
-    const reserved = new Set<HexKey>([tree, ...baseList, ...baseList.flatMap((b) => mapNeighbors(tiles, b)), ...Object.keys(layout.forced ?? {})]);
+    const reserved = new Set<HexKey>([tree, ...baseList, ...baseList.flatMap((b) => mapNeighbors(tiles, b)), ...Object.keys(layout.forced ?? {}).filter((k) => closed(layout.forced![k])), ...thingAt]);
     const crystals: Array<{ hex: HexKey; guardian: string }> = [];
+    const lairs = spots('crystal').length ? rng.shuffle(spots('crystal')) : [];
     for (const g of guardians) {
       const lair = GUARDIAN_LAIRS[g];
+      if (lairs.length) {
+        const own = lairs.findIndex((k) => tiles[k].side === lair.side);
+        crystals.push({ hex: lairs.splice(Math.max(own, 0), 1)[0], guardian: g });
+        continue;
+      }
       const options = [...reach].filter((k) => !reserved.has(k) && tiles[k].side === lair.side && tileCost(tiles[k]) !== null);
       const spot = pickSpread(options, rng, (k) => (shape === 'triangle' ? tiles[k].row >= rows - 2 : baseList.some((b) => distance(parseKey(k), parseKey(b)) <= 2)), crystals.map((c) => c.hex));
       if (!spot) break;
@@ -503,7 +519,14 @@ export function generateMap(size: MapSize, rng: Rng, treasureCount: number, crys
     const guarded = new Set(crystals.map((c) => c.hex));
     const hordeReach = reachableFrom(tiles, homes.horde, (k) => guarded.has(k));
     if (!hordeReach.has(tree)) continue;
-    const rest = rng.shuffle([...reach].filter((k) => !reserved.has(k) && tileCost(tiles[k]) !== null));
+    // On a player's map everything that has a place can be reached, and no group of guards closes the way to it (the hex of the guards itself is walked up to).
+    if (things.length) {
+      for (const t of things) if (t.kind.startsWith('guard') || t.kind === 'settlement' || t.kind === 'crystal') guarded.add(t.k);
+      const open = reachableFrom(tiles, homes.dawn, (k) => guarded.has(k));
+      if (!open.has(tree) || baseList.some((b) => !open.has(b)) || things.some((t) => !open.has(t.k) && !mapNeighbors(tiles, t.k).some((n) => open.has(n)))) continue;
+    }
+    const chosen = spots('treasure');
+    const rest = chosen.length ? rng.shuffle(chosen) : rng.shuffle([...reach].filter((k) => !reserved.has(k) && tileCost(tiles[k]) !== null));
     if (rest.length < treasureCount) continue;
     const treasureHexes = rest.slice(0, treasureCount);
     for (const k of treasureHexes) setTerrain(tiles[k], land(tiles[k].side).treasure, rng);

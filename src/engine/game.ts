@@ -3,6 +3,7 @@
 // action and returns the new state, so every game is a replayable action log.
 // `applyActionInPlace` does the same on the state it is given (simulations, replays).
 
+import { planned } from './customMaps';
 import { byTeam, raceOf, sideName, teamsOf, evenRivalry } from './teams';
 import {
   FACTION_HEROES,
@@ -173,13 +174,16 @@ export function createGame(setup: SetupOptions): GameState {
   // Treasure pool: all Eliksiry Odrodzenia are set aside, then exactly the required
   // number goes back together with random other treasures (spec section 4).
   // The simple option ("only Eliksiry Odrodzenia") puts a few elixirs on the map and nothing else.
-  const others = rng.shuffle(NON_RESURRECTION_ITEMS).slice(0, variant.otherTreasures);
+  // A player's own map that places the treasures itself has exactly that many (as far as the box goes).
+  const placed = planned(setup, 'treasure').length;
+  const elixirs = placed ? Math.min(placed, variant.resurrections) : variant.resurrections;
+  const others = rng.shuffle(NON_RESURRECTION_ITEMS).slice(0, placed ? placed - elixirs : variant.otherTreasures);
   const pool: ItemKind[] = rules.treasures
-    ? rng.shuffle([...Array(variant.resurrections).fill('resurrection'), ...others])
-    : Array(variant.onlyResurrections).fill('resurrection');
+    ? rng.shuffle([...Array(elixirs).fill('resurrection'), ...others])
+    : Array(placed ? Math.min(placed, variant.onlyResurrections) : variant.onlyResurrections).fill('resurrection');
   const crystals = crystalsFor(setup);
   const teams = teamsOf({ setup });
-  const map = generateMap(setup.mapSize, rng, pool.length, crystals, isDigital(rules) ? setup.mapShape : undefined, setup.customMapId, { teams, race: (t) => raceOf({ setup }, t), ...(isDigital(rules) ? { rerollBlocked: MAP_REROLL_BLOCKED } : {}) });
+  const map = generateMap(setup.mapSize, rng, pool.length, crystals, isDigital(rules) ? setup.mapShape : undefined, setup.customMap ?? setup.customMapId, { teams, race: (t) => raceOf({ setup }, t), ...(isDigital(rules) ? { rerollBlocked: MAP_REROLL_BLOCKED } : {}) });
   const digital = isDigital(rules);
 
   const state: GameState = {

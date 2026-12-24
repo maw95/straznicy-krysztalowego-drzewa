@@ -3,6 +3,7 @@
 // progress for the screen. 'crystals' is the board game's goal (carry the crystals to the Tree, the Horde's ritual); the
 // others belong to the digital ruleset. Result of a game under 'crystals' must never change (tests/golden.test.ts).
 
+import { planned, plannedHexes } from './customMaps';
 import { FACTION_PACKS, terrainOf } from './factions';
 import { awardXp } from './growth';
 import { isAutomaton } from './kingdom';
@@ -135,6 +136,10 @@ export const controlRoundsToWin = (state: GameState, side: TeamId): number =>
  * the ones that already are passable are preferred. The choice comes from the game's seed (its own generator: the map is untouched).
  */
 function placeControlPoints(state: GameState): HexKey[] {
+  // A player's own map may say where the middle and the two side points are.
+  const [middle] = planned(state.setup, 'centre');
+  const sides = planned(state.setup, 'point');
+  if (middle) return sides.length === CONTROL.points - 1 ? [middle, ...sides] : placeControlPointsMulti(state, middle);
   if (teamsOf(state).length > 2) return placeControlPointsMulti(state);
   if (state.tree && state.setup.mapShape && state.setup.mapShape !== 'triangle') return placeControlPointsGeneric(state);
   const rows = state.rows;
@@ -232,6 +237,7 @@ function placeControlPointsGeneric(state: GameState): HexKey[] {
   const tree = treeOf(state);
   const [dh, hh] = [parseKey(homeOf(state, 'dawn')), parseKey(homeOf(state, 'horde'))];
   const free = new Set(Object.keys(state.tiles));
+  for (const k of plannedHexes(state.setup)) free.delete(k);
   if (state.tiles[tree].tree) free.delete(tree);
   for (const f of ['dawn', 'horde'] as const) {
     free.delete(homeOf(state, f));
@@ -265,6 +271,8 @@ function placeControlPointsGeneric(state: GameState): HexKey[] {
     }
     return [mid, a, b];
   }
+  // A player's map need not have two sides that mirror each other: the points that are as even as it allows.
+  if (state.setup.customMap) return placeControlPointsMulti(state);
   throw new Error('Nie udało się rozmieścić punktów kontrolnych.');
 }
 
@@ -273,13 +281,14 @@ function placeControlPointsGeneric(state: GameState): HexKey[] {
  * is not the Tree, a base or next to a base); then one point for each team, on the way from its base to the middle, nearer to its own base than to
  * any other, so every team has about the same road to its own point and to the middle.
  */
-function placeControlPointsMulti(state: GameState): HexKey[] {
+function placeControlPointsMulti(state: GameState, middle?: HexKey): HexKey[] {
   const rng = new Rng((state.setup.seed ^ 0x2c1b3c6d) | 0);
   const teams = teamsOf(state);
   const tree = treeOf(state);
   const treePos = parseKey(tree);
   const homes = teams.map((t) => parseKey(homeOf(state, t)));
   const free = new Set(Object.keys(state.tiles));
+  for (const k of plannedHexes(state.setup)) free.delete(k);
   if (state.tiles[tree].tree) free.delete(tree);
   for (const t of teams) {
     free.delete(homeOf(state, t));
@@ -288,7 +297,8 @@ function placeControlPointsMulti(state: GameState): HexKey[] {
   const ds = (k: HexKey) => homes.map((h) => distance(parseKey(k), h));
   const spread = (k: HexKey) => Math.max(...ds(k)) - Math.min(...ds(k));
   const closed = (k: HexKey) => Number(tileCost(state.tiles[k]) === null);
-  const [mid] = rng.shuffle([...free]).sort((a, b) => spread(a) - spread(b) || distance(parseKey(a), treePos) - distance(parseKey(b), treePos) || closed(a) - closed(b));
+  const [drawn] = rng.shuffle([...free]).sort((a, b) => spread(a) - spread(b) || distance(parseKey(a), treePos) - distance(parseKey(b), treePos) || closed(a) - closed(b));
+  const mid = middle ?? drawn;
   const chosen: HexKey[] = [mid];
   teams.forEach((_, i) => {
     const want = Math.round(distance(homes[i], parseKey(mid)) / 2);

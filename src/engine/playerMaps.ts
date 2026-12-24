@@ -1,0 +1,207 @@
+// The players' own maps (the map editor, src/ui/MapEditor.tsx): what a map may hold, how it is checked, and the set-up of a game on it. The game server
+// runs the same checks on a map a room's owner sends, so nothing here trusts its input. The map's text format is described in customMaps.ts.
+
+import { cellKey, PLAYER_MAP_ID, THING_OF, thingsOf, type CustomMap, type MapThing } from './customMaps';
+import type { MapSize } from './data';
+import { createGame } from './game';
+import { distance, neighborKeys, parseKey, type HexKey } from './hex';
+import { resolveTier, withRuleset, type Tier } from './presets';
+import { levelSettings, type ObjectiveId, type SetupOptions } from './types';
+
+/** The limits of a player's map. The widest and highest one is about the size of the largest random rectangle. */
+export const MAP_LIMITS = { minWidth: 5, maxWidth: 25, minHeight: 5, maxHeight: 15, name: 40, summary: 160, story: 600, things: 90, minLand: 25, minBases: 4 } as const;
+
+/** The level and the goal the author made the map for: "Zagraj" on the list of maps starts with them. */
+export interface MapPlan {
+  tier: Exclude<Tier, 'custom'>;
+  objective: ObjectiveId;
+}
+
+export interface PlayerMap extends CustomMap {
+  play: MapPlan;
+}
+
+const GROUND = '.,;~#=TDH ';
+const PLAN_TIERS: ReadonlyArray<MapPlan['tier']> = ['adventure', 'expedition', 'kingdom', 'economy', 'realm', 'empire'];
+
+/** The goals a level offers (the same as in the new-game wizard). */
+export function goalsOf(tier: MapPlan['tier']): ObjectiveId[] {
+  if (tier === 'adventure') return ['crystals'];
+  return [
+    'crystals', 'control', 'survival', 'boss', 'artifact',
+    ...(['economy', 'realm', 'empire'].includes(tier) ? (['conquest'] as const) : []),
+    ...(tier === 'empire' ? (['relic'] as const) : []),
+  ];
+}
+
+const cleanText = (v: unknown, max: number): string => (typeof v === 'string' ? v.replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ').trim().slice(0, max) : '');
+
+/** A map from outside (a file, a code, the browser's storage, a client of the server) with only the fields a map has; a Polish reason when it is not a map. */
+export function parsePlayerMap(input: unknown): PlayerMap | string {
+  const m = input as Partial<PlayerMap> | null;
+  if (!m || typeof m !== 'object' || !Array.isArray(m.rows)) return 'To nie jest mapa z kreatora.';
+  const { minWidth, maxWidth, minHeight, maxHeight } = MAP_LIMITS;
+  const rows: unknown[] = m.rows;
+  if (rows.length < minHeight || rows.length > maxHeight || !rows.every((r): r is string => typeof r === 'string' && r.length <= maxWidth)) return 'Mapa ma nieprawidłowy rozmiar.';
+  const width = Math.max(...(rows as string[]).map((r) => r.length));
+  if (width < minWidth) return 'Mapa ma nieprawidłowy rozmiar.';
+  if ((rows as string[]).some((r) => [...r].some((ch) => !GROUND.includes(ch)))) return 'Mapa ma nieznany teren.';
+  if (m.things !== undefined && (!Array.isArray(m.things) || m.things.length > rows.length || !m.things.every((r) => typeof r === 'string' && r.length <= width && [...r].every((ch) => ch === '.' || ch in THING_OF)))) return 'Mapa ma nieznany obiekt.';
+  const tier = PLAN_TIERS.includes(m.play?.tier as MapPlan['tier']) ? m.play!.tier : 'expedition';
+  const objective = goalsOf(tier).includes(m.play?.objective as ObjectiveId) ? m.play!.objective : 'crystals';
+  const story = Array.isArray(m.story) ? cleanText(m.story[0]?.text, MAP_LIMITS.story) : '';
+  const name = cleanText(m.name, MAP_LIMITS.name) || 'Moja mapa';
+  return {
+    id: PLAYER_MAP_ID,
+    name,
+    summary: cleanText(m.summary, MAP_LIMITS.summary),
+    rows: (rows as string[]).map((r) => r.padEnd(width)),
+    ...(m.things ? { things: rows.map((_, i) => (m.things![i] ?? '').padEnd(width, '.')) } : {}),
+    // One window with the author's text at the start; the other triggers of the campaigns are not for the players' maps.
+    ...(story ? { story: [{ id: 'start', title: name, text: story, when: { round: 1 } }] } : {}),
+    play: { tier, objective },
+  };
+}
+
+/** A map to start from: random land with the bases on the two sides and the Tree in the middle. */
+export function blankMap(width: number, height: number): PlayerMap {
+  const mid = Math.floor(height / 2);
+  const at: Record<number, string> = { 0: 'D', [Math.floor(width / 2)]: 'T', [width - 1]: 'H' };
+  const rows = Array.from({ length: height }, (_, r) => Array.from({ length: width }, (_, c) => (r === mid ? at[c] : undefined) ?? '.').join(''));
+  return { id: PLAYER_MAP_ID, name: 'Moja mapa', summary: '', rows, things: rows.map(() => '.'.repeat(width)), play: { tier: 'expedition', objective: 'crystals' } };
+}
+
+const WALLS = '#~ ';
+
+/** How big the map counts (the rounds, the guardians, the treasures and the Boss follow the size): by its walkable hexes, like the ready maps. */
+export function sizeOfMap(map: Pick<CustomMap, 'rows'>): MapSize {
+  const land = map.rows.join('').split('').filter((ch) => !WALLS.includes(ch)).length;
+  const steps: Array<[number, MapSize]> = [[50, 'short'], [72, 'medium'], [98, 'long'], [140, 'veryLong'], [212, 'huge'], [290, 'giant']];
+  return steps.find(([max]) => land <= max)?.[1] ?? 'colossal';
+}
+
+export interface MapProblem {
+  /** An error holds the game; a warning only tells. */
+  level: 'error' | 'warning';
+  text: string;
+  /** The hexes it is about, as [row, column]. */
+  at?: Array<[number, number]>;
+}
+
+/** What it costs to walk onto a hex; land left to chance is counted as a bit more than easy. */
+const STEP: Record<string, number> = { '.': 1.3, ';': 2 };
+
+/** Checks a map as it is drawn, without starting a game: cheap enough to run after every stroke of the brush. */
+export function mapProblems(map: CustomMap): MapProblem[] {
+  const out: MapProblem[] = [];
+  const error = (text: string, at?: MapProblem['at']) => out.push({ level: 'error', text, ...(at ? { at } : {}) });
+  const warn = (text: string, at?: MapProblem['at']) => out.push({ level: 'warning', text, ...(at ? { at } : {}) });
+  const cells = new Map<HexKey, { ch: string; at: [number, number] }>();
+  const marks: Record<string, HexKey[]> = { T: [], D: [], H: [] };
+  map.rows.forEach((line, row) => [...line].forEach((ch, col) => {
+    if (ch === ' ') return;
+    const k = cellKey(row, col);
+    cells.set(k, { ch, at: [row, col] });
+    marks[ch]?.push(k);
+  }));
+  if (marks.D.length !== 1) error('Mapa musi mieć dokładnie jedną bazę pierwszej strony (niebieską).');
+  if (marks.H.length !== 1) error('Mapa musi mieć dokładnie jedną bazę drugiej strony (czerwoną).');
+  if (marks.T.length !== 1) error('Mapa musi mieć dokładnie jedno Drzewo.');
+  const land = [...cells.values()].filter((c) => !WALLS.includes(c.ch)).length;
+  if (land < MAP_LIMITS.minLand) error(`Za mało miejsca: potrzeba co najmniej ${MAP_LIMITS.minLand} pól, po których można chodzić (jest ${land}).`);
+
+  const things = thingsOf(map).map((t) => ({ ...t, k: cellKey(t.row, t.col) }));
+  const where = (list: typeof things): Array<[number, number]> => list.map((t) => [t.row, t.col]);
+  const of = (...kinds: MapThing[]) => things.filter((t) => kinds.includes(t.kind));
+  const misplaced = things.filter((t) => !cells.has(t.k) || '#~=TDH'.includes(cells.get(t.k)!.ch));
+  if (misplaced.length) error('Obiekty mogą stać tylko na zwykłym lądzie.', where(misplaced));
+  if (things.length > MAP_LIMITS.things) error(`Za dużo obiektów: najwyżej ${MAP_LIMITS.things} (jest ${things.length}).`);
+  if (of('centre').length > 1) error('Środek może być tylko jeden.', where(of('centre')));
+  if (of('point').length && (of('point').length !== 2 || !of('centre').length)) error('Punkty kontrolne to jeden środek i dokładnie dwa punkty boczne.', where(of('point')));
+  if (out.length) return out;
+
+  const [tree, dawn, horde] = [marks.T[0], marks.D[0], marks.H[0]];
+  if (distance(parseKey(dawn), parseKey(horde)) < MAP_LIMITS.minBases) error(`Bazy są za blisko siebie: potrzeba co najmniej ${MAP_LIMITS.minBases} pól.`, [cells.get(dawn)!.at, cells.get(horde)!.at]);
+  if ([dawn, horde].some((b) => distance(parseKey(b), parseKey(tree)) < 2)) error('Drzewo nie może stać obok bazy.', [cells.get(tree)!.at]);
+
+  const walk = (from: HexKey, closed: Set<HexKey>): Map<HexKey, number> => {
+    // The maps are small: a plain relaxation is quick enough and needs no heap.
+    const cost = new Map<HexKey, number>([[from, 0]]);
+    const queue = [from];
+    for (let i = 0; i < queue.length; i++) {
+      const here = cost.get(queue[i])!;
+      for (const n of neighborKeys(queue[i])) {
+        const c = cells.get(n);
+        if (!c || WALLS.includes(c.ch) || closed.has(n)) continue;
+        const next = here + (STEP[c.ch] ?? 1);
+        if (next >= (cost.get(n) ?? Infinity) - 1e-9) continue;
+        cost.set(n, next);
+        queue.push(n);
+      }
+    }
+    return cost;
+  };
+  const free = walk(dawn, new Set());
+  if (!free.has(tree) || !free.has(horde)) {
+    error('Nie ma drogi między bazami i Drzewem.', [cells.get(!free.has(horde) ? horde : tree)!.at]);
+    return out;
+  }
+  const lost = things.filter((t) => !free.has(t.k));
+  if (lost.length) error('Do tych obiektów nie da się dojść.', where(lost));
+  const guarded = new Set(of('guard1', 'guard2', 'guard3', 'settlement', 'crystal').map((t) => t.k));
+  const open = walk(dawn, guarded);
+  if (!open.has(tree) || !open.has(horde)) error('Strażnicy zamykają jedyną drogę między bazami i Drzewem. Zostaw przejście obok nich.', where(things.filter((t) => guarded.has(t.k))));
+  else {
+    const shut = things.filter((t) => free.has(t.k) && !open.has(t.k) && !neighborKeys(t.k).some((n) => open.has(n)));
+    if (shut.length) error('Do tych obiektów da się dojść tylko przez strażników. Zostaw przejście obok nich.', where(shut));
+  }
+
+  const [toDawn, toHorde] = [walk(dawn, new Set()), walk(horde, new Set())];
+  const [a, b] = [toDawn.get(tree)!, toHorde.get(tree)!];
+  if (Math.max(a, b) > Math.min(a, b) * 1.25 + 1) warn(`${a < b ? 'Pierwsza strona (niebieska)' : 'Druga strona (czerwona)'} ma wyraźnie bliżej do Drzewa.`);
+  const uneven = (kinds: MapThing[], name: string) => {
+    const list = of(...kinds);
+    const near = list.map((t) => Math.sign((toHorde.get(t.k) ?? 0) - (toDawn.get(t.k) ?? 0)));
+    const lead = near.reduce((x, y) => x + y, 0);
+    if (Math.abs(lead) >= 2) warn(`${name}: ${lead > 0 ? 'pierwsza strona (niebieska)' : 'druga strona (czerwona)'} ma ich bliżej wyraźnie więcej.`, where(list));
+  };
+  uneven(['settlement'], 'Osady');
+  uneven(['gold', 'wood', 'ore', 'dust'], 'Kopalnie');
+  uneven(['treasure', 'chest'], 'Skarby i skrzynie');
+  return out;
+}
+
+/** The set-up with the player's map in it. */
+export function withPlayerMap(setup: SetupOptions, map: CustomMap): SetupOptions {
+  return { ...setup, mapShape: 'custom', customMapId: PLAYER_MAP_ID, customMap: map, mapSize: sizeOfMap(map) };
+}
+
+/** A duel of two Normal bots on the map, at a level and with a goal: for the trial games of the editor, and to see whether such a game can start at all. */
+export function trialSetup(map: CustomMap, plan: MapPlan, seed: number, swap = false): SetupOptions {
+  const { battleMode, rules } = levelSettings('normal', 'pvp');
+  const sw = resolveTier(plan.tier, { objective: plan.objective, shape: 'custom', customMapId: PLAYER_MAP_ID, growth: true });
+  // Przymierze and Horda as the two sides; in every other game they swap the bases, so that a faction's own strength does not look like the map's.
+  const factions = swap ? (['horde', 'dawn'] as const) : (['dawn', 'horde'] as const);
+  const heroes = { dawn: 'goldDragon', horde: 'werewolfLord' };
+  const seats = factions.map((race, i) => ({ name: `Bot ${i + 1}`, faction: (['dawn', 'horde'] as const)[i], race, controller: 'bot' as const, heroId: heroes[race], botLevel: 'normal' as const }));
+  const base: SetupOptions = { mode: 'pvp', mapSize: sizeOfMap(map), battleMode, seed, seats, rules, seatLevels: true };
+  return withPlayerMap(withRuleset(base, true, sw.objective, 'custom', PLAYER_MAP_ID, sw.growth, sw.kingdom, sw.economy, sw.realm, sw.empire), map);
+}
+
+/** Why a game on this map cannot start: the first error of the map, or what the game itself says when a few of them are dealt. Null when it can. */
+export function whyNoGame(map: CustomMap, plan: MapPlan): string | null {
+  const bad = mapProblems(map).find((p) => p.level === 'error');
+  if (bad) return bad.text;
+  try {
+    for (const seed of [1, 2, 3]) createGame(trialSetup(map, plan, seed));
+    return null;
+  } catch {
+    return 'Na tej mapie nie da się ułożyć gry: za mało wolnego miejsca albo za ciasne przejścia.';
+  }
+}
+
+/** A map sent by somebody else, ready to play at this level: checked and cleaned, or a Polish reason. */
+export function acceptPlayerMap(input: unknown, plan: MapPlan): PlayerMap | string {
+  const map = parsePlayerMap(input);
+  return typeof map === 'string' ? map : (whyNoGame(map, plan) ?? map);
+}

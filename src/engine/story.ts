@@ -9,7 +9,7 @@
 //   beaten    the last battle was between heroes and the hero of that side fell in it
 //   defeated  the last battle ended with a unit of this kind (unit id, e.g. "hydra", "cyclops") fallen
 
-import { CUSTOM_MAPS } from './customMaps';
+import { mapOf } from './customMaps';
 import { key } from './hex';
 import { activeHero } from './game';
 import { log } from './log';
@@ -65,7 +65,7 @@ const speaker = (state: GameState, who: string) => (who === 'dawn' || who === 'h
 
 /** Fires the notes whose triggers hold now and that have not been shown yet (called after every action). */
 export function fireStory(state: GameState): void {
-  const notes = CUSTOM_MAPS[state.setup.customMapId ?? '']?.story;
+  const notes = mapOf(state.setup)?.story;
   if (!notes?.length || state.setup.mapShape !== 'custom') return;
   const fired = state.storyFired ?? [];
   for (const n of notes) {

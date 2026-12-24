@@ -13,7 +13,7 @@
 import { distance, parseKey, type HexKey } from './hex';
 import { shortestPaths, tileCost, homeOf } from './map';
 import { copyState } from './copy';
-import { CUSTOM_MAPS } from './customMaps';
+import { mapOf } from './customMaps';
 import { raceOf, sideName, teamsOf } from './teams';
 import { logPublic } from './log';
 import { applyActionInPlace, createGame, moveBreakdown, startHeroTurn } from './game';
@@ -50,7 +50,7 @@ export function simEligible(state: Pick<GameState, 'setup' | 'rules'>): boolean 
   const { setup, rules } = state;
   if (!rules.simTurns || setup.mode !== 'pvp' || !isDigital(rules)) return false;
   if (setup.campaign || setup.training || setup.expedition) return false;
-  if (CUSTOM_MAPS[setup.customMapId ?? '']?.story) return false;
+  if (mapOf(setup)?.story) return false;
   return new Set(setup.seats.filter((s) => s.controller === 'human').map((s) => s.faction)).size >= 2;
 }
 

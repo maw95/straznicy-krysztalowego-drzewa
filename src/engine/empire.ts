@@ -4,6 +4,7 @@
 // one of its settlements (the hero whose turn it is has to stand there): the shards are its price, it gives the faction a great bonus, and in the
 // goal 'relic' it wins the game. Every number is provisional. Design: docs/MECHANIKI_I_POZIOMY.md ("Poziom 6").
 
+import { planned, plannedHexes } from './customMaps';
 import { raceOf } from './teams';
 import { byPack, FACTION_PACKS } from './factions';
 import { FACTION_NAMES, UNITS, type FactionId, type TeamId } from './data';
@@ -194,13 +195,19 @@ export function placeShards(state: GameState): void {
   const homes = Object.values(state.tiles).filter((t) => t.home).map((t) => parseKey(t.key));
   const far = (key: HexKey, n: number) => homes.every((h) => distance(h, parseKey(key)) > n);
   k.shards = {};
-  for (const [clear, gap] of [[2, 2], [1, 1], [1, 0], [0, 0]] as const) {
-    const free = rng.shuffle(Object.values(state.tiles).filter((t) => !t.home && !t.tree && !t.crystalId && !t.site && !t.place && !t.treasureId && t.terrain !== 'bridge' && tileCost(t) !== null && far(t.key, clear)));
+  const own = planned(state.setup, 'shard');
+  const put = (at: HexKey) => {
+    k.shards![at] = 1;
+    state.tiles[at].place = { kind: 'shard', id: at };
+  };
+  own.forEach(put);
+  const kept = plannedHexes(state.setup);
+  for (const [clear, gap] of own.length ? [] : ([[2, 2], [1, 1], [1, 0], [0, 0]] as const)) {
+    const free = rng.shuffle(Object.values(state.tiles).filter((t) => !t.home && !t.tree && !t.crystalId && !t.site && !t.place && !t.treasureId && !kept.has(t.key) && t.terrain !== 'bridge' && tileCost(t) !== null && far(t.key, clear)));
     for (const t of free) {
       if (Object.keys(k.shards).length >= want) break;
       if (Object.keys(k.shards).some((c) => distance(parseKey(c), parseKey(t.key)) <= gap)) continue;
-      k.shards[t.key] = 1;
-      state.tiles[t.key].place = { kind: 'shard', id: t.key };
+      put(t.key);
     }
   }
   k.shardTotal = Object.keys(k.shards).length;
