@@ -36,7 +36,41 @@ Zrobione punkty są usuwane (numery nie są ponownie używane, więc w kolejce s
 
 **118. Przebudowa wprowadzenia do gry: zrobione 24.12.2026** (8 slajdów, opowiada Bajdurka, `src/ui/Intro.tsx`; propozycja i wybór wersji zaakceptowane przez autora). Slajdy 2, 4 i 5 stawiają pytania, na które odpowiadają kampanie: nie dopisywać tam odpowiedzi.
 
-**119. Wydanie gry na Steamie: plan gotowy 24.12.2026, czeka na decyzje autora** (`docs/PLAN_STEAM.md`, sekcja 11: przeglądarka jako demo i prywatne repozytorium, grafika sklepu od ilustratora, cel, czas na promocję). Po decyzjach rozpisać zadania techniczne z sekcji 9.
+**119. Wydanie gry na Steamie: premiera 13–14 lipca 2027 (decyzja autora 24.12.2026).** Plan, progi i źródła: `docs/PLAN_STEAM.md`. Czeka na autora: przeglądarka jako demo i prywatne repozytorium, grafika sklepu od ilustratora, cel, czas na promocję. Zadania:
+- *Styczeń, Claude:*
+  - [ ] 119a (M) Próbny Electron: gra uruchamia się na Windows i Linuksie, działa nakładka Steam (testowe ID aplikacji).
+  - [ ] 119b (L, po decyzji autora) Podział na demo i pełną grę (zawartość: sekcja 5 planu), prywatne repozytorium, publikacja strony i paczki silnika po zmianie.
+  - [ ] 119c (S) Porządek praw: wpis „do potwierdzenia” i 8 grafik zastępczych w `assets.json`, autorzy CC BY w grze, kopie regulaminów z datą.
+- *Styczeń, autor:*
+  - [ ] 119d Konto Steamworks i opłata 100 USD, wywiad podatkowy.
+  - [ ] 119e Test z 5–10 osobami spoza rodziny (Claude przygotuje kartkę z pytaniami).
+  - [ ] 119f Wyceny 3 ilustratorów, doradca podatkowy, pytanie do Scenario o muzykę ElevenLabs, nazwa w EUIPO i UPRP.
+- *Luty–marzec, Claude:*
+  - [ ] 119g (M) Zapisy, kampanie i mapy w plikach oraz chmura Steam.
+  - [ ] 119h (M) Logowanie biletem Steam, łączenie z dotychczasowym kontem.
+  - [ ] 119i (S) Teksty strony PL i EN, opis użycia AI, zrzuty.
+  - [ ] 119j (M) Osiągnięcia (30–40).
+  - [ ] 119k (M–L) Pad i Steam Deck.
+  - [ ] 119l (S) Nagrania do zwiastuna, po animacjach z punktu 121.
+  - [ ] 119m (S) Czat domyślnie wyłączony lub gotowe zwroty, zgłaszanie i blokowanie; polityka prywatności i regulamin.
+- *Marzec, autor:* [ ] 119n zwiastun i strona „Wkrótce” zgłoszona do 15.03; [ ] 119o rejestracja na Next Fest do 25.04.
+- *Kwiecień–lipiec, Claude:*
+  - [ ] 119p (M) Demo na Steam gotowe do 20.04.
+  - [ ] 119q (M) Serwer: test obciążenia, większa maszyna, kopie bazy.
+  - [ ] 119r (S) Zgłaszanie błędów i awarii z wersji komputerowej.
+  - [ ] 119s Pełna gra zgłoszona do 25.06, zamrożenie zmian 5.07, premiera 13–14.07.
+
+**121. Animacje: nienaturalny ruch części postaci (uwaga autora 24.12.2026: „dla niektórych jest ok, dla innych średnio lub źle”). Przed zwiastunem i demem, bo to je widać.** Diagnoza (wszystkie 205 folderów, `.tmp/anim/`):
+- **Chód przeskakuje:** pętla to cały klip 3 s z ruszaniem z miejsca. W 48 ze 162 zmierzonych chodów skok na styku przekracza 2,5 zwykłego kroku klatki. Lepszy wycinek (mediana 16 klatek) zmniejsza medianę skoku z 2,0 do 0,9; źle tnie się 17 postaci: armata_klanow, dziad_mroz, gasienica_korzenna, hydra, indrik, lewiatan, mamut_wiecznej_zimy, morska_wiedzma, mosiezny_pajak, osmiornica_atramentowa, rosomak_zabijaka, sefiran_plamisty, slimak_pancerny, szaman_cieni, tur_olbrzymi, waz_morski, wol_pizmowy.
+- **Stopy ślizgają się:** `WALK_SPEED` (300 px/s) i tempo klipu (prawie zawsze 1,4) są wspólne dla krasnoluda i mamuta.
+- **Atak wymyślony przez model:** klip z samą klatką początkową. Troll wyciąga pustą rękę zamiast uderzyć maczugą; Rycerzowi Świtu miecz znika w zamachu.
+- **Obraz w ruchu:** 12 kl./s z przenikaniem dwóch klatek może dawać półprzezroczyste „duchy” przy szybkim ruchu; żółto-fioletowe plamy po wycięciu tła (Troll, Władca Wilkołaków, Król Jednorożców).
+Zadania:
+- [ ] 121a (S) Strona oceny: chód, atak, trafienie i śmierć każdej postaci w tempie z gry, przyciski „dobrze / średnio / źle” i pole uwag, zapis do pliku. Ocenia autor.
+- [ ] 121b (M, 0 CU) Chód: najlepszy wycinek pętli na postać, start zawsze od tej samej klatki, tempo i prędkość dobrane do długości kroku.
+- [ ] 121c (S, 0 CU) Atak i trafienie: tempo z wyrazem (wolniejszy zamach, szybki cios, krótkie zatrzymanie przy trafieniu), próba bez przenikania klatek, usunięcie plam po tle.
+- [ ] 121d (pilot, za zgodą autora) Trzy złe postacie o różnej budowie (Troll z bronią, czworonóg, latająca), po trzy metody ataku: poza szczytowa + Omni (jak w 116), przeniesienie ruchu z nagrania na postać dwunożną (P-Video Animate 19 CU, Kling Motion Control 46 CU za klip 3 s, wycena 24.12), 5–6 rysowanych póz kluczowych bez wideo. Autor wybiera metodę dla każdej budowy.
+- [ ] 121e Poprawa tylko postaci ocenionych „źle”: najpierw jednostki z dema i zwiastuna, reszta do premiery. „Średnio” dopiero, gdy zostanie budżet.
 
 **120. Kreator map dla graczy: zrobiony 24.12.2026, wydany w 3.13.0, czeka na ocenę autora.** Menu „Nowa gra” → „Moje mapy”: rysowanie (teren, bazy, obiekty, lustro, cofanie), kontrola mapy, próba 20 partii botów, kod i plik, stół online, mapy na koncie. Decyzje: NOTATKI sekcja 36. Serwer wdrożony na silniku 3.13.0. Sprawdzenia: `scripts/browser/kreator-map.ts`, `scripts/browser/mapa-online.ts`. Pomysły na później: więcej niż dwie bazy, opowieści w trakcie gry, publiczna lista map.
 

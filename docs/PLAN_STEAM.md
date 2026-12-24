@@ -10,7 +10,7 @@ Stan gry: 3.13.0. Oznaczenia: **[Ź]** = liczba ze źródła (lista na końcu), 
 | Cena | **14,99 USD, w Polsce ok. 53,99 zł**, 15% zniżki na start. |
 | Wersja w przeglądarce | **Staje się demem** w dniu wyjścia dema na Steamie. Pełna gra jest tylko na Steamie. |
 | Dodatki płatne | Żadnych na premierę. Po ok. pół roku i tylko przy dobrych wynikach: jedno większe rozszerzenie. |
-| Termin | Strona w sklepie w lutym–marcu, demo w maju, Next Fest 14–21 czerwca, premiera we wrześniu 2027. Każdy etap ma próg, przy którym się zatrzymujemy. |
+| Termin | Strona w sklepie w lutym–marcu, demo w maju, Next Fest 14–21 czerwca, **premiera w połowie lipca 2027** (decyzja autora 24.12.2026). Każdy etap ma próg, przy którym się zatrzymujemy. |
 | Największe ryzyko | **Grafika z AI**, nie jakość gry ani cena. |
 | Pierwszy wydatek | Główna grafika sklepu zamówiona u człowieka. |
 
@@ -136,27 +136,33 @@ Większość kodu biorę na siebie. Do Ciebie należą konto, umowy, pieniądze,
 
 ## 10. Harmonogram z progami
 
-| Kiedy | Co | Próg przejścia dalej |
-|---|---|---|
-| **Styczeń** | Decyzje z sekcji 11, konto Steamworks (weryfikacja trwa co najmniej 30 dni [Ź21], teraz dłużej), wyceny ilustratorów, doradca. **Test z 5–10 osobami spoza rodziny.** | Co najmniej 6 z 10 osób samo zaczyna drugą partię |
-| **Luty–marzec** | Kapsuła, zrzuty, zwiastun, strona „Wkrótce” PL i EN (sprawdzanie: zgłosić min. 7 dni roboczych wcześniej [Ź29]). Równolegle Electron i zapisy. | Strona działa do końca marca |
-| **Kwiecień** | Demo zamknięte, testy. Rejestracja na Next Fest do 25 kwietnia [Ź30]. | **Co najmniej 1 000 zapisów i gotowe demo.** Jeśli nie, odpuszczamy czerwiec: w Next Fest można wziąć udział tylko raz [Ź5] |
-| **Maj** | Demo na Steamie i w przeglądarce, wiadomości do twórców wideo od strategii i planszówek. | Mediana czasu w demie ponad 30 minut |
-| **14–21 czerwca** | Next Fest: codzienne poprawki, transmisja. | Poniżej 3 000 zapisów: premiera bez dalszych wydatków. Powyżej 10 000: grafika od ilustratora i rozmowy z wydawcami |
-| **Lipiec–sierpień** | Poprawki po demie, osiągnięcia, Deck, test serwera. | Brak znanych poważnych błędów |
-| **Wrzesień 2027** | Premiera we wtorek–czwartek, z dala od dużej aktualizacji Olden Era. | — |
-| **Październik–grudzień** | Poprawki co 1–2 tygodnie, jedna darmowa aktualizacja, wyprzedaże. | 300 recenzji: robimy rozszerzenie. Mniej niż 50 po 3 miesiącach: tylko utrzymanie |
+**Premiera: wtorek 13 lub środa 14 lipca 2027** (decyzja autora 24.12.2026: lipiec zamiast września). To kilka dni po letniej wyprzedaży, która trwa 24 czerwca – 8 lipca [Ź31], i trzy tygodnie po Next Fest. Do premiery nie dokładamy nowych mechanik: tylko animacje, wersja na Steam i poprawki po uwagach graczy.
 
-Nie wydajemy podczas letniej wyprzedaży (24 czerwca – 8 lipca [Ź31]). Jeśli czerwiec wypadnie, celujemy w następny Next Fest, ale jego daty Valve jeszcze nie podało.
+| Kiedy | Autor | Claude | Próg przejścia dalej |
+|---|---|---|---|
+| **Do 17 stycznia** | Decyzje z sekcji 11. Konto Steamworks i opłata (weryfikacja co najmniej 30 dni [Ź21], teraz dłużej). Ocena animacji na stronie przeglądu. | Strona do oceny animacji, darmowe poprawki ruchu, pilot nowych ataków. Próbny Electron. | Pilot animacji przyjęty |
+| **Do 31 stycznia** | **Test z 5–10 osobami spoza rodziny.** Wyceny ilustratorów, doradca podatkowy, pytanie do Scenario o muzykę. | Podział na demo i pełną grę, prywatne repozytorium. Poprawki po teście. | Co najmniej 6 z 10 osób samo zaczyna drugą partię |
+| **Luty** | Wybór ilustratora, zamówienie kapsuły i logo. Przyjmowanie animacji. | Animacje jednostek z dema. Zapisy w plikach i chmura, logowanie przez Steam. Teksty strony PL i EN. | Jednostki z dema bez ocen „źle” |
+| **Marzec** | Zwiastun i zrzuty (dopiero z nowymi animacjami). Zgłoszenie strony do 15 marca (min. 7 dni roboczych na sprawdzenie [Ź29]). | Nagrania do zwiastuna, osiągnięcia, pad i Steam Deck. | Strona „Wkrótce” działa do 31 marca |
+| **Kwiecień** | Rejestracja na Next Fest **do 25 kwietnia** [Ź30]. Lista twórców wideo. | Demo gotowe do 20 kwietnia, zgłoszone do sprawdzenia. Pozostałe animacje. | **Co najmniej 1 000 zapisów i gotowe demo.** Jeśli nie: decyzja, czy iść na festiwal mimo to, bo udział jest jeden [Ź5] |
+| **Maj** | Demo publiczne od ok. 10 maja, wiadomości do twórców wideo. | Poprawki po demie, test obciążenia serwera, kopie bazy. | Mediana czasu w demie ponad 30 minut |
+| **14–21 czerwca** | Next Fest: transmisja, odpowiedzi graczom. | Codzienne poprawki. | Zapisy po festiwalu decydują tylko o wydatkach: poniżej 3 000 nie wydajemy więcej, powyżej 10 000 warto rozmawiać z wydawcami |
+| **22 czerwca – 9 lipca** | Cena i zniżka na start. Zgłoszenie pełnej gry **do 25 czerwca**. Klucze dla twórców. | Zamrożenie zmian 5 lipca, potem tylko poprawki błędów. | Brak znanych poważnych błędów |
+| **13–14 lipca** | **Premiera**, obecność na forum przez pierwszy tydzień. | Szybkie poprawki. | — |
+| **Sierpień–grudzień** | Zniżki z sekcji 6. | Poprawki co 1–2 tygodnie, jedna darmowa aktualizacja. | 300 recenzji: robimy rozszerzenie. Mniej niż 50 po 3 miesiącach: tylko utrzymanie |
+
+**Zapas:** jeśli poważne błędy zostaną 5 lipca, przesuwamy premierę o 1–2 tygodnie, a nie o miesiące. Szczegółowe zadania z numerami: `docs/BACKLOG.md`, punkty 119 i 121.
 
 **Promocja bez budżetu, według ważności [R]:** demo; twórcy wideo (PL i EN) od Heroesów i planszówek rodzinnych; krótkie nagrania zderzające planszówkę z grą; społeczności Heroes III i BoardGameGeek; wydarzenia tematyczne Steama, np. o wspólnej grze przy jednym ekranie (w 2027 przypada 8–15 lutego, za wcześnie dla nas [Ź31]).
 
 ## 11. Decyzje autora
 
+Ustalone: premiera w połowie lipca 2027 (24.12.2026). Otwarte:
+
 1. **Czy przeglądarka staje się demem, a repozytorium pełnej gry prywatne?** Rekomendacja: tak. Bez tego nie ma sensu sprzedawać.
 2. **Czy zamawiamy główną grafikę u ilustratora?** Rekomendacja: tak, przed ruszeniem strony.
 3. **Cel:** pasja, która ma się zwrócić, czy firma? Rekomendacja: pierwsze, z progami z sekcji 10.
-4. **Czy jest czas na promocję, ok. 5 godzin tygodniowo od lutego do września?** Jeśli nie, realny jest pierwszy lub drugi wiersz tabeli przychodów.
+4. **Czy jest czas na promocję, ok. 5 godzin tygodniowo od stycznia do lipca?** Jeśli nie, realny jest pierwszy lub drugi wiersz tabeli przychodów.
 
 ## Źródła (odczyt 24.12.2026)
 

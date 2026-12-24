@@ -1,5 +1,6 @@
 # AKTUALNIE (24.12.2026, wieczór): wydane **3.13.0** (Pages, GitHub Release, pakiet silnika), serwer na silniku 3.13.0 z mapami graczy
 Zrobione: wprowadzenie z Bajdurką (118), kreator map graczy (120), plan wydania na Steamie (119, `docs/PLAN_STEAM.md`; niewypchnięty, repozytorium jest publiczne).
+**Ustalone 24.12:** premiera na Steamie 13–14 lipca 2027. **Następne:** animacje (backlog 121, zacząć od 121a i 121b), potem 119a.
 **Czeka na autora:** cztery decyzje z sekcji 11 planu Steam, ocena wprowadzenia i kreatora map; do tego lista z wpisu niżej.
 
 # AKTUALNIE (24.12.2026, rano): wydane **3.12.0** (Pages, GitHub Release, pakiet silnika), serwer na silniku 3.12.0 z „Moje konto”
