@@ -39,7 +39,7 @@ function run(job: (typeof jobs)[number]): Promise<Summary> {
 async function main() {
   const results = new Map<string, Summary>();
   let next = 0;
-  const workers = Array.from({ length: Math.max(1, cpus().length - 1) }, async () => {
+  const workers = Array.from({ length: Number(process.env.SIM_WORKERS) || Math.max(1, Math.round(cpus().length * 0.8)) }, async () => {
     while (next < jobs.length) {
       const job = jobs[next++];
       const r = await run(job);
