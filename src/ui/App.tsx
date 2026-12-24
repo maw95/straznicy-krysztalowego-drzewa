@@ -771,7 +771,8 @@ export function App() {
   const [rankingNote, setRankingNote] = useState<string | null>(null);
   const scored = useRef<string | null>(null);
   useEffect(() => {
-    if (!game || isOnline || game.setup.expedition || game.phase !== 'over' || !savedToken() || isTestRun()) return;
+    // A player's own map does not count: its author could draw it in their favour.
+    if (!game || isOnline || game.setup.expedition || game.setup.customMap || game.phase !== 'over' || !savedToken() || isTestRun()) return;
     const key = `${game.setup.seed}:${history.current.length}`;
     if (scored.current === key) return;
     scored.current = key;

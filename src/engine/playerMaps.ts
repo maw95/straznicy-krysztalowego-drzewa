@@ -9,7 +9,7 @@ import { resolveTier, withRuleset, type Tier } from './presets';
 import { levelSettings, type ObjectiveId, type SetupOptions } from './types';
 
 /** The limits of a player's map. The widest and highest one is about the size of the largest random rectangle. */
-export const MAP_LIMITS = { minWidth: 5, maxWidth: 25, minHeight: 5, maxHeight: 15, name: 40, summary: 160, story: 600, things: 90, minLand: 25, minBases: 4 } as const;
+export const MAP_LIMITS = { minWidth: 5, maxWidth: 25, minHeight: 5, maxHeight: 15, name: 40, summary: 160, story: 600, things: 90, minLand: 20, minBases: 4 } as const;
 
 /** The level and the goal the author made the map for: "Zagraj" on the list of maps starts with them. */
 export interface MapPlan {
@@ -32,6 +32,22 @@ export function goalsOf(tier: MapPlan['tier']): ObjectiveId[] {
     ...(['economy', 'realm', 'empire'].includes(tier) ? (['conquest'] as const) : []),
     ...(tier === 'empire' ? (['relic'] as const) : []),
   ];
+}
+
+/** From which level a thing is in the game; the ones for some goals or levels only say it in `thingUsed`. */
+const THING_FROM: Record<MapThing, MapPlan['tier']> = {
+  crystal: 'adventure', treasure: 'adventure', chest: 'expedition', shrine: 'expedition', camp: 'expedition', fire: 'expedition', wagon: 'expedition',
+  guard1: 'expedition', guard2: 'expedition', guard3: 'expedition', centre: 'expedition', point: 'expedition', settlement: 'kingdom', gold: 'kingdom',
+  wood: 'economy', ore: 'economy', dust: 'economy', hut: 'economy', mill: 'economy', well: 'economy', store: 'economy', shard: 'empire',
+};
+
+/** Whether a game with this level and goal has the thing on its map at all (what it does not have is left out). */
+export function thingUsed(kind: MapThing, { tier, objective }: MapPlan): boolean {
+  if (PLAN_TIERS.indexOf(tier) < PLAN_TIERS.indexOf(THING_FROM[kind])) return false;
+  if (kind === 'point') return objective === 'control';
+  if (kind === 'centre') return objective === 'control' || objective === 'boss' || objective === 'artifact';
+  if (kind === 'fire' || kind === 'wagon') return tier === 'expedition';
+  return true;
 }
 
 const cleanText = (v: unknown, max: number): string => (typeof v === 'string' ? v.replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ').trim().slice(0, max) : '');
@@ -67,7 +83,8 @@ export function parsePlayerMap(input: unknown): PlayerMap | string {
 export function blankMap(width: number, height: number): PlayerMap {
   const mid = Math.floor(height / 2);
   const at: Record<number, string> = { 0: 'D', [Math.floor(width / 2)]: 'T', [width - 1]: 'H' };
-  const rows = Array.from({ length: height }, (_, r) => Array.from({ length: width }, (_, c) => (r === mid ? at[c] : undefined) ?? '.').join(''));
+  // Odd rows are half a hex to the right: without their last hex the left half is the mirror of the right one.
+  const rows = Array.from({ length: height }, (_, r) => Array.from({ length: width }, (_, c) => (r === mid ? at[c] : undefined) ?? (r % 2 && c === width - 1 ? ' ' : '.')).join(''));
   return { id: PLAYER_MAP_ID, name: 'Moja mapa', summary: '', rows, things: rows.map(() => '.'.repeat(width)), play: { tier: 'expedition', objective: 'crystals' } };
 }
 

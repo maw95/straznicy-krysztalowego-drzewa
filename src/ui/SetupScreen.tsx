@@ -4,6 +4,12 @@ import { readLastTable, saveLastTable } from './lastTable';
 import { TrainingScreen } from './TrainingScreen';
 import { CampaignScreen } from './CampaignScreen';
 import { ExpeditionScreen } from './ExpeditionScreen';
+import { MyMapsScreen } from './MyMapsScreen';
+import { MapEditor } from './MapEditor';
+import { saveMap, type StoredMap } from './playerMapStore';
+import { PLAYER_MAP_ID } from '../engine/customMaps';
+import { sizeOfMap, withPlayerMap, type PlayerMap } from '../engine/playerMaps';
+import { createGame } from '../engine/game';
 import { useMemo, useRef, useState } from 'react';
 import { FACTION_HEROES, FACTION_NAMES, heroPool, MAP_SIZE_ORDER, MAX_PVP_PLAYERS, SECRET_HEROES, UNITS, type FactionId, type MapSize } from '../engine/data';
 import { MAX_TEAMS, raceOf, seatTable, SIDES_GOALS, TEAM_IDS, teamsOf } from '../engine/teams';
@@ -47,7 +53,7 @@ const defaultSeats = (mode: Mode, count: number, digital = true, drawRace = fals
 export const PLAYER_NAME_MAX = 16;
 
 /** The pages of the menu: the first choice, the mode, where to play, the new-game wizard, the saved games, the seats at the table. */
-type Step = 'home' | 'mode' | 'where' | 'wizard' | 'load' | 'table' | 'campaign' | 'expedition' | 'training';
+type Step = 'home' | 'mode' | 'where' | 'wizard' | 'load' | 'table' | 'campaign' | 'expedition' | 'training' | 'maps';
 
 
 const TIER_NAMES: Record<TableConfig['tier'], string> = { adventure: 'Przygoda', expedition: 'Wyprawa', kingdom: 'Osada', economy: 'Księstwo', realm: 'Królestwo', empire: 'Imperium', custom: 'Własne ustawienia' };
@@ -63,6 +69,10 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
   const expeditionRun = useMemo(() => { const r = readRun(); return r && !r.lost ? r : null; }, []);
   const fileRef = useRef<HTMLInputElement>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
+  /** The map open in the map editor. */
+  const [editing, setEditing] = useState<StoredMap | null>(null);
+  /** A player's map this table cannot be dealt on (too tight for these seats). */
+  const [mapError, setMapError] = useState(false);
   const [tutorial, setTutorial] = useState(tutorialEnabled());
   const [fullscreen, setFullscreen] = useState(autoFullscreen);
   const [mode, setMode] = useState<Mode>('coop');
@@ -232,6 +242,19 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
     const minSize: MapSize = sides.length >= 4 ? 'long' : 'medium';
     const sizes = MAP_SIZE_ORDER;
     const table = levelsAtBots ? { ...started, seatLevels: true } : started;
+    if (lastTable?.customMap) {
+      // A tight map may fail on one seed and work on the next.
+      for (let i = 0; i < 6; i++) {
+        const own = withPlayerMap({ ...table, seed: table.seed + i }, lastTable.customMap);
+        try {
+          createGame(own);
+        } catch {
+          continue;
+        }
+        return onStart(own);
+      }
+      return setMapError(true);
+    }
     onStart(sides.length > 2 ? { ...table, mapShape: 'rectangle' as const, mapSize: sizes[Math.max(sizes.indexOf(table.mapSize), sizes.indexOf(minSize))] } : table);
   };
   /** The wizard is done: its choices become this screen's state, and the seats come next. */
@@ -239,6 +262,7 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
     const preset = levelSettings(t.level, t.mode);
     const count = t.seats.length;
     setLastTable(t);
+    setMapError(false);
     setDigitalState(t.digital);
     setMode(t.mode);
     setCount(count);
@@ -259,6 +283,13 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
     setNoHorde(t.noHorde === true);
     setArenaSize(t.arenaSize === 6 ? 6 : 3);
     setStep('table');
+  };
+  /** "Zagraj" at a map of the player's own: its level and goal, straight to the seats. */
+  const playMap = (map: PlayerMap) => {
+    setIntent('new');
+    setWizardMode('pvp');
+    setEditing(null);
+    applyWizard({ mode: 'pvp', digital: true, tier: map.play.tier, objective: map.play.objective, shape: 'custom', customMapId: PLAYER_MAP_ID, customMap: map, mapSize: sizeOfMap(map), level: 'normal', seats: defaultHeroes('pvp', 2).map((seat) => ({ ...seat, bot: false })) });
   };
   const playAgain = () => {
     if (!again) return;
@@ -353,6 +384,18 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
       <span className="opt-card-text">Krótkie gry z prowadzeniem krok po kroku, po jednej na każdy poziom złożoności. Dobry początek, jeśli grasz pierwszy raz.</span>
     </button>
   );
+  if (editing) {
+    return (
+      <MapEditor
+        key={editing.key}
+        initial={editing.map}
+        onChange={(map) => saveMap(map, editing.key) !== null}
+        onBack={() => { setEditing(null); setStep('maps'); }}
+        onPlay={playMap}
+      />
+    );
+  }
+
   const stepName = step === 'table' ? `Miejsca przy stole${digital ? '' : ' · wersja planszowa'}` : '';
 
   return (
@@ -446,6 +489,7 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
 
       {step === 'campaign' && <CampaignScreen onStart={onStart} onBack={() => setStep('mode')} onNovel={onNovel} />}
       {step === 'training' && <TrainingScreen onStart={onStart} onBack={() => setStep('mode')} />}
+      {step === 'maps' && <MyMapsScreen onBack={() => setStep('mode')} onEdit={setEditing} onPlay={playMap} />}
       {step === 'expedition' && <ExpeditionScreen onStart={onStart} onLoad={onLoad} onBack={() => setStep('mode')} />}
       {step === 'mode' && (
         <Frame crest style={{ width: 'min(1100px, 96vw)', position: 'relative' }} innerClass="slate scroll" innerStyle={{ padding: '20px 26px', display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -471,6 +515,11 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
                   <span className="opt-card-img"><img src={asset('ikony/menu/ekspedycja.webp')} alt="" /></span>
                   <span className="opt-card-title">Ekspedycja</span>
                   <span className="opt-card-text">Osiem bitew na arenie pod rząd, jedno życie i relikwie po każdej wygranej. Jest też wyprawa dnia z rankingiem.</span>
+                </button>
+                <button className="opt-card" data-maps-open onClick={() => setStep('maps')}>
+                  <span className="opt-card-img"><img src={asset('ui/menu/wlasne.webp')} alt="" /></span>
+                  <span className="opt-card-title">Moje mapy</span>
+                  <span className="opt-card-text">Kreator map: narysuj własną, sprawdź ją z botami, zagraj na niej i wyślij znajomym.</span>
                 </button>
                 {!newcomer && trainingCard}
               </>
@@ -632,6 +681,7 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
                 )}
               </div>
             )}
+            {mapError && <div role="alert" style={{ textAlign: 'center', color: '#F3A27A', fontSize: 16 }} data-map-error>Na tej mapie nie da się ułożyć gry przy takim stole. Usuń gracza albo zmień mapę w kreatorze.</div>}
             {tooMany && <div role="alert" style={{ textAlign: 'center', color: '#F3A27A', fontSize: 16 }} data-too-many>{`Przy stole może być najwyżej ${maxFactions} frakcje: zmień frakcję jednego z graczy albo zostaw ją losową.`}</div>}
             <div style={{ display: 'flex', justifyContent: 'center', gap: 14, flexWrap: 'wrap', marginTop: 8 }}>
               {backBtn('wizard')}

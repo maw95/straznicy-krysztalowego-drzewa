@@ -8,40 +8,14 @@ import { OBJECTIVES } from '../engine/objectives';
 import { TIERS } from '../engine/presets';
 import { SCENARIOS, scenarioName, scenariosFor, type Scenario } from '../engine/scenarios';
 import { COMPACT_QUERY } from './common';
+import { MiniMap } from './MapPicture';
 import { chip, SIZE_CODES } from './setupShared';
 
 
-/** The scenario's map drawn small: pointy-topped hexes, odd rows shifted half a hex (as the game draws it). */
+/** The scenario's map drawn small. */
 export function ScenarioMiniMap({ mapId, width = 320 }: { mapId: string; width?: number }) {
-  const rows = CUSTOM_MAPS[mapId]?.rows ?? [];
-  const cols = Math.max(...rows.map((r) => r.length), 1);
-  const w = width / (cols + 0.5);
-  const r = w / Math.sqrt(3);
-  const height = (rows.length - 1) * 1.5 * r + 2 * r;
-  const tree = rows.flatMap((line, row) => [...line].map((ch, col) => (ch === 'T' ? col + (row % 2) / 2 : null))).find((x) => x !== null) ?? cols / 2;
-  const hex = (cx: number, cy: number) => [0, 1, 2, 3, 4, 5].map((i) => { const a = (Math.PI / 3) * i - Math.PI / 2; return `${(cx + r * 0.96 * Math.cos(a)).toFixed(1)},${(cy + r * 0.96 * Math.sin(a)).toFixed(1)}`; }).join(' ');
-  return (
-    <svg viewBox={`0 0 ${width} ${height.toFixed(1)}`} width={width} height={height} role="img" aria-label={`Mapa: ${CUSTOM_MAPS[mapId]?.name ?? mapId}`} data-scenario-map={mapId} style={{ maxWidth: '100%', height: 'auto' }}>
-      {rows.flatMap((line, row) =>
-        [...line].map((ch, col) => {
-          if (ch === ' ') return null;
-          const x = col + (row % 2) / 2;
-          const cx = x * w + w / 2;
-          const cy = r + row * 1.5 * r;
-          const land = x < tree ? '#4E6B34' : x > tree ? '#6B4A2E' : '#6A6A3A';
-          const fill = ch === '#' ? '#3A3F44' : ch === '=' ? '#8A6236' : land;
-          return (
-            <g key={`${row}-${col}`}>
-              <polygon points={hex(cx, cy)} fill={fill} stroke="rgba(0,0,0,0.45)" strokeWidth={0.8} />
-              {ch === 'T' && <circle cx={cx} cy={cy} r={r * 0.5} fill="#F3C842" stroke="#5A3A0A" strokeWidth={1} />}
-              {ch === 'D' && <circle cx={cx} cy={cy} r={r * 0.5} fill="#5AA9E6" stroke="#0E2A44" strokeWidth={1} />}
-              {ch === 'H' && <circle cx={cx} cy={cy} r={r * 0.5} fill="#D9503C" stroke="#3A0E08" strokeWidth={1} />}
-            </g>
-          );
-        }),
-      )}
-    </svg>
-  );
+  const map = CUSTOM_MAPS[mapId];
+  return map ? <MiniMap map={map} width={width} id={mapId} /> : null;
 }
 
 export function ScenarioPicker({ selected, tier, spacer = false, onSelect }: { selected: string | null; /** Only the scenarios of this complexity level are listed. */ tier: Scenario['tier']; /** Spacer, not Przygoda (both are the tier 'adventure'). */ spacer?: boolean; onSelect: (id: string) => void }) {

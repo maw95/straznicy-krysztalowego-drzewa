@@ -3,6 +3,7 @@
 // VITE_SERVER_URL overrides both.
 
 import type { FactionId, MapSize } from '../engine/data';
+import type { PlayerMap } from '../engine/playerMaps';
 import type { CustomLayer, CustomRules } from '../engine/presets';
 import type { BattleMode, BotLevel, GameState, MapShape, ObjectiveId } from '../engine/types';
 
@@ -43,6 +44,8 @@ export interface RoomView {
   objective?: ObjectiveId;
   shape?: MapShape;
   customMapId?: string;
+  /** A player's own map, whole (a server without them leaves it out). */
+  customMap?: PlayerMap;
   /** Coop, goal Boss: no Horde heroes (an older server leaves it out). */
   noHorde?: boolean;
   /** Arena: 6 = the full 6 on 6 match (a server before 0.3.0 leaves it out: 3 on 3). */
@@ -76,6 +79,8 @@ export interface TableConfig {
   objective: ObjectiveId;
   shape: MapShape;
   customMapId?: string;
+  /** Shape 'custom' with a player's own map (backlog 120): the map itself; its id is `PLAYER_MAP_ID`. */
+  customMap?: PlayerMap;
   noHorde?: boolean;
   growth?: boolean;
   layer?: CustomLayer;

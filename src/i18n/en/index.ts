@@ -22,3 +22,4 @@ import './training';
 // './changelog' is fetched with the changelog itself (src/ui/ChangelogDialog.tsx).
 import './expedition';
 import './scenarios';
+import './maps';

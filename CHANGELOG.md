@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Kreator map: w menu „Nowa gra”, potem „Moje mapy” narysujesz własną mapę. Malujesz teren, ustawiasz bazy, osady, kopalnie, skarby i strażników, a lustro rysuje drugą połowę za ciebie. Gra od razu mówi, co poprawić, i na życzenie rozgrywa na mapie 20 partii botów, żeby sprawdzić, czy strony mają równe szanse. Mapę wyślesz znajomemu jako kod albo plik.
 - Nowe wprowadzenie: osiem slajdów, które opowiada Żbiczka Bajdurka, od pęknięcia Iskry po dziesięć ludów na szlaku. Dwa nowe malowane obrazy: Iskra i obozy dziesięciu ludów wokół Korony Świata.
 
 ## 3.12.0 — 2026-12-24

@@ -936,3 +936,12 @@ Tylko Potyczka cyfrowa online, co najmniej dwie strony z człowiekiem, bez fabu�
 - **Podbój:** po limicie wygrywa strona trzymająca więcej osad na ziemi wroga (dotąd potrzebna była ponad połowa); przy równej liczbie decyduje suma osad z końca każdej rundy (`state.conquest.held`).
 - **Dlaczego nie dłuższy limit:** w ok. 2/3 zremisowanych gier o Artefakt ktoś w chwili końca go niósł, a pomiar z 2.12 pokazał, że dłuższy limit zmniejsza remisy tylko o 1–4 pkt.
 - **Pomiar (100 tych samych gier botów na komórkę), remisy przed → po:** Artefakt Królestwo 27/24 → 4/1% (mapa średnia/długa), Imperium 24/12 → 2/1%, Księstwo 17/6 → 4/0%; Podbój Królestwo 17/18 → 8/6%, Imperium 5/12 → 2/4%, Księstwo 12/9 → 5/1%. Reszta to gry, w których nikt niczego nie zdobył.
+
+## 36. Mapy graczy z kreatora (24.12.2026, backlog 120, decyzje Claude'a do akceptacji, tylko wersja cyfrowa)
+- **Mapa jedzie w ustawieniach gry** (`SetupOptions.customMap`, id `moja-mapa`), więc zapis, powtórka i pokój online niczego więcej nie potrzebują. Format: `customMaps.ts`; zasady mapy i próba: `playerMaps.ts`; pociągnięcia pędzla: `src/ui/mapEdit.ts`.
+- **Rodzaj obiektu postawiony choć raz stoi tylko tam, gdzie go postawiono; pozostałe losują się jak zwykle.** Wyjątek: legowiska strażników (kryształy), których gra potrzebuje tylu, ile mówi wielkość mapy: brakujące dolosowuje, z nadmiaru wybiera. Skarbów jest tyle, ile postawiono (do liczby kart w pudełku).
+- Czego poziom nie ma, tego na mapie nie będzie (`thingUsed`), i nic tego nie zastępuje.
+- **Wielkość** (rundy, siła strażników, Boss) wynika z liczby pól do chodzenia (`sizeOfMap`, progi dobrane do gotowych scenariuszy).
+- **Granice:** 5–25 kolumn, 5–15 rzędów, najwyżej 90 obiektów, dwie bazy, więc najwyżej dwie frakcje; opowieść tylko na początek gry (inne wyzwalacze zostają dla kampanii).
+- **Bez rankingu:** autor mapy mógłby ułożyć ją pod siebie.
+- Próba: 20 partii botów Normalny, parami na tym samym ziarnie z zamianą frakcji; o przewadze mówi dopiero od różnicy 10 partii (15 do 5), bo mniejsza często zdarza się przypadkiem.

@@ -131,3 +131,39 @@
   [data-pack-dialog] .hero-sheet-doll { grid-row: 2 / span 4; padding: 6px 10px; }
   [data-pack-dialog] .hero-sheet-doll ~ .lbl { grid-row: 1; }
 }
+
+/* ---------------------------------------------------------------- the map editor: drawing and the map's data are two pages */
+@media (max-width: 900px), (max-height: 560px) and (max-width: 1100px) {
+  .screen.map-editor { padding: 5px 6px 6px !important; gap: 5px; }
+  .map-bar { gap: 6px; flex-wrap: nowrap; }
+  .map-bar-name { font-size: 16px; }
+  .map-bar .btn { min-height: 40px; min-width: 40px; padding: 2px 9px; font-size: 14px; white-space: nowrap; }
+  .map-pages { display: inline-flex; }
+  .map-play { min-width: 0; }
+  .map-work { grid-template-columns: 172px minmax(0, 1fr); gap: 6px; }
+  .map-editor[data-page="draw"] .map-about, .map-editor[data-page="about"] :is(.map-palette, .map-middle) { display: none; }
+  .map-editor[data-page="about"] .map-work { grid-template-columns: minmax(0, 1fr); }
+  .map-plan { grid-template-columns: 1fr 1fr; }
+  .map-tools { padding: 5px; gap: 4px; }
+  .map-tool { font-size: 11px; min-height: 58px; }
+  .map-tool-hex { width: 29px; height: 33px; }
+  .map-tool-icon { width: 34px; height: 34px; }
+  .map-options { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; flex: none; scrollbar-width: none; gap: 10px; padding: 2px; }
+  .map-options > * { flex: none; }
+  .map-options .btn { min-height: 38px; min-width: 40px; font-size: 14px; padding: 2px 10px; }
+  .map-middle { gap: 5px; }
+  .map-view { padding: 2px; }
+  .my-map { gap: 10px; padding: 8px; }
+  .my-map-buttons .btn { min-height: 38px; }
+}
+@media (max-width: 900px) and (orientation: portrait) {
+  .map-bar { flex-wrap: wrap; }
+  .map-bar-name { order: -1; flex-basis: 100%; text-align: center; }
+  .map-work { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) 210px; }
+  .map-editor[data-page="about"] .map-work { grid-template-rows: minmax(0, 1fr); }
+  .map-middle { order: -1; }
+  .map-tools { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .my-map { flex-direction: column; text-align: center; }
+  .my-map-picture { flex: none; }
+  .my-map .my-map-buttons { justify-content: center; }
+}

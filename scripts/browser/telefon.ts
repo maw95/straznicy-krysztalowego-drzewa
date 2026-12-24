@@ -47,6 +47,15 @@ const toArenaFight = async (p: Page) => {
 const ARENA = 'steps=0&mode=arena&size=6&seed=5';
 
 /** Walks the new-game wizard (Rywalizacja, this computer, a level, the first goal) up to the page `page`. */
+/** The map editor with a new map. */
+const mapsTo = async (p: Page) => {
+  await p.locator('[data-new-game]').click();
+  await p.locator('[data-maps-open]').click();
+  await p.locator('[data-map-new]').click();
+  await p.locator('[data-new-size="17x11"]').click();
+  await p.locator('[data-map-canvas]').waitFor();
+  await p.waitForTimeout(500);
+};
 const wizardTo = async (p: Page, page: string) => {
   const here = (id: string) => id === 'seats' ? p.locator('[data-seat-heroes]').first().waitFor() : p.locator(`[data-wizard-page="${id}"]`).waitFor();
   await p.locator('[data-new-game]').click();
@@ -109,6 +118,9 @@ const SCREENS: Screen[] = [
   { id: 'kronika', query: '', go: async (p) => { await fillChronicle(p); await p.locator('[data-chronicle-open]').click(); await p.waitForTimeout(700); }, views: [...LANDSCAPE, 'telefon'] },
   { id: 'kronika-lud', query: '', go: async (p) => { await fillChronicle(p); await p.locator('[data-chronicle-open]').click(); await p.locator('[data-chron-tab="peoples"]').click(); await p.locator('[data-chron-entry="people:horde"]').click(); await p.waitForTimeout(400); }, views: [...LANDSCAPE, 'telefon'] },
   { id: 'kronika-postacie', query: '', go: async (p) => { await fillChronicle(p); await p.locator('[data-chronicle-open]').click(); await p.locator('[data-chron-tab="heroes"]').click(); await p.waitForTimeout(500); }, views: [...LANDSCAPE, 'telefon'] },
+  { id: 'moje-mapy', query: '', go: async (p) => { await mapsTo(p); await p.locator('[data-editor-back]').click(); await p.locator('[data-map-play]').waitFor(); await p.waitForTimeout(400); }, views: [...LANDSCAPE, 'telefon'] },
+  { id: 'edytor-map', query: '', go: async (p) => { await mapsTo(p); }, views: [...LANDSCAPE, 'telefon'] },
+  { id: 'edytor-map-opis', query: '', go: async (p) => { await mapsTo(p); const about = p.locator('[data-page-about]'); if (await about.isVisible()) await about.click(); await p.waitForTimeout(300); }, views: [...LANDSCAPE, 'telefon'] },
   { id: 'kreator-gdzie', query: '', go: async (p) => { await wizardTo(p, 'where'); } },
   { id: 'kreator-poziom', query: '', go: async (p) => { await wizardTo(p, 'tier'); } },
   { id: 'kreator-cel', query: '', go: async (p) => { await wizardTo(p, 'objective'); } },

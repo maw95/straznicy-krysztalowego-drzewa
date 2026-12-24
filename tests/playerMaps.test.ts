@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { cellKey, MAP_THINGS, planned, type MapThing } from '../src/engine/customMaps';
 import { applyAction, createGame } from '../src/engine/game';
 import { chooseAction } from '../src/engine/ai';
-import { acceptPlayerMap, blankMap, goalsOf, mapProblems, parsePlayerMap, sizeOfMap, trialSetup, whyNoGame, type MapPlan, type PlayerMap } from '../src/engine/playerMaps';
+import { acceptPlayerMap, blankMap, goalsOf, mapProblems, parsePlayerMap, sizeOfMap, thingUsed, trialSetup, whyNoGame, type MapPlan, type PlayerMap } from '../src/engine/playerMaps';
 import { SCENARIOS } from '../src/engine/scenarios';
 import { CUSTOM_MAPS } from '../src/engine/customMaps';
 
@@ -53,6 +53,22 @@ describe('player maps', () => {
       expect(groups.map((c) => c.at).sort()).toEqual(at('guard1', 'guard3'));
       expect(groups.find((c) => c.at === cellKey(7, 6))!.tier).toBe(2);
       expect(Object.values(s.crystals).filter((c) => /^c\d/.test(c.id)).map((c) => c.at).sort()).toEqual(at('crystal'));
+    }
+  });
+
+  it('tells which things a level and a goal have', () => {
+    for (const tier of TIERS) for (const objective of goalsOf(tier)) {
+      const s = createGame(trialSetup(FULL, { tier, objective }, 3));
+      const k = s.kingdom;
+      const spots = new Set<string>([
+        ...Object.values(s.crystals).filter((c) => c.at && c.id !== 'artifact' && !c.id.startsWith('find')).map((c) => c.at!), ...Object.values(s.tiles).filter((t) => t.treasureId || t.site).map((t) => t.key),
+        ...(k ? [...Object.values(k.settlements).map((x) => x.at), ...Object.keys(k.mines), ...Object.keys(k.huts ?? {}), ...Object.keys(k.objects ?? {}), ...Object.keys(k.shards ?? {})] : []),
+        ...(s.control?.points ?? []), ...(s.boss ? [s.boss.at] : []), ...(s.artifact ? [s.artifact.start] : []),
+      ]);
+      for (const kind of Object.keys(MAP_THINGS) as MapThing[]) {
+        const at = planned(s.setup, kind);
+        if (at.length) expect(at.every((x) => spots.has(x)), `${tier} ${objective} ${kind}`).toBe(thingUsed(kind, { tier, objective }));
+      }
     }
   });
 

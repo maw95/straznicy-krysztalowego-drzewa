@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Kreator map: w menu „Nowa gra”, potem „Moje mapy” narysujesz własną mapę. Malujesz teren, ustawiasz bazy, osady, kopalnie, skarby i strażników, a lustro rysuje drugą połowę za ciebie. Gra od razu mówi, co poprawić, i na życzenie rozgrywa na mapie 20 partii botów, żeby sprawdzić, czy strony mają równe szanse. Mapę wyślesz znajomemu jako kod albo plik.":
+    "Map editor: in the menu “New game”, then “My maps”, you can draw your own map. Paint the terrain, place bases, settlements, mines, treasures and guards, and let the mirror draw the other half for you. The game says at once what to put right and, on request, plays 20 bot games on the map to check that both sides have equal chances. Send a map to a friend as a code or a file.",
   "Nowe wprowadzenie: osiem slajdów, które opowiada Żbiczka Bajdurka, od pęknięcia Iskry po dziesięć ludów na szlaku. Dwa nowe malowane obrazy: Iskra i obozy dziesięciu ludów wokół Korony Świata.":
     "A new introduction: eight slides told by Bajdurka the Wildcat, from the cracking of the Spark to the ten peoples on the road. Two new painted pictures: the Spark, and the camps of the ten peoples around the Crown of the World.",
   "Artefakt i Podbój rzadziej kończą się remisem. Gdy minie limit rund, w Artefakcie wygrywa strona, która dłużej go niosła, a w Podboju ta, która trzyma więcej osad na ziemi wroga (przy równej liczbie: która trzymała je dłużej).":

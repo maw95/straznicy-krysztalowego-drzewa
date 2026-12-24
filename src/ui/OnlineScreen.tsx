@@ -384,8 +384,9 @@ function tableSummary(t: TableConfig): string[] {
   parts.push(t.mode === 'coop' ? 'Kooperacja' : t.mode === 'pvp' ? (t.digital ? 'Potyczka' : 'Rywalizacja') : t.arenaSize === 6 ? 'Arena 6 na 6' : 'Arena');
   if (t.digital && t.mode !== 'arena' && t.tier !== 'adventure') {
     parts.push(`Cel: ${OBJECTIVES[t.objective].name}`);
-    parts.push(t.shape === 'custom' ? `Mapa gotowa: ${CUSTOM_MAPS[t.customMapId ?? '']?.name ?? '?'}` : `Mapa losowa: ${SHAPE_NAMES[t.shape]}`);
+    parts.push(t.shape === 'custom' ? (t.customMap ? `Mapa gracza: ${t.customMap.name}` : `Mapa gotowa: ${CUSTOM_MAPS[t.customMapId ?? '']?.name ?? '?'}`) : `Mapa losowa: ${SHAPE_NAMES[t.shape]}`);
   }
+  else if (t.customMap) parts.push(`Mapa gracza: ${t.customMap.name}`);
   if (t.mode !== 'arena' && !(t.shape === 'custom' && t.tier !== 'adventure')) parts.push(`Wielkość: ${mapSizeName(t.mapSize, !t.digital)}`);
   parts.push(`Gracze: ${t.seats.length}`);
   if (t.digital && t.mode === 'pvp') parts.push(t.simTurns === false ? 'Tury po kolei' : 'Tury jednoczesne');
@@ -398,7 +399,7 @@ function tableSummary(t: TableConfig): string[] {
 function RoomLobby({ session, room, me, online }: { session: OnlineSession; room: RoomView; me: User; online: OnlineState }) {
   const owner = room.ownerId === me.id;
   const locked = room.resumed === true;
-  const table: TableConfig = { mode: room.mode, mapSize: room.mapSize, level: room.level, digital: room.digital === true, tier: room.tier ?? 'adventure', objective: room.objective ?? 'crystals', shape: room.shape ?? 'triangle', ...(room.customMapId ? { customMapId: room.customMapId } : {}), ...(room.noHorde ? { noHorde: true } : {}), ...(room.simTurns === false ? { simTurns: false } : {}), ...(room.arenaSize === 6 ? { arenaSize: 6 as const } : {}), ...(room.tier === 'custom' ? { growth: room.growth === true, ...(room.layer ? { layer: room.layer } : {}), battleMode: room.battleMode ?? 'arena', rules: room.rules ?? defaultCustom(room.level, room.mode).rules } : {}), seats: room.seats.map(({ faction, heroId, bot, botLevel }) => ({ faction, heroId, bot, ...(bot && botLevel ? { botLevel } : {}) })) };
+  const table: TableConfig = { mode: room.mode, mapSize: room.mapSize, level: room.level, digital: room.digital === true, tier: room.tier ?? 'adventure', objective: room.objective ?? 'crystals', shape: room.shape ?? 'triangle', ...(room.customMapId ? { customMapId: room.customMapId } : {}), ...(room.customMap ? { customMap: room.customMap } : {}), ...(room.noHorde ? { noHorde: true } : {}), ...(room.simTurns === false ? { simTurns: false } : {}), ...(room.arenaSize === 6 ? { arenaSize: 6 as const } : {}), ...(room.tier === 'custom' ? { growth: room.growth === true, ...(room.layer ? { layer: room.layer } : {}), battleMode: room.battleMode ?? 'arena', rules: room.rules ?? defaultCustom(room.level, room.mode).rules } : {}), seats: room.seats.map(({ faction, heroId, bot, botLevel }) => ({ faction, heroId, bot, ...(bot && botLevel ? { botLevel } : {}) })) };
   const configure = (patch: Partial<TableConfig>) => session.send({ type: 'configure', table: { ...table, ...patch } });
   const updateSeat = (i: number, patch: Partial<TableConfig['seats'][number]>) => configure({ seats: table.seats.map((s, j) => (j === i ? { ...s, ...patch } : s)) });
   /** The factions a seat may take: Przymierze and Horda, and in a digital rivalry for the goals made for any number of sides all the others (the server checks the same). */
