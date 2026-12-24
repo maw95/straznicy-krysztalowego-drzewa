@@ -298,9 +298,9 @@ describe('intro', () => {
     const intro = () => doc.querySelector('[aria-label="Wprowadzenie"]');
     const title = () => intro()?.querySelector('h2')?.textContent;
     const next = () => [...intro()!.querySelectorAll('button')].find((b) => b.textContent === 'Dalej')!;
-    expect(title()).toBe('Kryształowe Drzewo');
+    expect(title()).toBe('Karczma Pod Sową');
     await act(async () => fireEvent.click(next()));
-    expect(title()).toBe('Noc Utraconego Blasku');
+    expect(title()).toBe('Iskra');
     for (let i = 0; i < 20 && intro(); i++) await act(async () => fireEvent.click(next()));
     expect(intro()).toBeNull();
     unmount();
@@ -309,7 +309,7 @@ describe('intro', () => {
     // The menu button plays it again.
     const again = [...doc.querySelectorAll('button')].find((b) => b.textContent === 'Wprowadzenie')!;
     await act(async () => fireEvent.click(again));
-    expect(title()).toBe('Kryształowe Drzewo');
+    expect(title()).toBe('Karczma Pod Sową');
   });
 });
 

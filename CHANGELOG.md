@@ -6,6 +6,8 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Nowe wprowadzenie: osiem slajdów, które opowiada Żbiczka Bajdurka, od pęknięcia Iskry po dziesięć ludów na szlaku. Dwa nowe malowane obrazy: Iskra i obozy dziesięciu ludów wokół Korony Świata.
+
 ## 3.12.0 — 2026-12-24
 
 - Artefakt i Podbój rzadziej kończą się remisem. Gdy minie limit rund, w Artefakcie wygrywa strona, która dłużej go niosła, a w Podboju ta, która trzyma więcej osad na ziemi wroga (przy równej liczbie: która trzymała je dłużej). (`cf7e367`)

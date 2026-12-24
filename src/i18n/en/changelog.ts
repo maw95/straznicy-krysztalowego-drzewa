@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Nowe wprowadzenie: osiem slajdów, które opowiada Żbiczka Bajdurka, od pęknięcia Iskry po dziesięć ludów na szlaku. Dwa nowe malowane obrazy: Iskra i obozy dziesięciu ludów wokół Korony Świata.":
+    "A new introduction: eight slides told by Bajdurka the Wildcat, from the cracking of the Spark to the ten peoples on the road. Two new painted pictures: the Spark, and the camps of the ten peoples around the Crown of the World.",
   "Artefakt i Podbój rzadziej kończą się remisem. Gdy minie limit rund, w Artefakcie wygrywa strona, która dłużej go niosła, a w Podboju ta, która trzyma więcej osad na ziemi wroga (przy równej liczbie: która trzymała je dłużej).":
     "Artifact and Conquest end in a draw less often. When the round limit passes, in Artifact the side that carried it longer wins, and in Conquest the side holding more settlements on the enemy's land (when level: the one that held them longer).",
   "Ognisko i porzucony wóz na mapie Wyprawy mają malowane ikony, takie jak skrzynie i skarby.":

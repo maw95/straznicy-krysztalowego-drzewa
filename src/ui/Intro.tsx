@@ -1,5 +1,6 @@
-// Intro shown on the first launch: a short slide show with the story only (the rules are taught by the trainings and the manual). Each slide's art is public/assets/intro/<id>.jpg; until that file
-// exists the slide shows stand-in art that is already in the game. The slides themselves are drawn by SlideShow.tsx.
+// Intro shown on the first launch: a short slide show with the story only (the rules are taught by the trainings and the manual). Bajdurka the Wildcat tells
+// it, as she tells the campaigns and the novel. It asks the questions the campaigns answer (who broke the Spark, why the Dragon struck, what the bell means)
+// and must not give the answers away: docs/UNIWERSUM.md, section 11. The slides themselves are drawn by SlideShow.tsx.
 
 import { SlideShow, type Slide } from './SlideShow';
 
@@ -22,77 +23,65 @@ function markSeen() {
 }
 
 /** The slide pictures hold no text, so both languages share them. */
-export const slideArt = (id: string) => `intro/${id}.jpg`;
-
-export const SLIDES: Slide[] = [
+export const SLIDES: Array<Slide & { art: string }> = [
   {
-    id: '01-drzewo',
-    title: 'Kryształowe Drzewo',
-    text: [
-      'Dawno temu, zanim pierwsze rzeki odnalazły drogę do morza, pękła Pierwotna Iskra. Z jej największego okruchu wyrosło na szczycie świata Kryształowe Drzewo.',
-      'Jego liście z czystego kryształu chwytały światło gwiazd i rozpraszały je po całej krainie. Dzięki niemu ziemia była żyzna, wody czyste, a każde stworzenie miało swoje miejsce.',
-    ],
+    id: 'karczma',
+    title: 'Karczma Pod Sową',
+    text: ['Siadajcie bliżej ognia. Nazywam się Bajdurka i wszystko, co opowiem, wydarzyło się naprawdę. Z wyjątkiem kawałków, które zmyśliłam, żeby było wiarygodniej.'],
+    art: 'ui/kampanie/dlug-poslancow-opening.webp',
     stand: ['ui/cover.jpg'],
-    pan: ['scale(1.18) translate(0, 4%)', 'scale(1.04) translate(0, -2%)'],
-    focus: 'center 30%',
   },
   {
-    id: '02-noc',
-    title: 'Noc Utraconego Blasku',
-    text: [
-      'Sto lat temu, w środku nocy, nadleciał Czarny Smok i z całej siły uderzył w pień. Przymierze opowiada, że zrobił to z zazdrości. Smok nigdy nie powiedział dlaczego.',
-      'W pniu zostało pęknięcie, a tej wiosny trzy Kryształy Opieki wypadły spomiędzy gałęzi i potoczyły się w świat. Liście gasną, a rzeki mętnieją.',
-    ],
+    id: 'iskra',
+    title: 'Iskra',
+    text: ['Na początku było ciemno i zimno, i nic nie rosło. Potem z nieba spadła Iskra i pękła w locie.', 'Kto ją rozbił? Zapytajcie dowolny lud, a wskaże sąsiada.'],
+    art: 'intro/iskra.jpg',
+    stand: ['ui/cover.jpg'],
+  },
+  {
+    id: 'drzewo',
+    title: 'Drzewo i Relikty',
+    text: ['Z największego kawałka wyrosło Kryształowe Drzewo. Osiem innych stało się Reliktami, sercami krain, a korzenie Drzewa dotarły do każdego z nich.', 'Gdzie korzeń świeci, tam bije źródło i rośnie trawa.'],
+    art: 'intro/01-drzewo.jpg',
+    stand: ['ui/cover.jpg'],
+  },
+  {
+    id: 'smok',
+    title: 'Noc Czarnego Smoka',
+    text: ['Sto lat temu Czarny Smok uderzył w Drzewo i zostawił w pniu ranę, która nigdy się nie zagoiła.', 'Przymierze mówi, że zrobił to z zazdrości. Smok nigdy nie powiedział dlaczego.'],
+    art: 'intro/02-noc.jpg',
     stand: ['cards/art/blackDragon.jpg'],
-    pan: ['scale(1.05) translate(-2%, 0)', 'scale(1.16) translate(2%, 1%)'],
-    focus: 'center 25%',
   },
   {
-    id: '03-straznicy',
-    title: 'Strażnicy kryształów',
-    text: [
-      'Pierwszy kryształ trafił do jaskini chciwego Cyklopa. Drugi porwał Gryf do gniazda pełnego błyskotek. Trzeci zatonął w ruinach, których pilnuje wielogłowa Hydra.',
-      'Strażnicy nie są ani dobrzy, ani źli — po prostu nie oddają tego, co wpadło im w łapy.',
-    ],
-    stand: ['cards/art/cyclops.jpg', 'cards/art/griffin.jpg', 'cards/art/hydra.jpg'],
-    pan: ['scale(1.02)', 'scale(1.1)'],
-    focus: 'center 25%',
-  },
-  {
-    id: '04-przymierze-horda',
-    title: 'Świt i Cień',
-    text: [
-      'Pierwsze ruszyło Przymierze Świtu: Złoty Smok, Król Jednorożców i Prastary Niedźwiedź. Chcą odnaleźć kryształy i oddać je Drzewu, zanim jego blask zgaśnie na zawsze.',
-      'Za nimi z popiołów wyszła Mroczna Horda: wilkołaki, ogry i gobliny. Przymierze mówi, że chce ukraść światło Drzewa. Horda mówi, że jej wilczęta marzną i głodują.',
-    ],
-    stand: ['cards/art/goldDragon.jpg', 'cards/art/werewolfLord.jpg'],
-    pan: ['scale(1.03)', 'scale(1.12)'],
-    focus: 'center 25%',
-  },
-  {
-    id: '05-ludy',
-    title: 'Przebudzone ludy',
-    text: [
-      'Gasnące Drzewo poczuły też inne ludy. Dzikie Stado zeszło ze stepów, bo wysychają jego wodopoje. Żelazny Klan wyszedł z gór, gdy zaczęła stygnąć jego Wielka Kuźnia.',
-      'Z przypływem na brzeg wyszło Bractwo Przypływu, bo bledną rafy. Każdy lud ma własny powód, żeby szukać kryształów, i własne zdanie o tym, komu powinny przypaść.',
-    ],
-    stand: ['cards/art/greatAurochs.jpg', 'cards/art/ironThane.jpg', 'cards/art/tritonKing.jpg'],
-    pan: ['scale(1.02)', 'scale(1.1)'],
-    focus: 'center 25%',
-  },
-  {
-    id: '06-drzewo-czeka',
-    title: 'Drzewo czeka',
-    text: [
-      'Kryształy wciąż leżą w legowiskach strażników, a ścieżki do nich za każdym razem wiodą inaczej. Kto pierwszy dotrze z nimi do Drzewa, ten zdecyduje o losie krainy.',
-      'Wybierz stronę. Drzewo czeka.',
-    ],
+    id: 'dzwon',
+    title: 'Dziesięć uderzeń',
+    text: ['Tej wiosny dzwon na kurhanach zabił sam, dziesięć razy. Usłyszeli go tylko umarli, ale nie pamiętali już, co to znaczy.', 'A potem wszystko zaczęło gasnąć naraz.'],
+    art: 'ui/kampanie/ostatnia-warta-opening.webp',
     stand: ['ui/cover.jpg'],
-    pan: ['scale(1.04) translate(3%, 0)', 'scale(1.04) translate(-3%, 0)'],
-    focus: 'center 40%',
+  },
+  {
+    id: 'krysztaly',
+    title: 'Kryształy Opieki',
+    text: ['Chore Drzewo zrzuciło trzy kryształy. Jeden ma Cyklop, drugi Gryf, trzeci Hydra.', 'Nie są źli, po prostu nie oddają tego, co wpadło im w łapy.'],
+    art: 'intro/03-straznicy.jpg',
+    stand: ['cards/art/cyclops.jpg', 'cards/art/griffin.jpg', 'cards/art/hydra.jpg'],
+  },
+  {
+    id: 'ludy',
+    title: 'Dziesięć ludów',
+    text: ['Klanowi stygnie Kuźnia. Stadu wyschły rzeki. W Hordzie głodują wilczęta.', 'Na szlak ruszyło dziesięć ludów, a każdy ma swoją rację. I to jest cały kłopot.'],
+    art: 'intro/dziesiec-ludow.jpg',
+    stand: ['cards/art/goldDragon.jpg', 'cards/art/werewolfLord.jpg'],
+  },
+  {
+    id: 'a-dalej',
+    title: 'A dalej?',
+    text: ['– A dalej? – pyta ktoś zza beczki z ogórkami.', 'Dalej zależy od tego, po czyjej stronie staniecie.'],
+    art: 'intro/06-drzewo-czeka.jpg',
+    stand: ['ui/cover.jpg'],
   },
 ];
 
 export function Intro({ onClose }: { onClose: () => void }) {
-  return <SlideShow label="Wprowadzenie" slides={SLIDES.map((s) => ({ ...s, art: slideArt(s.id) }))} onClose={() => { markSeen(); onClose(); }} />;
+  return <SlideShow label="Wprowadzenie" slides={SLIDES} onClose={() => { markSeen(); onClose(); }} />;
 }

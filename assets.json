@@ -13301,12 +13301,12 @@
       "pliki": [
         "public/assets/intro/02-noc.jpg",
         "public/assets/intro/03-straznicy.jpg",
-        "public/assets/intro/04-przymierze-horda.jpg",
-        "public/assets/intro/05-ludy.jpg",
+        "docs/grafika/intro/04-przymierze-horda.jpg",
+        "docs/grafika/intro/05-ludy.jpg",
         "public/assets/intro/06-drzewo-czeka.jpg"
       ],
       "typ": "obrazy slajdów 2-6 wprowadzenia (Intro.tsx)",
-      "opis": "Noc Czarnego Smoka (zastępuje obraz z 22.10), trzy legowiska strażników, Przymierze i Horda, trzy ludy w drodze, Drzewo czekające o zmierzchu. 1600x912 przycięte do 1600x900, JPEG 86. Prompt = wspólny początek + opis sceny + wspólny koniec (02 ma własny, pełny prompt).",
+      "opis": "Noc Czarnego Smoka (zastępuje obraz z 22.10), trzy legowiska strażników, Przymierze i Horda, trzy ludy w drodze, Drzewo czekające o zmierzchu. 1600x912 przycięte do 1600x900, JPEG 86. Prompt = wspólny początek + opis sceny + wspólny koniec (02 ma własny, pełny prompt). Od 24.12 slajdy 04 i 05 nie są już w grze (nowe wprowadzenie pokazuje dziesięć ludów); pliki zostały w docs/grafika/intro.",
       "prompt": {
         "02-noc": "Wide 16:9 storybook illustration for the opening of a fantasy board game, hand-painted in oils with visible brushwork, in the style of classic high-fantasy card art. A night one hundred years ago. A colossal ancient tree stands on the rounded summit of the highest mountain in the world, slightly left of centre, its crown inside the upper two thirds of the picture. Its leaves are clear crystals in pale blue, aqua, rose and gold, all still hanging on the branches and glowing softly. A huge black dragon with dark smoky wings spread wide has just landed against the trunk from the right side, its front legs gripping the bark, its head turned away into the dark; it looks proud and lonely rather than monstrous. Where the dragon touched the trunk a long jagged crack has opened in the bark, and from inside the crack pours a bright warm golden-white light that spills over the dragon and the rocks. Deep blue night sky with large clear stars and a thin pale moon, a few torn clouds lit from below by the light of the crack. Far below: dark valleys and a winding river reflecting the glow. The lowest quarter of the picture is calm and darker: shadowed rock and soft mist without important details. Natural believable shapes, clear composition, rich but slightly muted colours with vivid accents, dramatic but not violent, a moment of quiet shock and wonder. Not a neon glow, not a digital 3D render, no fire, no people, no text, no letters, no signature, no border.",
         "_poczatek": "Wide 16:9 storybook illustration for a fantasy board game, hand-painted in oils with visible brushwork, in the style of classic high-fantasy card art. ",
@@ -13326,6 +13326,30 @@
       "narzedzie": "Scenario (plan płatny)",
       "model": "GPT Image 2.5 Flare (model_openai-gpt-image-2-5-flare), jakość medium, 1600x912, 3 CU za obraz",
       "data": "2026-12-21",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+    },
+    {
+      "id": "intro/iskra-ludy",
+      "pliki": [
+        "public/assets/intro/iskra.jpg",
+        "public/assets/intro/dziesiec-ludow.jpg"
+      ],
+      "typ": "obrazy slajdów „Iskra” i „Dziesięć ludów” nowego wprowadzenia (Intro.tsx)",
+      "opis": "Iskra pękająca nad ciemnym światem (dziewięć kawałków i pył) oraz dziesięć obozów z ogniskami wokół Korony Świata. 1600x912 przycięte do 1600x900, JPEG 86. Iskra: druga wersja, edycja pierwszej (pierwsza miała łupinę kasztana, która zdradzała tajemnicę Iskry).",
+      "prompt": {
+        "iskra (1. wersja, skrót)": "Wide 16:9 storybook illustration for a fantasy board game, hand-painted in oils with visible brushwork, in the style of classic high-fantasy card art. The first moment of the world: high in a huge dark sky a great seed of golden-white light is breaking open while it falls; the light parts into nine large glowing pieces that fly apart with long soft trails, and countless tiny sparks drift down. The largest piece falls towards the highest mountain in the middle of the picture. Below lies a bare, cold, sleeping land without any plants.",
+        "iskra (edycja)": "Edit this painting. Keep the whole picture exactly as it is. Change only the object at the top centre: remove the brown nut shell completely and put in its place a round star of pure golden-white light that is just breaking apart, a bright soft core with a few jagged glowing cracks and small shining crystal splinters around it, fully inside the picture with some night sky above it.",
+        "dziesiec-ludow (skrót)": "Wide 16:9 storybook illustration for a fantasy board game, hand-painted in oils with visible brushwork, in the style of classic high-fantasy card art. Early spring evening. A single great mountain with a small colossal crystal tree on its summit, its leaves dim. Around the foot of the mountain, on ten separate hills, ten camps of ten different peoples have each lit exactly one campfire. (unicorn and birches; hide tents and wolf-like figures; bison and satyrs; dwarves by a rock gate; merfolk; skeleton guards by a burial mound; ice tents with a white lynx; silk pavilion and camels; giant mushrooms with beetles; a merchant wagon with foxes and badgers)"
+      },
+      "scenario_asset": {
+        "iskra (1. wersja)": "asset_cSTqqSA4zFXM1d1y66iANbNz",
+        "iskra": "asset_vKHrDV95HqPtGmDrwvJgU2h2",
+        "dziesiec-ludow": "asset_Bjeobrdp6xR95smtK8sAYqJH"
+      },
+      "narzedzie": "Scenario (plan płatny)",
+      "model": "GPT Image 2.5 Flare (model_openai-gpt-image-2-5-flare), jakość medium, 1600x912",
+      "data": "2026-12-24",
       "ai": true,
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
     },

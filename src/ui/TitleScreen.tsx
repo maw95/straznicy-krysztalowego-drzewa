@@ -8,7 +8,7 @@ import { Logo, useCoverArt } from './Logo';
 import { asset } from './common';
 import { autoFullscreen, enterFullscreen } from './fullscreen';
 import { firstTrack, music } from './music';
-import { introSeen, SLIDES, slideArt } from './Intro';
+import { introSeen, SLIDES } from './Intro';
 
 const KEY = 'skd-title-done';
 
@@ -34,7 +34,7 @@ function markDone() {
  * to load just loads again when it is needed.
  */
 function preloadNext() {
-  const images = introSeen() ? [] : SLIDES.map((s) => slideArt(s.id));
+  const images = introSeen() ? [] : SLIDES.map((s) => s.art);
   for (const src of images) new Image().src = asset(src);
   if (typeof fetch === 'function') fetch(asset(firstTrack('menu'))).catch(() => {});
 }
