@@ -1,4 +1,9 @@
-# AKTUALNIE (24.12.2026, noc): wszystkie propozycje audytu (B, U, X, G) wdrożone; niewypchnięte; autor kazał po skończeniu wyłączyć komputer
+# AKTUALNIE (24.12.2026, rano): wydane **3.12.0** (Pages, GitHub Release, pakiet silnika), serwer na silniku 3.12.0 z „Moje konto”
+Zrobione 24.12: serwer „Moje konto” wdrożony; remisy po limicie rund w Artefakcie i Podboju (NOTATKI sekcja 35); malowane ikony ogniska i wozu; PWA bez sieci po pierwszej wizycie; głośność muzyki; kadry i opisy frakcji.
+**Następne (w tej kolejności, polecenia autora z 24.12):** BACKLOG 118 (przebudowa wprowadzenia pod uniwersum), 119 (plan wydania na Steamie: forma, cena), 120 (kreator map graczy).
+**Czeka na autora:** `make podglad` (animacje), odsłuch muzyki nowych frakcji, prawdziwy telefon i PWA (103). **Otwarte:** Artefakt na Imperium, Przymierze ok. 64% (BACKLOG sekcja 5).
+
+# WCZEŚNIEJ (24.12.2026, noc): wszystkie propozycje audytu (B, U, X, G) wdrożone; niewypchnięte; autor kazał po skończeniu wyłączyć komputer
 Nic nie działa w tle. Wyniki pomiarów: `docs/AUDYT_2312.md` („Wyniki po wdrożeniu”).
 **Serwer (repo obok): zmiany NIEZATWIERDZONE i NIEWDROŻONE.** Adresy konta (`/auth/password`, `/auth/logout-all`, `/auth/delete`, plik `src/auth/account.ts`) i vitest 5 leżą w katalogu roboczym, 110 testów przechodzi. Automatyczna kontrola zablokowała commit + push + `make deploy`: trzeba zgody autora. **Do wdrożenia przed wydaniem gry**, bo okno „Moje konto” bez tych adresów pokaże błąd.
 **Czeka na autora:** zgoda na wdrożenie serwera, decyzja o remisach (Artefakt na Królestwie 37–40% gier, Podbój ok. 20%), ikony zastępcze ogniska i wozu (BACKLOG 2a), `make podglad`, próba na prawdziwym telefonie, wydanie.
