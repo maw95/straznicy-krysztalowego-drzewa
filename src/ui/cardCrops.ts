@@ -139,6 +139,7 @@ export const CARD_CROPS: Record<string, [number, number, number]> = {
   ravenSeer: [0.47, 0.28, 0.5],
   reefGolem: [0.529, 0.328, 0.615],
   roc: [0.56, 0.32, 0.65],
+  rootButterfly: [0.5, 0.484, 0.865],
   rootCaterpillar: [0.8, 0.52, 0.56],
   runeMatron: [0.371, 0.276, 0.51],
   salamander: [0.547, 0.5, 1.0],

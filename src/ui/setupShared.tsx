@@ -137,7 +137,7 @@ export const SEAT_TINT: Record<TeamId | FactionId | 'random', string> = {
   frost: 'linear-gradient(100deg, rgba(160, 196, 220, 0.62), rgba(58, 80, 96, 0.58))',
   // Wolna Kompania: rusty orange and leather.
   free: 'linear-gradient(100deg, rgba(150, 40, 72, 0.62), rgba(70, 16, 34, 0.58))',
-  // Imperium Piasków: sand and ochre with a touch of jade.
+  // Pustynne Cesarstwo: sand and ochre with a touch of jade.
   sands: 'linear-gradient(100deg, rgba(212, 178, 92, 0.62), rgba(110, 82, 40, 0.58))',
   // Rój Puszczy: umbra and moss with a glow of fireflies.
   swarm: 'linear-gradient(100deg, rgba(150, 132, 62, 0.62), rgba(70, 52, 34, 0.58))',
@@ -276,7 +276,7 @@ export const FACTION_BLURBS: Record<FactionId, string> = {
   clans: 'Żelazny Klan: krasnoludy, mechanizmy z brązu i bojowe niedźwiedzie. Stawiają mur tarcz i kują runy na jednostkach.',
   frost: 'Dwór Wiecznego Szronu: olbrzymy, wiedźmy zamieci, ryś i mamut. Ich ciosy zamrażają, a zamrożony traci aktywację.',
   free: 'Wolna Kompania: zwierzoludzie z lasów i rzek, trochę zbójnicy, trochę najemnicy. Zastawiają sidła i wchodzą od tyłu.',
-  sands: 'Imperium Piasków: oazy, karawany i kamienni strażnicy grobowców. Wojownik na wydmie bywa mirażem.',
+  sands: 'Pustynne Cesarstwo: oazy, karawany i kamienni strażnicy grobowców. Wojownik na wydmie bywa mirażem.',
   swarm: 'Rój Puszczy: grzybnia, chrząszcze i modliszki spod korzeni starego lasu. Jedna wola, wiele ciał.',
   tides: 'Bractwo Przypływu: trytony, syreny, kraboludy i żółwie z rafy. Wychodzą na ląd z przypływem i zabierają go ze sobą.',
 };
