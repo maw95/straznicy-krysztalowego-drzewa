@@ -1,6 +1,6 @@
-# AKTUALNIE (24.12.2026, wieczór): wprowadzenie z Bajdurką (118) i kreator map graczy (120) gotowe, niewypchnięte i niewydane
-**Uwaga przy wydaniu:** serwer (repo obok) ma już kod map graczy, ale wymaga silnika z `playerMaps.ts`: najpierw wydać grę, potem podbić silnik w serwerze i dopiero `make deploy`.
-**Czeka na autora:** obejrzenie wprowadzenia i kreatora map, decyzja o wydaniu; do tego lista z wpisu niżej. **Następne:** BACKLOG 119 (Steam).
+# AKTUALNIE (24.12.2026, wieczór): wydane **3.13.0** (Pages, GitHub Release, pakiet silnika), serwer na silniku 3.13.0 z mapami graczy
+Zrobione: wprowadzenie z Bajdurką (118), kreator map graczy (120), plan wydania na Steamie (119, `docs/PLAN_STEAM.md`; niewypchnięty, repozytorium jest publiczne).
+**Czeka na autora:** cztery decyzje z sekcji 11 planu Steam, ocena wprowadzenia i kreatora map; do tego lista z wpisu niżej.
 
 # AKTUALNIE (24.12.2026, rano): wydane **3.12.0** (Pages, GitHub Release, pakiet silnika), serwer na silniku 3.12.0 z „Moje konto”
 Zrobione 24.12: serwer „Moje konto” wdrożony; remisy po limicie rund w Artefakcie i Podboju (NOTATKI sekcja 35); malowane ikony ogniska i wozu; PWA bez sieci po pierwszej wizycie; głośność muzyki; kadry i opisy frakcji.
