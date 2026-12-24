@@ -4,6 +4,8 @@ import { register } from '../translate';
 register({
   "Aplikacja": "App",
   "Zainstaluj grę": "Install the game",
+  "Instalacja na telefonie: otwórz grę w Chrome, dotknij menu ⋮ i wybierz „Zainstaluj aplikację” albo „Dodaj do ekranu głównego”. Gra otworzy się wtedy na pełnym ekranie i będzie działać także bez internetu (przeciw komputerowi).":
+    "To install on a phone: open the game in Chrome, tap the ⋮ menu and choose “Install app” or “Add to Home screen”. The game then opens full screen and also works without the internet (against the computer).",
   "Instalacja na iPhonie: w Safari dotknij „Udostępnij”, potem „Dodaj do ekranu początkowego”. Gra otworzy się wtedy na pełnym ekranie i będzie działać także bez internetu (przeciw komputerowi).": "Installing on an iPhone: in Safari tap “Share”, then “Add to Home Screen”. The game then opens full screen and also works without the internet (against the computer).",
   "Brak ustawień stołu.": "The table has no settings.",
   "Coś poszło nie tak na serwerze.": "Something went wrong on the server.",

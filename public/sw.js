@@ -45,6 +45,31 @@ async function forgetChanged() {
   }
 }
 
+// The page tells what it had loaded before this worker took over (src/pwa.ts): without it the first visit would leave neither the page nor the code in the
+// caches, and the game installed on that visit would not open without the internet. The files come from the browser's own cache, so nothing is downloaded twice.
+self.addEventListener('message', (event) => {
+  if (event.data?.type === 'loaded' && Array.isArray(event.data.urls)) event.waitUntil(storeLoaded(event.data.urls));
+});
+
+async function storeLoaded(urls) {
+  const code = await caches.open(CACHE);
+  const assets = await caches.open(ASSETS);
+  await Promise.all(
+    urls.map(async (address) => {
+      const url = new URL(address, self.location.href);
+      if (url.origin !== self.location.origin || /\.(mp3|ogg|mp4|webm)$/.test(url.pathname)) return;
+      const cache = isCode(url) ? code : assets;
+      try {
+        if (await cache.match(url.href)) return;
+        const res = await fetch(url.href);
+        if (res.ok) await cache.put(url.href, res);
+      } catch {
+        // offline already, or no room left: the file is stored when it is next used
+      }
+    }),
+  );
+}
+
 const isCode = (url) => url.pathname.endsWith('/') || /\.(html|js|css|webmanifest)$/.test(url.pathname);
 
 self.addEventListener('fetch', (event) => {
@@ -65,7 +90,8 @@ async function networkFirst(req) {
     if (res.ok) keep(cache, req, res.clone());
     return res;
   } catch (error) {
-    const hit = (await cache.match(req)) || (req.mode === 'navigate' ? await cache.match('./') : undefined);
+    // ignoreVary: the same file whether the page or this worker asked for it.
+    const hit = (await cache.match(req, { ignoreVary: true })) || (req.mode === 'navigate' ? await cache.match('./') : undefined);
     if (hit) return hit;
     throw error;
   }
@@ -73,7 +99,7 @@ async function networkFirst(req) {
 
 async function cacheFirst(req) {
   const cache = await caches.open(ASSETS);
-  const hit = await cache.match(req);
+  const hit = await cache.match(req, { ignoreVary: true });
   if (hit) return hit;
   // Asked for anew, not from the browser's own cache: a file kept for good must be this release's one.
   const res = await fetch(req, { cache: 'no-cache' });
