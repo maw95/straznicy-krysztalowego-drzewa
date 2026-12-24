@@ -2012,12 +2012,14 @@
         "public/assets/ikony/mapa/fire.webp",
         "public/assets/ikony/mapa/wagon.webp"
       ],
-      "typ": "zastępcze ikony znalezisk Wyprawy: ognisko i porzucony wóz (do wymiany na malowane, BACKLOG 2a)",
-      "narzedzie": "rysunek wektorowy SVG napisany w kodzie, zrzut do WebP 128 px",
-      "model": "Claude (kod SVG)",
-      "data": "2026-12-23",
+      "typ": "okrągłe znaczniki znalezisk Wyprawy: ognisko i porzucony wóz",
+      "narzedzie": "Scenario (plan płatny)",
+      "model": "GPT Image 2.5 Flare, 1024x1024, jakość medium, tło przezroczyste, 3 CU za obraz; scripts/assets/icons_cut.py (128 px)",
+      "data": "2026-12-24",
       "ai": true,
-      "licencja": "własna praca, bez ograniczeń"
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem",
+      "prompt": "Szablon z wpisu ikony/mapa: 'Game map marker icon, a single round medallion emblem centered on a transparent background: ornate gold ring rim with fine filigree, a <deep dark orange | deep dark forest green> enamel disc inside, and in the centre <a cosy campfire burning brightly inside a ring of grey stones with a small black iron cauldron hanging over it | an abandoned wooden merchant's covered wagon with a torn cream canvas cover, big spoked wheels and a broken shaft>. Dark-fantasy hand-painted style like Heroes of Might and Magic III, rich painterly shading, slightly vivid colours, top-left lighting, bold simple silhouette readable at 48 px. No text.'",
+      "scenario_asset": "fire: asset_foDujycF7Agx8YdkXhHieTF8, wagon: asset_SpCuUQiAD5bx46jLT1woeHEd"
     },
     {
       "id": "ikony/mapa",
