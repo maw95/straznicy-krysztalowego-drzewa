@@ -8,7 +8,8 @@ import { downloadFile, fileName } from './download';
 import { ConfirmDialog, type Confirmation } from './gameDialogs';
 import { MiniMap } from './MapPicture';
 import { PLAN_NAMES } from './mapTools';
-import { deleteMap, listMaps, mapCode, mapFile, MAX_MAPS, readMap, saveMap, type StoredMap } from './playerMapStore';
+import { deleteAccountMap, savedToken } from '../online/api';
+import { deleteMap, listMaps, mapCode, mapFile, MAX_MAPS, readMap, saveMap, syncMaps, type StoredMap } from './playerMapStore';
 import { SIZE_CODES } from './setupShared';
 
 const FRESH: Array<[string, number, number]> = [['Mała', 9, 7], ['Średnia', 13, 9], ['Duża', 17, 11], ['Ogromna', 23, 13]];
@@ -110,6 +111,28 @@ export function MyMapsScreen({ onBack, onEdit, onPlay }: { onBack: () => void; o
   const [choosing, setChoosing] = useState(false);
   const [confirm, setConfirm] = useState<Confirmation | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [account] = useState(() => savedToken() !== null);
+  const [syncing, setSyncing] = useState(false);
+  const [synced, setSynced] = useState<string | null>(null);
+  const sync = async () => {
+    setSyncing(true);
+    setSynced(null);
+    setError(null);
+    try {
+      const { sent, taken, noRoom } = await syncMaps();
+      setSynced(`Wysłane na konto: ${sent}. Pobrane z konta: ${taken}.`);
+      if (noRoom) setError(`Nie wszystkie mapy z konta się zmieściły: możesz mieć najwyżej ${MAX_MAPS} map.`);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Serwer gry odpowiedział błędem.');
+    }
+    setMaps(listMaps());
+    setSyncing(false);
+  };
+  const remove = (key: string) => {
+    deleteMap(key);
+    setMaps(listMaps());
+    if (account) void deleteAccountMap(key).catch(() => setError('Mapa jest usunięta z tej przeglądarki, ale nie z konta (brak połączenia z serwerem). Po synchronizacji wróci: usuń ją wtedy jeszcze raz.'));
+  };
   const add = (map: PlayerMap): StoredMap | null => {
     const entry = saveMap(map);
     setError(entry ? null : maps.length >= MAX_MAPS ? `Możesz mieć najwyżej ${MAX_MAPS} map. Usuń którąś, żeby zrobić miejsce.` : 'Przeglądarka nie zapisała mapy (brak miejsca albo tryb prywatny).');
@@ -122,6 +145,7 @@ export function MyMapsScreen({ onBack, onEdit, onPlay }: { onBack: () => void; o
       <div className="my-map-buttons" style={{ justifyContent: 'center' }}>
         <button className="btn prim btn-wide" onClick={() => setChoosing(!choosing)} aria-expanded={choosing} data-map-new>Nowa mapa</button>
         <button className="btn plate parch btn-wide" onClick={() => setImporting(true)} data-map-import>Wczytaj mapę</button>
+        {account && <button className="btn plate parch btn-wide" disabled={syncing} onClick={() => void sync()} data-map-sync>{syncing ? 'Synchronizuję…' : 'Synchronizuj z kontem'}</button>}
       </div>
       {choosing && (
         <div className="my-map-buttons" style={{ justifyContent: 'center' }} data-new-sizes>
@@ -131,6 +155,7 @@ export function MyMapsScreen({ onBack, onEdit, onPlay }: { onBack: () => void; o
         </div>
       )}
       {error && <p role="alert" className="map-problem error" style={{ textAlign: 'center' }}>{error}</p>}
+      {synced && <p role="status" className="map-note" style={{ textAlign: 'center' }} data-sync-note>{synced}</p>}
       <div className="my-maps" data-wizard-page="maps">
         {maps.map((entry) => (
           <MapRow
@@ -140,12 +165,12 @@ export function MyMapsScreen({ onBack, onEdit, onPlay }: { onBack: () => void; o
             onPlay={() => onPlay(entry.map)}
             onShare={() => setShare(entry.map)}
             onCopy={() => add({ ...entry.map, name: `${entry.map.name.slice(0, 31)} (kopia)` })}
-            onDelete={() => setConfirm({ text: `Usunąć mapę „${entry.map.name}”? Nie da się tego cofnąć.`, yes: 'Usuń', onYes: () => { deleteMap(entry.key); setMaps(listMaps()); } })}
+            onDelete={() => setConfirm({ text: `Usunąć mapę „${entry.map.name}”? Nie da się tego cofnąć.`, yes: 'Usuń', onYes: () => remove(entry.key) })}
           />
         ))}
       </div>
       {!maps.length && <div className="map-note" style={{ textAlign: 'center' }}>Nie masz jeszcze żadnej mapy. Narysuj własną albo wczytaj mapę od kogoś.</div>}
-      <div className="map-note" style={{ textAlign: 'center' }}>Mapy są zapisane w tej przeglądarce. Kod albo plik przeniesie je na inne urządzenie.</div>
+      <div className="map-note" style={{ textAlign: 'center' }}>{account ? 'Mapy są zapisane w tej przeglądarce. „Synchronizuj z kontem” wymienia je z twoim kontem; z dwóch wersji mapy zostaje nowsza.' : 'Mapy są zapisane w tej przeglądarce. Na inne urządzenie przeniesiesz je kodem albo plikiem, a po zalogowaniu się także przez konto.'}</div>
       <div style={{ display: 'flex', justifyContent: 'center' }}><button className="btn plate parch wizard-nav" onClick={onBack} data-maps-back>← Wstecz</button></div>
       <ShareDialog map={share} onClose={() => setShare(null)} />
       <ImportDialog open={importing} onClose={() => setImporting(false)} onMap={(map) => { setImporting(false); add(map); }} />

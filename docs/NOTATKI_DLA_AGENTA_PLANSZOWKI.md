@@ -945,3 +945,4 @@ Tylko Potyczka cyfrowa online, co najmniej dwie strony z człowiekiem, bez fabu�
 - **Granice:** 5–25 kolumn, 5–15 rzędów, najwyżej 90 obiektów, dwie bazy, więc najwyżej dwie frakcje; opowieść tylko na początek gry (inne wyzwalacze zostają dla kampanii).
 - **Bez rankingu:** autor mapy mógłby ułożyć ją pod siebie.
 - Próba: 20 partii botów Normalny, parami na tym samym ziarnie z zamianą frakcji; o przewadze mówi dopiero od różnicy 10 partii (15 do 5), bo mniejsza często zdarza się przypadkiem.
+- **Online:** serwer sam sprawdza mapę; rozmieszczenie obiektów widzi tylko właściciel stołu w poczekalni, w trakcie gry stan go nie zawiera. **Konto:** ręczna synchronizacja, wygrywa nowsza wersja, najwyżej 50 map.

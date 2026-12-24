@@ -599,7 +599,7 @@ The scenarios unlock one after another: a win opens the next. You set the **diff
 ## Map editor
 @words: map editor, own map, my maps, editor, drawing a map, brush, mirror, symmetry, map code, sharing, map file, trial with bots, settlement, mine, guards
 
-In the menu choose **New game**, then **My maps**. Here you draw your own map, load a map from somebody and play on any of them. A map is kept by itself after every change, in this browser (50 maps at most).
+In the menu choose **New game**, then **My maps**. Here you draw your own map, load a map from somebody and play on any of them. A map is kept by itself after every change, in this browser (50 maps at most). When you are logged in, **Sync with the account** exchanges the maps with your account, so you have them on every device: of two versions of the same map the newer one stays. Deleting a map deletes it from the account too, but a device that still has it will send it again when it syncs.
 
 ### Drawing
 - **Terrain:** random (different in every game), easy (1 movement point), hard (2 points), obstacle, water, bridge and **Off the map**, which cuts out any shape. The **Wide brush** paints seven hexes at once.
@@ -613,7 +613,7 @@ In the menu choose **New game**, then **My maps**. Here you draw your own map, l
 On the right (on a phone: the **Details and test** page) you write the name, a description and a story for the start of the game, and choose the level and the goal. Objects this level does not have are dimmed. Below, the game tells you at once what has to be put right, for example that guards close the only way, and warns when one side clearly has it better. **Run the trial** plays 20 quick bot games and shows how many times each base won.
 
 ### Playing and sharing
-**Play** leads straight to the seats, with the map's level and goal. In the new game wizard the map is under the **My map** button, and there you choose the level and the goal yourself. **Share** gives a code to paste and a file; the other person loads them with the **Load a map** button. You can play on such a map at an online table too, but games on players' maps do not count for the ranking.
+**Play** leads straight to the seats, with the map's level and goal. In the new game wizard the map is under the **My map** button, and there you choose the level and the goal yourself. **Share** gives a code to paste and a file; the other person loads them with the **Load a map** button. You can play on such a map at an online table too, but games on players' maps do not count for the ranking, neither online nor on one computer. At an online table only its owner knows where the objects are.
 
 ## The novel and the Chronicle
 @words: novel, chronicle, story, world, history, peoples, characters, places, creatures, world map, crown of the world, quotes, lines, bubbles, discovering, lore, relic, pdf

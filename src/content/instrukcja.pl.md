@@ -599,7 +599,7 @@ Scenariusze odblokowują się po kolei: wygrana otwiera następny. **Trudność*
 ## Kreator map
 @słowa: kreator map, własna mapa, moje mapy, edytor, rysowanie mapy, pędzel, lustro, symetria, kod mapy, udostępnianie, plik mapy, próba z botami, osada, kopalnia, strażnicy
 
-W menu wybierz **Nowa gra**, a potem **Moje mapy**. Tu narysujesz własną mapę, wczytasz mapę od kogoś i zagrasz na każdej z nich. Mapa zapisuje się sama po każdej zmianie, w tej przeglądarce (najwyżej 50 map).
+W menu wybierz **Nowa gra**, a potem **Moje mapy**. Tu narysujesz własną mapę, wczytasz mapę od kogoś i zagrasz na każdej z nich. Mapa zapisuje się sama po każdej zmianie, w tej przeglądarce (najwyżej 50 map). Gdy jesteś zalogowany, **Synchronizuj z kontem** wymienia mapy z twoim kontem i dzięki temu masz je na każdym urządzeniu: z dwóch wersji tej samej mapy zostaje nowsza. Usunięcie mapy kasuje ją także z konta, ale urządzenie, na którym jeszcze jest, wyśle ją przy synchronizacji znowu.
 
 ### Rysowanie
 - **Teren:** losowy (inny w każdej partii), łatwy (1 punkt ruchu), trudny (2 punkty), przeszkoda, woda, most i **Poza mapą**, którym wytniesz dowolny kształt. **Gruby pędzel** maluje siedem pól naraz.
@@ -613,7 +613,7 @@ W menu wybierz **Nowa gra**, a potem **Moje mapy**. Tu narysujesz własną mapę
 Po prawej (na telefonie: strona **Opis i test**) wpisujesz nazwę, opis i opowieść na początek gry oraz wybierasz poziom i cel. Obiekty, których ten poziom nie ma, są przygaszone. Pod spodem gra na bieżąco mówi, co trzeba poprawić, na przykład że strażnicy zamykają jedyną drogę, i ostrzega, gdy jedna strona ma wyraźnie lepiej. **Rozegraj próbę** puszcza 20 szybkich partii botów i pokazuje, ile razy wygrała każda baza.
 
 ### Gra i udostępnianie
-**Zagraj** prowadzi prosto do miejsc przy stole, z poziomem i celem mapy. W kreatorze nowej gry mapę znajdziesz pod przyciskiem **Moja mapa**, wtedy poziom i cel wybierasz sam. **Udostępnij** daje kod do wklejenia i plik; druga osoba wczytuje je przyciskiem **Wczytaj mapę**. Na takiej mapie zagrasz też przy stole online, ale partie na mapach graczy nie liczą się do rankingu.
+**Zagraj** prowadzi prosto do miejsc przy stole, z poziomem i celem mapy. W kreatorze nowej gry mapę znajdziesz pod przyciskiem **Moja mapa**, wtedy poziom i cel wybierasz sam. **Udostępnij** daje kod do wklejenia i plik; druga osoba wczytuje je przyciskiem **Wczytaj mapę**. Na takiej mapie zagrasz też przy stole online, ale partie na mapach graczy nie liczą się do rankingu, ani online, ani na jednym komputerze. Przy stole online rozmieszczenie obiektów zna tylko właściciel stołu.
 
 ## Powieść i Kronika
 @słowa: powieść, kronika, fabuła, świat, historia, ludy, postacie, miejsca, istoty, mapa świata, korona świata, cytaty, kwestie, dymki, odkrywanie, lore, relikt, pdf

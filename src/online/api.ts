@@ -157,7 +157,12 @@ function saveToken(token: string | null) {
 }
 
 /** A refusal from the server, with its Polish message. */
-export class ServerError extends Error {}
+export class ServerError extends Error {
+  /** `status`: the HTTP answer's, missing when there was none. */
+  constructor(message: string, readonly status?: number) {
+    super(message);
+  }
+}
 
 /** An abort signal after `ms` (undefined in an old browser that has none: the request then waits as before). */
 const timeout = (ms: number): AbortSignal | undefined => (typeof AbortSignal !== 'undefined' && 'timeout' in AbortSignal ? AbortSignal.timeout(ms) : undefined);
@@ -170,7 +175,7 @@ async function request<T>(path: string, init: RequestInit = {}, ms = REQUEST_MS)
     throw new ServerError('Brak połączenia z serwerem gry. Spróbuj za chwilę.');
   }
   const body = response.status === 204 ? null : await response.json().catch(() => null);
-  if (!response.ok) throw new ServerError(body?.error?.message ?? 'Serwer gry odpowiedział błędem.');
+  if (!response.ok) throw new ServerError(body?.error?.message ?? 'Serwer gry odpowiedział błędem.', response.status);
   return body as T;
 }
 
@@ -495,6 +500,35 @@ function chime() {
     // No audio (or not allowed yet): the invitation still shows.
   }
 }
+
+// ------------------------------------------------------------------ the player's own maps on the account
+
+export interface AccountMap {
+  key: string;
+  /** When it was last changed (ms since epoch). */
+  at: number;
+  map: unknown;
+}
+
+const asPlayer = (init: RequestInit = {}): RequestInit => {
+  const token = savedToken();
+  if (!token) throw new ServerError('Nie jesteś zalogowany.');
+  return { ...init, headers: { authorization: `Bearer ${token}` } };
+};
+
+export async function accountMaps(): Promise<AccountMap[]> {
+  try {
+    return (await request<{ maps: AccountMap[] }>('/maps', asPlayer())).maps;
+  } catch (e) {
+    // A server from before the map editor.
+    if (e instanceof ServerError && e.status === 404) throw new ServerError('Serwer gry nie przyjmuje jeszcze map. Spróbuj po jego aktualizacji.', 404);
+    throw e;
+  }
+}
+
+export const putAccountMap = ({ key, at, map }: AccountMap): Promise<null> => request(`/maps/${encodeURIComponent(key)}`, asPlayer({ method: 'PUT', body: JSON.stringify({ at, map }) }));
+
+export const deleteAccountMap = (key: string): Promise<null> => request(`/maps/${encodeURIComponent(key)}`, asPlayer({ method: 'DELETE' }));
 
 // ------------------------------------------------------------------ ranking
 

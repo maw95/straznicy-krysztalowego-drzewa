@@ -1,6 +1,9 @@
+# AKTUALNIE (24.12.2026, wieczór): wprowadzenie z Bajdurką (118) i kreator map graczy (120) gotowe, niewypchnięte i niewydane
+**Uwaga przy wydaniu:** serwer (repo obok) ma już kod map graczy, ale wymaga silnika z `playerMaps.ts`: najpierw wydać grę, potem podbić silnik w serwerze i dopiero `make deploy`.
+**Czeka na autora:** obejrzenie wprowadzenia i kreatora map, decyzja o wydaniu; do tego lista z wpisu niżej. **Następne:** BACKLOG 119 (Steam).
+
 # AKTUALNIE (24.12.2026, rano): wydane **3.12.0** (Pages, GitHub Release, pakiet silnika), serwer na silniku 3.12.0 z „Moje konto”
 Zrobione 24.12: serwer „Moje konto” wdrożony; remisy po limicie rund w Artefakcie i Podboju (NOTATKI sekcja 35); malowane ikony ogniska i wozu; PWA bez sieci po pierwszej wizycie; głośność muzyki; kadry i opisy frakcji.
-**Następne (w tej kolejności, polecenia autora z 24.12):** BACKLOG 118 (przebudowa wprowadzenia pod uniwersum), 119 (plan wydania na Steamie: forma, cena), 120 (kreator map graczy).
 **Czeka na autora:** `make podglad` (animacje), odsłuch muzyki nowych frakcji, prawdziwy telefon i PWA (103). **Otwarte:** Artefakt na Imperium, Przymierze ok. 64% (BACKLOG sekcja 5).
 
 # WCZEŚNIEJ (24.12.2026, noc): wszystkie propozycje audytu (B, U, X, G) wdrożone; niewypchnięte; autor kazał po skończeniu wyłączyć komputer

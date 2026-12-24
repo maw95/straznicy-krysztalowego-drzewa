@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { act, fireEvent, render, waitFor } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { blankMap } from '../src/engine/playerMaps';
 import { App } from '../src/ui/App';
 import { listMaps, mapCode, saveMap } from '../src/ui/playerMapStore';
@@ -89,5 +89,34 @@ describe('"Moje mapy"', () => {
     await press(button(c, 'Rozpocznij grę'));
     await wait();
     expect(c.querySelector('.setup-screen')).toBeNull();
+  });
+
+  it('syncs with the account: the newer copy stays on both sides, a deleted map goes from the account too', async () => {
+    const at = (name: string, when: number) => ({ at: when, map: { ...blankMap(9, 7), name } });
+    localStorage.setItem('skd-player-maps', JSON.stringify([{ key: 'a', ...at('A nowa', 200) }, { key: 'b', ...at('B stara', 100) }, { key: 'c', ...at('C tylko tu', 50) }]));
+    const account = new Map<string, { at: number; map: unknown }>([['a', at('A stara', 100)], ['b', at('B nowa', 300)], ['d', at('D z konta', 10)]]);
+    localStorage.setItem('skd-online-token', 't');
+    vi.stubGlobal('fetch', async (url: string, init: RequestInit = {}) => {
+      const key = String(url).match(/\/maps\/(\w+)$/)?.[1];
+      if (key && init.method === 'PUT') account.set(key, JSON.parse(String(init.body)));
+      else if (key && init.method === 'DELETE') account.delete(key);
+      else if (String(url).endsWith('/maps')) return new Response(JSON.stringify({ maps: [...account].map(([k, m]) => ({ key: k, ...m })) }));
+      else return new Response('{}', { status: 404 });
+      return new Response(null, { status: 204 });
+    });
+    try {
+      const c = await openMaps();
+      await press(c.querySelector('[data-map-sync]'));
+      await waitFor(() => expect(c.querySelector('[data-sync-note]')!.textContent).toBe('Wysłane na konto: 2. Pobrane z konta: 2.'));
+      const names = (list: Array<{ map: unknown }>) => list.map((m) => (m.map as { name: string }).name).sort();
+      expect(names(listMaps())).toEqual(['A nowa', 'B nowa', 'C tylko tu', 'D z konta']);
+      expect(names([...account.values()])).toEqual(['A nowa', 'B nowa', 'C tylko tu', 'D z konta']);
+      await press([...c.querySelectorAll('[data-my-map]')].find((r) => r.textContent?.includes('B nowa'))!.querySelector('[data-map-delete]'));
+      await press([...document.querySelectorAll('.overlay button.prim')].find((b) => b.textContent?.includes('Usuń')));
+      await waitFor(() => expect(account.has('b')).toBe(false));
+      expect(listMaps()).toHaveLength(3);
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });

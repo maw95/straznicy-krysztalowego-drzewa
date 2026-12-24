@@ -1,6 +1,7 @@
 // The player's own maps in this browser, and how they travel: a file, or a code to paste (the map packed and written as text).
 
 import { parsePlayerMap, type PlayerMap } from '../engine/playerMaps';
+import { accountMaps, putAccountMap } from '../online/api';
 import { store } from './storage';
 
 const KEY = 'skd-player-maps';
@@ -37,6 +38,38 @@ export function saveMap(map: PlayerMap, key: string = newKey()): StoredMap | nul
 }
 
 export const deleteMap = (key: string): void => void store(KEY, JSON.stringify(listMaps().filter((s) => s.key !== key)));
+
+// ------------------------------------------------------------------ the account
+
+/** Both ways between this browser and the account: a map missing on one side is copied there, and of two copies the one changed later stays. */
+export async function syncMaps(): Promise<{ sent: number; taken: number; noRoom: boolean }> {
+  const theirs = new Map((await accountMaps()).map((m) => [m.key, m]));
+  const mine = listMaps();
+  let sent = 0;
+  for (const m of mine) {
+    const other = theirs.get(m.key);
+    if (other && other.at >= m.at) continue;
+    await putAccountMap(m);
+    sent++;
+  }
+  // The store is read again: sending took a while, and another tab may have changed something.
+  const now = new Map(listMaps().map((m) => [m.key, m]));
+  let taken = 0;
+  let noRoom = false;
+  for (const { key, at, map: raw } of theirs.values()) {
+    const here = now.get(key);
+    const map = parsePlayerMap(raw);
+    if (typeof map === 'string' || (here && here.at >= at)) continue;
+    if (!here && now.size >= MAX_MAPS) {
+      noRoom = true;
+      continue;
+    }
+    now.set(key, { key, at, map });
+    taken++;
+  }
+  if (taken && !store(KEY, JSON.stringify([...now.values()]))) throw new Error('Przeglądarka nie zapisała map (brak miejsca albo tryb prywatny).');
+  return { sent, taken, noRoom };
+}
 
 // ------------------------------------------------------------------ files and codes
 
