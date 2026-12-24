@@ -4,6 +4,14 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Artefakt i Podbój rzadziej kończą się remisem. Gdy minie limit rund, w Artefakcie wygrywa strona, która dłużej go niosła, a w Podboju ta, która trzyma więcej osad na ziemi wroga (przy równej liczbie: która trzymała je dłużej).":
+    "Artifact and Conquest end in a draw less often. When the round limit passes, in Artifact the side that carried it longer wins, and in Conquest the side holding more settlements on the enemy's land (when level: the one that held them longer).",
+  "Ognisko i porzucony wóz na mapie Wyprawy mają malowane ikony, takie jak skrzynie i skarby.":
+    "The campfire and the abandoned wagon on the Expedition map have painted icons, like the chests and the treasures.",
+  "Gra zainstalowana na telefonie otwiera się bez internetu już po pierwszej wizycie (dotąd potrzebna była druga), a w Opcjach na Androidzie jest wskazówka, jak ją zainstalować, gdy przeglądarka sama tego nie proponuje.":
+    "The game installed on a phone opens without the internet after the very first visit (it used to need a second one), and the Options on Android say how to install it when the browser does not offer it itself.",
+  "Muzyka w bitwach i walkach ze strażnikami ma wyrównaną głośność: utwory nie są już raz ciszej, raz głośniej.":
+    "The music of battles and guardian fights has an even loudness: the tracks are no longer now quieter, now louder.",
   "Siła frakcji w Potyczce wyrównana na nowo na każdym poziomie od Wyprawy do Imperium (każda wygrywa ok. 47–53% gier), bo częstsze bitwy wzmocniły silniejsze armie.":
     "Faction strength in a Skirmish balanced again on every level from Expedition to Empire (each wins about 47–53% of games), because more frequent battles favoured the stronger armies.",
   "Punkty kontrolne: punkt środkowy daje trzymającej go stronie co rundę 1 PD (od Osady także 1 złoto), na punktach nie stoją już strażnicy, a boty walczą o nie do końca. Starć między stronami jest znacznie więcej.":

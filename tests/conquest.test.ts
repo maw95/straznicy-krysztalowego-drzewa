@@ -44,19 +44,21 @@ describe('goal: conquest', () => {
     expect(s.winner).toBe('dawn');
   });
 
-  it('at the round limit goes to the side holding most of the enemy land, else a draw', () => {
-    const limit = (owned: number): GameState => {
-      let s = game();
-      const targets = conquestTargets(s, 'dawn');
-      for (const id of targets.slice(0, owned)) s.kingdom!.settlements[id].owner = 'dawn';
+  it('at the round limit goes to the side holding more of the enemy land, then to the one that held it longer, else a draw', () => {
+    const limit = (dawn: number, horde: number, earlier: Partial<Record<'dawn' | 'horde', number>> = {}): GameState => {
+      const s = game();
+      conquestTargets(s, 'dawn').slice(0, dawn).forEach((id) => (s.kingdom!.settlements[id].owner = 'dawn'));
+      conquestTargets(s, 'horde').slice(0, horde).forEach((id) => (s.kingdom!.settlements[id].owner = 'horde'));
+      s.conquest = { held: earlier };
       s.round = s.roundLimit;
-      s = endRound(s);
-      expect(s.phase).toBe('over');
-      return s;
+      const end = endRound(s);
+      expect(end.phase).toBe('over');
+      return end;
     };
-    const n = conquestTargets(game(), 'dawn').length;
-    expect(limit(Math.floor(n / 2) + 1 > n - 1 ? n - 1 : Math.floor(n / 2) + 1).winner).toBe(n >= 3 ? 'dawn' : null);
-    expect(limit(0).winner).toBe(null);
+    expect(limit(1, 0).winner).toBe('dawn');
+    expect(limit(0, 1, { dawn: 9 }).winner).toBe('horde');
+    expect(limit(0, 0, { dawn: 1, horde: 3 }).winner).toBe('horde');
+    expect(limit(0, 0).winner).toBe(null);
   });
 
   it('bots play it to the end in coop and against each other', () => {

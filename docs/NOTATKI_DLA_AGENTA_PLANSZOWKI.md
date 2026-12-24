@@ -930,3 +930,9 @@ Tylko Potyczka cyfrowa online, co najmniej dwie strony z człowiekiem, bez fabu�
 - **Znaleziska Wyprawy (G4):** ogniska, porzucone wozy i skrzynie pod strażą (opis w ZASADY_CYFROWE.md).
 - **Pomiar, mapa średnia (prostokąt), Punkty kontrolne, gry bez starcia stron, przed → po:** Wyprawa 77 → 40%, Osada 76 → 58%, Księstwo 76 → 48%, Królestwo 45 → 28% (40–60 gier na poziom).
 - **Wykup bohatera (G2):** bez zmian zasad. Wykup za pół ceny: zwycięzca pierwszej bitwy wygrywa grę w 74% zamiast 77% partii (Podbój, Królestwo, po 70 gier), czyli w granicach szumu.
+
+## 35. Limit rund w Artefakcie i Podboju (24.12.2026, polecenie autora „zajmij się remisami”, tylko wersja cyfrowa)
+- **Artefakt:** po limicie rund wygrywa strona, której bohater niósł Artefakt na koniec większej liczby rund (`state.artifact.held`); remis tylko po równo. Kooperacja bez zmian (przegrana graczy).
+- **Podbój:** po limicie wygrywa strona trzymająca więcej osad na ziemi wroga (dotąd potrzebna była ponad połowa); przy równej liczbie decyduje suma osad z końca każdej rundy (`state.conquest.held`).
+- **Dlaczego nie dłuższy limit:** w ok. 2/3 zremisowanych gier o Artefakt ktoś w chwili końca go niósł, a pomiar z 2.12 pokazał, że dłuższy limit zmniejsza remisy tylko o 1–4 pkt.
+- **Pomiar (100 tych samych gier botów na komórkę), remisy przed → po:** Artefakt Królestwo 27/24 → 4/1% (mapa średnia/długa), Imperium 24/12 → 2/1%, Księstwo 17/6 → 4/0%; Podbój Królestwo 17/18 → 8/6%, Imperium 5/12 → 2/4%, Księstwo 12/9 → 5/1%. Reszta to gry, w których nikt niczego nie zdobył.

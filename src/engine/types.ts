@@ -901,7 +901,10 @@ export interface GameState {
   survival?: { rounds: number; waves: number };
   /** Objective 'boss': the lair in the middle of the map, the Boss's Życie left (it keeps the wounds between fights) and who struck the last blow. */
   /** Objective 'artifact': the artifact is the crystal 'artifact' (free on a hex or in a hero's hands); this counts the times it changed hands. */
-  artifact?: { start: HexKey; handovers: number };
+  /** Objective 'artifact': where it lay at the start, how often it was picked up, and for how many round ends each side has carried it (missing in older saves). */
+  artifact?: { start: HexKey; handovers: number; held?: Partial<Record<TeamId, number>> };
+  /** Objective 'conquest': the settlements each side held on the enemy's land, summed over the rounds (missing in older saves). */
+  conquest?: { held: Partial<Record<TeamId, number>> };
   /** Simultaneous turns (simul.ts, only with `rules.simTurns`): which sides have been able to meet, the groups of this round and how the round is split. Missing = the turns go one after another. */
   sim?: SimState;
   boss?: { at: HexKey; guardian: string; hp: number; maxHp: number; slain: TeamId | null; hits: Record<TeamId, number> };

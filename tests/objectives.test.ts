@@ -312,6 +312,25 @@ describe('objective artifact (digital ruleset)', () => {
     expect(s.winner).toBe('dawn');
   });
 
+  it('at the round limit a rivalry goes to the side that carried it for more rounds; level is a draw, in coop the players lose', () => {
+    const carried = (mode: 'pvp' | 'coop', held?: Partial<Record<'dawn' | 'horde', number>>) => {
+      const s = art({ mode, ...(mode === 'pvp' ? { seats: pvpSeats('goldDragon', 'werewolfLord') } : {}) });
+      if (held) s.artifact!.held = held;
+      OBJECTIVES.artifact.onRoundLimit(s);
+      return s.winner;
+    };
+    expect(carried('pvp', { horde: 2 })).toBe('horde');
+    expect(carried('pvp', { dawn: 5, horde: 2 })).toBe('dawn');
+    expect(carried('pvp', { dawn: 2, horde: 2 })).toBe(null);
+    expect(carried('pvp')).toBe(null);
+    expect(carried('coop', { dawn: 5 })).toBe('horde');
+    const s = art({ mode: 'pvp', seats: pvpSeats('goldDragon', 'werewolfLord') });
+    Object.values(s.heroes).find((h) => h.faction === 'horde')!.crystals.push('artifact');
+    OBJECTIVES.artifact.onRoundEnd(s);
+    OBJECTIVES.artifact.onRoundEnd(s);
+    expect(s.artifact!.held).toEqual({ horde: 2 });
+  });
+
   it('bots play it to the end on every shape; the artifact is never lost', () => {
     for (const shape of [undefined, 'rectangle', 'ring'] as const) {
       const s = playOut(art({ seed: 6 }, shape));

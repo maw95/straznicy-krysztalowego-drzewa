@@ -6,6 +6,10 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Artefakt i Podbój rzadziej kończą się remisem. Gdy minie limit rund, w Artefakcie wygrywa strona, która dłużej go niosła, a w Podboju ta, która trzyma więcej osad na ziemi wroga (przy równej liczbie: która trzymała je dłużej).
+- Ognisko i porzucony wóz na mapie Wyprawy mają malowane ikony, takie jak skrzynie i skarby.
+- Gra zainstalowana na telefonie otwiera się bez internetu już po pierwszej wizycie (dotąd potrzebna była druga), a w Opcjach na Androidzie jest wskazówka, jak ją zainstalować, gdy przeglądarka sama tego nie proponuje.
+- Muzyka w bitwach i walkach ze strażnikami ma wyrównaną głośność: utwory nie są już raz ciszej, raz głośniej.
 - Siła frakcji w Potyczce wyrównana na nowo na każdym poziomie od Wyprawy do Imperium (każda wygrywa ok. 47–53% gier), bo częstsze bitwy wzmocniły silniejsze armie.
 - Punkty kontrolne: punkt środkowy daje trzymającej go stronie co rundę 1 PD (od Osady także 1 złoto), na punktach nie stoją już strażnicy, a boty walczą o nie do końca. Starć między stronami jest znacznie więcej.
 - Wyprawa: na mapie są nowe znaleziska: ognisko (+1 PD), porzucony wóz ze skarbem i skrzynie pilnowane przez strażników.

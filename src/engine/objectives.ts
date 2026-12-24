@@ -96,9 +96,13 @@ export function bestTeam(scores: Partial<Record<TeamId, number>>, teams: readonl
 /** The third and the fourth team get a number, so two teams of one race can be told apart. */
 const TEAM_MARK: Partial<Record<TeamId, string>> = { third: ' (3)', fourth: ' (4)' };
 const teamShort = (state: GameState, t: TeamId) => `${FACTION_PACKS[raceOf(state, t)].short}${TEAM_MARK[t] ?? ''}`;
-const teamOf = (state: GameState, t: TeamId) => `${FACTION_PACKS[raceOf(state, t)].genitive}${TEAM_MARK[t] ?? ''}`;
 /** The score of the sides; a training has no computer player, so a side without a hero is not listed there. */
 const scoreLine = (state: GameState, n: Record<TeamId, number>, sep: string) => teamsOf(state).filter((t) => !state.setup.training || Object.values(state.heroes).some((h) => h.faction === t)).map((t) => `${teamShort(state, t)} ${n[t]}`).join(sep);
+
+/** Adds to a side's count of rounds (the goals that ask at the round limit who held something for longer). */
+const addHeld = (held: Partial<Record<TeamId, number>>, team: TeamId, n: number) => (held[team] = (held[team] ?? 0) + n);
+/** The counts from the highest, as in "5 : 2". */
+const heldScore = (state: GameState, held: Partial<Record<TeamId, number>>) => teamsOf(state).map((t) => held[t] ?? 0).sort((a, b) => b - a).join(' : ');
 
 // ------------------------------------------------------------------ control points
 
@@ -532,19 +536,27 @@ const artifact: Objective = {
     const h = artifactCarrier(state);
     if (h && state.tiles[h.pos].home === h.faction) finish(state, h.faction, `${FACTION_NAMES[raceOf(state, h.faction)]} zaniosło Artefakt do swojej bazy.`);
   },
-  onRoundEnd() {
+  onRoundEnd(state) {
+    const h = artifactCarrier(state);
+    if (h) addHeld((state.artifact!.held ??= {}), h.faction, 1);
     return false;
   },
   onRoundLimit(state) {
-    // PvP: nobody carried the Artifact home, a draw; in coop the players lose.
-    if (state.setup.mode !== 'coop') finishDraw(state, 'Upłynął limit rund: nikt nie zaniósł Artefaktu do bazy.');
-    else finish(state, 'horde', 'Upłynął limit rund: nikt nie zaniósł Artefaktu do bazy.');
+    // PvP: nobody carried the Artifact home, so the side that carried it for more rounds wins (level: a draw); in coop the players lose.
+    if (state.setup.mode !== 'coop') {
+      const held = state.artifact!.held ?? {};
+      const best = bestTeam(held, teamsOf(state));
+      if (best) finish(state, best, `Upłynął limit rund: ${teamShort(state, best)} ${FACTION_PACKS[raceOf(state, best)].lead} Artefakt (rundy: ${heldScore(state, held)}).`);
+      else finishDraw(state, 'Upłynął limit rund: nikt nie niósł Artefaktu dłużej od innych.');
+    } else finish(state, 'horde', 'Upłynął limit rund: nikt nie zaniósł Artefaktu do bazy.');
   },
   progress(state) {
     const h = artifactCarrier(state);
     return [
       { label: 'Artefakt', value: h ? `niesie ${UNITS[h.id].name}` : 'leży na mapie', tone: h?.faction },
-      { label: 'Zmiany właściciela', value: `${state.artifact!.handovers}` },
+      state.setup.mode === 'coop'
+        ? { label: 'Zmiany właściciela', value: `${state.artifact!.handovers}` }
+        : { label: 'Rundy z Artefaktem', value: scoreLine(state, byTeam(teamsOf(state), (t) => state.artifact!.held?.[t] ?? 0), ' · ') },
     ];
   },
 };
@@ -570,6 +582,8 @@ const conquest: Objective = {
   checkVictory() {},
   onRoundEnd(state) {
     if (!state.kingdom) return false;
+    const held = (state.conquest ??= { held: {} }).held;
+    for (const side of teamsOf(state)) addHeld(held, side, conquestHeld(state, side));
     for (const side of teamsOf(state)) {
       const need = conquestTargets(state, side).length;
       if (need > 0 && conquestHeld(state, side) === need) {
@@ -580,16 +594,18 @@ const conquest: Objective = {
     return false;
   },
   onRoundLimit(state) {
-    // Time is up: a side that holds most of the enemy's land (more than half of its settlements) has won the war, unless the enemy did the same;
-    // otherwise (neither or both) it is a draw.
-    const most = (f: TeamId) => conquestHeld(state, f) * 2 > conquestTargets(state, f).length;
+    // Time is up: the side that holds more settlements on the enemy's land wins; when level, the one that held more of them over the whole game.
     const teams = teamsOf(state);
-    const winners = teams.filter(most);
-    if (winners.length === 1) {
-      const w = winners[0];
-      const enemy = teams.filter((t) => t !== w).map((t) => teamOf(state, t)).join(' i ');
-      finish(state, w, `Upłynął limit rund: ${teamShort(state, w)} trzyma większość osad na ziemi ${enemy} (${conquestHeld(state, w)} z ${conquestTargets(state, w).length}).`);
-    } else finishDraw(state, 'Upłynął limit rund: nikt nie zdobył przewagi w ziemi wroga.');
+    const now = byTeam(teams, (t) => conquestHeld(state, t));
+    const best = bestTeam(now, teams);
+    if (best) {
+      finish(state, best, `Upłynął limit rund: ${teamShort(state, best)} trzyma najwięcej osad na ziemi wroga (${heldScore(state, now)}).`);
+      return;
+    }
+    const held = state.conquest?.held ?? {};
+    const longer = bestTeam(held, teams);
+    if (longer) finish(state, longer, `Upłynął limit rund: ${teamShort(state, longer)} ${FACTION_PACKS[raceOf(state, longer)].lead} osady na ziemi wroga (${heldScore(state, held)}).`);
+    else finishDraw(state, 'Upłynął limit rund: nikt nie zdobył przewagi w ziemi wroga.');
   },
   progress(state) {
     if (!state.kingdom) return [];
