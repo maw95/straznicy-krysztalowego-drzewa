@@ -8,6 +8,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 - Trening: samouczek nie ogłasza już wygranej w trakcie walki, po wczytaniu zapisu nie wraca do pierwszego kroku, a złoto i surowce w jego tekstach to ikony.
 - Mapa: ucięty prawy panel pokazuje strzałkę, że da się go przewinąć, a kryształy ruchu nie są już przycięte z lewej.
+- Bitwa: widać znaczniki trucizny i ognia; pola osiągalne tylko Szalonym Skokiem są fioletowe; obwódka aktywnej jednostki nie znika po nieudanym podejściu z atakiem; poprawiony napis przy unieruchomieniu i błąd w podsumowaniu bitwy z kilkoma takimi samymi strażnikami.
 
 ## 3.13.0 — 2026-12-24
 

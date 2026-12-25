@@ -1,8 +1,8 @@
 // The arena itself: the painted board with its grid and lit cells, the unit tokens and 3D figures,
 // and the animations over them.
 
-import { memo, useRef } from 'react';
-import { cellsOf, deployHeads, movePath, scaleOf, unitAt, unitDistance, wideCell, WIDE_ROWS } from '../engine/battle';
+import { memo, useMemo, useRef } from 'react';
+import { cellsOf, deployHeads, leapOnlyCells, movePath, scaleOf, unitAt, unitDistance, wideCell, WIDE_ROWS } from '../engine/battle';
 import { SIEGE } from '../engine/economy';
 import { ABILITY } from '../engine/data';
 import type { HexKey } from '../engine/hex';
@@ -224,6 +224,7 @@ export function ArenaBoard(p: Props) {
     if ((b.fields ?? []).some((f) => f.cell === k)) return `Pole Naładowane: rani o ${ABILITY.chargedFieldDamage * scaleOf(state)} każdego, kto na nie wejdzie`;
     return lying.some((g) => g.kind === 'claimed') ? 'Grzybnia Roju: jednostki Roju są na niej silniejsze' : undefined;
   };
+  const leaps = useMemo(() => (active && moves.size ? leapOnlyCells(state, active) : new Set<HexKey>()), [state, active, moves]);
   return (
     <Frame crest className="grow arena-frame" innerClass="" innerStyle={{ background: '#14100A' }}>
       {/* On a wide screen the board does not fill the window: the picture goes on past its edges as mirror images of itself
@@ -293,9 +294,12 @@ export function ArenaBoard(p: Props) {
               ))}
             </g>
             {CELLS.map((k) => {
+              // Szalony Skok: the far cells only a leap reaches are violet, so the once-a-battle leap is not spent by accident.
+              const leap = moves.has(k) && leaps.has(k);
               const teleportTo = targeting?.kind === 'teleport' && Boolean(targeting.unitId) && !unitAt(b, k) && !b.obstacles.includes(k);
               let fill = 'transparent';
               if (deployable.has(k)) fill = picked ? (hover === k ? 'rgba(243,210,122,0.5)' : 'rgba(243,210,122,0.28)') : 'rgba(243,210,122,0.18)';
+              else if (leap) fill = p.hoverPreview === k ? 'rgba(196,140,255,0.55)' : 'rgba(196,140,255,0.3)';
               else if (moves.has(k)) fill = p.hoverPreview === k ? 'rgba(158,228,255,0.45)' : 'rgba(158,228,255,0.2)';
               else if (hops.includes(k)) fill = 'rgba(158,228,255,0.28)';
               else if (teleportTo) fill = 'rgba(200,160,255,0.25)';
@@ -310,7 +314,7 @@ export function ArenaBoard(p: Props) {
                   points={CELL_POINTS.get(k)}
                   data-cell={k}
                   fill={fill}
-                  stroke={moves.has(k) || hops.includes(k) ? 'rgba(190,240,255,0.75)' : 'none'}
+                  stroke={leap ? '#D3AEFF' : moves.has(k) || hops.includes(k) ? 'rgba(190,240,255,0.75)' : 'none'}
                   strokeWidth="1.5"
                   onClick={(e) => { const near = p.touchTarget(k, e); if (near) p.onUnit(near); else p.onCell(k); }}
                   onContextMenu={(e) => {

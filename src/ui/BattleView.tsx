@@ -20,7 +20,7 @@ import {
   livingUnits,
   movePath,
   isLarge,
-  reachableCells,
+  leapOnlyCells, reachableCells,
   unitReach,
   tailOptions,
   unitAt,
@@ -99,6 +99,12 @@ export function BattleView({ state: liveState, canAct: canActNow, onAction: send
     const t = window.setTimeout(() => setSentFrom(null), 3000);
     return () => window.clearTimeout(t);
   }, [sentFrom]);
+  // A walk that was refused (the server, a guided training) leaves no new state: the outline comes back after a while all the same.
+  useEffect(() => {
+    if (!striking) return;
+    const t = window.setTimeout(() => setStriking(false), 5000);
+    return () => window.clearTimeout(t);
+  }, [striking]);
   const acting = sentFrom === liveState || striking || impact.holding;
   const b = state.battle!;
   const geo = geometryOf(b.layout);
@@ -259,10 +265,16 @@ export function BattleView({ state: liveState, canAct: canActNow, onAction: send
     if (approach?.targetId !== u.id || approach.cell !== cell) setApproach({ targetId: u.id, cell });
   }
   /** The attack that follows the approach step, once the unit has walked there. */
-  const pendingAttack = useRef<{ targetId: string; useAbility: boolean; at: number } | null>(null);
+  const pendingAttack = useRef<{ unitId: string; targetId: string; useAbility: boolean; at: number } | null>(null);
   useEffect(() => {
     const p = pendingAttack.current;
-    if (!p || !myTurn || !act?.moved) return;
+    if (!p) return;
+    // The walk ended the activation (a trap, a fall): the attack is off, it must not pass to whoever acts next.
+    if (act?.unitId !== p.unitId) {
+      pendingAttack.current = null;
+      return setStriking(false);
+    }
+    if (!myTurn || !act.moved) return;
     pendingAttack.current = null;
     if (!targets.some((t) => t.id === p.targetId)) return setStriking(false);
     window.setTimeout(() => {
@@ -484,7 +496,7 @@ export function BattleView({ state: liveState, canAct: canActNow, onAction: send
     }
     if (approach?.targetId === u.id && approachCells(u).includes(approach.cell)) {
       const steps = movePath(state, active, approach.cell).length - 1;
-      pendingAttack.current = { targetId: u.id, useAbility: useAbility && attackAbility, at: Date.now() + scaledMs(steps * WALK_STEP_MS) };
+      pendingAttack.current = { unitId: active.id, targetId: u.id, useAbility: useAbility && attackAbility, at: Date.now() + scaledMs(steps * WALK_STEP_MS) };
       setUseAbility(false);
       setApproach(null);
       setStriking(true);
@@ -685,7 +697,7 @@ export function BattleView({ state: liveState, canAct: canActNow, onAction: send
       <ActivationBar
         state={state}
         active={active}
-        hint={(windPick ? `Czar ${SPELLS[spellNow!].name}: wskaż pole lądowania (Esc: inny sojusznik) · ` : spellNow ? `Czar ${SPELLS[spellNow].name}: wskaż ${SPELLS[spellNow].target === 'enemy' ? 'wroga' : 'sojusznika'} · ` : '') + (catapult.length ? 'Katapulta gotowa: wskaż mur, bramę lub wieżyczkę · ' : '') + activationHint(b, { deploySide, trapMode: deploy.trapMode, mirageMode: deploy.mirageMode, mirageSlots: deploy.mirageSlots, picked, myTurn, moves: moves.size, targets: targets.length, sideName: (t) => sideName(state, t) })}
+        hint={(windPick ? `Czar ${SPELLS[spellNow!].name}: wskaż pole lądowania (Esc: inny sojusznik) · ` : spellNow ? `Czar ${SPELLS[spellNow].name}: wskaż ${SPELLS[spellNow].target === 'enemy' ? 'wroga' : 'sojusznika'} · ` : '') + (catapult.length ? 'Katapulta gotowa: wskaż mur, bramę lub wieżyczkę · ' : '') + activationHint(b, { deploySide, trapMode: deploy.trapMode, mirageMode: deploy.mirageMode, mirageSlots: deploy.mirageSlots, picked, myTurn, moves: moves.size, leap: Boolean(active && moves.size && leapOnlyCells(state, active).size), targets: targets.length, sideName: (t) => sideName(state, t) })}
         myTurn={myTurn}
         deploySide={deploySide}
         placing={deploy.placing}

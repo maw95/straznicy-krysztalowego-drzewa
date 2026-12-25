@@ -10,7 +10,7 @@ import { riseChoices } from '../engine/primitives';
 import { spriteIdOf } from './sprites';
 
 /** The line under the active unit's name: what the player can do now. */
-export function activationHint(b: BattleState, o: { deploySide: TeamId | null; picked: string | null; trapMode?: boolean; mirageMode?: boolean; mirageSlots?: number; myTurn: boolean; moves: number; targets: number; sideName?: (t: TeamId) => string }): string {
+export function activationHint(b: BattleState, o: { deploySide: TeamId | null; picked: string | null; trapMode?: boolean; mirageMode?: boolean; mirageSlots?: number; myTurn: boolean; moves: number; targets: number; leap?: boolean; sideName?: (t: TeamId) => string }): string {
   if (b.stage === 'deploy') {
     if (!o.deploySide) return `${o.sideName ? o.sideName(b.needsDeploy[0]) : FACTION_NAMES[b.needsDeploy[0]]} ustawia jednostki…`;
     if (b.rearrange) return `Iskra: przestaw najwyżej ${FACTION_MECHANICS.sparkRearrange} jednostki (kliknij jednostkę, potem pole)`;
@@ -21,11 +21,12 @@ export function activationHint(b: BattleState, o: { deploySide: TeamId | null; p
   const act = b.activation!;
   const active = b.units[act.unitId];
   if (act.hop) return 'Wybierz pole odskoku';
-  if (!act.acted && active.status.rootedNext) return o.targets ? 'Unieruchomiony — może tylko atakować' : 'Unieruchomiony (Pajęcze Sidła) — zakończ';
+  if (!act.acted && active.status.rootedNext) return o.targets ? 'Unieruchomiony — może tylko atakować' : 'Unieruchomiony — zakończ';
   if (!act.acted && o.moves === 0 && o.targets === 0) return 'Brak ruchu i celu — zakończ';
   if (act.moveOnly) return 'Dodatkowy ruch';
   if (act.attacked) return 'Atak wykonany';
   if (act.moved) return o.targets ? 'Wybierz cel ataku' : 'Brak celu — zakończ';
+  if (o.leap) return 'Ruch, potem atak. Fioletowe pola: Szalony Skok (raz na bitwę)';
   return 'Ruch, potem atak';
 }
 

@@ -136,4 +136,6 @@ export const SVG_DEFS = `<linearGradient id="goldV" x1="0" y1="0" x2="0" y2="1">
 <g id="sBlade"><path d="M27.5 9.5l-11 11" stroke="#F6EBD0" stroke-width="3" stroke-linecap="round"/><path d="M12.5 19.5l8 8" stroke="#F2C860" stroke-width="2.6" stroke-linecap="round"/><path d="M14.5 25.5L10.5 29.5" stroke="#F6EBD0" stroke-width="3" stroke-linecap="round"/></g>
 <g id="sBoltG"><path d="M22 8.5L13 21h6l-2.4 10.5L27 18h-6.2z" fill="#F6EBD0"/></g>
 <g id="sGuard"><path d="M20 9.5l8.5 3v6.6c0 5.6-3.8 9.2-8.5 11.4-4.7-2.2-8.5-5.8-8.5-11.4v-6.6z" fill="#F6EBD0"/><path d="M20 12.8v14.4M14.6 17.8h10.8" stroke="#1E1204" stroke-width="1.4" opacity="0.55"/></g>
+<g id="sDrop"><path d="M20 9c4 6.5 8 10.6 8 15.2a8 8 0 0 1-16 0c0-4.6 4-8.7 8-15.2z" fill="#9BE070" stroke="#12330A" stroke-width="1.2"/><circle cx="17" cy="23.5" r="2" fill="#F6EBD0"/></g>
+<g id="sFlame"><path d="M21 8c1 5 8 9 8 16a9 9 0 0 1-18 0c0-4 2-6 4-8 0 3 1 4 3 5-1-5 0-9 3-13z" fill="#F2A03C" stroke="#3A0A0C" stroke-width="1.2"/></g>
 <g id="sStone"><path d="M20 10l8 6-3 13H15l-3-13z" fill="#F6EBD0"/><path d="M20 10l-8 6h16zM15 29l5-13 5 13" fill="none" stroke="#1E1204" stroke-width="1" opacity="0.5"/></g>`;

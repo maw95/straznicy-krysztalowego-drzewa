@@ -23,6 +23,10 @@ export function statusList(u: BattleUnit): StatusInfo[] {
   const s = u.status;
   const out: StatusInfo[] = [];
   // A marker carries its own number; the badge repeats it only when the value differs.
+  if (s.poisoned) out.push({ label: `Zatruty: traci ${ABILITY.poisonDamage * (u.scale ?? 1)} Ż na początku jeszcze ${s.poisoned} aktywacji`, glyph: 'sDrop', buff: false, value: String(s.poisoned) });
+  if (s.burning) out.push({ label: `Płonie: traci ${s.burning.damage} Ż na początku jeszcze ${s.burning.ticks} aktywacji`, glyph: 'sFlame', buff: false, value: String(s.burning.ticks) });
+  if (s.slowLater) out.push({ label: `−${s.slowLater} S w następnej aktywacji (Tarcza Wartownika)`, glyph: 'sRoot', marker: 'slowed', buff: false, value: `−${s.slowLater}` });
+  if (s.tauntedBy) out.push({ label: 'Wyzwany na Rykowisko: następny atak tylko w tego, kto wyzwał', glyph: 'sSkull', buff: false });
   if (s.rootedNext) out.push({ label: 'Unieruchomiony w następnej aktywacji (Pajęcze Sidła)', glyph: 'sWeb', marker: 'rooted', buff: false });
   if (s.slowNext < 0) out.push({ label: `+${-s.slowNext} S w tej aktywacji (Kacza Furia)`, glyph: 'sBoltG', marker: 'speed_up', buff: true, value: `+${-s.slowNext}` });
   else if (s.slowNext) out.push({ label: `−${s.slowNext} S w następnej aktywacji (Splątane Korzenie)`, glyph: 'sRoot', marker: 'slowed', buff: false, value: s.slowNext !== 2 ? `−${s.slowNext}` : undefined });

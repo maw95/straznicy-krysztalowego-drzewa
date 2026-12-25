@@ -24,8 +24,8 @@ export function BattleSummary({ report, onClose, name, faction }: { report: Batt
             </div>
             {report.units
               .filter((u) => u.side === side)
-              .map((u) => (
-                <div key={u.defId} style={{ display: 'flex', gap: 10, alignItems: 'center', opacity: u.alive ? 1 : 0.6 }}>
+              .map((u, i) => (
+                <div key={`${u.defId}-${i}`} style={{ display: 'flex', gap: 10, alignItems: 'center', opacity: u.alive ? 1 : 0.6 }}>
                   <Portrait unitId={u.defId} size={46} ring={((faction && (FACTION_RING as Record<string, string>)[faction(side)]) || SIDE_RING[side])} dim={!u.alive} />
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontWeight: 700, fontSize: 16, color: '#F7EDD2' }}>
