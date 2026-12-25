@@ -7,6 +7,7 @@ import { CampaignOver } from './CampaignScreen';
 import { trainingAllows, trainingById, trainingIndex, trainingOf, trainingSetup } from '../engine/training';
 import { TrainingOver, WelcomeDialog } from './TrainingScreen';
 import { TrainingCoach } from './TrainingCoach';
+import { readCoachStep, writeCoachStep } from './coachStep';
 import { markTrained, markWelcomeSeen, welcomeSeen } from './trainingProgress';
 import { ExpeditionOver } from './ExpeditionScreen';
 import { markDone, recordScore, saveCarry } from './campaignProgress';
@@ -477,6 +478,7 @@ export function App() {
 
   const start = (setup: SetupOptions) => {
     trainIdx.current = 0;
+    writeCoachStep(null);
     setCoachOff(false);
     setCoachShake(0);
     resetAnimLock();
@@ -1068,7 +1070,9 @@ export function App() {
   const bothHuman = game.setup.mode === 'arena' && game.players.every(atThisScreen);
   const campaignRun = scenarioOf(game.setup);
   const trainingRun = trainingOf(game.setup);
-  const coachIndex = trainingRun ? (trainIdx.current = trainingIndex(trainingRun, game, trainIdx.current)) : 0;
+  const coachIndex = trainingRun ? (trainIdx.current = trainingIndex(trainingRun, game, Math.max(trainIdx.current, readCoachStep(game.setup.seed)))) : 0;
+  // Written while rendering on purpose: this is past the early returns, where no hook may stand, and writing it twice is harmless.
+  if (trainingRun) writeCoachStep({ seed: game.setup.seed, index: coachIndex });
   const coachTarget = trainingRun && !coachOff && !held && humanTurn ? (trainingRun.steps[coachIndex]?.target?.(game) ?? null) : null;
   const summaryOpen = summary !== null && game.lastBattle?.id === summary;
   const arenaPrep = !arenaShown && game.setup.mode === 'arena' && (game.phase === 'over' || (b && (b.stage === 'gear' || b.stage === 'spells' || b.stage === 'select' || b.stage === 'draft')));

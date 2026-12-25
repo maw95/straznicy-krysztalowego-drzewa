@@ -25,6 +25,8 @@ export interface TrainingStep {
   text: string;
   /** An explaining step: the coach shows "Dalej" and the player goes on when ready (the step lets the game be played meanwhile); it is also done when its `done` is true. */
   ack?: boolean;
+  /** The step is not opened while a battle is still being fought (its text speaks of the battle as won). */
+  afterBattle?: boolean;
   /** Where the ring pulses (the screen draws it); missing = nowhere. */
   target?: (s: GameState) => CoachTarget | null;
   /** The player's actions this step lets through; the rest is held (the coach shakes). */
@@ -177,6 +179,7 @@ const stepStrazy = (text: string, untilCrystal = false): TrainingStep => ({
 });
 const STEP_DRZEWO: TrainingStep = {
   id: 'drzewo',
+  afterBattle: true,
   title: 'Do Drzewa',
   text: 'Wygrałeś! Strażnik zostawił kryształ i bohater go niesie. Zanieś go na pole Drzewa pośrodku mapy: idź podświetlonymi polami.',
   target: nextStep,
@@ -751,7 +754,7 @@ export const trainingOf = (setup: Pick<SetupOptions, 'training'>): Training | nu
 /** The first step from `from` that is not done yet (the steps open in order; the result is the step count when all are done). */
 export function trainingIndex(t: Training, s: GameState, from = 0): number {
   let i = from;
-  while (i < t.steps.length && t.steps[i].done(s)) i++;
+  while (i < t.steps.length && t.steps[i].done(s) && !(s.phase === 'battle' && t.steps[i + 1]?.afterBattle)) i++;
   return i;
 }
 

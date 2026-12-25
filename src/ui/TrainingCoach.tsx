@@ -4,6 +4,7 @@
 
 import { useState } from 'react';
 import { RIGHT_CLICK_RULE, type Training } from '../engine/training';
+import { StatText } from './markers';
 
 export function TrainingCoach({ training, index, shake, onSkip, onNext }: { training: Training; index: number; shake: number; onSkip: () => void; onNext: () => void }) {
   const step = training.steps[index];
@@ -16,7 +17,7 @@ export function TrainingCoach({ training, index, shake, onSkip, onNext }: { trai
           <b>{step ? step.title : 'Dalej już sam'}</b>
           {step && <span className="training-coach-count">krok {index + 1} z {training.steps.length}</span>}
         </div>
-        <div className="training-coach-text">{step ? step.text : training.free}</div>
+        <div className="training-coach-text"><StatText text={step ? step.text : training.free} /></div>
         <div className="training-coach-rc" data-coach-rc>{RIGHT_CLICK_RULE}</div>
         <div className="training-coach-buttons">
           {step?.ack && <button className="btn prim training-coach-next" data-coach-next onClick={onNext}>Dalej</button>}

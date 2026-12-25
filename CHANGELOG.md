@@ -6,6 +6,8 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Trening: samouczek nie ogłasza już wygranej w trakcie walki, po wczytaniu zapisu nie wraca do pierwszego kroku, a złoto i surowce w jego tekstach to ikony.
+
 ## 3.13.0 — 2026-12-24
 
 - Kreator map: w menu „Nowa gra”, potem „Moje mapy” narysujesz własną mapę. Malujesz teren, ustawiasz bazy, osady, kopalnie, skarby i strażników, a lustro rysuje drugą połowę za ciebie. Gra od razu mówi, co poprawić, i na życzenie rozgrywa na mapie 20 partii botów, żeby sprawdzić, czy strony mają równe szanse. Mapę wyślesz znajomemu jako kod albo plik. Na swojej mapie zagrasz też przy stole online, a po zalogowaniu przeniesiesz mapy na inne urządzenie przez konto. (`5fe6687`)

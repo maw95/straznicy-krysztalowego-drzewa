@@ -1,5 +1,6 @@
 // The training in the menu: the list of the short guided games (one for each level of complexity) and the story told before one starts; the end of a training game.
 
+import { StatText } from './markers';
 import { useState } from 'react';
 import { RIGHT_CLICK_RULE, TRAININGS, trainingById, trainingOf, trainingSetup, type Training } from '../engine/training';
 import type { GameState, SetupOptions } from '../engine/types';
@@ -18,7 +19,7 @@ export function TrainingIntro({ training, onStart, onBack }: { training: Trainin
     <Frame crest style={{ width: 'min(720px, 94vw)' }} innerStyle={{ padding: '22px 26px', display: 'flex', flexDirection: 'column', gap: 14 }}>
       <Ribbon style={{ width: 'min(480px, 88vw)', alignSelf: 'center' }}>{`Trening: ${training.title}`}</Ribbon>
       <div data-training-intro style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 19, lineHeight: 1.45 }}>
-        {training.intro.map((p, i) => <p key={i} style={{ margin: 0 }}>{p}</p>)}
+        {training.intro.map((p, i) => <p key={i} style={{ margin: 0 }}><StatText text={p} /></p>)}
       </div>
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10 }}>
         <button className="btn plate parch" style={{ padding: '6px 20px' }} onClick={onBack}>Wróć</button>
@@ -74,7 +75,7 @@ export function TrainingOver({ state, onStart, onMenu, onList }: { state: GameSt
       <Frame crest style={{ width: 'min(720px, 94vw)' }} innerStyle={{ padding: '22px 26px', display: 'flex', flexDirection: 'column', gap: 14 }}>
         <Ribbon style={{ width: 'min(480px, 88vw)', alignSelf: 'center' }}>{won ? `${t.title}: ukończony` : `${t.title}: spróbuj jeszcze raz`}</Ribbon>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 19, lineHeight: 1.45 }}>
-          {(won ? t.win : t.lose).map((p, i) => <p key={i} style={{ margin: 0 }}>{p}</p>)}
+          {(won ? t.win : t.lose).map((p, i) => <p key={i} style={{ margin: 0 }}><StatText text={p} /></p>)}
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
           <button className="btn plate parch" data-training-menu style={{ padding: '6px 20px' }} onClick={onMenu}>Do menu</button>
