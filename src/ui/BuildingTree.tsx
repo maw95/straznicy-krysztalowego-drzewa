@@ -57,7 +57,7 @@ export function nodeState(state: GameState, s: Settlement, faction: TeamId, b: B
   return canPay(state, faction, cost) ? 'open' : 'poor';
 }
 
-export function BuildingTree({ state, s, faction, order, picture, selected, onSelect, council, extras, info }: {
+export function BuildingTree({ state, s, faction, order, picture, selected, onSelect, council, extras, info, action }: {
   state: GameState;
   s: Settlement;
   faction: TeamId;
@@ -71,6 +71,8 @@ export function BuildingTree({ state, s, faction, order, picture, selected, onSe
   extras?: ExtraNode[];
   /** The window of the right button (a long press on a phone) on a node: what the node is, its level, the next level's price and effect. */
   info?: (n: NodeId) => ReactNode;
+  /** The button of the selected node (build, upgrade), drawn on the node itself; null when there is nothing to press. */
+  action?: ReactNode;
 }) {
   const extraOf = (n: NodeId) => (extras ?? []).find((e) => e.id === n);
   const parentsOf = (n: NodeId): NodeId[] => (n === COUNCIL ? [] : extraOf(n)?.parents ?? [BUILDING_PARENT[n as BuildingId] ?? COUNCIL]);
@@ -344,6 +346,11 @@ export function BuildingTree({ state, s, faction, order, picture, selected, onSe
         {nodes.map((n) => renderNode(n, at(n)))}
         {/* The Primal Spark stands in the free top right corner of the tree (nothing leads to it). */}
         {sparkAside && renderNode('spark', { x: colX(depth), y: 0 })}
+        {action && selected && (pos.has(selected) || (selected === 'spark' && sparkAside)) && (() => {
+          const spot = pos.get(selected) ?? { x: colX(depth), y: 0 };
+          // Kept at its drawn size however far the tree is zoomed out.
+          return <div className="tree-action" data-tree-action style={{ left: spot.x + NODE_W / 2, top: spot.y + NODE_H - 16, transform: `translateX(-50%) scale(${1 / Math.min(1, scale)})` }}>{action}</div>;
+        })()}
       </div>
       </div>
       </div>

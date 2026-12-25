@@ -3,7 +3,7 @@
 // the engine (kingdom.ts); the window only asks and shows what the engine allows.
 
 import { raceOf } from '../engine/teams';
-import { cloneElement, useEffect, useState, type ReactNode } from 'react';
+import { cloneElement, useEffect, useRef, useState, type ReactNode } from 'react';
 import { UNITS, type FactionId, type TeamId } from '../engine/data';
 import { artifactBill, fenceSellPrice, BUILDING_NAMES, BUILDING_TEXTS, buildingNames, buildingTexts, buildBlock, buildCost, buildingLevel, buildingsFor, canPay, forgeLevel, goldOf, hasUnit, healPrice, incomeOf, refugeHere, refugeTargets, RUNE_NAMES, RUNES, runeBlock, runesOf, KINGDOM, marketStock, mayRecruit, RECRUITS, recruitsOf, needsDwelling, dwellingOf, dwellingReady, DWELLING_COST, DWELLING_NAMES, DWELLING_TEXTS, resOf, spellPrice, type BuildingId } from '../engine/kingdom';
 import { costText, ECONOMY, SIEGE, type Cost } from '../engine/economy';
@@ -82,6 +82,33 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
   const [modal, setModal] = useState<string | null>(startWith ?? null);
   const [hover, setHover] = useState<string | null>(null);
   const [pick, setPick] = useState<string | null>(null);
+  /** The building that has just gone up: it rises into the landscape (`rising` in the style). */
+  const [fresh, setFresh] = useState<string | null>(null);
+  // What stands here, worked out from the state (so a refused action changes nothing and a server's answer works the same).
+  const built: Record<string, number> = { ...(s.buildings as Record<string, number> | undefined) };
+  for (const tier of [2, 3, 4, 5, 6]) if (state.rules.empire) built[`dwelling-${tier}`] = dwellingOf(state, faction, tier) ? 1 : 0;
+  const before = useRef(built);
+  const builtKey = JSON.stringify(built);
+  useEffect(() => {
+    const grown = Object.keys(built).find((b) => b !== 'spark' && (built[b] ?? 0) > (before.current[b] ?? 0));
+    before.current = built;
+    if (!grown) return;
+    setView('town');
+    setModal(null);
+    setPick(null);
+    setFresh(grown);
+    const chime = window.setTimeout(() => sfx.play('level_up'), 1100);
+    // A dwelling is no unit yet: its window, with the recruit button, opens by itself.
+    const next = window.setTimeout(() => {
+      setFresh(null);
+      if (grown.startsWith('dwelling-')) setModal(grown);
+    }, 2300);
+    return () => {
+      window.clearTimeout(chime);
+      window.clearTimeout(next);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [builtKey]);
   useEffect(() => {
     if (view === 'town') return;
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); setView('town'); } };
@@ -476,22 +503,40 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
     });
   }) : [];
   // The detail under the tree (and in the modal of a dwelling): the name, what it does, the card of the unit, the cost and the button.
-  const dwellingDetail = (unitId: string, modal = false) => {
+  const dwellingDetail = (unitId: string, modal = false, onTree = false) => {
     const r = recruitsOf(state, faction).find((x) => x.id === unitId)!;
     const tier = r.tier;
     const built = dwellingOf(state, faction, tier);
     const prevOk = tier === 2 || Boolean(dwellingOf(state, faction, tier - 1));
     const price = DWELLING_COST[tier - 2];
-    const note = built ? undefined : !mayHireHere ? 'Siedliska buduje się tylko w osadzie własnej frakcji.' : s.buildings.barracks < 1 ? 'Najpierw zbuduj Koszary.' : !prevOk ? `Najpierw zbuduj siedlisko poziomu ${tier - 1}.` : tier === 6 ? undefined : 'Zbudowanie tego siedliska wyklucza drugie siedlisko tego poziomu do końca gry.';
+    const note = built ? (modal && built === unitId && !state.factions[faction].supportsAlive.includes(unitId) ? 'Siedlisko stoi, ale jednostki jeszcze nie masz: zwerbuj ją.' : undefined) : !mayHireHere ? 'Siedliska buduje się tylko w osadzie własnej frakcji.' : s.buildings.barracks < 1 ? 'Najpierw zbuduj Koszary.' : !prevOk ? `Najpierw zbuduj siedlisko poziomu ${tier - 1}.` : tier === 6 ? undefined : 'Zbudowanie tego siedliska wyklucza drugie siedlisko tego poziomu do końca gry.';
     // The window of a standing dwelling recruits its unit (the same button as in the barracks).
     const action = built === unitId ? (modal ? <UnitControl state={state} s={s} faction={faction} act={act} unitId={unitId} /> : <b className="td-ok">Zbudowane</b>) : built ? <i data-excluded={unitId} className="td-no">wybrano alternatywne siedlisko tego poziomu</i> : (
       <button className="btn prim" data-dwelling={unitId} disabled={!mayHireHere || s.buildings.barracks < 1 || !prevOk || !canPay(state, faction, price)} onClick={() => act({ type: 'kingdomDwelling', settlementId: s.id, unitId })}>Zbuduj</button>
     );
     return (
       <DetailPlate id={`dwelling-${unitId}`} modal={modal} picture={dwellingArt(unitId)} title={DWELLING_NAMES[unitId]} text={DWELLING_TEXTS[unitId]} note={note}
-        card={modal ? <UnitCard unitId={unitId} width={Math.round(Math.max(110, Math.min(190, (window.innerHeight - 210) / 1.36)))} digital /> : undefined} lore={DWELLING_LORE[unitId]} cost={built ? undefined : <CostIcons cost={price} have={{ gold, res: resOf(state, faction) }} size={26} />} action={action} />
+        card={modal ? <UnitCard unitId={unitId} width={Math.round(Math.max(110, Math.min(190, (window.innerHeight - 210) / 1.36)))} digital /> : undefined} lore={DWELLING_LORE[unitId]} cost={built ? undefined : <CostIcons cost={price} have={{ gold, res: resOf(state, faction) }} size={26} />} action={onTree && !built ? undefined : action} />
     );
   };
+  // The button that goes onto the selected node of the tree (instead of the plate under it, where players did not find it).
+  const treeAction = (() => {
+    if (!pick || pick === COUNCIL) return null;
+    if (pick.startsWith('dwelling-')) {
+      const unitId = pick.slice(9);
+      const tier = recruitsOf(state, faction).find((x) => x.id === unitId)?.tier ?? 2;
+      if (dwellingOf(state, faction, tier)) return null;
+      const prevOk = tier === 2 || Boolean(dwellingOf(state, faction, tier - 1));
+      return <button className="btn prim" data-dwelling={unitId} disabled={!mayHireHere || s.buildings.barracks < 1 || !prevOk || !canPay(state, faction, DWELLING_COST[tier - 2])} onClick={() => act({ type: 'kingdomDwelling', settlementId: s.id, unitId })}>Zbuduj</button>;
+    }
+    if (pick === 'spark') return null;
+    const b = pick as BuildingId;
+    const cost = price(b);
+    if (cost === null) return null;
+    const blocked = (b === 'barracks' && !own) || Boolean(buildBlock(s, b));
+    const poor = !canPay(state, faction, cost);
+    return <button className="btn prim" disabled={poor || blocked} title={poor && !blocked ? `Za mało: potrzeba ${costText(cost)}.` : undefined} data-build={b} onClick={() => act({ type: 'kingdomBuild', settlementId: s.id, building: b })}>{buildingLevel(s, b) === 0 ? 'Zbuduj' : 'Rozbuduj'}</button>;
+  })();
   const sparkDetail = () => {
     const built = buildingLevel(s, 'spark') > 0;
     const ready = Boolean(buyer && mayBuildSpark(state, buyer));
@@ -502,7 +547,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
     );
     return <DetailPlate id="spark" picture={buildingPicture(landRace, 'spark', 1)} title={SPARK_NAMES[race]} text={`${SPARK_TEXTS[race]}${state.rules.objective === 'relic' ? ' W tej grze jego wzniesienie wygrywa.' : ''}`} note={note} action={action} />;
   };
-  const buildingDetail = (b: BuildingId) => {
+  const buildingDetail = (b: BuildingId, onTree = false) => {
     const level = buildingLevel(s, b);
     const cost = price(b);
     const parentBlock = buildBlock(s, b);
@@ -514,7 +559,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
     const action = cost === null ? <b className="td-ok">Gotowe</b> : (
       <button className="btn prim" disabled={poor || blocked} title={poor && !blocked ? `Za mało: potrzeba ${costText(cost)}.` : undefined} data-build={b} onClick={() => act({ type: 'kingdomBuild', settlementId: s.id, building: b })}>{level === 0 ? 'Zbuduj' : 'Rozbuduj'}</button>
     );
-    return <DetailPlate id={b} picture={buildingPicture(landRace, b, Math.max(level, 1))} title={buildingNames(state, b)[shown]} text={buildingTexts(state, b)[shown] ?? ''} note={note} blocked={blocked} cost={cost === null ? undefined : <CostIcons cost={cost} have={{ gold, res: resOf(state, faction) }} size={26} />} action={action} />;
+    return <DetailPlate id={b} picture={buildingPicture(landRace, b, Math.max(level, 1))} title={buildingNames(state, b)[shown]} text={buildingTexts(state, b)[shown] ?? ''} note={note} blocked={blocked} cost={cost === null ? undefined : <CostIcons cost={cost} have={{ gold, res: resOf(state, faction) }} size={26} />} action={onTree && cost !== null ? undefined : action} />;
   };
   // The window of the right button (a long press on a phone) on a building, in the landscape and in the tree: what it is, its level, the price and effect of the next level.
   const info = (n: string): ReactNode => {
@@ -554,7 +599,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
     const next = cost === null ? { label: 'Najwyższy poziom: nic więcej nie da się rozbudować.' } : level === 0 ? { label: 'Koszt budowy', cost: <CostIcons cost={cost} have={have} size={24} /> } : { label: `Następny poziom: ${buildingNames(state, b)[level]}`, text: buildingTexts(state, b)[level], cost: <CostIcons cost={cost} have={have} size={24} /> };
     return plate(buildingPicture(landRace, b, Math.max(level, 1)), buildingNames(state, b)[shown], level === 0 ? 'jeszcze nie zbudowane' : `poziom ${level} z ${max}`, buildingTexts(state, b)[shown] ?? '', next);
   };
-  const detail = pick?.startsWith('dwelling-') ? dwellingDetail(pick.slice(9)) : pick === 'spark' ? sparkDetail() : pick && pick !== COUNCIL ? buildingDetail(pick as BuildingId) : (
+  const detail = pick?.startsWith('dwelling-') ? dwellingDetail(pick.slice(9), false, true) : pick === 'spark' ? sparkDetail() : pick && pick !== COUNCIL ? buildingDetail(pick as BuildingId, true) : (
     <DetailPlate id="council" picture={councilPic} title="Rada Osady" text="Rada stoi w każdej osadzie od początku i nic nie kosztuje. Z niej wychodzą wszystkie budynki: kliknij budynek w drzewku, żeby zobaczyć jego cenę i działanie, a potem go zbudować." />
   );
   // What the landscape shows: only what stands (the Iskra's plot appears once the faction holds a shard, as it is built by the shards and not from the council).
@@ -612,7 +657,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
               const level = buildingLevel(s, b);
               const { img, ...box } = buildingPlace(b, level);
               return (
-                <button key={b} {...box} onClick={() => openBuilding(b)} aria-label={nameOf(b)} data-building={b} data-level={level} {...hoverProps(b)} {...details(() => info(b))}>
+                <button key={b} {...box} className={`${box.className}${fresh === b ? ' rising' : ''}`} onClick={() => openBuilding(b)} aria-label={nameOf(b)} data-building={b} data-level={level} {...hoverProps(b)} {...details(() => info(b))}>
                   {img}
                 </button>
               );
@@ -621,7 +666,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
               const id = dwellingOf(state, faction, tier)!;
               const { img, ...box } = placed(`dwelling-${tier}` as TownSlot, landUnit(id) ? layer(`dw_${id}`) : null, `osady/dwelling_${id}.webp`);
               return (
-                <button key={`dwelling-${tier}`} {...box} className={`${box.className} dwelling`} onClick={() => { setHover(null); setModal(`dwelling-${tier}`); }} aria-label={DWELLING_NAMES[id]} data-dwelling-site={tier} {...hoverProps(`dwelling-${tier}`)} {...details(() => info(`dwelling-${id}`))}>
+                <button key={`dwelling-${tier}`} {...box} className={`${box.className} dwelling${fresh === `dwelling-${tier}` ? ' rising' : ''}`} onClick={() => { setHover(null); setModal(`dwelling-${tier}`); }} aria-label={DWELLING_NAMES[id]} data-dwelling-site={tier} {...hoverProps(`dwelling-${tier}`)} {...details(() => info(`dwelling-${id}`))}>
                   {img}
                 </button>
               );
@@ -661,7 +706,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
         <div className="settlement-page">
           {header}
           <div className="settlement-field tree">
-            <BuildingTree state={state} s={s} faction={faction} order={ORDER} picture={(b, level) => buildingPicture(landRace, b, Math.max(level, 1))} selected={pick} onSelect={setPick} council={{ picture: councilPic, name: 'Rada Osady' }} extras={extras} info={info} />
+            <BuildingTree state={state} s={s} faction={faction} order={ORDER} picture={(b, level) => buildingPicture(landRace, b, Math.max(level, 1))} selected={pick} onSelect={setPick} council={{ picture: councilPic, name: 'Rada Osady' }} extras={extras} info={info} action={treeAction} />
           </div>
           <div className="settlement-foot">
             {cloneElement(detail, { trailing: <>{goldLine}{backButton}</> })}

@@ -791,9 +791,11 @@ describe('level IV: the settlement window', () => {
     expect(doc.querySelector('[data-building="barracks"]')).toBeNull();
     await act(async () => fireEvent.click(doc.querySelector('[data-building="council"]')!));
     await act(async () => fireEvent.click(doc.querySelector('[data-tree-node="barracks"]')!));
-    await act(async () => fireEvent.click(doc.querySelector('[data-tree-detail] [data-build="barracks"]')!));
+    await act(async () => fireEvent.click(doc.querySelector('[data-tree-action] [data-build="barracks"]')!));
     expect(gold()).toBe(27);
-    await act(async () => fireEvent.click(doc.querySelector('[data-tree-back]')!));
+    // The tree closes by itself and the new building rises in the landscape.
+    expect(doc.querySelector('[data-settlement]')!.getAttribute('data-view')).toBe('town');
+    expect(doc.querySelector('[data-building="barracks"]')!.className).toContain('rising');
     // The barracks open a page of their own: the tier-1 supports are already in the team, the first one to hire is tier 2 (3 gold).
     await act(async () => fireEvent.click(doc.querySelector('[data-building="barracks"]')!));
     expect(doc.querySelector('[data-settlement]')!.getAttribute('data-view')).toBe('barracks');
@@ -802,8 +804,7 @@ describe('level IV: the settlement window', () => {
     await act(async () => fireEvent.click(doc.querySelector('[data-tree-back]')!));
     await act(async () => fireEvent.click(doc.querySelector('[data-building="council"]')!));
     await act(async () => fireEvent.click(doc.querySelector('[data-tree-node="market"]')!));
-    await act(async () => fireEvent.click(doc.querySelector('[data-tree-detail] [data-build="market"]')!));
-    await act(async () => fireEvent.click(doc.querySelector('[data-tree-back]')!));
+    await act(async () => fireEvent.click(doc.querySelector('[data-tree-action] [data-build="market"]')!));
     // Any other building opens a modal; the market sells artifacts there.
     await act(async () => fireEvent.click(doc.querySelector('[data-building="market"]')!));
     expect(doc.querySelectorAll('[data-buy]').length).toBe(3);
@@ -827,13 +828,13 @@ describe('level IV: the settlement window', () => {
     expect(node('hospital').getAttribute('data-node-state')).toBe('blocked');
     await act(async () => fireEvent.click(node('hospital')));
     expect(doc.querySelector('[data-tree-detail="hospital"]')!.textContent).toContain('Najpierw: Koszary.');
-    expect((doc.querySelector('[data-tree-detail] [data-build="hospital"]') as HTMLButtonElement).disabled).toBe(true);
+    expect((doc.querySelector('[data-tree-action] [data-build="hospital"]') as HTMLButtonElement).disabled).toBe(true);
     await act(async () => fireEvent.click(node('barracks')));
-    await act(async () => fireEvent.click(doc.querySelector('[data-tree-detail] [data-build="barracks"]')!));
+    await act(async () => fireEvent.click(doc.querySelector('[data-tree-action] [data-build="barracks"]')!));
+    expect(doc.querySelector('[data-settlement]')!.getAttribute('data-view')).toBe('town');
+    await act(async () => fireEvent.click(doc.querySelector('[data-building="council"]')!));
     expect(node('barracks').getAttribute('data-node-state')).not.toBe('open');
     expect(node('hospital').getAttribute('data-node-state')).not.toBe('blocked');
-    await act(async () => fireEvent.click(doc.querySelector('[data-tree-back]')!));
-    expect(doc.querySelector('[data-settlement]')!.getAttribute('data-view')).toBe('town');
   });
 });
 
@@ -856,11 +857,17 @@ describe('level VII: the dwellings in the tree of buildings', () => {
     expect(doc.querySelector('[data-tree-detail="dwelling-centaur"]')!.textContent).toContain('Stajnie Centaurów');
     expect(doc.querySelector('[data-tree-detail="dwelling-centaur"]')!.textContent).toContain('Umożliwia wykupienie Centaura jako pomocnika.');
     expect(doc.querySelector('[data-tree-detail="dwelling-centaur"]')!.textContent).toContain('Najpierw zbuduj siedlisko poziomu 2');
-    expect((doc.querySelector('[data-tree-detail="dwelling-centaur"] [data-dwelling]') as HTMLButtonElement).disabled).toBe(true);
+    expect((doc.querySelector('[data-tree-action] [data-dwelling]') as HTMLButtonElement).disabled).toBe(true);
     await act(async () => fireEvent.click(doc.querySelector('[data-tree-node="dwelling-hedgehog"]')!));
-    const options = [...doc.querySelectorAll('[data-tree-detail="dwelling-hedgehog"] [data-dwelling]')] as HTMLButtonElement[];
+    const options = [...doc.querySelectorAll('[data-tree-action] [data-dwelling]')] as HTMLButtonElement[];
     expect(options).toHaveLength(1);
     await act(async () => fireEvent.click(options[0]));
+    // Back to the landscape, and after the building has risen the new dwelling offers its unit.
+    expect(doc.querySelector('[data-settlement]')!.getAttribute('data-view')).toBe('town');
+    await act(async () => vi.advanceTimersByTime(2500));
+    expect(doc.querySelector('[data-service] [data-recruit="hedgehog"]')).not.toBeNull();
+    await act(async () => fireEvent.click(doc.querySelector('[data-service] [data-enter]')!));
+    await act(async () => fireEvent.click(doc.querySelector('[data-building="council"]')!));
     expect(state('dwelling-hedgehog')).toBe('built');
     expect(state('dwelling-silverFox')).toBe('excluded');
     expect(state('dwelling-centaur')).toBe('open');

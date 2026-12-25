@@ -76,6 +76,7 @@ register({
   "Płonie: traci {0} Ż na początku jeszcze {1} aktywacji": "Burning: loses {0} HP at the start of {1} more activations",
   "−{0} S w następnej aktywacji (Tarcza Wartownika)": "−{0} SPD in the next activation (Sentinel's Shield)",
   "Wyzwany na Rykowisko: następny atak tylko w tego, kto wyzwał": "Challenged to the Rut: the next attack only at the challenger",
+  "Siedlisko stoi, ale jednostki jeszcze nie masz: zwerbuj ją.": "The dwelling stands, but you do not have the unit yet: recruit it.",
   "Unieruchomiony — zakończ": "Immobilised — end",
   "Brak ruchu i celu — zakończ": "No move and no target — end",
   "Dodatkowy ruch": "Extra move",

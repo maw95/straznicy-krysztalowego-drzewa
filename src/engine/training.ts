@@ -597,7 +597,7 @@ const KROLESTWO: Training = {
     {
       id: 'karczma',
       title: 'Karczma',
-      text: 'Targ stoi! W drzewku budynków wybierz teraz Karczmę i kliknij „Zbuduj” (5 zł i 3 drewna).',
+      text: 'Targ stoi! Wejdź znów do Rady Osady, wybierz Karczmę i kliknij „Zbuduj” (5 zł i 3 drewna).',
       allow: (a) => a.type === 'kingdomBuild' && a.building === 'tavern',
       hint: (s) => (capital(s) ? { type: 'kingdomBuild', settlementId: capital(s)!.id, building: 'tavern' } : null),
       done: (s) => built(s, 'tavern') || s.phase === 'over',
