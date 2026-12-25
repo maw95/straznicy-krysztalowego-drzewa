@@ -7,6 +7,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 ## W przygotowaniu
 
 - Trening: samouczek nie ogłasza już wygranej w trakcie walki, po wczytaniu zapisu nie wraca do pierwszego kroku, a złoto i surowce w jego tekstach to ikony.
+- Mapa: ucięty prawy panel pokazuje strzałkę, że da się go przewinąć, a kryształy ruchu nie są już przycięte z lewej.
 
 ## 3.13.0 — 2026-12-24
 

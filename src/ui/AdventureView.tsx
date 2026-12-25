@@ -1,4 +1,5 @@
 import { useKeyCursor } from './keyCursor';
+import { useScrollHint } from './useScrollHint';
 import { raceOf } from '../engine/teams';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { MAX_HEX_W, useMapZoom } from './mapZoom';
@@ -106,6 +107,7 @@ export function reachablePaths(state: GameState): Map<HexKey, { cost: number; pa
 const SETTLEMENTS_SHOWN = 3;
 
 export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowCard, footer, hintHex, loot = [], mapFx = [], onSettlementRace }: Props) {
+  const sideHint = useScrollHint();
   const detailsShown = useDetailsShown();
   const compact = useMedia(COMPACT_QUERY);
   const sideways = useMedia(SIDEWAYS_QUERY);
@@ -597,7 +599,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
 
         <Frame className="side side-adv" innerStyle={{ padding: '16px 14px', display: 'flex', flexDirection: 'column', gap: 12 }}>
           {/* Everything but "Zakończ turę" scrolls when it does not fit (author 1.12: with five settlements the button fell off the panel). */}
-          <div className="side-scroll" data-side-scroll>
+          <div className="side-scroll" data-side-scroll ref={sideHint}>
           {!hero && <div style={{ fontWeight: 800, fontSize: 20, textAlign: 'center' }}>Koniec gry</div>}
           {hero && (
             <div className="hero-head" style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>

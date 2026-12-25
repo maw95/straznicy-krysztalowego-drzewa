@@ -1707,6 +1707,10 @@ html.no-motion .unfold { transition: none; }
 /* The map's side panel (author 1.12): its middle scrolls when it does not fit, "Zakończ turę" stays at the bottom. */
 .side-adv .side-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 12px; margin-right: -6px; padding-right: 6px; scrollbar-width: thin; scrollbar-color: #b88a35 transparent; }
 .side-adv .side-scroll > * { flex: none; }
+/* Room for the glow of the movement crystals, which the scrolling box used to cut on the left. */
+.side-adv .side-scroll { margin-left: -5px; padding-left: 5px; }
+.side-adv .side-scroll[data-more] { mask-image: linear-gradient(to bottom, #000 calc(100% - 46px), rgba(0, 0, 0, 0.15)); }
+.side-adv .side-scroll[data-more]::after { content: '▼'; position: sticky; bottom: -2px; flex: none; margin-top: -30px; align-self: center; z-index: 2; color: #F3D27A; font-size: 17px; text-shadow: 0 1px 3px #000, 0 0 8px #000; pointer-events: none; }
 .settlement-more { align-self: flex-start; padding: 2px 8px; border: 0; background: none; color: #F3D27A; font: inherit; font-size: 15px; font-weight: 700; text-decoration: underline dotted; cursor: pointer; text-shadow: inherit; }
 
 /* Expedition: the heroes of the run's choice in rows by faction; on a phone the faction's name stands over its row and the buttons are small. */
