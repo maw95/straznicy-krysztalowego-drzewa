@@ -9,6 +9,9 @@ import { join } from 'node:path';
 import { applyActionInPlace, createGame, currentActor } from '../src/engine/game';
 import { UNITS } from '../src/engine/data';
 import { cellOf } from '../src/engine/battle';
+// Registers the training and campaign maps, so that reports from those games can be replayed.
+import '../src/engine/training';
+import '../src/engine/campaign';
 import type { GameState } from '../src/engine/types';
 import type { BugReport, SaveFile } from '../src/ui/saves';
 import type { TesterExport } from '../src/ui/journal';
