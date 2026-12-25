@@ -1259,4 +1259,6 @@ register({
     "Battle: poison and fire markers are shown; hexes reachable only with the Wild Leap are violet; the outline of the active unit no longer disappears after a failed approach with an attack; fixed the immobilised caption and an error in the battle summary with several identical guardians.",
   "Osada: przycisk „Zbuduj” jest teraz na klikniętym budynku w drzewku. Po budowie wracasz do widoku osady i widzisz, jak budynek wyrasta na swoim miejscu; po postawieniu siedliska od razu dostajesz propozycję werbunku.":
     "Settlement: the “Build” button is now on the building you clicked in the tree. After building you are back in the settlement view and see the building rise in its place; after raising a dwelling you are offered recruitment right away.",
+  "Arena: żubr, wół piżmowy, tury i alabastrowy odyniec są wyraźnie więksi.":
+    "Arena: the bison, the musk ox, the aurochs and the alabaster boar are clearly bigger.",
 });
