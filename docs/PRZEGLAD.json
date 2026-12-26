@@ -1,0 +1,382 @@
+{
+ "sections": [
+  {
+   "title": "Decyzje",
+   "items": [
+    {
+     "id": "anim-dalej",
+     "title": "Animacje: co dalej?",
+     "text": "Cios w kodzie i wygięty łeb nie wyglądają najlepiej. Zostały dwie drogi (i ich wady):\n3. klatki z naszego modelu 3D do druku: 0 CU, najpierw jedna próbna klatka; potem potrzebne Twoje logowanie do Mixamo lub Meshy.\n4. dwie nowe namalowane pozy (zamach i cios) na 3 postaciach: ok. 35 CU.",
+     "multi": true,
+     "options": [
+      "Próbna klatka z modelu 3D (0 CU)",
+      "Nowe namalowane pozy (ok. 35 CU, zgadzam się na wydatek)",
+      "Na razie zostawiamy animacje"
+     ]
+    },
+    {
+     "id": "wydanie",
+     "title": "Kiedy wydać nową wersję?",
+     "text": "Poprawki z nocy (znaczniki trucizny i ognia, samouczek, „Zbuduj” na budynku i inne) są tylko lokalnie. Wydanie i push gry robisz Ty albo na Twoje wyraźne polecenie.",
+     "options": [
+      "Po chatkach, razem",
+      "Poprawki jak najszybciej, chatki później",
+      "Jeszcze nie wydajemy"
+     ]
+    },
+    {
+     "id": "steam-demo",
+     "title": "Steam: przeglądarka jako demo, a pełna gra w prywatnym repozytorium?",
+     "text": "Rekomendacja: tak. Bez tego nie ma sensu sprzedawać.",
+     "options": [
+      "Tak",
+      "Nie",
+      "Chcę o tym porozmawiać"
+     ]
+    },
+    {
+     "id": "steam-ilustrator",
+     "title": "Steam: zamawiamy główną grafikę u ilustratora?",
+     "text": "Rekomendacja: tak, przed ruszeniem strony sklepu.",
+     "options": [
+      "Tak",
+      "Nie",
+      "Jeszcze nie wiem"
+     ]
+    },
+    {
+     "id": "steam-cel",
+     "title": "Steam: jaki jest cel?",
+     "text": "Rekomendacja: pasja, która ma się zwrócić (progi w PLAN_STEAM.md, sekcja 10).",
+     "options": [
+      "Pasja, która ma się zwrócić",
+      "Firma",
+      "Jeszcze nie wiem"
+     ]
+    },
+    {
+     "id": "steam-czas",
+     "title": "Steam: czy masz ok. 5 godzin tygodniowo na promocję od stycznia do lipca?",
+     "text": "",
+     "options": [
+      "Tak",
+      "Raczej nie",
+      "Jeszcze nie wiem"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Do zagrania i obejrzenia",
+   "items": [
+    {
+     "id": "noc",
+     "title": "Poprawki z nocy w grze",
+     "text": "Uruchom grę (make dev) i sprawdź przy okazji: znaczniki trucizny i ognia, pola Szalonego Skoku, samouczek, „Zbuduj” na budynku, większe bestie, klepsydrę.",
+     "options": [
+      "Jest dobrze",
+      "Są uwagi (opisz niżej)"
+     ]
+    },
+    {
+     "id": "animacje-5",
+     "title": "Trafienia i ataki pięciu nowych frakcji (z 23.12)",
+     "text": "Szczególnie: Łuczniczka Karawany, Astrolog, Skolopendra, Gąsienica (szybki powrót); Ptak Rok, Kościany Smok, Jak, Ważka, Cykada (mały ruch).",
+     "media": [
+      {
+       "kind": "link",
+       "src": "/.tmp/podglad/index.html",
+       "label": "Otwórz stronę z animacjami"
+      }
+     ],
+     "options": [
+      "Jest dobrze",
+      "Są uwagi (wypisz postacie niżej)"
+     ]
+    },
+    {
+     "id": "mapy",
+     "title": "Kreator map („Nowa gra” → „Moje mapy”)",
+     "text": "Narysuj mapę, zrób próbę botów, zagraj.",
+     "options": [
+      "Jest dobrze",
+      "Są uwagi (opisz niżej)"
+     ]
+    },
+    {
+     "id": "trening",
+     "title": "Treningi I–VII: teksty kroków",
+     "text": "Claude napisał je sam. Najmniej pewny jest trening Imperium (Horda czasem zabiera Odłamek).",
+     "options": [
+      "Jest dobrze",
+      "Są uwagi (opisz niżej)"
+     ]
+    },
+    {
+     "id": "telefon",
+     "title": "Gra i instalacja (PWA) na telefonie",
+     "text": "Po następnym wydaniu. Jeśli nie działa, napisz model telefonu, przeglądarkę i co się dzieje.",
+     "options": [
+      "Działa",
+      "Nie działa (opisz niżej)"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Dźwięki do odsłuchu",
+   "text": "Zaznacz „od nowa” przy tych, które się nie podobają (1 CU za sztukę).",
+   "items": [
+    {
+     "id": "dzwieki-mapa",
+     "title": "Osada, oblężenie i mapa",
+     "text": "",
+     "sounds": [
+      {
+       "id": "catapult",
+       "label": "Katapulta",
+       "src": "/public/assets/dzwieki/catapult.mp3"
+      },
+      {
+       "id": "tower_shot",
+       "label": "Strzał wieżyczki",
+       "src": "/public/assets/dzwieki/tower_shot.mp3"
+      },
+      {
+       "id": "moat",
+       "label": "Fosa",
+       "src": "/public/assets/dzwieki/moat.mp3"
+      },
+      {
+       "id": "shard_pickup",
+       "label": "Podniesienie Odłamka",
+       "src": "/public/assets/dzwieki/shard_pickup.mp3"
+      },
+      {
+       "id": "spark",
+       "label": "Iskra",
+       "src": "/public/assets/dzwieki/spark.mp3"
+      },
+      {
+       "id": "portal",
+       "label": "Portal",
+       "src": "/public/assets/dzwieki/portal.mp3"
+      },
+      {
+       "id": "tavern_hire",
+       "label": "Werbunek w tawernie",
+       "src": "/public/assets/dzwieki/tavern_hire.mp3"
+      }
+     ],
+     "options": [
+      "Przesłuchane"
+     ]
+    },
+    {
+     "id": "dzwieki-jednostki",
+     "title": "Jednostki poziomów 5–6",
+     "text": "",
+     "sounds": [
+      {
+       "id": "dawnKnight_atak",
+       "label": "Human knight in plate armour (dawnKnight), atak",
+       "src": "/public/assets/dzwieki/jednostki/dawnKnight_atak.mp3"
+      },
+      {
+       "id": "dawnKnight_smierc",
+       "label": "Human knight in plate armour (dawnKnight), śmierć",
+       "src": "/public/assets/dzwieki/jednostki/dawnKnight_smierc.mp3"
+      },
+      {
+       "id": "dawnHuntress_atak",
+       "label": "Elven huntress (dawnHuntress), atak",
+       "src": "/public/assets/dzwieki/jednostki/dawnHuntress_atak.mp3"
+      },
+      {
+       "id": "dawnHuntress_smierc",
+       "label": "Elven huntress (dawnHuntress), śmierć",
+       "src": "/public/assets/dzwieki/jednostki/dawnHuntress_smierc.mp3"
+      },
+      {
+       "id": "dawnSage_atak",
+       "label": "Wise elven sage (dawnSage), atak",
+       "src": "/public/assets/dzwieki/jednostki/dawnSage_atak.mp3"
+      },
+      {
+       "id": "dawnSage_smierc",
+       "label": "Wise elven sage (dawnSage), śmierć",
+       "src": "/public/assets/dzwieki/jednostki/dawnSage_smierc.mp3"
+      },
+      {
+       "id": "hordeWarlord_atak",
+       "label": "Orc warlord (hordeWarlord), atak",
+       "src": "/public/assets/dzwieki/jednostki/hordeWarlord_atak.mp3"
+      },
+      {
+       "id": "hordeWarlord_smierc",
+       "label": "Orc warlord (hordeWarlord), śmierć",
+       "src": "/public/assets/dzwieki/jednostki/hordeWarlord_smierc.mp3"
+      },
+      {
+       "id": "hordeCrossbow_atak",
+       "label": "Goblin crossbow captain (hordeCrossbow), atak",
+       "src": "/public/assets/dzwieki/jednostki/hordeCrossbow_atak.mp3"
+      },
+      {
+       "id": "hordeCrossbow_smierc",
+       "label": "Goblin crossbow captain (hordeCrossbow), śmierć",
+       "src": "/public/assets/dzwieki/jednostki/hordeCrossbow_smierc.mp3"
+      },
+      {
+       "id": "hordeShadow_atak",
+       "label": "Dark shadow shaman (hordeShadow), atak",
+       "src": "/public/assets/dzwieki/jednostki/hordeShadow_atak.mp3"
+      },
+      {
+       "id": "hordeShadow_smierc",
+       "label": "Dark shadow shaman (hordeShadow), śmierć",
+       "src": "/public/assets/dzwieki/jednostki/hordeShadow_smierc.mp3"
+      },
+      {
+       "id": "dawnPhoenix_atak",
+       "label": "Fire phoenix (dawnPhoenix), atak",
+       "src": "/public/assets/dzwieki/jednostki/dawnPhoenix_atak.mp3"
+      },
+      {
+       "id": "dawnPhoenix_smierc",
+       "label": "Fire phoenix (dawnPhoenix), śmierć",
+       "src": "/public/assets/dzwieki/jednostki/dawnPhoenix_smierc.mp3"
+      },
+      {
+       "id": "doomBehemoth_atak",
+       "label": "Colossal behemoth monster (doomBehemoth), atak",
+       "src": "/public/assets/dzwieki/jednostki/doomBehemoth_atak.mp3"
+      },
+      {
+       "id": "doomBehemoth_smierc",
+       "label": "Colossal behemoth monster (doomBehemoth), śmierć",
+       "src": "/public/assets/dzwieki/jednostki/doomBehemoth_smierc.mp3"
+      },
+      {
+       "id": "silverFox_atak",
+       "label": "Small silver fox (silverFox), atak",
+       "src": "/public/assets/dzwieki/jednostki/silverFox_atak.mp3"
+      },
+      {
+       "id": "silverFox_smierc",
+       "label": "Small silver fox (silverFox), śmierć",
+       "src": "/public/assets/dzwieki/jednostki/silverFox_smierc.mp3"
+      },
+      {
+       "id": "dawnOwl_atak",
+       "label": "Large owl (dawnOwl), atak",
+       "src": "/public/assets/dzwieki/jednostki/dawnOwl_atak.mp3"
+      },
+      {
+       "id": "dawnOwl_smierc",
+       "label": "Large owl (dawnOwl), śmierć",
+       "src": "/public/assets/dzwieki/jednostki/dawnOwl_smierc.mp3"
+      },
+      {
+       "id": "dryadArcher_atak",
+       "label": "Forest dryad archer (dryadArcher), atak",
+       "src": "/public/assets/dzwieki/jednostki/dryadArcher_atak.mp3"
+      },
+      {
+       "id": "dryadArcher_smierc",
+       "label": "Forest dryad (dryadArcher), śmierć",
+       "src": "/public/assets/dzwieki/jednostki/dryadArcher_smierc.mp3"
+      },
+      {
+       "id": "whiteStag_atak",
+       "label": "White stag (whiteStag), atak",
+       "src": "/public/assets/dzwieki/jednostki/whiteStag_atak.mp3"
+      },
+      {
+       "id": "whiteStag_smierc",
+       "label": "White stag (whiteStag), śmierć",
+       "src": "/public/assets/dzwieki/jednostki/whiteStag_smierc.mp3"
+      },
+      {
+       "id": "goblinSlinger_atak",
+       "label": "Goblin slinger (goblinSlinger), atak",
+       "src": "/public/assets/dzwieki/jednostki/goblinSlinger_atak.mp3"
+      },
+      {
+       "id": "goblinSlinger_smierc",
+       "label": "Goblin slinger (goblinSlinger), śmierć",
+       "src": "/public/assets/dzwieki/jednostki/goblinSlinger_smierc.mp3"
+      },
+      {
+       "id": "gargoyle_atak",
+       "label": "Stone gargoyle (gargoyle), atak",
+       "src": "/public/assets/dzwieki/jednostki/gargoyle_atak.mp3"
+      },
+      {
+       "id": "gargoyle_smierc",
+       "label": "Stone gargoyle (gargoyle), śmierć",
+       "src": "/public/assets/dzwieki/jednostki/gargoyle_smierc.mp3"
+      },
+      {
+       "id": "caveTroll_atak",
+       "label": "Cave troll (caveTroll), atak",
+       "src": "/public/assets/dzwieki/jednostki/caveTroll_atak.mp3"
+      },
+      {
+       "id": "caveTroll_smierc",
+       "label": "Cave troll (caveTroll), śmierć",
+       "src": "/public/assets/dzwieki/jednostki/caveTroll_smierc.mp3"
+      },
+      {
+       "id": "shadowWyvern_atak",
+       "label": "Shadow wyvern (shadowWyvern), atak",
+       "src": "/public/assets/dzwieki/jednostki/shadowWyvern_atak.mp3"
+      },
+      {
+       "id": "shadowWyvern_smierc",
+       "label": "Shadow wyvern (shadowWyvern), śmierć",
+       "src": "/public/assets/dzwieki/jednostki/shadowWyvern_smierc.mp3"
+      }
+     ],
+     "options": [
+      "Przesłuchane"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Twoje sprawy (bez pośpiechu)",
+   "items": [
+    {
+     "id": "druk3d",
+     "title": "Wersja planszowa: figurki i znaczniki z druku 3D",
+     "text": "Masz już datę odbioru?",
+     "options": [
+      "Odebrane",
+      "Czekam (datę wpisz niżej)"
+     ]
+    },
+    {
+     "id": "proby",
+     "title": "Wersja planszowa: próby druku i klejenia",
+     "text": "W dzienniku jako niezrobione: próbne sklejenie arkusza kafelków i arkusza kart. Arkusze egz. 1 są wydrukowane.",
+     "options": [
+      "Zrobione",
+      "Jeszcze nie"
+     ]
+    },
+    {
+     "id": "steam-styczen",
+     "title": "Steam, styczeń: Twoje zadania",
+     "text": "Zaznacz to, co już zrobione.",
+     "multi": true,
+     "options": [
+      "Konto Steamworks, opłata 100 USD, wywiad podatkowy",
+      "Test z 5–10 osobami spoza rodziny",
+      "Wyceny 3 ilustratorów, doradca podatkowy, pytanie do Scenario o muzykę, nazwa w EUIPO i UPRP"
+     ]
+    }
+   ]
+  }
+ ]
+}

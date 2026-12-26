@@ -41,6 +41,7 @@ answer in Polish; code, comments and commit messages in English; CHANGELOG.md an
 - `make zgloszenia` — fetch bug reports from the server ("sprawdź zgłoszenia"): analyse, then consult the author.
 
 ## Working rules
+- **Things for the author to review or decide go into the form** (`docs/PRZEGLAD.json`, `make przeglad` → :5190), not only into the chat. Answers: `.tmp/przeglad/odpowiedzi.json` (read them when the author says „gotowe”; then record the decisions in docs and remove the answered items from both files).
 - One commit per change, with a player-readable Polish line in CHANGELOG.md under "W przygotowaniu" in the same commit.
   Commit freely; never push this repo (a push publishes the game). Backend: commit, push and `make deploy` freely.
 - Check `git status` before committing: the IDE stages the author's big files (models, images) — never commit those

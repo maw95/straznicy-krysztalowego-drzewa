@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do przejrzenia</title>
+<style>
+  body { margin: 0; background: #241a12; color: #2b1d10; font: 17px/1.5 Georgia, serif; }
+  main { max-width: 900px; margin: 0 auto; padding: 20px 16px 120px; }
+  h1, h2 { color: #e8c46a; }
+  .note { color: #ede0c2; }
+  section > p { color: #ede0c2; }
+  .item { background: #f7edd2; border: 2px solid #8e6214; border-radius: 10px; padding: 14px 16px; margin: 12px 0; }
+  .item.done { border-color: #3e8e4a; box-shadow: inset 6px 0 0 #3e8e4a; }
+  h3 { margin: 0 0 6px; font-size: 19px; }
+  .item p { margin: 6px 0; white-space: pre-line; }
+  label.opt { display: block; padding: 3px 0; cursor: pointer; }
+  textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 8px; border: 1px solid #8e6214; border-radius: 6px; background: #fffaf0; min-height: 44px; margin-top: 8px; }
+  img { max-width: 100%; border-radius: 6px; }
+  .imgs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .imgs figure { margin: 0; flex: 1 1 260px; }
+  .snd { display: grid; grid-template-columns: minmax(150px, 1fr) 260px auto; gap: 8px; align-items: center; border-top: 1px solid #d8c49a; padding: 4px 0; }
+  audio { height: 34px; width: 100%; }
+  footer { position: fixed; left: 0; right: 0; bottom: 0; background: #17100b; color: #ede0c2; padding: 10px 16px; display: flex; gap: 16px; justify-content: center; align-items: center; flex-wrap: wrap; }
+  button { font: inherit; padding: 8px 18px; border-radius: 6px; border: 2px solid #e8c46a; background: #3e8e4a; color: #fff; cursor: pointer; }
+  @media (max-width: 600px) { .snd { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main id="main"><h1>Do przejrzenia</h1><p class="note">Odpowiedzi zapisują się same. Nie musisz wypełniać wszystkiego naraz.</p></main>
+<footer><span id="status">Wczytuję…</span><button id="send">Gotowe, Claude może czytać</button></footer>
+<script>
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter(Boolean)); return n; };
+const status = document.getElementById('status');
+let answers = {}, timer = null, total = 0, cards = [];
+
+const filled = (a) => a && Object.values(a).some((v) => (Array.isArray(v) ? v.length : typeof v === 'object' ? Object.values(v).some(Boolean) : v));
+const count = () => {
+  cards.forEach(([id, card]) => card.classList.toggle('done', Boolean(filled(answers.items[id]))));
+  return `${cards.filter(([id]) => filled(answers.items[id])).length} z ${total} z odpowiedzią`;
+};
+async function save() {
+  clearTimeout(timer); timer = null;
+  try {
+    const res = await fetch('/odpowiedzi', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(answers) });
+    if (!res.ok) throw new Error();
+    status.textContent = `Zapisane. ${count()}`;
+  } catch {
+    status.textContent = 'NIE ZAPISANO: serwer nie działa (make przeglad). Nie zamykaj karty.';
+  }
+}
+function set(id, key, value) {
+  (answers.items[id] ??= {})[key] = value;
+  answers.done = false;
+  status.textContent = `Zapisuję… ${count()}`;
+  clearTimeout(timer); timer = setTimeout(save, 500);
+}
+
+function media(list) {
+  const images = (list ?? []).filter((m) => m.kind === 'img');
+  return el('div', {},
+    images.length ? el('div', { className: 'imgs' }, ...images.map((m) => el('figure', {}, el('img', { src: m.src, alt: m.label ?? '' }), el('figcaption', { textContent: m.label ?? '' })))) : null,
+    ...(list ?? []).filter((m) => m.kind === 'link').map((m) => el('p', {}, el('a', { href: m.src, target: '_blank', textContent: m.label }))),
+    ...(list ?? []).filter((m) => m.kind === 'audio').map((m) => el('div', { className: 'snd' }, el('span', { textContent: m.label }), el('audio', { controls: true, preload: 'none', src: m.src }))),
+  );
+}
+
+function card(item) {
+  const a = answers.items[item.id] ?? {};
+  const box = el('div', { className: 'item' }, el('h3', { textContent: item.title }), item.text ? el('p', { textContent: item.text }) : null, media(item.media));
+  for (const option of item.options ?? []) {
+    const input = el('input', { type: item.multi ? 'checkbox' : 'radio', name: item.id, value: option });
+    input.checked = item.multi ? (a.choice ?? []).includes(option) : a.choice === option;
+    input.onchange = () => set(item.id, 'choice', item.multi ? [...box.querySelectorAll(`input[name="${item.id}"]:checked`)].map((i) => i.value) : option);
+    box.append(el('label', { className: 'opt' }, input, ` ${option}`));
+  }
+  // A list of sounds, each with its own "make it again" tick.
+  for (const sound of item.sounds ?? []) {
+    const tick = el('input', { type: 'checkbox', checked: Boolean(a.redo?.[sound.id]) });
+    tick.onchange = () => set(item.id, 'redo', { ...answers.items[item.id]?.redo, [sound.id]: tick.checked });
+    box.append(el('div', { className: 'snd' }, el('span', { textContent: sound.label }), el('audio', { controls: true, preload: 'none', src: sound.src }), el('label', {}, tick, ' od nowa')));
+  }
+  const comment = el('textarea', { placeholder: 'Uwagi (opcjonalnie)', value: a.comment ?? '' });
+  comment.oninput = () => set(item.id, 'comment', comment.value);
+  box.append(comment);
+  cards.push([item.id, box]);
+  return box;
+}
+
+(async () => {
+  const [questions, saved] = await Promise.all([fetch('/pytania').then((r) => r.json()), fetch('/odpowiedzi').then((r) => r.json())]);
+  answers = { items: {}, done: false, ...saved };
+  for (const section of questions.sections) {
+    total += section.items.length;
+    document.getElementById('main').append(el('section', {}, el('h2', { textContent: section.title }), section.text ? el('p', { textContent: section.text }) : null, ...section.items.map(card)));
+  }
+  status.textContent = count();
+})();
+
+document.getElementById('send').onclick = async () => {
+  answers.done = true;
+  await save();
+  if (!status.textContent.startsWith('NIE')) status.textContent = 'Zapisane. Napisz w terminalu „gotowe”.';
+};
+addEventListener('beforeunload', (e) => { if (timer) { e.preventDefault(); save(); } });
+</script>
+</body>
+</html>

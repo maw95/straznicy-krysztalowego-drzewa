@@ -63,6 +63,9 @@ zrzut: node_modules ## Zrzut ekranu gry (mały), np. make zrzut Q='steps=400&unt
 podglad: node_modules ## Strona przeglądu frakcji: karty, animacje, dźwięki, osady (.tmp/podglad/index.html; make podglad F='herds clans')
 	npx tsx scripts/podglad.ts $(F)
 
+przeglad: node_modules ## Formularz do przeglądu dla autora: http://localhost:5190 (pytania: docs/PRZEGLAD.json)
+	npx tsx scripts/przeglad/server.ts
+
 rozmiar: ## Rozmiar pusha, gry na Pages i całego repo wobec limitów GitHuba (przed wydaniem)
 	@bash scripts/rozmiar.sh
 
