@@ -4,6 +4,28 @@
    "title": "Decyzje",
    "items": [
     {
+     "id": "medaliony",
+     "title": "Rada Osady: próbka medalionów",
+     "text": "Stan budynku pokazuje znaczek na obrazku (ptaszek, młotek, strzałka, sakiewka, kłódka, krzyżyk), a legenda kolorów znika. Znaczki to na razie proste rysunki w kodzie. Żeby zobaczyć to w grze, dodaj do adresu ?medals=1.",
+     "media": [
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/rada-medaliony.png",
+       "label": "Medaliony (próbka)"
+      },
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/rada-teraz.png",
+       "label": "Teraz"
+      }
+     ],
+     "options": [
+      "Wdrażamy medaliony",
+      "Medaliony z poprawkami (opisz niżej)",
+      "Zostaje jak teraz"
+     ]
+    },
+    {
      "id": "anim-dalej",
      "title": "Animacje: co dalej?",
      "text": "Cios w kodzie i wygięty łeb nie wyglądają najlepiej. Zostały dwie drogi (i ich wady):\n3. klatki z naszego modelu 3D do druku: 0 CU, najpierw jedna próbna klatka; potem potrzebne Twoje logowanie do Mixamo lub Meshy.\n4. dwie nowe namalowane pozy (zamach i cios) na 3 postaciach: ok. 35 CU.",
@@ -69,6 +91,15 @@
   {
    "title": "Do zagrania i obejrzenia",
    "items": [
+    {
+     "id": "chatki",
+     "title": "Nowe zadania w chatkach (od poziomu Księstwo)",
+     "text": "Łowy, posłaniec, próba, zaciąg i dawna wymiana, po ok. 20%. Sprawdź teksty mieszkańców i nagrody: łowy 4 zł i 1 Pył albo artefakt, posłaniec 5 zł i 1 Pył, próba i zaciąg artefakt.",
+     "options": [
+      "Jest dobrze",
+      "Są uwagi (opisz niżej)"
+     ]
+    },
     {
      "id": "noc",
      "title": "Poprawki z nocy w grze",

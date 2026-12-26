@@ -57,6 +57,14 @@ export function nodeState(state: GameState, s: Settlement, faction: TeamId, b: B
   return canPay(state, faction, cost) ? 'open' : 'poor';
 }
 
+/** A trial look of the nodes for the author to judge (`?medals=1`): a round picture with a badge of its state, no colours and no legend. */
+const MEDALS = typeof location !== 'undefined' && new URLSearchParams(location.search).get('medals') === '1';
+/** The badge of a state, drawn in a 24×24 box: a tick, a hammer, an arrow up, a sack, a padlock, a cross. */
+const BADGES: Record<NodeState, string> = {
+  built: 'M5 13l4 4 10-11', full: 'M5 13l4 4 10-11', upgrade: 'M12 19V6M6 11l6-6 6 6', open: 'M5 20l9-9M10 5l9 9-3 3-9-9z',
+  poor: 'M9 4h6l-2 4c4 2 6 6 6 9 0 2-2 3-7 3s-7-1-7-3c0-3 2-7 6-9z', blocked: 'M6 11h12v9H6zM8 11V8a4 4 0 018 0v3', excluded: 'M6 6l12 12M18 6L6 18',
+};
+
 export function BuildingTree({ state, s, faction, order, picture, selected, onSelect, council, extras, info, action }: {
   state: GameState;
   s: Settlement;
@@ -283,7 +291,12 @@ export function BuildingTree({ state, s, faction, order, picture, selected, onSe
     const name = n === COUNCIL ? council.name : ex ? ex.name : level ? buildingNames(state, bid)[Math.min(level, buildingNames(state, bid).length) - 1] : buildingNames(state, bid)[0];
     return (
       <button key={n} className={`tree-node ${st} ${selected === n ? 'on' : ''}`} data-tree-node={n} data-node-state={st} style={{ left: x, top: y, width: NODE_W, height: NODE_H }} onClick={() => onSelect(n)} {...(info ? details(() => info(n)) : {})}>
-        <img src={asset(pic)} alt="" className="tn-pic" />
+        {MEDALS ? (
+          <span className="tn-medal">
+            <img src={asset(pic)} alt="" />
+            <svg className="tn-badge" viewBox="0 0 24 24" aria-hidden="true"><path d={BADGES[st]} /></svg>
+          </span>
+        ) : <img src={asset(pic)} alt="" className="tn-pic" />}
         <span style={{ display: 'flex', flexDirection: 'column', gap: 3, textAlign: 'left', minWidth: 0 }}>
           <b style={{ fontSize: 18, lineHeight: 1.1 }}>{name}</b>
           {label(n)}
@@ -324,7 +337,7 @@ export function BuildingTree({ state, s, faction, order, picture, selected, onSe
   }, [zoom, scale]);
   const legend: Array<[string, string]> = [['built', 'w pełni rozbudowany'], ['upgrade', 'można ulepszyć'], ['open', 'można zbudować'], ['poor', 'brakuje surowców'], ['blocked', 'brakuje budynku'], ['excluded', 'zablokowany']];
   return (
-    <div className="building-tree" data-building-tree ref={outer}>
+    <div className={`building-tree ${MEDALS ? 'medals' : ''}`} data-building-tree ref={outer}>
       <div className="tree-stage">
       <div className={`tree-view ${zoom > 1 ? 'zoomed' : ''}`} data-tree-view ref={view}>
       <div ref={zoomed} style={{ width: width * scale, height: height * scale, flex: 'none', margin: 'auto' }}>
@@ -359,9 +372,11 @@ export function BuildingTree({ state, s, faction, order, picture, selected, onSe
         <button className="btn plate parch zoom-btn" aria-label="Oddal drzewko" disabled={zoom <= 1} onClick={() => zoomTo(zoom / 1.3)}>−</button>
       </div>
       </div>
-      <div className="tree-legend" data-tree-legend>
-        {legend.map(([st, text]) => <span key={st}><i className={`tree-swatch ${st}`} />{text}</span>)}
-      </div>
+      {!MEDALS && (
+        <div className="tree-legend" data-tree-legend>
+          {legend.map(([st, text]) => <span key={st}><i className={`tree-swatch ${st}`} />{text}</span>)}
+        </div>
+      )}
     </div>
   );
 }
