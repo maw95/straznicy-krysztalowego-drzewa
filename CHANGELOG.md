@@ -12,6 +12,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 - Osada: przycisk „Zbuduj” jest teraz na klikniętym budynku w drzewku. Po budowie wracasz do widoku osady i widzisz, jak budynek wyrasta na swoim miejscu; po postawieniu siedliska od razu dostajesz propozycję werbunku.
 - Arena: żubr, wół piżmowy, tury i alabastrowy odyniec są wyraźnie więksi.
 - Arena: przeszkody mieszczą się w polach, które blokują.
+- Nowa klepsydra w okienku oczekiwania na ruch przeciwnika: w złoconej oprawie, z sypiącym się piaskiem.
 
 ## 3.13.0 — 2026-12-24
 

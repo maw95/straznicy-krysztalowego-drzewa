@@ -1673,18 +1673,21 @@ html.no-motion .unfold { transition: none; }
 .turn-wait-text { min-width: 0; }
 .turn-wait-title { font-size: 19px; line-height: 1.2; }
 .turn-wait-sub { font-size: 15px; opacity: 0.8; margin-top: 2px; }
-.hourglass { width: 30px; height: 45px; flex: none; }
-.hourglass-body { transform-origin: 20px 30px; animation: hourglass-turn 3.2s ease-in-out infinite; }
-.hourglass-sand-top { transform-origin: 20px 30px; animation: hourglass-top 3.2s linear infinite; }
-.hourglass-sand-bottom { transform-origin: 20px 52px; animation: hourglass-bottom 3.2s linear infinite; }
-.hourglass-stream { animation: hourglass-stream 3.2s linear infinite; }
+.hourglass { width: 44px; height: 66px; flex: none; overflow: visible; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.5)); }
+.hourglass-body { transform-origin: 30px 45px; animation: hourglass-turn 3.6s cubic-bezier(0.6, 0, 0.35, 1) infinite; }
+.hourglass-sand-top { transform-origin: 30px 45px; animation: hourglass-top 3.6s linear infinite; }
+.hourglass-sand-bottom { transform-origin: 30px 76px; animation: hourglass-bottom 3.6s linear infinite; }
+.hourglass-stream { animation: hourglass-stream 3.6s linear infinite; }
+.hourglass-grain { animation: hourglass-grain 0.45s linear infinite; }
+.hourglass-grain.late { animation-delay: -0.22s; }
 @keyframes turn-wait-in { from { opacity: 0; transform: translate(-50%, -40%); } to { opacity: 1; transform: translate(-50%, -50%); } }
-@keyframes hourglass-top { 0% { transform: scaleY(1); } 85%, 100% { transform: scaleY(0); } }
-@keyframes hourglass-bottom { 0% { transform: scaleY(0); } 85%, 100% { transform: scaleY(1); } }
-@keyframes hourglass-stream { 0%, 84% { opacity: 1; } 85%, 100% { opacity: 0; } }
-@keyframes hourglass-turn { 0%, 86% { transform: rotate(0deg); } 100% { transform: rotate(180deg); } }
+@keyframes hourglass-top { 0% { transform: scaleY(1); } 82%, 100% { transform: scaleY(0); } }
+@keyframes hourglass-bottom { 0% { transform: scaleY(0.12); } 82%, 100% { transform: scaleY(1); } }
+@keyframes hourglass-stream { 0%, 81% { opacity: 1; } 82%, 100% { opacity: 0; } }
+@keyframes hourglass-grain { from { transform: translateY(0); opacity: 1; } to { transform: translateY(20px); opacity: 0.2; } }
+@keyframes hourglass-turn { 0%, 82% { transform: rotate(0deg); } 100% { transform: rotate(180deg); } }
 @media (prefers-reduced-motion: reduce) {
-  .turn-wait, .hourglass-body, .hourglass-sand-top, .hourglass-sand-bottom, .hourglass-stream { animation: none; }
+  .turn-wait, .hourglass-body, .hourglass-sand-top, .hourglass-sand-bottom, .hourglass-stream, .hourglass-grain { animation: none; }
 }
 @media (max-width: 600px) {
   .turn-wait { gap: 10px; padding: 10px 14px; }

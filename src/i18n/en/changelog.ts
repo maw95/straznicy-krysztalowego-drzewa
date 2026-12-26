@@ -1263,4 +1263,6 @@ register({
     "Arena: the bison, the musk ox, the aurochs and the alabaster boar are clearly bigger.",
   "Arena: przeszkody mieszczą się w polach, które blokują.":
     "Arena: obstacles fit inside the hexes they block.",
+  "Nowa klepsydra w okienku oczekiwania na ruch przeciwnika: w złoconej oprawie, z sypiącym się piaskiem.":
+    "A new hourglass in the window shown while waiting for the opponent: gilded, with running sand.",
 });
