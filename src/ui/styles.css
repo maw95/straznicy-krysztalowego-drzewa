@@ -183,7 +183,7 @@ html[data-faction='tides'] .prim:not(.r):not(.b) { background-image: url('/asset
 .btn-bare { background: none; border: 0; padding: 0; }
 .btn-tiny { padding: 2px 10px; }
 .btn-small { padding: 4px 12px; font-size: 15px; }
-.btn-bar { padding: 6px 12px; font-size: 15px; }
+.btn-bar { padding: 6px 12px; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
 .chip { padding: 4px 14px; font-size: 17px; }
 .btn-wide { padding: 8px 18px; font-size: 18px; }
 .btn-dialog { padding: 6px 28px; font-size: 18px; }
@@ -1337,7 +1337,7 @@ img[src*='_walls']:not(.settlement-pic) { object-fit: cover !important; border-r
 .settlement-row:hover, .settlement-row:focus-visible { background: rgba(255, 255, 255, 0.1); }
 .settlement-row.flash { outline: 2px solid #F3D27A; }
 .settlement-row img { flex: none; filter: drop-shadow(0 1px 2px #000); }
-.settlement-garrison { margin-left: auto; font-size: 14px; color: #F3D27A; }
+.settlement-garrison { display: inline-flex; align-items: center; gap: 3px; margin-left: auto; font-size: 14px; color: #F3D27A; }
 /* Main-menu cards on a low phone: a smaller medal and tighter text, so the 2x2 grid fits better. */
 @media (max-height: 560px) and (max-width: 1100px) {
   .home-big { gap: 10px; }

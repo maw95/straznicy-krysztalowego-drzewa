@@ -41,7 +41,8 @@ import { Frame, Medal, Modal, FACTION_RING, Portrait, Ribbon, asset, landPicture
 import { SetupScreen } from './SetupScreen';
 import { music, type Theme } from './music';
 import { AppChrome, CardDialog, ConfirmDialog, FoundTreasure, musicTheme, LeaveDialog, OptionsDialog, SkillDialog, TreasureDialog, VictoryEffects, type Confirmation } from './gameDialogs';
-import { fightLevelAt, fightXpAt } from './fightBadges';
+import { FightPill, fightLevelAt, fightXpAt } from './fightBadges';
+import type { FightLevel } from '../engine/difficulty';
 import { ArenaCardsContext, BonusShareContext, DigitalCardsContext, UnitCard } from './UnitCard';
 import { DigitalContext, HeroLevelsContext, HpScaleContext, StatScaleContext } from './statScale';
 import { autopilotAction, supportSlots } from '../engine/kingdom';
@@ -591,6 +592,9 @@ export function App() {
     [dispatch],
   );
 
+  // The rating of the fight the player has just agreed to, shown again while the supports are picked.
+  const [agreedLevel, setAgreedLevel] = useState<FightLevel | null>(null);
+
   const walk = useCallback((path: HexKey[], hostile: boolean) => {
     if (!hostile) {
       setSteps(path);
@@ -600,7 +604,8 @@ export function App() {
     const target = path[path.length - 1];
     const guarded = Object.values(g.crystals).find((c) => c.at === target && c.guardian);
     const text = guarded?.encounter ? `Wejście na to pole rozpocznie walkę ze strażnikami: ${guarded.encounter.map((id) => UNITS[id].name).join(', ')}.` : guarded ? `Wejście na to pole rozpocznie walkę ze strażnikiem: ${UNITS[guarded.guardian!].name}.` : 'Wejście na to pole rozpocznie bitwę z wrogim bohaterem.';
-    setConfirm({ text, level: fightLevelAt(g, target), xp: fightXpAt(g, target), yes: 'Do walki!', onYes: () => setSteps(path) });
+    const level = fightLevelAt(g, target);
+    setConfirm({ text, level, xp: fightXpAt(g, target), yes: 'Do walki!', onYes: () => { setAgreedLevel(level); setSteps(path); } });
   }, []);
 
   // A freshly found treasure of the viewing faction turns over in front of the player.
@@ -1025,7 +1030,8 @@ export function App() {
       )}
       {!isOnline && (actor.kind === 'bot' || actor.kind === 'automaton') && (
         <button className="btn plate parch btn-bar" title="Przewiń ruchy botów (F)" onClick={fastForward}>
-          ⏩ Przewiń
+          <Medal fill="mGreen" glyph="gForward" size={26} />
+          Przewiń
         </button>
       )}
       <button className="btn plate parch hide-mobile btn-bar" title="Zasady i karty (R)" onClick={() => setShowRules(true)}>Zasady</button>
@@ -1121,7 +1127,7 @@ export function App() {
         <AdventureView state={mapShown!} loot={lootFloats} mapFx={mapFxs} hintHex={hintNow?.hex ?? (coachTarget && 'hex' in coachTarget ? coachTarget.hex : null)} viewer={viewer} canAct={humanTurn && game.phase === 'adventure' && !steps.length && !reportPending} onAction={humanAction} onPath={walk} onShowCard={setCard} onSettlementRace={setTownRace} footer={adventureFooter} />
       )}
 
-      <Modal open={Boolean(selecting)}>{selecting && <SupportSelect state={game} faction={selecting} onPick={(ids) => dispatch({ type: 'selectSupports', faction: selecting, supportIds: ids })} />}</Modal>
+      <Modal open={Boolean(selecting)}>{selecting && <SupportSelect state={game} faction={selecting} level={game.battle?.attacker === selecting ? agreedLevel : null} onPick={(ids) => (setAgreedLevel(null), dispatch({ type: 'selectSupports', faction: selecting, supportIds: ids }))} />}</Modal>
       <Modal open={Boolean(gearing)}>{gearing && <GearDialog key={`${gearing}-${game.draft!.gear!.order.length}`} state={game} faction={gearing} onPick={(artifactId) => dispatch({ type: 'pickGear', faction: gearing, artifactId })} />}</Modal>
       <Modal open={Boolean(spelling)}>{spelling && <SpellPickDialog state={game} key={`${spelling}-${game.draft!.spells!.order.length}`} faction={spelling} onPick={(spells) => dispatch({ type: 'pickSpells', faction: spelling, spells })} />}</Modal>
       <Modal open={Boolean(drafting)}>
@@ -1316,7 +1322,7 @@ function turnLabel(game: GameState, actor: ReturnType<typeof currentActor>): str
   return `${p?.name ?? ''}${actor.kind === 'bot' ? ' (bot)' : ''} — ${sideName(game, actor.faction)}`;
 }
 
-function SupportSelect({ state, faction, onPick }: { state: GameState; faction: TeamId; onPick: (ids: string[]) => void }) {
+function SupportSelect({ state, faction, level, onPick }: { state: GameState; faction: TeamId; /** How hard the fight looks (only for the side that started it). */ level: FightLevel | null; onPick: (ids: string[]) => void }) {
   const pool = state.factions[faction].supportsAlive;
   const [picked, setPicked] = useState<string[]>([]);
   // Two supports in the other levels; the team's places in level 3.
@@ -1329,6 +1335,7 @@ function SupportSelect({ state, faction, onPick }: { state: GameState; faction: 
     <div>
       <Frame crest={!low} style={{ width: 'min(760px, 94vw)' }} innerStyle={{ padding: low ? '8px 18px' : 22, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: low ? 8 : 14 }}>
         <Ribbon side={teamFaction(state, faction)} style={{ width: 'min(420px, 94vw)' }}>{n === 2 ? 'Wybierz dwóch pomocników' : `Wybierz pomocników do bitwy (${n})`}</Ribbon>
+        {level && <FightPill level={level} size={17} />}
         <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', justifyContent: 'center' }}>
           {pool.map((id) => (
             <button key={id} className="btn" onClick={() => toggle(id)} style={{ background: 'none', border: 0, padding: 4, borderRadius: 12, boxShadow: picked.includes(id) ? '0 0 0 3px #9EE4FF, 0 0 16px 4px rgba(158,228,255,0.6)' : 'none' }}>

@@ -490,7 +490,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
                     })()}
                     {r && !onPath && (
                       <div className="plate parch cost-tag" style={{ position: 'absolute', left: W * 0.57, top: H * 0.65, minWidth: W * 0.18, height: H * 0.15, padding: '0 2px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: W * 0.15, color: r.hostile ? '#8A1A1A' : '#12304E' }}>
-                        {r.hostile ? '⚔' : r.cost}
+                        {r.hostile ? <Medal fill="mRed" glyph="gSwords" size={Math.round(W * 0.18)} /> : r.cost}
                       </div>
                     )}
                     {(() => {
@@ -755,7 +755,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
                       {/* The crest of the land the settlement stands on: a conquered one keeps its own. */}
                       <img src={asset(`cards/crests/${raceOf(state, x.land)}.png`)} alt={FACTION_NAMES[raceOf(state, x.land)]} data-settlement-crest={raceOf(state, x.land)} style={{ height: 32, width: 30, objectFit: 'contain' }} />
                       <span>{x.name}</span>
-                      {(x.garrison?.length ?? 0) > 0 && <span className="settlement-garrison" title={`Garnizon: ${x.garrison!.length}`}>⚔ {x.garrison!.length}</span>}
+                      {(x.garrison?.length ?? 0) > 0 && <span className="settlement-garrison" title={`Garnizon: ${x.garrison!.length}`}><Medal fill="mRed" glyph="gSwords" size={18} /> {x.garrison!.length}</span>}
                     </button>
                   ))}
                   {mine.length > SETTLEMENTS_SHOWN && (

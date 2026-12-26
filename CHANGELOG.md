@@ -6,6 +6,8 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Przed bitwą: na ekranie wyboru pomocników widać słowem, jak trudna będzie walka.
+- Miecze na mapie i przy garnizonie oraz przycisk „Przewiń” mają medaliony w stylu gry zamiast znaków tekstowych.
 - Chatki mają nowe zadania: łowy na wskazanych strażników, paczka do drugiej chatki na czas, próba doświadczenia i zaciąg, obok dawnej wymiany. Mieszkaniec każdej chatki mówi, czego chce.
 - Trening: samouczek nie ogłasza już wygranej w trakcie walki, po wczytaniu zapisu nie wraca do pierwszego kroku, a złoto i surowce w jego tekstach to ikony.
 - Mapa: ucięty prawy panel pokazuje strzałkę, że da się go przewinąć, a kryształy ruchu nie są już przycięte z lewej.

@@ -72,7 +72,7 @@ describe('human battle turns through the UI', () => {
           expect(reach.length > 0, log.join('\n')).toBe(legal > 0);
         }
         // Prefer fights so battles happen.
-        const fight = reach.find((b) => b.textContent?.includes('⚔'));
+        const fight = reach.find((b) => b.querySelector('use[href="#gSwords"]'));
         await act(async () => {
           fireEvent.click(fight ?? reach[0] ?? endTurn);
           vi.advanceTimersByTime(1500);

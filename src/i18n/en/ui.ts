@@ -190,7 +190,7 @@ register({
   "Czat z graczami — nowe wiadomości: {0}": "Chat with the players — new messages: {0}",
   "nowe wiadomości: {0}": "new messages: {0}",
   "Przewiń ruchy botów (F)": "Fast-forward the bots' moves (F)",
-  "⏩ Przewiń": "⏩ Fast-forward",
+  "Przewiń": "Fast-forward",
   "Zasady i karty (R)": "Rules and cards (R)",
   "Opcje (O)": "Options (O)",
   "Opisz błąd — zapisze się razem z partią (B)": "Describe a bug — it is saved with the game (B)",

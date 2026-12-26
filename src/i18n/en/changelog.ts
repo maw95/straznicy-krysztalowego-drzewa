@@ -4,6 +4,10 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Przed bitwą: na ekranie wyboru pomocników widać słowem, jak trudna będzie walka.":
+    "Before a battle: the screen where you pick your supports says in a word how hard the fight will be.",
+  "Miecze na mapie i przy garnizonie oraz przycisk „Przewiń” mają medaliony w stylu gry zamiast znaków tekstowych.":
+    "The swords on the map and by a garrison, and the fast-forward button, are now medallions instead of text characters.",
   "Chatki mają nowe zadania: łowy na wskazanych strażników, paczka do drugiej chatki na czas, próba doświadczenia i zaciąg, obok dawnej wymiany. Mieszkaniec każdej chatki mówi, czego chce.":
     "Huts have new quests: a hunt for the guards they point at, a parcel to carry to another hut in time, a trial of experience and a levy, next to the old trade. Whoever lives in each hut says what they want.",
   "Kreator map: w menu „Nowa gra”, potem „Moje mapy” narysujesz własną mapę. Malujesz teren, ustawiasz bazy, osady, kopalnie, skarby i strażników, a lustro rysuje drugą połowę za ciebie. Gra od razu mówi, co poprawić, i na życzenie rozgrywa na mapie 20 partii botów, żeby sprawdzić, czy strony mają równe szanse. Mapę wyślesz znajomemu jako kod albo plik. Na swojej mapie zagrasz też przy stole online, a po zalogowaniu przeniesiesz mapy na inne urządzenie przez konto.":
