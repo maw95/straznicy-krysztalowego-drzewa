@@ -157,7 +157,7 @@ Większość kodu biorę na siebie. Do Ciebie należą konto, umowy, pieniądze,
 
 ## 11. Decyzje autora
 
-Ustalone: premiera w połowie lipca 2027 (24.12.2026). Otwarte:
+Ustalone: premiera w połowie lipca 2027 (24.12.2026). Odpowiedzi autora z 26.12.2026: 1 tak, 2 **nie** (bez ilustratora; sekcje 6, 7 i 10 zakładają jeszcze zamówienie, więc wyceny i kapsuła od ilustratora odpadają), 3 pasja, która ma się zwrócić, 4 tak. Pytania:
 
 1. **Czy przeglądarka staje się demem, a repozytorium pełnej gry prywatne?** Rekomendacja: tak. Bez tego nie ma sensu sprzedawać.
 2. **Czy zamawiamy główną grafikę u ilustratora?** Rekomendacja: tak, przed ruszeniem strony.

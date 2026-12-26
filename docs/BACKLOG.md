@@ -34,9 +34,23 @@ Zrobione punkty są usuwane (numery nie są ponownie używane, więc w kolejce s
 
 ### Nowe punkty (uwagi autora 26.11.2026)
 
+**Formularz przeglądu 26.12.2026 (decyzje autora).** Animacje: na razie zostawiamy (bez próbki 3D i nowych póz). Wydanie: po chatkach, razem z poprawkami. Dźwięki osady, oblężenia i mapy: dobre.
+
+**125. Rada Osady i karta budynku: medaliony z poprawkami (M–L).**
+- [ ] Ładniejsze, bardziej klimatyczne ramki medalionów.
+- [ ] Ikony stanu na medalionach wygenerowane (zamiast prostych rysunków z kodu); koszt CU podać przed generowaniem.
+- [ ] Karta budynku (ta z nazwą): ładniejsze ramki i tło; kolor tła nadal pokazuje, co można zrobić z budynkiem.
+- [ ] Koszt w 3 surowcach (np. ulepszenie Targu) mieści się w jednej linii.
+
+**126. Latające: Ważka i Cesarska Cykada stoją w bezruchu na ziemi, do ruchu wzbijają się, lecą i lądują, jak inne latające (S–M).**
+- [ ] Poza stojąca na ziemi i klip wzbicia dla obu (brak `wzbicie.webp`); koszt CU podać przed generowaniem.
+
+**127. Dźwięki od nowa (1 CU za sztukę, zaznaczone w formularzu 26.12).** Pozostałe dźwięki jednostek poziomów 5–6 przyjęte.
+- [ ] `dawnHuntress_smierc`, `hordeCrossbow_smierc`, `doomBehemoth_atak`, `shadowWyvern_atak`.
+
 **118. Przebudowa wprowadzenia do gry: zrobione 24.12.2026** (8 slajdów, opowiada Bajdurka, `src/ui/Intro.tsx`; propozycja i wybór wersji zaakceptowane przez autora). Slajdy 2, 4 i 5 stawiają pytania, na które odpowiadają kampanie: nie dopisywać tam odpowiedzi.
 
-**119. Wydanie gry na Steamie: premiera 13–14 lipca 2027 (decyzja autora 24.12.2026).** Plan, progi i źródła: `docs/PLAN_STEAM.md`. Czeka na autora: przeglądarka jako demo i prywatne repozytorium, grafika sklepu od ilustratora, cel, czas na promocję. Zadania:
+**119. Wydanie gry na Steamie: premiera 13–14 lipca 2027 (decyzja autora 24.12.2026).** Plan, progi i źródła: `docs/PLAN_STEAM.md`. Decyzje autora 26.12: przeglądarka jako demo i prywatne repozytorium pełnej gry: tak; ilustrator: nie; cel: pasja, która ma się zwrócić; ok. 5 h tygodniowo na promocję od stycznia do lipca: tak. Zadania:
 - *Styczeń, Claude:*
   - [ ] 119a (M) Próbny Electron: gra uruchamia się na Windows i Linuksie, działa nakładka Steam (testowe ID aplikacji).
   - [ ] 119b (L, po decyzji autora) Podział na demo i pełną grę (zawartość: sekcja 5 planu), prywatne repozytorium, publikacja strony i paczki silnika po zmianie.
@@ -94,6 +108,7 @@ Zadania:
 **117. [x] Propozycje z audytu 23.12: wszystkie zrobione 23/24.12, serwer dla „Moje konto” wdrożony 24.12.** Lista z numerami B, U, X i G: `docs/AUDYT_2312.md` (✔ = zrobione; G4 także ze znaleziskami strzeżonymi). Kolejność: część 6 dokumentu; zmiany z grupy G z pomiarem przed i po oraz golden `-u` w osobnym commicie.
 
 **116. Poprawki animacji jednostek pięciu nowych frakcji (uwagi autora 21.12.2026). ZROBIONE 23.12, czeka na przegląd autora (`make podglad`).** Metoda i lekcje: `docs/PRZEPIS_JEDNOSTKI.md` („Atak z pozą szczytową”, „Skrypt peak.py”). Zostało, do decyzji po przeglądzie:
+- **Przegląd autora 26.12:** trafienia i ataki „dziwnie to wygląda, zmieniłbym to” (bez listy postaci; animacje na razie wstrzymane, wraca z punktem 121).
 - **Trafienia:** od 23.12 każda postać ma własny klip (47 nowych, 361 CU; `recoil: true` nie ma już nikt). Do obejrzenia: szybki powrót Łuczniczki Karawany, Astrologa, Skolopendry i Gąsienicy; mały ruch Ptaka Rok, Kościanego Smoka, Jaka, Ważki i Cykady; lekki fioletowy brzeg u Upiornej Łuczniczki, Królowej Modliszek i Żuka Gwardzisty.
 - **Znane wady:** Wampir pada głową w lewo (poprawkę zablokował filtr); Młody Olbrzym siada, zanim się położy, i też leży głową w lewo; Tchórz ma w ataku 1–2 słabsze klatki; martwa Skolopendra leży minimalnie nad ziemią; Cesarska Cykada słabo macha skrzydłami.
 

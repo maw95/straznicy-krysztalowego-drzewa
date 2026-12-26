@@ -20,7 +20,7 @@ Szczegóły „jak” są w planie, zakupy w `ZAKUPY_3_EGZEMPLARZE.md` — tu je
   - [x] Castorama — lakier akrylowy Colorit i nóżki filcowe (są, 1.12.2026)
   - [x] Papier na instrukcję: zamiast zwykłego 80 g papier techniczny A4 190 g, 100 ark. (26.11.2026; grubszy, sprawdź w
         sterowniku typ „Gruby papier / Karton”, żeby drukarka go wciągała)
-- [ ] Figurki, kryształy, znacznik rundy, tor rund, znaczniki i krople — zlecone do druku 3D; data odbioru: ?
+- [x] 26.12 Figurki, kryształy, znacznik rundy, tor rund, znaczniki i krople z druku 3D — odebrane.
 - [x] sklejka-krakow.pl — zamówione 1.12.2026 (1 ark. topoli 3 mm na 20 formatek + 3 formatki brzozowe).
 
 ## B. Przygotowanie i próby (gdy są tusz i papier)
@@ -28,8 +28,8 @@ Szczegóły „jak” są w planie, zakupy w `ZAKUPY_3_EGZEMPLARZE.md` — tu je
 - [x] Segregator zmierzony: 31 × 23 × 1 cm (pusty, z wbudowanymi koszulkami).
 - [x] Napełnienie wkładów (czarny i kolorowy, zestaw + klip), wyrównanie głowic (8.12.2026).
 - [ ] Wydruk próbny na zwykłym papierze: linia 50 mm na arkuszu ma 50 mm (skala 100%).
-- [ ] Jeden arkusz kafelków na papierze foto + sklejenie Wikolem z tekturą (próba: falowanie, rozmazywanie) — noc pod książkami.
-- [ ] Jeden arkusz kart sklejony sprayem (próba: czy klej trzyma papier foto).
+- [x] 26.12 Jeden arkusz kafelków na papierze foto + sklejenie Wikolem z tekturą (próba: falowanie, rozmazywanie) — noc pod książkami.
+- [x] 26.12 Jeden arkusz kart sklejony sprayem (próba: czy klej trzyma papier foto).
 - [ ] Wpisać wiadomość od autora na stronę 1 instrukcji (`instrukcja_szablon/index.html`, opis w README) i `make druk`.
 
 ## C–F. Elementy z papieru (× 3 egzemplarze)
@@ -143,6 +143,8 @@ piłka do listew i lakier akrylowy **w sprayu** na logo (kupiony Colorit jest w 
 | Próba końcowa z całą zawartością | [ ] | [ ] | [ ] |
 
 ## Dziennik
+
+- **26.12.2026** — autor (formularz): elementy z druku 3D odebrane, próby klejenia (kafelki i karty) zrobione.
 
 - **18.12.2026** — kafelki mapy dzielone na 4 woreczki S / M / L / XL (skład: plan, krok 4, pkt 8), skarby na mapie po połowie
   z każdego koloru. Zmienione strony instrukcji: **7, 16 i 17** — w egz. 1 (wydrukowanym 10.12) wydrukować na nowo
