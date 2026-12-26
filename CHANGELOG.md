@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Ważka Łowczyni i Cesarska Cykada w bezruchu stoją na ziemi, a ruszając się wzbijają się, lecą i lądują, jak inne latające.
 - Rada Osady ma nowy wygląd: budynki w malowanych medalionach ze znaczkiem stanu (ptaszek, młotek, strzałka, sakiewka, kłódka, krzyżyk) i w ozdobnych ramkach, których kolor nadal mówi, co można zrobić. Cena w trzech surowcach mieści się w jednej linii.
 - Nowe dźwięki: śmierć Kaliny Cichej Cięciwy i Kapitana Zgrzyta oraz atak Behemota Zagłady i Wiwerny Cienia.
 - Przed bitwą: na ekranie wyboru pomocników widać słowem, jak trudna będzie walka.

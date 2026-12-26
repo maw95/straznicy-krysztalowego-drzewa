@@ -40,7 +40,7 @@ Zrobione punkty są usuwane (numery nie są ponownie używane, więc w kolejce s
 - [x] 26.12: nowe ramki medalionów, malowane znaczki stanu, ramki kart (tło w kolorze stanu), cena w jednej linii; włączone domyślnie, czeka na ocenę autora.
 
 **127. Latające: Ważka i Cesarska Cykada stoją w bezruchu na ziemi, do ruchu wzbijają się, lecą i lądują, jak inne latające (S–M).**
-- [ ] Poza stojąca na ziemi i klip wzbicia dla obu (brak `wzbicie.webp`); koszt CU podać przed generowaniem.
+- [x] 26.12: poza na ziemi, wzbicie, atak, trafienie i śmierć z ziemi (ok. 80 CU); czeka na ocenę autora. Trafienie Cykady lekko obraca ją do kamery w jednej fazie.
 
 **128. Dźwięki od nowa (1 CU za sztukę, zaznaczone w formularzu 26.12).** Pozostałe dźwięki jednostek poziomów 5–6 przyjęte.
 - [x] `dawnHuntress_smierc`, `hordeCrossbow_smierc`, `doomBehemoth_atak`, `shadowWyvern_atak`: nowe 26.12 (4 CU), czekają na odsłuch.

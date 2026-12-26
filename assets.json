@@ -15160,6 +15160,24 @@
       "data": "2026-12-26",
       "ai": true,
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+    },
+    {
+      "id": "jednostki/latajace_na_ziemi_2612",
+      "pliki": [
+        "public/assets/jednostki/wazka_lowczyni",
+        "public/assets/jednostki/cykada_cesarska"
+      ],
+      "typ": "Ważka Łowczyni i Cesarska Cykada: poza na ziemi, klip wzbicia, atak, trafienie i śmierć z ziemi (pętla lotu bez zmian); pakowanie scripts/animacje/ground_flyer.py",
+      "prompt": "Poza: the same ... but now it is NOT flying: it stands on the ground, wings folded back, flat blue background. Klipy P-Video 2 (2 s): wzbicie (image = poza, lastFrameImage = dawny zawis), atak i trafienie (start = koniec = poza), śmierć bez klatki końcowej.",
+      "scenario_asset": {
+        "wazka_lowczyni": "stoi=asset_DpPPubfr6n8d6QqRoVsvcK4m wzbicie=asset_crt59rdxXjV7rUWqqwMBWCQM atak=asset_LhiKRNinkuqjsGmyzaboDXFh trafienie=asset_RtB6mvkWDJanKQr5GjmRV1s3 smierc=asset_XvMaSU3UuZ3RaVbTGrn7Ry8t",
+        "cykada_cesarska": "stoi=asset_zoB1NsQUKiCJCBk6kc9kZEnp wzbicie=asset_HEx1yCQzXSUpVGQSXyyZYfPA atak=asset_pLJQSiAUX8URKeGfqmEtvJvc trafienie=asset_KEn7JWpz5Wg7ymVMSRibHETN smierc=asset_mhSRGtResEGn2QE5vLtrNWSc"
+      },
+      "narzedzie": "Scenario (plan płatny)",
+      "model": "GPT Image 2.5 Flare (medium) i P-Video 2",
+      "data": "2026-12-26",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
     }
   ]
 }
