@@ -15113,6 +15113,53 @@
       "data": "2026-12-23",
       "ai": true,
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+    },
+    {
+      "id": "ui/rada_medalion",
+      "pliki": [
+        "public/assets/ui/rada/ring.webp"
+      ],
+      "typ": "ramka medalionu w Radzie Osady",
+      "prompt": "A single ornate round medallion frame for a fantasy strategy game UI in the style of Heroes of Might and Magic III: thick carved antique gold ring wrapped with living silver-green vines and small oak leaves, a small emerald crystal set at the top, transparent centre and background. No text.",
+      "scenario_asset": "asset_gQ8mwVah3u3oXVnLqHbKgqE6",
+      "narzedzie": "Scenario (plan płatny)",
+      "model": "GPT Image 2.5 Flare, jakość medium, przezroczyste tło",
+      "data": "2026-12-26",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+    },
+    {
+      "id": "ui/rada_rama_karty",
+      "pliki": [
+        "public/assets/ui/rada/panel.webp"
+      ],
+      "typ": "rama karty budynku (9-slice)",
+      "prompt": "A square UI panel frame to be used as a 9-slice border: a narrow carved antique gold border with dark bronze inner edge, ornaments only in the corners, empty transparent inside. No text.",
+      "scenario_asset": "asset_hT4pFVrWhxHK5VGiGucLMGCw",
+      "narzedzie": "Scenario (plan płatny)",
+      "model": "GPT Image 2.5 Flare, jakość medium, przezroczyste tło",
+      "data": "2026-12-26",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+    },
+    {
+      "id": "ui/rada_znaczki",
+      "pliki": [
+        "public/assets/ui/rada/badge_built.webp",
+        "public/assets/ui/rada/badge_open.webp",
+        "public/assets/ui/rada/badge_upgrade.webp",
+        "public/assets/ui/rada/badge_poor.webp",
+        "public/assets/ui/rada/badge_blocked.webp",
+        "public/assets/ui/rada/badge_excluded.webp"
+      ],
+      "typ": "znaczki stanu budynku (ptaszek, młotek, strzałka, sakiewka, kłódka, krzyżyk)",
+      "prompt": "A sheet of six painted game icons in a grid of 3 x 2: golden check mark; blacksmith hammer; turquoise upward arrow; leather coin purse; iron padlock; red enamel X cross. Transparent background.",
+      "scenario_asset": "asset_mzYQvAUsL3fCUzJj3U7MbHat",
+      "narzedzie": "Scenario (plan płatny)",
+      "model": "GPT Image 2.5 Flare, jakość medium, przezroczyste tło",
+      "data": "2026-12-26",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
     }
   ]
 }

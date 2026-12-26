@@ -94,7 +94,6 @@
   .settlement-bar .res-strip { display: grid !important; grid-template-columns: auto auto; gap: 2px 14px !important; }
   .settlement-bar .res-strip img { width: 26px; height: 26px; }
   .tree-detail-in { height: 92px; padding: 4px 12px; }
-  .tree-legend { gap: 2px 10px !important; font-size: 11px !important; padding: 2px 10px !important; }
   .settlement-foot { padding: 4px 6px 6px; }
   .settlement-foot .td-trailing .res-strip { display: grid !important; grid-template-columns: auto auto; gap: 2px 12px !important; }
   .settlement-foot .td-trailing .res-strip img { width: 24px; height: 24px; }
@@ -103,7 +102,6 @@
   .settlement-modal .close-seal { top: 6px; right: 8px; }
 
   .tree-zoom { bottom: auto; top: 4px; left: 4px; }
-  .tree-legend { justify-content: center; }
   /* The barracks: the chosen unit and the way out in a narrow column, the cards get the rest. */
   .barracks-inner { gap: 8px; padding: 4px 6px !important; }
   .bk-unit { padding: 4px; }

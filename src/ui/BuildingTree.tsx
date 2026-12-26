@@ -8,14 +8,14 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 're
 import type { TeamId } from '../engine/data';
 import { buildingNames, BUILDING_PARENT, buildBlock, buildCost, buildingLevel, canPay, goldOf, resOf, type BuildingId, type Settlement } from '../engine/kingdom';
 import { mayBuildSpark, shardsOf, shardTotal } from '../engine/empire';
-import type { Cost } from '../engine/economy';
+import { resourcesOf, type Cost } from '../engine/economy';
 import type { GameState } from '../engine/types';
 import { asset, COMPACT_QUERY, useMedia } from './common';
 import { CostIcons } from './resources';
 import { details } from './details';
 import { useZoomPan } from './useZoomPan';
 
-const NODE_W = 252;
+const NODE_W = 272;
 const NODE_H = 120;
 const GAP_X = 60;
 const GAP_Y = 16;
@@ -31,6 +31,8 @@ const EDGE = 6;
 /** The price on a tile: the icons are big, the numbers beside them as well (a price of four things may wrap to a second line). */
 const COST_ICON = 32;
 const COST_FONT = 20;
+/** A price of three or more goods is drawn smaller: it must fit in one line of the card. */
+const costSize = (cost: Cost) => (resourcesOf(cost).length > 1 ? { size: 24, fontSize: 17 } : { size: COST_ICON, fontSize: COST_FONT });
 
 /** The root of the tree: the council of the settlement. It stands from the start and costs nothing. */
 export const COUNCIL = 'council';
@@ -56,14 +58,6 @@ export function nodeState(state: GameState, s: Settlement, faction: TeamId, b: B
   if (level > 0) return 'upgrade';
   return canPay(state, faction, cost) ? 'open' : 'poor';
 }
-
-/** A trial look of the nodes for the author to judge (`?medals=1`): a round picture with a badge of its state, no colours and no legend. */
-const MEDALS = typeof location !== 'undefined' && new URLSearchParams(location.search).get('medals') === '1';
-/** The badge of a state, drawn in a 24×24 box: a tick, a hammer, an arrow up, a sack, a padlock, a cross. */
-const BADGES: Record<NodeState, string> = {
-  built: 'M5 13l4 4 10-11', full: 'M5 13l4 4 10-11', upgrade: 'M12 19V6M6 11l6-6 6 6', open: 'M5 20l9-9M10 5l9 9-3 3-9-9z',
-  poor: 'M9 4h6l-2 4c4 2 6 6 6 9 0 2-2 3-7 3s-7-1-7-3c0-3 2-7 6-9z', blocked: 'M6 11h12v9H6zM8 11V8a4 4 0 018 0v3', excluded: 'M6 6l12 12M18 6L6 18',
-};
 
 export function BuildingTree({ state, s, faction, order, picture, selected, onSelect, council, extras, info, action }: {
   state: GameState;
@@ -270,7 +264,7 @@ export function BuildingTree({ state, s, faction, order, picture, selected, onSe
       if (ex.state === 'excluded') return <span className="tn-sub">wybrano drugie siedlisko</span>;
       if (ex.state === 'built' || ex.state === 'full') return <span className="tn-sub">{ex.sub ?? 'gotowe'}</span>;
       if (ex.state === 'blocked') return <span className="tn-sub">{ex.sub ?? ''}</span>;
-      return ex.cost ? <CostIcons cost={ex.cost} have={have} size={COST_ICON} fontSize={COST_FONT} wrap /> : <span className="tn-sub">{ex.sub}</span>;
+      return ex.cost ? <CostIcons cost={ex.cost} have={have} {...costSize(ex.cost)} /> : <span className="tn-sub">{ex.sub}</span>;
     }
     const bid = n as BuildingId;
     const level = buildingLevel(s, bid);
@@ -279,8 +273,8 @@ export function BuildingTree({ state, s, faction, order, picture, selected, onSe
     const cost = buildCost(state, s, bid);
     if (st === 'blocked') return <span className="tn-sub">{buildBlock(s, bid) ?? 'Tylko w osadzie własnej frakcji.'}</span>;
     if (st === 'full') return <span className="tn-sub">poziom {level}, gotowe</span>;
-    if (level > 0) return <span style={{ display: 'flex', flexDirection: 'column', gap: 2 }}><span className="tn-sub tn-up">▲ {buildingNames(state, bid)[level]}</span><CostIcons cost={cost!} have={have} size={COST_ICON} fontSize={COST_FONT} wrap /></span>;
-    return <span><CostIcons cost={cost!} have={have} size={COST_ICON} fontSize={COST_FONT} wrap /></span>;
+    if (level > 0) return <span style={{ display: 'flex', flexDirection: 'column', gap: 2 }}><span className="tn-sub tn-up">▲ {buildingNames(state, bid)[level]}</span><CostIcons cost={cost!} have={have} {...costSize(cost!)} /></span>;
+    return <span><CostIcons cost={cost!} have={have} {...costSize(cost!)} /></span>;
   };
   const renderNode = (n: NodeId, { x, y }: { x: number; y: number }) => {
     const ex = extraOf(n);
@@ -291,12 +285,11 @@ export function BuildingTree({ state, s, faction, order, picture, selected, onSe
     const name = n === COUNCIL ? council.name : ex ? ex.name : level ? buildingNames(state, bid)[Math.min(level, buildingNames(state, bid).length) - 1] : buildingNames(state, bid)[0];
     return (
       <button key={n} className={`tree-node ${st} ${selected === n ? 'on' : ''}`} data-tree-node={n} data-node-state={st} style={{ left: x, top: y, width: NODE_W, height: NODE_H }} onClick={() => onSelect(n)} {...(info ? details(() => info(n)) : {})}>
-        {MEDALS ? (
-          <span className="tn-medal">
-            <img src={asset(pic)} alt="" />
-            <svg className="tn-badge" viewBox="0 0 24 24" aria-hidden="true"><path d={BADGES[st]} /></svg>
-          </span>
-        ) : <img src={asset(pic)} alt="" className="tn-pic" />}
+        <span className="tn-medal">
+          <img src={asset(pic)} alt="" className="tn-pic" />
+          <img src={asset('ui/rada/ring.webp')} alt="" className="tn-ring" />
+          <img src={asset(`ui/rada/badge_${st === 'full' ? 'built' : st}.webp`)} alt="" className="tn-badge" />
+        </span>
         <span style={{ display: 'flex', flexDirection: 'column', gap: 3, textAlign: 'left', minWidth: 0 }}>
           <b style={{ fontSize: 18, lineHeight: 1.1 }}>{name}</b>
           {label(n)}
@@ -335,9 +328,8 @@ export function BuildingTree({ state, s, faction, order, picture, selected, onSe
     el.scrollTop = (el.scrollHeight - el.clientHeight) / 2;
     opened.current = el.scrollHeight > el.clientHeight;
   }, [zoom, scale]);
-  const legend: Array<[string, string]> = [['built', 'w pełni rozbudowany'], ['upgrade', 'można ulepszyć'], ['open', 'można zbudować'], ['poor', 'brakuje surowców'], ['blocked', 'brakuje budynku'], ['excluded', 'zablokowany']];
   return (
-    <div className={`building-tree ${MEDALS ? 'medals' : ''}`} data-building-tree ref={outer}>
+    <div className="building-tree" data-building-tree ref={outer}>
       <div className="tree-stage">
       <div className={`tree-view ${zoom > 1 ? 'zoomed' : ''}`} data-tree-view ref={view}>
       <div ref={zoomed} style={{ width: width * scale, height: height * scale, flex: 'none', margin: 'auto' }}>
@@ -372,11 +364,6 @@ export function BuildingTree({ state, s, faction, order, picture, selected, onSe
         <button className="btn plate parch zoom-btn" aria-label="Oddal drzewko" disabled={zoom <= 1} onClick={() => zoomTo(zoom / 1.3)}>−</button>
       </div>
       </div>
-      {!MEDALS && (
-        <div className="tree-legend" data-tree-legend>
-          {legend.map(([st, text]) => <span key={st}><i className={`tree-swatch ${st}`} />{text}</span>)}
-        </div>
-      )}
     </div>
   );
 }

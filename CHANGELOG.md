@@ -6,7 +6,8 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
-- Nowe dźwięki: śmierć Łowczyni i Kapitana Kuszników oraz atak Behemota i Wiwerny Cienia.
+- Rada Osady ma nowy wygląd: budynki w malowanych medalionach ze znaczkiem stanu (ptaszek, młotek, strzałka, sakiewka, kłódka, krzyżyk) i w ozdobnych ramkach, których kolor nadal mówi, co można zrobić. Cena w trzech surowcach mieści się w jednej linii.
+- Nowe dźwięki: śmierć Kaliny Cichej Cięciwy i Kapitana Zgrzyta oraz atak Behemota Zagłady i Wiwerny Cienia.
 - Przed bitwą: na ekranie wyboru pomocników widać słowem, jak trudna będzie walka.
 - Miecze na mapie i przy garnizonie oraz przycisk „Przewiń” mają medaliony w stylu gry zamiast znaków tekstowych.
 - Chatki mają nowe zadania: łowy na wskazanych strażników, paczka do drugiej chatki na czas, próba doświadczenia i zaciąg, obok dawnej wymiany. Mieszkaniec każdej chatki mówi, czego chce.

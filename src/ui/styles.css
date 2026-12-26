@@ -1189,46 +1189,31 @@ img[src*='_walls']:not(.settlement-pic) { object-fit: cover !important; border-r
 .settlement-bld.rising { animation: bld-rise 2.2s ease-out both; }
 @keyframes bld-rise { 0% { opacity: 0; filter: brightness(2.2) drop-shadow(0 0 0 #F3D27A); } 50% { opacity: 1; filter: brightness(1.6) drop-shadow(0 0 18px #F3D27A); } 100% { opacity: 1; filter: none; } }
 @media (prefers-reduced-motion: reduce) { .settlement-bld.rising { animation: none; } }
-.tree-node { position: absolute; display: flex; gap: 8px; align-items: center; padding: 6px 8px; border: 2px solid #D9B45A; border-radius: 10px; background: linear-gradient(#F3E6C4, #D9C592); color: #3A2508; font: inherit; cursor: pointer; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.55); transition: transform 0.12s; box-sizing: border-box; }
+/* A node of the tree: a painted medallion (the building in a golden ring, the state badge on it) over a framed card. The card's colour says what can be done. */
+.tree-node { --tn-top: #F3E6C4; --tn-bottom: #D9C592; --tn-disc: #3E6B4C; position: absolute; display: flex; gap: 2px; align-items: center; padding: 0 8px 0 0; border: 0; background: none; color: #3A2508; font: inherit; cursor: pointer; transition: transform 0.12s; box-sizing: border-box; }
+.tree-node::before { content: ''; position: absolute; left: 52px; right: 0; top: 4px; bottom: 4px; box-sizing: border-box; border: 14px solid transparent; border-image: url('/assets/ui/rada/panel.webp') 48 / 14px stretch; background: linear-gradient(var(--tn-top), var(--tn-bottom)) border-box, var(--tn-bottom); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6); }
 .tree-node:hover { transform: translateY(-2px); }
-.tree-node.on { box-shadow: 0 0 0 3px #9EE4FF, 0 0 16px rgba(158, 228, 255, 0.7); }
-.tn-pic { flex: none; width: 64px; height: 64px; object-fit: contain; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.4)); }
+.tree-node.on::before { box-shadow: 0 0 0 3px #9EE4FF, 0 0 16px rgba(158, 228, 255, 0.7); }
+.tree-node > span { position: relative; }
+.tree-node > span:not(.tn-medal) { flex: 1; padding: 0 4px; }
+.tn-medal { flex: none; width: 112px; height: 112px; }
+.tn-medal img { position: absolute; }
+.tn-pic { left: 12%; top: 12%; width: 76%; height: 76%; box-sizing: border-box; padding: 4px; border-radius: 50% !important; object-fit: cover; background: radial-gradient(circle at 50% 35%, var(--tn-disc), #142A1F); }
+.tn-ring { inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.6)); }
+.tn-badge { right: -4px; bottom: -2px; width: 44px; height: 44px; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.85)); }
 .tn-sub { font-size: 15px; line-height: 1.15; color: #6B4A22; }
-/* Node states: built (fully upgraded) = beige (the base), can be upgraded = turquoise, can be built = green, resources missing for a new building = orange, a required building missing = grey stone, shut out = red and dashed. */
-.tree-node.open { border-color: #1F6B2A; background: linear-gradient(#E3F5CC, #BDE29B); }
-.tree-node.upgrade { border-color: #1D7F8C; background: linear-gradient(#D9F2F0, #A7D9D8); }
+.tree-node.open { --tn-top: #E3F5CC; --tn-bottom: #B4DC8C; --tn-disc: #4C8A3E; }
+.tree-node.upgrade { --tn-top: #D9F2F0; --tn-bottom: #9BD3D2; --tn-disc: #2A7F86; }
 .tn-up { font-weight: 700; color: #11606B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-.tree-node.poor { border-color: #B8501A; background: linear-gradient(#FBD3AE, #EC9D62); }
-.tree-node.blocked { border-color: #6F7580; background: linear-gradient(#CFD2D7, #ABB0B8); color: #2C2F35; }
-.tree-node.blocked .tn-pic { filter: grayscale(0.7) drop-shadow(0 2px 2px rgba(0, 0, 0, 0.4)); opacity: 0.85; }
-.tree-node.blocked .tn-sub { color: #3F434A; }
-.tree-node.excluded { border-color: #8A2A2A; background: linear-gradient(#EBD0CB, #D3A39C); color: #4A1A18; }
+.tree-node.poor { --tn-top: #FBD3AE; --tn-bottom: #EC9D62; --tn-disc: #9A5A24; }
+.tree-node.blocked { --tn-top: #CFD2D7; --tn-bottom: #A3A8B0; --tn-disc: #5A606A; color: #2C2F35; }
+.tree-node.blocked .tn-pic { filter: grayscale(0.8) brightness(0.85); }
+.tree-node.blocked .tn-ring { filter: grayscale(0.55) drop-shadow(0 3px 5px rgba(0, 0, 0, 0.6)); }
+.tree-node.blocked .tn-sub { color: #33373E; }
+.tree-node.excluded { --tn-top: #EBD0CB; --tn-bottom: #CF968D; --tn-disc: #7A3A36; color: #4A1A18; }
 .tree-node.excluded b { text-decoration: line-through; }
-.tree-node.excluded .tn-pic { filter: grayscale(0.6) drop-shadow(0 2px 2px rgba(0, 0, 0, 0.4)); opacity: 0.8; }
-/* The trial medallions (BuildingTree, ?medals=1): the picture in a golden ring over a parchment plaque; the state is the badge on the ring, not a colour. */
-.medals .tree-node, .medals .tree-node.open, .medals .tree-node.upgrade, .medals .tree-node.poor, .medals .tree-node.blocked, .medals .tree-node.excluded { background: none; border-color: transparent; box-shadow: none; padding: 0; gap: 0; }
-.medals .tree-node::before { content: ''; position: absolute; left: 58px; right: 0; top: 3px; bottom: 3px; border: 2px solid #B88A35; border-radius: 0 12px 12px 0; background: linear-gradient(#F3E6C4, #D9C592); box-shadow: 0 3px 8px rgba(0, 0, 0, 0.55); }
-.medals .tree-node.on::before { box-shadow: 0 0 0 3px #9EE4FF, 0 0 16px rgba(158, 228, 255, 0.7); }
-.medals .tree-node > span { position: relative; }
-.medals .tree-node > span:not(.tn-medal) { flex: 1; padding: 0 8px; }
-.tn-medal { flex: none; width: 116px; height: 116px; }
-.tn-medal img { width: 100%; height: 100%; box-sizing: border-box; padding: 8px; border-radius: 50% !important; object-fit: cover; background: radial-gradient(circle at 50% 35%, #3E6B4C, #142A1F); border: 5px solid #E2B04A; box-shadow: 0 0 0 2px #3A2508, inset 0 0 0 2px #8E6214, 0 4px 10px rgba(0, 0, 0, 0.6); }
-.tn-badge { position: absolute; right: -2px; bottom: 2px; width: 38px; height: 38px; box-sizing: border-box; padding: 5px; border-radius: 50%; background: #3A2508; border: 2px solid #F3D27A; fill: none; stroke: #FFE9A8; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.medals .open .tn-badge { background: #1F6B2A; }
-.medals .upgrade .tn-badge { background: #1D7F8C; }
-.medals .poor .tn-badge { background: #9A4A14; }
-.medals .excluded .tn-badge { background: #8A2A2A; }
-.medals .blocked .tn-medal img { filter: grayscale(0.85) brightness(0.8); }
-.medals .excluded .tn-medal img { filter: grayscale(0.6) brightness(0.7); }
+.tree-node.excluded .tn-pic { filter: grayscale(0.6) brightness(0.75); }
 .tree-or { position: absolute; transform: translate(-50%, -50%); z-index: 2; padding: 1px 9px; border-radius: 10px; border: 2px solid #E2B04A; background: linear-gradient(#7A5A22, #3A2508); color: #FFE9A8; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; box-shadow: 0 0 0 1.5px #1E1204; }
-.tree-legend { align-self: center; width: fit-content; max-width: 100%; box-sizing: border-box; margin-inline: auto; padding: 5px 16px; border-radius: 10px; background: rgba(20, 13, 6, 0.78); box-shadow: 0 0 0 1px rgba(199, 154, 63, 0.55); display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; margin-top: 8px; font-size: 13px; color: #F6EBD0; text-shadow: 0 1px 3px #000; }
-.tree-legend span { display: inline-flex; align-items: center; gap: 6px; }
-.tree-swatch { width: 16px; height: 16px; border-radius: 4px; border: 2px solid #D9B45A; background: linear-gradient(#F3E6C4, #D9C592); }
-.tree-swatch.open { border-color: #1F6B2A; background: linear-gradient(#E3F5CC, #BDE29B); }
-.tree-swatch.upgrade { border-color: #1D7F8C; background: linear-gradient(#D9F2F0, #A7D9D8); }
-.tree-swatch.poor { border-color: #C9822B; background: linear-gradient(#F8E7B8, #EBC77A); }
-.tree-swatch.blocked { border-color: #6F7580; background: linear-gradient(#CFD2D7, #ABB0B8); }
-.tree-swatch.excluded { border-color: #8A2A2A; background: linear-gradient(#EBD0CB, #D3A39C); }
 
 
 /* Wizard: map shape buttons (a picture of hexes over the name) and size buttons (a big code over the name). */

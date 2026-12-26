@@ -37,10 +37,7 @@ Zrobione punkty są usuwane (numery nie są ponownie używane, więc w kolejce s
 **Formularz przeglądu 26.12.2026 (decyzje autora).** Animacje: na razie zostawiamy (bez próbki 3D i nowych póz). Wydanie: po chatkach, razem z poprawkami. Dźwięki osady, oblężenia i mapy: dobre.
 
 **126. Rada Osady i karta budynku: medaliony z poprawkami (M–L).**
-- [ ] Ładniejsze, bardziej klimatyczne ramki medalionów.
-- [ ] Ikony stanu na medalionach wygenerowane (zamiast prostych rysunków z kodu); koszt CU podać przed generowaniem.
-- [ ] Karta budynku (ta z nazwą): ładniejsze ramki i tło; kolor tła nadal pokazuje, co można zrobić z budynkiem.
-- [ ] Koszt w 3 surowcach (np. ulepszenie Targu) mieści się w jednej linii.
+- [x] 26.12: nowe ramki medalionów, malowane znaczki stanu, ramki kart (tło w kolorze stanu), cena w jednej linii; włączone domyślnie, czeka na ocenę autora.
 
 **127. Latające: Ważka i Cesarska Cykada stoją w bezruchu na ziemi, do ruchu wzbijają się, lecą i lądują, jak inne latające (S–M).**
 - [ ] Poza stojąca na ziemi i klip wzbicia dla obu (brak `wzbicie.webp`); koszt CU podać przed generowaniem.
