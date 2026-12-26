@@ -1,3 +1,6 @@
+# AKTUALNIE (27.12.2026, noc): zgłoszenia A, C, D i research 123/124 gotowe; niewypchnięte; autor kazał po skończeniu wyłączyć komputer
+Nic nie działa w tle. **Zacznij od `docs/RAPORT_NOC_2026-12-26.md`** (co zrobione i pytania do autora). Backlog 125.
+
 # AKTUALNIE (24.12.2026, wieczór): wydane **3.13.0** (Pages, GitHub Release, pakiet silnika), serwer na silniku 3.13.0 z mapami graczy
 Zrobione: wprowadzenie z Bajdurką (118), kreator map graczy (120), plan wydania na Steamie (119, `docs/PLAN_STEAM.md`; niewypchnięty, repozytorium jest publiczne).
 **Ustalone 24.12:** premiera na Steamie 13–14 lipca 2027. **Następne:** animacje (backlog 121): **najpierw atak i trafienie (121c)**, potem strona oceny (121a), chód (121b); dalej 119a. Nowi neutralni wybrani (122), na start 122a: więcej pomysłów na dzikie światło.
