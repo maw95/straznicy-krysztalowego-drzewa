@@ -6,19 +6,21 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
-- Ważka Łowczyni i Cesarska Cykada w bezruchu stoją na ziemi, a ruszając się wzbijają się, lecą i lądują, jak inne latające.
-- Rada Osady ma nowy wygląd: budynki w malowanych medalionach ze znaczkiem stanu (ptaszek, młotek, strzałka, sakiewka, kłódka, krzyżyk) i w ozdobnych ramkach, których kolor nadal mówi, co można zrobić. Cena w trzech surowcach mieści się w jednej linii.
-- Nowe dźwięki: śmierć Kaliny Cichej Cięciwy i Kapitana Zgrzyta oraz atak Behemota Zagłady i Wiwerny Cienia.
-- Przed bitwą: na ekranie wyboru pomocników widać słowem, jak trudna będzie walka.
-- Miecze na mapie i przy garnizonie oraz przycisk „Przewiń” mają medaliony w stylu gry zamiast znaków tekstowych.
-- Chatki mają nowe zadania: łowy na wskazanych strażników, paczka do drugiej chatki na czas, próba doświadczenia i zaciąg, obok dawnej wymiany. Mieszkaniec każdej chatki mówi, czego chce.
-- Trening: samouczek nie ogłasza już wygranej w trakcie walki, po wczytaniu zapisu nie wraca do pierwszego kroku, a złoto i surowce w jego tekstach to ikony.
-- Mapa: ucięty prawy panel pokazuje strzałkę, że da się go przewinąć, a kryształy ruchu nie są już przycięte z lewej.
-- Bitwa: widać znaczniki trucizny i ognia; pola osiągalne tylko Szalonym Skokiem są fioletowe; obwódka aktywnej jednostki nie znika po nieudanym podejściu z atakiem; poprawiony napis przy unieruchomieniu i błąd w podsumowaniu bitwy z kilkoma takimi samymi strażnikami.
-- Osada: przycisk „Zbuduj” jest teraz na klikniętym budynku w drzewku. Po budowie wracasz do widoku osady i widzisz, jak budynek wyrasta na swoim miejscu; po postawieniu siedliska od razu dostajesz propozycję werbunku.
-- Arena: żubr, wół piżmowy, tury i alabastrowy odyniec są wyraźnie więksi.
-- Arena: przeszkody mieszczą się w polach, które blokują.
-- Nowa klepsydra w okienku oczekiwania na ruch przeciwnika: w złoconej oprawie, z sypiącym się piaskiem.
+## 3.14.0 — 2026-12-26
+
+- Ważka Łowczyni i Cesarska Cykada w bezruchu stoją na ziemi, a ruszając się wzbijają się, lecą i lądują, jak inne latające. (`e8eba153`)
+- Rada Osady ma nowy wygląd: budynki w malowanych medalionach ze znaczkiem stanu (ptaszek, młotek, strzałka, sakiewka, kłódka, krzyżyk) i w ozdobnych ramkach, których kolor nadal mówi, co można zrobić. Cena w trzech surowcach mieści się w jednej linii. (`e7324202`)
+- Nowe dźwięki: śmierć Kaliny Cichej Cięciwy i Kapitana Zgrzyta oraz atak Behemota Zagłady i Wiwerny Cienia. (`9c30d8ef`)
+- Przed bitwą: na ekranie wyboru pomocników widać słowem, jak trudna będzie walka. (`8af18f7c`)
+- Miecze na mapie i przy garnizonie oraz przycisk „Przewiń” mają medaliony w stylu gry zamiast znaków tekstowych. (`8af18f7c`)
+- Chatki mają nowe zadania: łowy na wskazanych strażników, paczka do drugiej chatki na czas, próba doświadczenia i zaciąg, obok dawnej wymiany. Mieszkaniec każdej chatki mówi, czego chce. (`9d2cf0a2`)
+- Trening: samouczek nie ogłasza już wygranej w trakcie walki, po wczytaniu zapisu nie wraca do pierwszego kroku, a złoto i surowce w jego tekstach to ikony. (`fc974285`)
+- Mapa: ucięty prawy panel pokazuje strzałkę, że da się go przewinąć, a kryształy ruchu nie są już przycięte z lewej. (`2544be03`)
+- Bitwa: widać znaczniki trucizny i ognia; pola osiągalne tylko Szalonym Skokiem są fioletowe; obwódka aktywnej jednostki nie znika po nieudanym podejściu z atakiem; poprawiony napis przy unieruchomieniu i błąd w podsumowaniu bitwy z kilkoma takimi samymi strażnikami. (`dd8e7b72`)
+- Osada: przycisk „Zbuduj” jest teraz na klikniętym budynku w drzewku. Po budowie wracasz do widoku osady i widzisz, jak budynek wyrasta na swoim miejscu; po postawieniu siedliska od razu dostajesz propozycję werbunku. (`9bfe1280`)
+- Arena: żubr, wół piżmowy, tury i alabastrowy odyniec są wyraźnie więksi. (`8424f0d6`)
+- Arena: przeszkody mieszczą się w polach, które blokują. (`2bb62111`)
+- Nowa klepsydra w okienku oczekiwania na ruch przeciwnika: w złoconej oprawie, z sypiącym się piaskiem. (`68a0838b`)
 
 ## 3.13.0 — 2026-12-24
 
