@@ -259,3 +259,6 @@ Zostają `--ink #2B1D10`, `--cream #F7EDD2`, `--gold #E8C46A`, `--gold-dark #8E6
 2. Rada Osady: medaliony w drzewku (jak teraz, ładniej) czy drzewo z gałęziami (bardziej klimatyczne, więcej pracy i ok. 20–40 CU)?
 3. Czy rama i przycisk główny mają zmieniać barwę z frakcją, czy zostać zielono-złote?
 4. Ile CU na ikony i ramki? Propozycja: 25 CU na ikony teraz, ramki na istniejących zasobach.
+
+Odpowiedzi (26.12.2026): 1 — samo słowo. 4 — na ikony można wydać do 200 CU, tyle ile trzeba, ale z głową. 2 i 3 — jeszcze otwarte
+(uwaga do 3: narożniki ram, wstążki i przycisk główny już dziś przyjmują barwę frakcji w grze).

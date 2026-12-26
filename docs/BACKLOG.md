@@ -127,7 +127,7 @@ Przy okazji naprawione: jednostka zabita Rozpryskiem wroga, którego sama zabił
 **124. (research gotowy 26.12, `docs/RESEARCH_UI_UX.md`; autor wybiera, co wdrażamy) Research: UI i UX w podobnych grach (prośba autora 26.12.2026).** Strategie, zwłaszcza turowe, z tematyką fantasy (np. Heroes of Might and Magic III i nowsze części, Songs of Conquest, Age of Wonders 4, Battle for Wesnoth; listę rozszerzyć). Obejrzeć ekrany: mapa świata, bitwa, osada i budowanie, wybór umiejętności, samouczek, menu, okienka i przyciski. Gotowe, gdy: dokument w `docs/` po polsku z przykładami (linki do zrzutów) i listą dla naszej gry „zmienić / dodać / usunąć”, z priorytetem i rozmiarem; autor wybiera, co wdrażamy. Uwzględnić zgłoszenia #13–32 (ozdobne ramki, jeden szablon okien i przycisków, Rada Osady, ikony zamiast słów).
 
 **125. Po zgłoszeniach #13–32 (26.12, raport `docs/RAPORT_NOC_2026-12-26.md`).** Grupy A, C i D zrobione. Zostaje:
-  - [ ] 125a (S) Nowe zadania w chatkach: wybór autora z `docs/CHATKI_ZADANIA.md`.
+  - [ ] 125a (M) Nowe zadania w chatkach: wszystkie cztery rodzaje, po ok. 20% z wymianą, chatka mówi (decyzje w `docs/CHATKI_ZADANIA.md`).
   - [ ] 125b (S) Trzy usterki z researchu UI: dymek samouczka poza ekranem (telefon poziomo), karty umiejętności pod zgięciem, ekran przekazania przebija spod wyboru umiejętności.
   - [ ] 125c Wygląd okien, przycisków, ramek i ikon (zgłoszenia o stylu) według `docs/RESEARCH_UI_UX.md`, po decyzjach autora.
 

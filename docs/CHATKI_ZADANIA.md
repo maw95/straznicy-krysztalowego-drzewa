@@ -23,8 +23,8 @@ Próba jest bardzo tania. Losowanie: połowa chatek zostaje wymianą, reszta po 
 Liczby startowe (do strojenia): Próba: poziom 3 na małych mapach, 4 na większych; nagroda warta ok. 1,5 nagrody wymiany.
 Łowy: grupa z puli słabych neutralnych w odległości 2–4 pól od chatki.
 
-## Do decyzji autora
+## Decyzje autora (26.12.2026)
 
-1. Które rodzaje wdrażamy (propozycja: Łowy i Próba).
-2. Czy zadanie z terminem (Posłaniec) pasuje do rodzinnego charakteru gry.
-3. Czy chatka ma mówić (krótki tekst postaci do każdego zadania, PL i EN).
+1. Wdrażamy wszystkie cztery rodzaje: Łowy, Posłaniec, Próba, Zaciąg.
+2. Proporcje mniej więcej równe: wymiana i cztery nowe rodzaje po ok. 20% (zastępuje „połowa to wymiana” wyżej).
+3. Chatka mówi: krótki tekst postaci do każdego zadania, PL i EN.
