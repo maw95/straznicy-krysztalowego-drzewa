@@ -946,3 +946,9 @@ Tylko Potyczka cyfrowa online, co najmniej dwie strony z człowiekiem, bez fabu�
 - **Bez rankingu:** autor mapy mógłby ułożyć ją pod siebie.
 - Próba: 20 partii botów Normalny, parami na tym samym ziarnie z zamianą frakcji; o przewadze mówi dopiero od różnicy 10 partii (15 do 5), bo mniejsza często zdarza się przypadkiem.
 - **Online:** serwer sam sprawdza mapę; rozmieszczenie obiektów widzi tylko właściciel stołu w poczekalni, w trakcie gry stan go nie zawiera. **Konto:** ręczna synchronizacja, wygrywa nowsza wersja, najwyżej 50 map.
+
+## 37. Zadania w chatkach (26.12.2026, zgłoszenie #28, decyzje autora, tylko wersja cyfrowa)
+
+Autor: wdrażamy wszystkie cztery nowe rodzaje obok wymiany, w proporcjach mniej więcej równych, chatka mówi. Kod: `engine/quests.ts`, panel `ui/HutPanel.tsx`.
+Decyzje Claude'a do akceptacji (liczby w `QUESTS`): łowy wskazują istniejącą grupę neutralnych (słabą albo ze strażnikiem) do 6 pól od chatki i płacą po powrocie (4 zł i 1 Pył albo artefakt); posłaniec: 5 zł i 1 Pył, termin = połowa odległości w polach + 1 runda, spóźniony może wziąć paczkę od nowa; próba: poziom 3 (małe i średnie mapy) albo 4, nagroda artefakt (bez czarów); zaciąg: pomocnik odchodzi na stałe (nie trafia do poległych), rzadki albo legendarny artefakt. Gdy mapa nie pozwala na dany rodzaj (jedna chatka, brak grupy w pobliżu), dostaje go następna chatka.
+

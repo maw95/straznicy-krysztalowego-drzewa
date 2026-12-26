@@ -274,7 +274,12 @@ W Księstwie budynki kosztują także surowce (na przykład koszary 3 zł i 2 dr
 **Kuźnia** zbroi pomocników całej frakcji: walczą z **+1 do Ataku**, a po rozbudowie do Wielkiej kuźni także z **+1 do Życia**. Liczy się najlepsza kuźnia frakcji, a kto straci osadę z kuźnią, traci premię.
 
 ### Chatki, młyn, składnica i studnia
-- **Chatka:** bohater, który w niej stanie, może wykonać **zadanie**: chatka prosi o złoto, surowiec albo artefakt z plecaka, a w zamian daje więcej (mniej więcej półtora raza tyle, w innej walucie). Każda chatka tylko raz na grę.
+- **Chatka:** ktoś w niej mieszka i ma dla bohatera, który tu stanie, **zadanie**. Jest pięć rodzajów, mniej więcej po równo, a każda chatka płaci tylko raz na grę:
+  - **wymiana:** przynieś złoto, surowiec albo artefakt z plecaka, a dostaniesz więcej (mniej więcej półtora raza tyle, w innej walucie);
+  - **łowy:** pokonaj wskazaną grupę strażników (chatka pokazuje jej pole), potem wróć po nagrodę; dostaje ją tylko strona, która wygrała tę walkę;
+  - **posłaniec:** weź paczkę i zanieś ją do drugiej, wskazanej chatki przed końcem podanej rundy; nagroda przychodzi na miejscu, a spóźnioną paczkę można wziąć od nowa;
+  - **próba:** przyjdź bohaterem o wymaganym poziomie i odbierz artefakt, nic nie płacąc;
+  - **zaciąg:** zostaw w wiosce jednego pomocnika z drużyny (odchodzi na stałe) w zamian za rzadki artefakt; w drużynie musi zostać co najmniej jeden.
 - **Młyn:** daje 2 zł, a potem przez 3 rundy miele (ikona jest przygaszona).
 - **Leśna składnica:** oddaje zapas raz (3 drewna, 3 rudy albo 1 Pył).
 - **Studnia Wędrowców:** +2 punkty ruchu w tej turze, raz na rundę, dla pierwszego, kto z niej wypije.

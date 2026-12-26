@@ -1,3 +1,4 @@
+import type { TeamId } from './data';
 // Level 4 "Księstwo" (digital, rule `economy`, built on level 3): wood, ore and Gwiezdny Pył next to gold. Wood and ore pay for buildings and their upgrades,
 // gold for units, Gwiezdny Pył only for the rare things (a legendary artifact in the market, the second level of a building). One building a round per faction.
 // Every number is provisional: the simulations tune them (docs/ZASADY_CYFROWE.md, "Poziom 4"). Data and pure helpers only; the rules live in kingdom.ts.
@@ -150,8 +151,24 @@ export const resourcesOf = (c: Cost): Array<[ResourceId, number]> => RESOURCE_ID
 /** Price as text, e.g. "6 zł · 2× drewno · 1× Pył". */
 export const costText = (c: Cost): string => [`${c.gold} zł`, ...resourcesOf(c).map(([r, n]) => `${n}× ${{ wood: 'drewno', ore: 'ruda', dust: 'Pył' }[r]}`)].join(' · ');
 
+/** The quests of a hut besides a trade (quests.ts). */
+export type QuestKind = 'hunt' | 'courier' | 'trial' | 'levy';
+
 /** What a hut asks for (artifact: any artifact from the hero's backpack) and what it gives; the hut is used up once. */
 export interface Hut {
+  /** Missing: a trade (`want` for `reward`). */
+  kind?: QuestKind;
+  /** A hunt: the group to beat (its crystal id) and the side that did. */
+  prey?: string;
+  beatenBy?: TeamId;
+  /** A hunt: the sides that have heard of it in the hut. */
+  heard?: TeamId[];
+  /** A hunt: where the prey stands. A courier: the hut to bring the parcel to. */
+  target?: string;
+  /** A courier: who carries the parcel and the last round it may arrive in. */
+  parcel?: { heroId: string; until: number };
+  /** A trial: the hero's level it asks for. */
+  level?: number;
   want: { gold?: number; wood?: number; ore?: number; dust?: number; artifact?: boolean };
   reward: { gold?: number; wood?: number; ore?: number; dust?: number; xp?: number; artifact?: boolean };
   done: boolean;

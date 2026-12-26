@@ -1,6 +1,6 @@
 # Chatki z zadaniami: propozycja urozmaicenia (zgłoszenie #28, 26.12.2026)
 
-Nie jest wdrożone. To zmiana zasad: przesuwa `golden`, wymaga nauczenia botów, strojenia poziomów, instrukcji PL i EN i
+**Wdrożone 26.12.2026** (NOTATKI sekcja 37). Propozycja sprzed wdrożenia poniżej. To zmiana zasad: przesuwa `golden`, wymaga nauczenia botów, strojenia poziomów, instrukcji PL i EN i
 aktualizacji serwera. Wdrożenie bez wydania gry rozjechałoby też grę online, więc serwer wdrażamy razem z wydaniem.
 
 ## Jak jest teraz

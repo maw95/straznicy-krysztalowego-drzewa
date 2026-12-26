@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Chatki mają nowe zadania: łowy na wskazanych strażników, paczka do drugiej chatki na czas, próba doświadczenia i zaciąg, obok dawnej wymiany. Mieszkaniec każdej chatki mówi, czego chce.":
+    "Huts have new quests: a hunt for the guards they point at, a parcel to carry to another hut in time, a trial of experience and a levy, next to the old trade. Whoever lives in each hut says what they want.",
   "Kreator map: w menu „Nowa gra”, potem „Moje mapy” narysujesz własną mapę. Malujesz teren, ustawiasz bazy, osady, kopalnie, skarby i strażników, a lustro rysuje drugą połowę za ciebie. Gra od razu mówi, co poprawić, i na życzenie rozgrywa na mapie 20 partii botów, żeby sprawdzić, czy strony mają równe szanse. Mapę wyślesz znajomemu jako kod albo plik. Na swojej mapie zagrasz też przy stole online, a po zalogowaniu przeniesiesz mapy na inne urządzenie przez konto.":
     "Map editor: in the menu “New game”, then “My maps”, you can draw your own map. Paint the terrain, place bases, settlements, mines, treasures and guards, and let the mirror draw the other half for you. The game says at once what to put right and, on request, plays 20 bot games on the map to check that both sides have equal chances. Send a map to a friend as a code or a file. You can play on your map at an online table too, and once logged in you can take your maps to another device through your account.",
   "Nowe wprowadzenie: osiem slajdów, które opowiada Żbiczka Bajdurka, od pęknięcia Iskry po dziesięć ludów na szlaku. Dwa nowe malowane obrazy: Iskra i obozy dziesięciu ludów wokół Korony Świata.":

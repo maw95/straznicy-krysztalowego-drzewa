@@ -63,6 +63,7 @@ import {
 } from './battle';
 import { distance, parseKey, type HexKey } from './hex';
 import { placeEncounters, victoryXp } from './encounters';
+import { assignQuests, huntFell } from './quests';
 import { generateMap, homeOf, mapNeighbors, revealAround, seeHex, tileCost, treeOf } from './map';
 import { knowsHex } from './hidden';
 import { log, logFor, logPublic } from './log';
@@ -273,6 +274,7 @@ export function createGame(setup: SetupOptions): GameState {
   placeEncounters(state);
   placeFinds(state);
   if (state.rules.kingdom && state.rules.heroGrowth && setup.mode !== 'arena' && setup.battleMode === 'arena') initKingdom(state);
+  assignQuests(state);
   if (setup.training) setUpTraining(state);
   state.turnOrder = computeTurnOrder(state);
   state.turnIndex = 0;
@@ -1547,6 +1549,7 @@ function resolveGuardianFight(state: GameState, b: BattleState) {
   const crystal = Object.values(state.crystals).find((c) => c.at === b.mapHex && c.guardian === b.neutralId);
   if (!crystal) return;
   crystal.guardian = null;
+  huntFell(state, crystal.id, b.attacker as TeamId);
   if (crystal.decoy) {
     // Survival: the guardian guarded nothing worth carrying.
     delete state.crystals[crystal.id];

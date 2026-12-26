@@ -23,3 +23,4 @@ import './training';
 import './expedition';
 import './scenarios';
 import './maps';
+import './quests';

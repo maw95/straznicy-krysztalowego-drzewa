@@ -12,8 +12,8 @@ import { HeroGrowth, HeroSheet, PackDialog, XpIcon } from './growthUi';
 import { ChestFrame, groupTreasures, TreasureButton, TreasureSlot } from './TreasureButton';
 import { ReviveDialog } from './ReviveDialog';
 import { SettlementDialog } from './SettlementDialog';
-import { chestPreview, garrisonAt, hasParent, hutPayable, KINGDOM, settlementAt } from '../engine/kingdom';
-import { objectReady, thingsText, type ResourceId } from '../engine/economy';
+import { chestPreview, garrisonAt, hasParent, KINGDOM, settlementAt } from '../engine/kingdom';
+import { objectReady, type ResourceId } from '../engine/economy';
 import { RESOURCE_ICON } from './resources';
 import { ManaIcon } from './SpellBook';
 import { sfx } from './sfx';
@@ -27,7 +27,8 @@ import { itemArt } from './statScale';
 import { details, useDetailsShown } from './details';
 import { aimedCursor } from './cursors';
 import { figureFor, FigureLayer, type Piece } from './FigureLayer';
-import { StatText } from './markers';
+import { HutPanel } from './HutPanel';
+import { questPlaces } from '../engine/quests';
 import { RoundTrack } from './RoundTrack';
 import { roundWarning, roundExplained } from './roundWarning';
 import { ACTIVE_FIGURE_RING, asset, COMPACT_QUERY, SIDEWAYS_QUERY, FACTION_RING, Frame, landPicture, Medal, Modal, Pips, Portrait, Ribbon, SIDE_RING, tileImage, useMedia } from './common';
@@ -156,6 +157,8 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
   }, []);
 
   const hero = activeHero(state);
+  // Where a hut sends the viewer's hero (the other end of a parcel, the group of a hunt), ringed on the map.
+  const questTargets = new Set(viewer && hero?.faction === viewer ? questPlaces(state, hero) : []);
   // The board is as wide and tall as the map is (any shape): x counts hex widths from the leftmost hex, y rows from the top one.
   const extent = useMemo(() => {
     let x0 = Infinity, x1 = -Infinity, r0 = Infinity, r1 = -Infinity;
@@ -439,6 +442,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
                         <img src={asset('ikony/mapa/treasure.webp')} alt="" width={W * 0.34} height={W * 0.34} style={{ display: 'block' }} />
                       </div>
                     )}
+                    {questTargets.has(t.key) && <div className="hint-ring" data-quest-target={t.key} style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 5 }} />}
                     {keyHex === t.key && <div className="key-cursor" data-key-cursor={t.key} />}
                     {hintHex === t.key && <div className="hint-ring" data-hint="hex" style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 5 }} />}
                     {t.revealed && t.site && !t.site.used && isFind(t.site.kind) && (
@@ -692,16 +696,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
               </div>
             );
           })()}
-          {state.kingdom?.huts && viewer && hero && hero.faction === viewer && canAct && state.kingdom.huts[hero.pos] && !state.kingdom.huts[hero.pos].done && (() => {
-            const hut = state.kingdom!.huts![hero.pos];
-            return (
-              <div className="plate parch" data-hut style={{ padding: '6px 10px', display: 'flex', flexDirection: 'column', gap: 4 }}>
-                <b style={{ fontSize: 14, color: '#6B4A22', letterSpacing: 1 }}>CHATKA: ZADANIE</b>
-                <div style={{ fontSize: 15 }}>Przynieś: <b><StatText text={thingsText(hut.want)} /></b>. Nagroda: <b><StatText text={thingsText(hut.reward)} /></b>.</div>
-                <button className="btn prim" data-hut-deliver disabled={!hutPayable(state, hero)} title={hutPayable(state, hero) ? undefined : hut.want.artifact ? 'Chatka chce artefaktu z plecaka, a plecak jest pusty.' : 'Nie masz jeszcze tego, o co prosi chatka.'} style={{ padding: '4px 12px', fontSize: 16 }} onClick={() => { sfx.play('coins_buy'); onAction({ type: 'hutDeliver' }); }}>Wykonaj zadanie</button>
-              </div>
-            );
-          })()}
+          {viewer && hero && hero.faction === viewer && <HutPanel state={state} hero={hero} canAct={canAct} onAction={onAction} />}
           {hero && viewer && hero.faction === viewer && !hero.alive && awaitsRansom(state, hero) && (() => {
             // Levels Królestwo and Imperium: the fallen main hero's turn, while its side holds a settlement.
             const own = Object.values(state.kingdom?.settlements ?? {}).filter((x) => x.owner === viewer);

@@ -274,7 +274,12 @@ In the Principality buildings also cost resources (for example barracks 3 gold a
 The **Forge** arms the supports of the whole faction: they fight with **+1 Attack**, and after an upgrade to the Great Forge also with **+1 Health**. The best forge of the faction counts, and whoever loses a settlement with a forge loses the bonus.
 
 ### Huts, mill, depot and well
-- **Hut:** a hero who stops in it can do a **quest**: the hut asks for gold, a resource or an artifact from the backpack, and gives more in return (roughly one and a half times as much, in another currency). Each hut works only once per game.
+- **Hut:** someone lives in it and has a **quest** for the hero who stops there. There are five kinds, about equally often, and each hut pays only once per game:
+  - **trade:** bring gold, a resource or an artifact from the backpack and get more in return (roughly one and a half times as much, in another currency);
+  - **hunt:** beat the group of guards the hut points at (it shows their hex), then come back for the reward; only the side that won that fight gets it;
+  - **courier:** take a parcel and bring it to the other marked hut before the end of the given round; the reward is paid there, and a late parcel can be taken again;
+  - **trial:** come with a hero of the required level and receive an artifact for nothing;
+  - **levy:** leave one support of your team in the village (it goes for good) in return for a rare artifact; at least one must stay in the team.
 - **Mill:** gives 2 gold, and then grinds for 3 rounds (the icon is dimmed).
 - **Forest Depot:** gives out its stock once (3 wood, 3 ore or 1 Dust).
 - **Wanderers' Well:** +2 movement points this turn, once per round, for the first who drinks from it.

@@ -7,6 +7,7 @@ import { ALL_TEAM_IDS, byTeam, raceOf, teamsOf } from './teams';
 import { byPack } from './factions';
 import { ABILITY, FACTION_NAMES, itemDef, NON_RESURRECTION_ITEMS, SUPPORTS_PER_BATTLE, UNITS, supportTier, type FactionId, type TeamId } from './data';
 import { distance, parseKey, type HexKey } from './hex';
+import { courierDeadline, parcelsFor, questBlock, QUESTS, visitHut } from './quests';
 import { factionShare, guardRng, guardUnits, neutralGroup, stillConnected } from './encounters';
 import { awardXp, levelOf } from './growth';
 import { log } from './log';
@@ -651,12 +652,31 @@ function makeHut(rng: Rng): Hut {
   return { want: ask === 'artifact' ? { artifact: true } : { [ask]: amount }, reward, done: false };
 }
 
+/** The hut pays up (once). */
+function claimHut(state: GameState, hero: HeroState, hut: Hut): void {
+  const k = state.kingdom!;
+  const f = hero.faction;
+  const r = hut.reward;
+  k.gold[f] += r.gold ?? 0;
+  for (const res of RESOURCE_IDS) if (r[res]) k.res![f][res] += r[res]!;
+  if (r.artifact) giveArtifact(state, hero, drawArtifact(state, hero, hut.kind === 'levy' ? QUESTS.levyOdds : ARTIFACT_ODDS.chest, 0x7a3f1c5d), 'chatka');
+  if (r.xp) awardXp(state, hero, r.xp, 'zadanie z chatki');
+  hut.done = true;
+  if (hut.kind) log(state, 'info', `${UNITS[hero.id].name} załatwia zadanie chatki i dostaje: ${thingsText(hut.reward)}.`);
+  else log(state, 'info', `${UNITS[hero.id].name} załatwia zadanie chatki: oddaje ${thingsText(hut.want)}, dostaje ${thingsText(hut.reward)}.`);
+  lootEvent(state, hero, r.gold ?? 0, { wood: r.wood, ore: r.ore, dust: r.dust });
+}
+
 /** A hero ends its move on a settlement or a mine: it passes to the hero's faction (a settlement still guarded cannot be stood on). */
 export function enterPlace(state: GameState, hero: HeroState): void {
   const k = state.kingdom;
   const place = state.tiles[hero.pos]?.place;
   if (!k || !place) return;
   if (place.kind === 'shard') return pickUpShard(state, hero);
+  if (place.kind === 'hut') {
+    for (const hut of parcelsFor(state, hero)) claimHut(state, hero, hut);
+    return visitHut(state, hero);
+  }
   const name = UNITS[hero.id].name;
   if (place.kind === 'settlement') {
     const s = k.settlements[place.id];
@@ -1251,6 +1271,20 @@ export function kingdomAction(state: GameState, action: Action): void {
       if (!hero?.alive || !hut) throw new Error('Tu nie ma chatki.');
       if (hut.done) throw new Error('Ta chatka dostała już, czego chciała.');
       const f = hero.faction;
+      const block = questBlock(state, hero, hero.pos);
+      if (block) throw new Error(block);
+      if (hut.kind === 'courier') {
+        hut.parcel = { heroId: hero.id, until: courierDeadline(state, hero.pos, hut.target!) };
+        seeHex(state, hut.target!, f);
+        log(state, 'info', `${UNITS[hero.id].name} bierze paczkę z chatki: trzeba ją donieść do końca rundy ${hut.parcel.until}.`);
+        break;
+      }
+      if (hut.kind === 'levy') {
+        const fs = state.factions[f];
+        if (!action.unitId || !fs.supportsAlive.includes(action.unitId)) throw new Error('Wskaż pomocnika z drużyny.');
+        fs.supportsAlive.splice(fs.supportsAlive.indexOf(action.unitId), 1);
+        log(state, 'info', `${UNITS[action.unitId].name} zostaje w wiosce przy chatce i opuszcza drużynę.`);
+      }
       const cost: Cost = { gold: hut.want.gold ?? 0, wood: hut.want.wood, ore: hut.want.ore, dust: hut.want.dust };
       const pickArtifact = () => [...(hero.pack ?? [])].sort((a, b) => ARTIFACT_BY_ID[a].rarity - ARTIFACT_BY_ID[b].rarity)[0];
       if (hut.want.artifact && !pickArtifact()) throw new Error('Chatka chce artefaktu z plecaka, a plecak jest pusty.');
@@ -1259,14 +1293,7 @@ export function kingdomAction(state: GameState, action: Action): void {
         const id = pickArtifact();
         hero.pack!.splice(hero.pack!.indexOf(id), 1);
       }
-      const r = hut.reward;
-      k.gold[f] += r.gold ?? 0;
-      for (const res of RESOURCE_IDS) if (r[res]) k.res![f][res] += r[res]!;
-      if (r.artifact) giveArtifact(state, hero, drawArtifact(state, hero, ARTIFACT_ODDS.chest, 0x7a3f1c5d), 'chatka');
-      if (r.xp) awardXp(state, hero, r.xp, 'zadanie z chatki');
-      hut.done = true;
-      log(state, 'info', `${UNITS[hero.id].name} załatwia zadanie chatki: oddaje ${thingsText(hut.want)}, dostaje ${thingsText(hut.reward)}.`);
-      lootEvent(state, hero, r.gold ?? 0, { wood: r.wood, ore: r.ore, dust: r.dust });
+      claimHut(state, hero, hut);
       break;
     }
     case 'chestTake': {
@@ -1485,6 +1512,7 @@ function tradeToward(state: GameState, f: TeamId, s: Settlement, b: BuildingId):
 export function hutPayable(state: GameState, hero: HeroState): boolean {
   const hut = state.kingdom?.huts?.[hero.pos];
   if (!hut || hut.done) return false;
+  if (hut.kind) return !questBlock(state, hero, hero.pos);
   if (hut.want.artifact) return Boolean(hero.pack?.length);
   return canPay(state, hero.faction, { gold: hut.want.gold ?? 0, wood: hut.want.wood, ore: hut.want.ore, dust: hut.want.dust });
 }
@@ -1494,6 +1522,9 @@ export function botWantsHut(state: GameState, hero: HeroState, hex: HexKey): boo
   const hut = state.kingdom?.huts?.[hex];
   if (!hut || hut.done) return false;
   const f = hero.faction;
+  // A bot gives a support away only when it has one more than its team has places for.
+  if (hut.kind === 'levy') return state.factions[f].supportsAlive.length > Math.max(teamSlots(state, f), QUESTS.levyKeeps - 1);
+  if (hut.kind) return !questBlock(state, hero, hex);
   const w = hut.want;
   if (w.artifact) return Boolean(hero.pack?.length);
   const res = resOf(state, f);
@@ -1531,7 +1562,12 @@ export function kingdomBotAction(state: GameState, hero: HeroState): Action | nu
   // A fallen hero's turn: only the ransom (a commander bought back in it leaves nothing more to do).
   if (!hero.alive) return awaitsRansom(state, hero) ? exileBotAction(state, hero) : null;
   if (k.chest) return { type: 'chestTake', what: 'artifact' };
-  if (botWantsHut(state, hero, hero.pos)) return { type: 'hutDeliver' };
+  if (botWantsHut(state, hero, hero.pos)) {
+    if (k.huts![hero.pos].kind !== 'levy') return { type: 'hutDeliver' };
+    const worth = (id: string) => UNITS[id].hp + UNITS[id].attack * 1.5;
+    const weakest = [...state.factions[hero.faction].supportsAlive].sort((a, b) => worth(a) - worth(b) || (a < b ? -1 : 1))[0];
+    return { type: 'hutDeliver', unitId: weakest };
+  }
   // Set pieces in the backpack: wear one when it brings the best set a piece closer (strictly, so the bot never swaps back and forth).
   const best = (h: HeroState) => Math.max(0, ...(Object.keys(SETS) as Array<keyof typeof SETS>).map((id) => setCount(h, id)));
   for (const art of (hero.pack ?? []).map((id) => ARTIFACT_BY_ID[id]).filter((a) => a?.set)) {

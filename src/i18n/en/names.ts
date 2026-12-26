@@ -48,7 +48,7 @@ register({
   'Zbroja': 'Armour', 'Buty': 'Boots',
   // interface
   'Ustawienie wojsk': 'Troop deployment', 'Kolejka': 'Queue', 'Odkryj': 'Reveal', 'Anuluj': 'Cancel', 'Karta bohatera': 'Hero card', 'Karta bohatera: {0}{1}': 'Hero card: {0}{1}',
-  'CHATKA: ZADANIE': 'HUT: QUEST', 'Wykonaj zadanie': 'Do the quest', 'Garnizon: {0}': 'Garrison: {0}', 'Cele': 'Goals', 'Gdzie stanie': 'Where it will stand', 'Kraina Przymierza': "Covenant's land",
+  'Wykonaj zadanie': 'Do the quest', 'Garnizon: {0}': 'Garrison: {0}', 'Cele': 'Goals', 'Gdzie stanie': 'Where it will stand', 'Kraina Przymierza': "Covenant's land",
   'Kraina Hordy': "Horde's land", 'Nieprzechodnie': 'Impassable', 'Nagroda:': 'Reward:', 'Niesie': 'Carries', 'Kraina Przymierza — teren nieznany': "Covenant's land — unknown terrain",
   'Kraina Hordy — teren nieznany': "Horde's land — unknown terrain", 'Punkt kontrolny': 'Control point', 'Trzyma: {0}': 'Held by: {0}', 'Chatka: zadanie wykonane': 'Hut: quest done', 'Chatka': 'Hut',
   'Zapis': 'Save', 'Do walki!': 'To the fight!', 'Ranking: zapisywanie wyniku…': 'Ranking: saving the result…', 'Ranking: wygrana, +{0} pkt.': 'Ranking: win, +{0} pts.',

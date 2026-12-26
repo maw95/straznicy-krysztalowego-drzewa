@@ -1004,5 +1004,5 @@ export type Action =
   | { type: 'battleMirageSwap'; mirageId?: string }
   /** Świątynia Pływów (the Tides): before it acts, the active unit swaps places with the ally `targetId` within reach. */
   | { type: 'battleTideSwap'; targetId: string }
-  | { type: 'hutDeliver' }
+  | { type: 'hutDeliver'; unitId?: string }
   | { type: 'chestTake'; what: 'artifact' | 'gold' };

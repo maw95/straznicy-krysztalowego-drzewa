@@ -1,5 +1,6 @@
 // What the adventure map tells about a hex (the details window, the strip and the hover note), the place markers on it, and the gold box.
 
+import { questText } from '../engine/quests';
 import { raceOf } from '../engine/teams';
 import { heroLabel } from '../engine/realm';
 import { shardTotal } from '../engine/empire';
@@ -8,7 +9,7 @@ import { activeHero, heroesAt, hordeMayFightGuardian } from '../engine/game';
 import { EnemyPill, FightPill, fightLevelAt } from './fightBadges';
 import type { FightLevel } from '../engine/difficulty';
 import { BUILDING_NAMES, goldOf, incomeBreakdown, incomeOf } from '../engine/kingdom';
-import { ECONOMY, MINE_NAMES, OBJECT_NAMES, OBJECTS, objectReady, RESOURCE_NAMES, thingsText } from '../engine/economy';
+import { ECONOMY, MINE_NAMES, OBJECT_NAMES, OBJECTS, objectReady, RESOURCE_NAMES } from '../engine/economy';
 import { ResourceStrip } from './resources';
 import { isFind, SITE } from '../engine/sites';
 import { controlHolder, controlWeight, objectiveOf } from '../engine/objectives';
@@ -248,7 +249,10 @@ export function placeTitle(state: GameState, k: HexKey): string {
   if (!place || !state.kingdom) return '';
   if (place.kind === 'hut') {
     const hut = state.kingdom.huts?.[place.id];
-    return hut ? (hut.done ? 'Chatka: zadanie wykonane' : `Chatka: przynieś ${thingsText(hut.want)}, dostaniesz ${thingsText(hut.reward)}`) : 'Chatka';
+    if (!hut) return 'Chatka';
+    if (hut.done) return 'Chatka: zadanie wykonane';
+    const { ask, reward } = questText(state, hut);
+    return `Chatka: ${ask}, dostaniesz ${reward}`;
   }
   if (place.kind === 'shard') return `Odłamek Pierwotnej Iskry: bohater, który tu wejdzie, zabiera go (w grze jest ich ${shardTotal(state)})`;
   if (place.kind === 'object') {
