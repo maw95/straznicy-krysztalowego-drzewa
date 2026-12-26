@@ -46,10 +46,18 @@ const GoldGrid = memo(function GoldGrid({ cells, points, wide }: { cells: readon
 
 /** Mirror copies of the picture round the board: [columns, rows] away from it (a very wide screen needs two columns each side). */
 const MIRRORS: Array<[number, number]> = [-2, -1, 0, 1, 2].flatMap((dx) => [-1, 0, 1].map((dy): [number, number] => [dx, dy])).filter(([dx, dy]) => dx !== 0 || dy !== 0);
-/** An obstacle picture is fitted into this box, standing on the lower part of its hex. */
-const OBSTACLE_BOX = { w: 76, h: 92, base: 26 };
-/** The same for an obstacle that lies on two neighbouring cells of a row. */
-const OBSTACLE_BOX_DOUBLE = { w: 144, h: 86, base: 26 };
+/** How far an obstacle picture may reach past the hexes it blocks (a few per cent: it stands on them, it does not cover the neighbours). */
+const OBSTACLE_SPILL = 1.06;
+
+/** The box an obstacle picture is fitted into, standing on the bottom edge of its cells: their bounding box, a little larger. */
+function obstacleBox(hexPoints: (k: HexKey) => string, cells: HexKey[]): { left: number; top: number; width: number; height: number } {
+  const pts = cells.flatMap((k) => hexPoints(k).split(' ').map((q) => q.split(',').map(Number)));
+  const xs = pts.map((p) => p[0]);
+  const ys = pts.map((p) => p[1]);
+  const width = (Math.max(...xs) - Math.min(...xs)) * OBSTACLE_SPILL;
+  const height = (Math.max(...ys) - Math.min(...ys)) * OBSTACLE_SPILL;
+  return { left: (Math.min(...xs) + Math.max(...xs) - width) / 2, top: Math.max(...ys) - height, width, height };
+}
 
 /** A picture laid over one cell of the arena (its box is the bounding box of the cell's outline). */
 function HexImage({ points, href, opacity, filter }: { points: string; href: string; opacity?: number; filter?: string }) {
@@ -261,22 +269,19 @@ export function ArenaBoard(p: Props) {
           {wide && !b.siege &&
             wideObstacleGroups(b.arena, b.obstacleLayout).map((g) => {
               const cs = g.cells.map(cellCenter);
-              const box = g.cells.length > 1 ? OBSTACLE_BOX_DOUBLE : OBSTACLE_BOX;
-              const x = cs.reduce((m, c) => m + c.x, 0) / cs.length;
-              const y = cs.reduce((m, c) => m + c.y, 0) / cs.length;
+              const box = obstacleBox(hexPoints, g.cells);
               // A pair on a slant (two rows) leans the same way, a little less than the line between its cells.
               const lean = cs.length > 1 && Math.abs(cs[1].y - cs[0].y) > 10 ? (cs[1].x > cs[0].x) === (cs[1].y > cs[0].y) ? 30 : -30 : 0;
               return (
-                <div key={`ob${g.art}${g.cells[0]}`} style={{ position: 'absolute', left: x - box.w / 2, top: y + box.base - box.h, width: box.w, height: box.h, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', pointerEvents: 'none', transform: lean ? `rotate(${lean}deg)` : undefined, transformOrigin: '50% 80%' }}>
+                <div key={`ob${g.art}${g.cells[0]}`} style={{ position: 'absolute', ...box, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', pointerEvents: 'none', transform: lean ? `rotate(${lean}deg)` : undefined, transformOrigin: '50% 80%' }}>
                   <img src={asset(`arena/cyfrowa/${g.art}.webp`)} alt="" style={{ maxWidth: '100%', maxHeight: '100%', filter: b.arena === 'horde' ? 'brightness(1.55) contrast(1.05)' : undefined }} />
                 </div>
               );
             })}
           {/* Fortyfikacja (Kolos Kuźni): the cells of wall put up in the battle. */}
           {wide && (b.raised ?? []).map((k) => {
-            const c = cellCenter(k);
             return (
-              <div key={`raised${k}`} data-raised-wall={k} style={{ position: 'absolute', left: c.x - OBSTACLE_BOX.w / 2, top: c.y + OBSTACLE_BOX.base - OBSTACLE_BOX.h, width: OBSTACLE_BOX.w, height: OBSTACLE_BOX.h, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', pointerEvents: 'none' }}>
+              <div key={`raised${k}`} data-raised-wall={k} style={{ position: 'absolute', ...obstacleBox(hexPoints, [k]), display: 'flex', alignItems: 'flex-end', justifyContent: 'center', pointerEvents: 'none' }}>
                 <img src={asset(`arena/cyfrowa/${!(b.ice ?? []).some((i) => i.cell === k) && Object.values(b.units).some((u) => u.defId === 'clanColossus') ? 'clanwall' : 'wall'}.webp`)} alt="" style={{ maxWidth: '100%', maxHeight: '100%' }} />
               </div>
             );

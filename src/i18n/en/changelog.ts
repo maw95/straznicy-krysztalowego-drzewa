@@ -1261,4 +1261,6 @@ register({
     "Settlement: the “Build” button is now on the building you clicked in the tree. After building you are back in the settlement view and see the building rise in its place; after raising a dwelling you are offered recruitment right away.",
   "Arena: żubr, wół piżmowy, tury i alabastrowy odyniec są wyraźnie więksi.":
     "Arena: the bison, the musk ox, the aurochs and the alabaster boar are clearly bigger.",
+  "Arena: przeszkody mieszczą się w polach, które blokują.":
+    "Arena: obstacles fit inside the hexes they block.",
 });
