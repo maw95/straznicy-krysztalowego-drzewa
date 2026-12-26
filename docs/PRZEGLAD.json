@@ -1,6 +1,66 @@
 {
  "sections": [
   {
+   "title": "Nowe w 3.14.0 (26.12)",
+   "items": [
+    {
+     "id": "rada-314",
+     "title": "Rada Osady: nowe medaliony i ramki",
+     "text": "Włączone dla wszystkich.",
+     "media": [
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/rada2-desktop.png",
+       "label": "Komputer"
+      }
+     ],
+     "options": [
+      "Jest dobrze",
+      "Są uwagi (opisz niżej)"
+     ]
+    },
+    {
+     "id": "latajace-314",
+     "title": "Ważka i Cykada: stoją na ziemi, wzbijają się do lotu",
+     "text": "Sprawdź w bitwie (Rój Puszczy). Atak, trafienie i śmierć są też nowe.",
+     "options": [
+      "Jest dobrze",
+      "Są uwagi (opisz niżej)"
+     ]
+    },
+    {
+     "id": "dzwieki-314",
+     "title": "Cztery nowe dźwięki",
+     "text": "",
+     "sounds": [
+      {
+       "id": "dawnHuntress_smierc",
+       "label": "Łowczyni, śmierć",
+       "src": "/public/assets/dzwieki/jednostki/dawnHuntress_smierc.mp3"
+      },
+      {
+       "id": "hordeCrossbow_smierc",
+       "label": "Kapitan Kuszników, śmierć",
+       "src": "/public/assets/dzwieki/jednostki/hordeCrossbow_smierc.mp3"
+      },
+      {
+       "id": "doomBehemoth_atak",
+       "label": "Behemot, atak",
+       "src": "/public/assets/dzwieki/jednostki/doomBehemoth_atak.mp3"
+      },
+      {
+       "id": "shadowWyvern_atak",
+       "label": "Wiwerna, atak",
+       "src": "/public/assets/dzwieki/jednostki/shadowWyvern_atak.mp3"
+      }
+     ],
+     "options": [
+      "Przesłuchane"
+     ]
+    }
+   ]
+  },
+  {
    "title": "Do zagrania i obejrzenia",
    "items": [
     {
