@@ -46,7 +46,7 @@ Zrobione punkty są usuwane (numery nie są ponownie używane, więc w kolejce s
 - [ ] Poza stojąca na ziemi i klip wzbicia dla obu (brak `wzbicie.webp`); koszt CU podać przed generowaniem.
 
 **128. Dźwięki od nowa (1 CU za sztukę, zaznaczone w formularzu 26.12).** Pozostałe dźwięki jednostek poziomów 5–6 przyjęte.
-- [ ] `dawnHuntress_smierc`, `hordeCrossbow_smierc`, `doomBehemoth_atak`, `shadowWyvern_atak`.
+- [x] `dawnHuntress_smierc`, `hordeCrossbow_smierc`, `doomBehemoth_atak`, `shadowWyvern_atak`: nowe 26.12 (4 CU), czekają na odsłuch.
 
 **118. Przebudowa wprowadzenia do gry: zrobione 24.12.2026** (8 slajdów, opowiada Bajdurka, `src/ui/Intro.tsx`; propozycja i wybór wersji zaakceptowane przez autora). Slajdy 2, 4 i 5 stawiają pytania, na które odpowiadają kampanie: nie dopisywać tam odpowiedzi.
 
