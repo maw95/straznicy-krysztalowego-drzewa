@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Instrukcja: poziomy złożoności mają w tabeli te same numery co w grze, od I (Spacer) do VII (Imperium).":
+    "Manual: the complexity levels have the same numbers in the table as in the game, from I (Walk) to VII (Empire).",
   "Mapa świata: heksy przylegają do siebie i do złotej ramki mapy: zniknęły odstępy między polami, małe romby w ich rogach i pusty pasek przy ramce.":
     "World map: the hexes touch each other and the golden frame of the map: the gaps between the tiles, the small diamonds in their corners and the empty strip by the frame are gone.",
   "Panel bohatera na mapie: portret jest większy i kwadratowy, z zaokrąglonymi rogami, a obok niego stoi nazwa gracza i pod nią nazwa bohatera. Mana i ruch mają nowe, malowane ikony i liczniki „X/Y” zamiast rzędu kryształów. Numer poziomu stoi zawsze na środku tarczy, a pod paskiem doświadczenia jest tylko ikona i „X/Y”. Plecak jest większy i podpisany, a puste miejsce na buty jest tak samo ciemne jak pozostałe.":

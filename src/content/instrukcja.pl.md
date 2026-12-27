@@ -60,13 +60,13 @@ Poziom wybiera, **ile mechanik** ma gra. Każdy kolejny dodaje nowe do poprzedni
 
 | Poziom | Nazwa | Co dochodzi |
 |---|---|---|
-| 0 | **Spacer** | Dla najmłodszych (od 5 lat): krótkie pojedynki na planszy, bez zdolności i rytuału Hordy. Poległego bohatera zastępuje rezerwowy. |
-| 1 | **Przygoda** | Zasady planszówki: bitwy 3 na 3 na arenie, zdolności, skarby, kryształy do Drzewa. |
-| 2 | **Wyprawa** | Rozwój bohatera (poziomy, umiejętności), artefakty, obiekty na mapie, neutralni z nagrodami, wybór celu i mapy. |
-| 3 | **Osada** | Osady, złoto, budynki, rekrutacja pomocników. |
-| 4 | **Księstwo** | Drewno, ruda i Gwiezdny Pył, kuźnia, chatki z zadaniami, obrona osad (fosa, mury, katapulta), cel Podbój. |
-| 5 | **Królestwo** | Drugi bohater (dowódca z karczmy), magia i czary, typy bohaterów, specjalności, rozgałęzienia umiejętności. |
-| 6 | **Imperium** | Odłamki Pierwotnej Iskry i cel Relikt, mechaniki i budynki frakcji, wybór jednostek, legendarna jednostka. |
+| I | **Spacer** | Dla najmłodszych (od 5 lat): krótkie pojedynki na planszy, bez zdolności i rytuału Hordy. Poległego bohatera zastępuje rezerwowy. |
+| II | **Przygoda** | Zasady planszówki: bitwy 3 na 3 na arenie, zdolności, skarby, kryształy do Drzewa. |
+| III | **Wyprawa** | Rozwój bohatera (poziomy, umiejętności), artefakty, obiekty na mapie, neutralni z nagrodami, wybór celu i mapy. |
+| IV | **Osada** | Osady, złoto, budynki, rekrutacja pomocników. |
+| V | **Księstwo** | Drewno, ruda i Gwiezdny Pył, kuźnia, chatki z zadaniami, obrona osad (fosa, mury, katapulta), cel Podbój. |
+| VI | **Królestwo** | Drugi bohater (dowódca z karczmy), magia i czary, typy bohaterów, specjalności, rozgałęzienia umiejętności. |
+| VII | **Imperium** | Odłamki Pierwotnej Iskry i cel Relikt, mechaniki i budynki frakcji, wybór jednostek, legendarna jednostka. |
 
 Wersja planszowa ma jeden poziom odpowiadający Przygodzie (w kreatorze planszowym najłatwiejszy poziom nazywa się „Łatwy”, a w cyfrowej to Spacer).
 
@@ -299,7 +299,7 @@ Budynek **Fosa** i jego rozbudowa **Mury z wieżyczkami** działają w bitwie o 
 Pamiętaj o obronie: zostawiaj garnizony i buduj umocnienia, zwłaszcza w celu Podbój.
 
 ## Królestwo
-@słowa: królestwo, poziom 5, dowódca, karczma, najem, wykup, drugi bohater, typ bohatera, wojownik, łowca, mędrzec, specjalność, rozgałęzienia, umiejętności rozgałęzione
+@słowa: królestwo, poziom VI, dowódca, karczma, najem, wykup, drugi bohater, typ bohatera, wojownik, łowca, mędrzec, specjalność, rozgałęzienia, umiejętności rozgałęzione
 
 Poziom Królestwo dodaje do Księstwa **dowódcę** i **magię**.
 

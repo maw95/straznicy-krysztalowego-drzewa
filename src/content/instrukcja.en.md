@@ -60,13 +60,13 @@ The level chooses **how many mechanics** the game has. Each next level adds new 
 
 | Level | Name | What is added |
 |---|---|---|
-| 0 | **Walk** | For the youngest (from age 5): short duels on a board, without abilities and the Horde's ritual. A fallen hero is replaced by a reserve. |
-| 1 | **Adventure** | The rules of the board game: 3 vs 3 battles on the arena, abilities, treasures, crystals to the Tree. |
-| 2 | **Run** | Hero development (levels, skills), artifacts, objects on the map, neutrals with rewards, a choice of goal and map. |
-| 3 | **Settlement** | Settlements, gold, buildings, recruiting supports. |
-| 4 | **Principality** | Wood, ore and Star Dust, the forge, huts with quests, defence of settlements (moat, walls, catapult), the goal Conquest. |
-| 5 | **Kingdom** | A second hero (a commander from the tavern), magic and spells, hero types, specialities, skill branches. |
-| 6 | **Empire** | Shards of the Primal Spark and the goal Relic, faction mechanics and buildings, a choice of units, a legendary unit. |
+| I | **Walk** | For the youngest (from age 5): short duels on a board, without abilities and the Horde's ritual. A fallen hero is replaced by a reserve. |
+| II | **Adventure** | The rules of the board game: 3 vs 3 battles on the arena, abilities, treasures, crystals to the Tree. |
+| III | **Run** | Hero development (levels, skills), artifacts, objects on the map, neutrals with rewards, a choice of goal and map. |
+| IV | **Settlement** | Settlements, gold, buildings, recruiting supports. |
+| V | **Principality** | Wood, ore and Star Dust, the forge, huts with quests, defence of settlements (moat, walls, catapult), the goal Conquest. |
+| VI | **Kingdom** | A second hero (a commander from the tavern), magic and spells, hero types, specialities, skill branches. |
+| VII | **Empire** | Shards of the Primal Spark and the goal Relic, faction mechanics and buildings, a choice of units, a legendary unit. |
 
 The board version has one level, corresponding to Adventure (in the board wizard the easiest level is called "Easy", while in the digital one it is Walk).
 
@@ -299,7 +299,7 @@ The **Moat** building and its upgrade **Walls with Turrets** work in the battle 
 Remember defence: leave garrisons and build fortifications, especially in the goal Conquest.
 
 ## Kingdom
-@words: kingdom, level 5, commander, tavern, hire, ransom, second hero, hero type, warrior, hunter, sage, speciality, branches, branching skills
+@words: kingdom, level VI, commander, tavern, hire, ransom, second hero, hero type, warrior, hunter, sage, speciality, branches, branching skills
 
 The level Kingdom adds a **commander** and **magic** to the Principality.
 
