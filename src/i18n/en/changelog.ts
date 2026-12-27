@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Portrety i karty dowódców Hordy (Wódz Gniewosz, Kapitan Zgrzyt, Szaman Morok) mają teraz ciemniejsze, ogniste barwy, takie same jak bohaterowie i pomocnicy tej frakcji.":
+    "The portraits and cards of the Horde commanders (Warchief Gniewosz, Captain Gnash, Shaman Morok) now have darker, fiery colours, the same as the heroes and supports of that faction.",
   "Karta Ogra Żelaznej Pięści: obrazek jest lekko oddalony i przesunięty, więc głowa ogra nie dotyka już górnej krawędzi.":
     "The Ogre Ironfist card: the picture is slightly zoomed out and moved, so the ogre's head no longer touches the top edge.",
   "Karty jednostek: jednostka, która i lata, i strzela (np. Ćma Pyłowa, Świetlik, Wampir), ma teraz na karcie symbol strzelca zamiast skrzydła. W bitwie trucizna i zwiększony atak mają nowe, malowane medaliony.":

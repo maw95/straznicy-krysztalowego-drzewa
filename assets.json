@@ -3697,7 +3697,7 @@
         "public/assets/osady/horde_magic1.webp"
       ],
       "typ": "poziom 5: ilustracje kart i portrety sześciu dowódców (Rycerz Świtu, Łowczyni Gaju, Mędrzec Gaju, Wódz Hordy, Kapitan Kuszników, Szaman Cieni) oraz budynki: karczma i wieża maga obu frakcji",
-      "opis": "Dowódcy: jeden arkusz 1536x1024 (siatka 3x2 ilustracji kart, półpostacie na tle lasu Przymierza i wulkanicznym tle Hordy), pocięty skryptem scripts/assets/dowodcy.py na ilustracje 451x332 i portrety 256x256. Budynki: arkusz 1536x1536 (siatka 2x2 na czarnym tle), pocięty scripts/assets/arkusz.py: elficka karczma z szyldem kufla, elficka wieża maga z niebieskim kryształem, karczma Hordy z szyldem czaszki, wieża czarnoksiężnika Hordy z czerwoną kulą.",
+      "opis": "Dowódcy: jeden arkusz 1536x1024 (siatka 3x2 ilustracji kart, półpostacie na tle lasu Przymierza i wulkanicznym tle Hordy), pocięty skryptem scripts/assets/dowodcy.py na ilustracje 451x332 i portrety 256x256. 28.12.2026: barwy trzech dowódców Hordy dopasowane do reszty frakcji (scripts/assets/barwy_dowodcow_hordy.py, 0 CU). Budynki: arkusz 1536x1536 (siatka 2x2 na czarnym tle), pocięty scripts/assets/arkusz.py: elficka karczma z szyldem kufla, elficka wieża maga z niebieskim kryształem, karczma Hordy z szyldem czaszki, wieża czarnoksiężnika Hordy z czerwoną kulą.",
       "scenario_asset": {
         "dowodcy": "asset_6fh87UzaPZJ5Z3Vf7cEhaZh2",
         "budynki": "asset_sfLEcDsqdQcCVmqNMWLjSqg4"
