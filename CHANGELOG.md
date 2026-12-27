@@ -7,6 +7,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 ## W przygotowaniu
 
 - Ekran startowy i tło menu: w szerokim oknie okładka nie ucina już od góry Złotego i Czarnego Smoka.
+- Wybór mapy: oznaczenia wielkości (XS, S, M…) są zapisane ozdobnym pismem.
 - Grzyb na herbie Roju Puszczy jest teraz narysowany tak prosto jak godła pozostałych frakcji. Zmienił się też na kartach i kafelkach.
 - Poprawione obrazy kart: Nimfa ma ładniejsze dłonie, Gryf nie ma już ciemnych kropek, a Kościany Smok jest pokazany z bliska.
 - Złoty Smok, Król Jednorożców, Prastary Niedźwiedź, Elf Druid, Nimfa i Pegaz mają nowe portrety i ilustracje kart, malowane w tym samym stylu co reszta Przymierza Świtu.

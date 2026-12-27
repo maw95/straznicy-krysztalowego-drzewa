@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Wybór mapy: oznaczenia wielkości (XS, S, M…) są zapisane ozdobnym pismem.":
+    "Choosing a map: the size codes (XS, S, M…) are in ornate lettering.",
   "Grzyb na herbie Roju Puszczy jest teraz narysowany tak prosto jak godła pozostałych frakcji. Zmienił się też na kartach i kafelkach.":
     "The mushroom on the crest of the Forest Swarm is now drawn as simply as the emblems of the other factions. It has also changed on the cards and tiles.",
   "Poprawione obrazy kart: Nimfa ma ładniejsze dłonie, Gryf nie ma już ciemnych kropek, a Kościany Smok jest pokazany z bliska.":

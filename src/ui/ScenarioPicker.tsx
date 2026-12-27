@@ -34,7 +34,7 @@ export function ScenarioPicker({ selected, tier, spacer = false, onSelect }: { s
         <div className="scenario-filter" role="group" aria-label="Wielkość mapy">
           <button className={chip(size === 'all')} aria-pressed={size === 'all'} onClick={() => setSize('all')}>Wszystkie</button>
           {sizes.map((m) => (
-            <button key={m} className={chip(size === m)} aria-pressed={size === m} title={MAP_SIZE_NAMES[m]} onClick={() => setSize(m)}>{SIZE_CODES[m]}</button>
+            <button key={m} className={chip(size === m)} aria-pressed={size === m} title={MAP_SIZE_NAMES[m]} onClick={() => setSize(m)}><span className="size-code">{SIZE_CODES[m]}</span></button>
           ))}
         </div>
         <table className="scenario-table">
