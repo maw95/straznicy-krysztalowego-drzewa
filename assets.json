@@ -15413,8 +15413,8 @@
         "public/assets/cards/crests/swarm.png",
         "public/assets/tiles/back_swarm.jpg"
       ],
-      "typ": "godło Roju Puszczy: jeden złoty grzyb, prosty rysunek jak na pozostałych herbach; na herb, proporce kart i rewers nakładają je scripts/assets/barwy_ui.py i rewersy_kafelkow.py",
-      "prompt": "One simple stylised heraldic mushroom matching the golden emblems of the reference crests: flat bold shapes, large hard-edged facets of light gold and dark amber, thick dark brown outline, symmetrical front view, three plain round spots, curled leaves at the foot, no realistic texture, transparent background (reference: crests of dawn, clans, tides)",
+      "typ": "godło Roju Puszczy: kuty złoty grzyb w żuwaczkach jelonka (wybór autora 27.12 zamiast grzyba z kropkami), złoto rozjaśnione skryptem; na herb, proporce kart i rewers nakładają je scripts/assets/barwy_ui.py i rewersy_kafelkow.py",
+      "prompt": "One unmistakable mushroom held between the two thick curved mandibles of a giant stag beetle, forged from metal like the anvil: massive wide domed cap of large hard-edged facets, heavy sharp rim, angular raised scales like chipped stone plates, straight gills, strong short faceted stem; compact heavy silhouette, serious and dangerous mood, no round dots, no leaves, transparent background (reference: crests of dawn, clans, tides); asset_no6221Q8dnpHEBeQ8Z4WWabE",
       "narzedzie": "Scenario (plan płatny) + skrypt",
       "model": "GPT Image 2.5 Flare, jakość medium, przezroczyste tło",
       "data": "2026-12-27",

@@ -23,7 +23,6 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 - Potyczka: trudność wybierasz teraz raz, dla wszystkich komputerowych graczy, w kroku „Mapa i trudność”, a nie osobno przy każdym bocie. Przy stole widać wybrany poziom.
 - Każdy pomocnik ma teraz własny opis, tak jak bohaterowie i dowódcy. Widać go obok karty przy wyborze frakcji i w Ekspedycji, a także w Kronice.
 - Wybór frakcji: w panelu po prawej nie ma już opisu frakcji, więc jest więcej miejsca na dowódców i pomocników. Opis jest nadal pod prawym przyciskiem myszy na herbie.
-- Grzyb na herbie Roju Puszczy stoi teraz dokładnie pośrodku i jest trochę większy, także na kartach i kafelkach.
 - Okładka: Złoty Smok ma obie przednie łapy na swoim miejscu i z wyraźnymi szponami, Gryf ma orle łapy z policzalnymi pazurami, dłoń Cyklopa nie jest już kanciasta, Hydra ma jedną porządną łapę i ogon zamiast zniekształconej kończyny, a ręka Goblina Szamana ma właściwą długość.
 - Okładka: poprawione dłonie i łapy. Niedźwiedź ma po pięć pazurów i normalne oczy, Złoty Smok wyraźne szpony, Wilkołak po pięć palców, dłonie Elfa Druida i Nimfy są naturalne, a Gryf nie ma już zębów.
 - Nazwy czarów i zestawów artefaktów też mają ozdobne pismo Eagle Lake: w księdze czarów, na mapie, w osadzie, w karcie bohatera i w zasadach.
@@ -37,7 +36,6 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 - Ekran startowy i tło menu: w szerokim oknie okładka nie ucina już od góry Złotego i Czarnego Smoka.
 - Miejsca przy stole: panel po prawej to teraz dwa okna. W górnym jest wybrana frakcja z podpisanymi portretami dowódców i pomocników, w dolnym karta i opis jednostki, którą wskażesz albo klikniesz.
 - Wybór mapy: oznaczenia wielkości (XS, S, M…) są zapisane ozdobnym pismem.
-- Grzyb na herbie Roju Puszczy jest teraz narysowany tak prosto jak godła pozostałych frakcji. Zmienił się też na kartach i kafelkach.
 - Poprawione obrazy kart: Nimfa ma ładniejsze dłonie, Gryf nie ma już ciemnych kropek, a Kościany Smok jest pokazany z bliska.
 - Złoty Smok, Król Jednorożców, Prastary Niedźwiedź, Elf Druid, Nimfa i Pegaz mają nowe portrety i ilustracje kart, malowane w tym samym stylu co reszta Przymierza Świtu.
 - Okna mają nowy pasek przewijania: złoty, z błękitnym kryształem, w ciemnym rowku. Widać go od razu, także na pergaminie.
@@ -45,7 +43,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 - Królestwo Umarłych ma nową barwę: prawie czarny fiolet. Zmieniły się herb, karty, kafelki, wstążki, przyciski i tło okien.
 - Miejsca przy stole: przycisk „Ułatwienia” otwiera okienko, w którym każde ułatwienie włączasz osobno: więcej życia i ruchu, podpowiedzi albo osady prowadzone przez komputer. Przydadzą się dziecku i komuś, kto dopiero poznaje grę.
 - Miejsca przy stole: portrety bohaterów są tak duże jak herby i mają podpisane imiona, a panel po prawej pokazuje dowódców, których najmiesz w karczmie.
-- Rój Puszczy ma nowy herb: jeden złoty grzyb na oliwkowej tkaninie. Okna Cesarstwa są bardziej żółte, okna i kafelki Szronu dużo jaśniejsze, a Żelazny Klan ma stalowoszare klejnoty i jaśniejsze karty.
+- Rój Puszczy ma nowy herb: ciężki, kuty ze złota grzyb w żuwaczkach wielkiego żuka, na oliwkowej tkaninie, także na kartach i kafelkach. Okna Cesarstwa są bardziej żółte, okna i kafelki Szronu dużo jaśniejsze, a Żelazny Klan ma stalowoszare klejnoty i jaśniejsze karty.
 - Nowa okładka na ekranie startowym i w tle menu: Przymierze i Horda tuż przed bitwą, między nimi Kryształowe Drzewo, a na dole trzej strażnicy. Obraz jest szeroki i jaśniejszy, więc na komputerze i na telefonie trzymanym poziomo widać wszystkie postacie.
 - Cyklop, Hydra i Gryf mają nowe portrety: są dziksi i groźniejsi. Tak samo wyglądają teraz na obrazie z wprowadzenia, gdzie Cyklop miał troje oczu, a Hydra pięć głów.
 - Kreator map: komunikaty w trakcie gry. Słowa narratora albo rozmowa postaci, jak w kampanii, pokażą się w wybranej rundzie, po wejściu bohatera na wskazane pole albo na początku lub końcu walki.

@@ -31,6 +31,6 @@ złoto (ramka herbu, ciernie na rewersie, godło) zostaje złote u wszystkich. H
   z ciemnymi literami (był granat), Umarli grafitowi (był fiolet; obwódka portretu jaśniejsza, `#62666F`, żeby było ją widać na ciemnym tle; klejnoty z onyksu), Rój oliwkowy (był morski), Przypływ jadeitowy (był błękit), Klan stalowy.
 - **27.12:** herby Stada, Cesarstwa i Klanu, klejnoty narożników i tło okien Stada przebarwia też `barwy_ui.py` (`crests`, `corners`, `slate`); zaczyna od obrazów sprzed zmiany
   (commit `BEFORE` w skrypcie), więc można go puszczać wiele razy. Potem `lekkie_webp.py`. Umarli też stamtąd.
-- **27.12, druga runda uwag:** herb Roju to sam grzyb na jaśniejszej oliwkowej tkaninie (`swarm_crest`, godło `scripts/assets/godlo_roju.webp`); klejnoty Klanu stalowoszare
+- **27.12, druga runda uwag:** herb Roju to kuty grzyb w żuwaczkach jelonka na jaśniejszej oliwkowej tkaninie (`swarm_crest`, godło `scripts/assets/godlo_roju.webp`; wybór autora, bo okrągły grzyb z kropkami był zbyt bajkowy); klejnoty Klanu stalowoszare
   (`GEM`, `CORNER`), jego karty i rewers jaśniejsze; tło okien (`SLATE`) Cesarstwa bardziej żółte, Szronu dużo jaśniejsze i perłowe (kremowe litery mają na nich ciemny cień, `styles.css`);
   rewers Szronu prawie biały. Umarli: **prawie czarny fiolet** (wybór autora po obejrzeniu pełnych kompletów w czerni i w fiolecie); obwódka portretu jaśniejsza (`#5E4391`), żeby było ją widać na ciemnym tle. `OUT` w obu skryptach zapisuje próbę obok gry.

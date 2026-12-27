@@ -38,16 +38,12 @@ register({
     "Every support now has a description of its own, like the heroes and commanders. You can read it next to the card when choosing a faction and in the Expedition, and also in the Chronicle.",
   "Wybór frakcji: w panelu po prawej nie ma już opisu frakcji, więc jest więcej miejsca na dowódców i pomocników. Opis jest nadal pod prawym przyciskiem myszy na herbie.":
     "Choosing a faction: the panel on the right no longer has the faction's description, so there is more room for the commanders and supports. The description is still under the right mouse button on the crest.",
-  "Grzyb na herbie Roju Puszczy stoi teraz dokładnie pośrodku i jest trochę większy, także na kartach i kafelkach.":
-    "The mushroom on the crest of the Forest Swarm now stands exactly in the middle and is a little larger, also on the cards and tiles.",
   "Czternaście jednostek zajmuje teraz na polu bitwy dwa pola i jest większych: Królowa Skorpionów, Wielbłądzi Książę, Łucznik Stepowy, Centaur, Żubr Puszczański, Wół Piżmowy, Jak Lodowcowy, Turzy Zagończyk, Młody Tur, Alabastrowy Odyniec, Salamandra Popiołu, Król Burzy, Kulan Stepowy i Pędziwiatr. Nie da się ich odepchnąć, za to łatwiej je otoczyć.":
     "Fourteen units now take two hexes on the battlefield and are drawn larger: the Scorpion Queen, the Camel Prince, the Steppe Archer, the Centaur, the Forest Bison, the Musk Ox, the Glacier Yak, the Aurochs Scout, the Young Aurochs, the Alabaster Boar, the Ash Salamander, the Storm King, the Steppe Kulan and Windrunner. They cannot be pushed, but they are easier to surround.",
   "Miejsca przy stole: panel po prawej to teraz dwa okna. W górnym jest wybrana frakcja z podpisanymi portretami dowódców i pomocników, w dolnym karta i opis jednostki, którą wskażesz albo klikniesz.":
     "Seats at the table: the panel on the right is now two windows. The upper one shows the chosen faction with named portraits of its commanders and supports, the lower one the card and description of the unit you point at or click.",
   "Wybór mapy: oznaczenia wielkości (XS, S, M…) są zapisane ozdobnym pismem.":
     "Choosing a map: the size codes (XS, S, M…) are in ornate lettering.",
-  "Grzyb na herbie Roju Puszczy jest teraz narysowany tak prosto jak godła pozostałych frakcji. Zmienił się też na kartach i kafelkach.":
-    "The mushroom on the crest of the Forest Swarm is now drawn as simply as the emblems of the other factions. It has also changed on the cards and tiles.",
   "Poprawione obrazy kart: Nimfa ma ładniejsze dłonie, Gryf nie ma już ciemnych kropek, a Kościany Smok jest pokazany z bliska.":
     "Corrected card art: the Nymph has better hands, the Griffin no longer has dark specks, and the Bone Dragon is shown up close.",
   "Złoty Smok, Król Jednorożców, Prastary Niedźwiedź, Elf Druid, Nimfa i Pegaz mają nowe portrety i ilustracje kart, malowane w tym samym stylu co reszta Przymierza Świtu.":
@@ -66,8 +62,8 @@ register({
     "The names of spells and artifact sets have the ornate Eagle Lake letters too: in the spell book, on the map, in the settlement, on the hero's sheet and in the rules.",
   "Nazwy artefaktów, skarbów, zdolności i umiejętności bohaterów są teraz napisane ozdobnym pismem Eagle Lake, tak jak tytuły: na kartach, w skrzyni, w bitwie, w karcie bohatera, na targu i w zasadach.":
     "The names of artifacts, treasures, abilities and hero skills are now written in the ornate Eagle Lake letters, like the titles: on the cards, in the chest, in battle, on the hero's sheet, at the market and in the rules.",
-  "Rój Puszczy ma nowy herb: jeden złoty grzyb na oliwkowej tkaninie. Okna Cesarstwa są bardziej żółte, okna i kafelki Szronu dużo jaśniejsze, a Żelazny Klan ma stalowoszare klejnoty i jaśniejsze karty.":
-    "The Forest Swarm has a new crest: one golden mushroom on olive cloth. The Empire's windows are more yellow, the Everfrost's windows and tiles much lighter, and the Iron Clan has steel-grey gems and lighter cards.",
+  "Rój Puszczy ma nowy herb: ciężki, kuty ze złota grzyb w żuwaczkach wielkiego żuka, na oliwkowej tkaninie, także na kartach i kafelkach. Okna Cesarstwa są bardziej żółte, okna i kafelki Szronu dużo jaśniejsze, a Żelazny Klan ma stalowoszare klejnoty i jaśniejsze karty.":
+    "The Forest Swarm has a new crest: a heavy mushroom forged of gold in the mandibles of a giant beetle, on olive cloth, also on the cards and tiles. The Empire's windows are more yellow, the Everfrost's windows and tiles much lighter, and the Iron Clan has steel-grey gems and lighter cards.",
   "Arena bitwy: podświetlone pola są spokojniejsze. Mają mniej zaokrąglone rogi, węższą poświatę i stonowane ramki, więc nie odciągają wzroku od jednostek.":
     "Battle arena: the lit hexes are calmer. Their corners are less rounded, their glow is narrower and their borders are muted, so they do not draw the eye away from the units.",
   "Areny bitew: przeszkody wszystkich frakcji dokładniej zakrywają pola, które blokują. Mury i inne przeszkody ustawione po skosie leżą teraz wzdłuż swoich pól, a niskie skały, wydmy i zaspy wypełniają całe pole.":

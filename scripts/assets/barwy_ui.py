@@ -98,7 +98,7 @@ def emblem_mask(faction):
 
 def emblem(faction):
     """The golden emblem of the crest cut out of its cloth (RGBA, tight box)."""
-    if faction == 'swarm':  # the mushroom alone, drawn as simply as the other emblems
+    if faction == 'swarm':  # the mushroom in the mandibles of a stag beetle
         return Image.open('scripts/assets/godlo_roju.webp').convert('RGBA')
     m, v = emblem_mask(faction)
     ys, xs = np.nonzero(m)
@@ -201,7 +201,7 @@ def crest_cloth(f, im):
 
 
 def swarm_crest():
-    """The crest of Roj: the old banner without the beetles, new olive cloth, one golden mushroom."""
+    """The crest of Roj: the old banner without the beetles, new olive cloth, a golden mushroom in the mandibles of a beetle."""
     im = np.array(before(f'{CARDS}/crests/swarm.png'))
     h, s, v = to_hsv(im[..., :3])
     inside = np.zeros(h.shape, np.uint8)
