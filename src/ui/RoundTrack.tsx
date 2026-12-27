@@ -1,7 +1,8 @@
 // The round track of the digital game: a clock whose one lap is the whole game, however long it is. The painted dial is empty (golden frame, the
 // Crystal Tree, a round channel in the colours of the four quarters); the painted markers are pictures of their own and are set out here for the
-// limit of this game: a socket for each round, or in a long game golden ticks, a long one every fifth or tenth round. Rounds to come have their gem, a
+// limit of this game: a socket for each round, or in a long game golden ticks, with four long ones where a clock has 12, 3, 6 and 9. Rounds to come have their gem, a
 // played one is an empty socket, and the played part of the channel is darker; the diamond is the current round.
+// The number of the round stands on the plate in the upper left corner of the frame.
 // Another kind of marker = another cell in the sheet (scripts/assets/roundboard.py) and a line in MARK.
 // Near the limit the board and the rounds still to play glow (roundWarning).
 
@@ -9,8 +10,8 @@ import { asset } from './common';
 import { roundExplained, roundWarning } from './roundWarning';
 
 /** The board picture's own units (scripts/assets/roundboard.py prints them), the centre of the channel and its edges. */
-const VIEW = { w: 1012, h: 962 };
-const CENTRE = { x: 507, y: 467 };
+const VIEW = { w: 1017, h: 962 };
+const CENTRE = { x: 512, y: 467 };
 const CHANNEL = { from: 235, to: 370 };
 const ASPECT = VIEW.h / VIEW.w;
 /** Radius of the circle the rounds stand on. */
@@ -23,10 +24,13 @@ const MARK = { gem: 0, empty: 4, diamond: 5, long: 6, short: 7 } as const;
 /** Half the height of a socket's frame as a share of its cell. */
 const CELL_HALF = 0.35;
 
-/** The outline of the board itself (flat top and bottom, points to the sides). */
-const boardClip = 'polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%)';
+/** The outline of the board itself: the hexagon with its small points up and down, and the corner plate. */
+const boardClip = 'polygon(0.5% 5%, 43% 5%, 50% 0.5%, 57% 5%, 75% 5%, 99.5% 49%, 75% 94%, 57% 94%, 50% 99.5%, 43% 94%, 25% 94%, 0.5% 49%)';
+/** The free field of the corner plate: the middle and the baselines of its two lines. */
+const PLATE = { x: 110, count: 152, limit: 218 };
 
-const angle = (round: number, limit: number) => ((round - 0.5) / limit) * 360;
+/** Sockets stand in the middle of their part of the circle; on a dial a round is a mark of the clock, so the last one is at the very top. */
+const angle = (round: number, limit: number) => ((limit > MAX_SOCKETS ? round : round - 0.5) / limit) * 360;
 
 /** A point of the ring, clockwise from the top. */
 function spot(degrees: number, radius = RING): { x: number; y: number } {
@@ -34,7 +38,7 @@ function spot(degrees: number, radius = RING): { x: number; y: number } {
   return { x: CENTRE.x + radius * Math.sin(a), y: CENTRE.y - radius * Math.cos(a) };
 }
 
-/** The place of a round: 1 = just past the top, clockwise; the last one just before the top. */
+/** The place of a round: 1 = just past the top, clockwise. */
 const place = (round: number, limit: number) => spot(angle(round, limit));
 
 const hexagon = (c: { x: number; y: number }, r: number) =>
@@ -56,7 +60,8 @@ function Marker({ at, half, cell, turn = 0, opacity }: { at: { x: number; y: num
 }
 
 /** The played part of the channel, from the top to the current round. */
-function playedArc(degrees: number): string {
+function playedArc(to: number): string {
+  const degrees = Math.min(to, 359.9); // a full circle would be an empty path
   const [a, b, c, d] = [spot(0, CHANNEL.to), spot(degrees, CHANNEL.to), spot(degrees, CHANNEL.from), spot(0, CHANNEL.from)];
   const big = degrees > 180 ? 1 : 0;
   return `M${a.x} ${a.y} A${CHANNEL.to} ${CHANNEL.to} 0 ${big} 1 ${b.x} ${b.y} L${c.x} ${c.y} A${CHANNEL.from} ${CHANNEL.from} 0 ${big} 0 ${d.x} ${d.y} Z`;
@@ -67,13 +72,16 @@ export function RoundTrack({ round, limit, ritual, ritualRounds, size = 150 }: {
   const now = Math.min(round, limit);
   const dial = limit > MAX_SOCKETS;
   const step = tickStep(limit);
-  const major = limit <= 60 ? 5 : 10;
   const socket = Math.min(56, (Math.PI * RING * 1.07) / limit);
   /** The current round's diamond, never too small to be seen. */
   const seat = dial ? 46 : Math.max(44, socket * 1.08);
   const at = place(now, limit);
   const warning = roundWarning(round, limit);
   const quarter = (n: number) => Math.floor(((n - 0.5) / limit) * 4);
+  /** Does a round's tick stand on (or run into) one of the four long ones? */
+  const onQuarter = (n: number) => Math.abs(angle(n, limit) - Math.round(angle(n, limit) / 90) * 90) < (0.4 * step * 360) / limit;
+  /** Letters of the plate: two digits in full size, three a little smaller. */
+  const letters = (n: number, full: number) => (n > 99 ? full * 0.8 : full);
   const all = Array.from({ length: limit }, (_, k) => k + 1);
   return (
     <div
@@ -92,16 +100,18 @@ export function RoundTrack({ round, limit, ritual, ritualRounds, size = 150 }: {
       <span data-track-hit style={{ position: 'absolute', inset: 0, clipPath: boardClip, pointerEvents: 'auto' }} />
       <svg viewBox={`0 0 ${VIEW.w} ${VIEW.h}`} data-track-kind={dial ? 'dial' : 'sockets'} aria-hidden style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}>
         {now > 1 && <path d={playedArc(angle(now, limit))} fill="#04070A" opacity={0.5} />}
+        {dial && [0, 90, 180, 270].map((d) => (
+          <g key={`q${d}`} data-quarter={d}><Marker at={spot(d)} half={60} cell={MARK.long} turn={d} opacity={d > 0 && d < angle(now, limit) ? 0.5 : undefined} /></g>
+        ))}
         {all.map((n) => {
           const played = n < now;
           const left = !!warning && !played;
-          const long = n % major === 0;
-          if (n === now || (dial && !long && !left && n % step !== 0)) return null; // the current one is drawn last, over its neighbours
+          if (n === now || (dial && !left && (n % step !== 0 || onQuarter(n)))) return null; // the current one is drawn last, over its neighbours
           const c = place(n, limit);
           return (
             <g key={n} data-round-mark={n} data-played={played || undefined}>
               {dial ? (
-                <Marker at={c} half={limit <= 60 ? (long ? 54 : 44) : long ? 46 : 34} cell={long ? MARK.long : MARK.short} turn={angle(n, limit)} opacity={played ? 0.4 : undefined} />
+                <Marker at={c} half={limit <= 60 ? 44 : 34} cell={MARK.short} turn={angle(n, limit)} opacity={played ? 0.4 : undefined} />
               ) : (
                 <Marker at={c} half={socket} cell={played ? MARK.empty : MARK.gem + quarter(n)} opacity={played ? 0.75 : undefined} />
               )}
@@ -116,11 +126,12 @@ export function RoundTrack({ round, limit, ritual, ritualRounds, size = 150 }: {
         <g data-round-mark={now} data-socket={now} data-x={at.x.toFixed(0)} data-y={at.y.toFixed(0)} data-warn-socket={warning ? now : undefined}>
           <g className="track-crystal"><Marker at={at} half={seat} cell={MARK.diamond} /></g>
         </g>
+        {/* The count, on the corner plate: the round, and under it the limit. */}
+        <text data-round-count textAnchor="middle" fill={warning?.color ?? '#F6E3B0'} style={{ fontFamily: 'var(--title)', fontVariantNumeric: 'lining-nums', pointerEvents: 'auto' }}>
+          <tspan x={PLATE.x} y={PLATE.count} fontSize={letters(round, 92)}>{round}</tspan>
+          <tspan x={PLATE.x - 9} y={PLATE.limit} fontSize={letters(limit, 60)}>{`/${limit}`}</tspan>
+        </text>
       </svg>
-      {/* The count, in the free corner beside the hexagon: its right end stays by the frame, a longer one grows to the left. */}
-      <span data-round-count style={{ position: 'absolute', right: '80%', top: '-1%', whiteSpace: 'nowrap', pointerEvents: 'auto', fontSize: Math.max(14, size * 0.085), lineHeight: 1.1, fontWeight: 500, fontVariantNumeric: 'lining-nums tabular-nums', color: warning?.color ?? '#F6E3B0', textShadow: '0 1px 2px #000, 0 0 5px #000, 0 0 9px #000' }}>
-        {`${round}/${limit}`}
-      </span>
     </div>
   );
 }

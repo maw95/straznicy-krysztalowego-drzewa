@@ -15493,14 +15493,15 @@
       "pliki": [
         "public/assets/ui/round_board.webp",
         "public/assets/ui/round_marks.webp",
-        "docs/grafika/ikony/tor_rund_cyfrowy_2026-12-27.webp",
+        "docs/grafika/ikony/tor_rund_cyfrowy_2026-12-28.webp",
         "docs/grafika/ikony/tor_rund_znaczniki_2026-12-27.webp"
       ],
       "typ": "tor rund gry cyfrowej: pusta tarcza i arkusz ośmiu znaczników",
-      "opis": "Tarcza 1024x1024 (wzór: docs/grafika/ikony/tor_rund.png) i arkusz 1536x768: cztery klejnoty w ramkach, pusta ramka, diament, długa i krótka kreska. Po 4 CU, bez powtórek (8 CU). Tnie je scripts/assets/roundboard.py, rozstawia src/ui/RoundTrack.tsx.",
-      "prompt": "Tarcza: repaint this hexagonal round track as an EMPTY dial, golden hexagon frame, Crystal Tree medallion, one wide smooth circular channel of dark enamel (emerald, sapphire, ruby, amethyst blending softly), golden filigree in the corners, transparent background. Znaczniki: a sheet of eight small game markers matching the round track: four hexagonal golden sockets with gems, an empty socket, a diamond socket, a long and a short golden lozenge tick, transparent background.",
+      "opis": "Tarcza 1024x1024 (wzór: docs/grafika/ikony/tor_rund.png) i arkusz 1536x768: cztery klejnoty w ramkach, pusta ramka, diament, długa i krótka kreska. Po 4 CU, bez powtórek (8 CU). 28.12: tarcza domalowana (narożna tabliczka na numer rundy, ornament na barwach; wzór: poprzednia tarcza ze szkicem narożnika), 4 CU. Tnie je scripts/assets/roundboard.py, rozstawia src/ui/RoundTrack.tsx.",
+      "prompt": "Tarcza: repaint this hexagonal round track as an EMPTY dial, golden hexagon frame, Crystal Tree medallion, one wide smooth circular channel of dark enamel (emerald, sapphire, ruby, amethyst blending softly), golden filigree in the corners, transparent background. Poprawka 28.12: edit this track, keep everything unchanged, paint the sketched triangle in the upper left corner as an ornate corner plate with an empty dark green enamel field, and decorate the coloured channel with tone-on-tone leaf and vine scrollwork. Znaczniki: a sheet of eight small game markers matching the round track: four hexagonal golden sockets with gems, an empty socket, a diamond socket, a long and a short golden lozenge tick, transparent background.",
       "scenario_asset": {
-        "tarcza": "asset_fequ31EebqKaZpLzp4WG6BSW",
+        "tarcza": "asset_RRthPkouCRBbQrCoD8TQTYjF",
+        "tarcza_pierwsza": "asset_fequ31EebqKaZpLzp4WG6BSW",
         "znaczniki": "asset_LDFcX9gJ69Jd7mC7uKu9aWkq"
       },
       "narzedzie": "Scenario (plan płatny)",

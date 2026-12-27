@@ -12,9 +12,9 @@ const { RoundTrack } = await import('../../src/ui/RoundTrack');
 
 const TRACKS: Array<[number, number, number]> = [[3, 8, 0], [5, 12, 0], [10, 24, 2], [20, 36, 0], [34, 36, 0], [17, 45, 0], [40, 72, 0], [105, 144, 0], [142, 144, 0], [210, 210, 0]];
 async function tracks() {
-  const cells = [440, 218, 130].map((size) => `<div style="display:flex;flex-wrap:wrap;gap:30px 50px;padding:20px 40px">${(size > 300 ? TRACKS.slice(2, 4) : TRACKS).map(([round, limit, ritual]) => renderToStaticMarkup(<RoundTrack round={round} limit={limit} ritual={ritual} ritualRounds={3} size={size} />)).join('')}</div>`).join('');
+  const cells = [440, 240, 130].map((size) => `<div style="display:flex;flex-wrap:wrap;gap:30px 50px;padding:20px 40px">${(size > 300 ? TRACKS.slice(2, 4) : TRACKS).map(([round, limit, ritual]) => renderToStaticMarkup(<RoundTrack round={round} limit={limit} ritual={ritual} ritualRounds={3} size={size} />)).join('')}</div>`).join('');
   const file = resolve('.tmp/tor-rund.html');
-  writeFileSync(file, `<body style="margin:0;background:#33463c;font-family:'EB Garamond',serif">${cells.replaceAll('"/assets/', '"../public/assets/')}</body>`);
+  writeFileSync(file, `<style>@font-face { font-family: 'Eagle Lake'; src: url('../public/assets/fonts/EagleLake-Regular.woff2'); size-adjust: 84%; } :root { --title: 'Eagle Lake'; }</style><body style="margin:0;background:#33463c;font-family:'EB Garamond',serif">${cells.replaceAll('"/assets/', '"../public/assets/')}</body>`);
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1400, height: 1450 }, deviceScaleFactor: 1.3 });
   await page.goto(`file://${file}`);

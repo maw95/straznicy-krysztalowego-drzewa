@@ -188,7 +188,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
   const fitW = Math.min(118, (box.w - 24) / extent.cols, (box.h - 24) / (1.1547 * (0.75 * (rows - 1) + 1)));
   // The round track lies over the top left corner of the view. The map can be scrolled that much past its left and top edge, so whatever
   // is under the track can be brought out. Normally the view stands at (padX, padY), where the extra room is out of sight.
-  const trackSize = Math.max(120, Math.min(218, box.w * 0.195, box.h * 0.31));
+  const trackSize = Math.max(120, Math.min(240, box.w * 0.215, box.h * 0.34));
   const padX = compact ? 0 : Math.round(trackSize + 40);
   const warning = roundWarning(state.round, state.roundLimit);
   const padY = compact ? 0 : Math.round(trackSize * 0.95 + (warning ? 64 : state.sim ? 44 : 24));
@@ -385,7 +385,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
           {/* Phones: the round is in the bar below, so the map gets the whole frame. */}
           {/* The track lies over the map (which takes the whole frame): the board and the plate under it block the pointer, the space around them does not. */}
           <div className="hide-mobile" style={{ position: 'absolute', left: 18, top: 16, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 6, zIndex: 2, pointerEvents: 'none' }}>
-            <div style={{ marginLeft: 22, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
               <RoundTrack round={state.round} limit={state.roundLimit} ritual={state.ritual} ritualRounds={state.rules.ritualRounds} size={trackSize} />
               {/* Only when it has something to say: the count of rounds stands by the track itself. */}
               {(warning || state.sim) && <div className="plate parch" style={{ padding: '2px 14px', fontWeight: 700, fontSize: 15, pointerEvents: 'auto', textAlign: 'center' }}>
