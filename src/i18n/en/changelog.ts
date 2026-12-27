@@ -26,6 +26,8 @@ register({
     "Seats at the table: hero portraits are as large as the crests and have their names below, and the panel on the right shows the commanders you can hire in a tavern.",
   "Rój Puszczy ma nowy herb: jeden złoty grzyb na oliwkowej tkaninie. Okna Cesarstwa są bardziej żółte, okna i kafelki Szronu dużo jaśniejsze, a Żelazny Klan ma stalowoszare klejnoty i jaśniejsze karty.":
     "The Forest Swarm has a new crest: one golden mushroom on olive cloth. The Empire's windows are more yellow, the Everfrost's windows and tiles much lighter, and the Iron Clan has steel-grey gems and lighter cards.",
+  "Okładka: Pegaz ma dwa skrzydła, Nimfa nie trzyma już laski Elfa Druida, Gryf nie ma ciemnych kropek, a postacie Hordy są wyraźne, z porządnie namalowanymi rękami, futrem i zbroją.":
+    "The cover: the Pegasus has two wings, the Nymph no longer holds the Elf Druid's staff, the Griffin has no dark specks, and the Horde is painted clearly, with proper hands, fur and armour.",
   "Ekran startowy i tło menu: w szerokim oknie okładka nie ucina już od góry Złotego i Czarnego Smoka.":
     "The title screen and the menu background: in a wide window the cover no longer cuts off the top of the Golden and the Black Dragon.",
   "Nowa okładka na ekranie startowym i w tle menu: Przymierze i Horda tuż przed bitwą, między nimi Kryształowe Drzewo, a na dole trzej strażnicy. Obraz jest szeroki i jaśniejszy, więc na komputerze i na telefonie trzymanym poziomo widać wszystkie postacie.":
