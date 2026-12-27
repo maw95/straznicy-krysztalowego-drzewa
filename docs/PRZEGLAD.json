@@ -1,6 +1,75 @@
 {
  "sections": [
   {
+   "title": "Wygląd okien, przycisków i ikon (125c, 27.12)",
+   "items": [
+    {
+     "id": "styl-okna",
+     "title": "Który styl okien?",
+     "text": "Ten sam zestaw w trzech stylach: okno Opcji, dymek samouczka i karty umiejętności. Wersja do klikania: http://localhost:5190/.tmp/przeglad/media/styl/index.html",
+     "media": [
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/styl/okno-A.png",
+       "label": "A: złoto i tkanina"
+      },
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/styl/okno-B.png",
+       "label": "B: stary pergamin"
+      },
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/styl/okno-C.png",
+       "label": "C: pergamin w złotej ramie"
+      }
+     ],
+     "options": [
+      "A: złoto i tkanina",
+      "B: stary pergamin",
+      "C: pergamin w złotej ramie (propozycja Claude'a)",
+      "Żaden (opisz niżej)"
+     ]
+    },
+    {
+     "id": "styl-przyciski",
+     "title": "Które przyciski?",
+     "text": "",
+     "media": [
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/styl/przyciski.png",
+       "label": "Główny, zwykły, groźny, nieaktywny"
+      }
+     ],
+     "options": [
+      "1: tkanina w złocie (propozycja Claude'a)",
+      "2: złota plakietka",
+      "3: z medalionem",
+      "Żadne (opisz niżej)"
+     ]
+    },
+    {
+     "id": "styl-ikony",
+     "title": "Jakie ikony?",
+     "text": "",
+     "media": [
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/styl/ikony.png",
+       "label": "Nowy arkusz i wielkości z gry"
+      }
+     ],
+     "options": [
+      "I: same przedmioty",
+      "II: w medalionach",
+      "Przedmioty przy tekście, medaliony na przyciskach (propozycja Claude'a)",
+      "Żadne (opisz niżej)"
+     ]
+    }
+   ]
+  },
+  {
    "title": "Nowe w 3.14.0 (26.12)",
    "items": [
     {
