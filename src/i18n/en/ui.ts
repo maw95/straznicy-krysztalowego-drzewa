@@ -197,6 +197,7 @@ register({
   "Zgłoś błąd": "Report a bug",
   "Kryształy": "Crystals",
   "Utracono połączenie z serwerem — łączę ponownie…": "Connection to the server lost — reconnecting…",
+  "Ruch: {0} (bot)": "Moving: {0} (bot)",
   "Ruch automatu zła…": "Evil automaton's move…",
   "Wybierz dwóch pomocników": "Choose two supports",
   "Wybierz pomocników do bitwy ({0})": "Choose supports for the battle ({0})",

@@ -1,4 +1,4 @@
-// The player's name under the crest of the hero panel and "Tura: <name>" in the bottom bar, with the widest 16-letter name. Usage: npx tsx scripts/browser/nazwa-gracza.ts [telefon|poziomo]
+// The player's name under the crest of the hero panel, with the widest 16-letter name. Usage: npx tsx scripts/browser/nazwa-gracza.ts [telefon|poziomo]
 import { openGame } from './game';
 
 const view = (process.argv[2] ?? 'desktop') as 'desktop' | 'telefon' | 'poziomo';
@@ -9,13 +9,11 @@ try {
   await p.getByRole('button', { name: /Jestem Ala/ }).click().catch(() => undefined);
   await p.waitForTimeout(600);
   await p.evaluate(() => {
-    for (const sel of ['[data-hero-owner]', '[data-turn-label] span:first-child']) {
-      const e = document.querySelector(sel);
-      if (e) e.textContent = (sel.startsWith('[data-turn') ? 'Tura: ' : '') + 'Komputer Szalony 1';
-    }
+    const e = document.querySelector('[data-hero-owner]');
+    if (e) e.textContent = 'Komputer Szalony 1';
   });
   const o = await p.locator('[data-hero-owner]').boundingBox();
-  console.log('owner label box', o, 'turn label:', await p.locator('[data-turn-label]').innerText().catch(() => '-'));
+  console.log('owner label box', o);
   await p.screenshot({ path: `.tmp/nazwa-${view}.png` });
   console.log(game.errors.join('\n'));
 } finally {

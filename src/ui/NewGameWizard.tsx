@@ -21,7 +21,7 @@ import type { TableConfig } from '../online/api';
 import { asset, Frame, Reveal, Ribbon } from './common';
 import { withTransition } from './motion';
 import { CoopSwitchRows, CustomSwitchRows } from './CustomSwitchRows';
-import { DIGITAL_LEVEL_TIPS, ARENA_HINT, ARENA_LEVEL_TIPS, BOARD_LEVELS, CentredChoice, chip, defaultHeroes, LEVEL_HINT, LEVEL_TIPS, LEVELS, mapTip, Row, ShapeIcon, SHAPE_NAMES, SHAPE_TIPS, tableBotLevel, Tip, TIPS } from './setupShared';
+import { DIGITAL_LEVEL_TIPS, ARENA_HINT, ARENA_LEVEL_TIPS, BOARD_LEVELS, CentredChoice, chip, defaultHeroes, LEVEL_HINT, LEVEL_TIPS, LEVELS, mapTip, OBJECTIVE_ICON, Row, ShapeIcon, SHAPE_NAMES, SHAPE_TIPS, tableBotLevel, Tip, TIPS } from './setupShared';
 
 export const EDITION_KEY = 'skd-edition';
 /** The edition picked last time in this browser: digital unless the board edition was chosen. */
@@ -137,16 +137,6 @@ const pic = (src: string) => <img src={src} alt="" />;
 
 /** The goal that shows a level best, for whoever does not know which one to take (audit of 23.12, G6). */
 const RECOMMENDED_GOAL: Partial<Record<string, ObjectiveId>> = { expedition: 'control', kingdom: 'control', economy: 'conquest', realm: 'conquest', empire: 'relic' };
-
-const OBJECTIVE_ICON: Record<ObjectiveId, string> = {
-  crystals: 'ui/menu/krysztaly.webp',
-  control: 'ui/menu/kontrola.webp',
-  survival: 'ui/menu/przetrwanie.webp',
-  boss: 'ui/menu/boss.webp',
-  artifact: 'ui/menu/artefakt.webp',
-  conquest: 'ui/menu/podboj.webp',
-  relic: 'ui/menu/relikt.webp',
-};
 
 /** The draft with a mode picked: the player count and the level a mode allows. */
 function withMode(d: Draft, mode: Mode, _online: boolean): Draft {

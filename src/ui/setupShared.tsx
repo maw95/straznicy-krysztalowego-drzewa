@@ -11,7 +11,7 @@ import { hoverCard } from './hover';
 import { details } from './details';
 import { UnitCard } from './UnitCard';
 import { StatText } from './markers';
-import type { BotLevel, Level, MapShape, Mode, PlayerHelp, SeatSetup } from '../engine/types';
+import type { BotLevel, Level, MapShape, Mode, ObjectiveId, PlayerHelp, SeatSetup } from '../engine/types';
 import { BOT_LEVEL_NAMES, BOT_LEVELS } from '../engine/types';
 
 /** Class of an option button; the chosen one is lit. */
@@ -462,3 +462,14 @@ export function FactionDetails({ race }: { race: FactionId }) {
     </div>
   );
 }
+
+/** The painted picture of each goal: the cards of the new game and the bottom bar on phones. */
+export const OBJECTIVE_ICON: Record<ObjectiveId, string> = {
+  crystals: 'ui/menu/krysztaly.webp',
+  control: 'ui/menu/kontrola.webp',
+  survival: 'ui/menu/przetrwanie.webp',
+  boss: 'ui/menu/boss.webp',
+  artifact: 'ui/menu/artefakt.webp',
+  conquest: 'ui/menu/podboj.webp',
+  relic: 'ui/menu/relikt.webp',
+};

@@ -40,6 +40,7 @@ import { scaledMs } from './animSpeed';
 import { DuelView } from './DuelView';
 import { Frame, Medal, Modal, FACTION_RING, Portrait, Ribbon, asset, landPicture, teamFaction, useMedia, GameButton } from './common';
 import { SetupScreen } from './SetupScreen';
+import { OBJECTIVE_ICON } from './setupShared';
 import { music, type Theme } from './music';
 import { AppChrome, CardDialog, ConfirmDialog, FoundTreasure, musicTheme, LeaveDialog, OptionsDialog, SkillDialog, TreasureDialog, VictoryEffects, type Confirmation } from './gameDialogs';
 import { FightPill, fightLevelAt, fightXpAt } from './fightBadges';
@@ -1001,6 +1002,7 @@ export function App() {
     <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
       <div style={{ flex: 1, minWidth: 0, display: 'flex' }}>
         {game?.kingdom && viewer && game.phase !== 'battle' && <GoldBox state={game} faction={viewer} />}
+        {game?.phase === 'adventure' && (actor.kind === 'bot' || actor.kind === 'automaton') && <div className="hide-mobile" data-turn-label style={{ alignSelf: 'center', minWidth: 0, marginLeft: game.kingdom ? 28 : 0 }}>{botTurn(game, actor)}</div>}
       </div>
       {trapSecrecy && humanTurn && game.battle?.stage === 'fight' && viewer && (game.battle.ground ?? []).some((g) => g.hidden && g.owner === viewer) && (
         <button className="btn plate parch btn-bar" data-peek-traps aria-pressed={peekTraps} title="Własne Sidła widać tylko w twojej turze, po kliknięciu: inni gracze niech nie patrzą" onClick={() => setPeekTraps((v) => !v)}>
@@ -1048,7 +1050,9 @@ export function App() {
       <GameButton kind="main" icon="klepsydra" className="show-mobile" disabled={!(humanTurn && game.phase === 'adventure' && !steps.length)} onClick={() => humanAction({ type: 'endTurn' })}>
         Zakończ turę
       </GameButton>
-      <div data-footer-goal title={OBJECTIVES[objectiveOf(game)].summary} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 17 }}>
+      {/* Phones only: elsewhere the goal and the round stand in the side panel, and the round on the track. */}
+      <div className="show-mobile" data-footer-goal title={OBJECTIVES[objectiveOf(game)].summary} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 17 }}>
+        <img src={asset(OBJECTIVE_ICON[objectiveOf(game)])} alt="" width={34} height={34} style={{ flex: 'none' }} />
         {game.control ? (
           <>Punkty <b style={{ color: '#F3D27A' }}>{controlCounts(game).dawn}</b>{/* A training has no opponent to count for. */ !game.setup.training && <>:<b style={{ color: '#F08A7A' }}>{controlCounts(game).horde}</b></>}</>
         ) : game.survival ? (
@@ -1056,15 +1060,14 @@ export function App() {
         ) : objectiveOf(game) !== 'crystals' ? (
           <>{OBJECTIVES[objectiveOf(game)].progress(game)[0]?.label} <b style={{ color: '#F3D27A' }}><StatText text={OBJECTIVES[objectiveOf(game)].progress(game)[0]?.value ?? ''} /></b></>
         ) : (
-          <><img src={asset('ui/ico_krysztal.png')} alt="" style={{ width: 'min(32px, 94vw)' }} /> Kryształy <b style={{ color: '#F3D27A' }}>{game.factions.dawn.delivered}/{game.crystalsNeeded}</b></>
+          <>Kryształy <b style={{ color: '#F3D27A' }}>{game.factions.dawn.delivered}/{game.crystalsNeeded}</b></>
         )}
       </div>
-      <div data-footer-round title={roundExplained(game.round, game.roundLimit)} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 17 }}>
-        <Medal fill="mGreen" glyph="gHourglass" size={32} /> Runda <b style={{ color: roundWarning(game.round, game.roundLimit)?.color ?? '#F3D27A' }}>{game.round}/{game.roundLimit}</b>
+      <div className="show-mobile" data-footer-round title={roundExplained(game.round, game.roundLimit)} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 17 }}>
+        <img src={asset('ikony/przyciski/klepsydra.webp')} alt="" width={34} height={34} style={{ flex: 'none', objectFit: 'contain' }} /> Runda <b style={{ color: roundWarning(game.round, game.roundLimit)?.color ?? '#F3D27A' }}>{game.round}/{game.roundLimit}</b>
         {/* Phones have no round track on the map: the warning stands by this counter. */}
         {roundWarning(game.round, game.roundLimit) && <b className="show-mobile" style={{ color: roundWarning(game.round, game.roundLimit)!.color }}>{roundWarning(game.round, game.roundLimit)!.text}</b>}
       </div>
-      <div className="hide-mobile" data-turn-label style={{ display: 'flex', flexDirection: 'column', width: 240, lineHeight: 1.15, minWidth: 0 }}>{turnBanner(game, actor)}</div>
       <div className="footer-slot" style={{ flex: 1, minWidth: 0 }}>{footer}</div>
     </Frame>
   );
@@ -1303,24 +1306,12 @@ export function App() {
   );
 }
 
-/** "Tura: Gracz 1" in the colour of the side and the faction under it, big enough to read from across the table. */
-function turnBanner(game: GameState, actor: ReturnType<typeof currentActor>) {
-  if (actor.kind === 'none' || actor.kind === 'automaton') return <span style={{ fontSize: 16, color: 'var(--muted)', fontStyle: 'italic' }}>{turnLabel(game, actor)}</span>;
+/** Whom the table waits for while the computer moves; a person's own turn needs no label. */
+function botTurn(game: GameState, actor: ReturnType<typeof currentActor>) {
+  if (actor.kind !== 'bot') return <span style={{ fontSize: 17, color: 'var(--muted)', fontStyle: 'italic' }}>Ruch automatu zła…</span>;
   const p = game.players.find((x) => x.id === actor.playerId);
   const color = ({ dawn: '#9AE0A8', horde: '#F08A7A', third: '#E8B04A', fourth: '#B58CE8' } as Record<string, string>)[actor.faction] ?? '#F3D27A';
-  return (
-    <>
-      <span style={{ fontSize: 19, fontWeight: 800, color, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }} title={p?.name}>Tura: {p?.name ?? ''}{actor.kind === 'bot' ? ' (bot)' : ''}</span>
-      <span style={{ fontSize: 14, color: 'var(--muted)', fontStyle: 'italic' }}>{sideName(game, actor.faction)}</span>
-    </>
-  );
-}
-
-function turnLabel(game: GameState, actor: ReturnType<typeof currentActor>): string {
-  if (actor.kind === 'none') return 'Koniec gry';
-  if (actor.kind === 'automaton') return 'Ruch automatu zła…';
-  const p = game.players.find((x) => x.id === actor.playerId);
-  return `${p?.name ?? ''}${actor.kind === 'bot' ? ' (bot)' : ''} — ${sideName(game, actor.faction)}`;
+  return <div style={{ fontSize: 17, fontWeight: 700, color, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{`Ruch: ${p?.name ?? ''} (bot)`}</div>;
 }
 
 function SupportSelect({ state, faction, level, onPick }: { state: GameState; faction: TeamId; /** How hard the fight looks (only for the side that started it). */ level: FightLevel | null; onPick: (ids: string[]) => void }) {

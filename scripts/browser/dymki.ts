@@ -1,4 +1,4 @@
-// The explanations of the right button: hold it over an element with a hint (the footer, the move points, a shut button) and the window must show the text
+// The explanations of the right button: hold it over an element with a hint (the goals, the move points, a shut button) and the window must show the text
 // (also in English), vanish on release, and no hint may appear by merely hovering; the native `title` must be gone. Usage:
 // npx tsx scripts/browser/dymki.ts [pl|en] [gold]; with gold 1 the build button is shut and explains why.
 import { openGame } from './game';
@@ -7,7 +7,7 @@ const lang = process.argv[2] ?? 'pl';
 const game = await openGame(`steps=0&seed=3&size=long&kingdom=1&economy=1&gold=${process.argv[3] ?? 40}&players=1&lang=${lang}`, { scale: 1 });
 try {
   const p = game.page;
-  await p.locator('[data-footer-goal]').waitFor({ timeout: 30000 });
+  await p.locator('[data-goals]').waitFor({ timeout: 30000 });
   await p.waitForTimeout(1200);
   const probe = async (label: string, sel: string) => {
     const el = p.locator(sel).first();
@@ -26,8 +26,6 @@ try {
     console.log(label, '| on hover:', hovering, '| held:', JSON.stringify(held[0]?.slice(0, 90) ?? null), '| left after release:', after, '| native title:', await el.getAttribute('title'));
     await p.mouse.move(2, 2);
   };
-  await probe('footer goal', '[data-footer-goal]');
-  await probe('footer round', '[data-footer-round]');
   await probe('goals', '[data-goals]');
   await probe('round row', '[data-round-row]');
   await probe('move points', '[data-move-box]');
