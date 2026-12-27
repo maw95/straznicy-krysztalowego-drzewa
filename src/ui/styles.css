@@ -809,10 +809,18 @@ button:not(:disabled), label, select:not(:disabled), input[type='checkbox']:not(
 .title-body { position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 0 16px; text-align: center; }
 .title-body h1 { margin: 0; line-height: 0; }
 .title-body h1 img { height: clamp(150px, 32vh, 330px); max-width: 92vw; object-fit: contain; }
-.title-motto { margin: 0; font-size: clamp(20px, 2.4vw, 28px); font-style: italic; color: #f3d27a; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9); }
-.title-start { margin-top: 14px; height: 64px; padding: 0 64px; font-size: 30px; letter-spacing: 0.18em; text-transform: uppercase; animation: title-pulse 2.6s ease-in-out infinite; }
-@keyframes title-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(158, 228, 255, 0); } 50% { box-shadow: 0 0 22px 6px rgba(158, 228, 255, 0.45); } }
-.title-sub { margin: 6px 0 0; font-size: 16px; color: #d9c08a; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9); }
+.title-motto { margin: 0; font-family: var(--title); font-size: clamp(19px, 2.3vw, 30px); line-height: 1.3; color: #f3d27a; text-shadow: 0 2px 3px #000, 0 0 14px rgba(0, 0, 0, 0.95); }
+/* START wears the colours of the logo: dark blue enamel, a golden rim and the crystal in its setting at both ends. */
+.title-start { position: relative; margin-top: 18px; height: 70px; padding: 0 74px; border: 4px solid transparent; border-radius: 37px; font-family: var(--title); font-weight: 400; font-size: 34px; line-height: 1; background: radial-gradient(ellipse 60% 90% at 50% 40%, #2a64a8, #153a6b 55%, #0a1c38) padding-box, linear-gradient(180deg, #ffeaa8, #d59a36 32%, #7d4d10 62%, #e9b956) border-box; box-shadow: 0 0 0 2px #140b02, inset 0 0 0 2px #0a0f1c, inset 0 0 0 3px rgba(243, 210, 122, 0.55), inset 0 -10px 16px rgba(0, 0, 0, 0.45), 0 7px 14px 2px rgba(0, 0, 0, 0.6); }
+.title-start > span { display: block; padding: 6px 4px 10px; color: #f6d98a; background: linear-gradient(180deg, #fff6d0 25%, #f3cf72 55%, #cf9433 85%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.85)); }
+.title-start::before, .title-start::after { content: ''; position: absolute; top: 50%; width: 82px; height: 100px; margin-top: -50px; background: url('/assets/ui/krysztal_oprawa.webp') center / contain no-repeat; pointer-events: none; animation: title-glow 2.6s ease-in-out infinite; }
+.title-start::before { left: -42px; }
+.title-start::after { right: -42px; }
+.title-start:hover:not(:disabled) { filter: brightness(1.15); }
+.title-start:focus-visible { outline: none; filter: brightness(1.08); }
+@keyframes title-glow { 0%, 100% { filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.7)); } 50% { filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 9px rgba(120, 205, 255, 0.95)); } }
+@media (prefers-reduced-motion: reduce) { .title-start::before, .title-start::after { animation: none; } }
+@media (max-height: 360px) { .title-body { gap: 8px; } .title-start { margin-top: 10px; height: 60px; font-size: 29px; } .title-start::before, .title-start::after { height: 84px; margin-top: -42px; } }
 .title-version { position: absolute; left: 16px; bottom: 12px; font-size: 14px; color: #d9c08a; opacity: 0.75; }
 /* Arena before the fight: both heroes over the painted arena */
 .arena-prep { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: #05090b; }

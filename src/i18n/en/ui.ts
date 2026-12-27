@@ -743,7 +743,6 @@ register({
   "Tekst zapisuje się na bieżąco — możesz wracać i dopisywać po kolejnych partiach.": "The text is saved as you type — you can come back and add to it after more games.",
   "Wyślij do twórcy": "Send to the author",
   "Wybierz stronę. Drzewo czeka.": "Choose a side. The Tree is waiting.",
-  "Gra przygodowa dla 1–6 graczy od 5 lat · z muzyką, najlepiej na pełnym ekranie": "An adventure game for 1–6 players from age 5 · with music, best on a full screen",
   "Twoim celem są punkty kontrolne: flagi na mapie. Stań bohaterem na punkcie i utrzymaj więcej punktów niż Horda przez {0} rundy z rzędu. Środkowy punkt jest wart 2, boczne po 1.": "Your goal is the control points: flags on the map. Stand a hero on a point and hold more points than the Horde for {0} rounds in a row. The middle point is worth 2, the side ones 1 each.",
   "Twoim celem jest przetrwać {0} rund. Co dwie rundy w bazie Hordy pojawia się kolejny bohater, więc trzymajcie się razem. Kryształów i Drzewa tu nie ma: liczy się, czy choć jeden bohater Przymierza dożyje końca.": "Your goal is to survive {0} rounds. Every two rounds another hero appears in the Horde's base, so stick together. There are no crystals or Tree here: what counts is whether at least one hero of the Covenant lives to the end.",
   "Twoim celem jest Boss: {0}": "Your goal is the Boss: {0}",

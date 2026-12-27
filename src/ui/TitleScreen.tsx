@@ -77,10 +77,9 @@ export function TitleScreen({ onStart }: { onStart: () => void }) {
           <Logo />
         </h1>
         <p className="title-motto">Wybierz stronę. Drzewo czeka.</p>
-        <button className="btn prim title-start" onClick={start} autoFocus>
-          Start
+        <button className="btn title-start" onClick={start} autoFocus>
+          <span>Start</span>
         </button>
-        <p className="title-sub">Gra przygodowa dla 1–6 graczy od 5 lat · z muzyką, najlepiej na pełnym ekranie</p>
       </div>
       <div className="title-version">Wersja {__APP_VERSION__}</div>
     </div>

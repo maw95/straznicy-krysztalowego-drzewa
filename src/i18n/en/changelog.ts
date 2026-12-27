@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Ekran tytułowy: hasło jest zapisane ozdobnym pismem, przycisk Start ma granatowe tło, złotą ramę i kryształy po bokach, w barwach logo, a zbędny opis pod przyciskiem zniknął.":
+    "Title screen: the motto is written in the ornate script, the Start button has a dark blue ground, a golden frame and crystals at its sides, in the colours of the logo, and the needless description under the button is gone.",
   "Nowa ikona gry w karcie przeglądarki i na ekranie telefonu lub komputera: sam błękitny kryształ w złotej oprawie zamiast całego logo, czytelny także w małym rozmiarze.":
     "A new icon of the game in the browser tab and on the phone or computer screen: just the blue crystal in its golden setting instead of the whole logo, clear at a small size too.",
   "Mapa: drogę przebytą w tej rundzie pokazuje wyraźna czerwona linia przerywana ze strzałką, jak na mapie skarbów. Widać trasy wszystkich twoich bohaterów, linia nie znika po bitwie ani po zmianie bohatera, a cofnięty krok znika z niej.":
