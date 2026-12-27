@@ -7,7 +7,7 @@ import { useLang } from '../i18n/lang';
 import { translate } from '../i18n/translate';
 import { createContext, useContext, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { CARD_CROPS } from './cardCrops';
-import { abilityTextFor, battleStats, boardRangedBonus, DIGITAL_RANGED_BONUS, UNITS } from '../engine/data';
+import { abilityTextFor, battleStats, boardRangedBonus, DIGITAL_RANGED_BONUS, scaleText, UNITS } from '../engine/data';
 import { abilityArt, artId, asset } from './common';
 import { StatText } from './markers';
 import { abilityTextAt, milestoneTier } from '../engine/growth';
@@ -289,7 +289,10 @@ export function UnitCard({ unitId, width = 300, hp, attack, speed, duel = false,
   const values = [hp ?? stats.hp, (attack ?? stats.attack) + shooterBonus, speed ?? stats.speed];
   // The description starts right of the ability medallion and gets the largest font that fits.
   const desc = { ...L.desc, x0: Math.max(L.desc.x0, L.ability.cx + L.ability.r + 8), y0: L.desc.y0 - 4, y1: L.desc.y1 + 3 };
-  const descSize = fitFont(def.abilityText, (desc.x1 - desc.x0) * kx - 16, (desc.y1 - desc.y0) * ky);
+  // Fitted to the text as the player reads it (this game's numbers, the chosen language): an English one is often longer.
+  const descPlain = scaleText(def.abilityText, statScale, hpScale);
+  const descShown = lang === 'en' ? translate(descPlain) ?? descPlain : descPlain;
+  const descSize = fitFont(descShown, (desc.x1 - desc.x0) * kx - 16, (desc.y1 - desc.y0) * ky);
   return (
     <div className="card-sheen" style={{ position: 'relative', width, height: CARD_H * scale, flex: 'none', filter: 'drop-shadow(0 14px 20px rgba(0,0,0,0.6))', ...(card ? { borderRadius: 12 * scale, boxShadow: `0 0 0 ${Math.max(2, 4 * scale)}px ${DUEL_BLUE}` } : {}) }}>
       <div style={{ position: 'absolute', left: 0, top: 0, width: FRAME_W, height: CARD_H, overflow: 'hidden', transform: `scale(${scale})`, transformOrigin: '0 0', fontFamily: "var(--body)" }}>

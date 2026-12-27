@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Angielskie karty jednostek: długie opisy umiejętności mieszczą się teraz w całości na karcie, ostatnia linijka nie jest już ucięta.":
+    "English unit cards: long ability descriptions now fit on the card in full, the last line is no longer cut off.",
   "Karty jednostek: nazwa jednostki i nazwa jej umiejętności są teraz napisane tym samym, pogrubionym pismem Eagle Lake, a nazwy jednostek mają na wszystkich kartach jeden rozmiar.":
     "Unit cards: the unit's name and the name of its ability are now written in the same bold Eagle Lake letters, and the names of units have one size on all cards.",
   "Menu główne: ramka z „Nowa gra” i „Wczytaj grę” ma teraz wysokość swojej zawartości, więc na dużym ekranie nie ma w niej pustego miejsca i widać więcej okładki.":
