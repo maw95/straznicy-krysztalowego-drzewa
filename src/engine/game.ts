@@ -71,7 +71,7 @@ import { unmaskId } from './hidden';
 import { applyHeroSkills, applyHeroType, applyMilestones, applySupportSkill, awardXp, chooseSkill, chooseTreasure, deployDepthOf, GROWTH, huntOf, MAX_LEVEL, moveBonus, scholarXp, scoutRadiusOf, SKILL_EFFECT } from './growth';
 import { endByWounds, objectiveOf, OBJECTIVES } from './objectives';
 import { fireStory, storyBefore } from './story';
-import { ARENA_POOL, bestLevel, buildingLevel, collectIncome, isAutomaton, enterPlace, forgeLevel, garrisonAt, initKingdom, kingdomAction, supportSlots } from './kingdom';
+import { ARENA_POOL, bestLevel, buildingLevel, collectIncome, isAutomaton, enterPlace, forgeLevel, garrisonAt, initKingdom, kingdomAction, playerHelp, supportSlots } from './kingdom';
 import { ECONOMY } from './economy';
 import { awaitsRansom, heroFalls, mayComeBack } from './realm';
 import { TIER_BONUS, TIER_BONUS_DUEL } from './factionBonus';
@@ -82,7 +82,7 @@ import { drainMana } from './primitives';
 import { applyGear, ARTIFACT_BY_ID, arenaGearOffer, gearOf, applySupportGear, ARTIFACT_ODDS, ARTIFACTS, captureGear, drawArtifact, manaDrainOf, equipArtifact, gearMoveBonus, gearReveal, giveArtifact, COMPUTER_ARTIFACT_ODDS, heroTileCost, passArtifact, passShards, placeFinds, placeSites, SHARDS_ID, unequipArtifact, visitSite } from './sites';
 import { Rng } from './rng';
 import { digitalRules } from './tuning';
-import { advantagedFaction, bossStartTreasures, computerFaction, isDigital, type Action, type BattleReport, type BattleState, type GameState, type HeroStart, type HeroState, type ItemInstance, type Player, type SetupOptions } from './types';
+import { advantagedFaction, bossStartTreasures, computerFaction, isDigital, type Action, type BattleReport, type BattleState, type GameState, type HeroStart, type HeroState, type PlayerHelp, type ItemInstance, type Player, type SetupOptions } from './types';
 import { copyState } from './copy';
 import { simEnterGroup, simGroupEnd, simItemId, simItems } from './simGroups';
 import { simEligible, startSimRound } from './simul';
@@ -277,7 +277,7 @@ export function createGame(setup: SetupOptions): GameState {
   OBJECTIVES[objectiveOf(state)].init(state);
 
   setup.seats.forEach((seat, i) => {
-    const player: Player = { id: `p${i + 1}`, name: seat.name, faction: seat.faction, controller: seat.controller, ...(seat.child && setup.mode !== 'arena' && isDigital(rules) ? { child: true } : {}), ...(setup.seatLevels && seat.controller === 'bot' ? { botLevel: seat.botLevel ?? 'normal' } : {}) };
+    const player: Player = { id: `p${i + 1}`, name: seat.name, faction: seat.faction, controller: seat.controller, ...(seat.child && setup.mode !== 'arena' && isDigital(rules) ? { child: true } : {}), ...(seat.help?.length && setup.mode !== 'arena' && isDigital(rules) ? { help: [...seat.help] } : {}), ...(setup.seatLevels && seat.controller === 'bot' ? { botLevel: seat.botLevel ?? 'normal' } : {}) };
     state.players.push(player);
     addHero(state, seat.heroId, seat.faction, player.id);
   });
@@ -500,8 +500,8 @@ export function giveItem(state: GameState, item: ItemInstance, faction: TeamId, 
   state.factions[faction].inventory.push(item.id);
 }
 
-/** Whether the hero is played by a child (family mode). */
-export const isChildHero = (state: GameState, hero: HeroState): boolean => Boolean(hero.playerId && state.players.find((p) => p.id === hero.playerId)?.child);
+/** Whether the hero's player has this help (family mode). */
+export const heroHelp = (state: GameState, hero: HeroState, what: PlayerHelp): boolean => Boolean(hero.playerId && playerHelp(state.players.find((p) => p.id === hero.playerId), what));
 
 /** A new treasure card of `kind` goes to the faction's shared inventory. */
 export function grantTreasure(state: GameState, kind: ItemKind, faction: TeamId, foundBy: string | null) {
@@ -1121,7 +1121,7 @@ export function moveBreakdown(state: GameState): Array<{ label: string; points: 
   const parts = [{ label: 'podstawa', points: state.rules.heroMovePoints }];
   const add = (label: string, points: number) => points && parts.push({ label, points });
   add('Leśny Tropiciel (umiejętność)', moveBonus(hero, objectiveOf(state) === 'artifact'));
-  add('pomoc dla dziecka', hero && isChildHero(state, hero) ? FAMILY.extraMove : 0);
+  add('ułatwienie', hero && heroHelp(state, hero, 'strong') ? FAMILY.extraMove : 0);
   add('artefakty (buty)', gearMoveBonus(hero));
   add('Wilcze Legowisko', hero && state.rules.empire && raceOf(state, hero.faction) === 'horde' && Object.values(state.kingdom?.settlements ?? {}).some((s) => s.owner === hero.faction && (s.buildings.wolfDen ?? 0) >= 1) ? 1 : 0);
   add('Wieża Zamieci (wróg)', hero && state.rules.empire ? -blizzardSlow(state, hero) : 0);
@@ -1313,7 +1313,7 @@ function startBattle(state: GameState, s: BattleStart) {
   // Level 6: the Ołtarz Iskry building strengthens every unit of its faction.
   for (const h of [attacker, defenderHero]) if (h && hasSpark(state, h.faction)) sparkBonus(state, b.units[h.id]);
   for (const h of [attacker, defenderHero]) if (h) dawnTreeBonus(state, b.units[h.id]);
-  for (const h of [attacker, defenderHero]) if (h && isChildHero(state, h)) {
+  for (const h of [attacker, defenderHero]) if (h && heroHelp(state, h, 'strong')) {
     b.units[h.id].hp += FAMILY.extraHp * hpScale;
     b.units[h.id].maxHp += FAMILY.extraHp * hpScale;
   }

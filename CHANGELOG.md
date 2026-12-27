@@ -6,14 +6,16 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Miejsca przy stole: przycisk „Ułatwienia” otwiera okienko, w którym każde ułatwienie włączasz osobno: więcej życia i ruchu, podpowiedzi albo osady prowadzone przez komputer. Przydadzą się dziecku i komuś, kto dopiero poznaje grę.
+- Miejsca przy stole: portrety bohaterów są tak duże jak herby i mają podpisane imiona, a panel po prawej pokazuje dowódców, których najmiesz w karczmie.
 - Rój Puszczy ma nowy herb: jeden złoty grzyb na oliwkowej tkaninie. Okna Cesarstwa są bardziej żółte, okna i kafelki Szronu dużo jaśniejsze, a Żelazny Klan ma stalowoszare klejnoty i jaśniejsze karty.
 - Kreator map: komunikaty w trakcie gry. Słowa narratora albo rozmowa postaci, jak w kampanii, pokażą się w wybranej rundzie, po wejściu bohatera na wskazane pole albo na początku lub końcu walki.
 - Kreator map: „Ustawienia pola” pozwalają wybrać, kto dokładnie pilnuje pola, jaki artefakt leży w skrzyni, jaki to skarb i jakie budynki już stoją w osadzie albo bazie. Każdej stronie ustawisz też złoto, surowce i skarby na start.
 - Kreator map: mapa może mieć trzy albo cztery bazy i gra na niej wtedy tyle frakcji. Nowa symetria „Ćwiartki” rysuje cztery części mapy naraz, a próba z botami pokazuje wyniki każdej bazy.
 - Barwy frakcji łatwiej odróżnić: Dzikie Stado jest skórzanobrązowe, Pustynne Cesarstwo jasnozłote, Żelazny Klan ma trochę ciemniejszą stal, a karty Dworu Wiecznego Szronu są jaśniejsze.
-- Miejsca przy stole: każde pole ma podpis (nazwa gracza, kto gra, poziom trudności, frakcja, bohater), „Dziecko” nazywa się teraz „Ułatwienia dla dziecka” i mówi, co daje. W Kryształach i Przetrwaniu herby stoją po pięć w rzędzie, a losowa frakcja pod nimi.
+- Miejsca przy stole: każde pole ma podpis (nazwa gracza, kto gra, poziom trudności, frakcja, bohater). W Kryształach i Przetrwaniu herby stoją po pięć w rzędzie, a losowa frakcja pod nimi.
 - Menu: tytuły kafelków (Nowa gra, Wczytaj grę, tryby, poziomy, mapy), „Twoje partie” i nagłówki wyborów są zapisane ozdobnym pismem. Na telefonie trzymanym pionowo kafelki pierwszej strony są niższe i mieszczą się w ramce.
-- Wybór frakcji: większe herby z nazwami pod spodem, a losową frakcję i losowego bohatera oznacza ozdobny złoty znak zapytania zamiast kostki. Panel po prawej pokazuje nazwę i opis frakcji, jej dowódców i pomocników oraz kartę tego, kogo wskażesz.
+- Wybór frakcji: większe herby z nazwami pod spodem, a losową frakcję i losowego bohatera oznacza ozdobny złoty znak zapytania zamiast kostki. Panel po prawej pokazuje nazwę i opis frakcji, jej pomocników oraz kartę tego, kogo wskażesz.
 - Cele Kryształy do Drzewa i Przetrwanie: frakcję każdej drużyny można zostawić losowi. Cała drużyna dostaje tę samą, zawsze inną niż przeciwnicy.
 - Cel Artefakt: w potyczce można teraz grać każdą frakcją, nie tylko Przymierzem i Hordą.
 - Podgląd mapy przed scenariuszem, w potyczce i w kampanii, to teraz mapa zwiadowcy: rysunek tuszem i akwarelą na pergaminie, z legendą. Pokazuje kształt krainy, bazy, cel, rzeki z przeprawami i większe pasma skał, a im bliżej wroga, tym jest bledszy; resztę odkrywasz w grze. „Moje mapy” mają ten sam wygląd i pokazują wszystko, co na nich jest.

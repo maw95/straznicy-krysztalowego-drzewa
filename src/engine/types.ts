@@ -260,6 +260,12 @@ export function levelSettings(level: Level, mode: Mode): { battleMode: BattleMod
   return { battleMode, rules: out };
 }
 
+/**
+ * The helps a player may tick at the table (a child, a beginner): `strong` a stronger hero (`FAMILY` in data.ts), `hints` the hint button in its turn,
+ * `autopilot` the computer runs its settlements (kingdom.ts `autopilotAction`).
+ */
+export type PlayerHelp = 'strong' | 'hints' | 'autopilot';
+
 export interface SeatSetup {
   name: string;
   /** The SIDE the seat plays (a slot of the table; see `assignSlots` in teams.ts). */
@@ -271,8 +277,10 @@ export interface SeatSetup {
   race?: FactionId;
   controller: Controller;
   heroId: string;
-  /** Family mode (coop): the younger player; its hero gets the help of `FAMILY` (data.ts) and the screen offers hints. */
+  /** The old single switch of the family mode (saves and tables before 28.12.2026): all the helps of `PlayerHelp` at once. */
   child?: boolean;
+  /** Helps ticked for this player, each on its own. */
+  help?: PlayerHelp[];
   /** A bot of a table with `seatLevels`: how well it plays (ai/slips.ts); missing = Normalny. */
   botLevel?: BotLevel;
 }
@@ -352,6 +360,7 @@ export interface Player {
   faction: TeamId;
   controller: Controller;
   child?: boolean;
+  help?: PlayerHelp[];
   /** A bot of a table with `seatLevels`: its level (from its seat). */
   botLevel?: BotLevel;
 }

@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { chooseAction } from '../src/engine/ai';
 import { FAMILY } from '../src/engine/data';
-import { activeHero, applyAction, createGame, isChildHero } from '../src/engine/game';
-import type { SeatSetup } from '../src/engine/types';
+import { activeHero, applyAction, createGame, heroHelp } from '../src/engine/game';
+import { hasParent } from '../src/engine/kingdom';
+import type { PlayerHelp, SeatSetup } from '../src/engine/types';
 import { describeAction } from '../src/ui/hint';
 import { playOut, setup } from './helpers/engine';
 
@@ -16,8 +17,8 @@ describe('family mode (digital ruleset)', () => {
   it('marks the child\'s player and hero; the parent is not marked', () => {
     const s = family();
     expect(s.players.map((p) => Boolean(p.child))).toEqual([false, true]);
-    expect(isChildHero(s, s.heroes.goldDragon)).toBe(false);
-    expect(isChildHero(s, s.heroes.unicornKing)).toBe(true);
+    expect(heroHelp(s, s.heroes.goldDragon, 'strong')).toBe(false);
+    expect(heroHelp(s, s.heroes.unicornKing, 'strong')).toBe(true);
   });
 
   it('is ignored in the board edition; a skirmish table (pvp) has it too', () => {
@@ -32,10 +33,23 @@ describe('family mode (digital ruleset)', () => {
     s = applyAction(s, { type: 'endTurn' });
     const second = activeHero(s)!;
     expect(order).toContain(second.id);
-    expect(s.movePoints).toBe(s.rules.heroMovePoints + (isChildHero(s, second) ? FAMILY.extraMove : 0));
+    expect(s.movePoints).toBe(s.rules.heroMovePoints + (heroHelp(s, second, 'strong') ? FAMILY.extraMove : 0));
     const plain = family({}, false);
     const p2 = applyAction(plain, { type: 'endTurn' });
     expect(p2.movePoints).toBe(p2.rules.heroMovePoints);
+  });
+
+  it('takes each help on its own', () => {
+    const only = (help: PlayerHelp[]) => {
+      const [parent, kid] = seats(false);
+      return createGame(setup({ mode: 'pvp', seats: [parent, { ...kid, help }] }, { ruleset: 'digital' }));
+    };
+    for (const what of ['strong', 'hints', 'autopilot'] as const) {
+      const s = only([what]);
+      expect((['strong', 'hints', 'autopilot'] as const).filter((h) => heroHelp(s, s.heroes.unicornKing, h))).toEqual([what]);
+      expect(hasParent(s, s.heroes.unicornKing)).toBe(what === 'autopilot');
+    }
+    expect(only([]).players[1].help).toBeUndefined();
   });
 
   it('bots play a family game to the end (the child on autoplay)', () => {

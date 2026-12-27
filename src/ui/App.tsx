@@ -46,7 +46,7 @@ import { FightPill, fightLevelAt, fightXpAt } from './fightBadges';
 import type { FightLevel } from '../engine/difficulty';
 import { ArenaCardsContext, BonusShareContext, DigitalCardsContext, UnitCard } from './UnitCard';
 import { DigitalContext, HeroLevelsContext, HpScaleContext, StatScaleContext } from './statScale';
-import { autopilotAction, supportSlots } from '../engine/kingdom';
+import { autopilotAction, playerHelp, supportSlots } from '../engine/kingdom';
 import { finishRun, saveBattle } from './expeditionRun';
 import { runOf } from '../engine/expedition';
 import { readAutosave, replay, saveNamed, writeAutosave, type BugReport, type SaveFile } from './saves';
@@ -459,7 +459,7 @@ export function App() {
   // Levels 3 and 4, family mode: the autopilot runs the layers above walking and fighting for a child (kingdom.ts `autopilotAction`).
   useEffect(() => {
     if (!game || !humanTurn || game.phase !== 'adventure' || !game.kingdom || actor.kind !== 'human') return;
-    if (!game.players.some((p) => p.id === actor.playerId && p.child)) return;
+    if (!game.players.some((p) => p.id === actor.playerId && playerHelp(p, 'autopilot'))) return;
     const hero = activeHero(game);
     const a = hero ? autopilotAction(game, hero) : null;
     if (!a) return;
@@ -1012,7 +1012,7 @@ export function App() {
           {peekTraps ? 'Ukryj miraże' : 'Podejrzyj miraże'}
         </button>
       )}
-      {humanTurn && game.players.some((p) => p.child) && (
+      {humanTurn && game.players.some((p) => p.id === actor.playerId && playerHelp(p, 'hints')) && (
         <GameButton icon="podpowiedz" small title="Podpowiedź: co zrobiłby komputer" onClick={showHint}>
           Podpowiedź
         </GameButton>

@@ -320,7 +320,7 @@ register({
   "Najpierw zakończ bitwę.": "Finish the battle first.",
   "{0} wypatruje okolicę (odkryto {1}).": "{0} scouts the area ({1} revealed).",
   "Leśny Tropiciel (umiejętność)": "Forest Tracker (skill)",
-  "pomoc dla dziecka": "help for the child",
+  "ułatwienie": "help",
   "Runda {0} z {1}.": "Round {0} of {1}.",
   "Koniec gry: wygrywa {0}. {1}": "End of the game: {0} wins. {1}",
   "Koniec gry: remis. {0}": "End of the game: a draw. {0}",

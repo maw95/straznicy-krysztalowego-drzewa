@@ -9,12 +9,12 @@ import { awaitsRansom, heroLabel, mayRansom, ransomPrice } from '../engine/realm
 import { shardsOf, shardTotal } from '../engine/empire';
 import { MAGIC, manaOf, maxMana, portalTarget, SPELLS, spellIconId } from '../engine/magic';
 import { FACTION_NAMES, itemDef, UNITS, type FactionId, type ItemKind, type TeamId } from '../engine/data';
-import { activeHero, heroesAt, hordeMayFightGuardian, isChildHero, legalHeroMoves, moveAllowance, moveBreakdown, reviveSpots, sneakMoves, gateMoves, switchTargets } from '../engine/game';
+import { activeHero, heroesAt, hordeMayFightGuardian, heroHelp, legalHeroMoves, moveAllowance, moveBreakdown, reviveSpots, sneakMoves, gateMoves, switchTargets } from '../engine/game';
 import { HeroGrowth, HeroSheet, PackDialog, XpIcon } from './growthUi';
 import { ChestFrame, groupTreasures, TreasureButton, TreasureSlot } from './TreasureButton';
 import { ReviveDialog } from './ReviveDialog';
 import { SettlementDialog } from './SettlementDialog';
-import { chestPreview, garrisonAt, hasParent, KINGDOM, settlementAt } from '../engine/kingdom';
+import { chestPreview, garrisonAt, hasParent, KINGDOM, playerHelp, settlementAt } from '../engine/kingdom';
 import { objectReady, type ResourceId } from '../engine/economy';
 import { RESOURCE_ICON } from './resources';
 import { ManaIcon } from './SpellBook';
@@ -324,7 +324,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
     // The viewer's own settlement: a click selects it, a double click opens its window (whatever the hero stands on); a single click
     // goes on to move the hero as for any hex, but only after the double-click time has passed, so the first click of a double one moves nothing.
     const town = state.tiles[k].place?.kind === 'settlement' ? state.kingdom?.settlements[state.tiles[k].place!.id] : undefined;
-    const own = town && viewer && town.owner === viewer && canAct && !mapPicks && !revive && !(hero && isChildHero(state, hero));
+    const own = town && viewer && town.owner === viewer && canAct && !mapPicks && !revive && !(hero && heroHelp(state, hero, 'autopilot'));
     if (own) {
       const last = lastTownClick.current;
       if (last && last.k === k && Date.now() - last.at < DOUBLE_CLICK_MS) {
@@ -703,7 +703,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
             const mine = Object.values(state.kingdom.settlements).filter((x) => x.owner === viewer && state.tiles[x.at]?.revealed);
             const here = hero && hero.faction === viewer ? settlementAt(state, hero.pos) : undefined;
             // Family mode: in a child's turn the economy is run for it (the autopilot or the adult), so the settlement window stays shut.
-            const childTurn = Boolean(hero && canAct && isChildHero(state, hero));
+            const childTurn = Boolean(hero && canAct && heroHelp(state, hero, 'autopilot'));
             if (!mine.length) return null;
             return (
               <>
@@ -712,11 +712,11 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
                 )}
                 {/* Family mode: in a child's turn the settlement is run for it; say so where the button would stand (author 1.12: it looked like a fault). */}
                 {childTurn && (() => {
-                  const adult = hasParent(state, hero!) ? state.players.find((p) => p.faction === hero!.faction && p.controller === 'human' && !p.child && p.id !== hero!.playerId) : undefined;
+                  const adult = hasParent(state, hero!) ? state.players.find((p) => p.faction === hero!.faction && p.controller === 'human' && !playerHelp(p, 'autopilot') && p.id !== hero!.playerId) : undefined;
                   return (
                     <div className="plate parch" data-autopilot style={{ padding: '6px 12px', textAlign: 'center', fontSize: 16, fontWeight: 700 }}>
-                      {adult ? <>Osadami i surowcami zarządza <b>{adult.name}</b></> : 'Osadami i surowcami zarządza autopilot'}
-                      <div style={{ fontSize: 13, fontWeight: 400 }}>{adult ? 'w swojej turze (tryb rodzinny)' : '(tryb rodzinny)'}</div>
+                      {adult ? <>Osadami i surowcami zarządza <b>{adult.name}</b></> : 'Osadami i surowcami zarządza komputer'}
+                      <div style={{ fontSize: 13, fontWeight: 400 }}>{adult ? 'w swojej turze (ułatwienie)' : '(ułatwienie)'}</div>
                     </div>
                   );
                 })()}

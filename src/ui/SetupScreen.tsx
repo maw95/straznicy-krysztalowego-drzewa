@@ -13,13 +13,14 @@ import { createGame } from '../engine/game';
 import { useMemo, useRef, useState } from 'react';
 import { FACTION_HEROES, FACTION_NAMES, heroPool, MAP_SIZE_ORDER, MAX_PVP_PLAYERS, SECRET_HEROES, UNITS, type FactionId, type MapSize } from '../engine/data';
 import { FACTION_PACKS } from '../engine/factions';
+import { COMMANDERS } from '../engine/realm';
 import { MAX_TEAMS, raceOf, seatTable, SIDES_GOALS, TEAM_IDS, teamsOf } from '../engine/teams';
 import { readyMaps } from '../engine/customMaps';
 import { layerSwitches, resolveTier, withRuleset, type CustomLayer, type Tier } from '../engine/presets';
 import { blockReason, optionBlock, playersPerSide } from '../engine/blocks';
 import { arenaSetup, DEFAULT_RULES, levelSettings, type BattleMode, type Level, type MapShape, type Controller, type Mode, type ObjectiveId, type SeatSetup, type SetupOptions } from '../engine/types';
 import { Logo, useCoverArt } from './Logo';
-import { asset, FACTION_RING, Frame, Portrait, Ribbon, GameButton } from './common';
+import { asset, Frame, Ribbon, GameButton } from './common';
 import { describeSave, parseSave, type SaveFile } from './saves';
 import { journalStats } from './journal';
 import { tutorialEnabled, setTutorialEnabled } from './Tutorial';
@@ -27,7 +28,7 @@ import { autoFullscreen, fullscreenSupported, setAutoFullscreen } from './fullsc
 import { withTransition } from './motion';
 import { details } from './details';
 import { BotLevelPicker } from './BotLevelPicker';
-import { CrossIcon, defaultHeroes, FactionDetails, FactionPanel, FactionPicks, drawRoles, openFactions, RandomIcon, resolveRandomSeats, ROLE_NAMES, SEAT_TINT, SeatPart, supportsOf, Tip, TIPS, type SeatDraft } from './setupShared';
+import { CrossIcon, defaultHeroes, FactionDetails, FactionPanel, FactionPicks, HelpDialog, helpsOf, HeroPicks, drawRoles, openFactions, RandomIcon, resolveRandomSeats, ROLE_NAMES, SEAT_TINT, SeatPart, supportsOf, Tip, TIPS, type SeatDraft } from './setupShared';
 import { NewGameWizard } from './NewGameWizard';
 import { deleteNamedSave, listNamedSaves, type NamedSave } from './saves';
 import { readRun } from './expeditionRun';
@@ -111,6 +112,8 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
   const [tier, setTier] = useState<Tier>('adventure');
   const [customId, setCustomId] = useState(readyMaps()[0]?.id);
   const [preview, setPreview] = useState<string>('goldDragon');
+  /** The seat whose window of helps is open. */
+  const [helpFor, setHelpFor] = useState<number | null>(null);
   // Easter egg: five clicks on a Dawn crest wake up the Brave Duck (remembered in this browser).
   const [duck, setDuck] = useState(() => { try { return localStorage.getItem('skd-duck') === '1'; } catch { return false; } });
   const crestClicks = useRef(0);
@@ -183,7 +186,8 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
   };
   const removeSeat = (i: number) => seats.length > minSeats && setSeats(seats.filter((_, j) => j !== i));
   /** The goal the game will be played for (a tier may force one): the crystals goal is the story of Przymierze and Horda only. */
-  const goal = resolveTier(tier, { objective, shape, customMapId: customId, growth, ...(tier === 'custom' && growth ? layerSwitches(layer) : {}) }).objective;
+  const resolved = resolveTier(tier, { objective, shape, customMapId: customId, growth, ...(tier === 'custom' && growth ? layerSwitches(layer) : {}) });
+  const goal = resolved.objective;
   /** The digital rivalry (Potyczka): the difficulty is chosen at each bot, the table itself has none (backlog 94). */
   const levelsAtBots = digital && mode === 'pvp';
   /** The goals where the two sides have different tasks: the seats sit in two columns named by the role, not by a faction to pick. */
@@ -349,11 +353,9 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
             </select>
           </label>
           {digital && mode === 'pvp' && s.controller === 'human' && (
-            <div className="seat-field" title="Tryb rodzinny: bohater dziecka ma więcej życia i ruchu, a na ekranie jest przycisk Podpowiedź. Na poziomach Osada i Księstwo gospodarką dziecka zajmuje się autopilot, a gdy tą samą frakcją gra też dorosły, zarządza nią dorosły."><span className="lbl">Ułatwienia dla dziecka</span>
-              <label className="seat-check">
-                <input type="checkbox" checked={Boolean(s.child)} aria-label="Ułatwienia dla dziecka" onChange={(e) => update(i, { child: e.target.checked })} /> Więcej życia i ruchu, podpowiedzi
-              </label>
-            </div>
+              <button className={`btn plate parch seat-help${helpsOf(s).length ? ' on' : ''}`} data-seat-help={i} aria-label={`Ułatwienia: ${s.name}`} onClick={() => setHelpFor(i)}>
+                {helpsOf(s).length ? `Ułatwienia: ${helpsOf(s).length}` : 'Ułatwienia'}
+              </button>
           )}
           {roleGoal && (
             <Tip text={`Przejdź do drużyny: ${ROLE_NAMES[roleGoal][s.faction === 'dawn' ? 'horde' : 'dawn']}`}>
@@ -377,17 +379,10 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
           </SeatPart>
         )}
         <SeatPart title="Bohater">
-        <div className="seat-picks" role="group" aria-label="Bohater" data-seat-heroes={i}>
-          <Tip text="Losowy bohater: wylosuję go przy starcie gry">
-            <button className={`pick-btn ${s.randomHero ? 'on' : ''}`} aria-label="Losowy bohater" aria-pressed={Boolean(s.randomHero)} data-hero="random" disabled={Boolean(s.randomRace)} onClick={() => update(i, { randomHero: true })} style={s.randomRace ? { opacity: 1 } : undefined}><RandomIcon size={36} /></button>
-          </Tip>
-          {!s.randomRace && heroesOf(raceAt(s)).map((h) => (
-            <button key={h} className="btn" title={UNITS[h].name} aria-label={`Bohater: ${UNITS[h].name}`} onMouseEnter={() => setPreview(h)} onClick={() => { update(i, { heroId: h, randomHero: false }); setPreview(h); }} disabled={takenBy(h, i)} style={{ background: 'none', border: 0, padding: 0 }}>
-              <Portrait unitId={h} size={46} ring={FACTION_RING[raceAt(s)]} glow={!s.randomHero && s.heroId === h ? '0 0 0 3px #9EE4FF, 0 0 10px 3px rgba(158,228,255,0.6)' : undefined} dim={takenBy(h, i)} />
-            </button>
-          ))}
-          <div style={{ fontWeight: 700, color: '#F3D27A', marginLeft: 6 }}>{s.randomRace ? 'Losowa frakcja i bohater' : s.randomHero ? 'Losowy bohater' : UNITS[s.heroId].name}</div>
-        </div>
+          <HeroPicks
+            data-seat-heroes={i} race={raceAt(s)} heroes={s.randomRace ? [] : heroesOf(raceAt(s))} chosen={s.randomHero || s.randomRace ? 'random' : s.heroId} isTaken={(h) => takenBy(h, i)}
+            onPick={(h) => { update(i, { heroId: h, randomHero: false }); setPreview(h); }} onLook={setPreview} onRandom={() => update(i, { randomHero: true })} tip="Losowy bohater: wylosuję go przy starcie gry"
+          />
         </SeatPart>
       </div>
   );
@@ -628,6 +623,9 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
         }}
       />
 
+      {step === 'table' && helpFor !== null && seats[helpFor] && (
+        <HelpDialog name={seats[helpFor].name} helps={helpsOf(seats[helpFor])} settlements={digital && Boolean(resolved.kingdom)} onChange={(help) => update(helpFor, { help, child: undefined })} onClose={() => setHelpFor(null)} />
+      )}
       {step === 'table' && (
         <div className="main-row setup-row" style={{ position: 'relative', width: '100%', maxWidth: 1400 }}>
           <Frame crest className="grow" innerClass="slate scroll" innerStyle={{ padding: '20px 26px', display: 'flex', flexDirection: 'column', gap: 14 }}>
@@ -707,7 +705,7 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
           <Frame className="side" style={{ width: 460 }} innerClass="slate scroll" innerStyle={{ padding: '16px 18px' }}>
             <FactionPanel
               unitId={preview} digital={digital} onLook={setPreview}
-              heroes={heroesOf(UNITS[preview].side as FactionId)} supports={digital ? supportsOf(UNITS[preview].side as FactionId) : FACTION_PACKS[UNITS[preview].side as FactionId].supports}
+              tavern={Boolean(resolved.realm)} commanders={digital && !arena ? Object.values(COMMANDERS[UNITS[preview].side as FactionId]) : []} supports={digital ? supportsOf(UNITS[preview].side as FactionId) : FACTION_PACKS[UNITS[preview].side as FactionId].supports}
             />
           </Frame>
         </div>

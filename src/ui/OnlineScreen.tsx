@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { heroPool, MAX_PVP_PLAYERS, FACTION_NAMES, mapSizeName, UNITS, type FactionId } from '../engine/data';
+import { heroPool, MAX_PVP_PLAYERS, FACTION_NAMES, mapSizeName, type FactionId } from '../engine/data';
 import { CUSTOM_MAPS } from '../engine/customMaps';
 import { OBJECTIVES } from '../engine/objectives';
 import { anyFactionGoal, assignSlots, ROLE_GOALS } from '../engine/teams';
@@ -8,10 +8,10 @@ import { blockReason, optionBlock, playersPerSide } from '../engine/blocks';
 import { currentUser, fetchRanking, OnlineSession, savedToken, signIn, signOut, type Invitation, type OnlineState, type PlayerOnline, type RankingRow, type RoomView, type TableConfig, type User } from '../online/api';
 import { useOnline } from '../online/useOnline';
 import { Logo, useCoverArt } from './Logo';
-import { asset, FACTION_RING, Frame, Portrait, Ribbon, GameButton } from './common';
+import { asset, Frame, Ribbon, GameButton } from './common';
 import { AccountDialog } from './AccountDialog';
 import { BotLevelPicker } from './BotLevelPicker';
-import { BOARD_LEVELS, choice, FactionPicks, LEVELS, openFactions, ROLE_NAMES, SEAT_TINT, SeatPart, SHAPE_NAMES, Tip } from './setupShared';
+import { BOARD_LEVELS, choice, FactionPicks, HeroPicks, LEVELS, openFactions, ROLE_NAMES, SEAT_TINT, SeatPart, SHAPE_NAMES, Tip } from './setupShared';
 import { NewGameWizard } from './NewGameWizard';
 import { type Mode } from '../engine/types';
 
@@ -491,14 +491,10 @@ function RoomLobby({ session, room, me, online }: { session: OnlineSession; room
                 <SeatPart title="Frakcja"><FactionPicks label="Frakcja" data-seat-factions={i} offered={offered} chosen={s.faction as FactionId} onPick={pickFaction} /></SeatPart>
               )}
               <SeatPart title="Bohater">
-              <div className="seat-picks" role="group" aria-label="Bohater" data-seat-heroes={i}>
-                {(edit ? heroPool(s.faction, room.mode === 'pvp' && room.digital ? MAX_PVP_PLAYERS : room.seats.length) : [s.heroId]).map((h) => (
-                  <button key={h} className="btn" title={UNITS[h].name} aria-label={`Bohater: ${UNITS[h].name}`} disabled={!edit || takenBy(h, i)} onClick={() => updateSeat(i, { heroId: h })} style={{ background: 'none', border: 0, padding: 0 }}>
-                    <Portrait unitId={h} size={46} ring={FACTION_RING[s.faction as FactionId]} glow={s.heroId === h ? '0 0 0 3px #9EE4FF, 0 0 10px 3px rgba(158,228,255,0.6)' : undefined} dim={takenBy(h, i)} />
-                  </button>
-                ))}
-                <div style={{ fontWeight: 700, color: '#F3D27A', marginLeft: 6 }}>{UNITS[s.heroId].name}</div>
-              </div>
+                <HeroPicks
+                  data-seat-heroes={i} race={s.faction as FactionId} chosen={s.heroId} disabled={!edit} isTaken={(h) => takenBy(h, i)}
+                  heroes={edit ? heroPool(s.faction, room.mode === 'pvp' && room.digital ? MAX_PVP_PLAYERS : room.seats.length) : [s.heroId]} onPick={(h) => updateSeat(i, { heroId: h })}
+                />
               </SeatPart>
             </div>
           );

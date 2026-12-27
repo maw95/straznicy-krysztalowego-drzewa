@@ -4,6 +4,10 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Miejsca przy stole: przycisk „Ułatwienia” otwiera okienko, w którym każde ułatwienie włączasz osobno: więcej życia i ruchu, podpowiedzi albo osady prowadzone przez komputer. Przydadzą się dziecku i komuś, kto dopiero poznaje grę.":
+    "Seats at the table: the “Help” button opens a window where you switch on each help separately: more Health and movement, hints, or settlements run by the computer. They are useful for a child and for someone new to the game.",
+  "Miejsca przy stole: portrety bohaterów są tak duże jak herby i mają podpisane imiona, a panel po prawej pokazuje dowódców, których najmiesz w karczmie.":
+    "Seats at the table: hero portraits are as large as the crests and have their names below, and the panel on the right shows the commanders you can hire in a tavern.",
   "Rój Puszczy ma nowy herb: jeden złoty grzyb na oliwkowej tkaninie. Okna Cesarstwa są bardziej żółte, okna i kafelki Szronu dużo jaśniejsze, a Żelazny Klan ma stalowoszare klejnoty i jaśniejsze karty.":
     "The Forest Swarm has a new crest: one golden mushroom on olive cloth. The Empire's windows are more yellow, the Everfrost's windows and tiles much lighter, and the Iron Clan has steel-grey gems and lighter cards.",
   "Kreator map: komunikaty w trakcie gry. Słowa narratora albo rozmowa postaci, jak w kampanii, pokażą się w wybranej rundzie, po wejściu bohatera na wskazane pole albo na początku lub końcu walki.": "Map editor: messages during the game. The narrator's words or a conversation, as in a campaign, appear in a chosen round, when a hero comes to a hex you point out, or when a battle begins or ends.",
@@ -12,12 +16,12 @@ register({
     "Map editor: a map can have three or four bases, and that many factions then play on it. The new symmetry “Quarters” draws four parts of the map at once, and the trial with bots shows the results of every base.",
   "Barwy frakcji łatwiej odróżnić: Dzikie Stado jest skórzanobrązowe, Pustynne Cesarstwo jasnozłote, Żelazny Klan ma trochę ciemniejszą stal, a karty Dworu Wiecznego Szronu są jaśniejsze.":
     "The factions' colours are easier to tell apart: the Wild Herd is leather brown, the Desert Empire bright gold, the Iron Clan's steel a little darker, and the cards of the Court of Everfrost are paler.",
-  "Miejsca przy stole: każde pole ma podpis (nazwa gracza, kto gra, poziom trudności, frakcja, bohater), „Dziecko” nazywa się teraz „Ułatwienia dla dziecka” i mówi, co daje. W Kryształach i Przetrwaniu herby stoją po pięć w rzędzie, a losowa frakcja pod nimi.":
-    "Seats at the table: every field has a caption (player's name, who is playing, difficulty, faction, hero), and “Child” is now “Easier for a child” and says what it gives. In Crystals and Survival the crests stand five in a row with the random faction below them.",
+  "Miejsca przy stole: każde pole ma podpis (nazwa gracza, kto gra, poziom trudności, frakcja, bohater). W Kryształach i Przetrwaniu herby stoją po pięć w rzędzie, a losowa frakcja pod nimi.":
+    "Seats at the table: every field has a caption (player's name, who is playing, difficulty, faction, hero). In Crystals and Survival the crests stand five in a row with the random faction below them.",
   "Menu: tytuły kafelków (Nowa gra, Wczytaj grę, tryby, poziomy, mapy), „Twoje partie” i nagłówki wyborów są zapisane ozdobnym pismem. Na telefonie trzymanym pionowo kafelki pierwszej strony są niższe i mieszczą się w ramce.":
     "Menu: the titles of the cards (New game, Load a game, modes, levels, maps), “Your games” and the headings of the choices are written in the ornate script. On a phone held upright the cards of the first page are lower and fit in their frame.",
-  "Wybór frakcji: większe herby z nazwami pod spodem, a losową frakcję i losowego bohatera oznacza ozdobny złoty znak zapytania zamiast kostki. Panel po prawej pokazuje nazwę i opis frakcji, jej dowódców i pomocników oraz kartę tego, kogo wskażesz.":
-    "Choosing a faction: bigger crests with their names below, and an ornate golden question mark instead of a die for a random faction or hero. The panel on the right shows the faction's name and description, its heroes and supports, and the card of the one you point at.",
+  "Wybór frakcji: większe herby z nazwami pod spodem, a losową frakcję i losowego bohatera oznacza ozdobny złoty znak zapytania zamiast kostki. Panel po prawej pokazuje nazwę i opis frakcji, jej pomocników oraz kartę tego, kogo wskażesz.":
+    "Choosing a faction: bigger crests with their names below, and an ornate golden question mark instead of a die for a random faction or hero. The panel on the right shows the faction's name and description, its supports, and the card of the one you point at.",
   "Cele Kryształy do Drzewa i Przetrwanie: frakcję każdej drużyny można zostawić losowi. Cała drużyna dostaje tę samą, zawsze inną niż przeciwnicy.":
     "The goals Crystals to the Tree and Survival: the faction of each team can be left to chance. The whole team gets the same one, always different from the enemy's.",
   "Cel Artefakt: w potyczce można teraz grać każdą frakcją, nie tylko Przymierzem i Hordą.":

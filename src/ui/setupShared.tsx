@@ -2,13 +2,14 @@
 import type { ReactNode } from 'react';
 // explanations, the faction tint of a seat, labelled rows, the option buttons and the heroes of a fresh table.
 
-import { FACTION_HEROES, FACTION_NAMES, heroPool, MAP_VARIANTS, UNITS, type FactionId, type TeamId, type MapSize } from '../engine/data';
+import { FACTION_HEROES, FAMILY, FACTION_NAMES, heroPool, MAP_VARIANTS, UNITS, type FactionId, type TeamId, type MapSize } from '../engine/data';
 import { FACTION_PACKS, PACK_IDS, PLAYABLE_IDS } from '../engine/factions';
 import { HERO_LORE } from '../content/heroLore';
-import { asset, FACTION_RING, Portrait, Ribbon } from './common';
+import { asset, FACTION_RING, GameButton, Modal, Portrait, portrait, Ribbon } from './common';
+import { hoverCard } from './hover';
 import { details } from './details';
 import { UnitCard } from './UnitCard';
-import type { BotLevel, Level, MapShape, Mode, SeatSetup } from '../engine/types';
+import type { BotLevel, Level, MapShape, Mode, PlayerHelp, SeatSetup } from '../engine/types';
 
 /** Class of an option button; the chosen one is lit. */
 export const choice = (active: boolean) => `btn plate parch ${active ? 'on' : ''}`;
@@ -270,6 +271,59 @@ export function RandomIcon({ size }: { size?: number }) {
   return <img src={asset('ui/losowy.webp')} alt="" className="random-mark" style={size ? { width: size, height: size } : undefined} />;
 }
 
+/** The choice of a hero, the same size as the crests above it: square portraits with the names; the question mark leaves it to chance. */
+export function HeroPicks({ heroes, chosen, race, isTaken, disabled = false, onPick, onRandom, onLook, tip, ...data }: {
+  heroes: readonly string[]; chosen: string; race: FactionId; isTaken: (id: string) => boolean; disabled?: boolean;
+  onPick: (id: string) => void; onRandom?: () => void; onLook?: (id: string) => void; tip?: string; [data: `data-${string}`]: string | number;
+}) {
+  return (
+    <div className="faction-picks hero-picks" role="group" aria-label="Bohater" {...data}>
+      {onRandom && (
+        <button className={`faction-pick ${chosen === 'random' ? 'on' : ''}`} aria-label="Losowy bohater" aria-pressed={chosen === 'random'} data-hero="random" title={tip} onClick={onRandom}>
+          <RandomIcon />
+          <span>Losowy</span>
+        </button>
+      )}
+      {heroes.map((h) => (
+        <button key={h} className={`faction-pick ${chosen === h ? 'on' : ''}`} aria-label={`Bohater: ${UNITS[h].name}`} aria-pressed={chosen === h} data-hero={h} disabled={disabled || isTaken(h)} title={isTaken(h) ? 'Tego bohatera ma już inny gracz' : undefined} {...hoverCard(h)} onMouseEnter={() => onLook?.(h)} onClick={() => onPick(h)}>
+          <img className="unit-square" src={portrait(h)} alt="" style={{ borderColor: FACTION_RING[race] }} />
+          <span>{UNITS[h].name}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** The helps a player may tick, with what each one does. */
+export const HELPS: Array<{ id: PlayerHelp; name: string; text: string }> = [
+  { id: 'strong', name: 'Więcej życia i ruchu', text: `Bohater ma w bitwie o ${FAMILY.extraHp} Życia więcej, a na mapie o ${FAMILY.extraMove} punkt ruchu więcej.` },
+  { id: 'hints', name: 'Podpowiedzi', text: 'W turze gracza jest przycisk „Podpowiedź”. Mówi, co zrobiłby teraz komputer.' },
+  { id: 'autopilot', name: 'Komputer prowadzi osady', text: 'Gracz tylko wędruje i walczy, a komputer buduje, rekrutuje i handluje. Jeśli tą samą frakcją gra ktoś bez tego ułatwienia, osadami zajmuje się on.' },
+];
+export const helpsOf = (s: { child?: boolean; help?: PlayerHelp[] }): PlayerHelp[] => s.help ?? (s.child ? HELPS.map((h) => h.id) : []);
+
+/** The window with the helps of one player. */
+export function HelpDialog({ name, helps, settlements, onChange, onClose }: { name: string; helps: PlayerHelp[]; /** The level has settlements, so there is something to run. */ settlements: boolean; onChange: (helps: PlayerHelp[]) => void; onClose: () => void }) {
+  return (
+    <Modal open onClose={onClose}>
+      <div className="sheet sheet-window help-window" data-help-dialog>
+        <b className="sheet-title">{`Ułatwienia: ${name}`}</b>
+        <div className="help-intro">Dla dziecka albo kogoś, kto dopiero poznaje grę. Pozostali gracze grają bez zmian.</div>
+        {HELPS.map((h) => {
+          const off = h.id === 'autopilot' && !settlements;
+          return (
+            <label key={h.id} className={`help-row${off ? ' off' : ''}`}>
+              <input type="checkbox" checked={!off && helps.includes(h.id)} disabled={off} data-help={h.id} onChange={(e) => onChange(HELPS.map((x) => x.id).filter((id) => (id === h.id ? e.target.checked : helps.includes(id))))} />
+              <span><b>{h.name}</b><span>{off ? 'Na tym poziomie nie ma osad.' : h.text}</span></span>
+            </label>
+          );
+        })}
+        <GameButton kind="main" data-enter onClick={onClose}>Gotowe</GameButton>
+      </div>
+    </Modal>
+  );
+}
+
 /** A part of a seat with a small heading that says what is chosen there. */
 export function SeatPart({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -337,16 +391,16 @@ export function supportsOf(race: FactionId): string[] {
   return [...pack.supports, ...pack.tierUnits.flatMap((u, i) => [u, pack.altUnits[i]]), pack.legend].filter((id, i, a) => id && a.indexOf(id) === i);
 }
 
-/** The right side of the seats screen: the faction, its heroes and supports to look through, and the one looked at with its card and story. */
-export function FactionPanel({ unitId, heroes, supports, digital, onLook }: { unitId: string; heroes: string[]; supports: string[]; digital: boolean; onLook: (id: string) => void }) {
+/** The right side of the seats screen: the faction, the commanders of its tavern and its supports to look through, and the one looked at with its card and story. */
+export function FactionPanel({ unitId, commanders, tavern, supports, digital, onLook }: { unitId: string; /** Hired in a tavern. */ commanders: string[]; /** The chosen level has taverns. */ tavern: boolean; supports: string[]; digital: boolean; onLook: (id: string) => void }) {
   const race = UNITS[unitId].side as FactionId;
-  const row = (title: string, ids: string[], size: number) => (
+  const row = (title: string, ids: string[]) => ids.length > 0 && (
     <div className="fp-group">
       <div className="lbl">{title}</div>
       <div className="fp-row">
         {ids.map((id) => (
           <button key={id} className={`fp-unit ${id === unitId ? 'on' : ''}`} data-look={id} aria-label={UNITS[id].name} title={UNITS[id].name} aria-pressed={id === unitId} onMouseEnter={() => onLook(id)} onClick={() => onLook(id)}>
-            <Portrait unitId={id} size={size} ring={FACTION_RING[race]} preview={false} />
+            <img className="unit-square" src={portrait(id)} alt="" style={{ borderColor: FACTION_RING[race] }} />
           </button>
         ))}
       </div>
@@ -359,8 +413,8 @@ export function FactionPanel({ unitId, heroes, supports, digital, onLook }: { un
         <Ribbon side={race} style={{ flex: 1, minWidth: 0 }}>{FACTION_NAMES[race]}</Ribbon>
       </div>
       <div className="fp-blurb">{FACTION_BLURBS[race]}</div>
-      {row('Dowódcy', heroes, 58)}
-      {row('Pomocnicy', supports, 44)}
+      {row(tavern ? 'Dowódcy z karczmy' : 'Dowódcy z karczmy (od poziomu Królestwo)', commanders)}
+      {row('Pomocnicy', supports)}
       <div className="fp-look">
         <UnitCard unitId={unitId} width={232} digital={digital} />
         <div className="fp-story">

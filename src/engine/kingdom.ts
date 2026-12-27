@@ -15,7 +15,7 @@ import { mapNeighbors, revealAround, seeHex, tileCost, treeOf } from './map';
 import { Rng } from './rng';
 import { costText, ECONOMY, SIEGE, OBJECTS, OBJECT_NAMES, objectReady, thingsText, type Hut, type MapObject, emptyResources, RESOURCE_IDS, RESOURCE_NAMES, MINE_NAMES, type Cost, type ResourceId, type Resources } from './economy';
 import { ARTIFACT_BY_ID, ARTIFACT_ODDS, artifactPool, completeSets, drawArtifact, gearOf, packOf, SETS, setCount, type ArtifactDef, giveArtifact, passTargets, SHARDS_ID, type Rarity } from './sites';
-import { advantagedFaction, computerFaction, isDigital, type Action, type Crystal, type GameState, type HeroState, type Rune } from './types';
+import { advantagedFaction, computerFaction, isDigital, type Action, type Crystal, type GameState, type HeroState, type PlayerHelp, type Rune } from './types';
 import { circleSpells, MAGIC, SPELL_CIRCLES, SPELL_VALUE, SPELLS, teachableSpells, type SpellId } from './magic';
 import { ELEM } from './spellsElemental';
 import { HERO_TYPES } from './heroTypes';
@@ -1657,10 +1657,13 @@ export function kingdomBotAction(state: GameState, hero: HeroState): Action | nu
   return null;
 }
 
-/** Family mode: an adult (a human who is not a child) plays the same faction as this hero's player. */
+/** Whether a player has one of the helps of the table (`child` is the old switch for all of them). */
+export const playerHelp = (p: { child?: boolean; help?: PlayerHelp[] } | undefined, what: PlayerHelp): boolean => Boolean(p && (p.child || p.help?.includes(what)));
+
+/** Family mode: another human, one who runs the settlements themselves, plays the same faction as this hero's player. */
 export function hasParent(state: GameState, hero: HeroState): boolean {
   const me = state.players.find((p) => p.id === hero.playerId);
-  return Boolean(me?.child) && state.players.some((p) => p.id !== me!.id && p.faction === hero.faction && p.controller === 'human' && !p.child);
+  return playerHelp(me, 'autopilot') && state.players.some((p) => p.id !== me!.id && p.faction === hero.faction && p.controller === 'human' && !playerHelp(p, 'autopilot'));
 }
 
 /**
@@ -1671,7 +1674,7 @@ export function hasParent(state: GameState, hero: HeroState): boolean {
  */
 export function autopilotAction(state: GameState, hero: HeroState): Action | null {
   const k = state.kingdom;
-  if (!k || !state.players.find((p) => p.id === hero.playerId)?.child) return null;
+  if (!k || !playerHelp(state.players.find((p) => p.id === hero.playerId), 'autopilot')) return null;
   if (!hasParent(state, hero)) return kingdomBotAction(state, hero);
   if (k.chest) return { type: 'chestTake', what: 'artifact' };
   const a = kingdomBotAction(state, hero);
