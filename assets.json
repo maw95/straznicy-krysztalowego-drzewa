@@ -13291,6 +13291,25 @@
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
     },
     {
+      "id": "znaczniki/trucizna-i-atak-2812",
+      "pliki": [
+        "public/assets/markers/poison.png",
+        "public/assets/markers/attack_boost.png"
+      ],
+      "typ": "znaczniki stanu w bitwie: trucizna i zwiększony atak",
+      "opis": "Trucizna: obraz 768x768 medium na przezroczystym tle (3 CU), przycięty i zmniejszony do 128 px. attack_boost to ikona umiejętności might.webp zmniejszona do 128 px.",
+      "scenario_asset": {
+        "poison": "asset_D9PLcVifRvpmezuYU6rvkRFP",
+        "attack_boost": "asset_Pi6EAWj4pUaQrkYKMRxXzydL"
+      },
+      "prompt": "Game UI icon, a single round medallion emblem centered on a transparent background. Ornate gold ring rim with subtle engraved detail, a deep dark violet glowing enamel disc inside, one big bright acid-green venom drop with a glossy highlight and two small bubbles beside it in the centre, soft green glow around the drop. (...) very bold simple silhouette readable at 24 px. No text, nothing outside the circle.",
+      "narzedzie": "GPT Image 2.5 Flare (model_openai-gpt-image-2-5-flare) przez Scenario",
+      "model": "model_openai-gpt-image-2-5-flare",
+      "data": "2026-12-28",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+    },
+    {
       "id": "ikony/magia-zywiolow-1812",
       "pliki": [
         "public/assets/ikony/czary/sparkSwarm.webp",

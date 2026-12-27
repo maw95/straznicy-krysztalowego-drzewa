@@ -3,7 +3,7 @@ import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import '../src/ui/TreasureCard';
 import { battleStats, DIGITAL_RANGED_BONUS, UNITS } from '../src/engine/data';
-import { UnitCard } from '../src/ui/UnitCard';
+import { UnitCard, unitType } from '../src/ui/UnitCard';
 
 describe('UnitCard in the digital edition', () => {
   const texts = (digital: boolean) => [...render(<UnitCard unitId="unicornKing" digital={digital} />).container.querySelectorAll('div')].map((d) => d.textContent);
@@ -20,5 +20,12 @@ describe('UnitCard: shooters in the digital edition', () => {
     expect(attackShown(true)).toContain(String(battleStats('elfDruid', true).attack + DIGITAL_RANGED_BONUS));
     // The printed card has the Przymierza shooters' +1 of the board edition (backlog 95a).
     expect(attackShown(false)).toContain(String(UNITS.elfDruid.attack + 1));
+  });
+});
+
+describe('UnitCard: the type symbol', () => {
+  it('a unit that flies and shoots shows the bow, a flyer that fights in melee the wing', () => {
+    for (const u of Object.values(UNITS).filter((x) => x.movement === 'fly')) expect(unitType(u.id)).toBe(u.attackType === 'ranged' ? 'ranged' : 'fly');
+    expect(unitType('dustMoth')).toBe('ranged');
   });
 });

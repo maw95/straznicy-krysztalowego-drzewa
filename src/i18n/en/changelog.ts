@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Karty jednostek: jednostka, która i lata, i strzela (np. Ćma Pyłowa, Świetlik, Wampir), ma teraz na karcie symbol strzelca zamiast skrzydła. W bitwie trucizna i zwiększony atak mają nowe, malowane medaliony.":
+    "Unit cards: a unit that both flies and shoots (such as the Dust Moth, the Firefly or the Vampire) now has the shooter's symbol on its card instead of the wing. In battle, poison and increased attack have new painted medallions.",
   "Mapa świata: znaczniki na polach mają znów kształt wycinka koła, a walkę oznacza nowa ikona mieczy. Portrety nie mają już twardych ramek: od ich brzegu na zewnątrz i do środka rozchodzi się miękka poświata w barwie frakcji, u aktywnego bohatera biała. W oknie przed walką nagroda jest większa i ma ikonę doświadczenia.":
     "World map: the signs on the tiles have the shape of a slice of a circle again, and a new icon of swords marks a fight. Portraits no longer have hard frames: a soft glow in the faction's colour spreads from their edge outwards and inwards, white for the active hero. In the window before a fight the reward is bigger and has the experience icon.",
   "Mapa świata: znaczki obiektów w górnym rogu pól są dużo większe i czytelne, a przy kopalni, tartaku i źródle widać surowiec, który dają. Koszt ruchu stoi w okrągłym znaczku w dolnym rogu pola, a walkę oznaczają malowane miecze. Aktywny bohater ma miękką, białą poświatę, ramki portretów w barwie frakcji są rozmyte, a pole pod bohaterem nie ma już niebieskiej obwódki.":

@@ -77,7 +77,7 @@ register({
   'Z innymi graczami, z rankingiem i zapisami na koncie.': 'With other players, with the ranking and saves on the account.', 'Zapisane gry': 'Saved games',
   'Ostatnia partia (autozapis)': 'Last game (autosave)', 'Dziecko': 'Child', 'Samouczek (podpowiedzi w pierwszej partii)': 'Tutorial (hints in the first game)', 'Magia': 'Magic', 'Przegrane': 'Losses',
   'Razem': 'Total', 'Rozegrane partie:': 'Games played:', 'Pobrane': 'Downloaded', 'Pobierz jeszcze raz': 'Download again', 'Twoje uwagi': 'Your remarks', 'Pobierz plik': 'Download the file',
-  'Surowce i chatki': 'Resources and huts', 'Pomocnik': 'Support', 'Poplecznik': 'Henchman', 'Pojedynek': 'Duel', 'Strzelec': 'Shooter', 'Do gry!': 'To the game!',
+  'Surowce i chatki': 'Resources and huts', 'Pomocnik': 'Support', 'Poplecznik': 'Henchman', 'Pojedynek': 'Duel', 'Strzelec': 'Shooter', 'Strzelec, lata': 'Shooter, flies', 'Do gry!': 'To the game!',
   'Od Twojej ostatniej tury': 'Since your last turn', 'Do ekwipunku': 'To the equipment', 'Ostatnio:': 'Latest:', 'Nazwa zapisu': 'Name of the save', 'Efekty': 'Effects',
   'Figurki 3D na planszy': '3D figures on the board', 'Zapisano:': 'Saved:', 'Zestaw:': 'Set:', 'W plecaku: {0}': 'In the backpack: {0}', 'Plecak (': 'Backpack (', 'Kamienie milowe': 'Milestones',
   'Artefakt ·': 'Artifact ·', 'Zaatakuj: {0}.': 'Attack: {0}.', 'Normalny': 'Normal', 'Trudny': 'Hard', 'Bardzo trudny': 'Very hard', 'Zapisano: {0}.': 'Saved: {0}.',

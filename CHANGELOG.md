@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Karty jednostek: jednostka, która i lata, i strzela (np. Ćma Pyłowa, Świetlik, Wampir), ma teraz na karcie symbol strzelca zamiast skrzydła. W bitwie trucizna i zwiększony atak mają nowe, malowane medaliony.
 - Mapa świata: znaczniki na polach mają znów kształt wycinka koła, a walkę oznacza nowa ikona mieczy. Portrety nie mają już twardych ramek: od ich brzegu na zewnątrz i do środka rozchodzi się miękka poświata w barwie frakcji, u aktywnego bohatera biała. W oknie przed walką nagroda jest większa i ma ikonę doświadczenia.
 - Okienko „Trwa tura gracza…” to teraz postrzępiony pergamin, taki jak inne okna z pergaminu, a klepsydra jest mniejsza i nie dotyka już jego krawędzi.
 - Mapa świata: znaczki obiektów w górnym rogu pól są dużo większe i czytelne, a przy kopalni, tartaku i źródle widać surowiec, który dają. Koszt ruchu stoi w okrągłym znaczku w dolnym rogu pola, a walkę oznaczają malowane miecze. Aktywny bohater ma miękką, białą poświatę, ramki portretów w barwie frakcji są rozmyte, a pole pod bohaterem nie ma już niebieskiej obwódki.

@@ -185,12 +185,13 @@ function frameFor(unitId: string): FrameLayout {
   return FRAMES[`${def.side}_${kind}`] ?? FRAMES[`dawn_${kind}`];
 }
 
-/** One type per unit: a flyer shows only the wing, a shooter only the bow. */
-function typeIcon(unitId: string): string {
+/** One type per unit: a shooter shows the bow (also when it flies), a flyer that fights in melee the wing. */
+export function unitType(unitId: string): 'ranged' | 'fly' | 'melee' {
   const def = UNITS[unitId];
-  if (def.movement === 'fly') return 'fly';
-  return def.attackType === 'ranged' ? 'ranged' : 'melee';
+  if (def.attackType === 'ranged') return 'ranged';
+  return def.movement === 'fly' ? 'fly' : 'melee';
 }
+const TYPE_TITLE = { ranged: 'Strzelec', fly: 'Latający', melee: 'Walka wręcz' } as const;
 
 const centered = { display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center' as const };
 
@@ -310,9 +311,9 @@ export function UnitCard({ unitId, width = 300, hp, attack, speed, duel = false,
         </div>
 
         <img
-          src={asset(`cards/types/${typeIcon(unitId)}.png`)}
+          src={asset(`cards/types/${unitType(unitId)}.png`)}
           alt=""
-          title={def.movement === 'fly' ? 'Latający' : def.attackType === 'ranged' ? 'Strzelec' : 'Walka wręcz'}
+          title={def.attackType === 'ranged' && def.movement === 'fly' ? 'Strzelec, lata' : TYPE_TITLE[unitType(unitId)]}
           style={{ ...circle(L.type.cx, L.type.cy, L.type.r * 0.78), objectFit: 'contain' }}
         />
 
