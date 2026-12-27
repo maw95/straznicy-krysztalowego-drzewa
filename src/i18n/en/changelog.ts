@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Menu główne: ramka z „Nowa gra” i „Wczytaj grę” ma teraz wysokość swojej zawartości, więc na dużym ekranie nie ma w niej pustego miejsca i widać więcej okładki.":
+    "Main menu: the frame with \"New game\" and \"Load game\" is now only as tall as its content, so a big screen has no empty space in it and shows more of the cover.",
   "Pięć poziomów trudności z nowymi nazwami: Sielanka (królik), Równy bój (wilk), Wyzwanie (niedźwiedź), Udręka (smok) i zupełnie nowe Piekło (diabeł). W Piekle komputer nie popełnia błędów, ma podwójne dochody, więcej skarbów i surowców na start i trzy artefakty, a wygrana daje dwa razy tyle punktów co na Wyzwaniu. Wersja planszowa zostaje przy nazwach z wydrukowanej instrukcji.":
     "Five difficulty levels with new names: Idyll (rabbit), Fair Fight (wolf), Challenge (bear), Torment (dragon) and the brand new Hell (devil). In Hell the computer makes no mistakes, has a double income, more treasures and resources at the start and three artifacts, and a win gives twice as many points as on Challenge. The board edition keeps the names from its printed rulebook.",
   "Potyczka: trudność wybierasz teraz raz, dla wszystkich komputerowych graczy, w kroku „Mapa i trudność”, a nie osobno przy każdym bocie. Przy stole widać wybrany poziom.":
