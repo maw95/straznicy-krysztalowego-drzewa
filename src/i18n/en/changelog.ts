@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Miejsca przy stole (cele „Kryształy do Drzewa” i „Przetrwanie”): każda drużyna ma teraz własną ramkę z tłem i herbem w barwach wybranej frakcji, więc obie kolumny nie zlewają się już w jedną tabelę.":
+    "Seats at the table (the goals “Crystals to the Tree” and “Survival”): each team now has its own frame, with a background and a crest in the colours of the chosen faction, so the two columns no longer blend into one table.",
   "Portrety i karty dowódców Hordy (Wódz Gniewosz, Kapitan Zgrzyt, Szaman Morok) mają teraz ciemniejsze, ogniste barwy, takie same jak bohaterowie i pomocnicy tej frakcji.":
     "The portraits and cards of the Horde commanders (Warchief Gniewosz, Captain Gnash, Shaman Morok) now have darker, fiery colours, the same as the heroes and supports of that faction.",
   "Karta Ogra Żelaznej Pięści: obrazek jest lekko oddalony i przesunięty, więc głowa ogra nie dotyka już górnej krawędzi.":

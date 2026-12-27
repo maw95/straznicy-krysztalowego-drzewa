@@ -1668,9 +1668,21 @@ img[src*='_walls']:not(.settlement-pic) { object-fit: cover !important; border-r
 .seat-add { align-self: center; display: inline-flex; align-items: center; gap: 8px; padding: 6px 20px; font-size: 18px; }
 .seat-add .plus { font-size: 26px; line-height: 1; font-weight: 900; margin-top: -3px; }
 /* Goals with two roles (the crystals, survival): the seats sit in two columns named by what the side does (backlog 94). */
-.role-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
-.role-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.role-col-head { text-align: center; font-size: 19px; }
+/* Each side is a box of its own, in the colour of its faction (--team-tint, from SEAT_TINT): without it the two rows of crests read as one table. */
+.role-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.role-col {
+  position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 0 10px 12px;
+  border-radius: 10px; overflow: hidden; border: 1.5px solid #b88a35; background: rgba(5, 9, 20, 0.62); box-shadow: 0 3px 12px rgba(0, 0, 0, 0.45);
+}
+.role-col::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--team-tint); opacity: 0.5; }
+.role-col-head { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; margin: 0 -10px; padding: 4px 10px; background: var(--team-tint); border-bottom: 1.5px solid #b88a35; }
+.role-col-head .lbl { font-size: 19px; }
+.role-col-head img { width: 36px; height: 36px; object-fit: contain; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5)); }
+/* The seats inside it: a thin line instead of the golden frame, so there is no frame in a frame in a frame. */
+.role-col .seat-row { padding: 8px 9px; box-shadow: 0 0 0 1px rgba(243, 210, 122, 0.28), inset 0 0 18px rgba(0, 0, 0, 0.45); }
+.role-col .seat-name { width: 126px; }
+.role-col .hero-picks .faction-pick span { font-size: 12.5px; }
+@media (max-width: 480px) { .role-col-head .lbl { font-size: 16px; } .role-col .seat-name { width: 150px; } }
 .seat-swap { padding: 2px 10px; font-size: 18px; line-height: 1.2; }
 @media (max-width: 900px) { .role-columns { grid-template-columns: 1fr; } }
 

@@ -127,6 +127,17 @@ const SCREENS: Screen[] = [
   { id: 'kreator-mapa', query: '', go: async (p) => { await wizardTo(p, 'map'); } },
   { id: 'kreator-scenariusz', query: '', go: async (p) => { await wizardTo(p, 'scenario'); } },
   { id: 'kreator-gracze', query: '', go: (p) => wizardTo(p, 'seats') },
+  /** The table of a goal with two roles: a box per team. */
+  { id: 'stol-druzyny', query: '', go: async (p) => {
+    await p.locator('[data-new-game]').click();
+    await p.locator('[data-mode="pvp"]').click();
+    await p.locator('[data-wizard-page="where"] .opt-card').first().click();
+    await p.locator('[data-wizard-page="tier"] .opt-card', { hasText: 'Przygoda' }).click();
+    await p.locator('[data-wizard-page="map"]').waitFor();
+    await p.getByRole('button', { name: 'Dalej →' }).click();
+    await p.locator('[data-role-columns]').waitFor();
+    await p.locator('[data-add-seat="horde"]').click();
+  } },
   { id: 'kreator-zapisy', query: '', go: async (p) => { await p.locator('.opt-card', { hasText: 'Wczytaj grę' }).click(); await p.locator('[data-wizard-page="where"] .opt-card').first().click(); await p.locator('[data-wizard-page="load"]').waitFor(); } },
   { id: 'mapa', query: MAP, go: closeDev },
   { id: 'osada', query: MAP, go: async (p) => { await closeDev(p); await p.locator('[data-enter-settlement]').click(); await p.locator('[data-settlement]').waitFor(); } },

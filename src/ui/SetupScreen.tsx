@@ -652,8 +652,11 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
             {roleGoal ? (
               <div className="role-columns" data-role-columns>
                 {(['dawn', 'horde'] as const).map((side) => (
-                  <div key={side} className="role-col" data-role-col={side}>
-                    <div className="lbl role-col-head">{ROLE_NAMES[roleGoal][side]}</div>
+                  <div key={side} className="role-col" data-role-col={side} style={{ '--team-tint': SEAT_TINT[roleRandom[side] ? 'random' : roleRace[side]] } as React.CSSProperties}>
+                    <div className="role-col-head">
+                      {roleRandom[side] ? <RandomIcon size={34} /> : <img src={asset(`cards/crests/${roleRace[side]}.png`)} alt="" />}
+                      <span className="lbl">{ROLE_NAMES[roleGoal][side]}</span>
+                    </div>
                     <div className="lbl">Frakcja drużyny</div>
                     <FactionPicks
                       randomLast label="Frakcja drużyny" data-role-factions={side} offered={openFactions()} chosen={roleRandom[side] ? 'random' : roleRace[side]}
