@@ -206,10 +206,12 @@ html[data-faction='tides'] .prim:not(.r):not(.b) { background-image: url('/asset
   flex: none;
 }
 .medal-ring > img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
-/* A portrait of a side: no hard rim. A blurred disc of its colour lies behind the picture, whose edge fades into it. */
-.medal-ring.hazy { position: relative; isolation: isolate; padding: 0; background: none; box-shadow: none; }
-.medal-ring.hazy::before { content: ''; position: absolute; z-index: -1; inset: calc(var(--haze) * -0.45); border-radius: 50%; background: color-mix(in srgb, var(--ring) 82%, white); filter: blur(var(--haze)); }
-.medal-ring.hazy > img { -webkit-mask-image: radial-gradient(circle closest-side, #000 78%, transparent 100%); mask-image: radial-gradient(circle closest-side, #000 78%, transparent 100%); }
+/* A portrait of a side (round, or square in .unit-square): no rim, a glow in the side's colour spreads from its edge both outwards and into the picture.
+   `--ring` is the colour, `--s` the size of the portrait, `--mark` an extra shadow on top (the unit whose turn it is). */
+.medal-ring.hazy, .unit-square { --lc: color-mix(in srgb, var(--ring) 80%, white); --glow: calc(var(--s) * 0.126) calc(var(--s) * 0.054); }
+.medal-ring.hazy { position: relative; padding: 0; background: none; box-shadow: none; }
+.medal-ring.hazy > img, .unit-square > img { box-shadow: var(--mark, 0 0 #0000), 0 0 var(--glow) var(--lc); }
+.medal-ring.hazy::after, .unit-square::after { content: ''; position: absolute; inset: -0.5px; border-radius: 50%; pointer-events: none; box-shadow: inset 0 0 var(--glow) color-mix(in srgb, var(--lc) 95%, transparent); }
 
 .hpbar { height: 9px; border-radius: 5px; background: #0a1416; box-shadow: 0 0 0 1px #b88a35; overflow: hidden; }
 .hpbar > div { height: 100%; border-radius: 5px; }
@@ -333,7 +335,7 @@ html[data-faction='tides'] .prim:not(.r):not(.b) { background-image: url('/asset
 .btn:active:not(:disabled) { transform: translateY(1px) scale(0.98); }
 .active-token { animation: pulse-glow 1.6s ease-in-out infinite; }
 .token.active-token { animation-name: pulse-white; }
-.token.active-token .medal-ring.hazy::before { background: #FFFFFF; }
+.token.active-token .medal-ring.hazy { --lc: #FFFFFF; }
 @keyframes pulse-white { 0%, 100% { filter: drop-shadow(0 0 0 rgba(255, 255, 255, 0)); } 50% { filter: drop-shadow(0 0 7px rgba(255, 255, 255, 0.85)); } }
 /* The round limit is near: the track and its remaining sockets pulse. */
 .track-warning { animation: track-warning 1.6s ease-in-out infinite; }
@@ -1594,12 +1596,9 @@ img[src*='_walls']:not(.settlement-pic) { object-fit: cover !important; border-r
 .faction-picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)); gap: 6px 3px; }
 /* Heroes stand under the crests, in columns of the same width. */
 .hero-picks { grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); }
-/* A square portrait of a side: its edge fades into a haze of the side's colour that lies behind it (as in .medal-ring.hazy). */
-.unit-square { position: relative; isolation: isolate; display: inline-block; vertical-align: top; line-height: 0; }
-.unit-square::before { content: ''; position: absolute; z-index: -1; inset: -2px; border-radius: 11px; background: color-mix(in srgb, var(--ring) 82%, white); filter: blur(4px); }
-.unit-square > img { width: 100%; height: 100%; border-radius: 9px; object-fit: cover; filter: none; --fade: 7%;
-  -webkit-mask: linear-gradient(90deg, transparent, #000 var(--fade) calc(100% - var(--fade)), transparent), linear-gradient(transparent, #000 var(--fade) calc(100% - var(--fade)), transparent); -webkit-mask-composite: source-in;
-  mask: linear-gradient(90deg, transparent, #000 var(--fade) calc(100% - var(--fade)), transparent), linear-gradient(transparent, #000 var(--fade) calc(100% - var(--fade)), transparent); mask-composite: intersect; }
+.unit-square { --s: 60px; position: relative; display: inline-block; vertical-align: top; line-height: 0; }
+.unit-square > img { width: 100%; height: 100%; border-radius: 9px; object-fit: cover; }
+.unit-square::after { border-radius: 9px; }
 .faction-pick .unit-square > img { filter: none; }
 .faction-pick:disabled { opacity: 0.4; cursor: default; }
 .hero-picks .faction-pick.on:disabled { opacity: 1; }

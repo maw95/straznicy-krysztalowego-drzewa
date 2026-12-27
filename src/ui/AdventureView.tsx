@@ -524,7 +524,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
                       className={`token ${isActive ? 'active-token' : ''}`}
                       style={{ position: 'absolute', left: p.x + W / 2 - tokenSize / 2 + spread, top: p.y + H * 0.45 - tokenSize / 2 - (stacked ? (i % 2) * H * 0.12 : 0), zIndex: isActive ? 8 : 7, pointerEvents: 'none' }}
                     >
-                      <Portrait unitId={h.id} size={tokenSize} ring={FACTION_RING[raceOf(state, h.faction)]} glow={isActive ? '0 0 5px 3px rgba(255,255,255,0.85), 0 0 16px 7px rgba(255,255,255,0.5)' : '0 0 0 1.5px #1E1204, 0 8px 14px rgba(0,0,0,0.7)'} title={UNITS[h.id].name} />
+                      <Portrait unitId={h.id} size={tokenSize} ring={FACTION_RING[raceOf(state, h.faction)]} title={UNITS[h.id].name} />
                       {h.crystals.length > 0 && (
                         <div style={{ position: 'absolute', right: -6, top: -6 }}>
                           <Medal fill="mBlue" glyph="gCrystal" size={W * 0.24} />
