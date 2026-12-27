@@ -1,4 +1,5 @@
 // Pieces of the game setup shared by the local setup screen and the online room: level names and hints,
+import type { ReactNode } from 'react';
 // explanations, the faction tint of a seat, labelled rows, the option buttons and the heroes of a fresh table.
 
 import { FACTION_HEROES, FACTION_NAMES, heroPool, MAP_VARIANTS, UNITS, type FactionId, type TeamId, type MapSize } from '../engine/data';
@@ -269,26 +270,40 @@ export function RandomIcon({ size }: { size?: number }) {
   return <img src={asset('ui/losowy.webp')} alt="" className="random-mark" style={size ? { width: size, height: size } : undefined} />;
 }
 
+/** A part of a seat with a small heading that says what is chosen there. */
+export function SeatPart({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className="seat-part">
+      <div className="lbl">{title}</div>
+      {children}
+    </div>
+  );
+}
+
 /** The faction choice of the setup screens: a row of big crests with their names; the question mark (where there is a draw) comes first. */
-export function FactionPicks({ offered, chosen, label, onPick, onRandom, tip, ...data }: {
+export function FactionPicks({ offered, chosen, label, onPick, onRandom, randomLast = false, tip, ...data }: {
   offered: readonly FactionId[]; chosen: FactionId | 'random'; label: string; onPick: (f: FactionId) => void; onRandom?: () => void;
+  /** The question mark in a line of its own below the crests (the narrow columns of the two-role goals: five crests, five crests, random). */
+  randomLast?: boolean;
   /** What the question mark does. */
   tip?: string; [data: `data-${string}`]: string | number;
 }) {
-  return (
-    <div className="faction-picks" role="group" aria-label={label} {...data}>
-      {onRandom && (
+  const random = onRandom && (
         <button className={`faction-pick ${chosen === 'random' ? 'on' : ''}`} aria-label="Losowa frakcja" aria-pressed={chosen === 'random'} data-faction="random" title={tip} onClick={onRandom}>
           <RandomIcon />
           <span>Losowa</span>
         </button>
-      )}
+  );
+  return (
+    <div className={`faction-picks${randomLast ? ' random-last' : ''}`} role="group" aria-label={label} {...data}>
+      {!randomLast && random}
       {offered.map((f) => (
         <button key={f} className={`faction-pick ${chosen === f ? 'on' : ''}`} aria-label={`Frakcja: ${FACTION_NAMES[f]}`} aria-pressed={chosen === f} data-faction={f} {...details(() => <FactionDetails race={f} />)} onClick={() => onPick(f)}>
           <img src={asset(`cards/crests/${f}.png`)} alt="" />
           <span>{FACTION_NAMES[f]}</span>
         </button>
       ))}
+      {randomLast && random}
     </div>
   );
 }

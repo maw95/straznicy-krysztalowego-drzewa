@@ -11,7 +11,7 @@ import { Logo, useCoverArt } from './Logo';
 import { asset, FACTION_RING, Frame, Portrait, Ribbon, GameButton } from './common';
 import { AccountDialog } from './AccountDialog';
 import { BotLevelPicker } from './BotLevelPicker';
-import { BOARD_LEVELS, choice, FactionPicks, LEVELS, openFactions, ROLE_NAMES, SEAT_TINT, SHAPE_NAMES, Tip } from './setupShared';
+import { BOARD_LEVELS, choice, FactionPicks, LEVELS, openFactions, ROLE_NAMES, SEAT_TINT, SeatPart, SHAPE_NAMES, Tip } from './setupShared';
 import { NewGameWizard } from './NewGameWizard';
 import { type Mode } from '../engine/types';
 
@@ -468,11 +468,13 @@ function RoomLobby({ session, room, me, online }: { session: OnlineSession; room
                 <span className="seat-crest"><img src={asset(`cards/crests/${s.faction}.png`)} alt="" title={FACTION_NAMES[s.faction]} style={{ width: 46, height: 46, objectFit: 'contain', filter: 'drop-shadow(0 3px 3px rgba(0,0,0,0.5))' }} /></span>
                 {roleGoal && (seatRoles[i] === 'dawn' || seatRoles[i] === 'horde') && <b className="lbl" data-seat-role={seatRoles[i]} style={{ minWidth: 130 }}>{ROLE_NAMES[roleGoal][seatRoles[i] as 'dawn' | 'horde']}</b>}
                 {edit ? (
+                  <label className="seat-field"><span className="lbl">Kto gra</span>
                   <select value={s.bot ? 'bot' : 'human'} aria-label="Kto gra" onChange={(e) => updateSeat(i, { bot: e.target.value === 'bot' })}>
                     <option value="human">Człowiek</option>
-                    <option value="bot">Bot</option>
+                    <option value="bot">Komputer (bot)</option>
                   </select>
-                ) : s.bot && <i style={{ color: 'var(--muted)' }}>Bot</i>}
+                  </label>
+                ) : s.bot && <i style={{ color: 'var(--muted)' }}>Komputer (bot)</i>}
                 <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 10, fontSize: 18 }}>
                   {s.bot ? null : s.player ? (
                     <>
@@ -484,10 +486,11 @@ function RoomLobby({ session, room, me, online }: { session: OnlineSession; room
                   )}
                 </div>
               </div>
-              {s.bot && room.mode === 'pvp' && room.digital && <BotLevelPicker value={s.botLevel} seat={i} onChange={edit ? (botLevel) => updateSeat(i, { botLevel }) : undefined} />}
+              {s.bot && room.mode === 'pvp' && room.digital && <SeatPart title="Poziom trudności"><BotLevelPicker value={s.botLevel} seat={i} onChange={edit ? (botLevel) => updateSeat(i, { botLevel }) : undefined} /></SeatPart>}
               {pickable && (
-                <FactionPicks label="Frakcja" data-seat-factions={i} offered={offered} chosen={s.faction as FactionId} onPick={pickFaction} />
+                <SeatPart title="Frakcja"><FactionPicks label="Frakcja" data-seat-factions={i} offered={offered} chosen={s.faction as FactionId} onPick={pickFaction} /></SeatPart>
               )}
+              <SeatPart title="Bohater">
               <div className="seat-picks" role="group" aria-label="Bohater" data-seat-heroes={i}>
                 {(edit ? heroPool(s.faction, room.mode === 'pvp' && room.digital ? MAX_PVP_PLAYERS : room.seats.length) : [s.heroId]).map((h) => (
                   <button key={h} className="btn" title={UNITS[h].name} aria-label={`Bohater: ${UNITS[h].name}`} disabled={!edit || takenBy(h, i)} onClick={() => updateSeat(i, { heroId: h })} style={{ background: 'none', border: 0, padding: 0 }}>
@@ -496,6 +499,7 @@ function RoomLobby({ session, room, me, online }: { session: OnlineSession; room
                 ))}
                 <div style={{ fontWeight: 700, color: '#F3D27A', marginLeft: 6 }}>{UNITS[s.heroId].name}</div>
               </div>
+              </SeatPart>
             </div>
           );
         })}

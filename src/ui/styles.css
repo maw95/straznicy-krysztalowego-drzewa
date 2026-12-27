@@ -1508,6 +1508,15 @@ img[src*='_walls']:not(.settlement-pic) { object-fit: cover !important; border-r
 /* Seats of the local table: the faction and hero choices are rows of icons (a golden question mark = random), a seat is removed with a small cross. */
 .seat-row { padding: 8px 12px; display: flex; flex-direction: column; gap: 8px; }
 .seat-head { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+/* What is chosen where: small headings over the fields of a seat and over its difficulty, faction and hero. */
+.seat-field { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+.seat-name { width: 150px; }
+.role-col .seat-head { gap: 8px; }
+.role-col .seat-swap { align-self: flex-end; width: auto; padding: 4px 11px; font-size: 14px; white-space: nowrap; margin-bottom: 3px; }
+.seat-field .lbl, .seat-part .lbl { font-size: 12px; letter-spacing: 0.1em; }
+.seat-check { display: flex; align-items: center; gap: 7px; min-height: 34px; font-size: 16px; }
+.seat-part { display: flex; flex-direction: column; gap: 3px; }
+.seat-part + .seat-part { border-top: 1px solid rgba(243, 210, 122, 0.2); padding-top: 7px; }
 .seat-picks { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 .pick-btn { position: relative; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(0, 0, 0, 0.28); cursor: pointer; opacity: 0.72; transition: opacity 0.15s, transform 0.15s, box-shadow 0.15s; }
 .pick-btn img { width: 36px; height: 36px; object-fit: contain; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.55)); }
@@ -1517,10 +1526,12 @@ img[src*='_walls']:not(.settlement-pic) { object-fit: cover !important; border-r
 .random-mark { display: block; object-fit: contain; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.55)); }
 /* The choice of a faction: big crests with their names, as many in a row as fit. */
 .faction-picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)); gap: 6px 3px; }
-.role-col .faction-picks { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.role-col .faction-picks { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.random-last .faction-pick[data-faction='random'] { grid-column: 1 / -1; justify-self: center; flex-direction: row; gap: 8px; padding: 3px 20px 3px 12px; }
+.role-col .random-last .faction-pick[data-faction='random'] img { width: 44px; height: 44px; }
 .role-col .faction-pick img { width: 54px; height: 54px; }
 .role-col .faction-pick span { font-size: 13px; }
-@media (max-width: 1100px) { .faction-picks { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+@media (max-width: 1100px) { .faction-picks:not(.random-last) { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 .faction-pick { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; padding: 5px 2px 6px; border: 0; border-radius: 10px; background: transparent; color: #E9DDBC; cursor: pointer; opacity: 0.8; transition: opacity 0.15s, background 0.15s, box-shadow 0.15s; }
 .faction-pick img { width: 62px; height: 62px; object-fit: contain; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.55)); transition: transform 0.15s; }
 .faction-pick span { font-size: 13.5px; line-height: 1.1; font-weight: 700; text-align: center; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8); text-wrap: balance; }

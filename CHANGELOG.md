@@ -7,6 +7,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 ## W przygotowaniu
 
 - Barwy frakcji łatwiej odróżnić: Dzikie Stado jest skórzanobrązowe, Pustynne Cesarstwo jasnozłote, Żelazny Klan ma trochę ciemniejszą stal, a karty Dworu Wiecznego Szronu są jaśniejsze.
+- Miejsca przy stole: każde pole ma podpis (nazwa gracza, kto gra, poziom trudności, frakcja, bohater), „Dziecko” nazywa się teraz „Ułatwienia dla dziecka” i mówi, co daje. W Kryształach i Przetrwaniu herby stoją po pięć w rzędzie, a losowa frakcja pod nimi.
 - Menu: tytuły kafelków (Nowa gra, Wczytaj grę, tryby, poziomy, mapy), „Twoje partie” i nagłówki wyborów są zapisane ozdobnym pismem. Na telefonie trzymanym pionowo kafelki pierwszej strony są niższe i mieszczą się w ramce.
 - Wybór frakcji: większe herby z nazwami pod spodem, a losową frakcję i losowego bohatera oznacza ozdobny złoty znak zapytania zamiast kostki. Panel po prawej pokazuje nazwę i opis frakcji, jej dowódców i pomocników oraz kartę tego, kogo wskażesz.
 - Cele Kryształy do Drzewa i Przetrwanie: frakcję każdej drużyny można zostawić losowi. Cała drużyna dostaje tę samą, zawsze inną niż przeciwnicy.

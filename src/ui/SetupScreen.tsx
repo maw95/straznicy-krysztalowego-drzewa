@@ -27,7 +27,7 @@ import { autoFullscreen, fullscreenSupported, setAutoFullscreen } from './fullsc
 import { withTransition } from './motion';
 import { details } from './details';
 import { BotLevelPicker } from './BotLevelPicker';
-import { CrossIcon, defaultHeroes, FactionDetails, FactionPanel, FactionPicks, drawRoles, openFactions, RandomIcon, resolveRandomSeats, ROLE_NAMES, SEAT_TINT, supportsOf, Tip, TIPS, type SeatDraft } from './setupShared';
+import { CrossIcon, defaultHeroes, FactionDetails, FactionPanel, FactionPicks, drawRoles, openFactions, RandomIcon, resolveRandomSeats, ROLE_NAMES, SEAT_TINT, SeatPart, supportsOf, Tip, TIPS, type SeatDraft } from './setupShared';
 import { NewGameWizard } from './NewGameWizard';
 import { deleteNamedSave, listNamedSaves, type NamedSave } from './saves';
 import { readRun } from './expeditionRun';
@@ -339,20 +339,26 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
           <span className="seat-crest">
             {s.randomRace ? <RandomIcon size={44} /> : <img src={asset(`cards/crests/${raceAt(s)}.png`)} alt="" title={FACTION_NAMES[raceAt(s)]} onClick={() => crestClick(raceAt(s), i)} {...details(() => <FactionDetails race={raceAt(s)} />)} style={{ width: 46, height: 46, objectFit: 'contain', filter: 'drop-shadow(0 3px 3px rgba(0,0,0,0.5))' }} />}
           </span>
-          <input type="text" maxLength={PLAYER_NAME_MAX} value={s.name} onChange={(e) => update(i, { name: e.target.value })} style={{ width: 150 }} aria-label="Imię gracza" />
-          <select value={s.controller} aria-label="Kto gra" onChange={(e) => update(i, { controller: e.target.value as Controller })}>
-            <option value="human">Człowiek</option>
-            <option value="bot">Bot</option>
-          </select>
+          <label className="seat-field"><span className="lbl">Nazwa gracza</span>
+            <input type="text" maxLength={PLAYER_NAME_MAX} value={s.name} onChange={(e) => update(i, { name: e.target.value })} className="seat-name" aria-label="Imię gracza" />
+          </label>
+          <label className="seat-field"><span className="lbl">Kto gra</span>
+            <select value={s.controller} aria-label="Kto gra" onChange={(e) => update(i, { controller: e.target.value as Controller })}>
+              <option value="human">Człowiek</option>
+              <option value="bot">Komputer (bot)</option>
+            </select>
+          </label>
+          {digital && mode === 'pvp' && s.controller === 'human' && (
+            <div className="seat-field" title="Tryb rodzinny: bohater dziecka ma więcej życia i ruchu, a na ekranie jest przycisk Podpowiedź. Na poziomach Osada i Księstwo gospodarką dziecka zajmuje się autopilot, a gdy tą samą frakcją gra też dorosły, zarządza nią dorosły."><span className="lbl">Ułatwienia dla dziecka</span>
+              <label className="seat-check">
+                <input type="checkbox" checked={Boolean(s.child)} aria-label="Ułatwienia dla dziecka" onChange={(e) => update(i, { child: e.target.checked })} /> Więcej życia i ruchu, podpowiedzi
+              </label>
+            </div>
+          )}
           {roleGoal && (
             <Tip text={`Przejdź do drużyny: ${ROLE_NAMES[roleGoal][s.faction === 'dawn' ? 'horde' : 'dawn']}`}>
-              <button className="btn plate parch seat-swap" aria-label="Przejdź do drugiej drużyny" data-swap-seat={i} onClick={() => swapRole(i)}>⇄</button>
+              <button className="btn plate parch seat-swap" aria-label="Przejdź do drugiej drużyny" data-swap-seat={i} onClick={() => swapRole(i)}>⇄ Zmień drużynę</button>
             </Tip>
-          )}
-          {digital && mode === 'pvp' && s.controller === 'human' && (
-            <label title="Tryb rodzinny: bohater dziecka ma więcej życia i ruchu, a na ekranie jest przycisk Podpowiedź. Na poziomach Osada i Księstwo gospodarką dziecka zajmuje się autopilot, a gdy tą samą frakcją gra też dorosły, zarządza nią dorosły.">
-              <input type="checkbox" checked={Boolean(s.child)} aria-label="Dziecko" onChange={(e) => update(i, { child: e.target.checked })} /> Dziecko
-            </label>
           )}
           {i > 0 && seats.length > minSeats && (
             <Tip text="Usuń gracza">
@@ -360,14 +366,17 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
             </Tip>
           )}
         </div>
-        {levelsAtBots && s.controller === 'bot' && <BotLevelPicker value={s.botLevel} seat={i} onChange={(botLevel) => update(i, { botLevel })} />}
+        {levelsAtBots && s.controller === 'bot' && <SeatPart title="Poziom trudności"><BotLevelPicker value={s.botLevel} seat={i} onChange={(botLevel) => update(i, { botLevel })} /></SeatPart>}
         {((mode === 'pvp' && !roleGoal) || (arena && digital)) && (
+          <SeatPart title="Frakcja">
           <FactionPicks
             label="Frakcja" data-seat-factions={i} offered={offered} chosen={s.randomRace ? 'random' : raceAt(s)}
             onPick={(f) => { pickRace(i, f); setPreview(FACTION_HEROES[f][0]); }}
             onRandom={() => update(i, { randomRace: true, randomHero: true })} tip="Losowa frakcja (i bohater): wylosuję ją przy starcie gry"
           />
+          </SeatPart>
         )}
+        <SeatPart title="Bohater">
         <div className="seat-picks" role="group" aria-label="Bohater" data-seat-heroes={i}>
           <Tip text="Losowy bohater: wylosuję go przy starcie gry">
             <button className={`pick-btn ${s.randomHero ? 'on' : ''}`} aria-label="Losowy bohater" aria-pressed={Boolean(s.randomHero)} data-hero="random" disabled={Boolean(s.randomRace)} onClick={() => update(i, { randomHero: true })} style={s.randomRace ? { opacity: 1 } : undefined}><RandomIcon size={36} /></button>
@@ -379,6 +388,7 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
           ))}
           <div style={{ fontWeight: 700, color: '#F3D27A', marginLeft: 6 }}>{s.randomRace ? 'Losowa frakcja i bohater' : s.randomHero ? 'Losowy bohater' : UNITS[s.heroId].name}</div>
         </div>
+        </SeatPart>
       </div>
   );
   /** Nobody has finished a game in this browser yet: the training comes first on the menu. */
@@ -626,10 +636,12 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
                 {(['dawn', 'horde'] as const).map((side) => (
                   <div key={side} className="role-col" data-role-col={side}>
                     <div className="lbl role-col-head">{ROLE_NAMES[roleGoal][side]}</div>
+                    <div className="lbl">Frakcja drużyny</div>
                     <FactionPicks
-                      label="Frakcja drużyny" data-role-factions={side} offered={openFactions()} chosen={roleRandom[side] ? 'random' : roleRace[side]}
+                      randomLast label="Frakcja drużyny" data-role-factions={side} offered={openFactions()} chosen={roleRandom[side] ? 'random' : roleRace[side]}
                       onPick={(f) => pickRoleRace(side, f)} onRandom={() => drawRole(side)} tip="Losowa frakcja drużyny (i bohaterowie): wylosuję ją przy starcie gry"
                     />
+                    <div className="lbl">Gracze</div>
                     {seats.map((s, i) => ((s.faction === 'horde' ? 'horde' : 'dawn') === side ? seatRow(s, i) : null))}
                     {seats.length < maxSeats && (
                       <button className="btn plate parch seat-add" data-add-seat={side} onClick={() => addSeat(side)}><span className="plus">+</span> Dodaj gracza</button>
