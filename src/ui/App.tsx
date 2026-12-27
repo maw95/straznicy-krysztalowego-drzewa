@@ -1419,7 +1419,8 @@ function GameOver({ state, online, rankingNote, onNew, onLog }: { state: GameSta
   );
 }
 
-const LOG_ICON: Record<LogEntry['kind'], [string, string]> = {
+/** The seal of each kind of entry; a new round has the painted hourglass instead. */
+const LOG_ICON: Record<Exclude<LogEntry['kind'], 'round'>, [string, string]> = {
   info: ['mBrown', 'gScroll'],
   move: ['mBrown', 'gBoot'],
   battle: ['mRed', 'gSwords'],
@@ -1427,7 +1428,6 @@ const LOG_ICON: Record<LogEntry['kind'], [string, string]> = {
   death: ['mPurple', 'gHelm'],
   item: ['mBrown', 'gChest'],
   crystal: ['mBlue', 'gCrystal'],
-  round: ['mGreen', 'gHourglass'],
   victory: ['mGreen', 'gFlag'],
   ability: ['mPurple', 'gStar'],
 };
@@ -1446,7 +1446,7 @@ function LogDialog({ entries }: { entries: LogEntry[] }) {
         <div className="scroll" style={{ flex: 1 }}>
           {entries.map((l, i) => (
             <div key={i} className={`log-line ${l.kind}`} style={{ display: 'flex', alignItems: 'flex-start', gap: 8, padding: '2px 0' }}>
-              <Medal fill={LOG_ICON[l.kind][0]} glyph={LOG_ICON[l.kind][1]} size={20} />
+              {l.kind === 'round' ? <img src={asset('ikony/przyciski/klepsydra.webp')} alt="" width={20} height={20} style={{ flex: 'none', objectFit: 'contain' }} /> : <Medal fill={LOG_ICON[l.kind][0]} glyph={LOG_ICON[l.kind][1]} size={20} />}
               <span style={{ color: 'var(--muted)', flex: 'none' }}>[{l.round}]</span>
               <span><StatText text={l.text} /></span>
             </div>

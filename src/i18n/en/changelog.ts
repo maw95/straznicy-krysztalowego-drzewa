@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Malowana klepsydra zastąpiła starą ikonę także na przycisku „Koniec” w bitwie i w dzienniku.":
+    "The painted hourglass has replaced the old icon on the “End” button in battle and in the log too.",
   "Telefon: przy wyborze bohatera przy stole portrety i imiona nie nachodzą już na siebie. W rankingu online przycisk „Arena 6 na 6” wygląda tak jak pozostałe.":
     "Phone: when you choose a hero at the table, the portraits and names no longer overlap. In the online ranking the \"6 v 6 arena\" button looks like the others.",
   "Mapa świata: dolny pasek jest prostszy: zniknęły z niego cel, runda i „Tura: Gracz 1”, które powtarzały to, co widać obok, a złoto i surowce stoją teraz po lewej. Gdy ruszają się boty, pasek mówi, który. Na telefonie cel i runda zostały i mają nowe, malowane ikony.":

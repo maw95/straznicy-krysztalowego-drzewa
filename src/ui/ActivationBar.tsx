@@ -4,7 +4,7 @@ import { abilityTextFor, FACTION_NAMES, scaleText, supportTier, UNITS, type Team
 import { FACTION_MECHANICS } from '../engine/empire';
 import { abilityOf, CELL_ABILITIES, livingUnits, unitSpeed, UNTARGETED_ABILITIES } from '../engine/battle';
 import { isDigital, type Action, type BattleState, type BattleUnit, type GameState } from '../engine/types';
-import { abilityArt, asset, Frame, Medal, Modal, Portrait, sideRing, GameButton } from './common';
+import { abilityArt, asset, Frame, Modal, Portrait, sideRing, GameButton } from './common';
 import { statusList, StatusBadge } from './battleStatus';
 import { riseChoices } from '../engine/primitives';
 import { spriteIdOf } from './sprites';
@@ -173,7 +173,7 @@ export function ActivationBar({ state, active, hint, myTurn, deploySide, placing
             <button className="btn plate parch act-btn" data-auto-cell style={{ width: 96, height: 74, fontSize: 13 }} title="Zdolność działa na polu: wskaż je na arenie albo wybierz najlepsze pole za mnie." onClick={() => onAction({ type: 'battleAbility' })}>Najlepsze pole</button>
           )}
           <button className="btn prim act-btn" style={{ width: 96, height: 74, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 2, fontSize: 15 }} onClick={() => { reset(); onAction({ type: 'endActivation' }); }}>
-            <Medal fill="mGreen" glyph="gHourglass" size={30} />
+            <img src={asset('ikony/przyciski/klepsydra.webp')} alt="" width={32} height={32} style={{ flex: 'none', objectFit: 'contain' }} />
             {act!.hop ? 'Pomiń' : 'Koniec'}
           </button>
         </div>

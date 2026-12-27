@@ -98,7 +98,6 @@ export const SVG_DEFS = `<linearGradient id="goldV" x1="0" y1="0" x2="0" y2="1">
 <radialGradient id="mBlue" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stop-color="#3A78B8"/><stop offset="1" stop-color="#0C2442"/></radialGradient>
 <radialGradient id="mRed" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stop-color="#B0302E"/><stop offset="1" stop-color="#4A0A0C"/></radialGradient>
 <radialGradient id="mPurple" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stop-color="#6A4A8E"/><stop offset="1" stop-color="#24133A"/></radialGradient>
-<g id="gHourglass"><path d="M13 9h14M13 31h14M14.5 9c0 6 11 6 11 11s-11 5-11 11M25.5 9c0 6-11 6-11 11s11 5 11 11" fill="none" stroke="#F6EBD0" stroke-width="2.2" stroke-linecap="round"/><path d="M16.5 28.5c1-2.5 6-2.5 7 0z" fill="#F2C860"/></g>
 <g id="gChest"><path d="M10 19h20v11H10z" fill="#F6EBD0"/><path d="M10 19c0-5 4.5-8 10-8s10 3 10 8z" fill="#E9D7AE"/><path d="M10 19h20" stroke="#4A2A10" stroke-width="1.4"/><rect x="18" y="17" width="4" height="6" rx="1" fill="#C99A3C" stroke="#4A2A10" stroke-width="0.8"/></g>
 <g id="gFlag"><path d="M13 31V9" stroke="#F6EBD0" stroke-width="2.4" stroke-linecap="round"/><path d="M14 10h14l-4 5 4 5H14z" fill="#F6EBD0"/></g>
 <g id="gScroll"><path d="M12 11h14a3 3 0 0 1 0 6v13a3 3 0 0 1-3 3H11a3 3 0 0 1 0-6V14a3 3 0 0 1 1-3z" fill="#F6EBD0"/><path d="M15 18h8M15 22h8M15 26h6" stroke="#6A4A2A" stroke-width="1.4" stroke-linecap="round"/></g>
