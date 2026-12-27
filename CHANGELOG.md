@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Ekspedycja: wybór frakcji i bohatera wygląda teraz tak jak miejsca przy stole. Wybierasz herb, potem portret, a obok widzisz frakcję, jej pomocników oraz kartę i opis bohatera. Nad wyborem jest szlak ośmiu etapów, a wyprawa dnia ma własne miejsce z rankingiem.
 - Okładka jest teraz namalowana w jednym stylu: wszystkie postacie mają te same, widoczne pociągnięcia pędzla, trochę delikatniejsze niż na początku.
 - Areny bitew: przeszkody wszystkich frakcji dokładniej zakrywają pola, które blokują. Mury i inne przeszkody ustawione po skosie leżą teraz wzdłuż swoich pól, a niskie skały, wydmy i zaspy wypełniają całe pole.
 - Okładka: Pegaz ma dwa skrzydła, Nimfa nie trzyma już laski Elfa Druida, Gryf nie ma ciemnych kropek, a postacie Hordy są wyraźne, z porządnie namalowanymi rękami, futrem i zbroją.

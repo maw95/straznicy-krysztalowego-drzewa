@@ -11,11 +11,16 @@ for (const view of ['desktop', 'telefon'] as const) {
     await p.locator('[data-new-game]').click();
     await p.locator('[data-expedition-open]').click();
     await p.locator('[data-expedition-heroes]').waitFor();
-    const rows = await p.locator('[data-expedition-faction]').evaluateAll((els) => els.map((e) => `${e.getAttribute('data-expedition-faction')}: ${e.querySelectorAll('[data-hero]').length}`));
+    const rows: string[] = [];
+    for (const f of await p.locator('[data-expedition-factions] [data-faction]').evaluateAll((els) => els.map((e) => e.getAttribute('data-faction')!))) {
+      await p.locator(`[data-expedition-factions] [data-faction="${f}"]`).click();
+      rows.push(`${f}: ${await p.locator('[data-expedition-heroes] [data-hero]').count()}`);
+    }
     console.log(view, 'rows:', rows.join(', '));
-    console.log(view, 'intro:', (await p.locator('[data-expedition] .slate div').first().innerText()).slice(0, 220));
+    console.log(view, 'intro:', (await p.locator('[data-expedition] .exp-intro').innerText()).slice(0, 220));
     await p.screenshot({ path: `.tmp/ekspedycja-wybor-${view}.png` });
-    await p.locator('[data-hero="ironThane"]').click();
+    await p.locator('[data-expedition-factions] [data-faction="clans"]').click();
+    await p.locator('[data-expedition-heroes] [data-hero="ironThane"]').click();
     await p.locator('[data-expedition-new]').click();
     await p.locator('[data-expedition-run]').waitFor();
     console.log(view, 'run page:', (await p.locator('[data-expedition-run]').innerText()).replace(/\n+/g, ' | ').slice(0, 260));

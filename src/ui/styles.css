@@ -1806,7 +1806,7 @@ html.no-motion .unfold { transition: none; }
 .campaign-hall-empty { margin: 0; font-size: 14px; color: var(--muted); font-style: italic; }
 .campaign-level { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
 /* The campaign pages: the frame stays in the window and its inside scrolls; the story stays beside the list of scenarios. */
-[data-campaigns], [data-campaign]:not(button), [data-expedition], [data-expedition-run], [data-trainings] { position: relative; flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; }
+[data-campaigns], [data-campaign]:not(button), [data-expedition-run], [data-trainings] { position: relative; flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; }
 .campaign-side { padding: 12px 14px; min-width: 0; }
 @media (min-width: 901px) and (min-height: 561px) { .campaign-side { position: sticky; top: 0; } }
 .campaign-about, .campaign-orders { display: flex; flex-direction: column; gap: 9px; }
@@ -1890,13 +1890,40 @@ html.no-motion .unfold { transition: none; }
 .side-adv .side-scroll[data-more]::after { content: '▼'; position: sticky; bottom: -2px; flex: none; margin-top: -30px; align-self: center; z-index: 2; color: #F3D27A; font-size: 17px; text-shadow: 0 1px 3px #000, 0 0 8px #000; pointer-events: none; }
 .settlement-more { align-self: flex-start; padding: 2px 8px; border: 0; background: none; color: #F3D27A; font: inherit; font-size: 15px; font-weight: 700; text-decoration: underline dotted; cursor: pointer; text-shadow: inherit; }
 
-/* Expedition: the heroes of the run's choice in rows by faction; on a phone the faction's name stands over its row and the buttons are small. */
-.exp-faction-label { min-width: 215px; display: flex; align-items: center; justify-content: flex-end; gap: 8px; color: #F6EBD0; text-shadow: 0 1px 2px #000; }
-.exp-faction-label img { width: 30px; height: 30px; object-fit: contain; }
-.exp-hero { padding: 4px 12px; }
-@media (max-width: 900px), (max-height: 560px) and (max-width: 1100px) {
-  .exp-faction-label { flex-basis: 100%; min-width: 0; justify-content: center; }
-  .exp-hero { flex: 0 0 30% !important; flex-direction: column; padding: 4px 2px; font-size: 12px; line-height: 1.15; gap: 2px !important; min-width: 0 !important; }
+/* Expedition: the choice of the hero looks like the seats at the table (faction, hero, the two windows on the right); above it the road of eight stages. */
+.exp-main { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+/* Three or four heroes: columns wide enough for their names. */
+.exp-choice .hero-picks { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
+.exp-intro { text-align: center; text-wrap: pretty; font-size: 16.5px; line-height: 1.35; color: #E9DDBC; }
+.exp-trail { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.exp-trail li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 5px; color: #CFC2A2; }
+/* The road itself: a golden thread from one medal to the next. */
+.exp-trail li + li::before { content: ''; position: absolute; top: 21px; right: calc(50% + 24px); width: calc(100% - 48px); height: 2px; background: linear-gradient(90deg, rgba(243, 210, 122, 0.2), rgba(243, 210, 122, 0.65), rgba(243, 210, 122, 0.2)); }
+.exp-trail i { display: grid; place-items: center; box-sizing: border-box; width: 44px; height: 44px; border-radius: 50%; border: 2px solid #8A6A2E; background: radial-gradient(circle at 50% 35%, #23474A, #0B1C1F); box-shadow: 0 0 0 1.5px #1E1204, 0 3px 6px rgba(0, 0, 0, 0.55); font-family: var(--title); font-style: normal; font-size: 21px; line-height: 1; color: #E9DDBC; }
+.exp-trail i img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.exp-trail span { font-size: 13.5px; line-height: 1.1; font-weight: 700; text-align: center; text-wrap: balance; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8); }
+.exp-trail .done { color: #F7DE9C; }
+.exp-trail .done i { border-color: #F3C842; background: radial-gradient(circle at 50% 35%, #A9771F, #4A2E08); color: #FFF1D0; box-shadow: 0 0 0 1.5px #1E1204, 0 0 10px 2px rgba(243, 200, 66, 0.45); }
+.exp-trail .boss { color: #F3D27A; }
+.exp-trail .boss i { border-color: #F3C842; }
+.exp-profile { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 26px; font-size: 16px; color: #CFC2A2; }
+.exp-profile b { color: #F3D27A; }
+.exp-buttons { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 14px; }
+.exp-daily { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; padding: 10px 16px; font-size: 15px; line-height: 1.25; }
+.exp-daily-about { flex: 1 1 260px; display: flex; flex-direction: column; gap: 2px; color: #E9DDBC; }
+.exp-daily-title { font-family: var(--title); font-size: 20px; font-weight: 400; color: #F3D27A; }
+.exp-daily-board, .exp-daily-note { flex: 1 1 100%; }
+.exp-daily-note { font-size: 14px; font-style: italic; color: var(--muted); }
+.exp-daily-rows { columns: 260px; column-gap: 24px; }
+.exp-daily-rows > div { break-inside: avoid; overflow-wrap: anywhere; }
+@media (max-width: 1100px) {
+  .exp-choice .faction-picks { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .exp-choice .hero-picks { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .exp-trail { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 10px; }
+  .exp-trail li:nth-child(5)::before { display: none; }
+  .exp-choice .faction-pick span { font-size: 12px; }
 }
 
 /* Titles in the letters of the world map. */

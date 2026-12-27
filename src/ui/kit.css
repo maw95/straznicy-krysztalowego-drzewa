@@ -61,7 +61,7 @@
 .btn:is(.prim, .plate) { border: 2px solid #b88a35; border-radius: 26px; font-family: var(--title); font-weight: 400; line-height: 1.15; box-shadow: 0 0 0 1px #1e1204, inset 0 0 0 1px #1e1204, inset 0 0 12px rgba(0, 0, 0, 0.42), 0 4px 6px 1px rgba(0, 0, 0, 0.36); transition: filter 0.12s, transform 0.12s; }
 .btn.plate { box-shadow: 0 0 0 1px #1e1204, inset 0 0 0 1px #1e1204, inset 0 0 14px rgba(120, 80, 20, 0.45), 0 4px 6px 1px rgba(0, 0, 0, 0.3); }
 .btn.plate.on { box-shadow: 0 0 0 1px #1e1204, 0 0 0 3px #9ee4ff, 0 0 12px 4px rgba(158, 228, 255, 0.6), inset 0 0 0 1px #1e1204, inset 0 0 14px rgba(120, 80, 20, 0.45); }
-.btn:is(.prim, .plate):is(.act-btn, .zoom-btn, .music-btn, .fullscreen-btn, .skill-dialog-why, .exp-hero, .shape-btn, .size-btn, .seat-swap, .seat-add, .mx-step, .tile-btn) { border-radius: 10px; font-family: var(--body); font-weight: 700; }
+.btn:is(.prim, .plate):is(.act-btn, .zoom-btn, .music-btn, .fullscreen-btn, .skill-dialog-why, .shape-btn, .size-btn, .seat-swap, .seat-add, .mx-step, .tile-btn) { border-radius: 10px; font-family: var(--body); font-weight: 700; }
 .btn:is(.prim, .plate):hover:not(:disabled) { filter: brightness(1.13); }
 .btn:is(.prim, .plate):active:not(:disabled) { transform: translateY(1px); }
 .btn:is(.prim, .plate):disabled { opacity: 1; filter: grayscale(1) brightness(0.72); }

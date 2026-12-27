@@ -10,7 +10,8 @@ import type { GameState, SetupOptions } from '../engine/types';
 import type { SaveFile } from './saves';
 import { fetchDaily, savedToken, submitDaily } from '../online/api';
 import type { RankingRow } from '../online/api';
-import { asset, Frame, Portrait, Ribbon, GameButton } from './common';
+import { asset, Frame, Ribbon, GameButton } from './common';
+import { FactionPanel, FactionPicks, HeroPicks, SeatPart, supportsOf, UnitLook } from './setupShared';
 import { dailyDone, finishRun, readBattle, readProfile, readRun, saveRun } from './expeditionRun';
 
 const heroName = (id: string) => UNITS[id]?.name ?? id;
@@ -21,7 +22,15 @@ export function ExpeditionScreen({ onStart, onLoad, onBack }: { onStart: (setup:
   const [profile] = useState(readProfile);
   const [run, setRun] = useState<Run | null>(readRun);
   const [hero, setHero] = useState('goldDragon');
+  /** The unit in the lower right window: the hero chosen, or the one pointed at. */
+  const [look, setLook] = useState(hero);
+  const race = factionOfHero(hero);
   const groups = groupByFaction(expeditionHeroes());
+  const heroesOf = (f: FactionId) => groups.find(([g]) => g === f)![1];
+  const pickHero = (h: string) => {
+    setHero(h);
+    setLook(h);
+  };
   const day = today();
   const doneToday = dailyDone(profile, day);
 
@@ -39,40 +48,63 @@ export function ExpeditionScreen({ onStart, onLoad, onBack }: { onStart: (setup:
   if (run && !run.lost) return <RunPage run={run} battleKept={readBattle(run) !== null} onFight={() => fight(run)} onAbandon={() => { finishRun(run); setRun(null); }} onBack={onBack} />;
 
   return (
-    <div data-expedition>
-      <Frame crest style={{ width: 'min(1060px, 96vw)' }} innerClass="slate scroll" innerStyle={{ padding: '18px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}>
-        <Ribbon style={{ width: 'min(520px, 90vw)', alignSelf: 'center' }}>Ekspedycja</Ribbon>
-        <div style={{ textAlign: 'center', fontSize: 17, color: 'var(--muted)' }}>
-          Osiem bitew na arenie 6 na 6 pod rząd, jedno życie. Po każdej wygranej wybierasz jedną z trzech relikwii, a komputer z każdą bitwą rośnie w siłę. Grasz dowolnym bohaterem, a na każdym etapie stajesz przeciw losowej innej frakcji. Ostatnia bitwa to boss: przywódca jednej z nich.
-        </div>
-        <div className="plate parch" data-expedition-profile style={{ padding: '10px 16px', fontSize: 16, display: 'flex', gap: 22, flexWrap: 'wrap', justifyContent: 'center' }}>
-          <span>{'Wyprawy:'} <b>{profile.runs}</b></span>
-          <span>Ukończone: <b>{profile.finished}</b></span>
-          <span>{'Najdalej:'} <b>{profile.bestCleared}/{STAGES}</b> {'etapów'}</span>
-        </div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }} data-expedition-heroes>
-          {groups.map(([f, list]) => (
-            <div key={f} data-expedition-faction={f} style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center', justifyContent: 'center' }}>
-              <b className="exp-faction-label"><span>{factionName(f)}</span><img src={asset(`cards/crests/${f}.png`)} alt="" /></b>
-              {list.map((h) => (
-                <button key={h} className="btn plate parch exp-hero" aria-pressed={hero === h} data-hero={h} onClick={() => setHero(h)} style={{ display: 'flex', alignItems: 'center', gap: 8, outline: hero === h ? '3px solid #9EE4FF' : undefined }}>
-                  <Portrait unitId={h} size={40} preview={false} />
-                  <b>{heroName(h)}</b>
-                </button>
-              ))}
+    <div className="main-row setup-row exp-choice" data-expedition style={{ position: 'relative', width: '100%', maxWidth: 1400 }}>
+      <div className="grow exp-main">
+        <Frame crest className="fp-frame" innerClass="slate scroll" innerStyle={{ padding: '14px 26px', display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <Ribbon style={{ width: 'min(520px, 90vw)', alignSelf: 'center' }}>Ekspedycja</Ribbon>
+          <div className="exp-intro">
+            Osiem bitew na arenie 6 na 6 pod rząd, jedno życie. Po każdej wygranej wybierasz jedną z trzech relikwii, a komputer z każdą bitwą rośnie w siłę. Grasz dowolnym bohaterem, a na każdym etapie stajesz przeciw losowej innej frakcji. Ostatnia bitwa to boss: przywódca jednej z nich.
+          </div>
+          <Trail reached={profile.bestCleared} />
+          <div className="exp-profile" data-expedition-profile>
+            <span>{'Wyprawy:'} <b>{profile.runs}</b></span>
+            <span>Ukończone: <b>{profile.finished}</b></span>
+            <span>{'Najdalej:'} <b>{profile.bestCleared}/{STAGES}</b> {'etapów'}</span>
+          </div>
+          <SeatPart title="Frakcja">
+            <FactionPicks label="Frakcja" data-expedition-factions="" offered={groups.map(([f]) => f)} chosen={race} onPick={(f) => pickHero(heroesOf(f)[0])} />
+          </SeatPart>
+          <SeatPart title="Bohater">
+            <HeroPicks data-expedition-heroes="" race={race} heroes={heroesOf(race)} chosen={hero} isTaken={() => false} onPick={pickHero} onLook={setLook} />
+          </SeatPart>
+          <div className="exp-buttons">
+            <button className="btn plate parch wizard-nav" onClick={onBack}>← Wstecz</button>
+            <GameButton kind="main" icon="kompas" data-expedition-new data-enter onClick={() => begin(newRun(seedNow(), hero))}>Nowa wyprawa</GameButton>
+          </div>
+          <div className="well exp-daily">
+            <div className="exp-daily-about">
+              <b className="exp-daily-title">{`Wyprawa dnia (${day})`}</b>
+              <span>Kto gra dziś tą samą frakcją, spotyka tych samych przeciwników.</span>
+              {doneToday !== null && <span>{`Twój najlepszy wynik: ${doneToday}/${STAGES}`}</span>}
             </div>
-          ))}
-        </div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
-          <button className="btn plate parch wizard-nav" onClick={onBack}>← Wstecz</button>
-          <button className="btn plate parch" data-expedition-daily style={{ padding: '6px 18px' }} onClick={() => begin(newRun(dailySeed(day), hero, day))}>
-            {`Wyprawa dnia (${day})${doneToday !== null ? ` · najlepiej: ${doneToday}/${STAGES}` : ''}`}
-          </button>
-          <GameButton kind="main" icon="kompas" data-expedition-new data-enter onClick={() => begin(newRun(seedNow(), hero))}>Nowa wyprawa</GameButton>
-        </div>
-        <DailyBoard day={day} />
-      </Frame>
+            <GameButton icon="puchar" data-expedition-daily onClick={() => begin(newRun(dailySeed(day), hero, day))}>Wyprawa dnia</GameButton>
+            <DailyBoard day={day} />
+          </div>
+        </Frame>
+      </div>
+      <div className="side faction-side">
+        <Frame className="fp-frame" innerClass="slate scroll" innerStyle={{ padding: '14px 18px' }}>
+          <FactionPanel race={race} look={look} onLook={setLook} tavern={false} commanders={[]} supports={supportsOf(race)} />
+        </Frame>
+        <Frame className="fp-frame look" innerClass="slate scroll" innerStyle={{ padding: '14px 18px' }}>
+          <UnitLook unitId={look} digital />
+        </Frame>
+      </div>
     </div>
+  );
+}
+
+/** The road of a run: its stages with their names, up to the boss; the ones ever cleared shine. */
+function Trail({ reached }: { reached: number }) {
+  return (
+    <ol className="exp-trail" data-expedition-trail>
+      {Array.from({ length: STAGES }, (_, i) => stageOf(i)).map((s) => (
+        <li key={s.index} className={`${s.index < reached ? 'done' : ''} ${s.boss ? 'boss' : ''}`}>
+          <i>{s.boss ? <img src={asset('ui/menu/boss.webp')} alt="" /> : s.index + 1}</i>
+          <span>{s.name}</span>
+        </li>
+      ))}
+    </ol>
   );
 }
 
@@ -177,16 +209,16 @@ function DailyBoard({ day }: { day: string }) {
       live = false;
     };
   }, [day]);
-  if (!rows) return <div style={{ textAlign: 'center', fontSize: 14, color: 'var(--muted)' }}>Ranking wyprawy dnia widzą zalogowani gracze online.</div>;
+  if (!rows) return <div className="exp-daily-note">Ranking wyprawy dnia widzą zalogowani gracze online.</div>;
   return (
-    <div data-daily-board className="well" style={{ padding: '8px 14px', fontSize: 16 }}>
-      <b>{`Ranking dnia ${day}`}</b>
-      {rows.length === 0 ? <div style={{ color: 'var(--muted)' }}>Nikt jeszcze nie ukończył dziś wyprawy dnia.</div> : rows.map((r) => <div key={r.id}>{`${r.place}. ${r.nick}: ${r.points} pkt (${r.games}/${STAGES} etapów)`}</div>)}
+    <div data-daily-board className="exp-daily-board">
+      <div className="lbl">{`Ranking dnia ${day}`}</div>
+      {rows.length === 0 ? <div className="exp-daily-note">Nikt jeszcze nie ukończył dziś wyprawy dnia.</div> : <div className="exp-daily-rows">{rows.map((r) => <div key={r.id}>{`${r.place}. ${r.nick}: ${r.points} pkt`} ({r.games}/{STAGES} {'etapów'})</div>)}</div>}
     </div>
   );
 }
 
-/** The heroes of the run's choice in rows by faction (the order of the list kept). */
+/** The heroes of the run's choice by faction (the order of the list kept). */
 function groupByFaction(heroes: string[]): [FactionId, string[]][] {
   const rows = new Map<FactionId, string[]>();
   for (const h of heroes) {
