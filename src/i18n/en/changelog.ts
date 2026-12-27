@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Ekrany przed grą (wybór trybu, mapy, miejsc przy stole, kampania, trening, gra przez internet) mają ramki z ciemnego szkła, tak jak pierwsza strona menu: lekko prześwituje przez nie okładka.":
+    "The screens before a game (mode, map, seats, campaign, training, online) have dark glass frames, like the menu's first page: the cover shows faintly through them.",
   "Zasady i karty: „Lokacje na mapie” pokazują teraz obrazki, które naprawdę widać w grze: kafelki mapy, jednostki i budynki osady zamiast starych okrągłych znaczków. Wieża maga i karczma mają osobne wpisy.":
     "Rules and cards: “Map locations” now show the pictures you really see in the game: map tiles, units and settlement buildings instead of the old round signs. The mage tower and the tavern have entries of their own.",
   "Opisy: Życie to teraz wszędzie symbol serca, także tam, gdzie zostawała litera „Ż” (np. „wstaje z pełnym Ż”), i w oknach, które nie pokazywały symboli: w księdze czarów i przy kamieniach milowych bohatera. Kryształowa Łuska i Kryształowa Cytadela mają czytelniejsze opisy.":
