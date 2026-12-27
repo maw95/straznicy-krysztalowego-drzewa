@@ -1,5 +1,5 @@
-// The difficulty of the computer players of a digital Potyczka: one choice for the whole table (author 27.12.2026), five buttons with an animal and a name,
-// on the wizard's map page; the seats page has it only when the player came there past the wizard. Under the buttons: what the picked level means.
+// The difficulty of the computer players of a digital Potyczka: one choice for the whole table (author 27.12.2026), five buttons like the map sizes
+// (a big animal over the name), on the wizard's map page; the seats page has it only when the player came there past the wizard. Under the buttons: what the picked level means.
 
 import { BOT_LEVEL_NAMES, BOT_LEVELS, type BotLevel } from '../engine/types';
 import { LEVEL_ANIMAL, LevelIcon } from './LevelIcons';

@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Mapa i trudność: przyciski poziomów trudności wyglądają teraz jak przyciski wielkości mapy: duże zwierzę u góry, a pod nim nazwa poziomu.":
+    "Map and difficulty: the difficulty buttons now look like the map size ones: a big animal at the top and the level's name under it.",
   "Zasady i karty: zakładki „Artefakty” i „Czary” pokazują wreszcie wszystko, także 29 artefaktów, 5 zestawów i 34 czary magii żywiołów. Zestawy są na górze zakładki, każdy na własnej karcie z ikonami potrzebnych części. Przy każdym czarze widać jego szkołę, a listę można filtrować po kręgu i po szkole.":
     "Rules and cards: the “Artifacts” and “Spells” tabs finally show everything, including the 29 artifacts, 5 sets and 34 spells of elemental magic. The sets stand at the top of the tab, each on its own card with the icons of the pieces it needs. Every spell shows its school, and the list can be filtered by circle and by school.",
   "Menu główne i ekrany przed grą mają teraz granatowe tło zamiast morskiego, które wyglądało jak barwa Bractwa Przypływu. Na pierwszej stronie menu ramka jest z ciemnego szkła: lekko prześwituje przez nią okładka.":
