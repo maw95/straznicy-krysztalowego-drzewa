@@ -9,7 +9,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 - Mapa świata: dolny pasek jest prostszy: zniknęły z niego cel, runda i „Tura: Gracz 1”, które powtarzały to, co widać obok, a złoto i surowce stoją teraz po lewej. Gdy ruszają się boty, pasek mówi, który. Na telefonie cel i runda zostały i mają nowe, malowane ikony.
 - Mapa świata: tor rund działa jak zegar w każdej grze. Jedno okrążenie to zawsze cała gra, a cztery barwy to jej ćwiartki; w bardzo długich grach zamiast pól są kreski jak na tarczy zegara. Zamiast podpisu „Runda X z Y” w rogu obok toru stoi krótkie „X/Y”.
 - Zasady i karty: w „Lokacjach na mapie” każde miejsce ma teraz cały kafelek, taki jak na mapie. Teren ma trzy wpisy: łatwy, trudny i nieprzejezdny, a mury, wieża maga i karczma zniknęły z listy, bo to nie są miejsca na mapie.
-- Pasek przewijania w Firefoksie wygląda teraz tak samo jak w innych przeglądarkach: złoty, z błękitnym kryształem, w ciemnym rowku. Ma też własne miejsce, więc nie zasłania treści, ozdób w rogach okien ani ramki mapy świata w Kronice.
+- Pasek przewijania wygląda teraz tak samo w każdej przeglądarce, także w Firefoksie. Nie zasłania już treści, ozdób w rogach ramek, przycisku „Skarby” ani ramki mapy świata w Kronice.
 - Ekrany przed grą (wybór trybu, mapy, miejsc przy stole, kampania, trening, gra przez internet) mają ramki z ciemnego szkła, tak jak pierwsza strona menu: lekko prześwituje przez nie okładka.
 - Zasady i karty: „Lokacje na mapie” pokazują teraz obrazki, które naprawdę widać w grze: kafelki mapy, jednostki i budynki osady zamiast starych okrągłych znaczków. Wieża maga i karczma mają osobne wpisy.
 - Opisy: Życie to teraz wszędzie symbol serca, także tam, gdzie zostawała litera „Ż” (np. „wstaje z pełnym Ż”), i w oknach, które nie pokazywały symboli: w księdze czarów i przy kamieniach milowych bohatera. Kryształowa Łuska i Kryształowa Cytadela mają czytelniejsze opisy.
@@ -41,7 +41,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 - Wybór mapy: oznaczenia wielkości (XS, S, M…) są zapisane ozdobnym pismem.
 - Poprawione obrazy kart: Nimfa ma ładniejsze dłonie, Gryf nie ma już ciemnych kropek, a Kościany Smok jest pokazany z bliska.
 - Złoty Smok, Król Jednorożców, Prastary Niedźwiedź, Elf Druid, Nimfa i Pegaz mają nowe portrety i ilustracje kart, malowane w tym samym stylu co reszta Przymierza Świtu.
-- Okna mają nowy pasek przewijania: złoty, z błękitnym kryształem, w ciemnym rowku. Widać go od razu, także na pergaminie.
+- Okna mają nowy pasek przewijania: wąski, złoty, w ciemnym rowku. Widać go od razu, także na pergaminie.
 - Miejsca przy stole: tytuł ekranu jest teraz w ramce, na wstążce i ozdobnym pismem, jak na pozostałych stronach. Na telefonie każda strona nowej gry otwiera się od góry.
 - Królestwo Umarłych ma nową barwę: prawie czarny fiolet. Zmieniły się herb, karty, kafelki, wstążki, przyciski i tło okien.
 - Miejsca przy stole: przycisk „Ułatwienia” otwiera okienko, w którym każde ułatwienie włączasz osobno: więcej życia i ruchu, podpowiedzi albo osady prowadzone przez komputer. Przydadzą się dziecku i komuś, kto dopiero poznaje grę.

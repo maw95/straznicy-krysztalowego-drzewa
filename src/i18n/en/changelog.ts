@@ -10,8 +10,8 @@ register({
     "World map: the round track works like a clock in every game. One lap is always the whole game and the four colours are its quarters; very long games have ticks like a clock face instead of sockets. Instead of the caption “Round X of Y” a short “X/Y” stands in the corner by the track.",
   "Zasady i karty: w „Lokacjach na mapie” każde miejsce ma teraz cały kafelek, taki jak na mapie. Teren ma trzy wpisy: łatwy, trudny i nieprzejezdny, a mury, wieża maga i karczma zniknęły z listy, bo to nie są miejsca na mapie.":
     "Rules and cards: in “Map locations” every place now has its whole tile, as on the map. Terrain has three entries: easy, hard and impassable, and the walls, the mage tower and the tavern are gone from the list, because they are not places on the map.",
-  "Pasek przewijania w Firefoksie wygląda teraz tak samo jak w innych przeglądarkach: złoty, z błękitnym kryształem, w ciemnym rowku. Ma też własne miejsce, więc nie zasłania treści, ozdób w rogach okien ani ramki mapy świata w Kronice.":
-    "The scrollbar in Firefox now looks the same as in other browsers: golden, with a blue crystal, in a dark groove. It also has a place of its own, so it does not cover the content, the ornaments in the corners of windows or the frame of the world map in the Chronicle.",
+  "Pasek przewijania wygląda teraz tak samo w każdej przeglądarce, także w Firefoksie. Nie zasłania już treści, ozdób w rogach ramek, przycisku „Skarby” ani ramki mapy świata w Kronice.":
+    "The scrollbar now looks the same in every browser, Firefox included. It no longer covers the content, the ornaments in the corners of frames, the “Treasures” button or the frame of the world map in the Chronicle.",
   "Ekrany przed grą (wybór trybu, mapy, miejsc przy stole, kampania, trening, gra przez internet) mają ramki z ciemnego szkła, tak jak pierwsza strona menu: lekko prześwituje przez nie okładka.":
     "The screens before a game (mode, map, seats, campaign, training, online) have dark glass frames, like the menu's first page: the cover shows faintly through them.",
   "Zasady i karty: „Lokacje na mapie” pokazują teraz obrazki, które naprawdę widać w grze: kafelki mapy, jednostki i budynki osady zamiast starych okrągłych znaczków. Wieża maga i karczma mają osobne wpisy.":
@@ -54,8 +54,8 @@ register({
     "Corrected card art: the Nymph has better hands, the Griffin no longer has dark specks, and the Bone Dragon is shown up close.",
   "Złoty Smok, Król Jednorożców, Prastary Niedźwiedź, Elf Druid, Nimfa i Pegaz mają nowe portrety i ilustracje kart, malowane w tym samym stylu co reszta Przymierza Świtu.":
     "The Golden Dragon, the Unicorn King, the Ancient Bear, the Elf Druid, the Nymph and the Pegasus have new portraits and card art, painted in the same style as the rest of the Dawn Covenant.",
-  "Okna mają nowy pasek przewijania: złoty, z błękitnym kryształem, w ciemnym rowku. Widać go od razu, także na pergaminie.":
-    "Windows have a new scrollbar: golden, with a blue crystal, in a dark groove. It is easy to see, also on parchment.",
+  "Okna mają nowy pasek przewijania: wąski, złoty, w ciemnym rowku. Widać go od razu, także na pergaminie.":
+    "Windows have a new scrollbar: slim, golden, in a dark groove. It is easy to see, also on parchment.",
   "Miejsca przy stole: tytuł ekranu jest teraz w ramce, na wstążce i ozdobnym pismem, jak na pozostałych stronach. Na telefonie każda strona nowej gry otwiera się od góry.":
     "Seats at the table: the title of the screen is now inside the frame, on a ribbon and in ornate lettering, as on the other pages. On a phone every page of a new game opens at its top.",
   "Królestwo Umarłych ma nową barwę: prawie czarny fiolet. Zmieniły się herb, karty, kafelki, wstążki, przyciski i tło okien.":

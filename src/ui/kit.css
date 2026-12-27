@@ -10,7 +10,7 @@
 .sheet-title { font-family: var(--title); font-size: 23px; line-height: 1.2; color: #6b1f12; }
 .sheet-window { width: min(480px, calc(94vw - 28px)); margin: 14px; padding: 24px 26px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
 /* A whole window of parchment (`Frame paper`): the text scrolls inside, the sheet stays. */
-.sheet.paper { --hi: #7a1c12; --good: #2c6b2a; --bad: #9a140c; display: flex; flex-direction: column; margin: 14px; max-width: calc(100vw - 36px); max-height: calc(100dvh - 32px); box-sizing: border-box; }
+.sheet.paper { --hi: #7a1c12; --good: #2c6b2a; --bad: #9a140c; display: flex; flex-direction: column; margin: 14px; max-width: calc(100vw - 36px); max-height: calc(100dvh - 28px - 2 * var(--overlay-pad, 24px)); box-sizing: border-box; }
 .paper-in { flex: 1 1 auto; min-height: 0; box-sizing: border-box; }
 .sheet .well { background: rgba(120, 80, 20, 0.1); box-shadow: 0 0 0 1px rgba(142, 98, 20, 0.55); }
 .sheet .lbl { color: var(--label); }

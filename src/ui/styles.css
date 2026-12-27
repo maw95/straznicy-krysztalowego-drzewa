@@ -715,38 +715,21 @@ button:not(:disabled), label, select:not(:disabled), input[type='checkbox']:not(
   cursor: image-set(url('/assets/cursors/rozdzka.png') 1x, url('/assets/cursors/rozdzka@2x.png') 2x) 5 0, pointer !important;
 }
 
-/* Scrollbars (author 27.12): a golden bar with a crystal in a dark carved groove, the same in every window. The standard `scrollbar-width` / `scrollbar-color`
-   switch the drawn bar off in Chrome, so they are set only where it is not used: in Firefox (goldBars.ts draws the same bar there) and on touch screens
-   (a thin bar over the content). */
-:root {
-  --bar-groove-y: linear-gradient(90deg, #0d0702, #3a2610 45%, #2a1a0a 70%, #120a03);
-  --bar-groove-x: linear-gradient(180deg, #0d0702, #3a2610 45%, #2a1a0a 70%, #120a03);
-  --bar-thumb-y: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 26'%3E%3Cpath d='M6 1 11 9v8l-5 8-5-8V9z' fill='%232f86c9' stroke='%231e1204' stroke-width='1.2'/%3E%3Cpath d='M6 2 2 9.3l4 2z' fill='%23c9f1ff'/%3E%3Cpath d='M6 2l4 7.3-4 2z' fill='%237fd0f5'/%3E%3Cpath d='M6 11.3 2 9.3v7.400L6 24z' fill='%2355b2e6'/%3E%3C/svg%3E") center / 10px 22px no-repeat, linear-gradient(90deg, #8e6214, #ffe9a6 28%, #e2b04a 52%, #9a6a18 82%, #6b470d);
-  --bar-thumb-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 12'%3E%3Cpath d='M1 6 9 1h8l8 5-8 5H9z' fill='%232f86c9' stroke='%231e1204' stroke-width='1.2'/%3E%3Cpath d='M2 6l7.3-4 2 4z' fill='%23c9f1ff'/%3E%3Cpath d='M9.3 2h7.400L24 6H11.3z' fill='%237fd0f5'/%3E%3C/svg%3E") center / 22px 10px no-repeat, linear-gradient(180deg, #8e6214, #ffe9a6 28%, #e2b04a 52%, #9a6a18 82%, #6b470d);
-}
-@media (hover: hover) and (pointer: fine) {
-  ::-webkit-scrollbar { width: 16px; height: 16px; }
-  ::-webkit-scrollbar-track { background: var(--bar-groove-y); border: 1px solid #8e6214; border-radius: 8px; box-shadow: inset 0 0 4px #000; }
-  /* In a golden window the groove keeps clear of the corner ornaments and of the frame. */
-  .gi::-webkit-scrollbar { width: 20px; }
-  .gi::-webkit-scrollbar-track { margin-block: 40px; border-right: 5px solid transparent; background-clip: padding-box; box-shadow: none; }
-  .gi::-webkit-scrollbar-thumb { border-right: 5px solid transparent; background-clip: padding-box; }
-  .paper-in::-webkit-scrollbar-track { margin-block: 6px; }
-  ::-webkit-scrollbar-track:horizontal { background: var(--bar-groove-x); }
-  ::-webkit-scrollbar-thumb { min-height: 54px; border: 1px solid #1e1204; border-radius: 8px; background: var(--bar-thumb-y); box-shadow: inset 0 0 0 1px rgba(255, 240, 176, 0.55); }
-  ::-webkit-scrollbar-thumb:horizontal { min-height: 0; min-width: 54px; background: var(--bar-thumb-x); }
-  ::-webkit-scrollbar-thumb:is(:hover, :active) { border-color: #fff0b0; }
-  ::-webkit-scrollbar-corner { background: transparent; }
-}
-@supports not selector(::-webkit-scrollbar) { :root { scrollbar-color: #d9a441 #2a1a0a; } }
-/* Firefox: the bars of goldBars.ts, over every window but under the hover bubbles (95). */
+/* Scrollbars (author 27.12): a slim golden bar in a dark carved groove, drawn by goldBars.ts in every window and every browser, over the windows but under
+   the hover bubbles (95). The browser's own bar is transparent until its box is found, then hidden. Touch screens keep the system's thin bar. */
+:root { scrollbar-color: #d9a441 #2a1a0a; }
+@media (hover: hover) and (pointer: fine) { body > * { scrollbar-color: transparent transparent; } }
 [data-gold-bar] { scrollbar-width: none !important; }
+[data-gold-bar]::-webkit-scrollbar { display: none; }
 .gold-bars { position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 94; }
-.gold-bar { position: absolute; left: 0; top: 0; width: 14px; height: 14px; display: none; background: var(--bar-groove-y); border-radius: 7px; box-shadow: 0 0 0 1px #8e6214, inset 0 0 4px #000; touch-action: none; }
-.gold-bar.x { background: var(--bar-groove-x); }
-.gold-thumb { width: 14px; height: 14px; border: 1px solid #1e1204; border-radius: 7px; background: var(--bar-thumb-y); box-shadow: inset 0 0 0 1px rgba(255, 240, 176, 0.55); }
-.gold-bar.x > .gold-thumb { background: var(--bar-thumb-x); }
-.gold-thumb:is(:hover, .held) { border-color: #fff0b0; filter: brightness(1.1); }
+.gold-bar { position: absolute; left: 0; top: 0; width: 9px; height: 9px; display: none; background: linear-gradient(90deg, #0d0702, #3a2610 45%, #2a1a0a 70%, #120a03); border-radius: 5px; box-shadow: 0 0 0 1px #7a520e, inset 0 0 3px #000; touch-action: none; }
+.gold-bar.x { background: linear-gradient(180deg, #0d0702, #3a2610 45%, #2a1a0a 70%, #120a03); }
+/* A wider strip than the eye sees is easier to grab. */
+.gold-bar::before { content: ''; position: absolute; inset: -3px; }
+.gold-thumb { position: relative; box-sizing: border-box; width: 9px; height: 9px; border: 1px solid #1e1204; border-radius: 5px; background: linear-gradient(90deg, #8e6214, #ffe9a6 30%, #e2b04a 55%, #9a6a18 82%, #6b470d); box-shadow: inset 0 0 0 1px rgba(255, 240, 176, 0.35); }
+.gold-bar.x > .gold-thumb { background: linear-gradient(180deg, #8e6214, #ffe9a6 30%, #e2b04a 55%, #9a6a18 82%, #6b470d); }
+.gold-thumb::before { content: ''; position: absolute; inset: -4px; }
+.gold-thumb:is(:hover, .held) { border-color: #fff0b0; filter: brightness(1.12); }
 @media not all and (hover: hover) and (pointer: fine) {
   :root { scrollbar-color: #b88a35 transparent; }
   :where(*) { scrollbar-width: thin; }
