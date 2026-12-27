@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Miejsca przy stole: panel po prawej to teraz dwa okna. W górnym jest wybrana frakcja z podpisanymi portretami dowódców i pomocników, w dolnym karta i opis jednostki, którą wskażesz albo klikniesz.":
+    "Seats at the table: the panel on the right is now two windows. The upper one shows the chosen faction with named portraits of its commanders and supports, the lower one the card and description of the unit you point at or click.",
   "Wybór mapy: oznaczenia wielkości (XS, S, M…) są zapisane ozdobnym pismem.":
     "Choosing a map: the size codes (XS, S, M…) are in ornate lettering.",
   "Grzyb na herbie Roju Puszczy jest teraz narysowany tak prosto jak godła pozostałych frakcji. Zmienił się też na kartach i kafelkach.":

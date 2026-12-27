@@ -502,6 +502,7 @@ register({
   "Losowy": "Random",
   "Dowódcy z karczmy": "Commanders from the tavern",
   "Dowódcy z karczmy (od poziomu Królestwo)": "Commanders from the tavern (from the Kingdom level)",
+  "Wskaż bohatera, dowódcę albo pomocnika, a zobaczysz tu jego kartę i opis.": "Point at a hero, a commander or a support to see their card and description here.",
   "⇄ Zmień drużynę": "⇄ Change team",
   "Nazwa gracza": "Player's name",
   "Komputer (bot)": "Computer (bot)",

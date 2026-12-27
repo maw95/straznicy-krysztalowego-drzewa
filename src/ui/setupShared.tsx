@@ -391,16 +391,19 @@ export function supportsOf(race: FactionId): string[] {
   return [...pack.supports, ...pack.tierUnits.flatMap((u, i) => [u, pack.altUnits[i]]), pack.legend].filter((id, i, a) => id && a.indexOf(id) === i);
 }
 
-/** The right side of the seats screen: the faction, the commanders of its tavern and its supports to look through, and the one looked at with its card and story. */
-export function FactionPanel({ unitId, commanders, tavern, supports, digital, onLook }: { unitId: string; /** Hired in a tavern. */ commanders: string[]; /** The chosen level has taverns. */ tavern: boolean; supports: string[]; digital: boolean; onLook: (id: string) => void }) {
-  const race = UNITS[unitId].side as FactionId;
+/** On a phone the card lies below the portraits: a tap brings it into view (nothing moves where it is already seen). */
+const showCard = () => requestAnimationFrame(() => document.querySelector('[data-unit-look]')?.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' }));
+
+/** The upper right part of the seats screen: the faction picked last, the commanders of its tavern and its supports, each with a name, to look through. */
+export function FactionPanel({ race, look, commanders, tavern, supports, onLook }: { race: FactionId; /** The unit shown in the window below. */ look: string | null; /** Hired in a tavern. */ commanders: string[]; /** The chosen level has taverns. */ tavern: boolean; supports: string[]; onLook: (id: string) => void }) {
   const row = (title: string, ids: string[]) => ids.length > 0 && (
     <div className="fp-group">
       <div className="lbl">{title}</div>
       <div className="fp-row">
         {ids.map((id) => (
-          <button key={id} className={`fp-unit ${id === unitId ? 'on' : ''}`} data-look={id} aria-label={UNITS[id].name} title={UNITS[id].name} aria-pressed={id === unitId} onMouseEnter={() => onLook(id)} onClick={() => onLook(id)}>
+          <button key={id} className={`fp-unit ${id === look ? 'on' : ''}`} data-look={id} aria-label={UNITS[id].name} aria-pressed={id === look} onMouseEnter={() => onLook(id)} onClick={() => { onLook(id); showCard(); }}>
             <img className="unit-square" src={portrait(id)} alt="" style={{ borderColor: FACTION_RING[race] }} />
+            <span>{UNITS[id].name}</span>
           </button>
         ))}
       </div>
@@ -415,12 +418,19 @@ export function FactionPanel({ unitId, commanders, tavern, supports, digital, on
       <div className="fp-blurb">{FACTION_BLURBS[race]}</div>
       {row(tavern ? 'Dowódcy z karczmy' : 'Dowódcy z karczmy (od poziomu Królestwo)', commanders)}
       {row('Pomocnicy', supports)}
-      <div className="fp-look">
-        <UnitCard unitId={unitId} width={232} digital={digital} />
-        <div className="fp-story">
-          <b>{UNITS[unitId].name}</b>
-          <div className="hero-lore" data-hero-lore>{HERO_LORE[unitId] ?? `${UNITS[unitId].abilityName}: ${UNITS[unitId].abilityText}`}</div>
-        </div>
+    </div>
+  );
+}
+
+/** The lower right part of the seats screen: the card and the story of the unit pointed at or clicked; a hint until then. */
+export function UnitLook({ unitId, digital }: { unitId: string | null; digital: boolean }) {
+  if (!unitId) return <div className="fp-empty" data-unit-look="">Wskaż bohatera, dowódcę albo pomocnika, a zobaczysz tu jego kartę i opis.</div>;
+  return (
+    <div className="fp-look" data-unit-look={unitId}>
+      <UnitCard unitId={unitId} width={232} digital={digital} />
+      <div className="fp-story">
+        <b>{UNITS[unitId].name}</b>
+        <div className="hero-lore" data-hero-lore>{HERO_LORE[unitId] ?? `${UNITS[unitId].abilityName}: ${UNITS[unitId].abilityText}`}</div>
       </div>
     </div>
   );

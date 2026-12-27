@@ -28,7 +28,7 @@ import { autoFullscreen, fullscreenSupported, setAutoFullscreen } from './fullsc
 import { withTransition } from './motion';
 import { details } from './details';
 import { BotLevelPicker } from './BotLevelPicker';
-import { CrossIcon, defaultHeroes, FactionDetails, FactionPanel, FactionPicks, HelpDialog, helpsOf, HeroPicks, drawRoles, openFactions, RandomIcon, resolveRandomSeats, ROLE_NAMES, SEAT_TINT, SeatPart, supportsOf, Tip, TIPS, type SeatDraft } from './setupShared';
+import { CrossIcon, defaultHeroes, FactionDetails, FactionPanel, FactionPicks, HelpDialog, helpsOf, HeroPicks, drawRoles, openFactions, RandomIcon, resolveRandomSeats, ROLE_NAMES, SEAT_TINT, SeatPart, supportsOf, UnitLook, Tip, TIPS, type SeatDraft } from './setupShared';
 import { NewGameWizard } from './NewGameWizard';
 import { deleteNamedSave, listNamedSaves, type NamedSave } from './saves';
 import { readRun } from './expeditionRun';
@@ -119,7 +119,11 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
   /** The complexity level of a digital adventure (presets.ts): decides which of the switches below the player may change. */
   const [tier, setTier] = useState<Tier>('adventure');
   const [customId, setCustomId] = useState(readyMaps()[0]?.id);
-  const [preview, setPreview] = useState<string>('goldDragon');
+  /** The faction in the upper right window, and the unit pointed at or clicked, in the lower one (none until then). */
+  const [panelRace, setPanelRace] = useState<FactionId>('dawn');
+  const [look, setLook] = useState<string | null>(null);
+  const showUnit = (id: string) => { setLook(id); setPanelRace(UNITS[id].side as FactionId); };
+  const showFaction = (race: FactionId) => { setPanelRace(race); if (look && UNITS[look].side !== race) setLook(null); };
   /** The seat whose window of helps is open. */
   const [helpFor, setHelpFor] = useState<number | null>(null);
   // Easter egg: five clicks on a Dawn crest wake up the Brave Duck (remembered in this browser).
@@ -130,7 +134,7 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
     try { localStorage.setItem('skd-duck', '1'); } catch { /* private mode: only for this visit */ }
     setDuck(true);
     update(i, { heroId: SECRET_HEROES.dawn[0] });
-    setPreview(SECRET_HEROES.dawn[0]);
+    showUnit(SECRET_HEROES.dawn[0]);
   };
   /** The heroes a side may choose from: those of its faction. */
   /** The fourth hero of each faction is always on offer in a digital rivalry (the other modes have the three heroes). */
@@ -171,7 +175,7 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
     const draw = { ...roleRandom, [side]: false };
     setRoleRace(next);
     setRoleRandom(draw);
-    setPreview(FACTION_HEROES[race][0]);
+    showFaction(race);
     const used: string[] = [];
     setSeats(seats.map((x) => {
       const col = x.faction === 'horde' ? 'horde' : 'dawn';
@@ -381,7 +385,7 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
           <SeatPart title="Frakcja">
           <FactionPicks
             label="Frakcja" data-seat-factions={i} offered={offered} chosen={s.randomRace ? 'random' : raceAt(s)}
-            onPick={(f) => { pickRace(i, f); setPreview(FACTION_HEROES[f][0]); }}
+            onPick={(f) => { pickRace(i, f); showFaction(f); }}
             onRandom={() => update(i, { randomRace: true, randomHero: true })} tip="Losowa frakcja (i bohater): wylosuję ją przy starcie gry"
           />
           </SeatPart>
@@ -389,7 +393,7 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
         <SeatPart title="Bohater">
           <HeroPicks
             data-seat-heroes={i} race={raceAt(s)} heroes={s.randomRace ? [] : heroesOf(raceAt(s))} chosen={s.randomHero || s.randomRace ? 'random' : s.heroId} isTaken={(h) => takenBy(h, i)}
-            onPick={(h) => { update(i, { heroId: h, randomHero: false }); setPreview(h); }} onLook={setPreview} onRandom={() => update(i, { randomHero: true })} tip="Losowy bohater: wylosuję go przy starcie gry"
+            onPick={(h) => { update(i, { heroId: h, randomHero: false }); showUnit(h); }} onLook={showUnit} onRandom={() => update(i, { randomHero: true })} tip="Losowy bohater: wylosuję go przy starcie gry"
           />
         </SeatPart>
       </div>
@@ -709,12 +713,17 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
               </GameButton>
             </div>
           </Frame>
-          <Frame className="side" style={{ width: 460 }} innerClass="slate scroll" innerStyle={{ padding: '16px 18px' }}>
-            <FactionPanel
-              unitId={preview} digital={digital} onLook={setPreview}
-              tavern={Boolean(resolved.realm)} commanders={digital && !arena ? Object.values(COMMANDERS[UNITS[preview].side as FactionId]) : []} supports={digital ? supportsOf(UNITS[preview].side as FactionId) : FACTION_PACKS[UNITS[preview].side as FactionId].supports}
-            />
-          </Frame>
+          <div className="side faction-side">
+            <Frame className="fp-frame" innerClass="slate scroll" innerStyle={{ padding: '14px 18px' }}>
+              <FactionPanel
+                race={panelRace} look={look} onLook={showUnit}
+                tavern={Boolean(resolved.realm)} commanders={digital && !arena ? Object.values(COMMANDERS[panelRace]) : []} supports={digital ? supportsOf(panelRace) : FACTION_PACKS[panelRace].supports}
+              />
+            </Frame>
+            <Frame className="fp-frame look" innerClass="slate scroll" innerStyle={{ padding: '14px 18px' }}>
+              <UnitLook unitId={look} digital={digital} />
+            </Frame>
+          </div>
         </div>
       )}
     </div>
