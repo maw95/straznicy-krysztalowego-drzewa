@@ -120,11 +120,13 @@ export function TypeTag({ icon, used, hexW, hexH }: { icon: string; used: boolea
 }
 const MINE_PILES: Record<string, string> = { kopalnia: 'zloto', kopalnia_ruda: 'ruda', tartak: 'drewno', zrodlo_pylu: 'pyl' };
 
+/** The radius of the bottom signs, in widths of the hex: a fight takes no more room than a movement cost. */
+const COST_TAG = 0.23;
 /** The sign of a hex the hero can enter: the move points it takes, or crossed swords where entering starts a fight. */
 export function CostTag({ cost, hostile, hexW, hexH }: { cost: number; hostile: boolean; hexW: number; hexH: number }) {
   if (hostile) {
     return (
-      <HexTag at="bottom" r={hexW * 0.34} hexW={hexW} hexH={hexH} tone="red" data-cost="fight">
+      <HexTag at="bottom" r={hexW * COST_TAG} hexW={hexW} hexH={hexH} tone="red" data-cost="fight">
         {/* The biggest size at which the blades stay under the arc and the pommels inside the two straight sides. */}
         <image href={asset('ikony/mapa/walka.webp')} x={-30} y={-31} width={60} height={60} />
       </HexTag>
@@ -132,7 +134,7 @@ export function CostTag({ cost, hostile, hexW, hexH }: { cost: number; hostile: 
   }
   const font = 62;
   return (
-    <HexTag at="bottom" r={hexW * 0.23} hexW={hexW} hexH={hexH} tone="parchment" data-cost={cost}>
+    <HexTag at="bottom" r={hexW * COST_TAG} hexW={hexW} hexH={hexH} tone="parchment" data-cost={cost}>
       <text y={inkMiddle(cost) * font - 4} fontSize={font} fill="#12304E" stroke="#12304E" strokeWidth="1.5">{cost}</text>
     </HexTag>
   );
