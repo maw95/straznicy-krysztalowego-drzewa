@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Okno przed walką na mapie pokazuje karty przeciwników zamiast ich nazw. Prawy przycisk myszy (na telefonie przytrzymanie palca) powiększa kartę. Przy ataku na osadę bez bohatera okno pokazuje jej garnizon.":
+    "The window before a fight on the map shows the cards of the opponents instead of their names. The right mouse button (on a phone, holding a finger) enlarges a card. When you attack a settlement without a hero, the window shows its garrison.",
   "Ikony skarbów i księgi czarów w rogu mapy i areny nie mają już podpisów „Skarby” i „Magia”.":
     "The treasure and spell book icons in the corner of the map and the arena no longer have the captions “Treasures” and “Magic”.",
   "Mapa świata: dolny pasek przypomina, co zostało w tej turze: który bohater może się jeszcze ruszyć i w których osadach stać Cię na budynek albo nową jednostkę. Gdy nic nie zostało, pasek mówi, że możesz zakończyć turę.":

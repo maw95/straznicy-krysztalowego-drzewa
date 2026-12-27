@@ -16,7 +16,8 @@ import { GROWTH, levelOf, skillRank, type SkillId } from '../engine/growth';
 import { isDigital, type GameState, type HeroState } from '../engine/types';
 import type { BotSpeed, RoomView } from '../online/api';
 import { BOT_SPEEDS } from '../online/api';
-import { Frame, GameButton, Modal, Ribbon, SvgDefs } from './common';
+import { COMPACT_QUERY, Frame, GameButton, Modal, Ribbon, SvgDefs, useMedia } from './common';
+import { CardFor, hoverCard } from './hover';
 import { DetailsLayer } from './details';
 import { FullscreenButton } from './fullscreen';
 import { SkillCard, XpBar } from './growthUi';
@@ -81,6 +82,8 @@ export function AppChrome({ error, onDismissError, showRules, onCloseRules, show
 
 export interface Confirmation {
   text: string;
+  /** The units met in the announced fight, shown as cards. */
+  foes?: string[];
   /** How hard the fight announced in `text` is judged to be. */
   level?: FightLevel | null;
   /** Experience for winning the announced fight. */
@@ -89,12 +92,26 @@ export interface Confirmation {
   onYes: () => void;
 }
 
+/** The cards of the units met in a fight: small, so the right button (a long press on a phone) shows each at its full size. */
+function FoeCards({ ids }: { ids: string[] }) {
+  const compact = useMedia(COMPACT_QUERY);
+  const width = compact ? 92 : ids.length > 3 ? 140 : 180;
+  return (
+    <div className="foe-cards">
+      {ids.map((id, i) => (
+        <div key={i} data-foe-card={id} {...hoverCard(id)}><CardFor id={id} width={width} /></div>
+      ))}
+    </div>
+  );
+}
+
 export function ConfirmDialog({ confirm, onClose }: { confirm: Confirmation | null; onClose: () => void }) {
   return (
     <Modal open={Boolean(confirm)} onClose={onClose} cross={false}>
       {confirm && (
-        <div className="sheet sheet-window">
+        <div className={`sheet sheet-window ${confirm.foes?.length ? 'foes-window' : ''}`}>
           <div style={{ fontSize: 20, lineHeight: 1.35 }}><StatText text={confirm.text} /></div>
+          {confirm.foes && confirm.foes.length > 0 && <FoeCards ids={confirm.foes} />}
           {confirm.level && <FightPill level={confirm.level} size={17} />}
           {confirm.xp ? <div data-fight-xp style={{ fontSize: 17 }}>{`Za wygraną: ${confirm.xp} PD`}</div> : null}
           <div className="gb-row">

@@ -193,7 +193,7 @@ A fallen hero is out of the game until the end of the match, unless the **Elixir
 @words: battle, arena, fight, unit, activation, speed, attack, health, ability, shooter, flying, large unit, tail, corpse, backstab, obstacles, order, end of battle, movement
 
 ### Basic rules
-Stepping onto the tile of an enemy hero, a guardian or a group of neutrals starts a battle. A fight costs as many movement points as the terrain cost of the tile, and after a win the hero can walk on. On the arena (without a map) each side fields a **hero and two supports** (six units on the large arena).
+Stepping onto the tile of an enemy hero, a guardian or a group of neutrals starts a battle. A fight costs as many movement points as the terrain cost of the tile, and after a win the hero can walk on. Before the fight a window shows the cards of the opponents (the right mouse button or holding a finger enlarges a card) and a rating of how hard the battle will be. On the arena (without a map) each side fields a **hero and two supports** (six units on the large arena).
 
 **Fight estimate.** Under the right mouse button (a long press on a phone) on an enemy's hex, near or far, and in the "To battle!" window the game says how it would go: **easy** (won every time, with Health to spare), **even** (usually won, but dearly or not always), **dangerous** (usually lost, though not hopeless) or **impossible**. The estimate comes from several fights played by bots, some with small mistakes on your side. It does not spend your treasures (so they may improve your odds), and counts a fight that costs your hero's life as a defeat. It is still a hint, not a promise.
 

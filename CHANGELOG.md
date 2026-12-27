@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Okno przed walką na mapie pokazuje karty przeciwników zamiast ich nazw. Prawy przycisk myszy (na telefonie przytrzymanie palca) powiększa kartę. Przy ataku na osadę bez bohatera okno pokazuje jej garnizon.
 - Ikony skarbów i księgi czarów w rogu mapy i areny nie mają już podpisów „Skarby” i „Magia”.
 - Mapa świata: dolny pasek przypomina, co zostało w tej turze: który bohater może się jeszcze ruszyć i w których osadach stać Cię na budynek albo nową jednostkę. Gdy nic nie zostało, pasek mówi, że możesz zakończyć turę.
 - Instrukcja: poziomy złożoności mają w tabeli te same numery co w grze, od I (Spacer) do VII (Imperium).

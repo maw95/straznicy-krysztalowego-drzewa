@@ -193,7 +193,7 @@ Poległy bohater wypada z gry do końca partii, chyba że wypije go z powrotem *
 @słowa: bitwa, arena, walka, jednostka, aktywacja, szybkość, atak, życie, zdolność, strzelec, latający, duża jednostka, ogon, trup, cios od tyłu, przeszkody, kolejność, koniec bitwy, ruch
 
 ### Zasady podstawowe
-Wejście na pole wrogiego bohatera, strażnika albo grupy neutralnych rozpoczyna bitwę. Walka kosztuje tyle punktów ruchu, ile koszt terenu pola, a po wygranej bohater może iść dalej. Na arenie (bez mapy) każda strona wystawia **bohatera i dwóch pomocników** (na dużej arenie sześciu).
+Wejście na pole wrogiego bohatera, strażnika albo grupy neutralnych rozpoczyna bitwę. Walka kosztuje tyle punktów ruchu, ile koszt terenu pola, a po wygranej bohater może iść dalej. Przed walką okno pokazuje karty przeciwników (prawy przycisk myszy albo przytrzymanie palca powiększa kartę) i ocenę, jak trudna będzie bitwa. Na arenie (bez mapy) każda strona wystawia **bohatera i dwóch pomocników** (na dużej arenie sześciu).
 
 **Ocena walki.** Pod prawym przyciskiem myszy (na telefonie po przytrzymaniu palca) na polu przeciwnika, bliskiego czy dalekiego, a także w oknie „Do walki!” gra podpowiada, jak by poszło: **łatwa** (wygrana za każdym razem i z zapasem Życia), **wyrównana** (zwykle wygrana, ale drogo albo nie zawsze), **groźna** (zwykle przegrana, choć nie bez szans) albo **niemożliwa**. Ocena powstaje z kilku walk rozegranych przez boty, część z drobnymi błędami po twojej stronie. Nie zużywa twoich skarbów (mogą więc poprawić szanse), a walkę, w której ginie bohater, liczy jako przegraną. To nadal podpowiedź, nie obietnica.
 

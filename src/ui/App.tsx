@@ -19,7 +19,8 @@ import { chooseAction } from '../engine/ai';
 import { machineMove } from '../engine/ai/safe';
 import { describeAction } from './hint';
 import { FACTION_NAMES, UNITS, type FactionId, type TeamId, type ItemKind } from '../engine/data';
-import { activeHero, applyAction, battlePlayers, bonusShare, bonusTier, createGame, currentActor, legalHeroMoves, switchTargets } from '../engine/game';
+import { activeHero, applyAction, battlePlayers, bonusShare, bonusTier, createGame, currentActor, defenderAt, legalHeroMoves, switchTargets } from '../engine/game';
+import { garrisonAt } from '../engine/kingdom';
 import { TurnWait } from './TurnWait';
 import { fogView, redactHidden } from '../engine/hidden';
 import { logVisibleTo } from '../engine/log';
@@ -41,7 +42,6 @@ import { DuelView } from './DuelView';
 import { Frame, Medal, Modal, FACTION_RING, Portrait, Ribbon, asset, landPicture, teamFaction, useMedia, GameButton } from './common';
 import { SetupScreen } from './SetupScreen';
 import { OBJECTIVE_ICON } from './setupShared';
-import { TurnLeftBar } from './TurnLeft';
 import { music, type Theme } from './music';
 import { AppChrome, CardDialog, ConfirmDialog, FoundTreasure, musicTheme, LeaveDialog, OptionsDialog, SkillDialog, TreasureDialog, VictoryEffects, type Confirmation } from './gameDialogs';
 import { FightPill, fightLevelAt, fightXpAt } from './fightBadges';
@@ -609,9 +609,13 @@ export function App() {
     const g = gameRef.current!;
     const target = path[path.length - 1];
     const guarded = Object.values(g.crystals).find((c) => c.at === target && c.guardian);
-    const text = guarded?.encounter ? `Wejście na to pole rozpocznie walkę ze strażnikami: ${guarded.encounter.map((id) => UNITS[id].name).join(', ')}.` : guarded ? `Wejście na to pole rozpocznie walkę ze strażnikiem: ${UNITS[guarded.guardian!].name}.` : 'Wejście na to pole rozpocznie bitwę z wrogim bohaterem.';
+    const hero = activeHero(g);
+    const defender = hero && defenderAt(g, target, hero.faction);
+    const garrison = hero && !defender ? garrisonAt(g, target, hero.faction)?.garrison : undefined;
+    const foes = defender ? [defender.id] : guarded ? guarded.encounter ?? [guarded.guardian!] : garrison ?? [];
+    const text = defender || (!guarded && !garrison) ? 'Wejście na to pole rozpocznie bitwę z wrogim bohaterem.' : garrison && !guarded ? 'Wejście na to pole rozpocznie bitwę z garnizonem osady.' : foes.length > 1 ? 'Wejście na to pole rozpocznie walkę ze strażnikami.' : 'Wejście na to pole rozpocznie walkę ze strażnikiem.';
     const level = fightLevelAt(g, target);
-    setConfirm({ text, level, xp: fightXpAt(g, target), yes: 'Do walki!', onYes: () => { setAgreedLevel(level); setSteps(path); } });
+    setConfirm({ text, foes, level, xp: fightXpAt(g, target), yes: 'Do walki!', onYes: () => { setAgreedLevel(level); setSteps(path); } });
   }, []);
 
   // A freshly found treasure of the viewing faction turns over in front of the player.
@@ -1004,7 +1008,6 @@ export function App() {
       <div style={{ flex: 1, minWidth: 0, display: 'flex' }}>
         {game?.kingdom && viewer && game.phase !== 'battle' && <GoldBox state={game} faction={viewer} />}
         {game?.phase === 'adventure' && (actor.kind === 'bot' || actor.kind === 'automaton') && <div className="hide-mobile" data-turn-label style={{ alignSelf: 'center', minWidth: 0, marginLeft: game.kingdom ? 28 : 0 }}>{botTurn(game, actor)}</div>}
-        {game?.phase === 'adventure' && humanTurn && !needsHandoff && <div style={{ alignSelf: 'center', minWidth: 0, marginLeft: game.kingdom ? 28 : 0 }}><TurnLeftBar game={game} /></div>}
       </div>
       {trapSecrecy && humanTurn && game.battle?.stage === 'fight' && viewer && (game.battle.ground ?? []).some((g) => g.hidden && g.owner === viewer) && (
         <button className="btn plate parch btn-bar" data-peek-traps aria-pressed={peekTraps} title="Własne Sidła widać tylko w twojej turze, po kliknięciu: inni gracze niech nie patrzą" onClick={() => setPeekTraps((v) => !v)}>
