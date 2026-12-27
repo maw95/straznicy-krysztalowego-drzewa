@@ -86,34 +86,35 @@ export function TileDetails({ state, k }: { state: GameState; k: HexKey }) {
 }
 
 /**
- * A sign in the top or bottom corner of a hex: a disc that touches the corner's two edges, with the corner itself filled in, so it takes only
- * the corner of the picture. `r` is the radius of the disc in px; the content is drawn in units of a disc of radius 50 with its middle at (0, 0).
+ * A sign in the top or bottom corner of a hex: a slice of a circle whose two straight sides run along the edges of the hex, so it takes only
+ * the corner of the picture. `r` is the radius of the circle in px. The drawing uses a radius of 100 with the corner at (0, 0); the biggest disc
+ * that fits in the slice has the radius TAG_DISC.r and its middle at (0, ±TAG_DISC.y): the content goes there.
  */
+const TAG_DISC = { r: 46.4, y: 53.6 };
 export function HexTag({ at, r, hexW, hexH, tone = 'dark', used = false, children, ...rest }: { at: 'top' | 'bottom'; r: number; hexW: number; hexH: number; tone?: 'dark' | 'parchment' | 'red'; used?: boolean; children: ReactNode } & Record<`data-${string}`, string | number>) {
-  // The angle of a corner is 120°, so the middle of the disc lies r / sin 60° from it.
-  const flip = at === 'top' ? 1 : -1;
-  const size = { width: r * 2, height: r * 2.1547 };
+  const top = at === 'top';
   const [inner, outer] = { dark: ['#3A4A52', '#12191C'], parchment: ['#FFF6DA', '#DCC08A'], red: ['#A5232A', '#4A0B10'] }[tone];
   return (
-    <svg className={`hex-tag ${used ? 'used' : ''}`} viewBox={at === 'top' ? '-50 -57.74 100 107.74' : '-50 -50 100 107.74'} {...size} {...rest} style={{ left: hexW / 2 - r, top: at === 'top' ? 0 : hexH - size.height }} aria-hidden="true">
+    <svg className={`hex-tag ${used ? 'used' : ''}`} viewBox={top ? '-90 0 180 104' : '-90 -104 180 104'} width={r * 1.8} height={r * 1.04} {...rest} style={{ left: hexW / 2 - r * 0.9, top: top ? 0 : hexH - r * 1.04 }} aria-hidden="true">
       <defs>
-        <radialGradient id={`hexTag-${tone}`}><stop offset="0.35" stopColor={inner} /><stop offset="1" stopColor={outer} /></radialGradient>
-        <clipPath id="hexTagDisc"><circle r="45" /></clipPath>
+        <radialGradient id={`hexTag-${tone}`}><stop offset="0.2" stopColor={inner} /><stop offset="1" stopColor={outer} /></radialGradient>
       </defs>
-      <path d="M0 -57.74 L25 -43.3 A50 50 0 1 1 -25 -43.3 Z" transform={`scale(1 ${flip})`} fill="#D9A93F" stroke="#1E1204" strokeWidth="2" strokeLinejoin="round" />
-      <circle r="45" fill={`url(#hexTag-${tone})`} stroke="#1E1204" strokeWidth="1.5" />
-      {children}
+      <g transform={top ? undefined : 'scale(1 -1)'}>
+        <path d="M0 1 L86.6 51 A100 100 0 0 1 -86.6 51 Z" fill="#D9A93F" stroke="#1E1204" strokeWidth="2.5" strokeLinejoin="round" />
+        <path d="M0 8 L78 53 A93 93 0 0 1 -78 53 Z" fill={`url(#hexTag-${tone})`} stroke="#1E1204" strokeWidth="1.5" strokeLinejoin="round" />
+      </g>
+      <g transform={`translate(0 ${top ? TAG_DISC.y : -TAG_DISC.y})`}>{children}</g>
     </svg>
   );
 }
 
-/** The sign of what stands on a tile. A mine shows the pile of what it gives (its own picture is already the whole tile); a painted medallion fills the disc up to its own rim. */
+/** The sign of what stands on a tile. A mine shows the pile of what it gives (its own picture is already the whole tile); the others their painted medallion. */
 export function TypeTag({ icon, used, hexW, hexH }: { icon: string; used: boolean; hexW: number; hexH: number }) {
   const pile = MINE_PILES[icon];
-  const half = pile ? 40 : 53;
+  const half = pile ? 41 : 45;
   return (
-    <HexTag at="top" r={hexW * 0.15} hexW={hexW} hexH={hexH} used={used} data-type-badge={icon}>
-      <image href={asset(`ikony/mapa/${pile ?? icon}.webp`)} x={-half} y={-half} width={half * 2} height={half * 2} clipPath="url(#hexTagDisc)" />
+    <HexTag at="top" r={hexW * 0.3} hexW={hexW} hexH={hexH} used={used} data-type-badge={icon}>
+      <image href={asset(`ikony/mapa/${pile ?? icon}.webp`)} x={-half} y={-half + (pile ? 3 : 0)} width={half * 2} height={half * 2} />
     </HexTag>
   );
 }
@@ -123,15 +124,15 @@ const MINE_PILES: Record<string, string> = { kopalnia: 'zloto', kopalnia_ruda: '
 export function CostTag({ cost, hostile, hexW, hexH }: { cost: number; hostile: boolean; hexW: number; hexH: number }) {
   if (hostile) {
     return (
-      <HexTag at="bottom" r={hexW * 0.14} hexW={hexW} hexH={hexH} tone="red" data-cost="fight">
-        <image href={asset('ikony/przyciski/miecze.webp')} x={-37} y={-37} width={74} height={74} />
+      <HexTag at="bottom" r={hexW * 0.3} hexW={hexW} hexH={hexH} tone="red" data-cost="fight">
+        <image href={asset('ikony/mapa/walka.webp')} x={-45} y={-50} width={90} height={90} />
       </HexTag>
     );
   }
-  const font = 76;
+  const font = 62;
   return (
-    <HexTag at="bottom" r={hexW * 0.115} hexW={hexW} hexH={hexH} tone="parchment" data-cost={cost}>
-      <text y={inkMiddle(cost) * font} fontSize={font} fill="#12304E" stroke="#12304E" strokeWidth="1.5">{cost}</text>
+    <HexTag at="bottom" r={hexW * 0.23} hexW={hexW} hexH={hexH} tone="parchment" data-cost={cost}>
+      <text y={inkMiddle(cost) * font - 4} fontSize={font} fill="#12304E" stroke="#12304E" strokeWidth="1.5">{cost}</text>
     </HexTag>
   );
 }

@@ -10,6 +10,8 @@
 .sheet-title { font-family: var(--title); font-size: 23px; line-height: 1.2; color: #6b1f12; }
 .sheet-window { width: min(480px, calc(94vw - 28px)); margin: 14px; padding: 24px 26px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
 .foes-window { width: min(700px, calc(94vw - 28px)); }
+/* The reward for winning the announced fight (Eagle Lake has one weight: the stroke makes it bold). */
+.fight-prize { display: flex; align-items: center; justify-content: center; gap: 5px; font: 400 27px/1.2 var(--title); -webkit-text-stroke: 0.8px currentColor; }
 .foe-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 /* A whole window of parchment (`Frame paper`): the text scrolls inside, the sheet stays. */
 .sheet.paper { --hi: #7a1c12; --good: #2c6b2a; --bad: #9a140c; display: flex; flex-direction: column; margin: 14px; max-width: calc(100vw - 36px); max-height: calc(100dvh - 28px - 2 * var(--overlay-pad, 24px)); box-sizing: border-box; }

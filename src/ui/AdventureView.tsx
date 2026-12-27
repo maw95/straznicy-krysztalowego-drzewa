@@ -34,7 +34,7 @@ import { HutPanel } from './HutPanel';
 import { questPlaces } from '../engine/quests';
 import { RoundTrack } from './RoundTrack';
 import { roundWarning, roundExplained } from './roundWarning';
-import { asset, COMPACT_QUERY, SIDEWAYS_QUERY, FACTION_RING, Frame, landPicture, Medal, Modal, Portrait, portrait, Ribbon, SIDE_RING, tileImage, useMedia, TileFrame, GameButton } from './common';
+import { asset, COMPACT_QUERY, SIDEWAYS_QUERY, FACTION_RING, Frame, landPicture, Medal, Modal, Portrait, Ribbon, SIDE_RING, SquarePortrait, tileImage, useMedia, TileFrame, GameButton } from './common';
 import { ControlFlag, CostTag, OwnerBanner, placeOwner, placeTitle, showsCrystal, TileDetails, TileStrip, tileArt, tileName, typeBadge, TypeTag } from './mapTileInfo';
 import { StatText } from './markers';
 
@@ -590,7 +590,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
                   <div style={{ display: 'flex', gap: compact ? 8 : 12, alignItems: 'center' }}>
                     <img src={asset(`cards/crests/${raceOf(state, hero.faction)}.png`)} alt={FACTION_NAMES[raceOf(state, hero.faction)]} title={FACTION_NAMES[raceOf(state, hero.faction)]} style={{ height: compact ? 44 : 64, width: 'auto', flex: 'none' }} />
                     <button className="btn btn-bare" onClick={() => state.rules.heroGrowth && setSheet(true)} title={state.rules.heroGrowth ? 'Karta bohatera' : undefined} data-hero-portrait>
-                      <img className="unit-square hero-square" src={portrait(hero.id)} alt="" {...hoverCard(hero.id)} style={{ width: compact ? 58 : 88, height: compact ? 58 : 88, ['--ring' as string]: FACTION_RING[raceOf(state, hero.faction)] }} />
+                      <SquarePortrait className="hero-square" unitId={hero.id} ring={FACTION_RING[raceOf(state, hero.faction)]} {...hoverCard(hero.id)} style={{ width: compact ? 58 : 88, height: compact ? 58 : 88 }} />
                     </button>
                   </div>
                 </div>

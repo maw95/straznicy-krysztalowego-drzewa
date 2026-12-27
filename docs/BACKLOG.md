@@ -408,4 +408,5 @@ Wpisy autora z 17.11 (wieczór):
 
 Kafle obiektów Hordy (12, GPT Image 2.5 Flare `low`, 2 CU): 24 CU, bez powtórek (agent Sonnet).
 Tor rund gry cyfrowej (27.12): pusta tarcza i arkusz ośmiu znaczników, GPT Image 2.5 Flare `medium`, 8 CU, bez powtórek. 28.12: narożna tabliczka i ornament na barwach, 4 CU.
+Ikona walki na mapie świata (28.12): arkusz dwóch wariantów, GPT Image 2.5 Flare `medium`, 3 CU, bez powtórek.
 Motyl Korzenny (karta, sprite, klipy lotu, ataku i śmierci; agent Sonnet): 43 CU, bez powtórek. Razem 18.12: 103 CU.

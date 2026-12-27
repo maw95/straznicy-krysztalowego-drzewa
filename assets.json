@@ -9376,6 +9376,22 @@
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
     },
     {
+      "id": "ikony/mapa/walka",
+      "pliki": [
+        "public/assets/ikony/mapa/walka.webp",
+        "docs/grafika/ikony/walka_arkusz_2026-12-28.webp"
+      ],
+      "typ": "ikona walki na mapie świata: dwa skrzyżowane, szerokie miecze ze złotymi jelcami i rubinami",
+      "opis": "Znacznik w dolnym rogu pola, na którym wejście zaczyna walkę. Lewa połowa arkusza; prawa (miecz w ogniu) niewybrana. Cięcie: scripts/assets/ikona_walki.py.",
+      "prompt": "A sheet with exactly two painted fantasy game icons side by side, each centred in its own half of the canvas with clear empty space between them. Classic 1990s fantasy strategy game style: rich painterly brushwork, smooth gradients, warm key light from the upper left, deep warm shadows, soft bright rim highlights, slightly vivid colours, NO frame, NO ring, NO medal, transparent background, no text. Each icon is a simple, bold, chunky silhouette readable at 28 pixels. LEFT ICON: two short, very broad heroic swords crossed in an X, points up, bright polished steel blades with a clean light edge, large ornate golden cross-guards, short crimson leather grips and round ruby pommels. RIGHT ICON: one short, very broad heroic sword standing upright, point up, bright polished steel blade, large ornate golden winged cross-guard with a big ruby in the middle, crimson leather grip, golden pommel, surrounded by a compact flame of vivid red and orange fire.",
+      "scenario_asset": "asset_U28aJ5XpkPHaemBBRdwDg1UV",
+      "narzedzie": "Scenario (plan płatny)",
+      "model": "GPT Image 2.5 Flare (model_openai-gpt-image-2-5-flare), jakość medium, 1024x512, przezroczyste tło, 3 CU",
+      "data": "2026-12-28",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+    },
+    {
       "id": "ikony/mapa/doswiadczenie",
       "pliki": [
         "public/assets/ikony/mapa/doswiadczenie.webp"

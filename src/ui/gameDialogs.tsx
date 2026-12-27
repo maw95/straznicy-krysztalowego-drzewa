@@ -20,7 +20,7 @@ import { COMPACT_QUERY, Frame, GameButton, Modal, Ribbon, SvgDefs, useMedia } fr
 import { CardFor, hoverCard } from './hover';
 import { DetailsLayer } from './details';
 import { FullscreenButton } from './fullscreen';
-import { SkillCard, XpBar } from './growthUi';
+import { SkillCard, XpBar, XpIcon } from './growthUi';
 import { factionTheme, music, type Theme } from './music';
 import { sfx } from './sfx';
 import { RulesDialog } from './RulesDialog';
@@ -113,7 +113,7 @@ export function ConfirmDialog({ confirm, onClose }: { confirm: Confirmation | nu
           <div style={{ fontSize: 20, lineHeight: 1.35 }}><StatText text={confirm.text} /></div>
           {confirm.foes && confirm.foes.length > 0 && <FoeCards ids={confirm.foes} />}
           {confirm.level && <FightPill level={confirm.level} size={17} />}
-          {confirm.xp ? <div data-fight-xp style={{ fontSize: 17 }}>{`Za wygraną: ${confirm.xp} PD`}</div> : null}
+          {confirm.xp ? <div data-fight-xp className="fight-prize"><span>Za wygraną:</span><span>{confirm.xp}</span><XpIcon size={36} /></div> : null}
           <div className="gb-row">
             <GameButton onClick={onClose}>Anuluj</GameButton>
             <GameButton

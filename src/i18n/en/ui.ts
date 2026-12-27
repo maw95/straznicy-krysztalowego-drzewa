@@ -123,7 +123,7 @@ register({
   "Kliknij podświetlone wolne pole obok swojego bohatera.": "Click the highlighted free hex next to your hero.",
   "Obok nie ma wolnego pola — przejdź gdzie indziej i spróbuj ponownie.": "There is no free hex nearby — go elsewhere and try again.",
   "Zakończ turę": "End turn",
-  "Za wygraną: {0} PD": "For a win: {0} XP",
+  "Za wygraną:": "For a win:",
   "Rusza od następnej rundy.": "Moves from the next round.",
   "Kliknij albo Tab: poprowadź (jeszcze się nie ruszał).": "Click or Tab: lead it (it has not moved yet).",
   "Kliknij albo Tab: poprowadź (ruch {0}).": "Click or Tab: lead it (moves {0}).",
