@@ -29,7 +29,7 @@ export function ArtifactMedal({ art, size = 40 }: { art: ArtifactDef; size?: num
 }
 
 /** The window an artifact opens under the right mouse button (or a long touch): name, slot, rarity, set and the full text. No hooks: the details layer renders it outside the contexts. */
-function artifactDetails(art: ArtifactDef, scale: [number, number]) {
+export function artifactDetails(art: ArtifactDef, scale: [number, number]) {
   const set = art.set ? SETS[art.set] : null;
   return (
     <div className="plate parch" data-artifact-details={art.id} style={{ width: 290, padding: '12px 14px', display: 'flex', gap: 12, alignItems: 'flex-start' }}>

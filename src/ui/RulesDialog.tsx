@@ -1,17 +1,15 @@
 // In-game rules reference: summary of the rules, all unit cards, all treasure cards, shortcuts.
 
-import { ARTIFACT_QUOTES } from '../content/quotes';
-import { StatText, RuleText } from './markers';
+import { StatText } from './markers';
 import { lazy, Suspense, useContext, useState } from 'react';
 import { ErrorBoundary } from './ErrorBoundary';
 import { FACTION_NAMES, GUARDIANS, ITEMS, type FactionId, type ItemKind } from '../engine/data';
-import { ARTIFACTS, RARITY_NAMES, SETS, SITE } from '../engine/sites';
+import { SITE } from '../engine/sites';
 import { KINGDOM } from '../engine/kingdom';
-import { circleSpells, MAGIC, SPELL_CIRCLES, SPELLS, spellIconId } from '../engine/magic';
 import { MINE_NAMES, OBJECT_NAMES, SIEGE } from '../engine/economy';
 import { asset, Frame, Ribbon } from './common';
 import { CloseSeal } from './TreasureButton';
-import { ArtifactMedal, SLOT_NAMES } from './growthUi';
+import { RulesArtifacts, RulesSpells } from './RulesCollections';
 import { DigitalContext } from './statScale';
 import { savedDigital } from './NewGameWizard';
 import { TreasureCard } from './TreasureCard';
@@ -151,7 +149,7 @@ export function RulesDialog({ onClose }: { onClose: () => void }) {
           </button>
         ))}
       </div>
-      <div className="scroll" style={{ flex: 1, minHeight: 0 }}>
+      <div key={tab} className="scroll" style={{ flex: 1, minHeight: 0 }}>
         {tab === 'rules' && (
           <div style={{ maxWidth: 760, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 14 }}>
             {RULES.map(([title, lines]) => (
@@ -207,60 +205,8 @@ export function RulesDialog({ onClose }: { onClose: () => void }) {
             </div>
           </DigitalContext.Provider>
         )}
-        {tab === 'artifacts' && (
-          <div style={{ maxWidth: 860, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 12 }} data-rules-artifacts>
-            <div style={{ fontSize: 16, textAlign: 'center', color: 'var(--muted)' }}>Stałe wyposażenie bohatera (poziom 2 „Wyprawa”): po jednym na miejsce, w trzech rzadkościach. Rzadszy zastępuje pospolitszy, reszta trafia do plecaka.</div>
-            {(['helmet', 'weapon', 'armor', 'shield', 'boots'] as const).map((slot) => (
-              <div key={slot} className="plate parch" style={{ padding: '10px 16px' }}>
-                <div style={{ fontWeight: 800, fontSize: 20, marginBottom: 6 }}>{SLOT_NAMES[slot]}</div>
-                {ARTIFACTS.filter((a) => a.slot === slot).sort((a, b) => a.rarity - b.rarity).map((a) => (
-                  <div key={a.id} style={{ display: 'flex', gap: 12, alignItems: 'center', margin: '4px 0' }}>
-                    <ArtifactMedal art={a} size={46} />
-                    <div style={{ fontSize: 16, lineHeight: 1.3 }}>
-                      <b className="fancy-name">{a.name}</b> <span className={`rarity r${a.rarity}`}>{RARITY_NAMES[a.rarity]}</span>
-                      <div><RuleText text={a.text} /></div>
-                      {ARTIFACT_QUOTES[a.id] && <i className="lore-quote">{ARTIFACT_QUOTES[a.id]}</i>}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            ))}
-          </div>
-        )}
-        {tab === 'artifacts' && (
-          <div style={{ maxWidth: 860, margin: '14px auto 0', display: 'flex', flexDirection: 'column', gap: 12 }} data-rules-sets>
-            <div style={{ fontSize: 16, textAlign: 'center', color: 'var(--muted)' }}>Zestawy (od poziomu IV „Osada”): rzadkie części jednego zestawu dają premię za dwie i za trzy założone (licznik „2/3 zestawu” przy bohaterze). Plecak mieści dowolnie wiele artefaktów; założyć można tylko jeden na miejsce, resztę zmienia się na mapie w karcie bohatera.</div>
-            {Object.values(SETS).map((set) => (
-              <div key={set.id} className="plate parch" style={{ padding: '10px 16px' }}>
-                <div className="fancy-name" style={{ fontSize: 20 }}>{set.name}</div>
-                <div style={{ fontSize: 16 }}>Części: {set.pieces.map((id) => ARTIFACTS.find((a) => a.id === id)?.name ?? id).join(', ')}</div>
-                <div style={{ fontSize: 16 }}><RuleText text={set.bonusText} /></div>
-              </div>
-            ))}
-            <div style={{ fontSize: 16, textAlign: 'center', color: 'var(--muted)' }}><StatText text={`Skąd się biorą: skrzynie na mapie (artefakt zamiast ${KINGDOM.chestGold} zł), kapliczki, chatki z zadaniami, łup z pokonanego bohatera i targ w osadzie (ceny ${KINGDOM.artifactPrice.map((n) => `${n} zł`).join(' / ')} według rzadkości; legendarne od poziomu V także za Gwiezdny Pył).`} /></div>
-          </div>
-        )}
-        {tab === 'spells' && (
-          <div style={{ maxWidth: 860, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 12 }} data-rules-spells>
-            <div style={{ fontSize: 16, textAlign: 'center', color: 'var(--muted)' }}>
-              <StatText text={`Czary (od poziomu V „Królestwo”): uczy ich wieża maga w osadzie, krąg za kręgiem (cena: ${MAGIC.price.slice(0, SPELL_CIRCLES).map((p, i) => `krąg ${['I', 'II', 'III'][i]} ${p.gold} zł${'dust' in p && p.dust ? ` i ${p.dust} Gwiezdnego Pyłu` : ''}`).join(', ')}). Bohater ma ${MAGIC.manaBase} many i 1 więcej za każdy poziom, a na koniec rundy odzyskuje ${MAGIC.regen}. W bitwie rzuca najwyżej jeden czar w swojej aktywacji; obrażenia i leczenie czarów rosną o 1 co ${MAGIC.powerLevels} poziomy bohatera.`} />
-            </div>
-            {Array.from({ length: SPELL_CIRCLES }, (_, i) => i + 1).map((circle) => (
-              <div key={circle} className="plate parch" style={{ padding: '10px 16px' }} data-rules-circle={circle}>
-                <div style={{ fontWeight: 800, fontSize: 20, marginBottom: 6 }}>{`Krąg ${['I', 'II', 'III'][circle - 1]}`}</div>
-                {circleSpells(circle).map((id) => (
-                  <div key={id} style={{ display: 'flex', gap: 12, alignItems: 'center', margin: '4px 0' }}>
-                    <img src={asset(`ikony/czary/${spellIconId(id)}.webp`)} alt="" width={46} height={46} style={{ flex: 'none', borderRadius: '50%' }} />
-                    <div style={{ fontSize: 16, lineHeight: 1.3 }}>
-                      <b className="fancy-name">{SPELLS[id].name}</b> <span style={{ color: '#6B4A22' }}>{SPELLS[id].where === 'map' ? `· ${SPELLS[id].mana} many · na mapie` : `· ${SPELLS[id].mana} many · w bitwie`}</span>
-                      <div><RuleText text={SPELLS[id].text} /></div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            ))}
-          </div>
-        )}
+        {tab === 'artifacts' && <RulesArtifacts />}
+        {tab === 'spells' && <RulesSpells />}
         {tab === 'places' && (
           <div style={{ maxWidth: 760, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 10 }} data-rules-places>
             {PLACES.map(([name, img, level, text]) => (

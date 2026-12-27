@@ -9,6 +9,8 @@ import { DEFAULT_RULES } from '../src/engine/types';
 import { journalBreakdown, journalStats, recordGame } from '../src/ui/journal';
 import { difficultyRating, pointsFor } from '../src/engine/scoring';
 import { levelSettings } from '../src/engine/types';
+import { ALL_SPELL_IDS, schoolOf, SPELLS, type SpellId } from '../src/engine/magic';
+import { ALL_ARTIFACTS, ALL_SETS } from '../src/engine/sites';
 import { MINE_NAMES, OBJECT_NAMES } from '../src/engine/economy';
 import { LEGENDS } from '../src/engine/kingdom';
 import { UNITS } from '../src/engine/data';
@@ -770,7 +772,9 @@ describe('rules and cards window', () => {
     await click(doc, 'Jednostki');
     for (const name of ['Kruszyniec', 'Harpia', 'Bagienny Pełzacz', 'Kamienny Golem', 'Król Burzy', 'Kraken']) expect(doc.body.textContent).toContain(name);
     await click(doc, 'Artefakty');
-    expect(doc.querySelectorAll('[data-rules-artifacts] .gear-medal').length).toBe(27);
+    expect(doc.querySelectorAll('[data-rules-artifacts] .gear-medal').length).toBe(ALL_ARTIFACTS.length);
+    // Every set with a medal for each of its pieces.
+    for (const set of Object.values(ALL_SETS)) expect(doc.querySelectorAll(`[data-rules-set="${set.id}"] .gear-medal`).length, set.id).toBe(set.pieces.length);
     expect(doc.body.textContent).toContain('Egida Drzewa');
     await click(doc, 'Lokacje na mapie');
     for (const name of ['Kapliczka', 'Obóz najemników', 'Skrzynia', 'Punkt kontrolny']) expect(doc.body.textContent).toContain(name);
@@ -782,6 +786,29 @@ describe('rules and cards window', () => {
     for (const id of [LEGENDS.dawn, LEGENDS.horde]) expect(doc.body.textContent).toContain(UNITS[id].name);
     await click(doc, 'Podstawowe zasady');
     expect(doc.body.textContent).toContain('Kamienie milowe');
+  });
+});
+
+describe('rules and cards window: spells', () => {
+  it('lists every spell with its school and filters by circle and school', async () => {
+    const { container } = startSolo(5);
+    const doc = container.ownerDocument;
+    await act(async () => fireEvent.keyDown(window, { key: 'r' }));
+    await click(doc, 'Czary');
+    const shown = () => [...doc.querySelectorAll('[data-rules-spell]')].map((e) => e.getAttribute('data-rules-spell') as SpellId).sort();
+    const pick = (key: string) => act(async () => fireEvent.click(doc.querySelector(`[data-spell-filter="${key}"]`)!));
+    const all = (test: (id: SpellId) => boolean) => ALL_SPELL_IDS.filter(test).sort();
+    expect(shown()).toEqual(all(() => true));
+    expect(doc.querySelectorAll('[data-spell-school]').length).toBe(ALL_SPELL_IDS.length);
+    await pick('school-fire');
+    expect(shown()).toEqual(all((id) => schoolOf(id) === 'fire'));
+    await pick('circle-4');
+    expect(shown()).toEqual(all((id) => schoolOf(id) === 'fire' && SPELLS[id].circle === 4));
+    await pick('school-general');
+    expect(shown()).toEqual([]);
+    expect(doc.querySelector('[data-rules-empty]')).not.toBeNull();
+    await pick('circle-all');
+    expect(shown()).toEqual(all((id) => !schoolOf(id)));
   });
 });
 

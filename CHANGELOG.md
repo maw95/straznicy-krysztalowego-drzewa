@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Zasady i karty: zakładki „Artefakty” i „Czary” pokazują wreszcie wszystko, także 29 artefaktów, 5 zestawów i 34 czary magii żywiołów. Zestawy są na górze zakładki, każdy na własnej karcie z ikonami potrzebnych części. Przy każdym czarze widać jego szkołę, a listę można filtrować po kręgu i po szkole.
 - Menu główne i ekrany przed grą mają teraz granatowe tło zamiast morskiego, które wyglądało jak barwa Bractwa Przypływu. Na pierwszej stronie menu ramka jest z ciemnego szkła: lekko prześwituje przez nią okładka.
 - Angielskie karty jednostek: długie opisy umiejętności mieszczą się teraz w całości na karcie, ostatnia linijka nie jest już ucięta.
 - Menu główne: ramka z „Nowa gra” i „Wczytaj grę” ma teraz wysokość swojej zawartości, więc na dużym ekranie nie ma w niej pustego miejsca i widać więcej okładki.
