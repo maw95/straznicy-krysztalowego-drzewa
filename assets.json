@@ -15468,6 +15468,16 @@
         "pegasus": "asset_MFaB2CtMS3bU2zyhcKpqsjYu"
       },
       "poprawka": "27.12: przemalowane dłonie nimfy (wycinek, GPT Image 2.5 Flare medium, 4 CU, asset_6mQc5Jzr6ZMzzB8qzH8Cp15C), potem przeniesione na wersję w żywszych kolorach"
+    },
+    {
+      "id": "ui/plansza-toru-rund_2026-12-27",
+      "pliki": [
+        "public/assets/ui/round_board.webp"
+      ],
+      "narzedzie": "scripts/assets/roundboard.py (z docs/grafika/ikony/tor_rund.png)",
+      "data": "2026-12-27",
+      "opis": "Pusta plansza toru rund gry cyfrowej: malowana rama i medalion z Drzewem, pierścień w czterech barwach zamalowany kodem; pola rund rysuje RoundTrack.tsx",
+      "zrodlo": "docs/grafika/ikony/tor_rund.png (pochodzenie i licencja jak źródło; nic nie generowano od nowa)"
     }
   ]
 }

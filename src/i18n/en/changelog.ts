@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Mapa świata: tor rund działa jak zegar w każdej grze. Jedno okrążenie to zawsze cała gra, a cztery barwy to jej ćwiartki; w bardzo długich grach zamiast pól są kreski jak na tarczy zegara. Zamiast podpisu „Runda X z Y” w rogu obok toru stoi krótkie „X/Y”.":
+    "World map: the round track works like a clock in every game. One lap is always the whole game and the four colours are its quarters; very long games have ticks like a clock face instead of sockets. Instead of the caption “Round X of Y” a short “X/Y” stands in the corner by the track.",
   "Zasady i karty: w „Lokacjach na mapie” każde miejsce ma teraz cały kafelek, taki jak na mapie. Teren ma trzy wpisy: łatwy, trudny i nieprzejezdny, a mury, wieża maga i karczma zniknęły z listy, bo to nie są miejsca na mapie.":
     "Rules and cards: in “Map locations” every place now has its whole tile, as on the map. Terrain has three entries: easy, hard and impassable, and the walls, the mage tower and the tavern are gone from the list, because they are not places on the map.",
   "Pasek przewijania w Firefoksie wygląda teraz tak samo jak w innych przeglądarkach: złoty, z błękitnym kryształem, w ciemnym rowku. Ma też własne miejsce, więc nie zasłania treści, ozdób w rogach okien ani ramki mapy świata w Kronice.":

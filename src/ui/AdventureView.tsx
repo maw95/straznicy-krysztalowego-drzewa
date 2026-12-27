@@ -190,7 +190,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
   const trackSize = Math.max(120, Math.min(218, box.w * 0.195, box.h * 0.31));
   const padX = compact ? 0 : Math.round(trackSize + 40);
   const warning = roundWarning(state.round, state.roundLimit);
-  const padY = compact ? 0 : Math.round(trackSize * 0.95 + (warning ? 64 : 44));
+  const padY = compact ? 0 : Math.round(trackSize * 0.95 + (warning ? 64 : state.sim ? 44 : 24));
   const { W, zoomTo } = useMapZoom(boardRef, mapRef, { fitW, padX, padY, measured: box.measured });
   const H = W * 1.1547;
   const boardW = extent.cols * W;
@@ -382,15 +382,15 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
           <img data-map-backdrop src={asset(landPicture(raceOf(state, viewer ?? 'dawn')))} alt="" style={{ position: 'absolute', inset: -4, width: 'calc(100% + 8px)', height: 'calc(100% + 8px)', objectFit: 'cover', opacity: 0.5, filter: 'blur(1px)' }} />
           <div style={{ position: 'absolute', inset: 0, boxShadow: 'inset 0 0 140px 50px rgba(4,10,12,0.85)' }} />
           {/* Phones: the round is in the bar below, so the map gets the whole frame. */}
-          {/* The track lies over the map (which takes the whole frame): the board and the round label block the pointer, the space around them does not. */}
+          {/* The track lies over the map (which takes the whole frame): the board and the plate under it block the pointer, the space around them does not. */}
           <div className="hide-mobile" style={{ position: 'absolute', left: 18, top: 16, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 6, zIndex: 2, pointerEvents: 'none' }}>
             <div style={{ marginLeft: 22, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
               <RoundTrack round={state.round} limit={state.roundLimit} ritual={state.ritual} ritualRounds={state.rules.ritualRounds} size={trackSize} />
-              <div className="plate parch" style={{ padding: '2px 14px', fontWeight: 700, fontSize: 15, pointerEvents: 'auto', textAlign: 'center' }}>
+              {/* Only when it has something to say: the count of rounds stands by the track itself. */}
+              {(warning || state.sim) && <div className="plate parch" style={{ padding: '2px 14px', fontWeight: 700, fontSize: 15, pointerEvents: 'auto', textAlign: 'center' }}>
                 {warning && <div data-round-warning={warning.level} style={{ fontWeight: 900, fontSize: 17, color: warning.level === 'last' ? '#9A140C' : '#8A4B00' }}>{warning.text}</div>}
-                <div>Runda {state.round} z {state.roundLimit}</div>
                 {state.sim && <div data-sim-badge title="Strony, które jeszcze nie mogą się spotkać, grają naraz i nie czekają na siebie. Gdy dwie mogą się spotkać, ich tury idą po kolei." style={{ fontSize: 12, color: '#6b4a1f' }}>⇄ Tury jednoczesne</div>}
-              </div>
+              </div>}
             </div>
           </div>
           <div ref={boardRef} className="scroll map-scroll" style={{ position: 'absolute', inset: 6, overflow: 'auto', display: 'flex' }}>

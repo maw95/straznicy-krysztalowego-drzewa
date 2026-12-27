@@ -44,7 +44,7 @@ describe('solo coop through the UI', () => {
       if (container.textContent?.includes('Wygrywa')) break;
       const endBtn = endTurnButton(container);
       if (!endBtn || endBtn.disabled) continue;
-      const round = container.textContent?.match(/Runda (\d+) z/)?.[1] ?? '?';
+      const round = container.querySelector('[data-round-count]')?.textContent?.split('/')[0] ?? '?';
       const reach = reachableHexes(container);
       if (!seen.has(round)) {
         // Fresh human turn: full movement points, so some hex must be reachable.

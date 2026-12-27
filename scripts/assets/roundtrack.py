@@ -1,8 +1,8 @@
-"""Round track: docs/grafika/ikony/tor_rund.png -> public/assets/ui/round_track.png + round_crystal.png
-(and the same two files for the rulebook, docs/wersja_planszowa/instrukcja_szablon/assets/).
+"""Round track of the board edition: docs/grafika/ikony/tor_rund.png -> round_track.png + round_crystal.png for the rulebook
+(docs/wersja_planszowa/instrukcja_szablon/assets/); the crystal also for the game (public/assets/ui/), whose own empty board comes from roundboard.py.
 
 The sheet (transparent) holds the hexagonal track with 24 sockets and, bottom right, the faceted
-gem that marks the current round. Socket centres used by src/ui/RoundTrack.tsx are printed as
+gem that marks the current round. The socket centres are printed as
 fractions of the cropped track image.
 Usage: python3 scripts/assets/roundtrack.py
 """
@@ -39,7 +39,8 @@ if __name__ == '__main__':
     w, h = track.size
     for out in OUTS:
         os.makedirs(out, exist_ok=True)
-        track.resize((TRACK_SIZE, round(TRACK_SIZE * h / w)), Image.LANCZOS).save(os.path.join(out, 'round_track.png'), optimize=True)
+        if out != OUTS[0]:
+            track.resize((TRACK_SIZE, round(TRACK_SIZE * h / w)), Image.LANCZOS).save(os.path.join(out, 'round_track.png'), optimize=True)
         gem.save(os.path.join(out, 'round_crystal.png'), optimize=True)
     print('track box', box, 'aspect', round(h / w, 4))
     print('sockets', [(round((x - box[0]) / w, 4), round((y - box[1]) / h, 4)) for x, y in SOCKETS])
