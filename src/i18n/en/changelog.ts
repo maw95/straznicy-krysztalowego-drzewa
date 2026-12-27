@@ -38,6 +38,8 @@ register({
     "Battle arenas: the obstacles of every faction cover the hexes they block more exactly. Walls and other obstacles set on a slant now lie along their hexes, and low rocks, dunes and snowdrifts fill the whole hex.",
   "Ekspedycja: wybór frakcji i bohatera wygląda teraz tak jak miejsca przy stole. Wybierasz herb, potem portret, a obok widzisz frakcję, jej pomocników oraz kartę i opis bohatera. Nad wyborem jest szlak ośmiu etapów, a wyprawa dnia ma własne miejsce z rankingiem.":
     "Roguelike Run: the choice of the faction and the hero now looks like the seats at the table. You pick a crest, then a portrait, and beside them you see the faction, its supports, and the hero's card and story. Above the choice runs the road of eight stages, and the run of the day has its own place with the ranking.",
+  "Okładka: poprawione dłonie i łapy. Niedźwiedź ma po pięć pazurów i normalne oczy, Złoty Smok wyraźne szpony, Wilkołak po pięć palców, dłonie Elfa Druida i Nimfy są naturalne, a Gryf nie ma już zębów.":
+    "The cover: better hands and paws. The Bear has five claws on each paw and natural eyes, the Golden Dragon has clear talons, the Werewolf has five fingers on each hand, the hands of the Elf Druid and the Nymph look natural, and the Griffin no longer has teeth.",
   "Okładka jest teraz namalowana w jednym stylu: wszystkie postacie mają te same, widoczne pociągnięcia pędzla, trochę delikatniejsze niż na początku.":
     "The cover is now painted in one style: every character has the same visible brushstrokes, a little softer than at first.",
   "Okładka: Pegaz ma dwa skrzydła, Nimfa nie trzyma już laski Elfa Druida, Gryf nie ma ciemnych kropek, a postacie Hordy są wyraźne, z porządnie namalowanymi rękami, futrem i zbroją.":
