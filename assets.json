@@ -15492,12 +15492,22 @@
       "id": "ui/plansza-toru-rund_2026-12-27",
       "pliki": [
         "public/assets/ui/round_board.webp",
-        "public/assets/ui/round_sockets.webp"
+        "public/assets/ui/round_marks.webp",
+        "docs/grafika/ikony/tor_rund_cyfrowy_2026-12-27.webp",
+        "docs/grafika/ikony/tor_rund_znaczniki_2026-12-27.webp"
       ],
-      "narzedzie": "scripts/assets/roundboard.py (z docs/grafika/ikony/tor_rund.png)",
+      "typ": "tor rund gry cyfrowej: pusta tarcza i arkusz ośmiu znaczników",
+      "opis": "Tarcza 1024x1024 (wzór: docs/grafika/ikony/tor_rund.png) i arkusz 1536x768: cztery klejnoty w ramkach, pusta ramka, diament, długa i krótka kreska. Po 4 CU, bez powtórek (8 CU). Tnie je scripts/assets/roundboard.py, rozstawia src/ui/RoundTrack.tsx.",
+      "prompt": "Tarcza: repaint this hexagonal round track as an EMPTY dial, golden hexagon frame, Crystal Tree medallion, one wide smooth circular channel of dark enamel (emerald, sapphire, ruby, amethyst blending softly), golden filigree in the corners, transparent background. Znaczniki: a sheet of eight small game markers matching the round track: four hexagonal golden sockets with gems, an empty socket, a diamond socket, a long and a short golden lozenge tick, transparent background.",
+      "scenario_asset": {
+        "tarcza": "asset_fequ31EebqKaZpLzp4WG6BSW",
+        "znaczniki": "asset_LDFcX9gJ69Jd7mC7uKu9aWkq"
+      },
+      "narzedzie": "Scenario (plan płatny)",
+      "model": "GPT Image 2.5 Flare (model_openai-gpt-image-2-5-flare), jakość medium",
       "data": "2026-12-27",
-      "opis": "Pusta plansza toru rund gry cyfrowej: malowana rama i medalion z Drzewem, listki i pierścień w czterech barwach, oraz malowane ramki pól wycięte z tego samego obrazka; rozstawia je RoundTrack.tsx",
-      "zrodlo": "docs/grafika/ikony/tor_rund.png (pochodzenie i licencja jak źródło; nic nie generowano od nowa)"
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
     }
   ]
 }

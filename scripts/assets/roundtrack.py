@@ -1,5 +1,5 @@
 """Round track of the board edition: docs/grafika/ikony/tor_rund.png -> round_track.png + round_crystal.png for the rulebook
-(docs/wersja_planszowa/instrukcja_szablon/assets/); the crystal also for the game (public/assets/ui/), whose own empty board comes from roundboard.py.
+(docs/wersja_planszowa/instrukcja_szablon/assets/). The digital game has its own (roundboard.py).
 
 The sheet (transparent) holds the hexagonal track with 24 sockets and, bottom right, the faceted
 gem that marks the current round. The socket centres are printed as
@@ -11,7 +11,7 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SRC = os.path.join(ROOT, 'docs', 'grafika', 'ikony', 'tor_rund.png')
-OUTS = [os.path.join(ROOT, 'public', 'assets', 'ui'), os.path.join(ROOT, 'docs', 'wersja_planszowa', 'instrukcja_szablon', 'assets')]
+OUTS = [os.path.join(ROOT, 'docs', 'wersja_planszowa', 'instrukcja_szablon', 'assets')]
 
 # The round marker: a separate gem in the sheet's bottom-right corner.
 GEM_BOX = (1040, 1000, 1240, 1200)
@@ -39,8 +39,7 @@ if __name__ == '__main__':
     w, h = track.size
     for out in OUTS:
         os.makedirs(out, exist_ok=True)
-        if out != OUTS[0]:
-            track.resize((TRACK_SIZE, round(TRACK_SIZE * h / w)), Image.LANCZOS).save(os.path.join(out, 'round_track.png'), optimize=True)
+        track.resize((TRACK_SIZE, round(TRACK_SIZE * h / w)), Image.LANCZOS).save(os.path.join(out, 'round_track.png'), optimize=True)
         gem.save(os.path.join(out, 'round_crystal.png'), optimize=True)
     print('track box', box, 'aspect', round(h / w, 4))
     print('sockets', [(round((x - box[0]) / w, 4), round((y - box[1]) / h, 4)) for x, y in SOCKETS])

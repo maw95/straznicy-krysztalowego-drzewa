@@ -8,15 +8,16 @@ const track = (round: number, limit: number) => {
   return render(<RoundTrack round={round} limit={limit} ritual={0} ritualRounds={3} />).container;
 };
 const crystal = (c: HTMLElement) => {
-  const s = (c.querySelector('.track-crystal') as HTMLElement).style;
-  return { left: parseFloat(s.left), top: parseFloat(s.top) };
+  // Its place as a share of the board's picture, in %.
+  const at = c.querySelector('[data-socket]')!;
+  return { left: Number(at.getAttribute('data-x')) / 10.12, top: Number(at.getAttribute('data-y')) / 9.62 };
 };
 
 describe('round track', () => {
   afterEach(cleanup);
 
   it('has one socket for each round of the game, with the played ones dimmed', () => {
-    for (const limit of [8, 24, 30, 36]) {
+    for (const limit of [8, 12, 18, 24]) {
       const c = track(5, limit);
       expect(c.querySelectorAll('[data-round-mark]')).toHaveLength(limit);
       expect(c.querySelectorAll('[data-played]')).toHaveLength(4);
@@ -44,6 +45,7 @@ describe('round track', () => {
     expect(track(12, 36).querySelector('[data-round-count]')?.textContent).toBe('12/36');
     expect(track(12, 36).querySelectorAll('[data-warn-socket]')).toHaveLength(0);
     expect(track(34, 36).querySelectorAll('[data-warn-socket]')).toHaveLength(3);
+    expect(track(22, 24).querySelectorAll('[data-warn-socket]')).toHaveLength(3);
     expect(track(143, 144).querySelectorAll('[data-warn-socket]')).toHaveLength(2);
   });
 });

@@ -17,6 +17,6 @@ describe('light copies of the pictures', () => {
 
   it('are what the game asks for', () => {
     expect(asset('cards/crests/dawn.png')).toMatch(/cards\/crests\/dawn\.webp$/);
-    expect(asset('ui/round_crystal.png')).toMatch(/round_crystal\.png$/);
+    expect(asset('ui/ico_krysztal.png')).toMatch(/ico_krysztal\.png$/);
   });
 });

@@ -407,4 +407,5 @@ Wpisy autora z 17.11 (wieczór):
 **Wydatki 27.12 (druga lista uwag: smok, gryf, cyklop, hydra, szaman):** GPT Image 2.5 Flare `medium`, cztery wycinki po 4 CU, 16 CU, w tym jedna powtórka (cyklop dostał tylko trzy palce i kciuk). Potem jeszcze 4 CU: łapa smoka trafiła obok kikuta zamiast w jego miejsce. Nauka: przed poprawianiem kończyny obejrzeć całą postać, od barku, a nie tylko wycinek z dłonią.
 
 Kafle obiektów Hordy (12, GPT Image 2.5 Flare `low`, 2 CU): 24 CU, bez powtórek (agent Sonnet).
+Tor rund gry cyfrowej (27.12): pusta tarcza i arkusz ośmiu znaczników, GPT Image 2.5 Flare `medium`, 8 CU, bez powtórek.
 Motyl Korzenny (karta, sprite, klipy lotu, ataku i śmierci; agent Sonnet): 43 CU, bez powtórek. Razem 18.12: 103 CU.
