@@ -124,8 +124,9 @@ const MINE_PILES: Record<string, string> = { kopalnia: 'zloto', kopalnia_ruda: '
 export function CostTag({ cost, hostile, hexW, hexH }: { cost: number; hostile: boolean; hexW: number; hexH: number }) {
   if (hostile) {
     return (
-      <HexTag at="bottom" r={hexW * 0.3} hexW={hexW} hexH={hexH} tone="red" data-cost="fight">
-        <image href={asset('ikony/mapa/walka.webp')} x={-45} y={-50} width={90} height={90} />
+      <HexTag at="bottom" r={hexW * 0.34} hexW={hexW} hexH={hexH} tone="red" data-cost="fight">
+        {/* The biggest size at which the blades stay under the arc and the pommels inside the two straight sides. */}
+        <image href={asset('ikony/mapa/walka.webp')} x={-30} y={-31} width={60} height={60} />
       </HexTag>
     );
   }
