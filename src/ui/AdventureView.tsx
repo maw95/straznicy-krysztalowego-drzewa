@@ -1,4 +1,5 @@
 import { stretches, trailPath, type HeroTrails } from './heroTrails';
+import { trailLook, TrailMarks } from './TrailMarks';
 import { useKeyCursor } from './keyCursor';
 import { useScrollHint } from './useScrollHint';
 import { raceOf } from '../engine/teams';
@@ -505,7 +506,8 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
               })}
               {walked.length > 0 && (
                 <svg aria-hidden="true" width={boardW} height={boardH} style={{ position: 'absolute', left: 0, top: 0, pointerEvents: 'none', zIndex: 6 }}>
-                  {walked.map((w) => (
+                  {trailLook() && walked.map((w) => <TrailMarks key={w.key} d={w.d} start={w.start} width={W} look={trailLook()!} faint={!w.active} />)}
+                  {!trailLook() && walked.map((w) => (
                     <g key={w.key} className={`trail ${w.active ? '' : 'trail-other'}`} data-trail={w.key} style={{ '--dash': `${W * 0.1}px`, '--gap': `${W * 0.1}px`, '--thick': `${W * 0.05}px` } as React.CSSProperties}>
                       <circle className="trail-start" cx={w.start.x} cy={w.start.y} r={W * 0.055} />
                       <path className="trail-shade" d={w.d} />

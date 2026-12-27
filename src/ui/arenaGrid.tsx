@@ -1,6 +1,6 @@
 // The grid of the digital arena and the marks on it (backlog 126): the lines between the hexes, the reach of the active unit, the enemies it can hit
 // and the blocked cells. A lit area is drawn as one shape with a single border, not hex by hex.
-// Four looks are here for the author to choose from (?siatka=1..4 in the development build); without it the old look stays.
+// The lines are chosen (cut into the ground, 27.12); four sets of colours wait for the author (?siatka=a..d in the development build). Without it the old look stays.
 
 import { memo } from 'react';
 import type { HexKey } from '../engine/hex';
@@ -77,55 +77,26 @@ function borderPath(mesh: GridMesh, area: Iterable<HexKey>, round = 7): string {
   }).join(' ');
 }
 
-export type GridLook = 1 | 2 | 3 | 4;
+export type GridTones = 'a' | 'b' | 'c' | 'd';
 
-/** ?siatka=1..4 (development build only); two digits mix the lines of one look with the colours of another (32: lines 3, colours 2). */
-export function gridLook(): { lines: GridLook; marks: GridLook } | null {
+/** ?siatka=a..d (development build only): the new grid with one of the sets of colours. */
+export function gridTones(): GridTones | null {
   if (!import.meta.env.DEV || typeof window === 'undefined') return null;
-  const m = /^([1-4])([1-4])?$/.exec(new URLSearchParams(window.location.search).get('siatka') ?? '');
-  return m ? { lines: Number(m[1]) as GridLook, marks: Number(m[2] ?? m[1]) as GridLook } : null;
+  const q = new URLSearchParams(window.location.search).get('siatka');
+  return q && /^[a-d]$/.test(q) ? (q as GridTones) : null;
 }
 
-/** The lines between the cells. */
-export const GridLines = memo(function GridLines({ outlines, look }: { outlines: Map<HexKey, string>; look: GridLook }) {
+/** The lines between the cells, cut into the ground: a dark groove with light on its lower lip. */
+export const GridLines = memo(function GridLines({ outlines }: { outlines: Map<HexKey, string> }) {
   const mesh = meshOf(outlines);
   const at = (i: number) => mesh.corners[i];
   const all = mesh.edges.map(([a, b]) => `M${at(a).x},${at(a).y}L${at(b).x},${at(b).y}`).join('');
-  if (look === 1) {
-    // The map's tiles: a thin double line with a golden stud at every joint.
-    return (
-      <g fill="none">
-        <path d={all} stroke="rgba(16,10,4,0.5)" strokeWidth="3.4" />
-        <path d={all} stroke="rgba(226,190,112,0.5)" strokeWidth="2" />
-        <path d={all} stroke="rgba(30,20,8,0.75)" strokeWidth="0.8" />
-        {mesh.corners.map((c, i) => <path key={i} d={`M${c.x} ${c.y - 2.7}l2.7 2.7l-2.7 2.7l-2.7 -2.7z`} fill="#E3BE6E" stroke="rgba(30,18,4,0.85)" strokeWidth="0.8" />)}
-      </g>
-    );
-  }
-  if (look === 2) {
-    // Only the joints: three short arms that thin out, the middles of the edges stay open.
-    const arms = mesh.edges.flatMap(([a, b]) => [[a, b], [b, a]]).map(([a, b]) => {
-      const p = at(a), q = at(b);
-      return `M${p.x},${p.y}L${(p.x + (q.x - p.x) * 0.27).toFixed(1)},${(p.y + (q.y - p.y) * 0.27).toFixed(1)}`;
-    }).join('');
-    return (
-      <g fill="none" strokeLinecap="round">
-        <path d={arms} stroke="rgba(10,8,4,0.55)" strokeWidth="3.6" />
-        <path d={arms} stroke="rgba(244,230,192,0.72)" strokeWidth="1.5" />
-      </g>
-    );
-  }
-  if (look === 3) {
-    // Cut into the ground: a dark groove with light on its lower lip.
-    return (
-      <g fill="none" strokeLinecap="round">
-        <path d={all} transform="translate(0.9 1.3)" stroke="rgba(255,240,206,0.34)" strokeWidth="1.5" />
-        <path d={all} stroke="rgba(8,5,2,0.62)" strokeWidth="2.1" />
-      </g>
-    );
-  }
-  // Almost none: the ground shows, the lines come out only inside a lit area.
-  return <path d={all} fill="none" stroke="rgba(250,238,208,0.13)" strokeWidth="1.2" />;
+  return (
+    <g fill="none" strokeLinecap="round">
+      <path d={all} transform="translate(0.9 1.3)" stroke="rgba(255,240,206,0.34)" strokeWidth="1.5" />
+      <path d={all} stroke="rgba(8,5,2,0.62)" strokeWidth="2.1" />
+    </g>
+  );
 });
 
 interface Tone {
@@ -134,31 +105,22 @@ interface Tone {
   edge: string;
   under: string;
 }
-const TONES: Record<GridLook, { reach: Tone; foe: Tone; leap: Tone }> = {
-  1: {
-    reach: { fill: 'rgba(255,222,140,0.17)', glow: '#FFD978', edge: '#FFE7A8', under: 'rgba(54,32,4,0.8)' },
-    foe: { fill: 'rgba(190,30,20,0.24)', glow: '#E0452E', edge: '#FF9A7A', under: 'rgba(60,6,2,0.85)' },
-    leap: { fill: 'rgba(186,130,255,0.22)', glow: '#B98AFF', edge: '#DCC2FF', under: 'rgba(34,10,64,0.8)' },
-  },
-  2: {
-    reach: { fill: 'rgba(104,214,206,0.17)', glow: '#5FE0D2', edge: '#C4FFF4', under: 'rgba(2,40,42,0.75)' },
-    foe: { fill: 'rgba(226,70,40,0.2)', glow: '#FF6A3C', edge: '#FFC09A', under: 'rgba(64,10,2,0.8)' },
-    leap: { fill: 'rgba(186,130,255,0.22)', glow: '#B98AFF', edge: '#DCC2FF', under: 'rgba(34,10,64,0.8)' },
-  },
-  3: {
-    reach: { fill: 'rgba(255,248,226,0.2)', glow: '#FFF4D2', edge: '#FFFBEF', under: 'rgba(24,16,6,0.7)' },
-    foe: { fill: 'rgba(150,16,12,0.3)', glow: '#C22A1C', edge: '#E8604A', under: 'rgba(40,2,0,0.85)' },
-    leap: { fill: 'rgba(186,130,255,0.22)', glow: '#B98AFF', edge: '#DCC2FF', under: 'rgba(34,10,64,0.8)' },
-  },
-  4: {
-    reach: { fill: 'rgba(120,190,90,0.2)', glow: '#9EDB6A', edge: '#DDF7B0', under: 'rgba(14,36,4,0.8)' },
-    foe: { fill: 'rgba(200,40,26,0.22)', glow: '#EE4B32', edge: '#FFB098', under: 'rgba(56,6,2,0.85)' },
-    leap: { fill: 'rgba(186,130,255,0.22)', glow: '#B98AFF', edge: '#DCC2FF', under: 'rgba(34,10,64,0.8)' },
-  },
+const LEAP: Tone = { fill: 'rgba(150,112,196,0.2)', glow: '#A583CF', edge: '#D3BFEA', under: 'rgba(34,14,58,0.7)' };
+const WINE: Tone = { fill: 'rgba(122,22,30,0.28)', glow: '#9C2A34', edge: '#D98A84', under: 'rgba(44,4,8,0.8)' };
+const RUST: Tone = { fill: 'rgba(160,66,30,0.26)', glow: '#B8552C', edge: '#EDB48E', under: 'rgba(56,18,4,0.8)' };
+// Bronze under a pale gold line: plain gold is lost on the sand.
+const OLD_GOLD: Tone = { fill: 'rgba(128,80,22,0.26)', glow: '#A8742A', edge: '#F0D9A0', under: 'rgba(44,24,2,0.85)' };
+const TONES: Record<GridTones, { reach: Tone; foe: Tone; deploy: Tone; leap: Tone }> = {
+  // The turquoise again, only paler and more see-through.
+  a: { reach: { fill: 'rgba(120,180,176,0.12)', glow: '#7FB5B0', edge: '#C3DEDA', under: 'rgba(8,34,36,0.6)' }, foe: WINE, deploy: OLD_GOLD, leap: LEAP },
+  b: { reach: { fill: 'rgba(134,158,108,0.2)', glow: '#93AB76', edge: '#D3DFBC', under: 'rgba(22,34,10,0.7)' }, foe: RUST, deploy: OLD_GOLD, leap: LEAP },
+  c: { reach: { fill: 'rgba(74,104,148,0.22)', glow: '#6D8DBB', edge: '#BFD0E8', under: 'rgba(8,18,40,0.7)' }, foe: WINE, deploy: OLD_GOLD, leap: LEAP },
+  // Ivory with a dark rim; the units are set up in the same colour, as it says the same: "here you may stand".
+  d: { reach: { fill: 'rgba(240,226,190,0.17)', glow: '#E6D6AC', edge: '#F6ECD0', under: 'rgba(40,26,10,0.8)' }, foe: WINE, deploy: { fill: 'rgba(240,226,190,0.17)', glow: '#E6D6AC', edge: '#F6ECD0', under: 'rgba(40,26,10,0.8)' }, leap: LEAP },
 };
 
 /** A lit area: a light fill, a glow inside its border and one line round the whole. */
-export const Area = memo(function Area({ outlines, cells, look, tone, id }: { outlines: Map<HexKey, string>; cells: HexKey[]; look: GridLook; tone: 'reach' | 'foe' | 'leap'; id: string }) {
+export const Area = memo(function Area({ outlines, cells, look, tone, id, strong }: { outlines: Map<HexKey, string>; cells: HexKey[]; look: GridTones; tone: 'reach' | 'foe' | 'deploy' | 'leap'; id: string; strong?: boolean }) {
   if (!cells.length) return null;
   const d = borderPath(meshOf(outlines), cells);
   const t = TONES[look][tone];
@@ -167,21 +129,21 @@ export const Area = memo(function Area({ outlines, cells, look, tone, id }: { ou
     <g pointerEvents="none" data-area={id} className="arena-area">
       <clipPath id={`area-${id}`}><path d={d} clipRule="evenodd" /></clipPath>
       <path d={d} fill={t.fill} fillRule="evenodd" />
+      {strong && <path d={d} fill={t.fill} fillRule="evenodd" />}
       <g clipPath={`url(#area-${id})`} fill="none" stroke={t.glow} strokeLinejoin="round">
-        {tone !== 'foe' && <path d={inner} strokeWidth={look === 4 ? 1.4 : 1} opacity={look === 4 ? 0.5 : 0.28} />}
+        {tone !== 'foe' && <path d={inner} strokeWidth="1" opacity="0.28" />}
         <path d={d} strokeWidth="26" opacity="0.09" />
         <path d={d} strokeWidth="17" opacity="0.12" />
         <path d={d} strokeWidth="9" opacity="0.18" />
       </g>
-      <path d={d} fill="none" stroke={t.under} strokeWidth="4.4" strokeLinejoin="round" />
-      <path d={d} fill="none" stroke={t.edge} strokeWidth="1.9" strokeLinejoin="round" />
-      {look === 3 && <path d={d} className="area-march" fill="none" stroke={t.glow} strokeWidth="4" strokeDasharray="2 12" strokeLinecap="round" />}
+      <path d={d} fill="none" stroke={t.under} strokeWidth="3.6" strokeLinejoin="round" />
+      <path d={d} fill="none" stroke={t.edge} strokeWidth={strong ? 2.4 : 1.5} strokeLinejoin="round" />
     </g>
   );
 });
 
 /** A blocked cell: the ground under the obstacle darkens towards its edge; no frame of its own, so it does not look like something to click. */
-export const Blocked = memo(function Blocked({ outlines, cells, look }: { outlines: Map<HexKey, string>; cells: HexKey[]; look: GridLook }) {
+export const Blocked = memo(function Blocked({ outlines, cells }: { outlines: Map<HexKey, string>; cells: HexKey[] }) {
   if (!cells.length) return null;
   const d = borderPath(meshOf(outlines), cells, 5);
   return (
@@ -192,8 +154,7 @@ export const Blocked = memo(function Blocked({ outlines, cells, look }: { outlin
         <path d={d} strokeWidth="20" opacity="0.16" />
         <path d={d} strokeWidth="10" opacity="0.24" />
       </g>
-      <path d={d} fill="none" stroke="rgba(14,9,3,0.8)" strokeWidth={look === 4 ? 2 : 3} strokeLinejoin="round" />
-      {look === 1 && <path d={d} fill="none" stroke="rgba(150,122,70,0.7)" strokeWidth="1.1" strokeLinejoin="round" />}
+      <path d={d} fill="none" stroke="rgba(14,9,3,0.8)" strokeWidth="3" strokeLinejoin="round" />
     </g>
   );
 });

@@ -1,7 +1,7 @@
 // The arena itself: the painted board with its grid and lit cells, the unit tokens and 3D figures,
 // and the animations over them.
 
-import { Area, Blocked, gridLook, GridLines } from './arenaGrid';
+import { Area, Blocked, gridTones, GridLines } from './arenaGrid';
 import { memo, useMemo, useRef } from 'react';
 import { cellsOf, deployHeads, leapOnlyCells, movePath, scaleOf, unitAt, unitDistance, wideCell, WIDE_ROWS } from '../engine/battle';
 import { SIEGE } from '../engine/economy';
@@ -156,7 +156,7 @@ export function ArenaBoard(p: Props) {
   const b = state.battle!;
   const geo = geometryOf(b.layout);
   const wide = b.layout === 'wide';
-  const look = wide ? gridLook() : null;
+  const look = wide ? gridTones() : null;
   const { cellCenter, cellPos, hexPoints, cells: CELLS, cellPoints: CELL_POINTS, canvasW: CANVAS_W, canvasH: CANVAS_H, art: ART_SIZE } = geo;
   const { deployable, picked, deploySide, posOf } = deploy;
   const artSrc = asset(wide ? `arena/cyfrowa/${b.arena}.webp` : `arena/${b.arena}.jpg`);
@@ -267,7 +267,7 @@ export function ArenaBoard(p: Props) {
           {/* The painted board of the half of the map where the fight broke out. */}
           <img src={asset(wide ? `arena/cyfrowa/${b.arena}.webp` : `arena/${b.arena}.jpg`)} alt="" style={{ position: 'absolute', left: 0, top: 0, width: ART_SIZE.w, height: ART_SIZE.h }} />
           {/* The ground of the blocked cells darkens under the obstacles, not over them. */}
-          {look && <svg aria-hidden="true" width={CANVAS_W} height={CANVAS_H} style={{ position: 'absolute', left: 0, top: 0, pointerEvents: 'none' }}><Blocked outlines={CELL_POINTS} cells={b.obstacles} look={look.lines} /></svg>}
+          {look && <svg aria-hidden="true" width={CANVAS_W} height={CANVAS_H} style={{ position: 'absolute', left: 0, top: 0, pointerEvents: 'none' }}><Blocked outlines={CELL_POINTS} cells={b.obstacles} /></svg>}
           {/* Digital arena: obstacles are pictures standing on their cells. */}
           {wide && b.siege && <SiegeArt b={b} cellCenter={cellCenter} scale={scaleOf(state)} />}
           {wide && !b.siege &&
@@ -292,7 +292,7 @@ export function ArenaBoard(p: Props) {
           })}
           <svg width={CANVAS_W} height={CANVAS_H} style={{ position: 'absolute', left: 0, top: 0 }}>
             <g pointerEvents="none">
-              {look ? <GridLines outlines={CELL_POINTS} look={look.lines} /> : <GoldGrid cells={CELLS} points={CELL_POINTS} wide={wide} />}
+              {look ? <GridLines outlines={CELL_POINTS} /> : <GoldGrid cells={CELLS} points={CELL_POINTS} wide={wide} />}
               {/* Obstacles get their own rim: dark yellow on both boards (as painted there). */}
               {wide && !look &&
                 b.obstacles.map((k) => (
@@ -302,8 +302,8 @@ export function ArenaBoard(p: Props) {
                 <polygon key={`ob${k}`} points={hexPoints(k, 1.5)} fill="none" stroke={OBSTACLE_RIM} strokeWidth="3.2" strokeLinejoin="round" />
               ))}
             </g>
-            {look && <Area id="reach" tone="reach" look={look.marks} outlines={CELL_POINTS} cells={[...new Set([...moves.keys()].filter((k) => !leaps.has(k)).concat(hops))]} />}
-            {look && <Area id="leap" tone="leap" look={look.marks} outlines={CELL_POINTS} cells={[...moves.keys()].filter((k) => leaps.has(k))} />}
+            {look && <Area id="reach" tone="reach" look={look} outlines={CELL_POINTS} cells={[...new Set([...moves.keys()].filter((k) => !leaps.has(k)).concat(hops))]} />}
+            {look && <Area id="leap" tone="leap" look={look} outlines={CELL_POINTS} cells={[...moves.keys()].filter((k) => leaps.has(k))} />}
             {CELLS.map((k) => {
               // Szalony Skok: the far cells only a leap reaches are violet, so the once-a-battle leap is not spent by accident.
               const leap = moves.has(k) && leaps.has(k);
@@ -320,6 +320,7 @@ export function ArenaBoard(p: Props) {
               // covers only the middle of its hex, so the sword used to show only there: report 216950).
               // The new looks draw the reach as one area (above): only the cell under the pointer is lit on its own.
               if (look && (moves.has(k) || hops.includes(k)) && !deployable.has(k)) fill = p.hoverPreview === k ? 'rgba(255,252,236,0.34)' : 'transparent';
+              if (look && deployable.has(k)) fill = picked && hover === k ? 'rgba(255,252,236,0.34)' : 'transparent';
               const owner = unitAt(b, k) ?? undefined;
               return (
                 <polygon
@@ -350,7 +351,9 @@ export function ArenaBoard(p: Props) {
             {p.catapult.map((k) => (
               <polygon key={`cat${k}`} data-catapult={k} points={hexPoints(k, 2)} fill={hover === k ? 'rgba(255,170,60,0.5)' : 'rgba(255,170,60,0.22)'} stroke="#FFAA3C" strokeWidth="3" strokeDasharray="7 4" className="cur-pointer" onMouseEnter={() => setHover(k)} onMouseLeave={() => setHover(null)} onClick={() => p.onCatapult(k)} data-title={`Strzał katapulty (jeden na rundę): ${b.siege?.gate === k ? `brama, wytrzyma jeszcze ${b.siege.gateHp}` : b.siege?.towers.includes(k) ? 'wieżyczka' : 'mur'}`} />
             ))}
-            {active &&
+            {look && active && <Area id="active" tone="reach" strong look={look} outlines={CELL_POINTS} cells={cellsOf(active)} />}
+            {look && <Area id="deploy" tone="deploy" strong={Boolean(picked)} look={look} outlines={CELL_POINTS} cells={[...deployable]} />}
+            {!look && active &&
               cellsOf(active).map((k) => <polygon key={`ac${k}`} points={hexPoints(k, 2)} fill="rgba(158,228,255,0.15)" stroke="#9EE4FF" strokeWidth="3" pointerEvents="none" />)}
             {(b.fields ?? []).map((f) => {
               // Pole Naładowane (Król Burzy): a bluish glow under the lightning sheet (the .fx-field layer below), not a plain yellow hex.
@@ -388,11 +391,11 @@ export function ArenaBoard(p: Props) {
             {p.previewTail && <polygon points={hexPoints(p.previewTail, 3)} fill="rgba(158,228,255,0.2)" stroke="#9EE4FF" strokeWidth="2" strokeDasharray="5 4" pointerEvents="none" />}
             {approach && <polygon points={hexPoints(approach.cell, 2)} fill="rgba(243,210,122,0.35)" stroke="#F3D27A" strokeWidth="3.5" pointerEvents="none" />}
             {approach && p.approachTail && <polygon points={hexPoints(p.approachTail, 2)} fill="rgba(243,210,122,0.25)" stroke="#F3D27A" strokeWidth="2.5" strokeDasharray="6 4" pointerEvents="none" />}
-            {[...deployable].map((k) => (
+            {!look && [...deployable].map((k) => (
               <polygon key={`dp${k}`} points={hexPoints(k, 3)} fill="none" stroke="#F3D27A" strokeWidth={hover === k && picked ? 3.5 : 2} strokeDasharray={picked ? undefined : '5 4'} pointerEvents="none" />
             ))}
-            {look && <Area id="ctrl-walk" tone="reach" look={look.marks} outlines={CELL_POINTS} cells={[...p.reach.walk]} />}
-            {look && <Area id="ctrl-hit" tone="foe" look={look.marks} outlines={CELL_POINTS} cells={[...p.reach.hit]} />}
+            {look && <Area id="ctrl-walk" tone="reach" look={look} outlines={CELL_POINTS} cells={[...p.reach.walk]} />}
+            {look && <Area id="ctrl-hit" tone="foe" look={look} outlines={CELL_POINTS} cells={[...p.reach.hit]} />}
             {!look && [...p.reach.walk].map((k) => (
               <polygon key={`rw${k}`} points={hexPoints(k, 3)} fill="rgba(158,228,255,0.24)" stroke="rgba(190,240,255,0.8)" strokeWidth="1.5" pointerEvents="none" />
             ))}
@@ -402,7 +405,7 @@ export function ArenaBoard(p: Props) {
             {(p.aims ?? []).flatMap((t) =>
               cellsOf(t).map((k) => <polygon key={`aim${t.id}${k}`} data-spell-aim={t.id} points={hexPoints(k, 2)} fill="rgba(170,110,255,0.22)" stroke="#B58CFF" strokeWidth="3.5" pointerEvents="none" />),
             )}
-            {look && targets.map((t) => <Area key={t.id} id={`foe-${t.id}`} tone="foe" look={look.marks} outlines={CELL_POINTS} cells={cellsOf(t)} />)}
+            {look && targets.map((t) => <Area key={t.id} id={`foe-${t.id}`} tone="foe" look={look} outlines={CELL_POINTS} cells={cellsOf(t)} />)}
             {!look && targets.flatMap((t) =>
               cellsOf(t).map((k) => <polygon key={`${t.id}${k}`} points={hexPoints(k, 2)} fill="rgba(224,80,60,0.16)" stroke="#E0503C" strokeWidth="3" pointerEvents="none" />),
             )}

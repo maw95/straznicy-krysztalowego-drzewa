@@ -585,9 +585,6 @@ input[type='range'] { accent-color: #c99a3c; }
 
 /* Walked path this turn */
 /* The border of a lit area of the arena (arenaGrid.tsx) breathes a little. */
-.arena-area .area-march { animation: area-march 1.8s linear infinite; }
-@keyframes area-march { to { stroke-dashoffset: -14; } }
-@media (prefers-reduced-motion: reduce) { .arena-area .area-march { animation: none; } }
 /* The way walked this round: red dashes of a treasure map in a cream edge, flowing towards the hero. */
 @keyframes trail-flow { to { stroke-dashoffset: calc(-1 * (var(--dash) + var(--gap))); } }
 .trail path:not(.trail-tip) { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: var(--dash) var(--gap); animation: trail-flow 1.6s linear infinite; }

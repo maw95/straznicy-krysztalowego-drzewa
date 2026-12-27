@@ -1,36 +1,48 @@
 {
  "sections": [
   {
-   "title": "Siatka na arenie (27.12)",
+   "title": "Siatka na arenie i ślad ruchu (27.12)",
    "items": [
     {
-     "id": "siatka-linie",
-     "title": "Linie siatki",
-     "text": "Rzędy na obrazku: teraz, 1–4 i mieszanka 5; kolumny: łąka, śnieg, piasek. W grze lokalnej: dopisz do adresu ?siatka=1 … 4 albo ?siatka=32 (linie 3, kolory 2).",
+     "id": "siatka-kolory",
+     "title": "Kolory: zasięg, cel, rozstawienie",
+     "text": "Linie wyryte w ziemi już wybrane. W grze lokalnej: ?siatka=a, b, c albo d.",
      "media": [
       {
        "kind": "img",
-       "src": "/.tmp/przeglad/media/siatki.png",
-       "label": "Warianty"
+       "src": "/.tmp/przeglad/media/kolory-walka.png",
+       "label": "Walka"
+      },
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/kolory-rozstawienie.png",
+       "label": "Rozstawienie"
       }
      ],
      "options": [
-      "1 ćwieki",
-      "2 same złącza",
-      "3 wyryta w ziemi (polecam)",
-      "4 prawie bez siatki",
+      "A mgła (blady turkus)",
+      "B szałwia",
+      "C stalowy błękit (polecam)",
+      "D kość słoniowa",
       "Są uwagi (opisz niżej)"
      ]
     },
     {
-     "id": "siatka-zasieg",
-     "title": "Kolor zasięgu ruchu",
-     "text": "Złoty ginie na piasku, biały na śniegu. Wróg w zasięgu ciosu zostaje czerwony, a pola z przeszkodami to przyciemniona ziemia bez ramki.",
+     "id": "slad-ruchu",
+     "title": "Ślad ruchu na mapie",
+     "text": "W grze lokalnej: ?slad=1, 2, 3 albo 4.",
+     "media": [
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/slad-ruchu.png",
+       "label": "Warianty"
+      }
+     ],
      "options": [
-      "Złoty (1)",
-      "Turkusowy (2, polecam)",
-      "Biały (3)",
-      "Zielony (4)",
+      "1 ślady butów, ciemne (polecam)",
+      "2 ślady butów, jasnozłote",
+      "3 cienka linia, blade złoto",
+      "4 cienka linia, sepia",
       "Są uwagi (opisz niżej)"
      ]
     }

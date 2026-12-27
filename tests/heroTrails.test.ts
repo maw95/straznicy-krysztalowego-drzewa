@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { GameState } from '../src/engine/types';
-import { followTrails, stretches, trailPath, type HeroTrails } from '../src/ui/heroTrails';
+import { followTrails, marksAlong, stretches, trailPath, type HeroTrails } from '../src/ui/heroTrails';
 
 const at = (pos: string, actionCount: number, round = 1) =>
   ({ round, actionCount, players: [{ name: 'Ala' }], tiles: {}, heroes: { bear: { id: 'bear', alive: true, pos } } }) as unknown as GameState;
@@ -38,5 +38,16 @@ describe('the ways walked this round', () => {
     expect(tip.x).toBeCloseTo(40);
     expect(tip.y).toBeCloseTo(-5);
     expect(d).not.toContain('NaN');
+  });
+});
+
+describe('marksAlong', () => {
+  it('sets marks evenly along the way, pointing the way of the walk', () => {
+    const marks = marksAlong('M0,0 L100,0', 20);
+    expect(marks.map((m) => m.x)).toEqual([10, 30, 50, 70, 90]);
+    expect(marks.every((m) => m.angle === 0)).toBe(true);
+    const bend = marksAlong(trailPath([{ x: 0, y: 0 }, { x: 100, y: 0 }, { x: 100, y: 100 }], 0, 0).d, 10);
+    for (let i = 1; i < bend.length; i++) expect(Math.hypot(bend[i].x - bend[i - 1].x, bend[i].y - bend[i - 1].y)).toBeGreaterThan(8);
+    expect(bend[bend.length - 1].angle).toBeCloseTo(90);
   });
 });

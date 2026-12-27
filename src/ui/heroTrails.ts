@@ -67,3 +67,26 @@ export function trailPath(points: P[], side: number, short: number): { d: string
   const last = seg[seg.length - 1];
   return { d, tip: { ...last.at(1), angle: (Math.atan2(last.u.y, last.u.x) * 180) / Math.PI } };
 }
+
+/** Marks set evenly along a path made by `trailPath` (its M, L and Q words): where each stands and which way it points. */
+export function marksAlong(d: string, step: number): Array<P & { angle: number }> {
+  const fine: P[] = [];
+  for (const [, word, body] of d.matchAll(/([MLQ])([^MLQ]+)/g)) {
+    const [p, q] = body.trim().split(' ').map((w) => { const [x, y] = w.split(',').map(Number); return { x, y }; });
+    const from = fine[fine.length - 1];
+    if (word === 'Q') for (let i = 1; i <= 12; i++) { const t = i / 12, u = 1 - t; fine.push({ x: u * u * from.x + 2 * u * t * p.x + t * t * q.x, y: u * u * from.y + 2 * u * t * p.y + t * t * q.y }); }
+    else fine.push(p);
+  }
+  const out: Array<P & { angle: number }> = [];
+  let left = step / 2;
+  for (let i = 1; i < fine.length; i++) {
+    const a = fine[i - 1], b = fine[i];
+    const len = Math.hypot(b.x - a.x, b.y - a.y);
+    while (len > 0 && left <= len) {
+      out.push({ x: a.x + ((b.x - a.x) * left) / len, y: a.y + ((b.y - a.y) * left) / len, angle: (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI });
+      left += step;
+    }
+    left -= len;
+  }
+  return out;
+}
