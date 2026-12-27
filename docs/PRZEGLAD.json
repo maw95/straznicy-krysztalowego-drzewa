@@ -1,75 +1,59 @@
 {
  "sections": [
   {
-   "title": "Wygląd okien, przycisków i ikon, wersja 2 (125c, 27.12)",
+   "title": "Wygląd okien i przycisków, wersja 3 (125c, 27.12)",
    "items": [
     {
-     "id": "styl2-okna",
-     "title": "Dwa okna: A do ważnych, B do czytania?",
-     "text": "Do klikania: http://localhost:5190/.tmp/przeglad/media/styl/wersja2.html",
+     "id": "styl3-x",
+     "title": "Kolor X",
+     "text": "Do klikania: http://localhost:5190/.tmp/przeglad/media/styl/wersja3.html",
      "media": [
       {
        "kind": "img",
-       "src": "/.tmp/przeglad/media/styl/v2-okna.png",
-       "label": "A z lewej, B z prawej"
+       "src": "/.tmp/przeglad/media/styl/v3-x.png",
+       "label": "Na tkaninie i na pergaminie"
       }
      ],
      "options": [
-      "Tak, podział jak na obrazku",
-      "Wszędzie A",
-      "Wszędzie B",
+      "Kość na tkaninie, bordo na pergaminie (propozycja Claude'a)",
+      "1: bordo wszędzie",
+      "2: stare złoto",
+      "3: kość wszędzie",
+      "4: onyks",
+      "5: szafir"
+     ]
+    },
+    {
+     "id": "styl3-zasada",
+     "title": "X albo przycisk, nigdy oba",
+     "text": "Przeglądanie: sam X. Wiadomość: sam przycisk. Pytanie: Anuluj i działanie.",
+     "media": [
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/styl/v3-okna.png",
+       "label": "Trzy rodzaje okien"
+      }
+     ],
+     "options": [
+      "Tak",
       "Są uwagi (opisz niżej)"
      ]
     },
     {
-     "id": "styl2-x",
-     "title": "Przycisk zamykania",
+     "id": "styl3-przyciski",
+     "title": "Przyciski bez medalionu",
      "text": "",
      "media": [
       {
        "kind": "img",
-       "src": "/.tmp/przeglad/media/styl/v2-x.png",
-       "label": "X1 i X2"
+       "src": "/.tmp/przeglad/media/styl/v3-przyciski.png",
+       "label": "P1 i P2"
       }
      ],
      "options": [
-      "X1: czerwona emalia (propozycja Claude'a)",
-      "X2: jasny X w medalionie",
-      "Żaden (opisz niżej)"
-     ]
-    },
-    {
-     "id": "styl2-przyciski",
-     "title": "Obwódka medalionu na przyciskach",
-     "text": "Medalion tylko na ważnych przyciskach, reszta bez.",
-     "media": [
-      {
-       "kind": "img",
-       "src": "/.tmp/przeglad/media/styl/v2-przyciski.png",
-       "label": "a, b, c"
-      }
-     ],
-     "options": [
-      "a: cienka, cieniowana",
-      "b: rzeźbiona, ciemna (propozycja Claude'a)",
-      "c: złote pnącza",
-      "Żadna (opisz niżej)"
-     ]
-    },
-    {
-     "id": "styl2-ikony",
-     "title": "Ikony: ostre?",
-     "text": "Przedmioty przy tekście, medaliony na przyciskach.",
-     "media": [
-      {
-       "kind": "img",
-       "src": "/.tmp/przeglad/media/styl/v2-ikony.png",
-       "label": "I i II"
-      }
-     ],
-     "options": [
-      "Jest dobrze",
-      "Są uwagi (opisz niżej)"
+      "P1: gładkie końce (propozycja Claude'a)",
+      "P2: złote ćwieki",
+      "Żadne (opisz niżej)"
      ]
     }
    ]
