@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Poprawione obrazy kart: Nimfa ma ładniejsze dłonie, Gryf nie ma już ciemnych kropek, a Kościany Smok jest pokazany z bliska.":
+    "Corrected card art: the Nymph has better hands, the Griffin no longer has dark specks, and the Bone Dragon is shown up close.",
   "Złoty Smok, Król Jednorożców, Prastary Niedźwiedź, Elf Druid, Nimfa i Pegaz mają nowe portrety i ilustracje kart, malowane w tym samym stylu co reszta Przymierza Świtu.":
     "The Golden Dragon, the Unicorn King, the Ancient Bear, the Elf Druid, the Nymph and the Pegasus have new portraits and card art, painted in the same style as the rest of the Dawn Covenant.",
   "Okna mają nowy pasek przewijania: złoty, z błękitnym kryształem, w ciemnym rowku. Widać go od razu, także na pergaminie.":

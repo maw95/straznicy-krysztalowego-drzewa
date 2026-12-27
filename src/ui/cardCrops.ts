@@ -21,7 +21,7 @@ export const CARD_CROPS: Record<string, [number, number, number]> = {
   blizzardWitch: [0.55, 0.19, 0.46],
   bogCrawler: [0.599, 0.5, 1.0],
   bombardier: [0.63, 0.5, 0.62],
-  boneDragon: [0.48, 0.54, 0.68],
+  boneDragon: [0.61, 0.36, 0.66],
   brassSpider: [0.5, 0.516, 0.906],
   braveDuck: [0.576, 0.5, 1.0],
   bronzeMole: [0.5, 0.547, 0.802],

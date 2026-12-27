@@ -5432,6 +5432,7 @@
       },
       "narzedzie": "Scenario (plan płatny)",
       "model": "GPT Image 2.5 Flare (model_openai-gpt-image-2-5-flare), jakość medium",
+      "poprawka": "27.12: usunięte ciemne kropki z ciała gryfa (przemalowany wycinek, GPT Image 2.5 Flare medium, 4 CU, asset_rJjoxuk8jYJ7oWjvxmtvW5LS)",
       "data": "2026-12-27",
       "ai": true,
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
@@ -11774,6 +11775,7 @@
       "opis": "Kapitan bez wąsów i oddalony smok (edycja poprzedniego obrazu), mnich jako nieumarły, zjawa z łańcuchami, nowy ognik i Wij; nowe kadry także dla Halabardnika, Lisza i Kostuchy. Poprzednie źródła w .tmp/zrodla/undead_cards/old.",
       "narzedzie": "Scenario + scripts/assets/faction_cards.py",
       "prompt": "Heroic fantasy card painting, realistic oil, no text, no frame, no blue. <opis postaci>",
+      "poprawka": "27.12: Kościany Smok wykadrowany bliżej z tego samego obrazu (CLOSER w scripts/assets/faction_cards.py)",
       "data": "2026-12-16",
       "ai": true,
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem",
@@ -15367,8 +15369,8 @@
         "public/assets/cards/crests/swarm.png",
         "public/assets/tiles/back_swarm.jpg"
       ],
-      "typ": "godło Roju Puszczy: jeden złoty grzyb (bez wieńca chrząszczy); na herb, proporce kart i rewers nakładają je scripts/assets/barwy_ui.py i rewersy_kafelkow.py",
-      "prompt": "Heraldic emblem of a single mushroom, polished antique gold like a cast metal badge, broad domed cap with raised spots, visible gills, sturdy stem, front view, thin dark outline, transparent background",
+      "typ": "godło Roju Puszczy: jeden złoty grzyb, prosty rysunek jak na pozostałych herbach; na herb, proporce kart i rewers nakładają je scripts/assets/barwy_ui.py i rewersy_kafelkow.py",
+      "prompt": "One simple stylised heraldic mushroom matching the golden emblems of the reference crests: flat bold shapes, large hard-edged facets of light gold and dark amber, thick dark brown outline, symmetrical front view, three plain round spots, curled leaves at the foot, no realistic texture, transparent background (reference: crests of dawn, clans, tides)",
       "narzedzie": "Scenario (plan płatny) + skrypt",
       "model": "GPT Image 2.5 Flare, jakość medium, przezroczyste tło",
       "data": "2026-12-27",
@@ -15420,7 +15422,8 @@
         "elfDruid": "asset_7i1A1Qb5UjozSPoX7PuwayC3",
         "nymph": "asset_L1dj5kU1bVgffFL5DZseSkNt",
         "pegasus": "asset_MFaB2CtMS3bU2zyhcKpqsjYu"
-      }
+      },
+      "poprawka": "27.12: przemalowane dłonie nimfy (wycinek, GPT Image 2.5 Flare medium, 4 CU, asset_6mQc5Jzr6ZMzzB8qzH8Cp15C), potem przeniesione na wersję w żywszych kolorach"
     }
   ]
 }

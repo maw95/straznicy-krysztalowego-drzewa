@@ -4,15 +4,17 @@ Source: .tmp/zrodla/<faction>_cards/<id>.png (Scenario, GPT Image 2.5 Flare, med
 The portraits approved at gate G3 (except the two redone on 16.12) stay as they are (their card art was generated with the portrait as reference).
 Portrait = a square crop given as (centre x, centre y, side) in shares of the picture's width, height and height.
 card_crops.py takes these boxes over for src/ui/cardCrops.ts.
-Usage: python3 scripts/assets/faction_cards.py [outdir=public/assets/cards]"""
+Usage: python3 scripts/assets/faction_cards.py [outdir=public/assets/cards] [ids...]"""
 import sys
 from PIL import Image
 
 KEEP_PORTRAIT = {'frostImp', 'frostMammoth', 'emperorCicada', 'sporeling',
                  'sandWyrm'}
+# Pictures taken closer than they were painted: left, top, right, bottom in shares of the picture (27.12.2026, the author: the dragon stood too far away).
+CLOSER = {'boneDragon': (0.235, 0.275, 0.725, 0.765)}
 CROPS = {
     'undead': {
-        'barrowKing': (.47, .22, .46), 'bellKeeper': (.38, .20, .44), 'boneDragon': (0.480, 0.540, 0.680),
+        'barrowKing': (.47, .22, .46), 'bellKeeper': (.38, .20, .44), 'boneDragon': (0.61, 0.36, 0.66),
         'headlessKnight': (.45, .26, .54), 'hauntedArmor': (.47, .21, .45), 'kostucha': (0.370, 0.500, 1.000),
         'lanternWraith': (.52, .24, .48), 'lich': (0.450, 0.300, 0.560), 'penitentMonk': (0.500, 0.250, 0.500),
         'penitentShade': (0.500, 0.280, 0.560), 'scarecrow': (.47, .19, .44), 'skeletonArcher': (.42, .20, .48),
@@ -62,11 +64,16 @@ def cool_blue(im):
 
 if __name__ == '__main__':
     out = sys.argv[1] if len(sys.argv) > 1 else 'public/assets/cards'
+    only = sys.argv[2:]  # just these units, when given
     for faction, crops in CROPS.items():
         for name, (cx, cy, side) in crops.items():
+            if only and name not in only:
+                continue
             im = Image.open(f'.tmp/zrodla/{faction}_cards/{name}.png').convert('RGB')
             if name == 'iceSentinel':
                 im = cool_blue(im)
+            if name in CLOSER:
+                im = im.crop(tuple(round(k * im.size[i % 2]) for i, k in enumerate(CLOSER[name])))
             im.resize((640, 442), Image.LANCZOS).save(f'{out}/art/{name}.jpg', quality=88)
             if name in KEEP_PORTRAIT:
                 continue

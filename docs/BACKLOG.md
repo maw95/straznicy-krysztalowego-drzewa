@@ -394,6 +394,7 @@ Wpisy autora z 17.11 (wieczór):
 **Wydatki 23.12 (trafienia 47 postaci, polecenie autora):** 150 + 137 + 74 = 361 CU (3 agenty Sonnet, 7 CU za postać).
 **Wydatki 27.12 (polecenie autora: okładka, strażnicy, slajd):** GPT Image 2.5 Flare `medium`: okładka 36 CU (dwie wersje po 6 CU i sześć poprawek wycinków po 4 CU), trzy portrety strażników 12 CU, slajd strażników 10 CU. Razem 58 CU. Uwaga na przyszłość: model gubi liczbę oczu cyklopa i głów hydry, więc każdą postać trzeba obejrzeć w powiększeniu.
 **Wydatki 27.12 (polecenie autora: portrety Przymierza poziomu 1):** GPT Image 2.5 Flare `medium` z trzema obrazami odniesienia (figurka postaci + Biały Jeleń i Centaur jako wzór stylu), 6 obrazów po 5 CU = 30 CU; potem edycja samych kolorów (uwaga autora: za żółte, sepiowe) 25 CU. Razem 55 CU. Na przyszłość: „ochre / old-gold tones, soft warm light” w prompcie daje sepię; pisać „clear daylight, blue sky, fresh natural greens, no colour cast”.
+**Wydatki 27.12 (uwagi autora: dłoń nimfy, kropki na gryfie, grzyb Roju):** GPT Image 2.5 Flare `medium`, dwa poprawione wycinki i jedno godło, 3 × 4 CU = 12 CU, bez powtórek. Kościany Smok przybliżony kadrem, bez kosztu.
 
 Kafle obiektów Hordy (12, GPT Image 2.5 Flare `low`, 2 CU): 24 CU, bez powtórek (agent Sonnet).
 Motyl Korzenny (karta, sprite, klipy lotu, ataku i śmierci; agent Sonnet): 43 CU, bez powtórek. Razem 18.12: 103 CU.
