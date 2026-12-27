@@ -6,6 +6,8 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Okienko oczekiwania na ruch przeciwnika ma nową, malowaną klepsydrę: piasek przesypuje się ziarno po ziarnie, a potem klepsydra się obraca.
+
 ## 3.15.0 — 2026-12-27
 
 - Nowy wygląd wszystkich okien: zasady, dziennik, historia zmian, kronika, powieść, statystyki, konto, karta bohatera, plecak i rozmowy postaci są na starym pergaminie i zamyka je sam krzyżyk, a wiadomości z gry sam przycisk. Przyciski w całej grze mają jeden kształt i ozdobne pismo, a najważniejsze (Zakończ turę, Wejdź do osady, Rekrutuj, Atakuj i inne) medalion z ikoną. (`fcf928b6`)

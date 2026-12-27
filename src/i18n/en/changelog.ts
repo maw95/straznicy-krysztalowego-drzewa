@@ -2,6 +2,12 @@
 // (commit hashes and Markdown marks dropped). Newest first. A new line in CHANGELOG.md needs its English here (tests/changelogEn.test.ts checks every line).
 import { register } from '../translate';
 
+// In preparation
+register({
+  "Okienko oczekiwania na ruch przeciwnika ma nową, malowaną klepsydrę: piasek przesypuje się ziarno po ziarnie, a potem klepsydra się obraca.":
+    "The window shown while you wait for the opponent has a new painted hourglass: the sand runs through grain by grain, and then the glass turns over.",
+});
+
 // 3.15.0
 register({
   "Wersja angielska: opisy treningów w kreatorze gry są przetłumaczone w całości.":

@@ -15269,6 +15269,20 @@
       "data": "2026-12-27",
       "ai": true,
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+    },
+    {
+      "id": "ui/klepsydra",
+      "pliki": [
+        "public/assets/ui/klepsydra.webp",
+        "public/assets/ui/klepsydra-piasek.webp"
+      ],
+      "typ": "klepsydra okienka oczekiwania: rama z arkusza ikon przycisków, 48 klatek piasku narysowanych kodem (scripts/assets/klepsydra.py, źródło scripts/assets/klepsydra_zrodlo.png)",
+      "prompt": "jak ikony/przyciski",
+      "narzedzie": "Scenario (plan płatny) + skrypt",
+      "model": "GPT Image 2.5 Flare (rama); piasek: Pillow",
+      "data": "2026-12-27",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
     }
   ]
 }

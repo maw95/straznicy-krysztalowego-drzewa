@@ -1684,25 +1684,26 @@ html.no-motion .unfold { transition: none; }
 .turn-wait-text { min-width: 0; }
 .turn-wait-title { font-size: 19px; line-height: 1.2; }
 .turn-wait-sub { font-size: 15px; opacity: 0.8; margin-top: 2px; }
-.hourglass { width: 44px; height: 66px; flex: none; overflow: visible; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.5)); }
-.hourglass-body { transform-origin: 30px 45px; animation: hourglass-turn 3.6s cubic-bezier(0.6, 0, 0.35, 1) infinite; }
-.hourglass-sand-top { transform-origin: 30px 45px; animation: hourglass-top 3.6s linear infinite; }
-.hourglass-sand-bottom { transform-origin: 30px 76px; animation: hourglass-bottom 3.6s linear infinite; }
-.hourglass-stream { animation: hourglass-stream 3.6s linear infinite; }
-.hourglass-grain { animation: hourglass-grain 0.45s linear infinite; }
-.hourglass-grain.late { animation-delay: -0.22s; }
+/* The painted hourglass (172 x 289, its glass 99 x 188 at 38, 60; 48 pictures of the sand in a strip). --hg: its width. */
+.hourglass { --hg: 74px; position: relative; width: var(--hg); height: calc(var(--hg) * 1.6802); flex: none; margin: -14px 0; filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.45)); }
+.hourglass-turning, .hourglass-fresh { position: absolute; inset: 0; will-change: transform, opacity; }
+.hourglass-turning { animation: hourglass-turn 6s infinite; }
+.hourglass-fresh { opacity: 0; animation: hourglass-fresh 6s linear infinite; }
+.hourglass-frame { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hourglass-glass { position: absolute; left: 22.09%; top: 20.76%; width: 57.56%; height: 65.05%; overflow: hidden; }
+.hourglass-glass img { position: absolute; left: 0; top: 0; width: 4800%; max-width: none; height: 100%; }
+.hourglass-sand { will-change: transform; animation: hourglass-sand 6s infinite; }
 @keyframes turn-wait-in { from { opacity: 0; transform: translate(-50%, -40%); } to { opacity: 1; transform: translate(-50%, -50%); } }
-@keyframes hourglass-top { 0% { transform: scaleY(1); } 82%, 100% { transform: scaleY(0); } }
-@keyframes hourglass-bottom { 0% { transform: scaleY(0.12); } 82%, 100% { transform: scaleY(1); } }
-@keyframes hourglass-stream { 0%, 81% { opacity: 1; } 82%, 100% { opacity: 0; } }
-@keyframes hourglass-grain { from { transform: translateY(0); opacity: 1; } to { transform: translateY(20px); opacity: 0.2; } }
-@keyframes hourglass-turn { 0%, 82% { transform: rotate(0deg); } 100% { transform: rotate(180deg); } }
+@keyframes hourglass-sand { 0% { transform: translateX(0); animation-timing-function: steps(47, end); } 82%, 100% { transform: translateX(-97.9167%); } }
+@keyframes hourglass-turn { 0%, 84% { transform: rotate(0deg); animation-timing-function: cubic-bezier(0.55, 0, 0.3, 1.15); } 96%, 100% { transform: rotate(180deg); } }
+@keyframes hourglass-fresh { 0%, 95.5% { opacity: 0; } 98.5%, 100% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
-  .turn-wait, .hourglass-body, .hourglass-sand-top, .hourglass-sand-bottom, .hourglass-stream, .hourglass-grain { animation: none; }
+  .turn-wait, .hourglass-turning, .hourglass-sand, .hourglass-fresh { animation: none; }
 }
 @media (max-width: 600px) {
   .turn-wait { gap: 10px; padding: 10px 14px; }
   .turn-wait-crest { width: 42px; height: 42px; }
+  .hourglass { --hg: 56px; margin: -8px 0; }
   .turn-wait-title { font-size: 17px; }
 }
 
