@@ -1426,4 +1426,6 @@ register({
     "Arena: obstacles fit inside the hexes they block.",
   "Nowa klepsydra w okienku oczekiwania na ruch przeciwnika: w złoconej oprawie, z sypiącym się piaskiem.":
     "A new hourglass in the window shown while waiting for the opponent: gilded, with running sand.",
+  "Okienko „Trwa tura gracza…” to teraz postrzępiony pergamin, taki jak inne okna z pergaminu, a klepsydra jest mniejsza i nie dotyka już jego krawędzi.":
+    "The “Player's turn: …” window is now a torn parchment like the other parchment windows, and its hourglass is smaller and no longer touches the edges.",
 });

@@ -8,7 +8,7 @@ import { FACTION_NAMES, type FactionId } from '../engine/data';
 /** `others`: simultaneous turns (backlog 109), this player's group is done and these players still move: "Czekamy na: …". */
 export function TurnWait({ name, race, battle, others }: { name: string; race: FactionId; battle?: boolean; others?: string[] }) {
   return (
-    <div className="turn-wait plate parch" role="status" aria-live="polite" data-turn-wait>
+    <div className="turn-wait sheet" role="status" aria-live="polite" data-turn-wait>
       <img className="turn-wait-crest" src={asset(`cards/crests/${race}.png`)} alt="" />
       <div className="turn-wait-text">
         <div className="turn-wait-title">

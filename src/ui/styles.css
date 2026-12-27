@@ -1835,18 +1835,18 @@ html.no-motion .unfold { transition: none; }
 @media (max-width: 900px) { .campaign-cols { grid-template-columns: 1fr; } }
 .role-col-factions { justify-content: center; }
 
-/* "Trwa tura gracza X" (backlog 107): a small window in the middle; clicks go through to the map. */
-.turn-wait {
+/* "Trwa tura gracza X" (backlog 107): a small torn sheet (.sheet in kit.css) in the middle; clicks go through to the map. */
+.turn-wait.sheet {
   position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 70; pointer-events: none;
-  display: flex; align-items: center; gap: 14px; padding: 12px 18px; max-width: min(440px, calc(100vw - 32px));
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); animation: turn-wait-in 0.35s ease-out;
+  display: flex; align-items: center; gap: 14px; padding: 12px 18px; box-sizing: border-box; width: max-content; max-width: min(440px, calc(100vw - 44px));
+  animation: turn-wait-in 0.35s ease-out;
 }
 .turn-wait-crest { width: 54px; height: 54px; object-fit: contain; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.5)); flex: none; }
 .turn-wait-text { min-width: 0; }
 .turn-wait-title { font-size: 19px; line-height: 1.2; }
 .turn-wait-sub { font-size: 15px; opacity: 0.8; margin-top: 2px; }
 /* The painted hourglass (172 x 289, its glass 99 x 188 at 38, 60; 48 pictures of the sand in a strip). --hg: its width. */
-.hourglass { --hg: 74px; position: relative; width: var(--hg); height: calc(var(--hg) * 1.6802); flex: none; margin: -14px 0; filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.45)); }
+.hourglass { --hg: 40px; position: relative; width: var(--hg); height: calc(var(--hg) * 1.6802); flex: none; filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.45)); }
 .hourglass-turning, .hourglass-fresh { position: absolute; inset: 0; will-change: transform, opacity; }
 .hourglass-turning { animation: hourglass-turn 6s infinite; }
 .hourglass-fresh { opacity: 0; animation: hourglass-fresh 6s linear infinite; }
@@ -1862,9 +1862,9 @@ html.no-motion .unfold { transition: none; }
   .turn-wait, .hourglass-turning, .hourglass-sand, .hourglass-fresh { animation: none; }
 }
 @media (max-width: 600px) {
-  .turn-wait { gap: 10px; padding: 10px 14px; }
+  .turn-wait.sheet { gap: 10px; padding: 10px 14px; }
   .turn-wait-crest { width: 42px; height: 42px; }
-  .hourglass { --hg: 56px; margin: -8px 0; }
+  .hourglass { --hg: 34px; }
   .turn-wait-title { font-size: 17px; }
 }
 
