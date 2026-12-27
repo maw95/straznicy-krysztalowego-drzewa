@@ -23,7 +23,7 @@ EMBLEM_BOX = (158, 166)  # the largest emblem on the tile (the helmet was about 
 # The field of each reverse: hue (0..1), saturation, brightness of the mid tone (the Horde's field is hue 0, 0.9, 0.42).
 FIELD = {
     'herds': (0.062, 0.62, 0.42),
-    'undead': (0.61, 0.13, 0.30),
+    'undead': (0.73, 0.62, 0.27),
     'clans': (0.60, 0.17, 0.62),
     'free': (0.945, 0.82, 0.36),
     'frost': (0.58, 0.06, 0.98),

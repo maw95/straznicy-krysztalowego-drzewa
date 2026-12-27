@@ -12,7 +12,7 @@ FACTIONS = {
     'dawn': (150, 1.0, 1.0),     # green
     'horde': (352, 1.0, 1.05),   # burgundy
     'herds': (38, 0.95, 1.2),    # ochre
-    'undead': (220, 0.13, 0.8),   # graphite
+    'undead': (220, 0.13, 0.8),   # graphite (now violet: barwy_ui.py slate)
     'clans': (215, 0.28, 1.1),   # steel
     'frost': (200, 0.8, 1.2),   # ice blue
     'free': (24, 1.3, 1.2),     # rust orange

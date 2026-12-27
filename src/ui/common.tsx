@@ -106,7 +106,7 @@ export const FACTION_RIBBON: Record<FactionId, string> = {
 };
 /** The ring round a portrait that belongs to a faction (the hero pickers of the setup screens): the colour of the faction, whatever seat it sits in. */
 export const FACTION_RING: Record<FactionId, string> = {
-  dawn: '#2C7048', horde: '#9A2226', herds: '#93603A', undead: '#62666F', clans: '#6A7686', frost: '#C9D6E2', free: '#6B1A33', sands: '#F0C22E', swarm: '#8A8330', tides: '#20927C',
+  dawn: '#2C7048', horde: '#9A2226', herds: '#93603A', undead: '#5E4391', clans: '#6A7686', frost: '#C9D6E2', free: '#6B1A33', sands: '#F0C22E', swarm: '#8A8330', tides: '#20927C',
 };
 /** The ribbon (or ring) key of a team seat: the faction that sits there, not the seat itself (a Covenant player in the second seat does not get the Horde's red). */
 export const teamFaction = (state: unknown, team: Side | FactionId | 'draw' | null | undefined): Side | FactionId => (!team || team === 'draw' || team === 'neutral' ? 'neutral' : raceOf(state, team as TeamId));

@@ -9,7 +9,7 @@ złoto (ramka herbu, ciernie na rewersie, godło) zostaje złote u wszystkich. H
 | Przymierze Świtu (`dawn`) | szmaragdowa zieleń | `#2F8F4E` | tabela w FRAKCJE_PROPOZYCJE.md |
 | Mroczna Horda (`horde`) | karmazyn | `#B22234` | j.w. (bordo), rozjaśnione |
 | Dzikie Stado (`herds`) | skórzany brąz | `#7A4A28` | decyzja autora 27.12 (było: ochra) |
-| Królestwo Umarłych (`undead`) | grafit, prawie czerń | `#3A3A3E` | decyzja autora 23.12 (jak sztandary na murze osady); wcześniej popielata zieleń |
+| Królestwo Umarłych (`undead`) | prawie czarny fiolet | `#2E1C4E` | decyzja autora 27.12; wcześniej grafit (23.12) i popielata zieleń |
 | Żelazny Klan (`clans`) | stal | `#6A7686` | decyzja autora 27.12: po staremu, trochę ciemniej (było `#7C8896`) |
 | Wolna Kompania (`free`) | burgund | `#6B1A33` | decyzja autora 26.11 (docs/frakcje/free.md) |
 | Dwór Wiecznego Szronu (`frost`) | perła / srebro | `#C9D6E2` | j.w. („biel / lodowy błękit”, lód nigdy niebieski w figurach); 27.12: na kartach jaśniej, litery na pasku ciemne |
@@ -30,7 +30,7 @@ złoto (ramka herbu, ciernie na rewersie, godło) zostaje złote u wszystkich. H
   materiał przycisków (`ui/cloth_<id>.jpg`), obwódki portretów (`FACTION_RING` w `src/ui/common.tsx`) i klejnoty narożników mają te same barwy: Szron perłowy
   z ciemnymi literami (był granat), Umarli grafitowi (był fiolet; obwódka portretu jaśniejsza, `#62666F`, żeby było ją widać na ciemnym tle; klejnoty z onyksu), Rój oliwkowy (był morski), Przypływ jadeitowy (był błękit), Klan stalowy.
 - **27.12:** herby Stada, Cesarstwa i Klanu, klejnoty narożników i tło okien Stada przebarwia też `barwy_ui.py` (`crests`, `corners`, `slate`); zaczyna od obrazów sprzed zmiany
-  (commit `BEFORE` w skrypcie), więc można go puszczać wiele razy. Potem `lekkie_webp.py`. Barwa Umarłych czeka na wybór autora.
+  (commit `BEFORE` w skrypcie), więc można go puszczać wiele razy. Potem `lekkie_webp.py`. Umarli też stamtąd.
 - **27.12, druga runda uwag:** herb Roju to sam grzyb na jaśniejszej oliwkowej tkaninie (`swarm_crest`, godło `scripts/assets/godlo_roju.webp`); klejnoty Klanu stalowoszare
   (`GEM`, `CORNER`), jego karty i rewers jaśniejsze; tło okien (`SLATE`) Cesarstwa bardziej żółte, Szronu dużo jaśniejsze i perłowe (kremowe litery mają na nich ciemny cień, `styles.css`);
-  rewers Szronu prawie biały. Umarli: pełne komplety w czerni i w prawie czarnym fiolecie pokazane autorowi, w grze na razie grafit. `OUT` w obu skryptach zapisuje próbę obok gry.
+  rewers Szronu prawie biały. Umarli: **prawie czarny fiolet** (wybór autora po obejrzeniu pełnych kompletów w czerni i w fiolecie); obwódka portretu jaśniejsza (`#5E4391`), żeby było ją widać na ciemnym tle. `OUT` w obu skryptach zapisuje próbę obok gry.

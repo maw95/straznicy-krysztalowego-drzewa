@@ -1,28 +1,6 @@
 {
  "sections": [
   {
-   "title": "Barwy frakcji (27.12)",
-   "items": [
-    {
-     "id": "barwy-umarli-2",
-     "title": "Królestwo Umarłych: czerń czy ciemny fiolet",
-     "text": "Pełna kolorystyka w obu wersjach: herb, karty, klejnot ramek, kafelek, wstążka, tło okien i przyciski, a niżej ta sama gra na mapie.",
-     "media": [
-      {
-       "kind": "img",
-       "src": "/.tmp/przeglad/media/barwy-umarli-2.png",
-       "label": "Porównanie"
-      }
-     ],
-     "options": [
-      "Czerń",
-      "Prawie czarny fiolet",
-      "Zostaw grafit"
-     ]
-    }
-   ]
-  },
-  {
    "title": "Nowe w 3.14.0 (26.12)",
    "items": [
     {

@@ -5,7 +5,7 @@
  - the ribbons (ui/wstazka_<id>.webp), the cloth of the primary buttons (ui/cloth_<id>.jpg) and the Free Company's corner gems.
 
 The Covenant and the Horde keep their painted originals. No Scenario credits. Replaces the frame part of herds/clans/tides/free/faction_frames.py, ramki_barwy.py,
-ribbon_tints.py and cloth_tints.py. Usage: uv run --no-project --with numpy --with opencv-python-headless --with pillow python scripts/assets/barwy_ui.py [frames] [ribbons] [cloth]   (default: all three; `onyx` first when the crest of Umarli is drawn anew)"""
+ribbon_tints.py and cloth_tints.py. Usage: uv run --no-project --with numpy --with opencv-python-headless --with pillow python scripts/assets/barwy_ui.py [frames] [ribbons] [cloth]"""
 import io
 import subprocess
 import sys
@@ -24,9 +24,9 @@ COLOUR = dict(GUIDE)
 BEFORE = 'e6b1c6a3'
 FACTIONS = [f for f in GUIDE if f not in ('dawn', 'horde')]
 # How bright the fields of a card frame are against the guide colour: the names on them are cream, so most are darkened a little (Szron stays pale and has dark letters, UnitCard.tsx).
-FIELD = {'herds': 0.9, 'undead': 0.9, 'clans': 0.95, 'free': 1.0, 'frost': 0.9, 'sands': 0.8, 'swarm': 0.85, 'tides': 0.8}
+FIELD = {'herds': 0.9, 'undead': 0.95, 'clans': 0.95, 'free': 1.0, 'frost': 0.9, 'sands': 0.8, 'swarm': 0.85, 'tides': 0.8}
 # The ribbons and buttons: the middle of the cloth against the guide colour. Pearl keeps dark letters (styles.css), so it stays pale.
-CLOTH = {'herds': 0.95, 'undead': 0.7, 'clans': 0.8, 'free': 0.95, 'frost': 0.98, 'sands': 0.9, 'swarm': 0.88, 'tides': 0.88}
+CLOTH = {'herds': 0.95, 'undead': 0.95, 'clans': 0.8, 'free': 0.95, 'frost': 0.98, 'sands': 0.9, 'swarm': 0.88, 'tides': 0.88}
 
 
 def rgb(hexa):
@@ -182,7 +182,7 @@ def cloth():
 
 
 # The recoloured crests: the brightness of the plain cloth on the old crest and how bright it is on the new one, against the guide colour.
-CREST = {'herds': (0.62, 1.0), 'sands': (0.9, 0.98), 'clans': (0.33, 0.68), 'undead': (0.2, 0.7)}
+CREST = {'herds': (0.62, 1.0), 'sands': (0.9, 0.98), 'clans': (0.33, 0.68), 'undead': (0.2, 0.95)}
 
 
 def crest_cloth(f, im):
@@ -225,10 +225,10 @@ def swarm_crest():
 
 
 # The gem of the crest: hue, saturation, brightness, the darkest facet.
-GEM = {'herds': (0.07, 0.72, 0.72, 0.3), 'sands': (0.13, 0.85, 1.08, 0.5), 'clans': (0.59, 0.13, 0.78, 0.25)}
+GEM = {'herds': (0.07, 0.72, 0.72, 0.3), 'sands': (0.13, 0.85, 1.08, 0.5), 'clans': (0.59, 0.13, 0.78, 0.25), 'undead': (0.735, 0.62, 0.5, 0.25)}
 
 
-def crests(names=('herds', 'sands', 'clans')):
+def crests(names=('herds', 'sands', 'clans', 'undead')):
     """The cloth of the crest and the gem on top of it in the new guide colour."""
     for f in names:
         im = np.array(before(f'{CARDS}/crests/{f}.png'))
@@ -240,7 +240,7 @@ def crests(names=('herds', 'sands', 'clans')):
 
 
 # The gems in the corners of the windows: hue (None: as it was), saturation against the old one, brightness.
-CORNER = {'herds': (None, 0.9, 0.62), 'sands': (None, 1.1, 1.12), 'clans': (0.59, 0.3, 0.78)}
+CORNER = {'herds': (None, 0.9, 0.62), 'sands': (None, 1.1, 1.12), 'clans': (0.59, 0.3, 0.78), 'undead': (0.735, 6, 0.55)}
 
 
 def corners():
@@ -257,7 +257,7 @@ def corners():
 
 
 # The stone behind the windows: the middle colour. Letters on it are cream, so Szron and Cesarstwo are as pale as they can be (with a shadow, styles.css).
-SLATE = {'sands': '#94771C', 'frost': '#7A858F'}
+SLATE = {'sands': '#94771C', 'frost': '#7A858F', 'undead': '#241A38'}
 
 
 def slate():
@@ -270,20 +270,8 @@ def slate():
         Image.fromarray((np.clip(rgb(colour)[None, None] * k[..., None], 0, 1) * 255).astype(np.uint8)).save(f'{OUT}{UI}/slate_{f}.jpg', quality=86)
 
 
-def onyx():
-    """Umarli in graphite, the author's choice of 23.12 (as the banners on their walls): the ash-green cloth and gem of the crest and the green corner gems lose
-    their colour. Safe to run again: what is grey already is left alone."""
-    for path, gain in [(f'{CARDS}/crests/undead.png', 0.62)] + [(f'{UI}/corner_undead_{c}.webp', 0.62) for c in ('tl', 'tr', 'bl', 'br')]:
-        im = np.array(Image.open(path).convert('RGBA'))
-        h, s, v = to_hsv(im[..., :3])
-        w = smooth(h, 0.17, 0.23) * (1 - smooth(h, 0.56, 0.6)) * smooth(s, 0.03, 0.08)
-        out = from_hsv(np.full_like(h, 0.61), np.full_like(s, 0.12), v * gain)
-        im[..., :3] = (out * w[..., None] + im[..., :3] * (1 - w[..., None]) + 0.5).astype(np.uint8)
-        Image.fromarray(im).save(path, **({'optimize': True} if path.endswith('png') else {'quality': 90, 'method': 6}))
-
-
 if __name__ == '__main__':
     todo = sys.argv[1:] or ['frames', 'ribbons', 'cloth']
     for step in todo:
-        {'crests': crests, 'swarm': swarm_crest, 'corners': corners, 'slate': slate, 'frames': frames, 'ribbons': ribbons, 'cloth': cloth, 'onyx': onyx}[step]()
+        {'crests': crests, 'swarm': swarm_crest, 'corners': corners, 'slate': slate, 'frames': frames, 'ribbons': ribbons, 'cloth': cloth}[step]()
         print(step)

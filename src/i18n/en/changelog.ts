@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Królestwo Umarłych ma nową barwę: prawie czarny fiolet. Zmieniły się herb, karty, kafelki, wstążki, przyciski i tło okien.":
+    "The Kingdom of the Dead has a new colour: a violet that is almost black. The crest, cards, tiles, ribbons, buttons and window backgrounds have changed.",
   "Miejsca przy stole: przycisk „Ułatwienia” otwiera okienko, w którym każde ułatwienie włączasz osobno: więcej życia i ruchu, podpowiedzi albo osady prowadzone przez komputer. Przydadzą się dziecku i komuś, kto dopiero poznaje grę.":
     "Seats at the table: the “Help” button opens a window where you switch on each help separately: more Health and movement, hints, or settlements run by the computer. They are useful for a child and for someone new to the game.",
   "Miejsca przy stole: portrety bohaterów są tak duże jak herby i mają podpisane imiona, a panel po prawej pokazuje dowódców, których najmiesz w karczmie.":
