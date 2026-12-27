@@ -27,7 +27,7 @@ const ENTRIES: Record<Tab, EntryId[]> = {
 const GROUPS: Array<FactionId | 'neutral'> = [...PEOPLE_IDS, 'neutral'];
 const rest = (id: EntryId) => id.slice(id.indexOf(':') + 1);
 
-export function ChronicleDialog({ onClose }: { onClose: () => void }) {
+export function ChronicleDialog() {
   const [open] = useState(openEntries);
   const [read, setRead] = useState(readEntries);
   const [tab, setTab] = useState<Tab>('map');
@@ -72,7 +72,7 @@ export function ChronicleDialog({ onClose }: { onClose: () => void }) {
     });
 
   return (
-    <Frame crest className="chron-frame" style={{ width: 'min(1180px, 96vw)', height: '92vh' }} innerStyle={{ padding: '18px 16px 14px', display: 'flex', flexDirection: 'column', gap: 10 }}>
+    <Frame paper className="chron-frame" style={{ width: 'min(1180px, 96vw)', height: '92vh' }} innerStyle={{ padding: '18px 16px 14px', display: 'flex', flexDirection: 'column', gap: 10 }}>
       <Ribbon style={{ width: 'min(420px, 100%)', alignSelf: 'center' }}>Kronika</Ribbon>
       <div className="chron-tabs" role="tablist">
         {TABS.map((t) => (
@@ -119,7 +119,6 @@ export function ChronicleDialog({ onClose }: { onClose: () => void }) {
       </div>
       <div className="novel-bar">
         {picked && <button className="btn plate parch novel-btn chron-back" data-chron-back onClick={() => setPicked(null)}>← Wróć</button>}
-        <button className="btn plate parch novel-btn" data-enter onClick={onClose}>Zamknij</button>
       </div>
     </Frame>
   );

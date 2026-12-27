@@ -117,7 +117,7 @@ export function GearDialog({ state, faction, onPick }: { state: GameState; facti
         <div style={{ fontSize: 16, color: 'var(--muted)', textAlign: 'center' }}>Bohater zakłada go do tej bitwy. Potem wybierzesz mu dwa czary z kręgów I–II.</div>
         <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', justifyContent: 'center' }}>
           {offer.map((a) => (
-            <button key={a.id} className="btn plate parch" data-gear-offer={a.id} aria-pressed={chosen === a.id} onClick={() => setChosen(a.id)} style={{ width: 220, padding: 12, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, textAlign: 'center', boxShadow: chosen === a.id ? '0 0 0 3px #9EE4FF, 0 0 18px #9EE4FF' : undefined }}>
+            <button key={a.id} className="btn plate parch tile-btn" data-gear-offer={a.id} aria-pressed={chosen === a.id} onClick={() => setChosen(a.id)} style={{ width: 220, padding: 12, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, textAlign: 'center', boxShadow: chosen === a.id ? '0 0 0 3px #9EE4FF, 0 0 18px #9EE4FF' : undefined }}>
               <ArtifactMedal art={a} size={72} />
               <b style={{ fontSize: 19 }}>{a.name}</b>
               <span style={{ fontSize: 14, color: '#6B4A22' }}>{SLOT_NAMES[a.slot]} · {RARITY_NAMES[a.rarity]}</span>
@@ -144,7 +144,7 @@ export function SpellPickDialog({ state, faction, onPick }: { state: GameState; 
         <div style={{ fontSize: 16, color: 'var(--muted)', textAlign: 'center' }}>Zaklęcia rzuca się w bitwie w aktywacji bohatera, za manę. Wybrane: {chosen.length} z {ARENA_SPELL_PICKS}.</div>
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center' }}>
           {ARENA_SPELL_POOL.map((id) => (
-            <button key={id} className="btn plate parch" data-spell-offer={id} aria-pressed={chosen.includes(id)} onClick={() => toggle(id)} style={{ width: 250, padding: 10, display: 'flex', gap: 10, alignItems: 'flex-start', textAlign: 'left', boxShadow: chosen.includes(id) ? '0 0 0 3px #9EE4FF, 0 0 18px #9EE4FF' : undefined }}>
+            <button key={id} className="btn plate parch tile-btn" data-spell-offer={id} aria-pressed={chosen.includes(id)} onClick={() => toggle(id)} style={{ width: 250, padding: 10, display: 'flex', gap: 10, alignItems: 'flex-start', textAlign: 'left', boxShadow: chosen.includes(id) ? '0 0 0 3px #9EE4FF, 0 0 18px #9EE4FF' : undefined }}>
               <img src={asset(`ikony/czary/${spellIconId(id)}.webp`)} alt="" width={56} height={56} style={{ flex: 'none', borderRadius: '50%' }} />
               <span style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                 <b style={{ fontSize: 18 }}>{SPELLS[id].name}</b>

@@ -4,7 +4,7 @@ import { abilityTextFor, FACTION_NAMES, scaleText, supportTier, UNITS, type Team
 import { FACTION_MECHANICS } from '../engine/empire';
 import { abilityOf, CELL_ABILITIES, livingUnits, unitSpeed, UNTARGETED_ABILITIES } from '../engine/battle';
 import { isDigital, type Action, type BattleState, type BattleUnit, type GameState } from '../engine/types';
-import { abilityArt, asset, Frame, Medal, Modal, Portrait, sideRing } from './common';
+import { abilityArt, asset, Frame, Medal, Modal, Portrait, sideRing, GameButton } from './common';
 import { statusList, StatusBadge } from './battleStatus';
 import { riseChoices } from '../engine/primitives';
 import { spriteIdOf } from './sprites';
@@ -111,23 +111,22 @@ export function ActivationBar({ state, active, hint, myTurn, deploySide, placing
         </button>
       )}
       {deploySide && !mirage?.mode && (
-        <button
-          className="btn prim"
-          style={{ height: 60, padding: '0 22px', display: 'flex', alignItems: 'center', gap: 10, fontSize: 19 }}
+        <GameButton kind="main" icon="rog"
+         
+         
           onClick={() => onAction({ type: 'deployUnits', faction: deploySide, positions: placing, ...(trapSlots > 0 ? { traps } : {}) })}
         >
-          <Medal fill="mRed" glyph="gSwords" size={32} />
           Gotowe — do bitwy
-        </button>
+        </GameButton>
       )}
       {myTurn && active && riseChoices(state, active).length > 1 && (
-        <Modal open={riseOpen} onClose={() => setRiseOpen?.(false)}>
+        <Modal open={riseOpen} onClose={() => setRiseOpen?.(false)} cross={false}>
           <Frame crest style={{ width: 'min(560px, 96vw)' }} innerStyle={{ padding: '20px 18px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, textAlign: 'center' }}>
             <div style={{ fontSize: 20, fontWeight: 800, color: '#F3D27A' }}>{UNITS[active.defId].abilityName}</div>
             <div style={{ fontSize: 16 }}>Kto ma wstać z martwych?</div>
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
               {riseChoices(state, active).map((f) => (
-                <button key={f.id} className="btn plate parch" data-rise={f.id} style={{ width: 120, padding: '8px 6px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }} onClick={() => { setRiseOpen?.(false); onAction({ type: 'battleAbility', targetId: f.id }); }}>
+                <button key={f.id} className="btn plate parch tile-btn" data-rise={f.id} style={{ width: 120, padding: '8px 6px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }} onClick={() => { setRiseOpen?.(false); onAction({ type: 'battleAbility', targetId: f.id }); }}>
                   <Portrait unitId={f.defId} size={56} ring={sideRing(state, f.side)} preview={false} />
                   <span style={{ fontWeight: 700, fontSize: 14, lineHeight: 1.1 }}>{UNITS[f.defId].name}</span>
                   <span style={{ fontSize: 13, opacity: 0.85 }}>{`Poziom ${supportTier(f.defId)} · Ż ${Math.ceil(f.maxHp / 2)}/${f.maxHp}`}</span>

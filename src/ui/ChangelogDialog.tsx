@@ -69,7 +69,7 @@ export function newsSince(text: string, since: string | null, upTo: string): Rel
     .filter((r) => r.changes.length);
 }
 
-export function ChangelogDialog({ onClose }: { onClose: () => void }) {
+export function ChangelogDialog() {
   const [lang] = useLang();
   const [text, setText] = useState('');
   const [failed, setFailed] = useState(false);
@@ -82,7 +82,7 @@ export function ChangelogDialog({ onClose }: { onClose: () => void }) {
   const latest = releases.find((r) => r.version)?.version;
   return (
     <div>
-      <Frame crest style={{ width: 'min(760px, 96vw)' }} innerClass="slate scroll" innerStyle={{ padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: 16, fontSize: 17, maxHeight: '86vh' }}>
+      <Frame paper style={{ width: 'min(760px, 96vw)' }} innerClass="scroll" innerStyle={{ padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: 16, fontSize: 17, maxHeight: '86vh' }}>
         <Ribbon>Historia zmian</Ribbon>
         {failed && <div style={{ textAlign: 'center' }}>Nie udało się pobrać historii zmian. Sprawdź połączenie z internetem albo odśwież grę.</div>}
         {releases.map((r) => (
@@ -99,11 +99,6 @@ export function ChangelogDialog({ onClose }: { onClose: () => void }) {
             </ul>
           </section>
         ))}
-        <div style={{ display: 'flex', justifyContent: 'center' }}>
-          <button className="btn prim btn-dialog" data-enter onClick={onClose}>
-            Zamknij
-          </button>
-        </div>
       </Frame>
     </div>
   );

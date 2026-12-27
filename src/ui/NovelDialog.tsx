@@ -24,7 +24,7 @@ const readPlace = (): number | null => {
 
 const Words = ({ inl }: { inl: Inline[] }) => <>{inl.map((i, k) => (i.t === 'b' ? <b key={k}>{i.v}</b> : i.t === 'i' ? <i key={k}>{i.v}</i> : i.v))}</>;
 
-export function NovelDialog({ onClose }: { onClose: () => void }) {
+export function NovelDialog() {
   const [lang] = useLang();
   /** The text of the language on the screen; empty until its file is here. */
   const [md, setMd] = useState('');
@@ -57,7 +57,7 @@ export function NovelDialog({ onClose }: { onClose: () => void }) {
   const download = <a className="btn plate parch novel-btn" href={asset(NOVEL_PDF[lang])} download data-novel-pdf>Pobierz PDF</a>;
 
   return (
-    <Frame crest style={{ width: 'min(920px, 96vw)', height: '90vh' }} innerStyle={{ padding: '18px 16px 14px', display: 'flex', flexDirection: 'column', gap: 10 }}>
+    <Frame paper style={{ width: 'min(920px, 96vw)', height: '90vh' }} innerStyle={{ padding: '18px 16px 14px', display: 'flex', flexDirection: 'column', gap: 10 }}>
       <Ribbon style={{ width: 'min(420px, 100%)', alignSelf: 'center' }}>Powieść</Ribbon>
       <div className="novel-page" ref={pageRef} tabIndex={-1} data-novel={at ?? 'title'}>
         {ch ? (
@@ -98,7 +98,6 @@ export function NovelDialog({ onClose }: { onClose: () => void }) {
             <button className="btn plate parch novel-btn" data-novel-next disabled={at === chapters.length - 1} onClick={() => open(at + 1)}>Następny →</button>
           </>
         )}
-        <button className="btn plate parch novel-btn" onClick={onClose}>Zamknij</button>
       </div>
     </Frame>
   );

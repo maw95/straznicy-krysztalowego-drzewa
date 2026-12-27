@@ -14,7 +14,7 @@ import { ARTIFACT_BY_ID } from '../engine/sites';
 import type { GameState, HeroStart, SetupOptions } from '../engine/types';
 import { scenarioScore } from '../engine/campaignScore';
 import { currentUser, fetchCampaignHall, savedToken, type CampaignHallRow } from '../online/api';
-import { asset, Frame, landPicture, Ribbon } from './common';
+import { asset, Frame, landPicture, Ribbon, GameButton } from './common';
 import { burdenBefore, carryBefore, cleanName, hallOf, isFinished, isOpen, NAME_MAX, NAME_MIN, readChoices, readDone, readLevel, readScores, readSignature, rename, resetProgress, saveChoice, saveLevel, type HallEntry } from './campaignProgress';
 import { LevelIcon, type LevelIconKind } from './LevelIcons';
 import { ScenarioMiniMap } from './ScenarioPicker';
@@ -272,7 +272,7 @@ function Orders({ campaign, scenario, signed, onAbout, onGo }: { campaign: Campa
       </dl>
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap', marginTop: 4 }}>
         <button className="btn plate parch" style={{ padding: '6px 16px' }} onClick={onAbout}>← O kampanii</button>
-        <button className="btn prim btn-big" data-enter data-scenario-start disabled={!signed || undecided} title={!signed ? 'Najpierw wpisz swoje imię (po lewej).' : undecided ? 'Najpierw podejmij decyzję.' : undefined} onClick={onGo}>Wyrusz</button>
+        <GameButton kind="main" icon="ruch" data-enter data-scenario-start disabled={!signed || undecided} title={!signed ? 'Najpierw wpisz swoje imię (po lewej).' : undecided ? 'Najpierw podejmij decyzję.' : undefined} onClick={onGo}>Wyrusz</GameButton>
       </div>
     </div>
   );

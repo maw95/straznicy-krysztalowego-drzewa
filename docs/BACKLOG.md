@@ -144,7 +144,7 @@ Przy okazji naprawione: jednostka zabita Rozpryskiem wroga, którego sama zabił
     - **Przyjęte 27.12 (druga runda):** X smukły, z kości na ciemnym tle i z onyksu na jasnym (`CloseX`); przyciski bez medalionu P1 (gładkie końce); na przyciskach czcionka nagłówków; ikony przyjęte, bot to teraz mosiężna głowa automatu, wskrześ to feniks w płomieniach. Zasada „X albo przycisk, nigdy oba”: propozycja Claude'a, wdrażana, autor nie zgłosił uwag.
     - **Zrobione:** wspólne części w `src/ui/kit.css` (`.sheet` pergamin, `GameButton`, `CloseX`, `Teller`, `Modal cross={false}`), samouczek, trening, karty umiejętności, pytania, wyjście z gry, Opcje.
     - **Przyjęte i wdrożone 27.12 (trzecia runda):** X nr 4 (malowany, rozszerzane końce, złoty guzik; `CloseX`, `ui/krzyzyk_*.webp`) i ramki kafelków mapy nr 4 (`TileFrame`: podwójna cienka złota linia z ćwiekami, wybrany kafelek niebieski).
-    - **Zostało, okno po oknie:** wynik bitwy i wiadomości (sam przycisk), zasady, dziennik, historia zmian, kronika, statystyki, konto, czat, twórcy, moje mapy, opowieść (sam X), panel mapy i stopka, bitwa, osada, menu i ekrany przygotowania.
+    - **Wdrożone 27.12 w pozostałych oknach:** `Frame paper` (pergamin) w zasadach, dzienniku, historii zmian, nowościach, kronice, powieści, statystykach, koncie, twórcach, oknie testerów, zgłoszeniu błędu, powitaniu; ten sam pergamin w karcie bohatera, plecaku i rozmowach postaci. Rodzina przycisków `.btn.prim/.plate` w `kit.css`, medaliony (`GameButton`, mały: `small`) na mapie, w stopce, bitwie, osadzie i menu. Zostaje ocena autora.
 
 ### Siła frakcji i mądrzejsze boty: co zostało (105, 106, 110; zrobione 30.11–2.12)
 

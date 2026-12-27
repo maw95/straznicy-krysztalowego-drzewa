@@ -8,14 +8,14 @@ import { ARENA_POINTS, MAX_POINTS } from '../engine/scoring';
 const MODE_NAMES = { coop: 'Kooperacja', pvp: 'Potyczka', arena: 'Arena' } as const;
 const pct = (v: number | null) => (v === null ? '—' : `${v}%`);
 
-export function StatsDialog({ onClose }: { onClose: () => void }) {
+export function StatsDialog() {
   const rows = journalBreakdown();
   const total = journalStats();
   const factions = journalFactions();
 
   return (
     <div>
-      <Frame crest style={{ width: 'min(820px, 96vw)' }} innerClass="slate scroll" innerStyle={{ padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: 12, fontSize: 17, maxHeight: '86vh' }}>
+      <Frame paper style={{ width: 'min(820px, 96vw)' }} innerClass="scroll" innerStyle={{ padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: 12, fontSize: 17, maxHeight: '86vh' }}>
         <Ribbon>Twoje partie — dokładne dane</Ribbon>
         {rows.length === 0 ? (
           <div style={{ textAlign: 'center', color: 'var(--muted)', padding: 20 }}>Nie rozegrano jeszcze żadnej partii w tej przeglądarce.</div>
@@ -94,11 +94,6 @@ export function StatsDialog({ onClose }: { onClose: () => void }) {
           <div>
             <b>Punkty</b> dostaje się za każdą wygraną: im dłuższa mapa i im trudniej było wygrać Twoją stroną (według tysięcy partii rozegranych przez komputer, rozdział 13 instrukcji), tym więcej. Najwięcej, {MAX_POINTS}, daje bardzo długa mapa na poziomie Trudnym. Wygrana na Arenie z komputerem daje {ARENA_POINTS.kids} / {ARENA_POINTS.normal} / {ARENA_POINTS.hard} / {ARENA_POINTS.veryHard} pkt (Łatwy / Normalny / Trudny / Bardzo trudny), bo to tylko jedna bitwa.
           </div>
-        </div>
-        <div style={{ display: 'flex', justifyContent: 'center' }}>
-          <button className="btn prim btn-dialog" data-enter onClick={onClose}>
-            Zamknij
-          </button>
         </div>
       </Frame>
     </div>

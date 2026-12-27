@@ -186,7 +186,7 @@ register({
   "Zaloguj się, żeby grać ze znajomymi": "Log in to play with friends",
   "Gra online i ranking wymagają konta": "Online games and the ranking require an account",
   "Podpowiedź: co zrobiłby komputer": "Hint: what the computer would do",
-  "💡 Podpowiedź": "💡 Hint",
+  "Podpowiedź": "Hint",
   "Czat z graczami — nowe wiadomości: {0}": "Chat with the players — new messages: {0}",
   "nowe wiadomości: {0}": "new messages: {0}",
   "Przewiń ruchy botów (F)": "Fast-forward the bots' moves (F)",

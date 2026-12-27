@@ -9,30 +9,86 @@
 .sheet::after { content: ''; position: absolute; inset: 0; z-index: -2; background: #dfc795; pointer-events: none; }
 .sheet-title { font-family: var(--title); font-size: 23px; line-height: 1.2; color: #6b1f12; }
 .sheet-window { width: min(480px, calc(94vw - 28px)); margin: 14px; padding: 24px 26px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+/* A whole window of parchment (`Frame paper`): the text scrolls inside, the sheet stays. */
+.sheet.paper { --hi: #7a1c12; --good: #2c6b2a; --bad: #9a140c; display: flex; flex-direction: column; margin: 14px; max-width: calc(100vw - 36px); max-height: calc(100dvh - 32px); box-sizing: border-box; }
+.paper-in { flex: 1 1 auto; min-height: 0; box-sizing: border-box; scrollbar-color: #a87722 transparent; }
+.sheet .well { background: rgba(120, 80, 20, 0.1); box-shadow: 0 0 0 1px rgba(142, 98, 20, 0.55); }
+.sheet .lbl { color: var(--label); }
+/* A short title still gets a proper ribbon. */
+.paper .rib { min-width: min(300px, 70%); }
+/* What was a parchment panel in a golden window lies straight on the sheet. */
+.paper :is(.novel-page, .chron-list, .chron-page) { border: 0; border-radius: 0; background: none; box-shadow: none; }
+.paper .chron-page { border-left: 2px solid rgba(142, 98, 20, 0.4); }
+.paper div.plate.parch { background: rgba(255, 248, 222, 0.42); border: 0; box-shadow: 0 0 0 1px rgba(142, 98, 20, 0.5); }
+.paper :is(.changelog-release h3, .credits-h) { color: #7a1c12; }
+.paper .changelog-release + .changelog-release { border-top-color: rgba(142, 98, 20, 0.4); }
+.paper .changelog-current { color: #f7edd2; background: #2c6b2a; }
+.paper .credits-list a { color: #1f4f86; }
+.paper .stats-table th { color: #6b4a16; border-bottom-color: rgba(142, 98, 20, 0.6); }
+.paper .stats-table tbody tr:nth-child(even) { background: rgba(120, 80, 20, 0.08); }
+.paper .stats-table tfoot td { color: var(--ink); border-top-color: rgba(142, 98, 20, 0.6); }
+.paper .stats-table .win { color: var(--good); }
+.paper .stats-table .loss { color: var(--bad); }
+.paper .log-line.battle { color: #7a4a10; }
+.paper .log-line.death { color: #9a140c; }
+.paper .log-line.crystal { color: #1f4f86; }
+.paper .log-line.item { color: #2c6b2a; }
+.paper .log-line:is(.round, .victory) { color: #2b1d10; }
+.paper .hero-sheet { width: 100%; max-height: none; border-radius: 0; background: none; box-shadow: none; }
+.hero-paper { width: min(980px, 96vw); }
+.sheet :is(textarea, input[type='text'], input:not([type])) { color: var(--ink); background: rgba(255, 250, 232, 0.75); border: 2px solid #b08a45; border-radius: 6px; }
+/* The manual on parchment: dark titles and links. */
+.paper .manual-body :is(h2, h3), .paper :is(.manual-toc-ch, .manual-hit-crumb, .manual-print a) { color: #7a1c12; }
+.paper .manual-body h2 { border-bottom-color: rgba(142, 98, 20, 0.45); }
+.paper :is(.manual-link, .manual-up) { color: #1f4f86; }
+.paper .manual-toc-ch.on { background: rgba(142, 98, 20, 0.2); box-shadow: inset 3px 0 0 #8c1d22; }
+.paper .manual-body th { color: #6b1f12; background: rgba(120, 80, 20, 0.16); }
+.paper .manual-body :is(th, td) { border-color: rgba(142, 98, 20, 0.45); }
+.paper :is(.manual-body code, .manual-hit, .manual-toc-toggle) { color: #4a2a08; background: rgba(120, 80, 20, 0.12); }
+.paper .manual-note { background: rgba(142, 98, 20, 0.12); border-color: rgba(142, 98, 20, 0.5); }
+@media (max-width: 1100px) { .paper .manual-toc { background: #efdfb6; } }
+/* What a character says: the same sheet; the portraits overlap its torn edge, so the old golden arrow is not needed. */
+.talk-sheet.sheet { border: 0; outline: 0; box-shadow: none; background: none; }
+.story-talk .talk-sheet.sheet::before { display: block; inset: -14px; border: 44px solid transparent; border-image: url('/assets/ui/pergamin_stary.webp') 90 fill / 44px stretch; }
+.story-page.sheet { border: 0; outline: 0; box-shadow: none; background: none; width: min(620px, calc(94vw - 28px)); margin: 14px; box-sizing: border-box; }
+
 /* The storyteller's portrait beside a tip. */
 .teller { flex: none; width: 76px; height: 76px; border-radius: 50%; padding: 3px; background: conic-gradient(from -50deg, #f6dd92, #a87722 22%, #5d3e0c 45%, #8e6214 60%, #e2b04a 82%, #f6dd92); box-shadow: 0 0 0 1.5px #1e1204, 0 3px 5px rgba(0, 0, 0, 0.45); }
 .teller > img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
 
-/* ---- the buttons: the cloth of `.prim` (it follows the faction) or the parchment of `.plate`, in one shape */
-.gb.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 3px 24px 5px; border: 0; border-radius: 21px; font-family: var(--title); font-weight: 400; font-size: 18px; line-height: 1.15; box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.42), 0 0 0 1.5px #1e1204, 0 0 0 3px #b88a35, 0 0 0 4px #1e1204, 0 5px 7px 2px rgba(0, 0, 0, 0.38); transition: filter 0.12s, transform 0.12s; }
-.gb.btn.plate { box-shadow: inset 0 0 14px rgba(120, 80, 20, 0.45), 0 0 0 1.5px #1e1204, 0 0 0 3px #b88a35, 0 0 0 4px #1e1204, 0 5px 7px 2px rgba(0, 0, 0, 0.32); }
-.gb.btn:hover:not(:disabled) { filter: brightness(1.13); }
-.gb.btn:active:not(:disabled) { transform: translateY(1px); }
-.gb.btn:disabled { opacity: 1; filter: grayscale(1) brightness(0.72); }
+/* ---- the buttons: the cloth of `.prim` (it follows the faction) or the parchment of `.plate`, in one shape for the whole game. The sizes given on the
+   screens stay (padding, font-size). Buttons with a picture inside, steppers and corner buttons (the :is list) are the same family with small corners. */
+.btn:is(.prim, .plate) { border: 2px solid #b88a35; border-radius: 26px; font-family: var(--title); font-weight: 400; line-height: 1.15; box-shadow: 0 0 0 1px #1e1204, inset 0 0 0 1px #1e1204, inset 0 0 12px rgba(0, 0, 0, 0.42), 0 4px 6px 1px rgba(0, 0, 0, 0.36); transition: filter 0.12s, transform 0.12s; }
+.btn.plate { box-shadow: 0 0 0 1px #1e1204, inset 0 0 0 1px #1e1204, inset 0 0 14px rgba(120, 80, 20, 0.45), 0 4px 6px 1px rgba(0, 0, 0, 0.3); }
+.btn.plate.on { box-shadow: 0 0 0 1px #1e1204, 0 0 0 3px #9ee4ff, 0 0 12px 4px rgba(158, 228, 255, 0.6), inset 0 0 0 1px #1e1204, inset 0 0 14px rgba(120, 80, 20, 0.45); }
+.btn:is(.prim, .plate):is(.act-btn, .zoom-btn, .music-btn, .fullscreen-btn, .skill-dialog-why, .exp-hero, .shape-btn, .size-btn, .seat-swap, .seat-add, .mx-step, .tile-btn) { border-radius: 10px; font-family: var(--body); font-weight: 700; }
+.btn:is(.prim, .plate):hover:not(:disabled) { filter: brightness(1.13); }
+.btn:is(.prim, .plate):active:not(:disabled) { transform: translateY(1px); }
+.btn:is(.prim, .plate):disabled { opacity: 1; filter: grayscale(1) brightness(0.72); }
+.btn.btn-join { border-radius: 33px; font-family: var(--title); font-weight: 400; }
+.gb.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 3px 24px 5px; font-size: 18px; }
+.gb.gb-s { min-height: 34px; padding: 2px 14px 3px; font-size: 15px; }
 .gb.has-medal { margin-left: 14px; padding-left: 48px; padding-right: 20px; }
 .gb-medal { position: absolute; left: -16px; top: 50%; width: 56px; height: 56px; margin-top: -28px; display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.55)); }
 .gb-medal::before { content: ''; position: absolute; inset: 5px; border-radius: 50%; background: radial-gradient(circle at 40% 32%, #3c4a3a, #0d1510); }
 .gb-medal::after { content: ''; position: absolute; inset: 0; background: url('/assets/ui/pierscien.webp') center / 100% no-repeat; }
 .gb-medal > img { position: relative; width: 31px; height: 31px; object-fit: contain; }
+.gb-s.has-medal { margin-left: 10px; padding-left: 34px; padding-right: 14px; }
+.gb-s > .gb-medal { left: -12px; width: 42px; height: 42px; margin-top: -21px; }
+.gb-s > .gb-medal > img { width: 23px; height: 23px; }
+/* The battle bar is full on a small laptop: its buttons shrink to the medals alone (the name stays for the hover hint and for readers). */
+@media (max-width: 1500px) { .screen.play .bar:not(.adv-bar) .gb-s.has-medal { width: 42px; min-width: 42px; min-height: 42px; margin-left: 0; padding: 0; border-color: transparent; background: none; box-shadow: none; font-size: 0; } .screen.play .bar:not(.adv-bar) .gb-s > .gb-medal { left: -2px; } }
+.novel-btn { display: inline-flex; align-items: center; }
 .gb-row { display: flex; gap: 14px 20px; flex-wrap: wrap; justify-content: center; align-items: center; }
 .link-btn { background: none; border: 0; padding: 4px 0; font: 600 15px var(--body); color: inherit; opacity: 0.8; text-decoration: underline; cursor: pointer; }
 .link-btn:hover { opacity: 1; }
 
 /* ---- the cross: painted (scripts/assets/krzyzyk.py), of bone on the cloth and of onyx on parchment */
 .close-x { display: block; filter: brightness(1.12) drop-shadow(0 0 1px rgba(20, 10, 0, 0.9)); width: 100%; height: 100%; background: url('/assets/ui/krzyzyk_kosc.webp') center / contain no-repeat; }
-.modal-body:has(> .sheet, > .gf > .gi.parch, > div > .gf > .gi.parch) > .modal-x > .close-x, .parch > .close-seal > .close-x, .sheet > .close-seal > .close-x { background-image: url('/assets/ui/krzyzyk_onyks.webp'); }
+.modal-body:has(> .sheet, > .gf > .gi.parch, > div > .gf > .gi.parch) > .modal-x > .close-x, .modal-body:has(> div > .sheet) > .modal-x > .close-x, .parch > .close-seal > .close-x, .sheet .close-seal > .close-x { background-image: url('/assets/ui/krzyzyk_onyks.webp'); }
 .modal-body > .modal-x { top: 22px; right: 24px; width: 44px; height: 44px; padding: 3px; }
 .close-seal:hover { transform: scale(1.12); }
+.modal-body:has(> .modal-x) :is(.sheet.paper > .paper-in, .gf > .gi) > .rib { margin-left: 44px; margin-right: 44px; max-width: calc(100% - 88px); }
 .modal-body:has(> .modal-x) > .gf > .gi > .rib, .modal-body:has(> .modal-x) > div > .gf > .gi > .rib { margin-left: 44px; margin-right: 44px; }
 
 /* ---- the skill cards: sheets of parchment, the whole card is the button */

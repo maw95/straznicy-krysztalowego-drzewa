@@ -47,7 +47,7 @@ export function WhatsNew({ releases, onClose, onHistory }: { releases: Release[]
   useEffect(() => button.current?.focus({ preventScroll: true }), []);
   return (
     <div>
-      <Frame crest style={{ width: 'min(680px, 96vw)' }} innerClass="slate scroll" innerStyle={{ padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: 14, fontSize: 17, maxHeight: '86vh' }}>
+      <Frame paper style={{ width: 'min(680px, 96vw)' }} innerClass="scroll" innerStyle={{ padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: 14, fontSize: 17, maxHeight: '86vh' }}>
         <Ribbon>Nowa wersja — co nowego</Ribbon>
         {releases.map((r) => (
           <section key={r.version} className="changelog-release" aria-label={`Wersja ${r.version}`}>

@@ -159,7 +159,15 @@ export function Frame(props: {
   innerStyle?: CSSProperties;
   innerClass?: string;
   className?: string;
+  /** The torn parchment instead of the golden frame: for windows that are read. */
+  paper?: boolean;
 }) {
+  if (props.paper)
+    return (
+      <div className={`sheet paper ${props.className ?? ''}`} style={props.style}>
+        <div className={`paper-in ${props.innerClass ?? ''}`} style={props.innerStyle}>{props.children}</div>
+      </div>
+    );
   return (
     <div className={`gf ${props.className ?? ''}`} style={props.style}>
       <div className={`gi ${props.innerClass ?? 'slate'}`} style={props.innerStyle}>
@@ -186,9 +194,9 @@ export function Ribbon({ side, children, style }: { side?: Side | FactionId; chi
 }
 
 /** A button of the common family (kit.css): the main one on the faction's cloth, a dangerous one on red, the others on parchment. An important one gets a medal with an icon (public/assets/ikony/przyciski). */
-export function GameButton({ kind = 'plain', icon, className = '', children, ...rest }: { kind?: 'main' | 'danger' | 'plain'; icon?: string } & ButtonHTMLAttributes<HTMLButtonElement>) {
+export function GameButton({ kind = 'plain', icon, small, className = '', children, ...rest }: { kind?: 'main' | 'danger' | 'plain'; icon?: string; /** For bars and side panels. */ small?: boolean } & ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
-    <button {...rest} className={`btn gb ${kind === 'plain' ? 'plate parch' : kind === 'danger' ? 'prim r' : 'prim'} ${icon ? 'has-medal' : ''} ${className}`}>
+    <button {...rest} className={`btn gb ${kind === 'plain' ? 'plate parch' : kind === 'danger' ? 'prim r' : 'prim'} ${icon ? 'has-medal' : ''} ${small ? 'gb-s' : ''} ${className}`}>
       {icon && <i className="gb-medal" aria-hidden="true"><img src={asset(`ikony/przyciski/${icon}.webp`)} alt="" draggable={false} /></i>}
       {children}
     </button>

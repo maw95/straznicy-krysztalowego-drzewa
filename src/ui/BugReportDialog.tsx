@@ -4,7 +4,7 @@
 
 import { useState } from 'react';
 import type { GameState } from '../engine/types';
-import { Frame, Ribbon } from './common';
+import { Frame, Ribbon, GameButton } from './common';
 import { sendReport, type BugReport, type SaveFile } from './saves';
 import { submitReport } from '../online/api';
 
@@ -53,13 +53,13 @@ export function BugReportDialog({ game, save, onSaved, onClose, roomCode }: Prop
 
   return (
     <div>
-      <Frame crest style={{ width: 'min(600px, 94vw)' }} innerStyle={{ padding: 22, display: 'flex', flexDirection: 'column', gap: 12, fontSize: 17 }}>
+      <Frame paper style={{ width: 'min(600px, 94vw)' }} innerStyle={{ padding: 22, display: 'flex', flexDirection: 'column', gap: 12, fontSize: 17 }}>
         <Ribbon>Zgłoś błąd</Ribbon>
         {done ? (
           <>
             <div>Dziękuję! {done}</div>
             <div style={{ fontSize: 15, color: 'var(--muted)' }}>Zgłoszenie zawiera całą partię aż do tej chwili, więc da się dokładnie odtworzyć, co było na ekranie.</div>
-            <button className="btn prim" data-enter autoFocus style={{ alignSelf: 'center', padding: '6px 26px', fontSize: 19 }} onClick={onClose}>Wróć do gry</button>
+            <GameButton kind="main" data-enter autoFocus style={{ alignSelf: 'center' }} onClick={onClose}>Wróć do gry</GameButton>
           </>
         ) : (
           <>
@@ -76,8 +76,8 @@ export function BugReportDialog({ game, save, onSaved, onClose, roomCode }: Prop
               style={{ width: '100%', boxSizing: 'border-box', fontFamily: 'inherit', fontSize: 17, padding: 10, borderRadius: 6, resize: 'vertical' }}
             />
             <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end' }}>
-              <button className="btn plate parch" style={{ padding: '6px 16px' }} onClick={onClose}>Anuluj</button>
-              <button className="btn prim" disabled={!text.trim() || busy} style={{ padding: '6px 20px' }} onClick={submit}>Zapisz zgłoszenie</button>
+              <GameButton onClick={onClose}>Anuluj</GameButton>
+              <GameButton kind="main" icon="zapis" disabled={!text.trim() || busy} onClick={submit}>Zapisz zgłoszenie</GameButton>
             </div>
           </>
         )}

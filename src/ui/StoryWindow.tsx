@@ -4,7 +4,7 @@
 import { FACTION_NAMES, UNITS } from '../engine/data';
 import type { FactionId } from '../engine/data';
 import type { LogEvent } from '../engine/types';
-import { asset, FACTION_RING, Ribbon } from './common';
+import { asset, FACTION_RING, Ribbon, GameButton } from './common';
 
 /** A page waiting to be read. `scene` = who takes part in the scene, in the order they speak (empty for a note of the narrator). */
 export interface StoryPage {
@@ -48,13 +48,13 @@ function Face({ unitId, side, on }: { unitId?: string; side: 'left' | 'right'; o
 
 export function StoryWindow({ page, mine, earlier, onNext, onSkip }: { page: StoryPage; mine: string[]; earlier?: string[]; onNext: () => void; onSkip: () => void }) {
   const next = (
-    <button className="btn prim" data-enter style={{ padding: '6px 28px', fontSize: 20 }} onClick={onNext}>
+    <GameButton kind="main" data-enter onClick={onNext}>
       Dalej
-    </button>
+    </GameButton>
   );
   if (!page.scene.length) {
     return (
-      <div className="story-page parch" data-story="narrator">
+      <div className="story-page sheet" data-story="narrator">
         {page.title && <Ribbon style={{ width: 'min(420px, 82vw)' }}>{page.title}</Ribbon>}
         <p key={page.key} className="story-words story-initial">{page.text}</p>
         <span className="story-flourish" aria-hidden="true">❦</span>
@@ -67,7 +67,7 @@ export function StoryWindow({ page, mine, earlier, onNext, onSkip }: { page: Sto
   return (
     <div className="story-talk" data-story={page.who ?? 'narrator'} data-at={at}>
       <Face key={`l-${left}`} unitId={left} side="left" on={at === 'left'} />
-      <div className="talk-sheet parch">
+      <div className="talk-sheet sheet">
         {page.who && <div className="talk-name">{UNITS[page.who]?.name}</div>}
         <p key={page.key} className="story-words">{page.text}</p>
         <div className="talk-foot">

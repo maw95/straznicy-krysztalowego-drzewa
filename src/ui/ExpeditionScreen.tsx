@@ -10,7 +10,7 @@ import type { GameState, SetupOptions } from '../engine/types';
 import type { SaveFile } from './saves';
 import { fetchDaily, savedToken, submitDaily } from '../online/api';
 import type { RankingRow } from '../online/api';
-import { asset, Frame, Portrait, Ribbon } from './common';
+import { asset, Frame, Portrait, Ribbon, GameButton } from './common';
 import { dailyDone, finishRun, readBattle, readProfile, readRun, saveRun } from './expeditionRun';
 
 const heroName = (id: string) => UNITS[id]?.name ?? id;
@@ -68,7 +68,7 @@ export function ExpeditionScreen({ onStart, onLoad, onBack }: { onStart: (setup:
           <button className="btn plate parch" data-expedition-daily style={{ padding: '6px 18px' }} onClick={() => begin(newRun(dailySeed(day), hero, day))}>
             {`Wyprawa dnia (${day})${doneToday !== null ? ` · najlepiej: ${doneToday}/${STAGES}` : ''}`}
           </button>
-          <button className="btn prim btn-big" data-expedition-new data-enter onClick={() => begin(newRun(seedNow(), hero))}>Nowa wyprawa</button>
+          <GameButton kind="main" icon="kompas" data-expedition-new data-enter onClick={() => begin(newRun(seedNow(), hero))}>Nowa wyprawa</GameButton>
         </div>
         <DailyBoard day={day} />
       </Frame>
@@ -103,7 +103,7 @@ function RunPage({ run, battleKept, onFight, onAbandon, onBack }: { run: Run; ba
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
           <button className="btn plate parch wizard-nav" onClick={onBack}>← Do menu</button>
           <button className="btn plate parch" data-expedition-abandon style={{ padding: '6px 18px' }} onClick={onAbandon}>Porzuć wyprawę</button>
-          <button className="btn prim btn-big" data-enter data-expedition-fight onClick={onFight}>{battleKept ? 'Wróć do bitwy' : 'Walcz'}</button>
+          <GameButton kind="main" icon="miecze" data-enter data-expedition-fight onClick={onFight}>{battleKept ? 'Wróć do bitwy' : 'Walcz'}</GameButton>
         </div>
       </Frame>
     </div>
@@ -149,7 +149,7 @@ export function ExpeditionOver({ state, onStart, onMenu }: { state: GameState; o
             <div style={{ fontSize: 18 }}>Wybierz relikwię, która zostanie z Tobą do końca wyprawy:</div>
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }} data-relic-offer>
               {offer.map((r) => (
-                <button key={r.id} className="btn plate parch" data-relic={r.id} aria-pressed={picked === r.id} onClick={() => setPicked(r.id)} style={{ flex: '1 1 200px', display: 'flex', flexDirection: 'column', gap: 4, padding: '10px 12px', textAlign: 'left', outline: picked === r.id ? '3px solid #9EE4FF' : undefined }}>
+                <button key={r.id} className="btn plate parch tile-btn" data-relic={r.id} aria-pressed={picked === r.id} onClick={() => setPicked(r.id)} style={{ flex: '1 1 200px', display: 'flex', flexDirection: 'column', gap: 4, padding: '10px 12px', textAlign: 'left', outline: picked === r.id ? '3px solid #9EE4FF' : undefined }}>
                   <b style={{ fontSize: 19 }}>{r.name}</b>
                   <span style={{ fontSize: 15 }}>{r.text}</span>
                 </button>

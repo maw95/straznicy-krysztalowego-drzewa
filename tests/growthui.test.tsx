@@ -94,7 +94,7 @@ describe('hero growth: what the player is told', () => {
     const h = activeHero(s)!;
     h.xp = 0;
     h.level = 1;
-    const { container } = render(<HeroSheet hero={h} onClose={() => {}} />);
+    const { container } = render(<HeroSheet hero={h} />);
     expect(container.querySelector('[data-hero-sheet]')).not.toBeNull();
     expect(container.textContent).toContain('Poziom 1 · 0 /');
     expect(container.textContent).not.toMatch(/do następnego \d/);
@@ -109,7 +109,7 @@ describe('hero growth: what the player is told', () => {
   it('the backpack window shows only the gear and the backpack', () => {
     const s = grown();
     const h = activeHero(s)!;
-    const { container } = render(<PackDialog hero={h} onClose={() => {}} />);
+    const { container } = render(<PackDialog hero={h} />);
     expect(container.querySelector('[data-gear-doll]')).not.toBeNull();
     expect(container.querySelector('[data-pack]')).not.toBeNull();
     expect(container.textContent).not.toContain('Umiejętności');

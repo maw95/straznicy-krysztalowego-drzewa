@@ -50,14 +50,13 @@ function ShareDialog({ map, onClose }: { map: PlayerMap | null; onClose: () => v
   return (
     <Modal open={map !== null} onClose={onClose}>
       {map && (
-        <Frame crest style={{ width: 'min(560px, 94vw)' }} innerStyle={{ padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <Frame paper style={{ width: 'min(560px, 94vw)' }} innerStyle={{ padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: 12 }}>
           <b className="scenario-title">{map.name}</b>
           <div>Wyślij komuś ten kod albo plik. W „Moje mapy” wklei go przyciskiem „Wczytaj mapę”.</div>
           <textarea readOnly rows={5} value={code} className="map-code" aria-label="Kod mapy" data-map-code onFocus={(e) => e.target.select()} />
           <div className="my-map-buttons" style={{ justifyContent: 'center' }}>
             <button className="btn prim btn-wide" disabled={!code} onClick={() => void navigator.clipboard?.writeText(code).then(() => setCopied(true), () => undefined)} data-copy-code>{copied ? 'Skopiowano' : 'Kopiuj kod'}</button>
             <button className="btn plate parch btn-wide" onClick={() => downloadFile(`${fileName(map.name)}.json`, mapFile(map))} data-map-file>Pobierz plik</button>
-            <button className="btn plate parch btn-wide" onClick={onClose}>Zamknij</button>
           </div>
         </Frame>
       )}
@@ -76,8 +75,8 @@ function ImportDialog({ open, onClose, onMap }: { open: boolean; onClose: () => 
     else onMap(map);
   };
   return (
-    <Modal open={open} onClose={onClose}>
-      <Frame crest style={{ width: 'min(560px, 94vw)' }} innerStyle={{ padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+    <Modal open={open} onClose={onClose} cross={false}>
+      <Frame paper style={{ width: 'min(560px, 94vw)' }} innerStyle={{ padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: 12 }}>
         <div>Wklej kod mapy albo wybierz plik.</div>
         <textarea rows={5} value={text} className="map-code" aria-label="Kod mapy" data-import-code onChange={(e) => setText(e.target.value)} />
         {error && <p role="alert" className="map-problem error">{error}</p>}

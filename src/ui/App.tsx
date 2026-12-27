@@ -37,7 +37,7 @@ import { withTransition } from './motion';
 import { animationWait, ATTACK_SHOW_MS, holdFor, resetAnimLock } from './animLock';
 import { scaledMs } from './animSpeed';
 import { DuelView } from './DuelView';
-import { Frame, Medal, Modal, FACTION_RING, Portrait, Ribbon, asset, landPicture, teamFaction, useMedia } from './common';
+import { Frame, Medal, Modal, FACTION_RING, Portrait, Ribbon, asset, landPicture, teamFaction, useMedia, GameButton } from './common';
 import { SetupScreen } from './SetupScreen';
 import { music, type Theme } from './music';
 import { AppChrome, CardDialog, ConfirmDialog, FoundTreasure, musicTheme, LeaveDialog, OptionsDialog, SkillDialog, TreasureDialog, VictoryEffects, type Confirmation } from './gameDialogs';
@@ -945,24 +945,24 @@ export function App() {
         )}
         {overlay}
         <Modal open={showTesters} onClose={() => setShowTesters(false)}>
-          {showTesters && <TesterDialog onClose={() => setShowTesters(false)} download={downloadFile} />}
+          {showTesters && <TesterDialog download={downloadFile} />}
         </Modal>
         <Modal open={showStats} onClose={() => setShowStats(false)}>
-          {showStats && <StatsDialog onClose={() => setShowStats(false)} />}
+          {showStats && <StatsDialog />}
         </Modal>
         <Modal open={showNovel} onClose={() => setShowNovel(false)}>
-          {showNovel && <ErrorBoundary onClose={() => setShowNovel(false)}><Suspense fallback={null}><NovelDialog onClose={() => setShowNovel(false)} /></Suspense></ErrorBoundary>}
+          {showNovel && <ErrorBoundary onClose={() => setShowNovel(false)}><Suspense fallback={null}><NovelDialog /></Suspense></ErrorBoundary>}
         </Modal>
         <Modal open={showChronicle} onClose={() => setShowChronicle(false)}>
-          {showChronicle && <ErrorBoundary onClose={() => setShowChronicle(false)}><Suspense fallback={null}><ChronicleDialog onClose={() => setShowChronicle(false)} /></Suspense></ErrorBoundary>}
+          {showChronicle && <ErrorBoundary onClose={() => setShowChronicle(false)}><Suspense fallback={null}><ChronicleDialog /></Suspense></ErrorBoundary>}
         </Modal>
         <Modal open={showCredits} onClose={() => setShowCredits(false)}>
-          {showCredits && <CreditsDialog onClose={() => setShowCredits(false)} />}
+          {showCredits && <CreditsDialog />}
         </Modal>
         <Modal open={showChangelog} onClose={() => setShowChangelog(false)}>
-          {showChangelog && <ChangelogDialog onClose={() => setShowChangelog(false)} />}
+          {showChangelog && <ChangelogDialog />}
         </Modal>
-        <Modal open={Boolean(news) && !showTitle && !showIntro} onClose={closeNews}>
+        <Modal open={Boolean(news) && !showTitle && !showIntro} onClose={closeNews} cross={false}>
           {news && (
             <WhatsNew
               releases={news}
@@ -974,7 +974,7 @@ export function App() {
             />
           )}
         </Modal>
-        <Modal open={showWelcome && !showTitle && !showIntro && !news && !newsWait} onClose={closeWelcome}>
+        <Modal open={showWelcome && !showTitle && !showIntro && !news && !newsWait} onClose={closeWelcome} cross={false}>
           {showWelcome && <WelcomeDialog onTraining={() => { closeWelcome(); start(trainingSetup(trainingById('przygoda')!, Math.floor(Math.random() * 1e6))); }} onClose={closeWelcome} />}
         </Modal>
         {showIntro && !showTitle && <Intro onClose={() => setShowIntro(false)} />}
@@ -1009,43 +1009,41 @@ export function App() {
         </button>
       )}
       {humanTurn && game.players.some((p) => p.child) && (
-        <button className="btn plate parch btn-bar" title="Podpowiedź: co zrobiłby komputer" onClick={showHint}>
-          💡 Podpowiedź
-        </button>
+        <GameButton icon="podpowiedz" small title="Podpowiedź: co zrobiłby komputer" onClick={showHint}>
+          Podpowiedź
+        </GameButton>
       )}
       {undoStack.current.length > 0 && humanTurn && (
-        <button className="btn plate parch btn-bar" title="Cofnij ostatni krok (U)" onClick={undo}>
-          ↶ Cofnij
-        </button>
+        <GameButton icon="cofnij" small title="Cofnij ostatni krok (U)" onClick={undo}>
+          Cofnij
+        </GameButton>
       )}
       {isOnline && (
-        <button className="btn plate parch" title={unread ? `Czat z graczami — nowe wiadomości: ${unread}` : 'Czat z graczami'} style={{ padding: '6px 12px', fontSize: 15, position: 'relative' }} onClick={() => setShowChat(true)}>
+        <GameButton icon="list" small title={unread ? `Czat z graczami — nowe wiadomości: ${unread}` : 'Czat z graczami'} style={{ position: 'relative' }} onClick={() => setShowChat(true)}>
           Czat
           {unread > 0 && (
             <span aria-label={`nowe wiadomości: ${unread}`} style={{ position: 'absolute', top: -8, right: -8, minWidth: 20, height: 20, padding: '0 5px', borderRadius: 10, background: '#B0262B', color: '#FFF', fontSize: 13, fontWeight: 800, lineHeight: '20px', boxShadow: '0 0 0 2px #1E1204' }}>
               {unread}
             </span>
           )}
-        </button>
+        </GameButton>
       )}
       {!isOnline && (actor.kind === 'bot' || actor.kind === 'automaton') && (
-        <button className="btn plate parch btn-bar" title="Przewiń ruchy botów (F)" onClick={fastForward}>
-          <Medal fill="mGreen" glyph="gForward" size={26} />
+        <GameButton icon="przewin" small title="Przewiń ruchy botów (F)" onClick={fastForward}>
           Przewiń
-        </button>
+        </GameButton>
       )}
-      <button className="btn plate parch hide-mobile btn-bar" title="Zasady i karty (R)" onClick={() => setShowRules(true)}>Zasady</button>
-      <button className="btn plate parch btn-bar" title="Opcje (O)" onClick={() => setShowDebug(true)}>Opcje</button>
-      <button className="btn plate parch hide-mobile btn-bar" title="Opisz błąd — zapisze się razem z partią (B)" onClick={() => setShowReport(true)}>Zgłoś błąd</button>
+      <GameButton icon="zasady" small className="hide-mobile" title="Zasady i karty (R)" onClick={() => setShowRules(true)}>Zasady</GameButton>
+      <GameButton icon="opcje" small title="Opcje (O)" onClick={() => setShowDebug(true)}>Opcje</GameButton>
+      <GameButton icon="blad" small className="hide-mobile" title="Opisz błąd — zapisze się razem z partią (B)" onClick={() => setShowReport(true)}>Zgłoś błąd</GameButton>
     </div>
   );
 
   const adventureFooter = (
     <Frame className="bar adv-bar sticky-mobile" style={{ height: 70 }} innerStyle={{ display: 'flex', alignItems: 'center', gap: 18, padding: '0 18px' }}>
-      <button className="btn prim show-mobile" disabled={!(humanTurn && game.phase === 'adventure' && !steps.length)} style={{ height: 44, padding: '0 16px', alignItems: 'center', gap: 8, fontSize: 18 }} onClick={() => humanAction({ type: 'endTurn' })}>
-        <Medal fill="mGreen" glyph="gHourglass" size={28} />
+      <GameButton kind="main" icon="klepsydra" className="show-mobile" disabled={!(humanTurn && game.phase === 'adventure' && !steps.length)} onClick={() => humanAction({ type: 'endTurn' })}>
         Zakończ turę
-      </button>
+      </GameButton>
       <div data-footer-goal title={OBJECTIVES[objectiveOf(game)].summary} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 17 }}>
         {game.control ? (
           <>Punkty <b style={{ color: '#F3D27A' }}>{controlCounts(game).dawn}</b>{/* A training has no opponent to count for. */ !game.setup.training && <>:<b style={{ color: '#F08A7A' }}>{controlCounts(game).horde}</b></>}</>
@@ -1111,7 +1109,6 @@ export function App() {
         {showChat && online && session && (
           <Frame crest style={{ width: 'min(460px, 94vw)' }} innerStyle={{ padding: 18, display: 'flex', flexDirection: 'column', gap: 10 }}>
             <ChatBox title="Czat pokoju" messages={online.chat} onSend={(text) => session.send({ type: 'chat', text })} />
-            <button className="btn plate parch" data-enter style={{ padding: '6px 16px', alignSelf: 'flex-end' }} onClick={() => setShowChat(false)}>Zamknij</button>
           </Frame>
         )}
       </Modal>
@@ -1167,7 +1164,7 @@ export function App() {
           <div key={n.key} className="xp-toast">{n.text.includes(' PD') ? <>{n.text.split(' PD')[0]}<XpIcon size={22} />{n.text.split(' PD').slice(1).join(' PD')}</> : <StatText text={n.text} />}</div>
         ))}
       </div>
-      <Modal open={storyNews.length > 0 && !summary && !held && !eliminations.length && !found} onClose={turnStoryPage}>
+      <Modal open={storyNews.length > 0 && !summary && !held && !eliminations.length && !found} onClose={turnStoryPage} cross={false}>
         {storyNews[0] && (
           <StoryWindow
             page={storyNews[0]}
@@ -1182,12 +1179,12 @@ export function App() {
           />
         )}
       </Modal>
-      <Modal open={artifactNews.length > 0 && !summary && !held && !eliminations.length && !found} onClose={() => setArtifactNews((a) => a.slice(1))}>
+      <Modal open={artifactNews.length > 0 && !summary && !held && !eliminations.length && !found} onClose={() => setArtifactNews((a) => a.slice(1))} cross={false}>
         {artifactNews[0] && (
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
             <Ribbon style={{ width: 'min(380px, 90vw)' }}>Artefakt!</Ribbon>
             <ArtifactFound event={artifactNews[0]} faction={raceOf(game, game.heroes[artifactNews[0].heroId]?.faction ?? 'dawn')} />
-            <button className="btn prim" style={{ padding: '6px 28px', fontSize: 20 }} onClick={() => setArtifactNews((a) => a.slice(1))}>Rozumiem</button>
+            <GameButton kind="main" onClick={() => setArtifactNews((a) => a.slice(1))}>Rozumiem</GameButton>
           </div>
         )}
       </Modal>
@@ -1224,11 +1221,11 @@ export function App() {
         />
       )}
 
-      <Modal open={summaryOpen && !held} onClose={() => setSummary(null)}>
+      <Modal open={summaryOpen && !held} onClose={() => setSummary(null)} cross={false}>
         {game.lastBattle && <BattleSummary report={game.lastBattle} name={(s) => sideName(game, s)} faction={(s) => teamFaction(game, s)} onClose={() => setSummary(null)} />}
       </Modal>
 
-      <Modal open={eliminationShown !== null} onClose={dismissElimination}>
+      <Modal open={eliminationShown !== null} onClose={dismissElimination} cross={false}>
         {eliminationShown && <EliminationDialog state={game} out={eliminationShown} onClose={dismissElimination} />}
       </Modal>
 
@@ -1239,7 +1236,7 @@ export function App() {
       </Modal>
 
 
-      <Modal open={showReport} onClose={() => setShowReport(false)}>
+      <Modal open={showReport} onClose={() => setShowReport(false)} cross={false}>
         {showReport && (
           <BugReportDialog
             game={game}
@@ -1343,9 +1340,9 @@ function SupportSelect({ state, faction, level, onPick }: { state: GameState; fa
             </button>
           ))}
         </div>
-        <button className="btn prim btn-big" data-enter disabled={picked.length !== n} onClick={() => onPick(picked)}>
+        <GameButton kind="main" icon="rog" data-enter disabled={picked.length !== n} onClick={() => onPick(picked)}>
           Do bitwy!
-        </button>
+        </GameButton>
       </Frame>
     </div>
   );
@@ -1419,8 +1416,8 @@ function GameOver({ state, online, rankingNote, onNew, onLog }: { state: GameSta
         )}
         {rankingNote && <div style={{ fontSize: 17, color: '#F3D27A' }}>{rankingNote}</div>}
         <div style={{ display: 'flex', gap: 12 }}>
-          <button className="btn plate parch btn-wide" onClick={onLog}>Dziennik</button>
-          <button className="btn prim" style={{ padding: '8px 22px', fontSize: 20 }} onClick={onNew}>{online ? 'Wyjdź z pokoju' : 'Nowa gra'}</button>
+          <GameButton icon="dziennik" onClick={onLog}>Dziennik</GameButton>
+          <GameButton kind="main" icon="korona" onClick={onNew}>{online ? 'Wyjdź z pokoju' : 'Nowa gra'}</GameButton>
         </div>
       </Frame>
     </div>
@@ -1449,13 +1446,13 @@ function LogDialog({ entries }: { entries: LogEntry[] }) {
   }, []);
   return (
     <div>
-      <Frame style={{ width: 'min(720px, 94vw)', height: '80vh' }} innerStyle={{ padding: 18, display: 'flex', flexDirection: 'column', gap: 10 }}>
+      <Frame paper style={{ width: 'min(720px, 94vw)', height: '80vh' }} innerStyle={{ padding: 18, display: 'flex', flexDirection: 'column', gap: 10 }}>
         <Ribbon>Dziennik zdarzeń</Ribbon>
         <div className="scroll" style={{ flex: 1 }}>
           {entries.map((l, i) => (
             <div key={i} className={`log-line ${l.kind}`} style={{ display: 'flex', alignItems: 'flex-start', gap: 8, padding: '2px 0' }}>
               <Medal fill={LOG_ICON[l.kind][0]} glyph={LOG_ICON[l.kind][1]} size={20} />
-              <span style={{ color: '#9FB8BC', flex: 'none' }}>[{l.round}]</span>
+              <span style={{ color: 'var(--muted)', flex: 'none' }}>[{l.round}]</span>
               <span><StatText text={l.text} /></span>
             </div>
           ))}
@@ -1483,9 +1480,9 @@ function WaitingBanner({ room, canHand, onHand }: { room: NonNullable<OnlineStat
         Czekamy na <b>{nick}</b> — bot przejmie za {Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}
       </span>
       {canHand && (
-        <button className="btn prim" style={{ padding: '4px 14px', fontSize: 16 }} onClick={() => onHand(waiting.seat)}>
+        <GameButton kind="main" icon="automat" small onClick={() => onHand(waiting.seat)}>
           Oddaj botowi
-        </button>
+        </GameButton>
       )}
     </div>
   );

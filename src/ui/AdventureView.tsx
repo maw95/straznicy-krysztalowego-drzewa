@@ -31,7 +31,7 @@ import { HutPanel } from './HutPanel';
 import { questPlaces } from '../engine/quests';
 import { RoundTrack } from './RoundTrack';
 import { roundWarning, roundExplained } from './roundWarning';
-import { ACTIVE_FIGURE_RING, asset, COMPACT_QUERY, SIDEWAYS_QUERY, FACTION_RING, Frame, landPicture, Medal, Modal, Pips, Portrait, Ribbon, SIDE_RING, tileImage, useMedia, TileFrame } from './common';
+import { ACTIVE_FIGURE_RING, asset, COMPACT_QUERY, SIDEWAYS_QUERY, FACTION_RING, Frame, landPicture, Medal, Modal, Pips, Portrait, Ribbon, SIDE_RING, tileImage, useMedia, TileFrame, GameButton } from './common';
 import { ControlFlag, OwnerBanner, placeOwner, placeTitle, showsCrystal, TileDetails, TileStrip, tileArt, tileName, typeBadge } from './mapTileInfo';
 
 interface Props {
@@ -593,7 +593,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
           {mapPicks && (
             <div className="plate parch" style={{ position: 'absolute', left: '50%', bottom: 16, transform: 'translateX(-50%)', padding: '8px 14px', display: 'flex', gap: 12, alignItems: 'center', zIndex: 4 }}>
               <b>Magiczna Mapa:</b> wybierz do 3 zakrytych pól ({mapPicks.picks.length}/3)
-              <button className="btn prim" style={{ padding: '4px 14px', fontSize: 16 }} disabled={!mapPicks.picks.length} onClick={() => { onAction({ type: 'useMapItem', itemId: mapPicks.itemId, targets: mapPicks.picks }); setMapPicks(null); }}>Odkryj</button>
+              <GameButton kind="main" icon="kompas" small disabled={!mapPicks.picks.length} onClick={() => { onAction({ type: 'useMapItem', itemId: mapPicks.itemId, targets: mapPicks.picks }); setMapPicks(null); }}>Odkryj</GameButton>
               <button className="btn plate parch" style={{ padding: '4px 10px', fontSize: 16 }} onClick={() => setMapPicks(null)}>Anuluj</button>
             </div>
           )}
@@ -655,7 +655,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
             {state.rules.realm && canAct && hero.faction === viewer && (hero.spells ?? []).some((id) => SPELLS[id].where === 'map') && (
               <div data-map-spells style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', fontSize: 14 }}>
                 {hero.spells!.filter((id) => SPELLS[id].where === 'map').map((id) => (
-                    <button key={id} className="btn plate parch" data-map-spell={id} disabled={manaOf(hero) < SPELLS[id].mana || (id === 'portal' && !portalTarget(state, hero))} title={`${SPELLS[id].name} (mana ${SPELLS[id].mana}): ${SPELLS[id].text}`} onClick={() => { sfx.play(id === 'portal' ? 'portal' : 'magic_cast'); onAction({ type: 'mapSpell', spell: id }); }} style={{ padding: 2, display: 'flex', alignItems: 'center', gap: 4 }}>
+                    <button key={id} className="btn plate parch tile-btn" data-map-spell={id} disabled={manaOf(hero) < SPELLS[id].mana || (id === 'portal' && !portalTarget(state, hero))} title={`${SPELLS[id].name} (mana ${SPELLS[id].mana}): ${SPELLS[id].text}`} onClick={() => { sfx.play(id === 'portal' ? 'portal' : 'magic_cast'); onAction({ type: 'mapSpell', spell: id }); }} style={{ padding: 2, display: 'flex', alignItems: 'center', gap: 4 }}>
                       <img src={asset(`ikony/czary/${spellIconId(id)}.webp`)} alt="" width={30} height={30} />
                       <span style={{ paddingRight: 4 }}>{SPELLS[id].name}</span>
                     </button>
@@ -721,7 +721,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
             return (
               <>
                 {here && here.owner === viewer && canAct && !childTurn && (
-                  <button className="btn prim" data-enter-settlement style={{ padding: '6px 12px', fontSize: 18 }} onClick={() => setSettlementOpen(here.id)}>Wejdź do osady {here.name}</button>
+                  <GameButton kind="main" icon="osada" data-enter-settlement onClick={() => setSettlementOpen(here.id)}>Wejdź do osady {here.name}</GameButton>
                 )}
                 {/* Family mode: in a child's turn the settlement is run for it; say so where the button would stand (author 1.12: it looked like a fault). */}
                 {childTurn && (() => {
@@ -794,21 +794,20 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
             </div>
           )}
           {canAct && gates.length > 0 && (
-            <button className="btn plate parch" data-gate aria-pressed={gatePick} style={{ padding: '6px 10px', fontSize: 15 }} title="Brama Wydm: bohater stojący w osadzie z bramą przenosi się na odkryte, wolne pole w zasięgu (raz na kilka rund)." onClick={() => setGatePick((v) => !v)}>
+            <GameButton icon="kompas" small data-gate aria-pressed={gatePick} title="Brama Wydm: bohater stojący w osadzie z bramą przenosi się na odkryte, wolne pole w zasięgu (raz na kilka rund)." onClick={() => setGatePick((v) => !v)}>
               {gatePick ? 'Wskaż pole na mapie (Anuluj)' : 'Brama Wydm'}
-            </button>
+            </GameButton>
           )}
           {canAct && sneakMoves(state).map((m) => (
-            <button key={m.to} className="btn plate parch" data-sneak={m.to} style={{ padding: '6px 10px', fontSize: 15 }} title="Szlaki Przemytnicze: raz na rundę bohater Kompanii przechodzi przez pole strażników bez walki." onClick={() => onAction({ type: 'sneakHero', to: m.to })}>
+            <GameButton icon="ruch" small key={m.to} data-sneak={m.to} title="Szlaki Przemytnicze: raz na rundę bohater Kompanii przechodzi przez pole strażników bez walki." onClick={() => onAction({ type: 'sneakHero', to: m.to })}>
               Przemknij obok strażników ({UNITS[state.crystals[state.tiles[m.to].crystalId!].guardian!]?.name ?? 'strażnicy'})
-            </button>
+            </GameButton>
           ))}
           </div>
           <div className="end-row" style={{ display: 'flex', flexDirection: sideways ? 'row' : 'column', alignItems: sideways ? 'center' : 'stretch', gap: 10, flex: 'none' }}>
-            <button className="btn prim" disabled={!canAct} style={{ height: 52, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, fontSize: 21, flex: sideways ? '1 1 0' : 'none' }} onClick={() => onAction({ type: 'endTurn' })}>
-              <Medal fill="mGreen" glyph="gHourglass" size={32} />
+            <GameButton kind="main" icon="klepsydra" disabled={!canAct} style={{ flex: sideways ? '1 1 0' : 'none' }} onClick={() => onAction({ type: 'endTurn' })}>
               Zakończ turę
-            </button>
+            </GameButton>
             {/* On a phone held sideways the chest stands here, off the map's tiles. */}
             {viewer && sideways && <TreasureButton count={inventory.length} onClick={() => setTreasuresOpen(true)} open={treasuresOpen} />}
           </div>
@@ -873,11 +872,11 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
       <Modal open={sheet} onClose={() => { setSheet(false); setSheetId(null); }}>
         {sheet && hero && (() => {
           const shown = (sheetId && state.heroes[sheetId]) || hero;
-          return <HeroSheet hero={shown} state={state} onAction={canAct && shown.id === hero.id && hero.faction === viewer ? onAction : undefined} onClose={() => { setSheet(false); setSheetId(null); }} />;
+          return <HeroSheet hero={shown} state={state} onAction={canAct && shown.id === hero.id && hero.faction === viewer ? onAction : undefined} />;
         })()}
       </Modal>
       <Modal open={packOpen} onClose={() => setPackOpen(false)}>
-        {packOpen && hero && <PackDialog hero={hero} state={state} onAction={canAct && hero.faction === viewer ? onAction : undefined} onClose={() => setPackOpen(false)} />}
+        {packOpen && hero && <PackDialog hero={hero} state={state} onAction={canAct && hero.faction === viewer ? onAction : undefined} />}
       </Modal>
       {footer}
     </div>

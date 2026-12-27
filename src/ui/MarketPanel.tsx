@@ -6,7 +6,7 @@ import { artifactSale, barterRate, buildingLevel, exchangeQuote, resOf, goldOf, 
 import { packOf, RARITY_NAMES } from '../engine/sites';
 import type { TeamId } from '../engine/data';
 import type { Action, GameState, HeroState } from '../engine/types';
-import { asset } from './common';
+import { asset, GameButton } from './common';
 import { ArtifactMedal } from './growthUi';
 import { RuleText, StatText } from './markers';
 import { RESOURCE_ICON } from './resources';
@@ -69,7 +69,7 @@ export function MarketExchange({ state, s, faction, act }: { state: GameState; s
         {g > have(from) ? <span className="bad">{`Masz tylko ${have(from)} × ${TITLE[from]}.`}</span> : q.get < 1 ? <span className="bad">{`Za mało na choćby 1 × ${TITLE[to]}: oddaj co najmniej ${least(from, to)}.`}</span> : (
           <span>{q.change > 0 ? `Oddajesz ${q.spent} × ${TITLE[from]}, dostajesz ${q.get} × ${TITLE[to]} i ${q.change} zł reszty.` : `Oddajesz ${q.spent} × ${TITLE[from]}, dostajesz ${q.get} × ${TITLE[to]}.`}</span>
         )}
-        <button className="btn prim" data-exchange-go disabled={!ok} onClick={() => { act({ type: 'kingdomExchange', settlementId: s.id, from, to, give: g }); setGive(least(from, to)); }}>Wymień</button>
+        <GameButton kind="main" icon="wymiana" data-exchange-go disabled={!ok} onClick={() => { act({ type: 'kingdomExchange', settlementId: s.id, from, to, give: g }); setGive(least(from, to)); }}>Wymień</GameButton>
       </div>
       <div className="mx-rate">{buildingLevel(s, 'market') >= 2 ? `Kurs: ${rate(from, to)}.` : `Kurs: ${rate(from, to)}. Duży targ daje lepsze kursy.`}</div>
     </div>

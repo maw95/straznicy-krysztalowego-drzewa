@@ -14,7 +14,7 @@ import { FACTION_MECHANICS, mayBuildSpark, shardsOf, shardTotal, SPARK_NAMES, SP
 import { MAGIC, manaOf, maxMana, SPELLS, teachableSpells, spellIconId, towerSchools } from '../engine/magic';
 import { SCHOOL_NAMES } from '../engine/spellsElemental';
 import type { Action, GameState } from '../engine/types';
-import { asset, COMPACT_QUERY, Modal, Portrait, Ribbon, teamFaction, useMedia } from './common';
+import { asset, COMPACT_QUERY, Modal, Portrait, Ribbon, teamFaction, useMedia, GameButton } from './common';
 import { CloseSeal } from './TreasureButton';
 import { ArtifactMedal } from './growthUi';
 import { StatIcon, StatText, RuleText } from './markers';
@@ -215,9 +215,9 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
                     <img src={asset(`ikony/siedliska/${r.id}.webp`)} alt="" width={30} height={30} style={{ verticalAlign: 'middle', marginRight: 6 }} />Zbuduj: {DWELLING_NAMES[r.id]} (<StatText text={costText(DWELLING_COST[r.tier - 2])} />)
                   </button>
                 ) : !dwellingReady(state, faction, r) ? <i data-excluded={r.id} style={{ color: '#8A5A3A' }}>wykluczone: wybrano {DWELLING_NAMES[dwellingOf(state, faction, r.tier)!]}</i> : (
-                  <button className="btn prim" disabled={!mayHire || locked || gold < r.cost || res.dust < (r.dust ?? 0)} data-recruit={r.id} title={locked ? 'Potrzebne rozbudowane koszary.' : undefined} onClick={() => act({ type: 'kingdomRecruit', settlementId: s.id, unitId: r.id })} style={{ padding: '3px 14px', fontSize: 16 }}>
+                  <GameButton kind="main" icon="helm" small disabled={!mayHire || locked || gold < r.cost || res.dust < (r.dust ?? 0)} data-recruit={r.id} title={locked ? 'Potrzebne rozbudowane koszary.' : undefined} onClick={() => act({ type: 'kingdomRecruit', settlementId: s.id, unitId: r.id })}>
                     Rekrutuj (<StatText text={costText({ gold: r.cost, ...(r.dust ? { dust: r.dust } : {}) })} />)
-                  </button>
+                  </GameButton>
                 )}
               </div>
             );
@@ -385,9 +385,9 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
               <div key={id} style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
                 <Portrait unitId={id} size={44} dim />
                 <div style={{ flex: 1 }}><b>{UNITS[id].name}</b> <span style={{ fontSize: 13, color: '#6B4A22' }}>poległ</span></div>
-                <button className="btn prim" disabled={gold < cost} data-heal={id} onClick={() => act({ type: 'kingdomHeal', settlementId: s.id, unitId: id })} style={{ padding: '3px 14px', fontSize: 16 }}>
+                <GameButton kind="main" icon="feniks" small disabled={gold < cost} data-heal={id} onClick={() => act({ type: 'kingdomHeal', settlementId: s.id, unitId: id })}>
                   Wskrześ (<StatText text={`${cost} zł`} />)
-                </button>
+                </GameButton>
               </div>
             );
           })}
@@ -512,7 +512,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
     const note = built ? (modal && built === unitId && !state.factions[faction].supportsAlive.includes(unitId) ? 'Siedlisko stoi, ale jednostki jeszcze nie masz: zwerbuj ją.' : undefined) : !mayHireHere ? 'Siedliska buduje się tylko w osadzie własnej frakcji.' : s.buildings.barracks < 1 ? 'Najpierw zbuduj Koszary.' : !prevOk ? `Najpierw zbuduj siedlisko poziomu ${tier - 1}.` : tier === 6 ? undefined : 'Zbudowanie tego siedliska wyklucza drugie siedlisko tego poziomu do końca gry.';
     // The window of a standing dwelling recruits its unit (the same button as in the barracks).
     const action = built === unitId ? (modal ? <UnitControl state={state} s={s} faction={faction} act={act} unitId={unitId} /> : <b className="td-ok">Zbudowane</b>) : built ? <i data-excluded={unitId} className="td-no">wybrano alternatywne siedlisko tego poziomu</i> : (
-      <button className="btn prim" data-dwelling={unitId} disabled={!mayHireHere || s.buildings.barracks < 1 || !prevOk || !canPay(state, faction, price)} onClick={() => act({ type: 'kingdomDwelling', settlementId: s.id, unitId })}>Zbuduj</button>
+      <GameButton kind="main" icon="kowadlo" data-dwelling={unitId} disabled={!mayHireHere || s.buildings.barracks < 1 || !prevOk || !canPay(state, faction, price)} onClick={() => act({ type: 'kingdomDwelling', settlementId: s.id, unitId })}>Zbuduj</GameButton>
     );
     return (
       <DetailPlate id={`dwelling-${unitId}`} modal={modal} picture={dwellingArt(unitId)} title={DWELLING_NAMES[unitId]} text={DWELLING_TEXTS[unitId]} note={note}
@@ -527,7 +527,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
       const tier = recruitsOf(state, faction).find((x) => x.id === unitId)?.tier ?? 2;
       if (dwellingOf(state, faction, tier)) return null;
       const prevOk = tier === 2 || Boolean(dwellingOf(state, faction, tier - 1));
-      return <button className="btn prim" data-dwelling={unitId} disabled={!mayHireHere || s.buildings.barracks < 1 || !prevOk || !canPay(state, faction, DWELLING_COST[tier - 2])} onClick={() => act({ type: 'kingdomDwelling', settlementId: s.id, unitId })}>Zbuduj</button>;
+      return <GameButton kind="main" icon="kowadlo" data-dwelling={unitId} disabled={!mayHireHere || s.buildings.barracks < 1 || !prevOk || !canPay(state, faction, DWELLING_COST[tier - 2])} onClick={() => act({ type: 'kingdomDwelling', settlementId: s.id, unitId })}>Zbuduj</GameButton>;
     }
     if (pick === 'spark') return null;
     const b = pick as BuildingId;
@@ -535,7 +535,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
     if (cost === null) return null;
     const blocked = (b === 'barracks' && !own) || Boolean(buildBlock(s, b));
     const poor = !canPay(state, faction, cost);
-    return <button className="btn prim" disabled={poor || blocked} title={poor && !blocked ? `Za mało: potrzeba ${costText(cost)}.` : undefined} data-build={b} onClick={() => act({ type: 'kingdomBuild', settlementId: s.id, building: b })}>{buildingLevel(s, b) === 0 ? 'Zbuduj' : 'Rozbuduj'}</button>;
+    return <GameButton kind="main" icon="kowadlo" disabled={poor || blocked} title={poor && !blocked ? `Za mało: potrzeba ${costText(cost)}.` : undefined} data-build={b} onClick={() => act({ type: 'kingdomBuild', settlementId: s.id, building: b })}>{buildingLevel(s, b) === 0 ? 'Zbuduj' : 'Rozbuduj'}</GameButton>;
   })();
   const sparkDetail = () => {
     const built = buildingLevel(s, 'spark') > 0;
@@ -543,7 +543,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
     const race = raceOf(state, faction);
     const note = built ? undefined : `Cena: wszystkie Odłamki Pierwotnej Iskry (frakcja ma ${shardsOf(state, faction)} z ${shardTotal(state)}). Buduje bohater stojący w tej osadzie, który sam niesie wszystkie Odłamki${buyer ? ` (${heroLabel(buyer)} niesie ${buyer.shards ?? 0})` : ''}: przekaż je sobie wcześniej na mapie.`;
     const action = built ? <b className="td-ok">Iskra płonie w tej osadzie</b> : (
-      <button className="btn prim" data-build="spark" disabled={!ready || !buyer || buyer.pos !== s.at} title={!ready ? 'Jeden bohater musi nieść wszystkie Odłamki.' : buyer?.pos !== s.at ? 'Bohater musi stać w tej osadzie.' : undefined} onClick={() => act({ type: 'kingdomBuild', settlementId: s.id, building: 'spark' })}>Wznieś</button>
+      <GameButton kind="main" icon="odlamek" data-build="spark" disabled={!ready || !buyer || buyer.pos !== s.at} title={!ready ? 'Jeden bohater musi nieść wszystkie Odłamki.' : buyer?.pos !== s.at ? 'Bohater musi stać w tej osadzie.' : undefined} onClick={() => act({ type: 'kingdomBuild', settlementId: s.id, building: 'spark' })}>Wznieś</GameButton>
     );
     return <DetailPlate id="spark" picture={buildingPicture(landRace, 'spark', 1)} title={SPARK_NAMES[race]} text={`${SPARK_TEXTS[race]}${state.rules.objective === 'relic' ? ' W tej grze jego wzniesienie wygrywa.' : ''}`} note={note} action={action} />;
   };
@@ -557,7 +557,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
     const shown = Math.max(0, Math.min(level, buildingNames(state, b).length) - 1);
     const note = blocked ? (parentBlock ?? 'Koszary buduje się tylko w osadzie własnej frakcji.') : cost !== null && level > 0 ? `Rozbudowa na „${buildingNames(state, b)[level]}”: ${buildingTexts(state, b)[level] ?? ''}` : undefined;
     const action = cost === null ? <b className="td-ok">Gotowe</b> : (
-      <button className="btn prim" disabled={poor || blocked} title={poor && !blocked ? `Za mało: potrzeba ${costText(cost)}.` : undefined} data-build={b} onClick={() => act({ type: 'kingdomBuild', settlementId: s.id, building: b })}>{level === 0 ? 'Zbuduj' : 'Rozbuduj'}</button>
+      <GameButton kind="main" icon="kowadlo" disabled={poor || blocked} title={poor && !blocked ? `Za mało: potrzeba ${costText(cost)}.` : undefined} data-build={b} onClick={() => act({ type: 'kingdomBuild', settlementId: s.id, building: b })}>{level === 0 ? 'Zbuduj' : 'Rozbuduj'}</GameButton>
     );
     return <DetailPlate id={b} picture={buildingPicture(landRace, b, Math.max(level, 1))} title={buildingNames(state, b)[shown]} text={buildingTexts(state, b)[shown] ?? ''} note={note} blocked={blocked} cost={cost === null ? undefined : <CostIcons cost={cost} have={{ gold, res: resOf(state, faction) }} size={26} />} action={onTree && cost !== null ? undefined : action} />;
   };
@@ -732,7 +732,6 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
                   {panel(modal as BuildingId)}
                 </>
               )}
-              <div className="modal-foot"><button className="btn prim" data-enter onClick={() => setModal(null)} style={{ padding: '4px 24px', fontSize: 17 }}>Zamknij</button></div>
             </div></div>
           </div>
         )}

@@ -18,7 +18,7 @@ import { layerSwitches, resolveTier, withRuleset, type CustomLayer, type Tier } 
 import { blockReason, optionBlock, playersPerSide } from '../engine/blocks';
 import { arenaSetup, DEFAULT_RULES, levelSettings, type BattleMode, type Level, type MapShape, type Controller, type Mode, type ObjectiveId, type SeatSetup, type SetupOptions } from '../engine/types';
 import { Logo, useCoverArt } from './Logo';
-import { asset, FACTION_RING, Frame, Portrait, Ribbon } from './common';
+import { asset, FACTION_RING, Frame, Portrait, Ribbon, GameButton } from './common';
 import { UnitCard } from './UnitCard';
 import { HERO_LORE } from '../content/heroLore';
 import { describeSave, parseSave, type SaveFile } from './saves';
@@ -304,12 +304,12 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
   const backBtn = (to: Step) => <button className="btn plate parch" style={{ height: 52, padding: '0 28px', fontSize: 20 }} onClick={() => setStep(to)}>← Wstecz</button>;
   const menuLinks = (
     <div className="menu-links" data-menu-links>
-      <button className="btn plate parch" style={{ padding: '6px 14px', fontSize: 16 }} onClick={onRules}>Zasady i karty</button>
+      <GameButton icon="zasady" small onClick={onRules}>Zasady i karty</GameButton>
       <button className="btn plate parch" style={{ padding: '6px 14px', fontSize: 16 }} onClick={onIntro}>Wprowadzenie</button>
-      <button className="btn plate parch" style={{ padding: '6px 14px', fontSize: 16 }} onClick={onNovel} data-novel-open>Powieść</button>
-      <button className="btn plate parch" style={{ padding: '6px 14px', fontSize: 16 }} onClick={onChronicle} data-chronicle-open title={chronicleNews ? `Nowe wpisy: ${chronicleNews}` : 'Ludy, postacie i miejsca, które już znasz'}>
+      <GameButton icon="pioro" small onClick={onNovel} data-novel-open>Powieść</GameButton>
+      <GameButton icon="dziennik" small onClick={onChronicle} data-chronicle-open title={chronicleNews ? `Nowe wpisy: ${chronicleNews}` : 'Ludy, postacie i miejsca, które już znasz'}>
         <span>Kronika</span>{chronicleNews > 0 && <b className="chron-count">{chronicleNews}</b>}
-      </button>
+      </GameButton>
       <button className="btn plate parch btn-testers" style={{ padding: '6px 14px', fontSize: 16 }} onClick={onTesters} title="Informacje dla testerów, statystyki i uwagi dla twórcy">Dla testerów</button>
     </div>
   );
@@ -561,7 +561,7 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
                   <b style={{ color: '#F3D27A' }}>{expeditionRun.daily ? `Ekspedycja: wyprawa dnia ${expeditionRun.daily}` : 'Ekspedycja w toku'}</b>
                   <div style={{ fontSize: 14, color: 'var(--muted)' }}>{`Etap ${stageOf(expeditionRun.cleared).index + 1} z ${STAGES} · relikwie: ${expeditionRun.relics.length}`}</div>
                 </div>
-                <button className="btn prim" style={{ padding: '6px 18px', fontSize: 17 }} onClick={() => setStep('expedition')}>Wznów</button>
+                <GameButton kind="main" icon="wczytaj" small onClick={() => setStep('expedition')}>Wznów</GameButton>
               </div>
             )}
             {autosave && (
@@ -685,9 +685,9 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
             {tooMany && <div role="alert" style={{ textAlign: 'center', color: '#F3A27A', fontSize: 16 }} data-too-many>{`Przy stole może być najwyżej ${maxFactions} frakcje: zmień frakcję jednego z graczy albo zostaw ją losową.`}</div>}
             <div style={{ display: 'flex', justifyContent: 'center', gap: 14, flexWrap: 'wrap', marginTop: 8 }}>
               {backBtn('wizard')}
-              <button className="btn prim" disabled={!valid} style={{ height: 56, padding: '0 40px', fontSize: 24 }} onClick={startGame}>
+              <GameButton kind="main" icon="korona" disabled={!valid} onClick={startGame}>
                 Rozpocznij grę
-              </button>
+              </GameButton>
             </div>
           </Frame>
           <Frame className="side" style={{ width: 420 }} innerClass="slate scroll" innerStyle={{ padding: 16, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>

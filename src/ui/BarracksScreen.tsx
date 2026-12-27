@@ -8,7 +8,7 @@ import { DWELLING_COST, DWELLING_NAMES, dwellingOf, dwellingReady, hasUnit, mayR
 import type { TeamId } from '../engine/data';
 import type { Settlement } from '../engine/kingdom';
 import type { Action, GameState } from '../engine/types';
-import { asset } from './common';
+import { asset, GameButton } from './common';
 import { CostIcons } from './resources';
 import { UnitCard } from './UnitCard';
 import { UnitSprite } from './UnitSprite';
@@ -49,9 +49,9 @@ export function UnitControl({ state, s, faction, act, unitId, ico = 22 }: { stat
   if (!dwellingReady(state, faction, r)) return <i className="bk-state no" data-excluded={r.id}>wybrano: {DWELLING_NAMES[dwellingOf(state, faction, r.tier)!]}</i>;
   const cost = { gold: r.cost, ...(r.dust ? { dust: r.dust } : {}) };
   return (
-    <button className="btn prim" data-recruit={r.id} disabled={!mayHire || locked || gold < r.cost || dust < (r.dust ?? 0)} title={locked ? lockText : undefined} onClick={(e) => { e.stopPropagation(); act({ type: 'kingdomRecruit', settlementId: s.id, unitId: r.id }); }}>
+    <GameButton kind="main" icon="helm" data-recruit={r.id} disabled={!mayHire || locked || gold < r.cost || dust < (r.dust ?? 0)} title={locked ? lockText : undefined} onClick={(e) => { e.stopPropagation(); act({ type: 'kingdomRecruit', settlementId: s.id, unitId: r.id }); }}>
       Rekrutuj <CostIcons cost={cost} have={have} size={ico} light />
-    </button>
+    </GameButton>
   );
 }
 

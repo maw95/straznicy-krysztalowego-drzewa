@@ -45,7 +45,7 @@ describe('reports of 10.11.2026', () => {
   });
 
   it('the credits name every CC BY track of assets.json with its author', () => {
-    const { container } = render(<CreditsDialog onClose={() => {}} />);
+    const { container } = render(<CreditsDialog />);
     const ccBy = (assets as { assets: Array<{ id: string; zrodlo?: string; zrodla?: Record<string, string>; licencja?: string }> }).assets.filter((a) => a.id.startsWith('muzyka/') && /CC BY/.test(a.licencja ?? ''));
     expect(ccBy.length).toBeGreaterThan(0);
     for (const a of ccBy) {

@@ -1,6 +1,6 @@
 import { UNITS, type FactionId, type Side } from '../engine/data';
 import type { BattleReport } from '../engine/types';
-import { FACTION_RING, Frame, HpBar, Portrait, Ribbon, SIDE_RING } from './common';
+import { FACTION_RING, Frame, HpBar, Portrait, Ribbon, SIDE_RING, GameButton } from './common';
 import { StatIcon } from './markers';
 
 export function BattleSummary({ report, onClose, name, faction }: { report: BattleReport; onClose: () => void; name: (side: Side) => string; faction?: (side: Side) => Side | FactionId }) {
@@ -43,9 +43,9 @@ export function BattleSummary({ report, onClose, name, faction }: { report: Batt
         ))}
       </div>
       <div style={{ textAlign: 'center', fontSize: 14, color: 'var(--muted)' }}>Ocalałe jednostki odzyskują pełne Życie. Polegli pomocnicy nie wracają do puli.</div>
-      <button className="btn prim" data-enter autoFocus style={{ alignSelf: 'center', padding: '8px 28px', fontSize: 19 }} onClick={onClose}>
+      <GameButton kind="main" data-enter autoFocus style={{ alignSelf: 'center' }} onClick={onClose}>
         Dalej
-      </button>
+      </GameButton>
     </Frame>
   );
 }

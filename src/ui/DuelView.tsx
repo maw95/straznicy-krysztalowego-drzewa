@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { abilityTextFor, FACTION_NAMES, itemDef, ITEMS, scaleText, UNITS, type TeamId, type ItemKind } from '../engine/data';
 import { abilityActive, abilityOf, attackTargets, ATTACK_ABILITIES, ramCharged, canUseBattleItem, FREE_ABILITIES, unitSpeed } from '../engine/battle';
 import { isDigital, type Action, type BattleUnit, type GameState } from '../engine/types';
-import { abilityArt, asset, Frame, HpBar, Medal, Ribbon, teamFaction } from './common';
+import { abilityArt, asset, Frame, HpBar, Ribbon, teamFaction, GameButton } from './common';
 import { DamageDrop, DieFace, LastAttack, Marker, StatIcon } from './markers';
 import { UnitCard } from './UnitCard';
 import { itemArt } from './statScale';
@@ -163,21 +163,20 @@ export function DuelView({ state, canAct, onAction, footer }: Props) {
                   {UNITS[active.defId].abilityName}
                 </button>
               )}
-              <button
-                className="btn prim r"
+              <GameButton kind="danger" icon="miecze"
+               
                 disabled={!canAttack}
-                style={{ padding: '6px 22px', display: 'flex', alignItems: 'center', gap: 8, fontSize: 19 }}
+               
                 onClick={() => {
                   onAction({ type: 'battleAttack', targetId: enemy!.id, useAbility: useAbility && attackAbility });
                   setUseAbility(false);
                 }}
               >
-                <Medal fill="mRed" glyph="gSwords" size={28} />
                 Atakuj
-              </button>
-              <button className="btn prim" style={{ padding: '6px 16px', fontSize: 17 }} onClick={() => onAction({ type: 'endActivation' })}>
+              </GameButton>
+              <GameButton kind="main" icon="tarcza" onClick={() => onAction({ type: 'endActivation' })}>
                 Pas
-              </button>
+              </GameButton>
             </div>
           )}
           {items.length > 0 && (

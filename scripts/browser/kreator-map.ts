@@ -84,7 +84,7 @@ await click('[data-map-share]');
 await page.waitForFunction(() => (document.querySelector('[data-map-code]') as HTMLTextAreaElement | null)?.value.startsWith('GM1-'));
 const code = await page.locator('[data-map-code]').inputValue();
 console.log('code length', code.length);
-await page.locator('.overlay button', { hasText: lang === 'en' ? 'Close' : 'Zamknij' }).first().click();
+await page.locator('.overlay .modal-x').first().click();
 await page.waitForTimeout(500);
 await click('[data-map-import]');
 await page.fill('[data-import-code]', code);

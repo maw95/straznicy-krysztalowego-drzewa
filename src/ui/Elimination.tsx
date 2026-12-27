@@ -6,7 +6,7 @@ import { FACTION_NAMES, type TeamId } from '../engine/data';
 import { heroLabel } from '../engine/realm';
 import { raceOf, sideName } from '../engine/teams';
 import type { GameState, HeroState } from '../engine/types';
-import { FACTION_RING, Frame, Portrait, Ribbon, teamFaction } from './common';
+import { FACTION_RING, Frame, Portrait, Ribbon, teamFaction, GameButton } from './common';
 
 export interface Elimination {
   playerId: string;
@@ -90,7 +90,7 @@ export function EliminationDialog({ state, out, onClose }: { state: GameState; o
         <div>{out.spent ? 'Eliksir Odrodzenia przywraca każdego bohatera tylko raz, a ten już z niego skorzystał.' : `${FACTION_NAMES[race]}: nie ma już żadnego żywego bohatera, więc nikt nie może wypić Eliksiru Odrodzenia.`}</div>
         {out.goesOn && <div style={{ color: 'var(--muted)' }}>Pozostali gracze grają dalej.</div>}
       </div>
-      <button className="btn prim out-next" data-enter data-eliminated-close onClick={onClose}>Dalej</button>
+      <GameButton kind="main" data-enter data-eliminated-close onClick={onClose}>Dalej</GameButton>
     </Frame>
   );
 }

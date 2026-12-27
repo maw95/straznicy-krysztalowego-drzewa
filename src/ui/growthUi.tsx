@@ -229,12 +229,13 @@ export function GearPanel({ hero, state, onAction }: { hero: HeroState; state?: 
 }
 
 /** The window the backpack icon opens: only the gear and the backpack. */
-export function PackDialog({ hero, state, onAction, onClose }: { hero: HeroState; state?: GameState; onAction?: (a: Action) => void; onClose: () => void }) {
+export function PackDialog({ hero, state, onAction }: { hero: HeroState; state?: GameState; onAction?: (a: Action) => void }) {
   return (
-    <div className="hero-sheet" data-pack-dialog style={{ width: 'min(520px, 94vw)' }}>
+    <div className="sheet paper" data-pack-dialog style={{ width: 'min(520px, 94vw)' }}>
+      <div className="paper-in hero-sheet">
       <Ribbon side={state ? teamFaction(state, hero.faction) : hero.faction} style={{ width: 'min(420px, 88vw)', alignSelf: 'center' }}>Wyposażenie i plecak</Ribbon>
       <GearPanel hero={hero} state={state} onAction={onAction} />
-      <button className="btn prim" data-enter style={{ padding: '6px 28px', fontSize: 20, alignSelf: 'center' }} onClick={onClose}>Zamknij</button>
+      </div>
     </div>
   );
 }
@@ -277,10 +278,11 @@ function Milestones({ hero }: { hero: HeroState }) {
 }
 
 /** The hero's sheet: level and experience over the hero's card, the gear and backpack, the skills and the milestones of the special ability. */
-export function HeroSheet({ hero, state, onAction, onClose }: { hero: HeroState; state?: GameState; onAction?: (a: Action) => void; onClose: () => void }) {
+export function HeroSheet({ hero, state, onAction }: { hero: HeroState; state?: GameState; onAction?: (a: Action) => void }) {
   const skills = [...new Set(hero.skills ?? [])];
   return (
-    <div className="hero-sheet hero-sheet-wide" data-hero-sheet>
+    <div className="sheet paper hero-paper" data-hero-sheet>
+      <div className="paper-in hero-sheet hero-sheet-wide">
       <Ribbon side={state ? teamFaction(state, hero.faction) : hero.faction} style={{ width: 'min(420px, 88vw)', alignSelf: 'center' }}>{heroLabel(hero)}</Ribbon>
       <div className="hero-sheet-body">
         <div className="hero-sheet-col" style={{ alignItems: 'center' }}>
@@ -310,7 +312,7 @@ export function HeroSheet({ hero, state, onAction, onClose }: { hero: HeroState;
         </div>
       </div>
       <Milestones hero={hero} />
-      <button className="btn prim" data-enter style={{ padding: '6px 28px', fontSize: 20, alignSelf: 'center' }} onClick={onClose}>Zamknij</button>
+      </div>
     </div>
   );
 }

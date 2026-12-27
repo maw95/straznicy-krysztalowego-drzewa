@@ -42,7 +42,7 @@ export function TrainingScreen({ onStart, onBack }: { onStart: (setup: SetupOpti
             const won = done.includes(t.id);
             const before = t.needs ? trainingById(t.needs) : undefined;
             return (
-              <button key={t.id} className="btn plate parch" data-training-card={t.id} data-state={won ? 'done' : 'open'} onClick={() => setTold(t)} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '12px 16px', textAlign: 'left' }}>
+              <button key={t.id} className="btn plate parch tile-btn" data-training-card={t.id} data-state={won ? 'done' : 'open'} onClick={() => setTold(t)} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '12px 16px', textAlign: 'left' }}>
                 <b data-training-badge style={{ fontSize: 26, width: 46, textAlign: 'center', color: won ? '#2E7A32' : '#8A3B12' }}>{won ? '✓' : ROMAN[t.level]}</b>
                 <img src={asset(`ui/menu/${LEVEL_ICON[t.level]}.webp`)} alt="" style={{ width: 64, height: 64, objectFit: 'contain', flex: 'none' }} />
                 <span style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 2 }}>
@@ -58,7 +58,7 @@ export function TrainingScreen({ onStart, onBack }: { onStart: (setup: SetupOpti
           <button className="btn plate parch wizard-nav" onClick={onBack}>← Wstecz</button>
         </div>
       </Frame>
-      <Modal open={told !== null} onClose={() => setTold(null)}>
+      <Modal open={told !== null} onClose={() => setTold(null)} cross={false}>
         {told && <TrainingIntro training={told} onStart={onStart} onBack={() => setTold(null)} />}
       </Modal>
     </div>
@@ -91,7 +91,7 @@ export function TrainingOver({ state, onStart, onMenu, onList }: { state: GameSt
 /** The window of the first launch: a welcome, the rule of the right button, and the offer of a short training. */
 export function WelcomeDialog({ onTraining, onClose }: { onTraining: () => void; onClose: () => void }) {
   return (
-    <Frame crest style={{ width: 'min(640px, 94vw)' }} innerStyle={{ padding: '22px 26px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+    <Frame paper style={{ width: 'min(640px, 94vw)' }} innerStyle={{ padding: '22px 26px', display: 'flex', flexDirection: 'column', gap: 14 }}>
       <Ribbon style={{ width: 'min(480px, 88vw)', alignSelf: 'center' }}>Witaj, nowy graczu!</Ribbon>
       <div data-welcome style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 19, lineHeight: 1.45 }}>
         <p style={{ margin: 0 }}>Pierwszy raz w Krainie Kryształowego Drzewa? Zagraj krótki trening: kilka minut z podpowiedziami krok po kroku nauczy cię podstaw.</p>

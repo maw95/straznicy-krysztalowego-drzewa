@@ -43,7 +43,7 @@ async function play(view: View) {
   await p.locator('[data-hex]').first().waitFor();
   await p.waitForTimeout(1200);
   await step('mapa: palec ją przesuwa', async () => { const a = await scroll(p, '[data-map-scroll], .map-scroll'); await swipe(p, '[data-map-scroll], .map-scroll', -140, 0); const b = await scroll(p, '[data-map-scroll], .map-scroll'); await swipe(p, '[data-map-scroll], .map-scroll', 200, 0); return b.x > a.x + 40; });
-  await step('pierwsze stuknięcie po przesunięciu mapy działa', async () => { await p.locator('[data-hero-portrait]').first().tap(); await p.waitForTimeout(600); const open = (await p.locator('[data-hero-sheet]').count()) > 0; await p.locator('[data-hero-sheet]').getByRole('button', { name: 'Zamknij' }).tap(); await p.waitForTimeout(600); return open; });
+  await step('pierwsze stuknięcie po przesunięciu mapy działa', async () => { await p.locator('[data-hero-portrait]').first().tap(); await p.waitForTimeout(600); const open = (await p.locator('[data-hero-sheet]').count()) > 0; await p.locator('.overlay .modal-x').tap(); await p.waitForTimeout(600); return open; });
   await step('przytrzymany palec pokazuje podpowiedź', async () => {
     const box = (await p.locator('[data-res="wood"]').first().boundingBox())!;
     const cdp = await p.context().newCDPSession(p);

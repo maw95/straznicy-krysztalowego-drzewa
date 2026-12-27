@@ -12,10 +12,15 @@
   /* A window longer than the screen scrolls under its cross. */
   .modal-body > .modal-x { position: sticky; display: block; top: 8px; width: 38px; height: 38px; margin: 0 10px -38px auto; }
   /* The buttons of the common family: a finger's height, smaller letters. */
-  .gb.btn { font-size: 15px; padding-left: 16px; padding-right: 16px; }
+  .gb.btn { font-size: 15px; padding-left: 16px; padding-right: 16px; min-height: 40px; }
+  .gb.gb-s { font-size: 14px; }
+  .paper-in { padding: 8px 10px !important; }
   .gb.has-medal { padding-left: 38px; margin-left: 12px; }
   .gb-medal { width: 48px; height: 48px; margin-top: -24px; left: -14px; }
   .gb-medal > img { width: 26px; height: 26px; }
+  .gb-s.has-medal { padding-left: 34px; padding-right: 10px; margin-left: 10px; }
+  .gb-s > .gb-medal { width: 40px; height: 40px; margin-top: -20px; left: -12px; }
+  .gb-s > .gb-medal > img { width: 22px; height: 22px; }
   .sheet-window { padding: 14px 18px; gap: 12px; }
   /* The keys of a keyboard mean nothing here. */
   .key-hints { display: none; }
@@ -110,7 +115,8 @@
   /* The heroes' words lie in the bar, over the queue, never over the arena. */
   .banter-row { top: auto; bottom: 8px; left: auto; right: 84px; transform: none; width: min(400px, 46vw); justify-content: flex-end; }
   .banter-words { font-size: 12px; line-height: 1.15; max-height: 50px; box-sizing: border-box; overflow: hidden; }
-  .end-row .btn.prim { font-size: 17px !important; gap: 6px !important; padding: 0 6px; }
+  .end-row .btn.prim { font-size: 15px !important; padding: 0 6px 0 34px; margin-left: 10px; }
+  .end-row .gb-medal { width: 44px; height: 44px; margin-top: -22px; left: -12px; }
   .items-float { right: 16px !important; bottom: 78px !important; }
 
   /* The settlement: nothing is told by hovering (a held finger shows it), so the bar keeps the garrison, the treasury and the way out. */

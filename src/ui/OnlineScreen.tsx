@@ -8,7 +8,7 @@ import { blockReason, optionBlock, playersPerSide } from '../engine/blocks';
 import { currentUser, fetchRanking, OnlineSession, savedToken, signIn, signOut, type Invitation, type OnlineState, type PlayerOnline, type RankingRow, type RoomView, type TableConfig, type User } from '../online/api';
 import { useOnline } from '../online/useOnline';
 import { Logo, useCoverArt } from './Logo';
-import { asset, FACTION_RING, Frame, Portrait, Ribbon } from './common';
+import { asset, FACTION_RING, Frame, Portrait, Ribbon, GameButton } from './common';
 import { AccountDialog } from './AccountDialog';
 import { BotLevelPicker } from './BotLevelPicker';
 import { BOARD_LEVELS, choice, LEVELS, openFactions, ROLE_NAMES, SEAT_TINT, SHAPE_NAMES, Tip } from './setupShared';
@@ -60,7 +60,7 @@ export function OnlineScreen({ intent, preset, session, onSession, onLocalGame, 
         <Logo style={{ height: 'clamp(70px, 11vh, 110px)' }} />
       </h1>
       <div className="menu-links" data-menu-links style={{ position: 'relative' }}>
-        <button className="btn plate parch" style={{ padding: '6px 14px', fontSize: 16 }} onClick={links.onRules}>Zasady i karty</button>
+        <GameButton icon="zasady" small onClick={links.onRules}>Zasady i karty</GameButton>
         <button className="btn plate parch" style={{ padding: '6px 14px', fontSize: 16 }} onClick={links.onIntro}>Wprowadzenie</button>
         <button className="btn plate parch btn-testers" style={{ padding: '6px 14px', fontSize: 16 }} onClick={links.onTesters} title="Uwagi o grze i zgłoszone błędy — prosto do twórcy">Dla testerów</button>
       </div>
@@ -166,7 +166,7 @@ function Home({ intent, preset, session, onSignOut, onLocalGame, links }: { inte
         <span title={online.connected ? 'Połączono z serwerem' : 'Łączenie z serwerem…'} style={{ color: online.connected ? '#8FE3A0' : '#F0B35A' }}>
           {online.connected ? '● połączono' : online.idle || online.replaced ? '● rozłączono' : '● łączenie…'}
         </span>
-        <button className="btn plate parch" data-my-account style={{ padding: '3px 12px', fontSize: 15 }} onClick={() => setAccount(true)}>Moje konto</button>
+        <GameButton icon="klucz" small data-my-account onClick={() => setAccount(true)}>Moje konto</GameButton>
         <button
           className="btn plate parch"
           style={{ padding: '3px 12px', fontSize: 15 }}
@@ -225,15 +225,15 @@ function Home({ intent, preset, session, onSignOut, onLocalGame, links }: { inte
           <Frame crest className="grow" innerClass="slate scroll" innerStyle={{ padding: '20px 26px', display: 'flex', flexDirection: 'column', gap: 14, alignItems: 'center' }}>
             <Ribbon style={{ width: 'min(380px, 80vw)' }}>Graj ze znajomymi</Ribbon>
             <div style={{ display: 'flex', gap: 18, flexWrap: 'wrap', justifyContent: 'center' }}>
-              <button className="btn prim" style={{ height: 66, padding: '0 44px', fontSize: 26 }} disabled={!online.connected} onClick={() => setWizard(true)}>
+              <GameButton kind="main" icon="korona" disabled={!online.connected} onClick={() => setWizard(true)}>
                 Nowa gra
-              </button>
+              </GameButton>
               <button className="btn btn-join" style={{ height: 66, padding: '0 44px', fontSize: 26 }} disabled={!online.connected} aria-pressed={joining} onClick={() => setJoining((j) => !j)}>
                 Dołącz do gry
               </button>
-              <button className="btn plate parch" style={{ height: 66, padding: '0 34px', fontSize: 24 }} disabled={!online.connected} onClick={() => setLoading(true)}>
+              <GameButton icon="wczytaj" disabled={!online.connected} onClick={() => setLoading(true)}>
                 Wczytaj grę
-              </button>
+              </GameButton>
             </div>
             <div style={{ fontSize: 15, color: 'var(--muted)', marginTop: -6 }}>Kliknij „Zaproś” przy graczu z listy obok: pokój założy się sam. Albo wpisz kod od znajomego po kliknięciu „Dołącz do gry”.</div>
             {joining && (
@@ -517,9 +517,9 @@ function RoomLobby({ session, room, me, online }: { session: OnlineSession; room
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: 14, flexWrap: 'wrap', marginTop: 6 }}>
           <button className="btn plate parch btn-wide" onClick={() => session.send({ type: 'leaveRoom' })}>Wyjdź z pokoju</button>
           {owner ? (
-            <button className="btn prim" disabled={!ready || blocked} title={blocked ? 'Ta mapa z tym celem jest zablokowana dla tego stołu.' : ready ? undefined : 'Każde miejsce musi zająć gracz albo komputer.'} style={{ height: 54, padding: '0 36px', fontSize: 23 }} onClick={() => session.send({ type: 'start' })}>
+            <GameButton kind="main" icon="korona" disabled={!ready || blocked} title={blocked ? 'Ta mapa z tym celem jest zablokowana dla tego stołu.' : ready ? undefined : 'Każde miejsce musi zająć gracz albo komputer.'} onClick={() => session.send({ type: 'start' })}>
               Rozpocznij grę
-            </button>
+            </GameButton>
           ) : (
             <div style={{ fontSize: 17, color: 'var(--muted)', alignSelf: 'center' }}>Grę rozpocznie założyciel pokoju.</div>
           )}

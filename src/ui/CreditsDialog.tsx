@@ -32,10 +32,10 @@ export const MUSIC: Track[] = [
   { title: 'Enchanted Festival', author: 'Matthew Pablo (www.matthewpablo.com)', where: 'ziemia i osada: Wolna Kompania', licence: 'CC BY 3.0', url: 'https://opengameart.org/content/enchanted-festival' },
 ];
 
-export function CreditsDialog({ onClose }: { onClose: () => void }) {
+export function CreditsDialog() {
   return (
     <div>
-      <Frame crest style={{ width: 'min(760px, 96vw)' }} innerClass="slate scroll" innerStyle={{ padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: 14, fontSize: 17, maxHeight: '86vh', overflowY: 'auto' }}>
+      <Frame paper style={{ width: 'min(760px, 96vw)' }} innerClass="scroll" innerStyle={{ padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: 14, fontSize: 17, maxHeight: '86vh', overflowY: 'auto' }}>
         <Ribbon>Autorzy</Ribbon>
         <section data-credits="game">
           <h3 className="credits-h">Gra</h3>
@@ -69,9 +69,6 @@ export function CreditsDialog({ onClose }: { onClose: () => void }) {
           <h3 className="credits-h">Oprogramowanie</h3>
           <p>React, three.js, Vite i vitest (licencja MIT). Gra działa w przeglądarce.</p>
         </section>
-        <div style={{ display: 'flex', justifyContent: 'center' }}>
-          <button className="btn prim" data-enter style={{ padding: '6px 28px', fontSize: 20 }} onClick={onClose}>Zamknij</button>
-        </div>
       </Frame>
     </div>
   );

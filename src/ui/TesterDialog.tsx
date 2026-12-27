@@ -26,7 +26,7 @@ function saveDraft(d: { name: string; feedback: string }) {
   }
 }
 
-export function TesterDialog({ onClose, download }: { onClose: () => void; download: (name: string, text: string) => void }) {
+export function TesterDialog({ download }: { download: (name: string, text: string) => void }) {
   const [draft, setDraft] = useState(readDraft);
   const [done, setDone] = useState<'sent' | 'downloaded' | null>(null);
   const [sending, setSending] = useState(false);
@@ -63,7 +63,7 @@ export function TesterDialog({ onClose, download }: { onClose: () => void; downl
 
   return (
     <div>
-      <Frame crest style={{ width: 'min(760px, 96vw)' }} innerClass="slate scroll" innerStyle={{ padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: 12, fontSize: 17, maxHeight: '86vh' }}>
+      <Frame paper style={{ width: 'min(760px, 96vw)' }} innerClass="scroll" innerStyle={{ padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: 12, fontSize: 17, maxHeight: '86vh' }}>
         <Ribbon>Dla testerów</Ribbon>
         <div>
           Dziękuję, że testujesz grę <b>Gleamroot: Strażnicy Kryształowego Drzewa</b>! Każda uwaga pomoże.
@@ -105,7 +105,6 @@ export function TesterDialog({ onClose, download }: { onClose: () => void; downl
             <div>{done === 'sent' ? 'Wysłane — dziękuję! 🌳 Możesz dalej grać i dopisywać uwagi, a potem wysłać je jeszcze raz.' : <>Plik został pobrany (zwykle trafia do folderu <b>Pobrane</b>). Wyślij go do mnie — dziękuję! 🌳</>}</div>
             <div style={{ display: 'flex', gap: 10, justifyContent: 'center' }}>
               {done === 'downloaded' && <button className="btn plate parch" style={{ padding: '6px 16px' }} onClick={exportAll}>Pobierz jeszcze raz</button>}
-              <button className="btn prim" data-enter autoFocus style={{ padding: '6px 26px' }} onClick={onClose}>Zamknij</button>
             </div>
           </>
         ) : (
@@ -126,9 +125,8 @@ export function TesterDialog({ onClose, download }: { onClose: () => void; downl
               style={{ width: '100%', boxSizing: 'border-box', fontFamily: 'inherit', fontSize: 17, padding: 10, borderRadius: 6, resize: 'vertical' }}
             />
             <div style={{ fontSize: 14, color: 'var(--muted)' }}>Tekst zapisuje się na bieżąco — możesz wracać i dopisywać po kolejnych partiach.</div>
-            {problem && <div role="alert" style={{ color: '#F08A7A', fontWeight: 700 }}>{problem}</div>}
+            {problem && <div role="alert" style={{ color: 'var(--bad)', fontWeight: 700 }}>{problem}</div>}
             <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', flexWrap: 'wrap' }}>
-              <button className="btn plate parch" style={{ padding: '6px 16px' }} onClick={onClose}>Zamknij</button>
               <button className="btn plate parch" style={{ padding: '6px 16px' }} onClick={exportAll}>Pobierz plik</button>
               <button className="btn prim" disabled={sending} style={{ padding: '6px 22px', fontSize: 18 }} onClick={sendAll}>Wyślij do twórcy</button>
             </div>
