@@ -51,8 +51,6 @@ html:is([data-faction='sands'], [data-faction='frost']) .slate :is(.parch, .shee
   box-shadow: inset 0 0 200px rgba(0, 0, 0, 0.8);
   /* A page that does not shrink to the window scrolls (nothing may be out of reach). */
   overflow: hidden auto;
-  scrollbar-width: thin;
-  scrollbar-color: #b88a35 transparent;
 }
 
 /* Gold frame */
@@ -211,7 +209,7 @@ html[data-faction='tides'] .prim:not(.r):not(.b) { background-image: url('/asset
 .hpbar { height: 9px; border-radius: 5px; background: #0a1416; box-shadow: 0 0 0 1px #b88a35; overflow: hidden; }
 .hpbar > div { height: 100%; border-radius: 5px; }
 
-.scroll { overflow-y: auto; scrollbar-width: thin; scrollbar-color: #b88a35 transparent; }
+.scroll { overflow-y: auto; }
 
 .overlay {
   position: fixed;
@@ -716,10 +714,36 @@ button:not(:disabled), label, select:not(:disabled), input[type='checkbox']:not(
   cursor: image-set(url('/assets/cursors/rozdzka.png') 1x, url('/assets/cursors/rozdzka@2x.png') 2x) 5 0, pointer !important;
 }
 
-/* Parchment scrollbars */
-.scroll::-webkit-scrollbar { width: 10px; }
-.scroll::-webkit-scrollbar-track { background: rgba(6, 16, 18, 0.5); border-radius: 5px; }
-.scroll::-webkit-scrollbar-thumb { background: linear-gradient(90deg, #c99a3c, #8e6214); border-radius: 5px; border: 2px solid #1e1204; }
+/* Scrollbars (author 27.12): a golden bar with a crystal in a dark carved groove, the same in every window. The standard `scrollbar-width` / `scrollbar-color`
+   switch the drawn bar off in Chrome, so they are set only where it is not used: in Firefox and on touch screens (a thin bar over the content). */
+@media (hover: hover) and (pointer: fine) {
+  ::-webkit-scrollbar { width: 16px; height: 16px; }
+  ::-webkit-scrollbar-track { background: linear-gradient(90deg, #0d0702, #3a2610 45%, #2a1a0a 70%, #120a03); border: 1px solid #8e6214; border-radius: 8px; box-shadow: inset 0 0 4px #000; }
+  /* In a golden window the groove keeps clear of the corner ornaments and of the frame. */
+  .gi::-webkit-scrollbar { width: 20px; }
+  .gi::-webkit-scrollbar-track { margin-block: 28px; border-right: 5px solid transparent; background-clip: padding-box; box-shadow: none; }
+  .gi::-webkit-scrollbar-thumb { border-right: 5px solid transparent; background-clip: padding-box; }
+  .paper-in::-webkit-scrollbar-track { margin-block: 6px; }
+  ::-webkit-scrollbar-track:horizontal { background: linear-gradient(180deg, #0d0702, #3a2610 45%, #2a1a0a 70%, #120a03); }
+  ::-webkit-scrollbar-thumb {
+    min-height: 54px; border: 1px solid #1e1204; border-radius: 8px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 26'%3E%3Cpath d='M6 1 11 9v8l-5 8-5-8V9z' fill='%232f86c9' stroke='%231e1204' stroke-width='1.2'/%3E%3Cpath d='M6 2 2 9.3l4 2z' fill='%23c9f1ff'/%3E%3Cpath d='M6 2l4 7.3-4 2z' fill='%237fd0f5'/%3E%3Cpath d='M6 11.3 2 9.3v7.400L6 24z' fill='%2355b2e6'/%3E%3C/svg%3E") center / 10px 22px no-repeat,
+      linear-gradient(90deg, #8e6214, #ffe9a6 28%, #e2b04a 52%, #9a6a18 82%, #6b470d);
+    box-shadow: inset 0 0 0 1px rgba(255, 240, 176, 0.55);
+  }
+  ::-webkit-scrollbar-thumb:horizontal {
+    min-height: 0; min-width: 54px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 12'%3E%3Cpath d='M1 6 9 1h8l8 5-8 5H9z' fill='%232f86c9' stroke='%231e1204' stroke-width='1.2'/%3E%3Cpath d='M2 6l7.3-4 2 4z' fill='%23c9f1ff'/%3E%3Cpath d='M9.3 2h7.400L24 6H11.3z' fill='%237fd0f5'/%3E%3C/svg%3E") center / 22px 10px no-repeat,
+      linear-gradient(180deg, #8e6214, #ffe9a6 28%, #e2b04a 52%, #9a6a18 82%, #6b470d);
+  }
+  ::-webkit-scrollbar-thumb:is(:hover, :active) { border-color: #fff0b0; }
+  ::-webkit-scrollbar-corner { background: transparent; }
+}
+@supports not selector(::-webkit-scrollbar) { :root { scrollbar-color: #d9a441 #2a1a0a; } }
+@media not all and (hover: hover) and (pointer: fine) {
+  :root { scrollbar-color: #b88a35 transparent; }
+  :where(*) { scrollbar-width: thin; }
+}
 /* Main menu: the big tester button */
 .tester-btn { font-weight: 900; letter-spacing: 0.06em; box-shadow: 0 0 0 2px #1e1204, 0 0 20px 5px rgba(224, 80, 60, 0.5); }
 /* Setup screen: an option button with its explanation (shown under the right button). */
@@ -1224,7 +1248,7 @@ button.sb-slot:disabled { cursor: default; }
 .building-tree { display: flex; flex-direction: column; justify-content: center; width: 100%; height: 100%; overflow: hidden; padding: 8px 14px; box-sizing: border-box; }
 .tree-stage { position: relative; flex: 0 1 auto; display: flex; flex-direction: column; min-height: 0; min-width: 0; }
 /* Two fingers zoom the tree (not the page); one finger scrolls it. */
-.tree-view { display: flex; flex: 0 1 auto; min-height: 0; overflow: auto; padding: 6px; touch-action: pan-x pan-y; scrollbar-width: thin; scrollbar-color: #b88a35 transparent; }
+.tree-view { display: flex; flex: 0 1 auto; min-height: 0; overflow: auto; padding: 6px; touch-action: pan-x pan-y; }
 .tree-view.zoomed { cursor: grab; }
 .tree-zoom { position: absolute; left: 0; bottom: 4px; z-index: 5; display: flex; flex-direction: column; gap: 6px; }
 /* The walls are a long strip along the town's edge: as a thumbnail they show its middle (the gate, the steps over the moat). */
@@ -1827,7 +1851,7 @@ html.no-motion .unfold { transition: none; }
 @media (max-height: 560px) and (max-width: 1100px) { .settlement-page .tree-view { padding-top: 6px; } }
 
 /* The map's side panel (author 1.12): its middle scrolls when it does not fit, "Zakończ turę" stays at the bottom. */
-.side-adv .side-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 12px; margin-right: -6px; padding-right: 6px; scrollbar-width: thin; scrollbar-color: #b88a35 transparent; }
+.side-adv .side-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 12px; margin-right: -6px; padding-right: 6px; }
 .side-adv .side-scroll > * { flex: none; }
 /* Room for the glow of the movement crystals, which the scrolling box used to cut on the left. */
 .side-adv .side-scroll { margin-left: -5px; padding-left: 5px; }

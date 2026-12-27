@@ -95,7 +95,7 @@
   .campaign-pick-percent { font-size: 18px; }
   /* A campaign: the scenarios on the left, the story on the right, each scrolling by itself. */
   [data-campaign]:not(button) .campaign-cols { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 10px; align-items: start; }
-  [data-campaign]:not(button) .campaign-list, [data-campaign]:not(button) .campaign-side { max-height: calc(100dvh - 116px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: #b88a35 transparent; }
+  [data-campaign]:not(button) .campaign-list, [data-campaign]:not(button) .campaign-side { max-height: calc(100dvh - 116px); overflow-y: auto; }
   .campaign-scenario { padding: 7px 8px; gap: 8px; }
   .campaign-list .level-btn { flex: 1 1 44%; width: auto; min-width: 0; height: 40px; flex-direction: row; gap: 6px; padding: 2px 6px; font-size: 14px; }
   .campaign-list .level-btn-icon, .campaign-list .level-btn-icon svg, .campaign-list .level-btn-icon img { width: 24px !important; height: 24px !important; margin: 0; }

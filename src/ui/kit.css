@@ -11,7 +11,7 @@
 .sheet-window { width: min(480px, calc(94vw - 28px)); margin: 14px; padding: 24px 26px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
 /* A whole window of parchment (`Frame paper`): the text scrolls inside, the sheet stays. */
 .sheet.paper { --hi: #7a1c12; --good: #2c6b2a; --bad: #9a140c; display: flex; flex-direction: column; margin: 14px; max-width: calc(100vw - 36px); max-height: calc(100dvh - 32px); box-sizing: border-box; }
-.paper-in { flex: 1 1 auto; min-height: 0; box-sizing: border-box; scrollbar-color: #a87722 transparent; }
+.paper-in { flex: 1 1 auto; min-height: 0; box-sizing: border-box; }
 .sheet .well { background: rgba(120, 80, 20, 0.1); box-shadow: 0 0 0 1px rgba(142, 98, 20, 0.55); }
 .sheet .lbl { color: var(--label); }
 /* A short title still gets a proper ribbon. */
@@ -86,7 +86,7 @@
 /* ---- the cross: painted (scripts/assets/krzyzyk.py), of bone on the cloth and of onyx on parchment */
 .close-x { display: block; filter: brightness(1.12) drop-shadow(0 0 1px rgba(20, 10, 0, 0.9)); width: 100%; height: 100%; background: url('/assets/ui/krzyzyk_kosc.webp') center / contain no-repeat; }
 .modal-body:has(> .sheet, > .gf > .gi.parch, > div > .gf > .gi.parch) > .modal-x > .close-x, .modal-body:has(> div > .sheet) > .modal-x > .close-x, .parch > .close-seal > .close-x, .sheet .close-seal > .close-x { background-image: url('/assets/ui/krzyzyk_onyks.webp'); }
-.modal-body > .modal-x { top: 22px; right: 24px; width: 44px; height: 44px; padding: 3px; }
+.modal-body > .modal-x { top: 22px; right: 38px; width: 44px; height: 44px; padding: 3px; }
 .close-seal:hover { transform: scale(1.12); }
 .modal-body:has(> .modal-x) :is(.sheet.paper > .paper-in, .gf > .gi) > .rib { margin-left: 44px; margin-right: 44px; max-width: calc(100% - 88px); }
 .modal-body:has(> .modal-x) > .gf > .gi > .rib, .modal-body:has(> .modal-x) > div > .gf > .gi > .rib { margin-left: 44px; margin-right: 44px; }
