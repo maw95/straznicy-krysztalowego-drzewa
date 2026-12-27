@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Menu główne i ekrany przed grą mają teraz granatowe tło zamiast morskiego, które wyglądało jak barwa Bractwa Przypływu. Na pierwszej stronie menu ramka jest z ciemnego szkła: lekko prześwituje przez nią okładka.":
+    "The main menu and the screens before a game now have a navy background instead of the sea green one, which looked like the colour of the Brotherhood of the Tide. On the menu's first page the frame is dark glass: the cover shows faintly through it.",
   "Angielskie karty jednostek: długie opisy umiejętności mieszczą się teraz w całości na karcie, ostatnia linijka nie jest już ucięta.":
     "English unit cards: long ability descriptions now fit on the card in full, the last line is no longer cut off.",
   "Karty jednostek: nazwa jednostki i nazwa jej umiejętności są teraz napisane tym samym, pogrubionym pismem Eagle Lake, a nazwy jednostek mają na wszystkich kartach jeden rozmiar.":

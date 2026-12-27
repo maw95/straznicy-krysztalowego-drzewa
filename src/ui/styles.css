@@ -34,7 +34,7 @@ body {
 }
 button { font-family: inherit; }
 
-.slate { background: var(--slate-img, url('/assets/ui/slate.jpg')) center / cover; }
+.slate { background: var(--slate-img, url('/assets/ui/slate_menu.jpg')) center / cover; }
 /* The pale stone of Cesarstwo and Szron: the cream letters get a dark edge; parchment inside has dark letters and none. */
 html:is([data-faction='sands'], [data-faction='frost']) .slate { text-shadow: 0 1px 1px rgba(24, 16, 6, 0.95), 0 0 3px rgba(24, 16, 6, 0.85), 0 0 7px rgba(24, 16, 6, 0.6); }
 html:is([data-faction='sands'], [data-faction='frost']) .slate :is(.parch, .sheet, .paper, .unit-card, input, select, textarea) { text-shadow: none; }
@@ -761,6 +761,12 @@ button:not(:disabled), label, select:not(:disabled), input[type='checkbox']:not(
   .setup-screen[data-step="home"] > .main-row { flex: 0 1 auto; }
   .setup-screen[data-step="home"] > .main-row > .gf > .gi { padding-top: 24px !important; }
   .setup-screen[data-step="home"] .stats-box { margin-top: 6px; }
+  /* Dark glass: the cover shows through, blurred. The gold is a border here, because the frame's own background would lie under the glass. Phones keep the full colour. */
+  @supports (backdrop-filter: blur(6px)) {
+    .setup-screen[data-step="home"] > .main-row > .gf { padding: 0; background: none; border: 8px solid; border-image: linear-gradient(180deg, #fff0b0 0%, #e2b04a 14%, #9a6a18 40%, #e8be5c 66%, #7a520e 100%) 8; }
+    .setup-screen[data-step="home"] > .main-row > .gf::after { inset: -17px; }
+    .setup-screen[data-step="home"] > .main-row > .gf > .gi { background-image: url('/assets/ui/slate_menu_szklo.webp'); backdrop-filter: blur(6px); }
+  }
 }
 .app-version {
   font-size: 15px; letter-spacing: 0.02em; color: #d9c08a; opacity: 0.8; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
@@ -769,7 +775,7 @@ button:not(:disabled), label, select:not(:disabled), input[type='checkbox']:not(
 .app-version:hover, .app-version:focus-visible { opacity: 1; color: #f3d27a; }
 .stats-box {
   margin-top: 14px; min-width: 300px; padding: 10px 16px 12px; border-radius: 8px;
-  background: linear-gradient(180deg, rgba(20, 40, 38, 0.92), rgba(8, 18, 18, 0.92));
+  background: linear-gradient(180deg, rgba(20, 30, 52, 0.92), rgba(8, 12, 24, 0.92));
   box-shadow: 0 0 0 1.5px #b88a35, 0 0 0 3px #1e1204, inset 0 0 18px rgba(0, 0, 0, 0.6), 0 6px 14px rgba(0, 0, 0, 0.5);
 }
 .stats-title {

@@ -7270,6 +7270,20 @@
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
     },
     {
+      "id": "ui/slate-menu",
+      "pliki": [
+        "public/assets/ui/slate_menu.jpg",
+        "public/assets/ui/slate_menu_szklo.webp"
+      ],
+      "typ": "granatowe tło paneli w menu i na ekranach bez frakcji; wersja „szkło” ma 70% krycia",
+      "opis": "Przemalowanie ui/slate.jpg skryptem scripts/assets/slate_menu.py (PIL).",
+      "narzedzie": "scripts/assets/slate_menu.py",
+      "data": "2026-12-27",
+      "ai": false,
+      "licencja": "pochodna własnej tekstury ui/slate.jpg",
+      "zrodlo": "public/assets/ui/slate.jpg"
+    },
+    {
       "id": "ui/slate-frakcji",
       "pliki": [
         "public/assets/ui/slate_dawn.jpg",
