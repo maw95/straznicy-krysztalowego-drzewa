@@ -1,70 +1,75 @@
 {
  "sections": [
   {
-   "title": "Wygląd okien, przycisków i ikon (125c, 27.12)",
+   "title": "Wygląd okien, przycisków i ikon, wersja 2 (125c, 27.12)",
    "items": [
     {
-     "id": "styl-okna",
-     "title": "Który styl okien?",
-     "text": "Ten sam zestaw w trzech stylach: okno Opcji, dymek samouczka i karty umiejętności. Wersja do klikania: http://localhost:5190/.tmp/przeglad/media/styl/index.html",
+     "id": "styl2-okna",
+     "title": "Dwa okna: A do ważnych, B do czytania?",
+     "text": "Do klikania: http://localhost:5190/.tmp/przeglad/media/styl/wersja2.html",
      "media": [
       {
        "kind": "img",
-       "src": "/.tmp/przeglad/media/styl/okno-A.png",
-       "label": "A: złoto i tkanina"
-      },
-      {
-       "kind": "img",
-       "src": "/.tmp/przeglad/media/styl/okno-B.png",
-       "label": "B: stary pergamin"
-      },
-      {
-       "kind": "img",
-       "src": "/.tmp/przeglad/media/styl/okno-C.png",
-       "label": "C: pergamin w złotej ramie"
+       "src": "/.tmp/przeglad/media/styl/v2-okna.png",
+       "label": "A z lewej, B z prawej"
       }
      ],
      "options": [
-      "A: złoto i tkanina",
-      "B: stary pergamin",
-      "C: pergamin w złotej ramie (propozycja Claude'a)",
+      "Tak, podział jak na obrazku",
+      "Wszędzie A",
+      "Wszędzie B",
+      "Są uwagi (opisz niżej)"
+     ]
+    },
+    {
+     "id": "styl2-x",
+     "title": "Przycisk zamykania",
+     "text": "",
+     "media": [
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/styl/v2-x.png",
+       "label": "X1 i X2"
+      }
+     ],
+     "options": [
+      "X1: czerwona emalia (propozycja Claude'a)",
+      "X2: jasny X w medalionie",
       "Żaden (opisz niżej)"
      ]
     },
     {
-     "id": "styl-przyciski",
-     "title": "Które przyciski?",
-     "text": "",
+     "id": "styl2-przyciski",
+     "title": "Obwódka medalionu na przyciskach",
+     "text": "Medalion tylko na ważnych przyciskach, reszta bez.",
      "media": [
       {
        "kind": "img",
-       "src": "/.tmp/przeglad/media/styl/przyciski.png",
-       "label": "Główny, zwykły, groźny, nieaktywny"
+       "src": "/.tmp/przeglad/media/styl/v2-przyciski.png",
+       "label": "a, b, c"
       }
      ],
      "options": [
-      "1: tkanina w złocie (propozycja Claude'a)",
-      "2: złota plakietka",
-      "3: z medalionem",
-      "Żadne (opisz niżej)"
+      "a: cienka, cieniowana",
+      "b: rzeźbiona, ciemna (propozycja Claude'a)",
+      "c: złote pnącza",
+      "Żadna (opisz niżej)"
      ]
     },
     {
-     "id": "styl-ikony",
-     "title": "Jakie ikony?",
-     "text": "",
+     "id": "styl2-ikony",
+     "title": "Ikony: ostre?",
+     "text": "Przedmioty przy tekście, medaliony na przyciskach.",
      "media": [
       {
        "kind": "img",
-       "src": "/.tmp/przeglad/media/styl/ikony.png",
-       "label": "Nowy arkusz i wielkości z gry"
+       "src": "/.tmp/przeglad/media/styl/v2-ikony.png",
+       "label": "I i II"
       }
      ],
      "options": [
-      "I: same przedmioty",
-      "II: w medalionach",
-      "Przedmioty przy tekście, medaliony na przyciskach (propozycja Claude'a)",
-      "Żadne (opisz niżej)"
+      "Jest dobrze",
+      "Są uwagi (opisz niżej)"
      ]
     }
    ]
