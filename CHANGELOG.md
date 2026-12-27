@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Mapa: drogę przebytą w tej rundzie pokazuje wyraźna czerwona linia przerywana ze strzałką, jak na mapie skarbów. Widać trasy wszystkich twoich bohaterów, linia nie znika po bitwie ani po zmianie bohatera, a cofnięty krok znika z niej.
 - Okienko oczekiwania na ruch przeciwnika ma nową, malowaną klepsydrę: piasek przesypuje się ziarno po ziarnie, a potem klepsydra się obraca.
 
 ## 3.15.0 — 2026-12-27

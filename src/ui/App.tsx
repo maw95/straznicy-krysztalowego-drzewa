@@ -1,3 +1,4 @@
+import { followTrails, type HeroTrails } from './heroTrails';
 import { downloadFile } from './download';
 import { raceOf, sideName, teamsOf } from '../engine/teams';
 import { StoryWindow, storyPages, type StoryPage } from './StoryWindow';
@@ -344,6 +345,9 @@ export function App() {
   }, [battleSource, viewers, trapSecrecy, peekTraps, viewer, trapsUncovered]) as GameState;
   // The fog of war (digital edition): the map shows what the viewers' factions have uncovered; enemy heroes on hexes they have not seen are not on it.
   const mapShown = useMemo(() => (game ? fogView(game, viewers) : game), [game, viewers]);
+  // Followed here and not on the map: the map is gone from the screen during a battle.
+  const trailsRef = useRef<HeroTrails | null>(null);
+  const trails = useMemo(() => (trailsRef.current = game ? followTrails(trailsRef.current, game) : null), [game]);
   const peekKey = game?.battle ? `${game.battle.stage}:${game.battle.round}:${game.battle.index}:${actor.kind === 'human' ? actor.faction : ''}` : '';
   useEffect(() => { setPeekTraps(false); }, [peekKey]);
   // The deployment of a side with traps is covered until that side says the other player is not looking.
@@ -1121,7 +1125,7 @@ export function App() {
           {battleShown.battle && <BattleBanter key={`${game.setup.seed}:${battleShown.battle.mapHex}:${battleShown.battle.attackerHero}:${battleShown.battle.defenderHero}`} battle={battleShown.battle} />}
         </>
       ) : (
-        <AdventureView state={mapShown!} loot={lootFloats} mapFx={mapFxs} hintHex={hintNow?.hex ?? (coachTarget && 'hex' in coachTarget ? coachTarget.hex : null)} viewer={viewer} canAct={humanTurn && game.phase === 'adventure' && !steps.length && !reportPending} onAction={humanAction} onPath={walk} onShowCard={setCard} onSettlementRace={setTownRace} footer={adventureFooter} />
+        <AdventureView state={mapShown!} trails={trails} loot={lootFloats} mapFx={mapFxs} hintHex={hintNow?.hex ?? (coachTarget && 'hex' in coachTarget ? coachTarget.hex : null)} viewer={viewer} canAct={humanTurn && game.phase === 'adventure' && !steps.length && !reportPending} onAction={humanAction} onPath={walk} onShowCard={setCard} onSettlementRace={setTownRace} footer={adventureFooter} />
       )}
 
       <Modal open={Boolean(selecting)}>{selecting && <SupportSelect state={game} faction={selecting} level={game.battle?.attacker === selecting ? agreedLevel : null} onPick={(ids) => (setAgreedLevel(null), dispatch({ type: 'selectSupports', faction: selecting, supportIds: ids }))} />}</Modal>

@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Mapa: drogę przebytą w tej rundzie pokazuje wyraźna czerwona linia przerywana ze strzałką, jak na mapie skarbów. Widać trasy wszystkich twoich bohaterów, linia nie znika po bitwie ani po zmianie bohatera, a cofnięty krok znika z niej.":
+    "Map: the way walked this round is a clear red dashed line with an arrow, as on a treasure map. The ways of all your heroes are shown, the line stays after a battle and when you switch heroes, and an undone step is taken off it.",
   "Okienko oczekiwania na ruch przeciwnika ma nową, malowaną klepsydrę: piasek przesypuje się ziarno po ziarnie, a potem klepsydra się obraca.":
     "The window shown while you wait for the opponent has a new painted hourglass: the sand runs through grain by grain, and then the glass turns over.",
 });

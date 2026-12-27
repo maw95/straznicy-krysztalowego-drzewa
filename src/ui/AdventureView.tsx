@@ -1,3 +1,4 @@
+import { stretches, trailPath, type HeroTrails } from './heroTrails';
 import { useKeyCursor } from './keyCursor';
 import { useScrollHint } from './useScrollHint';
 import { raceOf } from '../engine/teams';
@@ -50,6 +51,8 @@ interface Props {
   mapFx?: Array<{ key: number; kind: string; hex: HexKey }>;
   /** The faction whose settlement window is open (null when none): the music of that faction plays there. */
   onSettlementRace?: (race: FactionId | null) => void;
+  /** Where the heroes walked this round (heroTrails.ts). */
+  trails?: HeroTrails | null;
 }
 
 export interface LootFloat {
@@ -107,7 +110,7 @@ export function reachablePaths(state: GameState): Map<HexKey, { cost: number; pa
 /** How many settlements the side panel lists before "+N więcej" (author 1.12). */
 const SETTLEMENTS_SHOWN = 3;
 
-export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowCard, footer, hintHex, loot = [], mapFx = [], onSettlementRace }: Props) {
+export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowCard, footer, hintHex, loot = [], mapFx = [], onSettlementRace, trails }: Props) {
   const sideHint = useScrollHint();
   const detailsShown = useDetailsShown();
   const compact = useMedia(COMPACT_QUERY);
@@ -169,15 +172,6 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
     return { x0, cols: x1 - x0 + 1, r0, rows: r1 - r0 + 1 };
   }, [state.tiles]);
   const rows = extent.rows;
-  // Path the active hero walked this turn (drawn as a flowing dotted line). It grows from one render to the next,
-  // so it is state adjusted during render (React re-renders at once, before anything is drawn).
-  const [trail, setTrail] = useState<{ turn: string; hexes: HexKey[] }>({ turn: '', hexes: [] });
-  if (hero && !hero.entering) {
-    const turn = `${state.round}:${state.turnIndex}:${hero.id}`;
-    if (trail.turn !== turn) setTrail({ turn, hexes: [hero.pos] });
-    else if (trail.hexes[trail.hexes.length - 1] !== hero.pos) setTrail({ turn, hexes: [...trail.hexes, hero.pos] });
-  }
-
   // Only hexes revealed since the previous render turn over (not the whole map on remount).
   const seenRevealed = useRef<Set<HexKey> | null>(null);
   const nowRevealed = useMemo(() => new Set(Object.values(state.tiles).filter((t) => t.revealed).map((t) => t.key)), [state.tiles]);
@@ -226,12 +220,22 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
   const preview = hover && reach.get(hover) ? reach.get(hover)!.path : null;
   const tiles = Object.values(state.tiles);
   const pos = (t: Tile) => ({ x: (parseKey(t.key).q + parseKey(t.key).r / 2 - extent.x0) * W, y: (parseKey(t.key).r - extent.r0) * 0.75 * H });
-  const trailPoints = trail.hexes.length > 1
-    ? trail.hexes.map((k) => {
-        const p = pos(state.tiles[k]);
-        return `${p.x + W / 2},${p.y + H / 2}`;
-      }).join(' ')
-    : null;
+  // The ways walked this round by the heroes of the side whose turn it is; the active hero's is drawn over the others.
+  const walked = Object.values(state.heroes)
+    .filter((h) => h.alive && !h.entering && hero && h.faction === hero.faction && trails?.steps[h.id])
+    .sort((a, b) => Number(a.id === hero?.id) - Number(b.id === hero?.id))
+    .flatMap((h) => {
+      const hexes = trails!.steps[h.id].map((s) => s.hex).filter((k) => state.tiles[k]);
+      const parts = stretches(hexes);
+      return parts.map((part, i) => {
+        const here = i === parts.length - 1 && part[part.length - 1] === h.pos;
+        const middles = part.map((k) => {
+          const p = pos(state.tiles[k]);
+          return { x: p.x + W / 2, y: p.y + H / 2 };
+        });
+        return { key: `${h.id}${i}`, active: h.id === hero?.id, start: middles[0], ...trailPath(middles, W * 0.05, W * (here ? 0.44 : 0.12)) };
+      });
+    });
   /** Where a hero stands on its hex: the middle of the base (heroes sharing a hex stand side by side). */
   const heroSpot = (h: (typeof state.heroes)[string]) => {
     const p = pos(state.tiles[h.pos]);
@@ -499,27 +503,17 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
                   </button>
                 );
               })}
-              {trailPoints && (
+              {walked.length > 0 && (
                 <svg aria-hidden="true" width={boardW} height={boardH} style={{ position: 'absolute', left: 0, top: 0, pointerEvents: 'none', zIndex: 6 }}>
-                  <polyline
-                    points={trailPoints}
-                    fill="none"
-                    stroke="#1E1204"
-                    strokeWidth={W * 0.08}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    opacity="0.5"
-                  />
-                  <polyline
-                    className="trail"
-                    points={trailPoints}
-                    fill="none"
-                    stroke="#F3D27A"
-                    strokeWidth={W * 0.04}
-                    strokeDasharray="2 12"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
+                  {walked.map((w) => (
+                    <g key={w.key} className={`trail ${w.active ? '' : 'trail-other'}`} data-trail={w.key} style={{ '--dash': `${W * 0.1}px`, '--gap': `${W * 0.1}px`, '--thick': `${W * 0.05}px` } as React.CSSProperties}>
+                      <circle className="trail-start" cx={w.start.x} cy={w.start.y} r={W * 0.055} />
+                      <path className="trail-shade" d={w.d} />
+                      <path className="trail-edge" d={w.d} />
+                      <path className="trail-dash" d={w.d} />
+                      <path className="trail-tip" d="M-0.4 -0.6 L0.8 0 L-0.4 0.6 Z" transform={`translate(${w.tip.x} ${w.tip.y}) rotate(${w.tip.angle}) scale(${W * 0.13})`} />
+                    </g>
+                  ))}
                 </svg>
               )}
               {/* Heroes with a model stand on the board as 3D figures, the rest as portrait tokens; both glide between hexes. */}
