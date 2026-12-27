@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Cel Artefakt: w potyczce można teraz grać każdą frakcją, nie tylko Przymierzem i Hordą.
 - Podgląd mapy przed scenariuszem, w potyczce i w kampanii, to teraz mapa zwiadowcy: rysunek tuszem i akwarelą na pergaminie, z legendą. Pokazuje kształt krainy, bazy, cel, rzeki z przeprawami i większe pasma skał, a im bliżej wroga, tym jest bledszy; resztę odkrywasz w grze. „Moje mapy” mają ten sam wygląd i pokazują wszystko, co na nich jest.
 - Tytuł wybranego scenariusza, w potyczce i w kampanii, jest zapisany ozdobnym pismem.
 - Ekran tytułowy: hasło jest zapisane ozdobnym pismem, przycisk Start ma granatowe tło, złotą ramę i kryształy po bokach, w barwach logo, a zbędny opis pod przyciskiem zniknął.

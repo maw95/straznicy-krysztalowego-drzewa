@@ -55,7 +55,7 @@ const TIER_NAME: Record<string, string> = { expedition: 'Wyprawa', kingdom: 'Osa
 /** The rule switches of the level (presets.ts resolveTier and withRuleset: magic brings the magic of the elements, as in the game; EXPERIMENTAL=0 leaves it out). */
 const TIER_RULES = { heroGrowth: true, ...(AT >= 2 ? { kingdom: true } : {}), ...(AT >= 3 ? { economy: true } : {}), ...(AT >= 4 ? { realm: true } : {}), ...(AT >= 5 ? { empire: true } : {}), ...(AT >= 4 && process.env.EXPERIMENTAL !== '0' ? { experimental: true } : {}) };
 const goalOnTier = (g: Goal) => (g === 'relic' ? AT >= 5 : g === 'conquest' ? AT >= 3 : true);
-/** SIM_GOALS and SIM_FACTIONS (comma separated) change the goals of the games and the factions of the table. Boss and Artifact: SIM_FACTIONS=dawn,horde. */
+/** SIM_GOALS and SIM_FACTIONS (comma separated) change the goals of the games and the factions of the table. */
 const GOALS = ((process.env.SIM_GOALS?.split(',') ?? ['control', 'conquest']) as Goal[]).filter(goalOnTier);
 if (!GOALS.length) throw new Error(`Żaden z celów nie występuje na poziomie ${TIER}.`);
 const SIZES = ['medium', 'long', 'veryLong'] as const;

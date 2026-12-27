@@ -529,6 +529,9 @@ const boss: Objective = {
 /** The hero carrying the artifact, or null while it lies on a hex. */
 export const artifactCarrier = (state: GameState) => Object.values(state.heroes).find((h) => h.alive && h.crystals.includes('artifact')) ?? null;
 
+/** The verb in the gender of the faction's name, read from its other verb ("miało", "miała", "miał"). */
+const carried = (lead: string) => (lead.endsWith('ło') ? 'zaniosło' : lead.endsWith('ła') ? 'zaniosła' : 'zaniósł');
+
 const artifact: Objective = {
   id: 'artifact',
   name: 'Artefakt',
@@ -544,7 +547,7 @@ const artifact: Objective = {
   },
   checkVictory(state) {
     const h = artifactCarrier(state);
-    if (h && state.tiles[h.pos].home === h.faction) finish(state, h.faction, `${FACTION_NAMES[raceOf(state, h.faction)]} zaniosło Artefakt do swojej bazy.`);
+    if (h && state.tiles[h.pos].home === h.faction) finish(state, h.faction, `${FACTION_NAMES[raceOf(state, h.faction)]} ${carried(FACTION_PACKS[raceOf(state, h.faction)].lead)} Artefakt do swojej bazy.`);
   },
   onRoundEnd(state) {
     const h = artifactCarrier(state);

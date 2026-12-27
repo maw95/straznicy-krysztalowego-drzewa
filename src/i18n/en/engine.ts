@@ -611,6 +611,8 @@ register({
   "{0} / {1} Ż": "{0} / {1} HP",
   "Zadane rany (Świt / Horda)": "Wounds dealt (Dawn / Horde)",
   "W środku mapy leży Artefakt. Kto zaniesie go do swojej bazy, wygrywa. Bohater, który go niesie, może zginąć, a wtedy Artefakt upada na pole i podnosi go następny.": "An Artifact lies in the middle of the map. Whoever carries it to their base wins. The hero who carries it can die, and then the Artifact falls to the ground and the next one picks it up.",
+  "{0} zaniosła Artefakt do swojej bazy.": "{0} has carried the Artifact to their base.",
+  "{0} zaniósł Artefakt do swojej bazy.": "{0} has carried the Artifact to their base.",
   "{0} zaniosło Artefakt do swojej bazy.": "{0} has carried the Artifact to their base.",
   "Upłynął limit rund: nikt nie zaniósł Artefaktu do bazy.": "The round limit has passed: nobody carried the Artifact to the base.",
   "leży na mapie": "lies on the map",
