@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ButtonHTMLAttributes, type CSSProperties, type ReactNode } from 'react';
+import { memo, useEffect, useRef, useState, type ButtonHTMLAttributes, type CSSProperties, type ReactNode } from 'react';
 import { TERRAIN_VARIANTS, type FactionId, type Side, type TeamId } from '../engine/data';
 import type { Tile } from '../engine/types';
 import { raceOf } from '../engine/teams';
@@ -140,10 +140,14 @@ export function useMedia(query: string): boolean {
   return matches;
 }
 
+const TILE_FRAME_DEFS =
+  '<linearGradient id="tileFrameGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffefb4"/><stop offset="0.3" stop-color="#d9a640"/><stop offset="0.62" stop-color="#83580f"/><stop offset="1" stop-color="#e6c26a"/></linearGradient>' +
+  '<linearGradient id="tileFrameChosen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2fcff"/><stop offset="0.4" stop-color="#9ee4ff"/><stop offset="1" stop-color="#5fb4ee"/></linearGradient>';
+
 export function SvgDefs() {
   return (
     <svg aria-hidden="true" width="0" height="0" style={{ position: 'absolute' }}>
-      <defs dangerouslySetInnerHTML={{ __html: SVG_DEFS }} />
+      <defs dangerouslySetInnerHTML={{ __html: SVG_DEFS + TILE_FRAME_DEFS }} />
     </svg>
   );
 }
@@ -196,16 +200,34 @@ export function Teller() {
   return <span className="teller" aria-hidden="true"><img src={asset('cards/portraits/wildcatBajka.jpg')} alt="" /></span>;
 }
 
-/** The drawing of the cross: two slender blades with a thin gold edge; the colours come from kit.css (bone on cloth, onyx on parchment). */
+/** The painted cross of the close buttons; kit.css picks its colour (bone on cloth, onyx on parchment). */
 export function CloseX() {
-  const blade = 'M8.2 10.6 L10.6 8.2 L20 18.3 L29.4 8.2 L31.8 10.6 L21.7 20 L31.8 29.4 L29.4 31.8 L20 21.7 L10.6 31.8 L8.2 29.4 L18.3 20 Z';
+  return <i className="close-x" aria-hidden="true" />;
+}
+
+/** The six corners of a map tile (100 wide) moved `inset` inwards. */
+const hexPoints = (inset: number) => Array.from({ length: 6 }, (_, i) => {
+  const r = 57.735 - inset * 1.1547;
+  const a = (Math.PI / 3) * i - Math.PI / 2;
+  return [50 + r * Math.cos(a), 57.735 + r * Math.sin(a)].map((v) => Number(v.toFixed(2)));
+});
+const HEX_SHADE = hexPoints(3.4).join(' ');
+const HEX_OUTER = hexPoints(1.6).join(' ');
+const HEX_INNER = hexPoints(3.8).join(' ');
+const HEX_STUDS = hexPoints(0).map(([x, y]) => `M${x} ${y - 3.4}L${x + 2.7} ${y}L${x} ${y + 3.4}L${x - 2.7} ${y}Z`).join('');
+
+/** The frame of a map tile: a thin double line of gold with a stud on every corner (neighbours share it); light blue when the tile is chosen. */
+export const TileFrame = memo(function TileFrame({ chosen }: { chosen: boolean }) {
+  const line = chosen ? 'url(#tileFrameChosen)' : 'url(#tileFrameGold)';
   return (
-    <svg viewBox="0 0 40 40" aria-hidden="true">
-      <path d={blade} fill="none" stroke="#1e1204" strokeWidth="4.2" strokeLinejoin="round" />
-      <path d={blade} style={{ fill: 'var(--x-fill)', stroke: 'var(--x-edge)' }} strokeWidth="1.7" strokeLinejoin="round" />
+    <svg className="tile-frame" viewBox="0 0 100 115.47" aria-hidden="true" data-tile-frame={chosen ? 'chosen' : ''}>
+      <polygon points={HEX_SHADE} stroke="#000" strokeWidth="4" opacity="0.28" />
+      <polygon points={HEX_OUTER} stroke={line} strokeWidth={chosen ? 2.6 : 1.1} />
+      <polygon points={HEX_INNER} stroke={line} strokeWidth={chosen ? 1 : 0.5} opacity={chosen ? 1 : 0.75} />
+      <path d={HEX_STUDS} fill="url(#tileFrameGold)" stroke="#1e1204" strokeWidth="0.7" />
     </svg>
   );
-}
+});
 
 /** Open dialogs, newest last: Enter belongs to the one on top. */
 const openModals: object[] = [];

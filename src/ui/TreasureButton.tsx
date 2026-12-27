@@ -40,7 +40,7 @@ export function useEscapeClose(onClose: () => void) {
   }, [onClose]);
 }
 
-/** The close button of every window: the common slender cross (CloseX). */
+/** The close button of every window: the common ornate cross (CloseX). */
 export function CloseSeal({ onClose, label = 'Zamknij' }: { onClose: () => void; label?: string }) {
   return (
     <button className="close-seal" data-enter data-modal-close aria-label={label} title={label} onClick={onClose}>

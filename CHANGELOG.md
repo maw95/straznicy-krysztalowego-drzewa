@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Mapa: grube złote ramki kafelków zastąpiła cienka podwójna linia ze złotym ćwiekiem na każdym złączu, a ilustracje są większe. Krzyżyk zamykający okna jest teraz malowany i ozdobny: z kości na ciemnym tle, z onyksu na pergaminie.
 - Nowy wygląd okien, pierwsza część: samouczek (podpowiada Żbiczka Bajdurka), karty umiejętności i pytania są na starym pergaminie, a przyciski mają jeden kształt, ozdobne pismo i, te ważne, medalion z ikoną. Umiejętność wybierasz, klikając całą kartę. Krzyżyk zamykający okna jest smuklejszy, a Opcje zamyka tylko on, bez osobnego przycisku. Enter zamyka okno także zaraz po otwarciu go myszką.
 - Okno awansu mieści się na telefonie: trzy karty umiejętności widać obok siebie bez przewijania, a zasady zdobywania doświadczenia otwiera przycisk „?”. Dymek samouczka nie wychodzi już poza ekran. Przy grze na jednym urządzeniu wybór umiejętności i skarbu czeka, aż następny gracz potwierdzi, że to on patrzy.
 

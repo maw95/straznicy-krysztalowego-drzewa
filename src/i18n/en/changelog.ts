@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Mapa: grube złote ramki kafelków zastąpiła cienka podwójna linia ze złotym ćwiekiem na każdym złączu, a ilustracje są większe. Krzyżyk zamykający okna jest teraz malowany i ozdobny: z kości na ciemnym tle, z onyksu na pergaminie.":
+    "Map: the thick golden frames of the tiles gave way to a thin double line with a golden stud at every joint, and the pictures are bigger. The cross that closes windows is now painted and ornate: of bone on a dark background, of onyx on parchment.",
   "Nowy wygląd okien, pierwsza część: samouczek (podpowiada Żbiczka Bajdurka), karty umiejętności i pytania są na starym pergaminie, a przyciski mają jeden kształt, ozdobne pismo i, te ważne, medalion z ikoną. Umiejętność wybierasz, klikając całą kartę. Krzyżyk zamykający okna jest smuklejszy, a Opcje zamyka tylko on, bez osobnego przycisku. Enter zamyka okno także zaraz po otwarciu go myszką.":
     "A new look of the windows, part one: the tutorial (with tips from Bajdurka the wildcat), the skill cards and the questions are on old parchment, and the buttons share one shape, ornate lettering and, the important ones, a medal with an icon. Click anywhere on a skill card to choose it. The cross that closes windows is slimmer, and Options are closed by it alone, with no separate button. Enter closes a window right after you open it with the mouse, too.",
   'Okno awansu mieści się na telefonie: trzy karty umiejętności widać obok siebie bez przewijania, a zasady zdobywania doświadczenia otwiera przycisk „?”. Dymek samouczka nie wychodzi już poza ekran. Przy grze na jednym urządzeniu wybór umiejętności i skarbu czeka, aż następny gracz potwierdzi, że to on patrzy.':
