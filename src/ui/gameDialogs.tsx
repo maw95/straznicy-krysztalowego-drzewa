@@ -16,7 +16,7 @@ import { GROWTH, levelOf, skillRank, type SkillId } from '../engine/growth';
 import { isDigital, type GameState, type HeroState } from '../engine/types';
 import type { BotSpeed, RoomView } from '../online/api';
 import { BOT_SPEEDS } from '../online/api';
-import { Frame, Modal, Ribbon, SvgDefs } from './common';
+import { Frame, GameButton, Modal, Ribbon, SvgDefs } from './common';
 import { DetailsLayer } from './details';
 import { FullscreenButton } from './fullscreen';
 import { SkillCard, XpBar } from './growthUi';
@@ -91,19 +91,18 @@ export interface Confirmation {
 
 export function ConfirmDialog({ confirm, onClose }: { confirm: Confirmation | null; onClose: () => void }) {
   return (
-    <Modal open={Boolean(confirm)} onClose={onClose}>
+    <Modal open={Boolean(confirm)} onClose={onClose} cross={false}>
       {confirm && (
-        <Frame crest style={{ width: 'min(480px, 94vw)' }} innerStyle={{ padding: '24px 22px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16, textAlign: 'center' }}>
+        <div className="sheet sheet-window">
           <div style={{ fontSize: 20, lineHeight: 1.35 }}><StatText text={confirm.text} /></div>
           {confirm.level && <FightPill level={confirm.level} size={17} />}
           {confirm.xp ? <div data-fight-xp style={{ fontSize: 17 }}>{`Za wygraną: ${confirm.xp} PD`}</div> : null}
-          <div style={{ display: 'flex', gap: 12 }}>
-            <button className="btn plate parch btn-wide" onClick={onClose}>Anuluj</button>
-            <button
-              className="btn prim"
+          <div className="gb-row">
+            <GameButton onClick={onClose}>Anuluj</GameButton>
+            <GameButton
+              kind="main"
               data-enter
               autoFocus
-              style={{ padding: '8px 22px', fontSize: 19 }}
               onClick={() => {
                 const go = confirm.onYes;
                 onClose();
@@ -111,9 +110,9 @@ export function ConfirmDialog({ confirm, onClose }: { confirm: Confirmation | nu
               }}
             >
               {confirm.yes}
-            </button>
+            </GameButton>
           </div>
-        </Frame>
+        </div>
       )}
     </Modal>
   );
@@ -197,20 +196,20 @@ export function LeaveDialog({ open, canSave, note, defaultName, onSaveAndLeave, 
     if (open) setName(defaultName);
   }, [open, defaultName]);
   return (
-    <Modal open={open} onClose={onClose}>
+    <Modal open={open} onClose={onClose} cross={false}>
       {open && (
-        <Frame crest style={{ width: 'min(520px, 94vw)' }} innerStyle={{ padding: '24px 22px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, textAlign: 'center' }}>
+        <div className="sheet sheet-window">
           <div style={{ fontSize: 22, lineHeight: 1.35 }}>Czy na pewno chcesz wyjść z gry?</div>
           {note && <div style={{ fontSize: 16, lineHeight: 1.35, color: 'var(--muted)' }}>{note}</div>}
           {canSave && (
             <input type="text" value={name} maxLength={40} aria-label="Nazwa zapisu" onChange={(e) => setName(e.target.value)} style={{ width: '100%', fontSize: 18, padding: '6px 10px', boxSizing: 'border-box' }} />
           )}
-          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
-            <button className="btn plate parch btn-wide" onClick={onClose}>Anuluj</button>
-            <button className="btn prim r" style={{ padding: '8px 18px', fontSize: 18 }} onClick={onLeave} data-leave-nosave>Wyjdź bez zapisu</button>
-            {canSave && <button className="btn prim" data-enter autoFocus style={{ padding: '8px 18px', fontSize: 18 }} onClick={() => onSaveAndLeave(name)} data-leave-save>Zapisz i wyjdź</button>}
+          <div className="gb-row">
+            <GameButton onClick={onClose}>Anuluj</GameButton>
+            <GameButton kind="danger" icon="wyjscie" onClick={onLeave} data-leave-nosave>Wyjdź bez zapisu</GameButton>
+            {canSave && <GameButton kind="main" icon="zapis" data-enter autoFocus onClick={() => onSaveAndLeave(name)} data-leave-save>Zapisz i wyjdź</GameButton>}
           </div>
-        </Frame>
+        </div>
       )}
     </Modal>
   );
@@ -320,17 +319,16 @@ export function OptionsDialog(props: {
           {props.onSaveGame && (
             <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
               <input type="text" value={saveName} maxLength={40} placeholder={props.defaultSaveName} aria-label="Nazwa zapisu" onChange={(e) => { setSaveName(e.target.value); setSaved(null); }} style={{ flex: 1, minWidth: 160, fontSize: 17, padding: '5px 10px' }} />
-              <button className="btn plate parch" style={{ padding: '6px 14px' }} data-save-game onClick={() => { const n = saveName.trim() || props.defaultSaveName; if (props.onSaveGame!(n) !== false) setSaved(n); }}>Zapisz grę</button>
+              <GameButton icon="zapis" data-save-game onClick={() => { const n = saveName.trim() || props.defaultSaveName; if (props.onSaveGame!(n) !== false) setSaved(n); }}>Zapisz grę</GameButton>
               {saved && <span style={{ color: '#8FE3A0', fontSize: 15 }}>Zapisano: {saved}</span>}
             </div>
           )}
-          <div style={{ display: 'flex', gap: 10, alignSelf: 'flex-start', flexWrap: 'wrap' }}>
-            <button className="btn plate parch" style={{ padding: '6px 14px' }} onClick={props.onRules}>Zasady i karty</button>
-            <button className="btn plate parch" data-open-log title="Dziennik zdarzeń (D)" style={{ padding: '6px 14px' }} onClick={props.onLog}>Dziennik</button>
-            <button className="btn plate parch" title="Opisz błąd — zapisze się razem z partią (B)" data-open-report style={{ padding: '6px 14px' }} onClick={props.onReport}>Zgłoś błąd</button>
+          <div className="gb-row">
+            <GameButton icon="zasady" onClick={props.onRules}>Zasady i karty</GameButton>
+            <GameButton icon="dziennik" data-open-log title="Dziennik zdarzeń (D)" onClick={props.onLog}>Dziennik</GameButton>
+            <GameButton icon="blad" title="Opisz błąd — zapisze się razem z partią (B)" data-open-report onClick={props.onReport}>Zgłoś błąd</GameButton>
+            <GameButton kind="danger" icon="wyjscie" data-leave onClick={props.onLeave}>Wyjdź z gry</GameButton>
           </div>
-          <button className="btn prim r" data-leave style={{ padding: '12px 20px', fontSize: 22, width: '100%' }} onClick={props.onLeave}>Wyjdź z gry</button>
-          <button className="btn plate parch" data-enter style={{ padding: '6px 14px', alignSelf: 'flex-end' }} onClick={props.onClose}>Zamknij</button>
         </Frame>
       </div>
     </Modal>

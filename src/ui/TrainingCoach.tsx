@@ -4,24 +4,25 @@
 
 import { useState } from 'react';
 import { RIGHT_CLICK_RULE, type Training } from '../engine/training';
+import { GameButton } from './common';
 import { StatText } from './markers';
 
 export function TrainingCoach({ training, index, shake, onSkip, onNext }: { training: Training; index: number; shake: number; onSkip: () => void; onNext: () => void }) {
   const step = training.steps[index];
   const [low, setLow] = useState(false);
   return (
-    <div className={`plate parch training-coach${low ? ' low' : ''}`} data-coach={step?.id ?? 'free'} role="status">
+    <div className={`sheet training-coach${low ? ' low' : ''}`} data-coach={step?.id ?? 'free'} role="status">
       {/* A new key restarts the shake each time the player is held. */}
       <div key={shake} className="training-coach-body" data-shake={shake > 0 ? 'on' : 'off'}>
         <div className="training-coach-head">
-          <b>{step ? step.title : 'Dalej już sam'}</b>
+          <b className="sheet-title">{step ? step.title : 'Dalej już sam'}</b>
           {step && <span className="training-coach-count">krok {index + 1} z {training.steps.length}</span>}
         </div>
         <div className="training-coach-text"><StatText text={step ? step.text : training.free} /></div>
         <div className="training-coach-rc" data-coach-rc>{RIGHT_CLICK_RULE}</div>
         <div className="training-coach-buttons">
-          {step?.ack && <button className="btn prim training-coach-next" data-coach-next onClick={onNext}>Dalej</button>}
-          {step && <button className="btn plate parch training-coach-skip" data-coach-skip onClick={onSkip}>Wyłącz prowadzenie</button>}
+          {step?.ack && <GameButton kind="main" className="training-coach-next" data-coach-next onClick={onNext}>Dalej</GameButton>}
+          {step && <button className="link-btn training-coach-skip" data-coach-skip onClick={onSkip}>Wyłącz prowadzenie</button>}
           <button className="training-coach-move" data-coach-move aria-label={low ? 'Przenieś dymek na górę ekranu' : 'Przenieś dymek na dół ekranu'} title={low ? 'Przenieś dymek na górę ekranu' : 'Przenieś dymek na dół ekranu'} onClick={() => setLow(!low)}>
             <svg viewBox="0 0 40 40" width="100%" height="100%" aria-hidden="true">
               <circle cx="20" cy="20" r="19" fill="url(#mRing)" stroke="#1E1204" strokeWidth="1.2" />

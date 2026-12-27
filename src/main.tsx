@@ -4,6 +4,7 @@ import { App } from './ui/App';
 import { ErrorBoundary } from './ui/ErrorBoundary';
 import { SvgDefs } from './ui/common';
 import './ui/styles.css';
+import './ui/kit.css';
 import './ui/phone.css';
 import { installDomTranslator } from './i18n/dom';
 import { getLang, setDictionaryLoader } from './i18n/lang';

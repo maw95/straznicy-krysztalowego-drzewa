@@ -1,6 +1,7 @@
 // First-game tutorial: short tips that appear once, when the situation they explain
 // first comes up. Progress is remembered in the browser; it can be switched off in setup.
 
+import { GameButton, Teller } from './common';
 import { StatText } from './markers';
 import { useEffect, useState } from 'react';
 import { controlRoundsToWin, objectiveOf, OBJECTIVES } from '../engine/objectives';
@@ -182,19 +183,20 @@ export function Tutorial({ state, active }: { state: GameState; active: boolean 
   return (
     <div
       key={tip.id}
-      className="plate parch tip-bubble"
+      className="sheet tip-bubble"
       role="dialog"
       aria-label={tip.title}
     >
-      <div style={{ fontWeight: 800, fontSize: 19, marginBottom: 4 }}>{tip.title}</div>
-      <div style={{ fontSize: 16, lineHeight: 1.35 }}><StatText text={typeof tip.text === 'function' ? tip.text(state) : tip.text} /></div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 10 }}>
-        <button className="btn" style={{ background: 'none', border: 0, color: '#6B5233', fontSize: 14, textDecoration: 'underline', padding: 0 }} onClick={() => setStore({ enabled: false, seen: store.seen })}>
-          Wyłącz samouczek
-        </button>
-        <button className="btn prim" style={{ padding: '4px 18px', fontSize: 16 }} onClick={() => setStore({ ...store, seen: [...store.seen, tip.id] })}>
-          {left > 1 ? 'Rozumiem' : 'Koniec samouczka'}
-        </button>
+      <div className="tip-row">
+        <Teller />
+        <div>
+          <div className="sheet-title">{tip.title}</div>
+          <div className="tip-text"><StatText text={typeof tip.text === 'function' ? tip.text(state) : tip.text} /></div>
+        </div>
+      </div>
+      <div className="tip-foot">
+        <button className="link-btn" onClick={() => setStore({ enabled: false, seen: store.seen })}>Wyłącz samouczek</button>
+        <GameButton kind="main" onClick={() => setStore({ ...store, seen: [...store.seen, tip.id] })}>{left > 1 ? 'Rozumiem' : 'Koniec samouczka'}</GameButton>
       </div>
     </div>
   );

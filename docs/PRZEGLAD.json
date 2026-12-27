@@ -1,64 +1,6 @@
 {
  "sections": [
   {
-   "title": "Wygląd okien i przycisków, wersja 3 (125c, 27.12)",
-   "items": [
-    {
-     "id": "styl3-x",
-     "title": "Kolor X",
-     "text": "Do klikania: http://localhost:5190/.tmp/przeglad/media/styl/wersja3.html",
-     "media": [
-      {
-       "kind": "img",
-       "src": "/.tmp/przeglad/media/styl/v3-x.png",
-       "label": "Na tkaninie i na pergaminie"
-      }
-     ],
-     "options": [
-      "Kość na tkaninie, bordo na pergaminie (propozycja Claude'a)",
-      "1: bordo wszędzie",
-      "2: stare złoto",
-      "3: kość wszędzie",
-      "4: onyks",
-      "5: szafir"
-     ]
-    },
-    {
-     "id": "styl3-zasada",
-     "title": "X albo przycisk, nigdy oba",
-     "text": "Przeglądanie: sam X. Wiadomość: sam przycisk. Pytanie: Anuluj i działanie.",
-     "media": [
-      {
-       "kind": "img",
-       "src": "/.tmp/przeglad/media/styl/v3-okna.png",
-       "label": "Trzy rodzaje okien"
-      }
-     ],
-     "options": [
-      "Tak",
-      "Są uwagi (opisz niżej)"
-     ]
-    },
-    {
-     "id": "styl3-przyciski",
-     "title": "Przyciski bez medalionu",
-     "text": "",
-     "media": [
-      {
-       "kind": "img",
-       "src": "/.tmp/przeglad/media/styl/v3-przyciski.png",
-       "label": "P1 i P2"
-      }
-     ],
-     "options": [
-      "P1: gładkie końce (propozycja Claude'a)",
-      "P2: złote ćwieki",
-      "Żadne (opisz niżej)"
-     ]
-    }
-   ]
-  },
-  {
    "title": "Nowe w 3.14.0 (26.12)",
    "items": [
     {

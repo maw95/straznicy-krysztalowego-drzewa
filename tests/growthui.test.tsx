@@ -15,7 +15,7 @@ describe('hero growth: what the player is told', () => {
   it('a skill card shows its rank and, for a raise, says so', () => {
     const { container } = render(<SkillCard faction="dawn" skill="might" rank={2} raise />);
     expect(container.textContent).toContain('Moc Świtu II');
-    expect(container.textContent).toContain('Rozwinięcie: stopień II');
+    expect(container.textContent).toContain('Stopień I → II');
     // Stats are icons now ("+2" and the sword symbol), not the letter.
     expect(container.textContent).toContain('+2');
     expect(container.querySelector('[aria-label="Atak"]')).not.toBeNull();

@@ -1,0 +1,54 @@
+/* The common parts of the windows (backlog 125c, accepted by the author 27.12.2026). Two windows: the ornate golden frame (`Frame`, .gf) for the important ones,
+   the torn parchment (.sheet) for what is read or chosen by reading. One family of buttons (`GameButton`, .gb): the important ones carry a medal with an icon.
+   The ribbon and the cross lie inside a window, never on its frame. A window has the cross or a closing button, never both. Loaded after styles.css, before phone.css. */
+
+/* ---- the torn parchment */
+.sheet { position: relative; isolation: isolate; color: var(--ink); --muted: #6b4a22; --label: #7a4a10; filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.65)); }
+.sheet::before { content: ''; position: absolute; inset: -14px; z-index: -1; border: 44px solid transparent; border-image: url('/assets/ui/pergamin_stary.webp') 90 fill / 44px stretch; pointer-events: none; }
+/* A plain sheet under the torn one: without it the joints of the nine slices show as thin dark lines on some screen scales. */
+.sheet::after { content: ''; position: absolute; inset: 0; z-index: -2; background: #dfc795; pointer-events: none; }
+.sheet-title { font-family: var(--title); font-size: 23px; line-height: 1.2; color: #6b1f12; }
+.sheet-window { width: min(480px, calc(94vw - 28px)); margin: 14px; padding: 24px 26px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+/* The storyteller's portrait beside a tip. */
+.teller { flex: none; width: 76px; height: 76px; border-radius: 50%; padding: 3px; background: conic-gradient(from -50deg, #f6dd92, #a87722 22%, #5d3e0c 45%, #8e6214 60%, #e2b04a 82%, #f6dd92); box-shadow: 0 0 0 1.5px #1e1204, 0 3px 5px rgba(0, 0, 0, 0.45); }
+.teller > img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+
+/* ---- the buttons: the cloth of `.prim` (it follows the faction) or the parchment of `.plate`, in one shape */
+.gb.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 3px 24px 5px; border: 0; border-radius: 21px; font-family: var(--title); font-weight: 400; font-size: 18px; line-height: 1.15; box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.42), 0 0 0 1.5px #1e1204, 0 0 0 3px #b88a35, 0 0 0 4px #1e1204, 0 5px 7px 2px rgba(0, 0, 0, 0.38); transition: filter 0.12s, transform 0.12s; }
+.gb.btn.plate { box-shadow: inset 0 0 14px rgba(120, 80, 20, 0.45), 0 0 0 1.5px #1e1204, 0 0 0 3px #b88a35, 0 0 0 4px #1e1204, 0 5px 7px 2px rgba(0, 0, 0, 0.32); }
+.gb.btn:hover:not(:disabled) { filter: brightness(1.13); }
+.gb.btn:active:not(:disabled) { transform: translateY(1px); }
+.gb.btn:disabled { opacity: 1; filter: grayscale(1) brightness(0.72); }
+.gb.has-medal { margin-left: 14px; padding-left: 48px; padding-right: 20px; }
+.gb-medal { position: absolute; left: -16px; top: 50%; width: 56px; height: 56px; margin-top: -28px; display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.55)); }
+.gb-medal::before { content: ''; position: absolute; inset: 5px; border-radius: 50%; background: radial-gradient(circle at 40% 32%, #3c4a3a, #0d1510); }
+.gb-medal::after { content: ''; position: absolute; inset: 0; background: url('/assets/ui/pierscien.webp') center / 100% no-repeat; }
+.gb-medal > img { position: relative; width: 31px; height: 31px; object-fit: contain; }
+.gb-row { display: flex; gap: 14px 20px; flex-wrap: wrap; justify-content: center; align-items: center; }
+.link-btn { background: none; border: 0; padding: 4px 0; font: 600 15px var(--body); color: inherit; opacity: 0.8; text-decoration: underline; cursor: pointer; }
+.link-btn:hover { opacity: 1; }
+
+/* ---- the cross: slender, of bone on the cloth and of onyx on parchment */
+.close-seal { --x-fill: #f3e6c4; --x-edge: #a87722; }
+.modal-body:has(> .sheet, > .gf > .gi.parch, > div > .gf > .gi.parch) > .modal-x, .parch > .close-seal, .sheet > .close-seal { --x-fill: #2e251c; --x-edge: #a87722; }
+.close-seal > svg { display: block; width: 100%; height: 100%; }
+.modal-body > .modal-x { top: 20px; right: 20px; width: 38px; height: 38px; }
+.close-seal:hover { transform: scale(1.12); }
+.modal-body:has(> .modal-x) > .gf > .gi > .rib, .modal-body:has(> .modal-x) > div > .gf > .gi > .rib { margin-left: 44px; margin-right: 44px; }
+
+/* ---- the skill cards: sheets of parchment, the whole card is the button */
+.skill-dialog { max-width: min(860px, 96vw); }
+.skill-dialog-cards { gap: 34px; padding: 14px; }
+.skill-card { background: none; box-shadow: none; border-radius: 0; padding: 16px 12px 12px; }
+.skill-card::before { inset: -12px; border-width: 34px; border-image-width: 34px; }
+button.skill-card:hover, button.skill-card:focus-visible { box-shadow: none; outline: none; filter: brightness(1.06) drop-shadow(0 0 9px rgba(243, 210, 122, 0.85)); }
+.skill-card-raise { color: #7a4a10; font-size: 14px; }
+
+/* ---- a tip of the first game */
+.tip-bubble.sheet, .training-coach.sheet { position: fixed; }
+.tip-bubble { padding: 14px 18px 12px; box-shadow: none; overflow: visible; max-height: none; }
+.tip-row { display: flex; gap: 14px; align-items: flex-start; }
+.tip-text { font-size: 17px; line-height: 1.35; }
+.tip-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 10px; }
+.training-coach.sheet { box-shadow: none; padding: 12px 18px; top: 22px; }
+.training-coach.sheet.low { top: auto; }

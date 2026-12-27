@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ButtonHTMLAttributes, type CSSProperties, type ReactNode } from 'react';
 import { TERRAIN_VARIANTS, type FactionId, type Side, type TeamId } from '../engine/data';
 import type { Tile } from '../engine/types';
 import { raceOf } from '../engine/teams';
@@ -181,6 +181,32 @@ export function Ribbon({ side, children, style }: { side?: Side | FactionId; chi
   );
 }
 
+/** A button of the common family (kit.css): the main one on the faction's cloth, a dangerous one on red, the others on parchment. An important one gets a medal with an icon (public/assets/ikony/przyciski). */
+export function GameButton({ kind = 'plain', icon, className = '', children, ...rest }: { kind?: 'main' | 'danger' | 'plain'; icon?: string } & ButtonHTMLAttributes<HTMLButtonElement>) {
+  return (
+    <button {...rest} className={`btn gb ${kind === 'plain' ? 'plate parch' : kind === 'danger' ? 'prim r' : 'prim'} ${icon ? 'has-medal' : ''} ${className}`}>
+      {icon && <i className="gb-medal" aria-hidden="true"><img src={asset(`ikony/przyciski/${icon}.webp`)} alt="" draggable={false} /></i>}
+      {children}
+    </button>
+  );
+}
+
+/** The storyteller (Żbiczka Bajdurka) who gives the tips. */
+export function Teller() {
+  return <span className="teller" aria-hidden="true"><img src={asset('cards/portraits/wildcatBajka.jpg')} alt="" /></span>;
+}
+
+/** The drawing of the cross: two slender blades with a thin gold edge; the colours come from kit.css (bone on cloth, onyx on parchment). */
+export function CloseX() {
+  const blade = 'M8.2 10.6 L10.6 8.2 L20 18.3 L29.4 8.2 L31.8 10.6 L21.7 20 L31.8 29.4 L29.4 31.8 L20 21.7 L10.6 31.8 L8.2 29.4 L18.3 20 Z';
+  return (
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <path d={blade} fill="none" stroke="#1e1204" strokeWidth="4.2" strokeLinejoin="round" />
+      <path d={blade} style={{ fill: 'var(--x-fill)', stroke: 'var(--x-edge)' }} strokeWidth="1.7" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 /** Open dialogs, newest last: Enter belongs to the one on top. */
 const openModals: object[] = [];
 
@@ -189,7 +215,7 @@ const openModals: object[] = [];
  * (`open` drives it; the last children stay on screen while it closes). Enter presses its button marked `data-enter` (confirm / close / next),
  * or closes it when it has none; typing in a text field and a focused button keep their own Enter.
  */
-export function Modal({ open, onClose, children, dim = true }: { open: boolean; onClose?: () => void; children: ReactNode; dim?: boolean }) {
+export function Modal({ open, onClose, children, dim = true, cross = true }: { open: boolean; onClose?: () => void; children: ReactNode; dim?: boolean; /** False in a window that is closed by a button of its own (a question, a message): the cross or a button, never both. */ cross?: boolean }) {
   const [shown, setShown] = useState(open);
   const body = useRef<HTMLDivElement>(null);
   const closeRef = useRef(onClose);
@@ -201,7 +227,7 @@ export function Modal({ open, onClose, children, dim = true }: { open: boolean; 
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Enter' || openModals[openModals.length - 1] !== me || e.repeat) return;
       const t = e.target as HTMLElement | null;
-      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.tagName === 'BUTTON')) return;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || (t.tagName === 'BUTTON' && body.current?.contains(t)))) return; // a button under the window (the one that opened it) keeps the focus: Enter is for the window
       const button = body.current?.querySelector<HTMLButtonElement>('button[data-enter]:not(:disabled)');
       if (button) button.click();
       else if (closeRef.current) closeRef.current();
@@ -248,10 +274,9 @@ export function Modal({ open, onClose, children, dim = true }: { open: boolean; 
     >
       <div ref={body} className="modal-body" onClick={(e) => e.stopPropagation()}>
         {/* The cross in the corner, always in sight however long the window is; a window with a cross of its own hides this one (styles.css). */}
-        {onClose && (
+        {onClose && cross && (
           <button className="close-seal modal-x" data-modal-x aria-label="Zamknij okno" title="Zamknij okno" onClick={onClose}>
-            <img src={asset('ui/zamknij.webp')} alt="" draggable={false} />
-            <i aria-hidden="true" />
+            <CloseX />
           </button>
         )}
         {open ? children : content.current}

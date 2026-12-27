@@ -78,7 +78,7 @@ export function GearDoll({ hero, size = 40, picked, onPick, row = false }: { her
 
 const ROMAN = ['', 'I', 'II', 'III'];
 
-/** One skill as a card: a big medal, the name (with its rank), what it does. A button when `onChoose` is given. */
+/** One skill as a card: a big medal, the name (with its rank), what it does. The whole card is the button when `onChoose` is given. */
 export function SkillCard({ faction, skill, rank = 1, raise = false, onChoose, width = 210 }: { faction: FactionId; skill: SkillId; rank?: number; raise?: boolean; onChoose?: (s: SkillId) => void; width?: number }) {
   const body = (
     <>
@@ -86,17 +86,16 @@ export function SkillCard({ faction, skill, rank = 1, raise = false, onChoose, w
         <SkillIcon skill={skill} size={104} />
       </div>
       <div className="skill-card-name">{SKILL_NAMES[faction][skill]} {isBranch(skill) ? '' : ROMAN[rank]}</div>
-      {isBranch(skill) ? <div className="skill-card-raise">Rozgałęzienie: {SKILL_NAMES[faction][BRANCH_OF[skill]]}</div> : raise && <div className="skill-card-raise">Rozwinięcie: stopień {ROMAN[rank]}</div>}
+      {isBranch(skill) ? <div className="skill-card-raise">Rozgałęzienie: {SKILL_NAMES[faction][BRANCH_OF[skill]]}</div> : <div className="skill-card-raise">{raise ? `Stopień ${ROMAN[rank - 1]} → ${ROMAN[rank]}` : 'Nowa'}</div>}
       <div className="skill-card-text"><RuleText text={skillText(skill, rank)} /></div>
-      {onChoose && <div className="skill-card-pick">Wybierz</div>}
     </>
   );
   return onChoose ? (
-    <button className="skill-card" data-skill={skill} style={{ width }} onClick={() => onChoose(skill)}>
+    <button className="skill-card sheet" data-skill={skill} style={{ width }} onClick={() => onChoose(skill)}>
       {body}
     </button>
   ) : (
-    <div className="skill-card" style={{ width }}>
+    <div className="skill-card sheet" style={{ width }}>
       {body}
     </div>
   );
@@ -327,7 +326,7 @@ export function ArtifactFound({ event, faction }: { event: Extract<LogEvent, { t
   if (!art) return null;
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, maxWidth: 'min(460px, 92vw)', textAlign: 'center' }}>
-      <div className="skill-card" style={{ width: 240, cursor: 'default' }}>
+      <div className="skill-card sheet" style={{ width: 240, cursor: 'default' }}>
         <div className="skill-card-art">
           <ArtifactMedal art={art} size={100} />
         </div>

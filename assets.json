@@ -15213,21 +15213,44 @@
         "public/assets/ikony/przyciski/helm.webp",
         "public/assets/ikony/przyciski/kowadlo.webp",
         "public/assets/ikony/przyciski/puchar.webp",
-        "public/assets/ikony/przyciski/sowa.webp",
+        "public/assets/ikony/przyciski/automat.webp",
         "public/assets/ikony/przyciski/pioro.webp",
         "public/assets/ikony/przyciski/feniks.webp",
         "public/assets/ikony/przyciski/usun.webp",
         "public/assets/ikony/przyciski/odlamek.webp"
       ],
-      "typ": "36 ikon przycisków i pasków (trzy arkusze 4 × 3, cięte scripts/assets/ikony_przyciskow.py)",
+      "typ": "36 ikon przycisków i pasków (trzy arkusze 4 × 3 i jeden 2 × 1 z automatem i feniksem, cięte scripts/assets/ikony_przyciskow.py)",
       "prompt": "A sheet of twelve hand-painted fantasy strategy game interface icons in an even grid of 4 columns x 3 rows, one object centred in each cell with wide empty space: (12 przedmiotów, nazwy jak pliki). Painted look, warm light from the upper left, soft shading, three-quarter view, rich colours with vivid accents, clear silhouettes readable at small size. Bare objects: no frame, no circle, no outline, no text. Transparent background.",
       "scenario_asset": [
         "asset_CDDVGzstooeg5uhZ9UgHkEro",
         "asset_rRgVAj9NVXwJ42rYFNr1ZcTd",
-        "asset_6Rff95trJCVe9AG8p2KAL1Nj"
+        "asset_6Rff95trJCVe9AG8p2KAL1Nj",
+        "asset_Cx6nXdfh4SoHD1xVEaDgbFZg"
       ],
       "narzedzie": "Scenario (plan płatny)",
       "model": "GPT Image 2.5 Flare, jakość medium, przezroczyste tło",
+      "data": "2026-12-27",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+    },
+    {
+      "id": "ui/pergamin_stary",
+      "pliki": [
+        "public/assets/ui/pergamin_stary.webp"
+      ],
+      "typ": "stary pergamin z postrzępionym brzegiem (okna do czytania, karty umiejętności)",
+      "narzedzie": "scripts/assets/pergamin_stary.py z grafiki ui/parchment.jpg (lokalnie, bez AI)",
+      "data": "2026-12-27",
+      "ai": false,
+      "licencja": "własne"
+    },
+    {
+      "id": "ui/pierscien",
+      "pliki": [
+        "public/assets/ui/pierscien.webp"
+      ],
+      "typ": "rzeźbiona obwódka medalionu przycisku, wycięta z ui/wyjscie.webp",
+      "narzedzie": "scripts/assets/pierscien_przycisku.py z grafiki ui/wyjscie.webp",
       "data": "2026-12-27",
       "ai": true,
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"

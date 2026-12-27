@@ -10,7 +10,13 @@
   .rib-text, .rib-text.long { font-size: 16px; margin-top: -4px; }
   .close-seal { width: 40px; height: 40px; top: 2px; right: 2px; }
   /* A window longer than the screen scrolls under its cross. */
-  .modal-body > .modal-x { position: sticky; display: block; margin: 0 2px -40px auto; }
+  .modal-body > .modal-x { position: sticky; display: block; top: 8px; width: 38px; height: 38px; margin: 0 10px -38px auto; }
+  /* The buttons of the common family: a finger's height, smaller letters. */
+  .gb.btn { font-size: 15px; padding-left: 16px; padding-right: 16px; }
+  .gb.has-medal { padding-left: 38px; margin-left: 12px; }
+  .gb-medal { width: 48px; height: 48px; margin-top: -24px; left: -14px; }
+  .gb-medal > img { width: 26px; height: 26px; }
+  .sheet-window { padding: 14px 18px; gap: 12px; }
   /* The keys of a keyboard mean nothing here. */
   .key-hints { display: none; }
   /* The menu scrolls: its corner buttons go with the page instead of lying on the cards; they are on the first page (the music and the language also in the options). */
@@ -48,18 +54,21 @@
   .skill-dialog-hero .xpbar-text { font-size: 13px; }
   .skill-dialog-why { min-width: 38px; }
   .skill-dialog-rules { font-size: 13px; line-height: 1.25; max-width: 96%; }
-  .skill-dialog-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 230px)); gap: 10px; width: 100%; }
-  .skill-dialog .skill-card { width: auto !important; display: grid; grid-template-columns: 48px minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; column-gap: 8px; row-gap: 3px; align-items: center; padding: 8px 9px; border-radius: 10px; }
+  .skill-dialog-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 215px)); justify-content: center; gap: 26px; width: 100%; padding: 14px; }
+  .skill-dialog .skill-card { width: auto !important; display: grid; grid-template-columns: 48px minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; column-gap: 8px; row-gap: 3px; align-items: center; padding: 5px 4px; border-radius: 0; }
   .skill-dialog .skill-card-art { grid-row: 1 / span 2; padding: 0; }
   .skill-dialog .skill-card-art img { width: 48px; height: 48px; }
   .skill-dialog .skill-card-name { grid-column: 2; font-size: 16px; text-align: left; }
   .skill-dialog .skill-card-raise { grid-column: 2; font-size: 12px; text-align: left; }
   .skill-dialog .skill-card-text { grid-column: 1 / -1; grid-row: 3; align-self: start; font-size: 14px; line-height: 1.25; min-height: 0; }
-  .skill-dialog .skill-card-pick { grid-column: 1 / -1; grid-row: 4; justify-self: center; margin-top: 2px; font-size: 14px; }
   .skill-dialog-note { display: none; }
 
   /* A tip lies low and small: the map stays in sight above it. */
-  .tip-bubble { bottom: 50px; max-height: calc(100dvh - 60px); padding: 7px 12px; width: min(480px, 92vw); }
+  .tip-bubble { bottom: 56px; padding: 5px 10px; width: min(500px, 88vw); }
+  .tip-text { font-size: 15px; line-height: 1.25; max-height: calc(100dvh - 190px); overflow-y: auto; }
+  .tip-foot { margin-top: 4px; }
+  .teller { width: 52px; height: 52px; }
+  .sheet-title { font-size: 18px; }
 
   /* The menus: a card is a row (picture, name, text), two cards side by side. */
   .screen.setup-screen { padding: 8px 10px 10px !important; }

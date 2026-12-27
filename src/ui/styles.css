@@ -831,7 +831,6 @@ button.skill-card:hover, button.skill-card:focus-visible { transform: translateY
 .skill-card-text { font-size: 16px; line-height: 1.3; min-height: 3.9em; }
 .skill-card-raise { font-size: 13px; color: var(--accent, #c9a14a); font-weight: 700; }
 .skill-rank { position: absolute; right: -2px; bottom: -2px; font-size: 11px; font-weight: 800; background: rgba(0,0,0,.75); color: #f2d98b; border-radius: 6px; padding: 0 4px; line-height: 14px; }
-.skill-card-pick { margin-top: 4px; padding: 3px 18px; border-radius: 8px; font-weight: 800; color: #F6EAD0; background: linear-gradient(180deg, #2E8A3A, #14501E); box-shadow: 0 0 0 1.5px #1E1204; }
 /* The level-up window: hero, experience and "?" in one line, then the cards. */
 .skill-dialog { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: min(720px, 94vw); }
 .skill-dialog-hero { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; font-size: 18px; }
@@ -1253,8 +1252,6 @@ img[src*='_walls']:not(.settlement-pic) { object-fit: cover !important; border-r
 
 /* The cross that closes a window (in its top corner): painted gold, no disc behind it; the gem in its socket takes the colour of the corner sapphires. */
 .close-seal { position: absolute; top: 4px; right: 6px; z-index: 3; width: 44px; height: 44px; padding: 4px; border: 0; background: none; cursor: pointer; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.75)); transition: transform 0.15s, filter 0.15s; }
-.close-seal > img { display: block; width: 100%; height: 100%; }
-.close-seal > i { position: absolute; left: 50%; top: 50%; width: 15%; height: 15%; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--gem-light, #EEF6FF), var(--gem-mid, #4C9BFF) 45%, var(--gem-dark, #123F86)); }
 .close-seal:hover { transform: scale(1.12) rotate(90deg); filter: drop-shadow(0 0 6px rgba(243, 210, 122, 0.8)) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.7)); }
 .close-seal:active { transform: scale(0.94); }
 /* The windows' common cross (Modal): not where the window paints its own, nor in the full-screen town (its door is the way out). */

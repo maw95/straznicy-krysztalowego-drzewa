@@ -1,7 +1,7 @@
 // The treasure icon with the number of treasures the faction holds and a small caption; opens the treasure chest window (map and battle).
 
 import { useEffect, useState, type ReactNode } from 'react';
-import { asset } from './common';
+import { asset, CloseX } from './common';
 import { hoverCard } from './hover';
 
 /** The frames of the chest are fetched and decoded when the treasure button shows up, so the first opening does not stutter. */
@@ -40,12 +40,11 @@ export function useEscapeClose(onClose: () => void) {
   }, [onClose]);
 }
 
-/** The close button of every window: a painted gold cross with a gem of the faction's colour in the middle (as the corners of the frames have). */
+/** The close button of every window: the common slender cross (CloseX). */
 export function CloseSeal({ onClose, label = 'Zamknij' }: { onClose: () => void; label?: string }) {
   return (
     <button className="close-seal" data-enter data-modal-close aria-label={label} title={label} onClick={onClose}>
-      <img src={asset('ui/zamknij.webp')} alt="" draggable={false} />
-      <i aria-hidden="true" />
+      <CloseX />
     </button>
   );
 }
