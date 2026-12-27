@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Okładka: druga łapa Złotego Smoka ma wyraźne szpony, Gryf ma orle łapy z policzalnymi pazurami, dłoń Cyklopa nie jest już kanciasta, Hydra ma jedną porządną łapę i ogon zamiast zniekształconej kończyny, a ręka Goblina Szamana ma właściwą długość.
 - Okładka: poprawione dłonie i łapy. Niedźwiedź ma po pięć pazurów i normalne oczy, Złoty Smok wyraźne szpony, Wilkołak po pięć palców, dłonie Elfa Druida i Nimfy są naturalne, a Gryf nie ma już zębów.
 - Nazwy czarów i zestawów artefaktów też mają ozdobne pismo Eagle Lake: w księdze czarów, na mapie, w osadzie, w karcie bohatera i w zasadach.
 - Nazwy artefaktów, skarbów, zdolności i umiejętności bohaterów są teraz napisane ozdobnym pismem Eagle Lake, tak jak tytuły: na kartach, w skrzyni, w bitwie, w karcie bohatera, na targu i w zasadach.

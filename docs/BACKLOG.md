@@ -404,5 +404,7 @@ Wpisy autora z 17.11 (wieczór):
 
 **Wydatki 27.12 (uwagi autora: dłonie, łapy, oczy i dziób na okładce):** GPT Image 2.5 Flare `medium`, pięć wycinków, 20 CU, w tym jedna powtórka za 4 CU (niedźwiedź dostał po sześć pazurów, a wilkołak cztery). Nauka: przy dłoniach i łapach trzeba policzyć palce w powiększeniu; kilka małych miejsc można ułożyć obok siebie na jednym obrazku i zapłacić raz.
 
+**Wydatki 27.12 (druga lista uwag: smok, gryf, cyklop, hydra, szaman):** GPT Image 2.5 Flare `medium`, cztery wycinki po 4 CU, 16 CU, w tym jedna powtórka (cyklop dostał tylko trzy palce i kciuk).
+
 Kafle obiektów Hordy (12, GPT Image 2.5 Flare `low`, 2 CU): 24 CU, bez powtórek (agent Sonnet).
 Motyl Korzenny (karta, sprite, klipy lotu, ataku i śmierci; agent Sonnet): 43 CU, bez powtórek. Razem 18.12: 103 CU.
