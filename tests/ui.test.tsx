@@ -14,8 +14,8 @@ import { LEGENDS } from '../src/engine/kingdom';
 import { UNITS } from '../src/engine/data';
 import { button, byText, clearDialogs, click, newGame, pick, setupUiTests } from './helpers/ui';
 
-/** A difficulty button of the wizard (not one of a bot's level icons at the seats, which carry the same names). */
-const wizardLevel = (c: ParentNode, label: string) => [...c.querySelectorAll('button')].find((b) => !b.closest('.bot-levels') && (b.querySelector('.opt-card-title')?.textContent === label || b.textContent?.trim() === label));
+/** A button of the wizard by its label. */
+const wizardLevel = (c: ParentNode, label: string) => [...c.querySelectorAll('button')].find((b) => (b.querySelector('.opt-card-title')?.textContent === label || b.textContent?.trim() === label));
 
 setupUiTests();
 
@@ -84,7 +84,7 @@ describe('setup screen simplifications', () => {
     expect(tip('Gigantyczna')).toContain('24 rzędów');
     expect(btn('Najmniejsza')).toBeUndefined();
     expect(btn('Dodatkowy bohater Hordy')).toBeUndefined();
-    // A Potyczka asks no difficulty in the wizard: the goal page leads to the seats, where each bot has its level (backlog 94).
+    // The goal page leads to the seats (the difficulty was on the map page).
     await click(container, 'Dalej →');
     await click(container, 'Kryształy do Drzewa', 'Rozpocznij grę');
     const game = (window as any).__game;
@@ -93,18 +93,23 @@ describe('setup screen simplifications', () => {
     expect(Object.values(game.items).map((i: any) => i.kind)).toEqual(['resurrection', 'resurrection']);
   });
 
-  it('sets up the levels: one player plays against the Horde bot, Spacer plays duels without abilities, Łatwy is the full game', async () => {
+  it('sets up the levels: one player plays against the Horde bot, Spacer plays duels without abilities, Sielanka is the full game', async () => {
     window.history.replaceState(null, '', '/');
     const { container } = render(<StrictMode><App /></StrictMode>);
-    // The difficulty is chosen at each bot of the seats page (backlog 94), Normalny by default.
-    const botLevel = async (doc: HTMLElement, value: string) => {
-      const group = doc.querySelector('[role="radiogroup"][aria-label="Poziom bota"]') as HTMLElement;
-      expect(group.querySelector('[aria-checked="true"]')?.getAttribute('data-level')).toBe('normal');
-      await act(async () => fireEvent.click(group.querySelector(`[data-level="${value}"]`)!));
+    // One difficulty for all the bots, on the map page; Równy bój by default.
+    const level = async (doc: HTMLElement, value: string) => {
+      const box = doc.querySelector('[data-difficulty]') as HTMLElement;
+      expect(box.getAttribute('data-difficulty')).toBe('normal');
+      await act(async () => fireEvent.click(box.querySelector(`[data-level="${value}"]`)!));
     };
-    await newGame(container, 'Potyczka', 'Przygoda', 'Dalej →');
+    await newGame(container, 'Potyczka', 'Przygoda');
+    expect(['Sielanka', 'Równy bój', 'Wyzwanie', 'Udręka', 'Piekło'].filter((l) => !wizardLevel(container, l))).toEqual([]);
     expect(wizardLevel(container, 'Trudny')).toBeUndefined();
-    await botLevel(container, 'hard');
+    await level(container, 'hard');
+    await click(container, 'Dalej →');
+    // The seats only show it: no choice at each bot.
+    expect(container.querySelector('.difficulty-line')?.textContent).toContain('Wyzwanie');
+    expect(container.querySelector('[data-level]')).toBeNull();
     await click(container, 'Rozpocznij grę');
     let game = (window as any).__game;
     expect(game.setup.mode).toBe('pvp');
@@ -113,16 +118,18 @@ describe('setup screen simplifications', () => {
     expect(game.rules.computerGold).toBeUndefined();
     cleanup();
     const vh = render(<StrictMode><App /></StrictMode>).container;
-    await newGame(vh, 'Potyczka', 'Przygoda', 'Dalej →');
-    await botLevel(vh, 'veryHard');
+    await newGame(vh, 'Potyczka', 'Przygoda');
+    await level(vh, 'hell');
+    await click(vh, 'Dalej →');
     await click(vh, 'Rozpocznij grę');
     game = (window as any).__game;
     expect(game.rules.computerGold).toBeGreaterThan(1);
-    expect(game.players[1].botLevel).toBe('veryHard');
+    expect(game.players[1].botLevel).toBe('hell');
     cleanup();
     const second = render(<StrictMode><App /></StrictMode>).container;
-    await newGame(second, 'Potyczka', 'Przygoda', 'Dalej →');
-    await botLevel(second, 'kids');
+    await newGame(second, 'Potyczka', 'Przygoda');
+    await level(second, 'kids');
+    await click(second, 'Dalej →');
     await click(second, 'Rozpocznij grę');
     game = (window as any).__game;
     expect(game.setup.battleMode).toBe('arena');
@@ -132,7 +139,7 @@ describe('setup screen simplifications', () => {
     cleanup();
     const third = render(<StrictMode><App /></StrictMode>).container;
     await newGame(third, 'Potyczka', 'Spacer', 'Dalej →');
-    expect(wizardLevel(third, 'Łatwy')).toBeUndefined();
+    expect(wizardLevel(third, 'Sielanka')).toBeUndefined();
     await click(third, 'Rozpocznij grę');
     game = (window as any).__game;
     expect(game.setup.battleMode).toBe('board');
@@ -214,10 +221,11 @@ describe('win rate and points', () => {
   it('scores a win by map length × measured difficulty, 30 at most', () => {
     expect(['zero', 'normal', 'hard'].map((l) => pointsFor(coop(1, 'veryLong', l as never), l as never, 'dawn'))).toEqual([13, 17, 30]);
     expect(pointsFor(coop(1, 'short', 'zero'), 'zero', 'dawn')).toBe(3);
-    // Bardzo trudny: 1.5 times the hard level's points on every map (capped at MAX_POINTS).
+    // Udręka: 1.5 times the hard level's points on every map, Piekło twice (capped at MAX_POINTS).
     for (const size of ['short', 'long', 'veryLong'] as const) {
       const hard = pointsFor(coop(1, size, 'hard'), 'hard', 'dawn');
       expect(pointsFor(coop(1, size, 'hard'), 'veryHard', 'dawn')).toBe(Math.min(40, Math.round(hard * 1.5)));
+      expect(pointsFor(coop(1, size, 'hard'), 'hell', 'dawn')).toBe(Math.min(40, hard * 2));
     }
     // PvP: the Horde's difficulty is 11 minus Przymierze's.
     const pvp = { ...coop(1, 'short', 'normal'), mode: 'pvp' as const, seats: [seat('dawn', 'human', 'goldDragon'), seat('horde', 'bot', 'blackDragon')] };

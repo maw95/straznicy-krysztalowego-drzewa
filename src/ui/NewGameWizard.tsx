@@ -3,7 +3,8 @@
 // planszowa" link); a wizard opened without them (a table online started from its menu) asks for the mode first. Single choices (level, mode) move on by
 // themselves; the pages with several settings have "Dalej →". It ends with a `TableConfig` (the same shape the online tables use).
 
-import { LevelIcon, type LevelIconKind } from './LevelIcons';
+import { DifficultyPicker } from './DifficultyPicker';
+import { LEVEL_ANIMAL, LevelIcon } from './LevelIcons';
 import { useEffect, useState } from 'react';
 import { BOARD_MAP_SIZES, DIGITAL_MAP_SIZES, MAP_SIZE_ORDER, mapSizeName, sizeCode, type MapSize } from '../engine/data';
 import { PLAYER_MAP_ID, readyMaps } from '../engine/customMaps';
@@ -15,12 +16,12 @@ import { SCENARIO_BY_ID, scenariosFor } from '../engine/scenarios';
 import { ScenarioPicker } from './ScenarioPicker';
 import { PlayerMapPicker } from './PlayerMapPicker';
 import { listMaps } from './playerMapStore';
-import type { Level, MapShape, Mode, ObjectiveId } from '../engine/types';
+import type { BotLevel, Level, MapShape, Mode, ObjectiveId } from '../engine/types';
 import type { TableConfig } from '../online/api';
 import { asset, Frame, Reveal, Ribbon } from './common';
 import { withTransition } from './motion';
 import { CoopSwitchRows, CustomSwitchRows } from './CustomSwitchRows';
-import { DIGITAL_LEVEL_TIPS, ARENA_HINT, ARENA_LEVEL_TIPS, BOARD_LEVELS, CentredChoice, chip, defaultHeroes, LEVEL_HINT, LEVEL_TIPS, LEVELS, mapTip, Row, ShapeIcon, SHAPE_NAMES, SHAPE_TIPS, Tip, TIPS } from './setupShared';
+import { DIGITAL_LEVEL_TIPS, ARENA_HINT, ARENA_LEVEL_TIPS, BOARD_LEVELS, CentredChoice, chip, defaultHeroes, LEVEL_HINT, LEVEL_TIPS, LEVELS, mapTip, Row, ShapeIcon, SHAPE_NAMES, SHAPE_TIPS, tableBotLevel, Tip, TIPS } from './setupShared';
 
 export const EDITION_KEY = 'skd-edition';
 /** The edition picked last time in this browser: digital unless the board edition was chosen. */
@@ -41,7 +42,10 @@ interface Draft {
   customMapId: string;
   noHorde: boolean;
   mapSize: MapSize;
+  /** The rules' level (level 0, or the difficulty where the wizard asks it on the players page: the arena, coop, the board edition). */
   level: Level;
+  /** The digital Potyczka: the difficulty of all the bots, chosen on the map page. */
+  botLevel: BotLevel;
   count: number;
   /** Arena: 3 on 3 (quick) or 6 on 6 (full; offline only). */
   arenaSize: 3 | 6;
@@ -64,6 +68,7 @@ function draftOf(t: TableConfig): Draft {
     noHorde: t.noHorde === true,
     mapSize: t.mapSize,
     level: t.level,
+    botLevel: tableBotLevel(t),
     count: t.seats.length,
     arenaSize: t.arenaSize === 6 ? 6 : 3,
     custom: t.tier === 'custom' && t.rules && t.battleMode ? { growth: t.growth === true, layer: t.layer ?? 'none', battleMode: t.battleMode, rules: t.rules } : null,
@@ -74,7 +79,7 @@ function draftOf(t: TableConfig): Draft {
 
 const READY_MAPS = readyMaps;
 
-/** The digital rivalry (Potyczka): the difficulty is chosen at each bot on the seats page (backlog 94), so the wizard asks none. */
+/** The digital rivalry (Potyczka): the difficulty belongs to the bots (backlog 94), one choice for all of them on the map page. */
 const levelsAtBots = (d: Pick<Draft, 'digital' | 'mode'>) => d.digital && d.mode === 'pvp';
 
 /** The goal the game will be played for (Spacer and Przygoda: the crystals). */
@@ -128,9 +133,6 @@ function Card({ img, title, text, on, onClick, disabled, wide, badge, note, reco
   );
 }
 
-/** The animal that shows how hard a difficulty level is: a rabbit, a wolf, a bear, a dragon (one-colour SVG icons, see LevelIcons.tsx). */
-const LEVEL_ANIMAL: Record<string, LevelIconKind> = { zero: 'rabbit', kids: 'rabbit', normal: 'wolf', hard: 'bear', veryHard: 'dragon' };
-
 const pic = (src: string) => <img src={src} alt="" />;
 
 /** The goal that shows a level best, for whoever does not know which one to take (audit of 23.12, G6). */
@@ -167,6 +169,7 @@ export function NewGameWizard({ online, onBack, onFinish, links, initial, mode: 
     noHorde: false,
     mapSize: (fixedDigital ?? true) ? 'medium' : 'short',
     level: 'normal',
+    botLevel: 'normal',
     count: 1,
     arenaSize: 3,
     custom: null,
@@ -266,7 +269,7 @@ export function NewGameWizard({ online, onBack, onFinish, links, initial, mode: 
     const sc = readyScenario(dd) ? SCENARIO_BY_ID[dd.scenario!] : undefined;
     if (sc) {
       try { localStorage.setItem(EDITION_KEY, 'digital'); } catch { /* private mode */ }
-      return onFinish({ mode: dd.mode, digital: true, tier: sc.tier, objective: sc.objective, shape: 'custom', customMapId: sc.mapId, mapSize: sc.mapSize, level: sc.level === 'zero' ? 'zero' : 'normal', scenario: sc.id, seats: defaultHeroes(dd.mode, dd.count).map((seat) => ({ ...seat, bot: false })) });
+      return onFinish({ mode: dd.mode, digital: true, tier: sc.tier, objective: sc.objective, shape: 'custom', customMapId: sc.mapId, mapSize: sc.mapSize, level: sc.level === 'zero' ? 'zero' : 'normal', scenario: sc.id, botLevel: dd.botLevel, seats: defaultHeroes(dd.mode, dd.count).map((seat) => ({ ...seat, bot: false })) });
     }
     const tier: Tier = !dd.digital || dd.mode === 'arena' ? 'adventure' : dd.tier;
     const own = ownMap(dd) ? dd.myMap! : null;
@@ -281,6 +284,7 @@ export function NewGameWizard({ online, onBack, onFinish, links, initial, mode: 
       mapSize: own ? sizeOfMap(own) : dd.mapSize,
       // A Potyczka plays the rules of its complexity level (level 0's or Normal's); the bots have their levels.
       level: levelsAtBots(dd) ? (dd.level === 'zero' ? 'zero' : 'normal') : dd.level,
+      ...(levelsAtBots(dd) ? { botLevel: dd.botLevel } : {}),
       ...(dd.mode === 'arena' && dd.arenaSize === 6 ? { arenaSize: 6 as const } : {}),
       ...(tier === 'custom' && custom ? { growth: custom.growth, layer: custom.layer, battleMode: custom.battleMode, rules: custom.rules } : {}),
       // Online every seat waits for a player, except the arena's opponent.
@@ -299,7 +303,7 @@ export function NewGameWizard({ online, onBack, onFinish, links, initial, mode: 
   return (
     <Frame crest className="wizard-frame" style={{ width: 'min(1100px, 96vw)', position: 'relative' }} innerClass="slate scroll" innerStyle={{ padding: '18px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}>
       {links}
-      <Ribbon style={{ width: 'min(520px, 90vw)', alignSelf: 'center' }}>{page === 'map' && !fullMap && !scenarioOffer && !ownOffer ? 'Jak duża mapa?' : page === 'players' && !online && !arena ? 'Trudność' : TITLES[page]}</Ribbon>
+      <Ribbon style={{ width: 'min(520px, 90vw)', alignSelf: 'center' }}>{page === 'map' && !fullMap && !scenarioOffer && !ownOffer ? 'Jak duża mapa?' : page === 'map' && levelsAtBots(d) ? 'Mapa i trudność' : page === 'players' && online && levelsAtBots(d) ? 'Ilu graczy?' : page === 'players' && !online && !arena ? 'Trudność' : TITLES[page]}</Ribbon>
       <div style={{ fontSize: 14, color: 'var(--muted)', textAlign: 'center', marginTop: -6 }}>
         {page === 'tier' && !picked.tier ? 'Krok 1' : `Krok ${at + 1} z ${pages.length}`}{d.digital ? '' : ' · wersja planszowa'}{online ? ' · stół online' : ''}
       </div>
@@ -402,6 +406,7 @@ export function NewGameWizard({ online, onBack, onFinish, links, initial, mode: 
             </CentredChoice>
             </Reveal>
           )}
+          {levelsAtBots(d) && <DifficultyPicker value={d.botLevel} onChange={(botLevel) => patch({ botLevel })} />}
         </div>
       )}
 
@@ -434,14 +439,13 @@ export function NewGameWizard({ online, onBack, onFinish, links, initial, mode: 
             {(arena || d.digital ? LEVELS : BOARD_LEVELS).filter(([l]) => l !== 'custom' && (l !== 'hard' || d.mode !== 'pvp' || d.digital)).map(([l, label]) => (
               <Tip key={l} text={arena ? ARENA_LEVEL_TIPS[l as Level] : (d.digital && DIGITAL_LEVEL_TIPS[l]) || LEVEL_TIPS[l]}>
                 <button className={`${chip(d.level === l)} size-btn level-btn`} aria-pressed={d.level === l} data-level={l} onClick={() => patch({ level: l as Level, custom: null })}>
-                  {LEVEL_ANIMAL[l as string] && <span className="level-btn-icon"><LevelIcon kind={LEVEL_ANIMAL[l as string]} size="100%" /></span>}
+                  {l !== 'custom' && <span className="level-btn-icon"><LevelIcon kind={LEVEL_ANIMAL[l]} size="100%" /></span>}
                   <span>{label}</span>
                 </button>
               </Tip>
             ))}
           </Row>
           )}
-          {levelsAtBots(d) && <div style={{ fontSize: 15, color: 'var(--muted)', textAlign: 'center' }}>Poziom trudności wybierzesz przy każdym bocie, przy stole.</div>}
           {!arena && !levelsAtBots(d) && <div style={{ fontSize: 15, color: 'var(--muted)', marginTop: -4, textAlign: 'center' }}>{(d.digital && DIGITAL_LEVEL_TIPS[d.level]) || LEVEL_HINT[d.level]}</div>}
           {d.tier === 'custom' && d.custom && d.mode === 'coop' && !arena && <CoopSwitchRows rules={d.custom.rules} onRules={(r) => patch({ custom: { ...d.custom!, rules: { ...d.custom!.rules, ...r } } })} />}
         </div>

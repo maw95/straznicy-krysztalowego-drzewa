@@ -1,5 +1,5 @@
 // Difficulty of the bots (backlog 94): a Normal bot stands in for the person (the author's assumption of 26.11: a person plays about as well as a Normal bot) and plays one bot of each level, half of the games on each side so the
-// sides' differences cancel out. Prints the stand-in's wins (draws count a half) against the bands: Easy 65-85, Normal 45-65, Hard 30-45, Very hard 15-30.
+// sides' differences cancel out. Prints the stand-in's wins (draws count a half) against the bands: Easy 65-85, Normal 45-65, Hard 30-45, Very hard 15-30, Hell 5-15.
 // Usage: npx tsx scripts/sim/botLevels.ts [games per cell = 60] [goals = control,boss,artifact] [maps = short,medium] [tiers = expedition]
 //   tiers (comma separated, the complexity levels): adventure (no growth), expedition (growth), kingdom, economy, realm, empire. A goal a tier does
 //   not have is left out (conquest from economy, relic only at empire). Example: npx tsx scripts/sim/botLevels.ts 60 control,conquest,relic medium realm,empire
@@ -15,16 +15,18 @@ import { createGame, applyActionInPlace } from '../../src/engine/game';
 import { FACTION_HEROES, type MapSize } from '../../src/engine/data';
 import { Rng } from '../../src/engine/rng';
 import { BOT_SLIPS, BOT_SLIPS_BY_TIER } from '../../src/engine/ai/slips';
-import { levelSettings, type BotLevel, type ObjectiveId, type SetupOptions } from '../../src/engine/types';
+import { BOT_LEVEL_NAMES, BOT_LEVELS, COMPUTER_HANDICAP, levelSettings, type BotLevel, type ObjectiveId, type SetupOptions } from '../../src/engine/types';
 
 // BOT_LEVELS=hard,veryHard measures only those levels (quicker tuning of one band).
-const LEVELS: BotLevel[] = (['kids', 'normal', 'hard', 'veryHard'] as BotLevel[]).filter((l) => !process.env.BOT_LEVELS || process.env.BOT_LEVELS.split(',').includes(l));
+const LEVELS: BotLevel[] = BOT_LEVELS.filter((l) => !process.env.BOT_LEVELS || process.env.BOT_LEVELS.split(',').includes(l));
 const PROXY = (process.env.BOT_PROXY ?? 'normal') as BotLevel;
-if (process.env.BOT_RATES) process.env.BOT_RATES.split(',').forEach((r, i) => (BOT_SLIPS[(['kids', 'normal', 'hard', 'veryHard'] as BotLevel[])[i]] = Number(r)));
+if (process.env.BOT_RATES) process.env.BOT_RATES.split(',').forEach((r, i) => (BOT_SLIPS[BOT_LEVELS[i]] = Number(r)));
 // BOT_TIER_RATES='{"realm":{"kids":0.5}}': other rates of one complexity level (BOT_SLIPS_BY_TIER).
 if (process.env.BOT_TIER_RATES) for (const [t, r] of Object.entries(JSON.parse(process.env.BOT_TIER_RATES))) BOT_SLIPS_BY_TIER[t] = r as Partial<Record<BotLevel, number>>;
-const BANDS: Record<BotLevel, [number, number]> = { kids: [65, 85], normal: [45, 65], hard: [30, 45], veryHard: [15, 30] };
-const NAMES: Record<BotLevel, string> = { kids: 'Łatwy', normal: 'Normalny', hard: 'Trudny', veryHard: 'B. trudny' };
+// BOT_HANDICAP='{"gold":2,"treasures":3}': other advantages of Piekło without editing the engine.
+if (process.env.BOT_HANDICAP) Object.assign(COMPUTER_HANDICAP.hell, JSON.parse(process.env.BOT_HANDICAP));
+const BANDS: Record<BotLevel, [number, number]> = { kids: [65, 85], normal: [45, 65], hard: [30, 45], veryHard: [15, 30], hell: [5, 15] };
+const NAMES = BOT_LEVEL_NAMES;
 
 /** The complexity levels of the digital game, from the simplest; each adds its rules to the ones before it. */
 export const TIERS = ['adventure', 'expedition', 'kingdom', 'economy', 'realm', 'empire'] as const;

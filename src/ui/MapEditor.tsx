@@ -388,7 +388,7 @@ export function MapEditor({ initial, onChange, onBack, onPlay }: { initial: Play
             </div>
 
             <div className="lbl">Próba z botami</div>
-            <div className="map-note">{trial.sides > 2 ? `Boty na poziomie Normalny grają ${trial.games} partii: po jednym z każdej bazy, na zmianę.` : `Dwa boty na poziomie Normalny grają ${trial.games} partii, na zmianę po obu stronach.`}</div>
+            <div className="map-note">{trial.sides > 2 ? `Boty na poziomie Równy bój grają ${trial.games} partii: po jednym z każdej bazy, na zmianę.` : `Dwa boty na poziomie Równy bój grają ${trial.games} partii, na zmianę po obu stronach.`}</div>
             {trial.running
               ? <button className="btn plate parch btn-bar" onClick={trial.stop} data-trial-stop>Przerwij</button>
               : <button className="btn plate parch btn-bar" disabled={errors.length > 0} onClick={trial.start} data-trial-start>Rozegraj próbę</button>}

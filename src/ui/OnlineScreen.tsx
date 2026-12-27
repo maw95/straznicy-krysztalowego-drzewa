@@ -10,10 +10,10 @@ import { useOnline } from '../online/useOnline';
 import { Logo, useCoverArt } from './Logo';
 import { asset, Frame, Ribbon, GameButton } from './common';
 import { AccountDialog } from './AccountDialog';
-import { BotLevelPicker } from './BotLevelPicker';
-import { BOARD_LEVELS, choice, FactionPicks, HeroPicks, LEVELS, openFactions, ROLE_NAMES, SEAT_TINT, SeatPart, SHAPE_NAMES, Tip } from './setupShared';
+import { DifficultyPicker } from './DifficultyPicker';
+import { BOARD_LEVELS, choice, FactionPicks, HeroPicks, LEVELS, openFactions, ROLE_NAMES, SEAT_TINT, SeatPart, SHAPE_NAMES, Tip, tableBotLevel } from './setupShared';
 import { NewGameWizard } from './NewGameWizard';
-import { type Mode } from '../engine/types';
+import { BOT_LEVEL_NAMES, type BotLevel, type Mode } from '../engine/types';
 
 /** Links of the main menu that do not depend on the account. */
 export interface MenuLinks {
@@ -391,17 +391,21 @@ function tableSummary(t: TableConfig): string[] {
   parts.push(`Gracze: ${t.seats.length}`);
   if (t.digital && t.mode === 'pvp') parts.push(t.simTurns === false ? 'Tury po kolei' : 'Tury jednoczesne');
   if (t.level === 'zero' && t.digital) parts.push('Poziom I');
-  // A digital rivalry has its levels at the bots (backlog 94).
-  else if (!(t.digital && t.mode === 'pvp')) parts.push(`${t.mode === 'arena' ? 'Komputer' : 'Trudność'}: ${(t.digital ? LEVELS : BOARD_LEVELS).find(([l]) => l === t.level)?.[1] ?? t.level}`);
+  // The digital rivalry: the difficulty of its bots.
+  if (t.digital && t.mode === 'pvp') {
+    if (t.seats.some((s) => s.bot)) parts.push(`Trudność: ${BOT_LEVEL_NAMES[tableBotLevel(t)]}`);
+  } else if (!(t.level === 'zero' && t.digital)) parts.push(`${t.mode === 'arena' ? 'Komputer' : 'Trudność'}: ${(t.digital ? LEVELS : BOARD_LEVELS).find(([l]) => l === t.level)?.[1] ?? t.level}`);
   return parts;
 }
 
 function RoomLobby({ session, room, me, online }: { session: OnlineSession; room: RoomView; me: User; online: OnlineState }) {
   const owner = room.ownerId === me.id;
   const locked = room.resumed === true;
-  const table: TableConfig = { mode: room.mode, mapSize: room.mapSize, level: room.level, digital: room.digital === true, tier: room.tier ?? 'adventure', objective: room.objective ?? 'crystals', shape: room.shape ?? 'triangle', ...(room.customMapId ? { customMapId: room.customMapId } : {}), ...(room.customMap ? { customMap: room.customMap } : {}), ...(room.noHorde ? { noHorde: true } : {}), ...(room.simTurns === false ? { simTurns: false } : {}), ...(room.arenaSize === 6 ? { arenaSize: 6 as const } : {}), ...(room.tier === 'custom' ? { growth: room.growth === true, ...(room.layer ? { layer: room.layer } : {}), battleMode: room.battleMode ?? 'arena', rules: room.rules ?? defaultCustom(room.level, room.mode).rules } : {}), seats: room.seats.map(({ faction, heroId, bot, botLevel }) => ({ faction, heroId, bot, ...(bot && botLevel ? { botLevel } : {}) })) };
+  const table: TableConfig = { mode: room.mode, mapSize: room.mapSize, level: room.level, ...(room.digital && room.mode === 'pvp' ? { botLevel: tableBotLevel(room) } : {}), digital: room.digital === true, tier: room.tier ?? 'adventure', objective: room.objective ?? 'crystals', shape: room.shape ?? 'triangle', ...(room.customMapId ? { customMapId: room.customMapId } : {}), ...(room.customMap ? { customMap: room.customMap } : {}), ...(room.noHorde ? { noHorde: true } : {}), ...(room.simTurns === false ? { simTurns: false } : {}), ...(room.arenaSize === 6 ? { arenaSize: 6 as const } : {}), ...(room.tier === 'custom' ? { growth: room.growth === true, ...(room.layer ? { layer: room.layer } : {}), battleMode: room.battleMode ?? 'arena', rules: room.rules ?? defaultCustom(room.level, room.mode).rules } : {}), seats: room.seats.map(({ faction, heroId, bot, botLevel }) => ({ faction, heroId, bot, ...(bot && botLevel ? { botLevel } : {}) })) };
   const configure = (patch: Partial<TableConfig>) => session.send({ type: 'configure', table: { ...table, ...patch } });
   const updateSeat = (i: number, patch: Partial<TableConfig['seats'][number]>) => configure({ seats: table.seats.map((s, j) => (j === i ? { ...s, ...patch } : s)) });
+  /** One difficulty for all the bots; their seats carry it too (an older server knows only those). */
+  const pickLevel = (botLevel: BotLevel) => configure({ botLevel, seats: table.seats.map((s) => (s.bot ? { ...s, botLevel } : s)) });
   /** The factions a seat may take: Przymierze and Horda, and in a digital rivalry for the goals made for any number of sides all the others (the server checks the same). */
   const offered: readonly FactionId[] = (table.mode === 'pvp' && table.digital && anyFactionGoal(table.objective ?? 'crystals', table.tier ?? 'adventure')) || (table.mode === 'arena' && table.digital) ? openFactions() : (['dawn', 'horde'] as const);
   /** The goals with two roles: the role of each seat (a table of Przymierze and Horda keeps the faction as the side, any other the order of the factions; the server does the same). */
@@ -456,6 +460,7 @@ function RoomLobby({ session, room, me, online }: { session: OnlineSession; room
             </label>
           </Tip>
         )}
+        {owner && !locked && table.botLevel && room.seats.some((s) => s.bot) && <DifficultyPicker value={table.botLevel} onChange={pickLevel} />}
         <div className="section-title" style={{ marginTop: 6 }}>Miejsca przy stole</div>
         {room.seats.map((s, i) => {
           const mine = s.player?.id === me.id;
@@ -469,7 +474,7 @@ function RoomLobby({ session, room, me, online }: { session: OnlineSession; room
                 {roleGoal && (seatRoles[i] === 'dawn' || seatRoles[i] === 'horde') && <b className="lbl" data-seat-role={seatRoles[i]} style={{ minWidth: 130 }}>{ROLE_NAMES[roleGoal][seatRoles[i] as 'dawn' | 'horde']}</b>}
                 {edit ? (
                   <label className="seat-field"><span className="lbl">Kto gra</span>
-                  <select value={s.bot ? 'bot' : 'human'} aria-label="Kto gra" onChange={(e) => updateSeat(i, { bot: e.target.value === 'bot' })}>
+                  <select value={s.bot ? 'bot' : 'human'} aria-label="Kto gra" onChange={(e) => updateSeat(i, e.target.value === 'bot' ? { bot: true, ...(table.botLevel ? { botLevel: table.botLevel } : {}) } : { bot: false })}>
                     <option value="human">Człowiek</option>
                     <option value="bot">Komputer (bot)</option>
                   </select>
@@ -486,7 +491,6 @@ function RoomLobby({ session, room, me, online }: { session: OnlineSession; room
                   )}
                 </div>
               </div>
-              {s.bot && room.mode === 'pvp' && room.digital && <SeatPart title="Poziom trudności"><BotLevelPicker value={s.botLevel} seat={i} onChange={edit ? (botLevel) => updateSeat(i, { botLevel }) : undefined} /></SeatPart>}
               {pickable && (
                 <SeatPart title="Frakcja"><FactionPicks label="Frakcja" data-seat-factions={i} offered={offered} chosen={s.faction as FactionId} onPick={pickFaction} /></SeatPart>
               )}

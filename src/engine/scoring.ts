@@ -5,7 +5,7 @@
 // simulations (docs/NOTATKI_DLA_AGENTA_PLANSZOWKI.md, section 7); update them after rebalancing.
 
 import type { TeamId, MapSize } from './data';
-import { DEFAULT_RULES, type Level, type SetupOptions } from './types';
+import { BOT_LEVELS, DEFAULT_RULES, type Level, type SetupOptions } from './types';
 
 /** A preset level, or 'custom' for a setup with single options switched on. */
 export type LevelName = Level | 'custom';
@@ -20,6 +20,8 @@ interface Ratings {
   hard?: number;
   /** Difficulty "Bardzo trudny": one above the hard level (shown in the UI; the points are 1.5 times the hard level's, see pointsFor). */
   veryHard: number;
+  /** Difficulty "Piekło": two above the hard level (shown in the UI; the points are twice the hard level's). */
+  hell: number;
   /** The normal level's rating when the single options were measured: their effect is counted from it. */
   optionBase: number;
   noAbilities: number;
@@ -39,7 +41,7 @@ function table(rows: Record<MapSize, Row>): Table {
   const out = {} as Table;
   for (const size of Object.keys(rows) as MapSize[]) {
     const [normal, zero, hard, optionBase, noAbilities, elixirs, reserve, duels, dice] = rows[size];
-    out[size] = { normal, zero, kids: Math.max(1, normal - 1), hard: hard ?? undefined, veryHard: Math.min(10, (hard ?? normal) + 1), optionBase, noAbilities, elixirs, reserve, duels, dice };
+    out[size] = { normal, zero, kids: Math.max(1, normal - 1), hard: hard ?? undefined, veryHard: Math.min(10, (hard ?? normal) + 1), hell: Math.min(10, (hard ?? normal) + 2), optionBase, noAbilities, elixirs, reserve, duels, dice };
   }
   return out;
 }
@@ -133,7 +135,7 @@ export function difficultyRating(setup: SetupOptions, level: LevelName, side: Te
  * Arena: one battle (5–10 minutes) instead of a whole game with 3–5 battles, so a win against the
  * computer scores little — per hour of play no more than an ordinary game on an easy setting.
  */
-export const ARENA_POINTS: Record<Level, number> = { zero: 1, kids: 1, normal: 2, hard: 3, veryHard: 5 };
+export const ARENA_POINTS: Record<Level, number> = { zero: 1, kids: 1, normal: 2, hard: 3, veryHard: 5, hell: 6 };
 
 /** The full 6 on 6 arena takes about half as long again as the quick one (more units, an artifact and spells): a win counts half more. */
 export const ARENA6_POINTS_FACTOR = 1.5;
@@ -159,15 +161,17 @@ export const tierPointsFactor = (r: { kingdom?: boolean; economy?: boolean; real
 
 /** Points of a win on "Bardzo trudny" = the same setup's points on "Trudny" times this (rounded, capped at MAX_POINTS). */
 export const VERY_HARD_POINTS_FACTOR = 1.5;
+/** The same for "Piekło". */
+export const HELL_POINTS_FACTOR = 2;
 
 export function pointsFor(setup: SetupOptions, level: LevelName, side: TeamId): number {
   // "Własne ustawienia" score nothing: only the ready levels count for the ranking (decision of 17.11).
   if (level === 'custom') return 0;
   if (setup.mode === 'arena') return Math.min(MAX_POINTS, Math.round(ARENA_POINTS[level] * (setup.rules.arenaSize === 6 ? ARENA6_POINTS_FACTOR : 1)));
-  if (level === 'veryHard') {
-    // The hard column (the normal one where no hard level was measured) times 1.5, instead of the rating one step higher.
+  if (level === 'veryHard' || level === 'hell') {
+    // The hard column (the normal one where no hard level was measured) times the factor, instead of the rating one step higher.
     const hard = Math.min(MAX_POINTS, pointsFor(setup, 'hard', side));
-    return Math.min(MAX_POINTS, Math.max(1, Math.round(hard * VERY_HARD_POINTS_FACTOR)));
+    return Math.min(MAX_POINTS, Math.max(1, Math.round(hard * (level === 'hell' ? HELL_POINTS_FACTOR : VERY_HARD_POINTS_FACTOR))));
   }
   const raw = (BOARD_TOP_POINTS * MAP_WEIGHT[setup.mapSize] * difficultyRating(setup, level, side) * tierPointsFactor(setup.rules)) / TOP_RATING;
   return Math.min(MAX_POINTS, Math.max(1, Math.round(raw)));
@@ -184,7 +188,7 @@ export function levelOf(setup: SetupOptions): LevelName {
   const bots = setup.seats.filter((s) => s.controller === 'bot');
   const people = new Set(setup.seats.filter((s) => s.controller === 'human').map((s) => s.faction));
   const against = bots.filter((s) => !people.has(s.faction));
-  const order: LevelName[] = ['kids', 'normal', 'hard', 'veryHard'];
+  const order: readonly LevelName[] = BOT_LEVELS;
   return (against.length ? against : bots).reduce<LevelName>((top, s) => (order.indexOf(s.botLevel ?? 'normal') > order.indexOf(top) ? s.botLevel ?? 'normal' : top), bots.length ? 'kids' : 'normal');
 }
 
@@ -197,13 +201,14 @@ export function presetLevel(setup: SetupOptions): LevelName {
   // Easy and normal: as many Horde heroes as players, reinforcements in the base; hard: neither.
   const automaton = r.minEvilHeroes === DEFAULT_RULES.minEvilHeroes && Boolean(r.hordeRespawn);
   const hardAutomaton = r.minEvilHeroes === 2 && !r.hordeRespawn;
+  const above = r.hell ? 'hell' : r.veryHard ? 'veryHard' : 'hard';
   const base = r.treasures && !r.heroReplacement && r.initiativeTie === DEFAULT_RULES.initiativeTie;
   const zero = r.treasures && r.heroReplacement && r.ritual === false && r.initiativeTie === DEFAULT_RULES.initiativeTie;
   if (zero && automaton && setup.battleMode === 'board' && !r.abilities && !r.useDice && !r.extraEvilHero) return 'zero';
   if (base && setup.battleMode === 'arena' && r.abilities && !r.useDice) {
-    if (r.extraEvilHero) return setup.mode === 'coop' && hardAutomaton ? (r.veryHard ? 'veryHard' : 'hard') : 'custom';
+    if (r.extraEvilHero) return setup.mode === 'coop' && hardAutomaton ? above : 'custom';
     // Hard and Very hard at a PvP table: the bots' advantages (no extra Horde hero there).
-    if (setup.mode === 'pvp' && hardAutomaton && !r.easy) return r.veryHard ? 'veryHard' : 'hard';
+    if (setup.mode === 'pvp' && hardAutomaton && !r.easy) return above;
     if (automaton) return r.easy ? 'kids' : 'normal';
   }
   return 'custom';

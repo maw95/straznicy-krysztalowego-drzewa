@@ -4,6 +4,10 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Pięć poziomów trudności z nowymi nazwami: Sielanka (królik), Równy bój (wilk), Wyzwanie (niedźwiedź), Udręka (smok) i zupełnie nowe Piekło (diabeł). W Piekle komputer nie popełnia błędów, ma podwójne dochody, więcej skarbów i surowców na start i trzy artefakty, a wygrana daje dwa razy tyle punktów co na Wyzwaniu. Wersja planszowa zostaje przy nazwach z wydrukowanej instrukcji.":
+    "Five difficulty levels with new names: Idyll (rabbit), Fair Fight (wolf), Challenge (bear), Torment (dragon) and the brand new Hell (devil). In Hell the computer makes no mistakes, has a double income, more treasures and resources at the start and three artifacts, and a win gives twice as many points as on Challenge. The board edition keeps the names from its printed rulebook.",
+  "Potyczka: trudność wybierasz teraz raz, dla wszystkich komputerowych graczy, w kroku „Mapa i trudność”, a nie osobno przy każdym bocie. Przy stole widać wybrany poziom.":
+    "Skirmish: you now choose the difficulty once, for all computer players, in the \"Map and difficulty\" step instead of at each bot. The seats show the chosen level.",
   "Każdy pomocnik ma teraz własny opis, tak jak bohaterowie i dowódcy. Widać go obok karty przy wyborze frakcji i w Ekspedycji, a także w Kronice.":
     "Every support now has a description of its own, like the heroes and commanders. You can read it next to the card when choosing a faction and in the Expedition, and also in the Chronicle.",
   "Wybór frakcji: w panelu po prawej nie ma już opisu frakcji, więc jest więcej miejsca na dowódców i pomocników. Opis jest nadal pod prawym przyciskiem myszy na herbie.":

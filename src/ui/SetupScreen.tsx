@@ -18,7 +18,7 @@ import { MAX_TEAMS, raceOf, seatTable, SIDES_GOALS, TEAM_IDS, teamsOf } from '..
 import { readyMaps } from '../engine/customMaps';
 import { layerSwitches, resolveTier, withRuleset, type CustomLayer, type Tier } from '../engine/presets';
 import { blockReason, optionBlock, playersPerSide } from '../engine/blocks';
-import { arenaSetup, DEFAULT_RULES, levelSettings, type BattleMode, type Level, type MapShape, type Controller, type Mode, type ObjectiveId, type SeatSetup, type SetupOptions } from '../engine/types';
+import { arenaSetup, DEFAULT_RULES, levelSettings, type BattleMode, type BotLevel, type Level, type MapShape, type Controller, type Mode, type ObjectiveId, type SeatSetup, type SetupOptions } from '../engine/types';
 import { Logo, useCoverArt } from './Logo';
 import { asset, Frame, Ribbon, GameButton } from './common';
 import { describeSave, parseSave, type SaveFile } from './saves';
@@ -27,8 +27,8 @@ import { tutorialEnabled, setTutorialEnabled } from './Tutorial';
 import { autoFullscreen, fullscreenSupported, setAutoFullscreen } from './fullscreen';
 import { withTransition } from './motion';
 import { details } from './details';
-import { BotLevelPicker } from './BotLevelPicker';
-import { CrossIcon, defaultHeroes, FactionDetails, FactionPanel, FactionPicks, HelpDialog, helpsOf, HeroPicks, drawRoles, openFactions, RandomIcon, resolveRandomSeats, ROLE_NAMES, SEAT_TINT, SeatPart, supportsOf, UnitLook, Tip, TIPS, type SeatDraft } from './setupShared';
+import { DifficultyLine, DifficultyPicker } from './DifficultyPicker';
+import { CrossIcon, defaultHeroes, FactionDetails, FactionPanel, FactionPicks, HelpDialog, helpsOf, HeroPicks, drawRoles, openFactions, RandomIcon, resolveRandomSeats, ROLE_NAMES, SEAT_TINT, SeatPart, supportsOf, UnitLook, Tip, TIPS, type SeatDraft, tableBotLevel } from './setupShared';
 import { NewGameWizard } from './NewGameWizard';
 import { deleteNamedSave, listNamedSaves, type NamedSave } from './saves';
 import { readRun } from './expeditionRun';
@@ -105,6 +105,10 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
   const [named, setNamed] = useState<NamedSave[]>(listNamedSaves);
   const [rules, setRules] = useState({ ...DEFAULT_RULES });
   const [level, setLevel] = useState<Level | 'custom'>('normal');
+  /** The digital Potyczka: the difficulty of all the bots (chosen on the wizard's map page). */
+  const [botLevel, setBotLevel] = useState<BotLevel>('normal');
+  /** The seats were reached past the wizard (the last table again, an own map from the list): the difficulty is chosen there. */
+  const [pastWizard, setPastWizard] = useState(false);
   /** The digital edition (2D units, its rules) or the board edition (3D figures, the board game's rules); remembered in this browser. */
   const [digital, setDigitalState] = useState(true);
   /** The mode picked on the menu's second page (the wizard goes on from it); Kampania and Ekspedycja have pages of their own. */
@@ -200,7 +204,7 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
   /** The goal the game will be played for (a tier may force one): the crystals goal is the story of Przymierze and Horda only. */
   const resolved = resolveTier(tier, { objective, shape, customMapId: customId, growth, ...(tier === 'custom' && growth ? layerSwitches(layer) : {}) });
   const goal = resolved.objective;
-  /** The digital rivalry (Potyczka): the difficulty is chosen at each bot, the table itself has none (backlog 94). */
+  /** The digital rivalry (Potyczka): the difficulty belongs to the bots (backlog 94), the same for all of them. */
   const levelsAtBots = digital && mode === 'pvp';
   /** The goals where the two sides have different tasks: the seats sit in two columns named by the role, not by a faction to pick. */
   const roleGoal = levelsAtBots && (goal === 'crystals' || goal === 'survival') ? goal : null;
@@ -253,7 +257,7 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
     (mode === 'coop' || drawing || new Set(seats.map(raceAt)).size >= 2) &&
     (drawing || playing.every((f) => table.filter((s) => s.faction === f).length <= 3));
   const startGame = () => {
-    if (lastTable) saveLastTable({ table: lastTable, seats });
+    if (lastTable) saveLastTable({ table: levelsAtBots ? { ...lastTable, botLevel } : lastTable, seats });
     const r = resolveTier(tier, { objective, shape, customMapId: customId, growth, ...(tier === 'custom' && growth ? layerSwitches(layer) : {}) });
     // The seats left to chance are drawn now.
     const drawn = resolveRandomSeats(roleGoal ? drawRoles(seats, openFactions()) : seats, { offered, heroesOf: heroPoolOf, twoFactions: mode !== 'coop', maxFactions });
@@ -261,7 +265,7 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
     // With role columns the first column's seats go first, so that their faction takes the first role (seatTable gives the first faction the first slot).
     const ordered = mode === 'pvp' && roleGoal ? [...drawn].sort((a, b) => Number(b.faction === 'dawn') - Number(a.faction === 'dawn')) : mode === 'pvp' && r.objective === 'crystals' ? [...drawn].sort((a, b) => Number(raceAt(b) === 'dawn') - Number(raceAt(a) === 'dawn')) : drawn;
     // A level stays only at the bots of a digital rivalry.
-    const leveled = ordered.map(({ botLevel, ...x }) => (levelsAtBots && x.controller === 'bot' ? { ...x, botLevel: botLevel ?? 'normal' } : x));
+    const leveled = ordered.map(({ botLevel: _old, ...x }) => (levelsAtBots && x.controller === 'bot' ? { ...x, botLevel } : x));
     const finalTable = mode === 'pvp' ? seatTable(leveled) : drawn;
     const sides = teamsOf({ setup: { mode, seats: finalTable } });
     const started = withRuleset(arena ? arenaSetup(seatTable(drawn), seed, level === 'custom' ? 'normal' : level, arenaSize) : { mode, mapSize, battleMode, seed, seats: mode === 'pvp' ? finalTable : drawn.map(({ race: _r, ...x }) => x), rules: { ...rules, extraEvilHero: mode === 'coop' && rules.extraEvilHero, ...(noHorde && mode === 'coop' && r.objective === 'boss' ? { noHorde: true } : {}) } }, digital, r.objective, r.shape, r.customMapId, r.growth, r.kingdom, r.economy, r.realm, r.empire);
@@ -300,6 +304,8 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
     setRoleRandom({ dawn: false, horde: false });
     setMapSize(t.mapSize);
     setLevel(t.level);
+    setBotLevel(tableBotLevel(t));
+    setPastWizard(false);
     setBattleMode(t.battleMode ?? preset.battleMode);
     setRules({ ...preset.rules, ...(t.rules ?? {}) });
     setTier(t.tier);
@@ -318,12 +324,15 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
     setWizardMode('pvp');
     setEditing(null);
     applyWizard({ mode: 'pvp', digital: true, tier: map.play.tier, objective: map.play.objective, shape: 'custom', customMapId: PLAYER_MAP_ID, customMap: map, mapSize: sizeOfMap(map), level: 'normal', seats: defaultHeroes('pvp', trialSides(map, map.play).length).map((seat) => ({ ...seat, bot: false })) });
+    setPastWizard(true);
   };
   const playAgain = () => {
     if (!again) return;
     setIntent('new');
     setWizardMode(again.table.mode);
     applyWizard(again.table);
+    setBotLevel(again.table.botLevel ?? tableBotLevel({ seats: again.seats }));
+    setPastWizard(true);
     setSeats(again.seats);
     // The columns of the goals with two roles show the factions of the seats.
     const raceOn = (side: 'dawn' | 'horde') => again.seats.find((s) => (s.faction === 'horde' ? 'horde' : 'dawn') === side)?.race ?? side;
@@ -380,7 +389,6 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
             </Tip>
           )}
         </div>
-        {levelsAtBots && s.controller === 'bot' && <SeatPart title="Poziom trudności"><BotLevelPicker value={s.botLevel} seat={i} onChange={(botLevel) => update(i, { botLevel })} /></SeatPart>}
         {((mode === 'pvp' && !roleGoal) || (arena && digital)) && (
           <SeatPart title="Frakcja">
           <FactionPicks
@@ -569,7 +577,7 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
       )}
 
       {step === 'wizard' && (
-        <NewGameWizard online={false} mode={wizardMode} digital={digital} initial={lastTable ?? undefined} onBack={() => setStep('where')} onFinish={applyWizard} />
+        <NewGameWizard online={false} mode={wizardMode} digital={digital} initial={lastTable ? { ...lastTable, botLevel } : undefined} onBack={() => setStep('where')} onFinish={applyWizard} />
       )}
 
       {step === 'load' && (
@@ -640,6 +648,7 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
           <Frame crest className="grow" innerClass="slate scroll" innerStyle={{ padding: '20px 26px', display: 'flex', flexDirection: 'column', gap: 14 }}>
             <Ribbon style={{ width: 'min(520px, 90vw)', alignSelf: 'center' }}>Miejsca przy stole</Ribbon>
             {!digital && <div style={{ fontSize: 14, color: 'var(--muted)', textAlign: 'center', marginTop: -6 }}>Wersja planszowa</div>}
+            {levelsAtBots && seats.some((s) => s.controller === 'bot') && (pastWizard ? <DifficultyPicker value={botLevel} onChange={setBotLevel} /> : <DifficultyLine value={botLevel} />)}
             {roleGoal ? (
               <div className="role-columns" data-role-columns>
                 {(['dawn', 'horde'] as const).map((side) => (

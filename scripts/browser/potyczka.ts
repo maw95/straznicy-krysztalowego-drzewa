@@ -1,4 +1,4 @@
-// The skirmish path of the digital game: Nowa gra → Potyczka → Przygoda → map → the table (no shared difficulty: a level at each bot, and two role
+// The skirmish path of the digital game: Nowa gra → Potyczka → Przygoda → map → the table (one difficulty for all the bots, chosen on the map page, and two role
 // columns for the crystals goal) → the game starts with the levels at the bots (backlog 94). -> .tmp/potyczka-*.png
 // Usage: npx tsx scripts/browser/potyczka.ts [desktop|telefon]
 import { openGame } from './game';
@@ -15,15 +15,14 @@ try {
   await p.locator('[data-wizard-page="where"] .opt-card').first().click();
   await p.locator('[data-wizard-page="tier"] .opt-card', { hasText: 'Przygoda' }).click();
   await p.locator('[data-wizard-page="map"]').waitFor();
+  await p.locator('[data-difficulty] [data-level="veryHard"]').click();
   await p.getByRole('button', { name: 'Dalej →' }).click();
-  // No players page: the difficulty is chosen at the bots.
+  // No players page: the difficulty was on the map page.
   await p.locator('.well select[aria-label="Kto gra"]').first().waitFor();
   console.log('players page shown:', await p.locator('[data-wizard-page="players"]').count());
   console.log('role columns:', await p.locator('[data-role-col] .role-col-head').allInnerTexts(), 'faction pickers:', await p.locator('[data-seat-factions]').count());
-  console.log('bot levels:', await p.locator('[aria-label="Poziom bota"] [aria-checked="true"]').evaluateAll((els) => els.map((e) => e.getAttribute('data-level'))));
-  await p.locator('[aria-label="Poziom bota"]').first().locator('[data-level="kids"]').click();
+  console.log('difficulty:', await p.locator('.difficulty-line').innerText());
   await p.locator('[data-add-seat="horde"]').click();
-  await p.locator('[aria-label="Poziom bota"]').nth(1).locator('[data-level="veryHard"]').click();
   await p.locator('[data-add-seat="dawn"]').click();
   console.log('columns:', await p.locator('[data-role-col]').evaluateAll((cols) => cols.map((c) => `${c.getAttribute('data-role-col')}: ${c.querySelectorAll('.seat-row').length}`)));
   await p.screenshot({ path: `.tmp/potyczka-${view}-stol.png` });

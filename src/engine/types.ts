@@ -135,6 +135,8 @@ export interface RulesConfig {
   easy?: boolean;
   /** Difficulty "Bardzo trudny": the Hard level with the computer's extra advantages below (COMPUTER_HANDICAP); the flag also tells the level. */
   veryHard?: boolean;
+  /** Difficulty "Piekło" (on top of `veryHard`): the biggest advantages (COMPUTER_HANDICAP.hell); the flag tells the level. */
+  hell?: boolean;
   /** The computer players' advantages (levels above Normal; missing = none, i.e. they play by the same rules as the people): their income is multiplied by `computerGold`, they start with `computerTreasures` more random treasures, `computerResources` more wood, ore and dust (levels with an economy) and `computerArtifacts` artifacts of rarity 1-2 for their main hero (levels with hero growth). Never more Życie: the units are the people's. */
   computerGold?: number;
   computerTreasures?: number;
@@ -170,11 +172,16 @@ export const DEFAULT_RULES: RulesConfig = {
 };
 
 /** Ready-made levels: the setup screen offers these first, single switches only under "Własne". */
-export type Level = 'zero' | 'kids' | 'normal' | 'hard' | 'veryHard';
+export type Level = 'zero' | 'kids' | 'normal' | 'hard' | 'veryHard' | 'hell';
 
-/** The difficulty of one computer player of the digital game (backlog 94): Łatwy, Normalny, Trudny, Bardzo trudny. */
-export type BotLevel = 'kids' | 'normal' | 'hard' | 'veryHard';
-export const BOT_LEVELS: readonly BotLevel[] = ['kids', 'normal', 'hard', 'veryHard'];
+/** The difficulty of the computer players of the digital game (backlog 94; one choice for the whole table since 27.12.2026), see BOT_LEVEL_NAMES. */
+export type BotLevel = 'kids' | 'normal' | 'hard' | 'veryHard' | 'hell';
+/** From the easiest; the order is what "a higher level" means. */
+export const BOT_LEVELS: readonly BotLevel[] = ['kids', 'normal', 'hard', 'veryHard', 'hell'];
+/** The names of the digital game (author 27.12.2026: what waits for the player). The board edition keeps its printed Łatwy, Normalny, Trudny. */
+export const BOT_LEVEL_NAMES: Record<BotLevel, string> = { kids: 'Sielanka', normal: 'Równy bój', hard: 'Wyzwanie', veryHard: 'Udręka', hell: 'Piekło' };
+/** The levels where the computer's side gets the advantages of COMPUTER_HANDICAP. */
+export const hasAdvantage = (level: BotLevel | undefined): level is 'veryHard' | 'hell' => level === 'veryHard' || level === 'hell';
 export const isBotLevel = (x: unknown): x is BotLevel => typeof x === 'string' && (BOT_LEVELS as readonly string[]).includes(x);
 
 /**
@@ -197,6 +204,7 @@ export const COMPUTER_HANDICAP: Record<Level, { gold: number; treasures: number;
   normal: { gold: 1, treasures: 0, resources: NO_RESOURCES, artifacts: 0 },
   hard: { gold: 1, treasures: 0, resources: NO_RESOURCES, artifacts: 0 },
   veryHard: { gold: 1.5, treasures: 2, resources: { wood: 3, ore: 3, dust: 2 }, artifacts: 2 },
+  hell: { gold: 2, treasures: 3, resources: { wood: 5, ore: 5, dust: 3 }, artifacts: 3 },
 };
 
 /** Tuned with `npx tsx scripts/sim/arena6.ts` to keep the person's wins at 15-30% (the band of the highest difficulty). */
@@ -207,24 +215,38 @@ export const ARENA_HANDICAP_HARD: ArenaHandicap = { mana: 1, spells: 0, gear: 0,
 export const ARENA_HANDICAP_EASY: ArenaHandicap = { mana: 0, spells: 0, gear: 1, playerLess: 0 };
 /** "Bardzo trudny" in the 3 on 3 arena (no spells or artifacts there): more treasures for the computer. */
 export const ARENA_DRAFT_HANDICAP = { picks: 1, offer: 0 };
+/** "Piekło" in both arenas. Measured 27.12.2026 (200-300 games): the person wins 13 percent of the quick arena and 20 of the full one, where more mana, spells and
+ * artifacts change nothing any more (26 percent) and two supports less would leave the person no chance (0). */
+export const ARENA_HANDICAP_HELL: ArenaHandicap = { mana: 4, spells: 3, gear: 5, playerLess: 1 };
+export const ARENA_DRAFT_HANDICAP_HELL = { picks: 2, offer: 1 };
 
 const HARD_RULES: Partial<RulesConfig> = { extraEvilHero: true, minEvilHeroes: 2, hordeRespawn: false, hordeStartTreasures: { resurrections: 0, others: 0, random: 2 } };
+
+/** "Piekło" without settlements (Przygoda, Wyprawa): income and resources are worth nothing there, so more treasures (measured 27.12.2026: the stand-in 20 → 13 percent). */
+export const HELL_TREASURES_NO_SETTLEMENTS = 6;
+
+/** The rules that carry the computer's advantages of a level (COMPUTER_HANDICAP). */
+export function advantageRules(level: Level): Partial<RulesConfig> {
+  const h = COMPUTER_HANDICAP[level];
+  return { computerGold: h.gold, computerTreasures: h.treasures, computerResources: h.resources, computerArtifacts: h.artifacts };
+}
 
 export const LEVEL_RULES: Record<Level, { battleMode: BattleMode; rules: Partial<RulesConfig> }> = {
   zero: { battleMode: 'board', rules: { abilities: false, useDice: false, heroReplacement: true, ritual: false } },
   kids: { battleMode: 'arena', rules: { easy: true } },
   normal: { battleMode: 'arena', rules: {} },
   hard: { battleMode: 'arena', rules: HARD_RULES },
-  veryHard: { battleMode: 'arena', rules: { ...HARD_RULES, veryHard: true, computerGold: COMPUTER_HANDICAP.veryHard.gold, computerTreasures: COMPUTER_HANDICAP.veryHard.treasures, computerResources: COMPUTER_HANDICAP.veryHard.resources, computerArtifacts: COMPUTER_HANDICAP.veryHard.artifacts } },
+  veryHard: { battleMode: 'arena', rules: { ...HARD_RULES, veryHard: true, ...advantageRules('veryHard') } },
+  hell: { battleMode: 'arena', rules: { ...HARD_RULES, veryHard: true, hell: true, ...advantageRules('hell') } },
 };
 
 /**
  * Whether the computer's advantages of the highest difficulty (`computerGold` and the rest) go to this faction: a side played by the computer only, and
- * at a table with a level at each bot (`seatLevels`) only when one of its bots plays "Bardzo trudny".
+ * at a table with a level at each bot (`seatLevels`) only when one of its bots plays a level with them (hasAdvantage).
  */
 export function advantagedFaction(state: { setup: Pick<SetupOptions, 'mode' | 'seats' | 'seatLevels'> }, f: TeamId): boolean {
   if (!computerFaction(state, f)) return false;
-  return !state.setup.seatLevels || state.setup.seats.some((s) => s.faction === f && s.botLevel === 'veryHard');
+  return !state.setup.seatLevels || state.setup.seats.some((s) => s.faction === f && hasAdvantage(s.botLevel));
 }
 
 /**
@@ -234,16 +256,15 @@ export function advantagedFaction(state: { setup: Pick<SetupOptions, 'mode' | 's
 export const BOSS_HANDICAP: Record<string, Partial<Record<BotLevel, number>>> = {
   // Measured 4.12 (make sim-trudnosc cells of the Boss, 200 games, maps M/L): with one treasure Hard 38-44 percent on every level but Wyprawa,
   // where it fell to 28 (without it 41-46: Wyprawa keeps Hard as it is).
-  default: { hard: 1, veryHard: 1 },
-  expedition: { hard: 0, veryHard: 1 },
+  default: { hard: 1, veryHard: 1, hell: 2 },
+  expedition: { hard: 0, veryHard: 1, hell: 2 },
 };
 
 /** The extra start treasures of BOSS_HANDICAP for the side `f` (0 outside the Boss, for people, and at tables without levels at the bots). */
 export function bossStartTreasures(state: { setup: Pick<SetupOptions, 'mode' | 'seats' | 'seatLevels'> }, objective: string | undefined, tier: string, f: TeamId): number {
   if (objective !== 'boss' || !state.setup.seatLevels || !computerFaction(state, f)) return 0;
-  const order: BotLevel[] = ['kids', 'normal', 'hard', 'veryHard'];
-  const best = Math.max(...state.setup.seats.filter((s) => s.faction === f).map((s) => order.indexOf(s.botLevel ?? 'normal')));
-  return (BOSS_HANDICAP[tier] ?? BOSS_HANDICAP.default)[order[best]] ?? 0;
+  const best = Math.max(...state.setup.seats.filter((s) => s.faction === f).map((s) => BOT_LEVELS.indexOf(s.botLevel ?? 'normal')));
+  return (BOSS_HANDICAP[tier] ?? BOSS_HANDICAP.default)[BOT_LEVELS[best]] ?? 0;
 }
 
 /** Whether the computer plays this faction: the Horde in coop (the automaton) or a PvP side whose seats are all bots. */
@@ -337,7 +358,18 @@ export interface SetupOptions {
 export function arenaSetup(seats: SeatSetup[], seed: number, botLevel: Level = 'normal', size: 3 | 6 = 3): SetupOptions {
   // The arena has no level 0: its easy computer is "kids".
   if (botLevel === 'zero') botLevel = 'kids';
-  return { mode: 'arena', mapSize: 'short', battleMode: 'arena', seed, seats, botLevel, rules: { ...DEFAULT_RULES, initiativeTie: 'rotating', ...(botLevel === 'veryHard' ? { veryHard: true } : {}), ...(size === 6 ? { arenaSize: 6 as const, heroGrowth: true, realm: true, ...(botLevel === 'veryHard' ? { arenaHandicap: ARENA_HANDICAP } : botLevel === 'hard' ? { arenaHandicap: ARENA_HANDICAP_HARD } : botLevel === 'kids' ? { arenaHandicap: ARENA_HANDICAP_EASY } : {}) } : botLevel === 'veryHard' ? { computerDraft: ARENA_DRAFT_HANDICAP } : {}) } };
+  const full: Partial<Record<Level, ArenaHandicap>> = { kids: ARENA_HANDICAP_EASY, hard: ARENA_HANDICAP_HARD, veryHard: ARENA_HANDICAP, hell: ARENA_HANDICAP_HELL };
+  const quick: Partial<Record<Level, { picks: number; offer: number }>> = { veryHard: ARENA_DRAFT_HANDICAP, hell: ARENA_DRAFT_HANDICAP_HELL };
+  return {
+    mode: 'arena', mapSize: 'short', battleMode: 'arena', seed, seats, botLevel,
+    rules: {
+      ...DEFAULT_RULES,
+      initiativeTie: 'rotating',
+      ...(botLevel === 'veryHard' || botLevel === 'hell' ? { veryHard: true } : {}),
+      ...(botLevel === 'hell' ? { hell: true } : {}),
+      ...(size === 6 ? { arenaSize: 6 as const, heroGrowth: true, realm: true, ...(full[botLevel] ? { arenaHandicap: full[botLevel] } : {}) } : quick[botLevel] ? { computerDraft: quick[botLevel] } : {}),
+    },
+  };
 }
 
 /** Arena treasure draft: a shared deck, picks in the order A, B, B, A, three cards offered each time. */

@@ -11,6 +11,7 @@ import { hoverCard } from './hover';
 import { details } from './details';
 import { UnitCard } from './UnitCard';
 import type { BotLevel, Level, MapShape, Mode, PlayerHelp, SeatSetup } from '../engine/types';
+import { BOT_LEVEL_NAMES, BOT_LEVELS } from '../engine/types';
 
 /** Class of an option button; the chosen one is lit. */
 export const choice = (active: boolean) => `btn plate parch ${active ? 'on' : ''}`;
@@ -40,20 +41,16 @@ export const BOARD_LEVELS: Array<[Level | 'custom', string]> = [
   ['custom', 'Własny'],
 ];
 
-export const LEVELS: Array<[Level | 'custom', string]> = [
-  ['kids', 'Łatwy'],
-  ['normal', 'Normalny'],
-  ['hard', 'Trudny'],
-  ['veryHard', 'Bardzo trudny'],
-  ['custom', 'Własny'],
-];
+/** The digital game's levels (the arena and coop; the Potyczka has DifficultyPicker). */
+export const LEVELS: Array<[Level | 'custom', string]> = [...BOT_LEVELS.map((l): [Level, string] => [l, BOT_LEVEL_NAMES[l]]), ['custom', 'Własny']];
 
 export const LEVEL_HINT: Record<Level | 'custom', string> = {
   zero: 'Krótkie pojedynki na planszy, bez zdolności, bez kości i bez rytuału, a poległego bohatera zastępuje rezerwowy — zasady do ogarnięcia w kilka minut.',
-  kids: 'Te same zasady co na Normalnym, ale komputer zaczyna słabszy: mniej skarbów i słabsza Horda. Dobry na pierwsze partie.',
+  kids: 'Te same zasady co w Równym boju, ale komputer zaczyna słabszy: mniej skarbów i słabsza Horda. Dobry na pierwsze partie.',
   normal: 'Pełna gra: bitwy 3 na 3 na arenie, zdolności i skarby.',
   hard: 'Pełna gra, a automat zła ma o jednego bohatera więcej (co najmniej trzech) i 2 losowe skarby na start, ale nie dostaje posiłków. Wyzwanie dla dorosłych.',
-  veryHard: 'Jak Trudny, a komputer ma jeszcze przewagę: 2 skarby więcej na start, dodatkowe surowce (drewno, ruda, Pył), artefakt dla głównego bohatera i większe dochody. Dla najlepszych.',
+  veryHard: 'Jak Wyzwanie, a komputer ma jeszcze przewagę: 2 skarby więcej na start, dodatkowe surowce (drewno, ruda, Pył), 2 artefakty dla głównego bohatera i większe dochody. Dla najlepszych.',
+  hell: 'Jak Udręka, ale przewaga komputera jest jeszcze większa: 3 skarby więcej na start, więcej surowców, 3 artefakty dla głównego bohatera i podwójne dochody. Tylko dla mistrzów.',
   custom: 'Wybierz sam: rodzaj bitew, ułatwienia i utrudnienia, które można dowolnie łączyć.',
 };
 
@@ -65,6 +62,7 @@ export const ARENA_LEVEL_TIPS: Record<Level, string> = {
   normal: 'Komputer wybiera rozsądnie, ale nie zawsze najlepszy skarb.',
   hard: 'Komputer zawsze bierze najmocniejszych pomocników i najlepsze skarby (w pełnej arenie 6 na 6 ma jeszcze +1 many).',
   veryHard: 'Komputer gra bez błędów. W szybkiej arenie dobiera o jeden skarb więcej, a w pełnej 6 na 6 jego bohater ma więcej many, jeden czar więcej i dwa dodatkowe artefakty.',
+  hell: 'Komputer gra bez błędów i ma największą przewagę. W szybkiej arenie dobiera o dwa skarby więcej, a w pełnej 6 na 6 jego bohater ma dużo więcej many, trzy czary więcej i pięć dodatkowych artefaktów, a ty wystawiasz o jednego pomocnika mniej.',
 };
 
 /** Explanations shown when hovering the setup buttons. */
@@ -81,27 +79,32 @@ export const TIPS = {
 };
 
 export const LEVEL_TIPS: Record<Level | 'custom', string> = {
-  kids: 'Pełna gra jak na Normalnym (arena, zdolności, skarby), ale komputer ma łatwiej przegrać: zaczyna z mniejszą liczbą skarbów, a Horda jest słabsza. Dla początkujących i rodzin.',
+  kids: 'Pełna gra jak w Równym boju (arena, zdolności, skarby), ale komputer ma łatwiej przegrać: zaczyna z mniejszą liczbą skarbów, a Horda jest słabsza. Dla początkujących i rodzin.',
   zero: 'Dla najmłodszych (od 5 lat): bitwy to szybkie pojedynki bohaterów na planszy, bez zdolności i bez kości — wystarczy porównać liczby na kartach. Nie ma rytuału, a gdy bohater polegnie, gracz bierze rezerwowego.',
   normal: 'Pełna gra: bitwy 3 na 3 na osobnej arenie, zdolności jednostek i skarby. Obrażenia zawsze równe Atakowi.',
   hard: 'Pełna gra, a automat zła dostaje jednego bohatera więcej (co najmniej trzech) i 2 losowe skarby na start, ale nie dostaje posiłków. Wyzwanie dla dorosłych.',
-  veryHard: 'Jak Trudny, a komputer ma przewagę: 2 skarby więcej na start, dodatkowe surowce (drewno, ruda, Pył), artefakt dla głównego bohatera i większe dochody (w kooperacji zło dostaje też dodatkowego bohatera i skarby). Dla najlepszych.',
+  veryHard: 'Jak Wyzwanie, a komputer ma jeszcze przewagę: 2 skarby więcej na start, dodatkowe surowce (drewno, ruda, Pył), 2 artefakty dla głównego bohatera i większe dochody. Dla najlepszych.',
+  hell: 'Jak Udręka, ale przewaga komputera jest jeszcze większa: 3 skarby więcej na start, więcej surowców, 3 artefakty dla głównego bohatera i podwójne dochody. Tylko dla mistrzów.',
   custom: 'Sami składacie zasady: rodzaj bitew, ułatwienia i utrudnienia — wszystko można łączyć.',
 };
 
 /** The digital game has no automaton (the Horde is an ordinary bot), so its two hardest levels read differently from the board edition's. */
 export const DIGITAL_LEVEL_TIPS: Partial<Record<Level | 'custom', string>> = {
   hard: 'Pełna gra, a komputer dostaje 2 losowe skarby na start. Wyzwanie dla dorosłych.',
-  veryHard: 'Jak Trudny, a komputer ma jeszcze przewagę: 2 skarby więcej na start, dodatkowe surowce (drewno, ruda, Pył), artefakt dla głównego bohatera i większe dochody. Dla najlepszych.',
+  veryHard: 'Jak Wyzwanie, a komputer ma jeszcze przewagę: 2 skarby więcej na start, dodatkowe surowce (drewno, ruda, Pył), 2 artefakty dla głównego bohatera i większe dochody. Dla najlepszych.',
+  hell: 'Jak Udręka, ale przewaga komputera jest jeszcze większa: 3 skarby więcej na start, więcej surowców, 3 artefakty dla głównego bohatera i podwójne dochody. Tylko dla mistrzów.',
 };
 
-/** The level of one bot (backlog 94): its name and what it means at the table. */
-export const BOT_LEVEL_NAMES: Record<BotLevel, string> = { kids: 'Łatwy', normal: 'Normalny', hard: 'Trudny', veryHard: 'Bardzo trudny' };
+/** The difficulty of a table's bots: its own field, or the first bot's (tables saved before 27.12.2026, an older server). */
+export const tableBotLevel = (t: { botLevel?: BotLevel; seats: ReadonlyArray<{ botLevel?: BotLevel }> }): BotLevel => t.botLevel ?? t.seats.find((s) => s.botLevel)?.botLevel ?? 'normal';
+
+/** What each difficulty of the digital Potyczka means. The plain word (łatwy, trudny) comes first, so the name alone never has to explain itself. */
 export const BOT_LEVEL_TIPS: Record<BotLevel, string> = {
-  kids: 'Bot Łatwy często się myli: zbacza z drogi, uderza w słabszy cel, mija skarby. Dobry na pierwsze partie.',
-  normal: 'Bot Normalny gra porządnie, ale od czasu do czasu popełni błąd.',
-  hard: 'Bot Trudny gra najlepiej, jak umie, bez błędów.',
-  veryHard: 'Bot Bardzo trudny gra bez błędów i ma przewagę: 2 skarby więcej na start, dodatkowe surowce, artefakt dla bohatera i większe dochody (gdy jego stroną grają same boty).',
+  kids: 'Łatwy: komputer często się myli, zbacza z drogi, uderza w słabszy cel, mija skarby. Dobry na pierwsze partie.',
+  normal: 'Normalny: komputer gra porządnie, ale od czasu do czasu popełni błąd.',
+  hard: 'Trudny: komputer prawie się nie myli.',
+  veryHard: 'Bardzo trudny: komputer prawie się nie myli i ma przewagę: 2 skarby więcej na start, dodatkowe surowce, 2 artefakty dla bohatera i o połowę większe dochody.',
+  hell: 'Skrajnie trudny: komputer nie popełnia błędów i ma ogromną przewagę: 3 skarby więcej na start (6 na poziomach bez osad), jeszcze więcej surowców, 3 artefakty dla bohatera i podwójne dochody.',
 };
 
 /** The two columns of the goals where the sides have different tasks: what each side does (the Przymierze column first). */

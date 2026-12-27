@@ -5,7 +5,7 @@
 import type { FactionId, MapSize } from '../engine/data';
 import type { PlayerMap } from '../engine/playerMaps';
 import type { CustomLayer, CustomRules } from '../engine/presets';
-import type { BattleMode, BotLevel, GameState, MapShape, ObjectiveId } from '../engine/types';
+import type { BattleMode, BotLevel, Level, GameState, MapShape, ObjectiveId } from '../engine/types';
 
 export const SERVER_URL: string =
   import.meta.env.VITE_SERVER_URL ?? (import.meta.env.DEV ? 'http://localhost:8080' : 'https://straznicy-backend.fly.dev');
@@ -19,7 +19,7 @@ export interface SeatView {
   faction: FactionId;
   heroId: string;
   bot: boolean;
-  /** A bot of a digital rivalry: its level (an older server leaves it out: Normalny). */
+  /** A bot of a digital rivalry: its level (an older server leaves it out: Równy bój). */
   botLevel?: BotLevel;
   player: (User & { online: boolean }) | null;
   /** A bot plays for the absent player until they come back. */
@@ -36,7 +36,9 @@ export interface RoomView {
   status: 'lobby' | 'playing' | 'over';
   mode: 'coop' | 'pvp' | 'arena';
   mapSize: MapSize;
-  level: 'zero' | 'kids' | 'normal' | 'hard' | 'veryHard';
+  level: Level;
+  /** The difficulty of all the bots of a digital rivalry (an older server leaves it out: it is read from the bots' seats). */
+  botLevel?: BotLevel;
   /** The digital edition at the table (a server that does not know editions leaves it out: the board edition). */
   digital?: boolean;
   /** The digital edition's level and what "Wyprawa" lets the owner pick (a server without levels leaves them out: "Przygoda"). */
@@ -74,6 +76,8 @@ export interface TableConfig {
   mode: RoomView['mode'];
   mapSize: RoomView['mapSize'];
   level: RoomView['level'];
+  /** The difficulty of all the bots of a digital rivalry; missing = "Równy bój". The bots' seats carry it too (an older server reads only those). */
+  botLevel?: BotLevel;
   digital: boolean;
   tier: 'adventure' | 'expedition' | 'kingdom' | 'economy' | 'realm' | 'empire' | 'custom';
   objective: ObjectiveId;
@@ -92,7 +96,7 @@ export interface TableConfig {
   scenario?: string;
   /** Simultaneous turns at a digital rivalry (backlog 109): missing = on; only `false` is sent. */
   simTurns?: boolean;
-  /** `botLevel`: a bot of a digital rivalry (backlog 94); missing = Normalny. */
+  /** `botLevel`: a bot of a digital rivalry (backlog 94); missing = Równy bój. */
   seats: Array<{ faction: FactionId; heroId: string; bot: boolean; botLevel?: BotLevel }>;
 }
 

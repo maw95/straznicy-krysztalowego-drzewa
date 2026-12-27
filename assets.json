@@ -5028,6 +5028,18 @@
       "licencja": "do potwierdzenia przez autora (pochodzenie arkusza)"
     },
     {
+      "id": "ikony/trudnosc/devil",
+      "pliki": [
+        "public/assets/ikony/trudnosc/devil.webp"
+      ],
+      "typ": "ikona poziomu trudności Piekło (diabeł): czarna sylwetka z przezroczystością, w grze jako maska CSS w kolorze tekstu",
+      "opis": "Plik od autora (diabel.png, 1303x1207), kadr do sylwetki, kwadrat 192 px, WebP bezstratny.",
+      "narzedzie": "dostarczone przez autora",
+      "data": "2026-12-27",
+      "ai": null,
+      "licencja": "do potwierdzenia przez autora (pochodzenie pliku)"
+    },
+    {
       "id": "tiles/obiekty",
       "pliki": [
         "public/assets/tiles/obj_shrine.jpg",

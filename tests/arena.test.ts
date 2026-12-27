@@ -241,7 +241,16 @@ describe('arena 6 on 6 at the highest difficulty', () => {
     expect(normal.draft!.order).toHaveLength(4);
   });
 
-  it('gives the lighter levels their light touch in the 6 on 6 arena: one artifact at Łatwy, one mana at Trudny', () => {
+  it('gives Hell its own levers in both arenas', () => {
+    const quick = createGame(arenaSetup(seats('human', 'bot'), 9, 'hell'));
+    expect(quick.rules).toMatchObject({ veryHard: true, hell: true, computerDraft: { picks: 2, offer: 1 } });
+    expect(quick.draft!.order.filter((f) => f === 'horde')).toHaveLength(4);
+    const full = createGame(arenaSetup(seats('human', 'bot'), 9, 'hell', 6));
+    expect(supportSlots(full, 'dawn')).toBe(4);
+    expect(supportSlots(full, 'horde')).toBe(5);
+  });
+
+  it('gives the lighter levels their light touch in the 6 on 6 arena: one artifact at Sielanka, one mana at Wyzwanie', () => {
     expect(createGame(arenaSetup(seats('human', 'bot'), 9, 'kids', 6)).rules.arenaHandicap).toEqual({ mana: 0, spells: 0, gear: 1, playerLess: 0 });
     expect(createGame(arenaSetup(seats('human', 'bot'), 9, 'hard', 6)).rules.arenaHandicap).toEqual({ mana: 1, spells: 0, gear: 0, playerLess: 0 });
     expect(createGame(arenaSetup(seats('human', 'bot'), 9, 'normal', 6)).rules.arenaHandicap).toBeUndefined();
@@ -250,7 +259,7 @@ describe('arena 6 on 6 at the highest difficulty', () => {
 
 describe('arena 6 on 6 points', () => {
   it('count half more than the quick arena, capped like every win', () => {
-    for (const level of ['kids', 'normal', 'hard', 'veryHard'] as Level[]) {
+    for (const level of ['kids', 'normal', 'hard', 'veryHard', 'hell'] as Level[]) {
       const quick = pointsFor(arenaSetup(seats(), 1, level), level, 'dawn');
       const full = pointsFor(arenaSetup(seats(), 1, level, 6), level, 'dawn');
       expect(full).toBe(Math.min(MAX_POINTS, Math.round(quick * 1.5)));

@@ -6,6 +6,8 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Pięć poziomów trudności z nowymi nazwami: Sielanka (królik), Równy bój (wilk), Wyzwanie (niedźwiedź), Udręka (smok) i zupełnie nowe Piekło (diabeł). W Piekle komputer nie popełnia błędów, ma podwójne dochody, więcej skarbów i surowców na start i trzy artefakty, a wygrana daje dwa razy tyle punktów co na Wyzwaniu. Wersja planszowa zostaje przy nazwach z wydrukowanej instrukcji.
+- Potyczka: trudność wybierasz teraz raz, dla wszystkich komputerowych graczy, w kroku „Mapa i trudność”, a nie osobno przy każdym bocie. Przy stole widać wybrany poziom.
 - Każdy pomocnik ma teraz własny opis, tak jak bohaterowie i dowódcy. Widać go obok karty przy wyborze frakcji i w Ekspedycji, a także w Kronice.
 - Wybór frakcji: w panelu po prawej nie ma już opisu frakcji, więc jest więcej miejsca na dowódców i pomocników. Opis jest nadal pod prawym przyciskiem myszy na herbie.
 - Grzyb na herbie Roju Puszczy stoi teraz dokładnie pośrodku i jest trochę większy, także na kartach i kafelkach.

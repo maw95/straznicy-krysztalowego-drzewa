@@ -54,7 +54,6 @@ register({
   "Wróg": "Enemy",
   "Bohater": "Hero",
   "Trudność": "Difficulty",
-  "Komputer w kampanii: Łatwy daje mu słabszą grę, Trudny lepszą. Zmiana działa od następnego scenariusza.": "The computer in the campaign: Easy makes it play weaker, Hard better. The change applies from the next scenario.",
   "Wróg zaczyna z doświadczeniem: {0} PD.": "The enemy starts with experience: {0} XP.",
   "poziom {0}": "level {0}",
   "{0} · poziom {1}": "{0} · level {1}",

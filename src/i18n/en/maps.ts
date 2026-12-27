@@ -105,8 +105,6 @@ register({
   "Na tym poziomie i w tym celu nie wystąpią: {0}.": "Not in the game at this level and goal: {0}.",
   "Mapa jest gotowa do gry.": "The map is ready to play.",
   "Próba z botami": "Trial with bots",
-  "Dwa boty na poziomie Normalny grają {0} partii, na zmianę po obu stronach.": "Two Normal bots play {0} games, taking turns on both sides.",
-  "Boty na poziomie Normalny grają {0} partii: po jednym z każdej bazy, na zmianę.": "Normal bots play {0} games: one from every base, taking turns.",
   "W tym celu grają dokładnie dwie strony: z trzeciej i czwartej bazy nikt nie zagra.": "Exactly two sides play this goal: nobody will play from the third and the fourth base.",
   "Przerwij": "Stop",
   "Rozegraj próbę": "Run the trial",

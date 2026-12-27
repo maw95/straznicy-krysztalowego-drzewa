@@ -3,7 +3,7 @@
 // Tuned with `SIM_DIGITAL=1 [SIM_OBJECTIVE=control] make sim-tabele` (see docs/ZASADY_CYFROWE.md for the targets and results).
 
 import { presetLevel } from './scoring';
-import { COMPUTER_HANDICAP, isDigital, type MapShape, type RulesConfig, type SetupOptions } from './types';
+import { advantageRules, HELL_TREASURES_NO_SETTLEMENTS, isDigital, type MapShape, type RulesConfig, type SetupOptions } from './types';
 import { tuningSizes, type MapSize } from './data';
 import { AUTO_TUNING } from './tuningAuto';
 import { roleRules } from './tuningRoles';
@@ -181,8 +181,9 @@ export function digitalRules(setup: SetupOptions): RulesConfig {
   if (!isDigital(base) || setup.mode === 'arena') return base;
   // The Kingdom table has no ranking level (levelOf says 'custom'), but its difficulty is tuned like the level it is built on.
   const level = presetLevel(base.kingdom ? { ...setup, rules: { ...base, kingdom: false, economy: false } } : setup);
-  // A level at each bot (backlog 94): the computer's advantages of "Bardzo trudny" when one of the bots plays it (advantagedFaction says which sides get them).
-  const seats = setup.seatLevels && setup.seats.some((s) => s.controller === 'bot' && s.botLevel === 'veryHard') ? veryHardRules() : null;
+  // Levels at the bots (backlog 94): the computer's advantages of the highest level among them that has any (advantagedFaction says which sides get them).
+  const top = setup.seatLevels ? (['hell', 'veryHard'] as const).find((l) => setup.seats.some((s) => s.controller === 'bot' && s.botLevel === l)) : undefined;
+  const seats = top ? { ...advantageRules(top), ...(top === 'hell' && !base.kingdom ? { computerTreasures: HELL_TREASURES_NO_SETTLEMENTS } : {}) } : null;
   const withSeats = (r: RulesConfig): RulesConfig => (seats ? { ...r, ...seats } : r);
   // Only the ready-made levels are tuned; "Własny" is exactly what the player switched on.
   if (level === 'custom') return withSeats(base);
@@ -198,8 +199,8 @@ export function digitalRules(setup: SetupOptions): RulesConfig {
   let rules = base;
   for (const t of DIGITAL_TUNING) {
     if (t.objective && t.objective !== objective) continue;
-    // Very hard plays on the Hard cells (and keeps their tuning) with the computer's advantages on top.
-    if (t.level && t.level !== level && !(level === 'veryHard' && t.level === 'hard')) continue;
+    // Very hard and Hell play on the Hard cells (and keeps their tuning) with the computer's advantages on top.
+    if (t.level && t.level !== level && !((level === 'veryHard' || level === 'hell') && t.level === 'hard')) continue;
     if (t.mode && t.mode !== setup.mode) continue;
     if (t.players && t.players !== players) continue;
     if (t.maps && !tuningSizes(setup.mapSize).some((m) => t.maps!.includes(m))) continue;
@@ -216,8 +217,3 @@ export function digitalRules(setup: SetupOptions): RulesConfig {
 
 /** The goals where the two sides have different tasks (one gathers or holds out, the other stops it): their levers even out the roles. */
 export const ROLE_GOALS: readonly string[] = ['crystals', 'survival'];
-
-const veryHardRules = (): Partial<RulesConfig> => {
-  const h = COMPUTER_HANDICAP.veryHard;
-  return { computerGold: h.gold, computerTreasures: h.treasures, computerResources: h.resources, computerArtifacts: h.artifacts };
-};

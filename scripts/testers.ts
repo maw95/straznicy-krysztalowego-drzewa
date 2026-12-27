@@ -6,7 +6,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { MAP_SIZE_NAMES } from '../src/engine/data';
-import { LEVEL_NAMES, type TesterExport } from '../src/ui/journal';
+import { levelName, type TesterExport } from '../src/ui/journal';
 
 const files = process.argv.slice(2).length
   ? process.argv.slice(2)
@@ -37,7 +37,7 @@ for (const file of files) {
     const setup = g.save.setup;
     if (g.result) {
       const players = setup.seats.filter((x) => x.faction === 'dawn').length;
-      const key = `${setup.mode === 'coop' ? `koop ${players} gr.` : `PvP ${players} na ${setup.seats.length - players}`} · ${MAP_SIZE_NAMES[setup.mapSize]} · ${LEVEL_NAMES[g.level]}`;
+      const key = `${setup.mode === 'coop' ? `koop ${players} gr.` : `PvP ${players} na ${setup.seats.length - players}`} · ${MAP_SIZE_NAMES[setup.mapSize]} · ${levelName(g.level, setup.rules?.ruleset === 'digital')}`;
       const v = variants.get(key) ?? { games: 0, dawn: 0 };
       v.games++;
       if (g.result.winner === 'dawn') v.dawn++;

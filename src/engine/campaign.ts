@@ -12,7 +12,7 @@ import { FACTION_HEROES, FACTION_NAMES, type FactionId, type TeamId } from './da
 import { GROWTH } from './growth';
 import { resolveTier, withRuleset, type Tier } from './presets';
 import { raceOf, seatTable } from './teams';
-import { levelSettings, type BotLevel, type GameState, type HeroStart, type ObjectiveId, type RulesConfig, type SeatSetup, type SetupOptions } from './types';
+import { BOT_LEVEL_NAMES, levelSettings, type BotLevel, type GameState, type HeroStart, type ObjectiveId, type RulesConfig, type SeatSetup, type SetupOptions } from './types';
 import { DAWN_CAMPAIGN } from './campaigns/dawn';
 import { HORDE_CAMPAIGN } from './campaigns/horde';
 import { HERDS_CAMPAIGN } from './campaigns/herds';
@@ -205,9 +205,9 @@ export function heroStartFor(campaign: Campaign, scenario: Scenario, carried: He
 
 /** The levels of the computer at a campaign table, by the difficulty chosen on the campaign's page. */
 export const CAMPAIGN_LEVELS: Array<{ level: BotLevel; name: string }> = [
-  { level: 'kids', name: 'Łatwy' },
-  { level: 'normal', name: 'Normalny' },
-  { level: 'hard', name: 'Trudny' },
+  { level: 'kids', name: BOT_LEVEL_NAMES.kids },
+  { level: 'normal', name: BOT_LEVEL_NAMES.normal },
+  { level: 'hard', name: BOT_LEVEL_NAMES.hard },
 ];
 
 /**

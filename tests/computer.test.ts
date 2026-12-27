@@ -32,9 +32,17 @@ describe('computer advantages by level', () => {
     expect(rules).not.toHaveProperty('computerHp');
   });
 
+  it('Hell gives more of every advantage than Very hard', () => {
+    const [v, h] = [COMPUTER_HANDICAP.veryHard, COMPUTER_HANDICAP.hell];
+    expect(h.gold).toBeGreaterThan(v.gold);
+    expect(h.treasures).toBeGreaterThan(v.treasures);
+    expect(h.artifacts).toBeGreaterThan(v.artifacts);
+    for (const r of ['wood', 'ore', 'dust'] as const) expect(h.resources[r]).toBeGreaterThan(v.resources[r]);
+  });
+
   it('the level is read back from the rules (coop and PvP), Hard and Very hard apart', () => {
     for (const mode of ['coop', 'pvp'] as const) {
-      for (const level of ['normal', 'hard', 'veryHard'] as Level[]) expect(levelOf(table(level, mode))).toBe(level);
+      for (const level of ['normal', 'hard', 'veryHard', 'hell'] as Level[]) expect(levelOf(table(level, mode))).toBe(level);
     }
   });
 

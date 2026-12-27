@@ -2,7 +2,7 @@
 
 import { FACTION_NAMES, MAP_SIZE_NAMES } from '../engine/data';
 import { Frame, Ribbon } from './common';
-import { journalBreakdown, journalFactions, journalStats, LEVEL_NAMES } from './journal';
+import { journalBreakdown, journalFactions, journalStats, levelName } from './journal';
 import { ARENA_POINTS, MAX_POINTS } from '../engine/scoring';
 
 const MODE_NAMES = { coop: 'Kooperacja', pvp: 'Potyczka', arena: 'Arena' } as const;
@@ -39,7 +39,7 @@ export function StatsDialog() {
                   <tr key={`${r.mode}:${r.mapSize}:${r.arena6 ? 6 : 3}:${r.level}`} className={i > 0 && rows[i - 1].mode !== r.mode ? 'group' : ''}>
                     <td>{i === 0 || rows[i - 1].mode !== r.mode ? MODE_NAMES[r.mode] : ''}</td>
                     <td>{r.mode === 'arena' ? (r.arena6 ? '6 na 6' : '3 na 3') : MAP_SIZE_NAMES[r.mapSize]}</td>
-                    <td>{LEVEL_NAMES[r.level]}</td>
+                    <td>{levelName(r.level, r.mode !== 'coop')}</td>
                     <td className="num">{r.played}</td>
                     <td className="num win">{r.won}</td>
                     <td className="num loss">{r.lost}</td>
@@ -92,7 +92,7 @@ export function StatsDialog() {
             Liczą się tylko dokończone partie. Wygrane i przegrane to partie przeciwko automatowi albo botom — rywalizacja, w której ludzie grają po obu stronach, liczy się tylko do rozegranych.
           </div>
           <div>
-            <b>Punkty</b> dostaje się za każdą wygraną: im dłuższa mapa i im trudniej było wygrać Twoją stroną (według tysięcy partii rozegranych przez komputer, rozdział 13 instrukcji), tym więcej. Najwięcej, {MAX_POINTS}, daje bardzo długa mapa na poziomie Trudnym. Wygrana na Arenie z komputerem daje {ARENA_POINTS.kids} / {ARENA_POINTS.normal} / {ARENA_POINTS.hard} / {ARENA_POINTS.veryHard} pkt (Łatwy / Normalny / Trudny / Bardzo trudny), bo to tylko jedna bitwa.
+            <b>Punkty</b> dostaje się za każdą wygraną: im dłuższa mapa i im trudniej było wygrać Twoją stroną (według tysięcy partii rozegranych przez komputer, rozdział 13 instrukcji), tym więcej. Najwięcej, {MAX_POINTS}, daje bardzo długa mapa na poziomie Wyzwanie. Wygrana na Arenie z komputerem daje {ARENA_POINTS.kids} / {ARENA_POINTS.normal} / {ARENA_POINTS.hard} / {ARENA_POINTS.veryHard} / {ARENA_POINTS.hell} pkt (Sielanka / Równy bój / Wyzwanie / Udręka / Piekło), bo to tylko jedna bitwa.
           </div>
         </div>
       </Frame>

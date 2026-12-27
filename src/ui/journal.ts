@@ -4,7 +4,7 @@
 
 import { MAP_SIZE_ORDER, type FactionId, type TeamId, type MapSize } from '../engine/data';
 import { levelOf, pointsFor, type LevelName } from '../engine/scoring';
-import type { GameState, SetupOptions } from '../engine/types';
+import { BOT_LEVEL_NAMES, BOT_LEVELS, type GameState, type SetupOptions } from '../engine/types';
 import type { SaveFile } from './saves';
 import { JOURNAL_KEY as KEY, trimJournal } from './storage';
 
@@ -40,7 +40,10 @@ export interface TesterExport {
   games: JournalGame[];
 }
 
-export const LEVEL_NAMES: Record<LevelName, string> = { zero: 'Poziom I', kids: 'Łatwy', normal: 'Normalny', hard: 'Trudny', veryHard: 'Bardzo trudny', custom: 'Własny' };
+const DIGITAL_NAMES: Record<LevelName, string> = { zero: 'Poziom I', ...BOT_LEVEL_NAMES, custom: 'Własny' };
+/** The board edition keeps its printed names. */
+const BOARD_NAMES: Partial<Record<LevelName, string>> = { kids: 'Łatwy', normal: 'Normalny', hard: 'Trudny' };
+export const levelName = (level: LevelName, digital: boolean): string => (digital ? undefined : BOARD_NAMES[level]) ?? DIGITAL_NAMES[level];
 
 const gameId = (setup: SetupOptions) => `${setup.seed}:${setup.mode}:${setup.mapSize}:${setup.seats.map((s) => `${s.faction}/${s.heroId}/${s.controller}`).join(',')}`;
 
@@ -170,7 +173,7 @@ export interface BreakdownRow {
 }
 
 const MAP_ORDER: MapSize[] = MAP_SIZE_ORDER;
-const LEVEL_ORDER: LevelName[] = ['zero', 'kids', 'normal', 'hard', 'custom'];
+const LEVEL_ORDER: LevelName[] = ['zero', ...BOT_LEVELS, 'custom'];
 
 /** Finished games per mode × map × level (only combinations played at least once), in menu order. */
 export function journalBreakdown(j: Journal = readJournal()): BreakdownRow[] {

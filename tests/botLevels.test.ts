@@ -6,7 +6,7 @@ import { actingBotLevel, BOT_SLIPS, slips } from '../src/engine/ai/slips';
 import { applyActionInPlace, createGame } from '../src/engine/game';
 import { levelOf } from '../src/engine/scoring';
 import { digitalRules } from '../src/engine/tuning';
-import { advantagedFaction, levelSettings, type BotLevel, type ObjectiveId, type SeatSetup, type SetupOptions } from '../src/engine/types';
+import { COMPUTER_HANDICAP, HELL_TREASURES_NO_SETTLEMENTS, advantagedFaction, levelSettings, type BotLevel, type ObjectiveId, type SeatSetup, type SetupOptions } from '../src/engine/types';
 
 const seat = (faction: 'dawn' | 'horde', heroId: string, controller: 'human' | 'bot', botLevel?: BotLevel): SeatSetup => ({ name: heroId, faction, controller, heroId, ...(botLevel ? { botLevel } : {}) });
 
@@ -53,6 +53,15 @@ describe('levels at the bots', () => {
     // A person at the side of the Very hard bot: the side is not the computer's.
     const mixed = table([seat('dawn', 'goldDragon', 'bot', 'normal'), seat('horde', 'werewolfLord', 'bot', 'veryHard'), seat('horde', 'gorgon', 'human')]);
     expect(advantagedFaction({ setup: mixed }, 'horde')).toBe(false);
+  });
+
+  it('give the bots of Hell its own advantages, and more treasures where there are no settlements', () => {
+    const hell = table([seat('dawn', 'goldDragon', 'human'), seat('horde', 'werewolfLord', 'bot', 'hell')]);
+    expect(advantagedFaction({ setup: hell }, 'horde')).toBe(true);
+    expect(digitalRules(hell)).toMatchObject({ computerGold: COMPUTER_HANDICAP.hell.gold, computerTreasures: HELL_TREASURES_NO_SETTLEMENTS });
+    const settled = { ...hell, rules: { ...hell.rules, heroGrowth: true, kingdom: true } };
+    expect(digitalRules(settled).computerTreasures).toBe(COMPUTER_HANDICAP.hell.treasures);
+    expect(levelOf(hell)).toBe('hell');
   });
 
   it('take no levers in the goals the sides play alike, and no advantages at a table of people only', () => {

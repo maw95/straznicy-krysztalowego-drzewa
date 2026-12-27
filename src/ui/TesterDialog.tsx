@@ -4,7 +4,7 @@
 import { useState } from 'react';
 import { mapSizeName } from '../engine/data';
 import { Frame, Ribbon } from './common';
-import { buildExport, journalStats, LEVEL_NAMES, readJournal } from './journal';
+import { buildExport, journalStats, levelName, readJournal } from './journal';
 import { submitReport } from '../online/api';
 
 const DRAFT = 'skd-feedback-draft';
@@ -93,7 +93,7 @@ export function TesterDialog({ download }: { download: (name: string, text: stri
           <div style={{ fontSize: 15, color: 'var(--muted)', display: 'flex', flexDirection: 'column', gap: 2 }}>
             {recent.map((g) => (
               <div key={g.id}>
-                {new Date(g.updatedAt).toLocaleString('pl-PL', { dateStyle: 'short', timeStyle: 'short' })} · {g.save.setup.mode === 'coop' ? 'Kooperacja' : g.save.setup.rules?.ruleset === 'digital' ? 'Potyczka' : 'Rywalizacja'} · {mapSizeName(g.save.setup.mapSize, g.save.setup.rules?.ruleset !== 'digital')} · {LEVEL_NAMES[g.level]} ·{' '}
+                {new Date(g.updatedAt).toLocaleString('pl-PL', { dateStyle: 'short', timeStyle: 'short' })} · {g.save.setup.mode === 'coop' ? 'Kooperacja' : g.save.setup.rules?.ruleset === 'digital' ? 'Potyczka' : 'Rywalizacja'} · {mapSizeName(g.save.setup.mapSize, g.save.setup.rules?.ruleset !== 'digital')} · {levelName(g.level, g.save.setup.rules?.ruleset === 'digital')} ·{' '}
                 {g.result ? (g.result.winner === 'dawn' ? 'wygrywa Przymierze' : 'wygrywa Horda') : 'w trakcie'}
               </div>
             ))}

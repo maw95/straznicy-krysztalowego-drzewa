@@ -16,13 +16,12 @@ import { scenarioScore } from '../engine/campaignScore';
 import { currentUser, fetchCampaignHall, savedToken, type CampaignHallRow } from '../online/api';
 import { asset, Frame, landPicture, Ribbon, GameButton } from './common';
 import { burdenBefore, carryBefore, cleanName, hallOf, isFinished, isOpen, NAME_MAX, NAME_MIN, readChoices, readDone, readLevel, readScores, readSignature, rename, resetProgress, saveChoice, saveLevel, type HallEntry } from './campaignProgress';
-import { LevelIcon, type LevelIconKind } from './LevelIcons';
+import { LEVEL_ANIMAL, LevelIcon } from './LevelIcons';
 import { ScenarioMap } from './ScenarioPicker';
 import { chip, openFactions } from './setupShared';
 import { SlideShow, type Slide } from './SlideShow';
 
 /** The animal of each campaign difficulty, as on the difficulty buttons of the new-game wizard. */
-const LEVEL_ANIMAL: Record<string, LevelIconKind> = { kids: 'rabbit', normal: 'wolf', hard: 'bear' };
 
 const newSeed = () => Math.floor(Math.random() * 1e6);
 
@@ -170,7 +169,7 @@ function CampaignView({ campaign, onStart, onBack }: { campaign: Campaign; onSta
               {!signed && <span className="campaign-name-hint">Podpisz się, żeby wyruszyć.</span>}
             </label>
             <div className="campaign-list-head">Trudność</div>
-            <div className="campaign-level" title="Komputer w kampanii: Łatwy daje mu słabszą grę, Trudny lepszą. Zmiana działa od następnego scenariusza.">
+            <div className="campaign-level" title="Sielanka to słabszy komputer, Wyzwanie mocniejszy. Zmiana działa od następnego scenariusza.">
               {CAMPAIGN_LEVELS.map((l) => (
                 <button key={l.level} className={`${chip(level === l.level)} size-btn level-btn`} aria-pressed={level === l.level} data-campaign-level={l.level} onClick={() => { setLevel(l.level); saveLevel(l.level); }}>
                   <span className="level-btn-icon"><LevelIcon kind={LEVEL_ANIMAL[l.level]} size="100%" /></span>

@@ -14,7 +14,8 @@ import type { BotLevel, GameState } from '../types';
  * `npx tsx scripts/sim/botLevels.ts` (goals control, boss, artifact, maps S/M/L, 150 games a cell): a Normal bot standing in for the person wins
  * 74 percent against Easy (band 65-85), 50 against Normal (45-65), 37 against Hard (30-45), 20 against Very hard (15-30).
  */
-export const BOT_SLIPS: Record<BotLevel, number> = { kids: 0.75, normal: 0.25, hard: 0, veryHard: 0 };
+// Piekło never slips on any complexity level (no entry in BOT_SLIPS_BY_TIER): its band is 5-15.
+export const BOT_SLIPS: Record<BotLevel, number> = { kids: 0.75, normal: 0.25, hard: 0, veryHard: 0, hell: 0 };
 
 /**
  * The rates of a complexity level where they differ from BOT_SLIPS (author 1.12: tune Easy and Very hard by level). Measured with

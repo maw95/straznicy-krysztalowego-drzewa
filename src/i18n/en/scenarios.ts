@@ -14,7 +14,6 @@ register({
   'Cel': 'Goal',
   'Mapa: {0}': 'Map: {0}',
   'dwie strony': 'two sides',
-  'Poziom trudności wybierzesz przy każdym bocie, przy stole.': 'You choose the difficulty at each bot, at the table.',
   // The maps
   'Krąg Kamieni': 'Stone Circle',
   'Mała polana otoczona starymi głazami; Drzewo stoi tuż między bazami.': 'A small glade ringed by old boulders; the Tree stands right between the bases.',

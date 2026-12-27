@@ -5,7 +5,7 @@ import { burdenAllowed, CAMPAIGN_LEVELS, playerSide, scenarioOf, scenarioSetup }
 import type { BotLevel, GameState, SetupOptions } from './types';
 
 /** The difficulty of the computer multiplies the whole score of a scenario. */
-export const CAMPAIGN_LEVEL_FACTOR: Record<BotLevel, number> = { kids: 0.75, normal: 1, hard: 1.5, veryHard: 2 };
+export const CAMPAIGN_LEVEL_FACTOR: Record<BotLevel, number> = { kids: 0.75, normal: 1, hard: 1.5, veryHard: 2, hell: 2.5 };
 
 export const CAMPAIGN_POINTS = {
   /** For the win itself. */

@@ -68,7 +68,7 @@ export function carryBefore(campaign: Campaign, scenario: Scenario): Record<stri
   return out;
 }
 
-/** The difficulty of the computer in the campaigns (Normalny until the player picks another). */
+/** The difficulty of the computer in the campaigns (Równy bój until the player picks another). */
 export function readLevel(): BotLevel {
   try {
     const v = localStorage.getItem(LEVEL_KEY);

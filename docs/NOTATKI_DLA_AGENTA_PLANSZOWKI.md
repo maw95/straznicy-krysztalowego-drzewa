@@ -963,3 +963,11 @@ Autor: wybrane jednostki, które wyglądały na duże, a zajmowały 1 heks, są 
 - **Pomiar (`arena-frakcje.ts 600`, armie, Normalny), średnia wygranych przed → po:** Stado 44 → 40% (armia początkowa), 33 → 26% (środkowa), 12 → 11% (pełna); pozostałe frakcje w granicach 2 punktów.
 - **Całe partie (`raport-frakcji.ts 48`, Imperium, te same gry):** Stado 44,2 → 43,9%, każda frakcja w granicach błędu pomiaru (ok. ±5 punktów). Liczby jednostek zostają bez zmian.
 - **Potencjał jednostek (doświadczenie za wygraną):** odświeżony tylko dla tych 14 w tabeli liczb z kart (strażnicy mapy). Tabela jednostek frakcji jest z 30.11, sprzed późniejszych zmian premii frakcji, i wymaga osobnej decyzji: nowy pomiar np. potroiłby doświadczenie za Szczurołaka.
+
+## 39. Pięć poziomów trudności, jeden wybór dla wszystkich botów (27.12.2026, decyzje autora, tylko wersja cyfrowa)
+
+- **Nazwy** (`BOT_LEVEL_NAMES` w `types.ts`): Sielanka (`kids`), Równy bój (`normal`), Wyzwanie (`hard`), Udręka (`veryHard`), Piekło (`hell`, nowy, ikona diabła od autora). Klucze zostały, więc stare zapisy działają. Wersja planszowa ma nazwy z druku: Łatwy, Normalny, Trudny. Kampania ma trzy pierwsze poziomy.
+- **Wybór:** raz dla wszystkich botów, w kreatorze w kroku „Mapa i trudność” (`DifficultyPicker.tsx`). Przy stole poziom tylko widać; wybiera się go tam, gdy kreator pominięto („Zagraj ponownie”, „Zagraj” przy własnej mapie). Online: `botLevel` stołu, zmienia go założyciel pokoju; miejsca botów też go niosą dla starszego serwera.
+- **Piekło** (`COMPUTER_HANDICAP.hell`): bot bez pomyłek na każdym poziomie złożoności, dochody ×2, 3 skarby (6 bez osad), 5/5/3 surowców, 3 artefakty, w celu Boss 2 skarby więcej; punkty 2 × Wyzwanie. Pasmo 5–15%.
+- **Pomiar** (`botLevels.ts`, mapa M, 30 gier na komórkę): Osada 11%, Księstwo 13%, Królestwo 5%, Imperium 10%. Bez osad po dodaniu skarbów (100 gier): Wyprawa 12% (Kontrola, Boss, Artefakt) i 15% (Kryształy), Przygoda 19%.
+- **Arena w Piekle** (`arena6.ts`): 3 na 3 13%, 6 na 6 20%. W 6 na 6 więcej many, czarów i artefaktów już nic nie daje (26%), dlatego gracz wystawia o jednego pomocnika mniej; o dwóch mniej to 0%.

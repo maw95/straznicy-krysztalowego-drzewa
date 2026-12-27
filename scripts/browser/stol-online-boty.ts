@@ -1,4 +1,4 @@
-// A Potyczka online with a bot at the level the owner picks (backlog 94): the table summary has no shared difficulty, the bot seat has its level, the
+// A Potyczka online with a bot at the level the owner picks (backlog 94): one difficulty for all the bots, shown in the table summary, the
 // game starts. Scratch server first (see wlasny-online.ts), then: npx tsx scripts/browser/stol-online-boty.ts <file with the registration answer>
 import { readFileSync } from 'node:fs';
 import { openGame } from './game';
@@ -22,9 +22,9 @@ try {
   console.log('summary:', await p.locator('[data-table-summary]').innerText());
   await p.getByLabel('Kto gra').nth(1).selectOption('bot');
   await p.waitForTimeout(500);
-  await p.locator('[aria-label="Poziom bota"] [data-level="kids"]').click();
+  await p.locator('[data-difficulty] [data-level="kids"]').click();
   await p.waitForTimeout(500);
-  console.log('bot level after the server echo:', await p.locator('[aria-label="Poziom bota"] [aria-checked="true"]').getAttribute('data-level'));
+  console.log('bot level after the server echo:', await p.locator('[data-difficulty]').first().getAttribute('data-difficulty'));
   await p.getByRole('button', { name: 'Zajmij miejsce' }).first().click();
   await p.waitForTimeout(800);
   await p.screenshot({ path: '.tmp/stol-online-boty.png' });
