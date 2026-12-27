@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Arena bitwy: podświetlone pola są spokojniejsze. Mają mniej zaokrąglone rogi, węższą poświatę i stonowane ramki, więc nie odciągają wzroku od jednostek.
 - Ekspedycja: wybór frakcji i bohatera wygląda teraz tak jak miejsca przy stole. Wybierasz herb, potem portret, a obok widzisz frakcję, jej pomocników oraz kartę i opis bohatera. Nad wyborem jest szlak ośmiu etapów, a wyprawa dnia ma własne miejsce z rankingiem.
 - Okładka jest teraz namalowana w jednym stylu: wszystkie postacie mają te same, widoczne pociągnięcia pędzla, trochę delikatniejsze niż na początku.
 - Areny bitew: przeszkody wszystkich frakcji dokładniej zakrywają pola, które blokują. Mury i inne przeszkody ustawione po skosie leżą teraz wzdłuż swoich pól, a niskie skały, wydmy i zaspy wypełniają całe pole.

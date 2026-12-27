@@ -26,6 +26,8 @@ register({
     "Seats at the table: hero portraits are as large as the crests and have their names below, and the panel on the right shows the commanders you can hire in a tavern.",
   "Rój Puszczy ma nowy herb: jeden złoty grzyb na oliwkowej tkaninie. Okna Cesarstwa są bardziej żółte, okna i kafelki Szronu dużo jaśniejsze, a Żelazny Klan ma stalowoszare klejnoty i jaśniejsze karty.":
     "The Forest Swarm has a new crest: one golden mushroom on olive cloth. The Empire's windows are more yellow, the Everfrost's windows and tiles much lighter, and the Iron Clan has steel-grey gems and lighter cards.",
+  "Arena bitwy: podświetlone pola są spokojniejsze. Mają mniej zaokrąglone rogi, węższą poświatę i stonowane ramki, więc nie odciągają wzroku od jednostek.":
+    "Battle arena: the lit hexes are calmer. Their corners are less rounded, their glow is narrower and their borders are muted, so they do not draw the eye away from the units.",
   "Areny bitew: przeszkody wszystkich frakcji dokładniej zakrywają pola, które blokują. Mury i inne przeszkody ustawione po skosie leżą teraz wzdłuż swoich pól, a niskie skały, wydmy i zaspy wypełniają całe pole.":
     "Battle arenas: the obstacles of every faction cover the hexes they block more exactly. Walls and other obstacles set on a slant now lie along their hexes, and low rocks, dunes and snowdrifts fill the whole hex.",
   "Ekspedycja: wybór frakcji i bohatera wygląda teraz tak jak miejsca przy stole. Wybierasz herb, potem portret, a obok widzisz frakcję, jej pomocników oraz kartę i opis bohatera. Nad wyborem jest szlak ośmiu etapów, a wyprawa dnia ma własne miejsce z rankingiem.":

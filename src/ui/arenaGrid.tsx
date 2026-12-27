@@ -66,7 +66,7 @@ export function borderOf(mesh: GridMesh, area: Iterable<HexKey>): number[][] {
 }
 
 /** The border as a path, its corners a little rounded. */
-function borderPath(mesh: GridMesh, area: Iterable<HexKey>, round = 12): string {
+function borderPath(mesh: GridMesh, area: Iterable<HexKey>, round = 6): string {
   return borderOf(mesh, area).map((loop) => {
     const p = loop.map((i) => mesh.corners[i]);
     const toward = (a: P, b: P) => { const l = Math.hypot(b.x - a.x, b.y - a.y); return `${(a.x + ((b.x - a.x) * round) / l).toFixed(1)},${(a.y + ((b.y - a.y) * round) / l).toFixed(1)}`; };
@@ -101,17 +101,18 @@ interface Tone {
 export type AreaTone = 'reach' | 'foe' | 'deploy' | 'spell';
 const TONES: Record<AreaTone, Tone> = {
   // Steel blue: where the unit can go.
-  reach: { fill: 'rgba(74,104,148,0.22)', glow: '#6D8DBB', glowBright: '#2F5388', edge: '#BFD0E8', under: 'rgba(8,18,40,0.7)' },
+  reach: { fill: 'rgba(74,104,148,0.18)', glow: '#6D8DBB', glowBright: '#2F5388', edge: 'rgba(160,180,208,0.62)', under: 'rgba(8,18,40,0.5)' },
   // Rust: whom it can hit.
-  foe: { fill: 'rgba(160,66,30,0.3)', glow: '#C05A2E', glowBright: '#8E3410', edge: '#F0B48C', under: 'rgba(56,18,4,0.8)' },
+  foe: { fill: 'rgba(150,68,36,0.24)', glow: '#C05A2E', glowBright: '#8E3410', edge: 'rgba(214,148,112,0.7)', under: 'rgba(56,18,4,0.55)' },
   // Bronze under a pale gold line (plain gold is lost on the sand): where the units are set up, and other picked cells.
-  deploy: { fill: 'rgba(128,80,22,0.26)', glow: '#A8742A', glowBright: '#75430A', edge: '#F0D9A0', under: 'rgba(44,24,2,0.85)' },
+  deploy: { fill: 'rgba(112,68,20,0.28)', glow: '#A8742A', glowBright: '#75430A', edge: 'rgba(226,202,148,0.75)', under: 'rgba(44,24,2,0.85)' },
   // Violet: spells and the leap that can be made once a battle.
-  spell: { fill: 'rgba(150,112,196,0.2)', glow: '#A583CF', glowBright: '#5E3594', edge: '#D3BFEA', under: 'rgba(34,14,58,0.7)' },
+  spell: { fill: 'rgba(146,114,186,0.17)', glow: '#A583CF', glowBright: '#5E3594', edge: 'rgba(184,164,208,0.66)', under: 'rgba(34,14,58,0.5)' },
 };
 const BRIGHT = new Set(['frost', 'sands', 'tides', 'herds']);
 
-/** A lit area: a light fill, a glow soaking to both sides of its border and one line round the whole. */
+/** A lit area: a light fill, a narrow glow along its border and one muted line round the whole. A wide inner glow makes the area look like a
+ *  cushion, and a bright line shouts over the units (the author, 27.12): keep both quiet. */
 export const Area = memo(function Area({ outlines, cells, arena, tone, id, strong }: { outlines: Map<HexKey, string>; cells: HexKey[]; arena: string; tone: AreaTone; id: string; strong?: boolean }) {
   if (!cells.length) return null;
   const d = borderPath(meshOf(outlines), cells);
@@ -123,18 +124,15 @@ export const Area = memo(function Area({ outlines, cells, arena, tone, id, stron
       <path d={d} fill={t.fill} fillRule="evenodd" />
       {strong && <path d={d} fill={t.fill} fillRule="evenodd" />}
       <g fill="none" stroke={BRIGHT.has(arena) ? t.glowBright : t.glow} strokeLinejoin="round">
-        <path d={d} strokeWidth="13" opacity="0.1" />
-        <path d={d} strokeWidth="8" opacity="0.14" />
+        <path d={d} strokeWidth="8" opacity="0.1" />
         <g clipPath={`url(#area-${id})`}>
           {cells.length > 2 && <path d={inner} strokeWidth="1" opacity="0.28" />}
-          <path d={d} strokeWidth="34" opacity="0.08" />
-          <path d={d} strokeWidth="25" opacity="0.1" />
-          <path d={d} strokeWidth="17" opacity="0.13" />
-          <path d={d} strokeWidth="10" opacity="0.16" />
+          <path d={d} strokeWidth="16" opacity="0.08" />
+          <path d={d} strokeWidth="9" opacity="0.12" />
         </g>
       </g>
-      <path d={d} fill="none" stroke={t.under} strokeWidth="3.4" strokeLinejoin="round" />
-      <path d={d} fill="none" stroke={t.edge} strokeWidth={strong ? 2.4 : 1.5} strokeLinejoin="round" />
+      <path d={d} fill="none" stroke={t.under} strokeWidth="3" strokeLinejoin="round" />
+      <path d={d} fill="none" stroke={t.edge} strokeWidth={strong ? 2 : 1.4} strokeLinejoin="round" />
     </g>
   );
 });
@@ -142,7 +140,7 @@ export const Area = memo(function Area({ outlines, cells, arena, tone, id, stron
 /** A blocked cell: the ground under the obstacle darkens towards its edge; no frame of its own, so it does not look like something to click. */
 export const Blocked = memo(function Blocked({ outlines, cells }: { outlines: Map<HexKey, string>; cells: HexKey[] }) {
   if (!cells.length) return null;
-  const d = borderPath(meshOf(outlines), cells, 9);
+  const d = borderPath(meshOf(outlines), cells, 6);
   return (
     <g pointerEvents="none">
       <clipPath id="area-blocked"><path d={d} clipRule="evenodd" /></clipPath>
