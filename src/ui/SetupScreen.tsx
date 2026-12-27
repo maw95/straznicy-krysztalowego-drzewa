@@ -420,7 +420,7 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
     <div ref={screenRef} className="screen slate screen-enter setup-screen" data-step={step} style={{ alignItems: 'center', paddingTop: 16, gap: 18 }}>
       <div style={{ position: 'absolute', inset: 0, overflow: 'hidden' }}>
         {/* The box cover: the Tree in the middle, Przymierze on the left, the Horde on the right. */}
-        <img src={cover} alt="" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 38%', opacity: 0.42 }} />
+        <img src={cover} alt="" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top', opacity: 0.42 }} />
       </div>
       <div className="menu-top" style={{ position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
         <h1 style={{ margin: 0, lineHeight: 0 }}>

@@ -843,7 +843,8 @@ button:not(:disabled), label, select:not(:disabled), input[type='checkbox']:not(
 @media (min-aspect-ratio: 1/1) {
   .title-screen { align-items: flex-start; }
   .title-body { padding-top: 5vh; }
-  .title-art { object-position: center 45%; opacity: 1; }
+  /* The dragons touch the upper edge of the painting: a window wider than 16:9 may cut only the bottom. */
+  .title-art { object-position: center top; opacity: 1; }
   .title-shade { background: radial-gradient(ellipse 40% 46% at 50% 32%, rgba(4, 8, 10, 0.5) 10%, rgba(4, 8, 10, 0.1) 70%, rgba(4, 8, 10, 0.25) 100%); }
 }
 /* A phone held sideways: a smaller logo and START, so that they do not cover the cyclops's face. */

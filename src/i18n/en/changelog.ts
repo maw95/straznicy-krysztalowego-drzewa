@@ -18,6 +18,8 @@ register({
     "Seats at the table: hero portraits are as large as the crests and have their names below, and the panel on the right shows the commanders you can hire in a tavern.",
   "Rój Puszczy ma nowy herb: jeden złoty grzyb na oliwkowej tkaninie. Okna Cesarstwa są bardziej żółte, okna i kafelki Szronu dużo jaśniejsze, a Żelazny Klan ma stalowoszare klejnoty i jaśniejsze karty.":
     "The Forest Swarm has a new crest: one golden mushroom on olive cloth. The Empire's windows are more yellow, the Everfrost's windows and tiles much lighter, and the Iron Clan has steel-grey gems and lighter cards.",
+  "Ekran startowy i tło menu: w szerokim oknie okładka nie ucina już od góry Złotego i Czarnego Smoka.":
+    "The title screen and the menu background: in a wide window the cover no longer cuts off the top of the Golden and the Black Dragon.",
   "Nowa okładka na ekranie startowym i w tle menu: Przymierze i Horda tuż przed bitwą, między nimi Kryształowe Drzewo, a na dole trzej strażnicy. Obraz jest szeroki i jaśniejszy, więc na komputerze i na telefonie trzymanym poziomo widać wszystkie postacie.":
     "A new cover on the title screen and behind the menus: the Covenant and the Horde just before the battle, the Crystal Tree between them and the three guardians in front. The picture is wide and brighter, so a computer and a phone held sideways show every character.",
   "Cyklop, Hydra i Gryf mają nowe portrety: są dziksi i groźniejsi. Tak samo wyglądają teraz na obrazie z wprowadzenia, gdzie Cyklop miał troje oczu, a Hydra pięć głów.":
