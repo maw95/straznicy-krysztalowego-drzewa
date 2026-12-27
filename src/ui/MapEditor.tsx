@@ -5,12 +5,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { basesOf, MAP_THINGS, type MapThing } from '../engine/customMaps';
 import { MAP_SIZE_NAMES } from '../engine/data';
 import { OBJECTIVES } from '../engine/objectives';
-import { goalsOf, MAP_LIMITS, mapProblems, PLACE_PROPS, placeAt, sizeOfMap, thingUsed, trialSides, whyNoGame, type MapPlan, type PlayerMap } from '../engine/playerMaps';
+import { goalsOf, MAP_LIMITS, mapProblems, notesOf, openingOf, PLACE_PROPS, placeAt, sizeOfMap, thingUsed, trialSides, whyNoGame, type MapPlan, type PlayerMap } from '../engine/playerMaps';
 import { ROLE_GOALS } from '../engine/teams';
 import { asset, Frame, Modal } from './common';
 import { MapCellDialog } from './MapCellDialog';
+import { MapNoteDialog, noteTitle } from './MapNoteDialog';
 import { cellAt, cellCentre, GroundFills, HEX_R, MapCells, mapBox, ThingMark } from './MapPicture';
-import { baseCell, canResize, hasPartner, mirrorCells, resize, sameForAll, setProps, setStart, stroke, type Cell, type Mirror, type Tool } from './mapEdit';
+import { addNote, baseCell, canResize, hasPartner, keepTexts, mirrorCells, resize, sameForAll, setNote, setNotes, setOpening, setProps, setStart, stroke, toggleNoteHex, type Cell, type Mirror, type Tool } from './mapEdit';
 import { emptyTrial, trialGames, trialVerdict, type TrialResult } from './mapTrial';
 import { BASE_COLOURS, BASE_RINGS, GROUNDS, MARKS, PLAN_NAMES, THING_GROUPS, THINGS } from './mapTools';
 import { chip, SIZE_CODES } from './setupShared';
@@ -18,7 +19,7 @@ import { chip, SIZE_CODES } from './setupShared';
 const UNDO_STEPS = 200;
 const KINDS = Object.keys(MAP_THINGS) as MapThing[];
 /** The tools of the palette: the brushes, and the one that opens the window of a hex. */
-type Hand = Tool | 'props';
+type Hand = Tool | 'props' | { note: string };
 const sameTool = (a: Hand, b: Hand) => JSON.stringify(a) === JSON.stringify(b);
 const MIRRORS: Array<[Mirror, string, string]> = [
   ['none', 'Bez lustra', 'Rysujesz tylko tam, gdzie dotkniesz.'],
@@ -84,6 +85,8 @@ export function MapEditor({ initial, onChange, onBack, onPlay }: { initial: Play
   const [cannot, setCannot] = useState<string | null>(null);
   /** The hex whose window is open. */
   const [asked, setAsked] = useState<Cell | null>(null);
+  /** The note whose window is open. */
+  const [noted, setNoted] = useState<string | null>(null);
   const trial = useTrial(map);
 
   // Kept a moment after the last change, and at once on the way out (before the list of maps reads the store).
@@ -116,7 +119,7 @@ export function MapEditor({ initial, onChange, onBack, onPlay }: { initial: Play
     setMap(next);
   };
   /** Undo is for the drawing: the texts written since stay. */
-  const withTexts = ({ story: _old, ...m }: PlayerMap): PlayerMap => ({ ...m, name: map.name, summary: map.summary, ...(map.story ? { story: map.story } : {}) });
+  const withTexts = (m: PlayerMap): PlayerMap => keepTexts(m, map);
   const undo = () => {
     if (!past.length) return;
     setFuture([map, ...future]);
@@ -155,6 +158,13 @@ export function MapEditor({ initial, onChange, onBack, onPlay }: { initial: Play
   const twoOnly = basesOf(map).length > 2 && ROLE_GOALS.includes(map.play.objective);
   const size = sizeOfMap(map);
 
+  const notes = notesOf(map);
+  /** The note whose hexes are being pointed out. */
+  const picking = typeof tool === 'object' && 'note' in tool ? tool.note : null;
+  const picked = notes.find((n) => n.id === picking)?.when.at ?? [];
+  const pick = (id: string) => { setNoted(null); setTool({ note: id }); setMoving(false); setPage('draw'); };
+  const endPick = () => { setNoted(picking); setTool('props'); setPage('about'); };
+
   // ---------------------------------------------------------------- the brush
   const svg = useRef<SVGSVGElement>(null);
   const drag = useRef<{ from: PlayerMap; x: number; y: number } | null>(null);
@@ -165,7 +175,7 @@ export function MapEditor({ initial, onChange, onBack, onPlay }: { initial: Play
   };
   const draw = (x: number, y: number) => {
     const cell = cellAt(x, y, cols, rows);
-    if (!cell || tool === 'props') return;
+    if (!cell || tool === 'props' || (typeof tool === 'object' && 'note' in tool)) return;
     latest.current = stroke(latest.current, tool, cell, { wide, mirror });
     setMap(latest.current);
   };
@@ -176,6 +186,11 @@ export function MapEditor({ initial, onChange, onBack, onPlay }: { initial: Play
     if (tool === 'props') {
       const cell = cellAt(x, y, cols, rows);
       if (cell && open.some((c) => c.join() === cell.join())) setAsked(cell);
+      return;
+    }
+    if (picking) {
+      const cell = cellAt(x, y, cols, rows);
+      if (cell) commit(toggleNoteHex(map, picking, cell, mirror));
       return;
     }
     drag.current = { from: map, x, y };
@@ -211,7 +226,6 @@ export function MapEditor({ initial, onChange, onBack, onPlay }: { initial: Play
     const objective = p.objective ?? map.play.objective;
     commit({ ...map, play: { tier, objective: goalsOf(tier).includes(objective) ? objective : 'crystals' } });
   };
-  const setStory = (text: string) => setMap(({ story: _old, ...m }) => ({ ...m, ...(text ? { story: [{ id: 'start', title: m.name, text, when: { round: 1 } }] } : {}) }));
   const play = () => {
     const why = whyNoGame(map, map.play);
     setCannot(why);
@@ -280,6 +294,12 @@ export function MapEditor({ initial, onChange, onBack, onPlay }: { initial: Play
               </span>
             ))}
           </div>
+          {picking && (
+            <div className="map-picking" data-note-picking>
+              <span>{`Dotknij pól, które wywołają komunikat. Wskazane pola: ${picked.length}`}</span>
+              <button className="btn prim btn-small" onClick={endPick} data-note-picked>Gotowe</button>
+            </div>
+          )}
           <div className={`map-view scroll${zoom ? ' zoomed' : ''}`}>
             <svg
               ref={svg}
@@ -298,6 +318,8 @@ export function MapEditor({ initial, onChange, onBack, onPlay }: { initial: Play
               <GroundFills />
               <MapCells map={map} faded={faded} wrong={wrong} settled={settled} />
               {tool === 'props' && open.map(([r, c]) => { const [x, y] = cellCentre(r, c); return <circle key={`o${r},${c}`} cx={x} cy={y} r={HEX_R * 0.84} className="map-open" />; })}
+              {notes.flatMap((n) => (n.when.at ?? []).map(([r, c]) => { const [x, y] = cellCentre(r, c); return <text key={`${n.id}:${r},${c}`} x={x - HEX_R * 0.42} y={y + HEX_R * 0.62} fontSize={26} className="map-badge">❝</text>; }))}
+              {picked.map(([r, c]) => { const [x, y] = cellCentre(r, c); return <circle key={`p${r},${c}`} cx={x} cy={y} r={HEX_R * 0.8} className="map-picked" data-picked={`${r},${c}`} />; })}
               {shown.map(([r, c]) => {
                 const [x, y] = cellCentre(r, c);
                 return <circle key={`${r},${c}`} cx={x} cy={y} r={HEX_R * 0.78} className="map-hover" />;
@@ -310,7 +332,7 @@ export function MapEditor({ initial, onChange, onBack, onPlay }: { initial: Play
           <div className="map-form">
             <label>
               <span className="lbl">Nazwa</span>
-              <input type="text" maxLength={MAP_LIMITS.name} value={map.name} data-map-name onChange={(e) => setMap({ ...map, name: e.target.value, ...(map.story ? { story: [{ ...map.story[0], title: e.target.value }] } : {}) })} />
+              <input type="text" maxLength={MAP_LIMITS.name} value={map.name} data-map-name onChange={(e) => setMap(setOpening({ ...map, name: e.target.value }, openingOf(map)?.text ?? ''))} />
             </label>
             <label>
               <span className="lbl">Krótki opis</span>
@@ -318,7 +340,7 @@ export function MapEditor({ initial, onChange, onBack, onPlay }: { initial: Play
             </label>
             <label>
               <span className="lbl">Opowieść na początek gry</span>
-              <textarea rows={4} maxLength={MAP_LIMITS.story} value={map.story?.[0].text ?? ''} data-map-story placeholder="Pokaże się w pierwszej rundzie. Możesz zostawić puste." onChange={(e) => setStory(e.target.value)} />
+              <textarea rows={4} maxLength={MAP_LIMITS.story} value={openingOf(map)?.text ?? ''} data-map-story placeholder="Pokaże się w pierwszej rundzie. Możesz zostawić puste." onChange={(e) => setMap(setOpening(map, e.target.value))} />
             </label>
             <div className="map-plan">
               <label>
@@ -333,6 +355,16 @@ export function MapEditor({ initial, onChange, onBack, onPlay }: { initial: Play
                   {goalsOf(map.play.tier).map((o) => <option key={o} value={o}>{OBJECTIVES[o].name}</option>)}
                 </select>
               </label>
+            </div>
+            <div data-notes>
+              <span className="lbl">Komunikaty w trakcie gry</span>
+              {notes.map((n) => (
+                <button key={n.id} className="map-note-row" onClick={() => setNoted(n.id)} data-note={n.id}><b>{noteTitle(n)}</b><small translate="no">{n.lines?.find((l) => l.text.trim())?.text ?? '…'}</small></button>
+              ))}
+              <div className="map-starts">
+                <button className="btn plate parch btn-small" disabled={notes.length >= MAP_LIMITS.notes} onClick={() => { const next = addNote(map); commit(next.map); setNoted(next.id); }} data-note-add>Dodaj komunikat</button>
+              </div>
+              <div className="map-note">Słowa narratora albo rozmowa postaci po wybranym zdarzeniu: rundzie, wejściu na pole albo walce.</div>
             </div>
             <div>
               <span className="lbl">Warunki startowe</span>
@@ -373,6 +405,19 @@ export function MapEditor({ initial, onChange, onBack, onPlay }: { initial: Play
           </div>
         </Frame>
       </div>
+      <Modal open={noted !== null && notes.some((n) => n.id === noted)} onClose={() => setNoted(null)}>
+        {notes.filter((n) => n.id === noted).map((n) => (
+          <MapNoteDialog
+            key={n.id}
+            map={map}
+            note={n}
+            onChange={(x) => setMap(setNote(map, x))}
+            onPick={() => pick(n.id)}
+            onDelete={() => { commit(setNotes(map, notes.filter((x) => x.id !== n.id))); setNoted(null); }}
+            onClose={() => setNoted(null)}
+          />
+        ))}
+      </Modal>
       <Modal open={asked !== null} onClose={() => setAsked(null)}>
         {asked && (
           <MapCellDialog

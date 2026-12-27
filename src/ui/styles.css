@@ -2051,6 +2051,19 @@ html[lang='en'] .lore-quote::before { content: '“'; }
 .map-open { fill: none; stroke: #F3D27A; stroke-width: 5; stroke-dasharray: 9 7; pointer-events: none; }
 .map-starts { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0; }
 .map-starts i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; box-shadow: 0 0 0 1.5px #3A2408; }
+/* The notes told during the game. */
+.map-picked { fill: rgba(158, 228, 255, 0.25); stroke: #9EE4FF; stroke-width: 5; pointer-events: none; }
+.map-picking { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; justify-content: center; font-size: 16px; color: #F3D27A; }
+.map-note-row { display: flex; flex-direction: column; gap: 2px; width: 100%; margin: 4px 0; padding: 7px 10px; border: 0; border-radius: 8px; background: rgba(0, 0, 0, 0.28); color: #F2E6C6; font: inherit; font-size: 15px; text-align: left; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(228, 193, 110, 0.25); }
+.map-note-row:hover, .map-note-row:focus-visible { box-shadow: inset 0 0 0 2px #F3D27A; outline: 0; }
+.map-note-row small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13.5px; color: var(--muted); }
+.note-line { display: flex; gap: 10px; align-items: flex-start; padding: 8px; border-radius: 8px; background: rgba(0, 0, 0, 0.22); }
+.note-line > :first-child { flex: none; }
+.note-words { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.note-order { display: flex; flex-direction: column; gap: 4px; }
+.map-form .note-check { flex-direction: row; align-items: flex-start; gap: 10px; font-size: 15px; line-height: 1.3; cursor: pointer; }
+.map-form .note-check input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: #D9A93C; }
+.note-end { justify-content: space-between; }
 /* The window of one hex. */
 .cell-form { padding: 0; gap: 14px; }
 .cell-form .scenario-title { text-align: center; }

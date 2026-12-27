@@ -3,7 +3,8 @@
 
 import { BASE_MARKS, basesOf, MAP_THINGS, THING_OF, type CellProps, type MapThing, type SideStart } from '../engine/customMaps';
 import type { TeamId } from '../engine/data';
-import { MAP_LIMITS, placeAt, tidyMap, type PlayerMap } from '../engine/playerMaps';
+import { MAP_LIMITS, notesOf, openingOf, placeAt, tidyMap, type PlayerMap } from '../engine/playerMaps';
+import type { StoryNote } from '../engine/story';
 
 /** What the brush does: paints ground, moves a base or the Tree, puts a thing, or takes things away. */
 export type Tool = { ground: '.' | ',' | ';' | '#' | '~' | '=' | ' ' } | { mark: 'T' | 'D' | 'H' | '3' | '4' } | { thing: MapThing } | 'erase';
@@ -28,6 +29,37 @@ export const propsOf = (m: PlayerMap, [r, c]: Cell): Omit<CellProps, 'at'> => { 
 /** The map with every hex it speaks of moved (`to` gives the new place, or null for a hex that is gone). */
 const moveCells = (m: PlayerMap, to: (cell: Cell) => Cell | null): PlayerMap =>
   m.cells ? { ...m, cells: m.cells.flatMap((c) => { const at = to(c.at); return at ? [{ ...c, at: [at[0], at[1]] as [number, number] }] : []; }) } : m;
+
+/** The notes told on hexes move with the map too. */
+const moveNotes = (m: PlayerMap, to: (cell: Cell) => Cell | null): PlayerMap =>
+  m.story ? { ...m, story: m.story.map((n) => (n.when.at ? { ...n, when: { ...n.when, at: n.when.at.flatMap((c) => { const at = to(c); return at ? [[at[0], at[1]] as [number, number]] : []; }) } } : n)) } : m;
+
+const withStory = ({ story: _old, ...m }: PlayerMap, story: StoryNote[]): PlayerMap => ({ ...m, ...(story.length ? { story } : {}) });
+/** The words the game opens with. */
+export const setOpening = (m: PlayerMap, text: string): PlayerMap => withStory(m, [...(text ? [{ id: 'start', title: m.name, text, when: { round: 1 } }] : []), ...notesOf(m)]);
+export const setNotes = (m: PlayerMap, notes: StoryNote[]): PlayerMap => { const opening = openingOf(m); return withStory(m, [...(opening ? [opening] : []), ...notes]); };
+export const setNote = (m: PlayerMap, note: StoryNote): PlayerMap => setNotes(m, notesOf(m).map((n) => (n.id === note.id ? note : n)));
+/** A new note at the end of the list, with a number no other has. */
+export function addNote(m: PlayerMap): { map: PlayerMap; id: string } {
+  const id = `n${1 + Math.max(0, ...notesOf(m).map((n) => Number(n.id.slice(1)) || 0))}`;
+  return { id, map: setNotes(m, [...notesOf(m), { id, when: { on: 'round', round: 2 }, lines: [{ text: '' }] }]) };
+}
+/** Adds a hex to those that set a note off, or takes it away (the partners in the mirror go along). */
+export function toggleNoteHex(m: PlayerMap, id: string, cell: Cell, mirror: Mirror = 'none'): PlayerMap {
+  const note = notesOf(m).find((n) => n.id === id);
+  if (!note || groundAt(m, cell) === ' ') return m;
+  const has = (list: ReadonlyArray<readonly [number, number]>, c: Cell) => list.some((x) => x[0] === c[0] && x[1] === c[1]);
+  const at = note.when.at ?? [];
+  const cells = [cell, ...mirrorCells(m, mirror, cell).map((x) => x.cell)].filter((c) => groundAt(m, c) !== ' ');
+  const next = has(at, cell) ? at.filter((c) => !has(cells as Array<[number, number]>, c)) : [...at, ...cells.filter((c) => !has(at, c)).map(([r, c]) => [r, c] as [number, number])];
+  return next.length > MAP_LIMITS.noteHexes ? m : setNote(m, { ...note, when: { ...note.when, at: next } });
+}
+/** An older (or undone) drawing with the texts written since: the hexes of its notes stay its own, for they belong to the drawing. */
+export function keepTexts(drawing: PlayerMap, now: PlayerMap): PlayerMap {
+  const notes = notesOf(drawing).map((old) => { const n = notesOf(now).find((x) => x.id === old.id); return n ? { ...n, when: { ...n.when, ...(n.when.at ? { at: old.when.at ?? [] } : {}) } } : old; });
+  const opening = openingOf(now);
+  return withStory({ ...drawing, name: now.name, summary: now.summary }, [...(opening ? [opening] : []), ...notes]);
+}
 
 /** The hexes round one, on a map whose odd rows are moved half a hex to the right. */
 export function cellsAround([r, c]: Cell): Cell[] {
@@ -152,7 +184,8 @@ export function resize(m: PlayerMap, what: 'width' | 'height', by: 1 | -1): Play
       const body = tail ? l.slice(0, -1) : l;
       return (by > 0 ? fill + body + fill : body.slice(1, -1)) + tail;
     };
-    return tidyMap({ ...moveCells(m, ([r, c]) => (c + by < 0 ? null : [r, c + by])), rows: m.rows.map((l, r) => side(l, r, '.')), things: things.map((l, r) => side(l, r, '.')) });
+    const to = ([r, c]: Cell): Cell | null => (c + by < 0 ? null : [r, c + by]);
+    return tidyMap({ ...moveNotes(moveCells(m, to), to), rows: m.rows.map((l, r) => side(l, r, '.')), things: things.map((l, r) => side(l, r, '.')) });
   }
   const h = height(m);
   const atBottom = (by > 0 ? h : h - 2) % 4 === 1;
@@ -160,5 +193,6 @@ export function resize(m: PlayerMap, what: 'width' | 'height', by: 1 | -1): Play
   const none = '.'.repeat(width(m));
   const step = (lines: string[], fresh: string[]) => (by > 0 ? (atBottom ? [...lines, ...fresh] : [...fresh, ...lines]) : atBottom ? lines.slice(0, -2) : lines.slice(2));
   const down = atBottom ? 0 : 2 * by;
-  return tidyMap({ ...moveCells(m, ([r, c]) => (r + down < 0 ? null : [r + down, c])), rows: step(m.rows, [row(0), row(1)].map((_, i) => row(atBottom ? h + i : i))), things: step(things, [none, none]) });
+  const to = ([r, c]: Cell): Cell | null => (r + down < 0 ? null : [r + down, c]);
+  return tidyMap({ ...moveNotes(moveCells(m, to), to), rows: step(m.rows, [row(0), row(1)].map((_, i) => row(atBottom ? h + i : i))), things: step(things, [none, none]) });
 }

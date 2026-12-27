@@ -1,9 +1,12 @@
+import { existsSync } from 'node:fs';
+import type { StoryNote } from '../src/engine/story';
+import type { GameState } from '../src/engine/types';
 import { describe, expect, it } from 'vitest';
 import { cellKey, MAP_THINGS, planned, type MapThing } from '../src/engine/customMaps';
 import { activeHero, applyAction, createGame } from '../src/engine/game';
 import { chooseAction } from '../src/engine/ai';
 import { tileCost } from '../src/engine/map';
-import { acceptPlayerMap, blankMap, goalsOf, mapProblems, parsePlayerMap, sizeOfMap, thingUsed, tidyMap, trialSetup, whyNoGame, type MapPlan, type PlayerMap } from '../src/engine/playerMaps';
+import { acceptPlayerMap, blankMap, goalsOf, mapProblems, parsePlayerMap, sizeOfMap, thingUsed, MAP_SPEAKERS, notesOf, tidyMap, trialSetup, whyNoGame, wordsOf, type MapPlan, type PlayerMap } from '../src/engine/playerMaps';
 import { NEUTRAL_BOSSES } from '../src/engine/data';
 import { FACTION_PACKS } from '../src/engine/factions';
 import { chestPreview } from '../src/engine/kingdom';
@@ -263,5 +266,77 @@ describe('settled hexes and starts of player maps', () => {
     expect(m.cells).toEqual([{ at: [1, 6], guards: ['kraken'] }, { at: [2, 3], buildings: { market: 1 } }]);
     expect(m.start).toEqual({ dawn: { ore: 2, items: Array(8).fill('heal') } });
     expect(tidyMap({ ...settled, things: undefined, start: undefined }).cells).toEqual([{ at: [4, 0], buildings: { market: 2 } }]);
+  });
+});
+
+describe('notes told during a game on a player map', () => {
+  const note = (id: string, when: StoryNote['when'], ...lines: NonNullable<StoryNote['lines']>): StoryNote => ({ id, when, lines });
+  const told = (s: GameState) => s.log.flatMap((l) => (l.event?.type === 'story' ? [{ id: l.event.id, who: l.event.lines?.map((x) => x.who), by: l.by }] : []));
+  const plan: MapPlan = { tier: 'expedition', objective: 'control' };
+  const start = (map: PlayerMap, seed = 2) => createGame(trialSetup(map, plan, seed));
+
+  it('a round is told to everybody, or to one side', () => {
+    let s = start({ ...blankMap(13, 9), story: [note('n1', { on: 'round', round: 1 }, { text: 'Świt.' }), note('n2', { on: 'round', round: 2 }, { who: 'horde', text: 'Już?' }, { who: 'hero', text: 'Tak.' }), note('n3', { on: 'round', round: 2, faction: 'horde' }, { text: 'Cicho.' })] });
+    expect(told(s)).toEqual([{ id: 'n1', who: [undefined], by: undefined }]);
+    for (let i = 0; i < 500 && s.round < 3; i++) s = applyAction(s, chooseAction(s)!);
+    const horde = Object.values(s.heroes).find((h) => h.faction === 'horde')!.id;
+    expect(told(s).slice(1)).toEqual([{ id: 'n2', who: [horde, undefined], by: undefined }, { id: 'n3', who: [undefined], by: ['horde'] }]);
+  });
+
+  it('coming to a hex and the battle there are told to the side that does it, once', () => {
+    const map = withThings([[4, 1, 'guard1']]);
+    const story = [
+      note('n1', { on: 'enter', at: [[4, 0], [4, 1]] }, { who: 'hero', text: 'Jestem.' }), note('n2', { on: 'battle', at: [[4, 1]] }, { who: 'harpy', text: 'Precz!' }), note('n3', { on: 'ended' }, { text: 'Cisza.' }),
+      note('n4', { on: 'won', at: [[4, 1]], all: true }, { text: 'Słychać ryk.' }), note('n5', { on: 'lost', at: [[4, 1]] }, { text: 'Klęska.' }), note('n6', { on: 'battle', at: [[0, 0]] }, { text: 'Nie tu.' }), note('n7', { on: 'enter', at: [[4, 1]], faction: 'horde' }, { text: 'Nie ty.' }),
+    ];
+    const seen = new Set<string>();
+    for (const seed of [1, 2, 3, 4, 5, 6, 7, 8]) {
+      let s = start({ ...map, story }, seed);
+      expect(told(s)).toEqual([]);
+      const hero = activeHero(s)!;
+      if (hero.faction !== 'dawn') continue;
+      s = applyAction(s, { type: 'moveHero', to: cellKey(4, 1) });
+      expect(s.phase).toBe('battle');
+      expect(told(s).map((t) => t.id).filter((id) => id !== 'n1')).toEqual(['n2']);
+      for (let i = 0; i < 2000 && s.phase === 'battle'; i++) s = applyAction(s, chooseAction(s)!);
+      const won = s.lastBattle!.winner === 'dawn';
+      seen.add(String(won));
+      const all = told(s);
+      expect(all.filter((t) => t.id === 'n1')).toEqual([{ id: 'n1', who: [hero.id], by: ['dawn'] }]);
+      expect(all.filter((t) => t.id === 'n3')).toEqual([{ id: 'n3', who: [undefined], by: ['dawn'] }]);
+      expect(all.some((t) => t.id === 'n4')).toBe(won);
+      expect(all.some((t) => t.id === 'n5')).toBe(!won && s.lastBattle!.winner !== 'draw');
+      if (won) expect(all.find((t) => t.id === 'n4')!.by).toBeUndefined();
+      expect(all.some((t) => t.id === 'n6' || t.id === 'n7')).toBe(false);
+    }
+    expect(seen.has('true')).toBe(true);
+  });
+
+  it('changes nothing in the game itself', () => {
+    const map = withThings([[4, 1, 'guard1'], [3, 3, 'treasure']]);
+    const run = (m: PlayerMap) => { let s = start(m, 5); for (let i = 0; i < 20000 && s.phase !== 'over'; i++) s = applyAction(s, chooseAction(s)!); return [s.winner, s.round, s.actionCount, s.rng]; };
+    expect(run({ ...map, story: [note('n1', { on: 'ended' }, { text: 'Koniec.' }), note('n2', { on: 'round', round: 3 }, { text: 'Trzy.' })] })).toEqual(run(map));
+  });
+
+  it('takes only known triggers and speakers, and not too many words', () => {
+    const line = { text: 'a'.repeat(900) };
+    const m = parsePlayerMap({
+      ...blankMap(13, 9),
+      story: [
+        { id: 'start', text: 'Dawno temu', when: { round: 1 } }, { id: 'zły', when: { on: 'enter', at: [[4, 1], [4, 1], [0, 99], ['x'], [-1, 0], [8, 12]], all: 1, faction: 'neutral' }, lines: [{ who: '__proto__', text: 'Hej' }, { who: 'hero', text: ' ' }, null, { who: 'kraken', text: 'Wrr' }] },
+        { when: { on: 'round', round: 1e9 }, lines: [{ text: 'x' }] }, { when: { on: 'boom' }, lines: [{ text: 'x' }] }, { when: { on: 'won' }, lines: [] }, 5, ...Array(9).fill({ when: { on: 'ended' }, lines: Array(20).fill(line) }),
+      ],
+    }) as PlayerMap;
+    expect(m.story!.slice(0, 3)).toEqual([
+      { id: 'start', title: 'Moja mapa', text: 'Dawno temu', when: { round: 1 } },
+      { id: 'n1', lines: [{ text: 'Hej' }, { who: 'kraken', text: 'Wrr' }], when: { on: 'enter', at: [[4, 1], [8, 12]] } },
+      { id: 'n2', lines: [{ text: 'x' }], when: { on: 'round', round: 1 } },
+    ]);
+    expect(wordsOf(notesOf(m))).toBe(10000);
+    expect(parsePlayerMap(JSON.parse(JSON.stringify(m)))).toEqual(m);
+  });
+
+  it('every speaker has a portrait', () => {
+    for (const id of MAP_SPEAKERS.flatMap((g) => g.units)) expect(existsSync(`public/assets/cards/portraits/${id}.jpg`), id).toBe(true);
   });
 });

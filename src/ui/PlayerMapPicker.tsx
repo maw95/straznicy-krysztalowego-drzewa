@@ -5,7 +5,7 @@ import type { StoredMap } from './playerMapStore';
 import { ScoutMap } from './ScoutMap';
 import { SIZE_CODES } from './setupShared';
 
-const same = (a: PlayerMap | null, b: PlayerMap) => a !== null && JSON.stringify([a.name, a.rows, a.things]) === JSON.stringify([b.name, b.rows, b.things]);
+const same = (a: PlayerMap | null, b: PlayerMap) => a !== null && JSON.stringify([a.name, a.rows, a.things, a.cells, a.start, a.story]) === JSON.stringify([b.name, b.rows, b.things, b.cells, b.start, b.story]);
 
 export function PlayerMapPicker({ maps, selected, why, onSelect }: { maps: StoredMap[]; selected: PlayerMap | null; /** Why the picked map cannot be played with these settings. */ why: string | null; onSelect: (map: PlayerMap) => void }) {
   return (

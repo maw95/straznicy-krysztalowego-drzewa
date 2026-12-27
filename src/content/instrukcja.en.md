@@ -625,6 +625,15 @@ Choose **Hex settings** and touch one of the hexes with a dashed golden rim. Wha
 
 With the symmetry on, the hex on the other side gets the same. A setting the chosen level does not have (buildings in the Expedition, for example) simply does nothing.
 
+### Messages during the game
+In the details of the map, **Add a message** shows the narrator's words or a conversation during the game, as in a campaign. A map holds 20 messages, each of up to 8 lines.
+
+- **When:** from a chosen round, when a hero comes to a hex, when a battle begins, ends, is won or is lost. **Point out hexes on the map** chooses the places; with none chosen, a message about a battle is about every battle.
+- **For whom:** a message about a round is seen by everybody (or by one side). The others are seen by the side that set them off, each side once. You can narrow that to one side or show the message to everybody at once.
+- **Who speaks:** the narrator, the hero who set it off, the hero of a chosen side or any character of the game. **Preview** shows the finished conversation.
+
+On a map with a story or messages an online game does not use simultaneous turns.
+
 ### Details and the trial
 On the right (on a phone: the **Details and test** page) you write the name, a description and a story for the start of the game, and choose the level and the goal. Objects this level does not have are dimmed. Below, the game tells you at once what has to be put right, for example that guards close the only way, and warns when one side clearly has it better. **Run the trial** plays 20 quick bot games and shows how many times each base won.
 

@@ -10,11 +10,12 @@ import { distance, neighborKeys, parseKey, type HexKey } from './hex';
 import { KINGDOM, type BuildingId } from './kingdom';
 import { resolveTier, withRuleset, type Tier } from './presets';
 import { ARTIFACTS } from './sites';
+import { STORY_EVENTS, type StoryEvent, type StoryNote } from './story';
 import { ALL_TEAM_IDS, ROLE_GOALS } from './teams';
 import { levelSettings, type ObjectiveId, type SetupOptions } from './types';
 
 /** The limits of a player's map. The widest and highest one is about the size of the largest random rectangle. */
-export const MAP_LIMITS = { minWidth: 5, maxWidth: 25, minHeight: 5, maxHeight: 15, name: 40, summary: 160, story: 600, things: 90, guards: 5, startItems: 8, startGold: 99, startRes: 99, minLand: 20, minBases: 4 } as const;
+export const MAP_LIMITS = { minWidth: 5, maxWidth: 25, minHeight: 5, maxHeight: 15, name: 40, summary: 160, story: 600, things: 90, guards: 5, startItems: 8, notes: 20, lines: 8, line: 300, words: 10000, noteHexes: 30, lastRound: 99, startGold: 99, startRes: 99, minLand: 20, minBases: 4 } as const;
 
 /** The level and the goal the author made the map for: "Zagraj" on the list of maps starts with them. */
 export interface MapPlan {
@@ -81,17 +82,21 @@ export const PLACE_PROPS: Partial<Record<MapThing | 'base', ReadonlyArray<Exclud
   guard1: ['guards'], guard2: ['guards'], guard3: ['guards'], settlement: ['guards', 'buildings'], chest: ['artifact'], treasure: ['item'], base: ['buildings'],
 };
 
+const onMap = (map: CustomMap, [row, col]: readonly [number, number]): boolean => (map.rows[row]?.[col] ?? ' ') !== ' ';
+
 /** The map without what was settled about hexes and sides that are no longer there (or that say nothing). */
 export function tidyMap<M extends CustomMap>(map: M): M {
-  if (!map.cells && !map.start) return map;
-  const { cells, start, ...rest } = map;
+  if (!map.cells && !map.start && !map.story) return map;
+  const { cells, start, story, ...rest } = map;
   const kept = (cells ?? []).flatMap((c) => {
     const place = placeAt(map, c.at);
     const props = Object.fromEntries((place ? PLACE_PROPS[place] ?? [] : []).flatMap((p) => (c[p] === undefined || (typeof c[p] === 'object' && !Object.keys(c[p]!).length) ? [] : [[p, c[p]]])));
     return Object.keys(props).length ? [{ at: c.at, ...props } as CellProps] : [];
   });
   const sides = Object.fromEntries(basesOf(map).flatMap((t) => (start?.[t] && Object.keys(start[t]!).length ? [[t, start[t]]] : [])));
-  return { ...rest, ...(kept.length ? { cells: kept } : {}), ...(Object.keys(sides).length ? { start: sides } : {}) } as M;
+  // A note keeps only the hexes that are still on the map.
+  const notes = (story ?? []).map((n) => (n.when.at?.some((c) => !onMap(map, c)) ? { ...n, when: { ...n.when, at: n.when.at.filter((c) => onMap(map, c)) } } : n));
+  return { ...rest, ...(notes.length ? { story: notes } : {}), ...(kept.length ? { cells: kept } : {}), ...(Object.keys(sides).length ? { start: sides } : {}) } as M;
 }
 
 const whole = (v: unknown, max: number): number | undefined => (Number.isInteger(v) && (v as number) >= 0 && (v as number) <= max ? (v as number) : undefined);
@@ -129,6 +134,50 @@ function parseStart(input: unknown): Partial<Record<TeamId, SideStart>> {
 
 const cleanText = (v: unknown, max: number): string => (typeof v === 'string' ? v.replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ').trim().slice(0, max) : '');
 
+/** Who may speak in the notes of a map besides the sides and the hero who set the note off: the heroes and units of every faction, the neutral ones. */
+export const MAP_SPEAKERS: ReadonlyArray<{ faction: FactionId | null; units: string[] }> = MAP_GUARDS.map((g) => ({ faction: g.faction, units: g.faction ? [...FACTION_HEROES[g.faction], ...g.units] : g.units }));
+const SPEAKER_IDS = new Set<string>([...MAP_SPEAKERS.flatMap((g) => g.units), ...ALL_TEAM_IDS, 'hero']);
+
+/** The notes a map tells during the game (its opening words are not among them). */
+export const notesOf = (map: Pick<CustomMap, 'story'>): StoryNote[] => (map.story ?? []).filter((n) => n.when.on);
+export const openingOf = (map: Pick<CustomMap, 'story'>): StoryNote | undefined => map.story?.find((n) => !n.when.on);
+/** The letters in the notes of a map. */
+export const wordsOf = (notes: readonly StoryNote[]): number => notes.reduce((sum, n) => sum + (n.lines ?? []).reduce((a, l) => a + l.text.length, 0), 0);
+
+/** The notes from outside: known triggers and speakers, texts of a limited length; a note without a word is dropped. */
+function parseNotes(input: unknown): StoryNote[] {
+  let words: number = MAP_LIMITS.words;
+  const out: StoryNote[] = [];
+  for (const raw of (Array.isArray(input) ? input : []).slice(0, MAP_LIMITS.notes + 1)) {
+    const n = record(raw);
+    const w = record(n.when);
+    if (!STORY_EVENTS.includes(w.on as StoryEvent) || out.length >= MAP_LIMITS.notes) continue;
+    const on = w.on as StoryEvent;
+    const lines = (Array.isArray(n.lines) ? n.lines : []).slice(0, MAP_LIMITS.lines).flatMap((l) => {
+      const { who, text } = record(l);
+      const said = cleanText(text, Math.min(MAP_LIMITS.line, words));
+      words -= said.length;
+      return said ? [{ ...(typeof who === 'string' && SPEAKER_IDS.has(who) ? { who } : {}), text: said }] : [];
+    });
+    if (!lines.length) continue;
+    const at = new Map((Array.isArray(w.at) ? w.at : []).flatMap((c): Array<[string, [number, number]]> => {
+      const [row, col] = Array.isArray(c) ? [whole(c[0], MAP_LIMITS.maxHeight), whole(c[1], MAP_LIMITS.maxWidth)] : [];
+      return row === undefined || col === undefined ? [] : [[`${row},${col}`, [row, col]]];
+    }).slice(0, MAP_LIMITS.noteHexes));
+    out.push({
+      id: `n${out.length + 1}`,
+      lines,
+      when: {
+        on,
+        ...(on === 'round' ? { round: Math.max(1, whole(w.round, MAP_LIMITS.lastRound) ?? 1) } : { at: [...at.values()] }),
+        ...(ALL_TEAM_IDS.includes(w.faction as TeamId) ? { faction: w.faction as TeamId } : {}),
+        ...(w.all === true && on !== 'round' ? { all: true } : {}),
+      },
+    });
+  }
+  return out;
+}
+
 /** A map from outside (a file, a code, the browser's storage, a client of the server) with only the fields a map has; a Polish reason when it is not a map. */
 export function parsePlayerMap(input: unknown): PlayerMap | string {
   const m = input as Partial<PlayerMap> | null;
@@ -142,7 +191,8 @@ export function parsePlayerMap(input: unknown): PlayerMap | string {
   if (m.things !== undefined && (!Array.isArray(m.things) || m.things.length > rows.length || !m.things.every((r) => typeof r === 'string' && r.length <= width && [...r].every((ch) => ch === '.' || ch in THING_OF)))) return 'Mapa ma nieznany obiekt.';
   const tier = PLAN_TIERS.includes(m.play?.tier as MapPlan['tier']) ? m.play!.tier : 'expedition';
   const objective = goalsOf(tier).includes(m.play?.objective as ObjectiveId) ? m.play!.objective : 'crystals';
-  const story = Array.isArray(m.story) ? cleanText(m.story[0]?.text, MAP_LIMITS.story) : '';
+  const story = Array.isArray(m.story) ? cleanText(record(m.story[0]).text, MAP_LIMITS.story) : '';
+  const notes = parseNotes(m.story);
   const name = cleanText(m.name, MAP_LIMITS.name) || 'Moja mapa';
   return tidyMap<PlayerMap>({
     id: PLAYER_MAP_ID,
@@ -150,8 +200,8 @@ export function parsePlayerMap(input: unknown): PlayerMap | string {
     summary: cleanText(m.summary, MAP_LIMITS.summary),
     rows: (rows as string[]).map((r) => r.padEnd(width)),
     ...(m.things ? { things: rows.map((_, i) => (m.things![i] ?? '').padEnd(width, '.')) } : {}),
-    // One window with the author's text at the start; the other triggers of the campaigns are not for the players' maps.
-    ...(story ? { story: [{ id: 'start', title: name, text: story, when: { round: 1 } }] } : {}),
+    // One window with the author's text at the start, then the notes told during the game; the triggers of the campaigns are not for the players' maps.
+    ...(story || notes.length ? { story: [...(story ? [{ id: 'start', title: name, text: story, when: { round: 1 } }] : []), ...notes] } : {}),
     cells: parseCells(m.cells),
     start: parseStart(m.start),
     play: { tier, objective },
@@ -277,6 +327,9 @@ export function mapProblems(map: CustomMap): MapProblem[] {
   uneven(['settlement'], 'Osady');
   uneven(['gold', 'wood', 'ore', 'dust'], 'Kopalnie');
   uneven(['treasure', 'chest'], 'Skarby i skrzynie');
+  const notes = notesOf(map);
+  if (notes.some((n) => n.when.on === 'enter' && !n.when.at?.length)) warn('Komunikat o wejściu na pole nie ma wskazanego pola, więc się nie pokaże.');
+  if (notes.some((n) => n.when.faction && !sides.includes(n.when.faction))) warn('Komunikat dotyczy strony, której baza zniknęła z mapy.');
   return out;
 }
 
@@ -286,7 +339,7 @@ export function withPlayerMap(setup: SetupOptions, map: CustomMap): SetupOptions
 }
 
 /** The factions of the trial games; the first two are the oldest and best balanced pair. */
-const TRIAL_RACES: FactionId[] = ['dawn', 'horde', 'herds', 'clans'];
+export const TRIAL_RACES: FactionId[] = ['dawn', 'horde', 'herds', 'clans'];
 /** How many sides play the trial games of a map: one from every base, but the goals with two roles always have two. */
 export const trialSides = (map: Pick<CustomMap, 'rows'>, plan: MapPlan): TeamId[] => (ROLE_GOALS.includes(plan.objective) ? ALL_TEAM_IDS.slice(0, 2) : basesOf(map));
 

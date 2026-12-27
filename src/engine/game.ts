@@ -70,7 +70,7 @@ import { log, logFor, logPublic } from './log';
 import { unmaskId } from './hidden';
 import { applyHeroSkills, applyHeroType, applyMilestones, applySupportSkill, awardXp, chooseSkill, chooseTreasure, deployDepthOf, GROWTH, huntOf, MAX_LEVEL, moveBonus, scholarXp, scoutRadiusOf, SKILL_EFFECT } from './growth';
 import { endByWounds, objectiveOf, OBJECTIVES } from './objectives';
-import { fireStory } from './story';
+import { fireStory, storyBefore } from './story';
 import { ARENA_POOL, bestLevel, buildingLevel, collectIncome, isAutomaton, enterPlace, forgeLevel, garrisonAt, initKingdom, kingdomAction, supportSlots } from './kingdom';
 import { ECONOMY } from './economy';
 import { awaitsRansom, heroFalls, mayComeBack } from './realm';
@@ -1748,6 +1748,7 @@ export function applyActionInPlace(state: GameState, action: Action): GameState 
   if (state.kingdom?.chest && action.type !== 'chestTake' && state.phase === 'adventure') throw new Error('Najpierw wybierz zawartość skrzyni.');
   // The turn of a fallen hero awaiting its ransom: the player may only buy a hero back, hire a commander or build (a tavern), then end the turn.
   if (state.phase === 'adventure' && awaitsRansom(state, activeHero(state)) && !EXILE_ACTIONS.includes(action.type)) throw new Error('Twój bohater poległ: wykup go w karczmie albo zakończ turę.');
+  const before = storyBefore(state);
   switch (action.type) {
     case 'kingdomBuild':
     case 'kingdomRecruit':
@@ -1840,7 +1841,7 @@ export function applyActionInPlace(state: GameState, action: Action): GameState 
   if (state.phase === 'battle' && state.battle && checkBattleEnd(state)) finalizeBattle(state);
   // A free crystal never lies under a Przymierze hero: whoever stands there takes it at once.
   if (state.phase === 'adventure') for (const h of Object.values(state.heroes)) if (h.alive && h.faction === 'dawn') pickUpCrystals(state, h);
-  fireStory(state);
+  fireStory(state, before);
   state.actionCount += 1;
   return state;
 }

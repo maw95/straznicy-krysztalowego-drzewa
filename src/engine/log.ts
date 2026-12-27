@@ -38,6 +38,11 @@ export function logFor(state: GameState, kind: LogKind, text: string, by: TeamId
   push(state, kind, text, undefined, undefined, fogOn(state) ? [...new Set(by)].sort() : undefined);
 }
 
+/** A line of the story of a player's map: for everybody, or only for the sides in `by` (with or without the fog of war). */
+export function logStory(state: GameState, text: string, by?: TeamId[], event?: LogEvent) {
+  push(state, 'info', text, undefined, event, by && [...new Set(by)].sort());
+}
+
 /** Whether a line may be shown to the sides in `viewers` (null: a spectator or a game of bots, who read everything but the private draws). */
 export function logVisibleTo(entry: { privateTo?: TeamId; by?: TeamId[] }, viewers: readonly TeamId[] | null): boolean {
   if (entry.privateTo && !viewers?.includes(entry.privateTo)) return false;

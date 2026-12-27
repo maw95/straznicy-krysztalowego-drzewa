@@ -625,6 +625,15 @@ Wybierz **Ustawienia pola** i dotknij jednego z pól w złotej, przerywanej obw�
 
 Gdy włączona jest symetria, to samo dostaje pole po drugiej stronie. Ustawienie, którego wybrany poziom gry nie ma (na przykład budynki w Wyprawie), po prostu nie działa.
 
+### Komunikaty w trakcie gry
+W opisie mapy **Dodaj komunikat** pokaże w grze słowa narratora albo rozmowę postaci, jak w kampanii. Na mapie zmieści się 20 komunikatów, a w każdym do 8 wypowiedzi.
+
+- **Kiedy:** od wybranej rundy, gdy bohater wejdzie na pole, gdy walka się zacznie, skończy, zostanie wygrana albo przegrana. **Wskaż pola na mapie** wybiera miejsca; bez wskazania komunikat o walce dotyczy każdej walki.
+- **Dla kogo:** komunikat o rundzie widzą wszyscy (albo jedna strona). Pozostałe widzi strona, która je wywołała, każda jeden raz. Możesz to zawęzić do jednej strony albo pokazać komunikat wszystkim naraz.
+- **Kto mówi:** narrator, bohater, który to wywołał, bohater wybranej strony albo dowolna postać z gry. **Podgląd** pokazuje gotową rozmowę.
+
+Na mapie z opowieścią albo komunikatami gra online nie używa tur jednoczesnych.
+
 ### Opis i próba
 Po prawej (na telefonie: strona **Opis i test**) wpisujesz nazwę, opis i opowieść na początek gry oraz wybierasz poziom i cel. Obiekty, których ten poziom nie ma, są przygaszone. Pod spodem gra na bieżąco mówi, co trzeba poprawić, na przykład że strażnicy zamykają jedyną drogę, i ostrzega, gdy jedna strona ma wyraźnie lepiej. **Rozegraj próbę** puszcza 20 szybkich partii botów i pokazuje, ile razy wygrała każda baza.
 

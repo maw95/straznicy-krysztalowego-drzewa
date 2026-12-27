@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it } from 'vitest';
-import { blankMap, mapProblems, type PlayerMap } from '../src/engine/playerMaps';
+import { blankMap, mapProblems, notesOf, openingOf, type PlayerMap } from '../src/engine/playerMaps';
 import { emptyTrial, trialVerdict } from '../src/ui/mapTrial';
-import { canResize, groundAt, mirrorCell, mirrorCells, propsOf, resize, sameForAll, setProps, setStart, stroke, thingAt } from '../src/ui/mapEdit';
+import { addNote, canResize, groundAt, keepTexts, mirrorCell, mirrorCells, propsOf, resize, sameForAll, setNote, setOpening, setProps, setStart, stroke, thingAt, toggleNoteHex } from '../src/ui/mapEdit';
 import { deleteMap, listMaps, mapCode, mapFile, MAX_MAPS, readMap, saveMap } from '../src/ui/playerMapStore';
 
 const blank = () => blankMap(13, 9);
@@ -125,6 +125,33 @@ describe('hex settings in the editor', () => {
     m = sameForAll(m, 'third');
     expect(m.start).toEqual({ dawn: { gold: 7 }, horde: { gold: 7 }, third: { gold: 7 } });
     expect(m.cells).toHaveLength(3);
+  });
+});
+
+describe('notes in the editor', () => {
+  const noted = () => { const { map, id } = addNote(setOpening(blank(), 'Dawno temu')); return setNote(map, { id, when: { on: 'enter', at: [] }, lines: [{ text: 'Hej' }] }); };
+  const at = (m: PlayerMap) => notesOf(m)[0].when.at;
+
+  it('point out hexes with the mirror, and move with the map', () => {
+    let m = toggleNoteHex(noted(), 'n1', [2, 3], 'sides');
+    expect(at(m)).toEqual([[2, 3], [2, 9]]);
+    expect(at(toggleNoteHex(m, 'n1', [2, 9], 'sides'))).toEqual([]);
+    const before = groundAt(m, [4, 6]);
+    m = toggleNoteHex(m, 'n1', [4, 6]);
+    for (const [side, by] of [['height', 1], ['height', 1], ['width', 1], ['width', 1]] as const) m = resize(m, side, by);
+    expect(groundAt(m, at(m)![2])).toBe(before);
+    expect(openingOf(m)?.text).toBe('Dawno temu');
+    // A hex cut off the map no longer sets anything off.
+    expect(at(stroke(m, { ground: ' ' }, at(m)![0]))).toHaveLength(2);
+  });
+
+  it('undo brings back the hexes and keeps the words', () => {
+    const old = noted();
+    const now = setOpening(setNote(toggleNoteHex(old, 'n1', [2, 3]), { ...notesOf(old)[0], when: { on: 'enter', at: [[2, 3]] }, lines: [{ text: 'Nowe' }] }), 'Inny początek');
+    const back = keepTexts(old, { ...now, name: 'Nowa nazwa' });
+    expect([at(back), notesOf(back)[0].lines, openingOf(back)?.text, back.name]).toEqual([[], [{ text: 'Nowe' }], 'Inny początek', 'Nowa nazwa']);
+    expect(notesOf(keepTexts(blank(), now))).toEqual([]);
+    expect(notesOf(addNote(addNote(old).map).map).map((n) => n.id)).toEqual(['n1', 'n2', 'n3']);
   });
 });
 
