@@ -7,7 +7,7 @@ import { FACTION_NAMES, GUARDIANS, ITEMS, type FactionId, type ItemKind } from '
 import { SITE } from '../engine/sites';
 import { KINGDOM } from '../engine/kingdom';
 import { MINE_NAMES, OBJECT_NAMES, SIEGE } from '../engine/economy';
-import { asset, Frame, Ribbon } from './common';
+import { asset, Frame, Ribbon, TileFrame } from './common';
 import { CloseSeal } from './TreasureButton';
 import { RulesArtifacts, RulesSpells } from './RulesCollections';
 import { DigitalContext } from './statScale';
@@ -86,36 +86,47 @@ const RULES: Array<[string, string[]]> = [
 ];
 
 const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
-/** What can lie on the map: name, picture (always one the player meets in the game: a map tile, a token's portrait, a building), level of the game (1 Spacer … 7 Imperium) it appears from, what it does. Sorted by level, then in the order of the list. */
+/** What can lie on the map: name, tile (`tiles/<name>.jpg`, after a "+" what stands on it: a unit's portrait or an icon, as the map draws it), level of the game (1 Spacer … 7 Imperium) it appears from, what it does. Sorted by level, then in the order of the list. */
 const PLACES: Array<[string, string, number, string]> = [
-  ['Kryształowe Drzewo', 'tiles/tree_1.jpg', 1, 'Cel Przymierza w grze o kryształy: tu oddaje się zebrane kryształy. Horda odprawia przy nim rytuał.'],
-  ['Baza', 'tiles/baseDawn_1.jpg', 1, 'Stąd startują bohaterowie frakcji. W bazie może stać kilku bohaterów naraz; w grze o Artefakt trzeba tu zanieść cel.'],
-  ['Kryształ ze strażnikiem', 'tiles/lairGriffin_1.jpg', 1, 'Kryształu pilnuje strażnik: Cyklop, Gryf albo Hydra. Pokonany zostawia kryształ i skarb.'],
-  ['Skarb', 'ikony/mapa/treasure.webp', 1, 'Kto wejdzie na pole, zabiera skarb do wspólnego ekwipunku frakcji. Skarb to jednorazowa karta (zakładka „Skarby”).'],
-  ['Punkt kontrolny', 'ikony/mapa/kontrola_none.webp', 3, 'W grze o punkty kontrolne: punkt trzyma ten, czyj bohater stoi na nim na koniec rundy. Środkowy jest wart 2 i co rundę daje 1 PD (od Osady też 1 zł), boczne są warte po 1.'],
-  ['Neutralni', 'cards/portraits/shardling.jpg', 3, 'Grupa neutralnych jednostek strzeże pola. Walka z nimi daje PD i nagrodę; im dalej od baz, tym silniejsi.'],
-  ['Legowisko Bossa', 'cards/portraits/hydra.jpg', 3, 'W grze o Bossa: obie strony mogą go wyzywać, a jego rany zostają między walkami.'],
-  ['Teren', 'tiles/forest_1.jpg', 1, 'Łatwy teren (polana, las, droga) kosztuje 1 punkt ruchu, trudny (bagno, jama) 2. Góry, woda i ciernie są nieprzejezdne, a przez wodę prowadzą mosty.'],
-  ['Kapliczka', 'tiles/obj_shrine.jpg', 3, SITE.texts.shrine],
-  ['Obóz najemników', 'tiles/obj_camp.jpg', 3, SITE.texts.camp],
-  ['Skrzynia', 'tiles/obj_chest.jpg', 3, SITE.texts.chest],
-  ['Ognisko', 'ikony/mapa/fire.webp', 3, 'Tylko na Wyprawie. Pierwszy bohater, który tu stanie, dostaje 1 PD.'],
-  ['Porzucony wóz', 'ikony/mapa/wagon.webp', 3, 'Tylko na Wyprawie. Pierwszy bohater, który tu stanie, znajduje skarb (albo 1 PD, gdy skarbów już zabrakło).'],
-  ['Osada', 'ikony/mapa/osada_neutral.webp', 4, `Daje ${KINGDOM.incomeSettlement} zł dochodu na rundę, jest bazą rekrutacji i budynków (koszary, targ, szpital, skarbiec; od poziomu V kuźnia i mury, od VI karczma i wieża maga). Neutralną osadę strzeże grupa neutralnych; zdobytą broni garnizon (do ${SIEGE.garrisonMax} jednostek).`],
-  [MINE_NAMES.gold, 'tiles/obj_kopalnia.jpg', 4, `Daje ${KINGDOM.incomeMine} zł na rundę temu, kto ją trzyma (stoi na niej jego bohater albo osada obok).`],
-  ['Chatka', 'tiles/obj_chatka.jpg', 5, 'Zadanie: przynieś to, o co prosi (złoto, surowce albo artefakt z plecaka), a dostaniesz nagrodę. Każda chatka tylko raz.'],
-  [MINE_NAMES.wood, 'tiles/obj_tartak.jpg', 5, 'Daje drewno co rundę temu, kto ją trzyma.'],
-  [MINE_NAMES.ore, 'tiles/obj_kopalnia_ruda.jpg', 5, 'Daje rudę co rundę temu, kto ją trzyma.'],
-  [MINE_NAMES.dust, 'tiles/obj_zrodlo_pylu.jpg', 5, 'Daje Gwiezdny Pył co rundę temu, kto je trzyma. Pył kosztują legendarne artefakty, nauka czarów i drogie budynki.'],
-  [OBJECT_NAMES.mill, 'tiles/obj_mlyn.jpg', 5, 'Płaci złoto raz za razem: bohater, który tu staje, dostaje dochód (nie częściej niż raz na rundę).'],
-  [OBJECT_NAMES.well, 'tiles/obj_studnia.jpg', 5, 'Raz na rundę daje bohaterowi dodatkowy ruch.'],
-  [OBJECT_NAMES.store, 'tiles/obj_skladnica.jpg', 5, 'Jednorazowy zapas surowców dla tego, kto pierwszy tu stanie.'],
-  ['Mur, brama i wieżyczki', 'arena/oblezenie/brama.webp', 5, 'W bitwie o osadę z budynkiem „Mury” obrońcę chroni fosa, mur z bramą i dwie wieżyczki; napastnik ma katapultę i burzy bramę.'],
-  ['Wieża maga', 'osady/dawn_magic2.webp', 6, 'Budynek osady: uczy czarów w czterech kręgach.'],
-  ['Karczma', 'osady/dawn_tavern1.webp', 6, 'Budynek osady: najmuje się w niej drugiego bohatera (dowódcę).'],
-  ['Odłamek Pierwotnej Iskry', 'tiles/obj_odlamek.jpg', 7, 'Leży na mapie od początku, widoczny dla obu stron. Bohater, który go podniesie, niesie go; komplet Odłamków przy jednym bohaterze w jego osadzie wznosi Ołtarz Iskry.'],
+  ['Kryształowe Drzewo', 'tree_1', 1, 'Cel Przymierza w grze o kryształy: tu oddaje się zebrane kryształy. Horda odprawia przy nim rytuał.'],
+  ['Baza', 'baseDawn_1', 1, 'Stąd startują bohaterowie frakcji. W bazie może stać kilku bohaterów naraz; w grze o Artefakt trzeba tu zanieść cel.'],
+  ['Kryształ ze strażnikiem', 'lairGriffin_1', 1, 'Kryształu pilnuje strażnik: Cyklop, Gryf albo Hydra. Pokonany zostawia kryształ i skarb.'],
+  ['Skarb', 'treasureDawn_1', 1, 'Kto wejdzie na pole, zabiera skarb do wspólnego ekwipunku frakcji. Skarb to jednorazowa karta (zakładka „Skarby”).'],
+  ['Punkt kontrolny', 'meadow_2+ikony/mapa/kontrola_none.webp', 3, 'W grze o punkty kontrolne: punkt trzyma ten, czyj bohater stoi na nim na koniec rundy. Środkowy jest wart 2 i co rundę daje 1 PD (od Osady też 1 zł), boczne są warte po 1.'],
+  ['Neutralni', 'meadow_1+cards/portraits/shardling.jpg', 3, 'Grupa neutralnych jednostek strzeże pola. Walka z nimi daje PD i nagrodę; im dalej od baz, tym silniejsi.'],
+  ['Legowisko Bossa', 'lairHydra_1', 3, 'W grze o Bossa: obie strony mogą go wyzywać, a jego rany zostają między walkami.'],
+  ['Łatwy teren', 'forest_1', 1, 'Polana, las, step, równina i most: wejście kosztuje 1 punkt ruchu.'],
+  ['Trudny teren', 'swamp_1', 1, 'Wzgórza, rzeka, bagno, jaskinia i ruiny: wejście kosztuje 2 punkty ruchu.'],
+  ['Nieprzejezdny teren', 'mountain_1', 1, 'Góry, przepaść, martwy gąszcz, ciernie i głęboka woda: nie da się tu wejść, trzeba je obejść.'],
+  ['Kapliczka', 'obj_shrine', 3, SITE.texts.shrine],
+  ['Obóz najemników', 'obj_camp', 3, SITE.texts.camp],
+  ['Skrzynia', 'obj_chest', 3, SITE.texts.chest],
+  ['Ognisko', 'highland_1+ikony/mapa/fire.webp', 3, 'Tylko na Wyprawie. Pierwszy bohater, który tu stanie, dostaje 1 PD.'],
+  ['Porzucony wóz', 'meadow_2+ikony/mapa/wagon.webp', 3, 'Tylko na Wyprawie. Pierwszy bohater, który tu stanie, znajduje skarb (albo 1 PD, gdy skarbów już zabrakło).'],
+  ['Osada', 'osadaDawn_1', 4, `Daje ${KINGDOM.incomeSettlement} zł dochodu na rundę, jest bazą rekrutacji i budynków (koszary, targ, szpital, skarbiec; od poziomu V kuźnia i mury, od VI karczma i wieża maga). Neutralną osadę strzeże grupa neutralnych; zdobytą broni garnizon (do ${SIEGE.garrisonMax} jednostek).`],
+  [MINE_NAMES.gold, 'obj_kopalnia', 4, `Daje ${KINGDOM.incomeMine} zł na rundę temu, kto ją trzyma (stoi na niej jego bohater albo osada obok).`],
+  ['Chatka', 'obj_chatka', 5, 'Zadanie: przynieś to, o co prosi (złoto, surowce albo artefakt z plecaka), a dostaniesz nagrodę. Każda chatka tylko raz.'],
+  [MINE_NAMES.wood, 'obj_tartak', 5, 'Daje drewno co rundę temu, kto ją trzyma.'],
+  [MINE_NAMES.ore, 'obj_kopalnia_ruda', 5, 'Daje rudę co rundę temu, kto ją trzyma.'],
+  [MINE_NAMES.dust, 'obj_zrodlo_pylu', 5, 'Daje Gwiezdny Pył co rundę temu, kto je trzyma. Pył kosztują legendarne artefakty, nauka czarów i drogie budynki.'],
+  [OBJECT_NAMES.mill, 'obj_mlyn', 5, 'Płaci złoto raz za razem: bohater, który tu staje, dostaje dochód (nie częściej niż raz na rundę).'],
+  [OBJECT_NAMES.well, 'obj_studnia', 5, 'Raz na rundę daje bohaterowi dodatkowy ruch.'],
+  [OBJECT_NAMES.store, 'obj_skladnica', 5, 'Jednorazowy zapas surowców dla tego, kto pierwszy tu stanie.'],
+  ['Odłamek Pierwotnej Iskry', 'obj_odlamek', 7, 'Leży na mapie od początku, widoczny dla obu stron. Bohater, który go podniesie, niesie go; komplet Odłamków przy jednym bohaterze w jego osadzie wznosi Ołtarz Iskry.'],
 ].sort((a, b) => (a[2] as number) - (b[2] as number)) as Array<[string, string, number, string]>;
 
+
+/** The whole tile of a map location, framed as on the map. */
+function PlaceTile({ picture }: { picture: string }) {
+  const [tile, on] = picture.split('+');
+  return (
+    <div className="rules-place-tile">
+      <img className="hex-clip" src={asset(`tiles/${tile}.jpg`)} alt="" />
+      <TileFrame chosen={false} />
+      {on && <img className={on.includes('/portraits/') ? 'on token' : on.includes('kontrola_') ? 'on flag' : 'on'} src={asset(on)} alt="" />}
+    </div>
+  );
+}
 
 const KEYS: Array<[string, string]> = [
   ['Strzałki', 'wybierz pole na mapie albo na arenie'],
@@ -213,7 +224,7 @@ export function RulesDialog({ onClose }: { onClose: () => void }) {
           <div style={{ maxWidth: 760, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 10 }} data-rules-places>
             {PLACES.map(([name, img, level, text]) => (
               <div key={name} className="plate parch" style={{ padding: '10px 16px', display: 'flex', gap: 14, alignItems: 'center' }}>
-                <img className={`rules-place-img ${img.startsWith('tiles/') ? 'hex' : img.includes('/portraits/') ? 'token' : ''}`} src={asset(img)} alt="" />
+                <PlaceTile picture={img} />
                 <div>
                   <div style={{ fontWeight: 800, fontSize: 20 }}>{name}{level > 1 && <span style={{ fontWeight: 600, fontSize: 14, marginLeft: 8, color: '#6B4A22' }}>{`od poziomu ${ROMAN[level]}`}</span>}</div>
                   <div style={{ fontSize: 16, lineHeight: 1.35 }}><StatText text={text} /></div>

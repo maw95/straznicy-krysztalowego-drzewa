@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Zasady i karty: w „Lokacjach na mapie” każde miejsce ma teraz cały kafelek, taki jak na mapie. Teren ma trzy wpisy: łatwy, trudny i nieprzejezdny, a mury, wieża maga i karczma zniknęły z listy, bo to nie są miejsca na mapie.":
+    "Rules and cards: in “Map locations” every place now has its whole tile, as on the map. Terrain has three entries: easy, hard and impassable, and the walls, the mage tower and the tavern are gone from the list, because they are not places on the map.",
   "Pasek przewijania w Firefoksie wygląda teraz tak samo jak w innych przeglądarkach: złoty, z błękitnym kryształem, w ciemnym rowku. Ma też własne miejsce, więc nie zasłania treści, ozdób w rogach okien ani ramki mapy świata w Kronice.":
     "The scrollbar in Firefox now looks the same as in other browsers: golden, with a blue crystal, in a dark groove. It also has a place of its own, so it does not cover the content, the ornaments in the corners of windows or the frame of the world map in the Chronicle.",
   "Ekrany przed grą (wybór trybu, mapy, miejsc przy stole, kampania, trening, gra przez internet) mają ramki z ciemnego szkła, tak jak pierwsza strona menu: lekko prześwituje przez nie okładka.":
