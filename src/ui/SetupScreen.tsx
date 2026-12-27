@@ -12,6 +12,7 @@ import { sizeOfMap, withPlayerMap, type PlayerMap } from '../engine/playerMaps';
 import { createGame } from '../engine/game';
 import { useMemo, useRef, useState } from 'react';
 import { FACTION_HEROES, FACTION_NAMES, heroPool, MAP_SIZE_ORDER, MAX_PVP_PLAYERS, SECRET_HEROES, UNITS, type FactionId, type MapSize } from '../engine/data';
+import { FACTION_PACKS } from '../engine/factions';
 import { MAX_TEAMS, raceOf, seatTable, SIDES_GOALS, TEAM_IDS, teamsOf } from '../engine/teams';
 import { readyMaps } from '../engine/customMaps';
 import { layerSwitches, resolveTier, withRuleset, type CustomLayer, type Tier } from '../engine/presets';
@@ -19,8 +20,6 @@ import { blockReason, optionBlock, playersPerSide } from '../engine/blocks';
 import { arenaSetup, DEFAULT_RULES, levelSettings, type BattleMode, type Level, type MapShape, type Controller, type Mode, type ObjectiveId, type SeatSetup, type SetupOptions } from '../engine/types';
 import { Logo, useCoverArt } from './Logo';
 import { asset, FACTION_RING, Frame, Portrait, Ribbon, GameButton } from './common';
-import { UnitCard } from './UnitCard';
-import { HERO_LORE } from '../content/heroLore';
 import { describeSave, parseSave, type SaveFile } from './saves';
 import { journalStats } from './journal';
 import { tutorialEnabled, setTutorialEnabled } from './Tutorial';
@@ -28,7 +27,7 @@ import { autoFullscreen, fullscreenSupported, setAutoFullscreen } from './fullsc
 import { withTransition } from './motion';
 import { details } from './details';
 import { BotLevelPicker } from './BotLevelPicker';
-import { CrossIcon, defaultHeroes, DiceIcon, FactionDetails, openFactions, resolveRandomSeats, ROLE_NAMES, SEAT_TINT, Tip, TIPS, type SeatDraft } from './setupShared';
+import { CrossIcon, defaultHeroes, FactionDetails, FactionPanel, FactionPicks, drawRoles, openFactions, RandomIcon, resolveRandomSeats, ROLE_NAMES, SEAT_TINT, supportsOf, Tip, TIPS, type SeatDraft } from './setupShared';
 import { NewGameWizard } from './NewGameWizard';
 import { deleteNamedSave, listNamedSaves, type NamedSave } from './saves';
 import { readRun } from './expeditionRun';
@@ -80,6 +79,8 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
   const [seats, setSeats] = useState<SeatDraft[]>(defaultSeats('coop', 1));
   /** The goals with two roles (crystals, survival): the faction each role column plays (any two different factions; Przymierze and Horda at first). */
   const [roleRace, setRoleRace] = useState<Record<'dawn' | 'horde', FactionId>>({ dawn: 'dawn', horde: 'horde' });
+  /** A role column whose faction is drawn at the start (its place in `roleRace` is then only a stand-in, different from the other column's). */
+  const [roleRandom, setRoleRandom] = useState<Record<'dawn' | 'horde', boolean>>({ dawn: false, horde: false });
   const [mapSize, setMapSize] = useState<MapSize>('short');
   const [battleMode, setBattleMode] = useState<BattleMode>('arena');
   // The shuffle seed is no longer a menu choice: every game gets a fresh random one.
@@ -139,7 +140,7 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
     const pool = heroPoolOf(race);
     const heroId = pool.find((h) => !list.some((x) => !x.randomRace && !x.randomHero && x.heroId === h)) ?? pool[0];
     const bots = list.filter((x) => x.controller === 'bot').length;
-    return { name: bots ? `Komputer ${bots + 1}` : 'Komputer', faction: mode === 'pvp' ? (side ?? 'dawn') : list[0].faction, race, controller: 'bot', heroId, randomRace: mode === 'pvp' && !side && !given && offered.length > 2, randomHero: true };
+    return { name: bots ? `Komputer ${bots + 1}` : 'Komputer', faction: mode === 'pvp' ? (side ?? 'dawn') : list[0].faction, race, controller: 'bot', heroId, randomRace: side ? roleRandom[side] : mode === 'pvp' && !given && offered.length > 2, randomHero: true };
   };
   const addSeat = (side?: 'dawn' | 'horde') => {
     if (seats.length >= maxSeats) return;
@@ -150,21 +151,29 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
   const swapRole = (i: number) => {
     const side = seats[i].faction === 'dawn' ? 'horde' : 'dawn';
     const race = roleRace[side];
-    update(i, { race, faction: side, randomRace: false, randomHero: true, heroId: FACTION_HEROES[race].find((h) => !takenBy(h, i)) ?? FACTION_HEROES[race][0] });
+    update(i, { race, faction: side, randomRace: roleRandom[side], randomHero: true, heroId: FACTION_HEROES[race].find((h) => !takenBy(h, i)) ?? FACTION_HEROES[race][0] });
   };
   /** A role column takes another faction (taking the other column's faction swaps the two): its seats get that faction and a hero of it. */
   const pickRoleRace = (side: 'dawn' | 'horde', race: FactionId) => {
     const other = side === 'dawn' ? 'horde' : 'dawn';
     const next = { ...roleRace, [side]: race, ...(roleRace[other] === race ? { [other]: roleRace[side] } : {}) } as Record<'dawn' | 'horde', FactionId>;
+    const draw = { ...roleRandom, [side]: false };
     setRoleRace(next);
+    setRoleRandom(draw);
+    setPreview(FACTION_HEROES[race][0]);
     const used: string[] = [];
     setSeats(seats.map((x) => {
       const col = x.faction === 'horde' ? 'horde' : 'dawn';
       const r = next[col];
       const heroId = heroPoolOf(r).find((h) => !used.includes(h)) ?? heroPoolOf(r)[0];
       used.push(heroId);
-      return { ...x, race: r, randomRace: false, randomHero: true, heroId };
+      return { ...x, race: r, randomRace: draw[col], randomHero: true, heroId };
     }));
+  };
+  /** A role column leaves its faction to chance: all its seats get the drawn one. */
+  const drawRole = (side: 'dawn' | 'horde') => {
+    setRoleRandom({ ...roleRandom, [side]: true });
+    setSeats(seats.map((x) => ((x.faction === 'horde' ? 'horde' : 'dawn') === side ? { ...x, randomRace: true, randomHero: true } : x)));
   };
   /** The faction a seat takes. The arena has no mirror matches: taking the opponent's faction swaps the two. */
   const pickRace = (i: number, race: FactionId) => {
@@ -189,15 +198,17 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
   const offered: readonly FactionId[] = digital && (arena || SIDES_GOALS.includes(goal)) ? openFactions() : (TEAM_IDS as readonly FactionId[]);
   /** The table as the engine reads it: every seat has the slot of its faction (the first two factions play the first two sides). */
   // A seat left to chance counts as the race of the first fixed seat here (the draw comes at the start), and more than four fixed factions cannot sit at one table.
-  const fixedRaces = new Set(seats.filter((s) => !s.randomRace).map(raceAt));
+  // In the goals with two roles a column is drawn whole, so its stand-in faction already says who plays with whom.
+  const loose = (s: SeatDraft) => Boolean(s.randomRace) && !roleGoal;
+  const fixedRaces = new Set(seats.filter((s) => !loose(s)).map(raceAt));
   // A ready map (a scenario) has two bases: two factions at most.
   const maxFactions = shape === 'custom' ? 2 : MAX_TEAMS;
   const tooMany = mode === 'pvp' && fixedRaces.size > maxFactions;
-  const anchor = raceAt(seats.find((s) => !s.randomRace) ?? seats[0]);
-  const table = mode !== 'coop' && !tooMany ? seatTable(seats.map((s) => (s.randomRace ? { ...s, race: anchor } : s))) : seats;
+  const anchor = raceAt(seats.find((s) => !loose(s)) ?? seats[0]);
+  const table = mode !== 'coop' && !tooMany ? seatTable(seats.map((s) => (loose(s) ? { ...s, race: anchor } : s))) : seats;
   /** The sides in play: the factions seated at the table (coop and the arena have two). */
   const playing = teamsOf({ setup: { mode, seats: table } });
-  const drawing = seats.some((s) => s.randomRace);
+  const drawing = seats.some(loose);
   /**
    * The blocks of the wizard (backlog 103, src/engine/blocks.ts) that depend on the players a side: a ready level holds the start (with a button that seats
    * a bot on every side that has one player), the custom settings only warn. Seats left to chance count as spread evenly over the factions.
@@ -229,7 +240,7 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
     if (lastTable) saveLastTable({ table: lastTable, seats });
     const r = resolveTier(tier, { objective, shape, customMapId: customId, growth, ...(tier === 'custom' && growth ? layerSwitches(layer) : {}) });
     // The seats left to chance are drawn now.
-    const drawn = resolveRandomSeats(seats, { offered, heroesOf: heroPoolOf, twoFactions: mode !== 'coop', maxFactions });
+    const drawn = resolveRandomSeats(roleGoal ? drawRoles(seats, openFactions()) : seats, { offered, heroesOf: heroPoolOf, twoFactions: mode !== 'coop', maxFactions });
     // The story of the crystals plays Przymierze first and Horda second: a draw that put the Horde first moves its seats behind.
     // With role columns the first column's seats go first, so that their faction takes the first role (seatTable gives the first faction the first slot).
     const ordered = mode === 'pvp' && roleGoal ? [...drawn].sort((a, b) => Number(b.faction === 'dawn') - Number(a.faction === 'dawn')) : mode === 'pvp' && r.objective === 'crystals' ? [...drawn].sort((a, b) => Number(raceAt(b) === 'dawn') - Number(raceAt(a) === 'dawn')) : drawn;
@@ -270,6 +281,7 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
     const goalOf = resolveTier(t.tier, { objective: t.objective, shape: t.shape, customMapId: t.customMapId, growth: t.growth === true }).objective;
     setSeats(defaultSeats(t.mode, count, t.digital, SIDES_GOALS.includes(goalOf) && t.digital && t.mode !== 'arena'));
     setRoleRace({ dawn: 'dawn', horde: 'horde' });
+    setRoleRandom({ dawn: false, horde: false });
     setMapSize(t.mapSize);
     setLevel(t.level);
     setBattleMode(t.battleMode ?? preset.battleMode);
@@ -300,6 +312,8 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
     // The columns of the goals with two roles show the factions of the seats.
     const raceOn = (side: 'dawn' | 'horde') => again.seats.find((s) => (s.faction === 'horde' ? 'horde' : 'dawn') === side)?.race ?? side;
     setRoleRace({ dawn: raceOn('dawn'), horde: raceOn('horde') });
+    const drawnOn = (side: 'dawn' | 'horde') => again.seats.some((s) => (s.faction === 'horde' ? 'horde' : 'dawn') === side && s.randomRace);
+    setRoleRandom({ dawn: drawnOn('dawn'), horde: drawnOn('horde') });
   };
   const backBtn = (to: Step) => <button className="btn plate parch" style={{ height: 52, padding: '0 28px', fontSize: 20 }} onClick={() => setStep(to)}>← Wstecz</button>;
   const menuLinks = (
@@ -323,7 +337,7 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
       <div key={i} className="well seat-row" style={{ background: SEAT_TINT[s.randomRace ? 'random' : raceAt(s)], transition: 'background 0.35s' }}>
         <div className="seat-head">
           <span className="seat-crest">
-            {s.randomRace ? <DiceIcon size={38} /> : <img src={asset(`cards/crests/${raceAt(s)}.png`)} alt="" title={FACTION_NAMES[raceAt(s)]} onClick={() => crestClick(raceAt(s), i)} {...details(() => <FactionDetails race={raceAt(s)} />)} style={{ width: 46, height: 46, objectFit: 'contain', filter: 'drop-shadow(0 3px 3px rgba(0,0,0,0.5))' }} />}
+            {s.randomRace ? <RandomIcon size={44} /> : <img src={asset(`cards/crests/${raceAt(s)}.png`)} alt="" title={FACTION_NAMES[raceAt(s)]} onClick={() => crestClick(raceAt(s), i)} {...details(() => <FactionDetails race={raceAt(s)} />)} style={{ width: 46, height: 46, objectFit: 'contain', filter: 'drop-shadow(0 3px 3px rgba(0,0,0,0.5))' }} />}
           </span>
           <input type="text" maxLength={PLAYER_NAME_MAX} value={s.name} onChange={(e) => update(i, { name: e.target.value })} style={{ width: 150 }} aria-label="Imię gracza" />
           <select value={s.controller} aria-label="Kto gra" onChange={(e) => update(i, { controller: e.target.value as Controller })}>
@@ -348,22 +362,15 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
         </div>
         {levelsAtBots && s.controller === 'bot' && <BotLevelPicker value={s.botLevel} seat={i} onChange={(botLevel) => update(i, { botLevel })} />}
         {((mode === 'pvp' && !roleGoal) || (arena && digital)) && (
-          <div className="seat-picks" role="group" aria-label="Frakcja" data-seat-factions={i}>
-            <Tip text="Losowa frakcja (i bohater): wylosuję ją przy starcie gry">
-              <button className={`pick-btn ${s.randomRace ? 'on' : ''}`} aria-label="Losowa frakcja" aria-pressed={Boolean(s.randomRace)} data-faction="random" onClick={() => update(i, { randomRace: true, randomHero: true })}><DiceIcon size={30} /></button>
-            </Tip>
-            {offered.map((f) => (
-              <Tip key={f} text={FACTION_NAMES[f]}>
-                <button className={`pick-btn ${!s.randomRace && raceAt(s) === f ? 'on' : ''}`} aria-label={`Frakcja: ${FACTION_NAMES[f]}`} aria-pressed={!s.randomRace && raceAt(s) === f} data-faction={f} {...details(() => <FactionDetails race={f} />)} onClick={() => pickRace(i, f)}>
-                  <img src={asset(`cards/crests/${f}.png`)} alt="" />
-                </button>
-              </Tip>
-            ))}
-          </div>
+          <FactionPicks
+            label="Frakcja" data-seat-factions={i} offered={offered} chosen={s.randomRace ? 'random' : raceAt(s)}
+            onPick={(f) => { pickRace(i, f); setPreview(FACTION_HEROES[f][0]); }}
+            onRandom={() => update(i, { randomRace: true, randomHero: true })} tip="Losowa frakcja (i bohater): wylosuję ją przy starcie gry"
+          />
         )}
         <div className="seat-picks" role="group" aria-label="Bohater" data-seat-heroes={i}>
           <Tip text="Losowy bohater: wylosuję go przy starcie gry">
-            <button className={`pick-btn ${s.randomHero ? 'on' : ''}`} aria-label="Losowy bohater" aria-pressed={Boolean(s.randomHero)} data-hero="random" disabled={Boolean(s.randomRace)} onClick={() => update(i, { randomHero: true })} style={s.randomRace ? { opacity: 1 } : undefined}><DiceIcon size={30} /></button>
+            <button className={`pick-btn ${s.randomHero ? 'on' : ''}`} aria-label="Losowy bohater" aria-pressed={Boolean(s.randomHero)} data-hero="random" disabled={Boolean(s.randomRace)} onClick={() => update(i, { randomHero: true })} style={s.randomRace ? { opacity: 1 } : undefined}><RandomIcon size={36} /></button>
           </Tip>
           {!s.randomRace && heroesOf(raceAt(s)).map((h) => (
             <button key={h} className="btn" title={UNITS[h].name} aria-label={`Bohater: ${UNITS[h].name}`} onMouseEnter={() => setPreview(h)} onClick={() => { update(i, { heroId: h, randomHero: false }); setPreview(h); }} disabled={takenBy(h, i)} style={{ background: 'none', border: 0, padding: 0 }}>
@@ -619,15 +626,10 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
                 {(['dawn', 'horde'] as const).map((side) => (
                   <div key={side} className="role-col" data-role-col={side}>
                     <div className="lbl role-col-head">{ROLE_NAMES[roleGoal][side]}</div>
-                    <div className="seat-picks role-col-factions" role="group" aria-label="Frakcja drużyny" data-role-factions={side}>
-                      {openFactions().map((f) => (
-                        <Tip key={f} text={`Frakcja drużyny: ${FACTION_NAMES[f]}`}>
-                          <button className={`pick-btn ${roleRace[side] === f ? 'on' : ''}`} aria-label={`Frakcja: ${FACTION_NAMES[f]}`} aria-pressed={roleRace[side] === f} data-faction={f} {...details(() => <FactionDetails race={f} />)} onClick={() => pickRoleRace(side, f)}>
-                            <img src={asset(`cards/crests/${f}.png`)} alt="" />
-                          </button>
-                        </Tip>
-                      ))}
-                    </div>
+                    <FactionPicks
+                      label="Frakcja drużyny" data-role-factions={side} offered={openFactions()} chosen={roleRandom[side] ? 'random' : roleRace[side]}
+                      onPick={(f) => pickRoleRace(side, f)} onRandom={() => drawRole(side)} tip="Losowa frakcja drużyny (i bohaterowie): wylosuję ją przy starcie gry"
+                    />
                     {seats.map((s, i) => ((s.faction === 'horde' ? 'horde' : 'dawn') === side ? seatRow(s, i) : null))}
                     {seats.length < maxSeats && (
                       <button className="btn plate parch seat-add" data-add-seat={side} onClick={() => addSeat(side)}><span className="plus">+</span> Dodaj gracza</button>
@@ -690,15 +692,11 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
               </GameButton>
             </div>
           </Frame>
-          <Frame className="side" style={{ width: 420 }} innerClass="slate scroll" innerStyle={{ padding: 16, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            <Ribbon side={UNITS[preview].side} style={{ width: '100%' }}>{UNITS[preview].name}</Ribbon>
-            {/* The card above the turning figure, both in the middle of the space left under the ribbon. */}
-            <div style={{ flex: '1 0 auto', width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 4, padding: '6px 0' }}>
-              <UnitCard unitId={preview} width={340} digital={digital} />
-              <div className="well hero-lore" data-hero-lore style={{ width: 340, maxWidth: '100%', padding: '10px 14px', fontSize: 16, lineHeight: 1.4, fontStyle: 'italic', textAlign: 'center', color: '#E9DDBC' }}>
-                {HERO_LORE[preview] ?? `${UNITS[preview].abilityName}: ${UNITS[preview].abilityText}`}
-              </div>
-            </div>
+          <Frame className="side" style={{ width: 460 }} innerClass="slate scroll" innerStyle={{ padding: '16px 18px' }}>
+            <FactionPanel
+              unitId={preview} digital={digital} onLook={setPreview}
+              heroes={heroesOf(UNITS[preview].side as FactionId)} supports={digital ? supportsOf(UNITS[preview].side as FactionId) : FACTION_PACKS[UNITS[preview].side as FactionId].supports}
+            />
           </Frame>
         </div>
       )}

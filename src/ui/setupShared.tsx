@@ -3,7 +3,10 @@
 
 import { FACTION_HEROES, FACTION_NAMES, heroPool, MAP_VARIANTS, UNITS, type FactionId, type TeamId, type MapSize } from '../engine/data';
 import { FACTION_PACKS, PACK_IDS, PLAYABLE_IDS } from '../engine/factions';
-import { asset, Portrait } from './common';
+import { HERO_LORE } from '../content/heroLore';
+import { asset, FACTION_RING, Portrait, Ribbon } from './common';
+import { details } from './details';
+import { UnitCard } from './UnitCard';
 import type { BotLevel, Level, MapShape, Mode, SeatSetup } from '../engine/types';
 
 /** Class of an option button; the chosen one is lit. */
@@ -245,16 +248,48 @@ export function resolveRandomSeats(
   return seats.map(clean);
 }
 
-/** A die (the "random" choice of a faction or a hero), drawn with the gold of the other icons. */
-export function DiceIcon({ size = 30 }: { size?: number }) {
+/**
+ * The goals with two roles: a side left to chance gets one faction for all its seats, never the other side's; its heroes are left to the draw of
+ * `resolveRandomSeats`.
+ */
+export function drawRoles(seats: readonly SeatDraft[], offered: readonly FactionId[], rnd: () => number = Math.random): SeatDraft[] {
+  const sideOf = (s: SeatDraft) => (s.faction === 'horde' ? 'horde' : 'dawn');
+  const race: Partial<Record<'dawn' | 'horde', FactionId>> = {};
+  for (const s of seats) if (!s.randomRace) race[sideOf(s)] = (s.race ?? s.faction) as FactionId;
+  for (const side of ['dawn', 'horde'] as const) {
+    if (race[side]) continue;
+    const free = offered.filter((f) => f !== race[side === 'dawn' ? 'horde' : 'dawn']);
+    race[side] = free[Math.floor(rnd() * free.length)];
+  }
+  return seats.map((s) => (s.randomRace ? { ...s, race: race[sideOf(s)], randomRace: false, randomHero: true } : s));
+}
+
+/** The "random" choice of a faction or a hero: an ornate golden question mark. */
+export function RandomIcon({ size }: { size?: number }) {
+  return <img src={asset('ui/losowy.webp')} alt="" className="random-mark" style={size ? { width: size, height: size } : undefined} />;
+}
+
+/** The faction choice of the setup screens: a row of big crests with their names; the question mark (where there is a draw) comes first. */
+export function FactionPicks({ offered, chosen, label, onPick, onRandom, tip, ...data }: {
+  offered: readonly FactionId[]; chosen: FactionId | 'random'; label: string; onPick: (f: FactionId) => void; onRandom?: () => void;
+  /** What the question mark does. */
+  tip?: string; [data: `data-${string}`]: string | number;
+}) {
   return (
-    <svg viewBox="0 0 32 32" width={size} height={size} aria-hidden="true" style={{ display: 'block', filter: 'drop-shadow(0 1px 1.5px rgba(0,0,0,0.6))' }}>
-      <defs>
-        <linearGradient id="dice-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#F6DD93" /><stop offset="1" stopColor="#B98A2E" /></linearGradient>
-      </defs>
-      <rect x="4" y="4" width="24" height="24" rx="5" fill="url(#dice-g)" stroke="#5A3A0C" strokeWidth="1.6" />
-      {[[11, 11], [21, 11], [16, 16], [11, 21], [21, 21]].map(([x, y]) => <circle key={`${x}${y}`} cx={x} cy={y} r="2.1" fill="#3A2308" />)}
-    </svg>
+    <div className="faction-picks" role="group" aria-label={label} {...data}>
+      {onRandom && (
+        <button className={`faction-pick ${chosen === 'random' ? 'on' : ''}`} aria-label="Losowa frakcja" aria-pressed={chosen === 'random'} data-faction="random" title={tip} onClick={onRandom}>
+          <RandomIcon />
+          <span>Losowa</span>
+        </button>
+      )}
+      {offered.map((f) => (
+        <button key={f} className={`faction-pick ${chosen === f ? 'on' : ''}`} aria-label={`Frakcja: ${FACTION_NAMES[f]}`} aria-pressed={chosen === f} data-faction={f} {...details(() => <FactionDetails race={f} />)} onClick={() => onPick(f)}>
+          <img src={asset(`cards/crests/${f}.png`)} alt="" />
+          <span>{FACTION_NAMES[f]}</span>
+        </button>
+      ))}
+    </div>
   );
 }
 
@@ -272,19 +307,59 @@ export const FACTION_BLURBS: Record<FactionId, string> = {
   dawn: 'Strażnicy Kryształowego Drzewa: elfy, leśne zwierzęta i smok światła. Biegają i leczą, a z jasnych zamków ruszają po kryształy.',
   horde: 'Zastępy z płonących wzgórz: ogry, wilkołaki, gobliny i smok cienia. Biją mocno i zbierają siłę z każdej walki.',
   herds: 'Wędrowne stada stepów i puszcz: tury, żubry, nosorożce i łosie, prowadzone przez satyrów. Rozpędzone spychają wrogów na głazy.',
-  undead: 'Królestwo Umarłych: kurhany we mgle, szkielety i duchy dawnych strażników. Polegli pomocnicy wracają na arenę.',
-  clans: 'Żelazny Klan: krasnoludy, mechanizmy z brązu i bojowe niedźwiedzie. Stawiają mur tarcz i kują runy na jednostkach.',
-  frost: 'Dwór Wiecznego Szronu: olbrzymy, wiedźmy zamieci, ryś i mamut. Ich ciosy zamrażają, a zamrożony traci aktywację.',
-  free: 'Wolna Kompania: zwierzoludzie z lasów i rzek, trochę zbójnicy, trochę najemnicy. Zastawiają sidła i wchodzą od tyłu.',
-  sands: 'Pustynne Cesarstwo: oazy, karawany i kamienni strażnicy grobowców. Wojownik na wydmie bywa mirażem.',
-  swarm: 'Rój Puszczy: grzybnia, chrząszcze i modliszki spod korzeni starego lasu. Jedna wola, wiele ciał.',
-  tides: 'Bractwo Przypływu: trytony, syreny, kraboludy i żółwie z rafy. Wychodzą na ląd z przypływem i zabierają go ze sobą.',
+  undead: 'Kurhany we mgle, szkielety i duchy dawnych strażników. Polegli pomocnicy wracają na arenę.',
+  clans: 'Krasnoludy, mechanizmy z brązu i bojowe niedźwiedzie. Stawiają mur tarcz i kują runy na jednostkach.',
+  frost: 'Olbrzymy, wiedźmy zamieci, ryś i mamut. Ich ciosy zamrażają, a zamrożony traci aktywację.',
+  free: 'Zwierzoludzie z lasów i rzek, trochę zbójnicy, trochę najemnicy. Zastawiają sidła i wchodzą od tyłu.',
+  sands: 'Oazy, karawany i kamienni strażnicy grobowców. Wojownik na wydmie bywa mirażem.',
+  swarm: 'Grzybnia, chrząszcze i modliszki spod korzeni starego lasu. Jedna wola, wiele ciał.',
+  tides: 'Trytony, syreny, kraboludy i żółwie z rafy. Wychodzą na ląd z przypływem i zabierają go ze sobą.',
 };
+
+/** Every support of a faction once: the three it starts with, the ones it recruits, the legend. */
+export function supportsOf(race: FactionId): string[] {
+  const pack = FACTION_PACKS[race];
+  return [...pack.supports, ...pack.tierUnits.flatMap((u, i) => [u, pack.altUnits[i]]), pack.legend].filter((id, i, a) => id && a.indexOf(id) === i);
+}
+
+/** The right side of the seats screen: the faction, its heroes and supports to look through, and the one looked at with its card and story. */
+export function FactionPanel({ unitId, heroes, supports, digital, onLook }: { unitId: string; heroes: string[]; supports: string[]; digital: boolean; onLook: (id: string) => void }) {
+  const race = UNITS[unitId].side as FactionId;
+  const row = (title: string, ids: string[], size: number) => (
+    <div className="fp-group">
+      <div className="lbl">{title}</div>
+      <div className="fp-row">
+        {ids.map((id) => (
+          <button key={id} className={`fp-unit ${id === unitId ? 'on' : ''}`} data-look={id} aria-label={UNITS[id].name} title={UNITS[id].name} aria-pressed={id === unitId} onMouseEnter={() => onLook(id)} onClick={() => onLook(id)}>
+            <Portrait unitId={id} size={size} ring={FACTION_RING[race]} preview={false} />
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+  return (
+    <div className="faction-panel" data-faction-panel={race}>
+      <div className="fp-head">
+        <img src={asset(`cards/crests/${race}.png`)} alt="" />
+        <Ribbon side={race} style={{ flex: 1, minWidth: 0 }}>{FACTION_NAMES[race]}</Ribbon>
+      </div>
+      <div className="fp-blurb">{FACTION_BLURBS[race]}</div>
+      {row('Dowódcy', heroes, 58)}
+      {row('Pomocnicy', supports, 44)}
+      <div className="fp-look">
+        <UnitCard unitId={unitId} width={232} digital={digital} />
+        <div className="fp-story">
+          <b>{UNITS[unitId].name}</b>
+          <div className="hero-lore" data-hero-lore>{HERO_LORE[unitId] ?? `${UNITS[unitId].abilityName}: ${UNITS[unitId].abilityText}`}</div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 /** The window under the right button on a faction's crest: the name, a short description and all its supports with portraits. */
 export function FactionDetails({ race }: { race: FactionId }) {
-  const pack = FACTION_PACKS[race];
-  const supports = [...pack.supports, ...pack.tierUnits.flatMap((u, i) => [u, pack.altUnits[i]]), pack.legend].filter((id, i, a) => id && a.indexOf(id) === i);
+  const supports = supportsOf(race);
   return (
     <div className="plate parch" style={{ width: 320, padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: 8 }} data-faction-details={race}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>

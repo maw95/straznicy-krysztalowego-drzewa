@@ -143,7 +143,7 @@ html[data-faction='tides'] .rib.auto { --rib-img: url('/assets/ui/wstazka_tides.
 }
 .section { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .section + .section { margin-top: 6px; }
-.section-title { font-size: 20px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--label); text-align: center; line-height: 1.2; }
+.section-title { font-family: var(--title); font-size: 23px; font-weight: 400; color: var(--label); text-align: center; line-height: 1.25; }
 .section-choices { display: flex; justify-content: center; align-items: center; gap: 12px; row-gap: 10px; flex-wrap: wrap; }
 .lbl {
   font-weight: 700;
@@ -740,7 +740,7 @@ button:not(:disabled), label, select:not(:disabled), input[type='checkbox']:not(
   box-shadow: 0 0 0 1.5px #b88a35, 0 0 0 3px #1e1204, inset 0 0 18px rgba(0, 0, 0, 0.6), 0 6px 14px rgba(0, 0, 0, 0.5);
 }
 .stats-title {
-  text-align: center; font-weight: 800; font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; color: #f3d27a;
+  text-align: center; font-family: var(--title); font-weight: 400; font-size: 21px; line-height: 1.25; color: #f3d27a;
   padding-bottom: 6px; margin-bottom: 8px; border-bottom: 1px solid rgba(232, 196, 106, 0.4);
 }
 .stats-grid { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; font-size: 16px; color: var(--muted); }
@@ -1018,7 +1018,7 @@ button.skill-card:hover, button.skill-card:focus-visible { transform: translateY
 .opt-grid.two { max-width: 760px; margin: 0 auto; }
 .opt-grid.two .opt-card { flex: 1 1 300px; max-width: calc((100% - 12px) / 2); }
 .opt-grid.two .opt-card-img { height: 84px; }
-.opt-card-title { font-size: 24px; font-weight: 800; color: #F3D27A; }
+.opt-card-title { font-family: var(--title); font-size: 24px; font-weight: 400; line-height: 1.25; color: #F3D27A; }
 .opt-card-text { font-size: 15px; line-height: 1.35; }
 .opt-card-note { font-size: 13px; line-height: 1.2; font-weight: 700; color: #F3C27A; }
 .opt-card-note::before { content: "⚠ "; }
@@ -1038,6 +1038,13 @@ button.skill-card:hover, button.skill-card:focus-visible { transform: translateY
 .home-card .opt-card-img > img { width: auto; height: 100%; object-fit: contain; }
 .home-card .opt-card-title { align-self: end; font-size: 34px; }
 .home-card .opt-card-text { align-self: start; font-size: 19px; }
+/* An upright phone: a smaller medal, so the title in the ornate script fits beside it. */
+@media (max-width: 560px) {
+  .opt-card.home-card { padding: 10px 14px; column-gap: 14px; }
+  .home-card .opt-card-img { width: 92px; height: 92px; }
+  .home-card .opt-card-title { font-size: 25px; }
+  .home-card .opt-card-text { font-size: 16px; }
+}
 
 /* "Turn your phone" prompt over a game held upright */
 .rotate-prompt { position: fixed; inset: 0; z-index: 300; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; background: rgba(8, 14, 14, 0.94); color: #F4EAD0; }
@@ -1498,7 +1505,7 @@ img[src*='_walls']:not(.settlement-pic) { object-fit: cover !important; border-r
   .screen.play .bar.adv-bar > .gi { padding-left: 50px !important; padding-right: 50px !important; }
 }
 
-/* Seats of the local table: the faction and hero choices are rows of icons (a die = random), a seat is removed with a small cross. */
+/* Seats of the local table: the faction and hero choices are rows of icons (a golden question mark = random), a seat is removed with a small cross. */
 .seat-row { padding: 8px 12px; display: flex; flex-direction: column; gap: 8px; }
 .seat-head { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 .seat-picks { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
@@ -1507,6 +1514,34 @@ img[src*='_walls']:not(.settlement-pic) { object-fit: cover !important; border-r
 .pick-btn:hover:not(:disabled) { opacity: 1; transform: translateY(-1px); }
 .pick-btn.on { opacity: 1; box-shadow: 0 0 0 2px #F3C842, 0 0 10px 2px rgba(243, 200, 66, 0.55); background: rgba(243, 200, 66, 0.16); }
 .pick-btn:disabled { cursor: default; opacity: 0.3; }
+.random-mark { display: block; object-fit: contain; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.55)); }
+/* The choice of a faction: big crests with their names, as many in a row as fit. */
+.faction-picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)); gap: 6px 3px; }
+.role-col .faction-picks { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.role-col .faction-pick img { width: 54px; height: 54px; }
+.role-col .faction-pick span { font-size: 13px; }
+@media (max-width: 1100px) { .faction-picks { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.faction-pick { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; padding: 5px 2px 6px; border: 0; border-radius: 10px; background: transparent; color: #E9DDBC; cursor: pointer; opacity: 0.8; transition: opacity 0.15s, background 0.15s, box-shadow 0.15s; }
+.faction-pick img { width: 62px; height: 62px; object-fit: contain; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.55)); transition: transform 0.15s; }
+.faction-pick span { font-size: 13.5px; line-height: 1.1; font-weight: 700; text-align: center; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8); text-wrap: balance; }
+.faction-pick:hover { opacity: 1; }
+.faction-pick:hover img { transform: translateY(-2px); }
+.faction-pick.on { opacity: 1; color: #F7DE9C; background: rgba(243, 200, 66, 0.14); box-shadow: 0 0 0 2px #F3C842, 0 0 10px 2px rgba(243, 200, 66, 0.45); }
+/* The right side of the seats screen: the faction, its heroes and supports, and the unit looked at. */
+.faction-panel { display: flex; flex-direction: column; gap: 10px; }
+.fp-head { display: flex; align-items: center; gap: 8px; }
+.fp-head > img { width: 62px; height: 62px; object-fit: contain; flex: none; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.55)); }
+.fp-blurb { font-size: 16px; line-height: 1.3; color: #E9DDBC; }
+.fp-group > .lbl { margin-bottom: 4px; }
+.fp-row { display: flex; flex-wrap: wrap; gap: 7px; }
+.fp-unit { padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; transition: box-shadow 0.15s; }
+.fp-unit.on { box-shadow: 0 0 0 3px #F3C842, 0 0 10px 3px rgba(243, 200, 66, 0.5); }
+.fp-look { display: flex; gap: 14px; align-items: flex-start; }
+.fp-look > :first-child { flex: none; }
+.fp-story { flex: 1; min-width: 0; }
+.fp-story > b { display: block; margin-bottom: 6px; font-size: 19px; line-height: 1.15; color: #F3D27A; }
+.fp-story > .hero-lore { font-size: 16px; line-height: 1.35; font-style: italic; color: #E9DDBC; }
+.faction-pick .random-mark { padding: 3px; }
 .seat-crest { width: 46px; height: 46px; flex: none; display: grid; place-items: center; }
 .seat-remove { margin-left: auto; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border-radius: 50%; border: 1.5px solid rgba(243, 210, 122, 0.55); background: rgba(0, 0, 0, 0.35); color: #E9C98A; cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s; }
 .seat-remove:hover { background: #8A2226; border-color: #F3D27A; color: #FFF1D0; }

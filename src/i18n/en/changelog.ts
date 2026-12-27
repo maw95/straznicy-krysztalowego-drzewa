@@ -4,6 +4,10 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Wybór frakcji: większe herby z nazwami pod spodem, a losową frakcję i losowego bohatera oznacza ozdobny złoty znak zapytania zamiast kostki. Panel po prawej pokazuje nazwę i opis frakcji, jej dowódców i pomocników oraz kartę tego, kogo wskażesz.":
+    "Choosing a faction: bigger crests with their names below, and an ornate golden question mark instead of a die for a random faction or hero. The panel on the right shows the faction's name and description, its heroes and supports, and the card of the one you point at.",
+  "Cele Kryształy do Drzewa i Przetrwanie: frakcję każdej drużyny można zostawić losowi. Cała drużyna dostaje tę samą, zawsze inną niż przeciwnicy.":
+    "The goals Crystals to the Tree and Survival: the faction of each team can be left to chance. The whole team gets the same one, always different from the enemy's.",
   "Cel Artefakt: w potyczce można teraz grać każdą frakcją, nie tylko Przymierzem i Hordą.":
     "The goal Artifact: every faction can now be played in a skirmish, not only the Covenant and the Horde.",
   "Podgląd mapy przed scenariuszem, w potyczce i w kampanii, to teraz mapa zwiadowcy: rysunek tuszem i akwarelą na pergaminie, z legendą. Pokazuje kształt krainy, bazy, cel, rzeki z przeprawami i większe pasma skał, a im bliżej wroga, tym jest bledszy; resztę odkrywasz w grze. „Moje mapy” mają ten sam wygląd i pokazują wszystko, co na nich jest.":

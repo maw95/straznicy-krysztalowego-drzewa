@@ -11,7 +11,7 @@ import { Logo, useCoverArt } from './Logo';
 import { asset, FACTION_RING, Frame, Portrait, Ribbon, GameButton } from './common';
 import { AccountDialog } from './AccountDialog';
 import { BotLevelPicker } from './BotLevelPicker';
-import { BOARD_LEVELS, choice, LEVELS, openFactions, ROLE_NAMES, SEAT_TINT, SHAPE_NAMES, Tip } from './setupShared';
+import { BOARD_LEVELS, choice, FactionPicks, LEVELS, openFactions, ROLE_NAMES, SEAT_TINT, SHAPE_NAMES, Tip } from './setupShared';
 import { NewGameWizard } from './NewGameWizard';
 import { type Mode } from '../engine/types';
 
@@ -486,15 +486,7 @@ function RoomLobby({ session, room, me, online }: { session: OnlineSession; room
               </div>
               {s.bot && room.mode === 'pvp' && room.digital && <BotLevelPicker value={s.botLevel} seat={i} onChange={edit ? (botLevel) => updateSeat(i, { botLevel }) : undefined} />}
               {pickable && (
-                <div className="seat-picks" role="group" aria-label="Frakcja" data-seat-factions={i}>
-                  {offered.map((f) => (
-                    <Tip key={f} text={FACTION_NAMES[f]}>
-                      <button className={`pick-btn ${s.faction === f ? 'on' : ''}`} aria-label={`Frakcja: ${FACTION_NAMES[f]}`} aria-pressed={s.faction === f} data-faction={f} onClick={() => pickFaction(f)}>
-                        <img src={asset(`cards/crests/${f}.png`)} alt="" />
-                      </button>
-                    </Tip>
-                  ))}
-                </div>
+                <FactionPicks label="Frakcja" data-seat-factions={i} offered={offered} chosen={s.faction as FactionId} onPick={pickFaction} />
               )}
               <div className="seat-picks" role="group" aria-label="Bohater" data-seat-heroes={i}>
                 {(edit ? heroPool(s.faction, room.mode === 'pvp' && room.digital ? MAX_PVP_PLAYERS : room.seats.length) : [s.heroId]).map((h) => (
