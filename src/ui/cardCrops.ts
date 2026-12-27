@@ -95,7 +95,7 @@ export const CARD_CROPS: Record<string, [number, number, number]> = {
   iceSentinel: [0.41, 0.21, 0.46],
   indrik: [0.514, 0.359, 0.51],
   inkOctopus: [0.48, 0.47, 0.42],
-  ironFistOgre: [0.496, 0.5, 0.854],
+  ironFistOgre: [0.496, 0.46, 0.92],
   ironThane: [0.5, 0.401, 0.615],
   jackalGuard: [0.42, 0.21, 0.46],
   kostucha: [0.37, 0.5, 1.0],

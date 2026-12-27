@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Karta Ogra Żelaznej Pięści: obrazek jest lekko oddalony i przesunięty, więc głowa ogra nie dotyka już górnej krawędzi.
 - Karty jednostek: jednostka, która i lata, i strzela (np. Ćma Pyłowa, Świetlik, Wampir), ma teraz na karcie symbol strzelca zamiast skrzydła. W bitwie trucizna i zwiększony atak mają nowe, malowane medaliony.
 - Mapa świata: znaczniki na polach mają znów kształt wycinka koła, a walkę oznacza nowa ikona mieczy. Portrety nie mają już twardych ramek: od ich brzegu na zewnątrz i do środka rozchodzi się miękka poświata w barwie frakcji, u aktywnego bohatera biała. W oknie przed walką nagroda jest większa i ma ikonę doświadczenia.
 - Okienko „Trwa tura gracza…” to teraz postrzępiony pergamin, taki jak inne okna z pergaminu, a klepsydra jest mniejsza i nie dotyka już jego krawędzi.

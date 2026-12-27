@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Karta Ogra Żelaznej Pięści: obrazek jest lekko oddalony i przesunięty, więc głowa ogra nie dotyka już górnej krawędzi.":
+    "The Ogre Ironfist card: the picture is slightly zoomed out and moved, so the ogre's head no longer touches the top edge.",
   "Karty jednostek: jednostka, która i lata, i strzela (np. Ćma Pyłowa, Świetlik, Wampir), ma teraz na karcie symbol strzelca zamiast skrzydła. W bitwie trucizna i zwiększony atak mają nowe, malowane medaliony.":
     "Unit cards: a unit that both flies and shoots (such as the Dust Moth, the Firefly or the Vampire) now has the shooter's symbol on its card instead of the wing. In battle, poison and increased attack have new painted medallions.",
   "Mapa świata: znaczniki na polach mają znów kształt wycinka koła, a walkę oznacza nowa ikona mieczy. Portrety nie mają już twardych ramek: od ich brzegu na zewnątrz i do środka rozchodzi się miękka poświata w barwie frakcji, u aktywnego bohatera biała. W oknie przed walką nagroda jest większa i ma ikonę doświadczenia.":

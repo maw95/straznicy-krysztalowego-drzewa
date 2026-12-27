@@ -16,6 +16,8 @@ SMALL = 96  # height of the art copy used for matching
 # re-run this script (and fill this table) when their real art arrives.
 MANUAL = {
     'hedgehog': (.68, .55, .86), 'silverFox': (.6, .5, .88),
+    # The card alone is framed wider and higher than the portrait: the head touched the top edge of the window (the author, 28.12).
+    'ironFistOgre': (0.496, 0.46, 0.92),
     # Tides portraits re-framed by hand on 25.11 (the author: closer, centred); portraits cut from the art with these boxes.
     'sirenSinger': (0.45, 0.3, 0.552),
     'seaSerpent': (0.53, 0.4, 0.65),
