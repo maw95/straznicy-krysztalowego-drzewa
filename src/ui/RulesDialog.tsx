@@ -85,33 +85,34 @@ const RULES: Array<[string, string[]]> = [
   ]],
 ];
 
-/** What can lie on the map: name, picture, level of the game it appears from, what it does. Sorted by level, then in the order of the list. */
+const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
+/** What can lie on the map: name, picture, level of the game (1 Spacer … 7 Imperium) it appears from, what it does. Sorted by level, then in the order of the list. */
 const PLACES: Array<[string, string, number, string]> = [
   ['Kryształowe Drzewo', 'ui/ico_drzewo.png', 1, 'Cel Przymierza w grze o kryształy: tu oddaje się zebrane kryształy. Horda odprawia przy nim rytuał.'],
   ['Baza', 'ui/ico_oboz.png', 1, 'Stąd startują bohaterowie frakcji. W bazie może stać kilku bohaterów naraz; w grze o Artefakt trzeba tu zanieść cel.'],
   ['Kryształ ze strażnikiem', 'ui/ico_krysztal.png', 1, 'Kryształu pilnuje strażnik: Cyklop, Gryf albo Hydra. Pokonany zostawia kryształ i skarb.'],
   ['Skarb', 'ikony/mapa/treasure.webp', 1, 'Kto wejdzie na pole, zabiera skarb do wspólnego ekwipunku frakcji. Skarb to jednorazowa karta (zakładka „Skarby”).'],
-  ['Punkt kontrolny', 'ikony/mapa/kontrola_none.webp', 1, 'W grze o punkty kontrolne: punkt trzyma ten, czyj bohater stoi na nim na koniec rundy. Środkowy jest wart 2 i co rundę daje 1 PD (od Osady też 1 zł), boczne są warte po 1.'],
-  ['Neutralni', 'ui/ico_jama.png', 1, 'Grupa neutralnych jednostek strzeże pola. Walka z nimi daje PD i nagrodę; im dalej od baz, tym silniejsi.'],
-  ['Legowisko Bossa', 'ui/ico_gory.png', 1, 'W grze o Bossa: obie strony mogą go wyzywać, a jego rany zostają między walkami.'],
+  ['Punkt kontrolny', 'ikony/mapa/kontrola_none.webp', 3, 'W grze o punkty kontrolne: punkt trzyma ten, czyj bohater stoi na nim na koniec rundy. Środkowy jest wart 2 i co rundę daje 1 PD (od Osady też 1 zł), boczne są warte po 1.'],
+  ['Neutralni', 'ui/ico_jama.png', 3, 'Grupa neutralnych jednostek strzeże pola. Walka z nimi daje PD i nagrodę; im dalej od baz, tym silniejsi.'],
+  ['Legowisko Bossa', 'ui/ico_gory.png', 3, 'W grze o Bossa: obie strony mogą go wyzywać, a jego rany zostają między walkami.'],
   ['Teren', 'ui/ico_las.png', 1, 'Łatwy teren (polana, las, droga) kosztuje 1 punkt ruchu, trudny (bagno, jama) 2. Góry, woda i ciernie są nieprzejezdne, a przez wodę prowadzą mosty.'],
-  ['Kapliczka', 'tiles/obj_shrine.jpg', 2, SITE.texts.shrine],
-  ['Obóz najemników', 'tiles/obj_camp.jpg', 2, SITE.texts.camp],
-  ['Skrzynia', 'tiles/obj_chest.jpg', 2, SITE.texts.chest],
-  ['Ognisko', 'ikony/mapa/fire.webp', 2, 'Tylko na Wyprawie. Pierwszy bohater, który tu stanie, dostaje 1 PD.'],
-  ['Porzucony wóz', 'ikony/mapa/wagon.webp', 2, 'Tylko na Wyprawie. Pierwszy bohater, który tu stanie, znajduje skarb (albo 1 PD, gdy skarbów już zabrakło).'],
-  ['Osada', 'ikony/mapa/osada_neutral.webp', 3, `Daje ${KINGDOM.incomeSettlement} zł dochodu na rundę, jest bazą rekrutacji i budynków (koszary, targ, szpital, skarbiec; od poziomu V kuźnia i mury, od VI karczma i wieża maga). Neutralną osadę strzeże grupa neutralnych; zdobytą broni garnizon (do ${SIEGE.garrisonMax} jednostek).`],
-  [MINE_NAMES.gold, 'tiles/obj_kopalnia.jpg', 3, `Daje ${KINGDOM.incomeMine} zł na rundę temu, kto ją trzyma (stoi na niej jego bohater albo osada obok).`],
-  ['Chatka', 'tiles/obj_chatka.jpg', 3, 'Zadanie: przynieś to, o co prosi (złoto, surowce albo artefakt z plecaka), a dostaniesz nagrodę. Każda chatka tylko raz.'],
-  [MINE_NAMES.wood, 'tiles/obj_tartak.jpg', 4, 'Daje drewno co rundę temu, kto ją trzyma.'],
-  [MINE_NAMES.ore, 'tiles/obj_kopalnia_ruda.jpg', 4, 'Daje rudę co rundę temu, kto ją trzyma.'],
-  [MINE_NAMES.dust, 'tiles/obj_zrodlo_pylu.jpg', 4, 'Daje Gwiezdny Pył co rundę temu, kto je trzyma. Pył kosztują legendarne artefakty, nauka czarów i drogie budynki.'],
-  [OBJECT_NAMES.mill, 'tiles/obj_mlyn.jpg', 4, 'Płaci złoto raz za razem: bohater, który tu staje, dostaje dochód (nie częściej niż raz na rundę).'],
-  [OBJECT_NAMES.well, 'tiles/obj_studnia.jpg', 4, 'Raz na rundę daje bohaterowi dodatkowy ruch.'],
-  [OBJECT_NAMES.store, 'tiles/obj_skladnica.jpg', 4, 'Jednorazowy zapas surowców dla tego, kto pierwszy tu stanie.'],
-  ['Mur, brama i wieżyczki', 'ikony/frakcje/garnizon.webp', 4, 'W bitwie o osadę z budynkiem „Mury” obrońcę chroni fosa, mur z bramą i dwie wieżyczki; napastnik ma katapultę i burzy bramę.'],
-  ['Wieża maga i karczma', 'ikony/mapa/ksiega.webp', 5, 'Budynki osady: wieża maga uczy czarów w trzech kręgach, w karczmie najmuje się drugiego bohatera (dowódcę).'],
-  ['Odłamek Pierwotnej Iskry', 'tiles/obj_odlamek.jpg', 6, 'Leży na mapie od początku, widoczny dla obu stron. Bohater, który go podniesie, niesie go; komplet Odłamków przy jednym bohaterze w jego osadzie wznosi Ołtarz Iskry.'],
+  ['Kapliczka', 'tiles/obj_shrine.jpg', 3, SITE.texts.shrine],
+  ['Obóz najemników', 'tiles/obj_camp.jpg', 3, SITE.texts.camp],
+  ['Skrzynia', 'tiles/obj_chest.jpg', 3, SITE.texts.chest],
+  ['Ognisko', 'ikony/mapa/fire.webp', 3, 'Tylko na Wyprawie. Pierwszy bohater, który tu stanie, dostaje 1 PD.'],
+  ['Porzucony wóz', 'ikony/mapa/wagon.webp', 3, 'Tylko na Wyprawie. Pierwszy bohater, który tu stanie, znajduje skarb (albo 1 PD, gdy skarbów już zabrakło).'],
+  ['Osada', 'ikony/mapa/osada_neutral.webp', 4, `Daje ${KINGDOM.incomeSettlement} zł dochodu na rundę, jest bazą rekrutacji i budynków (koszary, targ, szpital, skarbiec; od poziomu V kuźnia i mury, od VI karczma i wieża maga). Neutralną osadę strzeże grupa neutralnych; zdobytą broni garnizon (do ${SIEGE.garrisonMax} jednostek).`],
+  [MINE_NAMES.gold, 'tiles/obj_kopalnia.jpg', 4, `Daje ${KINGDOM.incomeMine} zł na rundę temu, kto ją trzyma (stoi na niej jego bohater albo osada obok).`],
+  ['Chatka', 'tiles/obj_chatka.jpg', 5, 'Zadanie: przynieś to, o co prosi (złoto, surowce albo artefakt z plecaka), a dostaniesz nagrodę. Każda chatka tylko raz.'],
+  [MINE_NAMES.wood, 'tiles/obj_tartak.jpg', 5, 'Daje drewno co rundę temu, kto ją trzyma.'],
+  [MINE_NAMES.ore, 'tiles/obj_kopalnia_ruda.jpg', 5, 'Daje rudę co rundę temu, kto ją trzyma.'],
+  [MINE_NAMES.dust, 'tiles/obj_zrodlo_pylu.jpg', 5, 'Daje Gwiezdny Pył co rundę temu, kto je trzyma. Pył kosztują legendarne artefakty, nauka czarów i drogie budynki.'],
+  [OBJECT_NAMES.mill, 'tiles/obj_mlyn.jpg', 5, 'Płaci złoto raz za razem: bohater, który tu staje, dostaje dochód (nie częściej niż raz na rundę).'],
+  [OBJECT_NAMES.well, 'tiles/obj_studnia.jpg', 5, 'Raz na rundę daje bohaterowi dodatkowy ruch.'],
+  [OBJECT_NAMES.store, 'tiles/obj_skladnica.jpg', 5, 'Jednorazowy zapas surowców dla tego, kto pierwszy tu stanie.'],
+  ['Mur, brama i wieżyczki', 'ikony/frakcje/garnizon.webp', 5, 'W bitwie o osadę z budynkiem „Mury” obrońcę chroni fosa, mur z bramą i dwie wieżyczki; napastnik ma katapultę i burzy bramę.'],
+  ['Wieża maga i karczma', 'ikony/mapa/ksiega.webp', 6, 'Budynki osady: wieża maga uczy czarów w czterech kręgach, w karczmie najmuje się drugiego bohatera (dowódcę).'],
+  ['Odłamek Pierwotnej Iskry', 'tiles/obj_odlamek.jpg', 7, 'Leży na mapie od początku, widoczny dla obu stron. Bohater, który go podniesie, niesie go; komplet Odłamków przy jednym bohaterze w jego osadzie wznosi Ołtarz Iskry.'],
 ].sort((a, b) => (a[2] as number) - (b[2] as number)) as Array<[string, string, number, string]>;
 
 
@@ -213,7 +214,7 @@ export function RulesDialog({ onClose }: { onClose: () => void }) {
               <div key={name} className="plate parch" style={{ padding: '10px 16px', display: 'flex', gap: 14, alignItems: 'center' }}>
                 <img src={asset(img)} alt="" width={56} height={56} style={{ flex: 'none', objectFit: 'contain' }} />
                 <div>
-                  <div style={{ fontWeight: 800, fontSize: 20 }}>{name}{level > 1 && <span style={{ fontWeight: 600, fontSize: 14, marginLeft: 8, color: '#6B4A22' }}>od poziomu {level}</span>}</div>
+                  <div style={{ fontWeight: 800, fontSize: 20 }}>{name}{level > 1 && <span style={{ fontWeight: 600, fontSize: 14, marginLeft: 8, color: '#6B4A22' }}>{`od poziomu ${ROMAN[level]}`}</span>}</div>
                   <div style={{ fontSize: 16, lineHeight: 1.35 }}><StatText text={text} /></div>
                 </div>
               </div>

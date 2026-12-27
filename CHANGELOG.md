@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Zasady i karty: zakładka „Lokacje na mapie” podaje właściwe poziomy, od których pojawiają się miejsca (np. Osada od poziomu IV, Chatka od V), i zapisuje je cyframi rzymskimi, tak jak reszta gry.
 - Mapa i trudność: przyciski poziomów trudności wyglądają teraz jak przyciski wielkości mapy: duże zwierzę u góry, a pod nim nazwa poziomu.
 - Zasady i karty: zakładki „Artefakty” i „Czary” pokazują wreszcie wszystko, także 29 artefaktów, 5 zestawów i 34 czary magii żywiołów. Zestawy są na górze zakładki, każdy na własnej karcie z ikonami potrzebnych części. Przy każdym czarze widać jego szkołę, a listę można filtrować po kręgu i po szkole.
 - Menu główne i ekrany przed grą mają teraz granatowe tło zamiast morskiego, które wyglądało jak barwa Bractwa Przypływu. Na pierwszej stronie menu ramka jest z ciemnego szkła: lekko prześwituje przez nią okładka.
