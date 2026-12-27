@@ -86,16 +86,16 @@ const RULES: Array<[string, string[]]> = [
 ];
 
 const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
-/** What can lie on the map: name, picture, level of the game (1 Spacer … 7 Imperium) it appears from, what it does. Sorted by level, then in the order of the list. */
+/** What can lie on the map: name, picture (always one the player meets in the game: a map tile, a token's portrait, a building), level of the game (1 Spacer … 7 Imperium) it appears from, what it does. Sorted by level, then in the order of the list. */
 const PLACES: Array<[string, string, number, string]> = [
-  ['Kryształowe Drzewo', 'ui/ico_drzewo.png', 1, 'Cel Przymierza w grze o kryształy: tu oddaje się zebrane kryształy. Horda odprawia przy nim rytuał.'],
-  ['Baza', 'ui/ico_oboz.png', 1, 'Stąd startują bohaterowie frakcji. W bazie może stać kilku bohaterów naraz; w grze o Artefakt trzeba tu zanieść cel.'],
-  ['Kryształ ze strażnikiem', 'ui/ico_krysztal.png', 1, 'Kryształu pilnuje strażnik: Cyklop, Gryf albo Hydra. Pokonany zostawia kryształ i skarb.'],
+  ['Kryształowe Drzewo', 'tiles/tree_1.jpg', 1, 'Cel Przymierza w grze o kryształy: tu oddaje się zebrane kryształy. Horda odprawia przy nim rytuał.'],
+  ['Baza', 'tiles/baseDawn_1.jpg', 1, 'Stąd startują bohaterowie frakcji. W bazie może stać kilku bohaterów naraz; w grze o Artefakt trzeba tu zanieść cel.'],
+  ['Kryształ ze strażnikiem', 'tiles/lairGriffin_1.jpg', 1, 'Kryształu pilnuje strażnik: Cyklop, Gryf albo Hydra. Pokonany zostawia kryształ i skarb.'],
   ['Skarb', 'ikony/mapa/treasure.webp', 1, 'Kto wejdzie na pole, zabiera skarb do wspólnego ekwipunku frakcji. Skarb to jednorazowa karta (zakładka „Skarby”).'],
   ['Punkt kontrolny', 'ikony/mapa/kontrola_none.webp', 3, 'W grze o punkty kontrolne: punkt trzyma ten, czyj bohater stoi na nim na koniec rundy. Środkowy jest wart 2 i co rundę daje 1 PD (od Osady też 1 zł), boczne są warte po 1.'],
-  ['Neutralni', 'ui/ico_jama.png', 3, 'Grupa neutralnych jednostek strzeże pola. Walka z nimi daje PD i nagrodę; im dalej od baz, tym silniejsi.'],
-  ['Legowisko Bossa', 'ui/ico_gory.png', 3, 'W grze o Bossa: obie strony mogą go wyzywać, a jego rany zostają między walkami.'],
-  ['Teren', 'ui/ico_las.png', 1, 'Łatwy teren (polana, las, droga) kosztuje 1 punkt ruchu, trudny (bagno, jama) 2. Góry, woda i ciernie są nieprzejezdne, a przez wodę prowadzą mosty.'],
+  ['Neutralni', 'cards/portraits/shardling.jpg', 3, 'Grupa neutralnych jednostek strzeże pola. Walka z nimi daje PD i nagrodę; im dalej od baz, tym silniejsi.'],
+  ['Legowisko Bossa', 'cards/portraits/hydra.jpg', 3, 'W grze o Bossa: obie strony mogą go wyzywać, a jego rany zostają między walkami.'],
+  ['Teren', 'tiles/forest_1.jpg', 1, 'Łatwy teren (polana, las, droga) kosztuje 1 punkt ruchu, trudny (bagno, jama) 2. Góry, woda i ciernie są nieprzejezdne, a przez wodę prowadzą mosty.'],
   ['Kapliczka', 'tiles/obj_shrine.jpg', 3, SITE.texts.shrine],
   ['Obóz najemników', 'tiles/obj_camp.jpg', 3, SITE.texts.camp],
   ['Skrzynia', 'tiles/obj_chest.jpg', 3, SITE.texts.chest],
@@ -110,8 +110,9 @@ const PLACES: Array<[string, string, number, string]> = [
   [OBJECT_NAMES.mill, 'tiles/obj_mlyn.jpg', 5, 'Płaci złoto raz za razem: bohater, który tu staje, dostaje dochód (nie częściej niż raz na rundę).'],
   [OBJECT_NAMES.well, 'tiles/obj_studnia.jpg', 5, 'Raz na rundę daje bohaterowi dodatkowy ruch.'],
   [OBJECT_NAMES.store, 'tiles/obj_skladnica.jpg', 5, 'Jednorazowy zapas surowców dla tego, kto pierwszy tu stanie.'],
-  ['Mur, brama i wieżyczki', 'ikony/frakcje/garnizon.webp', 5, 'W bitwie o osadę z budynkiem „Mury” obrońcę chroni fosa, mur z bramą i dwie wieżyczki; napastnik ma katapultę i burzy bramę.'],
-  ['Wieża maga i karczma', 'ikony/mapa/ksiega.webp', 6, 'Budynki osady: wieża maga uczy czarów w czterech kręgach, w karczmie najmuje się drugiego bohatera (dowódcę).'],
+  ['Mur, brama i wieżyczki', 'arena/oblezenie/brama.webp', 5, 'W bitwie o osadę z budynkiem „Mury” obrońcę chroni fosa, mur z bramą i dwie wieżyczki; napastnik ma katapultę i burzy bramę.'],
+  ['Wieża maga', 'osady/dawn_magic2.webp', 6, 'Budynek osady: uczy czarów w czterech kręgach.'],
+  ['Karczma', 'osady/dawn_tavern1.webp', 6, 'Budynek osady: najmuje się w niej drugiego bohatera (dowódcę).'],
   ['Odłamek Pierwotnej Iskry', 'tiles/obj_odlamek.jpg', 7, 'Leży na mapie od początku, widoczny dla obu stron. Bohater, który go podniesie, niesie go; komplet Odłamków przy jednym bohaterze w jego osadzie wznosi Ołtarz Iskry.'],
 ].sort((a, b) => (a[2] as number) - (b[2] as number)) as Array<[string, string, number, string]>;
 
@@ -212,7 +213,7 @@ export function RulesDialog({ onClose }: { onClose: () => void }) {
           <div style={{ maxWidth: 760, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 10 }} data-rules-places>
             {PLACES.map(([name, img, level, text]) => (
               <div key={name} className="plate parch" style={{ padding: '10px 16px', display: 'flex', gap: 14, alignItems: 'center' }}>
-                <img src={asset(img)} alt="" width={56} height={56} style={{ flex: 'none', objectFit: 'contain' }} />
+                <img className={`rules-place-img ${img.startsWith('tiles/') ? 'hex' : img.includes('/portraits/') ? 'token' : ''}`} src={asset(img)} alt="" />
                 <div>
                   <div style={{ fontWeight: 800, fontSize: 20 }}>{name}{level > 1 && <span style={{ fontWeight: 600, fontSize: 14, marginLeft: 8, color: '#6B4A22' }}>{`od poziomu ${ROMAN[level]}`}</span>}</div>
                   <div style={{ fontSize: 16, lineHeight: 1.35 }}><StatText text={text} /></div>

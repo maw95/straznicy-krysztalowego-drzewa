@@ -2254,6 +2254,10 @@ body:has(.map-editor) :is(.music-btn, .fullscreen-btn, .lang-switch:not(.inline)
 .rules-set-bonus { font-size: 16px; line-height: 1.35; font-weight: 600; }
 .rules-filters { display: flex; flex-direction: column; gap: 8px; }
 .rules-filter { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
+/* Map locations: tiles are cut to the hex and units sit in the ring, as on the map. */
+.rules-place-img { flex: none; width: 72px; height: 76px; object-fit: contain; }
+.rules-place-img.hex { width: 66px; margin: 0 3px; object-fit: cover; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.rules-place-img.token { box-sizing: border-box; width: 64px; height: 64px; margin: 6px 4px; object-fit: cover; border-radius: 50%; border: 3px solid #C99A3C; box-shadow: 0 0 0 1.5px #1E1204; }
 .rules-chip { display: inline-flex; align-items: center; gap: 5px; min-height: 34px; padding: 3px 12px; font-size: 15px; }
 .spell-school { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px 1px 4px; border-radius: 10px; font-size: 13px; font-weight: 700; vertical-align: middle; color: #FFF6E0; background: #6B6F76; }
 .spell-school.fire { background: #A8371C; }

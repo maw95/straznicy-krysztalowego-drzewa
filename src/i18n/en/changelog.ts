@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Zasady i karty: „Lokacje na mapie” pokazują teraz obrazki, które naprawdę widać w grze: kafelki mapy, jednostki i budynki osady zamiast starych okrągłych znaczków. Wieża maga i karczma mają osobne wpisy.":
+    "Rules and cards: “Map locations” now show the pictures you really see in the game: map tiles, units and settlement buildings instead of the old round signs. The mage tower and the tavern have entries of their own.",
   "Wstążki z tytułami w menu i na ekranach przed grą są teraz granatowe, tak jak tło. W partii nadal mają barwę Twojej frakcji.":
     "The title ribbons in the menu and on the screens before a game are now navy, like the background. In a game they still have your faction's colour.",
   "Zasady i karty: artefakty można filtrować po miejscu (hełm, broń, zbroja, tarcza, buty) i po rzadkości, a oba filtry można łączyć.":
