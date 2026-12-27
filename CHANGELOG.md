@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Złoty Smok, Król Jednorożców, Prastary Niedźwiedź, Elf Druid, Nimfa i Pegaz mają nowe portrety i ilustracje kart, malowane w tym samym stylu co reszta Przymierza Świtu.
 - Okna mają nowy pasek przewijania: złoty, z błękitnym kryształem, w ciemnym rowku. Widać go od razu, także na pergaminie.
 - Miejsca przy stole: tytuł ekranu jest teraz w ramce, na wstążce i ozdobnym pismem, jak na pozostałych stronach. Na telefonie każda strona nowej gry otwiera się od góry.
 - Królestwo Umarłych ma nową barwę: prawie czarny fiolet. Zmieniły się herb, karty, kafelki, wstążki, przyciski i tło okien.

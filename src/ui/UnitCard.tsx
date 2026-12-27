@@ -167,7 +167,7 @@ function CardArt({ src, alt, box, crop }: { src: string; alt: string; box: CSSPr
 }
 
 /** Units whose card art in the printed board edition is the older, brighter picture (public/assets/cards/art_board/); the digital game uses the new one. */
-const BOARD_ART = new Set(['goblinShaman', 'caveSpider', 'shadowBat', 'cyclops', 'hydra', 'griffin']);
+const BOARD_ART = new Set(['goblinShaman', 'caveSpider', 'shadowBat', 'cyclops', 'hydra', 'griffin', 'goldDragon', 'unicornKing', 'ancientBear', 'elfDruid', 'nymph', 'pegasus']);
 
 /** Role plate: the Horde has its own names for heroes and supports (the rules call them all heroes and supports). */
 const ROLE = { hero: 'Bohater', support: 'Pomocnik', neutral: 'Strażnik' } as const;

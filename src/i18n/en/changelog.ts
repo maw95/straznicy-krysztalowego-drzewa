@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Złoty Smok, Król Jednorożców, Prastary Niedźwiedź, Elf Druid, Nimfa i Pegaz mają nowe portrety i ilustracje kart, malowane w tym samym stylu co reszta Przymierza Świtu.":
+    "The Golden Dragon, the Unicorn King, the Ancient Bear, the Elf Druid, the Nymph and the Pegasus have new portraits and card art, painted in the same style as the rest of the Dawn Covenant.",
   "Okna mają nowy pasek przewijania: złoty, z błękitnym kryształem, w ciemnym rowku. Widać go od razu, także na pergaminie.":
     "Windows have a new scrollbar: golden, with a blue crystal, in a dark groove. It is easy to see, also on parchment.",
   "Miejsca przy stole: tytuł ekranu jest teraz w ramce, na wstążce i ozdobnym pismem, jak na pozostałych stronach. Na telefonie każda strona nowej gry otwiera się od góry.":
