@@ -108,7 +108,7 @@ describe.each(CAMPAIGNS)('campaign $id', (campaign) => {
       const end = playOut(s, 8000);
       expect(end.phase).toBe('over');
       expect(end.storyFired?.some((id) => scenario.map.story!.some((n) => n.id === id))).toBe(true);
-    }, 30000);
+    }, 90000); // the longest (tron-z-lodu) needs over 30 s on a busy computer
   });
 });
 
