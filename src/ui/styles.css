@@ -1346,7 +1346,7 @@ img[src*='_walls']:not(.settlement-pic) { object-fit: cover !important; border-r
 .chest-items .slot { width: 9.2cqw; flex: none; }
 .chest-items .slot-name { overflow-wrap: normal; word-break: normal; hyphens: manual; }
 .chest-items .slot-pic img { width: 8cqw; max-width: none; }
-.chest-items .slot-name { font-size: 1.55cqw; line-height: 1.05; letter-spacing: -0.01em; color: #F6DD93; text-shadow: 0 1px 2px #000, 0 0 5px #000; }
+.chest-items .slot-name { font-size: 1.45cqw; line-height: 1.05; letter-spacing: -0.01em; color: #F6DD93; text-shadow: 0 1px 2px #000, 0 0 5px #000; }
 .chestbox .chest-empty { position: absolute; left: 11%; top: 41%; width: 78%; height: 19%; display: grid; place-items: center; animation: chest-content-in 0.9s ease-out both; }
 .chestbox .pager { position: absolute; left: 11%; width: 78%; top: 60.5%; font-size: 2.6cqw; gap: 2cqw; animation: chest-content-in 0.9s ease-out both; }
 .chestbox .close-seal { animation: chest-content-in 0.9s ease-out both; }
@@ -1928,6 +1928,9 @@ html.no-motion .unfold { transition: none; }
 
 /* Titles in the letters of the world map. */
 .rib-text, .intro-text h2, .manual-body h2, .manual-body h3, .changelog-release h3, .campaign-pick-name, .revive-dialog h2, .talk-name, .story-initial::first-letter { font-family: var(--title); }
+
+/* Names of artifacts, treasures, abilities and hero skills: the ornate letters, wherever a name stands on its own (not inside a sentence). */
+.fancy-name, .skill-card-name, .chest-items .slot-name { font-family: var(--title); font-weight: 400; }
 
 /* The story during a game (StoryWindow.tsx): a parchment page of the narrator, and scenes of characters with their portraits. */
 /* The novel (NovelDialog.tsx): a parchment page that scrolls, with a bar of buttons under it. */

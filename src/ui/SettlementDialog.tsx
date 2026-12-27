@@ -208,7 +208,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
                 <Portrait unitId={r.id} size={44} />
                 <div style={{ flex: 1 }}>
                   <b>{UNITS[r.id].name}</b> <span style={{ fontSize: 13, color: '#6B4A22' }}>poziom {r.tier}</span>
-                  <div style={{ fontSize: 14 }}><StatIcon stat="Ż" /> {UNITS[r.id].hp} · <StatIcon stat="A" /> {UNITS[r.id].attack} · <StatIcon stat="S" /> {UNITS[r.id].speed}{state.rules.empire ? ` · ${UNITS[r.id].abilityName}` : ''}</div>
+                  <div style={{ fontSize: 14 }}><StatIcon stat="Ż" /> {UNITS[r.id].hp} · <StatIcon stat="A" /> {UNITS[r.id].attack} · <StatIcon stat="S" /> {UNITS[r.id].speed}{state.rules.empire && <> · <span className="fancy-name">{UNITS[r.id].abilityName}</span></>}</div>
                 </div>
                 {have ? <b style={{ color: '#2E7A32' }}>{garrison.includes(r.id) || !(fs.supportsAlive.includes(r.id) || fs.supportsDead.includes(r.id)) ? 'W garnizonie' : 'W drużynie'}</b> : needsDwelling(state, r) && dwellingOf(state, faction, r.tier) === undefined ? (
                   <button className="btn prim b" disabled={!mayHire || locked || !canPay(state, faction, DWELLING_COST[r.tier - 2])} data-dwelling={r.id} title={locked ? 'Potrzebne rozbudowane koszary.' : 'Siedlisko jednej jednostki wyklucza drugą jednostkę tego poziomu do końca gry.'} onClick={() => act({ type: 'kingdomDwelling', settlementId: s.id, unitId: r.id })} style={{ padding: '3px 12px', fontSize: 15 }}>
@@ -240,7 +240,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
               <div key={id} style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
                 <ArtifactMedal art={art} size={46} />
                 <div style={{ flex: 1, fontSize: 15, lineHeight: 1.25 }}>
-                  <b>{art.name}</b> <span className={`rarity r${art.rarity}`}>{RARITY_NAMES[art.rarity]}</span>{art.set && <span style={{ marginLeft: 6, color: '#7A4EA0' }}>zestaw: {SETS[art.set].name}</span>}
+                  <b className="fancy-name">{art.name}</b> <span className={`rarity r${art.rarity}`}>{RARITY_NAMES[art.rarity]}</span>{art.set && <span style={{ marginLeft: 6, color: '#7A4EA0' }}>zestaw: {SETS[art.set].name}</span>}
                   <div><RuleText text={art.text} /></div>
                 </div>
                 <button className="btn prim" disabled={!canPay(state, faction, cost)} data-buy={id} onClick={() => act({ type: 'kingdomBuyArtifact', settlementId: s.id, artifactId: id })} style={{ padding: '3px 14px', fontSize: 16 }}>
@@ -354,7 +354,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
                   <Portrait unitId={id} size={52} />
                   <div style={{ flex: 1 }}>
                     <b>{UNITS[id].name}</b> <span style={{ fontSize: 13, color: '#6B4A22' }}>{ARCHETYPE_NAMES[archetypeOf(id) ?? 'warrior']}</span>
-                    <div style={{ fontSize: 14 }}><StatIcon stat="Ż" /> {UNITS[id].hp} · <StatIcon stat="A" /> {UNITS[id].attack} · <StatIcon stat="S" /> {UNITS[id].speed} · {UNITS[id].abilityName}</div>
+                    <div style={{ fontSize: 14 }}><StatIcon stat="Ż" /> {UNITS[id].hp} · <StatIcon stat="A" /> {UNITS[id].attack} · <StatIcon stat="S" /> {UNITS[id].speed} · <span className="fancy-name">{UNITS[id].abilityName}</span></div>
                   </div>
                   <button className="btn prim" data-hire={id} disabled={!buyer?.playerId || gold < REALM.hireGold} onClick={() => act({ type: 'kingdomHire', settlementId: s.id, unitId: id })} style={{ padding: '3px 14px', fontSize: 16 }}>
                     Najmij (<StatText text={`${REALM.hireGold} zł`} />)
@@ -453,7 +453,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
             <div key={`${art.id}-${i}`} style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
               <ArtifactMedal art={art} size={46} />
               <div style={{ flex: 1, fontSize: 15, lineHeight: 1.25 }}>
-                <b>{art.name}</b> <span className={`rarity r${art.rarity}`}>{RARITY_NAMES[art.rarity]}</span>
+                <b className="fancy-name">{art.name}</b> <span className={`rarity r${art.rarity}`}>{RARITY_NAMES[art.rarity]}</span>
                 <div><RuleText text={art.text} /></div>
               </div>
               <button className="btn prim" data-sell={art.id} onClick={() => act({ type: 'kingdomSellArtifact', settlementId: s.id, artifactId: art.id })} style={{ padding: '3px 14px', fontSize: 16 }}>

@@ -217,7 +217,7 @@ export function RulesDialog({ onClose }: { onClose: () => void }) {
                   <div key={a.id} style={{ display: 'flex', gap: 12, alignItems: 'center', margin: '4px 0' }}>
                     <ArtifactMedal art={a} size={46} />
                     <div style={{ fontSize: 16, lineHeight: 1.3 }}>
-                      <b>{a.name}</b> <span className={`rarity r${a.rarity}`}>{RARITY_NAMES[a.rarity]}</span>
+                      <b className="fancy-name">{a.name}</b> <span className={`rarity r${a.rarity}`}>{RARITY_NAMES[a.rarity]}</span>
                       <div><RuleText text={a.text} /></div>
                       {ARTIFACT_QUOTES[a.id] && <i className="lore-quote">{ARTIFACT_QUOTES[a.id]}</i>}
                     </div>

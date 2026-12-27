@@ -63,7 +63,7 @@ function Artifact({ chosen, sets, onChange }: { chosen?: string; sets: boolean; 
           <div className="map-note">{RARITY_NAMES[rarity]}</div>
           <div className="cell-row">
             {ARTIFACTS.filter((a) => a.rarity === rarity && (sets || !a.set)).map((a) => (
-              <button key={a.id} className={`cell-pick${chosen === a.id ? ' on' : ''}`} aria-pressed={chosen === a.id} title={`${a.name}. ${a.text}`} onClick={() => onChange(a.id)} data-artifact={a.id}><ArtifactMedal art={a} size={44} /><span>{a.name}</span></button>
+              <button key={a.id} className={`cell-pick${chosen === a.id ? ' on' : ''}`} aria-pressed={chosen === a.id} title={`${a.name}. ${a.text}`} onClick={() => onChange(a.id)} data-artifact={a.id}><ArtifactMedal art={a} size={44} /><span className="fancy-name">{a.name}</span></button>
             ))}
           </div>
         </div>
@@ -78,7 +78,7 @@ const Treasure = ({ kind, on, label, onClick, off }: { kind: ItemKind | 'random'
   return (
     <button className={`cell-pick${on ? ' on' : ''}`} aria-pressed={on} aria-label={label ? `${label}: ${name}` : undefined} title={def ? `${name}. ${def.text}` : 'Losowany z pudełka przy każdej partii.'} disabled={off} onClick={onClick} data-item={kind}>
       {def ? <img src={itemArt(def.kind, true)} alt="" width={44} height={44} className="cell-item" /> : <img src={asset('ui/losowy.webp')} alt="" width={44} height={44} style={{ objectFit: 'contain' }} />}
-      <span>{name}</span>
+      <span className="fancy-name">{name}</span>
     </button>
   );
 };

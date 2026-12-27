@@ -18,7 +18,7 @@ export function CardGallery() {
       {ids.filter((id) => id !== 'back').map((id) => {
         const [unitId, variant] = id.split(':');
         return id in ITEMS ? (
-          <TreasureCard key={id} kind={id as ItemKind} width={width} />
+          <TreasureCard key={id} kind={id as ItemKind} width={width} print={params.get('digital') !== '1'} />
         ) : (
           <UnitCard key={id} unitId={unitId} width={width} duel={variant === 'duel'} boardArt={params.get('digital') !== '1'} />
         );

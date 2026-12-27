@@ -148,7 +148,7 @@ export function DuelView({ state, canAct, onAction, footer }: Props) {
               {attackAbility && (
                 <button className={`btn plate parch ${useAbility ? 'on' : ''}`} style={{ padding: '6px 12px', display: 'flex', alignItems: 'center', gap: 6, fontSize: 15 }} title={scaleText(abilityTextFor(active.defId, isDigital(state.rules)), state.rules.statScale ?? 1, state.rules.hpScale)} onClick={() => setUseAbility(!useAbility)}>
                   <img src={asset(`cards/abilities/${abilityArt(abilityOf(active), active.defId)}.png`)} alt="" style={{ width: 30, height: 30 }} />
-                  {UNITS[active.defId].abilityName}
+                  <span className="fancy-name">{UNITS[active.defId].abilityName}</span>
                   {useAbility ? ' ✓' : ''}
                 </button>
               )}
@@ -160,7 +160,7 @@ export function DuelView({ state, canAct, onAction, footer }: Props) {
                   onClick={() => onAction({ type: 'battleAbility', targetId: ab === 'web' || ab === 'roar' ? enemy!.id : active.id })}
                 >
                   <img src={asset(`cards/abilities/${abilityArt(abilityOf(active), active.defId)}.png`)} alt="" style={{ width: 30, height: 30 }} />
-                  {UNITS[active.defId].abilityName}
+                  <span className="fancy-name">{UNITS[active.defId].abilityName}</span>
                 </button>
               )}
               <GameButton kind="danger" icon="miecze"
@@ -184,7 +184,7 @@ export function DuelView({ state, canAct, onAction, footer }: Props) {
               {items.map((it) => (
                 <button key={it.id} className="btn plate parch" style={{ padding: '4px 10px', fontSize: 14, display: 'inline-flex', alignItems: 'center', gap: 6 }} title={ITEMS[it.kind].text} onClick={() => useItem(it.id)}>
                   <img src={itemArt(it.kind, isDigital(state.rules))} alt="" width={30} height={30} style={{ borderRadius: 6, objectFit: 'cover' }} />
-                  {itemDef(it.kind, isDigital(state.rules)).name}
+                  <span className="fancy-name">{itemDef(it.kind, isDigital(state.rules)).name}</span>
                 </button>
               ))}
             </div>

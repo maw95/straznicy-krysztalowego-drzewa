@@ -3,6 +3,8 @@
 // ability medallion, stat icons, and the text from the unit data.
 // Coordinates are in frame pixels (551×713), measured on each frame.
 
+import { useLang } from '../i18n/lang';
+import { translate } from '../i18n/translate';
 import { createContext, useContext, useState, type CSSProperties } from 'react';
 import { CARD_CROPS } from './cardCrops';
 import { abilityTextFor, battleStats, boardRangedBonus, DIGITAL_RANGED_BONUS, UNITS } from '../engine/data';
@@ -230,6 +232,7 @@ export const ArenaCardsContext = createContext<boolean | 3 | 6>(false);
 export const BonusShareContext = createContext<Partial<Record<string, { share: number; tier?: string }>>>({});
 
 export function UnitCard({ unitId, width = 300, hp, attack, speed, duel = false, digital: digitalProp, boardArt = false }: { unitId: string; width?: number; hp?: number; attack?: number; speed?: number; duel?: boolean; /** The digital edition's Życie, Atak and Szybkość (where they differ from the printed card). */ digital?: boolean; /** The printed board edition: the Horde's first three helpers and the three guardians keep their old art there (BOARD_ART). */ boardArt?: boolean }) {
+  const [lang] = useLang();
   const inDigitalGame = useContext(DigitalCardsContext);
   const [statScale, hpScale] = useScales();
   const inArena = useContext(ArenaCardsContext);
@@ -239,6 +242,8 @@ export function UnitCard({ unitId, width = 300, hp, attack, speed, duel = false,
   const card = duel ? base.duel : undefined;
   const level = useContext(HeroLevelsContext)[unitId];
   const def = card ? { ...base, hp: card.hp * hpScale, abilityName: card.abilityName, abilityText: card.abilityText } : level ? { ...base, abilityText: abilityTextAt(unitId, abilityTextFor(unitId, digital), milestoneTier(level)) } : { ...base, abilityText: abilityTextFor(unitId, digital) };
+  // The name as the player reads it: an English one may be longer than the Polish one.
+  const abilityShown = lang === 'en' ? translate(def.abilityName) ?? def.abilityName : def.abilityName;
   const L = frameFor(unitId);
   const scale = width / FRAME_W;
   const { at, circle, kx, ky, X, Y } = cardSpace(L.bounds);
@@ -288,7 +293,7 @@ export function UnitCard({ unitId, width = 300, hp, attack, speed, duel = false,
           alt=""
           style={{ ...circle(L.ability.cx, L.ability.cy, L.ability.r), borderRadius: '50%' }}
         />
-        <div style={{ ...at(L.band), ...centered, fontWeight: 800, fontSize: def.abilityName.length > 15 ? 17 : 20, letterSpacing: def.abilityName.length > 15 ? '0.05em' : '0.1em', textTransform: 'uppercase', lineHeight: 1, paddingTop: 1, boxSizing: 'border-box', color: base.side === 'frost' ? '#1F2C38' : '#F7EDD2', textShadow: base.side === 'frost' ? '0 1px 0 rgba(255,255,255,0.45)' : '0 2px 0 rgba(0,0,0,0.6)', whiteSpace: 'nowrap' }}>{def.abilityName}</div>
+        <div className={boardArt ? undefined : 'fancy-name'} data-card-ability style={{ ...at(L.band), ...centered, ...(boardArt ? { fontWeight: 800, fontSize: def.abilityName.length > 15 ? 17 : 20, letterSpacing: def.abilityName.length > 15 ? '0.05em' : '0.1em', textTransform: 'uppercase' as const } : { fontSize: Math.min(27, 520 / abilityShown.length) }), lineHeight: 1, paddingTop: 1, boxSizing: 'border-box', color: base.side === 'frost' ? '#1F2C38' : '#F7EDD2', textShadow: base.side === 'frost' ? '0 1px 0 rgba(255,255,255,0.45)' : '0 2px 0 rgba(0,0,0,0.6)', whiteSpace: 'nowrap' }}>{def.abilityName}</div>
         <div style={{ ...at(desc), ...centered, padding: '0 8px', boxSizing: 'border-box', fontWeight: 600, fontSize: descSize, lineHeight: 1.12, color: '#1A1209' }}><StatText rule text={def.abilityText} /></div>
       </div>
     </div>

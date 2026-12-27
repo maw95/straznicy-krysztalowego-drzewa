@@ -122,7 +122,7 @@ export function ActivationBar({ state, active, hint, myTurn, deploySide, placing
       {myTurn && active && riseChoices(state, active).length > 1 && (
         <Modal open={riseOpen} onClose={() => setRiseOpen?.(false)} cross={false}>
           <Frame crest style={{ width: 'min(560px, 96vw)' }} innerStyle={{ padding: '20px 18px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, textAlign: 'center' }}>
-            <div style={{ fontSize: 20, fontWeight: 800, color: '#F3D27A' }}>{UNITS[active.defId].abilityName}</div>
+            <div className="fancy-name" style={{ fontSize: 20, color: '#F3D27A' }}>{UNITS[active.defId].abilityName}</div>
             <div style={{ fontSize: 16 }}>Kto ma wstać z martwych?</div>
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
               {riseChoices(state, active).map((f) => (
@@ -142,7 +142,7 @@ export function ActivationBar({ state, active, hint, myTurn, deploySide, placing
           {attackAbility && (
             <button className={`btn plate parch act-btn ${useAbility ? 'on' : ''}`} style={{ width: 120, height: 74, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 2 }} onClick={() => setUseAbility(!useAbility)} title={scaleText(abilityTextFor(active.defId, isDigital(state.rules)), state.rules.statScale ?? 1, state.rules.hpScale)}>
               <img src={asset(`cards/abilities/${abilityArt(abilityOf(active), active.defId)}.png`)} alt="" style={{ width: 34, height: 34 }} />
-              <span style={{ fontSize: 13, lineHeight: 1.05, textAlign: 'center' }}>{UNITS[active.defId].abilityName}{useAbility ? ' ✓' : ''}</span>
+              <span className="fancy-name" style={{ fontSize: 14, lineHeight: 1.05, textAlign: 'center' }}>{UNITS[active.defId].abilityName}{useAbility ? ' ✓' : ''}</span>
             </button>
           )}
           {freeAbilityReady && (
@@ -153,7 +153,7 @@ export function ActivationBar({ state, active, hint, myTurn, deploySide, placing
               onClick={() => (ab && UNTARGETED_ABILITIES.includes(ab) ? (riseChoices(state, active).length > 1 && setRiseOpen ? setRiseOpen(true) : onAction({ type: 'battleAbility' })) : setFreeAbility(!freeAbility))}
             >
               <img src={asset(`cards/abilities/${abilityArt(abilityOf(active), active.defId)}.png`)} alt="" style={{ width: 34, height: 34 }} />
-              <span style={{ fontSize: 13, lineHeight: 1.05, textAlign: 'center' }}>{UNITS[active.defId].abilityName}</span>
+              <span className="fancy-name" style={{ fontSize: 14, lineHeight: 1.05, textAlign: 'center' }}>{UNITS[active.defId].abilityName}</span>
             </button>
           )}
           {freeAbility && allyPick && (

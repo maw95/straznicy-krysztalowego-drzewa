@@ -35,7 +35,7 @@ function artifactDetails(art: ArtifactDef, scale: [number, number]) {
     <div className="plate parch" data-artifact-details={art.id} style={{ width: 290, padding: '12px 14px', display: 'flex', gap: 12, alignItems: 'flex-start' }}>
       <ArtifactMedal art={art} size={64} />
       <div style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 15, lineHeight: 1.3 }}>
-        <b style={{ fontSize: 18 }}>{art.name}</b>
+        <b className="fancy-name" style={{ fontSize: 18 }}>{art.name}</b>
         <span style={{ color: '#6B4A22' }}>{SLOT_NAMES[art.slot]} · {RARITY_NAMES[art.rarity]}</span>
         <StatText text={scaleText(art.text, scale[0], scale[1])} />
         {set && <span style={{ color: '#6B4A22' }}>Zestaw: <b>{set.name}</b>. <StatText text={set.bonusText} /></span>}
@@ -208,7 +208,7 @@ export function GearPanel({ hero, state, onAction }: { hero: HeroState; state?: 
       </div>
       {picked && onAction ? (
         <div className="sheet-actions" data-sheet-actions>
-          <b>{picked.name}</b>
+          <b className="fancy-name">{picked.name}</b>
           {pickedWorn ? (
             <button className="btn plate parch" onClick={() => act({ type: 'unequipArtifact', slot: picked.slot })} data-unequip>Zdejmij do plecaka</button>
           ) : (
@@ -265,7 +265,7 @@ function Milestones({ hero }: { hero: HeroState }) {
                   <img src={asset(`cards/abilities/${abilityArt(def.ability, def.id)}_inner.png`)} alt="" width={44} height={44} />
                   {st.tier > 0 && <span className="milestone-num">{st.label}</span>}
                 </span>
-                <div className="milestone-text"><b>{st.tier === 0 ? def.abilityName : ''}</b> {text}</div>
+                <div className="milestone-text"><b className="fancy-name">{st.tier === 0 ? def.abilityName : ''}</b> {text}</div>
                 <div className="milestone-need">{st.tier === 0 ? 'Od początku' : `Wymagany poziom: ${st.need}`}</div>
               </div>
             </div>
@@ -304,7 +304,7 @@ export function HeroSheet({ hero, state, onAction }: { hero: HeroState; state?: 
             <div key={s} className="sheet-line">
               <SkillIcon skill={s} size={38} />
               <div>
-                <b>{SKILL_NAMES[raceOfHero(hero.id)][s]} {isBranch(s) ? '' : ROMAN[skillRank(hero, s)]}</b>
+                <b className="fancy-name">{SKILL_NAMES[raceOfHero(hero.id)][s]} {isBranch(s) ? '' : ROMAN[skillRank(hero, s)]}</b>
                 <div><RuleText text={skillText(s, skillRank(hero, s))} /></div>
               </div>
             </div>

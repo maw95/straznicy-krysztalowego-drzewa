@@ -119,7 +119,7 @@ export function GearDialog({ state, faction, onPick }: { state: GameState; facti
           {offer.map((a) => (
             <button key={a.id} className="btn plate parch tile-btn" data-gear-offer={a.id} aria-pressed={chosen === a.id} onClick={() => setChosen(a.id)} style={{ width: 220, padding: 12, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, textAlign: 'center', boxShadow: chosen === a.id ? '0 0 0 3px #9EE4FF, 0 0 18px #9EE4FF' : undefined }}>
               <ArtifactMedal art={a} size={72} />
-              <b style={{ fontSize: 19 }}>{a.name}</b>
+              <b className="fancy-name" style={{ fontSize: 19 }}>{a.name}</b>
               <span style={{ fontSize: 14, color: '#6B4A22' }}>{SLOT_NAMES[a.slot]} · {RARITY_NAMES[a.rarity]}</span>
               <span style={{ fontSize: 15, lineHeight: 1.3 }}><RuleText text={a.text} /></span>
             </button>

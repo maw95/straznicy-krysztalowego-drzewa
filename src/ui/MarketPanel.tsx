@@ -89,7 +89,7 @@ export function MarketSale({ s, buyer, act }: { s: Settlement; buyer: HeroState 
           <div key={`${art.id}-${i}`} style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
             <ArtifactMedal art={art} size={46} />
             <div style={{ flex: 1, fontSize: 15, lineHeight: 1.25 }}>
-              <b>{art.name}</b> <span className={`rarity r${art.rarity}`}>{RARITY_NAMES[art.rarity]}</span>
+              <b className="fancy-name">{art.name}</b> <span className={`rarity r${art.rarity}`}>{RARITY_NAMES[art.rarity]}</span>
               <div><RuleText text={art.text} /></div>
             </div>
             <button className="btn prim" data-sell={art.id} disabled={!sale} onClick={() => act({ type: 'kingdomSellArtifact', settlementId: s.id, artifactId: art.id })} style={{ padding: '3px 14px', fontSize: 16 }}>
