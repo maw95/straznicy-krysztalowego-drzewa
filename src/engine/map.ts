@@ -284,10 +284,10 @@ function gridLayout(rows: string[]): Layout {
       const hex = { q: col - Math.floor(row / 2), r: row };
       cells.push({ row, col, hex });
       if (FORCED[ch]) forced[key(hex)] = FORCED[ch];
-      else if (ch === 'T' || ch === 'D' || ch === 'H') found[ch] = key(hex);
+      else if ('TDH34'.includes(ch)) found[ch] = key(hex);
     }
   });
-  return { cells, rows: rows.length, tree: found.T, homes: { dawn: found.D, horde: found.H }, forced };
+  return { cells, rows: rows.length, tree: found.T, homes: { dawn: found.D, horde: found.H, ...(found[3] ? { third: found[3] } : {}), ...(found[4] ? { fourth: found[4] } : {}) }, forced };
 }
 
 /**
@@ -450,7 +450,7 @@ export function generateMap(size: MapSize, rng: Rng, treasureCount: number, crys
   const land = (t: TeamId) => terrainOf(race(t));
   const spread = teams.length > 2 ? layout.spread?.(teams.length) : undefined;
   const homes = Object.fromEntries(teams.map((t, i) => [t, spread ? spread[i] : layout.homes[t]])) as Record<TeamId, HexKey>;
-  if (teams.some((t) => !homes[t])) throw new Error('Ta mapa ma miejsce tylko dla dwóch stron.');
+  if (teams.some((t) => !homes[t])) throw new Error('Ta mapa nie ma baz dla wszystkich stron.');
   if (teams.length > 2 && shape === 'triangle') throw new Error('Mapa trójkątna ma miejsce tylko dla dwóch stron.');
   // The start zones in team order (up to MAX_START_ZONES): zone i belongs to team teams[i].
   const starts = teams.map((t) => homes[t]);
@@ -458,7 +458,9 @@ export function generateMap(size: MapSize, rng: Rng, treasureCount: number, crys
   const sideAt = (i: number, row: number, col: number): TileSide => (zones ? teams[zones[i]] : sideOf(row, col));
   // A player's own map: the hexes that must be walkable because something stands there, and the ones whose guards close the road.
   const things = typeof customMapId === 'object' ? thingsOf(customMapId).map((t) => ({ k: cellKey(t.row, t.col), kind: t.kind })) : [];
-  const thingAt = new Set(things.map((t) => t.k));
+  // A base nobody plays from is ordinary land, but always passable.
+  const spare = (Object.keys(layout.homes) as TeamId[]).filter((t) => !teams.includes(t)).map((t) => layout.homes[t]!);
+  const thingAt = new Set([...things.map((t) => t.k), ...spare]);
   const spots = (kind: string) => things.filter((t) => t.kind === kind).map((t) => t.k);
   for (let attempt = 0; attempt < 400; attempt++) {
     const tiles: Record<HexKey, Tile> = {};

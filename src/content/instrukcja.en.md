@@ -608,10 +608,10 @@ In the menu choose **New game**, then **My maps**. Here you draw your own map, l
 
 ### Drawing
 - **Terrain:** random (different in every game), easy (1 movement point), hard (2 points), obstacle, water, bridge and **Off the map**, which cuts out any shape. The **Wide brush** paints seven hexes at once.
-- **Bases and the Tree:** a map has exactly two bases and one Tree. Choose the tool and touch a hex, and the base moves there. Two factions play on it.
+- **Bases and the Tree:** a map has one Tree and two to four bases. Choose the tool and touch a hex, and the base moves there. The eraser takes the third and the fourth base away. At most as many factions play on a map as it has bases; when there are fewer, they take the first bases and the others are ordinary land. The goals Crystals to the Tree and Survival are always played by two sides.
 - **Objects:** treasures, guardians' lairs, neutral groups of three strengths, chests, settlements, mines, huts and more. **An object you place at least once appears only where you put it. The others are drawn at random as usual.** The exception: when there are too few guardians' lairs, the game draws the missing ones.
-- **Goals of the game:** you can point out the middle of the map (the Boss, the Artifact, the middle control point) and two side control points. Without that the game picks them.
-- **Mirror** and **Turn** draw the other half together with the first one, so both sides have equal chances.
+- **Goals of the game:** you can point out the middle of the map (the Boss, the Artifact, the middle control point) and the side control points: one for every base. Without that the game picks them.
+- **Mirror** and **Turn** draw the other half together with the first one, and **Quarters** all four parts at once, so the sides have equal chances.
 - **Undo** and **Redo** (Ctrl+Z, Ctrl+Y), and zoom with the **+** and **−** buttons. On a phone you move an enlarged map after switching **Move** on.
 
 ### Details and the trial

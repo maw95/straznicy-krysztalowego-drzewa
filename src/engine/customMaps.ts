@@ -5,11 +5,13 @@
 //   =  a bridge (passable)
 //   T  the Tree        D  the base of the Przymierza        H  the base of the Horda        (space)  no hex
 // The players' own maps (playerMaps.ts, the map editor) also paint the ground and put things on it (`things`):
+//   3  the base of the third side        4  the base of the fourth side (both optional)
 //   ,  easy ground (costs 1)        ;  hard ground (costs 2)        ~  water: impassable and visible from the start
 
 import { SCENARIO_MAPS } from './scenarioMaps';
 import type { StoryNote } from './story';
 import { key, type HexKey } from './hex';
+import type { TeamId } from './data';
 
 /**
  * What a map can fix on a hex. A kind the map does not mention is still drawn from the seed as on any map; a kind it does mention stands only where
@@ -47,6 +49,12 @@ export const PLAYER_MAP_ID = 'moja-mapa';
 
 /** The hand-made map of a game, if it has one: the player's own, or a registered one. */
 export const mapOf = (setup: { customMap?: CustomMap; customMapId?: string }): CustomMap | undefined => setup.customMap ?? CUSTOM_MAPS[setup.customMapId ?? ''];
+
+/** The letter of each side's base in the rows of a map. */
+export const BASE_MARKS: Record<TeamId, string> = { dawn: 'D', horde: 'H', third: '3', fourth: '4' };
+
+/** The sides that have a base on the map, in the order of the table. A game with fewer sides leaves the spare bases as ordinary land. */
+export const basesOf = (map: Pick<CustomMap, 'rows'>): TeamId[] => (Object.keys(BASE_MARKS) as TeamId[]).filter((t) => map.rows.some((r) => r.includes(BASE_MARKS[t])));
 
 /** The hex of a row and column of a map drawn as text. */
 export const cellKey = (row: number, col: number): HexKey => key({ q: col - Math.floor(row / 2), r: row });

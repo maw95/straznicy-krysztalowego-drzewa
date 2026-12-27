@@ -13,7 +13,7 @@ register({
   "Trzy i cztery strony grają na prostokątnej mapie wersji cyfrowej.": "Three and four sides play on a rectangular map of the digital edition.",
   "Ta mapa jest za mała dla tylu stron.": "This map is too small for so many sides.",
   "Mapa jest za mała dla tylu stron.": "The map is too small for so many sides.",
-  "Ta mapa ma miejsce tylko dla dwóch stron.": "This map has room for two sides only.",
+  "Ta mapa nie ma baz dla wszystkich stron.": "This map does not have a base for every side.",
   "Mapa trójkątna ma miejsce tylko dla dwóch stron.": "The triangle map has room for two sides only.",
   "Wszyscy pozostali bohaterowie polegli.": "All the other heroes have fallen.",
   "Wszyscy bohaterowie przeciwnika polegli.": "All the enemy's heroes have fallen.",

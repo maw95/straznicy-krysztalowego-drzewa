@@ -7,8 +7,8 @@ import { ExpeditionScreen } from './ExpeditionScreen';
 import { MyMapsScreen } from './MyMapsScreen';
 import { MapEditor } from './MapEditor';
 import { saveMap, type StoredMap } from './playerMapStore';
-import { PLAYER_MAP_ID } from '../engine/customMaps';
-import { sizeOfMap, withPlayerMap, type PlayerMap } from '../engine/playerMaps';
+import { basesOf, PLAYER_MAP_ID } from '../engine/customMaps';
+import { sizeOfMap, trialSides, withPlayerMap, type PlayerMap } from '../engine/playerMaps';
 import { createGame } from '../engine/game';
 import { useMemo, useRef, useState } from 'react';
 import { FACTION_HEROES, FACTION_NAMES, heroPool, MAP_SIZE_ORDER, MAX_PVP_PLAYERS, SECRET_HEROES, UNITS, type FactionId, type MapSize } from '../engine/data';
@@ -201,8 +201,8 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
   // In the goals with two roles a column is drawn whole, so its stand-in faction already says who plays with whom.
   const loose = (s: SeatDraft) => Boolean(s.randomRace) && !roleGoal;
   const fixedRaces = new Set(seats.filter((s) => !loose(s)).map(raceAt));
-  // A ready map (a scenario) has two bases: two factions at most.
-  const maxFactions = shape === 'custom' ? 2 : MAX_TEAMS;
+  // A ready map (a scenario) has two bases: two factions at most. The player's own map has two to four.
+  const maxFactions = shape !== 'custom' ? MAX_TEAMS : lastTable?.customMap ? basesOf(lastTable.customMap).length : 2;
   const tooMany = mode === 'pvp' && fixedRaces.size > maxFactions;
   const anchor = raceAt(seats.find((s) => !loose(s)) ?? seats[0]);
   const table = mode !== 'coop' && !tooMany ? seatTable(seats.map((s) => (loose(s) ? { ...s, race: anchor } : s))) : seats;
@@ -301,7 +301,7 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
     setIntent('new');
     setWizardMode('pvp');
     setEditing(null);
-    applyWizard({ mode: 'pvp', digital: true, tier: map.play.tier, objective: map.play.objective, shape: 'custom', customMapId: PLAYER_MAP_ID, customMap: map, mapSize: sizeOfMap(map), level: 'normal', seats: defaultHeroes('pvp', 2).map((seat) => ({ ...seat, bot: false })) });
+    applyWizard({ mode: 'pvp', digital: true, tier: map.play.tier, objective: map.play.objective, shape: 'custom', customMapId: PLAYER_MAP_ID, customMap: map, mapSize: sizeOfMap(map), level: 'normal', seats: defaultHeroes('pvp', trialSides(map, map.play).length).map((seat) => ({ ...seat, bot: false })) });
   };
   const playAgain = () => {
     if (!again) return;

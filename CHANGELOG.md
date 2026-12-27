@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Kreator map: mapa może mieć trzy albo cztery bazy i gra na niej wtedy tyle frakcji. Nowa symetria „Ćwiartki” rysuje cztery części mapy naraz, a próba z botami pokazuje wyniki każdej bazy.
 - Barwy frakcji łatwiej odróżnić: Dzikie Stado jest skórzanobrązowe, Pustynne Cesarstwo jasnozłote, Żelazny Klan ma trochę ciemniejszą stal, a karty Dworu Wiecznego Szronu są jaśniejsze.
 - Miejsca przy stole: każde pole ma podpis (nazwa gracza, kto gra, poziom trudności, frakcja, bohater), „Dziecko” nazywa się teraz „Ułatwienia dla dziecka” i mówi, co daje. W Kryształach i Przetrwaniu herby stoją po pięć w rzędzie, a losowa frakcja pod nimi.
 - Menu: tytuły kafelków (Nowa gra, Wczytaj grę, tryby, poziomy, mapy), „Twoje partie” i nagłówki wyborów są zapisane ozdobnym pismem. Na telefonie trzymanym pionowo kafelki pierwszej strony są niższe i mieszczą się w ramce.

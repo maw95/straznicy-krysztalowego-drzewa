@@ -30,6 +30,10 @@ const LAND: Record<FactionId, { wash: string; grows: Growth }> = {
 const BLUE = '#4f9fe0';
 const RED = '#d8452f';
 const INK = '#3b2410';
+type BaseMark = 'D' | 'H' | '3' | '4';
+const BASE_LIST: readonly BaseMark[] = ['D', 'H', '3', '4'];
+const RINGS: Record<BaseMark, string> = { D: BLUE, H: RED, 3: '#4c9a55', 4: '#8a5cc0' };
+const BASE_NAMES: Record<BaseMark, string> = { D: 'pierwsza baza i jej ziemie', H: 'druga baza i jej ziemie', 3: 'trzecia baza i jej ziemie', 4: 'czwarta baza i jej ziemie' };
 
 /** Maps whose barrier with gates in it is rock or a wall, as their descriptions say; everywhere else a barrier with crossings is water. */
 export const ROCKY = new Set([
@@ -153,20 +157,23 @@ export const ScoutMap = memo(function ScoutMap({ map, objective, known = 'scouts
   const pad = 62;
   const box = { x: -pad, y: -pad * 0.6, width: w + 2 * pad, height: h + 1.2 * pad };
   const middle = cells.find((c) => c.ch === 'T');
-  const homes = { D: cells.find((c) => c.ch === 'D'), H: cells.find((c) => c.ch === 'H') };
+  const home = (ch: string) => cells.find((c) => c.ch === ch);
+  const homes: Record<BaseMark, Cell | undefined> = { D: home('D'), H: home('H'), 3: home('3'), 4: home('4') };
   const land = {
     D: LAND[sides ? (sides.mineIs === 'D' ? sides.mine : sides.enemy) : 'dawn'],
     H: LAND[sides ? (sides.mineIs === 'H' ? sides.mine : sides.enemy) : 'horde'],
+    3: LAND.tides,
+    4: LAND.herds,
   };
-  const far = (c: Cell, home?: Cell) => (home ? Math.hypot(c.x - home.x, c.y - home.y) : 0);
-  const sideOf = (c: Cell): 'D' | 'H' => (far(c, homes.D) <= far(c, homes.H) ? 'D' : 'H');
-  const bases = (['D', 'H'] as const).map((k) => {
+  const far = (c: Cell, to?: Cell) => (to ? Math.hypot(c.x - to.x, c.y - to.y) : Infinity);
+  const sideOf = (c: Cell): BaseMark => BASE_LIST.reduce((best, k) => (far(c, homes[k]) < far(c, homes[best]) ? k : best), 'D');
+  const bases = BASE_LIST.filter((k) => homes[k]).map((k) => {
     const mine = sides?.mineIs === k;
     return {
       k,
-      ring: sides ? (mine ? BLUE : RED) : k === 'D' ? BLUE : RED,
+      ring: sides ? (mine ? BLUE : RED) : RINGS[k],
       icon: sides ? `cards/crests/${mine ? sides.mine : sides.enemy}.png` : 'ikony/mapa/osada_neutral.webp',
-      name: sides ? (mine ? 'twoja baza i ziemie' : 'baza i ziemie wroga') : k === 'D' ? 'pierwsza baza i jej ziemie' : 'druga baza i jej ziemie',
+      name: sides ? (mine ? 'twoja baza i ziemie' : 'baza i ziemie wroga') : BASE_NAMES[k],
     };
   });
   const things = all ? cells.flatMap((c) => { const kind = THING_OF[map.things?.[c.row]?.[c.col] ?? '.']; return kind ? [{ c, kind }] : []; }) : [];
@@ -191,7 +198,7 @@ export const ScoutMap = memo(function ScoutMap({ map, objective, known = 'scouts
   const blob = (k: number, fill: string | ((c: Cell) => string)) => cells.map((c) => <polygon key={at(c.row, c.col)} points={hexAt(c.x, c.y, k)} fill={typeof fill === 'string' ? fill : fill(c)} />);
   const from = homes[sides?.mineIs ?? 'D'];
   const to = homes[sides?.mineIs === 'H' ? 'D' : 'H'];
-  const free = (c: Cell) => !'DHT'.includes(c.ch) && !water.has(at(c.row, c.col)) && !rock.has(at(c.row, c.col)) && !crossings.has(at(c.row, c.col)) && !things.some((t) => t.c === c);
+  const free = (c: Cell) => !'DHT34'.includes(c.ch) && !water.has(at(c.row, c.col)) && !rock.has(at(c.row, c.col)) && !crossings.has(at(c.row, c.col)) && !things.some((t) => t.c === c);
 
   const drawing = (
     <svg viewBox={`${box.x} ${box.y} ${box.width.toFixed(0)} ${box.height.toFixed(0)}`} className="scout-drawing" style={{ maxWidth: width }} role="img" aria-label={`Mapa: ${map.name}`} data-scenario-map={map.id ?? ''}>

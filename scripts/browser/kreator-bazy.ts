@@ -1,0 +1,53 @@
+// The map editor with four bases: the quarters, the trial, the seats of a game from every base. `npx tsx scripts/browser/kreator-bazy.ts [desktop|telefon|poziomo]`; pictures in .tmp/bazy-<view>-*.jpg
+
+import { openGame, type View } from './game';
+
+const view = (process.argv[2] ?? 'desktop') as View;
+const { page, errors, close } = await openGame('lang=pl', { view, scale: 1 });
+const fails: string[] = [];
+const check = (ok: boolean, what: string) => { console.log(ok ? 'ok  ' : 'FAIL', what); if (!ok) fails.push(what); };
+const shot = (name: string) => page.screenshot({ path: `.tmp/bazy-${view}-${name}.jpg`, type: 'jpeg', quality: 70, timeout: 60000 }).catch(() => undefined);
+const click = (sel: string) => page.locator(sel).first().click({ timeout: 10000 });
+const press = async (cell: string) => { const b = (await page.locator(`[data-cell="${cell}"] polygon`).first().boundingBox())!; await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2); };
+
+await click('[data-new-game]');
+await click('[data-maps-open]');
+await click('[data-map-new]');
+await click('[data-new-size="13x9"]');
+await page.waitForSelector('[data-map-canvas]');
+await page.waitForTimeout(600);
+await click('[data-mirror="quarters"]');
+await click('[data-tool="D"]');
+await press('0,1');
+await click('[data-tool="settlement"]');
+await press('2,3');
+const rows = await page.evaluate(() => new Promise<string[]>((done) => setTimeout(() => done((JSON.parse(localStorage.getItem('skd-player-maps')!) as Array<{ map: { rows: string[] } }>)[0].map.rows), 700)));
+check(rows[0][1] === 'D' && rows[0][11] === 'H' && rows[8][1] === '3' && rows[8][11] === '4', `four bases ${rows[0]} / ${rows[8]}`);
+if (await page.locator('[data-page-about]').isVisible()) await click('[data-page-about]');
+await page.selectOption('[data-map-tier]', 'kingdom');
+await page.waitForTimeout(200);
+check((await page.locator('[data-map-problems]').innerText()).includes('dokładnie dwie strony'), 'crystals: a word about the spare bases');
+await page.selectOption('[data-map-goal]', 'control');
+console.log('problems:', (await page.locator('[data-map-problems]').innerText()).replace(/\n/g, ' | '));
+await click('[data-trial-start]');
+await page.waitForFunction(() => document.querySelector('[data-trial-result]')?.getAttribute('data-games') === '20', null, { timeout: 240000 });
+console.log((await page.locator('[data-trial-result]').innerText()).replace(/\n/g, ' | '));
+await shot('opis');
+if (await page.locator('[data-page-draw]').isVisible()) await click('[data-page-draw]');
+await shot('edytor');
+await click('[data-editor-back]');
+await page.waitForSelector('[data-map-play]');
+await page.waitForTimeout(500);
+await shot('lista');
+await click('[data-map-play]');
+await page.waitForSelector('[data-step="table"]');
+await page.waitForTimeout(600);
+await shot('stol');
+await page.getByText('Rozpocznij grę').click();
+await page.waitForFunction(() => !document.querySelector('.setup-screen'), null, { timeout: 30000 });
+await page.waitForTimeout(2000);
+await shot('gra');
+check(errors.length === 0, `no errors on the page ${errors.slice(0, 3).join(' / ')}`);
+await close();
+console.log(fails.length ? `${fails.length} failed` : 'all fine');
+process.exit(fails.length ? 1 : 0);

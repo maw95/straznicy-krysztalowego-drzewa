@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { cellKey, MAP_THINGS, planned, type MapThing } from '../src/engine/customMaps';
 import { applyAction, createGame } from '../src/engine/game';
 import { chooseAction } from '../src/engine/ai';
+import { tileCost } from '../src/engine/map';
 import { acceptPlayerMap, blankMap, goalsOf, mapProblems, parsePlayerMap, sizeOfMap, thingUsed, trialSetup, whyNoGame, type MapPlan, type PlayerMap } from '../src/engine/playerMaps';
 import { SCENARIOS } from '../src/engine/scenarios';
 import { CUSTOM_MAPS } from '../src/engine/customMaps';
@@ -103,6 +104,41 @@ describe('player maps', () => {
     for (const objective of ['control', 'boss', 'artifact'] as const) expect(whyNoGame(m, { tier: 'expedition', objective })).toBeNull();
   });
 
+  it('three and four bases: a side from each, fewer sides leave the spare ones as land', () => {
+    const four = paint(blankMap(15, 11), [[5, 0, '.'], [5, 14, '.'], [0, 0, 'D'], [0, 14, 'H'], [10, 0, '3'], [10, 14, '4']]);
+    const three = paint(four, [[10, 14, '.']]);
+    expect(mapProblems(four)).toEqual([]);
+    for (const [map, n] of [[three, 3], [four, 4]] as const) {
+      for (const tier of TIERS) for (const objective of goalsOf(tier)) expect(whyNoGame(map, { tier, objective }), `${n} ${tier} ${objective}`).toBeNull();
+      const s = createGame(trialSetup(map, { tier: 'empire', objective: 'conquest' }, 4));
+      expect([s.homes!.dawn, s.homes!.horde, s.homes!.third]).toEqual([cellKey(0, 0), cellKey(0, 14), cellKey(10, 0)]);
+      expect(Object.keys(s.kingdom!.settlements).filter((id) => id.startsWith('start-'))).toHaveLength(n);
+      expect(Object.values(s.tiles).filter((t) => t.home)).toHaveLength(n);
+    }
+    const two = createGame(trialSetup(four, { tier: 'kingdom', objective: 'crystals' }, 4));
+    expect(Object.values(two.tiles).filter((t) => t.home)).toHaveLength(2);
+    expect(tileCost(two.tiles[cellKey(10, 14)])).not.toBeNull();
+    // Too many sides for the bases.
+    expect(() => createGame({ ...trialSetup(four, { tier: 'expedition', objective: 'control' }, 4), customMap: three })).toThrow(/nie ma baz/);
+  });
+
+  it('a side point for every base', () => {
+    const four = paint(blankMap(15, 11), [[5, 0, '.'], [5, 14, '.'], [0, 0, 'D'], [0, 14, 'H'], [10, 0, '3'], [10, 14, '4']]);
+    const points: Array<[number, number, MapThing]> = [[4, 7, 'centre'], [2, 4, 'point'], [2, 10, 'point'], [8, 4, 'point'], [8, 10, 'point']];
+    expect(errors(withThings(points, four))).toEqual([]);
+    expect(createGame(trialSetup(withThings(points, four), { tier: 'expedition', objective: 'control' }, 2)).control!.points).toHaveLength(5);
+    expect(errors(withThings(points.slice(0, 3), four))[0]).toMatch(/ile jest baz \(4\)/);
+  });
+
+  it('says what is wrong with the extra bases', () => {
+    const b = blankMap(15, 11);
+    expect(errors(paint(b, [[0, 0, '4']]))).toEqual(['Czwarta baza potrzebuje trzeciej.']);
+    expect(errors(paint(b, [[0, 0, '3'], [10, 0, '3']]))[0]).toMatch(/trzecią bazę/);
+    expect(errors(paint(b, [[4, 1, '3']]))).toEqual(['Bazy są za blisko siebie: potrzeba co najmniej 4 pól.']);
+    expect(mapProblems(paint(b, [[3, 7, '3']])).map((p) => p.text)).toContain('Trzecia strona (zielona) ma wyraźnie bliżej do Drzewa.');
+    expect(errors(paint(b, [[0, 0, '3'], [0, 1, '#'], [1, 0, '#']]))).toEqual(['Nie ma drogi między bazami i Drzewem.']);
+  });
+
   it('says what is wrong', () => {
     const b = blankMap(13, 9);
     expect(errors(paint(b, [[4, 6, '.']]))).toEqual(['Mapa musi mieć dokładnie jedno Drzewo.']);
@@ -135,9 +171,16 @@ describe('player maps', () => {
     expect(same / SCENARIOS.length).toBeGreaterThan(0.75);
   });
 
+  it('bots play a full game from four bases', () => {
+    const four = paint(blankMap(15, 11), [[5, 0, '.'], [5, 14, '.'], [0, 0, 'D'], [0, 14, 'H'], [10, 0, '3'], [10, 14, '4']]);
+    let s = createGame(trialSetup(four, { tier: 'kingdom', objective: 'control' }, 11, 3));
+    for (let i = 0; i < 20000 && s.phase !== 'over'; i++) s = applyAction(s, chooseAction(s)!);
+    expect(s.phase).toBe('over');
+  });
+
   it('bots play a full game on a map full of things', () => {
     for (const plan of [{ tier: 'expedition', objective: 'crystals' }, { tier: 'economy', objective: 'conquest' }] as MapPlan[]) {
-      let s = createGame(trialSetup(FULL, plan, 11, true));
+      let s = createGame(trialSetup(FULL, plan, 11, 1));
       for (let i = 0; i < 20000 && s.phase !== 'over'; i++) s = applyAction(s, chooseAction(s)!);
       expect(s.phase).toBe('over');
     }

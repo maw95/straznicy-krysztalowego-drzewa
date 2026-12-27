@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Kreator map: mapa może mieć trzy albo cztery bazy i gra na niej wtedy tyle frakcji. Nowa symetria „Ćwiartki” rysuje cztery części mapy naraz, a próba z botami pokazuje wyniki każdej bazy.":
+    "Map editor: a map can have three or four bases, and that many factions then play on it. The new symmetry “Quarters” draws four parts of the map at once, and the trial with bots shows the results of every base.",
   "Barwy frakcji łatwiej odróżnić: Dzikie Stado jest skórzanobrązowe, Pustynne Cesarstwo jasnozłote, Żelazny Klan ma trochę ciemniejszą stal, a karty Dworu Wiecznego Szronu są jaśniejsze.":
     "The factions' colours are easier to tell apart: the Wild Herd is leather brown, the Desert Empire bright gold, the Iron Clan's steel a little darker, and the cards of the Court of Everfrost are paler.",
   "Miejsca przy stole: każde pole ma podpis (nazwa gracza, kto gra, poziom trudności, frakcja, bohater), „Dziecko” nazywa się teraz „Ułatwienia dla dziecka” i mówi, co daje. W Kryształach i Przetrwaniu herby stoją po pięć w rzędzie, a losowa frakcja pod nimi.":

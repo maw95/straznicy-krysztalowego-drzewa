@@ -1,11 +1,12 @@
 // The players' own maps (the map editor, src/ui/MapEditor.tsx): what a map may hold, how it is checked, and the set-up of a game on it. The game server
 // runs the same checks on a map a room's owner sends, so nothing here trusts its input. The map's text format is described in customMaps.ts.
 
-import { cellKey, PLAYER_MAP_ID, THING_OF, thingsOf, type CustomMap, type MapThing } from './customMaps';
-import type { MapSize } from './data';
+import { BASE_MARKS, basesOf, cellKey, PLAYER_MAP_ID, THING_OF, thingsOf, type CustomMap, type MapThing } from './customMaps';
+import { FACTION_HEROES, type FactionId, type MapSize, type TeamId } from './data';
 import { createGame } from './game';
 import { distance, neighborKeys, parseKey, type HexKey } from './hex';
 import { resolveTier, withRuleset, type Tier } from './presets';
+import { ALL_TEAM_IDS, ROLE_GOALS } from './teams';
 import { levelSettings, type ObjectiveId, type SetupOptions } from './types';
 
 /** The limits of a player's map. The widest and highest one is about the size of the largest random rectangle. */
@@ -21,7 +22,7 @@ export interface PlayerMap extends CustomMap {
   play: MapPlan;
 }
 
-const GROUND = '.,;~#=TDH ';
+const GROUND = '.,;~#=TDH34 ';
 const PLAN_TIERS: ReadonlyArray<MapPlan['tier']> = ['adventure', 'expedition', 'kingdom', 'economy', 'realm', 'empire'];
 
 /** The goals a level offers (the same as in the new-game wizard). */
@@ -108,13 +109,17 @@ export interface MapProblem {
 /** What it costs to walk onto a hex; land left to chance is counted as a bit more than easy. */
 const STEP: Record<string, number> = { '.': 1.3, ';': 2 };
 
+/** The sides by the colour of their base. */
+export const SIDE_LABELS: Record<TeamId, string> = { dawn: 'Pierwsza strona (niebieska)', horde: 'Druga strona (czerwona)', third: 'Trzecia strona (zielona)', fourth: 'Czwarta strona (fioletowa)' };
+const lower = (s: string) => s[0].toLowerCase() + s.slice(1);
+
 /** Checks a map as it is drawn, without starting a game: cheap enough to run after every stroke of the brush. */
 export function mapProblems(map: CustomMap): MapProblem[] {
   const out: MapProblem[] = [];
   const error = (text: string, at?: MapProblem['at']) => out.push({ level: 'error', text, ...(at ? { at } : {}) });
   const warn = (text: string, at?: MapProblem['at']) => out.push({ level: 'warning', text, ...(at ? { at } : {}) });
   const cells = new Map<HexKey, { ch: string; at: [number, number] }>();
-  const marks: Record<string, HexKey[]> = { T: [], D: [], H: [] };
+  const marks: Record<string, HexKey[]> = { T: [], D: [], H: [], 3: [], 4: [] };
   map.rows.forEach((line, row) => [...line].forEach((ch, col) => {
     if (ch === ' ') return;
     const k = cellKey(row, col);
@@ -123,6 +128,9 @@ export function mapProblems(map: CustomMap): MapProblem[] {
   }));
   if (marks.D.length !== 1) error('Mapa musi mieć dokładnie jedną bazę pierwszej strony (niebieską).');
   if (marks.H.length !== 1) error('Mapa musi mieć dokładnie jedną bazę drugiej strony (czerwoną).');
+  if (marks[3].length > 1) error('Mapa może mieć tylko jedną trzecią bazę (zieloną).');
+  if (marks[4].length > 1) error('Mapa może mieć tylko jedną czwartą bazę (fioletową).');
+  if (marks[4].length && !marks[3].length) error('Czwarta baza potrzebuje trzeciej.');
   if (marks.T.length !== 1) error('Mapa musi mieć dokładnie jedno Drzewo.');
   const land = [...cells.values()].filter((c) => !WALLS.includes(c.ch)).length;
   if (land < MAP_LIMITS.minLand) error(`Za mało miejsca: potrzeba co najmniej ${MAP_LIMITS.minLand} pól, po których można chodzić (jest ${land}).`);
@@ -130,16 +138,20 @@ export function mapProblems(map: CustomMap): MapProblem[] {
   const things = thingsOf(map).map((t) => ({ ...t, k: cellKey(t.row, t.col) }));
   const where = (list: typeof things): Array<[number, number]> => list.map((t) => [t.row, t.col]);
   const of = (...kinds: MapThing[]) => things.filter((t) => kinds.includes(t.kind));
-  const misplaced = things.filter((t) => !cells.has(t.k) || '#~=TDH'.includes(cells.get(t.k)!.ch));
+  const misplaced = things.filter((t) => !cells.has(t.k) || '#~=TDH34'.includes(cells.get(t.k)!.ch));
   if (misplaced.length) error('Obiekty mogą stać tylko na zwykłym lądzie.', where(misplaced));
   if (things.length > MAP_LIMITS.things) error(`Za dużo obiektów: najwyżej ${MAP_LIMITS.things} (jest ${things.length}).`);
   if (of('centre').length > 1) error('Środek może być tylko jeden.', where(of('centre')));
-  if (of('point').length && (of('point').length !== 2 || !of('centre').length)) error('Punkty kontrolne to jeden środek i dokładnie dwa punkty boczne.', where(of('point')));
+  const sides = basesOf(map);
+  if (of('point').length && (of('point').length !== sides.length || !of('centre').length)) error(sides.length > 2 ? `Punkty kontrolne to jeden środek i tyle punktów bocznych, ile jest baz (${sides.length}).` : 'Punkty kontrolne to jeden środek i dokładnie dwa punkty boczne.', where(of('point')));
   if (out.length) return out;
 
-  const [tree, dawn, horde] = [marks.T[0], marks.D[0], marks.H[0]];
-  if (distance(parseKey(dawn), parseKey(horde)) < MAP_LIMITS.minBases) error(`Bazy są za blisko siebie: potrzeba co najmniej ${MAP_LIMITS.minBases} pól.`, [cells.get(dawn)!.at, cells.get(horde)!.at]);
-  if ([dawn, horde].some((b) => distance(parseKey(b), parseKey(tree)) < 2)) error('Drzewo nie może stać obok bazy.', [cells.get(tree)!.at]);
+  const tree = marks.T[0];
+  const bases = sides.map((t) => marks[BASE_MARKS[t]][0]);
+  const dawn = bases[0];
+  const crowded = bases.filter((a) => bases.some((b) => a !== b && distance(parseKey(a), parseKey(b)) < MAP_LIMITS.minBases));
+  if (crowded.length) error(`Bazy są za blisko siebie: potrzeba co najmniej ${MAP_LIMITS.minBases} pól.`, crowded.map((b) => cells.get(b)!.at));
+  if (bases.some((b) => distance(parseKey(b), parseKey(tree)) < 2)) error('Drzewo nie może stać obok bazy.', [cells.get(tree)!.at]);
 
   const walk = (from: HexKey, closed: Set<HexKey>): Map<HexKey, number> => {
     // The maps are small: a plain relaxation is quick enough and needs no heap.
@@ -159,28 +171,30 @@ export function mapProblems(map: CustomMap): MapProblem[] {
     return cost;
   };
   const free = walk(dawn, new Set());
-  if (!free.has(tree) || !free.has(horde)) {
-    error('Nie ma drogi między bazami i Drzewem.', [cells.get(!free.has(horde) ? horde : tree)!.at]);
+  const apart = [...bases, tree].filter((k) => !free.has(k));
+  if (apart.length) {
+    error('Nie ma drogi między bazami i Drzewem.', apart.map((k) => cells.get(k)!.at));
     return out;
   }
   const lost = things.filter((t) => !free.has(t.k));
   if (lost.length) error('Do tych obiektów nie da się dojść.', where(lost));
   const guarded = new Set(of('guard1', 'guard2', 'guard3', 'settlement', 'crystal').map((t) => t.k));
   const open = walk(dawn, guarded);
-  if (!open.has(tree) || !open.has(horde)) error('Strażnicy zamykają jedyną drogę między bazami i Drzewem. Zostaw przejście obok nich.', where(things.filter((t) => guarded.has(t.k))));
+  if ([...bases, tree].some((k) => !open.has(k))) error('Strażnicy zamykają jedyną drogę między bazami i Drzewem. Zostaw przejście obok nich.', where(things.filter((t) => guarded.has(t.k))));
   else {
     const shut = things.filter((t) => free.has(t.k) && !open.has(t.k) && !neighborKeys(t.k).some((n) => open.has(n)));
     if (shut.length) error('Do tych obiektów da się dojść tylko przez strażników. Zostaw przejście obok nich.', where(shut));
   }
 
-  const [toDawn, toHorde] = [walk(dawn, new Set()), walk(horde, new Set())];
-  const [a, b] = [toDawn.get(tree)!, toHorde.get(tree)!];
-  if (Math.max(a, b) > Math.min(a, b) * 1.25 + 1) warn(`${a < b ? 'Pierwsza strona (niebieska)' : 'Druga strona (czerwona)'} ma wyraźnie bliżej do Drzewa.`);
+  const ways = bases.map((b) => walk(b, new Set()));
+  const toTree = ways.map((w) => w.get(tree)!);
+  const nearest = toTree.indexOf(Math.min(...toTree));
+  if (Math.max(...toTree) > toTree[nearest] * 1.25 + 1) warn(`${SIDE_LABELS[sides[nearest]]} ma wyraźnie bliżej do Drzewa.`);
   const uneven = (kinds: MapThing[], name: string) => {
     const list = of(...kinds);
-    const near = list.map((t) => Math.sign((toHorde.get(t.k) ?? 0) - (toDawn.get(t.k) ?? 0)));
-    const lead = near.reduce((x, y) => x + y, 0);
-    if (Math.abs(lead) >= 2) warn(`${name}: ${lead > 0 ? 'pierwsza strona (niebieska)' : 'druga strona (czerwona)'} ma ich bliżej wyraźnie więcej.`, where(list));
+    // How many each base has nearer than every other base does.
+    const near = bases.map((_, i) => list.filter((t) => ways.every((w, j) => j === i || ways[i].get(t.k)! < w.get(t.k)!)).length);
+    if (Math.max(...near) - Math.min(...near) >= 2) warn(`${name}: ${lower(SIDE_LABELS[sides[near.indexOf(Math.max(...near))]])} ma ich bliżej wyraźnie więcej.`, where(list));
   };
   uneven(['settlement'], 'Osady');
   uneven(['gold', 'wood', 'ore', 'dust'], 'Kopalnie');
@@ -193,14 +207,24 @@ export function withPlayerMap(setup: SetupOptions, map: CustomMap): SetupOptions
   return { ...setup, mapShape: 'custom', customMapId: PLAYER_MAP_ID, customMap: map, mapSize: sizeOfMap(map) };
 }
 
-/** A duel of two Normal bots on the map, at a level and with a goal: for the trial games of the editor, and to see whether such a game can start at all. */
-export function trialSetup(map: CustomMap, plan: MapPlan, seed: number, swap = false): SetupOptions {
+/** The factions of the trial games; the first two are the oldest and best balanced pair. */
+const TRIAL_RACES: FactionId[] = ['dawn', 'horde', 'herds', 'clans'];
+/** How many sides play the trial games of a map: one from every base, but the goals with two roles always have two. */
+export const trialSides = (map: Pick<CustomMap, 'rows'>, plan: MapPlan): TeamId[] => (ROLE_GOALS.includes(plan.objective) ? ALL_TEAM_IDS.slice(0, 2) : basesOf(map));
+
+/**
+ * A game of Normal bots on the map, one from every base, at a level and with a goal: for the trial games of the editor, and to see whether such a game
+ * can start at all. `turn` moves the factions round the bases, so that a faction's own strength does not look like the map's.
+ */
+export function trialSetup(map: CustomMap, plan: MapPlan, seed: number, turn = 0): SetupOptions {
   const { battleMode, rules } = levelSettings('normal', 'pvp');
   const sw = resolveTier(plan.tier, { objective: plan.objective, shape: 'custom', customMapId: PLAYER_MAP_ID, growth: true });
-  // Przymierze and Horda as the two sides; in every other game they swap the bases, so that a faction's own strength does not look like the map's.
-  const factions = swap ? (['horde', 'dawn'] as const) : (['dawn', 'horde'] as const);
-  const heroes = { dawn: 'goldDragon', horde: 'werewolfLord' };
-  const seats = factions.map((race, i) => ({ name: `Bot ${i + 1}`, faction: (['dawn', 'horde'] as const)[i], race, controller: 'bot' as const, heroId: heroes[race], botLevel: 'normal' as const }));
+  const sides = trialSides(map, plan);
+  const heroes: Partial<Record<FactionId, string>> = { dawn: 'goldDragon', horde: 'werewolfLord' };
+  const seats = sides.map((faction, i) => {
+    const race = TRIAL_RACES[(i + turn) % sides.length];
+    return { name: `Bot ${i + 1}`, faction, race, controller: 'bot' as const, heroId: heroes[race] ?? FACTION_HEROES[race][0], botLevel: 'normal' as const };
+  });
   const base: SetupOptions = { mode: 'pvp', mapSize: sizeOfMap(map), battleMode, seed, seats, rules, seatLevels: true };
   return withPlayerMap(withRuleset(base, true, sw.objective, 'custom', PLAYER_MAP_ID, sw.growth, sw.kingdom, sw.economy, sw.realm, sw.empire), map);
 }

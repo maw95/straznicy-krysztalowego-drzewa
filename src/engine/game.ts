@@ -3,7 +3,7 @@
 // action and returns the new state, so every game is a replayable action log.
 // `applyActionInPlace` does the same on the state it is given (simulations, replays).
 
-import { planned } from './customMaps';
+import { basesOf, planned } from './customMaps';
 import { byTeam, raceOf, sideName, teamsOf, evenRivalry } from './teams';
 import {
   FACTION_HEROES,
@@ -159,8 +159,11 @@ function checkSides(setup: SetupOptions, rules: SetupOptions['rules']) {
   // The crystals have two roles (the first side gathers, the second performs the ritual): exactly two sides, of any factions.
   if (objectiveOf({ rules }) === 'crystals' && n > 2) throw new Error('Cel „Kryształy do Drzewa” grają dokładnie dwie strony.');
   if (n > 2) {
-    if (!isDigital(rules) || setup.mapShape !== 'rectangle') throw new Error('Trzy i cztery strony grają na prostokątnej mapie wersji cyfrowej.');
-    if (SIZE_ORDER.indexOf(setup.mapSize) < SIZE_ORDER.indexOf(MAP_SIZE_FOR_TEAMS[n])) throw new Error('Ta mapa jest za mała dla tylu stron.');
+    // A player's own map has as many sides as it has bases, whatever its size (playerMaps.ts checks the room).
+    const own = setup.mapShape === 'custom' ? setup.customMap : undefined;
+    if (!isDigital(rules) || (setup.mapShape !== 'rectangle' && !own)) throw new Error('Trzy i cztery strony grają na prostokątnej mapie wersji cyfrowej.');
+    if (own && basesOf(own).length < n) throw new Error('Ta mapa nie ma baz dla wszystkich stron.');
+    if (!own && SIZE_ORDER.indexOf(setup.mapSize) < SIZE_ORDER.indexOf(MAP_SIZE_FOR_TEAMS[n])) throw new Error('Ta mapa jest za mała dla tylu stron.');
   }
 }
 

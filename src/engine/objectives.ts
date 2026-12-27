@@ -139,7 +139,7 @@ function placeControlPoints(state: GameState): HexKey[] {
   // A player's own map may say where the middle and the two side points are.
   const [middle] = planned(state.setup, 'centre');
   const sides = planned(state.setup, 'point');
-  if (middle) return sides.length === CONTROL.points - 1 ? [middle, ...sides] : placeControlPointsMulti(state, middle);
+  if (middle) return sides.length >= CONTROL.points - 1 ? [middle, ...sides] : placeControlPointsMulti(state, middle);
   if (teamsOf(state).length > 2) return placeControlPointsMulti(state);
   if (state.tree && state.setup.mapShape && state.setup.mapShape !== 'triangle') return placeControlPointsGeneric(state);
   const rows = state.rows;

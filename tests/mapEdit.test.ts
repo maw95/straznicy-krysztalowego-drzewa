@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it } from 'vitest';
 import { blankMap, mapProblems, type PlayerMap } from '../src/engine/playerMaps';
-import { canResize, groundAt, mirrorCell, resize, stroke, thingAt } from '../src/ui/mapEdit';
+import { emptyTrial, trialVerdict } from '../src/ui/mapTrial';
+import { canResize, groundAt, mirrorCell, mirrorCells, resize, stroke, thingAt } from '../src/ui/mapEdit';
 import { deleteMap, listMaps, mapCode, mapFile, MAX_MAPS, readMap, saveMap } from '../src/ui/playerMapStore';
 
 const blank = () => blankMap(13, 9);
@@ -29,6 +30,32 @@ describe('map editor strokes', () => {
     expect([groundAt(b, [0, 0]), groundAt(b, [8, 12]), count(b, 'D'), count(b, 'H')]).toEqual(['H', 'D', 1, 1]);
     // A map drawn with the mirror is even: nothing to warn about.
     expect(mapProblems(s)).toEqual([]);
+  });
+
+  it('draws the four quarters and the four bases together', () => {
+    const m = blankMap(15, 11);
+    expect(mirrorCells(m, 'quarters', [0, 0]).map((x) => x.cell)).toEqual([[0, 14], [10, 0], [10, 14]]);
+    expect(mirrorCells(m, 'quarters', [5, 1]).map((x) => x.cell)).toEqual([[5, 12]]);
+    const b = stroke(m, { mark: 'D' }, [0, 0], { mirror: 'quarters' });
+    expect(([[0, 0], [0, 14], [10, 0], [10, 14]] as const).map((c) => groundAt(b, c))).toEqual(['D', 'H', '3', '4']);
+    expect(mapProblems(b)).toEqual([]);
+    // The third and the fourth can be rubbed out; the fourth alone becomes the third, the first two stay.
+    const c = stroke(b, 'erase', [10, 0]);
+    expect([groundAt(c, [10, 0]), groundAt(c, [10, 14])]).toEqual(['.', '3']);
+    expect(groundAt(stroke(b, 'erase', [0, 0]), [0, 0])).toBe('D');
+    expect(groundAt(stroke(m, { mark: '4' }, [0, 0]), [0, 0])).toBe('3');
+    const p = stroke(stroke(b, { thing: 'point' }, [2, 3], { mirror: 'quarters' }), { thing: 'point' }, [1, 6]);
+    expect(p.things!.join('').split('P').length - 1).toBe(4);
+  });
+
+  it('judges a trial of two to four bases', () => {
+    const say = (wins: number[], draws = 0) => trialVerdict({ ...emptyTrial(wins.length), games: wins.reduce((a, b) => a + b, draws), wins, draws });
+    expect(say([11, 9])).toMatch(/Nie widać/);
+    expect(say([15, 5])).toMatch(/niebieska baza\) ma/);
+    expect(say([6, 5, 4, 5])).toMatch(/Nie widać/);
+    expect(say([4, 4, 11, 1])).toMatch(/zielona baza\) ma/);
+    expect(say([7, 6, 7, 0])).toMatch(/fioletowa baza\) jest/);
+    expect(say([2, 2, 2], 15)).toMatch(/bez zwycięzcy/);
   });
 
   it('keeps one Tree, one middle and two side points', () => {

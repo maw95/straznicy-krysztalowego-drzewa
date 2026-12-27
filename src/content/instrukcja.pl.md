@@ -608,10 +608,10 @@ W menu wybierz **Nowa gra**, a potem **Moje mapy**. Tu narysujesz własną mapę
 
 ### Rysowanie
 - **Teren:** losowy (inny w każdej partii), łatwy (1 punkt ruchu), trudny (2 punkty), przeszkoda, woda, most i **Poza mapą**, którym wytniesz dowolny kształt. **Gruby pędzel** maluje siedem pól naraz.
-- **Bazy i Drzewo:** mapa ma dokładnie dwie bazy i jedno Drzewo. Wybierz narzędzie i dotknij pola, a baza się tam przeniesie. Grają na niej dwie frakcje.
+- **Bazy i Drzewo:** mapa ma jedno Drzewo i od dwóch do czterech baz. Wybierz narzędzie i dotknij pola, a baza się tam przeniesie. Trzecią i czwartą bazę możesz zabrać gumką. Na mapie gra najwyżej tyle frakcji, ile jest baz; gdy jest ich mniej, zajmują pierwsze bazy, a pozostałe są zwykłym lądem. Cele Kryształy do Drzewa i Przetrwanie grają zawsze dwie strony.
 - **Obiekty:** skarby, legowiska strażników, trzy siły neutralnych grup, skrzynie, osady, kopalnie, chatki i inne. **Obiekt, który postawisz choć raz, występuje tylko tam, gdzie go postawisz. Pozostałe losują się jak zwykle.** Wyjątek: gdy legowisk strażników jest za mało, gra dolosuje brakujące.
-- **Cele gry:** możesz wskazać środek mapy (Boss, Artefakt, środkowy punkt kontrolny) i dwa boczne punkty kontrolne. Bez tego gra wybierze je sama.
-- **Lustro** i **Obrót** rysują drugą połowę razem z pierwszą, więc obie strony mają równe szanse.
+- **Cele gry:** możesz wskazać środek mapy (Boss, Artefakt, środkowy punkt kontrolny) i boczne punkty kontrolne: po jednym na każdą bazę. Bez tego gra wybierze je sama.
+- **Lustro** i **Obrót** rysują drugą połowę razem z pierwszą, a **Ćwiartki** wszystkie cztery części naraz, więc strony mają równe szanse.
 - **Cofnij** i **Ponów** (Ctrl+Z, Ctrl+Y), powiększenie przyciskami **+** i **−**. Powiększoną mapę na telefonie przesuniesz po włączeniu **Przesuń**.
 
 ### Opis i próba

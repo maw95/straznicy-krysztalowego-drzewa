@@ -1,16 +1,16 @@
 // The map editor's strokes, without the screen (MapEditor.tsx): painting, placing, the mirror, a change of size. A map is never changed in place: every
 // stroke gives a new one, and undo keeps the old ones.
 
-import { MAP_THINGS, THING_OF, type MapThing } from '../engine/customMaps';
+import { basesOf, MAP_THINGS, THING_OF, type MapThing } from '../engine/customMaps';
 import { MAP_LIMITS, type PlayerMap } from '../engine/playerMaps';
 
 /** What the brush does: paints ground, moves a base or the Tree, puts a thing, or takes things away. */
-export type Tool = { ground: '.' | ',' | ';' | '#' | '~' | '=' | ' ' } | { mark: 'T' | 'D' | 'H' } | { thing: MapThing } | 'erase';
-/** The other half drawn along: left and right swapped, or the map turned by half a circle. */
-export type Mirror = 'none' | 'sides' | 'turn';
+export type Tool = { ground: '.' | ',' | ';' | '#' | '~' | '=' | ' ' } | { mark: 'T' | 'D' | 'H' | '3' | '4' } | { thing: MapThing } | 'erase';
+/** What is drawn along: the other half (left and right swapped, or the map turned by half a circle), or the three other quarters. */
+export type Mirror = 'none' | 'sides' | 'turn' | 'quarters';
 export type Cell = readonly [row: number, col: number];
 
-const MARKS = 'TDH';
+const MARKS = 'TDH34';
 const NO_THINGS = '#~= ';
 const height = (m: PlayerMap) => m.rows.length;
 const width = (m: PlayerMap) => m.rows[0].length;
@@ -30,6 +30,18 @@ export function mirrorCell(m: PlayerMap, mirror: Mirror, [r, c]: Cell): Cell | n
   return col < 0 ? null : [mirror === 'turn' ? height(m) - 1 - r : r, col];
 }
 
+/**
+ * Every other hex drawn along with one, each with the step from a base to its partner there (`twinBase`): 1 across to the other side, 2 up or down.
+ * A map with an even number of rows has no upper and lower half that fit each other.
+ */
+export function mirrorCells(m: PlayerMap, mirror: Mirror, cell: Cell): Array<{ cell: Cell; step: number }> {
+  const across = mirrorCell(m, mirror === 'quarters' ? 'sides' : mirror, cell);
+  const out: Array<{ cell: Cell; step: number }> = across ? [{ cell: across, step: 1 }] : [];
+  if (mirror === 'quarters' && height(m) % 2) for (const x of [{ cell, step: 0 }, ...out]) out.push({ cell: [height(m) - 1 - x.cell[0], x.cell[1]], step: x.step + 2 });
+  const seen = new Set([cell.join()]);
+  return out.filter((x) => !seen.has(x.cell.join()) && seen.add(x.cell.join()));
+}
+
 const put = (lines: string[], [r, c]: Cell, ch: string): string[] => lines.map((l, i) => (i === r ? l.slice(0, c) + ch + l.slice(c + 1) : l));
 const drop = (lines: string[], ch: string, by = '.'): string[] => lines.map((l) => l.replaceAll(ch, by));
 
@@ -37,6 +49,8 @@ function strokeOne(m: PlayerMap, tool: Tool, cell: Cell): PlayerMap {
   const here = groundAt(m, cell);
   if (here === undefined) return m;
   const things = m.things ?? m.rows.map((l) => '.'.repeat(l.length));
+  // The third and the fourth base can be taken away: a map may do without them.
+  if (tool === 'erase' && '34'.includes(here)) return { ...m, rows: put(m.rows, cell, '.') };
   if (tool === 'erase') return thingAt(m, cell) ? { ...m, things: put(things, cell, '.') } : m;
   if ('ground' in tool) {
     // The bases and the Tree are not painted over: they are moved with their own tools.
@@ -51,15 +65,18 @@ function strokeOne(m: PlayerMap, tool: Tool, cell: Cell): PlayerMap {
   if (MARKS.includes(here) || thingAt(m, cell) === tool.thing) return m;
   let next = things;
   if (tool.thing === 'centre') next = drop(next, ch);
-  // There are two side points: a third one takes the place of the first.
-  if (tool.thing === 'point' && next.join('').split(ch).length > 2) {
+  // There are as many side points as bases: one more takes the place of the first.
+  if (tool.thing === 'point' && next.join('').split(ch).length > basesOf(m).length) {
     const row = next.findIndex((l) => l.includes(ch));
     next = put(next, [row, next[row].indexOf(ch)], '.');
   }
   return { ...m, rows: NO_THINGS.includes(here) ? put(m.rows, cell, '.') : m.rows, things: put(next, cell, ch) };
 }
 
-const OTHER_BASE = { D: 'H', H: 'D' } as const;
+const BASES = ['D', 'H', '3', '4'] as const;
+const twinBase = (mark: (typeof BASES)[number], step: number) => BASES[BASES.indexOf(mark) ^ step];
+/** The bases have no gaps in their order: a fourth one alone is the third. */
+const inOrder = (m: PlayerMap): PlayerMap => (m.rows.some((r) => r.includes('4')) && !m.rows.some((r) => r.includes('3')) ? { ...m, rows: drop(m.rows, '4', '3') } : m);
 
 /** One touch of the brush (`wide`: with the six hexes around, for the ground and the eraser), and the same on the other half when the mirror is on. */
 export function stroke(m: PlayerMap, tool: Tool, cell: Cell, opts: { wide?: boolean; mirror?: Mirror } = {}): PlayerMap {
@@ -67,14 +84,15 @@ export function stroke(m: PlayerMap, tool: Tool, cell: Cell, opts: { wide?: bool
   let next = m;
   for (const c of spread ? [cell, ...cellsAround(cell)] : [cell]) {
     next = strokeOne(next, tool, c);
-    const twin = groundAt(m, c) === undefined ? null : mirrorCell(m, opts.mirror ?? 'none', c);
-    if (!twin || (twin[0] === c[0] && twin[1] === c[1])) continue;
-    if (tool === 'erase' || 'ground' in tool) next = strokeOne(next, tool, twin);
-    // There is one Tree and one middle; the other base goes to the other side.
-    else if ('mark' in tool) next = tool.mark === 'T' ? next : strokeOne(next, { mark: OTHER_BASE[tool.mark] }, twin);
-    else if (tool.thing !== 'centre') next = strokeOne(next, tool, twin);
+    if (groundAt(m, c) === undefined) continue;
+    for (const { cell: twin, step } of mirrorCells(m, opts.mirror ?? 'none', c)) {
+      if (tool === 'erase' || 'ground' in tool) next = strokeOne(next, tool, twin);
+      // There is one Tree and one middle; the other bases go to the other sides.
+      else if ('mark' in tool) next = tool.mark === 'T' ? next : strokeOne(next, { mark: twinBase(tool.mark, step) }, twin);
+      else if (tool.thing !== 'centre') next = strokeOne(next, tool, twin);
+    }
   }
-  return next;
+  return inOrder(next);
 }
 
 /** Whether the map can grow or shrink by a step (two columns, or two rows: an odd number moves every row by half a hex). */

@@ -17,9 +17,11 @@ export const GROUNDS: Array<{ ch: Ground; name: string; text: string; art?: stri
   { ch: ' ', name: 'Poza mapą', text: 'Tego pola nie ma na mapie.', tint: 'transparent' },
 ];
 
-export const MARKS: Array<{ mark: 'D' | 'H' | 'T'; name: string; text: string; art: string; ring: string }> = [
+export const MARKS: Array<{ mark: 'D' | 'H' | '3' | '4' | 'T'; name: string; text: string; art: string; ring: string }> = [
   { mark: 'D', name: 'Pierwsza baza', text: 'Baza pierwszej strony (niebieska).', art: 'baseDawn_1', ring: '#5AA9E6' },
   { mark: 'H', name: 'Druga baza', text: 'Baza drugiej strony (czerwona).', art: 'baseHorde_1', ring: '#E0573F' },
+  { mark: '3', name: 'Trzecia baza', text: 'Baza trzeciej strony (zielona). Nie musi jej być; gumka ją zabiera.', art: 'baseHerds_1', ring: '#5FBF6A' },
+  { mark: '4', name: 'Czwarta baza', text: 'Baza czwartej strony (fioletowa). Nie musi jej być; gumka ją zabiera.', art: 'baseClans_1', ring: '#B07CE0' },
   { mark: 'T', name: 'Drzewo', text: 'Kryształowe Drzewo. W celach bez Drzewa to zwykłe pole.', art: 'tree_1', ring: '#F3C842' },
 ];
 
@@ -45,8 +47,11 @@ export const THINGS: Record<MapThing, { name: string; text: string; icon?: strin
   store: { name: OBJECT_NAMES.store, text: 'Jednorazowy zapas losowego surowca.', icon: 'ikony/mapa/skladnica.webp' },
   shard: { name: 'Odłamek Iskry', text: 'Tylko na poziomie Imperium.', icon: 'ikony/mapa/odlamek.webp' },
   centre: { name: 'Środek mapy', text: 'Tu leży Artefakt, czeka Boss albo jest środkowy punkt kontrolny.', icon: 'ikony/mapa/kontrola_none.webp', badge: '★' },
-  point: { name: 'Boczny punkt kontrolny', text: 'Dwa na mapie, razem ze środkiem.', icon: 'ikony/mapa/kontrola_none.webp' },
+  point: { name: 'Boczny punkt kontrolny', text: 'Tyle, ile jest baz, razem ze środkiem.', icon: 'ikony/mapa/kontrola_none.webp' },
 };
+
+/** The bases by their colour, in the order of the sides. */
+export const BASE_COLOURS = ['Niebieska baza', 'Czerwona baza', 'Zielona baza', 'Fioletowa baza'] as const;
 
 /** The palette's groups of things. */
 export const THING_GROUPS: Array<{ name: string; kinds: MapThing[] }> = [

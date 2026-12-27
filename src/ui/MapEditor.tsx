@@ -2,15 +2,16 @@
 // at once (playerMapStore.ts); undo takes strokes back. The strokes themselves are in mapEdit.ts, the rules of a map in the engine (playerMaps.ts).
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { MAP_THINGS, type MapThing } from '../engine/customMaps';
+import { basesOf, MAP_THINGS, type MapThing } from '../engine/customMaps';
 import { MAP_SIZE_NAMES } from '../engine/data';
 import { OBJECTIVES } from '../engine/objectives';
-import { goalsOf, MAP_LIMITS, mapProblems, sizeOfMap, thingUsed, whyNoGame, type MapPlan, type PlayerMap } from '../engine/playerMaps';
+import { goalsOf, MAP_LIMITS, mapProblems, sizeOfMap, thingUsed, trialSides, whyNoGame, type MapPlan, type PlayerMap } from '../engine/playerMaps';
+import { ROLE_GOALS } from '../engine/teams';
 import { asset, Frame } from './common';
 import { cellAt, cellCentre, GroundFills, HEX_R, MapCells, mapBox, ThingMark } from './MapPicture';
-import { canResize, mirrorCell, resize, stroke, type Cell, type Mirror, type Tool } from './mapEdit';
-import { emptyTrial, TRIAL_GAMES, trialVerdict, type TrialResult } from './mapTrial';
-import { GROUNDS, MARKS, PLAN_NAMES, THING_GROUPS, THINGS } from './mapTools';
+import { canResize, mirrorCells, resize, stroke, type Cell, type Mirror, type Tool } from './mapEdit';
+import { emptyTrial, trialGames, trialVerdict, type TrialResult } from './mapTrial';
+import { BASE_COLOURS, GROUNDS, MARKS, PLAN_NAMES, THING_GROUPS, THINGS } from './mapTools';
 import { chip, SIZE_CODES } from './setupShared';
 
 const UNDO_STEPS = 200;
@@ -20,6 +21,7 @@ const MIRRORS: Array<[Mirror, string, string]> = [
   ['none', 'Bez lustra', 'Rysujesz tylko tam, gdzie dotkniesz.'],
   ['sides', 'Lustro', 'Lewa i prawa połowa rysują się razem.'],
   ['turn', 'Obrót', 'Druga połowa to pierwsza obrócona o pół obrotu.'],
+  ['quarters', 'Ćwiartki', 'Wszystkie cztery ćwiartki rysują się razem: dla map z czterema bazami.'],
 ];
 /** How wide a hex is on the screen (px) at each step of the zoom; 0 = the whole map in the window. */
 const ZOOMS = [0, 40, 56, 76, 100];
@@ -28,6 +30,8 @@ function useTrial(map: PlayerMap) {
   const [result, setResult] = useState<TrialResult | null>(null);
   const [running, setRunning] = useState(false);
   const [failed, setFailed] = useState(false);
+  const sides = trialSides(map, map.play).length;
+  const games = trialGames(sides);
   const worker = useRef<Worker | null>(null);
   const stop = useCallback(() => {
     worker.current?.terminate();
@@ -44,13 +48,13 @@ function useTrial(map: PlayerMap) {
   const start = () => {
     stop();
     setFailed(false);
-    setResult(emptyTrial());
+    setResult(emptyTrial(sides));
     setRunning(true);
     const w = new Worker(new URL('./mapTrial.worker.ts', import.meta.url), { type: 'module' });
     worker.current = w;
     w.onmessage = (e: MessageEvent<TrialResult>) => {
       setResult(e.data);
-      if (e.data.games >= TRIAL_GAMES) stop();
+      if (e.data.games >= games) stop();
     };
     w.onerror = () => {
       setFailed(true);
@@ -59,7 +63,7 @@ function useTrial(map: PlayerMap) {
     };
     w.postMessage(map);
   };
-  return { result, running, failed, start, stop };
+  return { result, running, failed, sides, games, start, stop };
 }
 
 export function MapEditor({ initial, onChange, onBack, onPlay }: { initial: PlayerMap; /** Keeps the map; false: it could not be stored. */ onChange: (map: PlayerMap) => boolean; onBack: () => void; onPlay: (map: PlayerMap) => void }) {
@@ -143,6 +147,7 @@ export function MapEditor({ initial, onChange, onBack, onPlay }: { initial: Play
   const wrong = useMemo(() => new Set(problems.filter((p) => p.level === 'error').flatMap((p) => (p.at ?? []).map((c) => c.join(',')))), [problems]);
   const faded = useMemo(() => new Set(KINDS.filter((k) => !thingUsed(k, map.play))), [map.play]);
   const unused = KINDS.filter((k) => faded.has(k) && map.things?.some((l) => l.includes(MAP_THINGS[k])));
+  const twoOnly = basesOf(map).length > 2 && ROLE_GOALS.includes(map.play.objective);
   const size = sizeOfMap(map);
 
   // ---------------------------------------------------------------- the brush
@@ -187,7 +192,7 @@ export function MapEditor({ initial, onChange, onBack, onPlay }: { initial: Play
     setFuture([]);
   };
 
-  const shown = hover && !moving ? [hover, mirrorCell(map, mirror, hover)].filter((c): c is Cell => c !== null) : [];
+  const shown = hover && !moving ? [hover, ...mirrorCells(map, mirror, hover).map((x) => x.cell)] : [];
   const setPlan = (p: Partial<MapPlan>) => {
     const tier = p.tier ?? map.play.tier;
     const objective = p.objective ?? map.play.objective;
@@ -321,22 +326,23 @@ export function MapEditor({ initial, onChange, onBack, onPlay }: { initial: Play
               {cannot && <p className="map-problem error">{cannot}</p>}
               {problems.map((p) => <p key={p.text} className={`map-problem ${p.level}`}>{p.text}</p>)}
               {unused.length > 0 && <p className="map-problem warning">{`Na tym poziomie i w tym celu nie wystąpią: ${unused.map((k) => THINGS[k].name).join(', ')}.`}</p>}
-              {!problems.length && !unused.length && <p className="map-problem ok">Mapa jest gotowa do gry.</p>}
+              {twoOnly && <p className="map-problem warning">W tym celu grają dokładnie dwie strony: z trzeciej i czwartej bazy nikt nie zagra.</p>}
+              {!problems.length && !unused.length && !twoOnly && <p className="map-problem ok">Mapa jest gotowa do gry.</p>}
             </div>
 
             <div className="lbl">Próba z botami</div>
-            <div className="map-note">{`Dwa boty na poziomie Normalny grają ${TRIAL_GAMES} partii, na zmianę po obu stronach.`}</div>
+            <div className="map-note">{trial.sides > 2 ? `Boty na poziomie Normalny grają ${trial.games} partii: po jednym z każdej bazy, na zmianę.` : `Dwa boty na poziomie Normalny grają ${trial.games} partii, na zmianę po obu stronach.`}</div>
             {trial.running
               ? <button className="btn plate parch btn-bar" onClick={trial.stop} data-trial-stop>Przerwij</button>
               : <button className="btn plate parch btn-bar" disabled={errors.length > 0} onClick={trial.start} data-trial-start>Rozegraj próbę</button>}
             {trial.failed && <p className="map-problem error">Próby nie udało się rozegrać na tej mapie.</p>}
             {trial.result && (
               <div data-trial-result data-games={trial.result.games}>
-                <progress max={TRIAL_GAMES} value={trial.result.games} />
-                <div>{`Partie: ${trial.result.games} z ${TRIAL_GAMES}`}</div>
-                <div>{`Niebieska baza: ${trial.result.dawn} · czerwona baza: ${trial.result.horde}${trial.result.draws ? ` · bez zwycięzcy: ${trial.result.draws}` : ''}`}</div>
+                <progress max={trial.games} value={trial.result.games} />
+                <div>{`Partie: ${trial.result.games} z ${trial.games}`}</div>
+                <div>{[...trial.result.wins.map((n, i) => `${BASE_COLOURS[i]}: ${n}`), ...(trial.result.draws ? [`Bez zwycięzcy: ${trial.result.draws}`] : [])].join(' · ')}</div>
                 {trial.result.games > 0 && <div>{`Średnio rund: ${Math.round(trial.result.rounds / trial.result.games)}`}</div>}
-                {trial.result.games >= TRIAL_GAMES && <p className="map-problem ok">{trialVerdict(trial.result)}</p>}
+                {trial.result.games >= trial.games && <p className="map-problem ok">{trialVerdict(trial.result)}</p>}
               </div>
             )}
           </div>

@@ -942,9 +942,9 @@ Tylko Potyczka cyfrowa online, co najmniej dwie strony z człowiekiem, bez fabu�
 - **Rodzaj obiektu postawiony choć raz stoi tylko tam, gdzie go postawiono; pozostałe losują się jak zwykle.** Wyjątek: legowiska strażników (kryształy), których gra potrzebuje tylu, ile mówi wielkość mapy: brakujące dolosowuje, z nadmiaru wybiera. Skarbów jest tyle, ile postawiono (do liczby kart w pudełku).
 - Czego poziom nie ma, tego na mapie nie będzie (`thingUsed`), i nic tego nie zastępuje.
 - **Wielkość** (rundy, siła strażników, Boss) wynika z liczby pól do chodzenia (`sizeOfMap`, progi dobrane do gotowych scenariuszy).
-- **Granice:** 5–25 kolumn, 5–15 rzędów, najwyżej 90 obiektów, dwie bazy, więc najwyżej dwie frakcje; opowieść tylko na początek gry (inne wyzwalacze zostają dla kampanii).
+- **Granice:** 5–25 kolumn, 5–15 rzędów, najwyżej 90 obiektów, 2–4 bazy (od 27.12, prośba autora; znaki `D H 3 4`) i najwyżej tyle frakcji; wolna baza to zwykły ląd, bocznych punktów kontrolnych tyle, ile baz; opowieść tylko na początek gry (inne wyzwalacze zostają dla kampanii).
 - **Bez rankingu:** autor mapy mógłby ułożyć ją pod siebie.
-- Próba: 20 partii botów Normalny, parami na tym samym ziarnie z zamianą frakcji; o przewadze mówi dopiero od różnicy 10 partii (15 do 5), bo mniejsza często zdarza się przypadkiem.
+- Próba: 20 partii botów Normalny (21 przy trzech bazach), na tym samym ziarnie z przesuwaniem frakcji po bazach; przy 3–4 stronach o przewadze mówi od ok. 2,2 odchylenia od równego podziału; o przewadze mówi dopiero od różnicy 10 partii (15 do 5), bo mniejsza często zdarza się przypadkiem.
 - **Online:** serwer sam sprawdza mapę; rozmieszczenie obiektów widzi tylko właściciel stołu w poczekalni, w trakcie gry stan go nie zawiera. **Konto:** ręczna synchronizacja, wygrywa nowsza wersja, najwyżej 50 map.
 
 ## 37. Zadania w chatkach (26.12.2026, zgłoszenie #28, decyzje autora, tylko wersja cyfrowa)
