@@ -1,11 +1,11 @@
-// The two collections of the rules window: the artifacts (sets first, then every piece by its slot) and the spells (by circle, with filters by circle
+// The two collections of the rules window: the artifacts (sets first, then every piece by its slot, with filters by slot and by rarity) and the spells (by circle, with filters by circle
 // and by school). Both show everything the game has, the magic of the elements (from the Królestwo level) too.
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { ARTIFACT_QUOTES } from '../content/quotes';
 import { KINGDOM } from '../engine/kingdom';
 import { ALL_SPELL_IDS, LORE_OF, MAGIC, schoolOf, SPELLS, spellIconId, type SpellId } from '../engine/magic';
-import { ALL_ARTIFACTS, ALL_SETS, ARTIFACT_BY_ID, RARITY_NAMES, type SetDef } from '../engine/sites';
+import { ALL_ARTIFACTS, ALL_SETS, ARTIFACT_BY_ID, RARITY_NAMES, type Rarity, type SetDef, type Slot } from '../engine/sites';
 import { SCHOOL_NAMES, SCHOOLS, type School } from '../engine/spellsElemental';
 import { asset } from './common';
 import { details } from './details';
@@ -14,6 +14,23 @@ import { RuleText, StatText } from './markers';
 import { useScales } from './statScale';
 
 const ROMAN = ['', 'I', 'II', 'III', 'IV'];
+const SLOTS: Slot[] = ['helmet', 'weapon', 'armor', 'shield', 'boots'];
+const RARITIES: Array<[Rarity, string]> = [[1, 'Zwykłe'], [2, 'Rzadkie'], [3, 'Legendarne']];
+
+/** One line of filter buttons: "Wszystkie" (null) and the options, one picked at a time. `id` names the buttons for the tests (`circle-all`, `circle-2`). */
+function FilterRow<T extends string | number>({ id, label, value, options, onPick }: { id: string; label: string; value: T | null; options: Array<{ value: T; label: string; icon?: ReactNode }>; onPick: (v: T | null) => void }) {
+  const all: Array<{ value: T | null; label: string; icon?: ReactNode }> = [{ value: null, label: 'Wszystkie' }, ...options];
+  return (
+    <div className="rules-filter" role="group" aria-label={label}>
+      <span className="lbl">{label}</span>
+      {all.map((o) => (
+        <button key={o.value ?? 'all'} type="button" className={`btn plate parch rules-chip ${value === o.value ? 'on' : ''}`} aria-pressed={value === o.value} data-filter={`${id}-${o.value ?? 'all'}`} onClick={() => onPick(o.value)}>
+          {o.icon}<span>{o.label}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
 
 function SetCard({ set }: { set: SetDef }) {
   const scale = useScales();
@@ -36,8 +53,21 @@ function SetCard({ set }: { set: SetDef }) {
 }
 
 export function RulesArtifacts() {
+  const [slot, setSlot] = useState<Slot | null>(null);
+  const [rarity, setRarity] = useState<Rarity | null>(null);
+  const filtered = slot !== null || rarity !== null;
+  const shown = SLOTS
+    .filter((s) => slot === null || s === slot)
+    .map((s) => ({ slot: s, arts: ALL_ARTIFACTS.filter((a) => a.slot === s && (rarity === null || a.rarity === rarity)).sort((a, b) => a.rarity - b.rarity) }))
+    .filter((s) => s.arts.length > 0);
   return (
     <div className="rules-collection">
+      <div className="rules-filters">
+        <FilterRow id="slot" label="Miejsce" value={slot} onPick={setSlot} options={SLOTS.map((s) => ({ value: s, label: SLOT_NAMES[s], icon: <img src={asset(`ikony/sloty/${s}.webp`)} alt="" width={24} height={24} /> }))} />
+        <FilterRow id="rarity" label="Rzadkość" value={rarity} onPick={setRarity} options={RARITIES.map(([value, label]) => ({ value, label }))} />
+      </div>
+      {/* With a filter on, the found artifacts come right under it, without the sets. */}
+      {!filtered && <>
       <div className="rules-note">Stałe wyposażenie bohatera (od poziomu III „Wyprawa”): po jednym na miejsce, w trzech rzadkościach. Rzadszy zastępuje pospolitszy, reszta trafia do plecaka bez limitu miejsc, a zmienia się je na mapie w karcie bohatera.</div>
       <section data-rules-sets className="rules-sets">
         <h3 className="rules-heading">Zestawy artefaktów</h3>
@@ -46,12 +76,13 @@ export function RulesArtifacts() {
           {Object.values(ALL_SETS).map((set) => <SetCard key={set.id} set={set} />)}
         </div>
       </section>
+      </>}
       <section data-rules-artifacts className="rules-collection">
-        <h3 className="rules-heading">Wszystkie artefakty</h3>
-        {(['helmet', 'weapon', 'armor', 'shield', 'boots'] as const).map((slot) => (
-          <div key={slot} className="plate parch" style={{ padding: '10px 16px' }}>
-            <div style={{ fontWeight: 800, fontSize: 20, marginBottom: 6 }}>{SLOT_NAMES[slot]}</div>
-            {ALL_ARTIFACTS.filter((a) => a.slot === slot).sort((a, b) => a.rarity - b.rarity).map((a) => (
+        {!filtered && <h3 className="rules-heading">Wszystkie artefakty</h3>}
+        {shown.map(({ slot: s, arts }) => (
+          <div key={s} className="plate parch" style={{ padding: '10px 16px' }}>
+            <div style={{ fontWeight: 800, fontSize: 20, marginBottom: 6 }}>{SLOT_NAMES[s]}</div>
+            {arts.map((a) => (
               <div key={a.id} className="rules-row" data-rules-artifact={a.id}>
                 <ArtifactMedal art={a} size={46} />
                 <div>
@@ -90,24 +121,11 @@ export function RulesSpells() {
         .sort((a, b) => SCHOOL_KEYS.indexOf(schoolKey(a)) - SCHOOL_KEYS.indexOf(schoolKey(b))),
     }))
     .filter((c) => c.spells.length > 0);
-  const chip = (key: string, label: string, on: boolean, pick: () => void, icon?: SchoolKey) => (
-    <button key={key} type="button" className={`btn plate parch rules-chip ${on ? 'on' : ''}`} aria-pressed={on} data-spell-filter={key} onClick={pick}>
-      {icon && <SpellSchoolIcon school={icon} size={24} />}<span>{label}</span>
-    </button>
-  );
   return (
     <div className="rules-collection" data-rules-spells>
       <div className="rules-filters">
-        <div className="rules-filter" role="group" aria-label="Krąg">
-          <span className="lbl">Krąg</span>
-          {chip('circle-all', 'Wszystkie', circle === null, () => setCircle(null))}
-          {circles.map((c) => chip(`circle-${c}`, ROMAN[c], circle === c, () => setCircle(c)))}
-        </div>
-        <div className="rules-filter" role="group" aria-label="Szkoła">
-          <span className="lbl">Szkoła</span>
-          {chip('school-all', 'Wszystkie', school === null, () => setSchool(null))}
-          {SCHOOL_KEYS.map((s) => chip(`school-${s}`, SCHOOL_LABELS[s], school === s, () => setSchool(s), s))}
-        </div>
+        <FilterRow id="circle" label="Krąg" value={circle} onPick={setCircle} options={circles.map((c) => ({ value: c, label: ROMAN[c] }))} />
+        <FilterRow id="school" label="Szkoła" value={school} onPick={setSchool} options={SCHOOL_KEYS.map((k) => ({ value: k, label: SCHOOL_LABELS[k], icon: <SpellSchoolIcon school={k} size={24} /> }))} />
       </div>
       {/* With a filter on, the found spells come right under it (a low phone screen has no room for both). */}
       {circle === null && school === null && (

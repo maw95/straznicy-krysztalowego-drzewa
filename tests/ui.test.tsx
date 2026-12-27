@@ -797,7 +797,7 @@ describe('rules and cards window: spells', () => {
     await act(async () => fireEvent.keyDown(window, { key: 'r' }));
     await click(doc, 'Czary');
     const shown = () => [...doc.querySelectorAll('[data-rules-spell]')].map((e) => e.getAttribute('data-rules-spell') as SpellId).sort();
-    const pick = (key: string) => act(async () => fireEvent.click(doc.querySelector(`[data-spell-filter="${key}"]`)!));
+    const pick = (key: string) => act(async () => fireEvent.click(doc.querySelector(`[data-filter="${key}"]`)!));
     const all = (test: (id: SpellId) => boolean) => ALL_SPELL_IDS.filter(test).sort();
     expect(shown()).toEqual(all(() => true));
     expect(doc.querySelectorAll('[data-spell-school]').length).toBe(ALL_SPELL_IDS.length);
@@ -810,6 +810,29 @@ describe('rules and cards window: spells', () => {
     expect(doc.querySelector('[data-rules-empty]')).not.toBeNull();
     await pick('circle-all');
     expect(shown()).toEqual(all((id) => !schoolOf(id)));
+  });
+});
+
+describe('rules and cards window: artifacts', () => {
+  it('filters by slot and rarity', async () => {
+    const { container } = startSolo(5);
+    const doc = container.ownerDocument;
+    await act(async () => fireEvent.keyDown(window, { key: 'r' }));
+    await click(doc, 'Artefakty');
+    const shown = () => [...doc.querySelectorAll('[data-rules-artifact]')].map((e) => e.getAttribute('data-rules-artifact')!).sort();
+    const pick = (key: string) => act(async () => fireEvent.click(doc.querySelector(`[data-filter="${key}"]`)!));
+    const all = (test: (a: (typeof ALL_ARTIFACTS)[number]) => boolean) => ALL_ARTIFACTS.filter(test).map((a) => a.id).sort();
+    expect(shown()).toEqual(all(() => true));
+    await pick('slot-weapon');
+    expect(shown()).toEqual(all((a) => a.slot === 'weapon'));
+    expect(doc.querySelector('[data-rules-sets]')).toBeNull();
+    await pick('rarity-3');
+    expect(shown()).toEqual(all((a) => a.slot === 'weapon' && a.rarity === 3));
+    // Every slot has artifacts of every rarity, so no pair of filters comes up empty.
+    for (const slot of ['helmet', 'weapon', 'armor', 'shield', 'boots']) for (const r of [1, 2, 3]) expect(all((a) => a.slot === slot && a.rarity === r).length).toBeGreaterThan(0);
+    await pick('slot-all');
+    await pick('rarity-all');
+    expect(doc.querySelector('[data-rules-sets]')).not.toBeNull();
   });
 });
 

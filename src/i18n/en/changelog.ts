@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Zasady i karty: artefakty można filtrować po miejscu (hełm, broń, zbroja, tarcza, buty) i po rzadkości, a oba filtry można łączyć.":
+    "Rules and cards: artifacts can be filtered by slot (helmet, weapon, armour, shield, boots) and by rarity, and the two filters can be combined.",
   "Zasady i karty: zakładka „Lokacje na mapie” podaje właściwe poziomy, od których pojawiają się miejsca (np. Osada od poziomu IV, Chatka od V), i zapisuje je cyframi rzymskimi, tak jak reszta gry.":
     "Rules and cards: the “Map locations” tab gives the right levels from which the places appear (for example the Settlement from level IV, the Hut from V), in Roman numerals like the rest of the game.",
   "Mapa i trudność: przyciski poziomów trudności wyglądają teraz jak przyciski wielkości mapy: duże zwierzę u góry, a pod nim nazwa poziomu.":

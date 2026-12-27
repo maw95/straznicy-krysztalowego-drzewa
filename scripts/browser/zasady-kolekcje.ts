@@ -29,10 +29,14 @@ const check = async (view: View) => {
     await report('zestawy');
     await p.locator('[data-set-piece="tideRobe"]').scrollIntoViewIfNeeded();
     await report('zestawy2');
+    await p.locator('[data-filter="slot-weapon"]').click();
+    await p.locator('[data-filter="rarity-3"]').click();
+    console.log(view, 'legendary weapons:', await p.locator('[data-rules-artifact]').evaluateAll((els) => els.map((e) => e.getAttribute('data-rules-artifact')).join(' ')));
+    await report('filtr-artefakty');
     await p.locator('.rules-tabs .btn').nth(5).click();
     await report('czary');
-    await p.locator('[data-spell-filter="school-water"]').click();
-    await p.locator('[data-spell-filter="circle-3"]').click();
+    await p.locator('[data-filter="school-water"]').click();
+    await p.locator('[data-filter="circle-3"]').click();
     console.log(view, 'water, circle III:', await p.locator('[data-rules-spell]').evaluateAll((els) => els.map((e) => e.getAttribute('data-rules-spell')).join(' ')));
     await report('filtr');
     if (view === 'desktop') {
