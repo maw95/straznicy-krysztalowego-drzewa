@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Menu: tytuły kafelków (Nowa gra, Wczytaj grę, tryby, poziomy, mapy), „Twoje partie” i nagłówki wyborów są zapisane ozdobnym pismem. Na telefonie trzymanym pionowo kafelki pierwszej strony są niższe i mieszczą się w ramce.":
+    "Menu: the titles of the cards (New game, Load a game, modes, levels, maps), “Your games” and the headings of the choices are written in the ornate script. On a phone held upright the cards of the first page are lower and fit in their frame.",
   "Wybór frakcji: większe herby z nazwami pod spodem, a losową frakcję i losowego bohatera oznacza ozdobny złoty znak zapytania zamiast kostki. Panel po prawej pokazuje nazwę i opis frakcji, jej dowódców i pomocników oraz kartę tego, kogo wskażesz.":
     "Choosing a faction: bigger crests with their names below, and an ornate golden question mark instead of a die for a random faction or hero. The panel on the right shows the faction's name and description, its heroes and supports, and the card of the one you point at.",
   "Cele Kryształy do Drzewa i Przetrwanie: frakcję każdej drużyny można zostawić losowi. Cała drużyna dostaje tę samą, zawsze inną niż przeciwnicy.":
