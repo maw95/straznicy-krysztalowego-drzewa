@@ -28,6 +28,8 @@ register({
     "The Forest Swarm has a new crest: one golden mushroom on olive cloth. The Empire's windows are more yellow, the Everfrost's windows and tiles much lighter, and the Iron Clan has steel-grey gems and lighter cards.",
   "Areny bitew: przeszkody wszystkich frakcji dokładniej zakrywają pola, które blokują. Mury i inne przeszkody ustawione po skosie leżą teraz wzdłuż swoich pól, a niskie skały, wydmy i zaspy wypełniają całe pole.":
     "Battle arenas: the obstacles of every faction cover the hexes they block more exactly. Walls and other obstacles set on a slant now lie along their hexes, and low rocks, dunes and snowdrifts fill the whole hex.",
+  "Okładka jest teraz namalowana w jednym stylu: wszystkie postacie mają te same, widoczne pociągnięcia pędzla, trochę delikatniejsze niż na początku.":
+    "The cover is now painted in one style: every character has the same visible brushstrokes, a little softer than at first.",
   "Okładka: Pegaz ma dwa skrzydła, Nimfa nie trzyma już laski Elfa Druida, Gryf nie ma ciemnych kropek, a postacie Hordy są wyraźne, z porządnie namalowanymi rękami, futrem i zbroją.":
     "The cover: the Pegasus has two wings, the Nymph no longer holds the Elf Druid's staff, the Griffin has no dark specks, and the Horde is painted clearly, with proper hands, fur and armour.",
   "Ekran startowy i tło menu: w szerokim oknie okładka nie ucina już od góry Złotego i Czarnego Smoka.":

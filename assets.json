@@ -5407,9 +5407,10 @@
         "poprawka2_gryf": "asset_LLzWVbJyXMXsoNrQhfs6vpiN",
         "poprawka2_szaman_pajak": "asset_jewvvnmLGePjjG7jUj4BVHoc",
         "poprawka2_nietoperz": "asset_uDmBtd919P996jtRpDqX5wiq",
-        "poprawka2_ogr_wilkolak": "asset_iKH4kYtEUHP8v3zPmDe6cLUD"
+        "poprawka2_ogr_wilkolak": "asset_iKH4kYtEUHP8v3zPmDe6cLUD",
+        "jednolity_styl": "asset_xCjRFhrc1EtDCPZuhCTtyCvt"
       },
-      "poprawka": "27.12, uwagi autora: pegaz z dwoma skrzydłami, naturalna ręka nimfy bez laski, gryf bez kropek, postacie Hordy z wyraźnym rysunkiem. Sześć wycinków, GPT Image 2.5 Flare medium, 25 CU, wklejone maskami z miękkim brzegiem.",
+      "poprawka": "27.12, uwagi autora: pegaz z dwoma skrzydłami, naturalna ręka nimfy bez laski, gryf bez kropek, postacie Hordy z wyraźnym rysunkiem. Sześć wycinków, GPT Image 2.5 Flare medium, 25 CU, wklejone maskami z miękkim brzegiem. Potem całość przemalowana w jednym przebiegu (5 CU), bo wycinki miały nierówny styl; pegaz i ręka nimfy wklejone z poprzedniej wersji, nogi nietoperza poprawione ręcznie.",
       "narzedzie": "Scenario (plan płatny)",
       "model": "GPT Image 2.5 Flare (model_openai-gpt-image-2-5-flare), jakość medium",
       "data": "2026-12-27",

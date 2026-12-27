@@ -398,5 +398,7 @@ Wpisy autora z 17.11 (wieczór):
 
 **Wydatki 27.12 (uwagi autora do okładki: skrzydła pegaza, ręka nimfy, kropki na gryfie, rozmazana Horda):** GPT Image 2.5 Flare `medium`, sześć wycinków, 25 CU, bez powtórek. W prompcie o czysty rysunek działa: „the surfaces look melted: dripping edges, crumbs, blobs and specks. Remove all of that”.
 
+**Wydatki 27.12 (uwaga autora: okładka ma nierówny styl):** GPT Image 2.5 Flare `medium`, cała okładka przemalowana w jednym przebiegu, 5 CU. Nauka: wycinki przemalowane osobno z prośbą o „czysty rysunek” wychodzą za gładkie i nie pasują do reszty; styl wyrównuje dopiero jeden przebieg całego obrazu. Drugi obraz podany jako wzór stylu przenosi też swoje błędy (trzecie skrzydło, dłoń na lasce), więc wzorem powinien być obraz bez błędów.
+
 Kafle obiektów Hordy (12, GPT Image 2.5 Flare `low`, 2 CU): 24 CU, bez powtórek (agent Sonnet).
 Motyl Korzenny (karta, sprite, klipy lotu, ataku i śmierci; agent Sonnet): 43 CU, bez powtórek. Razem 18.12: 103 CU.
