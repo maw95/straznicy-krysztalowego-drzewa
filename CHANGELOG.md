@@ -7,6 +7,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 ## W przygotowaniu
 
 - Okna mają nowy pasek przewijania: złoty, z błękitnym kryształem, w ciemnym rowku. Widać go od razu, także na pergaminie.
+- Miejsca przy stole: tytuł ekranu jest teraz w ramce, na wstążce i ozdobnym pismem, jak na pozostałych stronach. Na telefonie każda strona nowej gry otwiera się od góry.
 - Królestwo Umarłych ma nową barwę: prawie czarny fiolet. Zmieniły się herb, karty, kafelki, wstążki, przyciski i tło okien.
 - Miejsca przy stole: przycisk „Ułatwienia” otwiera okienko, w którym każde ułatwienie włączasz osobno: więcej życia i ruchu, podpowiedzi albo osady prowadzone przez komputer. Przydadzą się dziecku i komuś, kto dopiero poznaje grę.
 - Miejsca przy stole: portrety bohaterów są tak duże jak herby i mają podpisane imiona, a panel po prawej pokazuje dowódców, których najmiesz w karczmie.

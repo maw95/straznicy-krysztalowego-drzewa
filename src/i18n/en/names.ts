@@ -73,7 +73,7 @@ register({
   'Puste miejsce garnizonu': 'Empty garrison slot', 'Zostaw w garnizonie': 'Leave in the garrison', 'W garnizonie': 'In the garrison', 'Potrzebne rozbudowane koszary.': 'Upgraded barracks needed.', 'Zablokowane do poziomu koszar 2.': 'Locked until barracks level 2.', 'Wymaga koszar poziomu 1.': 'Needs barracks level 1.', 'Wymaga koszar poziomu 2.': 'Needs barracks level 2.',
   'W tej grze jego wzniesienie wygrywa.': 'In this game raising it wins.', 'Znany': 'Known', 'Wykup (': 'Buy back (', 'Najmij (': 'Hire (', 'Skarbiec stoi: +': 'The treasury stands: +',
   'Siedlisko poziomu {0}': 'Dwelling of tier {0}', 'Najpierw: siedlisko poziomu {0}.': 'First: the dwelling of tier {0}.', 'Siedlisko poziomu': 'Dwelling of tier', 'Zbudowane': 'Built',
-  'Miejsca przy stole · {0}': 'Seats at the table · {0}', 'Twoje partie': 'Your games', 'Rozegrane': 'Played', 'Procent wygranych': 'Win percentage', 'Gdzie grasz?': 'Where do you play?',
+  'Twoje partie': 'Your games', 'Rozegrane': 'Played', 'Procent wygranych': 'Win percentage', 'Gdzie grasz?': 'Where do you play?',
   'Z innymi graczami, z rankingiem i zapisami na koncie.': 'With other players, with the ranking and saves on the account.', 'Zapisane gry': 'Saved games',
   'Ostatnia partia (autozapis)': 'Last game (autosave)', 'Dziecko': 'Child', 'Samouczek (podpowiedzi w pierwszej partii)': 'Tutorial (hints in the first game)', 'Magia': 'Magic', 'Przegrane': 'Losses',
   'Razem': 'Total', 'Rozegrane partie:': 'Games played:', 'Pobrane': 'Downloaded', 'Pobierz jeszcze raz': 'Download again', 'Twoje uwagi': 'Your remarks', 'Pobierz plik': 'Download the file',

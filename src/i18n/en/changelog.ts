@@ -6,6 +6,8 @@ import { register } from '../translate';
 register({
   "Okna mają nowy pasek przewijania: złoty, z błękitnym kryształem, w ciemnym rowku. Widać go od razu, także na pergaminie.":
     "Windows have a new scrollbar: golden, with a blue crystal, in a dark groove. It is easy to see, also on parchment.",
+  "Miejsca przy stole: tytuł ekranu jest teraz w ramce, na wstążce i ozdobnym pismem, jak na pozostałych stronach. Na telefonie każda strona nowej gry otwiera się od góry.":
+    "Seats at the table: the title of the screen is now inside the frame, on a ribbon and in ornate lettering, as on the other pages. On a phone every page of a new game opens at its top.",
   "Królestwo Umarłych ma nową barwę: prawie czarny fiolet. Zmieniły się herb, karty, kafelki, wstążki, przyciski i tło okien.":
     "The Kingdom of the Dead has a new colour: a violet that is almost black. The crest, cards, tiles, ribbons, buttons and window backgrounds have changed.",
   "Miejsca przy stole: przycisk „Ułatwienia” otwiera okienko, w którym każde ułatwienie włączasz osobno: więcej życia i ruchu, podpowiedzi albo osady prowadzone przez komputer. Przydadzą się dziecku i komuś, kto dopiero poznaje grę.":

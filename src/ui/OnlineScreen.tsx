@@ -456,7 +456,7 @@ function RoomLobby({ session, room, me, online }: { session: OnlineSession; room
             </label>
           </Tip>
         )}
-        <div className="lbl" style={{ marginTop: 6 }}>Miejsca przy stole</div>
+        <div className="section-title" style={{ marginTop: 6 }}>Miejsca przy stole</div>
         {room.seats.map((s, i) => {
           const mine = s.player?.id === me.id;
           const edit = owner && !locked;

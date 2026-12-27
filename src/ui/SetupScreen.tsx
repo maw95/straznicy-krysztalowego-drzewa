@@ -10,7 +10,7 @@ import { saveMap, type StoredMap } from './playerMapStore';
 import { basesOf, PLAYER_MAP_ID } from '../engine/customMaps';
 import { sizeOfMap, trialSides, withPlayerMap, type PlayerMap } from '../engine/playerMaps';
 import { createGame } from '../engine/game';
-import { useMemo, useRef, useState } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { FACTION_HEROES, FACTION_NAMES, heroPool, MAP_SIZE_ORDER, MAX_PVP_PLAYERS, SECRET_HEROES, UNITS, type FactionId, type MapSize } from '../engine/data';
 import { FACTION_PACKS } from '../engine/factions';
 import { COMMANDERS } from '../engine/realm';
@@ -68,6 +68,7 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
   /** The Expedition run in progress (it keeps itself between battles; "Wczytaj grę" only leads back to it). */
   const expeditionRun = useMemo(() => { const r = readRun(); return r && !r.lost ? r : null; }, []);
   const fileRef = useRef<HTMLInputElement>(null);
+  const screenRef = useRef<HTMLDivElement>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   /** The map open in the map editor. */
   const [editing, setEditing] = useState<StoredMap | null>(null);
@@ -87,6 +88,13 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
   // The shuffle seed is no longer a menu choice: every game gets a fresh random one.
   const [seed] = useState(() => Math.floor(Math.random() * 1e6));
   const [step, setStepNow] = useState<Step>(start ?? 'home');
+  // A new page starts at its title, also when the last one was scrolled down to its "Dalej" (phones).
+  useLayoutEffect(() => {
+    if (!screenRef.current) return;
+    screenRef.current.scrollTop = 0;
+    // On a phone the whole document scrolls, not the screen (jsdom has no scrollIntoView).
+    screenRef.current.scrollIntoView?.({ block: 'start' });
+  }, [step]);
   /** A change of the menu's page cross-fades. */
   const setStep = (s: Step) => withTransition(() => setStepNow(s));
   /** What the first page was clicked for: a new game or a saved one (both then ask where to play). */
@@ -408,10 +416,8 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
     );
   }
 
-  const stepName = step === 'table' ? `Miejsca przy stole${digital ? '' : ' · wersja planszowa'}` : '';
-
   return (
-    <div className="screen slate screen-enter setup-screen" data-step={step} style={{ alignItems: 'center', paddingTop: 16, gap: 18 }}>
+    <div ref={screenRef} className="screen slate screen-enter setup-screen" data-step={step} style={{ alignItems: 'center', paddingTop: 16, gap: 18 }}>
       <div style={{ position: 'absolute', inset: 0, overflow: 'hidden' }}>
         {/* The box cover: the Tree in the middle, Przymierze on the left, the Horde on the right. */}
         <img src={cover} alt="" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 38%', opacity: 0.42 }} />
@@ -421,12 +427,11 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
           <Logo style={{ height: step === 'home' ? 'clamp(90px, 15vh, 150px)' : 'clamp(60px, 10vh, 100px)' }} />
         </h1>
         {step !== 'table' && menuLinks}
-        {stepName && <div style={{ fontSize: 16, color: '#F3D27A', marginTop: 2, letterSpacing: '0.04em' }}>{stepName}</div>}
       </div>
 
       {step === 'home' && (
         <div className="main-row setup-row" style={{ position: 'relative', width: '100%', maxWidth: 1100 }}>
-          <Frame crest className="grow" innerClass="slate scroll" innerStyle={{ padding: '20px 26px', display: 'flex', flexDirection: 'column', gap: 18 }}>
+          <Frame crest className="grow" innerClass="slate scroll" innerStyle={{ padding: '17px 26px', display: 'flex', flexDirection: 'column', gap: 18 }}>
             <div className="home-big" data-wizard-page="home">
               <button className="opt-card home-card" data-new-game onClick={() => { setIntent('new'); setDigitalState(true); setLastTable(null); setStep('mode'); }}>
                 <span className="opt-card-img"><img src={asset('ikony/menu/nowa_gra.webp')} alt="" /></span>
@@ -629,6 +634,8 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
       {step === 'table' && (
         <div className="main-row setup-row" style={{ position: 'relative', width: '100%', maxWidth: 1400 }}>
           <Frame crest className="grow" innerClass="slate scroll" innerStyle={{ padding: '20px 26px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+            <Ribbon style={{ width: 'min(520px, 90vw)', alignSelf: 'center' }}>Miejsca przy stole</Ribbon>
+            {!digital && <div style={{ fontSize: 14, color: 'var(--muted)', textAlign: 'center', marginTop: -6 }}>Wersja planszowa</div>}
             {roleGoal ? (
               <div className="role-columns" data-role-columns>
                 {(['dawn', 'horde'] as const).map((side) => (
