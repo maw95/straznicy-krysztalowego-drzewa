@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Tytuł wybranego scenariusza, w potyczce i w kampanii, jest zapisany ozdobnym pismem.
 - Ekran tytułowy: hasło jest zapisane ozdobnym pismem, przycisk Start ma granatowe tło, złotą ramę i kryształy po bokach, w barwach logo, a zbędny opis pod przyciskiem zniknął.
 - Nowa ikona gry w karcie przeglądarki i na ekranie telefonu lub komputera: sam błękitny kryształ w złotej oprawie zamiast całego logo, czytelny także w małym rozmiarze.
 - Mapa: drogę przebytą w tej rundzie pokazuje wyraźna czerwona linia przerywana ze strzałką, jak na mapie skarbów. Widać trasy wszystkich twoich bohaterów, linia nie znika po bitwie ani po zmianie bohatera, a cofnięty krok znika z niej.

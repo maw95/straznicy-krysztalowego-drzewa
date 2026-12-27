@@ -1538,7 +1538,7 @@ img[src*='_walls']:not(.settlement-pic) { object-fit: cover !important; border-r
 .scenario-table tr:hover td { background: rgba(243, 200, 66, 0.08); }
 .scenario-table tr.on td { background: rgba(243, 200, 66, 0.2); color: #FFF1C8; }
 .scenario-card { padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.scenario-title { font-size: 22px; font-weight: 700; color: #F3D27A; text-align: center; }
+.scenario-title { font-family: var(--title); font-size: 22px; font-weight: 400; color: #F3D27A; text-align: center; }
 .scenario-story { font-style: italic; color: #E9DCC0; margin: 0; }
 .scenario-card p { margin: 0; }
 .scenario-facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; margin: 0; font-size: 15px; }

@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Tytuł wybranego scenariusza, w potyczce i w kampanii, jest zapisany ozdobnym pismem.":
+    "The title of the chosen scenario, in a skirmish and in a campaign, is written in the ornate script.",
   "Ekran tytułowy: hasło jest zapisane ozdobnym pismem, przycisk Start ma granatowe tło, złotą ramę i kryształy po bokach, w barwach logo, a zbędny opis pod przyciskiem zniknął.":
     "Title screen: the motto is written in the ornate script, the Start button has a dark blue ground, a golden frame and crystals at its sides, in the colours of the logo, and the needless description under the button is gone.",
   "Nowa ikona gry w karcie przeglądarki i na ekranie telefonu lub komputera: sam błękitny kryształ w złotej oprawie zamiast całego logo, czytelny także w małym rozmiarze.":
