@@ -6,6 +6,8 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Okno awansu mieści się na telefonie: trzy karty umiejętności widać obok siebie bez przewijania, a zasady zdobywania doświadczenia otwiera przycisk „?”. Dymek samouczka nie wychodzi już poza ekran. Przy grze na jednym urządzeniu wybór umiejętności i skarbu czeka, aż następny gracz potwierdzi, że to on patrzy.
+
 ## 3.14.0 — 2026-12-26
 
 - Ważka Łowczyni i Cesarska Cykada w bezruchu stoją na ziemi, a ruszając się wzbijają się, lecą i lądują, jak inne latające. (`e8eba153`)

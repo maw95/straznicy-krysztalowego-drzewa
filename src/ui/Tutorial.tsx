@@ -182,10 +182,9 @@ export function Tutorial({ state, active }: { state: GameState; active: boolean 
   return (
     <div
       key={tip.id}
-      className="plate parch"
+      className="plate parch tip-bubble"
       role="dialog"
       aria-label={tip.title}
-      style={{ position: 'fixed', left: '50%', bottom: 110, transform: 'translateX(-50%)', zIndex: 45, width: 'min(520px, 92vw)', padding: '12px 16px', animation: 'pop-in 0.3s ease-out both', boxShadow: '0 0 0 2px #9EE4FF, 0 12px 30px rgba(0,0,0,0.6)' }}
     >
       <div style={{ fontWeight: 800, fontSize: 19, marginBottom: 4 }}>{tip.title}</div>
       <div style={{ fontSize: 16, lineHeight: 1.35 }}><StatText text={typeof tip.text === 'function' ? tip.text(state) : tip.text} /></div>

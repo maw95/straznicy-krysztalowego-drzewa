@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  'Okno awansu mieści się na telefonie: trzy karty umiejętności widać obok siebie bez przewijania, a zasady zdobywania doświadczenia otwiera przycisk „?”. Dymek samouczka nie wychodzi już poza ekran. Przy grze na jednym urządzeniu wybór umiejętności i skarbu czeka, aż następny gracz potwierdzi, że to on patrzy.':
+    'The level-up window fits a phone: the three skill cards lie side by side with no scrolling, and the rules of gaining experience open under the “?” button. A tutorial tip no longer runs off the screen. When playing on one device, the choice of a skill or a treasure waits until the next player confirms they are the one looking.',
   "Ważka Łowczyni i Cesarska Cykada w bezruchu stoją na ziemi, a ruszając się wzbijają się, lecą i lądują, jak inne latające.": "The Dragonfly Huntress and the Imperial Cicada now rest on the ground, and take off, fly and land when they move, like other flyers.",
   "Rada Osady ma nowy wygląd: budynki w malowanych medalionach ze znaczkiem stanu (ptaszek, młotek, strzałka, sakiewka, kłódka, krzyżyk) i w ozdobnych ramkach, których kolor nadal mówi, co można zrobić. Cena w trzech surowcach mieści się w jednej linii.": "The Town Council has a new look: buildings in painted medallions with a state badge (tick, hammer, arrow, purse, padlock, cross) and in ornate frames whose colour still says what you can do. A price in three resources fits in one line.",
   "Nowe dźwięki: śmierć Kaliny Cichej Cięciwy i Kapitana Zgrzyta oraz atak Behemota Zagłady i Wiwerny Cienia.": "New sounds: the deaths of Kalina Quietstring and Captain Gnash, and the attacks of the Doom Behemoth and the Shadow Wyvern.",

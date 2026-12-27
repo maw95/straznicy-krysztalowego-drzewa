@@ -1150,8 +1150,8 @@ export function App() {
         <Handoff state={game} playerId={actor.playerId} note={raceOf(game, actor.faction) === 'sands' ? `Pozostali gracze, odwróćcie wzrok. Na ekranie pojawi się ustawianie mirażów i zakopanej Królowej: ${FACTION_NAMES[raceOf(game, actor.faction)]}.` : `Pozostali gracze, odwróćcie wzrok. Na ekranie pojawi się ustawianie ukrytych Sideł: ${FACTION_NAMES[raceOf(game, actor.faction)]}.`} onConfirm={() => setTrapsUncovered(actor.faction)} />
       )}
 
-      <TreasureDialog hero={humanTurn && !held && !reportPending && game.phase === 'adventure' && !steps.length && !activeHero(game)?.offer ? activeHero(game) : null} onChoose={(kind) => dispatch({ type: 'chooseTreasure', kind })} />
-      <SkillDialog hero={humanTurn && !held && !reportPending && game.phase === 'adventure' && !steps.length ? activeHero(game) : null} earned={game.log.flatMap((e) => (e.event?.type === 'xp' && e.event.heroId === activeHero(game)?.id ? [`+${e.event.amount} PD (${e.event.reason})`] : [])).slice(-4)} onChoose={(skill) => dispatch({ type: 'chooseSkill', skill })} />
+      <TreasureDialog hero={humanTurn && !needsHandoff && !held && !reportPending && game.phase === 'adventure' && !steps.length && !activeHero(game)?.offer ? activeHero(game) : null} onChoose={(kind) => dispatch({ type: 'chooseTreasure', kind })} />
+      <SkillDialog hero={humanTurn && !needsHandoff && !held && !reportPending && game.phase === 'adventure' && !steps.length ? activeHero(game) : null} earned={game.log.flatMap((e) => (e.event?.type === 'xp' && e.event.heroId === activeHero(game)?.id ? [`+${e.event.amount} PD (${e.event.reason})`] : [])).slice(-4)} onChoose={(skill) => dispatch({ type: 'chooseSkill', skill })} />
       {hintNow && (
         <div className="plate parch" role="status" style={{ position: 'fixed', top: 12, left: '50%', transform: 'translateX(-50%)', zIndex: 50, padding: '8px 16px', fontSize: 18, maxWidth: 'min(640px, 92vw)', cursor: 'pointer' }} onClick={() => setHint(null)}>
           💡 <StatText text={hintNow.text} />

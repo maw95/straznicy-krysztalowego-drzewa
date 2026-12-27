@@ -138,23 +138,30 @@ export function FoundTreasure({ kind, open, onClose }: { kind: ItemKind | null; 
 
 /** A hero reached a level: three skills to choose from. */
 export function SkillDialog({ hero, onChoose, earned = [] }: { hero: HeroState | null; onChoose: (skill: SkillId) => void; /** The latest experience this hero earned, newest last ("+2 PD: wygrana walka z bohaterem"): the answer to "why did I level up?". */ earned?: string[] }) {
+  // The rules of experience are long: they open under the "?" so the cards stay on the screen, also on a phone.
+  const [why, setWhy] = useState(false);
   return (
     <Modal open={Boolean(hero?.offer?.length)}>
       {hero?.offer && (
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, maxWidth: 'min(720px, 94vw)' }}>
+        <div className="skill-dialog">
           <Ribbon style={{ width: 'min(420px, 90vw)' }}>Poziom {levelOf(hero)}: wybierz umiejętność</Ribbon>
-          <div style={{ fontSize: 18 }}>{UNITS[hero.id].name}</div>
-          <XpBar hero={hero} />
-          <div style={{ fontSize: 15, maxWidth: 560, textAlign: 'center', lineHeight: 1.35 }} data-xp-why>
-            Awans za doświadczenie (PD). {earned.length > 0 ? <>Ostatnio: <b>{earned.join('; ')}</b>. </> : null}
-            PD dają: wygrana walka tyle, ile siły mieli pokonani (dwa słabe stwory ok. +2, strażnik z eskortą ok. +3, boss +4 i więcej), przegrana walka, którą bohater przeżył, +{GROWTH.xp.lost}, każdy znaleziony skarb +{GROWTH.xp.treasure}, kapliczka +2.
+          <div className="skill-dialog-hero">
+            <b>{UNITS[hero.id].name}</b>
+            <XpBar hero={hero} />
+            <button className="btn plate parch skill-dialog-why" data-xp-why-open aria-expanded={why} aria-label="Skąd się bierze doświadczenie?" title="Skąd się bierze doświadczenie?" onClick={() => setWhy(!why)}>?</button>
           </div>
-          <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', justifyContent: 'center' }}>
+          {why && (
+            <div className="skill-dialog-rules" data-xp-why>
+              {earned.length > 0 ? <>Ostatnio: <b>{earned.join('; ')}</b>. </> : null}
+              PD dają: wygrana walka tyle, ile siły mieli pokonani (dwa słabe stwory ok. +2, strażnik z eskortą ok. +3, boss +4 i więcej), przegrana walka, którą bohater przeżył, +{GROWTH.xp.lost}, każdy znaleziony skarb +{GROWTH.xp.treasure}, kapliczka +2.
+            </div>
+          )}
+          <div className="skill-dialog-cards">
             {hero.offer.map((s) => (
               <SkillCard key={s} faction={raceOfHero(hero.id)} skill={s} rank={skillRank(hero, s) + 1} raise={skillRank(hero, s) > 0} onChoose={onChoose} />
             ))}
           </div>
-          <div style={{ fontSize: 14, color: 'var(--muted)' }}>Umiejętność zostaje bohaterowi do końca gry.</div>
+          <div className="skill-dialog-note">Umiejętność zostaje bohaterowi do końca gry.</div>
         </div>
       )}
     </Modal>

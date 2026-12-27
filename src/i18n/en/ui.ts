@@ -818,7 +818,7 @@ register({
   "Włącz muzykę": "Turn the music on",
   "Wycisz muzykę": "Mute the music",
   ": wybierz umiejętność": ": choose a skill",
-  "Awans za doświadczenie (PD).": "A promotion for experience (XP).",
+  "Skąd się bierze doświadczenie?": "Where does experience come from?",
   "PD dają: pokonany strażnik +": "XP is given by: a defeated guardian +",
   ", przegrana walka, którą bohater przeżył, +": ", a lost fight the hero survived +",
   ", każdy znaleziony skarb +": ", every treasure found +",

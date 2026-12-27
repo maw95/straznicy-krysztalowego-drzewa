@@ -40,6 +40,27 @@
   .overlay .rib { max-width: calc(100% - 90px); align-self: center; margin-left: auto; margin-right: auto; }
   .zoom-btn { width: 38px !important; height: 38px !important; }
 
+  /* The level-up window: three cards side by side, the medal beside the name, everything in sight without scrolling. */
+  .skill-dialog { gap: 6px; max-width: none; width: calc(100vw - 12px); }
+  .skill-dialog-hero { gap: 10px; font-size: 15px; flex-wrap: nowrap; }
+  .skill-dialog-hero .xpbar { min-width: 230px; }
+  .skill-dialog-hero .xpbar-level, .skill-dialog-hero .xpbar-level img { width: 34px; height: 34px; }
+  .skill-dialog-hero .xpbar-text { font-size: 13px; }
+  .skill-dialog-why { min-width: 38px; }
+  .skill-dialog-rules { font-size: 13px; line-height: 1.25; max-width: 96%; }
+  .skill-dialog-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 230px)); gap: 10px; width: 100%; }
+  .skill-dialog .skill-card { width: auto !important; display: grid; grid-template-columns: 48px minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; column-gap: 8px; row-gap: 3px; align-items: center; padding: 8px 9px; border-radius: 10px; }
+  .skill-dialog .skill-card-art { grid-row: 1 / span 2; padding: 0; }
+  .skill-dialog .skill-card-art img { width: 48px; height: 48px; }
+  .skill-dialog .skill-card-name { grid-column: 2; font-size: 16px; text-align: left; }
+  .skill-dialog .skill-card-raise { grid-column: 2; font-size: 12px; text-align: left; }
+  .skill-dialog .skill-card-text { grid-column: 1 / -1; grid-row: 3; align-self: start; font-size: 14px; line-height: 1.25; min-height: 0; }
+  .skill-dialog .skill-card-pick { grid-column: 1 / -1; grid-row: 4; justify-self: center; margin-top: 2px; font-size: 14px; }
+  .skill-dialog-note { display: none; }
+
+  /* A tip lies low and small: the map stays in sight above it. */
+  .tip-bubble { bottom: 50px; max-height: calc(100dvh - 60px); padding: 7px 12px; width: min(480px, 92vw); }
+
   /* The menus: a card is a row (picture, name, text), two cards side by side. */
   .screen.setup-screen { padding: 8px 10px 10px !important; }
   .setup-screen .gf > .gi { padding: 8px 12px 10px !important; gap: 8px !important; }
