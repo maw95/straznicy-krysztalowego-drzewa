@@ -122,7 +122,7 @@ const TITLES: Record<Page, string> = {
 /** A big choice: a picture, a name and a sentence. */
 function Card({ img, title, text, on, onClick, disabled, wide, badge, note, recommended }: { recommended?: boolean; img: React.ReactNode; title: string; badge?: string; text: string; on?: boolean; onClick: () => void; disabled?: boolean; wide?: boolean; /** A short warning under the text (a goal that is uneven for some tables). */ note?: string }) {
   return (
-    <button className={`opt-card ${on ? 'on' : ''} ${wide ? 'wide' : ''}`} aria-pressed={on} disabled={disabled} onClick={onClick}>
+    <button className={`opt-card ${on ? 'on' : ''} ${wide ? 'wide' : ''} ${recommended ? 'recommended' : ''}`} aria-pressed={on} disabled={disabled} onClick={onClick}>
       {badge && <span className="opt-card-badge" aria-hidden="true">{badge}</span>}
       <span className="opt-card-img">{img}</span>
       <span className="opt-card-title">{title}</span>
@@ -226,6 +226,8 @@ export function NewGameWizard({ online, onBack, onFinish, links, initial, mode: 
   const shapeNow = d.digital && d.tier !== 'adventure' ? d.shape : 'triangle';
   const blockAt = (o: ObjectiveId, size: MapSize = d.mapSize) => (d.digital && d.mode !== 'arena' && !ownMap(d) ? optionBlock({ objective: o, size, shape: shapeNow }, true) : null);
   const hardBlock = (o: ObjectiveId, size: MapSize = d.mapSize) => { const b = blockAt(o, size); return Boolean(b && !b.players && d.tier !== 'custom'); };
+  /** The level's recommended goal, unless this map or table rules it out; it stands first on the page. */
+  const isRecommended = (o: ObjectiveId) => !hardBlock(o) && !blockAt(o) && RECOMMENDED_GOAL[d.tier] === o;
   const sizeOk = (o: ObjectiveId, size: MapSize) => !hardBlock(o, size);
   /** The fuller levels pick the map before the goal, so no size is blocked on the map page: the goal page greys the goals the size cannot take. */
   const goalAfterMap = d.digital && d.tier !== 'adventure' && d.mode !== 'arena';
@@ -322,8 +324,8 @@ export function NewGameWizard({ online, onBack, onFinish, links, initial, mode: 
       {page === 'objective' && (
         <>
           <div className="opt-grid" data-wizard-page="objective">
-            {(['crystals', 'control', 'survival', 'boss', 'artifact', 'conquest', 'relic'] as const).filter((o) => (o !== 'conquest' || ['economy', 'realm', 'empire'].includes(d.tier)) && (o !== 'relic' || d.tier === 'empire')).map((o) => (
-              <Card key={o} recommended={!hardBlock(o) && !blockAt(o) && RECOMMENDED_GOAL[d.tier] === o} disabled={hardBlock(o)} on={picked.objective && d.objective === o} title={OBJECTIVES[o].name} text={hardBlock(o) ? 'Niedostępny na tej mapie.' : OBJECTIVES[o].summary} note={!hardBlock(o) && blockAt(o) ? (d.tier === 'custom' ? 'nierówny na tej mapie' : playersNote(blockAt(o)!)) : undefined} img={pic(asset(OBJECTIVE_ICON[o]))} onClick={() => (d.mode === 'coop' && o === 'boss' ? patch({ objective: o }) : choose({ objective: o }))} />
+            {(['crystals', 'control', 'survival', 'boss', 'artifact', 'conquest', 'relic'] as const).filter((o) => (o !== 'conquest' || ['economy', 'realm', 'empire'].includes(d.tier)) && (o !== 'relic' || d.tier === 'empire')).sort((a, b) => Number(isRecommended(b)) - Number(isRecommended(a))).map((o) => (
+              <Card key={o} recommended={isRecommended(o)} disabled={hardBlock(o)} on={picked.objective && d.objective === o} title={OBJECTIVES[o].name} text={hardBlock(o) ? 'Niedostępny na tej mapie.' : OBJECTIVES[o].summary} note={!hardBlock(o) && blockAt(o) ? (d.tier === 'custom' ? 'nierówny na tej mapie' : playersNote(blockAt(o)!)) : undefined} img={pic(asset(OBJECTIVE_ICON[o]))} onClick={() => (d.mode === 'coop' && o === 'boss' ? patch({ objective: o }) : choose({ objective: o }))} />
             ))}
           </div>
           {d.mode === 'coop' && d.objective === 'boss' && (

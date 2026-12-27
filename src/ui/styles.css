@@ -2048,7 +2048,13 @@ html[lang='en'] .lore-quote::before { content: '“'; }
 .lore-quote.on-dark { max-width: 340px; margin: 10px auto 0; text-align: center; font-size: 18px; color: #F6E6BD; text-shadow: 0 1px 3px #000, 0 0 8px #000; }
 
 /* The Chronicle (ChronicleDialog.tsx): a list on the left, the chosen entry on the right; one at a time on a narrow screen. */
-.chron-count { margin-left: 7px; padding: 0 7px; border-radius: 10px; background: #8C1D22; color: #FFF1CF; font-size: 0.85em; }
+.chron-count {
+  flex: none; display: inline-grid; place-items: center; width: 26px; height: 26px; margin-left: 7px; box-sizing: border-box; border-radius: 50%;
+  background: radial-gradient(circle at 40% 30%, #B8343A, #7A151B 75%); box-shadow: inset 0 0 0 1.5px #E3B54A, 0 1px 3px rgba(0, 0, 0, 0.6);
+  color: #FFF1CF; font: 400 15px/1 var(--title); -webkit-text-stroke: 0.03em currentColor;
+}
+.chron-count.wide { font-size: 11px; }
+.chron-count > span { display: block; line-height: 1; }
 .chron-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .chron-tabs .btn { position: relative; padding: 5px 16px; font-size: 18px; }
 .chron-tabs .btn.on { box-shadow: 0 0 0 3px #F3D27A; }
@@ -2130,7 +2136,16 @@ html[lang='en'] .lore-quote::before { content: '“'; }
 
 /* "Start here": the training's place on the menu of a player who has not finished a game yet. */
 .opt-card.start-here { box-shadow: inset 0 0 0 2px #F3D27A, 0 0 16px rgba(243, 210, 122, 0.55); }
-.opt-card-start { padding: 2px 12px; border-radius: 10px; background: #2E7D4F; color: #FFF6DC; font-size: 14px; font-weight: 800; }
+/* A small golden plaque with a diamond at each end: "Zacznij tutaj" and "Polecane". */
+.opt-card-start {
+  display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 5px; border: 1px solid #5A3A0C;
+  background: linear-gradient(180deg, #FFEBAA, #E3B54A 55%, #B98528); box-shadow: inset 0 0 0 1px rgba(255, 248, 214, 0.65), 0 2px 5px rgba(0, 0, 0, 0.5);
+  color: #2A1804; font: 400 14px/1.3 var(--title); -webkit-text-stroke: 0.03em currentColor; white-space: nowrap;
+}
+.opt-card-start::before, .opt-card-start::after { content: ''; flex: none; width: 6px; height: 6px; background: #8C1D22; box-shadow: 0 0 0 1px #5A3A0C; transform: rotate(45deg); }
+/* The recommended goal: a warmer card with a golden rim (a chosen card keeps the blue one). */
+.opt-card.recommended { background: linear-gradient(180deg, rgba(134, 98, 34, 0.72), rgba(58, 40, 14, 0.8)); }
+.opt-card.recommended:not(.on) { box-shadow: inset 0 0 0 2px #F3D27A, 0 0 0 2px #1E1204, 0 0 18px rgba(243, 210, 122, 0.5); }
 
 /* Once, on a touch screen: how to see what a thing is. */
 .touch-hint { position: fixed; z-index: 60; left: 50%; top: 12px; transform: translateX(-50%); max-width: min(460px, 88vw); padding: 8px 16px; border: 2px solid #8E6214; border-radius: 12px; font: inherit; font-size: 16px; line-height: 1.3; text-align: center; cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6); }
@@ -2157,7 +2172,7 @@ html[lang='en'] .lore-quote::before { content: '“'; }
   .setup-screen .opt-grid .opt-card:not(.home-card) { padding: 8px 12px 10px; gap: 3px; }
   .setup-screen .opt-grid .opt-card:not(.home-card) .opt-card-img { height: 76px; }
   .setup-screen .opt-grid.compact .opt-card .opt-card-img { height: 60px; }
-  .setup-screen .opt-grid .opt-card-start { font-size: 12px; padding: 0 10px; }
+  .setup-screen .opt-grid .opt-card-start { font-size: 13px; padding: 1px 10px; }
   .setup-screen .opt-grid .opt-card-title { font-size: 21px; line-height: 1.1; }
   .setup-screen .opt-grid .opt-card-text { font-size: 14px; line-height: 1.25; }
 }

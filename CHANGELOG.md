@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Menu główne: liczba nowości przy Kronice stoi w okrągłym znaczku, dokładnie na jego środku. Polecany cel gry jest teraz pierwszy na liście, ma cieplejsze tło ze złotą poświatą i złotą plakietkę „Polecane” napisaną ozdobnym pismem.
 - Miejsca przy stole (cele „Kryształy do Drzewa” i „Przetrwanie”): każda drużyna ma teraz własną ramkę z tłem i herbem w barwach wybranej frakcji, więc obie kolumny nie zlewają się już w jedną tabelę.
 - Portrety i karty dowódców Hordy (Wódz Gniewosz, Kapitan Zgrzyt, Szaman Morok) mają teraz ciemniejsze, ogniste barwy, takie same jak bohaterowie i pomocnicy tej frakcji.
 - Karta Ogra Żelaznej Pięści: obrazek jest lekko oddalony i przesunięty, więc głowa ogra nie dotyka już górnej krawędzi.

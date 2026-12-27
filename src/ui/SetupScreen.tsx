@@ -28,6 +28,7 @@ import { autoFullscreen, fullscreenSupported, setAutoFullscreen } from './fullsc
 import { withTransition } from './motion';
 import { details } from './details';
 import { DifficultyLine, DifficultyPicker } from './DifficultyPicker';
+import { inkShift } from './growthUi';
 import { CrossIcon, defaultHeroes, FactionDetails, FactionPanel, FactionPicks, HelpDialog, helpsOf, HeroPicks, drawRoles, openFactions, RandomIcon, resolveRandomSeats, ROLE_NAMES, SEAT_TINT, SeatPart, supportsOf, UnitLook, Tip, TIPS, type SeatDraft, tableBotLevel } from './setupShared';
 import { NewGameWizard } from './NewGameWizard';
 import { deleteNamedSave, listNamedSaves, type NamedSave } from './saves';
@@ -347,7 +348,7 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
       <button className="btn plate parch" style={{ padding: '6px 14px', fontSize: 16 }} onClick={onIntro}>Wprowadzenie</button>
       <GameButton icon="pioro" small onClick={onNovel} data-novel-open>Powieść</GameButton>
       <GameButton icon="dziennik" small onClick={onChronicle} data-chronicle-open title={chronicleNews ? `Nowe wpisy: ${chronicleNews}` : 'Ludy, postacie i miejsca, które już znasz'}>
-        <span>Kronika</span>{chronicleNews > 0 && <b className="chron-count">{chronicleNews}</b>}
+        <span>Kronika</span>{chronicleNews > 0 && <b className={`chron-count ${chronicleNews > 9 ? 'wide' : ''}`}><span style={{ transform: `translateY(${inkShift(chronicleNews).toFixed(3)}em)` }}>{chronicleNews}</span></b>}
       </GameButton>
       <button className="btn plate parch btn-testers" style={{ padding: '6px 14px', fontSize: 16 }} onClick={onTesters} title="Informacje dla testerów, statystyki i uwagi dla twórcy">Dla testerów</button>
     </div>
