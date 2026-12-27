@@ -90,7 +90,7 @@ if (want('2')) {
         const before = await mycelium(p);
         await ability.first().click();
         await p.waitForTimeout(300);
-        const lit = p.locator('polygon[data-cell][fill^="rgba(200,100,40"]');
+        const lit = p.locator('polygon[data-cell][data-lit]');
         console.log('Rozsiew: lit cells', await lit.count());
         await p.screenshot({ path: `.tmp/roj-rozsiew-${view}.png` });
         await lit.last().dispatchEvent('click');

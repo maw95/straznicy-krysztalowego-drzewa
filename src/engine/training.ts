@@ -261,7 +261,7 @@ const PRZYGODA: Training = {
     {
       id: 'ustawienie',
       title: 'Ustawienie wojska',
-      text: 'Teraz ustaw wojsko: kliknij jednostkę, a potem złote pole w swoich kolumnach startowych. Gdy będziesz gotowy, kliknij „Gotowe — do bitwy”.',
+      text: 'Teraz ustaw wojsko: kliknij jednostkę, a potem pole w złotej obwódce (twoje kolumny startowe). Gdy będziesz gotowy, kliknij „Gotowe — do bitwy”.',
       allow: (a) => ['deployUnits', 'pickMirages'].includes(a.type),
       done: (s) => !inBattle(s, ['deploy']),
     },

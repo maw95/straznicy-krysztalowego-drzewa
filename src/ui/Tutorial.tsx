@@ -132,7 +132,7 @@ const TIPS: Tip[] = [
   {
     id: 'battle',
     title: 'Bitwa',
-    text: 'Jednostki działają po kolei od najszybszej. Aktywna ma niebieską poświatę: kliknij podświetlone pole, by się ruszyć, a wroga z czerwoną obwódką, by zaatakować. Najechanie na wroga pokaże przewidywane obrażenia. Klawisz T pokazuje, gdzie dosięgną Cię wrogowie.',
+    text: 'Jednostki działają po kolei od najszybszej. Aktywna ma niebieską poświatę: kliknij podświetlone pole, by się ruszyć, a wroga z rdzawą obwódką, by zaatakować. Najechanie na wroga pokaże przewidywane obrażenia. Klawisz T pokazuje, gdzie dosięgną Cię wrogowie.',
     when: (s) => s.phase === 'battle' && s.battle?.stage === 'fight',
   },
   {

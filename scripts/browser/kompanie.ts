@@ -71,7 +71,7 @@ try {
   await p2.locator('[data-trap-mode]').waitFor({ timeout: 10000 });
   console.log('trap button:', (await p2.locator('[data-trap-mode]').innerText()).replace(/\s+/g, ' '));
   await p2.locator('[data-trap-mode]').click();
-  const zone = p2.locator('polygon[data-cell]').filter({ has: p2.locator('xpath=self::*[starts-with(@fill, "rgba(200,100,40")]') });
+  const zone = p2.locator('polygon[data-cell][data-lit]');
   const n = await zone.count();
   console.log('cells of the trap zone lit:', n);
   for (let i = 0; i < 2 && n > 4; i++) await zone.nth(i * 3).click({ force: true });
@@ -117,7 +117,7 @@ try {
   await p4.getByRole('button', { name: /pokaż turę/ }).click();
   await p4.locator('[data-trap-mode]').waitFor({ timeout: 10000 });
   await p4.locator('[data-trap-mode]').click();
-  const zone = p4.locator('polygon[data-cell]').filter({ has: p4.locator('xpath=self::*[starts-with(@fill, "rgba(200,100,40")]') });
+  const zone = p4.locator('polygon[data-cell][data-lit]');
   for (let i = 0; i < 2; i++) await zone.nth(i * 3).click({ force: true });
   await p4.getByRole('button', { name: /Gotowe/ }).click();
   await p4.waitForTimeout(1500);

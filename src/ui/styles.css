@@ -586,15 +586,6 @@ input[type='range'] { accent-color: #c99a3c; }
 /* Walked path this turn */
 /* The border of a lit area of the arena (arenaGrid.tsx) breathes a little. */
 /* The way walked this round: red dashes of a treasure map in a cream edge, flowing towards the hero. */
-@keyframes trail-flow { to { stroke-dashoffset: calc(-1 * (var(--dash) + var(--gap))); } }
-.trail path:not(.trail-tip) { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: var(--dash) var(--gap); animation: trail-flow 1.6s linear infinite; }
-.trail .trail-shade { stroke: rgba(30, 14, 4, 0.55); stroke-width: calc(var(--thick) * 2.5); }
-.trail .trail-edge { stroke: #FFF1CC; stroke-width: calc(var(--thick) * 1.75); }
-.trail .trail-dash { stroke: #B4231A; stroke-width: var(--thick); }
-.trail-tip { fill: #B4231A; stroke: #FFF1CC; stroke-width: 0.2; stroke-linejoin: round; filter: drop-shadow(0 0 0.12px rgba(30, 14, 4, 0.9)); }
-.trail-start { fill: #B4231A; stroke: #FFF1CC; stroke-width: calc(var(--thick) * 0.5); }
-.trail-other { opacity: 0.55; }
-@media (prefers-reduced-motion: reduce) { .trail path:not(.trail-tip) { animation: none; } }
 
 /* Ability seal bursting over a unit */
 @keyframes seal-burst { 0% { transform: translate(-50%, -50%) scale(0.3); opacity: 0; } 25% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; } 70% { opacity: 1; } 100% { transform: translate(-50%, -70%) scale(1.5); opacity: 0; } }

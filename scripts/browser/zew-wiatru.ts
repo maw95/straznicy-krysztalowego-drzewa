@@ -27,7 +27,7 @@ try {
   for (let i = 0; i < 8 && !(await p.locator('[data-spell="windCall"]').count()); i++) await p.getByRole('button', { name: 'Poprzednia strona' }).click();
   await p.locator('[data-spell="windCall"]').click();
   await p.locator('[data-spell-list]').waitFor({ state: 'detached' });
-  const lit = () => p.locator('polygon[data-cell][fill^="rgba(200,100,40"]');
+  const lit = () => p.locator('polygon[data-cell][data-lit]');
   console.log('allies offered:', await p.locator('[data-spell-aim]').count(), '| lit hexes before the ally is picked:', await lit().count());
   const ally = p.locator('[data-spell-aim]').first();
   const ab = (await ally.boundingBox())!;

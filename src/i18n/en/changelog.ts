@@ -10,8 +10,10 @@ register({
     "Title screen: the motto is written in the ornate script, the Start button has a dark blue ground, a golden frame and crystals at its sides, in the colours of the logo, and the needless description under the button is gone.",
   "Nowa ikona gry w karcie przeglądarki i na ekranie telefonu lub komputera: sam błękitny kryształ w złotej oprawie zamiast całego logo, czytelny także w małym rozmiarze.":
     "A new icon of the game in the browser tab and on the phone or computer screen: just the blue crystal in its golden setting instead of the whole logo, clear at a small size too.",
-  "Mapa: drogę przebytą w tej rundzie pokazuje wyraźna czerwona linia przerywana ze strzałką, jak na mapie skarbów. Widać trasy wszystkich twoich bohaterów, linia nie znika po bitwie ani po zmianie bohatera, a cofnięty krok znika z niej.":
-    "Map: the way walked this round is a clear red dashed line with an arrow, as on a treasure map. The ways of all your heroes are shown, the line stays after a battle and when you switch heroes, and an undone step is taken off it.",
+  "Arena: nowa siatka pól, jakby wyryta w ziemi, i spokojniejsze kolory. Zasięg ruchu to jeden stalowobłękitny obszar z miękką obwódką, wrogowie w zasięgu są rdzawi, pola rozstawienia brązowe w złotej obwódce, a cele czarów fioletowe. Pola z przeszkodami są przyciemnione zamiast żółtych ramek.":
+    "Arena: a new grid of hexes, as if cut into the ground, and calmer colours. The reach of a move is one steel-blue area with a soft border, enemies in reach are rust-coloured, the tiles for placing units are bronze inside a golden line, and the targets of spells violet. Tiles with obstacles are darkened instead of having yellow frames.",
+  "Mapa: drogę przebytą w tej rundzie pokazują ślady butów odciśnięte w ziemi, im starsze, tym bledsze. Widać trasy wszystkich twoich bohaterów, ślady nie znikają po bitwie ani po zmianie bohatera, a cofnięty krok znika z mapy.":
+    "Map: the way walked this round is shown by boot prints pressed into the ground, the older the fainter. The ways of all your heroes are shown, the prints stay after a battle and when you switch heroes, and an undone step is taken off the map.",
   "Okienko oczekiwania na ruch przeciwnika ma nową, malowaną klepsydrę: piasek przesypuje się ziarno po ziarnie, a potem klepsydra się obraca.":
     "The window shown while you wait for the opponent has a new painted hourglass: the sand runs through grain by grain, and then the glass turns over.",
 });

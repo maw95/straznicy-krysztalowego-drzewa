@@ -1,5 +1,5 @@
 import { stretches, trailPath, type HeroTrails } from './heroTrails';
-import { trailLook, TrailMarks } from './TrailMarks';
+import { TrailMarks } from './TrailMarks';
 import { useKeyCursor } from './keyCursor';
 import { useScrollHint } from './useScrollHint';
 import { raceOf } from '../engine/teams';
@@ -234,7 +234,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
           const p = pos(state.tiles[k]);
           return { x: p.x + W / 2, y: p.y + H / 2 };
         });
-        return { key: `${h.id}${i}`, active: h.id === hero?.id, start: middles[0], ...trailPath(middles, W * 0.05, W * (here ? 0.44 : 0.12)) };
+        return { key: `${h.id}${i}`, active: h.id === hero?.id, d: trailPath(middles, W * 0.05, W * (here ? 0.44 : 0.12)) };
       });
     });
   /** Where a hero stands on its hex: the middle of the base (heroes sharing a hex stand side by side). */
@@ -506,16 +506,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
               })}
               {walked.length > 0 && (
                 <svg aria-hidden="true" width={boardW} height={boardH} style={{ position: 'absolute', left: 0, top: 0, pointerEvents: 'none', zIndex: 6 }}>
-                  {trailLook() && walked.map((w) => <TrailMarks key={w.key} d={w.d} start={w.start} width={W} look={trailLook()!} faint={!w.active} />)}
-                  {!trailLook() && walked.map((w) => (
-                    <g key={w.key} className={`trail ${w.active ? '' : 'trail-other'}`} data-trail={w.key} style={{ '--dash': `${W * 0.1}px`, '--gap': `${W * 0.1}px`, '--thick': `${W * 0.05}px` } as React.CSSProperties}>
-                      <circle className="trail-start" cx={w.start.x} cy={w.start.y} r={W * 0.055} />
-                      <path className="trail-shade" d={w.d} />
-                      <path className="trail-edge" d={w.d} />
-                      <path className="trail-dash" d={w.d} />
-                      <path className="trail-tip" d="M-0.4 -0.6 L0.8 0 L-0.4 0.6 Z" transform={`translate(${w.tip.x} ${w.tip.y}) rotate(${w.tip.angle}) scale(${W * 0.13})`} />
-                    </g>
-                  ))}
+                  {walked.map((w) => <TrailMarks key={w.key} d={w.d} width={W} faint={!w.active} />)}
                 </svg>
               )}
               {/* Heroes with a model stand on the board as 3D figures, the rest as portrait tokens; both glide between hexes. */}

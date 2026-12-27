@@ -1,54 +1,6 @@
 {
  "sections": [
   {
-   "title": "Siatka na arenie i ślad ruchu (27.12)",
-   "items": [
-    {
-     "id": "siatka-kolory",
-     "title": "Kolory: zasięg, cel, rozstawienie",
-     "text": "Linie wyryte w ziemi już wybrane. W grze lokalnej: ?siatka=a, b, c albo d.",
-     "media": [
-      {
-       "kind": "img",
-       "src": "/.tmp/przeglad/media/kolory-walka.png",
-       "label": "Walka"
-      },
-      {
-       "kind": "img",
-       "src": "/.tmp/przeglad/media/kolory-rozstawienie.png",
-       "label": "Rozstawienie"
-      }
-     ],
-     "options": [
-      "A mgła (blady turkus)",
-      "B szałwia",
-      "C stalowy błękit (polecam)",
-      "D kość słoniowa",
-      "Są uwagi (opisz niżej)"
-     ]
-    },
-    {
-     "id": "slad-ruchu",
-     "title": "Ślad ruchu na mapie",
-     "text": "W grze lokalnej: ?slad=1, 2, 3 albo 4.",
-     "media": [
-      {
-       "kind": "img",
-       "src": "/.tmp/przeglad/media/slad-ruchu.png",
-       "label": "Warianty"
-      }
-     ],
-     "options": [
-      "1 ślady butów, ciemne (polecam)",
-      "2 ślady butów, jasnozłote",
-      "3 cienka linia, blade złoto",
-      "4 cienka linia, sepia",
-      "Są uwagi (opisz niżej)"
-     ]
-    }
-   ]
-  },
-  {
    "title": "Nowe w 3.14.0 (26.12)",
    "items": [
     {

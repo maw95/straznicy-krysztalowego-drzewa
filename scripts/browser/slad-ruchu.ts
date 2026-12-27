@@ -1,4 +1,4 @@
-// The dashed line of the way walked this round (heroTrails.ts), on a desktop and a phone: it grows with the walk, an undone move is taken off.
+// The footprints of the way walked this round (heroTrails.ts), on a desktop and a phone: it grows with the walk, an undone move is taken off.
 // It is kept by App and not by the map view, so it outlives a battle.
 // Usage: npx tsx scripts/browser/slad-ruchu.ts  -> .tmp/slad-*.png
 import { openGame, startServer, type View } from './game';
@@ -9,7 +9,7 @@ await Promise.all((['desktop', 'poziomo'] as View[]).map(async (view) => {
   const g = await openGame('mode=pvp&foebot=1&steps=0&size=short&growth=1&seed=3', { view, scale: 1 });
   const p = g.page;
   const ok = (what: string, good: boolean) => { console.log(good ? 'ok  ' : 'BŁĄD', view, what); failed ||= !good; };
-  const line = () => p.evaluate(`document.querySelector('.trail-dash')?.getAttribute('d') ?? ''`) as Promise<string>;
+  const line = () => p.evaluate(`document.querySelector('[data-trail]')?.getAttribute('data-trail') ?? ''`) as Promise<string>;
   const step = async (k: string) => {
     // A finger picks the hex first and goes with the second tap.
     for (let i = 0; i < 2; i++) {

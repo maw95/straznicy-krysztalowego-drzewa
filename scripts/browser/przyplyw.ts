@@ -6,7 +6,7 @@
 import { openGame, type View } from './game';
 const view = (process.argv[2] ?? 'desktop') as View;
 const want = (n: string) => !process.argv[3] || process.argv[3].includes(n);
-const lit = (p: import('playwright').Page) => p.locator('polygon[data-cell][fill^="rgba(200,100,40"]');
+const lit = (p: import('playwright').Page) => p.locator('polygon[data-cell][data-lit]');
 const posOf = async (p: import('playwright').Page) => p.evaluate(() => [...document.querySelectorAll('[data-unit]')].map((e) => `${e.getAttribute('data-unit')}@${Math.round(e.getBoundingClientRect().x)},${Math.round(e.getBoundingClientRect().y)}`).join(' '));
 
 async function startTable(dev: boolean, seat: number, humans: number[]) {

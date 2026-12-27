@@ -33,10 +33,9 @@ describe('the ways walked this round', () => {
   });
 
   it('draws the way back beside the way there', () => {
-    const { d, tip } = trailPath([{ x: 0, y: 0 }, { x: 100, y: 0 }, { x: 0, y: 0 }], 5, 40);
+    const d = trailPath([{ x: 0, y: 0 }, { x: 100, y: 0 }, { x: 0, y: 0 }], 5, 40);
     expect(d.startsWith('M0.0,5.0')).toBe(true);
-    expect(tip.x).toBeCloseTo(40);
-    expect(tip.y).toBeCloseTo(-5);
+    expect(d.endsWith('L40.0,-5.0')).toBe(true);
     expect(d).not.toContain('NaN');
   });
 });
@@ -46,7 +45,7 @@ describe('marksAlong', () => {
     const marks = marksAlong('M0,0 L100,0', 20);
     expect(marks.map((m) => m.x)).toEqual([10, 30, 50, 70, 90]);
     expect(marks.every((m) => m.angle === 0)).toBe(true);
-    const bend = marksAlong(trailPath([{ x: 0, y: 0 }, { x: 100, y: 0 }, { x: 100, y: 100 }], 0, 0).d, 10);
+    const bend = marksAlong(trailPath([{ x: 0, y: 0 }, { x: 100, y: 0 }, { x: 100, y: 100 }], 0, 0), 10);
     for (let i = 1; i < bend.length; i++) expect(Math.hypot(bend[i].x - bend[i - 1].x, bend[i].y - bend[i - 1].y)).toBeGreaterThan(8);
     expect(bend[bend.length - 1].angle).toBeCloseTo(90);
   });

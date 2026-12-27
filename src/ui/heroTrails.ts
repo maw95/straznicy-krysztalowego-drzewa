@@ -1,4 +1,4 @@
-// The way every hero walked this round, for the dashed line on the map. It is followed from one game state to the next by App, not by the
+// The way every hero walked this round, for the footprints on the map. It is followed from one game state to the next by App, not by the
 // map view: the map is off the screen during a battle, and the line has to be there again when the battle is over.
 
 import { distance, parseKey, type HexKey } from '../engine/hex';
@@ -48,7 +48,7 @@ type P = { x: number; y: number };
  * The line through the middles of the walked hexes, in SVG path words: rounded at the bends and kept a little to the right of the way, so a
  * walk there and back shows as two lines. It stops `short` before the last hex's middle, where the hero stands.
  */
-export function trailPath(points: P[], side: number, short: number): { d: string; tip: P & { angle: number } } {
+export function trailPath(points: P[], side: number, short: number): string {
   const seg = points.slice(1).map((b, i) => {
     const a = points[i];
     const len = Math.hypot(b.x - a.x, b.y - a.y) || 1;
@@ -64,8 +64,7 @@ export function trailPath(points: P[], side: number, short: number): { d: string
     const end = s.at(1), start = next.at(0);
     d += ` L${w(s.at(0.72))} Q${w({ x: (end.x + start.x) / 2, y: (end.y + start.y) / 2 })} ${w(next.at(0.28))}`;
   });
-  const last = seg[seg.length - 1];
-  return { d, tip: { ...last.at(1), angle: (Math.atan2(last.u.y, last.u.x) * 180) / Math.PI } };
+  return d;
 }
 
 /** Marks set evenly along a path made by `trailPath` (its M, L and Q words): where each stands and which way it points. */
