@@ -1,21 +1,36 @@
-# Builds the browser and PWA icons (public/pwa/icon-192.png, icon-512.png, apple-touch-icon.png) from the logo (public/assets/ui/logo.png):
-# cut to the visible part, fitted into the square with a hair of margin, transparent background. Usage: python3 scripts/assets/pwa_ikony.py
+# Builds the browser and PWA icons (public/pwa/) and the ornament of the START button (public/assets/ui/krysztal_oprawa.webp) from the crystal
+# in its golden setting (scripts/assets/pwa_ikona_zrodlo.webp). Usage: python3 scripts/assets/pwa_ikony.py
 from PIL import Image
 
-src = Image.open('public/assets/ui/logo.png').convert('RGBA')
+src = Image.open('scripts/assets/pwa_ikona_zrodlo.webp').convert('RGBA')
 # Only what is really visible (faint haze at the edge of the glow does not count).
-bbox = src.getchannel('A').point(lambda a: 255 if a > 24 else 0).getbbox()
-logo = src.crop(bbox)
-print('visible part', bbox, logo.size)
+emblem = src.crop(src.getchannel('A').point(lambda a: 255 if a > 24 else 0).getbbox())
 
-def icon(size, margin=0.01):
-    inner = round(size * (1 - 2 * margin))
-    k = inner / max(logo.size)
-    w, h = max(1, round(logo.width * k)), max(1, round(logo.height * k))
-    out = Image.new('RGBA', (size, size), (0, 0, 0, 0))
-    out.alpha_composite(logo.resize((w, h), Image.LANCZOS), ((size - w) // 2, (size - h) // 2))
-    return out
 
-for name, size in [('icon-192', 192), ('icon-512', 512), ('apple-touch-icon', 180)]:
-    icon(size).save(f'public/pwa/{name}.png', optimize=True)
-    print(name, size)
+def fitted(height):
+    return emblem.resize((round(emblem.width * height / emblem.height), round(height)), Image.LANCZOS)
+
+
+def night(size):
+    """The dark blue ground with a glow in the middle, for the systems that want a full square."""
+    glow = Image.radial_gradient('L').resize((size, size), Image.BICUBIC)
+    return Image.composite(Image.new('RGBA', (size, size), '#071018'), Image.new('RGBA', (size, size), '#1d4a80'), glow.point(lambda v: min(255, round(v * 1.35))))
+
+
+def icon(size, share, ground=False):
+    out = night(size) if ground else Image.new('RGBA', (size, size), (0, 0, 0, 0))
+    art = fitted(size * share)
+    out.alpha_composite(art, ((size - art.width) // 2, (size - art.height) // 2))
+    return out.convert('RGB') if ground else out
+
+
+# iOS paints transparent icons black, and a maskable icon may be cut to a circle of 80% of its size: these two stand on the ground.
+for name, size, share, ground in [
+    ('icon-32', 32, 1, False),
+    ('icon-192', 192, 0.98, False),
+    ('icon-512', 512, 0.98, False),
+    ('apple-touch-icon', 180, 0.86, True),
+    ('icon-maskable-512', 512, 0.74, True),
+]:
+    icon(size, share, ground).save(f'public/pwa/{name}.png', optimize=True)
+fitted(200).save('public/assets/ui/krysztal_oprawa.webp', quality=88, method=6)

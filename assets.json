@@ -5390,17 +5390,26 @@
     {
       "id": "pwa/ikony-przegladarki",
       "pliki": [
+        "scripts/assets/pwa_ikona_zrodlo.webp",
+        "public/pwa/icon-32.png",
         "public/pwa/icon-192.png",
         "public/pwa/icon-512.png",
-        "public/pwa/apple-touch-icon.png"
+        "public/pwa/icon-maskable-512.png",
+        "public/pwa/apple-touch-icon.png",
+        "public/assets/ui/krysztal_oprawa.webp"
       ],
-      "typ": "ikona karty przeglądarki i aplikacji (PWA): logo Gleamroot",
-      "opis": "Z istniejącego logo (public/assets/ui/logo.png) skryptem scripts/assets/pwa_ikony.py: przycięte do widocznej części, wpasowane w kwadrat z marginesem 1%, przezroczyste tło (192, 512 i 180 px). Ikona maskable (icon-maskable-512.png) zostaje osobno, bo system wymaga pełnego tła i bezpiecznego pola.",
-      "narzedzie": "scripts/assets/pwa_ikony.py (Pillow)",
-      "model": "bez modelu: przetworzenie istniejącej grafiki",
-      "data": "2026-11-18",
+      "typ": "ikona karty przeglądarki i aplikacji (PWA): kryształ w złotej oprawie; ta sama grafika zdobi przycisk Start na ekranie tytułowym",
+      "opis": "Wszystkie pliki ze źródła 1024 px skryptem scripts/assets/pwa_ikony.py. Ikony 32, 192 i 512 px mają przezroczyste tło, maskable i apple-touch-icon granatowe z poświatą.",
+      "prompt": "An app icon emblem in exactly the same painted style, colours and light as this game logo, but with no lettering, no banner and no tree crown. One single large faceted blue crystal, upright, pointed at both ends, broad and bold, glowing bright white-blue in its heart ... held on the left and right by two thick, simple, symmetrical golden root-branches that curl around it like an ornate setting, with a few carved golden scrolls and two small blue crystals at the sides. Bold compact silhouette, few large shapes, strong contrast, readable at a very small size. No text, no letters. Transparent background.",
+      "scenario_asset": {
+        "odniesienie": "asset_9qUejsgjGYftbWwVExiHRMxk",
+        "wybrany": "asset_srSpXAnaUgqrmfc1GjWy96WC"
+      },
+      "narzedzie": "Scenario (plan płatny) + skrypt",
+      "model": "GPT Image 2.5 Flare, jakość medium, 1024x1024, przezroczyste tło",
+      "data": "2026-12-27",
       "ai": true,
-      "licencja": "jak logo gry (Scenario, plan płatny: pełna licencja komercyjna bez tantiem)"
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
     },
     {
       "id": "ikony/mapa/surowce-bez-medalu",
