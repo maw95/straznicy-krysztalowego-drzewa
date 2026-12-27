@@ -241,7 +241,7 @@ def swarm_crest():
     e = emblem('swarm')
     k = min(186 / e.width, 200 / e.height)
     e = e.resize((round(e.width * k), round(e.height * k)), Image.LANCZOS)
-    out.alpha_composite(e, (213 - e.width // 2, 228 - e.height // 2))
+    out.alpha_composite(e, (212 - e.width // 2, 228 - e.height // 2))  # the point of the banner is at x = 212
     out.save(f'{OUT}{CARDS}/crests/swarm.png', optimize=True)
 
 

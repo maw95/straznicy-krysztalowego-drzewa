@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Grzyb na herbie Roju Puszczy stoi teraz dokładnie pośrodku i jest trochę większy, także na kartach i kafelkach.
 - Okładka: Złoty Smok ma obie przednie łapy na swoim miejscu i z wyraźnymi szponami, Gryf ma orle łapy z policzalnymi pazurami, dłoń Cyklopa nie jest już kanciasta, Hydra ma jedną porządną łapę i ogon zamiast zniekształconej kończyny, a ręka Goblina Szamana ma właściwą długość.
 - Okładka: poprawione dłonie i łapy. Niedźwiedź ma po pięć pazurów i normalne oczy, Złoty Smok wyraźne szpony, Wilkołak po pięć palców, dłonie Elfa Druida i Nimfy są naturalne, a Gryf nie ma już zębów.
 - Nazwy czarów i zestawów artefaktów też mają ozdobne pismo Eagle Lake: w księdze czarów, na mapie, w osadzie, w karcie bohatera i w zasadach.
