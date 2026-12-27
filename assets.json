@@ -3251,8 +3251,7 @@
     {
       "id": "ui/okladka_bez_logo",
       "pliki": [
-        "docs/grafika/okladka/okladka.png",
-        "public/assets/ui/cover.jpg"
+        "docs/grafika/okladka/okladka.png"
       ],
       "typ": "okładka (plakat z frakcjami i Kryształowym Drzewem) bez starego napisu 'Strażnicy Kryształowego Drzewa', z nałożonym aktualnym logo Gleamroot",
       "opis": "Poprzednia okładka miała stare logo wypalone u góry. Obszar logo (x 600-1880, y 0-760 przy 2480x3508) zamaskowany i wypełniony edycją ze Scenario (obraz 1536x2176 z maską: przezroczysty prostokąt = do uzupełnienia), wynik przeskalowany i wklejony tylko w tym prostokącie z rozmytym brzegiem (28 px) w oryginał w pełnej rozdzielczości, na wierzch aktualne logo docs/grafika/okladka/logo.png (szerokość 1100 px, środek, 10 px od góry). Dalej scripts/assets/menu.py (cover.jpg) i druk.py pudelko (PDF-y w do_druku/, poza gitem).",
@@ -5388,6 +5387,74 @@
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
     },
     {
+      "id": "ui/okladka_2026-12-27",
+      "pliki": [
+        "public/assets/ui/cover.jpg",
+        "docs/grafika/okladka/okladka_2026-12-27.jpg"
+      ],
+      "typ": "okładka gry (ekran startowy i tło menu), 2560x1440, bez logo, jeden plik dla obu języków",
+      "opis": "Zastępuje pionową okładkę z 23.11 (ta zostaje w docs/grafika/okladka). Druga wersja, pozy bojowe; hydra, pegaz, twarz cyklopa i jednorożec poprawione osobno na wycinkach i wklejone z miękkim brzegiem. Plik gry robi scripts/assets/menu.py. Razem z odrzuconą pierwszą wersją 36 CU.",
+      "prompt": "Wide 16:9 cover painting for a fantasy board game, hand-painted in oils with visible brushwork, in the style of classic high-fantasy card art. ... the tense moment just before a great battle. LEFT THIRD, the Covenant of Dawn in warm golden morning light ... RIGHT THIRD, the Dark Horde under ash clouds and red glow ... BOTTOM, the three neutral guardians ... The centre, the tree and the valley below it, stays calm, open and free of characters. ... no text, no letters, no logo, no signature, no border.",
+      "scenario_asset": {
+        "pierwsza_wersja": "asset_daY8dPm5QMaLSPVVGZUWYaDn",
+        "wynik_uzyty": "asset_qfxrYdiRgico3KcaL9AyAGF8",
+        "poprawka_hydra": "asset_oSLgic1EA6ydDuVKTd8eJqre",
+        "poprawka_pegaz": "asset_Yrywdi2uFdg59162Tp2bkwWm",
+        "poprawka_cyklop": "asset_Zu2VzuUz2ps3zeSbt7QUazZh",
+        "poprawka_jednorozec": "asset_PWeCyZ8qv17mpPud3szr6Nu9"
+      },
+      "narzedzie": "Scenario (plan płatny)",
+      "model": "GPT Image 2.5 Flare (model_openai-gpt-image-2-5-flare), jakość medium",
+      "data": "2026-12-27",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+    },
+    {
+      "id": "karty/straznicy_2026-12-27",
+      "pliki": [
+        "public/assets/cards/art/cyclops.jpg",
+        "public/assets/cards/portraits/cyclops.jpg",
+        "public/assets/cards/art/hydra.jpg",
+        "public/assets/cards/portraits/hydra.jpg",
+        "public/assets/cards/art/griffin.jpg",
+        "public/assets/cards/portraits/griffin.jpg",
+        "docs/grafika/portrety/straznik_cyklop_2026-12-27.jpg",
+        "docs/grafika/portrety/straznik_hydra_2026-12-27.jpg",
+        "docs/grafika/portrety/straznik_gryf_2026-12-27.jpg"
+      ],
+      "typ": "grafiki kart i portrety trzech strażników kryształów",
+      "opis": "1536x1056, po 4 CU, bez powtórek. Karty i portrety robi scripts/assets/straznicy.py. Poprzednie grafiki zostają dla druku wersji planszowej w public/assets/cards/art_board (BOARD_ART).",
+      "prompt": "Card illustration for a fantasy board game, hand-painted in oils with visible brushwork ... Cyclops: a wild, primal cyclops giant guarding his treasure in a dark rocky cave, exactly ONE single huge eye with an amber iris ... Hydra: an ancient, sinister swamp hydra with exactly THREE heads on three long sinuous snake-like necks ... Griffin: a wild, proud griffin guarding its nest on a high mountain crag in a strong wind ...",
+      "scenario_asset": {
+        "cyclops": "asset_2HGkzJ1KiL2MFTLv8FzPU9bK",
+        "hydra": "asset_7kgGPGSxFb5biTRiNrQtkJuG",
+        "griffin": "asset_9bbsKnSWjFHXfYHELDuJyBYb"
+      },
+      "narzedzie": "Scenario (plan płatny)",
+      "model": "GPT Image 2.5 Flare (model_openai-gpt-image-2-5-flare), jakość medium",
+      "data": "2026-12-27",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+    },
+    {
+      "id": "intro/03-straznicy_2026-12-27",
+      "pliki": [
+        "public/assets/intro/03-straznicy.jpg"
+      ],
+      "typ": "obraz slajdu wprowadzenia: trzy legowiska strażników",
+      "opis": "Edycja obrazu z 21.12 według nowych portretów (cyklop z jednym okiem, hydra z trzema głowami; czwarta głowa usunięta osobną poprawką). 1920x1088 zmniejszone do 1600x900. 10 CU.",
+      "prompt": "Edit the FIRST reference image, a wide oil painting with three lairs side by side. ... Repaint only the three creatures, so that they are the same individuals as in the other references.",
+      "scenario_asset": {
+        "wynik_uzyty": "asset_X6Vycyhj7wKWqdQthkvZ4o3e",
+        "poprawka_hydra": "asset_Sn2ecBmSFknTXejRh7yPU2RC"
+      },
+      "narzedzie": "Scenario (plan płatny)",
+      "model": "GPT Image 2.5 Flare (model_openai-gpt-image-2-5-flare), jakość medium",
+      "data": "2026-12-27",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+    },
+    {
       "id": "pwa/ikony-przegladarki",
       "pliki": [
         "scripts/assets/pwa_ikona_zrodlo.webp",
@@ -5496,20 +5563,6 @@
       "data": "2026-11-18",
       "ai": true,
       "licencja": "zrzuty własnej gry; grafiki w nich: patrz wpisy poszczególnych zasobów"
-    },
-    {
-      "id": "ui/okladka_en",
-      "pliki": [
-        "public/assets/ui/cover_en.jpg"
-      ],
-      "typ": "angielska okładka (tło menu, ekranu tytułowego, ekranu online)",
-      "opis": "Ta sama okładka co ui/cover.jpg, z angielskim logo (docs/grafika/okladka/logo_en.png, GLEAMROOT / WARDENS OF THE CRYSTAL TREE) nałożonym w tym samym miejscu na polskie (szerokość 1100 px, środek, 10 px od góry; baner angielskiego logo w pełni zakrywa stary napis), skala do 1240 px. Składane lokalnie (PIL) w scripts/assets/menu.py, bez nowego generowania; logo EN pochodzi z wpisu ui/logo_en. Gra pokazuje ją przy angielskim języku (useCoverArt w src/ui/Logo.tsx).",
-      "prompt": "nie dotyczy (kompozycja lokalna; prompt logo EN: patrz wpis ui/logo_en)",
-      "narzedzie": "PIL (scripts/assets/menu.py)",
-      "model": "brak; składniki wygenerowane w Scenario (GPT Image 2.5 Flare)",
-      "data": "2026-11-18",
-      "ai": true,
-      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
     },
     {
       "id": "cards/moonWolf",
@@ -7287,8 +7340,6 @@
     {
       "id": "ui/okladka_2026-11-23",
       "pliki": [
-        "public/assets/ui/cover.jpg",
-        "public/assets/ui/cover_en.jpg",
         "docs/grafika/okladka/okladka_2026-11-23.jpg"
       ],
       "typ": "okładka gry (tło menu), nowa wersja z aktualnymi projektami postaci",

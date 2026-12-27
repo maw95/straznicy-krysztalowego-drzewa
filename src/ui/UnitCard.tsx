@@ -167,7 +167,7 @@ function CardArt({ src, alt, box, crop }: { src: string; alt: string; box: CSSPr
 }
 
 /** Units whose card art in the printed board edition is the older, brighter picture (public/assets/cards/art_board/); the digital game uses the new one. */
-const BOARD_ART = new Set(['goblinShaman', 'caveSpider', 'shadowBat']);
+const BOARD_ART = new Set(['goblinShaman', 'caveSpider', 'shadowBat', 'cyclops', 'hydra', 'griffin']);
 
 /** Role plate: the Horde has its own names for heroes and supports (the rules call them all heroes and supports). */
 const ROLE = { hero: 'Bohater', support: 'Pomocnik', neutral: 'Strażnik' } as const;
@@ -229,7 +229,7 @@ export const ArenaCardsContext = createContext<boolean | 3 | 6>(false);
  * (engine `bonusTier`), so the cards show what the battle uses. */
 export const BonusShareContext = createContext<Partial<Record<string, { share: number; tier?: string }>>>({});
 
-export function UnitCard({ unitId, width = 300, hp, attack, speed, duel = false, digital: digitalProp, boardArt = false }: { unitId: string; width?: number; hp?: number; attack?: number; speed?: number; duel?: boolean; /** The digital edition's Życie, Atak and Szybkość (where they differ from the printed card). */ digital?: boolean; /** The printed board edition: the Horde's first three helpers keep their old art there (BOARD_ART). */ boardArt?: boolean }) {
+export function UnitCard({ unitId, width = 300, hp, attack, speed, duel = false, digital: digitalProp, boardArt = false }: { unitId: string; width?: number; hp?: number; attack?: number; speed?: number; duel?: boolean; /** The digital edition's Życie, Atak and Szybkość (where they differ from the printed card). */ digital?: boolean; /** The printed board edition: the Horde's first three helpers and the three guardians keep their old art there (BOARD_ART). */ boardArt?: boolean }) {
   const inDigitalGame = useContext(DigitalCardsContext);
   const [statScale, hpScale] = useScales();
   const inArena = useContext(ArenaCardsContext);

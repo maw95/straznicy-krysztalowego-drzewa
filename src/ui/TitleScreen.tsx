@@ -65,7 +65,7 @@ export function TitleScreen({ onStart }: { onStart: () => void }) {
 
   return (
     <div className="title-screen" role="dialog" aria-label="Gleamroot: Strażnicy Kryształowego Drzewa">
-      {/* The box cover carries its own logo at the top, which a tall screen would show: there, the night Tree from the intro. */}
+      {/* The cover is a wide painting: a tall screen would show only its middle strip, so there stands the night Tree from the intro. */}
       <picture>
         <source media="(max-aspect-ratio: 1/1)" srcSet={asset('intro/01-drzewo.jpg')} />
         <img className="title-art" src={cover} alt="" />

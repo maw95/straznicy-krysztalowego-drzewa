@@ -9,6 +9,8 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 - Miejsca przy stole: przycisk „Ułatwienia” otwiera okienko, w którym każde ułatwienie włączasz osobno: więcej życia i ruchu, podpowiedzi albo osady prowadzone przez komputer. Przydadzą się dziecku i komuś, kto dopiero poznaje grę.
 - Miejsca przy stole: portrety bohaterów są tak duże jak herby i mają podpisane imiona, a panel po prawej pokazuje dowódców, których najmiesz w karczmie.
 - Rój Puszczy ma nowy herb: jeden złoty grzyb na oliwkowej tkaninie. Okna Cesarstwa są bardziej żółte, okna i kafelki Szronu dużo jaśniejsze, a Żelazny Klan ma stalowoszare klejnoty i jaśniejsze karty.
+- Nowa okładka na ekranie startowym i w tle menu: Przymierze i Horda tuż przed bitwą, między nimi Kryształowe Drzewo, a na dole trzej strażnicy. Obraz jest szeroki i jaśniejszy, więc na komputerze i na telefonie trzymanym poziomo widać wszystkie postacie.
+- Cyklop, Hydra i Gryf mają nowe portrety: są dziksi i groźniejsi. Tak samo wyglądają teraz na obrazie z wprowadzenia, gdzie Cyklop miał troje oczu, a Hydra pięć głów.
 - Kreator map: komunikaty w trakcie gry. Słowa narratora albo rozmowa postaci, jak w kampanii, pokażą się w wybranej rundzie, po wejściu bohatera na wskazane pole albo na początku lub końcu walki.
 - Kreator map: „Ustawienia pola” pozwalają wybrać, kto dokładnie pilnuje pola, jaki artefakt leży w skrzyni, jaki to skarb i jakie budynki już stoją w osadzie albo bazie. Każdej stronie ustawisz też złoto, surowce i skarby na start.
 - Kreator map: mapa może mieć trzy albo cztery bazy i gra na niej wtedy tyle frakcji. Nowa symetria „Ćwiartki” rysuje cztery części mapy naraz, a próba z botami pokazuje wyniki każdej bazy.

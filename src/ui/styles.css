@@ -815,6 +815,24 @@ button:not(:disabled), label, select:not(:disabled), input[type='checkbox']:not(
 @keyframes title-glow { 0%, 100% { filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.7)); } 50% { filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 9px rgba(120, 205, 255, 0.95)); } }
 @media (prefers-reduced-motion: reduce) { .title-start::before, .title-start::after { animation: none; } }
 @media (max-height: 360px) { .title-body { gap: 8px; } .title-start { margin-top: 10px; height: 60px; font-size: 29px; } .title-start::before, .title-start::after { height: 84px; margin-top: -42px; } }
+/* A wide screen shows the cover: bright, with the logo and START over the Tree and the valley, above the guardians in the foreground. */
+@media (min-aspect-ratio: 1/1) {
+  .title-screen { align-items: flex-start; }
+  .title-body { padding-top: 5vh; }
+  .title-art { object-position: center 45%; opacity: 1; }
+  .title-shade { background: radial-gradient(ellipse 40% 46% at 50% 32%, rgba(4, 8, 10, 0.5) 10%, rgba(4, 8, 10, 0.1) 70%, rgba(4, 8, 10, 0.25) 100%); }
+}
+/* A phone held sideways: a smaller logo and START, so that they do not cover the cyclops's face. */
+@media (min-aspect-ratio: 1/1) and (max-height: 520px) {
+  .title-body { padding-top: 2vh; gap: 4px; }
+  .title-body h1 img { height: 33vh; }
+  .title-motto { font-size: 17px; }
+  .title-start { margin-top: 4px; height: 48px; padding: 0 50px; border-width: 3px; font-size: 24px; }
+  .title-start > span { padding: 4px 4px 7px; }
+  .title-start::before, .title-start::after { width: 54px; height: 66px; margin-top: -33px; }
+  .title-start::before { left: -28px; }
+  .title-start::after { right: -28px; }
+}
 .title-version { position: absolute; left: 16px; bottom: 12px; font-size: 14px; color: #d9c08a; opacity: 0.75; }
 /* Arena before the fight: both heroes over the painted arena */
 .arena-prep { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: #05090b; }

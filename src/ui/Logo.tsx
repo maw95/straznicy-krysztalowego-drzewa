@@ -12,8 +12,7 @@ export function Logo({ style }: { style?: CSSProperties }) {
   );
 }
 
-/** The box cover art (it has the logo painted on it): the English cover for English, the Polish one otherwise. */
+/** The cover art behind the title and the menus: a wide painting without a logo, so one picture serves both languages. */
 export function useCoverArt(): string {
-  const [lang] = useLang();
-  return asset(lang === 'en' ? 'ui/cover_en.jpg' : 'ui/cover.jpg');
+  return asset('ui/cover.jpg');
 }
