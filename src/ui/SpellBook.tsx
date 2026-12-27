@@ -24,7 +24,7 @@ export function SpellButton({ mana, castable, onClick, open }: { mana: number; c
 function SpellDetails({ state, id, why }: { state: GameState; id: SpellId; why?: string }) {
   return (
     <div className="plate parch spell-details" style={{ padding: '8px 12px', maxWidth: 260 }}>
-      <div style={{ fontWeight: 800, fontSize: 18, lineHeight: 1.1 }}>{SPELLS[id].name}</div>
+      <div className="fancy-name" style={{ fontSize: 18, lineHeight: 1.1 }}>{SPELLS[id].name}</div>
       <div style={{ fontWeight: 700, fontSize: 14, color: '#5A3A8C' }}>Koszt: {SPELLS[id].mana} many</div>
       <div style={{ fontSize: 14, lineHeight: 1.2 }}>{scaleText(SPELLS[id].text, state.rules.statScale ?? 1, state.rules.hpScale)}</div>
       {why && <div style={{ fontSize: 12, fontStyle: 'italic', color: '#7A2A12' }}>{why}</div>}

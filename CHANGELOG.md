@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Nazwy czarów i zestawów artefaktów też mają ozdobne pismo Eagle Lake: w księdze czarów, na mapie, w osadzie, w karcie bohatera i w zasadach.
 - Nazwy artefaktów, skarbów, zdolności i umiejętności bohaterów są teraz napisane ozdobnym pismem Eagle Lake, tak jak tytuły: na kartach, w skrzyni, w bitwie, w karcie bohatera, na targu i w zasadach.
 - Arena bitwy: podświetlone pola są spokojniejsze. Mają mniej zaokrąglone rogi, węższą poświatę i stonowane ramki, więc nie odciągają wzroku od jednostek.
 - Ekspedycja: wybór frakcji i bohatera wygląda teraz tak jak miejsca przy stole. Wybierasz herb, potem portret, a obok widzisz frakcję, jej pomocników oraz kartę i opis bohatera. Nad wyborem jest szlak ośmiu etapów, a wyprawa dnia ma własne miejsce z rankingiem.

@@ -240,7 +240,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
               <div key={id} style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
                 <ArtifactMedal art={art} size={46} />
                 <div style={{ flex: 1, fontSize: 15, lineHeight: 1.25 }}>
-                  <b className="fancy-name">{art.name}</b> <span className={`rarity r${art.rarity}`}>{RARITY_NAMES[art.rarity]}</span>{art.set && <span style={{ marginLeft: 6, color: '#7A4EA0' }}>zestaw: {SETS[art.set].name}</span>}
+                  <b className="fancy-name">{art.name}</b> <span className={`rarity r${art.rarity}`}>{RARITY_NAMES[art.rarity]}</span>{art.set && <span style={{ marginLeft: 6, color: '#7A4EA0' }}>zestaw: <span className="fancy-name">{SETS[art.set].name}</span></span>}
                   <div><RuleText text={art.text} /></div>
                 </div>
                 <button className="btn prim" disabled={!canPay(state, faction, cost)} data-buy={id} onClick={() => act({ type: 'kingdomBuyArtifact', settlementId: s.id, artifactId: id })} style={{ padding: '3px 14px', fontSize: 16 }}>
@@ -301,7 +301,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
               <div key={id} style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
                 <img src={asset(`ikony/czary/${spellIconId(id)}.webp`)} alt="" width={46} height={46} />
                 <div style={{ flex: 1, fontSize: 15, lineHeight: 1.25 }}>
-                  <b>{SPELLS[id].name}</b> <span style={{ fontSize: 13, color: '#6B4A22' }}>krąg {SPELLS[id].circle} · mana {SPELLS[id].mana} · {SPELLS[id].where === 'map' ? 'na mapie' : 'w bitwie'}</span>
+                  <b className="fancy-name">{SPELLS[id].name}</b> <span style={{ fontSize: 13, color: '#6B4A22' }}>krąg {SPELLS[id].circle} · mana {SPELLS[id].mana} · {SPELLS[id].where === 'map' ? 'na mapie' : 'w bitwie'}</span>
                   <div><RuleText text={SPELLS[id].text} /></div>
                 </div>
                 {known ? <b style={{ color: '#2E7A32' }}>Znany</b> : (

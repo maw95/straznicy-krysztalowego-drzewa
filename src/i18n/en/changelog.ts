@@ -26,6 +26,8 @@ register({
     "Seats at the table: the “Help” button opens a window where you switch on each help separately: more Health and movement, hints, or settlements run by the computer. They are useful for a child and for someone new to the game.",
   "Miejsca przy stole: portrety bohaterów są tak duże jak herby i mają podpisane imiona, a panel po prawej pokazuje dowódców, których najmiesz w karczmie.":
     "Seats at the table: hero portraits are as large as the crests and have their names below, and the panel on the right shows the commanders you can hire in a tavern.",
+  "Nazwy czarów i zestawów artefaktów też mają ozdobne pismo Eagle Lake: w księdze czarów, na mapie, w osadzie, w karcie bohatera i w zasadach.":
+    "The names of spells and artifact sets have the ornate Eagle Lake letters too: in the spell book, on the map, in the settlement, on the hero's sheet and in the rules.",
   "Nazwy artefaktów, skarbów, zdolności i umiejętności bohaterów są teraz napisane ozdobnym pismem Eagle Lake, tak jak tytuły: na kartach, w skrzyni, w bitwie, w karcie bohatera, na targu i w zasadach.":
     "The names of artifacts, treasures, abilities and hero skills are now written in the ornate Eagle Lake letters, like the titles: on the cards, in the chest, in battle, on the hero's sheet, at the market and in the rules.",
   "Rój Puszczy ma nowy herb: jeden złoty grzyb na oliwkowej tkaninie. Okna Cesarstwa są bardziej żółte, okna i kafelki Szronu dużo jaśniejsze, a Żelazny Klan ma stalowoszare klejnoty i jaśniejsze karty.":

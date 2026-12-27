@@ -644,7 +644,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
                 {hero.spells!.filter((id) => SPELLS[id].where === 'map').map((id) => (
                     <button key={id} className="btn plate parch tile-btn" data-map-spell={id} disabled={manaOf(hero) < SPELLS[id].mana || (id === 'portal' && !portalTarget(state, hero))} title={`${SPELLS[id].name} (mana ${SPELLS[id].mana}): ${SPELLS[id].text}`} onClick={() => { sfx.play(id === 'portal' ? 'portal' : 'magic_cast'); onAction({ type: 'mapSpell', spell: id }); }} style={{ padding: 2, display: 'flex', alignItems: 'center', gap: 4 }}>
                       <img src={asset(`ikony/czary/${spellIconId(id)}.webp`)} alt="" width={30} height={30} />
-                      <span style={{ paddingRight: 4 }}>{SPELLS[id].name}</span>
+                      <span className="fancy-name" style={{ paddingRight: 4 }}>{SPELLS[id].name}</span>
                     </button>
                   ))}
               </div>

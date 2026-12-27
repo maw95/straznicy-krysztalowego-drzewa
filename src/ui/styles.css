@@ -1929,8 +1929,8 @@ html.no-motion .unfold { transition: none; }
 /* Titles in the letters of the world map. */
 .rib-text, .intro-text h2, .manual-body h2, .manual-body h3, .changelog-release h3, .campaign-pick-name, .revive-dialog h2, .talk-name, .story-initial::first-letter { font-family: var(--title); }
 
-/* Names of artifacts, treasures, abilities and hero skills: the ornate letters, wherever a name stands on its own (not inside a sentence). */
-.fancy-name, .skill-card-name, .chest-items .slot-name { font-family: var(--title); font-weight: 400; }
+/* Names of artifacts and their sets, treasures, spells, abilities and hero skills: the ornate letters, wherever a name stands on its own (not inside a sentence). */
+.fancy-name, .skill-card-name, .slot-name { font-family: var(--title); font-weight: 400; }
 
 /* The story during a game (StoryWindow.tsx): a parchment page of the narrator, and scenes of characters with their portraits. */
 /* The novel (NovelDialog.tsx): a parchment page that scrolls, with a bar of buttons under it. */

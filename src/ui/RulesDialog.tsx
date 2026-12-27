@@ -232,7 +232,7 @@ export function RulesDialog({ onClose }: { onClose: () => void }) {
             <div style={{ fontSize: 16, textAlign: 'center', color: 'var(--muted)' }}>Zestawy (od poziomu IV „Osada”): rzadkie części jednego zestawu dają premię za dwie i za trzy założone (licznik „2/3 zestawu” przy bohaterze). Plecak mieści dowolnie wiele artefaktów; założyć można tylko jeden na miejsce, resztę zmienia się na mapie w karcie bohatera.</div>
             {Object.values(SETS).map((set) => (
               <div key={set.id} className="plate parch" style={{ padding: '10px 16px' }}>
-                <div style={{ fontWeight: 800, fontSize: 20 }}>{set.name}</div>
+                <div className="fancy-name" style={{ fontSize: 20 }}>{set.name}</div>
                 <div style={{ fontSize: 16 }}>Części: {set.pieces.map((id) => ARTIFACTS.find((a) => a.id === id)?.name ?? id).join(', ')}</div>
                 <div style={{ fontSize: 16 }}><RuleText text={set.bonusText} /></div>
               </div>
@@ -252,7 +252,7 @@ export function RulesDialog({ onClose }: { onClose: () => void }) {
                   <div key={id} style={{ display: 'flex', gap: 12, alignItems: 'center', margin: '4px 0' }}>
                     <img src={asset(`ikony/czary/${spellIconId(id)}.webp`)} alt="" width={46} height={46} style={{ flex: 'none', borderRadius: '50%' }} />
                     <div style={{ fontSize: 16, lineHeight: 1.3 }}>
-                      <b>{SPELLS[id].name}</b> <span style={{ color: '#6B4A22' }}>{SPELLS[id].where === 'map' ? `· ${SPELLS[id].mana} many · na mapie` : `· ${SPELLS[id].mana} many · w bitwie`}</span>
+                      <b className="fancy-name">{SPELLS[id].name}</b> <span style={{ color: '#6B4A22' }}>{SPELLS[id].where === 'map' ? `· ${SPELLS[id].mana} many · na mapie` : `· ${SPELLS[id].mana} many · w bitwie`}</span>
                       <div><RuleText text={SPELLS[id].text} /></div>
                     </div>
                   </div>

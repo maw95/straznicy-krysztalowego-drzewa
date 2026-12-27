@@ -38,7 +38,7 @@ function artifactDetails(art: ArtifactDef, scale: [number, number]) {
         <b className="fancy-name" style={{ fontSize: 18 }}>{art.name}</b>
         <span style={{ color: '#6B4A22' }}>{SLOT_NAMES[art.slot]} · {RARITY_NAMES[art.rarity]}</span>
         <StatText text={scaleText(art.text, scale[0], scale[1])} />
-        {set && <span style={{ color: '#6B4A22' }}>Zestaw: <b>{set.name}</b>. <StatText text={set.bonusText} /></span>}
+        {set && <span style={{ color: '#6B4A22' }}>Zestaw: <b className="fancy-name">{set.name}</b>. <StatText text={set.bonusText} /></span>}
         {ARTIFACT_QUOTES[art.id] && <i className="lore-quote">{ARTIFACT_QUOTES[art.id]}</i>}
       </div>
     </div>
@@ -191,7 +191,7 @@ export function GearPanel({ hero, state, onAction }: { hero: HeroState; state?: 
       </div>
       {Object.values(SETS).filter((d) => setCount(hero, d.id) > 0).map((d) => (
         <div key={d.id} data-set-progress={d.id} title={d.bonusText} style={{ fontSize: 14, color: setCount(hero, d.id) >= d.pieces.length ? '#2E7A32' : '#6B4A22', fontWeight: setCount(hero, d.id) >= d.pieces.length ? 700 : 400 }}>
-          {setCount(hero, d.id)}/{d.pieces.length} zestawu: {d.name}
+          {setCount(hero, d.id)}/{d.pieces.length} zestawu: <span className="fancy-name">{d.name}</span>
         </div>
       ))}
       <div className="lbl" style={{ color: '#6B4A22' }}>Plecak ({pack.length})</div>

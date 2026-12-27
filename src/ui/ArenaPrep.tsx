@@ -147,7 +147,7 @@ export function SpellPickDialog({ state, faction, onPick }: { state: GameState; 
             <button key={id} className="btn plate parch tile-btn" data-spell-offer={id} aria-pressed={chosen.includes(id)} onClick={() => toggle(id)} style={{ width: 250, padding: 10, display: 'flex', gap: 10, alignItems: 'flex-start', textAlign: 'left', boxShadow: chosen.includes(id) ? '0 0 0 3px #9EE4FF, 0 0 18px #9EE4FF' : undefined }}>
               <img src={asset(`ikony/czary/${spellIconId(id)}.webp`)} alt="" width={56} height={56} style={{ flex: 'none', borderRadius: '50%' }} />
               <span style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                <b style={{ fontSize: 18 }}>{SPELLS[id].name}</b>
+                <b className="fancy-name" style={{ fontSize: 18 }}>{SPELLS[id].name}</b>
                 <span style={{ fontSize: 13, color: '#5A3A8C', fontWeight: 700 }}>Koszt: {SPELLS[id].mana} many · krąg {SPELLS[id].circle}</span>
                 <span style={{ fontSize: 14, lineHeight: 1.25 }}><RuleText text={SPELLS[id].text} /></span>
               </span>
