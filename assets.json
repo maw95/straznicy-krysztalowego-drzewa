@@ -15398,21 +15398,29 @@
         "docs/grafika/portrety/przymierze_pegaz_2026-12-27.jpg"
       ],
       "typ": "grafiki kart i portrety trzech bohaterów i trzech pomocników poziomu 1 Przymierza Świtu",
-      "opis": "1536x1056, po 5 CU, bez powtórek (30 CU). Odniesienia: figurka postaci (stoi) jako wygląd, Biały Jeleń (asset_Ktwa2WpamXa3EDwp31zrUrcY) i Centaur (asset_dTRceDiosgQgrBBWyY9wfxvC) jako styl. Karty i portrety robi scripts/assets/przymierze_poziom1.py (lekko rozjaśnia). Poprzednie grafiki zostają dla druku wersji planszowej w public/assets/cards/art_board (BOARD_ART).",
-      "prompt": "Card illustration for a fantasy board game, a serious classical fantasy oil painting with visible brushwork. Image 1 shows ONLY the character design: <postać>. Images 2 and 3 show ONLY the painting style, palette and light of the series: match them exactly (naturalistic painterly rendering, earthy moss, olive, ochre and old-gold tones, soft warm forest light, misty depth); do not copy their characters. Subject: <opis>. Composition: horizontal picture; <postać duża, w środku, kwadrat ze środka obejmuje głowę i pierś>. Background: <las, blade ruiny we mgle>, darker and less detailed. Rich but slightly muted colours, vivid accents only in <akcent>. No text, no frame, no border.",
+      "opis": "1536x1056, po 5 CU, bez powtórek (30 CU). Odniesienia: figurka postaci (stoi) jako wygląd, Biały Jeleń (asset_Ktwa2WpamXa3EDwp31zrUrcY) i Centaur (asset_dTRceDiosgQgrBBWyY9wfxvC) jako styl. Karty i portrety robi scripts/assets/przymierze_poziom1.py (lekko ociepla i rozjaśnia). Poprzednie grafiki zostają dla druku wersji planszowej w public/assets/cards/art_board (BOARD_ART). Pierwsza wersja była zbyt żółta (uwaga autora), więc obrazy przemalowano edycją samego światła i kolorów (4-5 CU za obraz, razem 25 CU).",
+      "prompt": "Card illustration for a fantasy board game, a serious classical fantasy oil painting with visible brushwork. Image 1 shows ONLY the character design: <postać>. Images 2 and 3 show ONLY the painting style, palette and light of the series: match them exactly (naturalistic painterly rendering, earthy moss, olive, ochre and old-gold tones, soft warm forest light, misty depth); do not copy their characters. Subject: <opis>. Composition: horizontal picture; <postać duża, w środku, kwadrat ze środka obejmuje głowę i pierś>. Background: <las, blade ruiny we mgle>, darker and less detailed. Rich but slightly muted colours, vivid accents only in <akcent>. No text, no frame, no border. | Edycja kolorów: Edit image 1: keep exactly the same picture ... Change ONLY the light and the colours. Remove the yellow-sepia veil completely: clear late-morning daylight instead of golden evening light ... natural clear blue sky, fresh natural greens ... Lively, rich, clearly separated colours; not neon, no colour cast.",
       "scenario_asset": {
+        "goldDragon": "asset_UvRiJSbuVhu6ARswRBheB4RK",
+        "unicornKing": "asset_voZsGV5fqjie2Vgr11U5Nbir",
+        "ancientBear": "asset_nNxtQs9S7RLa6GMGwV9EXfJB",
+        "elfDruid": "asset_PmFZsrez6SQQYTsNjQp2jGVy",
+        "nymph": "asset_hUh4bbRZYWRPGEFnBbUuX8Ln",
+        "pegasus": "asset_2QhN2jtC8XyKqmWEjMPXQQai"
+      },
+      "narzedzie": "Scenario (plan płatny)",
+      "model": "GPT Image 2.5 Flare (model_openai-gpt-image-2-5-flare), jakość medium",
+      "data": "2026-12-27",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem",
+      "scenario_asset_pierwsza_wersja": {
         "goldDragon": "asset_1iTVfxqpSysm2gmCtJKHdAh8",
         "unicornKing": "asset_aXhDryWKSYKBmmvhoYkJwm38",
         "ancientBear": "asset_m5rBMtcYdpoZGPvj8vQhF4Ek",
         "elfDruid": "asset_7i1A1Qb5UjozSPoX7PuwayC3",
         "nymph": "asset_L1dj5kU1bVgffFL5DZseSkNt",
         "pegasus": "asset_MFaB2CtMS3bU2zyhcKpqsjYu"
-      },
-      "narzedzie": "Scenario (plan płatny)",
-      "model": "GPT Image 2.5 Flare (model_openai-gpt-image-2-5-flare), jakość medium",
-      "data": "2026-12-27",
-      "ai": true,
-      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+      }
     }
   ]
 }

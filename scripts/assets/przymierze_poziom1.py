@@ -18,8 +18,9 @@ UNITS = {
 
 for unit, (name, left, top, side) in UNITS.items():
     art = Image.open(SRC.format(name)).convert('RGB')
-    # The paintings are a little darker than the rest of the faction (commanders, White Stag).
-    art = ImageEnhance.Color(ImageEnhance.Brightness(art).enhance(1.15)).enhance(1.06)
+    # The paintings are a little darker and cooler than the rest of the faction (commanders, White Stag): warmer, brighter, a bit more colour.
+    art = Image.merge('RGB', [c.point(lambda v, m=m: min(255, int(v * m))) for c, m in zip(art.split(), (1.06, 1.02, 0.88))])
+    art = ImageEnhance.Color(ImageEnhance.Brightness(art).enhance(1.13)).enhance(1.08)
     art.resize((640, 440), Image.LANCZOS).save(f'{CARDS}/art/{unit}.jpg', quality=88, optimize=True)
     art.crop((left, top, left + side, top + side)).resize((256, 256), Image.LANCZOS).save(f'{CARDS}/portraits/{unit}.jpg', quality=88, optimize=True)
     print(unit)
