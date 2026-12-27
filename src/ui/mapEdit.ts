@@ -1,8 +1,9 @@
 // The map editor's strokes, without the screen (MapEditor.tsx): painting, placing, the mirror, a change of size. A map is never changed in place: every
 // stroke gives a new one, and undo keeps the old ones.
 
-import { basesOf, MAP_THINGS, THING_OF, type MapThing } from '../engine/customMaps';
-import { MAP_LIMITS, type PlayerMap } from '../engine/playerMaps';
+import { BASE_MARKS, basesOf, MAP_THINGS, THING_OF, type CellProps, type MapThing, type SideStart } from '../engine/customMaps';
+import type { TeamId } from '../engine/data';
+import { MAP_LIMITS, placeAt, tidyMap, type PlayerMap } from '../engine/playerMaps';
 
 /** What the brush does: paints ground, moves a base or the Tree, puts a thing, or takes things away. */
 export type Tool = { ground: '.' | ',' | ';' | '#' | '~' | '=' | ' ' } | { mark: 'T' | 'D' | 'H' | '3' | '4' } | { thing: MapThing } | 'erase';
@@ -16,6 +17,17 @@ const height = (m: PlayerMap) => m.rows.length;
 const width = (m: PlayerMap) => m.rows[0].length;
 export const groundAt = (m: PlayerMap, [r, c]: Cell): string | undefined => m.rows[r]?.[c];
 export const thingAt = (m: PlayerMap, [r, c]: Cell): MapThing | undefined => THING_OF[m.things?.[r]?.[c] ?? '.'];
+
+/** The side whose base stands on the hex. */
+export const sideAt = (m: PlayerMap, cell: Cell): TeamId | undefined => basesOf(m).find((t) => BASE_MARKS[t] === groundAt(m, cell));
+/** Where a side's base stands. */
+export const baseCell = (m: PlayerMap, side: TeamId): Cell => { const r = m.rows.findIndex((l) => l.includes(BASE_MARKS[side])); return [r, m.rows[r].indexOf(BASE_MARKS[side])]; };
+/** What is settled about a hex (nothing: an empty object). */
+export const propsOf = (m: PlayerMap, [r, c]: Cell): Omit<CellProps, 'at'> => { const { at: _at, ...props } = m.cells?.find((x) => x.at[0] === r && x.at[1] === c) ?? { at: [r, c] }; return props; };
+
+/** The map with every hex it speaks of moved (`to` gives the new place, or null for a hex that is gone). */
+const moveCells = (m: PlayerMap, to: (cell: Cell) => Cell | null): PlayerMap =>
+  m.cells ? { ...m, cells: m.cells.flatMap((c) => { const at = to(c.at); return at ? [{ ...c, at: [at[0], at[1]] as [number, number] }] : []; }) } : m;
 
 /** The hexes round one, on a map whose odd rows are moved half a hex to the right. */
 export function cellsAround([r, c]: Cell): Cell[] {
@@ -59,7 +71,10 @@ function strokeOne(m: PlayerMap, tool: Tool, cell: Cell): PlayerMap {
   }
   if ('mark' in tool) {
     if (MARKS.includes(here)) return m;
-    return { ...m, rows: put(drop(m.rows, tool.mark), cell, tool.mark), things: put(things, cell, '.') };
+    const old = m.rows.findIndex((l) => l.includes(tool.mark));
+    const was = old < 0 ? null : [old, m.rows[old].indexOf(tool.mark)];
+    // What was settled about the base goes with it.
+    return { ...moveCells(m, (c) => (c[0] === cell[0] && c[1] === cell[1] ? null : was && c[0] === was[0] && c[1] === was[1] ? cell : c)), rows: put(drop(m.rows, tool.mark), cell, tool.mark), things: put(things, cell, '.') };
   }
   const ch = MAP_THINGS[tool.thing];
   if (MARKS.includes(here) || thingAt(m, cell) === tool.thing) return m;
@@ -76,7 +91,7 @@ function strokeOne(m: PlayerMap, tool: Tool, cell: Cell): PlayerMap {
 const BASES = ['D', 'H', '3', '4'] as const;
 const twinBase = (mark: (typeof BASES)[number], step: number) => BASES[BASES.indexOf(mark) ^ step];
 /** The bases have no gaps in their order: a fourth one alone is the third. */
-const inOrder = (m: PlayerMap): PlayerMap => (m.rows.some((r) => r.includes('4')) && !m.rows.some((r) => r.includes('3')) ? { ...m, rows: drop(m.rows, '4', '3') } : m);
+const inOrder = (m: PlayerMap): PlayerMap => (m.rows.some((r) => r.includes('4')) && !m.rows.some((r) => r.includes('3')) ? { ...m, rows: drop(m.rows, '4', '3'), ...(m.start?.fourth ? { start: { ...m.start, third: m.start.fourth, fourth: undefined } } : {}) } : m);
 
 /** One touch of the brush (`wide`: with the six hexes around, for the ground and the eraser), and the same on the other half when the mirror is on. */
 export function stroke(m: PlayerMap, tool: Tool, cell: Cell, opts: { wide?: boolean; mirror?: Mirror } = {}): PlayerMap {
@@ -92,7 +107,32 @@ export function stroke(m: PlayerMap, tool: Tool, cell: Cell, opts: { wide?: bool
       else if (tool.thing !== 'centre') next = strokeOne(next, tool, twin);
     }
   }
-  return inOrder(next);
+  return next === m ? m : tidyMap(inOrder(next));
+}
+
+/** The hex and those drawn along with it that hold the same kind of place. */
+const alike = (m: PlayerMap, cell: Cell, mirror: Mirror): Cell[] => [cell, ...mirrorCells(m, mirror, cell).map((x) => x.cell).filter((c) => placeAt(m, c) === placeAt(m, cell))];
+/** Whether what is settled about this hex goes to a partner too. */
+export const hasPartner = (m: PlayerMap, cell: Cell, mirror: Mirror): boolean => alike(m, cell, mirror).length > 1;
+
+/** Settles a hex (and its partners in the mirror). */
+export function setProps(m: PlayerMap, cell: Cell, props: Omit<CellProps, 'at'>, mirror: Mirror = 'none'): PlayerMap {
+  const to = alike(m, cell, mirror);
+  const others = (m.cells ?? []).filter((c) => !to.some((t) => t[0] === c.at[0] && t[1] === c.at[1]));
+  return tidyMap({ ...m, cells: [...others, ...to.map(([r, c]) => ({ at: [r, c] as [number, number], ...props }))] });
+}
+
+/** Says what a side starts with (and the sides whose bases are its partners in the mirror). */
+export function setStart(m: PlayerMap, side: TeamId, start: SideStart, mirror: Mirror = 'none'): PlayerMap {
+  const sides = alike(m, baseCell(m, side), mirror).map((c) => sideAt(m, c)!);
+  return tidyMap({ ...m, start: { ...m.start, ...Object.fromEntries(sides.map((t) => [t, start])) } });
+}
+
+/** Every base gets the start and the buildings of this one. */
+export function sameForAll(m: PlayerMap, side: TeamId): PlayerMap {
+  const props = propsOf(m, baseCell(m, side));
+  const next = basesOf(m).reduce((x, t) => setProps(x, baseCell(x, t), props), m);
+  return tidyMap({ ...next, start: Object.fromEntries(basesOf(m).map((t) => [t, m.start?.[side] ?? {}])) });
 }
 
 /** Whether the map can grow or shrink by a step (two columns, or two rows: an odd number moves every row by half a hex). */
@@ -112,12 +152,13 @@ export function resize(m: PlayerMap, what: 'width' | 'height', by: 1 | -1): Play
       const body = tail ? l.slice(0, -1) : l;
       return (by > 0 ? fill + body + fill : body.slice(1, -1)) + tail;
     };
-    return { ...m, rows: m.rows.map((l, r) => side(l, r, '.')), things: things.map((l, r) => side(l, r, '.')) };
+    return tidyMap({ ...moveCells(m, ([r, c]) => (c + by < 0 ? null : [r, c + by])), rows: m.rows.map((l, r) => side(l, r, '.')), things: things.map((l, r) => side(l, r, '.')) });
   }
   const h = height(m);
   const atBottom = (by > 0 ? h : h - 2) % 4 === 1;
   const row = (r: number) => (r % 2 ? '.'.repeat(width(m) - 1) + ' ' : '.'.repeat(width(m)));
   const none = '.'.repeat(width(m));
   const step = (lines: string[], fresh: string[]) => (by > 0 ? (atBottom ? [...lines, ...fresh] : [...fresh, ...lines]) : atBottom ? lines.slice(0, -2) : lines.slice(2));
-  return { ...m, rows: step(m.rows, [row(0), row(1)].map((_, i) => row(atBottom ? h + i : i))), things: step(things, [none, none]) };
+  const down = atBottom ? 0 : 2 * by;
+  return tidyMap({ ...moveCells(m, ([r, c]) => (r + down < 0 ? null : [r + down, c])), rows: step(m.rows, [row(0), row(1)].map((_, i) => row(atBottom ? h + i : i))), things: step(things, [none, none]) });
 }

@@ -614,6 +614,17 @@ W menu wybierz **Nowa gra**, a potem **Moje mapy**. Tu narysujesz własną mapę
 - **Lustro** i **Obrót** rysują drugą połowę razem z pierwszą, a **Ćwiartki** wszystkie cztery części naraz, więc strony mają równe szanse.
 - **Cofnij** i **Ponów** (Ctrl+Z, Ctrl+Y), powiększenie przyciskami **+** i **−**. Powiększoną mapę na telefonie przesuniesz po włączeniu **Przesuń**.
 
+### Ustawienia pola i warunki startowe
+Wybierz **Ustawienia pola** i dotknij jednego z pól w złotej, przerywanej obwódce. Czego nie ustawisz, to gra losuje jak zwykle, a ustawione pola mają na mapie złotą gwiazdkę.
+
+- **Strażnicy** (grupy neutralnych i osady do zdobycia): do pięciu dokładnie wybranych jednostek, neutralnych albo z dowolnej frakcji. Pierwsza dowodzi i widać ją na mapie. Nagroda za walkę zależy nadal od siły grupy, którą postawisz na polu.
+- **Skrzynia:** artefakt, który w niej leży. Od poziomu Osada znalazca nadal może wziąć zamiast niego złoto.
+- **Skarb:** który dokładnie. Wybrany skarb nie trafi się drugi raz wśród losowanych.
+- **Osada i baza:** budynki, które już stoją, i ich poziom. Budynek dostaje od razu te, których potrzebuje.
+- **Warunki startowe** każdej strony (przyciski w opisie mapy albo dotknięcie bazy): złoto, drewno, ruda i Pył oraz skarby, do ośmiu, wybrane albo losowe. **To samo dla każdej bazy** wyrównuje szanse.
+
+Gdy włączona jest symetria, to samo dostaje pole po drugiej stronie. Ustawienie, którego wybrany poziom gry nie ma (na przykład budynki w Wyprawie), po prostu nie działa.
+
 ### Opis i próba
 Po prawej (na telefonie: strona **Opis i test**) wpisujesz nazwę, opis i opowieść na początek gry oraz wybierasz poziom i cel. Obiekty, których ten poziom nie ma, są przygaszone. Pod spodem gra na bieżąco mówi, co trzeba poprawić, na przykład że strażnicy zamykają jedyną drogę, i ostrzega, gdy jedna strona ma wyraźnie lepiej. **Rozegraj próbę** puszcza 20 szybkich partii botów i pokazuje, ile razy wygrała każda baza.
 

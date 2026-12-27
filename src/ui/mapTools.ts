@@ -53,6 +53,8 @@ export const THINGS: Record<MapThing, { name: string; text: string; icon?: strin
 /** The bases by their colour, in the order of the sides. */
 export const BASE_COLOURS = ['Niebieska baza', 'Czerwona baza', 'Zielona baza', 'Fioletowa baza'] as const;
 
+export const BASE_RINGS = MARKS.filter((m) => m.mark !== 'T').map((m) => m.ring);
+
 /** The palette's groups of things. */
 export const THING_GROUPS: Array<{ name: string; kinds: MapThing[] }> = [
   { name: 'Skarby i strażnicy', kinds: ['treasure', 'crystal', 'guard1', 'guard2', 'guard3', 'chest', 'shrine', 'camp', 'fire', 'wagon'] },

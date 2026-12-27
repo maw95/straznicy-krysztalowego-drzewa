@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Kreator map: „Ustawienia pola” pozwalają wybrać, kto dokładnie pilnuje pola, jaki artefakt leży w skrzyni, jaki to skarb i jakie budynki już stoją w osadzie albo bazie. Każdej stronie ustawisz też złoto, surowce i skarby na start.
 - Kreator map: mapa może mieć trzy albo cztery bazy i gra na niej wtedy tyle frakcji. Nowa symetria „Ćwiartki” rysuje cztery części mapy naraz, a próba z botami pokazuje wyniki każdej bazy.
 - Barwy frakcji łatwiej odróżnić: Dzikie Stado jest skórzanobrązowe, Pustynne Cesarstwo jasnozłote, Żelazny Klan ma trochę ciemniejszą stal, a karty Dworu Wiecznego Szronu są jaśniejsze.
 - Miejsca przy stole: każde pole ma podpis (nazwa gracza, kto gra, poziom trudności, frakcja, bohater), „Dziecko” nazywa się teraz „Ułatwienia dla dziecka” i mówi, co daje. W Kryształach i Przetrwaniu herby stoją po pięć w rzędzie, a losowa frakcja pod nimi.

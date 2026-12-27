@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Kreator map: „Ustawienia pola” pozwalają wybrać, kto dokładnie pilnuje pola, jaki artefakt leży w skrzyni, jaki to skarb i jakie budynki już stoją w osadzie albo bazie. Każdej stronie ustawisz też złoto, surowce i skarby na start.": "Map editor: “Hex settings” let you choose who exactly guards a hex, which artifact lies in a chest, which treasure it is and which buildings already stand in a settlement or a base. You can also set the gold, resources and treasures each side starts with.",
   "Kreator map: mapa może mieć trzy albo cztery bazy i gra na niej wtedy tyle frakcji. Nowa symetria „Ćwiartki” rysuje cztery części mapy naraz, a próba z botami pokazuje wyniki każdej bazy.":
     "Map editor: a map can have three or four bases, and that many factions then play on it. The new symmetry “Quarters” draws four parts of the map at once, and the trial with bots shows the results of every base.",
   "Barwy frakcji łatwiej odróżnić: Dzikie Stado jest skórzanobrązowe, Pustynne Cesarstwo jasnozłote, Żelazny Klan ma trochę ciemniejszą stal, a karty Dworu Wiecznego Szronu są jaśniejsze.":

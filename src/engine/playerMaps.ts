@@ -1,16 +1,20 @@
 // The players' own maps (the map editor, src/ui/MapEditor.tsx): what a map may hold, how it is checked, and the set-up of a game on it. The game server
 // runs the same checks on a map a room's owner sends, so nothing here trusts its input. The map's text format is described in customMaps.ts.
 
-import { BASE_MARKS, basesOf, cellKey, PLAYER_MAP_ID, THING_OF, thingsOf, type CustomMap, type MapThing } from './customMaps';
-import { FACTION_HEROES, type FactionId, type MapSize, type TeamId } from './data';
+import { BASE_MARKS, basesOf, cellKey, PLAYER_MAP_ID, THING_OF, thingsOf, type CellProps, type CustomMap, type MapThing, type SideStart } from './customMaps';
+import { FACTION_HEROES, GUARDIANS, ITEMS, NEUTRAL_BOSSES, NEUTRAL_WEAK, type FactionId, type ItemKind, type MapSize, type TeamId } from './data';
+import { ECONOMY } from './economy';
+import { FACTION_PACKS, PLAYABLE_IDS } from './factions';
 import { createGame } from './game';
 import { distance, neighborKeys, parseKey, type HexKey } from './hex';
+import { KINGDOM, type BuildingId } from './kingdom';
 import { resolveTier, withRuleset, type Tier } from './presets';
+import { ARTIFACTS } from './sites';
 import { ALL_TEAM_IDS, ROLE_GOALS } from './teams';
 import { levelSettings, type ObjectiveId, type SetupOptions } from './types';
 
 /** The limits of a player's map. The widest and highest one is about the size of the largest random rectangle. */
-export const MAP_LIMITS = { minWidth: 5, maxWidth: 25, minHeight: 5, maxHeight: 15, name: 40, summary: 160, story: 600, things: 90, minLand: 20, minBases: 4 } as const;
+export const MAP_LIMITS = { minWidth: 5, maxWidth: 25, minHeight: 5, maxHeight: 15, name: 40, summary: 160, story: 600, things: 90, guards: 5, startItems: 8, startGold: 99, startRes: 99, minLand: 20, minBases: 4 } as const;
 
 /** The level and the goal the author made the map for: "Zagraj" on the list of maps starts with them. */
 export interface MapPlan {
@@ -51,6 +55,78 @@ export function thingUsed(kind: MapThing, { tier, objective }: MapPlan): boolean
   return true;
 }
 
+/** The units a group of guards may be made of: the neutral ones, then the supports of every faction. */
+export const MAP_GUARDS: ReadonlyArray<{ faction: FactionId | null; units: string[] }> = [
+  { faction: null, units: [...NEUTRAL_WEAK, ...GUARDIANS, ...NEUTRAL_BOSSES] },
+  ...PLAYABLE_IDS.map((f) => { const p = FACTION_PACKS[f]; return { faction: f, units: [...p.supports, ...p.tierUnits.flatMap((u, i) => [u, p.altUnits[i]]), p.legend] }; }),
+];
+const GUARD_IDS = new Set(MAP_GUARDS.flatMap((g) => g.units));
+/** The buildings a map may put up beforehand: those every faction builds, with the most levels any game has of them. */
+export const MAP_BUILDINGS = ['barracks', 'market', 'hospital', 'treasury', 'forge', 'walls', 'tavern', 'magic'] as const satisfies readonly BuildingId[];
+/** How many levels of a building this level of the game has (0: it does not have the building). */
+export function buildingLevels(b: (typeof MAP_BUILDINGS)[number], tier: MapPlan['tier']): number {
+  const n = PLAN_TIERS.indexOf(tier);
+  if (n < PLAN_TIERS.indexOf('kingdom') || (['forge', 'walls'].includes(b) && n < PLAN_TIERS.indexOf('economy')) || (['tavern', 'magic'].includes(b) && n < PLAN_TIERS.indexOf('realm'))) return 0;
+  return (tier === 'kingdom' ? KINGDOM.cost[b] : ECONOMY.cost[b]!).length;
+}
+
+/** What stands on a hex that its author may say more about: a thing, or a base. */
+export function placeAt(map: CustomMap, [row, col]: readonly [number, number]): MapThing | 'base' | undefined {
+  const ground = map.rows[row]?.[col];
+  if (ground && Object.values(BASE_MARKS).includes(ground)) return 'base';
+  return THING_OF[map.things?.[row]?.[col] ?? '.'];
+}
+/** What may be settled about each place. */
+export const PLACE_PROPS: Partial<Record<MapThing | 'base', ReadonlyArray<Exclude<keyof CellProps, 'at'>>>> = {
+  guard1: ['guards'], guard2: ['guards'], guard3: ['guards'], settlement: ['guards', 'buildings'], chest: ['artifact'], treasure: ['item'], base: ['buildings'],
+};
+
+/** The map without what was settled about hexes and sides that are no longer there (or that say nothing). */
+export function tidyMap<M extends CustomMap>(map: M): M {
+  if (!map.cells && !map.start) return map;
+  const { cells, start, ...rest } = map;
+  const kept = (cells ?? []).flatMap((c) => {
+    const place = placeAt(map, c.at);
+    const props = Object.fromEntries((place ? PLACE_PROPS[place] ?? [] : []).flatMap((p) => (c[p] === undefined || (typeof c[p] === 'object' && !Object.keys(c[p]!).length) ? [] : [[p, c[p]]])));
+    return Object.keys(props).length ? [{ at: c.at, ...props } as CellProps] : [];
+  });
+  const sides = Object.fromEntries(basesOf(map).flatMap((t) => (start?.[t] && Object.keys(start[t]!).length ? [[t, start[t]]] : [])));
+  return { ...rest, ...(kept.length ? { cells: kept } : {}), ...(Object.keys(sides).length ? { start: sides } : {}) } as M;
+}
+
+const whole = (v: unknown, max: number): number | undefined => (Number.isInteger(v) && (v as number) >= 0 && (v as number) <= max ? (v as number) : undefined);
+const record = (v: unknown): Record<string, unknown> => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Record<string, unknown>) : {});
+const isItem = (v: unknown): v is ItemKind => typeof v === 'string' && Object.hasOwn(ITEMS, v);
+
+/** The settled hexes from outside: only known units, artifacts, treasures and buildings, one entry a hex. */
+function parseCells(input: unknown): CellProps[] {
+  const seen = new Set<string>();
+  return (Array.isArray(input) ? input : []).slice(0, MAP_LIMITS.things + 4).flatMap((raw): CellProps[] => {
+    const c = record(raw);
+    const at = Array.isArray(c.at) ? [whole(c.at[0], MAP_LIMITS.maxHeight), whole(c.at[1], MAP_LIMITS.maxWidth)] : [];
+    if (at.length !== 2 || at.includes(undefined) || seen.has(at.join())) return [];
+    seen.add(at.join());
+    const guards = (Array.isArray(c.guards) ? c.guards : []).filter((u): u is string => typeof u === 'string' && GUARD_IDS.has(u)).slice(0, MAP_LIMITS.guards);
+    const built = record(c.buildings);
+    const buildings = Object.fromEntries(MAP_BUILDINGS.flatMap((b) => { const n = whole(built[b], buildingLevels(b, 'empire')); return n ? [[b, n]] : []; }));
+    return [{
+      at: at as [number, number],
+      ...(guards.length ? { guards } : {}),
+      ...(typeof c.artifact === 'string' && ARTIFACTS.some((a) => a.id === c.artifact) ? { artifact: c.artifact } : {}),
+      ...(isItem(c.item) ? { item: c.item } : {}),
+      ...(Object.keys(buildings).length ? { buildings } : {}),
+    }];
+  });
+}
+
+function parseStart(input: unknown): Partial<Record<TeamId, SideStart>> {
+  return Object.fromEntries(ALL_TEAM_IDS.map((t) => {
+    const s = record(record(input)[t]);
+    const amounts = Object.fromEntries((['gold', 'wood', 'ore', 'dust'] as const).flatMap((k) => { const n = whole(s[k], k === 'gold' ? MAP_LIMITS.startGold : MAP_LIMITS.startRes); return n === undefined ? [] : [[k, n]]; }));
+    return [t, { ...amounts, ...(Array.isArray(s.items) ? { items: s.items.filter((k): k is ItemKind | 'random' => k === 'random' || isItem(k)).slice(0, MAP_LIMITS.startItems) } : {}) }];
+  }));
+}
+
 const cleanText = (v: unknown, max: number): string => (typeof v === 'string' ? v.replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ').trim().slice(0, max) : '');
 
 /** A map from outside (a file, a code, the browser's storage, a client of the server) with only the fields a map has; a Polish reason when it is not a map. */
@@ -68,7 +144,7 @@ export function parsePlayerMap(input: unknown): PlayerMap | string {
   const objective = goalsOf(tier).includes(m.play?.objective as ObjectiveId) ? m.play!.objective : 'crystals';
   const story = Array.isArray(m.story) ? cleanText(m.story[0]?.text, MAP_LIMITS.story) : '';
   const name = cleanText(m.name, MAP_LIMITS.name) || 'Moja mapa';
-  return {
+  return tidyMap<PlayerMap>({
     id: PLAYER_MAP_ID,
     name,
     summary: cleanText(m.summary, MAP_LIMITS.summary),
@@ -76,8 +152,10 @@ export function parsePlayerMap(input: unknown): PlayerMap | string {
     ...(m.things ? { things: rows.map((_, i) => (m.things![i] ?? '').padEnd(width, '.')) } : {}),
     // One window with the author's text at the start; the other triggers of the campaigns are not for the players' maps.
     ...(story ? { story: [{ id: 'start', title: name, text: story, when: { round: 1 } }] } : {}),
+    cells: parseCells(m.cells),
+    start: parseStart(m.start),
     play: { tier, objective },
-  };
+  });
 }
 
 /** A map to start from: random land with the bases on the two sides and the Tree in the middle. */

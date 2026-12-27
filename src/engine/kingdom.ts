@@ -2,7 +2,7 @@
 // recruitment of supports and a team that grows. Design: docs/POZIOM_3_KROLESTWO.md (the author's decisions of 13.11.2026). Every number here is
 // provisional: the simulations tune them. Gold is small (the cheapest thing costs 1) and shared by the whole faction.
 
-import { planned, plannedHexes } from './customMaps';
+import { planned, plannedHexes, propsAt } from './customMaps';
 import { ALL_TEAM_IDS, byTeam, raceOf, teamsOf } from './teams';
 import { byPack } from './factions';
 import { ABILITY, FACTION_NAMES, itemDef, NON_RESURRECTION_ITEMS, SUPPORTS_PER_BATTLE, UNITS, supportTier, type FactionId, type TeamId } from './data';
@@ -58,7 +58,7 @@ export interface KingdomState {
   /** Level 6: the units of tiers 2-5 whose dwelling each faction has built (one per tier). */
   dwellings?: Record<TeamId, string[]>;
   /** A hero opened a chest and has to choose: its contents (an artifact) or gold. */
-  chest: { heroId: string } | null;
+  chest: { heroId: string; /** The artifact settled by the author of a player's map; otherwise it is drawn. */ artifact?: string } | null;
 }
 
 export const KINGDOM = {
@@ -470,6 +470,18 @@ export function teamSlots(state: GameState, f: TeamId): number {
 
 // ------------------------------------------------------------------ the map
 
+/** Puts up the buildings a player's map gives a settlement, as far as this level has them; a building brings along those it needs. */
+function raiseBuildings(state: GameState, s: Settlement, levels: Partial<Record<BuildingId, number>>): void {
+  const known = buildingsOf(state);
+  for (const b of known) {
+    const most = (state.rules.economy ? ECONOMY.cost[b] : KINGDOM.cost[b])?.length ?? 0;
+    const level = Math.min(levels[b] ?? 0, most);
+    if (!level) continue;
+    s.buildings[b] = Math.max(s.buildings[b] ?? 0, level);
+    for (let p = BUILDING_PARENT[b]; p && known.includes(p); p = BUILDING_PARENT[p]) s.buildings[p] = Math.max(s.buildings[p] ?? 0, 1);
+  }
+}
+
 /** Settlements (the starting ones and the ones to conquer, each with its neutral defenders) and gold mines; called when a game is made. */
 export function initKingdom(state: GameState): void {
   const teams = teamsOf(state);
@@ -529,7 +541,8 @@ export function initKingdom(state: GameState): void {
   chosen.forEach((hex, i) => {
     const land = state.tiles[hex].side;
     add(`set${i + 1}`, hex, land, null);
-    const units = guardUnits(state, 1, neutralGroup(1, rng), share[i], guards);
+    const drawn = guardUnits(state, 1, neutralGroup(1, rng), share[i], guards);
+    const units = propsAt(state.setup, hex)?.guards ?? drawn;
     const id = `def${i + 1}`;
     const crystal: Crystal = { id, guardian: units[0], at: hex, decoy: true, encounter: units, tier: 1 };
     state.crystals[id] = crystal;
@@ -635,6 +648,13 @@ export function initKingdom(state: GameState): void {
         put(t.key, kind);
       }
     }
+  }
+  // A player's own map: what already stands in its settlements and bases, and what the sides start with.
+  for (const s of Object.values(k.settlements)) raiseBuildings(state, s, propsAt(state.setup, s.at)?.buildings ?? {});
+  for (const f of teams) {
+    const start = state.setup.customMap?.start?.[f];
+    if (start?.gold !== undefined) k.gold[f] = start.gold;
+    if (k.res) for (const r of RESOURCE_IDS) if (start?.[r] !== undefined) k.res[f][r] = start[r];
   }
   // Every faction starts with its three tier-1 supports, as in the other levels; the recruits are the new tiers (RECRUITS, docs/JEDNOSTKI_POZIOMU_3.md).
 }
@@ -1306,7 +1326,7 @@ export function kingdomAction(state: GameState, action: Action): void {
         log(state, 'info', `${UNITS[hero.id].name} bierze ze skrzyni ${KINGDOM.chestGold} zł.`);
         lootEvent(state, hero, KINGDOM.chestGold);
       } else {
-        giveArtifact(state, hero, drawArtifact(state, hero, ARTIFACT_ODDS.chest, 0x2545f491), 'skrzynia');
+        giveArtifact(state, hero, chest.artifact ? ARTIFACT_BY_ID[chest.artifact] : drawArtifact(state, hero, ARTIFACT_ODDS.chest, 0x2545f491), 'skrzynia');
       }
       // Paserka: the chest gives gold on top, whatever the player chose.
       const fenceGold = bestLevel(state, hero.faction, 'fence') >= 1 ? FACTION_MECHANICS.fenceChestGold : 0;
@@ -1331,7 +1351,7 @@ export function kingdomAction(state: GameState, action: Action): void {
 
 /** The artifact a chest would give if it were chosen: the same draw as `chestTake`, for the screen (never changes the game). */
 export function chestPreview(state: GameState, hero: HeroState): string {
-  return drawArtifact(state, hero, ARTIFACT_ODDS.chest, 0x2545f491).id;
+  return state.kingdom?.chest?.artifact ?? drawArtifact(state, hero, ARTIFACT_ODDS.chest, 0x2545f491).id;
 }
 
 // ------------------------------------------------------------------ the bots

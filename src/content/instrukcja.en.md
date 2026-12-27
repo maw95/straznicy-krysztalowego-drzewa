@@ -614,6 +614,17 @@ In the menu choose **New game**, then **My maps**. Here you draw your own map, l
 - **Mirror** and **Turn** draw the other half together with the first one, and **Quarters** all four parts at once, so the sides have equal chances.
 - **Undo** and **Redo** (Ctrl+Z, Ctrl+Y), and zoom with the **+** and **−** buttons. On a phone you move an enlarged map after switching **Move** on.
 
+### Hex settings and starting conditions
+Choose **Hex settings** and touch one of the hexes with a dashed golden rim. Whatever you do not set is drawn at random as usual, and the hexes you have set carry a golden star on the map.
+
+- **Guards** (neutral groups and settlements to take): up to five units chosen exactly, neutral ones or from any faction. The first one leads and is seen on the map. The reward for the fight still depends on the strength of the group you place on the hex.
+- **Chest:** the artifact that lies in it. From the Settlement level on, the finder may still take gold instead.
+- **Treasure:** which one exactly. A chosen treasure does not turn up a second time among the random ones.
+- **Settlement and base:** the buildings that already stand there and their level. A building brings along those it needs.
+- **Starting conditions** of each side (the buttons in the details of the map, or a touch on the base): gold, wood, ore and Dust, and the treasures, up to eight, chosen or random. **The same for every base** evens the chances.
+
+With the symmetry on, the hex on the other side gets the same. A setting the chosen level does not have (buildings in the Expedition, for example) simply does nothing.
+
 ### Details and the trial
 On the right (on a phone: the **Details and test** page) you write the name, a description and a story for the start of the game, and choose the level and the goal. Objects this level does not have are dimmed. Below, the game tells you at once what has to be put right, for example that guards close the only way, and warns when one side clearly has it better. **Run the trial** plays 20 quick bot games and shows how many times each base won.
 

@@ -5,18 +5,21 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { basesOf, MAP_THINGS, type MapThing } from '../engine/customMaps';
 import { MAP_SIZE_NAMES } from '../engine/data';
 import { OBJECTIVES } from '../engine/objectives';
-import { goalsOf, MAP_LIMITS, mapProblems, sizeOfMap, thingUsed, trialSides, whyNoGame, type MapPlan, type PlayerMap } from '../engine/playerMaps';
+import { goalsOf, MAP_LIMITS, mapProblems, PLACE_PROPS, placeAt, sizeOfMap, thingUsed, trialSides, whyNoGame, type MapPlan, type PlayerMap } from '../engine/playerMaps';
 import { ROLE_GOALS } from '../engine/teams';
-import { asset, Frame } from './common';
+import { asset, Frame, Modal } from './common';
+import { MapCellDialog } from './MapCellDialog';
 import { cellAt, cellCentre, GroundFills, HEX_R, MapCells, mapBox, ThingMark } from './MapPicture';
-import { canResize, mirrorCells, resize, stroke, type Cell, type Mirror, type Tool } from './mapEdit';
+import { baseCell, canResize, hasPartner, mirrorCells, resize, sameForAll, setProps, setStart, stroke, type Cell, type Mirror, type Tool } from './mapEdit';
 import { emptyTrial, trialGames, trialVerdict, type TrialResult } from './mapTrial';
-import { BASE_COLOURS, GROUNDS, MARKS, PLAN_NAMES, THING_GROUPS, THINGS } from './mapTools';
+import { BASE_COLOURS, BASE_RINGS, GROUNDS, MARKS, PLAN_NAMES, THING_GROUPS, THINGS } from './mapTools';
 import { chip, SIZE_CODES } from './setupShared';
 
 const UNDO_STEPS = 200;
 const KINDS = Object.keys(MAP_THINGS) as MapThing[];
-const sameTool = (a: Tool, b: Tool) => JSON.stringify(a) === JSON.stringify(b);
+/** The tools of the palette: the brushes, and the one that opens the window of a hex. */
+type Hand = Tool | 'props';
+const sameTool = (a: Hand, b: Hand) => JSON.stringify(a) === JSON.stringify(b);
 const MIRRORS: Array<[Mirror, string, string]> = [
   ['none', 'Bez lustra', 'Rysujesz tylko tam, gdzie dotkniesz.'],
   ['sides', 'Lustro', 'Lewa i prawa połowa rysują się razem.'],
@@ -39,7 +42,7 @@ function useTrial(map: PlayerMap) {
     setRunning(false);
   }, []);
   // The result belongs to the map as it was: a stroke (not a new name) makes it old.
-  const drawn = JSON.stringify([map.rows, map.things, map.play]);
+  const drawn = JSON.stringify([map.rows, map.things, map.cells, map.start, map.play]);
   useEffect(() => {
     setResult(null);
     setFailed(false);
@@ -70,7 +73,7 @@ export function MapEditor({ initial, onChange, onBack, onPlay }: { initial: Play
   const [map, setMap] = useState(initial);
   const [past, setPast] = useState<PlayerMap[]>([]);
   const [future, setFuture] = useState<PlayerMap[]>([]);
-  const [tool, setTool] = useState<Tool>({ ground: '#' });
+  const [tool, setTool] = useState<Hand>({ ground: '#' });
   const [wide, setWide] = useState(false);
   const [mirror, setMirror] = useState<Mirror>('none');
   const [zoom, setZoom] = useState(0);
@@ -79,6 +82,8 @@ export function MapEditor({ initial, onChange, onBack, onPlay }: { initial: Play
   const [page, setPage] = useState<'draw' | 'about'>('draw');
   const [stored, setStored] = useState(true);
   const [cannot, setCannot] = useState<string | null>(null);
+  /** The hex whose window is open. */
+  const [asked, setAsked] = useState<Cell | null>(null);
   const trial = useTrial(map);
 
   // Kept a moment after the last change, and at once on the way out (before the list of maps reads the store).
@@ -160,7 +165,7 @@ export function MapEditor({ initial, onChange, onBack, onPlay }: { initial: Play
   };
   const draw = (x: number, y: number) => {
     const cell = cellAt(x, y, cols, rows);
-    if (!cell) return;
+    if (!cell || tool === 'props') return;
     latest.current = stroke(latest.current, tool, cell, { wide, mirror });
     setMap(latest.current);
   };
@@ -168,6 +173,11 @@ export function MapEditor({ initial, onChange, onBack, onPlay }: { initial: Play
     if (moving || e.button !== 0 || !e.isPrimary) return;
     svg.current!.setPointerCapture(e.pointerId);
     const [x, y] = point(e);
+    if (tool === 'props') {
+      const cell = cellAt(x, y, cols, rows);
+      if (cell && open.some((c) => c.join() === cell.join())) setAsked(cell);
+      return;
+    }
     drag.current = { from: map, x, y };
     draw(x, y);
   };
@@ -192,6 +202,9 @@ export function MapEditor({ initial, onChange, onBack, onPlay }: { initial: Play
     setFuture([]);
   };
 
+  /** The hexes that have a window. */
+  const open = useMemo(() => map.rows.flatMap((l, r) => [...l].flatMap((_, c): Cell[] => { const place = placeAt(map, [r, c]); return place && PLACE_PROPS[place] ? [[r, c]] : []; })), [map]);
+  const settled = useMemo(() => new Set([...(map.cells ?? []).map((c) => c.at.join()), ...basesOf(map).filter((t) => map.start?.[t]).map((t) => baseCell(map, t).join())]), [map]);
   const shown = hover && !moving ? [hover, ...mirrorCells(map, mirror, hover).map((x) => x.cell)] : [];
   const setPlan = (p: Partial<MapPlan>) => {
     const tier = p.tier ?? map.play.tier;
@@ -206,7 +219,7 @@ export function MapEditor({ initial, onChange, onBack, onPlay }: { initial: Play
     flush();
     onPlay(map);
   };
-  const toolBtn = (t: Tool, name: string, text: string, picture: React.ReactNode, dim = false) => (
+  const toolBtn = (t: Hand, name: string, text: string, picture: React.ReactNode, dim = false) => (
     <button key={name} className={`map-tool${sameTool(tool, t) ? ' on' : ''}${dim ? ' dim' : ''}`} aria-pressed={sameTool(tool, t)} title={`${name}. ${text}${dim ? ' Nie występuje na wybranym poziomie albo w wybranym celu.' : ''}`} data-tool={typeof t === 'string' ? t : Object.values(t)[0]} onClick={() => { setTool(t); setMoving(false); }}>
       {picture}
       <span>{name}</span>
@@ -238,6 +251,8 @@ export function MapEditor({ initial, onChange, onBack, onPlay }: { initial: Play
       <div className="map-work">
         <Frame className="map-palette" innerClass="slate scroll">
           <div className="map-tools">
+            <div className="lbl">Pole</div>
+            {toolBtn('props', 'Ustawienia pola', 'Dotknij strażników, osady, skrzyni, skarbu albo bazy: określisz, kto pilnuje, co jest w środku i co już stoi.', <span className="map-tool-icon map-props">✦</span>)}
             <div className="lbl">Teren</div>
             {GROUNDS.map((g) => toolBtn({ ground: g.ch }, g.name, g.text, tile(g.art, g.tint, g.ch === '.' ? '?' : '')))}
             <div className="lbl">Bazy i Drzewo</div>
@@ -281,7 +296,8 @@ export function MapEditor({ initial, onChange, onBack, onPlay }: { initial: Play
               onPointerLeave={() => setHover(null)}
             >
               <GroundFills />
-              <MapCells map={map} faded={faded} wrong={wrong} />
+              <MapCells map={map} faded={faded} wrong={wrong} settled={settled} />
+              {tool === 'props' && open.map(([r, c]) => { const [x, y] = cellCentre(r, c); return <circle key={`o${r},${c}`} cx={x} cy={y} r={HEX_R * 0.84} className="map-open" />; })}
               {shown.map(([r, c]) => {
                 const [x, y] = cellCentre(r, c);
                 return <circle key={`${r},${c}`} cx={x} cy={y} r={HEX_R * 0.78} className="map-hover" />;
@@ -318,6 +334,15 @@ export function MapEditor({ initial, onChange, onBack, onPlay }: { initial: Play
                 </select>
               </label>
             </div>
+            <div>
+              <span className="lbl">Warunki startowe</span>
+              <div className="map-starts">
+                {basesOf(map).map((t, i) => (
+                  <button key={t} className="btn plate parch btn-small" onClick={() => setAsked(baseCell(map, t))} data-start-of={t}><i style={{ background: BASE_RINGS[i] }} />{BASE_COLOURS[i]}{settled.has(baseCell(map, t).join()) ? ' ✦' : ''}</button>
+                ))}
+              </div>
+              <div className="map-note">Skarby, złoto, surowce i gotowe budynki każdej strony.</div>
+            </div>
             <div className="map-note"><b>{`Wielkość: ${MAP_SIZE_NAMES[size]} (${SIZE_CODES[size]})`}</b><br />Zależy od liczby pól, po których można chodzić.</div>
 
             <div className="lbl">Sprawdzenie</div>
@@ -348,6 +373,19 @@ export function MapEditor({ initial, onChange, onBack, onPlay }: { initial: Play
           </div>
         </Frame>
       </div>
+      <Modal open={asked !== null} onClose={() => setAsked(null)}>
+        {asked && (
+          <MapCellDialog
+            map={map}
+            cell={asked}
+            mirrored={hasPartner(map, asked, mirror)}
+            onProps={(props) => commit(setProps(map, asked, props, mirror))}
+            onStart={(side, start) => commit(setStart(map, side, start, mirror))}
+            onEverySide={(side) => commit(sameForAll(map, side))}
+            onClose={() => setAsked(null)}
+          />
+        )}
+      </Modal>
     </div>
   );
 }

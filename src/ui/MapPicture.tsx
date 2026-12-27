@@ -61,7 +61,7 @@ export function GroundFills() {
   );
 }
 
-const MapCell = memo(function MapCell({ row, col, ch, thing, faded, wrong }: { row: number; col: number; ch: string; thing: string; faded: boolean; wrong: boolean }) {
+const MapCell = memo(function MapCell({ row, col, ch, thing, faded, wrong, settled }: { row: number; col: number; ch: string; thing: string; faded: boolean; wrong: boolean; settled: boolean }) {
   const [x, y] = cellCentre(row, col);
   const kind = THING_OF[thing];
   return (
@@ -70,18 +70,19 @@ const MapCell = memo(function MapCell({ row, col, ch, thing, faded, wrong }: { r
       {ch === '.' && !kind && <text className="map-random" y={11}>?</text>}
       {RING[ch] && <polygon points={INNER} fill="none" stroke={RING[ch]} strokeWidth={7} />}
       {kind && <g opacity={faded ? 0.4 : 1}><ThingMark kind={kind} /></g>}
+      {settled && <g transform={`translate(${HEX_W * 0.27} ${-HEX_R * 0.42})`} data-settled><circle r={13} fill="#2A1606" stroke="#F3C842" strokeWidth={3} /><path d="M0 -8 L2.4 -2.4 L8 0 L2.4 2.4 L0 8 L-2.4 2.4 L-8 0 L-2.4 -2.4 Z" fill="#F3D27A" /></g>}
       {wrong && <polygon points={INNER} className="map-wrong" />}
     </g>
   );
 });
 
-/** Every hex of the map, the ones outside it too (an outline: they can be painted back). `faded`: the things this level or goal leaves out. */
-export const MapCells = memo(function MapCells({ map, faded, wrong }: { map: CustomMap; faded: ReadonlySet<MapThing>; wrong: ReadonlySet<string> }) {
+/** Every hex of the map, the ones outside it too (an outline: they can be painted back). `faded`: the things this level or goal leaves out; `settled`: the hexes the author has said more about. */
+export const MapCells = memo(function MapCells({ map, faded, wrong, settled }: { map: CustomMap; faded: ReadonlySet<MapThing>; wrong: ReadonlySet<string>; settled: ReadonlySet<string> }) {
   return (
     <>
       {map.rows.flatMap((line, row) => [...line].map((ch, col) => {
         const thing = map.things?.[row]?.[col] ?? '.';
-        return <MapCell key={`${row},${col}`} row={row} col={col} ch={ch} thing={thing} faded={faded.has(THING_OF[thing])} wrong={wrong.has(`${row},${col}`)} />;
+        return <MapCell key={`${row},${col}`} row={row} col={col} ch={ch} thing={thing} faded={faded.has(THING_OF[thing])} wrong={wrong.has(`${row},${col}`)} settled={settled.has(`${row},${col}`)} />;
       }))}
     </>
   );

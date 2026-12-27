@@ -1,7 +1,7 @@
 // Hero gear (artifacts in five slots, three rarities, a backpack for the ones not worn) and sites on the adventure map (shrines, mercenary camps, chests); both belong to hero growth
 // (rule `heroGrowth`, growth.ts) and are off without it. A site is used once, by the first hero that steps on it.
 
-import { planned, plannedHexes } from './customMaps';
+import { planned, plannedHexes, propsAt } from './customMaps';
 import { STAT_SCALE, UNITS } from './data';
 import { distance, parseKey } from './hex';
 import { awardXp, growthOn } from './growth';
@@ -294,11 +294,18 @@ export function visitSite(state: GameState, hero: HeroState, tile: Tile): void {
     if (!findTreasure(state, hero)) awardXp(state, hero, SITE.fireXp + siteXpBonus(hero), 'porzucony wóz');
   } else if (state.kingdom) {
     // Level 3: the player chooses what the chest gives, an artifact or gold (kingdom.ts, action chestTake).
-    state.kingdom.chest = { heroId: hero.id };
+    const settled = settledArtifact(state, tile);
+    state.kingdom.chest = { heroId: hero.id, ...(settled ? { artifact: settled.id } : {}) };
     log(state, 'info', `${name} otwiera skrzynię: artefakt albo złoto?`);
   } else {
-    giveArtifact(state, hero, drawArtifact(state, hero, ARTIFACT_ODDS.chest, 0x2545f491), 'skrzynia');
+    giveArtifact(state, hero, settledArtifact(state, tile) ?? drawArtifact(state, hero, ARTIFACT_ODDS.chest, 0x2545f491), 'skrzynia');
   }
+}
+
+/** The artifact the author of a player's map has put in this chest, if this game has it. */
+function settledArtifact(state: GameState, tile: Tile): ArtifactDef | undefined {
+  const id = propsAt(state.setup, tile.key)?.artifact;
+  return id ? [1, 2, 3].flatMap((rarity) => artifactPool(state, rarity)).find((a) => a.id === id) : undefined;
 }
 
 /** An artifact drawn from the game's seed (not from the game's own generator, so it never shifts the rest): first the rarity by `odds`, then one of that rarity. */

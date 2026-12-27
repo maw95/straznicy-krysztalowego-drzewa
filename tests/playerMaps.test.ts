@@ -1,9 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { cellKey, MAP_THINGS, planned, type MapThing } from '../src/engine/customMaps';
-import { applyAction, createGame } from '../src/engine/game';
+import { activeHero, applyAction, createGame } from '../src/engine/game';
 import { chooseAction } from '../src/engine/ai';
 import { tileCost } from '../src/engine/map';
-import { acceptPlayerMap, blankMap, goalsOf, mapProblems, parsePlayerMap, sizeOfMap, thingUsed, trialSetup, whyNoGame, type MapPlan, type PlayerMap } from '../src/engine/playerMaps';
+import { acceptPlayerMap, blankMap, goalsOf, mapProblems, parsePlayerMap, sizeOfMap, thingUsed, tidyMap, trialSetup, whyNoGame, type MapPlan, type PlayerMap } from '../src/engine/playerMaps';
+import { NEUTRAL_BOSSES } from '../src/engine/data';
+import { FACTION_PACKS } from '../src/engine/factions';
+import { chestPreview } from '../src/engine/kingdom';
+import { ARTIFACTS } from '../src/engine/sites';
 import { SCENARIOS } from '../src/engine/scenarios';
 import { CUSTOM_MAPS } from '../src/engine/customMaps';
 
@@ -184,5 +188,80 @@ describe('player maps', () => {
       for (let i = 0; i < 20000 && s.phase !== 'over'; i++) s = applyAction(s, chooseAction(s)!);
       expect(s.phase).toBe('over');
     }
+  });
+});
+
+describe('settled hexes and starts of player maps', () => {
+  const settled: PlayerMap = {
+    ...withThings([[1, 6, 'guard2'], [2, 3, 'settlement'], [2, 9, 'settlement'], [3, 5, 'chest'], [5, 7, 'treasure'], [6, 5, 'treasure']]),
+    cells: [
+      { at: [1, 6], guards: ['kraken', 'griffin', 'griffin'] }, { at: [2, 3], guards: ['harpy'], buildings: { magic: 2, walls: 1 } }, { at: [3, 5], artifact: 'merchantCoat' },
+      { at: [5, 7], item: 'lightning' }, { at: [4, 0], buildings: { market: 2 } },
+    ],
+    start: { dawn: { gold: 12, wood: 0, items: ['resurrection', 'sword', 'random'] }, horde: { dust: 4, items: [] } },
+  };
+  const plan: MapPlan = { tier: 'realm', objective: 'conquest' };
+
+  it('come true in every game', () => {
+    expect(parsePlayerMap(JSON.parse(JSON.stringify(settled)))).toEqual(settled);
+    for (const seed of [1, 2, 3, 4, 5]) {
+      const s = createGame(trialSetup(settled, plan, seed));
+      const k = s.kingdom!;
+      const lair = (r: number, c: number) => s.crystals[s.tiles[cellKey(r, c)].crystalId!];
+      expect(lair(1, 6)).toMatchObject({ guardian: 'kraken', encounter: ['kraken', 'griffin', 'griffin'], tier: 1 });
+      expect(lair(2, 3).encounter).toEqual(['harpy']);
+      const town = (r: number, c: number) => Object.values(k.settlements).find((x) => x.at === cellKey(r, c))!.buildings;
+      // A building brings along the ones it needs.
+      expect(town(2, 3)).toMatchObject({ magic: 2, walls: 1, hospital: 1, barracks: 1, market: 0 });
+      expect(town(2, 9)).toMatchObject({ magic: 0, barracks: 0 });
+      expect(town(4, 0)).toMatchObject({ market: 2 });
+      expect([k.gold.dawn, k.res!.dawn.wood, k.res!.dawn.ore, k.res!.horde]).toEqual([12, 0, 0, { wood: 3, ore: 0, dust: 4 }]);
+      const held = (t: 'dawn' | 'horde') => Object.values(s.items).filter((i) => i.owner === t).map((i) => i.kind);
+      expect(held('dawn').slice(0, 2)).toEqual(['resurrection', 'sword']);
+      expect(held('dawn')).toHaveLength(3);
+      expect(held('horde')).toEqual([]);
+      expect(s.items[s.tiles[cellKey(5, 7)].treasureId!].kind).toBe('lightning');
+      // No named treasure turns up a second time.
+      const all = Object.values(s.items).map((i) => i.kind);
+      for (const kind of ['sword', 'lightning']) expect(all.filter((x) => x === kind)).toHaveLength(1);
+    }
+  });
+
+  it('the chest holds its artifact, at the levels with gold and without', () => {
+    for (const [tier, id] of [['realm', 'merchantCoat'], ['expedition', ARTIFACTS.find((a) => !a.set && a.rarity === 3)!.id]] as const) {
+      const map = withThings([[4, 1, 'chest']]);
+      let s = createGame(trialSetup({ ...map, cells: [{ at: [4, 1], artifact: id }] }, { tier, objective: 'control' }, 2));
+      expect(activeHero(s)!.faction).toBe('dawn');
+      s = applyAction(s, { type: 'moveHero', to: cellKey(4, 1) });
+      if (s.kingdom) {
+        expect(chestPreview(s, activeHero(s)!)).toBe(id);
+        s = applyAction(s, { type: 'chestTake', what: 'artifact' });
+      }
+      expect(Object.values(s.heroes.goldDragon.gear ?? {})).toContain(id);
+    }
+  });
+
+  it('a group of the largest units can be fought', () => {
+    for (const lead of [...NEUTRAL_BOSSES, FACTION_PACKS.clans.legend]) {
+      const map = withThings([[4, 1, 'guard3']], paint(blankMap(13, 9), []));
+      let s = createGame(trialSetup({ ...map, cells: [{ at: [4, 1], guards: Array(5).fill(lead) }] }, { tier: 'expedition', objective: 'control' }, 2));
+      s = applyAction(s, { type: 'moveHero', to: cellKey(4, 1) });
+      for (let i = 0; i < 2000 && !s.lastBattle && s.phase !== 'over'; i++) s = applyAction(s, chooseAction(s)!);
+      expect(s.lastBattle!.units.filter((u) => u.side === 'neutral').map((u) => u.defId)).toEqual(Array(5).fill(lead));
+    }
+  });
+
+  it('takes only what the game knows, and only where it belongs', () => {
+    const m = parsePlayerMap({
+      ...settled,
+      cells: [
+        { at: [1, 6], guards: ['kraken', 'goldDragon', '__proto__', 5], item: 'sword', extra: 1 }, { at: [1, 6], guards: ['harpy'] }, { at: [3, 5], artifact: 'toString' }, { at: [5, 7], item: 'constructor' },
+        { at: [0, 0], guards: ['harpy'] }, { at: [2, 3], buildings: { walls: 9, spark: 1, market: 1 } }, { at: ['x', 1] }, null, { at: [-1, 2] },
+      ],
+      start: { dawn: { gold: 1e9, wood: -1, ore: 2, items: Array(50).fill('heal') }, third: { gold: 5 }, x: 1 },
+    }) as PlayerMap;
+    expect(m.cells).toEqual([{ at: [1, 6], guards: ['kraken'] }, { at: [2, 3], buildings: { market: 1 } }]);
+    expect(m.start).toEqual({ dawn: { ore: 2, items: Array(8).fill('heal') } });
+    expect(tidyMap({ ...settled, things: undefined, start: undefined }).cells).toEqual([{ at: [4, 0], buildings: { market: 2 } }]);
   });
 });

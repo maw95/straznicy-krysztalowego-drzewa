@@ -2,7 +2,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { blankMap, mapProblems, type PlayerMap } from '../src/engine/playerMaps';
 import { emptyTrial, trialVerdict } from '../src/ui/mapTrial';
-import { canResize, groundAt, mirrorCell, mirrorCells, resize, stroke, thingAt } from '../src/ui/mapEdit';
+import { canResize, groundAt, mirrorCell, mirrorCells, propsOf, resize, sameForAll, setProps, setStart, stroke, thingAt } from '../src/ui/mapEdit';
 import { deleteMap, listMaps, mapCode, mapFile, MAX_MAPS, readMap, saveMap } from '../src/ui/playerMapStore';
 
 const blank = () => blankMap(13, 9);
@@ -90,6 +90,41 @@ describe('map editor strokes', () => {
     for (const x of [wide, high]) expect(x.rows.every((r, i) => r.length === x.rows[0].length && x.things![i].length === r.length)).toBe(true);
     expect(canResize(blankMap(25, 15), 'width', 1)).toBe(false);
     expect(resize(blankMap(5, 5), 'height', -1)).toEqual(blankMap(5, 5));
+  });
+});
+
+describe('hex settings in the editor', () => {
+  const guarded = () => setProps(stroke(blank(), { thing: 'guard1' }, [2, 3], { mirror: 'sides' }), [2, 3], { guards: ['harpy'] }, 'sides');
+
+  it('go to the partner in the mirror and follow the map when it grows', () => {
+    const m = guarded();
+    expect([propsOf(m, [2, 3]), propsOf(m, [2, 9])]).toEqual([{ guards: ['harpy'] }, { guards: ['harpy'] }]);
+    let big = m;
+    for (const [side, by] of [['width', 1], ['height', 1], ['height', 1], ['width', -1], ['height', -1]] as const) {
+      big = resize(big, side, by);
+      expect(big.cells).toHaveLength(2);
+      for (const c of big.cells!) expect(thingAt(big, c.at)).toBe('guard1');
+    }
+  });
+
+  it('go away with the thing, stay when it is only painted next to', () => {
+    const m = guarded();
+    expect(stroke(m, { ground: '#' }, [5, 5]).cells).toEqual(m.cells);
+    expect(stroke(m, { thing: 'chest' }, [2, 3]).cells).toHaveLength(1);
+    expect(setProps(m, [2, 3], {}, 'sides').cells).toBeUndefined();
+  });
+
+  it('a base takes its settings along; the last base can be renumbered', () => {
+    let m = stroke(stroke(blank(), { mark: '3' }, [0, 0]), { mark: '4' }, [8, 12]);
+    m = setStart(m, 'fourth', { gold: 7 });
+    m = setProps(m, [8, 12], { buildings: { market: 1 } });
+    m = stroke(m, { mark: '4' }, [8, 6]);
+    expect(propsOf(m, [8, 6])).toEqual({ buildings: { market: 1 } });
+    m = stroke(m, 'erase', [0, 0]);
+    expect(m.start).toEqual({ third: { gold: 7 } });
+    m = sameForAll(m, 'third');
+    expect(m.start).toEqual({ dawn: { gold: 7 }, horde: { gold: 7 }, third: { gold: 7 } });
+    expect(m.cells).toHaveLength(3);
   });
 });
 

@@ -11,7 +11,8 @@
 import { SCENARIO_MAPS } from './scenarioMaps';
 import type { StoryNote } from './story';
 import { key, type HexKey } from './hex';
-import type { TeamId } from './data';
+import type { ItemKind, TeamId } from './data';
+import type { BuildingId } from './kingdom';
 
 /**
  * What a map can fix on a hex. A kind the map does not mention is still drawn from the seed as on any map; a kind it does mention stands only where
@@ -25,6 +26,30 @@ export const MAP_THINGS = {
 export type MapThing = keyof typeof MAP_THINGS;
 export const THING_OF = Object.fromEntries(Object.entries(MAP_THINGS).map(([kind, ch]) => [ch, kind])) as Record<string, MapThing>;
 
+/** What the author of a player's map has settled about one hex; what is left out is drawn as usual. */
+export interface CellProps {
+  /** The hex as [row, column] of the map's rows. */
+  at: [number, number];
+  /** A group of guards or a settlement to take: exactly these units (ids), the first one leads. */
+  guards?: string[];
+  /** A chest: the artifact in it. */
+  artifact?: string;
+  /** A treasure: which one. */
+  item?: ItemKind;
+  /** A settlement or a base: the levels of the buildings that already stand there. */
+  buildings?: Partial<Record<BuildingId, number>>;
+}
+
+/** What a side starts with. Whatever is given takes the place of what the level gives; the rest stays. */
+export interface SideStart {
+  gold?: number;
+  wood?: number;
+  ore?: number;
+  dust?: number;
+  /** The treasures in hand; `random` is one drawn from the box. */
+  items?: Array<ItemKind | 'random'>;
+}
+
 export interface CustomMap {
   id: string;
   name: string;
@@ -35,6 +60,9 @@ export interface CustomMap {
   story?: StoryNote[];
   /** The things with a fixed place (the players' maps): rows under `rows`, a letter of `MAP_THINGS` a hex, a dot for nothing. Text, because the state is copied all the time. */
   things?: string[];
+  /** Settled hexes and starts (the players' maps). */
+  cells?: CellProps[];
+  start?: Partial<Record<TeamId, SideStart>>;
   /** A map of the campaign (campaign.ts): it is not on the lists of ready maps of the new-game wizard. */
   campaign?: boolean;
 }
@@ -69,6 +97,9 @@ export const planned = (setup: { customMap?: CustomMap }, ...kinds: MapThing[]):
 
 /** Every hex the player's own map has given to something: nothing drawn at random may take it. */
 export const plannedHexes = (setup: { customMap?: CustomMap }): Set<HexKey> => new Set(thingsOf(setup.customMap).map((t) => cellKey(t.row, t.col)));
+
+/** What the author of the player's own map has settled about this hex. */
+export const propsAt = (setup: { customMap?: CustomMap }, hex: HexKey): CellProps | undefined => setup.customMap?.cells?.find((c) => cellKey(...c.at) === hex);
 
 /** Registers a map (a campaign adds its own); an invalid one is refused with the reason. */
 export function registerCustomMap(map: CustomMap): CustomMap {

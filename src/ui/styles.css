@@ -2047,6 +2047,27 @@ html[lang='en'] .lore-quote::before { content: '“'; }
 .map-problem.error { color: #F6A08E; }
 .map-problem.warning { color: #F3C27A; }
 .map-problem.ok { color: #A9DC8F; }
+.map-props { display: flex; align-items: center; justify-content: center; font-size: 28px; color: #F3D27A; }
+.map-open { fill: none; stroke: #F3D27A; stroke-width: 5; stroke-dasharray: 9 7; pointer-events: none; }
+.map-starts { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0; }
+.map-starts i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; box-shadow: 0 0 0 1.5px #3A2408; }
+/* The window of one hex. */
+.cell-form { padding: 0; gap: 14px; }
+.cell-form .scenario-title { text-align: center; }
+.cell-part { display: flex; flex-direction: column; gap: 6px; }
+.cell-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.cell-pick { cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; width: 86px; min-height: 84px; padding: 6px 3px 4px; border: 0; border-radius: 8px; background: rgba(0, 0, 0, 0.28); color: #F2E6C6; font: inherit; font-size: 12.5px; line-height: 1.1; text-align: center; box-shadow: inset 0 0 0 1px rgba(228, 193, 110, 0.25); }
+.cell-pick:hover:not(:disabled) { box-shadow: inset 0 0 0 2px #F3D27A; }
+.cell-pick.on { box-shadow: inset 0 0 0 3px #9EE4FF, 0 0 10px rgba(158, 228, 255, 0.4); background: rgba(40, 70, 90, 0.5); }
+.cell-pick:disabled { cursor: default; opacity: 0.45; }
+.cell-pick:focus-visible { outline: 3px solid #9ee4ff; outline-offset: 1px; }
+.cell-item { border-radius: 8px; object-fit: cover; }
+.cell-chip { align-self: flex-start; min-width: 46px; }
+.cell-building { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.cell-building > span { flex: 1 1 150px; font-size: 16px; }
+.cell-amounts { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.cell-amounts label { flex-direction: row; align-items: center; gap: 6px; }
+.cell-amounts input { width: 78px; }
 .map-form progress { width: 100%; accent-color: #D9A93C; }
 .my-maps { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(460px, 100%), 1fr)); gap: 12px; }
 .my-map { display: flex; gap: 14px; padding: 10px 12px; align-items: center; }

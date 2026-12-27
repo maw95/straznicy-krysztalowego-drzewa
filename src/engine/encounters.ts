@@ -4,7 +4,7 @@
 // Half of the groups are supports of a free faction (a finished one nobody at the table plays), picked to be about as strong as a neutral group
 // of the same tier; they guard like neutrals (the same side, behaviour and reward).
 
-import { planned, plannedHexes } from './customMaps';
+import { planned, plannedHexes, propsAt } from './customMaps';
 import { UNIT_CARD_POTENTIAL, UNIT_POTENTIAL } from './unitPotential';
 import { ENCOUNTERS, ENCOUNTER_GUARDS, ENCOUNTER_MOTIFS, UNITS, type EncounterMotif, type FactionId } from './data';
 import { FACTION_PACKS, PLAYABLE_IDS } from './factions';
@@ -163,7 +163,8 @@ export function placeEncounters(state: GameState): void {
   const share = factionShare(byDepth.length, guards);
   byDepth.forEach((k, i) => {
     const tier: EncounterTier = own.length ? own[i].tier : (Math.min(2, Math.floor((i * 3) / byDepth.length)) as EncounterTier);
-    const units = guardUnits(state, tier, neutralGroup(tier, rng), share[i], guards);
+    const drawn = guardUnits(state, tier, neutralGroup(tier, rng), share[i], guards);
+    const units = propsAt(state.setup, k)?.guards ?? drawn;
     const id = `enc${i + 1}`;
     const crystal: Crystal = { id, guardian: units[0], at: k, decoy: true, encounter: units, tier };
     state.crystals[id] = crystal;

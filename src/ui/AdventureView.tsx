@@ -852,7 +852,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
               <button className="btn prim" data-chest-artifact style={{ padding: '10px 20px', fontSize: 20 }} onClick={() => onAction({ type: 'chestTake', what: 'artifact' })}>Artefakt</button>
               <button className="btn plate parch" data-chest-gold aria-label={`${KINGDOM.chestGold} złota`} style={{ padding: '10px 20px', fontSize: 20, display: 'inline-flex', alignItems: 'center', gap: 6 }} onClick={() => onAction({ type: 'chestTake', what: 'gold' })}>{KINGDOM.chestGold} <img src={asset('ikony/mapa/zloto.webp')} alt="" width={28} height={28} /></button>
             </div>
-            <div style={{ fontSize: 14, color: '#6B4A22' }}>Artefakt jest losowany: od zwykłego po legendarny (np. {ARTIFACT_BY_ID[chestPreview(state, hero)].name}).</div>
+            <div style={{ fontSize: 14, color: '#6B4A22' }}>{state.kingdom.chest.artifact ? `W skrzyni leży: ${ARTIFACT_BY_ID[state.kingdom.chest.artifact].name}.` : <>Artefakt jest losowany: od zwykłego po legendarny (np. {ARTIFACT_BY_ID[chestPreview(state, hero)].name}).</>}</div>
           </div>
         )}
       </Modal>

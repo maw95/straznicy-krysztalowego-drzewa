@@ -3,7 +3,7 @@
 // action and returns the new state, so every game is a replayable action log.
 // `applyActionInPlace` does the same on the state it is given (simulations, replays).
 
-import { basesOf, planned } from './customMaps';
+import { basesOf, planned, propsAt } from './customMaps';
 import { byTeam, raceOf, sideName, teamsOf, evenRivalry } from './teams';
 import {
   FACTION_HEROES,
@@ -185,6 +185,14 @@ export function createGame(setup: SetupOptions): GameState {
   const pool: ItemKind[] = rules.treasures
     ? rng.shuffle([...Array(elixirs).fill('resurrection'), ...others])
     : Array(placed ? Math.min(placed, variant.onlyResurrections) : variant.onlyResurrections).fill('resurrection');
+  // The treasures the author of a player's map has named (on a hex, in a side's hands): the drawn ones are other kinds, as long as the box has them.
+  const starts = rules.treasures ? setup.customMap?.start : undefined;
+  const named = new Set<string>([...planned(setup, 'treasure').map((k) => propsAt(setup, k)?.item), ...Object.values(starts ?? {}).flatMap((s) => s?.items ?? [])].filter((k) => k && k !== 'random' && k !== 'resurrection') as string[]);
+  if (rules.treasures && named.size) {
+    const spare = rng.shuffle(NON_RESURRECTION_ITEMS.filter((k) => !named.has(k) && !others.includes(k)));
+    const other = new Map(others.filter((k) => named.has(k)).map((k) => [k, spare.pop() ?? k]));
+    for (const list of [pool, others]) list.forEach((k, i) => (list[i] = other.get(k) ?? k));
+  }
   const crystals = crystalsFor(setup);
   const teams = teamsOf({ setup });
   const map = generateMap(setup.mapSize, rng, pool.length, crystals, isDigital(rules) ? setup.mapShape : undefined, setup.customMap ?? setup.customMapId, { teams, race: (t) => raceOf({ setup }, t), ...(isDigital(rules) ? { rerollBlocked: MAP_REROLL_BLOCKED } : {}) });
@@ -233,8 +241,14 @@ export function createGame(setup: SetupOptions): GameState {
   pool.forEach((kind, i) => {
     state.tiles[map.treasureHexes[i]].treasureId = newItem(state, kind).id;
   });
+  if (rules.treasures) for (const k of planned(setup, 'treasure')) {
+    const item = propsAt(setup, k)?.item;
+    const tile = state.tiles[k];
+    if (item && tile.treasureId) state.items[tile.treasureId].kind = item;
+    else if (item) tile.treasureId = newItem(state, item).id;
+  }
   // Treasures in hand from the start: the Przymierze on larger maps (not in a rivalry of even goals), the Horde on some levels.
-  const dealt = new Set<ItemKind>(others);
+  const dealt = new Set<ItemKind>([...others, ...(named as Set<ItemKind>)]);
   // The computer's advantage of the higher levels: more random treasures from the start (COMPUTER_HANDICAP).
   // In the Boss also a few for a Hard or Very hard computer side (BOSS_HANDICAP).
   const extra = (f: TeamId, start: { resurrections: number; others: number; random?: number } | undefined) => {
@@ -242,10 +256,17 @@ export function createGame(setup: SetupOptions): GameState {
     return more ? { resurrections: 0, others: 0, ...start, random: (start?.random ?? 0) + more } : start;
   };
   const mapStart = evenRivalry(state, objectiveOf(state)) ? undefined : variant.startTreasures;
-  dealStartTreasures(state, rng, 'dawn', extra('dawn', rules.dawnStartTreasures ?? mapStart), dealt, pool);
-  dealStartTreasures(state, rng, 'horde', extra('horde', rules.hordeStartTreasures), dealt, pool);
+  const deal = (f: TeamId, start: { resurrections: number; others: number; random?: number } | undefined) => {
+    // A player's own map may say what a side holds: exactly that, whatever the level gives.
+    const own = starts?.[f]?.items;
+    if (!own) return dealStartTreasures(state, rng, f, extra(f, start), dealt, pool);
+    for (const kind of own) if (kind !== 'random') giveItem(state, newItem(state, kind), f, null);
+    dealStartTreasures(state, rng, f, { resurrections: 0, others: 0, random: own.filter((k) => k === 'random').length }, dealt, pool);
+  };
+  deal('dawn', rules.dawnStartTreasures ?? mapStart);
+  deal('horde', rules.hordeStartTreasures);
   // The third and fourth team start as the second one does (nothing, unless the computer's advantage adds some).
-  for (const t of teams.slice(2)) dealStartTreasures(state, rng, t, extra(t, rules.hordeStartTreasures), dealt, pool);
+  for (const t of teams.slice(2)) deal(t, rules.hordeStartTreasures);
   map.crystals.forEach((c, i) => {
     const id = `c${i + 1}`;
     state.crystals[id] = { id, guardian: c.guardian, at: c.hex };
