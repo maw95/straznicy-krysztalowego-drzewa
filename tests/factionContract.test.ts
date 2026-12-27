@@ -7,6 +7,8 @@ import { BUILDING_NAMES, BUILDING_PARENT } from '../src/engine/kingdom';
 import { ECONOMY } from '../src/engine/economy';
 import { artId } from '../src/ui/common';
 import { FACTION_PACKS, PACK_IDS } from '../src/engine/factions';
+import { SUPPORT_LORE } from '../src/content/supportLore';
+import { supportsOf } from '../src/ui/setupShared';
 
 describe.each(PACK_IDS)('faction pack %s', (id) => {
   const pack = FACTION_PACKS[id];
@@ -46,6 +48,10 @@ describe.each(PACK_IDS)('faction pack %s', (id) => {
       expect(Object.keys(ECONOMY.cost), b).toContain(b);
       expect(BUILDING_PARENT[b as keyof typeof BUILDING_PARENT], b).toBeDefined();
     }
+  });
+
+  it('has a description of every support', () => {
+    for (const u of supportsOf(id)) expect(SUPPORT_LORE[u], u).toBeTruthy();
   });
 
   it('names its Primal Spark, its mechanic and its settlements', () => {

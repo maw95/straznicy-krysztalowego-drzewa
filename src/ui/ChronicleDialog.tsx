@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { PEOPLES, PLACES } from '../content/chronicle';
 import { DWELLING_LORE } from '../content/dwellingLore';
 import { HERO_LORE } from '../content/heroLore';
+import { SUPPORT_LORE } from '../content/supportLore';
 import { UNIT_QUOTES } from '../content/quotes';
 import { FACTION_NAMES, UNITS, type FactionId } from '../engine/data';
 import { ALL_ENTRIES, CREATURE_IDS, HERO_IDS, markRead, openEntries, PEOPLE_IDS, placeCampaign, readEntries, type EntryId } from './chronicle';
@@ -169,13 +170,15 @@ function Entry({ id, open }: { id: EntryId; open: Set<EntryId> }) {
     );
   }
   const def = UNITS[key];
-  const lore = HERO_LORE[key] ?? DWELLING_LORE[key];
+  const lore = HERO_LORE[key] ?? SUPPORT_LORE[key];
+  const dwelling = DWELLING_LORE[key];
   return (
     <>
       <h2>{def.name}</h2>
       <img className="chron-portrait" src={asset(`cards/portraits/${key}.jpg`)} alt="" />
       <Quote>{UNIT_QUOTES[key]}</Quote>
       {lore && <p>{lore}</p>}
+      {dwelling && <p>{dwelling}</p>}
     </>
   );
 }

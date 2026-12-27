@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { FACTION_HEROES, FAMILY, FACTION_NAMES, heroPool, MAP_VARIANTS, UNITS, type FactionId, type TeamId, type MapSize } from '../engine/data';
 import { FACTION_PACKS, PACK_IDS, PLAYABLE_IDS } from '../engine/factions';
 import { HERO_LORE } from '../content/heroLore';
+import { SUPPORT_LORE } from '../content/supportLore';
 import { asset, FACTION_RING, GameButton, Modal, Portrait, portrait, Ribbon } from './common';
 import { hoverCard } from './hover';
 import { details } from './details';
@@ -429,7 +430,7 @@ export function UnitLook({ unitId, digital }: { unitId: string | null; digital: 
       <UnitCard unitId={unitId} width={232} digital={digital} />
       <div className="fp-story">
         <b>{UNITS[unitId].name}</b>
-        <div className="hero-lore" data-hero-lore>{HERO_LORE[unitId] ?? `${UNITS[unitId].abilityName}: ${UNITS[unitId].abilityText}`}</div>
+        <div className="hero-lore" data-hero-lore>{HERO_LORE[unitId] ?? SUPPORT_LORE[unitId] ?? `${UNITS[unitId].abilityName}: ${UNITS[unitId].abilityText}`}</div>
       </div>
     </div>
   );

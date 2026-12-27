@@ -14,6 +14,7 @@ import './swarm';
 import './tides';
 import './elemental';
 import './lore';
+import './supports';
 import './dwellings';
 import './names';
 import './chronicle';
