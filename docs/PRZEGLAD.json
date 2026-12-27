@@ -1,6 +1,49 @@
 {
  "sections": [
   {
+   "title": "Ozdobny X i ramki kafelków mapy (125c, 27.12)",
+   "items": [
+    {
+     "id": "styl4-x",
+     "title": "Ozdobny X",
+     "text": "Kość na ciemnym tle, onyks na jasnym. Małe są w wielkości z gry.",
+     "media": [
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/styl/v4-x.png",
+       "label": "Sześć wersji"
+      }
+     ],
+     "options": [
+      "4: rozszerzane końce i złoty guzik (propozycja Claude'a)",
+      "1: zawijasy",
+      "2: ostrza",
+      "3: liście",
+      "5: gałązki",
+      "6: woluty"
+     ]
+    },
+    {
+     "id": "styl4-ramki",
+     "title": "Ramki kafelków mapy",
+     "text": "",
+     "media": [
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/styl/v4-ramki.png",
+       "label": "Dziś i cztery lżejsze"
+      }
+     ],
+     "options": [
+      "4: złoto z ćwiekami (propozycja Claude'a)",
+      "1: cienkie złoto",
+      "2: stary brąz",
+      "3: prawie bez ramki"
+     ]
+    }
+   ]
+  },
+  {
    "title": "Nowe w 3.14.0 (26.12)",
    "items": [
     {
