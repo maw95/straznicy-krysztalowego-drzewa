@@ -1,5 +1,6 @@
 // What the adventure map tells about a hex (the details window, the strip and the hover note), the place markers on it, and the gold box.
 
+import type { ReactNode } from 'react';
 import { questText } from '../engine/quests';
 import { raceOf } from '../engine/teams';
 import { heroLabel } from '../engine/realm';
@@ -16,6 +17,7 @@ import { controlHolder, controlWeight, objectiveOf } from '../engine/objectives'
 import type { HexKey } from '../engine/hex';
 import type { GameState, Tile } from '../engine/types';
 import { details } from './details';
+import { inkMiddle } from './growthUi';
 import { StatIcon, StatText, ThingIcon } from './markers';
 import { asset, FACTION_RING, hasTileArt, Portrait, SIDE_RING, tileImage } from './common';
 
@@ -83,7 +85,58 @@ export function TileDetails({ state, k }: { state: GameState; k: HexKey }) {
   );
 }
 
-/** The small half-medallion at the top of a location tile: the icon of what stands there, greyed out when entering gives nothing now (settlements have a crest instead). */
+/**
+ * A sign in the top or bottom corner of a hex: a disc that touches the corner's two edges, with the corner itself filled in, so it takes only
+ * the corner of the picture. `r` is the radius of the disc in px; the content is drawn in units of a disc of radius 50 with its middle at (0, 0).
+ */
+export function HexTag({ at, r, hexW, hexH, tone = 'dark', used = false, children, ...rest }: { at: 'top' | 'bottom'; r: number; hexW: number; hexH: number; tone?: 'dark' | 'parchment' | 'red'; used?: boolean; children: ReactNode } & Record<`data-${string}`, string | number>) {
+  // The angle of a corner is 120°, so the middle of the disc lies r / sin 60° from it.
+  const flip = at === 'top' ? 1 : -1;
+  const size = { width: r * 2, height: r * 2.1547 };
+  const [inner, outer] = { dark: ['#3A4A52', '#12191C'], parchment: ['#FFF6DA', '#DCC08A'], red: ['#A5232A', '#4A0B10'] }[tone];
+  return (
+    <svg className={`hex-tag ${used ? 'used' : ''}`} viewBox={at === 'top' ? '-50 -57.74 100 107.74' : '-50 -50 100 107.74'} {...size} {...rest} style={{ left: hexW / 2 - r, top: at === 'top' ? 0 : hexH - size.height }} aria-hidden="true">
+      <defs>
+        <radialGradient id={`hexTag-${tone}`}><stop offset="0.35" stopColor={inner} /><stop offset="1" stopColor={outer} /></radialGradient>
+        <clipPath id="hexTagDisc"><circle r="45" /></clipPath>
+      </defs>
+      <path d="M0 -57.74 L25 -43.3 A50 50 0 1 1 -25 -43.3 Z" transform={`scale(1 ${flip})`} fill="#D9A93F" stroke="#1E1204" strokeWidth="2" strokeLinejoin="round" />
+      <circle r="45" fill={`url(#hexTag-${tone})`} stroke="#1E1204" strokeWidth="1.5" />
+      {children}
+    </svg>
+  );
+}
+
+/** The sign of what stands on a tile. A mine shows the pile of what it gives (its own picture is already the whole tile); a painted medallion fills the disc up to its own rim. */
+export function TypeTag({ icon, used, hexW, hexH }: { icon: string; used: boolean; hexW: number; hexH: number }) {
+  const pile = MINE_PILES[icon];
+  const half = pile ? 40 : 53;
+  return (
+    <HexTag at="top" r={hexW * 0.15} hexW={hexW} hexH={hexH} used={used} data-type-badge={icon}>
+      <image href={asset(`ikony/mapa/${pile ?? icon}.webp`)} x={-half} y={-half} width={half * 2} height={half * 2} clipPath="url(#hexTagDisc)" />
+    </HexTag>
+  );
+}
+const MINE_PILES: Record<string, string> = { kopalnia: 'zloto', kopalnia_ruda: 'ruda', tartak: 'drewno', zrodlo_pylu: 'pyl' };
+
+/** The sign of a hex the hero can enter: the move points it takes, or crossed swords where entering starts a fight. */
+export function CostTag({ cost, hostile, hexW, hexH }: { cost: number; hostile: boolean; hexW: number; hexH: number }) {
+  if (hostile) {
+    return (
+      <HexTag at="bottom" r={hexW * 0.14} hexW={hexW} hexH={hexH} tone="red" data-cost="fight">
+        <image href={asset('ikony/przyciski/miecze.webp')} x={-37} y={-37} width={74} height={74} />
+      </HexTag>
+    );
+  }
+  const font = 76;
+  return (
+    <HexTag at="bottom" r={hexW * 0.115} hexW={hexW} hexH={hexH} tone="parchment" data-cost={cost}>
+      <text y={inkMiddle(cost) * font} fontSize={font} fill="#12304E" stroke="#12304E" strokeWidth="1.5">{cost}</text>
+    </HexTag>
+  );
+}
+
+/** What the sign at the top of a location tile shows: the icon of what stands there, greyed out when entering gives nothing now (settlements have a crest instead). */
 export function typeBadge(state: GameState, t: GameState['tiles'][HexKey]): { icon: string; used: boolean } | null {
   if (!t.revealed) return null;
   if (t.site) return { icon: t.site.kind, used: Boolean(t.site.used) };

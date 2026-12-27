@@ -61,7 +61,7 @@ describe('human battle turns through the UI', () => {
       }
       const endTurn = byText(container, 'Zakończ turę');
       if (endTurn && !endTurn.disabled) {
-        const reach = [...container.querySelectorAll('button.hexbtn')].filter((b) => b.querySelector('.plate'));
+        const reach = [...container.querySelectorAll('button.hexbtn')].filter((b) => b.querySelector('[data-cost]'));
         const round = text.match(/Runda (\d+) z/)?.[1] ?? '?';
         const g = (window as any).__game;
         if (!seenRounds.has(round)) {
@@ -72,7 +72,7 @@ describe('human battle turns through the UI', () => {
           expect(reach.length > 0, log.join('\n')).toBe(legal > 0);
         }
         // Prefer fights so battles happen.
-        const fight = reach.find((b) => b.querySelector('use[href="#gSwords"]'));
+        const fight = reach.find((b) => b.querySelector('[data-cost="fight"]'));
         await act(async () => {
           fireEvent.click(fight ?? reach[0] ?? endTurn);
           vi.advanceTimersByTime(1500);

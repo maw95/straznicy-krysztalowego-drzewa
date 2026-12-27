@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Mapa świata: znaczki obiektów w górnym rogu pól są dużo większe i czytelne, a przy kopalni, tartaku i źródle widać surowiec, który dają. Koszt ruchu stoi w okrągłym znaczku w dolnym rogu pola, a walkę oznaczają malowane miecze. Aktywny bohater ma miękką, białą poświatę, ramki portretów w barwie frakcji są rozmyte, a pole pod bohaterem nie ma już niebieskiej obwódki.
 - Okno przed walką na mapie pokazuje karty przeciwników zamiast ich nazw. Prawy przycisk myszy (na telefonie przytrzymanie palca) powiększa kartę. Przy ataku na osadę bez bohatera okno pokazuje jej garnizon.
 - Ikony skarbów i księgi czarów w rogu mapy i areny nie mają już podpisów „Skarby” i „Magia”.
 - Mapa świata: dolny pasek przypomina, co zostało w tej turze: który bohater może się jeszcze ruszyć i w których osadach stać Cię na budynek albo nową jednostkę. Gdy nic nie zostało, pasek mówi, że możesz zakończyć turę.

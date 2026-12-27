@@ -134,9 +134,10 @@ html[data-faction='tides'] .rib.auto { --rib-img: url('/assets/ui/wstazka_tides.
   box-shadow: 0 0 0 1px #3a2508, inset 0 0 16px rgba(120, 80, 20, 0.35), 0 4px 10px rgba(0, 0, 0, 0.35);
   color: var(--ink);
 }
-.type-badge { pointer-events: none; z-index: 4; overflow: visible; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.6)); }
-.type-badge.used { filter: grayscale(1) brightness(0.75); opacity: 0.8; }
-.cost-tag { border-width: 1.5px; border-radius: 4px; line-height: 1; box-sizing: border-box; box-shadow: 0 0 0 1px #3a2508, 0 2px 4px rgba(0, 0, 0, 0.45); }
+/* The signs in the corners of a map hex: what stands there (top), what a step costs or a fight (bottom). */
+.hex-tag { position: absolute; pointer-events: none; z-index: 4; overflow: visible; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.6)); }
+.hex-tag.used { filter: grayscale(1) brightness(0.7); }
+.hex-tag text { font-family: var(--title); text-anchor: middle; }
 .well {
   border-radius: 6px;
   background: rgba(6, 16, 18, 0.55);
@@ -327,6 +328,8 @@ html[data-faction='tides'] .prim:not(.r):not(.b) { background-image: url('/asset
 .btn { transition: filter 0.15s, transform 0.12s, box-shadow 0.2s; }
 .btn:active:not(:disabled) { transform: translateY(1px) scale(0.98); }
 .active-token { animation: pulse-glow 1.6s ease-in-out infinite; }
+.token.active-token { animation-name: pulse-white; }
+@keyframes pulse-white { 0%, 100% { filter: drop-shadow(0 0 0 rgba(255, 255, 255, 0)); } 50% { filter: drop-shadow(0 0 7px rgba(255, 255, 255, 0.85)); } }
 /* The round limit is near: the track and its remaining sockets pulse. */
 .track-warning { animation: track-warning 1.6s ease-in-out infinite; }
 @keyframes track-warning { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
@@ -1587,7 +1590,7 @@ img[src*='_walls']:not(.settlement-pic) { object-fit: cover !important; border-r
 .faction-picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)); gap: 6px 3px; }
 /* Heroes stand under the crests, in columns of the same width. */
 .hero-picks { grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); }
-.unit-square { display: block; box-sizing: border-box; object-fit: cover; border: 2px solid; border-radius: 9px; box-shadow: 0 0 0 1px #1E1204, 0 2px 4px rgba(0, 0, 0, 0.5); }
+.unit-square { display: block; box-sizing: border-box; object-fit: cover; border: 1.5px solid #D9A93F; border-radius: 9px; box-shadow: 0 0 7px 3px var(--ring, transparent), 0 2px 4px rgba(0, 0, 0, 0.5); }
 .faction-pick .unit-square { filter: none; }
 .faction-pick:disabled { opacity: 0.4; cursor: default; }
 .hero-picks .faction-pick.on:disabled { opacity: 1; }
@@ -1902,7 +1905,7 @@ html.no-motion .unfold { transition: none; }
 .side-adv .side-scroll > * { flex: none; }
 /* Room for the glow of the hero's portrait, which the scrolling box used to cut on the left and at the top. */
 .side-adv .side-scroll { margin: -8px -6px 0 -5px; padding: 8px 6px 0 5px; }
-.hero-square { box-shadow: 0 0 0 2px #9EE4FF, 0 0 10px 2px rgba(158, 228, 255, 0.5); }
+.hero-square { box-shadow: 0 0 9px 4px var(--ring, transparent); }
 .side-adv .side-scroll[data-more] { mask-image: linear-gradient(to bottom, #000 calc(100% - 46px), rgba(0, 0, 0, 0.15)); }
 .side-adv .side-scroll[data-more]::after { content: '▼'; position: sticky; bottom: -2px; flex: none; margin-top: -30px; align-self: center; z-index: 2; color: #F3D27A; font-size: 17px; text-shadow: 0 1px 3px #000, 0 0 8px #000; pointer-events: none; }
 .settlement-more { align-self: flex-start; padding: 2px 8px; border: 0; background: none; color: #F3D27A; font: inherit; font-size: 15px; font-weight: 700; text-decoration: underline dotted; cursor: pointer; text-shadow: inherit; }

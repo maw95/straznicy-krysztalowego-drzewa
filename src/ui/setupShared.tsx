@@ -291,7 +291,7 @@ export function HeroPicks({ heroes, chosen, race, isTaken, disabled = false, onP
       )}
       {heroes.map((h) => (
         <button key={h} className={`faction-pick ${chosen === h ? 'on' : ''}`} aria-label={`Bohater: ${UNITS[h].name}`} aria-pressed={chosen === h} data-hero={h} disabled={disabled || isTaken(h)} title={isTaken(h) ? 'Tego bohatera ma już inny gracz' : undefined} {...hoverCard(h)} onMouseEnter={() => onLook?.(h)} onClick={() => onPick(h)}>
-          <img className="unit-square" src={portrait(h)} alt="" style={{ borderColor: FACTION_RING[race] }} />
+          <img className="unit-square" src={portrait(h)} alt="" style={{ ['--ring' as string]: FACTION_RING[race] }} />
           <span>{UNITS[h].name}</span>
         </button>
       ))}
@@ -407,7 +407,7 @@ export function FactionPanel({ race, look, commanders, tavern, supports, onLook 
       <div className="fp-row">
         {ids.map((id) => (
           <button key={id} className={`fp-unit ${id === look ? 'on' : ''}`} data-look={id} aria-label={UNITS[id].name} aria-pressed={id === look} onMouseEnter={() => onLook(id)} onClick={() => { onLook(id); showCard(); }}>
-            <img className="unit-square" src={portrait(id)} alt="" style={{ borderColor: FACTION_RING[race] }} />
+            <img className="unit-square" src={portrait(id)} alt="" style={{ ['--ring' as string]: FACTION_RING[race] }} />
             <span>{UNITS[id].name}</span>
           </button>
         ))}

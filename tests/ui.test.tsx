@@ -29,7 +29,7 @@ function startSolo(seed: number) {
 
 const endTurnButton = (c: HTMLElement) => byText(c, 'Zakończ turę');
 /** Hex buttons showing a movement cost plate = hexes the hero can walk to. */
-const reachableHexes = (c: HTMLElement) => [...c.querySelectorAll('button.hexbtn')].filter((b) => b.querySelector('.plate'));
+const reachableHexes = (c: HTMLElement) => [...c.querySelectorAll('button.hexbtn')].filter((b) => b.querySelector('[data-cost]'));
 
 describe('solo coop through the UI', () => {
   it.each([1, 2, 3, 4, 5, 6])('the human can move in later rounds (seed %i)', async (seed) => {

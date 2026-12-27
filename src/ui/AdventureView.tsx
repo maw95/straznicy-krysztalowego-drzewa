@@ -34,8 +34,8 @@ import { HutPanel } from './HutPanel';
 import { questPlaces } from '../engine/quests';
 import { RoundTrack } from './RoundTrack';
 import { roundWarning, roundExplained } from './roundWarning';
-import { ACTIVE_FIGURE_RING, asset, COMPACT_QUERY, SIDEWAYS_QUERY, FACTION_RING, Frame, landPicture, Medal, Modal, Portrait, portrait, Ribbon, SIDE_RING, tileImage, useMedia, TileFrame, GameButton } from './common';
-import { ControlFlag, OwnerBanner, placeOwner, placeTitle, showsCrystal, TileDetails, TileStrip, tileArt, tileName, typeBadge } from './mapTileInfo';
+import { asset, COMPACT_QUERY, SIDEWAYS_QUERY, FACTION_RING, Frame, landPicture, Medal, Modal, Portrait, portrait, Ribbon, SIDE_RING, tileImage, useMedia, TileFrame, GameButton } from './common';
+import { ControlFlag, CostTag, OwnerBanner, placeOwner, placeTitle, showsCrystal, TileDetails, TileStrip, tileArt, tileName, typeBadge, TypeTag } from './mapTileInfo';
 import { StatText } from './markers';
 
 interface Props {
@@ -283,7 +283,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
     .filter((h) => h.alive && !h.entering && figureFor(h.id))
     .map((h): Piece => {
       const { x, y, size } = heroSpot(h);
-      return { key: h.id, unitId: h.id, x, y, size, moveMs: 300, ring: hero?.id === h.id ? ACTIVE_FIGURE_RING : null };
+      return { key: h.id, unitId: h.id, x, y, size, moveMs: 300, ring: hero?.id === h.id ? '#FFFFFF' : null };
     })
     // Guardians stand by the crystals they keep, on revealed hexes, the crystal glowing in front of them.
     .concat(
@@ -396,12 +396,13 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
           </div>
           <div ref={boardRef} className="scroll map-scroll" style={{ position: 'absolute', inset: 0, overflow: 'auto', display: 'flex' }}>
             {/* The scrolled area: the view's size at least, plus the room to move the map out from under the track. */}
-            <div style={{ display: 'flex', flex: 'none', margin: 'auto', boxSizing: 'content-box', paddingLeft: padX, paddingTop: padY, width: compact ? boardW : Math.max(boardW, box.w), height: compact ? boardH : Math.max(boardH, box.h) }}>
+            <div style={{ display: 'flex', flex: 'none', margin: 'auto', boxSizing: 'content-box', paddingLeft: padX, paddingTop: padY, /* A map wider than the view has a scrollbar under it: the signs in the bottom corners of the last row stay above it. */ paddingBottom: boardW > box.w ? 16 : 0, width: compact ? boardW : Math.max(boardW, box.w), height: compact ? boardH : Math.max(boardH, box.h) }}>
             <div ref={mapRef} style={{ position: 'relative', flex: 'none', margin: 'auto', width: boardW, height: boardH }}>
               {tiles.map((t) => {
                 const p = pos(t);
                 const r = reach.get(t.key);
-                const isSel = selected === t.key;
+                // The hex a hero stands on needs no outline of its own: the hero marks it.
+                const isSel = selected === t.key && !Object.values(state.heroes).some((h) => h.alive && !h.entering && h.pos === t.key);
                 const onPath = preview?.includes(t.key);
                 const crystal = t.revealed ? Object.values(state.crystals).find((c) => c.at === t.key) : undefined;
                 const picked = mapPicks?.picks.includes(t.key);
@@ -460,7 +461,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
                       <>
                         <div style={{ position: 'absolute', left: W * 0.27, top: H * 0.42, width: W * 0.46, height: W * 0.46, pointerEvents: 'none' }} data-place={t.place.kind} title={placeTitle(state, t.key)} />
                         {placeOwner(state, t) && (
-                          <div style={{ position: 'absolute', left: W * 0.5 - W * 0.17, top: H * 0.9 - W * 0.34, zIndex: 3, pointerEvents: 'none' }} data-mine-owner={t.place.kind === 'mine' ? placeOwner(state, t) : undefined} data-settlement-owner={t.place.kind === 'settlement' ? placeOwner(state, t) : undefined}>
+                          <div style={{ position: 'absolute', left: W * 0.5 - W * 0.17, top: H * 0.9 - W * (r && !onPath ? 0.47 : 0.34), zIndex: 3, pointerEvents: 'none' }} data-mine-owner={t.place.kind === 'mine' ? placeOwner(state, t) : undefined} data-settlement-owner={t.place.kind === 'settlement' ? placeOwner(state, t) : undefined}>
                             <OwnerBanner owner={placeOwner(state, t)!} race={raceOf(state, placeOwner(state, t)!)} size={W * 0.34} />
                           </div>
                         )}
@@ -484,20 +485,9 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
                     {(() => {
                       const kind = typeBadge(state, t);
                       if (!kind) return null;
-                      const w = W * 0.34;
-                      return (
-                        <svg className={`type-badge ${kind.used ? 'used' : ''}`} data-type-badge={kind.icon} viewBox="0 0 100 50" width={w} height={w / 2} style={{ position: 'absolute', left: W * 0.5 - w / 2, top: H * 0.07 }} aria-hidden="true">
-                          <defs><radialGradient id="tbg" cx="50%" cy="0%" r="100%"><stop offset="0" stopColor="#3a4a52" /><stop offset="1" stopColor="#12191c" /></radialGradient></defs>
-                          <path d="M50 1 L99 29 Q50 71 1 29 Z" fill="url(#tbg)" stroke="#d9a93f" strokeWidth="2.4" strokeLinejoin="round" />
-                          <image href={asset(`ikony/mapa/${kind.icon}.webp`)} x="33" y="9" width="34" height="34" />
-                        </svg>
-                      );
+                      return <TypeTag icon={kind.icon} used={kind.used} hexW={W} hexH={H} />;
                     })()}
-                    {r && !onPath && (
-                      <div className="plate parch cost-tag" style={{ position: 'absolute', left: W * 0.57, top: H * 0.65, minWidth: W * 0.18, height: H * 0.15, padding: '0 2px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: W * 0.15, color: r.hostile ? '#8A1A1A' : '#12304E' }}>
-                        {r.hostile ? <Medal fill="mRed" glyph="gSwords" size={Math.round(W * 0.18)} /> : r.cost}
-                      </div>
-                    )}
+                    {r && !onPath && <CostTag cost={r.cost} hostile={r.hostile} hexW={W} hexH={H} />}
                     {(() => {
                       const plain = hexCursor(t.key);
                       const turned = fightCursor(t.key, plain);
@@ -534,7 +524,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
                       className={`token ${isActive ? 'active-token' : ''}`}
                       style={{ position: 'absolute', left: p.x + W / 2 - tokenSize / 2 + spread, top: p.y + H * 0.45 - tokenSize / 2 - (stacked ? (i % 2) * H * 0.12 : 0), zIndex: isActive ? 8 : 7, pointerEvents: 'none' }}
                     >
-                      <Portrait unitId={h.id} size={tokenSize} ring={FACTION_RING[raceOf(state, h.faction)]} glow={isActive ? '0 0 0 2.5px #9EE4FF, 0 0 14px 4px rgba(158,228,255,0.6)' : '0 0 0 1.5px #1E1204, 0 8px 14px rgba(0,0,0,0.7)'} title={UNITS[h.id].name} />
+                      <Portrait unitId={h.id} size={tokenSize} ring={FACTION_RING[raceOf(state, h.faction)]} glow={isActive ? '0 0 5px 3px rgba(255,255,255,0.85), 0 0 16px 7px rgba(255,255,255,0.5)' : '0 0 0 1.5px #1E1204, 0 8px 14px rgba(0,0,0,0.7)'} title={UNITS[h.id].name} />
                       {h.crystals.length > 0 && (
                         <div style={{ position: 'absolute', right: -6, top: -6 }}>
                           <Medal fill="mBlue" glyph="gCrystal" size={W * 0.24} />
@@ -573,8 +563,9 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
               <button className="btn plate parch zoom-btn" aria-label="Oddal mapę" disabled={W <= fitW + 0.5} onClick={() => zoomTo(W / 1.3)}>−</button>
             </div>
           )}
+          {/* Above the heroes' portraits and clear of the scrollbars. */}
           {viewer && !sideways && (
-            <div style={{ position: 'absolute', right: 10, bottom: 10, zIndex: 5 }}>
+            <div style={{ position: 'absolute', right: 24, bottom: 20, zIndex: 9 }}>
               <TreasureButton count={inventory.length} onClick={() => setTreasuresOpen(true)} open={treasuresOpen} />
             </div>
           )}
@@ -599,7 +590,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
                   <div style={{ display: 'flex', gap: compact ? 8 : 12, alignItems: 'center' }}>
                     <img src={asset(`cards/crests/${raceOf(state, hero.faction)}.png`)} alt={FACTION_NAMES[raceOf(state, hero.faction)]} title={FACTION_NAMES[raceOf(state, hero.faction)]} style={{ height: compact ? 44 : 64, width: 'auto', flex: 'none' }} />
                     <button className="btn btn-bare" onClick={() => state.rules.heroGrowth && setSheet(true)} title={state.rules.heroGrowth ? 'Karta bohatera' : undefined} data-hero-portrait>
-                      <img className="unit-square hero-square" src={portrait(hero.id)} alt="" {...hoverCard(hero.id)} style={{ width: compact ? 58 : 88, height: compact ? 58 : 88, borderColor: FACTION_RING[raceOf(state, hero.faction)] }} />
+                      <img className="unit-square hero-square" src={portrait(hero.id)} alt="" {...hoverCard(hero.id)} style={{ width: compact ? 58 : 88, height: compact ? 58 : 88, ['--ring' as string]: FACTION_RING[raceOf(state, hero.faction)] }} />
                     </button>
                   </div>
                 </div>

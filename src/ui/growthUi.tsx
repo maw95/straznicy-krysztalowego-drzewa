@@ -103,11 +103,13 @@ export function SkillCard({ faction, skill, rank = 1, raise = false, onChoose, w
 
 /** How far the ink of each Eagle Lake digit reaches above and below the baseline (hundredths of an em): its numerals are old-style, so 1 is low and 3 hangs. */
 const DIGIT_INK: Array<[number, number]> = [[77, 1], [58, 1], [78, 1], [54, 26], [78, 1], [52, 26], [75, 1], [54, 25], [77, 2], [53, 25]];
-/** The move (em) that puts the ink of a number in the middle of its line: 0.84 is the font's `size-adjust`, 0.307 the baseline's place under the middle of a line of height 1. */
-const inkShift = (n: number) => {
+/** How far (em) the middle of a number's ink lies above the baseline: 0.84 is the font's `size-adjust`. */
+export const inkMiddle = (n: number) => {
   const ink = [...String(n)].map((d) => DIGIT_INK[Number(d)]);
-  return ((Math.max(...ink.map((i) => i[0])) - Math.max(...ink.map((i) => i[1]))) / 200) * 0.84 - 0.307;
+  return ((Math.max(...ink.map((i) => i[0])) - Math.max(...ink.map((i) => i[1]))) / 200) * 0.84;
 };
+/** The move (em) that puts the ink of a number in the middle of its line: 0.307 is the baseline's place under the middle of a line of height 1. */
+const inkShift = (n: number) => inkMiddle(n) - 0.307;
 
 /** Level badge and the experience bar: how many points the hero has, how many the next level needs. */
 export function XpBar({ hero }: { hero: HeroState }) {

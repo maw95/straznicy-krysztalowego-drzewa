@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Mapa świata: znaczki obiektów w górnym rogu pól są dużo większe i czytelne, a przy kopalni, tartaku i źródle widać surowiec, który dają. Koszt ruchu stoi w okrągłym znaczku w dolnym rogu pola, a walkę oznaczają malowane miecze. Aktywny bohater ma miękką, białą poświatę, ramki portretów w barwie frakcji są rozmyte, a pole pod bohaterem nie ma już niebieskiej obwódki.":
+    "World map: the signs of objects in the top corner of the tiles are much bigger and readable, and a mine, a sawmill and a spring show the resource they give. The movement cost stands in a round sign in the bottom corner of the tile, and painted swords mark a fight. The active hero has a soft white glow, the portrait frames in the faction colour are blurred, and the tile under a hero no longer has a blue outline.",
   "Okno przed walką na mapie pokazuje karty przeciwników zamiast ich nazw. Prawy przycisk myszy (na telefonie przytrzymanie palca) powiększa kartę. Przy ataku na osadę bez bohatera okno pokazuje jej garnizon.":
     "The window before a fight on the map shows the cards of the opponents instead of their names. The right mouse button (on a phone, holding a finger) enlarges a card. When you attack a settlement without a hero, the window shows its garrison.",
   "Ikony skarbów i księgi czarów w rogu mapy i areny nie mają już podpisów „Skarby” i „Magia”.":
