@@ -161,7 +161,7 @@ html[data-faction='tides'] .rib.auto { --rib-img: url('/assets/ui/wstazka_tides.
 .prim {
   border: 2px solid var(--gold);
   border-radius: 6px;
-  background: url('/assets/ui/cloth_g.jpg') center / 100% 100%;
+  background: url('/assets/ui/cloth_menu.jpg') center / 100% 100%;
   box-shadow: 0 0 0 1.5px #1e1204, inset 0 0 0 1px rgba(255, 236, 170, 0.35), inset 0 0 14px rgba(0, 0, 0, 0.35);
   color: var(--cream);
   text-shadow: 0 2px 0 rgba(0, 0, 0, 0.5);

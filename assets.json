@@ -7273,10 +7273,11 @@
       "id": "ui/slate-menu",
       "pliki": [
         "public/assets/ui/slate_menu.jpg",
-        "public/assets/ui/slate_menu_szklo.webp"
+        "public/assets/ui/slate_menu_szklo.webp",
+        "public/assets/ui/cloth_menu.jpg"
       ],
-      "typ": "granatowe tło paneli w menu i na ekranach bez frakcji; wersja „szkło” ma 85% krycia",
-      "opis": "Przemalowanie ui/slate.jpg skryptem scripts/assets/slate_menu.py (PIL).",
+      "typ": "granatowe tło paneli i tkanina głównych przycisków w menu i na ekranach bez frakcji; wersja „szkło” ma 85% krycia",
+      "opis": "Przemalowanie ui/slate.jpg i ui/cloth_g.jpg skryptem scripts/assets/slate_menu.py (PIL).",
       "narzedzie": "scripts/assets/slate_menu.py",
       "data": "2026-12-27",
       "ai": false,
