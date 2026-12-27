@@ -72,6 +72,8 @@ await page.waitForSelector('[data-step="table"]');
 await page.waitForTimeout(500);
 await page.getByText(process.argv[3] === 'en' ? 'Start the game' : 'Rozpocznij grę').click();
 await page.waitForSelector('[data-story="narrator"]', { timeout: 30000 });
+// An upright phone asks to be turned first.
+if (await page.locator('[data-rotate-prompt] button').count()) await click('[data-rotate-prompt] button');
 check((await page.locator('[data-story]').innerText()).includes('gła opada na dolinę.'), 'the note of the first round');
 await page.waitForTimeout(700);
 await shot('gra-runda');

@@ -6,7 +6,7 @@ import { getLang, subscribeLang } from './lang';
 import { translate } from './translate';
 
 const ATTRS = ['title', 'data-title', 'aria-label', 'placeholder', 'alt'];
-const SKIP = new Set(['SCRIPT', 'STYLE', 'TEXTAREA', 'NOSCRIPT']);
+const SKIP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT']);
 /** Text that is only in Polish on purpose (the manual) carries `translate="no"`: neither it nor anything inside it is touched. */
 const kept = (n: Node): boolean => ((n.nodeType === Node.ELEMENT_NODE ? (n as Element) : n.parentElement)?.closest('[translate="no"]') ?? null) !== null;
 /** What a node said in Polish, and what we wrote over it (a change that is not our own write is a new Polish text). */
@@ -52,6 +52,8 @@ function walk(root: Node, en: boolean): void {
   const el = root as Element;
   if (SKIP.has(el.tagName) || el.getAttribute('translate') === 'no') return;
   doAttrs(el, en);
+  // What the player writes stays as written.
+  if (el.tagName === 'TEXTAREA') return;
   for (const child of Array.from(el.childNodes)) walk(child, en);
 }
 
