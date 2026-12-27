@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Karty jednostek: nazwa jednostki i nazwa jej umiejętności są teraz napisane tym samym, pogrubionym pismem Eagle Lake, a nazwy jednostek mają na wszystkich kartach jeden rozmiar.":
+    "Unit cards: the unit's name and the name of its ability are now written in the same bold Eagle Lake letters, and the names of units have one size on all cards.",
   "Menu główne: ramka z „Nowa gra” i „Wczytaj grę” ma teraz wysokość swojej zawartości, więc na dużym ekranie nie ma w niej pustego miejsca i widać więcej okładki.":
     "Main menu: the frame with \"New game\" and \"Load game\" is now only as tall as its content, so a big screen has no empty space in it and shows more of the cover.",
   "Pięć poziomów trudności z nowymi nazwami: Sielanka (królik), Równy bój (wilk), Wyzwanie (niedźwiedź), Udręka (smok) i zupełnie nowe Piekło (diabeł). W Piekle komputer nie popełnia błędów, ma podwójne dochody, więcej skarbów i surowców na start i trzy artefakty, a wygrana daje dwa razy tyle punktów co na Wyzwaniu. Wersja planszowa zostaje przy nazwach z wydrukowanej instrukcji.":

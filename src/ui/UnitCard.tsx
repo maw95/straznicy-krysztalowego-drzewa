@@ -5,7 +5,7 @@
 
 import { useLang } from '../i18n/lang';
 import { translate } from '../i18n/translate';
-import { createContext, useContext, useState, type CSSProperties } from 'react';
+import { createContext, useContext, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { CARD_CROPS } from './cardCrops';
 import { abilityTextFor, battleStats, boardRangedBonus, DIGITAL_RANGED_BONUS, UNITS } from '../engine/data';
 import { abilityArt, artId, asset } from './common';
@@ -216,6 +216,40 @@ export function fitFont(text: string, width: number, height: number, max = 26, m
   return min;
 }
 
+/** One size for the names of units (the abilities' usual size), in frame pixels. */
+const NAME_SIZE = 27;
+/** Eagle Lake has a single weight: the names on the card are made bold with an outline in the colour of the letters. */
+const BOLD_STROKE = '1.1px currentColor';
+
+/**
+ * A unit's name in the ornate letters, the same size on every card. A name slightly too long for its plate gets narrower letters of the same height;
+ * one much too long (a few English names) a smaller font. Measured on the page, so a translated text and a font that loads late are fitted too.
+ */
+function UnitName({ name, box }: { name: string; box: { left: number; top: number; width: number; height: number } }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [fit, setFit] = useState(1);
+  const width = box.width + 16; // the plate has some room beside the measured box, more on the left (the type medallion is on the right)
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const measure = () => {
+      const natural = (el.offsetWidth / parseFloat(el.style.fontSize)) * NAME_SIZE;
+      if (natural) setFit(Math.min(1, Math.round(((width - 4) / natural) * 100) / 100));
+    };
+    measure();
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [name, width]);
+  const narrow = fit >= 0.88;
+  return (
+    <div className="fancy-name" data-card-name style={{ ...centered, position: 'absolute', ...box, left: box.left - 12, width, lineHeight: 1, color: '#20160C', whiteSpace: 'nowrap', WebkitTextStroke: BOLD_STROKE }}>
+      <span ref={ref} style={{ display: 'inline-block', flex: 'none', fontSize: narrow ? NAME_SIZE : NAME_SIZE * fit, transform: narrow && fit < 1 ? `scaleX(${fit})` : undefined }}>{name}</span>
+    </div>
+  );
+}
+
 /** Light blue of the guardians' duel cards (their back in the box is light blue too). */
 const DUEL_BLUE = '#8FD3F4';
 
@@ -262,7 +296,12 @@ export function UnitCard({ unitId, width = 300, hp, attack, speed, duel = false,
         <CardArt src={asset(`cards/${boardArt && BOARD_ART.has(unitId) ? 'art_board' : 'art'}/${artId(unitId)}.jpg`)} alt={def.name} box={at(L.art)} crop={boardArt && BOARD_ART.has(unitId) ? undefined : CARD_CROPS[artId(unitId)]} />
         <img src={asset(`cards/frames/${L.file}.png`)} alt="" style={{ position: 'absolute', left: X(0), top: Y(0), width: FRAME_W * kx, height: SRC_H * ky }} />
 
-        <div style={{ ...at(L.name), ...centered, fontWeight: 800, fontSize: nameSize, lineHeight: 1, color: '#20160C', whiteSpace: 'nowrap', letterSpacing: '0.01em' }}>{def.name}</div>
+        {/* The printed board edition keeps its plain letters. */}
+        {boardArt ? (
+          <div style={{ ...at(L.name), ...centered, fontWeight: 800, fontSize: nameSize, lineHeight: 1, color: '#20160C', whiteSpace: 'nowrap', letterSpacing: '0.01em' }}>{def.name}</div>
+        ) : (
+          <UnitName name={def.name} box={at(L.name)} />
+        )}
         <div style={{ ...at(L.role), ...centered, fontWeight: 800, fontSize: 19, letterSpacing: '0.1em', textTransform: 'uppercase', color: L.roleOnDark ? '#F7EDD2' : '#2B1D10', textShadow: L.roleOnDark ? '0 1px 0 rgba(0,0,0,0.6)' : 'none' }}>
           {card ? 'Pojedynek' : (def.side === 'horde' ? HORDE_ROLE : ROLE)[def.kind]}
         </div>
@@ -293,7 +332,7 @@ export function UnitCard({ unitId, width = 300, hp, attack, speed, duel = false,
           alt=""
           style={{ ...circle(L.ability.cx, L.ability.cy, L.ability.r), borderRadius: '50%' }}
         />
-        <div className={boardArt ? undefined : 'fancy-name'} data-card-ability style={{ ...at(L.band), ...centered, ...(boardArt ? { fontWeight: 800, fontSize: def.abilityName.length > 15 ? 17 : 20, letterSpacing: def.abilityName.length > 15 ? '0.05em' : '0.1em', textTransform: 'uppercase' as const } : { fontSize: Math.min(27, 520 / abilityShown.length) }), lineHeight: 1, paddingTop: 1, boxSizing: 'border-box', color: base.side === 'frost' ? '#1F2C38' : '#F7EDD2', textShadow: base.side === 'frost' ? '0 1px 0 rgba(255,255,255,0.45)' : '0 2px 0 rgba(0,0,0,0.6)', whiteSpace: 'nowrap' }}>{def.abilityName}</div>
+        <div className={boardArt ? undefined : 'fancy-name'} data-card-ability style={{ ...at(L.band), ...centered, ...(boardArt ? { fontWeight: 800, fontSize: def.abilityName.length > 15 ? 17 : 20, letterSpacing: def.abilityName.length > 15 ? '0.05em' : '0.1em', textTransform: 'uppercase' as const } : { fontSize: Math.min(27, 520 / abilityShown.length), WebkitTextStroke: BOLD_STROKE }), lineHeight: 1, paddingTop: 1, boxSizing: 'border-box', color: base.side === 'frost' ? '#1F2C38' : '#F7EDD2', textShadow: base.side === 'frost' ? '0 1px 0 rgba(255,255,255,0.45)' : '0 2px 0 rgba(0,0,0,0.6)', whiteSpace: 'nowrap' }}>{def.abilityName}</div>
         <div style={{ ...at(desc), ...centered, padding: '0 8px', boxSizing: 'border-box', fontWeight: 600, fontSize: descSize, lineHeight: 1.12, color: '#1A1209' }}><StatText rule text={def.abilityText} /></div>
       </div>
     </div>

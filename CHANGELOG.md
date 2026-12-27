@@ -7,6 +7,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 ## W przygotowaniu
 
 - Menu główne: ramka z „Nowa gra” i „Wczytaj grę” ma teraz wysokość swojej zawartości, więc na dużym ekranie nie ma w niej pustego miejsca i widać więcej okładki.
+- Karty jednostek: nazwa jednostki i nazwa jej umiejętności są teraz napisane tym samym, pogrubionym pismem Eagle Lake, a nazwy jednostek mają na wszystkich kartach jeden rozmiar.
 - Pięć poziomów trudności z nowymi nazwami: Sielanka (królik), Równy bój (wilk), Wyzwanie (niedźwiedź), Udręka (smok) i zupełnie nowe Piekło (diabeł). W Piekle komputer nie popełnia błędów, ma podwójne dochody, więcej skarbów i surowców na start i trzy artefakty, a wygrana daje dwa razy tyle punktów co na Wyzwaniu. Wersja planszowa zostaje przy nazwach z wydrukowanej instrukcji.
 - Potyczka: trudność wybierasz teraz raz, dla wszystkich komputerowych graczy, w kroku „Mapa i trudność”, a nie osobno przy każdym bocie. Przy stole widać wybrany poziom.
 - Każdy pomocnik ma teraz własny opis, tak jak bohaterowie i dowódcy. Widać go obok karty przy wyborze frakcji i w Ekspedycji, a także w Kronice.
