@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Podgląd mapy przed scenariuszem, w potyczce i w kampanii, to teraz mapa zwiadowcy: rysunek tuszem i akwarelą na pergaminie, z legendą. Pokazuje kształt krainy, bazy, cel, rzeki z przeprawami i większe pasma skał, a im bliżej wroga, tym jest bledszy; resztę odkrywasz w grze. „Moje mapy” mają ten sam wygląd i pokazują wszystko, co na nich jest.":
+    "The map preview before a scenario, in a skirmish and in a campaign, is now a scouts' map: a drawing in ink and watercolour on parchment, with a legend. It shows the shape of the land, the bases, the goal, the rivers with their crossings and the longer ridges, and it grows paler towards the enemy; the rest you discover in the game. “My maps” have the same look and show everything that is on them.",
   "Tytuł wybranego scenariusza, w potyczce i w kampanii, jest zapisany ozdobnym pismem.":
     "The title of the chosen scenario, in a skirmish and in a campaign, is written in the ornate script.",
   "Ekran tytułowy: hasło jest zapisane ozdobnym pismem, przycisk Start ma granatowe tło, złotą ramę i kryształy po bokach, w barwach logo, a zbędny opis pod przyciskiem zniknął.":

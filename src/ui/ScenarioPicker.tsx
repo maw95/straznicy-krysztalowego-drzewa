@@ -8,14 +8,13 @@ import { OBJECTIVES } from '../engine/objectives';
 import { TIERS } from '../engine/presets';
 import { SCENARIOS, scenarioName, scenariosFor, type Scenario } from '../engine/scenarios';
 import { COMPACT_QUERY } from './common';
-import { MiniMap } from './MapPicture';
+import { ScoutMap, type ScoutMapProps } from './ScoutMap';
 import { chip, SIZE_CODES } from './setupShared';
 
-
-/** The scenario's map drawn small. */
-export function ScenarioMiniMap({ mapId, width = 320 }: { mapId: string; width?: number }) {
+/** The scenario's map as the scouts know it. */
+export function ScenarioMap({ mapId, ...rest }: { mapId: string } & Pick<ScoutMapProps, 'objective' | 'sides'>) {
   const map = CUSTOM_MAPS[mapId];
-  return map ? <MiniMap map={map} width={width} id={mapId} /> : null;
+  return map ? <ScoutMap map={map} {...rest} /> : null;
 }
 
 export function ScenarioPicker({ selected, tier, spacer = false, onSelect }: { selected: string | null; /** Only the scenarios of this complexity level are listed. */ tier: Scenario['tier']; /** Spacer, not Przygoda (both are the tier 'adventure'). */ spacer?: boolean; onSelect: (id: string) => void }) {
@@ -57,7 +56,7 @@ export function ScenarioPicker({ selected, tier, spacer = false, onSelect }: { s
         {sc ? (
           <>
             <div className="scenario-title">{scenarioName(sc)}</div>
-            <ScenarioMiniMap mapId={sc.mapId} />
+            <ScenarioMap mapId={sc.mapId} objective={sc.objective} />
             <p className="scenario-story">{CUSTOM_MAPS[sc.mapId]?.story?.[0]?.text}</p>
             <p>{sc.description}</p>
             <dl className="scenario-facts">

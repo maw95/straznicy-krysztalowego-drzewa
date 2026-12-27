@@ -2,6 +2,20 @@
 import { register } from '../translate';
 
 register({
+  // the scouts' map (ScoutMap.tsx)
+  "twoja baza i ziemie": "your base and lands",
+  "baza i ziemie wroga": "the enemy's base and lands",
+  "pierwsza baza i jej ziemie": "the first base and its lands",
+  "druga baza i jej ziemie": "the second base and its lands",
+  "środkowy punkt kontrolny": "the middle control point",
+  "legowisko potwora": "the monster's lair",
+  "tu leży Artefakt": "the Artifact lies here",
+  "góry lub przepaść": "mountains or a chasm",
+  "pasmo skał, nie do przejścia": "a ridge of rock, no way through",
+  "woda": "water",
+  "most lub bród": "a bridge or a ford",
+  "trudny teren": "hard ground",
+  "Tyle wiedzą zwiadowcy. Resztę odkryjesz na miejscu.": "This is all the scouts know. The rest you will find out there.",
   // the engine's checks
   "To nie jest mapa z kreatora.": "This is not a map from the map editor.",
   "Mapa ma nieprawidłowy rozmiar.": "The map has a wrong size.",

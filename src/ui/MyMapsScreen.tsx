@@ -6,10 +6,10 @@ import { blankMap, mapProblems, sizeOfMap, type PlayerMap } from '../engine/play
 import { Frame, Modal, Ribbon } from './common';
 import { downloadFile, fileName } from './download';
 import { ConfirmDialog, type Confirmation } from './gameDialogs';
-import { MiniMap } from './MapPicture';
 import { PLAN_NAMES } from './mapTools';
 import { deleteAccountMap, savedToken } from '../online/api';
 import { deleteMap, listMaps, mapCode, mapFile, MAX_MAPS, readMap, saveMap, syncMaps, type StoredMap } from './playerMapStore';
+import { ScoutMap } from './ScoutMap';
 import { SIZE_CODES } from './setupShared';
 
 const FRESH: Array<[string, number, number]> = [['Mała', 9, 7], ['Średnia', 13, 9], ['Duża', 17, 11], ['Ogromna', 23, 13]];
@@ -19,7 +19,7 @@ function MapRow({ entry, onEdit, onPlay, onShare, onCopy, onDelete }: { entry: S
   const bad = useMemo(() => mapProblems(map).some((p) => p.level === 'error'), [map]);
   return (
     <div className="well my-map" data-my-map={entry.key}>
-      <button className="btn-bare my-map-picture" onClick={onEdit} aria-label={`Edytuj mapę ${map.name}`}><MiniMap map={map} width={190} /></button>
+      <button className="btn-bare my-map-picture" onClick={onEdit} aria-label={`Edytuj mapę ${map.name}`}><ScoutMap map={map} objective={map.play.objective} known="all" bare width={190} /></button>
       <div className="my-map-text">
         <b>{map.name}</b>
         {map.summary && <span>{map.summary}</span>}

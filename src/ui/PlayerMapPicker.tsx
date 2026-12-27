@@ -1,8 +1,8 @@
 // The wizard's list of the player's own maps (the map editor): a name, the size and the picture of the picked one.
 
 import { sizeOfMap, type PlayerMap } from '../engine/playerMaps';
-import { MiniMap } from './MapPicture';
 import type { StoredMap } from './playerMapStore';
+import { ScoutMap } from './ScoutMap';
 import { SIZE_CODES } from './setupShared';
 
 const same = (a: PlayerMap | null, b: PlayerMap) => a !== null && JSON.stringify([a.name, a.rows, a.things]) === JSON.stringify([b.name, b.rows, b.things]);
@@ -27,7 +27,7 @@ export function PlayerMapPicker({ maps, selected, why, onSelect }: { maps: Store
         {selected && (
           <>
             <div className="scenario-title">{selected.name}</div>
-            <MiniMap map={selected} />
+            <ScoutMap map={selected} objective={selected.play.objective} known="all" />
             {selected.summary && <p>{selected.summary}</p>}
             {why && <p role="alert" className="map-problem error">{why}</p>}
           </>

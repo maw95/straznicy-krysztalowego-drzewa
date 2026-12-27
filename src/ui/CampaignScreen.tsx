@@ -17,7 +17,7 @@ import { currentUser, fetchCampaignHall, savedToken, type CampaignHallRow } from
 import { asset, Frame, landPicture, Ribbon, GameButton } from './common';
 import { burdenBefore, carryBefore, cleanName, hallOf, isFinished, isOpen, NAME_MAX, NAME_MIN, readChoices, readDone, readLevel, readScores, readSignature, rename, resetProgress, saveChoice, saveLevel, type HallEntry } from './campaignProgress';
 import { LevelIcon, type LevelIconKind } from './LevelIcons';
-import { ScenarioMiniMap } from './ScenarioPicker';
+import { ScenarioMap } from './ScenarioPicker';
 import { chip, openFactions } from './setupShared';
 import { SlideShow, type Slide } from './SlideShow';
 
@@ -239,7 +239,7 @@ function Orders({ campaign, scenario, signed, onAbout, onGo }: { campaign: Campa
     <div className="campaign-orders" data-scenario-orders={scenario.id}>
       <div className="campaign-chapter">{`Rozdział ${at} z ${campaign.scenarios.length}`}</div>
       <div className="scenario-title">{scenario.title}</div>
-      <ScenarioMiniMap mapId={scenario.map.id} width={360} />
+      <ScenarioMap mapId={scenario.map.id} objective={scenario.objective} sides={{ mine: leadOf(campaign, scenario), enemy: scenario.enemy, mineIs: scenario.second ? 'H' : 'D' }} />
       {pending && <Choice choice={pending.choice} picked={picks[pending.scenario]} onPick={(o) => { saveChoice(campaign.id, pending.scenario, o); setPicks(readChoices(campaign.id)); }} />}
       <div className="campaign-told">
         <Speaker unitId={scenario.speaker ?? scenario.hero} />

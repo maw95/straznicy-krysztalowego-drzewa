@@ -1,5 +1,5 @@
 // A hand-made map drawn as the game lays it out: pointy-topped hexes, odd rows half a hex to the right. `MapCells` is the big one of the map editor
-// (tile pictures and the things on them), `MiniMap` the small coloured one of the lists.
+// (tile pictures and the things on them); the drawing on parchment of the lists and the scenarios is ScoutMap.tsx.
 
 import { memo } from 'react';
 import { THING_OF, type CustomMap, type MapThing } from '../engine/customMaps';
@@ -86,35 +86,3 @@ export const MapCells = memo(function MapCells({ map, faded, wrong }: { map: Cus
     </>
   );
 });
-
-const DOT: Record<string, [string, string]> = { T: ['#F3C842', '#5A3A0A'], D: ['#5AA9E6', '#0E2A44'], H: ['#D9503C', '#3A0E08'] };
-
-/** The map drawn small, in plain colours. Land is greenish on the left of the Tree and brownish on the right; settlements and mines are dots. */
-export function MiniMap({ map, width = 320, id }: { map: Pick<CustomMap, 'name' | 'rows' | 'things'>; width?: number; id?: string }) {
-  const { rows } = map;
-  const cols = Math.max(...rows.map((r) => r.length), 1);
-  const w = width / (cols + 0.5);
-  const r = w / Math.sqrt(3);
-  const height = (rows.length - 1) * 1.5 * r + 2 * r;
-  const tree = rows.flatMap((line, row) => [...line].map((ch, col) => (ch === 'T' ? col + (row % 2) / 2 : null))).find((x) => x !== null) ?? cols / 2;
-  const points = hexPoints(r * 0.96);
-  return (
-    <svg viewBox={`0 0 ${width} ${height.toFixed(1)}`} width={width} height={height} role="img" aria-label={`Mapa: ${map.name}`} data-scenario-map={id} style={{ maxWidth: '100%', height: 'auto' }}>
-      {rows.flatMap((line, row) =>
-        [...line].map((ch, col) => {
-          if (ch === ' ') return null;
-          const x = col + (row % 2) / 2;
-          const fill = ch in TINT && ch !== '.' ? TINT[ch] : x < tree ? '#4E6B34' : x > tree ? '#6B4A2E' : '#6A6A3A';
-          const thing = THING_OF[map.things?.[row]?.[col] ?? '.'];
-          return (
-            <g key={`${row}-${col}`} transform={`translate(${(x * w + w / 2).toFixed(1)} ${(r + row * 1.5 * r).toFixed(1)})`}>
-              <polygon points={points} fill={fill} stroke="rgba(0,0,0,0.45)" strokeWidth={0.8} />
-              {thing && <circle r={r * (thing === 'settlement' ? 0.42 : 0.28)} fill={THINGS[thing].tint ?? '#F3E2B0'} stroke="#1E1204" strokeWidth={0.8} />}
-              {DOT[ch] && <circle r={r * 0.5} fill={DOT[ch][0]} stroke={DOT[ch][1]} strokeWidth={1} />}
-            </g>
-          );
-        }),
-      )}
-    </svg>
-  );
-}
