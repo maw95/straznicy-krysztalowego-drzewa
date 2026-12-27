@@ -15472,11 +15472,12 @@
     {
       "id": "ui/plansza-toru-rund_2026-12-27",
       "pliki": [
-        "public/assets/ui/round_board.webp"
+        "public/assets/ui/round_board.webp",
+        "public/assets/ui/round_sockets.webp"
       ],
       "narzedzie": "scripts/assets/roundboard.py (z docs/grafika/ikony/tor_rund.png)",
       "data": "2026-12-27",
-      "opis": "Pusta plansza toru rund gry cyfrowej: malowana rama i medalion z Drzewem, pierścień w czterech barwach zamalowany kodem; pola rund rysuje RoundTrack.tsx",
+      "opis": "Pusta plansza toru rund gry cyfrowej: malowana rama i medalion z Drzewem, listki i pierścień w czterech barwach, oraz malowane ramki pól wycięte z tego samego obrazka; rozstawia je RoundTrack.tsx",
       "zrodlo": "docs/grafika/ikony/tor_rund.png (pochodzenie i licencja jak źródło; nic nie generowano od nowa)"
     }
   ]
