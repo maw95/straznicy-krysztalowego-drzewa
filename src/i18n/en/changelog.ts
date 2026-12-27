@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Pasek przewijania w Firefoksie wygląda teraz tak samo jak w innych przeglądarkach: złoty, z błękitnym kryształem, w ciemnym rowku. Ma też własne miejsce, więc nie zasłania treści, ozdób w rogach okien ani ramki mapy świata w Kronice.":
+    "The scrollbar in Firefox now looks the same as in other browsers: golden, with a blue crystal, in a dark groove. It also has a place of its own, so it does not cover the content, the ornaments in the corners of windows or the frame of the world map in the Chronicle.",
   "Ekrany przed grą (wybór trybu, mapy, miejsc przy stole, kampania, trening, gra przez internet) mają ramki z ciemnego szkła, tak jak pierwsza strona menu: lekko prześwituje przez nie okładka.":
     "The screens before a game (mode, map, seats, campaign, training, online) have dark glass frames, like the menu's first page: the cover shows faintly through them.",
   "Zasady i karty: „Lokacje na mapie” pokazują teraz obrazki, które naprawdę widać w grze: kafelki mapy, jednostki i budynki osady zamiast starych okrągłych znaczków. Wieża maga i karczma mają osobne wpisy.":

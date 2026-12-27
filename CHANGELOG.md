@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Pasek przewijania w Firefoksie wygląda teraz tak samo jak w innych przeglądarkach: złoty, z błękitnym kryształem, w ciemnym rowku. Ma też własne miejsce, więc nie zasłania treści, ozdób w rogach okien ani ramki mapy świata w Kronice.
 - Ekrany przed grą (wybór trybu, mapy, miejsc przy stole, kampania, trening, gra przez internet) mają ramki z ciemnego szkła, tak jak pierwsza strona menu: lekko prześwituje przez nie okładka.
 - Zasady i karty: „Lokacje na mapie” pokazują teraz obrazki, które naprawdę widać w grze: kafelki mapy, jednostki i budynki osady zamiast starych okrągłych znaczków. Wieża maga i karczma mają osobne wpisy.
 - Opisy: Życie to teraz wszędzie symbol serca, także tam, gdzie zostawała litera „Ż” (np. „wstaje z pełnym Ż”), i w oknach, które nie pokazywały symboli: w księdze czarów i przy kamieniach milowych bohatera. Kryształowa Łuska i Kryształowa Cytadela mają czytelniejsze opisy.

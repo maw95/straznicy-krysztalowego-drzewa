@@ -8,6 +8,7 @@ import './ui/kit.css';
 import './ui/phone.css';
 import { installDomTranslator } from './i18n/dom';
 import { getLang, setDictionaryLoader } from './i18n/lang';
+import { installGoldBars } from './ui/goldBars';
 import { registerPwa } from './pwa';
 
 // The review pages (?figury, ?sprity, ?cards) are files of their own: players never download them.
@@ -50,5 +51,6 @@ const render = () => createRoot(document.getElementById('root')!).render(
     render();
     // English: the dictionary is put on the screen as React draws it (src/i18n).
     installDomTranslator(document.body);
+    installGoldBars();
   });
 registerPwa();

@@ -46,7 +46,7 @@
   .crest { display: none; }
   .rib { height: 34px; border-width: 0 22px; border-image-width: 0 22px; }
   .rib-text, .rib-text.long { font-size: 15px; margin-top: -3px; }
-  .overlay { padding: 5px 6px; }
+  .overlay { --overlay-pad: 5px; padding: 5px 6px; }
   .overlay .gf > .gi:not(.parch) { padding: 8px 12px !important; }
   .overlay .rib { max-width: calc(100% - 90px); align-self: center; margin-left: auto; margin-right: auto; }
   .zoom-btn { width: 38px !important; height: 38px !important; }
