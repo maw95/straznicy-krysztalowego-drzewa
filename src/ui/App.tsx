@@ -41,6 +41,7 @@ import { DuelView } from './DuelView';
 import { Frame, Medal, Modal, FACTION_RING, Portrait, Ribbon, asset, landPicture, teamFaction, useMedia, GameButton } from './common';
 import { SetupScreen } from './SetupScreen';
 import { OBJECTIVE_ICON } from './setupShared';
+import { TurnLeftBar } from './TurnLeft';
 import { music, type Theme } from './music';
 import { AppChrome, CardDialog, ConfirmDialog, FoundTreasure, musicTheme, LeaveDialog, OptionsDialog, SkillDialog, TreasureDialog, VictoryEffects, type Confirmation } from './gameDialogs';
 import { FightPill, fightLevelAt, fightXpAt } from './fightBadges';
@@ -1003,6 +1004,7 @@ export function App() {
       <div style={{ flex: 1, minWidth: 0, display: 'flex' }}>
         {game?.kingdom && viewer && game.phase !== 'battle' && <GoldBox state={game} faction={viewer} />}
         {game?.phase === 'adventure' && (actor.kind === 'bot' || actor.kind === 'automaton') && <div className="hide-mobile" data-turn-label style={{ alignSelf: 'center', minWidth: 0, marginLeft: game.kingdom ? 28 : 0 }}>{botTurn(game, actor)}</div>}
+        {game?.phase === 'adventure' && humanTurn && !needsHandoff && <div style={{ alignSelf: 'center', minWidth: 0, marginLeft: game.kingdom ? 28 : 0 }}><TurnLeftBar game={game} /></div>}
       </div>
       {trapSecrecy && humanTurn && game.battle?.stage === 'fight' && viewer && (game.battle.ground ?? []).some((g) => g.hidden && g.owner === viewer) && (
         <button className="btn plate parch btn-bar" data-peek-traps aria-pressed={peekTraps} title="Własne Sidła widać tylko w twojej turze, po kliknięciu: inni gracze niech nie patrzą" onClick={() => setPeekTraps((v) => !v)}>

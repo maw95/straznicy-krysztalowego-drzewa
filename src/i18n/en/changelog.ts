@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Mapa świata: dolny pasek przypomina, co zostało w tej turze: który bohater może się jeszcze ruszyć i w których osadach stać Cię na budynek albo nową jednostkę. Gdy nic nie zostało, pasek mówi, że możesz zakończyć turę.":
+    "World map: the bottom bar reminds you what is left this turn: which hero can still move and in which settlements you can afford a building or a new unit. When nothing is left, it says you can end your turn.",
   "Instrukcja: poziomy złożoności mają w tabeli te same numery co w grze, od I (Spacer) do VII (Imperium).":
     "Manual: the complexity levels have the same numbers in the table as in the game, from I (Walk) to VII (Empire).",
   "Mapa świata: heksy przylegają do siebie i do złotej ramki mapy: zniknęły odstępy między polami, małe romby w ich rogach i pusty pasek przy ramce.":
