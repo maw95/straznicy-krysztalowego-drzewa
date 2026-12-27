@@ -127,7 +127,7 @@ export function RoundTrack({ round, limit, ritual, ritualRounds, size = 150 }: {
           <g className="track-crystal"><Marker at={at} half={seat} cell={MARK.diamond} /></g>
         </g>
         {/* The count, on the corner plate: the round, and under it the limit. */}
-        <text data-round-count textAnchor="middle" fill={warning?.color ?? '#F6E3B0'} style={{ fontFamily: 'var(--title)', fontVariantNumeric: 'lining-nums', pointerEvents: 'auto' }}>
+        <text data-round-count textAnchor="middle" fill={warning?.color ?? '#F6E3B0'} style={{ fontFamily: 'var(--title)', fontVariantNumeric: 'lining-nums', pointerEvents: 'auto', stroke: '#04120C', strokeWidth: 9, strokeLinejoin: 'round', paintOrder: 'stroke' }}>
           <tspan x={PLATE.x} y={PLATE.count} fontSize={letters(round, 92)}>{round}</tspan>
           <tspan x={PLATE.x - 9} y={PLATE.limit} fontSize={letters(limit, 60)}>{`/${limit}`}</tspan>
         </text>
