@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Wybór frakcji: w panelu po prawej nie ma już opisu frakcji, więc jest więcej miejsca na dowódców i pomocników. Opis jest nadal pod prawym przyciskiem myszy na herbie.":
+    "Choosing a faction: the panel on the right no longer has the faction's description, so there is more room for the commanders and supports. The description is still under the right mouse button on the crest.",
   "Grzyb na herbie Roju Puszczy stoi teraz dokładnie pośrodku i jest trochę większy, także na kartach i kafelkach.":
     "The mushroom on the crest of the Forest Swarm now stands exactly in the middle and is a little larger, also on the cards and tiles.",
   "Czternaście jednostek zajmuje teraz na polu bitwy dwa pola i jest większych: Królowa Skorpionów, Wielbłądzi Książę, Łucznik Stepowy, Centaur, Żubr Puszczański, Wół Piżmowy, Jak Lodowcowy, Turzy Zagończyk, Młody Tur, Alabastrowy Odyniec, Salamandra Popiołu, Król Burzy, Kulan Stepowy i Pędziwiatr. Nie da się ich odepchnąć, za to łatwiej je otoczyć.":

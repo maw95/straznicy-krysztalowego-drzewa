@@ -415,7 +415,6 @@ export function FactionPanel({ race, look, commanders, tavern, supports, onLook 
         <img src={asset(`cards/crests/${race}.png`)} alt="" />
         <Ribbon side={race} style={{ flex: 1, minWidth: 0 }}>{FACTION_NAMES[race]}</Ribbon>
       </div>
-      <div className="fp-blurb">{FACTION_BLURBS[race]}</div>
       {row(tavern ? 'Dowódcy z karczmy' : 'Dowódcy z karczmy (od poziomu Królestwo)', commanders)}
       {row('Pomocnicy', supports)}
     </div>
