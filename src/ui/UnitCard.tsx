@@ -288,7 +288,7 @@ export function UnitCard({ unitId, width = 300, hp, attack, speed, duel = false,
           alt=""
           style={{ ...circle(L.ability.cx, L.ability.cy, L.ability.r), borderRadius: '50%' }}
         />
-        <div style={{ ...at(L.band), ...centered, fontWeight: 800, fontSize: def.abilityName.length > 15 ? 17 : 20, letterSpacing: def.abilityName.length > 15 ? '0.05em' : '0.1em', textTransform: 'uppercase', lineHeight: 1, paddingTop: 1, boxSizing: 'border-box', color: '#F7EDD2', textShadow: '0 2px 0 rgba(0,0,0,0.6)', whiteSpace: 'nowrap' }}>{def.abilityName}</div>
+        <div style={{ ...at(L.band), ...centered, fontWeight: 800, fontSize: def.abilityName.length > 15 ? 17 : 20, letterSpacing: def.abilityName.length > 15 ? '0.05em' : '0.1em', textTransform: 'uppercase', lineHeight: 1, paddingTop: 1, boxSizing: 'border-box', color: base.side === 'frost' ? '#1F2C38' : '#F7EDD2', textShadow: base.side === 'frost' ? '0 1px 0 rgba(255,255,255,0.45)' : '0 2px 0 rgba(0,0,0,0.6)', whiteSpace: 'nowrap' }}>{def.abilityName}</div>
         <div style={{ ...at(desc), ...centered, padding: '0 8px', boxSizing: 'border-box', fontWeight: 600, fontSize: descSize, lineHeight: 1.12, color: '#1A1209' }}><StatText rule text={def.abilityText} /></div>
       </div>
     </div>

@@ -130,18 +130,18 @@ export const SEAT_TINT: Record<TeamId | FactionId | 'random', string> = {
   horde: 'linear-gradient(100deg, rgba(128, 22, 34, 0.62), rgba(52, 8, 14, 0.58))',
   third: 'linear-gradient(100deg, rgba(150, 104, 18, 0.62), rgba(62, 42, 6, 0.58))',
   fourth: 'linear-gradient(100deg, rgba(92, 52, 138, 0.62), rgba(38, 20, 62, 0.58))',
-  // Dzikie Stado: ochre and straw.
-  herds: 'linear-gradient(100deg, rgba(176, 136, 48, 0.62), rgba(84, 60, 18, 0.58))',
+  // Dzikie Stado: leather brown.
+  herds: 'linear-gradient(100deg, rgba(122, 74, 40, 0.68), rgba(54, 32, 18, 0.62))',
   // Żelazny Klan: steel and brass.
-  clans: 'linear-gradient(100deg, rgba(112, 120, 134, 0.62), rgba(46, 50, 60, 0.58))',
+  clans: 'linear-gradient(100deg, rgba(98, 108, 124, 0.62), rgba(38, 43, 53, 0.6))',
   // Królestwo Umarłych: graphite, nearly black.
   undead: 'linear-gradient(100deg, rgba(62, 65, 72, 0.72), rgba(20, 21, 25, 0.68))',
   // Dwór Wiecznego Szronu: pearl white and ice (the UI may be pale blue, the figures may not).
   frost: 'linear-gradient(100deg, rgba(160, 196, 220, 0.62), rgba(58, 80, 96, 0.58))',
   // Wolna Kompania: rusty orange and leather.
   free: 'linear-gradient(100deg, rgba(150, 40, 72, 0.62), rgba(70, 16, 34, 0.58))',
-  // Pustynne Cesarstwo: sand and ochre with a touch of jade.
-  sands: 'linear-gradient(100deg, rgba(212, 178, 92, 0.62), rgba(110, 82, 40, 0.58))',
+  // Pustynne Cesarstwo: bright gold (warmer here: over the teal stone a yellow turns olive, the colour of Roj).
+  sands: 'linear-gradient(100deg, rgba(222, 152, 22, 0.78), rgba(118, 74, 8, 0.72))',
   // Rój Puszczy: umbra and moss with a glow of fireflies.
   swarm: 'linear-gradient(100deg, rgba(150, 132, 62, 0.62), rgba(70, 52, 34, 0.58))',
   // Bractwo Przypływu: sea green, jade and pearl (no blue in the figures).

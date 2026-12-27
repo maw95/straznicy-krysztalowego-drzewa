@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Barwy frakcji łatwiej odróżnić: Dzikie Stado jest skórzanobrązowe, Pustynne Cesarstwo jasnozłote, Żelazny Klan ma trochę ciemniejszą stal, a karty Dworu Wiecznego Szronu są jaśniejsze.":
+    "The factions' colours are easier to tell apart: the Wild Herd is leather brown, the Desert Empire bright gold, the Iron Clan's steel a little darker, and the cards of the Court of Everfrost are paler.",
   "Menu: tytuły kafelków (Nowa gra, Wczytaj grę, tryby, poziomy, mapy), „Twoje partie” i nagłówki wyborów są zapisane ozdobnym pismem. Na telefonie trzymanym pionowo kafelki pierwszej strony są niższe i mieszczą się w ramce.":
     "Menu: the titles of the cards (New game, Load a game, modes, levels, maps), “Your games” and the headings of the choices are written in the ornate script. On a phone held upright the cards of the first page are lower and fit in their frame.",
   "Wybór frakcji: większe herby z nazwami pod spodem, a losową frakcję i losowego bohatera oznacza ozdobny złoty znak zapytania zamiast kostki. Panel po prawej pokazuje nazwę i opis frakcji, jej dowódców i pomocników oraz kartę tego, kogo wskażesz.":

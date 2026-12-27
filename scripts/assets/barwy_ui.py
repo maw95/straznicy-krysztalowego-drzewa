@@ -6,26 +6,34 @@
 
 The Covenant and the Horde keep their painted originals. No Scenario credits. Replaces the frame part of herds/clans/tides/free/faction_frames.py, ramki_barwy.py,
 ribbon_tints.py and cloth_tints.py. Usage: uv run --no-project --with numpy --with opencv-python-headless --with pillow python scripts/assets/barwy_ui.py [frames] [ribbons] [cloth]   (default: all three; `onyx` first when the crest of Umarli is drawn anew)"""
+import io
+import subprocess
 import sys
 
 import cv2
 import numpy as np
 from PIL import Image
 
-from crests_barwy import GUIDE, from_hsv, to_hsv
+from crests_barwy import GUIDE, from_hsv, recolor_gem, to_hsv
 
 CARDS, UI = 'public/assets/cards', 'public/assets/ui'
-# The Wild Herd's crest is a redder ochre than its guide colour, which beside the Empire's gold is hard to tell apart: the cloth follows the crest.
-COLOUR = {**GUIDE, 'herds': '#C46F24'}
+COLOUR = dict(GUIDE)
+# The pictures before the new colours of 27.12.2026 (Stado brown, Cesarstwo bright gold, Klan a little darker): the emblems are cut out of these crests (gold is
+# easier to tell from the old cloths) and the recolours start from them, so every step can be run again.
+BEFORE = 'e6b1c6a3'
 FACTIONS = [f for f in GUIDE if f not in ('dawn', 'horde')]
-# How bright the fields of a card frame are against the guide colour: the names on them are cream, so the pale colours are darkened more.
-FIELD = {'herds': 0.8, 'undead': 0.9, 'clans': 0.72, 'free': 1.0, 'frost': 0.58, 'sands': 0.78, 'swarm': 0.85, 'tides': 0.8}
+# How bright the fields of a card frame are against the guide colour: the names on them are cream, so most are darkened a little (Szron stays pale and has dark letters, UnitCard.tsx).
+FIELD = {'herds': 0.9, 'undead': 0.9, 'clans': 0.72, 'free': 1.0, 'frost': 0.9, 'sands': 0.8, 'swarm': 0.85, 'tides': 0.8}
 # The ribbons and buttons: the middle of the cloth against the guide colour. Pearl keeps dark letters (styles.css), so it stays pale.
-CLOTH = {'herds': 0.85, 'undead': 0.7, 'clans': 0.8, 'free': 0.95, 'frost': 0.98, 'sands': 0.86, 'swarm': 0.88, 'tides': 0.88}
+CLOTH = {'herds': 0.95, 'undead': 0.7, 'clans': 0.8, 'free': 0.95, 'frost': 0.98, 'sands': 0.9, 'swarm': 0.88, 'tides': 0.88}
 
 
 def rgb(hexa):
     return np.array([int(hexa[i:i + 2], 16) for i in (1, 3, 5)], np.float32) / 255
+
+
+def before(path):
+    return Image.open(io.BytesIO(subprocess.run(['git', 'show', f'{BEFORE}:{path}'], check=True, capture_output=True).stdout)).convert('RGBA')
 
 
 def smooth(x, a, b):
@@ -50,9 +58,9 @@ EMBLEM = {'herds': (113, 114, 311, 326), 'undead': (124, 130, 304, 330), 'clans'
           'frost': (110, 133, 317, 342), 'sands': (119, 128, 309, 332), 'swarm': (114, 120, 306, 347), 'tides': (118, 118, 313, 344)}
 
 
-def emblem(faction):
-    """The golden emblem of the crest cut out of its cloth (RGBA, tight box)."""
-    im = np.array(Image.open(f'{CARDS}/crests/{faction}.png').convert('RGBA'))
+def emblem_mask(faction):
+    """Which pixels of the old crest are its golden emblem (0 or 1), and how bright they are."""
+    im = np.array(before(f'{CARDS}/crests/{faction}.png'))
     h, s, v = to_hsv(im[..., :3])
     k = np.ones((3, 3), np.uint8)
     if faction == 'sands':  # gold on gold: the cloth is flooded up to the dark outline of the emblem
@@ -84,6 +92,12 @@ def emblem(faction):
         side = bx <= x0 or bx + bw >= x1
         if area < 150 or ((side or by <= y0 + 2) and area < 1500):
             m[lab == i] = 0
+    return m, v
+
+
+def emblem(faction):
+    """The golden emblem of the crest cut out of its cloth (RGBA, tight box)."""
+    m, v = emblem_mask(faction)
     ys, xs = np.nonzero(m)
     a = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 0.8)
     # The flat pale gold of the Covenant's tree and the Horde's helmet: the light and shade stays, stronger, so it reads at 40 pixels.
@@ -164,6 +178,60 @@ def cloth():
         Image.fromarray(out).convert('RGB').save(f'{UI}/cloth_{f}.jpg', quality=90)
 
 
+# The recoloured crests: the brightness of the plain cloth on the old crest and how bright it is on the new one, against the guide colour.
+CREST = {'herds': (0.62, 1.0), 'sands': (0.9, 0.98), 'clans': (0.33, 0.68), 'undead': (0.2, 0.7)}
+
+
+def crest_cloth(f, im):
+    """How much of each pixel of the old crest is cloth (0..1): the inside of the banner without its golden border and the emblem."""
+    h, s, v = to_hsv(im[..., :3])
+    inside = np.zeros(h.shape, np.uint8)
+    cv2.fillConvexPoly(inside, np.array([(104, 98), (322, 98), (322, 318), (213, 386), (104, 318)], np.int32), 1)
+    if f == 'sands':  # gold on gold: the cloth is the pale sandy part, the emblem is what `emblem_mask` finds
+        w = smooth(h, 0.055, 0.075) * (1 - smooth(s, 0.9, 0.98)) * smooth(v, 0.3, 0.45)
+        w = w * (1 - cv2.dilate(emblem_mask(f)[0], np.ones((3, 3), np.uint8)))
+    elif f == 'herds':
+        w = 1 - smooth(h, 0.082, 0.094) * smooth(v, 0.3, 0.42)
+    else:
+        w = 1 - smooth(s, 0.3, 0.45)
+    return w * inside
+
+
+def crests(names=('herds', 'sands', 'clans')):
+    """The cloth of the crest and the gem on top of it in the new guide colour."""
+    for f in names:
+        im = np.array(before(f'{CARDS}/crests/{f}.png'))
+        mid, k = CREST[f]
+        # Bright gold turns green in its shades, so the Empire's cloth is a little warmer than the guide colour.
+        out = tint(im, crest_cloth(f, im), rgb('#F7BC34' if f == 'sands' else COLOUR[f]) * k, mid, 0.9)
+        if f == 'herds':
+            out = recolor_gem(out, (0.07, 0.72, 0.72, 0.3))
+        elif f == 'sands':
+            out = recolor_gem(out, (0.13, 0.85, 1.08, 0.5))
+        Image.fromarray(out).save(f'{CARDS}/crests/{f}.png', optimize=True)
+
+
+def corners():
+    """The gems in the corners of the windows: Stado brown amber, Cesarstwo brighter."""
+    for f, sat, gain in (('herds', 0.9, 0.62), ('sands', 1.1, 1.12)):
+        for c in ('tl', 'tr', 'bl', 'br'):
+            im = np.array(before(f'{UI}/corner_{f}_{c}.webp'))
+            h, s, v = to_hsv(im[..., :3])
+            yy, xx = np.mgrid[0:112, 0:112]
+            cx, cy = (40 if c[1] == 'l' else 72), (41 if c[0] == 't' else 70)
+            w = 1 - smooth(np.hypot(xx - cx, yy - cy), 13, 15.5)
+            out = from_hsv(h, s * sat, v * gain)
+            im[..., :3] = (out * w[..., None] + im[..., :3] * (1 - w[..., None]) + 0.5).astype(np.uint8)
+            Image.fromarray(im).save(f'{UI}/corner_{f}_{c}.webp', quality=90, method=6)
+
+
+def slate():
+    """The stone behind the windows of Stado: brown instead of straw."""
+    im = np.array(before(f'{UI}/slate_herds.jpg'))
+    h, s, v = to_hsv(im[..., :3])
+    Image.fromarray(from_hsv(np.full_like(h, 0.068), np.clip(s * 0.95, 0, 0.62), v * 0.92)).save(f'{UI}/slate_herds.jpg', quality=88)
+
+
 def onyx():
     """Umarli in graphite, the author's choice of 23.12 (as the banners on their walls): the ash-green cloth and gem of the crest and the green corner gems lose
     their colour. Safe to run again: what is grey already is left alone."""
@@ -179,5 +247,5 @@ def onyx():
 if __name__ == '__main__':
     todo = sys.argv[1:] or ['frames', 'ribbons', 'cloth']
     for step in todo:
-        {'frames': frames, 'ribbons': ribbons, 'cloth': cloth, 'onyx': onyx}[step]()
+        {'crests': crests, 'corners': corners, 'slate': slate, 'frames': frames, 'ribbons': ribbons, 'cloth': cloth, 'onyx': onyx}[step]()
         print(step)

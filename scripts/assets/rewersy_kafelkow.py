@@ -12,6 +12,8 @@ import cv2
 import numpy as np
 from PIL import Image
 
+from barwy_ui import before  # the crests before their new cloths of 27.12.2026: the emblems are easier to cut out of them
+
 TILES = 'public/assets/tiles'
 CRESTS = 'public/assets/cards/crests'
 CENTRE = (130, 148)  # the centre of the helmet on the Horde's back (the tile is 260x300)
@@ -19,12 +21,12 @@ EMBLEM_BOX = (158, 166)  # the largest emblem on the tile (the helmet was about 
 
 # The field of each reverse: hue (0..1), saturation, brightness of the mid tone (the Horde's field is hue 0, 0.9, 0.42).
 FIELD = {
-    'herds': (0.075, 0.78, 0.50),
+    'herds': (0.062, 0.62, 0.42),
     'undead': (0.61, 0.13, 0.30),
-    'clans': (0.60, 0.20, 0.50),
+    'clans': (0.60, 0.20, 0.45),
     'free': (0.945, 0.82, 0.36),
     'frost': (0.57, 0.10, 0.64),
-    'sands': (0.118, 0.74, 0.72),
+    'sands': (0.116, 0.84, 0.98),
     'swarm': (0.17, 0.80, 0.40),
     'tides': (0.47, 0.82, 0.40),
 }
@@ -95,7 +97,7 @@ def background(key, clean, outside):
 
 def emblem(key):
     """The emblem cut out of the crest: RGBA, tight."""
-    im = np.array(Image.open(f'{CRESTS}/{key}.png').convert('RGBA'))
+    im = np.array(before(f'{CRESTS}/{key}.png'))
     p = EMBLEM[key]
     h, s, v = hsv(im[..., :3])
     opaque = im[..., 3] > 200

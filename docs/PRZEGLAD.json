@@ -4,21 +4,21 @@
    "title": "Barwy frakcji (27.12)",
    "items": [
     {
-     "id": "barwy-frakcji",
-     "title": "Umarli, Klan, Szron oraz Stado, Cesarstwo, Rój: nowe barwy przewodnie",
-     "text": "Góra: jak jest teraz. A (polecam): Umarli czerń, Klan kobalt, Szron lodowy błękit, Stado rdzawy pomarańcz, Cesarstwo jasne złoto, Rój limonkowy mech. B: Umarli fiolet, Klan ciemna stal, Stado skórzany brąz, reszta jak w A. Herby na planszy są przybliżone; kształt i złoty brzeg zostaną jak dziś.",
+     "id": "barwy-umarli",
+     "title": "Królestwo Umarłych: czerń czy ciemny fiolet",
+     "text": "Po lewej jak jest teraz, dalej trzy propozycje, a dla porównania Klan i Kompania w obecnych barwach. Polecam 2.",
      "media": [
       {
        "kind": "img",
-       "src": "/.tmp/przeglad/media/barwy-frakcji.png",
+       "src": "/.tmp/przeglad/media/barwy-umarli.png",
        "label": "Porównanie"
       }
      ],
      "options": [
-      "A",
-      "B",
-      "Mieszanka (opisz niżej)",
-      "Zostaw jak jest"
+      "Zostaw grafit",
+      "1. Czerń",
+      "2. Ciemny fiolet",
+      "3. Prawie czarny fiolet"
      ]
     }
    ]
