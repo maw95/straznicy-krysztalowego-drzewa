@@ -1,6 +1,42 @@
 {
  "sections": [
   {
+   "title": "Siatka na arenie (27.12)",
+   "items": [
+    {
+     "id": "siatka-linie",
+     "title": "Linie siatki",
+     "text": "Rzędy na obrazku: teraz, 1–4 i mieszanka 5; kolumny: łąka, śnieg, piasek. W grze lokalnej: dopisz do adresu ?siatka=1 … 4 albo ?siatka=32 (linie 3, kolory 2).",
+     "media": [
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/siatki.png",
+       "label": "Warianty"
+      }
+     ],
+     "options": [
+      "1 ćwieki",
+      "2 same złącza",
+      "3 wyryta w ziemi (polecam)",
+      "4 prawie bez siatki",
+      "Są uwagi (opisz niżej)"
+     ]
+    },
+    {
+     "id": "siatka-zasieg",
+     "title": "Kolor zasięgu ruchu",
+     "text": "Złoty ginie na piasku, biały na śniegu. Wróg w zasięgu ciosu zostaje czerwony, a pola z przeszkodami to przyciemniona ziemia bez ramki.",
+     "options": [
+      "Złoty (1)",
+      "Turkusowy (2, polecam)",
+      "Biały (3)",
+      "Zielony (4)",
+      "Są uwagi (opisz niżej)"
+     ]
+    }
+   ]
+  },
+  {
    "title": "Nowe w 3.14.0 (26.12)",
    "items": [
     {
