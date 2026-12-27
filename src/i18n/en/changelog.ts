@@ -2,8 +2,10 @@
 // (commit hashes and Markdown marks dropped). Newest first. A new line in CHANGELOG.md needs its English here (tests/changelogEn.test.ts checks every line).
 import { register } from '../translate';
 
-// In preparation
+// 3.15.0
 register({
+  "Wersja angielska: opisy treningów w kreatorze gry są przetłumaczone w całości.":
+    "English version: the descriptions of the trainings in the game setup are fully translated.",
   "Nowy wygląd wszystkich okien: zasady, dziennik, historia zmian, kronika, powieść, statystyki, konto, karta bohatera, plecak i rozmowy postaci są na starym pergaminie i zamyka je sam krzyżyk, a wiadomości z gry sam przycisk. Przyciski w całej grze mają jeden kształt i ozdobne pismo, a najważniejsze (Zakończ turę, Wejdź do osady, Rekrutuj, Atakuj i inne) medalion z ikoną.":
     "A new look of all the windows: the rules, the journal, the changelog, the Chronicle, the novel, the statistics, the account, the hero sheet, the backpack and the characters' talks are on old parchment and close with the cross alone, and messages of the game with their button alone. Buttons in the whole game share one shape and ornate lettering, and the most important ones (End turn, Enter the settlement, Recruit, Attack and others) have a medal with an icon.",
   "Mapa: grube złote ramki kafelków zastąpiła cienka podwójna linia ze złotym ćwiekiem na każdym złączu, a ilustracje są większe. Krzyżyk zamykający okna jest teraz malowany i ozdobny: z kości na ciemnym tle, z onyksu na pergaminie.":
