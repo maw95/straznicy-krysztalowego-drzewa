@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Wstążki z tytułami w menu i na ekranach przed grą są teraz granatowe, tak jak tło. W partii nadal mają barwę Twojej frakcji.
 - Zasady i karty: artefakty można filtrować po miejscu (hełm, broń, zbroja, tarcza, buty) i po rzadkości, a oba filtry można łączyć.
 - Zasady i karty: zakładka „Lokacje na mapie” podaje właściwe poziomy, od których pojawiają się miejsca (np. Osada od poziomu IV, Chatka od V), i zapisuje je cyframi rzymskimi, tak jak reszta gry.
 - Mapa i trudność: przyciski poziomów trudności wyglądają teraz jak przyciski wielkości mapy: duże zwierzę u góry, a pod nim nazwa poziomu.

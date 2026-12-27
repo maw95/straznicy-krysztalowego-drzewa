@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Wstążki z tytułami w menu i na ekranach przed grą są teraz granatowe, tak jak tło. W partii nadal mają barwę Twojej frakcji.":
+    "The title ribbons in the menu and on the screens before a game are now navy, like the background. In a game they still have your faction's colour.",
   "Zasady i karty: artefakty można filtrować po miejscu (hełm, broń, zbroja, tarcza, buty) i po rzadkości, a oba filtry można łączyć.":
     "Rules and cards: artifacts can be filtered by slot (helmet, weapon, armour, shield, boots) and by rarity, and the two filters can be combined.",
   "Zasady i karty: zakładka „Lokacje na mapie” podaje właściwe poziomy, od których pojawiają się miejsca (np. Osada od poziomu IV, Chatka od V), i zapisuje je cyframi rzymskimi, tak jak reszta gry.":
