@@ -37,6 +37,8 @@ Złoty Smok (wzorzec). W pojedynku na mapie (`duel`) wszystkie jednostki zajmuj�
 - **Odskok, teleport, wskrzeszenie, wymiana Rogiem:** głowa na wskazanym wolnym polu, ogon na pierwszym legalnym; jeśli się nie mieści,
   akcja jest odrzucana (wskrzeszenie szuka najbliższego pola, na którym jednostka się zmieści).
 - **Trup dużej jednostki** leży na obu polach (`corpse` + `corpseTail`) i nie zajmuje żadnego; wskrzeszenie odtwarza oba pola, jeśli są wolne.
+- **Skok po Turniach** (Kulan, duży od 27.12): przeskakuje przeszkody i jednostki także między wąskimi przejściami; miejsca na ogon potrzebuje tylko tam, gdzie staje.
+- **Zasadzka Spod Piasku** (Królowa Skorpionów, duża od 27.12): wskazuje się pole ogona, głowa leży kolumnę bliżej wroga; oba pola muszą być na jej połowie areny.
 - **Boty** planują po polu głowy (dla pojedynczego smoka to wystarcza); ocena odległości do dużych wrogów liczona od ich głowy.
 
 ### Interfejs dużych jednostek

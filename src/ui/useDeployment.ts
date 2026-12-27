@@ -49,13 +49,13 @@ export function useDeployment(b: BattleState, canAct: boolean, walk: Record<stri
   const posOf = (u: BattleUnit): HexKey | null => (deploySide && u.side === deploySide ? placing[u.id] ?? deployCellOf(u) : walk[u.id] ?? u.pos);
 
   const large = (id: string) => Boolean(state && b.units[id] && isLarge(state, b.units[id]));
-  /** The head of a large unit whose deploy cell (tail) is `tail` (the start columns hold the whole unit). */
-  const headAt = (tail: HexKey): HexKey | undefined => (deploySide ? deployHeads(b, deploySide, tail)[0] : undefined);
+  /** The head of the large unit `id` whose deploy cell (tail) is `tail` (the start columns hold the whole unit; the buried Queen lies anywhere on her half). */
+  const headAt = (id: string, tail: HexKey): HexKey | undefined => (deploySide ? deployHeads(b, deploySide, tail, Boolean(state && buriesAtDeploy(state, b.units[id])))[0] : undefined);
   /** The cells each unit of the deploying side covers in a placement: its deploy cell and, for a large one, its head. */
   const coverOf = (pl: Record<string, HexKey>, id: string): HexKey[] => {
     const at = pl[id];
     if (!at) return [];
-    const head = large(id) ? headAt(at) : undefined;
+    const head = large(id) ? headAt(id, at) : undefined;
     return head ? [at, head] : [at];
   };
   /** Whether a placement can be sent: no two units share a hex, every large unit has room for its head. */
@@ -78,12 +78,12 @@ export function useDeployment(b: BattleState, canAct: boolean, walk: Record<stri
     if (!picked || !deployable.has(k)) return;
     // A large unit lies on two hexes of the start columns: a click on the inner column puts its head there and its tail one column back.
     let cell = k;
-    if (large(picked) && !headAt(k)) {
-      const tail = [...deployable].find((t) => headAt(t) === k);
+    if (large(picked) && !headAt(picked, k)) {
+      const tail = [...deployable].find((t) => headAt(picked, t) === k);
       if (!tail) return;
       cell = tail;
     }
-    const covered = large(picked) ? [cell, headAt(cell)!] : [cell];
+    const covered = large(picked) ? [cell, headAt(picked, cell)!] : [cell];
     const occupants = Object.keys(placing).filter((id) => id !== picked && coverOf(placing, id).some((c) => covered.includes(c)));
     const next = { ...placing, [picked]: cell };
     // One unit in the way swaps places with the picked one (when it fits there).

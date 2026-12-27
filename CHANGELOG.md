@@ -12,6 +12,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 - Okładka jest teraz namalowana w jednym stylu: wszystkie postacie mają te same, widoczne pociągnięcia pędzla, trochę delikatniejsze niż na początku.
 - Areny bitew: przeszkody wszystkich frakcji dokładniej zakrywają pola, które blokują. Mury i inne przeszkody ustawione po skosie leżą teraz wzdłuż swoich pól, a niskie skały, wydmy i zaspy wypełniają całe pole.
 - Okładka: Pegaz ma dwa skrzydła, Nimfa nie trzyma już laski Elfa Druida, Gryf nie ma ciemnych kropek, a postacie Hordy są wyraźne, z porządnie namalowanymi rękami, futrem i zbroją.
+- Czternaście jednostek zajmuje teraz na polu bitwy dwa pola i jest większych: Królowa Skorpionów, Wielbłądzi Książę, Łucznik Stepowy, Centaur, Żubr Puszczański, Wół Piżmowy, Jak Lodowcowy, Turzy Zagończyk, Młody Tur, Alabastrowy Odyniec, Salamandra Popiołu, Król Burzy, Kulan Stepowy i Pędziwiatr. Nie da się ich odepchnąć, za to łatwiej je otoczyć.
 - Ekran startowy i tło menu: w szerokim oknie okładka nie ucina już od góry Złotego i Czarnego Smoka.
 - Miejsca przy stole: panel po prawej to teraz dwa okna. W górnym jest wybrana frakcja z podpisanymi portretami dowódców i pomocników, w dolnym karta i opis jednostki, którą wskażesz albo klikniesz.
 - Wybór mapy: oznaczenia wielkości (XS, S, M…) są zapisane ozdobnym pismem.

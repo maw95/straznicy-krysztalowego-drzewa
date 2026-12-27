@@ -955,3 +955,11 @@ Tylko Potyczka cyfrowa online, co najmniej dwie strony z człowiekiem, bez fabu�
 Autor: wdrażamy wszystkie cztery nowe rodzaje obok wymiany, w proporcjach mniej więcej równych, chatka mówi. Kod: `engine/quests.ts`, panel `ui/HutPanel.tsx`.
 Decyzje Claude'a do akceptacji (liczby w `QUESTS`): łowy wskazują istniejącą grupę neutralnych (słabą albo ze strażnikiem) do 6 pól od chatki i płacą po powrocie (4 zł i 1 Pył albo artefakt); posłaniec: 5 zł i 1 Pył, termin = połowa odległości w polach + 1 runda, spóźniony może wziąć paczkę od nowa; próba: poziom 3 (małe i średnie mapy) albo 4, nagroda artefakt (bez czarów); zaciąg: pomocnik odchodzi na stałe (nie trafia do poległych), rzadki albo legendarny artefakt. Gdy mapa nie pozwala na dany rodzaj (jedna chatka, brak grupy w pobliżu), dostaje go następna chatka.
 
+## 38. Czternaście kolejnych dużych jednostek (27.12.2026, polecenie autora, tylko wersja cyfrowa)
+
+Autor: wybrane jednostki, które wyglądały na duże, a zajmowały 1 heks, są dwupolowe: Królowa Skorpionów, Wielbłądzi Książę, Łucznik Stepowy, Centaur, Żubr Puszczański, Wół Piżmowy, Jak Lodowcowy, Turzy Zagończyk, Młody Tur, Alabastrowy Odyniec, Salamandra Popiołu, Król Burzy, Kulan Stepowy, Pędziwiatr. Małe zostają (do rozważenia później): Troll Jaskiniowy, Gargulec, Królowa Modliszek, Mosiężny Pająk, Podkopnik, Szczypiec.
+- **Zdolności działają dalej.** Skok po Turniach (Kulan): w skoku ogon nie potrzebuje miejsca, dopiero tam, gdzie staje. Zasadzka Spod Piasku (Królowa): oba pola na własnej połowie areny.
+- **Skutki ogólnych zasad dużych jednostek:** nie da się ich odepchnąć ani przestawić wirem, Ptak Rok ich nie zabierze, a „Na Duże Cele” bije w nie mocniej.
+- **Pomiar (`arena-frakcje.ts 600`, armie, Normalny), średnia wygranych przed → po:** Stado 44 → 40% (armia początkowa), 33 → 26% (środkowa), 12 → 11% (pełna); pozostałe frakcje w granicach 2 punktów.
+- **Całe partie (`raport-frakcji.ts 48`, Imperium, te same gry):** Stado 44,2 → 43,9%, każda frakcja w granicach błędu pomiaru (ok. ±5 punktów). Liczby jednostek zostają bez zmian.
+- **Potencjał jednostek (doświadczenie za wygraną):** odświeżony tylko dla tych 14 w tabeli liczb z kart (strażnicy mapy). Tabela jednostek frakcji jest z 30.11, sprzed późniejszych zmian premii frakcji, i wymaga osobnej decyzji: nowy pomiar np. potroiłby doświadczenie za Szczurołaka.

@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { applyAction, createGame } from '../src/engine/game';
 import { ABILITY, FACTION_HEROES, UNITS } from '../src/engine/data';
-import { arenaCell, attackDamage, attackTargets, canLeap, predictDamage, reachableCells, refreshAuras, scaleOf, unitSpeed } from '../src/engine/battle';
+import { arenaCell, attackDamage, attackTargets, canLeap, isLarge, predictDamage, reachableCells, refreshAuras, scaleOf, tailOptions, unitSpeed } from '../src/engine/battle';
 import { assignSlots, teamsOf } from '../src/engine/teams';
 import { canBeMoved, pushWithCollision, pushedThisRound } from '../src/engine/primitives';
 import { refugeTargets } from '../src/engine/kingdom';
@@ -168,6 +168,15 @@ describe('abilities of the units', () => {
     expect(goat.has(arenaCell(5, 9))).toBe(false);
     expect(goat.has(arenaCell(5, 7))).toBe(false);
     expect(goat.has(arenaCell(6, 10))).toBe(true);
+  });
+
+  it('the large Kulan leaps through a gap too narrow for its tail, and stops only where both of its hexes are free', () => {
+    const s = fight([['kulan', 'dawn', 4, 8], ['nymph', 'horde', 11, 7]], { obstacles: [arenaCell(5, 7), arenaCell(5, 9), arenaCell(5, 5), arenaCell(5, 11)] }, { ruleset: 'digital' });
+    const u = at(s, 'kulan');
+    expect(isLarge(s, u)).toBe(true);
+    const cells = [...reachableCells(s, u).keys()];
+    expect(cells).toContain(arenaCell(7, 9));
+    for (const k of cells) expect(tailOptions(s.battle!, u, k).length).toBeGreaterThan(0);
   });
 
   it('Bęben Wędrówki (Słoń): allies within 2 cells have +1 S, the aura does not stack and ends when the drum falls silent', () => {

@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Czternaście jednostek zajmuje teraz na polu bitwy dwa pola i jest większych: Królowa Skorpionów, Wielbłądzi Książę, Łucznik Stepowy, Centaur, Żubr Puszczański, Wół Piżmowy, Jak Lodowcowy, Turzy Zagończyk, Młody Tur, Alabastrowy Odyniec, Salamandra Popiołu, Król Burzy, Kulan Stepowy i Pędziwiatr. Nie da się ich odepchnąć, za to łatwiej je otoczyć.":
+    "Fourteen units now take two hexes on the battlefield and are drawn larger: the Scorpion Queen, the Camel Prince, the Steppe Archer, the Centaur, the Forest Bison, the Musk Ox, the Glacier Yak, the Aurochs Scout, the Young Aurochs, the Alabaster Boar, the Ash Salamander, the Storm King, the Steppe Kulan and Windrunner. They cannot be pushed, but they are easier to surround.",
   "Miejsca przy stole: panel po prawej to teraz dwa okna. W górnym jest wybrana frakcja z podpisanymi portretami dowódców i pomocników, w dolnym karta i opis jednostki, którą wskażesz albo klikniesz.":
     "Seats at the table: the panel on the right is now two windows. The upper one shows the chosen faction with named portraits of its commanders and supports, the lower one the card and description of the unit you point at or click.",
   "Wybór mapy: oznaczenia wielkości (XS, S, M…) są zapisane ozdobnym pismem.":

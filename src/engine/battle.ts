@@ -252,7 +252,8 @@ export function walkSearch(state: GameState, u: BattleUnit, leaping = canLeap(st
     for (const n of neighborKeys(cur)) {
       if (!inLayout(b, n) || dist.has(n)) continue;
       if (!leaps && (obstacles.has(n) || units.has(n))) continue;
-      if (large && tailOptions(b, u, n, units).length === 0) continue;
+      // A leaping one goes over everything: only where it lands does the tail need room (`reachableCells`).
+      if (large && !leaps && tailOptions(b, u, n, units).length === 0) continue;
       dist.set(n, d + 1);
       parent.set(n, cur);
       queue.push(n);
@@ -262,7 +263,7 @@ export function walkSearch(state: GameState, u: BattleUnit, leaping = canLeap(st
 }
 
 /** Skok po Turniach: the unit walks through obstacles and units (it cannot stop on them), except over the walls of a siege. */
-export const canLeap = (state: GameState, u: BattleUnit): boolean => abilityOf(u) === 'mountainLeap' && abilityActive(state) && !state.battle?.siege && !isLarge(state, u);
+export const canLeap = (state: GameState, u: BattleUnit): boolean => abilityOf(u) === 'mountainLeap' && abilityActive(state) && !state.battle?.siege;
 
 /** Widmowa Szarża (Bezgłowy Jeździec): the charge is ready (once per battle, not in a siege). */
 export const ghostReady = (state: GameState, u: BattleUnit): boolean =>
@@ -640,8 +641,8 @@ const duelSpot = (b: BattleState, side: Side) =>
  */
 export const deployCellOf = (u: BattleUnit): HexKey | null => u.tail ?? u.pos;
 
-/** Head cells for a large unit whose tail lies on the deploy cell `k` of its side, nearest the middle row first. */
-export function deployHeads(b: BattleState, side: Side, k: HexKey): HexKey[] {
+/** Head cells for a large unit whose tail lies on the deploy cell `k` of its side, nearest the middle row first; `ambush`: a buried one, which may lie anywhere on its half. */
+export function deployHeads(b: BattleState, side: Side, k: HexKey, ambush = false): HexKey[] {
   const towards = side === b.attacker ? 1 : -1;
   if (b.layout === 'wide') {
     const h = parseKey(k);
@@ -649,13 +650,14 @@ export function deployHeads(b: BattleState, side: Side, k: HexKey): HexKey[] {
     // The whole unit stands in the start columns: a tail on the innermost one has no head.
     const col = WIDE_SET.has(head) ? wideCellOf(head).col : -1;
     const inside = towards > 0 ? col <= startDepth(b, side) : col >= WIDE_COLUMNS - 1 - startDepth(b, side);
+    if (ambush) return ambushCells(b, side).includes(head) ? [head] : [];
     return WIDE_SET.has(head) && inside && !b.obstacles.includes(head) ? [head] : [];
   }
   const { col, half } = cellOf(k);
   return [half - 1, half + 1]
     .sort((x, y) => Math.abs(x - MIDDLE_HALF) - Math.abs(y - MIDDLE_HALF) || x - y)
     .map((h) => arenaCell(col + towards, h))
-    .filter((c) => inArena(c) && !b.obstacles.includes(c));
+    .filter((c) => inArena(c) && !b.obstacles.includes(c) && (!ambush || ambushCells(b, side).includes(c)));
 }
 
 export function deployUnits(state: GameState, faction: TeamId, positions: Record<string, HexKey>, traps?: HexKey[]) {
@@ -688,7 +690,7 @@ export function deployUnits(state: GameState, faction: TeamId, positions: Record
     const k = cellFor.get(u.id)!;
     if (isLarge(state, u)) {
       const keep = u.pos && u.tail === k && !used.has(u.pos) ? [u.pos] : [];
-      const head = [...keep, ...deployHeads(b, faction, k)].find((c) => !used.has(c));
+      const head = [...keep, ...deployHeads(b, faction, k, buriesAtDeploy(state, u))].find((c) => !used.has(c));
       if (!head) throw new Error('Duża jednostka nie zmieści się na tym polu.');
       used.add(head);
       placed.set(u.id, { pos: head, tail: k });

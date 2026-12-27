@@ -238,7 +238,7 @@ export function ambushCells(b: BattleState, side: Side): HexKey[] {
 }
 
 /** Whether the unit may be deployed anywhere on its half (the buried Queen of Scorpions). */
-export const buriesAtDeploy = (state: GameState, u: BattleUnit): boolean => abilityOf(u) === 'sandAmbush' && abilityActive(state) && !state.battle?.duel && !isLarge(state, u);
+export const buriesAtDeploy = (state: GameState, u: BattleUnit): boolean => abilityOf(u) === 'sandAmbush' && abilityActive(state) && !state.battle?.duel;
 
 /**
  * Czujność, Czujna Drzemka, Przebudzenie: an enemy has just stepped up next to units of the other side (`before`: the units it stood next to before the move).

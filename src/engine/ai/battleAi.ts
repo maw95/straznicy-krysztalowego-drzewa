@@ -1008,7 +1008,10 @@ function chooseDeployment(state: GameState, faction: TeamId): Action {
   }
   // Zasadzka Spod Piasku: the Queen lies buried on her half, as near the enemy's shooters as she can.
   for (const u of own.filter((x) => buriesAtDeploy(state, x))) {
-    const cell = ambushSpot(state, faction, u, new Set(Object.entries(positions).filter(([id]) => id !== u.id).map(([, k]) => k)));
+    const cell = ambushSpot(state, faction, u, new Set(own.filter((x) => x.id !== u.id && positions[x.id]).flatMap((x) => {
+      const k = positions[x.id];
+      return isLarge(state, x) ? [k, ...deployHeads(b, faction, k)] : [k];
+    })));
     if (cell) positions[u.id] = cell;
   }
   return { type: 'deployUnits', faction, positions };
@@ -1067,7 +1070,9 @@ function ambushSpot(state: GameState, faction: TeamId, u: BattleUnit, taken: Set
   const aim = (marks.length ? marks : foes.filter((x) => UNITS[x.defId].kind !== 'support')).flatMap(cellsOf);
   if (!aim.length) return null;
   const busy = new Set([...taken, ...Object.values(b.units).filter((x) => x.id !== u.id && x.side !== faction && x.alive).flatMap(cellsOf)]);
-  const cells = ambushCells(b, faction).filter((k) => !busy.has(k) && !foes.some((x) => cellsOf(x).some((c) => dist(c, k) <= 1)));
+  const quiet = (k: HexKey) => !busy.has(k) && !foes.some((x) => cellsOf(x).some((c) => dist(c, k) <= 1));
+  // The Queen lies on two hexes: the cell is her tail's, and her head needs a free one before it.
+  const cells = ambushCells(b, faction).filter((k) => quiet(k) && (!isLarge(state, u) || deployHeads(b, faction, k, true).some(quiet)));
   const near = (k: HexKey) => Math.min(...aim.map((c) => dist(c, k)));
   return cells.sort((x, y) => near(x) - near(y) || (x < y ? -1 : 1))[0] ?? null;
 }

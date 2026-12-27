@@ -4,6 +4,8 @@ import { describe, expect, it } from 'vitest';
 import { applyAction, createGame, gateMoves, gateReady, sparkBonus } from '../src/engine/game';
 import { ABILITY, FACTION_HEROES, UNITS } from '../src/engine/data';
 import {
+  deployHeads,
+  cellsOf,
   ambushCells,
   arenaCell,
   attackDamage,
@@ -412,10 +414,12 @@ describe('heroes and commanders', () => {
 
   it('Zasadzka Spod Piasku: the Queen is deployed anywhere on her half, unseen by the enemy until she moves; her hits poison', () => {
     const s = deploying(0, [['scorpionQueen', 'dawn', 0, 8], ['jackalGuard', 'dawn', 0, 10], ['ratman', 'horde', 12, 8], ['goblinSlinger', 'horde', 12, 10]]);
-    const cell = ambushCells(s.battle!, 'dawn').find((k) => !Object.values(s.battle!.units).some((u) => u.pos === k) && !deployCells(s.battle!, 'dawn').includes(k))!;
+    const cell = ambushCells(s.battle!, 'dawn').find((k) => !Object.values(s.battle!.units).some((u) => cellsOf(u).includes(k)) && !deployCells(s.battle!, 'dawn').includes(k) && deployHeads(s.battle!, 'dawn', k, true).length > 0)!;
     expect(() => applyAction(s, { type: 'deployUnits', faction: 'dawn', positions: { jackalGuard: cell } })).toThrow(/kolumnach startowych/);
     const placed = applyAction(s, { type: 'deployUnits', faction: 'dawn', positions: { scorpionQueen: cell } });
-    expect(at(placed, 'scorpionQueen').pos).toBe(cell);
+    // she is large: the chosen cell is her tail's, and her head lies on her own half too
+    expect(at(placed, 'scorpionQueen').tail).toBe(cell);
+    expect(ambushCells(s.battle!, 'dawn')).toContain(at(placed, 'scorpionQueen').pos);
     expect(at(placed, 'scorpionQueen').status.veiled).toBe(true);
     expect(redactHidden(placed, ['horde']).battle!.units.scorpionQueen.pos).toBeNull();
     expect(ambushCells(s.battle!, 'horde')).not.toContain(cell);
