@@ -780,7 +780,7 @@ describe('rules and cards window', () => {
     for (const name of ['Kapliczka', 'Obóz najemników', 'Skrzynia', 'Punkt kontrolny']) expect(doc.body.textContent).toContain(name);
     const places = doc.querySelector('[data-rules-places]')!.textContent!;
     for (const name of [...Object.values(MINE_NAMES), ...Object.values(OBJECT_NAMES), 'Osada', 'Chatka', 'Odłamek Pierwotnej Iskry']) expect(places).toContain(name);
-    for (const line of ['Kapliczkaod poziomu III', 'Osadaod poziomu IV', 'Chatkaod poziomu V', 'Nieprzejezdny teren', 'Odłamek Pierwotnej Iskryod poziomu VII']) expect(places).toContain(line);
+    for (const line of ['Kapliczkaod poziomu III', 'Osadaod poziomu IV', 'Chatkaod poziomu V', 'Nieprzejezdny teren', 'Nieodkryte pole', 'Artefaktod poziomu III', 'Znaczniki na polach', 'Herb frakcjiod poziomu IV', 'Odłamek Pierwotnej Iskryod poziomu VII']) expect(places).toContain(line);
     await click(doc, 'Artefakty');
     expect(doc.querySelector('[data-rules-sets]')!.textContent).toContain('Zestawy');
     await click(doc, 'Jednostki');

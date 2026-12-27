@@ -6,8 +6,8 @@ import { ErrorBoundary } from './ErrorBoundary';
 import { FACTION_NAMES, GUARDIANS, ITEMS, type FactionId, type ItemKind } from '../engine/data';
 import { SITE } from '../engine/sites';
 import { KINGDOM } from '../engine/kingdom';
-import { MINE_NAMES, OBJECT_NAMES, SIEGE } from '../engine/economy';
-import { asset, Frame, Ribbon, TileFrame } from './common';
+import { MINE_NAMES, OBJECT_NAMES, OBJECTS, SIEGE } from '../engine/economy';
+import { asset, Frame, Medal, Ribbon, TileFrame } from './common';
 import { CloseSeal } from './TreasureButton';
 import { RulesArtifacts, RulesSpells } from './RulesCollections';
 import { DigitalContext } from './statScale';
@@ -86,8 +86,9 @@ const RULES: Array<[string, string[]]> = [
 ];
 
 const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
-/** What can lie on the map: name, tile (`tiles/<name>.jpg`, after a "+" what stands on it: a unit's portrait or an icon, as the map draws it), level of the game (1 Spacer … 7 Imperium) it appears from, what it does. Sorted by level, then in the order of the list. */
+/** What can lie on the map: name, tile (`tiles/<name>.jpg`, after a "+" what stands on it, as the map draws it: a picture, `crystal`, `used` or the number of a garrison), level of the game (1 Spacer … 7 Imperium) it appears from, what it does. Sorted by level, then in the order of the list. */
 const PLACES: Array<[string, string, number, string]> = [
+  ['Nieodkryte pole', 'back_dawn', 1, 'Zakryty kafelek z rewersem frakcji, na której ziemi leży. Odkrywasz go, gdy bohater stanie na sąsiednim polu.'],
   ['Kryształowe Drzewo', 'tree_1', 1, 'Cel Przymierza w grze o kryształy: tu oddaje się zebrane kryształy. Horda odprawia przy nim rytuał.'],
   ['Baza', 'baseDawn_1', 1, 'Stąd startują bohaterowie frakcji. W bazie może stać kilku bohaterów naraz; w grze o Artefakt trzeba tu zanieść cel.'],
   ['Kryształ ze strażnikiem', 'lairGriffin_1', 1, 'Kryształu pilnuje strażnik: Cyklop, Gryf albo Hydra. Pokonany zostawia kryształ i skarb.'],
@@ -98,9 +99,10 @@ const PLACES: Array<[string, string, number, string]> = [
   ['Łatwy teren', 'forest_1', 1, 'Polana, las, step, równina i most: wejście kosztuje 1 punkt ruchu.'],
   ['Trudny teren', 'swamp_1', 1, 'Wzgórza, rzeka, bagno, jaskinia i ruiny: wejście kosztuje 2 punkty ruchu.'],
   ['Nieprzejezdny teren', 'mountain_1', 1, 'Góry, przepaść, martwy gąszcz, ciernie i głęboka woda: nie da się tu wejść, trzeba je obejść.'],
+  ['Artefakt', 'highland_1+crystal', 3, 'W grze o Artefakt: leży na środku mapy, widoczny od początku. Wygrywa ten, kto zaniesie go do własnej bazy. Niosący ma o 1 punkt ruchu mniej, a gdy polegnie, upuszcza Artefakt.'],
   ['Kapliczka', 'obj_shrine', 3, SITE.texts.shrine],
   ['Obóz najemników', 'obj_camp', 3, SITE.texts.camp],
-  ['Skrzynia', 'obj_chest', 3, SITE.texts.chest],
+  ['Skrzynia', 'obj_chest', 3, `Pierwszy bohater, który tu stanie, dostaje artefakt (albo skarb, gdy nie ma co założyć). Od poziomu IV wybiera: artefakt albo ${KINGDOM.chestGold} zł.`],
   ['Ognisko', 'highland_1+ikony/mapa/fire.webp', 3, 'Tylko na Wyprawie. Pierwszy bohater, który tu stanie, dostaje 1 PD.'],
   ['Porzucony wóz', 'meadow_2+ikony/mapa/wagon.webp', 3, 'Tylko na Wyprawie. Pierwszy bohater, który tu stanie, znajduje skarb (albo 1 PD, gdy skarbów już zabrakło).'],
   ['Osada', 'osadaDawn_1', 4, `Daje ${KINGDOM.incomeSettlement} zł dochodu na rundę, jest bazą rekrutacji i budynków (koszary, targ, szpital, skarbiec; od poziomu V kuźnia i mury, od VI karczma i wieża maga). Neutralną osadę strzeże grupa neutralnych; zdobytą broni garnizon (do ${SIEGE.garrisonMax} jednostek).`],
@@ -109,24 +111,45 @@ const PLACES: Array<[string, string, number, string]> = [
   [MINE_NAMES.wood, 'obj_tartak', 5, 'Daje drewno co rundę temu, kto ją trzyma.'],
   [MINE_NAMES.ore, 'obj_kopalnia_ruda', 5, 'Daje rudę co rundę temu, kto ją trzyma.'],
   [MINE_NAMES.dust, 'obj_zrodlo_pylu', 5, 'Daje Gwiezdny Pył co rundę temu, kto je trzyma. Pył kosztują legendarne artefakty, nauka czarów i drogie budynki.'],
-  [OBJECT_NAMES.mill, 'obj_mlyn', 5, 'Płaci złoto raz za razem: bohater, który tu staje, dostaje dochód (nie częściej niż raz na rundę).'],
+  [OBJECT_NAMES.mill, 'obj_mlyn', 5, `Daje ${OBJECTS.millGold} zł bohaterowi, który tu wejdzie, a potem miele i znów płaci po ${OBJECTS.millRounds} rundach.`],
   [OBJECT_NAMES.well, 'obj_studnia', 5, 'Raz na rundę daje bohaterowi dodatkowy ruch.'],
   [OBJECT_NAMES.store, 'obj_skladnica', 5, 'Jednorazowy zapas surowców dla tego, kto pierwszy tu stanie.'],
   ['Odłamek Pierwotnej Iskry', 'obj_odlamek', 7, 'Leży na mapie od początku, widoczny dla obu stron. Bohater, który go podniesie, niesie go; komplet Odłamków przy jednym bohaterze w jego osadzie wznosi Ołtarz Iskry.'],
 ].sort((a, b) => (a[2] as number) - (b[2] as number)) as Array<[string, string, number, string]>;
 
+/** The signs the map draws over a tile, in the same shape as PLACES. */
+const SIGNS: typeof PLACES = [
+  ['Kryształ bez strażnika', 'meadow_1+crystal', 1, 'Leży tam, gdzie poległ bohater, który go niósł. Podnosi go bohater Przymierza, który wejdzie na to pole.'],
+  ['Przygaszone miejsce', 'obj_mlyn+used', 3, 'Szary znaczek u góry pola: miejsce jest już wykorzystane (np. kapliczka) albo chwilowo nieczynne (młyn, który jeszcze miele).'],
+  ['Herb frakcji', 'obj_kopalnia+cards/crests/dawn.png', 4, 'Pokazuje, kto trzyma osadę, kopalnię, tartak albo źródło. Bez herbu miejsce jest niczyje.'],
+  ['Liczba na osadzie', 'osadaDawn_1+3', 5, 'Tyle jednostek ma garnizon, który broni osady.'],
+];
 
 /** The whole tile of a map location, framed as on the map. */
 function PlaceTile({ picture }: { picture: string }) {
   const [tile, on] = picture.split('+');
   return (
     <div className="rules-place-tile">
-      <img className="hex-clip" src={asset(`tiles/${tile}.jpg`)} alt="" />
+      <img className={`hex-clip ${on === 'used' ? 'dim' : ''}`} src={asset(`tiles/${tile}.jpg`)} alt="" />
       <TileFrame chosen={false} />
-      {on && <img className={on.includes('/portraits/') ? 'on token' : on.includes('kontrola_') ? 'on flag' : 'on'} src={asset(on)} alt="" />}
+      {on === 'crystal' ? <span className="on crystal"><Medal fill="mBlue" glyph="gCrystal" size={36} /></span>
+        : on === 'used' ? <span className="on used"><img src={asset('ikony/mapa/mlyn.webp')} alt="" /></span>
+        : /^\d+$/.test(on ?? '') ? <span className="on count">{on}</span>
+        : on && <img className={`on ${on.includes('/portraits/') ? 'token' : on.includes('kontrola_') ? 'flag' : on.includes('/crests/') ? 'holder' : ''}`} src={asset(on)} alt="" />}
     </div>
   );
 }
+
+/** One entry of the map locations: the tile, the name with its level and what it does. */
+const placeRow = ([name, img, level, text]: (typeof PLACES)[number]) => (
+  <div key={name} className="plate parch" style={{ padding: '10px 16px', display: 'flex', gap: 14, alignItems: 'center' }}>
+    <PlaceTile picture={img} />
+    <div>
+      <div style={{ fontWeight: 800, fontSize: 20 }}>{name}{level > 1 && <span style={{ fontWeight: 600, fontSize: 14, marginLeft: 8, color: '#6B4A22' }}>{`od poziomu ${ROMAN[level]}`}</span>}</div>
+      <div style={{ fontSize: 16, lineHeight: 1.35 }}><StatText text={text} /></div>
+    </div>
+  </div>
+);
 
 const KEYS: Array<[string, string]> = [
   ['Strzałki', 'wybierz pole na mapie albo na arenie'],
@@ -222,15 +245,9 @@ export function RulesDialog({ onClose }: { onClose: () => void }) {
         {tab === 'spells' && <RulesSpells />}
         {tab === 'places' && (
           <div style={{ maxWidth: 760, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 10 }} data-rules-places>
-            {PLACES.map(([name, img, level, text]) => (
-              <div key={name} className="plate parch" style={{ padding: '10px 16px', display: 'flex', gap: 14, alignItems: 'center' }}>
-                <PlaceTile picture={img} />
-                <div>
-                  <div style={{ fontWeight: 800, fontSize: 20 }}>{name}{level > 1 && <span style={{ fontWeight: 600, fontSize: 14, marginLeft: 8, color: '#6B4A22' }}>{`od poziomu ${ROMAN[level]}`}</span>}</div>
-                  <div style={{ fontSize: 16, lineHeight: 1.35 }}><StatText text={text} /></div>
-                </div>
-              </div>
-            ))}
+            {PLACES.map(placeRow)}
+            <h3 className="rules-heading">Znaczniki na polach</h3>
+            {SIGNS.map(placeRow)}
           </div>
         )}
         {tab === 'keys' && (

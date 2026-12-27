@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Zasady i karty: „Lokacje na mapie” mają dwa brakujące pola (Artefakt i nieodkryte pole) oraz nową część „Znaczniki na polach”: herb frakcji, liczba garnizonu, kryształ bez strażnika i przygaszone miejsce. Poprawione opisy: młyn płaci raz na 3 rundy, a ze skrzyni od poziomu IV można wziąć złoto.":
+    "Rules and cards: “Map locations” have the two missing tiles (the Artifact and an undiscovered tile) and a new part, “Signs on the tiles”: the faction crest, the garrison's number, a crystal without a guardian and a dimmed place. Corrected descriptions: the mill pays once every 3 rounds, and from level IV you can take gold from a chest.",
   "Malowana klepsydra zastąpiła starą ikonę także na przycisku „Koniec” w bitwie i w dzienniku.":
     "The painted hourglass has replaced the old icon on the “End” button in battle and in the log too.",
   "Telefon: przy wyborze bohatera przy stole portrety i imiona nie nachodzą już na siebie. W rankingu online przycisk „Arena 6 na 6” wygląda tak jak pozostałe.":
