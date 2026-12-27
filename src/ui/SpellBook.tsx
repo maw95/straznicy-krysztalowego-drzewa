@@ -16,7 +16,6 @@ export function SpellButton({ mana, castable, onClick, open }: { mana: number; c
         <img src={asset('ikony/mapa/ksiega.webp')} alt="" width={60} height={60} />
         <span className="treasure-badge" data-castable>{castable}</span>
       </span>
-      <span className="treasure-cap">Magia</span>
     </button>
   );
 }

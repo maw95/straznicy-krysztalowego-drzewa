@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Ikony skarbów i księgi czarów w rogu mapy i areny nie mają już podpisów „Skarby” i „Magia”.
 - Mapa świata: dolny pasek przypomina, co zostało w tej turze: który bohater może się jeszcze ruszyć i w których osadach stać Cię na budynek albo nową jednostkę. Gdy nic nie zostało, pasek mówi, że możesz zakończyć turę.
 - Instrukcja: poziomy złożoności mają w tabeli te same numery co w grze, od I (Spacer) do VII (Imperium).
 - Mapa świata: heksy przylegają do siebie i do złotej ramki mapy: zniknęły odstępy między polami, małe romby w ich rogach i pusty pasek przy ramce.
