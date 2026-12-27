@@ -35,6 +35,9 @@ body {
 button { font-family: inherit; }
 
 .slate { background: var(--slate-img, url('/assets/ui/slate.jpg')) center / cover; }
+/* The pale stone of Cesarstwo and Szron: the cream letters get a dark edge; parchment inside has dark letters and none. */
+html:is([data-faction='sands'], [data-faction='frost']) .slate { text-shadow: 0 1px 1px rgba(24, 16, 6, 0.95), 0 0 3px rgba(24, 16, 6, 0.85), 0 0 7px rgba(24, 16, 6, 0.6); }
+html:is([data-faction='sands'], [data-faction='frost']) .slate :is(.parch, .sheet, .paper, .unit-card, input, select, textarea) { text-shadow: none; }
 .parch { background: url('/assets/ui/parchment.jpg') center / cover; }
 
 .screen {
@@ -89,7 +92,7 @@ html[data-faction='dawn'] { --gem-light: #EBFFF1; --gem-mid: #49F281; --gem-dark
 html[data-faction='horde'] { --gem-light: #FFE9EA; --gem-mid: #F23847; --gem-dark: #75010B; --gem-edge: #450106; }
 html[data-faction='herds'] { --gem-light: #FBEEE2; --gem-mid: #C98A58; --gem-dark: #5E361A; --gem-edge: #351D0D; }
 html[data-faction='undead'] { --gem-light: #F2F4F8; --gem-mid: #8E949F; --gem-dark: #30333A; --gem-edge: #15171B; }
-html[data-faction='clans'] { --gem-light: #F8FBFF; --gem-mid: #C1DBFF; --gem-dark: #5C6E87; --gem-edge: #36414F; }
+html[data-faction='clans'] { --gem-light: #F2F4F6; --gem-mid: #A9B2BC; --gem-dark: #4E5761; --gem-edge: #2C3238; }
 html[data-faction='frost'] { --gem-light: #FFFFFF; --gem-mid: #DCE8F2; --gem-dark: #7C8B9A; --gem-edge: #47525E; }
 html[data-faction='free'] { --gem-light: #FFE9F0; --gem-mid: #D8386B; --gem-dark: #6B1A33; --gem-edge: #3C0C1B; }
 html[data-faction='sands'] { --gem-light: #FFFBEF; --gem-mid: #FFD84A; --gem-dark: #96760F; --gem-edge: #57430A; }

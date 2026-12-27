@@ -17,13 +17,14 @@ from PIL import Image
 from crests_barwy import GUIDE, from_hsv, recolor_gem, to_hsv
 
 CARDS, UI = 'public/assets/cards', 'public/assets/ui'
+OUT = ''  # another folder in front of the paths of the results, to look at a proposal without touching the game
 COLOUR = dict(GUIDE)
 # The pictures before the new colours of 27.12.2026 (Stado brown, Cesarstwo bright gold, Klan a little darker): the emblems are cut out of these crests (gold is
 # easier to tell from the old cloths) and the recolours start from them, so every step can be run again.
 BEFORE = 'e6b1c6a3'
 FACTIONS = [f for f in GUIDE if f not in ('dawn', 'horde')]
 # How bright the fields of a card frame are against the guide colour: the names on them are cream, so most are darkened a little (Szron stays pale and has dark letters, UnitCard.tsx).
-FIELD = {'herds': 0.9, 'undead': 0.9, 'clans': 0.72, 'free': 1.0, 'frost': 0.9, 'sands': 0.8, 'swarm': 0.85, 'tides': 0.8}
+FIELD = {'herds': 0.9, 'undead': 0.9, 'clans': 0.95, 'free': 1.0, 'frost': 0.9, 'sands': 0.8, 'swarm': 0.85, 'tides': 0.8}
 # The ribbons and buttons: the middle of the cloth against the guide colour. Pearl keeps dark letters (styles.css), so it stays pale.
 CLOTH = {'herds': 0.95, 'undead': 0.7, 'clans': 0.8, 'free': 0.95, 'frost': 0.98, 'sands': 0.9, 'swarm': 0.88, 'tides': 0.88}
 
@@ -97,6 +98,8 @@ def emblem_mask(faction):
 
 def emblem(faction):
     """The golden emblem of the crest cut out of its cloth (RGBA, tight box)."""
+    if faction == 'swarm':  # the mushroom alone (28.12.2026: the ring of beetles hid the olive cloth)
+        return Image.open('scripts/assets/godlo_roju.webp').convert('RGBA')
     m, v = emblem_mask(faction)
     ys, xs = np.nonzero(m)
     a = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 0.8)
@@ -157,7 +160,7 @@ def frames():
                 dark[..., 3] = (shade * 255).astype(np.uint8)
                 fr.alpha_composite(Image.fromarray(dark))
                 fr.alpha_composite(small, at)
-            fr.save(f'{CARDS}/frames/{f}_{kind}.png', optimize=True)
+            fr.save(f'{OUT}{CARDS}/frames/{f}_{kind}.png', optimize=True)
 
 
 def ribbons():
@@ -167,7 +170,7 @@ def ribbons():
     mid = float(np.median(v[(red > 0.9) & (src[..., 3] > 230)]))
     for f in FACTIONS:
         out = tint(src, red, rgb(COLOUR[f]) * CLOTH[f], mid * 1.25, 0.75)
-        Image.fromarray(out).save(f'{UI}/wstazka_{f}.webp', quality=88, method=6)
+        Image.fromarray(out).save(f'{OUT}{UI}/wstazka_{f}.webp', quality=88, method=6)
 
 
 def cloth():
@@ -175,7 +178,7 @@ def cloth():
     v = to_hsv(src[..., :3])[2]
     for f in FACTIONS:
         out = tint(src, np.ones(v.shape, np.float32), rgb(COLOUR[f]) * CLOTH[f], float(np.median(v)) * 1.05)
-        Image.fromarray(out).convert('RGB').save(f'{UI}/cloth_{f}.jpg', quality=90)
+        Image.fromarray(out).convert('RGB').save(f'{OUT}{UI}/cloth_{f}.jpg', quality=90)
 
 
 # The recoloured crests: the brightness of the plain cloth on the old crest and how bright it is on the new one, against the guide colour.
@@ -197,6 +200,34 @@ def crest_cloth(f, im):
     return w * inside
 
 
+def swarm_crest():
+    """The crest of Roj: the old banner without the beetles, brighter olive cloth, one golden mushroom."""
+    im = np.array(before(f'{CARDS}/crests/swarm.png'))
+    h, s, v = to_hsv(im[..., :3])
+    inside = np.zeros(h.shape, np.uint8)
+    cv2.fillConvexPoly(inside, np.array([(104, 112), (321, 112), (321, 322), (213, 388), (104, 322)], np.int32), 1)
+    olive = (h > 0.15) & (h < 0.36) & (s > 0.3) & (v > 0.1)
+    zone = np.zeros(h.shape, np.uint8)
+    cv2.ellipse(zone, (212, 226), (106, 124), 0, 0, 360, 1, -1)
+    hole = cv2.dilate((~olive).astype(np.uint8) & zone, np.ones((5, 5), np.uint8)) & zone & inside
+    plain = im.copy()
+    soft = cv2.GaussianBlur(cv2.inpaint(im[..., :3].copy(), hole, 9, cv2.INPAINT_TELEA), (0, 0), 5)
+    t = cv2.GaussianBlur(hole.astype(np.float32), (0, 0), 1.5)[..., None]
+    plain[..., :3] = (soft * t + im[..., :3] * (1 - t)).astype(np.uint8)
+    w = np.maximum(olive, hole > 0).astype(np.float32) * inside
+    mid = float(np.median(to_hsv(plain[..., :3])[2][w > 0.5]))
+    out = Image.fromarray(tint(plain, cv2.GaussianBlur(w, (0, 0), 0.7), rgb(COLOUR['swarm']) * 0.92, mid, 0.55))
+    e = emblem('swarm')
+    k = min(186 / e.width, 200 / e.height)
+    e = e.resize((round(e.width * k), round(e.height * k)), Image.LANCZOS)
+    out.alpha_composite(e, (213 - e.width // 2, 228 - e.height // 2))
+    out.save(f'{OUT}{CARDS}/crests/swarm.png', optimize=True)
+
+
+# The gem of the crest: hue, saturation, brightness, the darkest facet.
+GEM = {'herds': (0.07, 0.72, 0.72, 0.3), 'sands': (0.13, 0.85, 1.08, 0.5), 'clans': (0.59, 0.13, 0.78, 0.25)}
+
+
 def crests(names=('herds', 'sands', 'clans')):
     """The cloth of the crest and the gem on top of it in the new guide colour."""
     for f in names:
@@ -204,32 +235,39 @@ def crests(names=('herds', 'sands', 'clans')):
         mid, k = CREST[f]
         # Bright gold turns green in its shades, so the Empire's cloth is a little warmer than the guide colour.
         out = tint(im, crest_cloth(f, im), rgb('#F7BC34' if f == 'sands' else COLOUR[f]) * k, mid, 0.9)
-        if f == 'herds':
-            out = recolor_gem(out, (0.07, 0.72, 0.72, 0.3))
-        elif f == 'sands':
-            out = recolor_gem(out, (0.13, 0.85, 1.08, 0.5))
-        Image.fromarray(out).save(f'{CARDS}/crests/{f}.png', optimize=True)
+        out = recolor_gem(out, GEM[f])
+        Image.fromarray(out).save(f'{OUT}{CARDS}/crests/{f}.png', optimize=True)
+
+
+# The gems in the corners of the windows: hue (None: as it was), saturation against the old one, brightness.
+CORNER = {'herds': (None, 0.9, 0.62), 'sands': (None, 1.1, 1.12), 'clans': (0.59, 0.3, 0.78)}
 
 
 def corners():
-    """The gems in the corners of the windows: Stado brown amber, Cesarstwo brighter."""
-    for f, sat, gain in (('herds', 0.9, 0.62), ('sands', 1.1, 1.12)):
+    for f, (hue, sat, gain) in CORNER.items():
         for c in ('tl', 'tr', 'bl', 'br'):
             im = np.array(before(f'{UI}/corner_{f}_{c}.webp'))
             h, s, v = to_hsv(im[..., :3])
             yy, xx = np.mgrid[0:112, 0:112]
             cx, cy = (40 if c[1] == 'l' else 72), (41 if c[0] == 't' else 70)
             w = 1 - smooth(np.hypot(xx - cx, yy - cy), 13, 15.5)
-            out = from_hsv(h, s * sat, v * gain)
+            out = from_hsv(h if hue is None else np.full_like(h, hue), s * sat, v * gain)
             im[..., :3] = (out * w[..., None] + im[..., :3] * (1 - w[..., None]) + 0.5).astype(np.uint8)
-            Image.fromarray(im).save(f'{UI}/corner_{f}_{c}.webp', quality=90, method=6)
+            Image.fromarray(im).save(f'{OUT}{UI}/corner_{f}_{c}.webp', quality=90, method=6)
+
+
+# The stone behind the windows: the middle colour. Letters on it are cream, so Szron and Cesarstwo are as pale as they can be (with a shadow, styles.css).
+SLATE = {'sands': '#94771C', 'frost': '#7A858F'}
 
 
 def slate():
-    """The stone behind the windows of Stado: brown instead of straw."""
     im = np.array(before(f'{UI}/slate_herds.jpg'))
     h, s, v = to_hsv(im[..., :3])
-    Image.fromarray(from_hsv(np.full_like(h, 0.068), np.clip(s * 0.95, 0, 0.62), v * 0.92)).save(f'{UI}/slate_herds.jpg', quality=88)
+    if not OUT:  # brown instead of straw
+        Image.fromarray(from_hsv(np.full_like(h, 0.068), np.clip(s * 0.95, 0, 0.62), v * 0.92)).save(f'{UI}/slate_herds.jpg', quality=88)
+    for f, colour in SLATE.items():
+        k = (v / float(np.mean(v))) ** 0.75
+        Image.fromarray((np.clip(rgb(colour)[None, None] * k[..., None], 0, 1) * 255).astype(np.uint8)).save(f'{OUT}{UI}/slate_{f}.jpg', quality=86)
 
 
 def onyx():
@@ -247,5 +285,5 @@ def onyx():
 if __name__ == '__main__':
     todo = sys.argv[1:] or ['frames', 'ribbons', 'cloth']
     for step in todo:
-        {'crests': crests, 'corners': corners, 'slate': slate, 'frames': frames, 'ribbons': ribbons, 'cloth': cloth, 'onyx': onyx}[step]()
+        {'crests': crests, 'swarm': swarm_crest, 'corners': corners, 'slate': slate, 'frames': frames, 'ribbons': ribbons, 'cloth': cloth, 'onyx': onyx}[step]()
         print(step)

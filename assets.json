@@ -15308,6 +15308,21 @@
       "data": "2026-12-27",
       "ai": true,
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+    },
+    {
+      "id": "cards/crests/swarm",
+      "pliki": [
+        "scripts/assets/godlo_roju.webp",
+        "public/assets/cards/crests/swarm.png",
+        "public/assets/tiles/back_swarm.jpg"
+      ],
+      "typ": "godło Roju Puszczy: jeden złoty grzyb (bez wieńca chrząszczy); na herb, proporce kart i rewers nakładają je scripts/assets/barwy_ui.py i rewersy_kafelkow.py",
+      "prompt": "Heraldic emblem of a single mushroom, polished antique gold like a cast metal badge, broad domed cap with raised spots, visible gills, sturdy stem, front view, thin dark outline, transparent background",
+      "narzedzie": "Scenario (plan płatny) + skrypt",
+      "model": "GPT Image 2.5 Flare, jakość medium, przezroczyste tło",
+      "data": "2026-12-27",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
     }
   ]
 }

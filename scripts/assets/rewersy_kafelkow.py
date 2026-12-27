@@ -15,6 +15,7 @@ from PIL import Image
 from barwy_ui import before  # the crests before their new cloths of 27.12.2026: the emblems are easier to cut out of them
 
 TILES = 'public/assets/tiles'
+OUT = ''  # as in barwy_ui.py
 CRESTS = 'public/assets/cards/crests'
 CENTRE = (130, 148)  # the centre of the helmet on the Horde's back (the tile is 260x300)
 EMBLEM_BOX = (158, 166)  # the largest emblem on the tile (the helmet was about 125 x 130)
@@ -23,11 +24,11 @@ EMBLEM_BOX = (158, 166)  # the largest emblem on the tile (the helmet was about 
 FIELD = {
     'herds': (0.062, 0.62, 0.42),
     'undead': (0.61, 0.13, 0.30),
-    'clans': (0.60, 0.20, 0.45),
+    'clans': (0.60, 0.17, 0.62),
     'free': (0.945, 0.82, 0.36),
-    'frost': (0.57, 0.10, 0.64),
+    'frost': (0.58, 0.06, 0.98),
     'sands': (0.116, 0.84, 0.98),
-    'swarm': (0.17, 0.80, 0.40),
+    'swarm': (0.155, 0.74, 0.52),
     'tides': (0.47, 0.82, 0.40),
 }
 # What belongs to the emblem: the gold (min saturation), whether to fill the glass/mushroom inside, the closing radius.
@@ -97,6 +98,8 @@ def background(key, clean, outside):
 
 def emblem(key):
     """The emblem cut out of the crest: RGBA, tight."""
+    if key == 'swarm':  # the mushroom alone (28.12.2026)
+        return Image.open('scripts/assets/godlo_roju.webp').convert('RGBA')
     im = np.array(before(f'{CRESTS}/{key}.png'))
     p = EMBLEM[key]
     h, s, v = hsv(im[..., :3])
@@ -165,6 +168,8 @@ def emblem(key):
         if st[i, cv2.CC_STAT_AREA] < p.get('minarea', 90):
             em[lab == i] = 0
     a = cv2.GaussianBlur(em.astype(np.float32), (0, 0), 0.8)
+    if key == 'undead':  # the grey cloth seen through the gate belongs to the field
+        a = a * ~((s < 0.22) & (v > 0.07) & (v < 0.4))
     rgba = np.dstack([im[..., :3], (a * 255).astype(np.uint8)])
     pil = Image.fromarray(rgba)
     return pil.crop(pil.getchannel('A').point(lambda x: 255 if x > 20 else 0).getbbox())
@@ -193,7 +198,7 @@ def main():
     out = {}
     for k in keys:
         out[k] = compose(k, clean, outside)
-        out[k].save(f'{TILES}/back_{k}.jpg', quality=90) if '--dry' not in sys.argv else None
+        out[k].save(f'{OUT}{TILES}/back_{k}.jpg', quality=90) if '--dry' not in sys.argv else None
         print('back', k)
     if '--sheet' in sys.argv:
         ids = ['dawn', 'horde'] + keys

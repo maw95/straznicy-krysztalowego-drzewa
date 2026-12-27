@@ -4,21 +4,20 @@
    "title": "Barwy frakcji (27.12)",
    "items": [
     {
-     "id": "barwy-umarli",
+     "id": "barwy-umarli-2",
      "title": "Królestwo Umarłych: czerń czy ciemny fiolet",
-     "text": "Po lewej jak jest teraz, dalej trzy propozycje, a dla porównania Klan i Kompania w obecnych barwach. Polecam 2.",
+     "text": "Pełna kolorystyka w obu wersjach: herb, karty, klejnot ramek, kafelek, wstążka, tło okien i przyciski, a niżej ta sama gra na mapie.",
      "media": [
       {
        "kind": "img",
-       "src": "/.tmp/przeglad/media/barwy-umarli.png",
+       "src": "/.tmp/przeglad/media/barwy-umarli-2.png",
        "label": "Porównanie"
       }
      ],
      "options": [
-      "Zostaw grafit",
-      "1. Czerń",
-      "2. Ciemny fiolet",
-      "3. Prawie czarny fiolet"
+      "Czerń",
+      "Prawie czarny fiolet",
+      "Zostaw grafit"
      ]
     }
    ]
