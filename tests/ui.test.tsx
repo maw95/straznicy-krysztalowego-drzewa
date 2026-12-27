@@ -813,6 +813,18 @@ describe('rules and cards window: spells', () => {
   });
 });
 
+describe('Życie is a heart in every description', () => {
+  it('leaves no bare "Ż" in the artifacts, sets, spells and unit cards of the rules window', async () => {
+    const { container } = startSolo(5);
+    const doc = container.ownerDocument;
+    await act(async () => fireEvent.keyDown(window, { key: 'r' }));
+    for (const tab of ['Artefakty', 'Czary', 'Jednostki', 'Skarby']) {
+      await click(doc, tab);
+      expect(doc.querySelector('.rules-frame .scroll')!.textContent, tab).not.toMatch(/(?<!\p{L})Ż(?!\p{L})/u);
+    }
+  });
+});
+
 describe('rules and cards window: artifacts', () => {
   it('filters by slot and rarity', async () => {
     const { container } = startSolo(5);

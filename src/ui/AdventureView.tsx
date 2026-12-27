@@ -35,6 +35,7 @@ import { RoundTrack } from './RoundTrack';
 import { roundWarning, roundExplained } from './roundWarning';
 import { ACTIVE_FIGURE_RING, asset, COMPACT_QUERY, SIDEWAYS_QUERY, FACTION_RING, Frame, landPicture, Medal, Modal, Pips, Portrait, Ribbon, SIDE_RING, tileImage, useMedia, TileFrame, GameButton } from './common';
 import { ControlFlag, OwnerBanner, placeOwner, placeTitle, showsCrystal, TileDetails, TileStrip, tileArt, tileName, typeBadge } from './mapTileInfo';
+import { StatText } from './markers';
 
 interface Props {
   state: GameState;
@@ -763,7 +764,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
                     {l.crest && l.tone && l.tone !== 'warn' && <img src={asset(`cards/crests/${raceOf(state, l.tone)}.png`)} alt={FACTION_NAMES[raceOf(state, l.tone)]} title={FACTION_NAMES[raceOf(state, l.tone)]} style={{ height: 22, width: 'auto' }} />}
                     {l.label}
                   </span>
-                  <b style={{ color: ({ horde: '#F08A7A', third: '#E8B04A', fourth: '#B58CE8' } as Record<string, string>)[l.tone ?? ''] ?? '#F3D27A' }}>{l.value}</b>
+                  <b style={{ color: ({ horde: '#F08A7A', third: '#E8B04A', fourth: '#B58CE8' } as Record<string, string>)[l.tone ?? ''] ?? '#F3D27A' }}><StatText text={l.value} /></b>
                 </div>
               ))
             ) : (

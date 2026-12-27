@@ -376,11 +376,11 @@ W swojej aktywacji bohater rzuca **jeden czar**, oprócz ruchu i ataku: wybierz 
 **Ziemia**
 - **Kamienne Stopy** (2, pierwszy krąg): wymiana: ciosy w wybraną jednostkę są o 2 słabsze do końca bitwy, ale ma ona −2 Szybkości.
 - **Uścisk Korzeni** (1, pierwszy krąg): wróg dostaje 1 obrażenie i nie może się ruszyć w swojej następnej aktywacji.
-- **Kryształowa Łuska** (2, drugi krąg): sojusznik ma +3 maks. Życia i +3 Życia do końca bitwy.
+- **Kryształowa Łuska** (2, drugi krąg): do końca bitwy sojusznik ma o 3 większe maksimum Życia i od razu odzyskuje 3 Życia.
 - **Pył Kryształu** (2, drugi krąg): następny atak wybranego wroga i każdego wroga obok niego jest o 3 słabszy.
 - **Drżenie Ziemi** (3, trzeci krąg): każdy nielatający wróg w odległości do 3 pól od wybranego wroga dostaje 3 obrażenia.
 - **Serce Góry** (3, trzeci krąg): do końca bitwy sojusznik jest odporny na spowolnienie, korzenie, ogłuszenie i przesunięcie, a ciosy w niego są o 2 słabsze.
-- **Kryształowa Cytadela** (6, czwarty krąg): do końca bitwy każdy sojusznik ma +1 maks. Życia i +1 Życia, a ciosy w niego są o 1 słabsze.
+- **Kryształowa Cytadela** (6, czwarty krąg): do końca bitwy każdy sojusznik ma o 1 większe maksimum Życia i od razu odzyskuje 1 Życia, a ciosy w niego są o 1 słabsze.
 - **Wyrok Skały** (5, czwarty krąg): pomocnik wroga (nie bohater), który ma najwyżej 9 Życia, pada od razu; silniejszy dostaje 4 obrażenia.
 
 Jednostki odporne na dany efekt (na przykład na ogień, lód, korzenie albo odepchnięcie) go nie dostają, a dziennik walki to zapisuje.

@@ -77,11 +77,11 @@ Czary-wymiany (zysk jednej cechy kosztem innej) można rzucać na sojusznika i n
 |---|---|---|---|
 | Kamienne Stopy | 1 | 2 | Wymiana: ciosy w cel są o 2 słabsze do końca bitwy, ale cel ma −2 S. |
 | Uścisk Korzeni | 1 | 1 | Wróg dostaje 1 obrażenie (+moc) i nie może się ruszyć w następnej aktywacji. |
-| Kryształowa Łuska | 2 | 2 | Sojusznik ma +3 maks. Ż i +3 Ż do końca bitwy. |
+| Kryształowa Łuska | 2 | 2 | Do końca bitwy sojusznik ma o 3 większe maksimum Ż i od razu odzyskuje 3 Ż. |
 | Pył Kryształu | 2 | 2 | Następny atak wroga i każdego wroga obok niego jest o 3 słabszy. |
 | Drżenie Ziemi | 3 | 3 | 3 obrażenia (+moc) każdemu nielatającemu wrogowi w odległości do 3 od celu. |
 | Serce Góry | 3 | 3 | Sojusznik do końca bitwy: odporny na spowolnienie, korzenie, ogłuszenie i przesunięcie; ciosy w niego o 2 słabsze. |
-| Kryształowa Cytadela | 4 | 6 | Wszyscy sojusznicy do końca bitwy: +1 maks. Ż i +1 Ż, ciosy w nich o 1 słabsze. |
+| Kryształowa Cytadela | 4 | 6 | Do końca bitwy wszyscy sojusznicy mają o 1 większe maksimum Ż i od razu odzyskują 1 Ż, a ciosy w nich są o 1 słabsze. |
 | Wyrok Skały | 4 | 5 | Pomocnik wroga (nie bohater), który ma najwyżej 9 Ż (+moc), pada od razu; silniejszy dostaje 4 obrażenia (+moc). |
 
 ### Ogólne

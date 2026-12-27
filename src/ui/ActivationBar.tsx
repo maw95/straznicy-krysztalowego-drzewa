@@ -8,6 +8,7 @@ import { abilityArt, asset, Frame, Medal, Modal, Portrait, sideRing, GameButton 
 import { statusList, StatusBadge } from './battleStatus';
 import { riseChoices } from '../engine/primitives';
 import { spriteIdOf } from './sprites';
+import { StatText } from './markers';
 
 /** The line under the active unit's name: what the player can do now. */
 export function activationHint(b: BattleState, o: { deploySide: TeamId | null; picked: string | null; trapMode?: boolean; mirageMode?: boolean; mirageSlots?: number; myTurn: boolean; moves: number; targets: number; leap?: boolean; sideName?: (t: TeamId) => string }): string {
@@ -129,7 +130,7 @@ export function ActivationBar({ state, active, hint, myTurn, deploySide, placing
                 <button key={f.id} className="btn plate parch tile-btn" data-rise={f.id} style={{ width: 120, padding: '8px 6px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }} onClick={() => { setRiseOpen?.(false); onAction({ type: 'battleAbility', targetId: f.id }); }}>
                   <Portrait unitId={f.defId} size={56} ring={sideRing(state, f.side)} preview={false} />
                   <span style={{ fontWeight: 700, fontSize: 14, lineHeight: 1.1 }}>{UNITS[f.defId].name}</span>
-                  <span style={{ fontSize: 13, opacity: 0.85 }}>{`Poziom ${supportTier(f.defId)} · Ż ${Math.ceil(f.maxHp / 2)}/${f.maxHp}`}</span>
+                  <span style={{ fontSize: 13, opacity: 0.85 }}><StatText text={`Poziom ${supportTier(f.defId)} · Ż ${Math.ceil(f.maxHp / 2)}/${f.maxHp}`} /></span>
                 </button>
               ))}
             </div>

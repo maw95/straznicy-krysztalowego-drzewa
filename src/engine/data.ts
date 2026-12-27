@@ -1290,7 +1290,7 @@ export function scaleText(text: string, scale: number, hpScale = scale): string 
   // Życie (and the points a healing restores: "usuwa do 3 punktów obrażeń") go by the Życie scale, Atak and damage by the Atak scale (the spells deal
   // their damage times `statScale`). A scaled number of damage takes the noun in the form its new number needs ("2 punkty" becomes "6 punktów").
   return text.replace(
-    /(\d+)(?= (?:maks\. )?Ż(?![a-ząćęłńóśźż]))|(?<=do )(\d+)(?= punktów obrażeń)|(\d+)(?= A(?![a-ząćęłńóśźż]))|(?<=do )(\d+)(?= obrażeń)|(\d+) (punkt(?:y|ów)? obrażeń|punkcie obrażeń|obrażeń|obrażenia|obrażenie)(?![a-ząćęłńóśźż])|(\d+)(?= (?:mniej |otrzymanych )obrażeń)|(?<=rani o )(\d+)/g,
+    /(\d+)(?= (?:maks\. |większe maksimum )?Ż(?![a-ząćęłńóśźż]))|(?<=do )(\d+)(?= punktów obrażeń)|(\d+)(?= A(?![a-ząćęłńóśźż]))|(?<=do )(\d+)(?= obrażeń)|(\d+) (punkt(?:y|ów)? obrażeń|punkcie obrażeń|obrażeń|obrażenia|obrażenie)(?![a-ząćęłńóśźż])|(\d+)(?= (?:mniej |otrzymanych )obrażeń)|(?<=rani o )(\d+)/g,
     (_m, hp?: string, heal?: string, atk?: string, upTo?: string, dmg?: string, noun?: string, less?: string, hit?: string) => {
       if (hp !== undefined || heal !== undefined) return String(Number(hp ?? heal) * hpScale);
       if (dmg !== undefined) {

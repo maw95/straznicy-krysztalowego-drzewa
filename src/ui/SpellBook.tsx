@@ -5,6 +5,7 @@ import { manaOf, maxMana, SPELLS, type SpellId, spellCost, spellIconId } from '.
 import type { GameState, HeroState } from '../engine/types';
 import { asset } from './common';
 import { details } from './details';
+import { StatText } from './markers';
 import { CloseSeal, PagerBar, useEscapeClose, usePaged } from './TreasureButton';
 
 /** The round "Magia" button: the same size, rim and badge as the "Skarby" button beside it, with a painted spell book; the badge shows how many spells can be cast now (the mana is enough and nothing else stops it). */
@@ -26,7 +27,7 @@ function SpellDetails({ state, id, why }: { state: GameState; id: SpellId; why?:
     <div className="plate parch spell-details" style={{ padding: '8px 12px', maxWidth: 260 }}>
       <div className="fancy-name" style={{ fontSize: 18, lineHeight: 1.1 }}>{SPELLS[id].name}</div>
       <div style={{ fontWeight: 700, fontSize: 14, color: '#5A3A8C' }}>Koszt: {SPELLS[id].mana} many</div>
-      <div style={{ fontSize: 14, lineHeight: 1.2 }}>{scaleText(SPELLS[id].text, state.rules.statScale ?? 1, state.rules.hpScale)}</div>
+      <div style={{ fontSize: 14, lineHeight: 1.2 }}><StatText text={scaleText(SPELLS[id].text, state.rules.statScale ?? 1, state.rules.hpScale)} /></div>
       {why && <div style={{ fontSize: 12, fontStyle: 'italic', color: '#7A2A12' }}>{why}</div>}
     </div>
   );

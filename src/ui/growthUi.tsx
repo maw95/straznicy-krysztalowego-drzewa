@@ -265,7 +265,7 @@ function Milestones({ hero }: { hero: HeroState }) {
                   <img src={asset(`cards/abilities/${abilityArt(def.ability, def.id)}_inner.png`)} alt="" width={44} height={44} />
                   {st.tier > 0 && <span className="milestone-num">{st.label}</span>}
                 </span>
-                <div className="milestone-text"><b className="fancy-name">{st.tier === 0 ? def.abilityName : ''}</b> {text}</div>
+                <div className="milestone-text"><b className="fancy-name">{st.tier === 0 ? def.abilityName : ''}</b> <StatText text={text ?? ''} /></div>
                 <div className="milestone-need">{st.tier === 0 ? 'Od początku' : `Wymagany poziom: ${st.need}`}</div>
               </div>
             </div>

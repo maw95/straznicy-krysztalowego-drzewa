@@ -45,7 +45,7 @@ function DetailPlate({ id, picture, title, text, note, card, cost, action, lore,
       <div className="td-text">
         <div className="td-title">{title}</div>
         <div className="td-desc"><RuleText text={text} /></div>
-        {note && <div className={`td-note ${blocked ? 'bad' : ''}`}>{note}</div>}
+        {note && <div className={`td-note ${blocked ? 'bad' : ''}`}><RuleText text={note} /></div>}
       </div>
       {card && <div className="td-card">{card}</div>}
       {(cost || action) && <div className="td-buy">{cost}{action}</div>}
@@ -57,7 +57,7 @@ function DetailPlate({ id, picture, title, text, note, card, cost, action, lore,
       <div className="td-modal" data-tree-detail={id}>
         <div className="td-text">
           <div className="td-desc"><RuleText text={text} /></div>
-          {note && <div className={`td-note ${blocked ? 'bad' : ''}`}>{note}</div>}
+          {note && <div className={`td-note ${blocked ? 'bad' : ''}`}><RuleText text={note} /></div>}
         </div>
         <div className="td-row">
           {lore && <p className="td-lore" data-lore>{lore}</p>}

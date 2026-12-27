@@ -28,7 +28,7 @@ export function TileDetails({ state, k }: { state: GameState; k: HexKey }) {
   const crystal = t.revealed ? Object.values(state.crystals).find((c) => c.at === k) : undefined;
   const heroes = t.revealed ? heroesAt(state, k) : [];
   const cost = t.revealed ? TERRAIN_COST[t.terrain] : undefined;
-  const note = (text: string) => <div style={{ fontSize: 15, lineHeight: 1.3 }}>{text}</div>;
+  const note = (text: string) => <div style={{ fontSize: 15, lineHeight: 1.3 }}><StatText text={text} /></div>;
   const level = t.revealed ? foeLevelAt(state, k) : null;
   return (
     <div className="plate parch" style={{ width: 300, padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: 8 }}>

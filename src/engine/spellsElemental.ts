@@ -100,11 +100,11 @@ export const ELEMENTAL_SPELLS: Record<ElementalSpellId, SpellDef> = {
   // Earth: defence, endurance, roots.
   stoneFeet: s('stoneFeet', 'Kamienne Stopy', 'earth', 1, 2, 'any', `Wymiana: ciosy w wybraną jednostkę są o ${E.stoneFeetArmor} słabsze do końca bitwy, ale ma ona −${E.stoneFeetSpeed} S.`),
   rootGrip: s('rootGrip', 'Uścisk Korzeni', 'earth', 1, 1, 'enemy', `Wybrany wróg dostaje ${E.rootDamage} punkt obrażeń i nie może się ruszyć w swojej następnej aktywacji.`),
-  crystalScale: s('crystalScale', 'Kryształowa Łuska', 'earth', 2, 2, 'ally', `Wybrany sojusznik ma +${E.scaleHp} maks. Ż i +${E.scaleHp} Ż do końca bitwy.`),
+  crystalScale: s('crystalScale', 'Kryształowa Łuska', 'earth', 2, 2, 'ally', `Do końca bitwy wybrany sojusznik ma o ${E.scaleHp} większe maksimum Ż i od razu odzyskuje ${E.scaleHp} Ż.`),
   crystalDust: s('crystalDust', 'Pył Kryształu', 'earth', 2, 2, 'enemy', `Następny atak wybranego wroga i każdego wroga obok niego jest o ${E.dustMinus} słabszy.`),
   groundTremor: s('groundTremor', 'Drżenie Ziemi', 'earth', 3, 3, 'enemy', `Każdy nielatający wróg w odległości do ${E.tremorRange} pól od wybranego wroga dostaje ${E.tremorDamage} punkty obrażeń.`),
   mountainHeart: s('mountainHeart', 'Serce Góry', 'earth', 3, 3, 'ally', `Do końca bitwy wybrany sojusznik jest odporny na spowolnienie, korzenie, ogłuszenie i przesunięcie, a ciosy w niego są o ${E.heartArmor} słabsze.`),
-  crystalCitadel: s('crystalCitadel', 'Kryształowa Cytadela', 'earth', 4, 6, 'self', `Do końca bitwy każdy sojusznik ma +${E.citadelHp} maks. Ż i +${E.citadelHp} Ż, a ciosy w niego są o ${E.citadelArmor} słabsze.`),
+  crystalCitadel: s('crystalCitadel', 'Kryształowa Cytadela', 'earth', 4, 6, 'self', `Do końca bitwy każdy sojusznik ma o ${E.citadelHp} większe maksimum Ż i od razu odzyskuje ${E.citadelHp} Ż, a ciosy w niego są o ${E.citadelArmor} słabsze.`),
   rockVerdict: s('rockVerdict', 'Wyrok Skały', 'earth', 4, 5, 'enemy', `Pomocnik wroga (nie bohater), który ma najwyżej ${E.verdictHp} Ż, pada od razu; silniejszy dostaje ${E.verdictDamage} punkty obrażeń.`),
   // General: every tower teaches them.
   unweave: s('unweave', 'Zgaszenie Uroku', undefined, 2, 2, 'any', 'Zdejmuje z wybranej jednostki działanie czarów: z wroga wzmocnienia, z sojusznika osłabienia.'),

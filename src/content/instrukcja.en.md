@@ -376,11 +376,11 @@ In their activation a hero casts **one spell**, besides moving and attacking: ch
 **Earth**
 - **Stone Feet** (2, first circle): trade-off: blows against the chosen unit are 2 weaker until the end of the battle, but it has −2 Speed.
 - **Root Grip** (1, first circle): an enemy takes 1 damage and cannot move in its next activation.
-- **Crystal Scale** (2, second circle): an ally has +3 max Health and +3 Health until the end of the battle.
+- **Crystal Scale** (2, second circle): until the end of the battle the maximum Health of an ally is 3 higher, and it regains 3 Health at once.
 - **Crystal Dust** (2, second circle): the next attack of the chosen enemy and of every enemy next to it is 3 weaker.
 - **Ground Tremor** (3, third circle): every non-flying enemy up to 3 hexes from the chosen enemy takes 3 damage.
 - **Heart of the Mountain** (3, third circle): until the end of the battle an ally is immune to slow, roots, stun and being moved, and blows against it are 2 weaker.
-- **Crystal Citadel** (6, fourth circle): until the end of the battle every ally has +1 max Health and +1 Health, and blows against it are 1 weaker.
+- **Crystal Citadel** (6, fourth circle): until the end of the battle the maximum Health of every ally is 1 higher, it regains 1 Health at once, and blows against it are 1 weaker.
 - **Verdict of Stone** (5, fourth circle): an enemy support (not the hero) with at most 9 Health falls at once; a stronger one takes 4 damage.
 
 Units immune to an effect (for example to fire, ice, roots or being pushed back) do not get it, and the battle log says so.

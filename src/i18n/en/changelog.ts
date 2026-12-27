@@ -6,6 +6,8 @@ import { register } from '../translate';
 register({
   "Zasady i karty: „Lokacje na mapie” pokazują teraz obrazki, które naprawdę widać w grze: kafelki mapy, jednostki i budynki osady zamiast starych okrągłych znaczków. Wieża maga i karczma mają osobne wpisy.":
     "Rules and cards: “Map locations” now show the pictures you really see in the game: map tiles, units and settlement buildings instead of the old round signs. The mage tower and the tavern have entries of their own.",
+  "Opisy: Życie to teraz wszędzie symbol serca, także tam, gdzie zostawała litera „Ż” (np. „wstaje z pełnym Ż”), i w oknach, które nie pokazywały symboli: w księdze czarów i przy kamieniach milowych bohatera. Kryształowa Łuska i Kryształowa Cytadela mają czytelniejsze opisy.":
+    "Descriptions: Health is now a heart symbol everywhere, also where the letters “HP” were left (for example “rises with full HP”) and in the windows that showed no symbols: the spell book and the hero's milestones. Crystal Scale and Crystal Citadel have clearer descriptions.",
   "Wstążki z tytułami w menu i na ekranach przed grą są teraz granatowe, tak jak tło. W partii nadal mają barwę Twojej frakcji.":
     "The title ribbons in the menu and on the screens before a game are now navy, like the background. In a game they still have your faction's colour.",
   "Zasady i karty: artefakty można filtrować po miejscu (hełm, broń, zbroja, tarcza, buty) i po rzadkości, a oba filtry można łączyć.":

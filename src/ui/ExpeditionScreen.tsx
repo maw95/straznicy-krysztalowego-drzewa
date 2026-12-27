@@ -13,6 +13,7 @@ import type { RankingRow } from '../online/api';
 import { asset, Frame, Ribbon, GameButton } from './common';
 import { FactionPanel, FactionPicks, HeroPicks, SeatPart, supportsOf, UnitLook } from './setupShared';
 import { dailyDone, finishRun, readBattle, readProfile, readRun, saveRun } from './expeditionRun';
+import { StatText } from './markers';
 
 const heroName = (id: string) => UNITS[id]?.name ?? id;
 const factionName = (f: FactionId) => FACTION_PACKS[f].name;
@@ -130,7 +131,7 @@ function RunPage({ run, battleKept, onFight, onAbandon, onBack }: { run: Run; ba
         </div>
         <div data-expedition-relics style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 16 }}>
           <b>{`Relikwie (${run.relics.length}):`}</b>
-          {run.relics.length === 0 ? <span style={{ color: 'var(--muted)' }}>Jeszcze żadnych: pierwsza czeka po pierwszej wygranej.</span> : run.relics.map((id, i) => <span key={i}>• <b>{RELIC_BY_ID[id].name}</b>{': '}{RELIC_BY_ID[id].text}</span>)}
+          {run.relics.length === 0 ? <span style={{ color: 'var(--muted)' }}>Jeszcze żadnych: pierwsza czeka po pierwszej wygranej.</span> : run.relics.map((id, i) => <span key={i}>• <b>{RELIC_BY_ID[id].name}</b>{': '}<StatText text={RELIC_BY_ID[id].text} /></span>)}
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
           <button className="btn plate parch wizard-nav" onClick={onBack}>← Do menu</button>
@@ -183,7 +184,7 @@ export function ExpeditionOver({ state, onStart, onMenu }: { state: GameState; o
               {offer.map((r) => (
                 <button key={r.id} className="btn plate parch tile-btn" data-relic={r.id} aria-pressed={picked === r.id} onClick={() => setPicked(r.id)} style={{ flex: '1 1 200px', display: 'flex', flexDirection: 'column', gap: 4, padding: '10px 12px', textAlign: 'left', outline: picked === r.id ? '3px solid #9EE4FF' : undefined }}>
                   <b style={{ fontSize: 19 }}>{r.name}</b>
-                  <span style={{ fontSize: 15 }}>{r.text}</span>
+                  <span style={{ fontSize: 15 }}><StatText text={r.text} /></span>
                 </button>
               ))}
             </div>

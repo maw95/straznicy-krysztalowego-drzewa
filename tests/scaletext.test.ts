@@ -6,6 +6,7 @@ describe('scaleText', () => {
     expect(scaleText('+2 A do ataku wykonanego po ruchu o co najmniej 4 pola.', 3)).toBe('+6 A do ataku wykonanego po ruchu o co najmniej 4 pola.');
     expect(scaleText('Raz na bitwę: przyjmuje cios i ignoruje 3 obrażenia.', 3)).toBe('Raz na bitwę: przyjmuje cios i ignoruje 9 obrażeń.');
     expect(scaleText('Raz na bitwę: trafiony wróg ma −2 S w swojej następnej aktywacji.', 3)).toContain('−2 S');
+    expect(scaleText('ma o 1 większe maksimum Ż i od razu odzyskuje 1 Ż', 3, 5)).toBe('ma o 5 większe maksimum Ż i od razu odzyskuje 5 Ż');
     expect(scaleText('+4 maks. Ż jednej jednostce do końca bitwy.', 3)).toBe('+12 maks. Ż jednej jednostce do końca bitwy.');
     expect(scaleText('−1 otrzymanych obrażeń z każdego ataku do końca bitwy.', 3)).toBe('−3 otrzymanych obrażeń z każdego ataku do końca bitwy.');
     expect(scaleText('Każdy cios w Cyklopa zadaje o 1 mniej obrażeń.', 3)).toBe('Każdy cios w Cyklopa zadaje o 3 mniej obrażeń.');

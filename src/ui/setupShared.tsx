@@ -10,6 +10,7 @@ import { asset, FACTION_RING, GameButton, Modal, Portrait, portrait, Ribbon } fr
 import { hoverCard } from './hover';
 import { details } from './details';
 import { UnitCard } from './UnitCard';
+import { StatText } from './markers';
 import type { BotLevel, Level, MapShape, Mode, PlayerHelp, SeatSetup } from '../engine/types';
 import { BOT_LEVEL_NAMES, BOT_LEVELS } from '../engine/types';
 
@@ -433,7 +434,7 @@ export function UnitLook({ unitId, digital }: { unitId: string | null; digital: 
       <UnitCard unitId={unitId} width={232} digital={digital} />
       <div className="fp-story">
         <b>{UNITS[unitId].name}</b>
-        <div className="hero-lore" data-hero-lore>{HERO_LORE[unitId] ?? SUPPORT_LORE[unitId] ?? `${UNITS[unitId].abilityName}: ${UNITS[unitId].abilityText}`}</div>
+        <div className="hero-lore" data-hero-lore>{HERO_LORE[unitId] ?? SUPPORT_LORE[unitId] ?? <StatText text={`${UNITS[unitId].abilityName}: ${UNITS[unitId].abilityText}`} />}</div>
       </div>
     </div>
   );

@@ -1054,7 +1054,7 @@ export function App() {
         ) : game.survival ? (
           <>Przetrwane rundy <b style={{ color: '#F3D27A' }}>{Math.min(game.round - 1, game.survival.rounds)}/{game.survival.rounds}</b></>
         ) : objectiveOf(game) !== 'crystals' ? (
-          <>{OBJECTIVES[objectiveOf(game)].progress(game)[0]?.label} <b style={{ color: '#F3D27A' }}>{OBJECTIVES[objectiveOf(game)].progress(game)[0]?.value}</b></>
+          <>{OBJECTIVES[objectiveOf(game)].progress(game)[0]?.label} <b style={{ color: '#F3D27A' }}><StatText text={OBJECTIVES[objectiveOf(game)].progress(game)[0]?.value ?? ''} /></b></>
         ) : (
           <><img src={asset('ui/ico_krysztal.png')} alt="" style={{ width: 'min(32px, 94vw)' }} /> Kryształy <b style={{ color: '#F3D27A' }}>{game.factions.dawn.delivered}/{game.crystalsNeeded}</b></>
         )}
