@@ -339,8 +339,8 @@ function RankingTable({ me, refreshKey }: { me: User; refreshKey: unknown }) {
     <div style={{ width: '100%', maxWidth: 560, display: 'flex', flexDirection: 'column', gap: 6, marginTop: 6 }}>
       <Ribbon style={{ width: 'min(300px, 70vw)', alignSelf: 'center' }}>Ranking</Ribbon>
       <div style={{ display: 'flex', gap: 8, justifyContent: 'center' }}>
-        <button className={`btn${arena6 ? '' : ' prim'}`} aria-pressed={!arena6} onClick={() => setArena6(false)}>Gra i arena 3 na 3</button>
-        <button className={`btn${arena6 ? ' prim' : ''}`} aria-pressed={arena6} onClick={() => setArena6(true)}>Arena 6 na 6</button>
+        <button className={`btn ${arena6 ? 'plate parch' : 'prim'}`} aria-pressed={!arena6} onClick={() => setArena6(false)}>Gra i arena 3 na 3</button>
+        <button className={`btn ${arena6 ? 'prim' : 'plate parch'}`} aria-pressed={arena6} onClick={() => setArena6(true)}>Arena 6 na 6</button>
       </div>
       <div className="well" style={{ padding: '8px 14px' }}>
         {!data ? (

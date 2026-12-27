@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Telefon: przy wyborze bohatera przy stole portrety i imiona nie nachodzą już na siebie. W rankingu online przycisk „Arena 6 na 6” wygląda tak jak pozostałe.
 - Mapa świata: dolny pasek jest prostszy: zniknęły z niego cel, runda i „Tura: Gracz 1”, które powtarzały to, co widać obok, a złoto i surowce stoją teraz po lewej. Gdy ruszają się boty, pasek mówi, który. Na telefonie cel i runda zostały i mają nowe, malowane ikony.
 - Mapa świata: tor rund działa jak zegar w każdej grze. Jedno okrążenie to zawsze cała gra, a cztery barwy to jej ćwiartki; w bardzo długich grach zamiast pól są kreski jak na tarczy zegara. Zamiast podpisu „Runda X z Y” w rogu obok toru stoi krótkie „X/Y”.
 - Zasady i karty: w „Lokacjach na mapie” każde miejsce ma teraz cały kafelek, taki jak na mapie. Teren ma trzy wpisy: łatwy, trudny i nieprzejezdny, a mury, wieża maga i karczma zniknęły z listy, bo to nie są miejsca na mapie.

@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Telefon: przy wyborze bohatera przy stole portrety i imiona nie nachodzą już na siebie. W rankingu online przycisk „Arena 6 na 6” wygląda tak jak pozostałe.":
+    "Phone: when you choose a hero at the table, the portraits and names no longer overlap. In the online ranking the \"6 v 6 arena\" button looks like the others.",
   "Mapa świata: dolny pasek jest prostszy: zniknęły z niego cel, runda i „Tura: Gracz 1”, które powtarzały to, co widać obok, a złoto i surowce stoją teraz po lewej. Gdy ruszają się boty, pasek mówi, który. Na telefonie cel i runda zostały i mają nowe, malowane ikony.":
     "World map: the bottom bar is simpler: the goal, the round and “Turn: Player 1”, which repeated what stands next to it, are gone, and gold and resources are now on the left. When bots move, the bar says which one. On phones the goal and the round stay, with new painted icons.",
   "Mapa świata: tor rund działa jak zegar w każdej grze. Jedno okrążenie to zawsze cała gra, a cztery barwy to jej ćwiartki; w bardzo długich grach zamiast pól są kreski jak na tarczy zegara. Zamiast podpisu „Runda X z Y” w rogu obok toru stoi krótkie „X/Y”.":
