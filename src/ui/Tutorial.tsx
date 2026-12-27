@@ -72,7 +72,7 @@ const TIPS: Tip[] = [
   {
     id: 'growth',
     title: 'Rozwój bohatera',
-    text: 'Bohaterowie zdobywają punkty doświadczenia (PD): za bitwy, skarby i kapliczki. Pasek pod portretem pokazuje poziom i ile PD brakuje do następnego; po awansie wybierasz jedną z trzech umiejętności. Za każdym razem, gdy dostajesz PD, na dole po lewej pojawia się notka, za co.',
+    text: 'Bohaterowie zdobywają punkty doświadczenia (PD): za bitwy, skarby i kapliczki. Pasek pod portretem pokazuje poziom oraz ile PD masz i ile potrzeba na następny; po awansie wybierasz jedną z trzech umiejętności. Za każdym razem, gdy dostajesz PD, na dole po lewej pojawia się notka, za co.',
     when: (s) => s.phase === 'adventure' && Boolean(s.rules.heroGrowth),
   },
   {

@@ -10,6 +10,7 @@ import { shardsOf, shardTotal } from '../engine/empire';
 import { MAGIC, manaOf, maxMana, portalTarget, SPELLS, spellIconId } from '../engine/magic';
 import { FACTION_NAMES, itemDef, UNITS, type FactionId, type ItemKind, type TeamId } from '../engine/data';
 import { activeHero, heroesAt, hordeMayFightGuardian, heroHelp, legalHeroMoves, moveAllowance, moveBreakdown, reviveSpots, sneakMoves, gateMoves, switchTargets } from '../engine/game';
+import { hoverCard } from './hover';
 import { HeroGrowth, HeroSheet, PackDialog, XpIcon } from './growthUi';
 import { ChestFrame, groupTreasures, TreasureButton, TreasureSlot } from './TreasureButton';
 import { ReviveDialog } from './ReviveDialog';
@@ -33,7 +34,7 @@ import { HutPanel } from './HutPanel';
 import { questPlaces } from '../engine/quests';
 import { RoundTrack } from './RoundTrack';
 import { roundWarning, roundExplained } from './roundWarning';
-import { ACTIVE_FIGURE_RING, asset, COMPACT_QUERY, SIDEWAYS_QUERY, FACTION_RING, Frame, landPicture, Medal, Modal, Pips, Portrait, Ribbon, SIDE_RING, tileImage, useMedia, TileFrame, GameButton } from './common';
+import { ACTIVE_FIGURE_RING, asset, COMPACT_QUERY, SIDEWAYS_QUERY, FACTION_RING, Frame, landPicture, Medal, Modal, Portrait, portrait, Ribbon, SIDE_RING, tileImage, useMedia, TileFrame, GameButton } from './common';
 import { ControlFlag, OwnerBanner, placeOwner, placeTitle, showsCrystal, TileDetails, TileStrip, tileArt, tileName, typeBadge } from './mapTileInfo';
 import { StatText } from './markers';
 
@@ -393,7 +394,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
               </div>}
             </div>
           </div>
-          <div ref={boardRef} className="scroll map-scroll" style={{ position: 'absolute', inset: 6, overflow: 'auto', display: 'flex' }}>
+          <div ref={boardRef} className="scroll map-scroll" style={{ position: 'absolute', inset: 0, overflow: 'auto', display: 'flex' }}>
             {/* The scrolled area: the view's size at least, plus the room to move the map out from under the track. */}
             <div style={{ display: 'flex', flex: 'none', margin: 'auto', boxSizing: 'content-box', paddingLeft: padX, paddingTop: padY, width: compact ? boardW : Math.max(boardW, box.w), height: compact ? boardH : Math.max(boardH, box.h) }}>
             <div ref={mapRef} style={{ position: 'relative', flex: 'none', margin: 'auto', width: boardW, height: boardH }}>
@@ -425,8 +426,8 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
                     // overlap the next row, which used to swallow clicks meant for this hex.
                     style={{ position: 'absolute', left: p.x, top: p.y, width: W, height: H, filter: 'drop-shadow(0 6px 6px rgba(0,0,0,0.6))', pointerEvents: 'none' }}
                   >
-                    <div className="hex-clip" style={{ position: 'absolute', inset: 0, background: '#140C04' }} />
-                    <div key={t.revealed ? 'r' : 'h'} className={`hex-clip ${freshlyRevealed.has(t.key) ? 'flip-in' : ''}`} style={{ position: 'absolute', inset: W * 0.008, overflow: 'hidden', background: '#10201F' }}>
+                    <div className="hex-clip" style={{ position: 'absolute', inset: -0.5, background: '#7A5518' }} />
+                    <div key={t.revealed ? 'r' : 'h'} className={`hex-clip ${freshlyRevealed.has(t.key) ? 'flip-in' : ''}`} style={{ position: 'absolute', inset: 0, overflow: 'hidden', background: '#10201F' }}>
                       <img src={tileImage(t, tileArt(state, t), raceOf(state, t.side))} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', transform: 'scale(1.08)', ...(t.revealed && t.place?.kind === 'object' && state.kingdom && !objectReady(state.kingdom.objects?.[t.place.id] ?? { kind: 'mill' }, state.round) ? { filter: 'saturate(0.4) brightness(0.7)' } : {}) }} />
                       {!t.revealed && <div className="fog" style={{ opacity: 0.18, animationDelay: `${-((t.row * 7 + t.col * 13) % 60)}s` }} />}
                       {(r || onPath) && <div style={{ position: 'absolute', inset: 0, background: onPath ? 'rgba(158,228,255,0.35)' : 'rgba(158,228,255,0.18)', boxShadow: 'inset 0 0 18px rgba(158,228,255,0.7)' }} />}
@@ -594,21 +595,23 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
           {hero && (
             <div className="hero-head" style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
               <div className="hero-top" style={{ display: 'flex', gap: compact ? 8 : 12, alignItems: 'flex-start' }}>
-                <div className="hero-ident" style={{ display: 'flex', flexDirection: 'column', gap: 3, flex: 'none', maxWidth: compact ? 100 : 170 }}>
+                <div className="hero-ident" style={{ display: 'flex', flexDirection: 'column', gap: 3, flex: 'none', maxWidth: compact ? 112 : 190 }}>
                   <div style={{ display: 'flex', gap: compact ? 8 : 12, alignItems: 'center' }}>
                     <img src={asset(`cards/crests/${raceOf(state, hero.faction)}.png`)} alt={FACTION_NAMES[raceOf(state, hero.faction)]} title={FACTION_NAMES[raceOf(state, hero.faction)]} style={{ height: compact ? 44 : 64, width: 'auto', flex: 'none' }} />
                     <button className="btn btn-bare" onClick={() => state.rules.heroGrowth && setSheet(true)} title={state.rules.heroGrowth ? 'Karta bohatera' : undefined} data-hero-portrait>
-                      <Portrait unitId={hero.id} size={compact ? 48 : 64} ring={FACTION_RING[raceOf(state, hero.faction)]} glow="0 0 0 2.5px #9EE4FF, 0 0 12px 3px rgba(158,228,255,0.5)" />
+                      <img className="unit-square hero-square" src={portrait(hero.id)} alt="" {...hoverCard(hero.id)} style={{ width: compact ? 58 : 88, height: compact ? 58 : 88, borderColor: FACTION_RING[raceOf(state, hero.faction)] }} />
                     </button>
                   </div>
+                </div>
+                <div className="hero-names" style={{ alignSelf: 'center', flex: '1 1 0', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 4 }}>
                   {(() => {
                     const owner = hero.playerId ? state.players.find((p) => p.id === hero.playerId)?.name : 'Automat zła';
-                    return owner ? <div data-hero-owner title={owner} style={{ fontWeight: 800, fontSize: compact ? 13 : 15, color: ({ horde: '#F08A7A', third: '#E8B04A', fourth: '#B58CE8' } as Record<string, string>)[hero.faction] ?? '#F3D27A', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', textShadow: '0 1px 2px #000' }}>{owner}</div> : null;
+                    return owner ? <div data-hero-owner title={owner} className="hero-owner" style={{ color: ({ horde: '#F08A7A', third: '#E8B04A', fourth: '#B58CE8' } as Record<string, string>)[hero.faction] ?? '#F3D27A' }}>{owner}</div> : null;
                   })()}
+                  <div data-hero-name className="hero-name fancy-name">{heroLabel(hero)}</div>
                 </div>
-                <div data-hero-name className="hero-name" style={{ fontWeight: 800, fontSize: 20, color: '#F3D27A', minWidth: 0 }}>{heroLabel(hero)}</div>
               </div>
-              {/* Under the portrait and the player's name, in one line (author 1.12): the Shards, the mana and the move. */}
+              {/* Under the portrait, in one line (author 1.12): the Shards, the mana and the move. */}
               <div className="hero-stats" data-hero-stats style={{ display: 'flex', alignItems: 'center', gap: '4px 16px', flexWrap: 'wrap', fontSize: 15 }}>
                 {state.rules.empire && (
                   <div data-shards {...details(() => (
@@ -627,8 +630,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
                   <span className="map-mana" title={`Mana: ${manaOf(hero)} z ${maxMana(hero)}, wraca po ${MAGIC.regen} na rundę`}><ManaIcon /><b data-mana>{manaOf(hero)}/{maxMana(hero)}</b></span>
                 )}
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }} data-move-box title={`Liczba punktów ruchu do wykorzystania. W tej turze: ${moveBreakdown(state).map((p) => `${p.points > 0 && p.label !== 'podstawa' ? '+' : ''}${p.points} ${p.label}`).join(', ')} = ${moveAllowance(state)}.`}>
-                  <Pips total={Math.max(state.rules.heroMovePoints, moveAllowance(state), state.movePoints)} left={state.movePoints} />
-                  <span data-move>Ruch <b>{state.movePoints}/{Math.max(state.rules.heroMovePoints, moveAllowance(state), state.movePoints)}</b></span>
+                  <span className="map-mana" data-move><img src={asset('ikony/mapa/ruch.webp')} alt="Ruch" /><b>{state.movePoints}/{Math.max(state.rules.heroMovePoints, moveAllowance(state), state.movePoints)}</b></span>
                   {hero.crystals.includes('artifact') && <span style={{ color: '#F3D27A' }} data-carrier-slow>· Artefakt spowalnia: −1 ruchu</span>}
                   {hero.crystals.length > 0 && <span style={{ color: '#9EE4FF' }}>· niesie {hero.crystals.length} kryształ(y)</span>}
                 </div>

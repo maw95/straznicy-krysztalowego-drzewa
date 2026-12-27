@@ -101,8 +101,16 @@ export function SkillCard({ faction, skill, rank = 1, raise = false, onChoose, w
   );
 }
 
+/** How far the ink of each Eagle Lake digit reaches above and below the baseline (hundredths of an em): its numerals are old-style, so 1 is low and 3 hangs. */
+const DIGIT_INK: Array<[number, number]> = [[77, 1], [58, 1], [78, 1], [54, 26], [78, 1], [52, 26], [75, 1], [54, 25], [77, 2], [53, 25]];
+/** The move (em) that puts the ink of a number in the middle of its line: 0.84 is the font's `size-adjust`, 0.307 the baseline's place under the middle of a line of height 1. */
+const inkShift = (n: number) => {
+  const ink = [...String(n)].map((d) => DIGIT_INK[Number(d)]);
+  return ((Math.max(...ink.map((i) => i[0])) - Math.max(...ink.map((i) => i[1]))) / 200) * 0.84 - 0.307;
+};
+
 /** Level badge and the experience bar: how many points the hero has, how many the next level needs. */
-export function XpBar({ hero, short = false }: { hero: HeroState; short?: boolean }) {
+export function XpBar({ hero }: { hero: HeroState }) {
   const level = levelOf(hero);
   const next = xpToNext(hero);
   const xp = hero.xp ?? 0;
@@ -114,14 +122,14 @@ export function XpBar({ hero, short = false }: { hero: HeroState; short?: boolea
       {/* A shield that grows richer with the level: plain iron, bronze, silver, gold with sapphires, winged gold with crystals. */}
       <div className={`xpbar-level lvl${Math.min(level, 5)}`} aria-label={`Poziom ${level}`}>
         <img src={asset(`ikony/poziom/${Math.min(Math.max(level, 1), 5)}.webp`)} alt="" width={56} height={56} />
-        <span>{level}</span>
+        <span style={{ transform: `translateY(${inkShift(level).toFixed(3)}em)` }}>{level}</span>
       </div>
       <div style={{ flex: 1, minWidth: 0 }}>
         <div className="xpbar-track">
           <div className="xpbar-fill" style={{ width: `${pct * 100}%` }} />
         </div>
         <div className="xpbar-text">
-          {next === null ? <>Poziom {level} (maksymalny) · {xp}<XpIcon size={18} /></> : short ? <>Poziom {level} · <XpIcon size={18} />{xp} / {next}</> : <>Poziom {level} · <XpIcon size={18} />{xp} / {next} · do następnego {Math.max(0, next - xp)}</>}
+          <XpIcon size={26} /><span>{next === null ? xp : `${xp}/${next}`}</span>
         </div>
       </div>
     </div>
@@ -151,7 +159,7 @@ export function HeroGrowth({ hero, compact = false, onOpenPack }: { hero: HeroSt
       <XpBar hero={hero} />
       <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
         <span className="lbl" style={{ minWidth: 108, flex: 'none' }}>Umiejętności</span>
-        {skills.length === 0 && <span style={{ fontSize: 13, color: 'var(--muted)' }}>brak</span>}
+        {skills.length === 0 && <span className="lbl" data-no-skills style={{ flex: '0 0 100%', fontSize: 11, color: 'var(--cream)' }}>brak</span>}
         {skills.map((s) => (
           <span key={s} title={`${SKILL_NAMES[raceOfHero(hero.id)][s]} ${ROMAN[skillRank(hero, s)]}: ${scaleText(skillText(s, skillRank(hero, s)), scale[0], scale[1])}`} style={{ position: 'relative' }}>
             <SkillIcon skill={s} size={36} />
@@ -160,11 +168,14 @@ export function HeroGrowth({ hero, compact = false, onOpenPack }: { hero: HeroSt
         ))}
       </div>
       <span className="lbl" title="Artefakty to stałe wyposażenie bohatera, po jednym na miejsce. Skarby to jednorazowe karty frakcji.">Artefakty</span>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
         <GearDoll hero={hero} size={compact ? 26 : 40} row={compact} />
-        <button className="btn btn-bare backpack-btn" onClick={onOpenPack} title="Wyposażenie i plecak" aria-label="Wyposażenie i plecak" data-hero-sheet-open style={{ position: 'relative' }}>
-          <BackpackIcon size={compact ? 36 : 48} />
-          {packCount > 0 && <span className="pack-count" data-pack-count title={`W plecaku: ${packOf(hero).map((a) => a.name).join(', ')}`} style={{ position: 'absolute', right: -6, top: -4 }}>{packCount}</span>}
+        <button className="btn btn-bare backpack-btn" onClick={onOpenPack} title="Wyposażenie i plecak" aria-label="Wyposażenie i plecak" data-hero-sheet-open>
+          <span style={{ position: 'relative' }}>
+            <BackpackIcon size={compact ? 36 : 88} />
+            {packCount > 0 && <span className="pack-count" data-pack-count title={`W plecaku: ${packOf(hero).map((a) => a.name).join(', ')}`} style={{ position: 'absolute', right: -6, top: -4 }}>{packCount}</span>}
+          </span>
+          {!compact && <span className="lbl">Plecak</span>}
         </button>
       </div>
     </div>
@@ -286,7 +297,7 @@ export function HeroSheet({ hero, state, onAction }: { hero: HeroState; state?: 
       <Ribbon side={state ? teamFaction(state, hero.faction) : hero.faction} style={{ width: 'min(420px, 88vw)', alignSelf: 'center' }}>{heroLabel(hero)}</Ribbon>
       <div className="hero-sheet-body">
         <div className="hero-sheet-col" style={{ alignItems: 'center' }}>
-          <div style={{ width: 300, maxWidth: '86vw' }}><XpBar hero={hero} short /></div>
+          <div style={{ width: 300, maxWidth: '86vw' }}><XpBar hero={hero} /></div>
           <UnitCard unitId={hero.id} width={300} />
         </div>
         <GearPanel hero={hero} state={state} onAction={onAction} />

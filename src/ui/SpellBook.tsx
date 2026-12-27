@@ -38,12 +38,7 @@ const SPELLS_PER_SPREAD = 12;
 
 /** The mana drop: the same small icon in the corner counter of the book and in the cost of every spell. */
 export function ManaIcon() {
-  return (
-    <svg viewBox="0 0 20 24" aria-hidden="true">
-      <path d="M10 1C10 1 2 10 2 15a8 8 0 0 0 16 0C18 10 10 1 10 1z" fill="#7A5CCF" stroke="#2B1650" strokeWidth="1.4" />
-      <path d="M6.5 15a3.5 3.5 0 0 0 3 3.4" fill="none" stroke="#D9CCFF" strokeWidth="1.4" strokeLinecap="round" />
-    </svg>
-  );
+  return <img src={asset('ikony/mapa/mana.webp')} alt="" />;
 }
 
 /** The spell book: a tall open book (two A4-like pages) whose cover swings open; every battle spell the hero knows is an icon with its name and "Koszt: n<mana>", six to a page, twelve to a spread, a pager when there are more. The left click casts, the right click shows the details; the ones that cannot be cast now are greyed out. The mana the hero has is one counter at the top of the book. */

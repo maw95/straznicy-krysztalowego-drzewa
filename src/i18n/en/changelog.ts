@@ -4,6 +4,10 @@ import { register } from '../translate';
 
 // In preparation
 register({
+  "Mapa świata: heksy przylegają do siebie i do złotej ramki mapy: zniknęły odstępy między polami, małe romby w ich rogach i pusty pasek przy ramce.":
+    "World map: the hexes touch each other and the golden frame of the map: the gaps between the tiles, the small diamonds in their corners and the empty strip by the frame are gone.",
+  "Panel bohatera na mapie: portret jest większy i kwadratowy, z zaokrąglonymi rogami, a obok niego stoi nazwa gracza i pod nią nazwa bohatera. Mana i ruch mają nowe, malowane ikony i liczniki „X/Y” zamiast rzędu kryształów. Numer poziomu stoi zawsze na środku tarczy, a pod paskiem doświadczenia jest tylko ikona i „X/Y”. Plecak jest większy i podpisany, a puste miejsce na buty jest tak samo ciemne jak pozostałe.":
+    "Hero's panel on the map: the portrait is bigger and square with rounded corners, with the player's name beside it and the hero's name below that. Mana and movement have new painted icons and “X/Y” counters instead of a row of crystals. The level number always stands in the middle of the shield, and under the experience bar there is only the icon and “X/Y”. The backpack is bigger and has a caption, and the empty boots slot is as dark as the others.",
   "Główne przyciski w menu i na ekranach przed grą („Dalej”, „Nowa gra”, „Zajmij miejsce”) są teraz granatowe zamiast zielonych. W partii nadal mają barwę Twojej frakcji.":
     "The main buttons in the menu and on the screens before a game (\"Next\", \"New game\", \"Take a seat\") are now navy instead of green. In a game they still have your faction's colour.",
   "Zasady i karty: „Lokacje na mapie” mają dwa brakujące pola (Artefakt i nieodkryte pole) oraz nową część „Znaczniki na polach”: herb frakcji, liczba garnizonu, kryształ bez strażnika i przygaszone miejsce. Poprawione opisy: młyn płaci raz na 3 rundy, a ze skrzyni od poziomu IV można wziąć złoto.":

@@ -6,6 +6,8 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Mapa świata: heksy przylegają do siebie i do złotej ramki mapy: zniknęły odstępy między polami, małe romby w ich rogach i pusty pasek przy ramce.
+- Panel bohatera na mapie: portret jest większy i kwadratowy, z zaokrąglonymi rogami, a obok niego stoi nazwa gracza i pod nią nazwa bohatera. Mana i ruch mają nowe, malowane ikony i liczniki „X/Y” zamiast rzędu kryształów. Numer poziomu stoi zawsze na środku tarczy, a pod paskiem doświadczenia jest tylko ikona i „X/Y”. Plecak jest większy i podpisany, a puste miejsce na buty jest tak samo ciemne jak pozostałe.
 - Główne przyciski w menu i na ekranach przed grą („Dalej”, „Nowa gra”, „Zajmij miejsce”) są teraz granatowe zamiast zielonych. W partii nadal mają barwę Twojej frakcji.
 - Zasady i karty: „Lokacje na mapie” mają dwa brakujące pola (Artefakt i nieodkryte pole) oraz nową część „Znaczniki na polach”: herb frakcji, liczba garnizonu, kryształ bez strażnika i przygaszone miejsce. Poprawione opisy: młyn płaci raz na 3 rundy, a ze skrzyni od poziomu IV można wziąć złoto.
 - Malowana klepsydra zastąpiła starą ikonę także na przycisku „Koniec” w bitwie i w dzienniku.

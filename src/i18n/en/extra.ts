@@ -189,4 +189,5 @@ register({
   'Wspólna skrzynia frakcji ma {0}. Kliknij ikonę Skarby.': 'The faction\'s shared chest has {0}. Click the Treasures icon.',
   '14 skarbów (8 rodzajów, część po kilka sztuk)': '14 treasures (8 kinds, some several times)', '6 różnych skarbów': '6 different treasures',
   'Walka z neutralnymi, ale na arenie i z przeszkodami frakcji aktywnego bohatera (zob. wygląd obu aren).': 'A fight with neutrals, but in the arena and with the obstacles of the active hero\'s faction (see how both arenas look).',
+  'Plecak': 'Backpack',
 });

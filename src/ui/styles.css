@@ -376,13 +376,18 @@ html[data-faction='tides'] .prim:not(.r):not(.b) { background-image: url('/asset
   .treasure-btn .treasure-badge { transform: scale(0.75); transform-origin: top right; }
   .treasure-btn .treasure-cap { font-size: 10px; }
 }
+/* The player over the hero in the map's side panel, beside the portrait. */
+.hero-owner { font: 400 20px/1.25 var(--title); -webkit-text-stroke: 0.04em currentColor; text-shadow: 0 1px 2px #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hero-names .hero-name { font-size: 16px; line-height: 1.25; color: #F7EDD2; }
+.hero-stats [data-shards] b, .hero-stats .map-mana b { font: 400 16px/1.2 var(--title); -webkit-text-stroke: 0.04em currentColor; white-space: nowrap; }
 /* Phones, the map's side panel: the name beside the portrait is smaller (the corner ornament only touches the name); the Shards, mana and move line goes under them as everywhere. */
 @media (max-width: 900px), (max-height: 560px) and (max-width: 1100px) {
-  .hero-top > [data-hero-name] { flex: 1 1 0; min-width: 0; font-size: 18px !important; line-height: 1.1; padding-right: 30px; }
-  .hero-stats { font-size: 14px !important; column-gap: 10px !important; }
-  /* The move's diamonds stay off the narrow panel: "Ruch 3/3" says the same and keeps the line whole. */
-  .hero-stats [data-move-box] > div:first-child { display: none !important; }
+  .hero-names { padding-right: 26px; }
+  .hero-names .hero-owner { font-size: 16px; }
+  .hero-names .hero-name { font-size: 14px; }
+  .hero-stats { font-size: 14px !important; column-gap: 7px !important; }
   .hero-stats img { width: 20px; height: 20px; }
+  .hero-stats [data-shards] b, .hero-stats .map-mana b { font-size: 12.5px; word-spacing: -0.2em; }
 }
 /* Phones: the music and full-screen icons in the corner are small and bare (no plate, no frame); a light glyph with a dark shadow reads on any picture. */
 @media (max-width: 900px), (max-height: 560px) and (max-width: 1100px) {
@@ -900,7 +905,7 @@ button.skill-card:hover, button.skill-card:focus-visible { transform: translateY
 .xpbar { display: flex; align-items: center; gap: 10px; }
 .xpbar-level { position: relative; flex: none; width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; }
 .xpbar-level img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
-.xpbar-level span { position: relative; font-family: inherit; font-weight: 800; font-size: 22px; line-height: 1; margin-top: -2px; color: #F4EAD0; text-shadow: 0 1px 2px #000, 0 0 4px #000; }
+.xpbar-level span { position: relative; font-family: var(--title); -webkit-text-stroke: 0.04em currentColor; font-size: 25px; line-height: 1; margin-top: -4px; color: #F4EAD0; text-shadow: 0 1px 2px #000, 0 0 4px #000; }
 .xpbar-level.lvl2 span { color: #FFE9B8; }
 .xpbar-level.lvl3 span { color: #2A3340; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7); }
 .xpbar-level.lvl4 span, .xpbar-level.lvl5 span { color: #FFF2B8; text-shadow: 0 1px 2px #1A1004, 0 0 6px #1A1004; }
@@ -909,7 +914,7 @@ button.skill-card:hover, button.skill-card:focus-visible { transform: translateY
 @keyframes lvl5-glow { 50% { filter: drop-shadow(0 0 11px rgba(160, 230, 255, 1)); } }
 .xpbar-track { height: 12px; border-radius: 6px; background: #14201F; box-shadow: inset 0 0 0 1.5px #1E1204, 0 0 0 1px rgba(184, 138, 53, 0.6); overflow: hidden; }
 .xpbar-fill { height: 100%; background: linear-gradient(180deg, #C9F0FF, #4AA8E0 55%, #2A6FB0); transition: width 0.6s ease-out; }
-.xpbar-text { font-size: 13px; margin-top: 3px; color: #F7EDD2; }
+.xpbar-text { display: flex; align-items: center; gap: 5px; margin-top: 3px; font: 400 16px/1.2 var(--title); -webkit-text-stroke: 0.04em currentColor; color: #F7EDD2; }
 .gear-empty { display: inline-flex; }
 .gear-doll { display: grid; gap: 3px; justify-content: center; }
 .gear-slot { display: inline-flex; border-radius: 50%; }
@@ -1027,7 +1032,7 @@ button.skill-card:hover, button.skill-card:focus-visible { transform: translateY
   box-shadow: 0 0 0 1.5px #1E1204, 0 2px 5px rgba(0, 0, 0, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.35);
 }
 .treasure-cap { font-size: 12px; font-weight: 700; color: #F3D27A; text-shadow: 0 1px 2px #000, 0 0 4px #000; letter-spacing: 0.04em; }
-.backpack-btn { padding: 0; }
+.backpack-btn { flex: 1; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; }
 /* Milestones of a hero's special ability (hero sheet) */
 .milestones { display: flex; flex-wrap: wrap; align-items: stretch; gap: 4px; }
 .milestones-item { display: flex; align-items: center; gap: 4px; }
@@ -1102,7 +1107,7 @@ button.skill-card:hover, button.skill-card:focus-visible { transform: translateY
   .play-row .side-adv > .gi { gap: 6px !important; }
   .play-row .xpbar-level { width: 40px; height: 40px; }
   .play-row .xpbar-level span { font-size: 16px; }
-  .play-row .xpbar-text { font-size: 12px; }
+  .play-row .xpbar-text { font-size: 14px; }
 }
 
 /* Settlement window */
@@ -1372,9 +1377,9 @@ img[src*='_walls']:not(.settlement-pic) { object-fit: cover !important; border-r
 .spell-slot > .slot-icon-wrap img { width: 7.6cqw; aspect-ratio: 1; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px #B88A35, 0 0 0 3.5px #3A2508, 0 3px 6px rgba(0, 0, 0, 0.45); display: block; }
 .spell-slot .slot-name { font-size: 2.35cqw; text-align: left; color: #3A2508; text-shadow: 0 1px 0 rgba(255, 240, 200, 0.5); }
 .spell-cost { display: inline-flex; align-items: center; gap: 0.5cqw; font-size: 2.1cqw; font-weight: 700; color: #4A2C8C; }
-.spell-cost svg, .book-mana svg { height: 1.15em; width: auto; flex: none; }
+.spell-cost img, .book-mana img { height: 1.15em; width: auto; flex: none; }
 .map-mana { display: inline-flex; align-items: center; gap: 3px; }
-.map-mana svg { height: 1.6em; width: auto; flex: none; }
+.map-mana img { height: 1.9em; width: auto; flex: none; }
 .book-mana { position: absolute; left: 50%; top: 1.2%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 0.8cqw; padding: 0.3cqw 1.6cqw; border-radius: 999px; background: rgba(35, 20, 60, 0.9); color: #E4D8FF; font-size: 2.8cqw; font-weight: 700; box-shadow: 0 0 0 0.25cqw #B88A35, 0 2px 4px rgba(0, 0, 0, 0.6); animation: chest-content-in 0.95s ease-out both; }
 .book-mana b { color: #fff; }
 .book-empty { position: absolute; left: 14%; top: 40%; width: 72%; text-align: center; font-style: italic; font-size: 3.2cqw; color: #3A2508; animation: chest-content-in 0.95s ease-out both; }
@@ -1898,8 +1903,9 @@ html.no-motion .unfold { transition: none; }
 /* The map's side panel (author 1.12): its middle scrolls when it does not fit, "Zakończ turę" stays at the bottom. */
 .side-adv .side-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 12px; margin-right: -6px; padding-right: 6px; }
 .side-adv .side-scroll > * { flex: none; }
-/* Room for the glow of the movement crystals, which the scrolling box used to cut on the left. */
-.side-adv .side-scroll { margin-left: -5px; padding-left: 5px; }
+/* Room for the glow of the hero's portrait, which the scrolling box used to cut on the left and at the top. */
+.side-adv .side-scroll { margin: -8px -6px 0 -5px; padding: 8px 6px 0 5px; }
+.hero-square { box-shadow: 0 0 0 2px #9EE4FF, 0 0 10px 2px rgba(158, 228, 255, 0.5); }
 .side-adv .side-scroll[data-more] { mask-image: linear-gradient(to bottom, #000 calc(100% - 46px), rgba(0, 0, 0, 0.15)); }
 .side-adv .side-scroll[data-more]::after { content: '▼'; position: sticky; bottom: -2px; flex: none; margin-top: -30px; align-self: center; z-index: 2; color: #F3D27A; font-size: 17px; text-shadow: 0 1px 3px #000, 0 0 8px #000; pointer-events: none; }
 .settlement-more { align-self: flex-start; padding: 2px 8px; border: 0; background: none; color: #F3D27A; font: inherit; font-size: 15px; font-weight: 700; text-decoration: underline dotted; cursor: pointer; text-shadow: inherit; }

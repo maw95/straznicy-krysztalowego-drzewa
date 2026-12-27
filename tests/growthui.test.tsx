@@ -63,7 +63,8 @@ describe('hero growth: what the player is told', () => {
     awardXp(s, h, GROWTH.thresholds[0] + 1);
     h.offer = undefined;
     const { container } = render(<XpBar hero={h} />);
-    expect(container.textContent).toContain(`Poziom 2 · ${GROWTH.thresholds[0] + 1} / ${GROWTH.thresholds[1]}`);
+    expect(container.querySelector('.xpbar-level')?.getAttribute('aria-label')).toBe('Poziom 2');
+    expect(container.querySelector('.xpbar-text')?.textContent).toBe(`${GROWTH.thresholds[0] + 1}/${GROWTH.thresholds[1]}`);
     expect(container.querySelector('.xpbar-text img[alt="PD"]')).not.toBeNull();  // the experience icon stands for "PD"
   });
 
@@ -96,8 +97,8 @@ describe('hero growth: what the player is told', () => {
     h.level = 1;
     const { container } = render(<HeroSheet hero={h} />);
     expect(container.querySelector('[data-hero-sheet]')).not.toBeNull();
-    expect(container.textContent).toContain('Poziom 1 · 0 /');
-    expect(container.textContent).not.toMatch(/do następnego \d/);
+    expect(container.querySelector('.xpbar-level')?.getAttribute('aria-label')).toBe('Poziom 1');
+    expect(container.querySelector('.xpbar-text')?.textContent).toMatch(/^0\/\d+$/);
     expect(container.textContent).toContain('Kamienie milowe');
     const reached = [...container.querySelectorAll('[data-milestone]')].map((m) => m.getAttribute('data-reached'));
     expect(reached).toEqual(['1', '0', '0', '0']);

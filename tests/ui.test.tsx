@@ -347,7 +347,7 @@ describe('details under the right mouse button', () => {
   it('shows the unit card for a portrait, and keeps the browser menu away from it', async () => {
     const { container } = startSolo(5);
     const doc = container.ownerDocument;
-    const portrait = container.querySelector('.side-adv .medal-ring') as HTMLElement;
+    const portrait = container.querySelector('.side-adv .hero-square') as HTMLElement;
     await act(async () => fireEvent.pointerDown(portrait, { button: 2, pointerType: 'mouse' }));
     expect(details(doc)?.textContent).toContain('Złoty Smok');
     expect(fireEvent.contextMenu(portrait)).toBe(false);

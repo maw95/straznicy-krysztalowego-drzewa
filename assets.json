@@ -1985,7 +1985,7 @@
       "data": "2026-11-09",
       "ai": true,
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem",
-      "skrypt": "scripts/assets/growth_art.py (czarne tło → przezroczystość, przycięcie, zmniejszenie)"
+      "skrypt": "scripts/assets/growth_art.py (czarne tło → przezroczystość, przycięcie, zmniejszenie); boots: scripts/assets/slot_buty.py (27.12.2026: nieprzezroczyste, ciemne tło)"
     },
     {
       "id": "ikony/poziom",
@@ -9354,6 +9354,24 @@
       "model": "model_openai-gpt-image-2-5-flare (obrazy), model_pruna-p-video-2 (klipy)",
       "scenario_asset": "stoi: asset_zeKhZiPJXcayG8vRsE5WKTAT, asset_pMzSci8fRoV4rxEGFiFJqqkY, asset_3x9xe74BoMP3ybEg3uJjtBvp, asset_WgY6YMGno1TegdVkJvsfsJs5, asset_bdW1r15mRKeESX9k2GUWUTAd, asset_PieMG4H5kqVi9sjm7hjLAoc7, asset_pFmudAf7yUbqGDSZVf8TkZL4 (pełna lista w .tmp/zrodla/clans_sprites_3/ids.txt)",
       "data": "2026-11-23",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+    },
+    {
+      "id": "ikony/mapa/ruch-mana",
+      "pliki": [
+        "public/assets/ikony/mapa/mana.webp",
+        "public/assets/ikony/mapa/ruch.webp"
+      ],
+      "typ": "ikony many (fioletowo-niebieska kropla w złotej oprawie) i ruchu (skórzany but ze skrzydłem), gołe malarskie przedmioty",
+      "opis": "Liczniki X/Y w panelu bohatera na mapie; mana także w księdze czarów. 512x512 medium, przezroczyste tło, po 1 wariancie; cięcie i wpasowanie w 128 px (WebP): scripts/assets/ikony_ruch_mana.py. Wspólny początek promptu: 'Painted fantasy game resource icon in a classic 1990s fantasy strategy game style: rich painterly brushwork, smooth gradients, warm key light from the upper left, deep warm shadows, soft bright rim highlights, NO frame, NO ring, NO medal, transparent background, no text. The object fills about 92% of the square canvas, simple bold silhouette readable at 24 pixels, slightly vivid colours.' Mana: 'The icon of magical mana: one large teardrop-shaped drop of glowing liquid magic, deep violet at the edges and luminous blue-violet in the middle, with a swirl of light inside, a crisp white highlight on the upper left, held at the bottom by a small ornate gold setting.' Ruch: 'The icon of movement points: one single tall leather travelling boot in warm chestnut brown seen from the side, toe pointing right, with a folded cuff, a gold buckle and gold trim, and one bright cream-white feathered wing spreading from the heel to the left.'",
+      "scenario_asset": {
+        "mana": "asset_ZYKrz2i2iMfq4CxcbP51wS8T",
+        "ruch": "asset_dyjr4PaFJU3cL18fKN1K3eS6"
+      },
+      "narzedzie": "Scenario (plan płatny)",
+      "model": "GPT Image 2.5 Flare (model_openai-gpt-image-2-5-flare), jakość medium, 512x512, przezroczyste tło, 2 x 3 CU",
+      "data": "2026-12-27",
       "ai": true,
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
     },

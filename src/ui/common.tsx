@@ -219,20 +219,19 @@ const hexPoints = (inset: number) => Array.from({ length: 6 }, (_, i) => {
   const a = (Math.PI / 3) * i - Math.PI / 2;
   return [50 + r * Math.cos(a), 57.735 + r * Math.sin(a)].map((v) => Number(v.toFixed(2)));
 });
-const HEX_SHADE = hexPoints(3.4).join(' ');
-const HEX_OUTER = hexPoints(1.6).join(' ');
-const HEX_INNER = hexPoints(3.8).join(' ');
-const HEX_STUDS = hexPoints(0).map(([x, y]) => `M${x} ${y - 3.4}L${x + 2.7} ${y}L${x} ${y + 3.4}L${x - 2.7} ${y}Z`).join('');
+const HEX_SHADE = hexPoints(2).join(' ');
+const HEX_OUTER = hexPoints(0.5).join(' ');
+const HEX_CHOSEN = hexPoints(1.3).join(' ');
+const HEX_INNER = hexPoints(2.7).join(' ');
 
-/** The frame of a map tile: a thin double line of gold with a stud on every corner (neighbours share it); light blue when the tile is chosen. */
+/** The frame of a map tile: a thin double line of gold on the very edge, so that the lines of two neighbours join into one; light blue when the tile is chosen. */
 export const TileFrame = memo(function TileFrame({ chosen }: { chosen: boolean }) {
   const line = chosen ? 'url(#tileFrameChosen)' : 'url(#tileFrameGold)';
   return (
     <svg className="tile-frame" viewBox="0 0 100 115.47" aria-hidden="true" data-tile-frame={chosen ? 'chosen' : ''}>
       <polygon points={HEX_SHADE} stroke="#000" strokeWidth="4" opacity="0.28" />
-      <polygon points={HEX_OUTER} stroke={line} strokeWidth={chosen ? 2.6 : 1.1} />
+      <polygon points={chosen ? HEX_CHOSEN : HEX_OUTER} stroke={line} strokeWidth={chosen ? 2.6 : 1.1} />
       <polygon points={HEX_INNER} stroke={line} strokeWidth={chosen ? 1 : 0.5} opacity={chosen ? 1 : 0.75} />
-      <path d={HEX_STUDS} fill="url(#tileFrameGold)" stroke="#1e1204" strokeWidth="0.7" />
     </svg>
   );
 });
@@ -344,16 +343,6 @@ export function HpBar({ hp, max }: { hp: number; max: number }) {
   return (
     <div className="hpbar">
       <div style={{ width: `${pct * 100}%`, background: color }} />
-    </div>
-  );
-}
-
-export function Pips({ total, left }: { total: number; left: number }) {
-  return (
-    <div style={{ display: 'flex', gap: 5 }}>
-      {Array.from({ length: total }, (_, i) => (
-        <div key={i} style={{ width: 9, height: 9, transform: 'rotate(45deg)', background: i < left ? '#9EE4FF' : '#2A3A40', boxShadow: '0 0 0 1.5px #1E1204' }} />
-      ))}
     </div>
   );
 }
