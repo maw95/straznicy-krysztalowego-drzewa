@@ -6,7 +6,7 @@ import type { GameState, HeroState } from '../engine/types';
 import { asset } from './common';
 import { details } from './details';
 import { StatText } from './markers';
-import { CloseSeal, PagerBar, useEscapeClose, usePaged } from './TreasureButton';
+import { CloseSeal, CountMedal, PagerBar, useEscapeClose, usePaged } from './TreasureButton';
 
 /** The round "Magia" button: the same size, rim and badge as the "Skarby" button beside it, with a painted spell book; the badge shows how many spells can be cast now (the mana is enough and nothing else stops it). */
 export function SpellButton({ mana, castable, onClick, open }: { mana: number; castable: number; onClick: () => void; open: boolean }) {
@@ -14,7 +14,7 @@ export function SpellButton({ mana, castable, onClick, open }: { mana: number; c
     <button className={`treasure-btn spell-btn ${open ? 'open' : ''}`} onClick={onClick} aria-label={`Magia: ${castable} czarów do rzucenia, mana ${mana}`} title={`Mana: ${mana}`} aria-expanded={open} data-spell-btn>
       <span className="treasure-icon">
         <img src={asset('ikony/mapa/ksiega.webp')} alt="" width={60} height={60} />
-        <span className="treasure-badge" data-castable>{castable}</span>
+        <CountMedal n={castable} data-castable />
       </span>
     </button>
   );

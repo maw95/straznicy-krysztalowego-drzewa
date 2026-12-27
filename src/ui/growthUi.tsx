@@ -109,7 +109,7 @@ export const inkMiddle = (n: number) => {
   return ((Math.max(...ink.map((i) => i[0])) - Math.max(...ink.map((i) => i[1]))) / 200) * 0.84;
 };
 /** The move (em) that puts the ink of a number in the middle of its line: 0.307 is the baseline's place under the middle of a line of height 1. */
-const inkShift = (n: number) => inkMiddle(n) - 0.307;
+export const inkShift = (n: number) => inkMiddle(n) - 0.307;
 
 /** Level badge and the experience bar: how many points the hero has, how many the next level needs. */
 export function XpBar({ hero }: { hero: HeroState }) {

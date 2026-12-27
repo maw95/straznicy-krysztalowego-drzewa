@@ -1029,15 +1029,14 @@ button.skill-card:hover, button.skill-card:focus-visible { transform: translateY
 .treasure-btn { display: flex; flex-direction: column; align-items: center; gap: 0; background: none; border: 0; padding: 0; cursor: pointer; font: inherit; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.6)); transition: transform 0.12s; }
 .treasure-btn:hover, .treasure-btn.open { transform: translateY(-2px) scale(1.05); }
 .treasure-icon { position: relative; display: block; width: 60px; height: 60px; }
+/* A small medal in the style of the icon it sits on: the same painted gold ring round dark bronze, a golden Eagle Lake figure. */
 .treasure-badge {
-  position: absolute; right: -9px; top: -7px; min-width: 26px; height: 26px; padding: 0 6px; box-sizing: border-box; border-radius: 13px;
-  /* A medal: gold rim (gradient border), deep red enamel, cream serif figure, a glint on top. */
-  border: 2.5px solid transparent;
-  background: radial-gradient(circle at 35% 25%, #E4575C 0%, #A5232A 45%, #5E0F16 100%) padding-box, linear-gradient(135deg, #FFF0B0 0%, #E2B04A 35%, #8E6214 65%, #F0CF78 100%) border-box;
-  color: #FFF3D2; font-family: var(--body); font-weight: 800; font-size: 17px; line-height: 21px; text-align: center; letter-spacing: 0.02em;
-  text-shadow: 0 1px 1px #2A0508, 0 0 3px rgba(0, 0, 0, 0.7);
-  box-shadow: 0 0 0 1.5px #1E1204, 0 2px 5px rgba(0, 0, 0, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.35);
+  position: absolute; right: -11px; top: -10px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  background: url('/assets/ui/pierscien.webp') center / 100% no-repeat, radial-gradient(circle at 50% 35%, #4A2C14 0%, #26140A 60%, #140A04 100%) center / 90% 90% no-repeat;
+  color: #FFE3A0; font: 400 18px/1 var(--title); -webkit-text-stroke: 0.04em currentColor; text-shadow: 0 1px 2px #000;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.6);
 }
+.treasure-badge.wide { font-size: 15px; }
 .backpack-btn { flex: 1; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; }
 /* Milestones of a hero's special ability (hero sheet) */
 .milestones { display: flex; flex-wrap: wrap; align-items: stretch; gap: 4px; }

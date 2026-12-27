@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from 'react';
 import { asset, CloseX } from './common';
+import { inkShift } from './growthUi';
 import { hoverCard } from './hover';
 
 /** The frames of the chest are fetched and decoded when the treasure button shows up, so the first opening does not stutter. */
@@ -14,13 +15,18 @@ function preloadChest() {
   void img.decode?.().catch(() => undefined);
 }
 
+/** The number on the corner of the "Skarby" and "Magia" icons; the figures of Eagle Lake are old-style, so each number is moved to the middle of the medal. */
+export function CountMedal({ n, ...data }: { n: number; 'data-treasure-count'?: boolean; 'data-castable'?: boolean }) {
+  return <span className={`treasure-badge ${n > 9 ? 'wide' : ''}`} {...data}><span style={{ transform: `translateY(${inkShift(n).toFixed(3)}em)` }}>{n}</span></span>;
+}
+
 export function TreasureButton({ count, onClick, open = false }: { count: number; onClick: () => void; open?: boolean }) {
   useEffect(preloadChest, []);
   return (
     <button className={`treasure-btn ${open ? 'open' : ''}`} onClick={onClick} aria-label={`Skarby: ${count}`} aria-expanded={open} data-treasure-btn title="Skarby twojej frakcji: jednorazowe karty. Kliknij, żeby otworzyć skrzynię i którejś użyć.">
       <span className="treasure-icon">
         <img src={asset('ikony/mapa/treasure.webp')} alt="" width={60} height={60} />
-        {count > 0 && <span className="treasure-badge" data-treasure-count>{count}</span>}
+        {count > 0 && <CountMedal n={count} data-treasure-count />}
       </span>
     </button>
   );
