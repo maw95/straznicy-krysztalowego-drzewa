@@ -98,7 +98,7 @@ def emblem_mask(faction):
 
 def emblem(faction):
     """The golden emblem of the crest cut out of its cloth (RGBA, tight box)."""
-    if faction == 'swarm':  # the mushroom alone (28.12.2026: the ring of beetles hid the olive cloth)
+    if faction == 'swarm':  # the mushroom alone, drawn as simply as the other emblems
         return Image.open('scripts/assets/godlo_roju.webp').convert('RGBA')
     m, v = emblem_mask(faction)
     ys, xs = np.nonzero(m)
@@ -201,7 +201,7 @@ def crest_cloth(f, im):
 
 
 def swarm_crest():
-    """The crest of Roj: the old banner without the beetles, brighter olive cloth, one golden mushroom."""
+    """The crest of Roj: the old banner without the beetles, new olive cloth, one golden mushroom."""
     im = np.array(before(f'{CARDS}/crests/swarm.png'))
     h, s, v = to_hsv(im[..., :3])
     inside = np.zeros(h.shape, np.uint8)
@@ -210,13 +210,34 @@ def swarm_crest():
     zone = np.zeros(h.shape, np.uint8)
     cv2.ellipse(zone, (212, 226), (106, 124), 0, 0, 360, 1, -1)
     hole = cv2.dilate((~olive).astype(np.uint8) & zone, np.ones((5, 5), np.uint8)) & zone & inside
+    # The whole cloth is laid anew (a patch where the old emblem was would show): soft folds hanging from the two upper corners, darker along the golden border.
+    whole = inside.copy()
+    whole[78:112, 100:325] = 1  # under the rod, between the golden leaves; not the gem
+    ry, rx = np.mgrid[0:112, 0:h.shape[1]]
+    whole[:112][np.abs(rx - 212.5) < (112 - ry) * 1.35 + 4] = 0
+    w = np.maximum(olive & (v > 0.06), hole > 0).astype(np.uint8) * whole
+    w = cv2.morphologyEx(w, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8)) & (np.maximum(olive, v < 0.3) | (hole > 0)).astype(np.uint8)
+    w[330:360, 200:216] = 1
+    w[135:275, 111:315] = 1
+    for part in (0, 1):  # crumbs of the old wreath on the cloth, green glints on the gold
+        n, lab, stat, _ = cv2.connectedComponentsWithStats((w == part).astype(np.uint8), connectivity=4)
+        for i in range(1, n):
+            x, y, bw, bh, area = stat[i]
+            if area < 160 and (part or (y > 130 and x > 116 and x + bw < 312 and y + bh < 318)):
+                w[lab == i] = 1 - part
+    yy, xx = np.mgrid[0:h.shape[0], 0:h.shape[1]].astype(np.float32)
+    dx = np.abs(xx - 212.5)
+    spread = np.arctan2(108 - dx, yy - 70)  # the angle around the corner of the banner
+    folds = np.sin(spread * 15) * 0.6 + np.sin(spread * 27 + 1.3) * 0.4
+    folds *= smooth(dx, 20, 75) * (1 - smooth(yy, 250, 370) * 0.6)
+    edge = smooth(cv2.GaussianBlur(cv2.distanceTransform(w, cv2.DIST_L2, 5), (0, 0), 3), 0, 26)
+    weave = cv2.GaussianBlur(np.random.default_rng(7).normal(0, 1, h.shape).astype(np.float32), (0, 0), 0.8)
+    light = (0.5 + 0.5 * edge) * (1 + 0.24 * folds + 0.04 * weave)
+    cloth_rgb = np.clip(rgb(COLOUR['swarm'])[None, None] * 0.95 * light[..., None], 0, 1)
+    t = cv2.GaussianBlur(w.astype(np.float32), (0, 0), 0.7)[..., None]
     plain = im.copy()
-    soft = cv2.GaussianBlur(cv2.inpaint(im[..., :3].copy(), hole, 9, cv2.INPAINT_TELEA), (0, 0), 5)
-    t = cv2.GaussianBlur(hole.astype(np.float32), (0, 0), 1.5)[..., None]
-    plain[..., :3] = (soft * t + im[..., :3] * (1 - t)).astype(np.uint8)
-    w = np.maximum(olive, hole > 0).astype(np.float32) * inside
-    mid = float(np.median(to_hsv(plain[..., :3])[2][w > 0.5]))
-    out = Image.fromarray(tint(plain, cv2.GaussianBlur(w, (0, 0), 0.7), rgb(COLOUR['swarm']) * 0.92, mid, 0.55))
+    plain[..., :3] = (cloth_rgb * 255 * t + im[..., :3] * (1 - t) + 0.5).astype(np.uint8)
+    out = Image.fromarray(plain)
     e = emblem('swarm')
     k = min(186 / e.width, 200 / e.height)
     e = e.resize((round(e.width * k), round(e.height * k)), Image.LANCZOS)
