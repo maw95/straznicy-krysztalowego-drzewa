@@ -28,6 +28,7 @@ register({
   'To jest twój bohater. Kliknij podświetlone pole, żeby tam pójść. Każdy krok kosztuje punkty ruchu (po prawej), a nowe pola odkrywają się, gdy staniesz obok.': 'This is your hero. Click the highlighted hex to go there. Each step costs movement points (on the right), and new hexes are uncovered when you stand next to them.',
   'Najprostsza gra, od 5 lat: spacer po krainie, pojedynek ze strażnikiem i kryształ dla Drzewa.': 'The simplest game, from age 5: a walk through the land, a duel with a guardian and a crystal for the Tree.',
   'jak chodzi bohater po mapie': 'how the hero walks on the map',
+  'Najpierw trening „{0}”.': 'First the training "{0}".',
   'jak wygląda pojedynek: „Atakuj” i „Pas”': 'what a duel looks like: "Attack" and "Pass"',
   'Mała dolina na pierwszy spacer.': 'A small valley for a first walk.',
   'Witaj w Krainie Kryształowego Drzewa! To najprostsza wersja gry: chodzisz bohaterem po mapie, a gdy spotkasz strażnika, walczycie na zmianę, jeden na jednego.': 'Welcome to the Land of the Crystal Tree! This is the simplest version of the game: you walk the hero on the map, and when you meet a guardian you fight in turns, one on one.',

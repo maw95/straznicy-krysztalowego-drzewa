@@ -48,7 +48,7 @@ export function TrainingScreen({ onStart, onBack }: { onStart: (setup: SetupOpti
                 <span style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 2 }}>
                   <b style={{ fontSize: 20 }}>{t.title}</b>
                   <span style={{ fontSize: 15 }}>{t.tagline}</span>
-                  <span style={{ fontSize: 14, color: '#6B4A22' }}>Nauczysz się: {t.learn.join('; ')}.{before && !done.includes(before.id) ? ` Najpierw trening „${before.title}”.` : ''}</span>
+                  <span style={{ fontSize: 14, color: '#6B4A22' }}>Nauczysz się: {t.learn.map((l, i) => <span key={l}><span>{l}</span>{i < t.learn.length - 1 ? '; ' : '. '}</span>)}{before && !done.includes(before.id) ? <span>{`Najpierw trening „${before.title}”.`}</span> : null}</span>
                 </span>
               </button>
             );
