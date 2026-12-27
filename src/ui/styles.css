@@ -207,11 +207,13 @@ html[data-faction='tides'] .prim:not(.r):not(.b) { background-image: url('/asset
 }
 .medal-ring > img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
 /* A portrait of a side (round, or square in .unit-square): no rim, a glow in the side's colour spreads from its edge both outwards and into the picture.
-   `--ring` is the colour, `--s` the size of the portrait, `--mark` an extra shadow on top (the unit whose turn it is). */
-.medal-ring.hazy, .unit-square { --lc: color-mix(in srgb, var(--ring) 80%, white); --glow: calc(var(--s) * 0.126) calc(var(--s) * 0.054); }
+   `--ring` is the colour, `--s` the size of the portrait, `--mark` an extra shadow on top (the unit whose turn it is).
+   Strong on the world map, where it tells the sides apart on busy tiles; faint everywhere else (author, 28.12). */
+.medal-ring.hazy, .unit-square { --out: 60%; --in: 50%; --lc: color-mix(in srgb, var(--ring) 80%, white); --glow: calc(var(--s) * 0.126) calc(var(--s) * 0.054); }
 .medal-ring.hazy { position: relative; padding: 0; background: none; box-shadow: none; }
-.medal-ring.hazy > img, .unit-square > img { box-shadow: var(--mark, 0 0 #0000), 0 0 var(--glow) var(--lc); }
-.medal-ring.hazy::after, .unit-square::after { content: ''; position: absolute; inset: -0.5px; border-radius: 50%; pointer-events: none; box-shadow: inset 0 0 var(--glow) color-mix(in srgb, var(--lc) 95%, transparent); }
+.medal-ring.hazy > img, .unit-square > img { box-shadow: var(--mark, 0 0 #0000), 0 0 var(--glow) color-mix(in srgb, var(--lc) var(--out), transparent); }
+.medal-ring.hazy::after, .unit-square::after { content: ''; position: absolute; inset: -0.5px; border-radius: 50%; pointer-events: none; box-shadow: inset 0 0 var(--glow) color-mix(in srgb, var(--lc) var(--in), transparent); }
+.map-scroll .medal-ring.hazy { --out: 100%; --in: 95%; }
 
 .hpbar { height: 9px; border-radius: 5px; background: #0a1416; box-shadow: 0 0 0 1px #b88a35; overflow: hidden; }
 .hpbar > div { height: 100%; border-radius: 5px; }
