@@ -2,7 +2,7 @@
 // (commit hashes and Markdown marks dropped). Newest first. A new line in CHANGELOG.md needs its English here (tests/changelogEn.test.ts checks every line).
 import { register } from '../translate';
 
-// In preparation
+// 3.16.0
 register({
   "Artefakt i Boss: frakcja, która nie ma dla tych celów osobnych premii, gra teraz z premiami swojego poziomu gry, a nie z premiami z Imperium.":
     "Artefact and Boss: a faction without separate bonuses for these goals now plays with the bonuses of its own game level, not with those of the Imperium.",

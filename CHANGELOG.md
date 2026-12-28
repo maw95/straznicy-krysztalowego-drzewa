@@ -6,85 +6,87 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
-- Artefakt i Boss: frakcja, która nie ma dla tych celów osobnych premii, gra teraz z premiami swojego poziomu gry, a nie z premiami z Imperium.
-- Menu główne: liczba nowości przy Kronice stoi w okrągłym znaczku, dokładnie na jego środku. Polecany cel gry jest teraz pierwszy na liście, ma cieplejsze tło ze złotą poświatą i granatową plakietkę „Polecane” napisaną ozdobnym pismem.
-- Portrety i karty dowódców Hordy (Wódz Gniewosz, Kapitan Zgrzyt, Szaman Morok) mają teraz ciemniejsze, ogniste barwy, takie same jak bohaterowie i pomocnicy tej frakcji.
-- Miejsca przy stole (cele „Kryształy do Drzewa” i „Przetrwanie”): każda drużyna ma teraz własną ramkę z tłem i herbem w barwach wybranej frakcji, więc obie kolumny nie zlewają się już w jedną tabelę.
-- Karta Ogra Żelaznej Pięści: obrazek jest lekko oddalony i przesunięty, więc głowa ogra nie dotyka już górnej krawędzi.
-- Karty jednostek: jednostka, która i lata, i strzela (np. Ćma Pyłowa, Świetlik, Wampir), ma teraz na karcie symbol strzelca zamiast skrzydła. W bitwie trucizna i zwiększony atak mają nowe, malowane medaliony.
-- Mapa świata: znaczniki na polach mają znów kształt wycinka koła, a walkę oznacza nowa ikona mieczy. Portrety nie mają już twardych ramek: od ich brzegu na zewnątrz i do środka rozchodzi się miękka poświata w barwie frakcji, u aktywnego bohatera biała. W oknie przed walką nagroda jest większa i ma ikonę doświadczenia.
-- Okienko „Trwa tura gracza…” to teraz postrzępiony pergamin, taki jak inne okna z pergaminu, a klepsydra jest mniejsza i nie dotyka już jego krawędzi.
-- Mapa świata: znaczki obiektów w górnym rogu pól są dużo większe i czytelne, a przy kopalni, tartaku i źródle widać surowiec, który dają. Koszt ruchu stoi w okrągłym znaczku w dolnym rogu pola, a walkę oznaczają malowane miecze. Aktywny bohater ma miękką, białą poświatę, ramki portretów w barwie frakcji są rozmyte, a pole pod bohaterem nie ma już niebieskiej obwódki.
-- Okno przed walką na mapie pokazuje karty przeciwników zamiast ich nazw. Prawy przycisk myszy (na telefonie przytrzymanie palca) powiększa kartę. Przy ataku na osadę bez bohatera okno pokazuje jej garnizon.
-- Liczby przy ikonach skarbów i księgi czarów są napisane ozdobnym pismem Eagle Lake i stoją na małych medalionach w złotym pierścieniu, takim samym jak ikony, zamiast na czerwonych plakietkach.
-- Ikony skarbów i księgi czarów w rogu mapy i areny nie mają już podpisów „Skarby” i „Magia”.
-- Mapa świata: dolny pasek przypomina, co zostało w tej turze: który bohater może się jeszcze ruszyć i w których osadach stać Cię na budynek albo nową jednostkę. Gdy nic nie zostało, pasek mówi, że możesz zakończyć turę.
-- Instrukcja: poziomy złożoności mają w tabeli te same numery co w grze, od I (Spacer) do VII (Imperium).
-- Główne przyciski w menu i na ekranach przed grą („Dalej”, „Nowa gra”, „Zajmij miejsce”) są teraz granatowe zamiast zielonych. W partii nadal mają barwę Twojej frakcji.
-- Zasady i karty: „Lokacje na mapie” mają dwa brakujące pola (Artefakt i nieodkryte pole) oraz nową część „Znaczniki na polach”: herb frakcji, liczba garnizonu, kryształ bez strażnika i przygaszone miejsce. Poprawione opisy: młyn płaci raz na 3 rundy, a ze skrzyni od poziomu IV można wziąć złoto.
-- Malowana klepsydra zastąpiła starą ikonę także na przycisku „Koniec” w bitwie i w dzienniku.
-- Mapa świata: heksy przylegają do siebie i do złotej ramki mapy: zniknęły odstępy między polami, małe romby w ich rogach i pusty pasek przy ramce.
-- Panel bohatera na mapie: portret jest większy i kwadratowy, z zaokrąglonymi rogami, a obok niego stoi nazwa gracza i pod nią nazwa bohatera. Mana i ruch mają nowe, malowane ikony i liczniki „X/Y” zamiast rzędu kryształów. Numer poziomu stoi zawsze na środku tarczy, a pod paskiem doświadczenia jest tylko ikona i „X/Y”. Plecak jest większy i podpisany, a puste miejsce na buty jest tak samo ciemne jak pozostałe.
-- Telefon: przy wyborze bohatera przy stole portrety i imiona nie nachodzą już na siebie. W rankingu online przycisk „Arena 6 na 6” wygląda tak jak pozostałe.
-- Zasady i karty: w „Lokacjach na mapie” każde miejsce ma teraz cały kafelek, taki jak na mapie. Teren ma trzy wpisy: łatwy, trudny i nieprzejezdny, a mury, wieża maga i karczma zniknęły z listy, bo to nie są miejsca na mapie.
-- Mapa świata: tor rund działa jak zegar w każdej grze. Jedno okrążenie to zawsze cała gra, a cztery barwy to jej ćwiartki; tarcza, ramki na klejnoty i kreski są namalowane od nowa. Do 24 rund każda runda ma swój klejnot, w dłuższych grach są złote kreski, a cztery długie stoją tam, gdzie na zegarze 12, 3, 6 i 9. Bieżącą rundę zawsze pokazuje diament, a barwne pola zdobi roślinny ornament. Zamiast podpisu „Runda X z Y” numer rundy i limit stoją na ozdobnej tabliczce w rogu ramy.
-- Mapa świata: dolny pasek jest prostszy: zniknęły z niego cel, runda i „Tura: Gracz 1”, które powtarzały to, co widać obok, a złoto i surowce stoją teraz po lewej. Gdy ruszają się boty, pasek mówi, który. Na telefonie cel i runda zostały i mają nowe, malowane ikony.
-- Ekrany przed grą (wybór trybu, mapy, miejsc przy stole, kampania, trening, gra przez internet) mają ramki z ciemnego szkła, tak jak pierwsza strona menu: lekko prześwituje przez nie okładka.
-- Pasek przewijania wygląda teraz tak samo w każdej przeglądarce, także w Firefoksie. Nie zasłania już treści, ozdób w rogach ramek, przycisku „Skarby” ani ramki mapy świata w Kronice.
-- Zasady i karty: „Lokacje na mapie” pokazują teraz obrazki, które naprawdę widać w grze: kafelki mapy, jednostki i budynki osady zamiast starych okrągłych znaczków. Wieża maga i karczma mają osobne wpisy.
-- Opisy: Życie to teraz wszędzie symbol serca, także tam, gdzie zostawała litera „Ż” (np. „wstaje z pełnym Ż”), i w oknach, które nie pokazywały symboli: w księdze czarów i przy kamieniach milowych bohatera. Kryształowa Łuska i Kryształowa Cytadela mają czytelniejsze opisy.
-- Zasady i karty: artefakty można filtrować po miejscu (hełm, broń, zbroja, tarcza, buty) i po rzadkości, a oba filtry można łączyć.
-- Zasady i karty: zakładka „Lokacje na mapie” podaje właściwe poziomy, od których pojawiają się miejsca (np. Osada od poziomu IV, Chatka od V), i zapisuje je cyframi rzymskimi, tak jak reszta gry.
-- Wstążki z tytułami w menu i na ekranach przed grą są teraz granatowe, tak jak tło. W partii nadal mają barwę Twojej frakcji.
-- Mapa i trudność: przyciski poziomów trudności wyglądają teraz jak przyciski wielkości mapy: duże zwierzę u góry, a pod nim nazwa poziomu.
-- Zasady i karty: zakładki „Artefakty” i „Czary” pokazują wreszcie wszystko, także 29 artefaktów, 5 zestawów i 34 czary magii żywiołów. Zestawy są na górze zakładki, każdy na własnej karcie z ikonami potrzebnych części. Przy każdym czarze widać jego szkołę, a listę można filtrować po kręgu i po szkole.
-- Angielskie karty jednostek: długie opisy umiejętności mieszczą się teraz w całości na karcie, ostatnia linijka nie jest już ucięta.
-- Menu główne i ekrany przed grą mają teraz granatowe tło zamiast morskiego, które wyglądało jak barwa Bractwa Przypływu. Na pierwszej stronie menu ramka jest z ciemnego szkła: lekko prześwituje przez nią okładka.
-- Menu główne: ramka z „Nowa gra” i „Wczytaj grę” ma teraz wysokość swojej zawartości, więc na dużym ekranie nie ma w niej pustego miejsca i widać więcej okładki.
-- Karty jednostek: nazwa jednostki i nazwa jej umiejętności są teraz napisane tym samym, pogrubionym pismem Eagle Lake, a nazwy jednostek mają na wszystkich kartach jeden rozmiar.
-- Pięć poziomów trudności z nowymi nazwami: Sielanka (królik), Równy bój (wilk), Wyzwanie (niedźwiedź), Udręka (smok) i zupełnie nowe Piekło (diabeł). W Piekle komputer nie popełnia błędów, ma podwójne dochody, więcej skarbów i surowców na start i trzy artefakty, a wygrana daje dwa razy tyle punktów co na Wyzwaniu. Wersja planszowa zostaje przy nazwach z wydrukowanej instrukcji.
-- Potyczka: trudność wybierasz teraz raz, dla wszystkich komputerowych graczy, w kroku „Mapa i trudność”, a nie osobno przy każdym bocie. Przy stole widać wybrany poziom.
-- Każdy pomocnik ma teraz własny opis, tak jak bohaterowie i dowódcy. Widać go obok karty przy wyborze frakcji i w Ekspedycji, a także w Kronice.
-- Wybór frakcji: w panelu po prawej nie ma już opisu frakcji, więc jest więcej miejsca na dowódców i pomocników. Opis jest nadal pod prawym przyciskiem myszy na herbie.
-- Okładka: Złoty Smok ma obie przednie łapy na swoim miejscu i z wyraźnymi szponami, Gryf ma orle łapy z policzalnymi pazurami, dłoń Cyklopa nie jest już kanciasta, Hydra ma jedną porządną łapę i ogon zamiast zniekształconej kończyny, a ręka Goblina Szamana ma właściwą długość.
-- Okładka: poprawione dłonie i łapy. Niedźwiedź ma po pięć pazurów i normalne oczy, Złoty Smok wyraźne szpony, Wilkołak po pięć palców, dłonie Elfa Druida i Nimfy są naturalne, a Gryf nie ma już zębów.
-- Nazwy czarów i zestawów artefaktów też mają ozdobne pismo Eagle Lake: w księdze czarów, na mapie, w osadzie, w karcie bohatera i w zasadach.
-- Nazwy artefaktów, skarbów, zdolności i umiejętności bohaterów są teraz napisane ozdobnym pismem Eagle Lake, tak jak tytuły: na kartach, w skrzyni, w bitwie, w karcie bohatera, na targu i w zasadach.
-- Arena bitwy: podświetlone pola są spokojniejsze. Mają mniej zaokrąglone rogi, węższą poświatę i stonowane ramki, więc nie odciągają wzroku od jednostek.
-- Ekspedycja: wybór frakcji i bohatera wygląda teraz tak jak miejsca przy stole. Wybierasz herb, potem portret, a obok widzisz frakcję, jej pomocników oraz kartę i opis bohatera. Nad wyborem jest szlak ośmiu etapów, a wyprawa dnia ma własne miejsce z rankingiem.
-- Okładka jest teraz namalowana w jednym stylu: wszystkie postacie mają te same, widoczne pociągnięcia pędzla, trochę delikatniejsze niż na początku.
-- Areny bitew: przeszkody wszystkich frakcji dokładniej zakrywają pola, które blokują. Mury i inne przeszkody ustawione po skosie leżą teraz wzdłuż swoich pól, a niskie skały, wydmy i zaspy wypełniają całe pole.
-- Okładka: Pegaz ma dwa skrzydła, Nimfa nie trzyma już laski Elfa Druida, Gryf nie ma ciemnych kropek, a postacie Hordy są wyraźne, z porządnie namalowanymi rękami, futrem i zbroją.
-- Czternaście jednostek zajmuje teraz na polu bitwy dwa pola i jest większych: Królowa Skorpionów, Wielbłądzi Książę, Łucznik Stepowy, Centaur, Żubr Puszczański, Wół Piżmowy, Jak Lodowcowy, Turzy Zagończyk, Młody Tur, Alabastrowy Odyniec, Salamandra Popiołu, Król Burzy, Kulan Stepowy i Pędziwiatr. Nie da się ich odepchnąć, za to łatwiej je otoczyć.
-- Ekran startowy i tło menu: w szerokim oknie okładka nie ucina już od góry Złotego i Czarnego Smoka.
-- Miejsca przy stole: panel po prawej to teraz dwa okna. W górnym jest wybrana frakcja z podpisanymi portretami dowódców i pomocników, w dolnym karta i opis jednostki, którą wskażesz albo klikniesz.
-- Wybór mapy: oznaczenia wielkości (XS, S, M…) są zapisane ozdobnym pismem.
-- Poprawione obrazy kart: Nimfa ma ładniejsze dłonie, Gryf nie ma już ciemnych kropek, a Kościany Smok jest pokazany z bliska.
-- Złoty Smok, Król Jednorożców, Prastary Niedźwiedź, Elf Druid, Nimfa i Pegaz mają nowe portrety i ilustracje kart, malowane w tym samym stylu co reszta Przymierza Świtu.
-- Okna mają nowy pasek przewijania: wąski, złoty, w ciemnym rowku. Widać go od razu, także na pergaminie.
-- Miejsca przy stole: tytuł ekranu jest teraz w ramce, na wstążce i ozdobnym pismem, jak na pozostałych stronach. Na telefonie każda strona nowej gry otwiera się od góry.
-- Królestwo Umarłych ma nową barwę: prawie czarny fiolet. Zmieniły się herb, karty, kafelki, wstążki, przyciski i tło okien.
-- Miejsca przy stole: przycisk „Ułatwienia” otwiera okienko, w którym każde ułatwienie włączasz osobno: więcej życia i ruchu, podpowiedzi albo osady prowadzone przez komputer. Przydadzą się dziecku i komuś, kto dopiero poznaje grę.
-- Miejsca przy stole: portrety bohaterów są tak duże jak herby i mają podpisane imiona, a panel po prawej pokazuje dowódców, których najmiesz w karczmie.
-- Rój Puszczy ma nowy herb: ciężki, kuty ze złota grzyb w żuwaczkach wielkiego żuka, na oliwkowej tkaninie, także na kartach i kafelkach. Okna Cesarstwa są bardziej żółte, okna i kafelki Szronu dużo jaśniejsze, a Żelazny Klan ma stalowoszare klejnoty i jaśniejsze karty.
-- Nowa okładka na ekranie startowym i w tle menu: Przymierze i Horda tuż przed bitwą, między nimi Kryształowe Drzewo, a na dole trzej strażnicy. Obraz jest szeroki i jaśniejszy, więc na komputerze i na telefonie trzymanym poziomo widać wszystkie postacie.
-- Cyklop, Hydra i Gryf mają nowe portrety: są dziksi i groźniejsi. Tak samo wyglądają teraz na obrazie z wprowadzenia, gdzie Cyklop miał troje oczu, a Hydra pięć głów.
-- Kreator map: komunikaty w trakcie gry. Słowa narratora albo rozmowa postaci, jak w kampanii, pokażą się w wybranej rundzie, po wejściu bohatera na wskazane pole albo na początku lub końcu walki.
-- Kreator map: „Ustawienia pola” pozwalają wybrać, kto dokładnie pilnuje pola, jaki artefakt leży w skrzyni, jaki to skarb i jakie budynki już stoją w osadzie albo bazie. Każdej stronie ustawisz też złoto, surowce i skarby na start.
-- Kreator map: mapa może mieć trzy albo cztery bazy i gra na niej wtedy tyle frakcji. Nowa symetria „Ćwiartki” rysuje cztery części mapy naraz, a próba z botami pokazuje wyniki każdej bazy.
-- Barwy frakcji łatwiej odróżnić: Dzikie Stado jest skórzanobrązowe, Pustynne Cesarstwo jasnozłote, Żelazny Klan ma trochę ciemniejszą stal, a karty Dworu Wiecznego Szronu są jaśniejsze.
-- Miejsca przy stole: każde pole ma podpis (nazwa gracza, kto gra, poziom trudności, frakcja, bohater). W Kryształach i Przetrwaniu herby stoją po pięć w rzędzie, a losowa frakcja pod nimi.
-- Menu: tytuły kafelków (Nowa gra, Wczytaj grę, tryby, poziomy, mapy), „Twoje partie” i nagłówki wyborów są zapisane ozdobnym pismem. Na telefonie trzymanym pionowo kafelki pierwszej strony są niższe i mieszczą się w ramce.
-- Wybór frakcji: większe herby z nazwami pod spodem, a losową frakcję i losowego bohatera oznacza ozdobny złoty znak zapytania zamiast kostki. Panel po prawej pokazuje nazwę i opis frakcji, jej pomocników oraz kartę tego, kogo wskażesz.
-- Cele Kryształy do Drzewa i Przetrwanie: frakcję każdej drużyny można zostawić losowi. Cała drużyna dostaje tę samą, zawsze inną niż przeciwnicy.
-- Cel Artefakt: w potyczce można teraz grać każdą frakcją, nie tylko Przymierzem i Hordą.
-- Podgląd mapy przed scenariuszem, w potyczce i w kampanii, to teraz mapa zwiadowcy: rysunek tuszem i akwarelą na pergaminie, z legendą. Pokazuje kształt krainy, bazy, cel, rzeki z przeprawami i większe pasma skał, a im bliżej wroga, tym jest bledszy; resztę odkrywasz w grze. „Moje mapy” mają ten sam wygląd i pokazują wszystko, co na nich jest.
-- Tytuł wybranego scenariusza, w potyczce i w kampanii, jest zapisany ozdobnym pismem.
-- Ekran tytułowy: hasło jest zapisane ozdobnym pismem, przycisk Start ma granatowe tło, złotą ramę i kryształy po bokach, w barwach logo, a zbędny opis pod przyciskiem zniknął.
-- Nowa ikona gry w karcie przeglądarki i na ekranie telefonu lub komputera: sam błękitny kryształ w złotej oprawie zamiast całego logo, czytelny także w małym rozmiarze.
-- Arena: nowa siatka pól, jakby wyryta w ziemi, i spokojniejsze kolory. Zasięg ruchu to jeden stalowobłękitny obszar z miękką obwódką, wrogowie w zasięgu są rdzawi, pola rozstawienia brązowe w złotej obwódce, a cele czarów fioletowe. Pola z przeszkodami są przyciemnione zamiast żółtych ramek.
-- Mapa: drogę przebytą w tej rundzie pokazują ślady butów odciśnięte w ziemi, im starsze, tym bledsze. Widać trasy wszystkich twoich bohaterów, ślady nie znikają po bitwie ani po zmianie bohatera, a cofnięty krok znika z mapy.
-- Okienko oczekiwania na ruch przeciwnika ma nową, malowaną klepsydrę: piasek przesypuje się ziarno po ziarnie, a potem klepsydra się obraca.
+## 3.16.0 — 2026-12-28
+
+- Artefakt i Boss: frakcja, która nie ma dla tych celów osobnych premii, gra teraz z premiami swojego poziomu gry, a nie z premiami z Imperium. (`d3e8fc7a`)
+- Menu główne: liczba nowości przy Kronice stoi w okrągłym znaczku, dokładnie na jego środku. Polecany cel gry jest teraz pierwszy na liście, ma cieplejsze tło ze złotą poświatą i granatową plakietkę „Polecane” napisaną ozdobnym pismem. (`41aefa05`)
+- Portrety i karty dowódców Hordy (Wódz Gniewosz, Kapitan Zgrzyt, Szaman Morok) mają teraz ciemniejsze, ogniste barwy, takie same jak bohaterowie i pomocnicy tej frakcji. (`b174129f`)
+- Miejsca przy stole (cele „Kryształy do Drzewa” i „Przetrwanie”): każda drużyna ma teraz własną ramkę z tłem i herbem w barwach wybranej frakcji, więc obie kolumny nie zlewają się już w jedną tabelę. (`8db54d10`)
+- Karta Ogra Żelaznej Pięści: obrazek jest lekko oddalony i przesunięty, więc głowa ogra nie dotyka już górnej krawędzi. (`307dd226`)
+- Karty jednostek: jednostka, która i lata, i strzela (np. Ćma Pyłowa, Świetlik, Wampir), ma teraz na karcie symbol strzelca zamiast skrzydła. W bitwie trucizna i zwiększony atak mają nowe, malowane medaliony. (`c243e5b9`)
+- Mapa świata: znaczniki na polach mają znów kształt wycinka koła, a walkę oznacza nowa ikona mieczy. Portrety nie mają już twardych ramek: od ich brzegu na zewnątrz i do środka rozchodzi się miękka poświata w barwie frakcji, u aktywnego bohatera biała. W oknie przed walką nagroda jest większa i ma ikonę doświadczenia. (`81047e45`)
+- Okienko „Trwa tura gracza…” to teraz postrzępiony pergamin, taki jak inne okna z pergaminu, a klepsydra jest mniejsza i nie dotyka już jego krawędzi. (`6b5b4cc4`)
+- Mapa świata: znaczki obiektów w górnym rogu pól są dużo większe i czytelne, a przy kopalni, tartaku i źródle widać surowiec, który dają. Koszt ruchu stoi w okrągłym znaczku w dolnym rogu pola, a walkę oznaczają malowane miecze. Aktywny bohater ma miękką, białą poświatę, ramki portretów w barwie frakcji są rozmyte, a pole pod bohaterem nie ma już niebieskiej obwódki. (`beee7bc2`)
+- Okno przed walką na mapie pokazuje karty przeciwników zamiast ich nazw. Prawy przycisk myszy (na telefonie przytrzymanie palca) powiększa kartę. Przy ataku na osadę bez bohatera okno pokazuje jej garnizon. (`f204793a`)
+- Liczby przy ikonach skarbów i księgi czarów są napisane ozdobnym pismem Eagle Lake i stoją na małych medalionach w złotym pierścieniu, takim samym jak ikony, zamiast na czerwonych plakietkach. (`34e8e00e`)
+- Ikony skarbów i księgi czarów w rogu mapy i areny nie mają już podpisów „Skarby” i „Magia”. (`c0703a20`)
+- Mapa świata: dolny pasek przypomina, co zostało w tej turze: który bohater może się jeszcze ruszyć i w których osadach stać Cię na budynek albo nową jednostkę. Gdy nic nie zostało, pasek mówi, że możesz zakończyć turę. (`ecd71a2b`)
+- Instrukcja: poziomy złożoności mają w tabeli te same numery co w grze, od I (Spacer) do VII (Imperium). (`d177a078`)
+- Główne przyciski w menu i na ekranach przed grą („Dalej”, „Nowa gra”, „Zajmij miejsce”) są teraz granatowe zamiast zielonych. W partii nadal mają barwę Twojej frakcji. (`3b9bec3b`)
+- Zasady i karty: „Lokacje na mapie” mają dwa brakujące pola (Artefakt i nieodkryte pole) oraz nową część „Znaczniki na polach”: herb frakcji, liczba garnizonu, kryształ bez strażnika i przygaszone miejsce. Poprawione opisy: młyn płaci raz na 3 rundy, a ze skrzyni od poziomu IV można wziąć złoto. (`7e832edd`)
+- Malowana klepsydra zastąpiła starą ikonę także na przycisku „Koniec” w bitwie i w dzienniku. (`21c2fc58`)
+- Mapa świata: heksy przylegają do siebie i do złotej ramki mapy: zniknęły odstępy między polami, małe romby w ich rogach i pusty pasek przy ramce. (`eec2b718`)
+- Panel bohatera na mapie: portret jest większy i kwadratowy, z zaokrąglonymi rogami, a obok niego stoi nazwa gracza i pod nią nazwa bohatera. Mana i ruch mają nowe, malowane ikony i liczniki „X/Y” zamiast rzędu kryształów. Numer poziomu stoi zawsze na środku tarczy, a pod paskiem doświadczenia jest tylko ikona i „X/Y”. Plecak jest większy i podpisany, a puste miejsce na buty jest tak samo ciemne jak pozostałe. (`eec2b718`)
+- Telefon: przy wyborze bohatera przy stole portrety i imiona nie nachodzą już na siebie. W rankingu online przycisk „Arena 6 na 6” wygląda tak jak pozostałe. (`454aa62a`)
+- Zasady i karty: w „Lokacjach na mapie” każde miejsce ma teraz cały kafelek, taki jak na mapie. Teren ma trzy wpisy: łatwy, trudny i nieprzejezdny, a mury, wieża maga i karczma zniknęły z listy, bo to nie są miejsca na mapie. (`a8a08bde`)
+- Mapa świata: tor rund działa jak zegar w każdej grze. Jedno okrążenie to zawsze cała gra, a cztery barwy to jej ćwiartki; tarcza, ramki na klejnoty i kreski są namalowane od nowa. Do 24 rund każda runda ma swój klejnot, w dłuższych grach są złote kreski, a cztery długie stoją tam, gdzie na zegarze 12, 3, 6 i 9. Bieżącą rundę zawsze pokazuje diament, a barwne pola zdobi roślinny ornament. Zamiast podpisu „Runda X z Y” numer rundy i limit stoją na ozdobnej tabliczce w rogu ramy. (`c6e4af75`)
+- Mapa świata: dolny pasek jest prostszy: zniknęły z niego cel, runda i „Tura: Gracz 1”, które powtarzały to, co widać obok, a złoto i surowce stoją teraz po lewej. Gdy ruszają się boty, pasek mówi, który. Na telefonie cel i runda zostały i mają nowe, malowane ikony. (`ff9d74a1`)
+- Ekrany przed grą (wybór trybu, mapy, miejsc przy stole, kampania, trening, gra przez internet) mają ramki z ciemnego szkła, tak jak pierwsza strona menu: lekko prześwituje przez nie okładka. (`b32e40a3`)
+- Pasek przewijania wygląda teraz tak samo w każdej przeglądarce, także w Firefoksie. Nie zasłania już treści, ozdób w rogach ramek, przycisku „Skarby” ani ramki mapy świata w Kronice. (`33e85277`)
+- Zasady i karty: „Lokacje na mapie” pokazują teraz obrazki, które naprawdę widać w grze: kafelki mapy, jednostki i budynki osady zamiast starych okrągłych znaczków. Wieża maga i karczma mają osobne wpisy. (`b7d679fe`)
+- Opisy: Życie to teraz wszędzie symbol serca, także tam, gdzie zostawała litera „Ż” (np. „wstaje z pełnym Ż”), i w oknach, które nie pokazywały symboli: w księdze czarów i przy kamieniach milowych bohatera. Kryształowa Łuska i Kryształowa Cytadela mają czytelniejsze opisy. (`07a0061e`)
+- Zasady i karty: artefakty można filtrować po miejscu (hełm, broń, zbroja, tarcza, buty) i po rzadkości, a oba filtry można łączyć. (`d66648ca`)
+- Zasady i karty: zakładka „Lokacje na mapie” podaje właściwe poziomy, od których pojawiają się miejsca (np. Osada od poziomu IV, Chatka od V), i zapisuje je cyframi rzymskimi, tak jak reszta gry. (`41bb1331`)
+- Wstążki z tytułami w menu i na ekranach przed grą są teraz granatowe, tak jak tło. W partii nadal mają barwę Twojej frakcji. (`802c9580`)
+- Mapa i trudność: przyciski poziomów trudności wyglądają teraz jak przyciski wielkości mapy: duże zwierzę u góry, a pod nim nazwa poziomu. (`057284bf`)
+- Zasady i karty: zakładki „Artefakty” i „Czary” pokazują wreszcie wszystko, także 29 artefaktów, 5 zestawów i 34 czary magii żywiołów. Zestawy są na górze zakładki, każdy na własnej karcie z ikonami potrzebnych części. Przy każdym czarze widać jego szkołę, a listę można filtrować po kręgu i po szkole. (`c1808840`)
+- Angielskie karty jednostek: długie opisy umiejętności mieszczą się teraz w całości na karcie, ostatnia linijka nie jest już ucięta. (`de18cef6`)
+- Menu główne i ekrany przed grą mają teraz granatowe tło zamiast morskiego, które wyglądało jak barwa Bractwa Przypływu. Na pierwszej stronie menu ramka jest z ciemnego szkła: lekko prześwituje przez nią okładka. (`7cf657d7`)
+- Menu główne: ramka z „Nowa gra” i „Wczytaj grę” ma teraz wysokość swojej zawartości, więc na dużym ekranie nie ma w niej pustego miejsca i widać więcej okładki. (`b3a91256`)
+- Karty jednostek: nazwa jednostki i nazwa jej umiejętności są teraz napisane tym samym, pogrubionym pismem Eagle Lake, a nazwy jednostek mają na wszystkich kartach jeden rozmiar. (`4c406611`)
+- Pięć poziomów trudności z nowymi nazwami: Sielanka (królik), Równy bój (wilk), Wyzwanie (niedźwiedź), Udręka (smok) i zupełnie nowe Piekło (diabeł). W Piekle komputer nie popełnia błędów, ma podwójne dochody, więcej skarbów i surowców na start i trzy artefakty, a wygrana daje dwa razy tyle punktów co na Wyzwaniu. Wersja planszowa zostaje przy nazwach z wydrukowanej instrukcji. (`e3bc51d9`)
+- Potyczka: trudność wybierasz teraz raz, dla wszystkich komputerowych graczy, w kroku „Mapa i trudność”, a nie osobno przy każdym bocie. Przy stole widać wybrany poziom. (`e3bc51d9`)
+- Każdy pomocnik ma teraz własny opis, tak jak bohaterowie i dowódcy. Widać go obok karty przy wyborze frakcji i w Ekspedycji, a także w Kronice. (`63790d41`)
+- Wybór frakcji: w panelu po prawej nie ma już opisu frakcji, więc jest więcej miejsca na dowódców i pomocników. Opis jest nadal pod prawym przyciskiem myszy na herbie. (`5faaac90`)
+- Okładka: Złoty Smok ma obie przednie łapy na swoim miejscu i z wyraźnymi szponami, Gryf ma orle łapy z policzalnymi pazurami, dłoń Cyklopa nie jest już kanciasta, Hydra ma jedną porządną łapę i ogon zamiast zniekształconej kończyny, a ręka Goblina Szamana ma właściwą długość. (`27d4e3fc`)
+- Okładka: poprawione dłonie i łapy. Niedźwiedź ma po pięć pazurów i normalne oczy, Złoty Smok wyraźne szpony, Wilkołak po pięć palców, dłonie Elfa Druida i Nimfy są naturalne, a Gryf nie ma już zębów. (`e7fa8932`)
+- Nazwy czarów i zestawów artefaktów też mają ozdobne pismo Eagle Lake: w księdze czarów, na mapie, w osadzie, w karcie bohatera i w zasadach. (`8f269e31`)
+- Nazwy artefaktów, skarbów, zdolności i umiejętności bohaterów są teraz napisane ozdobnym pismem Eagle Lake, tak jak tytuły: na kartach, w skrzyni, w bitwie, w karcie bohatera, na targu i w zasadach. (`2610d5e9`)
+- Arena bitwy: podświetlone pola są spokojniejsze. Mają mniej zaokrąglone rogi, węższą poświatę i stonowane ramki, więc nie odciągają wzroku od jednostek. (`7796c6af`)
+- Ekspedycja: wybór frakcji i bohatera wygląda teraz tak jak miejsca przy stole. Wybierasz herb, potem portret, a obok widzisz frakcję, jej pomocników oraz kartę i opis bohatera. Nad wyborem jest szlak ośmiu etapów, a wyprawa dnia ma własne miejsce z rankingiem. (`ce42ef2c`)
+- Okładka jest teraz namalowana w jednym stylu: wszystkie postacie mają te same, widoczne pociągnięcia pędzla, trochę delikatniejsze niż na początku. (`ea8147cc`)
+- Areny bitew: przeszkody wszystkich frakcji dokładniej zakrywają pola, które blokują. Mury i inne przeszkody ustawione po skosie leżą teraz wzdłuż swoich pól, a niskie skały, wydmy i zaspy wypełniają całe pole. (`dc6ebcca`)
+- Okładka: Pegaz ma dwa skrzydła, Nimfa nie trzyma już laski Elfa Druida, Gryf nie ma ciemnych kropek, a postacie Hordy są wyraźne, z porządnie namalowanymi rękami, futrem i zbroją. (`b7a50102`)
+- Czternaście jednostek zajmuje teraz na polu bitwy dwa pola i jest większych: Królowa Skorpionów, Wielbłądzi Książę, Łucznik Stepowy, Centaur, Żubr Puszczański, Wół Piżmowy, Jak Lodowcowy, Turzy Zagończyk, Młody Tur, Alabastrowy Odyniec, Salamandra Popiołu, Król Burzy, Kulan Stepowy i Pędziwiatr. Nie da się ich odepchnąć, za to łatwiej je otoczyć. (`881f32c6`)
+- Ekran startowy i tło menu: w szerokim oknie okładka nie ucina już od góry Złotego i Czarnego Smoka. (`f30ec12f`)
+- Miejsca przy stole: panel po prawej to teraz dwa okna. W górnym jest wybrana frakcja z podpisanymi portretami dowódców i pomocników, w dolnym karta i opis jednostki, którą wskażesz albo klikniesz. (`c5c18e5a`)
+- Wybór mapy: oznaczenia wielkości (XS, S, M…) są zapisane ozdobnym pismem. (`3bd5b729`)
+- Poprawione obrazy kart: Nimfa ma ładniejsze dłonie, Gryf nie ma już ciemnych kropek, a Kościany Smok jest pokazany z bliska. (`c718c789`)
+- Złoty Smok, Król Jednorożców, Prastary Niedźwiedź, Elf Druid, Nimfa i Pegaz mają nowe portrety i ilustracje kart, malowane w tym samym stylu co reszta Przymierza Świtu. (`2077f07a`)
+- Okna mają nowy pasek przewijania: wąski, złoty, w ciemnym rowku. Widać go od razu, także na pergaminie. (`33e85277`)
+- Miejsca przy stole: tytuł ekranu jest teraz w ramce, na wstążce i ozdobnym pismem, jak na pozostałych stronach. Na telefonie każda strona nowej gry otwiera się od góry. (`e80fac39`)
+- Królestwo Umarłych ma nową barwę: prawie czarny fiolet. Zmieniły się herb, karty, kafelki, wstążki, przyciski i tło okien. (`f6eac3c2`)
+- Miejsca przy stole: przycisk „Ułatwienia” otwiera okienko, w którym każde ułatwienie włączasz osobno: więcej życia i ruchu, podpowiedzi albo osady prowadzone przez komputer. Przydadzą się dziecku i komuś, kto dopiero poznaje grę. (`1f805869`)
+- Miejsca przy stole: portrety bohaterów są tak duże jak herby i mają podpisane imiona, a panel po prawej pokazuje dowódców, których najmiesz w karczmie. (`1f805869`)
+- Rój Puszczy ma nowy herb: ciężki, kuty ze złota grzyb w żuwaczkach wielkiego żuka, na oliwkowej tkaninie, także na kartach i kafelkach. Okna Cesarstwa są bardziej żółte, okna i kafelki Szronu dużo jaśniejsze, a Żelazny Klan ma stalowoszare klejnoty i jaśniejsze karty. (`e4f79f14`)
+- Nowa okładka na ekranie startowym i w tle menu: Przymierze i Horda tuż przed bitwą, między nimi Kryształowe Drzewo, a na dole trzej strażnicy. Obraz jest szeroki i jaśniejszy, więc na komputerze i na telefonie trzymanym poziomo widać wszystkie postacie. (`80055c26`)
+- Cyklop, Hydra i Gryf mają nowe portrety: są dziksi i groźniejsi. Tak samo wyglądają teraz na obrazie z wprowadzenia, gdzie Cyklop miał troje oczu, a Hydra pięć głów. (`80055c26`)
+- Kreator map: komunikaty w trakcie gry. Słowa narratora albo rozmowa postaci, jak w kampanii, pokażą się w wybranej rundzie, po wejściu bohatera na wskazane pole albo na początku lub końcu walki. (`7f0a1292`)
+- Kreator map: „Ustawienia pola” pozwalają wybrać, kto dokładnie pilnuje pola, jaki artefakt leży w skrzyni, jaki to skarb i jakie budynki już stoją w osadzie albo bazie. Każdej stronie ustawisz też złoto, surowce i skarby na start. (`3b5e271c`)
+- Kreator map: mapa może mieć trzy albo cztery bazy i gra na niej wtedy tyle frakcji. Nowa symetria „Ćwiartki” rysuje cztery części mapy naraz, a próba z botami pokazuje wyniki każdej bazy. (`fb974c50`)
+- Barwy frakcji łatwiej odróżnić: Dzikie Stado jest skórzanobrązowe, Pustynne Cesarstwo jasnozłote, Żelazny Klan ma trochę ciemniejszą stal, a karty Dworu Wiecznego Szronu są jaśniejsze. (`18311df7`)
+- Miejsca przy stole: każde pole ma podpis (nazwa gracza, kto gra, poziom trudności, frakcja, bohater). W Kryształach i Przetrwaniu herby stoją po pięć w rzędzie, a losowa frakcja pod nimi. (`1f805869`)
+- Menu: tytuły kafelków (Nowa gra, Wczytaj grę, tryby, poziomy, mapy), „Twoje partie” i nagłówki wyborów są zapisane ozdobnym pismem. Na telefonie trzymanym pionowo kafelki pierwszej strony są niższe i mieszczą się w ramce. (`e6b1c6a3`)
+- Wybór frakcji: większe herby z nazwami pod spodem, a losową frakcję i losowego bohatera oznacza ozdobny złoty znak zapytania zamiast kostki. Panel po prawej pokazuje nazwę i opis frakcji, jej pomocników oraz kartę tego, kogo wskażesz. (`1f805869`)
+- Cele Kryształy do Drzewa i Przetrwanie: frakcję każdej drużyny można zostawić losowi. Cała drużyna dostaje tę samą, zawsze inną niż przeciwnicy. (`e872b389`)
+- Cel Artefakt: w potyczce można teraz grać każdą frakcją, nie tylko Przymierzem i Hordą. (`fd4a9c0f`)
+- Podgląd mapy przed scenariuszem, w potyczce i w kampanii, to teraz mapa zwiadowcy: rysunek tuszem i akwarelą na pergaminie, z legendą. Pokazuje kształt krainy, bazy, cel, rzeki z przeprawami i większe pasma skał, a im bliżej wroga, tym jest bledszy; resztę odkrywasz w grze. „Moje mapy” mają ten sam wygląd i pokazują wszystko, co na nich jest. (`d8c24642`)
+- Tytuł wybranego scenariusza, w potyczce i w kampanii, jest zapisany ozdobnym pismem. (`b2b79166`)
+- Ekran tytułowy: hasło jest zapisane ozdobnym pismem, przycisk Start ma granatowe tło, złotą ramę i kryształy po bokach, w barwach logo, a zbędny opis pod przyciskiem zniknął. (`7fb8ba3c`)
+- Nowa ikona gry w karcie przeglądarki i na ekranie telefonu lub komputera: sam błękitny kryształ w złotej oprawie zamiast całego logo, czytelny także w małym rozmiarze. (`9ab7edcc`)
+- Arena: nowa siatka pól, jakby wyryta w ziemi, i spokojniejsze kolory. Zasięg ruchu to jeden stalowobłękitny obszar z miękką obwódką, wrogowie w zasięgu są rdzawi, pola rozstawienia brązowe w złotej obwódce, a cele czarów fioletowe. Pola z przeszkodami są przyciemnione zamiast żółtych ramek. (`e70fa16e`)
+- Mapa: drogę przebytą w tej rundzie pokazują ślady butów odciśnięte w ziemi, im starsze, tym bledsze. Widać trasy wszystkich twoich bohaterów, ślady nie znikają po bitwie ani po zmianie bohatera, a cofnięty krok znika z mapy. (`e70fa16e`)
+- Okienko oczekiwania na ruch przeciwnika ma nową, malowaną klepsydrę: piasek przesypuje się ziarno po ziarnie, a potem klepsydra się obraca. (`cccbca2d`)
 
 ## 3.15.0 — 2026-12-27
 
