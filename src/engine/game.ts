@@ -115,7 +115,8 @@ export const bonusTier = (state: GameState, faction: TeamId): string | undefined
   if (goal === 'boss' || goal === 'artifact') {
     // A goal's own entry ("<level>:<goal>") comes before the level's.
     const key = TIER_BONUS_DUEL[`${tier}:${goal}`] ? `${tier}:${goal}` : TIER_BONUS_DUEL[tier] ? tier : null;
-    if (key) return TIER_BONUS_DUEL[key][race] ? `duel:${key}` : undefined;
+    // A faction without an entry there plays with the level's own bonus, not with the Imperium's (since 27.12.2026 every faction plays these goals).
+    if (key && TIER_BONUS_DUEL[key][race]) return `duel:${key}`;
   }
   return TIER_BONUS[tier]?.[race] ? tier : undefined;
 };
