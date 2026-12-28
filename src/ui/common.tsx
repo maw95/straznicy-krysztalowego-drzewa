@@ -142,7 +142,9 @@ export function useMedia(query: string): boolean {
 
 const TILE_FRAME_DEFS =
   '<linearGradient id="tileFrameGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffefb4"/><stop offset="0.3" stop-color="#d9a640"/><stop offset="0.62" stop-color="#83580f"/><stop offset="1" stop-color="#e6c26a"/></linearGradient>' +
-  '<linearGradient id="tileFrameChosen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2fcff"/><stop offset="0.4" stop-color="#9ee4ff"/><stop offset="1" stop-color="#5fb4ee"/></linearGradient>';
+  '<linearGradient id="hexMarkGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe88f"/><stop offset="0.35" stop-color="#f7b733"/><stop offset="0.7" stop-color="#c97a14"/><stop offset="1" stop-color="#ffd257"/></linearGradient>' +
+  '<radialGradient id="hexMarkSun"><stop offset="0.6" stop-color="#ffb52e" stop-opacity="0"/><stop offset="0.85" stop-color="#ffb52e" stop-opacity="0.4"/><stop offset="1" stop-color="#ffd05a" stop-opacity="0.9"/></radialGradient>' +
+  '<radialGradient id="hexMarkMagic"><stop offset="0.2" stop-color="#7a35d8" stop-opacity="0.12"/><stop offset="0.7" stop-color="#8a3df0" stop-opacity="0.42"/><stop offset="1" stop-color="#cf9bff" stop-opacity="0.9"/></radialGradient>';
 
 export function SvgDefs() {
   return (
@@ -221,20 +223,43 @@ const hexPoints = (inset: number) => Array.from({ length: 6 }, (_, i) => {
 });
 const HEX_SHADE = hexPoints(2).join(' ');
 const HEX_OUTER = hexPoints(0.5).join(' ');
-const HEX_CHOSEN = hexPoints(1.3).join(' ');
 const HEX_INNER = hexPoints(2.7).join(' ');
 
-/** The frame of a map tile: a thin double line of gold on the very edge, so that the lines of two neighbours join into one; light blue when the tile is chosen. */
-export const TileFrame = memo(function TileFrame({ chosen }: { chosen: boolean }) {
-  const line = chosen ? 'url(#tileFrameChosen)' : 'url(#tileFrameGold)';
+/** The frame of a map tile: a thin double line of gold on the very edge, so that the lines of two neighbours join into one. */
+export const TileFrame = memo(function TileFrame() {
   return (
-    <svg className="tile-frame" viewBox="0 0 100 115.47" aria-hidden="true" data-tile-frame={chosen ? 'chosen' : ''}>
+    <svg className="tile-frame" viewBox="0 0 100 115.47" aria-hidden="true">
       <polygon points={HEX_SHADE} stroke="#000" strokeWidth="4" opacity="0.28" />
-      <polygon points={chosen ? HEX_CHOSEN : HEX_OUTER} stroke={line} strokeWidth={chosen ? 2.6 : 1.1} />
-      <polygon points={HEX_INNER} stroke={line} strokeWidth={chosen ? 1 : 0.5} opacity={chosen ? 1 : 0.75} />
+      <polygon points={HEX_OUTER} stroke="url(#tileFrameGold)" strokeWidth="1.1" />
+      <polygon points={HEX_INNER} stroke="url(#tileFrameGold)" strokeWidth="0.5" opacity="0.75" />
     </svg>
   );
 });
+
+const MARK_EDGE = hexPoints(2.6);
+const MARK_LINE = MARK_EDGE.join(' ');
+/** The corners of a marked tile: a bracket along both sides of each corner. */
+const MARK_CORNERS = MARK_EDGE.map(([x, y], i) => {
+  const towards = (n: number) => [0, 1].map((a) => (MARK_EDGE[i][a] + (MARK_EDGE[(i + n) % 6][a] - MARK_EDGE[i][a]) * 0.2).toFixed(2)).join(' ');
+  return `M${towards(5)}L${x} ${y}L${towards(1)}`;
+}).join('');
+
+/**
+ * A tile marked in gold with a soft light inside: `show` (a settlement picked on the list, a sunny flash), `pick` (chosen for the Magic Map, violet)
+ * and `cursor` (the arrows stand here: golden corners only, so the tile stays readable).
+ */
+export function HexMark({ kind, ...rest }: { kind: 'show' | 'pick' | 'cursor' } & Record<`data-${string}`, string>) {
+  return (
+    <svg className={`tile-frame hex-mark ${kind}`} viewBox="0 0 100 115.47" aria-hidden="true" data-hex-mark={kind} {...rest}>
+      <polygon className="light" points={HEX_OUTER} style={{ fill: kind === 'pick' ? 'url(#hexMarkMagic)' : 'url(#hexMarkSun)' }} />
+      {kind !== 'cursor' && <polygon points={MARK_LINE} stroke="#2a1604" strokeWidth="3" opacity="0.7" />}
+      {kind !== 'cursor' && <polygon points={MARK_LINE} stroke="url(#hexMarkGold)" strokeWidth="1.5" />}
+      <path d={MARK_CORNERS} stroke="#2a1604" strokeWidth="4.4" opacity="0.8" />
+      <path d={MARK_CORNERS} stroke="url(#hexMarkGold)" strokeWidth="2.4" />
+      {MARK_EDGE.map(([x, y]) => <path key={`${x},${y}`} className="stud" d={`M${x} ${y - 3.4}L${x + 2.6} ${y}L${x} ${y + 3.4}L${x - 2.6} ${y}Z`} />)}
+    </svg>
+  );
+}
 
 /** Open dialogs, newest last: Enter belongs to the one on top. */
 const openModals: object[] = [];

@@ -2177,7 +2177,6 @@ html[lang='en'] .lore-quote::before { content: '“'; }
 }
 
 /* The keyboard's cursor on the map: a bright rim of the hex. */
-.key-cursor { position: absolute; inset: 0; z-index: 5; pointer-events: none; background: #FFF6DC; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%, 50% 0, 50% 5%, 4.5% 27.5%, 4.5% 72.5%, 50% 95%, 95.5% 72.5%, 95.5% 27.5%, 50% 5%); }
 .play-again { align-self: center; padding: 10px 26px; font-size: 19px; display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; justify-content: center; }
 .play-again small { font-size: 15px; font-weight: 600; opacity: 0.8; }
 

@@ -1,10 +1,10 @@
-// The world map in the goal Artefakt: a clicked hex gets no outline (the settlement picked on the list flashes one), and the Artifact is a crown, on the map and in a hero's hands.
+// The world map in the goal Artefakt: a clicked hex gets no mark (the settlement picked on the list flashes, the arrows have a golden cursor), and the Artifact is a crown, on the map and in a hero's hands.
 // -> .tmp/pole-klik*.png. Usage: npx tsx scripts/browser/pole-klik.ts
 import { openGame } from './game';
 
 const game = await openGame('steps=0&mode=pvp&seed=3&objective=artifact&kingdom=1&reveal=1', { view: 'desktop', scale: 1 });
 const p = game.page;
-const framed = () => p.locator('[data-tile-frame="chosen"]').count();
+const framed = () => p.locator('[data-hex-mark]').count();
 try {
   p.setDefaultTimeout(5000);
   await p.locator('[data-handoff] button').first().click();
@@ -25,10 +25,17 @@ try {
   const row = p.locator('[data-settlement-link]').first();
   if (await row.count()) {
     await row.click();
-    console.log('outlines after the list:', await framed());
+    await p.waitForTimeout(500);
+    console.log('marks after the list:', await framed());
+    await p.screenshot({ path: '.tmp/pole-klik-lista.png' });
     await p.waitForTimeout(2200);
     console.log('outlines 2 s later:', await framed());
   } else console.log('no settlement on the list');
+  await p.keyboard.press('ArrowRight');
+  await p.keyboard.press('ArrowRight');
+  await p.waitForTimeout(300);
+  console.log('marks with the arrows:', await framed());
+  await p.screenshot({ path: '.tmp/pole-klik-kursor.png' });
   console.log('errors', game.errors);
 } finally {
   await game.close();

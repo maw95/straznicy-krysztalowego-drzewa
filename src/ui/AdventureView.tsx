@@ -34,7 +34,7 @@ import { HutPanel } from './HutPanel';
 import { questPlaces } from '../engine/quests';
 import { RoundTrack } from './RoundTrack';
 import { roundWarning, roundExplained } from './roundWarning';
-import { asset, COMPACT_QUERY, SIDEWAYS_QUERY, FACTION_RING, Frame, landPicture, Medal, Modal, Portrait, Ribbon, SIDE_RING, SquarePortrait, tileImage, useMedia, TileFrame, GameButton } from './common';
+import { asset, COMPACT_QUERY, SIDEWAYS_QUERY, FACTION_RING, Frame, landPicture, Medal, Modal, Portrait, Ribbon, SIDE_RING, SquarePortrait, tileImage, useMedia, TileFrame, HexMark, GameButton } from './common';
 import { ControlFlag, CostTag, CrystalSign, OwnerBanner, placeOwner, placeTitle, showsCrystal, TileDetails, TileStrip, tileArt, tileName, typeBadge, TypeTag } from './mapTileInfo';
 import { StatText } from './markers';
 
@@ -401,8 +401,6 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
               {tiles.map((t) => {
                 const p = pos(t);
                 const r = reach.get(t.key);
-                // A click leaves no outline (author 28.12): only the settlement just picked on the list flashes one, and the hexes marked for a Magic Map keep theirs.
-                const shown = flash === t.key;
                 const onPath = preview?.includes(t.key);
                 const crystal = t.revealed ? Object.values(state.crystals).find((c) => c.at === t.key) : undefined;
                 const picked = mapPicks?.picks.includes(t.key);
@@ -437,7 +435,11 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
                       {!t.revealed && <div className="fog" style={{ opacity: 0.18, animationDelay: `${-((t.row * 7 + t.col * 13) % 60)}s` }} />}
                       {(r || onPath) && <div style={{ position: 'absolute', inset: 0, background: onPath ? 'rgba(158,228,255,0.35)' : 'rgba(158,228,255,0.18)', boxShadow: 'inset 0 0 18px rgba(158,228,255,0.7)' }} />}
                     </div>
-                    <TileFrame chosen={Boolean(picked || shown)} />
+                    <TileFrame />
+                    {/* A click leaves no mark (author 28.12): only a settlement just picked on the list flashes, and the hexes chosen for a Magic Map stay lit. */}
+                    {picked && <HexMark kind="pick" />}
+                    {picked && <img src={asset('ikony/przyciski/mapa.webp')} alt="" className="hex-mark-sign" style={{ width: W * 0.4, height: W * 0.4 }} />}
+                    {flash === t.key && <HexMark kind="show" />}
                     {t.tree && (
                       <>
                         <div className="tree-glow" style={{ ['--glow' as string]: 0.35 + (0.65 * state.factions.dawn.delivered) / state.crystalsNeeded } as React.CSSProperties} />
@@ -453,7 +455,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
                       </div>
                     )}
                     {questTargets.has(t.key) && <div className="hint-ring" data-quest-target={t.key} style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 5 }} />}
-                    {keyHex === t.key && <div className="key-cursor" data-key-cursor={t.key} />}
+                    {keyHex === t.key && <HexMark kind="cursor" data-key-cursor={t.key} />}
                     {hintHex === t.key && <div className="hint-ring" data-hint="hex" style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 5 }} />}
                     {t.revealed && t.site && !t.site.used && isFind(t.site.kind) && (
                       <img src={asset(`ikony/mapa/${t.site.kind}.webp`)} alt="" data-find={t.site.kind} style={{ position: 'absolute', left: W * 0.29, top: H * 0.34, width: W * 0.42, height: W * 0.42, pointerEvents: 'none', filter: 'drop-shadow(0 3px 3px rgba(0, 0, 0, 0.55))' }} />

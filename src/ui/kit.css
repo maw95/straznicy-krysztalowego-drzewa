@@ -115,3 +115,14 @@ button.skill-card:hover, button.skill-card:focus-visible { box-shadow: none; out
 /* ---- the frame of a map tile (`TileFrame`) */
 .tile-frame { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .tile-frame > polygon { fill: none; stroke-linejoin: round; }
+.hex-mark { z-index: 5; }
+.hex-mark > path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.hex-mark > .stud { fill: #FFE9A0; stroke: #5A3208; stroke-width: 0.9; }
+.hex-mark.pick > .stud { fill: #D9A8FF; stroke: #3A1266; }
+.hex-mark.cursor > .light { opacity: 0.6; }
+.hex-mark:not(.pick) > .light { animation: hex-mark-light 1.2s ease-in-out infinite; }
+.hex-mark.show { animation: hex-mark-show 1.8s ease-out both; }
+.hex-mark-sign { position: absolute; left: 50%; top: 50%; z-index: 5; transform: translate(-50%, -50%); pointer-events: none; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 6px rgba(207, 155, 255, 0.9)); }
+@keyframes hex-mark-light { 50% { opacity: 1; } }
+@keyframes hex-mark-show { 0% { opacity: 0; } 12%, 65% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .hex-mark, .hex-mark > .light { animation: none !important; } }

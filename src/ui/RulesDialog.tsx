@@ -131,7 +131,7 @@ function PlaceTile({ picture }: { picture: string }) {
   return (
     <div className="rules-place-tile">
       <img className={`hex-clip ${on === 'used' ? 'dim' : ''}`} src={asset(`tiles/${tile}.jpg`)} alt="" />
-      <TileFrame chosen={false} />
+      <TileFrame />
       {on === 'crystal' ? <span className="on crystal"><Medal fill="mBlue" glyph="gCrystal" size={36} /></span>
         : on === 'used' ? <span className="on used"><img src={asset('ikony/mapa/mlyn.webp')} alt="" /></span>
         : /^\d+$/.test(on ?? '') ? <span className="on count">{on}</span>
