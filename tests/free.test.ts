@@ -406,6 +406,7 @@ describe('Oznaczenie, Ukryty, rany, łup', () => {
     const done = applyAction(turn(s, 'ancientBear'), { type: 'battleMove', to: at(s, 'raccoonDogSpy').pos! });
     expect(at(done, 'raccoonDogSpy').status.veiled).toBeUndefined();
     expect(at(done, 'ancientBear').pos).toBe(at(s, 'ancientBear').pos);
+    expect(done.battle!.activation?.unitId).not.toBe('ancientBear');
   });
 
   it('a large unit whose tail would lie on a veiled enemy uncovers it and does not move', () => {
@@ -439,10 +440,12 @@ describe('Oznaczenie, Ukryty, rany, łup', () => {
     const dug = applyAction(s, { type: 'battleTeleport', to: at(s, 'raccoonDogSpy').pos! });
     expect(at(dug, 'raccoonDogSpy').status.veiled).toBeUndefined();
     expect(at(dug, 'bronzeMole').pos).toBe(at(s, 'bronzeMole').pos);
+    expect(dug.battle!.activation?.unitId).not.toBe('bronzeMole');
     s.battle!.activation!.hop = 3;
     const hopped = applyAction(s, { type: 'battleHop', to: at(s, 'raccoonDogSpy').pos! });
     expect(at(hopped, 'raccoonDogSpy').status.veiled).toBeUndefined();
     expect(at(hopped, 'bronzeMole').pos).toBe(at(s, 'bronzeMole').pos);
+    expect(hopped.battle!.activation?.unitId).not.toBe('bronzeMole');
   });
 
   it('Furia Ran: +1 A for every few missing Życie, at most +3', () => {

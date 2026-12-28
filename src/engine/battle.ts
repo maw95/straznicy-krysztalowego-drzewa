@@ -1484,18 +1484,25 @@ function recordRoll(state: GameState, att: BattleUnit, victim: BattleUnit, attac
 
 // ---------------------------------------------------------------- actions
 
-/** Ukryty: a unit that makes for the cell of a veiled enemy (it cannot see it) finds it there: the enemy is uncovered, and the move does not happen. */
+/** Ukryty: the unit ran into a veiled enemy: the enemy is uncovered, nobody moves and the turn of the one who ran into it is over (it never strikes what it has just found). */
+function bumpInto(state: GameState, u: BattleUnit, found: BattleUnit): void {
+  log(state, 'ability', `${unitName(u)} wpada na ukrytego wroga i kończy turę.`);
+  unveil(state, found);
+  endActivation(state);
+}
+
+/** Ukryty: a unit that makes for the cell of a veiled enemy (it cannot see it) finds it there (`bumpInto`), and the move does not happen. */
 function uncoveredAt(state: GameState, u: BattleUnit, to: HexKey, range = Infinity): boolean {
   const found = unitAt(state.battle!, to);
   // The range of a hop or a dig counts from the nearer cell of a large unit, as in `hopCells`.
   if (!found || !found.status.veiled || found.side === u.side || Math.min(...cellsOf(u).map((c) => distance(parseKey(c), parseKey(to)))) > range) return false;
-  unveil(state, found);
+  bumpInto(state, u, found);
   return true;
 }
 
 /**
- * A large unit whose head cell is free, but whose tail could only lie where a veiled enemy hides (its side does not see it): the enemy is uncovered
- * and nobody moves, as when a walker runs into it. `open` says whether the move would be allowed without the veiled enemies.
+ * A large unit whose head cell is free, but whose tail could only lie where a veiled enemy hides (its side does not see it): the enemy is uncovered,
+ * nobody moves and the turn ends, as when a walker runs into it. `open` says whether the move would be allowed without the veiled enemies.
  */
 function uncoveredUnderTail(state: GameState, u: BattleUnit, to: HexKey, open: () => boolean): boolean {
   if (!isLarge(state, u)) return false;
@@ -1505,7 +1512,7 @@ function uncoveredUnderTail(state: GameState, u: BattleUnit, to: HexKey, open: (
   const fits = open();
   for (const x of hidden) x.alive = true;
   if (!fits) return false;
-  unveil(state, hidden.reduce((best, x) => (unitDistance(u, x) < unitDistance(u, best) ? x : best)));
+  bumpInto(state, u, hidden.reduce((best, x) => (unitDistance(u, x) < unitDistance(u, best) ? x : best)));
   return true;
 }
 
@@ -1519,7 +1526,7 @@ export function battleMove(state: GameState, to: HexKey, tail?: HexKey) {
   const cells = reachableCells(state, u);
   let steps = cells.get(to);
   if (steps === undefined) {
-    // A way that a veiled enemy blocks (its owner's side sees it, the mover does not): the mover walks into it on the way, the enemy is uncovered, and nobody moves.
+    // A way that a veiled enemy blocks (its owner's side sees it, the mover does not): the mover walks into it on the way (`bumpInto`).
     const hidden = Object.values(b.units).filter((x) => x.alive && x.pos && x.side !== u.side && x.status.veiled);
     if (hidden.length) {
       for (const x of hidden) x.alive = false;
@@ -1527,7 +1534,7 @@ export function battleMove(state: GameState, to: HexKey, tail?: HexKey) {
       for (const x of hidden) x.alive = true;
       if (open) {
         const nearest = hidden.reduce((best, x) => (unitDistance(u, x) < unitDistance(u, best) ? x : best));
-        unveil(state, nearest);
+        bumpInto(state, u, nearest);
         return;
       }
     }

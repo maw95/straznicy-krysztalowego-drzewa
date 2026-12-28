@@ -971,3 +971,9 @@ Autor: wybrane jednostki, które wyglądały na duże, a zajmowały 1 heks, są 
 - **Piekło** (`COMPUTER_HANDICAP.hell`): bot bez pomyłek na każdym poziomie złożoności, dochody ×2, 3 skarby (6 bez osad), 5/5/3 surowców, 3 artefakty, w celu Boss 2 skarby więcej; punkty 2 × Wyzwanie. Pasmo 5–15%.
 - **Pomiar** (`botLevels.ts`, mapa M, 30 gier na komórkę): Osada 11%, Księstwo 13%, Królestwo 5%, Imperium 10%. Bez osad po dodaniu skarbów (100 gier): Wyprawa 12% (Kontrola, Boss, Artefakt) i 15% (Kryształy), Przygoda 19%.
 - **Arena w Piekle** (`arena6.ts`): 3 na 3 13%, 6 na 6 20%. W 6 na 6 więcej many, czarów i artefaktów już nic nie daje (26%), dlatego gracz wystawia o jednego pomocnika mniej; o dwóch mniej to 0%.
+
+## 40. Wpadnięcie na ukrytą jednostkę kończy turę (28.12.2026, decyzja autora, tylko wersja cyfrowa)
+
+- **Zasada:** kto ruchem, odskokiem albo podkopem trafi na ukrytego lub zakopanego wroga (na jego pole, na drodze albo ogonem), odkrywa go, zostaje na miejscu i kończy turę (`bumpInto` w `battle.ts`). Dotyczy Królowej Skorpionów i Jenota Szpiega, tak samo graczy i botów.
+- **Dlaczego:** wcześniej odkrycie nic nie kosztowało, więc ta sama jednostka od razu podchodziła i atakowała Królową przed jej pierwszą turą.
+- **Bez zmian:** Zwój Teleportacji rzucony na ukrytego wroga tylko go odkrywa i zostaje w plecaku.

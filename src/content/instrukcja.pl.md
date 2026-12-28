@@ -513,7 +513,7 @@ Miraż to atrapa jednostki: wygląda tak samo, ma ten sam pasek Życia i stoi w 
 **Jak z tym walczyć:** sprawdzaj podejrzane jednostki **najsłabszym** ciosem, a dopiero potem bij najmocniejszym. Kto zaatakował, ten jest prawdziwy. Czary i zdolności „raz na bitwę” zostaw na cel, który już coś zrobił. Na IV poziomie Pałacu rozbicie mirażu osłabia następny atak, więc tym bardziej nie rozbijaj go bohaterem. **Grając Cesarstwem**, stawiaj miraż tam, gdzie wróg go dosięgnie, i ruszaj nim tak, jak ruszałbyś prawdziwą jednostką.
 
 ### Sidła, oznaczenie i ukrycie (Wolna Kompania)
-**Sidła** to pułapki, których przeciwnik nie widzi. Leżą na połowie areny Kompanii, poza jej kolumnami rozstawienia. Kto na nie wejdzie, dostaje obrażenia i **kończy ruch w tym miejscu**; pułapka znika. **Oznaczony** wróg do końca rundy obrywa mocniej od każdego ataku Kompanii. **Ukrytej** jednostki nie da się wybrać na cel, dopóki nie zaatakuje albo ktoś na nią nie wejdzie.
+**Sidła** to pułapki, których przeciwnik nie widzi. Leżą na połowie areny Kompanii, poza jej kolumnami rozstawienia. Kto na nie wejdzie, dostaje obrażenia i **kończy ruch w tym miejscu**; pułapka znika. **Oznaczony** wróg do końca rundy obrywa mocniej od każdego ataku Kompanii. **Ukrytej** jednostki nie da się wybrać na cel, dopóki nie zaatakuje albo ktoś na nią nie wejdzie. Kto wpadnie na ukrytą lub zakopaną jednostkę, odkrywa ją, zostaje na swoim miejscu i **kończy turę**.
 
 **Przykład:** Władca Wilkołaków biegnie do Wiewiórki Łuczniczki. Na trzecim polu wchodzi w Sidła: traci Życie i staje, a w następnej kolejce strzela do niego cała Kompania.
 

@@ -513,7 +513,7 @@ A mirage is a decoy of a unit: it looks the same, has the same Health bar and st
 **How to fight it:** test suspicious units with your **weakest** blow, and only then use the strongest. Whoever has attacked is real. Keep spells and "once per battle" abilities for a target that has already done something. At the fourth level of the Palace breaking a mirage weakens the next attack, which is one more reason not to break it with your hero. **When you play the Empire**, put the mirage where the enemy can reach it, and move it the way you would move the real unit.
 
 ### Snares, mark and hiding (Free Company)
-**Snares** are traps the opponent cannot see. They lie on the Company's half of the arena, outside its deployment columns. Whoever steps on one takes damage and **ends its move there**; the trap is gone. A **marked** enemy takes more from every attack of the Company until the end of the round. A **hidden** unit cannot be chosen as a target until it attacks or somebody walks into it.
+**Snares** are traps the opponent cannot see. They lie on the Company's half of the arena, outside its deployment columns. Whoever steps on one takes damage and **ends its move there**; the trap is gone. A **marked** enemy takes more from every attack of the Company until the end of the round. A **hidden** unit cannot be chosen as a target until it attacks or somebody walks into it. Whoever runs into a hidden or buried unit reveals it, stays where it was and **ends its turn**.
 
 **Example:** the Werewolf Lord runs for the Squirrel Archer. On the third hex it steps into a Snare: it loses Health and stops, and then the whole Company shoots at it.
 

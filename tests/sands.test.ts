@@ -446,6 +446,9 @@ describe('heroes and commanders', () => {
     const after = applyAction(mover, { type: 'battleMove', to: behind! });
     expect(at(after, 'scorpionQueen').status.veiled).toBeUndefined();
     expect(at(after, 'ratman').pos).toBe(u.pos);
+    // running into her costs the whole turn: the one who found her cannot step up and strike her at once
+    expect(after.battle!.activation?.unitId).toBe('scorpionQueen');
+    expect(after.log.some((l) => l.text.includes('wpada na ukrytego wroga'))).toBe(true);
   });
 
   it('Czujna Drzemka: Bastia lies down instead of moving: armour and no pushing to the end of her next activation, a blow at the first enemy that steps up', () => {

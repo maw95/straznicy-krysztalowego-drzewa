@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Kto na arenie wpadnie na ukrytego wroga (zakopaną Królową Skorpionów, Jenota Szpiega), odkrywa go i kończy turę. Wcześniej mógł jeszcze w tej samej turze podejść i go zaatakować.": "Whoever runs into a hidden enemy on the arena (the buried Scorpion Queen, the Raccoon Dog Spy) reveals it and ends its turn. Before, it could still step up and attack it in the same turn.",
   "Władca Wilkołaków ma na polu bitwy te same stonowane barwy co na portrecie, a Kruk Wieszczek nie góruje już nad innymi postaciami.":
     "The Werewolf Lord has the same muted colours on the battlefield as in his portrait, and the Raven Seer no longer towers over the other units.",
   "Nowe, płynne animacje ataku (zamach, cios, powrót do postawy): Kocur Fechmistrz i Mosiężny Pająk.":

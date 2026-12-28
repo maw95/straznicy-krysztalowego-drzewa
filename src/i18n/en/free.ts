@@ -136,6 +136,7 @@ register({
   '{0} wpada w sidła!': '{0} falls into a snare!',
   '{0} zostaje unieruchomiony do końca swojej następnej aktywacji (sidła).': '{0} is held until the end of its next activation (snares).',
   '{0} wychodzi z ukrycia.': '{0} steps out of hiding.',
+  '{0} wpada na ukrytego wroga i kończy turę.': '{0} runs into a hidden enemy and ends its turn.',
   '{0}: wieżyczka strzela do {1}.': '{0}: the turret shoots {1}.',
   'Wieżyczka': 'Turret',
   'Wybuch': 'Explosion',
