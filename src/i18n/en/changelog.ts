@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Złoty Smok, Czarny Smok i Feniks Świtu zieją prawdziwym ogniem: szeroki strumień płomieni z iskrami i dymem rozlewa się na celu. Zniknęły różowe i białe plamy przy paszczach smoków.":
+    "The Golden Dragon, the Black Dragon and the Phoenix of Dawn breathe real fire: a wide stream of flames with sparks and smoke spreads over the target. The pink and white blots by the dragons' mouths are gone.",
   "Troll Jaskiniowy ma nową, płynną animację ataku: bierze zamach maczugą zza głowy, uderza z rozmachem i osobnym ruchem wraca do postawy. Cios trafia dokładnie wtedy, gdy maczuga ląduje przed nim.":
     "The Cave Troll has a new, smooth attack animation: it winds up with the club behind its head, swings it down hard and returns to its stance with a separate movement. The blow lands exactly when the club comes down in front of it.",
 });

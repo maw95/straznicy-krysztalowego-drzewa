@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Złoty Smok, Czarny Smok i Feniks Świtu zieją prawdziwym ogniem: szeroki strumień płomieni z iskrami i dymem rozlewa się na celu. Zniknęły różowe i białe plamy przy paszczach smoków.
 - Troll Jaskiniowy ma nową, płynną animację ataku: bierze zamach maczugą zza głowy, uderza z rozmachem i osobnym ruchem wraca do postawy. Cios trafia dokładnie wtedy, gdy maczuga ląduje przed nim.
 
 ## 3.16.0 — 2026-12-28
