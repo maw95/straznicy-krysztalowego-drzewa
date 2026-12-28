@@ -7,7 +7,8 @@ import { movePath, unitDistance } from '../engine/battle';
 import { distance, parseKey, type HexKey } from '../engine/hex';
 import type { AttackRoll, GameState } from '../engine/types';
 import { geometryOf, TOKEN_H as H, TOKEN_W as W } from './arenaGeometry';
-import { sfx } from './sfx';
+import { sfx, type Sfx } from './sfx';
+import { itemSound, spellSound } from './magicSound';
 import { scaledMs } from './animSpeed';
 import { spriteIdOf } from './sprites';
 
@@ -77,6 +78,10 @@ export function useBattleAnimations(state: GameState) {
   // Also drives the attack animations: who struck whom, and fading-out fallen units.
   const lastSeen = useRef<Record<string, { hp: number; pos: HexKey | null; alive: boolean }>>({});
   const prevActive = useRef<string | null>(null);
+  /** The last attack (BattleState.rolls) already shown. */
+  const blowSeen = useRef(b.rolls?.[b.rolls.length - 1]?.seq ?? 0);
+  /** False until the first look at the battle: what was already in it (a loaded game, the log of earlier battles) is not heard. */
+  const looked = useRef(false);
   const [floaters, setFloaters] = useState<Array<{ key: number; amount: number; x: number; y: number }>>([]);
   const [hitIds, setHitIds] = useState<string[]>([]);
   const [strikes, setStrikes] = useState<Strike[]>([]);
@@ -102,7 +107,13 @@ export function useBattleAnimations(state: GameState) {
     const hit: string[] = [];
     const newStrikes: typeof strikes = [];
     const newGhosts: typeof ghosts = [];
-    const attacker = prevActive.current ? b.units[prevActive.current] : undefined;
+    const newsHeard = looked.current;
+    looked.current = true;
+    // Only an attack is a blow of a unit: life lost to a spell, a treasure, poison or a tower brings no sword, arrow or cry of the unit whose turn it is.
+    const lastBlow = b.rolls?.[b.rolls.length - 1]?.seq ?? 0;
+    if (lastBlow < blowSeen.current) blowSeen.current = 0; // a new battle
+    const newBlows = (b.rolls ?? []).filter((r) => r.seq > blowSeen.current);
+    blowSeen.current = lastBlow;
     // Life a unit regained by itself since the last render (the next activation began right after a blow): shown apart from the blow, not netted against it.
     const allHeals = b.heals ?? [];
     if (allHeals.length < healsSeen.current) healsSeen.current = 0; // a new battle
@@ -122,6 +133,8 @@ export function useBattleAnimations(state: GameState) {
           const { x, y } = cellPos(where);
           if (delta) fresh.push({ key: Math.random(), amount: delta, x: x + W / 2, y: y + H / 2 - 40 });
           if (healed) healFresh.push({ key: Math.random(), amount: healed, x: x + W / 2, y: y + H / 2 - 40 });
+          const blow = newBlows.find((r) => r.targetId === u.id);
+          const attacker = blow && b.units[blow.attackerId];
           if (delta < 0 && attacker && attacker.id !== u.id && attacker.side !== u.side && attacker.pos) {
             // A shooter next to its target fights in melee: no arrow or boulder flies (it has its own close-combat clip).
             newStrikes.push({ key: Math.random(), from: attacker.pos, to: where, ranged: UNITS[attacker.defId].attackType === 'ranged' && unitDistance(attacker, u) > 1, attacker: attacker.id });
@@ -147,6 +160,7 @@ export function useBattleAnimations(state: GameState) {
     if (allFx.length < fxSeen.current) fxSeen.current = 0;
     const newFx: Array<{ key: number; cell: HexKey; kind: string }> = allFx.slice(fxSeen.current).map((f) => ({ key: Math.random(), cell: f.cell, kind: f.kind }));
     fxSeen.current = allFx.length;
+    const magic = new Set<Sfx | null>(newFx.map((f) => spellSound(f.kind)));
     if (newFx.length) {
       setFxs((x) => [...x, ...newFx]);
       later(() => setFxs((x) => x.filter((e) => !newFx.includes(e))), 1800);
@@ -172,6 +186,8 @@ export function useBattleAnimations(state: GameState) {
     const sealed = (ab: string) => newSeals.filter((x) => x.ability === ab);
     // The log of this change tells who was really pushed, pulled or swapped (several actions can arrive in one render).
     if (state.log.length < logSeen.current) logSeen.current = 0;
+    for (const l of state.log.slice(logSeen.current)) magic.add(itemSound(l));
+    if (newsHeard) for (const n of magic) if (n) sfx.play(n);
     const newLog = state.log.slice(logSeen.current).filter((l) => l.kind === 'ability').map((l) => l.text);
     logSeen.current = state.log.length;
     const told = (u: { defId: string }, what: string) => newLog.some((t) => t.includes(UNITS[u.defId].name) && t.includes(what));

@@ -15735,6 +15735,37 @@
       "data": "2026-12-28",
       "ai": true,
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+    },
+    {
+      "id": "dzwieki/magia-i-skarby",
+      "pliki": [
+        "public/assets/dzwieki/magic_thunder.mp3",
+        "public/assets/dzwieki/magic_fire.mp3",
+        "public/assets/dzwieki/magic_ice.mp3",
+        "public/assets/dzwieki/magic_wind.mp3",
+        "public/assets/dzwieki/magic_stone.mp3",
+        "public/assets/dzwieki/magic_heal.mp3",
+        "public/assets/dzwieki/item_potion.mp3",
+        "public/assets/dzwieki/item_horn.mp3"
+      ],
+      "typ": "dźwięki czarów i skarbów w bitwie: piorun, ogień, lód, wiatr, kamień, leczenie, eliksir, róg",
+      "opis": "Po 1 CU, bez powtórek i bez odsłuchu (do sprawdzenia przez autora). Który czar i skarb ma który dźwięk: src/ui/magicSound.ts. Mono 128 kbps, wyrównane do -16 dB w najgłośniejszych 0,3 s (scripts/assets/magic_audio.py).",
+      "scenario_asset": {
+        "magic_thunder": "asset_DFXBdFeLz6dMpPE3hN5ycGks",
+        "magic_fire": "asset_S5Bx99L2Kx3CRhGwiwhwHYTj",
+        "magic_ice": "asset_Tbd2kwWFu9CwC5bnLsWzys7d",
+        "magic_wind": "asset_eKmwj1bsxftoe4s64uKMxsxS",
+        "magic_stone": "asset_Lp5VGftze41HxAbkPT2KS9dD",
+        "magic_heal": "asset_ubbJ7V3mmWkAAt8pdWizpMHD",
+        "item_potion": "asset_p4aXRhHWpgyDY5uf9JtvCKDP",
+        "item_horn": "asset_SBGiGZPqgZxZ4PbYF5PFben4"
+      },
+      "prompt": "A single sharp lightning bolt crack very close ... / A magical fireball bursts ... / Ice magic: water freezes in an instant ... / Wind magic: one fast swirling gust ... / Earth magic: heavy stones grind and rumble ... / Healing magic: a soft warm rising shimmer ... / A cork pops out of a small glass potion bottle, two quick gulps ... / One short heroic call blown on a medieval war horn ..., fantasy game sound effect, no music",
+      "narzedzie": "ElevenLabs Sound Effects v3 przez Scenario + scripts/assets/magic_audio.py",
+      "model": "model_elevenlabs-sound-effects-v3",
+      "data": "2026-12-28",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
     }
   ]
 }

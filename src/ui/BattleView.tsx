@@ -466,7 +466,6 @@ export function BattleView({ state: liveState, canAct: canActNow, onAction: send
       if (!spellAims.some((t) => t.id === u.id)) return;
       // Zew Wiatru: the ally is only picked here; the landing hex comes with the next click (an ally that cannot land anywhere is cast at once, the log says why).
       if (spellNow === 'windCall' && windCells(state, u, active).length) return setWindAlly(u.id === windAlly ? null : u.id);
-      sfx.play(SPELLS[spellNow].target === 'enemy' ? 'magic_attack' : 'magic_cast');
       onAction({ type: 'battleSpell', spell: spellNow, targetId: u.id });
       setSpell(null);
       return;
@@ -524,7 +523,6 @@ export function BattleView({ state: liveState, canAct: canActNow, onAction: send
     }
     if (windPick && spellNow) {
       if (!windAim.includes(k)) return;
-      sfx.play('magic_cast');
       onAction({ type: 'battleSpell', spell: spellNow, targetId: windPick.id, cell: k });
       setWindAlly(null);
       setSpell(null);
