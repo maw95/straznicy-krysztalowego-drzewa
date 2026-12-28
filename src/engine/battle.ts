@@ -946,6 +946,8 @@ export function endActivation(state: GameState) {
     if (u.alive && !act.skipped) towerFire(state, u);
     // Buty Wartownika (Zakotwiczenie): standing still hardens the hero until its next activation.
     if (u.gear?.anchor && u.alive && !act.moved) u.status.anchored = true;
+    // Zasadzka Spod Piasku: the buried Queen has had her turn (see `checkBattleEnd`).
+    if (u.status.veiled && abilityOf(u) === 'sandAmbush') u.status.lurked = true;
   }
   if (checkBattleEnd(state)) return;
   if (b.extra.length) {
@@ -972,9 +974,10 @@ export function checkBattleEnd(state: GameState): boolean {
   const b = state.battle!;
   if (b.stage !== 'fight') return b.stage === 'over';
   // Ukryty: a side whose every living unit is veiled has nobody left to show the enemy: they step out (so the fight cannot stall on a target nobody may choose).
+  // The buried Queen keeps her ambush to the end of her first activation, also when she fights alone.
   for (const side of [b.attacker, b.defender]) {
     const mine = livingUnits(b, side);
-    if (mine.length && mine.every((x) => x.status.veiled)) for (const x of mine) unveil(state, x);
+    if (mine.length && mine.every((x) => x.status.veiled)) for (const x of mine) if (abilityOf(x) !== 'sandAmbush' || x.status.lurked) unveil(state, x);
   }
   const a = realUnits(b, b.attacker).length;
   const d = realUnits(b, b.defender).length;

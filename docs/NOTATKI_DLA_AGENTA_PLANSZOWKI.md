@@ -977,3 +977,8 @@ Autor: wybrane jednostki, które wyglądały na duże, a zajmowały 1 heks, są 
 - **Zasada:** kto ruchem, odskokiem albo podkopem trafi na ukrytego lub zakopanego wroga (na jego pole, na drodze albo ogonem), odkrywa go, zostaje na miejscu i kończy turę (`bumpInto` w `battle.ts`). Dotyczy Królowej Skorpionów i Jenota Szpiega, tak samo graczy i botów.
 - **Dlaczego:** wcześniej odkrycie nic nie kosztowało, więc ta sama jednostka od razu podchodziła i atakowała Królową przed jej pierwszą turą.
 - **Bez zmian:** Zwój Teleportacji rzucony na ukrytego wroga tylko go odkrywa i zostaje w plecaku.
+
+## 41. Samotna Królowa Skorpionów zostaje zakopana na swoją pierwszą turę (28.12.2026, decyzja autora, tylko wersja cyfrowa)
+
+- **Zasada:** strona, której zostały tylko ukryte jednostki, odsłania je od razu, ale zakopana Królowa dopiero na koniec swojej pierwszej aktywacji (`status.lurked`, `checkBattleEnd`). Gdy sojusznicy zginą później, już po jej turze, wychodzi od razu.
+- **Dlaczego:** wcześniej samotną Królową gra odkrywała zaraz po rozstawieniu, więc jej zdolność nic nie dawała. Jenot Szpieg bez zmian.

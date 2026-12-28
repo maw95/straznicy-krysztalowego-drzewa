@@ -116,6 +116,7 @@ export function triggerTraps(state: GameState, u: BattleUnit): void {
 export function unveil(state: GameState, u: BattleUnit): void {
   if (!u.status.veiled) return;
   delete u.status.veiled;
+  delete u.status.lurked;
   log(state, 'ability', `${unitName(u)} wychodzi z ukrycia.`);
 }
 

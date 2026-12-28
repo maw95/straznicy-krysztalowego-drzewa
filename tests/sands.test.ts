@@ -432,6 +432,20 @@ describe('heroes and commanders', () => {
     expect(hit.log.some((l) => l.text.includes('Trucizna'))).toBe(true);
   });
 
+  it('Zasadzka Spod Piasku: a Queen who fights alone stays buried to the end of her first activation, then steps out', () => {
+    const s = deploying(0, [['scorpionQueen', 'dawn', 0, 8], ['ratman', 'horde', 12, 8, 99]]);
+    let g = applyAction(s, { type: 'deployUnits', faction: 'dawn', positions: {} });
+    g = applyAction(g, { type: 'deployUnits', faction: 'horde', positions: {} });
+    expect(g.battle!.stage).toBe('fight');
+    expect(at(g, 'scorpionQueen').status.veiled).toBe(true);
+    // the enemy's turn does not uncover her, the end of her own does
+    g = applyAction(turn(g, 'ratman'), { type: 'endActivation' });
+    expect(at(g, 'scorpionQueen').status.veiled).toBe(true);
+    g = applyAction(turn(g, 'scorpionQueen'), { type: 'endActivation' });
+    expect(at(g, 'scorpionQueen').status.veiled).toBeUndefined();
+    expect(at(g, 'scorpionQueen').status.lurked).toBeUndefined();
+  });
+
   it('a move whose way a buried enemy blocks uncovers her instead of failing (the bot plans without her)', () => {
     const f = fight([['ratman', 'horde', 5, 9, 99], ['scorpionQueen', 'dawn', 7, 9]]);
     at(f, 'scorpionQueen').status.veiled = true;

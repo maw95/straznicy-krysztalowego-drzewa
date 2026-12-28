@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Królowa Skorpionów, która walczy sama, zostaje zakopana do końca swojej pierwszej tury. Wcześniej gra odkrywała ją zaraz po rozstawieniu, więc nie miała szans na zasadzkę.
 - Bitwa: znaczniki stanów nad jednostkami (ogłuszenie, płonięcie, okop, ukrycie, sidła, zagadka, oślepienie, skorupa, perłowa tarcza i inne) to teraz malowane medaliony zamiast prostych rysunków, a zakopana Królowa Skorpionów ma nowy znacznik. Dwadzieścia zdolności ma nowe, malowane ikony, między innymi Podkop, Nurkowanie, Pajęcze Sidła, Runiczny Rdzeń i Lisi Uskok, a Ropuch z Hakownicą dostał własną ikonę Huku Hakownicy.
 - Kto na arenie wpadnie na ukrytego wroga (zakopaną Królową Skorpionów, Jenota Szpiega), odkrywa go i kończy turę. Wcześniej mógł jeszcze w tej samej turze podejść i go zaatakować.
 - Władca Wilkołaków ma na polu bitwy te same stonowane barwy co na portrecie, a Kruk Wieszczek nie góruje już nad innymi postaciami.

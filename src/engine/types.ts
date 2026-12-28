@@ -573,6 +573,8 @@ export interface UnitStatus {
   marked?: { by: Side; round: number };
   /** Ukryty (Jenot Szpieg): the unit is unseen by the enemy: it cannot be chosen as a target, and the enemy's screen and bots do not know where it stands. */
   veiled?: true;
+  /** Zasadzka Spod Piasku: the buried Queen has had a turn of her own; until then she stays hidden even when she is all her side has left. */
+  lurked?: true;
   /** Okop: activations of the unit left in which it has armour and cannot be moved. */
   dugIn?: number;
   /** Sidła (third level): the unit that was held by a trap cannot move in its next activation (set when the one it was caught in ends). */
