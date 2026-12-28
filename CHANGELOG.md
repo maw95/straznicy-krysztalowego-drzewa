@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Poprawione ataki (stały rozmiar postaci, broń cały czas w tej samej ręce, spokojny powrót): Troll Jaskiniowy, Ogr Żelazna Pięść, Herszt Minotaurów, Wódz Gniewosz, Młody Olbrzym Szronu, Borsuk Saper, Krasnoludzki Tarczownik, Kowal Bitewny, Tan Żelaznobrody, Stary Górmistrz, Gwardia Młota, Borgar Dwa Topory i Behemot Zagłady.
 - Bitwa: trafiona postać odskakuje teraz szybkim szarpnięciem i spokojnie wraca do postawy. Wcześniej każde trafienie wyglądało jak powolny ukłon. Nowe tempo mają prawie wszystkie postacie.
 - Bitwa: skarby i czary brzmią tak, jak działają. Błyskawica w Butelce i Grom trzaskają piorunem, ogień bucha, lód trzeszczy, wiatr świszczy, eliksiry bulgoczą, a rogi grają. Wcześniej przy skarbie lub czarze, który ranił wroga, słychać było cios albo strzał jednostki mającej turę (strzelcowi wylatywała nawet strzała). Czary komputera i graczy online też teraz słychać.
 - Dziennik zdarzeń ma nowe, malowane pieczęcie przy wpisach (ruch, walka, śmierć, skarb, kryształ, zwycięstwo, zdolność), a znak garnizonu przy osadzie to teraz malowane skrzyżowane miecze. Nowe obrazki dostały też Kacza Furia Dzielnej Kaczki oraz znaczniki mirażu i szronu w bitwie.
