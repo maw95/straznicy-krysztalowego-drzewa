@@ -1,6 +1,29 @@
 {
  "sections": [
   {
+   "title": "Mapa świata (28.12)",
+   "items": [
+    {
+     "id": "symbol-krysztalu",
+     "title": "Nowy symbol zwykłego kryształu",
+     "text": "Wszystkie trzy powstały z obrazków, które już są w grze (0 CU). Polecam A: złoto i klejnot pasują do korony Artefaktu.",
+     "media": [
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/krysztal-porownanie.png",
+       "label": "Teraz i trzy propozycje na mapie"
+      }
+     ],
+     "options": [
+      "A: kryształ w złotej oprawie",
+      "B: trzy kryształy",
+      "C: jeden kryształ",
+      "Żaden (opisz niżej)"
+     ]
+    }
+   ]
+  },
+  {
    "title": "Nowe w 3.14.0 (26.12)",
    "items": [
     {
