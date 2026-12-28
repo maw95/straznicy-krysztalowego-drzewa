@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Nowe, płynne animacje ataku (zamach, cios, powrót do postawy): Kocur Fechmistrz i Mosiężny Pająk.":
+    "New, smooth attack animations (wind-up, blow, return to the stance): Tomcat Fencer and Brass Spider.",
   "Nowe, płynne animacje ataku (zamach, cios, powrót do postawy): Ćma Pyłowa, Motyl Korzenny, Dzielna Kaczka, Młody Olbrzym Szronu, Tchórz Smrodnik, Świstak Petardnik, Szczypiec, Młody Tur, Goblin Procarz, Cyklop Błyskotek, Żabi Skoczek i Borgar Dwa Topory.":
     "New, smooth attack animations (wind-up, blow, return to the stance): Dust Moth, Root Butterfly, Brave Duck, Young Frost Giant, Polecat Stinker, Marmot Bomber, Pincer, Young Aurochs, Goblin Slinger, Trinket Cyclops, Frog Leaper and Borgar Two-Axes.",
   "Zwykły kryształ ma nowy symbol: błękitny kryształ w złotej, zdobionej oprawie. Widać go na mapie, przy bohaterze, który go niesie, i w „Lokacjach na mapie”.": "The ordinary crystal has a new symbol: a blue crystal in an ornate golden setting. It shows on the map, by the hero who carries it and in “Map locations”.",

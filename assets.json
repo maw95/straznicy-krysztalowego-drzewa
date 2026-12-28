@@ -15607,7 +15607,9 @@
         "public/assets/jednostki/goblin_procarz/atak.webp",
         "public/assets/jednostki/cyklop/atak.webp",
         "public/assets/jednostki/zabi_skoczek/atak.webp",
-        "public/assets/jednostki/wojownik_klanu/atak.webp"
+        "public/assets/jednostki/wojownik_klanu/atak.webp",
+        "public/assets/jednostki/kocur_fechmistrz/atak.webp",
+        "public/assets/jednostki/mosiezny_pajak/atak.webp"
       ],
       "typ": "klipy ataku (atak.webp) zrobione na komputerze autora, zastępują wcześniejsze klipy atak ze Scenario",
       "opis": "Trzy ruchy między malowanymi pozami: postawa -> zamach -> cios -> postawa. Pozy zamachu i ciosu: siatki 2x2 po cztery postacie, 2048x2048, 5 CU za siatkę. Złożenie i rytm klatek: scripts/animacje/lokalne.py (docs/POTOK_ANIMACJI.md).",
