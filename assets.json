@@ -13282,9 +13282,6 @@
     {
       "id": "nowe-frakcje/znaczniki-mechanik",
       "pliki": [
-        "public/assets/markers/frost_chill.png",
-        "public/assets/markers/mirage.png",
-        "public/assets/markers/buried.png",
         "public/assets/markers/swarm_mycelium.png",
         "public/assets/markers/frost_trail.png"
       ],
@@ -15705,6 +15702,34 @@
         "znaczniki2": "asset_7xxHQFExE3yTfc23gACZzJPX"
       },
       "prompt": "A sheet of 8 separate round fantasy game status medallions in a strict grid of 4 columns and 2 rows ... an ornate engraved antique gold ring rim, a dark glowing enamel disc inside, ONE big bold bright simple painted emblem filling the disc, readable at 24 pixels. (1) ... <symbol> on dark crimson / green enamel. No text, no letters, no numbers, nothing outside the circles. Plain pure black background. (wzór stylu: poison i attack_boost)",
+      "narzedzie": "GPT Image 2.5 Flare (model_openai-gpt-image-2-5-flare) przez Scenario + scripts/assets/ikony_2812.py",
+      "model": "model_openai-gpt-image-2-5-flare (medium)",
+      "data": "2026-12-28",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+    },
+    {
+      "id": "ikony/dziennik-2812",
+      "pliki": [
+        "public/assets/ikony/dziennik/info.webp",
+        "public/assets/ikony/dziennik/move.webp",
+        "public/assets/ikony/dziennik/battle.webp",
+        "public/assets/ikony/dziennik/death.webp",
+        "public/assets/ikony/dziennik/item.webp",
+        "public/assets/ikony/dziennik/crystal.webp",
+        "public/assets/ikony/dziennik/victory.webp",
+        "public/assets/ikony/dziennik/ability.webp",
+        "public/assets/cards/abilities/duckFury.png",
+        "public/assets/cards/abilities/duckFury_inner.png",
+        "public/assets/markers/mirage.png",
+        "public/assets/markers/frost_chill.png"
+      ],
+      "typ": "pieczęcie wpisów dziennika zdarzeń (miecze także przy garnizonie), znaczniki mirażu i szronu, ikona Kaczej Furii",
+      "opis": "Jeden arkusz 4 x 3 (4 CU, bez powtórek). Pieczęcie 96 px, znaczniki 128 px; kaczka bez ramki z arkusza, w złotej ramce ikon zdolności.",
+      "scenario_asset": {
+        "dziennik": "asset_KUgcLpkhw9GZuJFSWkBVHnWt"
+      },
+      "prompt": "A sheet of 12 new round fantasy game medallions in a strict grid of 4 columns and 3 rows ... Exactly the same gold ring rim with four small points ... a dark glowing enamel disc inside, ONE big bold bright simple painted emblem filling the disc, readable at 20 pixels. (1) ... No text, no letters, no numbers, nothing outside the circles. Plain pure black background. (wzór stylu: arkusz znaczniki1)",
       "narzedzie": "GPT Image 2.5 Flare (model_openai-gpt-image-2-5-flare) przez Scenario + scripts/assets/ikony_2812.py",
       "model": "model_openai-gpt-image-2-5-flare (medium)",
       "data": "2026-12-28",

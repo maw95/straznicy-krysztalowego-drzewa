@@ -1477,4 +1477,6 @@ register({
     "A new hourglass in the window shown while waiting for the opponent: gilded, with running sand.",
   "Okienko „Trwa tura gracza…” to teraz postrzępiony pergamin, taki jak inne okna z pergaminu, a klepsydra jest mniejsza i nie dotyka już jego krawędzi.":
     "The “Player's turn: …” window is now a torn parchment like the other parchment windows, and its hourglass is smaller and no longer touches the edges.",
+  "Dziennik zdarzeń ma nowe, malowane pieczęcie przy wpisach (ruch, walka, śmierć, skarb, kryształ, zwycięstwo, zdolność), a znak garnizonu przy osadzie to teraz malowane skrzyżowane miecze. Nowe obrazki dostały też Kacza Furia Dzielnej Kaczki oraz znaczniki mirażu i szronu w bitwie.":
+    "The event log has new painted seals next to its entries (movement, battle, death, treasure, crystal, victory, ability), and the garrison sign next to a settlement is now a painted pair of crossed swords. The Brave Duck’s Duck Fury and the mirage and frost markers in battle have new pictures too.",
 });

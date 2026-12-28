@@ -409,5 +409,5 @@ Wpisy autora z 17.11 (wieczór):
 Kafle obiektów Hordy (12, GPT Image 2.5 Flare `low`, 2 CU): 24 CU, bez powtórek (agent Sonnet).
 Tor rund gry cyfrowej (27.12): pusta tarcza i arkusz ośmiu znaczników, GPT Image 2.5 Flare `medium`, 8 CU, bez powtórek. 28.12: narożna tabliczka i ornament na barwach, 4 CU.
 Ikona walki na mapie świata (28.12): arkusz dwóch wariantów, GPT Image 2.5 Flare `medium`, 3 CU, bez powtórek.
-Ikony zdolności i znaczniki stanów (28.12): 36 obrazków w pięciu arkuszach, GPT Image 2.5 Flare `medium`, 20 CU, bez powtórek.
+Ikony zdolności i znaczniki stanów (28.12): 36 obrazków w pięciu arkuszach, GPT Image 2.5 Flare `medium`, 20 CU, bez powtórek. Potem szósty arkusz 4 × 3 (4 CU): 8 pieczęci dziennika, miraż, szron i Kacza Furia w dwóch wariantach (w grze głowa, zapasowa kaczka z mieczem jest na arkuszu). Nauka: arkusz 1536×1152 kosztuje tyle samo co 1536×768, więc 12 obrazków zamiast 8 za 4 CU.
 Motyl Korzenny (karta, sprite, klipy lotu, ataku i śmierci; agent Sonnet): 43 CU, bez powtórek. Razem 18.12: 103 CU.

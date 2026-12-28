@@ -34,7 +34,7 @@ import { HutPanel } from './HutPanel';
 import { questPlaces } from '../engine/quests';
 import { RoundTrack } from './RoundTrack';
 import { roundWarning, roundExplained } from './roundWarning';
-import { asset, COMPACT_QUERY, SIDEWAYS_QUERY, FACTION_RING, Frame, landPicture, Medal, Modal, Portrait, Ribbon, SIDE_RING, SquarePortrait, tileImage, useMedia, TileFrame, HexMark, GameButton } from './common';
+import { asset, COMPACT_QUERY, SIDEWAYS_QUERY, FACTION_RING, Frame, landPicture, Modal, Portrait, Ribbon, SIDE_RING, SquarePortrait, tileImage, useMedia, TileFrame, HexMark, GameButton, Seal } from './common';
 import { ControlFlag, CostTag, CrystalSign, OwnerBanner, placeOwner, placeTitle, showsCrystal, TileDetails, TileStrip, tileArt, tileName, typeBadge, TypeTag } from './mapTileInfo';
 import { StatText } from './markers';
 
@@ -740,7 +740,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
                       {/* The crest of the land the settlement stands on: a conquered one keeps its own. */}
                       <img src={asset(`cards/crests/${raceOf(state, x.land)}.png`)} alt={FACTION_NAMES[raceOf(state, x.land)]} data-settlement-crest={raceOf(state, x.land)} style={{ height: 32, width: 30, objectFit: 'contain' }} />
                       <span>{x.name}</span>
-                      {(x.garrison?.length ?? 0) > 0 && <span className="settlement-garrison" title={`Garnizon: ${x.garrison!.length}`}><Medal fill="mRed" glyph="gSwords" size={18} /> {x.garrison!.length}</span>}
+                      {(x.garrison?.length ?? 0) > 0 && <span className="settlement-garrison" title={`Garnizon: ${x.garrison!.length}`}><Seal name="battle" size={20} /> {x.garrison!.length}</span>}
                     </button>
                   ))}
                   {mine.length > SETTLEMENTS_SHOWN && (

@@ -93,24 +93,6 @@ export const SVG_DEFS = `<linearGradient id="goldV" x1="0" y1="0" x2="0" y2="1">
 <path d="M33 30L26 53" stroke="#E9DCB8" stroke-width="1.4" stroke-linecap="round"/>
 </g>
 <linearGradient id="mRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4C4"/><stop offset="0.35" stop-color="#E2B04A"/><stop offset="0.7" stop-color="#8E6214"/><stop offset="1" stop-color="#F0CF78"/></linearGradient>
-<radialGradient id="mGreen" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stop-color="#3E8A55"/><stop offset="1" stop-color="#0E2E1A"/></radialGradient>
-<radialGradient id="mBrown" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stop-color="#8A5A2E"/><stop offset="1" stop-color="#3A2010"/></radialGradient>
-<radialGradient id="mBlue" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stop-color="#3A78B8"/><stop offset="1" stop-color="#0C2442"/></radialGradient>
-<radialGradient id="mRed" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stop-color="#B0302E"/><stop offset="1" stop-color="#4A0A0C"/></radialGradient>
-<radialGradient id="mPurple" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stop-color="#6A4A8E"/><stop offset="1" stop-color="#24133A"/></radialGradient>
-<g id="gChest"><path d="M10 19h20v11H10z" fill="#F6EBD0"/><path d="M10 19c0-5 4.5-8 10-8s10 3 10 8z" fill="#E9D7AE"/><path d="M10 19h20" stroke="#4A2A10" stroke-width="1.4"/><rect x="18" y="17" width="4" height="6" rx="1" fill="#C99A3C" stroke="#4A2A10" stroke-width="0.8"/></g>
-<g id="gFlag"><path d="M13 31V9" stroke="#F6EBD0" stroke-width="2.4" stroke-linecap="round"/><path d="M14 10h14l-4 5 4 5H14z" fill="#F6EBD0"/></g>
-<g id="gScroll"><path d="M12 11h14a3 3 0 0 1 0 6v13a3 3 0 0 1-3 3H11a3 3 0 0 1 0-6V14a3 3 0 0 1 1-3z" fill="#F6EBD0"/><path d="M15 18h8M15 22h8M15 26h6" stroke="#6A4A2A" stroke-width="1.4" stroke-linecap="round"/></g>
-<g id="gGear"><circle cx="20" cy="20" r="6.5" fill="none" stroke="#F6EBD0" stroke-width="3"/><path d="M20 9v4M20 27v4M9 20h4M27 20h4M12.2 12.2l2.8 2.8M25 25l2.8 2.8M12.2 27.8l2.8-2.8M25 15l2.8-2.8" stroke="#F6EBD0" stroke-width="3" stroke-linecap="round"/></g>
-<g id="gHelm"><path d="M11 24c0-7 4-12 9-12s9 5 9 12v5h-6v-5h-6v5h-6z" fill="#F6EBD0"/><path d="M20 12V8" stroke="#F6EBD0" stroke-width="2.4" stroke-linecap="round"/><path d="M17 24h6" stroke="#4A2A10" stroke-width="1.4"/></g>
-<g id="gBoot"><path d="M14 9h9v13l7 4v5H12v-6z" fill="#F6EBD0"/></g>
-<g id="gBow"><path d="M12 9c10 1 18 9 19 19" fill="none" stroke="#F6EBD0" stroke-width="2.4" stroke-linecap="round"/><path d="M12 9l19 19M9 31l12-12M21 19l-4.5.5M21 19l-.5 4.5" stroke="#F6EBD0" stroke-width="1.8" stroke-linecap="round"/></g>
-<g id="gShield"><path d="M20 9l9 3v7c0 6-4 10-9 12-5-2-9-6-9-12v-7z" fill="#F6EBD0"/><path d="M20 12v16" stroke="#4A2A10" stroke-width="1.2"/></g>
-<g id="gForward"><path d="M11 12l10 8-10 8zM21 12l10 8-10 8z" fill="#F6EBD0" stroke="#F2C860" stroke-width="1.4" stroke-linejoin="round"/></g><g id="gSwords"><path d="M11 11l14 14M29 11L15 25" stroke="#F6EBD0" stroke-width="2.6" stroke-linecap="round"/><path d="M22 27l5-5M13 22l5 5" stroke="#F2C860" stroke-width="2.4" stroke-linecap="round"/></g><g id="gWing"><path d="M9 30C11 20 18 13 31 11c-2 4-5 6.5-10 8 3.6.3 6.4 0 9-1.2-2.4 3.6-6.6 5.8-11.4 6.3 2.4 1 4.6 1.1 7 .7-3.6 3.3-9 5-16.6 5.2z" fill="#F6EBD0"/></g>
-<g id="gSword"><path d="M28 9l-11 11" stroke="#F6EBD0" stroke-width="3" stroke-linecap="round"/><path d="M28 9h-4M28 9v4" stroke="#F6EBD0" stroke-width="2.4" stroke-linecap="round"/><path d="M13 17l7 7" stroke="#F2C860" stroke-width="2.8" stroke-linecap="round"/><path d="M15.5 24.5L11 29" stroke="#F6EBD0" stroke-width="3" stroke-linecap="round"/></g>
-<g id="gStar"><path d="M20 8l3.2 8.2L32 17l-6.8 5.4L27.4 31 20 26.2 12.6 31l2.2-8.6L8 17l8.8-.8z" fill="#F2C860" stroke="#5A3A0A" stroke-width="0.8"/></g>
-<g id="gCrystal"><path d="M20 7l7 9-3 16h-8l-3-16z" fill="#BDEBFF" stroke="#0C2C52" stroke-width="1"/><path d="M20 7l-7 9h7z" fill="#FFFFFF"/></g>
-<g id="gHeartG"><path d="M20 31s-10-6-11.4-12.4C7.6 13.8 11 10 15 10c2.4 0 4 1.4 5 3.2 1-1.8 2.6-3.2 5-3.2 4 0 7.4 3.8 6.4 8.6C30 25 20 31 20 31z" fill="#F6EBD0"/></g>
 <linearGradient id="oGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4C4"/><stop offset="0.3" stop-color="#E9B94F"/><stop offset="0.62" stop-color="#9A6A18"/><stop offset="1" stop-color="#F2CF72"/></linearGradient>
 <linearGradient id="oGoldV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1B8"/><stop offset="0.45" stop-color="#D9A540"/><stop offset="1" stop-color="#7A520E"/></linearGradient>
 <linearGradient id="oGem" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2FCFF"/><stop offset="0.35" stop-color="#7FD3FF"/><stop offset="1" stop-color="#174A86"/></linearGradient>

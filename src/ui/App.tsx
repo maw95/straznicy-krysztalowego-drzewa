@@ -39,7 +39,7 @@ import { withTransition } from './motion';
 import { animationWait, ATTACK_SHOW_MS, holdFor, resetAnimLock } from './animLock';
 import { scaledMs } from './animSpeed';
 import { DuelView } from './DuelView';
-import { Frame, Medal, Modal, FACTION_RING, Portrait, Ribbon, asset, landPicture, teamFaction, useMedia, GameButton } from './common';
+import { Frame, Modal, Seal, FACTION_RING, Portrait, Ribbon, asset, landPicture, teamFaction, useMedia, GameButton, type SealName } from './common';
 import { SetupScreen } from './SetupScreen';
 import { OBJECTIVE_ICON } from './setupShared';
 import { TurnLeftBar } from './TurnLeft';
@@ -1427,16 +1427,8 @@ function GameOver({ state, online, rankingNote, onNew, onLog }: { state: GameSta
 }
 
 /** The seal of each kind of entry; a new round has the painted hourglass instead. */
-const LOG_ICON: Record<Exclude<LogEntry['kind'], 'round'>, [string, string]> = {
-  info: ['mBrown', 'gScroll'],
-  move: ['mBrown', 'gBoot'],
-  battle: ['mRed', 'gSwords'],
-  damage: ['mRed', 'gSwords'],
-  death: ['mPurple', 'gHelm'],
-  item: ['mBrown', 'gChest'],
-  crystal: ['mBlue', 'gCrystal'],
-  victory: ['mGreen', 'gFlag'],
-  ability: ['mPurple', 'gStar'],
+const LOG_SEAL: Record<Exclude<LogEntry['kind'], 'round'>, SealName> = {
+  info: 'info', move: 'move', battle: 'battle', damage: 'battle', death: 'death', item: 'item', crystal: 'crystal', victory: 'victory', ability: 'ability',
 };
 
 function LogDialog({ entries }: { entries: LogEntry[] }) {
@@ -1453,7 +1445,7 @@ function LogDialog({ entries }: { entries: LogEntry[] }) {
         <div className="scroll" style={{ flex: 1 }}>
           {entries.map((l, i) => (
             <div key={i} className={`log-line ${l.kind}`} style={{ display: 'flex', alignItems: 'flex-start', gap: 8, padding: '2px 0' }}>
-              {l.kind === 'round' ? <img src={asset('ikony/przyciski/klepsydra.webp')} alt="" width={20} height={20} style={{ flex: 'none', objectFit: 'contain' }} /> : <Medal fill={LOG_ICON[l.kind][0]} glyph={LOG_ICON[l.kind][1]} size={20} />}
+              {l.kind === 'round' ? <img src={asset('ikony/przyciski/klepsydra.webp')} alt="" width={20} height={20} style={{ flex: 'none', objectFit: 'contain' }} /> : <Seal name={LOG_SEAL[l.kind]} />}
               <span style={{ color: 'var(--muted)', flex: 'none' }}>[{l.round}]</span>
               <span><StatText text={l.text} /></span>
             </div>

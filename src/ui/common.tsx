@@ -327,14 +327,11 @@ export function Modal({ open, onClose, children, dim = true, cross = true }: { o
   );
 }
 
-export function Medal({ fill, glyph, size = 36 }: { fill: string; glyph: string; size?: number }) {
-  return (
-    <svg aria-hidden="true" width={size} height={size} viewBox="0 0 40 40" style={{ flex: 'none' }}>
-      <circle cx="20" cy="20" r="19" fill="url(#mRing)" stroke="#1E1204" strokeWidth="1.2" />
-      <circle cx="20" cy="20" r="15.2" fill={`url(#${fill})`} stroke="#1E1204" strokeWidth="1" />
-      <use href={`#${glyph}`} />
-    </svg>
-  );
+export type SealName = 'info' | 'move' | 'battle' | 'death' | 'item' | 'crystal' | 'victory' | 'ability';
+
+/** A painted seal of the game log (public/assets/ikony/dziennik); the crossed swords also mark a garrison on the map. */
+export function Seal({ name, size = 22 }: { name: SealName; size?: number }) {
+  return <img src={asset(`ikony/dziennik/${name}.webp`)} alt="" width={size} height={size} style={{ flex: 'none', objectFit: 'contain' }} />;
 }
 
 /** A round portrait in a gold rim; with `ring` (the colour of its side) the picture has no rim: a glow of that colour spreads from its edge outwards and inwards. */
