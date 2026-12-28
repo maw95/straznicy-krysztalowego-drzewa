@@ -132,5 +132,7 @@ Zatrzymanie: `systemctl --user stop skd-kolejka skd-comfy`.
 **Pamięć (lekcja z nocy 28.12):** generator zajmuje ok. 24 z 31 GB RAM. Równoległe testy gry wyczerpały resztę, system zamknął generator razem z aplikacją i przepadło 6,5 godziny pracy. Gdy kolejka działa, testy puszczaj z limitem: `systemd-run --user --scope -p MemoryMax=5G -p MemorySwapMax=0 npx vitest run --maxWorkers=4`.
 **Pozy wychodzą większe niż postać stojąca:** `poses` wyrównuje pole ciała (`--fit`, zwierzęta `1.0`).
 
+**Trafienie (28.12.2026).** Ma wyglądać jak szarpnięcie do tyłu od ciosu z przodu: ok. 110 ms do najdalszego punktu, 70 ms zatrzymania, 430 ms powrotu. Rytm starych klipów ustawia `scripts/animacje/trafienia.py --write` (klatki z 0 ms nie są pokazywane, arkusz bez zmian). Nowy klip: `lokalne.py hit <id>` (poza z najdalszej klatki starego klipu, dwa ruchy) albo `lokalne.py hit <id> --words` (jeden klip z opisu, gdy stara poza pochyla się do przodu); potem `queue`, `sheet <id>_traf`, `pack <id>_traf 1 - 1` albo `- - 1`.
+
 ## Ogień smoków (28.12.2026)
 Strumień rysuje w całości kod: `src/ui/dragonFire.ts` (postrzępione języki ognia od białego przy paszczy po ciemną czerwień, iskry, dym, blask na celu). Miejsce paszczy: `FIRE_MOUTH` w `SpriteLayer.tsx`. Ogień namalowany w klipach (biały z różową obwódką po wycięciu tła) usuwa `scripts/animacje/bez_ognia.py`; nowy klip smoka generuj z otwartą paszczą **bez** ognia.

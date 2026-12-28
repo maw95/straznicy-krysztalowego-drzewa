@@ -3,6 +3,8 @@ Three short clips between painted poses: standing -> wind-up -> blow -> standing
 
   lokalne.py frame <id> [--h 0.46] [--x 0.40]   stoi.webp on a calm background of a colour the unit does not have -> kadr.png + uklad.json
   lokalne.py poses <id> <wind-up.png> <blow.png> [--dy a,b]   takes in the painted poses (feet put on one line, colours of the standing picture)
+  lokalne.py hit <id>... [--frame N]  prepares <id>_traf: the hit, from the furthest frame of the clip the unit has now (0 CU); then queue, sheet, pack <id>_traf 1 - 1
+                                      --words: no pose, one clip by the text alone; pack <id>_traf - - 1
   lokalne.py queue                    generates everything that has poses and opis.json {"who","A","B","C"}; runs until the file STOP appears
   lokalne.py sheet <id> [A B C]       contact sheet of the versions
   lokalne.py pack <id> <A seed> <B seed> <C seed> [--ms 480,260,90,720] [--drop B5,B6] [--clip atak]   writes the clip and its timing into the game
@@ -37,6 +39,7 @@ NEGATIVE = 'blurry, motion blur, extra limbs, extra arms, second character, text
 
 
 def folder(uid):
+    uid = uid.split('_')[0]  # cyclops_wrecz, caveTroll_traf: further clips of the same unit
     m = re.search(rf"\b{uid}: {{ dir: 'jednostki/(\w+)'", (ROOT / 'src/ui/sprites.ts').read_text())
     return UNITS / m.group(1)
 
@@ -153,6 +156,45 @@ def poses(o):
     for i, p in enumerate(show):
         s.paste(p.resize((400, 400)), (i * 400, 0))
     s.save(w / 'pozy.jpg', quality=88)
+
+
+HIT = {'A': "A sudden hard blow from the right hits {it}: the head and the chest are knocked back to the left. The feet stay on the same spots.",
+       'C': "{It} catches its balance, slowly straightens up and stands calmly again in the first pose. The feet stay on the same spots."}
+
+WORDS = ('A sudden hard blow from the right hits the figure: at once the head and the chest are knocked back to the left, the body leans backwards, away from the right side. '
+         'Then it slowly straightens up and stands calmly again in the first pose. All feet stay on the ground on the same spots, it does not walk, jump or attack, and everything it carries stays in the same hands.')
+
+
+def hit(o):
+    """The furthest frame of the present hit clip becomes the pose between standing and standing; its size and place are set right by the clip's first frame."""
+    from trafienia import frames, rhythm
+    for uid in o.ids:
+        w = WORK / f'{uid}_traf'
+        frame(argparse.Namespace(id=w.name, h=.46, x=.4, bg=None))
+        u, d = json.loads((w / 'uklad.json').read_text()), folder(uid)
+        fr, still = frames(d, json.loads((d / 'anim.json').read_text()), 'trafienie'), Image.open(d / 'stoi.webp').convert('RGBA')
+        k = rhythm(fr, still)[2] if o.frame is None else o.frame
+        a, b = box(fr[0]), box(still)
+        z = (b[3] - b[1]) / (a[3] - a[1])  # some clips are drawn a little bigger or smaller than the standing picture
+        z = z if .85 < z < 1.18 else 1
+        s = u['s'] * z
+        big = fr[k].resize((round(fr[k].width * s), round(fr[k].height * s)), Image.LANCZOS)
+        can = Image.new('RGBA', (N, N), (*u['bg'], 255))
+        lay = Image.new('RGBA', (N, N), (0, 0, 0, 0))
+        lay.paste(big, (round(u['x'] + (b[0] + b[2]) / 2 * u['s'] - (a[0] + a[2]) / 2 * s), round(u['y'] + b[3] * u['s'] - a[3] * s)))
+        can.alpha_composite(level(lay, load(w.name)[3]))
+        for e in ('zamach', 'cios'):
+            can.convert('RGB').save(w / f'{e}.png')
+        if o.words:  # the pose of the old clip is no good (leaning forward, a changed body): one clip from the stance to the stance, by the text alone
+            for e in ('zamach', 'cios'):
+                shutil.copy(w / 'kadr.png', w / f'{e}.png')
+        old = WORK / uid / 'opis.json'
+        who = json.loads(old.read_text())['who'] if old.exists() else 'A character of a fantasy game'
+        t = {k: v.format(it='the figure', It='The figure') for k, v in HIT.items()}
+        if o.words:
+            t = {'A': '', 'C': WORDS}
+        (w / 'opis.json').write_text(json.dumps({'who': who, 'B': '', **t, 'seeds': {'B': [], **({'A': []} if o.words else {})}, 'length': {'A': 9, 'C': 25 if o.words else 17}}, indent=1))
+        print(w.name, 'frame', k, f'size {z:.2f}')
 
 
 def post(g):
@@ -280,6 +322,8 @@ def pack(o):
     w, u, d, ref = load(o.id)
     ms = [int(v) for v in o.ms.split(',')]
     drop = {(v[0], int(v[1:])) for v in o.drop.split(',') if v}
+    if o.b == '-':
+        return pack_hit(o, w, u, d, ref, drop)
     parts = {}
     for part, seed in zip('ABC', (o.a, o.b, o.c)):
         parts[part] = [f for i, f in enumerate(clip(w, u, ref, part, seed)) if (part, i) not in drop]
@@ -290,7 +334,27 @@ def pack(o):
     times = [*np.diff(ta) * ms[0], *np.diff(tb) * ms[1], *([ms[3] / len(c)] * len(c))]
     hit = ms[0] + ms[1] - times[len(a) + len(b) - 1]
     times[len(a) + len(b) - 1] += ms[2]
-    seq = [*a, *b, *c]
+    put_in_game(o, w, u, d, [*a, *b, *c], times, hit)
+
+
+def pack_hit(o, w, u, d, ref, drop):
+    """A jerk to the furthest point in a tenth of a second, a short stop, a calm way back."""
+    if o.a == '-':  # one clip there and back: its rhythm is found by measuring
+        from trafienia import rhythm
+        c = [f for i, f in enumerate(clip(w, u, ref, 'C', o.c)) if ('C', i) not in drop]
+        ms, _, peak, top, bad = rhythm(c, c[0])
+        print(w.name, 'furthest', peak, f'size {top:.2f}', '; '.join(bad))
+        o.clip = 'trafienie'
+        return put_in_game(o, w, u, d, *zip(*[(f, v) for f, v in zip(c, ms) if v]), 110, first=False)
+    a, c = ([f for i, f in enumerate(clip(w, u, ref, p, s)) if (p, i) not in drop] for p, s in (('A', o.a), ('C', o.c)))
+    a, c = thin(a, 5)[1:], thin(c, 12)[1:]
+    times = [110 / (len(a) - 1)] * (len(a) - 1) + [70] + [430 / len(c)] * len(c)
+    o.clip = 'trafienie'
+    put_in_game(o, w, u, d, [*a, *c], times, 110, first=False)
+
+
+def put_in_game(o, w, u, d, seq, times, hit, first=True):
+    seq = list(seq)
     if o.alone:
         seq = [alone(f) for f in seq]
     meta = json.loads((d / 'anim.json').read_text())
@@ -312,7 +376,9 @@ def pack(o):
         g = Image.new('RGBA', (fw, fh), (0, 0, 0, 0))
         g.paste(f, (round(dx), round(dy)))
         done.append(g)
-    done[-1] = done[0] = still
+    done[-1] = still
+    if first:
+        done[0] = still
     write(done, d / f'{o.clip}.webp', cols)
     meta['clips'][o.clip] = len(done)
     meta.setdefault('timing', {})[o.clip] = {'ms': [round(t) for t in times], 'hit': round(hit)}
@@ -333,10 +399,11 @@ if __name__ == '__main__':
     c = sub.add_parser('frame'); c.add_argument('id'); c.add_argument('--h', type=float, default=.46); c.add_argument('--x', type=float, default=.4); c.add_argument('--bg')
     c = sub.add_parser('poses'); c.add_argument('id'); c.add_argument('windup'); c.add_argument('blow'); c.add_argument('--dy'); c.add_argument('--scale', type=float); c.add_argument('--fit', type=float, default=1.13)
     sub.add_parser('queue')
+    c = sub.add_parser('hit'); c.add_argument('ids', nargs='+'); c.add_argument('--frame', type=int); c.add_argument('--words', action='store_true')
     c = sub.add_parser('sheet'); c.add_argument('id'); c.add_argument('parts', nargs='*')
     c = sub.add_parser('pack')
     for k in ('id', 'a', 'b', 'c'):
         c.add_argument(k)
     c.add_argument('--ms', default='480,260,90,720'); c.add_argument('--drop', default=''); c.add_argument('--clip', default='atak'); c.add_argument('--alone', action='store_true')
     o = p.parse_args()
-    {'frame': frame, 'poses': poses, 'queue': queue, 'sheet': sheet, 'pack': pack}[o.cmd](o)
+    {'frame': frame, 'poses': poses, 'hit': hit, 'queue': queue, 'sheet': sheet, 'pack': pack}[o.cmd](o)
