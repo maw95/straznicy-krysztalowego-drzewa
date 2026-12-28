@@ -206,7 +206,7 @@ def queue(_):
             shutil.copy(w / f'{e}.png', COMFY / 'input' / names[-1])
         tag = f'{w.name}_{part}_{seed}_{int(time.time())}'
         t0 = time.time()
-        pid = post(graph(*names, text, seed, LENGTH[part], tag))
+        pid = post(graph(*names, text, seed, t.get('length', {}).get(part, LENGTH[part]), tag))
         while not (h := json.load(urllib.request.urlopen(f'{API}/history/{pid}')).get(pid)):
             time.sleep(1)
         if h['status']['status_str'] != 'success':

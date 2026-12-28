@@ -1,6 +1,6 @@
-# AKTUALNIE (28.12.2026): nowe ataki 48 postaci zrobione lokalnie (Wan 2.2) i scommitowane; niewypchnięte; czeka na ocenę autora
-Nic nie działa w tle (generator wyłączony, plik `.tmp/lokalne-wideo/STOP`; przed następną partią go usunąć). Sposób pracy i uruchamianie: `docs/POTOK_ANIMACJI.md`, „Animacje lokalne”. Pliki robocze: `.tmp/lokalne-wideo/<id>/`; filmy: `.tmp/przeglad/media/ataki-1..4.mp4`.
-**Czeka na autora:** formularz (`make przeglad`), sekcja „Nowe ataki 48 postaci”. **Zostało:** stary atak mają Harpia (poza zamachu nie nadawała się) oraz ciosy z bliska postaci z dwoma atakami (`atak_wrecz`: m.in. Goblin Szaman, Cyklop). Ogień smoków zrobiony w kodzie, niesprawdzony w prawdziwej bitwie.
+# AKTUALNIE (28.12.2026): poprawki ataków po uwagach autora: pozy gotowe, 83 klipy czekają na wolną kartę; niewypchnięte
+**Nie uruchamiać kolejki, dopóki autor nie powie, że trening modelu się skończył (zajmuje kartę).** Potem: usunąć `.tmp/lokalne-wideo/STOP`, uruchomić `skd-comfy` i `skd-kolejka` (ok. 70 min), obejrzeć arkusze, `pack`, testy, commit, nowy film. Pozy i opisy ruchów są w `.tmp/lokalne-wideo/<id>/`, pierwsza wersja w `<id>/r1`; skale póz: `przyjmij.py`, `skale.json`.
+Poprawiane: rośnięcie w zamachu (14 postaci), zamiana rąk (11: Szczurołak, Kocur, Kaczka, Rekinołak, Tchórz, Procarz, golemy, Krabolud, Homar, Rosomak), zwierzęta atakujące w miejscu (5), Świstak rzuca beczką, Cyklop stale trzyma głaz (`cyclops`, `cyclops_wrecz`, `cyclops_trafiony`, `cyclops_smierc`, `cyclops_chod`: także nowe `stoi` i `martwy`). Szczypiec bez zmian: jedne wielkie szczypce ma też na portrecie. Sposób pracy: `docs/POTOK_ANIMACJI.md`. Harpia ma stary atak.
 
 # AKTUALNIE (27.12.2026, noc): zgłoszenia A, C, D i research 123/124 gotowe; niewypchnięte; autor kazał po skończeniu wyłączyć komputer
 Nic nie działa w tle. **Zacznij od `docs/RAPORT_NOC_2026-12-26.md`** (co zrobione i pytania do autora). Backlog 125.
