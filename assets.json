@@ -15563,7 +15563,16 @@
         "public/assets/jednostki/rekinolak/atak.webp",
         "public/assets/jednostki/mors_kapitan/atak.webp",
         "public/assets/jednostki/krol_trytonow/atak.webp",
-        "public/assets/jednostki/rycerz_lodowej_zbroi/atak.webp"
+        "public/assets/jednostki/rycerz_lodowej_zbroi/atak.webp",
+        "public/assets/jednostki/morska_wiedzma/atak.webp",
+        "public/assets/jednostki/szaman_cieni/atak.webp",
+        "public/assets/jednostki/kruk_wieszczek/atak.webp",
+        "public/assets/jednostki/planetnik/atak.webp",
+        "public/assets/jednostki/goblin_szaman/atak.webp",
+        "public/assets/jednostki/wladca_wilkolakow/atak.webp",
+        "public/assets/jednostki/szczurolak/atak.webp",
+        "public/assets/jednostki/behemot_zaglady/atak.webp",
+        "public/assets/jednostki/bagienny_pelzacz/atak.webp"
       ],
       "typ": "klipy ataku (atak.webp) zrobione na komputerze autora, zastępują wcześniejsze klipy atak ze Scenario",
       "opis": "Trzy ruchy między malowanymi pozami: postawa -> zamach -> cios -> postawa. Pozy zamachu i ciosu: siatki 2x2 po cztery postacie, 2048x2048, 5 CU za siatkę. Złożenie i rytm klatek: scripts/animacje/lokalne.py (docs/POTOK_ANIMACJI.md).",

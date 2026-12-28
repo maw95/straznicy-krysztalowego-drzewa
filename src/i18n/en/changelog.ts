@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Nowe, płynne animacje ataku (zamach, cios, powrót do postawy): Morska Wiedźma, Szaman Morok, Kruk Wieszczek, Płanetnik, Goblin Szaman, Władca Wilkołaków, Szczurołak, Behemot Zagłady i Bagienny Pełzacz.":
+    "New, smooth attack animations (wind-up, blow, return to the stance): Sea Witch, Shaman Morok, Raven Seer, Planetnik, Goblin Shaman, Werewolf Lord, Ratman, Behemoth of Doom and Swamp Crawler.",
   "Nowe, płynne animacje ataku (zamach, cios, powrót do postawy): Rycerz Lodowej Zbroi.":
     "New, smooth attack animations (wind-up, blow, return to the stance): Ice-Armoured Knight.",
   "Nowe, płynne animacje ataku (zamach, cios, powrót do postawy): Krasnoludzki Tarczownik, Kowal Bitewny, Rosomak Zabijaka, Borsuk Saper, Rekinołak, Stary Mors Kapitan i Król Trytonów.":
