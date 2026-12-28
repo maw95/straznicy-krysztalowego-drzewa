@@ -77,20 +77,26 @@ const EVERY = 6;
 const LIFE = 620;
 const SPARK_EVERY = 34;
 const SPARK_LIFE = 780;
+/** The shortest stream, as a share of the dragon's frame. */
+const REACH = 0.52;
 
 /**
- * The stream `ms` milliseconds into an attack clip of `length` ms, from the mouth (mx, my) to the target (tx, ty); `size` is the drawn width of the dragon's frame.
+ * The stream `ms` milliseconds into an attack clip of `length` ms, from the mouth (mx, my) to the target (tx, ty); `size` is the drawn width of the dragon's frame
+ * and `dir` the way it faces (1 right, -1 left). A target on the next field is closer than a stream needs to look like one: the fire then goes on through it.
  */
-export function drawFire(ctx: CanvasRenderingContext2D, ms: number, length: number, mx: number, my: number, tx: number, ty: number, size: number) {
+export function drawFire(ctx: CanvasRenderingContext2D, ms: number, length: number, mx: number, my: number, tx: number, ty: number, size: number, dir: number) {
   const from = length * FLAME_FROM;
   const to = length * FLAME_TO;
   if (ms < from || ms > to + Math.max(LIFE, SPARK_LIFE)) return;
   if (puffs === undefined) puffs = paint();
   if (!puffs) return;
-  const dx = tx - mx, dy = ty - my;
+  const dx = dir * Math.max(size * REACH, dir * (tx - mx) * 1.05);
+  const dy = Math.max(-0.45, Math.min(0.45, (ty - my) / Math.max(size * 0.4, Math.abs(tx - mx)))) * Math.abs(dx);
   const dist = Math.hypot(dx, dy) || 1;
   const ux = dx / dist, uy = dy / dist;
   const angle = Math.atan2(dy, dx);
+  /** A short stream has smaller and fainter tongues, or they would melt into one ball of light. */
+  const near = Math.min(1, 0.45 + (0.55 * dist) / (size * 1.6));
   const wide = Math.min(size * 0.2, dist * 0.24 + size * 0.05);
   const on = Math.min(1, (ms - from) / 90) * Math.max(0, Math.min(1, (to + 160 - ms) / 200));
   ctx.save();
@@ -98,7 +104,7 @@ export function drawFire(ctx: CanvasRenderingContext2D, ms: number, length: numb
   ctx.globalCompositeOperation = 'lighter';
   const flicker = 0.85 + 0.15 * noise(ms / 45, 3);
   glow(ctx, mx + dx * 0.55, my + dy * 0.55, dist * 0.55, '255,110,20', 0.13 * on * flicker);
-  glow(ctx, tx, ty, size * 0.36, '255,120,30', 0.3 * on * flicker * Math.min(1, Math.max(0, (ms - from - 180) / 160)));
+  glow(ctx, mx + dx, my + dy, size * 0.36 * near, '255,120,30', 0.3 * on * flicker * Math.min(1, Math.max(0, (ms - from - 180) / 160)));
 
   const first = Math.max(0, Math.ceil((ms - from - LIFE) / EVERY));
   const last = Math.min(Math.floor((ms - from) / EVERY), Math.floor((to - from) / EVERY));
@@ -114,14 +120,14 @@ export function drawFire(ctx: CanvasRenderingContext2D, ms: number, length: numb
       const past = Math.max(0, way - 0.88);
       const side = (a - 0.5) * 2;
       const curl = (noise(i * 0.31, ms / 170) - 0.5) * wide * 0.7 * age;
-      const off = side * wide * (0.08 + 0.92 * Math.min(1, way) ** 1.25) + curl + side * past * size * 0.55;
+      const off = side * wide * (0.08 + 0.92 * Math.min(1, way) ** 1.25) + curl + side * past * size * 0.55 * near;
       const along = Math.min(way, 0.88 + past * 0.55) * dist;
       const x = mx + ux * along - uy * off;
-      const y = my + uy * along + ux * off - (age * age * 0.07 + past * 0.3 + (smoke ? (age - 0.5) * 0.3 : 0)) * size;
-      const r = size * (0.036 + 0.1 * Math.min(1, way) ** 0.8 + past * 0.14) * (0.75 + 0.5 * c) * (smoke ? 1.35 : 1);
+      const y = my + uy * along + ux * off - (age * age * 0.07 + past * 0.3 * near + (smoke ? (age - 0.5) * 0.3 : 0)) * size;
+      const r = size * (0.036 + 0.1 * Math.min(1, way) ** 0.8 + past * 0.14 * near) * near * (0.75 + 0.5 * c) * (smoke ? 1.35 : 1);
       const heat = Math.min(HEAT.length - 1, Math.floor((age * 0.95 + Math.abs(side) * 0.22 + c * 0.14) * HEAT.length));
       ctx.globalCompositeOperation = smoke ? 'source-over' : heat < 2 ? 'lighter' : 'source-over';
-      ctx.globalAlpha = smoke ? 0.34 * Math.sin(((age - 0.55) / 0.45) * Math.PI) : Math.min(1, age * 14) * (1 - age ** 3) * (heat < 2 ? 0.55 : 0.58);
+      ctx.globalAlpha = smoke ? 0.34 * Math.sin(((age - 0.55) / 0.45) * Math.PI) : Math.min(1, age * 14) * (1 - age ** 3) * (heat < 2 ? 0.55 * near ** 1.5 : 0.58);
       ctx.save();
       ctx.translate(x, y);
       ctx.rotate(angle + (b - 0.5) * (0.5 + 2.4 * past + (smoke ? 3 : 0)));

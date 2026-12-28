@@ -6,6 +6,8 @@ Modele: obrazy `model_openai-gpt-image-2-5-flare`, wideo `model_pruna-p-video-2`
 Koszt jednostki: ok. 75–90 CU (obraz bazowy ~14, trup ~4, cztery klipy 15 + 15 + 15 + 10). **Limit na jednostkę: 100 CU.** Jeden ponowny
 podejście na zasób (zablokowane przez filtr treści też kosztuje!), potem raport „nie wyszło” i następna jednostka.
 
+**Od 28.12.2026 klip ataku robimy lokalnie, nie w Scenario:** `docs/POTOK_ANIMACJI.md`, „Animacje lokalne”.
+
 ## Pliki robocze (poza gitem)
 
 Wszystko w `.tmp/zrodla/<idJednostki>/` (np. `.tmp/zrodla/unicornKing/`): `stoi.png`, `martwy.png` oraz klipy `.mp4` o nazwach:

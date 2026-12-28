@@ -107,3 +107,27 @@ tylko jeden arkusz klatek w jednym rzędzie, przełączany w CSS. Sprawdzona kol
 **Czego nie robić:** edycja pojedynczych klatek (maska, osobne obrazy części ruchomych i nieruchomych, własne poświaty) dawała „pływający” korpus i
 nieregularną poświatę; wygląda gorzej niż jeden klip z modelu wideo. Jeśli ruch jest zły, wygeneruj klip jeszcze raz (15 CU), a nie łataj klatek.
 Dawne statyczne tła (`chest_bg.webp`, `spellbook_bg.webp`) zostały usunięte.
+
+## Animacje lokalne: atak z trzech ruchów, 0 CU za klip (28.12.2026)
+Klipy powstają na komputerze autora (RTX 4070, 12 GB), w Scenario maluje się tylko pozy. Autor obejrzał próbę na Trollu i kazał zrobić tak pozostałe postacie.
+
+**Zasada.** Atak to trzy osobne klipy między malowanymi obrazami: A postawa → zamach (17 klatek), B zamach → cios (17), C cios → postawa (25). Powrót jest własnym ruchem; **klatek odtwarzanych od tyłu nie używamy** (autor to odrzucił), wyginania obrazka w kodzie też nie.
+**Pozy.** Cztery postacie na jednej siatce 2×2 (2048×2048, GPT Image 2.5 Flare, medium): 5 CU za siatkę, osobno zamach i cios, czyli 2,5 CU na postać. Do porównania: jeden klip w Scenario kosztował kilkanaście–kilkadziesiąt CU i nie dawało się go tanio powtórzyć.
+**Klipy.** Wan 2.2 I2V A14B (GGUF Q5_K_M) z LoRA lightx2v (4 kroki), pierwsza i ostatnia klatka, 640×640: 40–55 s za klip, po dwie wersje każdego.
+**Tło** spokojne, niebieskie (70, 95, 150). Nasycone tło przecieka na postać w szybkim ruchu (żółte i czerwone ręce).
+**Rytm** jest w `anim.json`: `timing.atak` = czas każdej klatki (`ms`) i chwila trafienia (`hit`); `boxes.atak` = własny, większy kadr klipu, żeby broń nad głową się mieściła bez przerabiania innych arkuszy. Zamach ok. 480 ms, cios 260 ms, zatrzymanie 90 ms, powrót 720 ms.
+
+**Jak to uruchomić:** `scripts/animacje/lokalne.py` (opis poleceń na górze pliku; Pythonem z `~/lokalne-wideo/venv`). Kolejno `frame` → pozy w Scenario → `poses` → `opis.json` → `queue` → `sheet` (wybór wersji) → `pack` → podgląd `npx tsx scripts/browser/atak.ts <id>` (rysuje prawdziwa warstwa gry). ComfyUI i kolejka działają jako osobne usługi, więc zamknięcie aplikacji ich nie przerywa:
+```bash
+systemd-run --user --unit=skd-comfy --working-directory=$HOME/lokalne-wideo/ComfyUI $HOME/lokalne-wideo/venv/bin/python main.py --listen 127.0.0.1 --port 8188 --disable-auto-launch
+```
+```bash
+systemd-run --user --unit=skd-kolejka --working-directory=$PWD $HOME/lokalne-wideo/venv/bin/python scripts/animacje/lokalne.py queue
+```
+Zatrzymanie: `systemctl --user stop skd-kolejka skd-comfy`.
+
+**Pamięć (lekcja z nocy 28.12):** generator zajmuje ok. 24 z 31 GB RAM. Równoległe testy gry wyczerpały resztę, system zamknął generator razem z aplikacją i przepadło 6,5 godziny pracy. Gdy kolejka działa, testy puszczaj z limitem: `systemd-run --user --scope -p MemoryMax=5G -p MemorySwapMax=0 npx vitest run --maxWorkers=4`.
+**Pozy wychodzą większe niż postać stojąca:** `poses` wyrównuje pole ciała (`--fit`, zwierzęta `1.0`).
+
+## Ogień smoków (28.12.2026)
+Strumień rysuje w całości kod: `src/ui/dragonFire.ts` (postrzępione języki ognia od białego przy paszczy po ciemną czerwień, iskry, dym, blask na celu). Miejsce paszczy: `FIRE_MOUTH` w `SpriteLayer.tsx`. Ogień namalowany w klipach (biały z różową obwódką po wycięciu tła) usuwa `scripts/animacje/bez_ognia.py`; nowy klip smoka generuj z otwartą paszczą **bez** ognia.

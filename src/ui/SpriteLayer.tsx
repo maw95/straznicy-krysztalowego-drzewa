@@ -436,7 +436,7 @@ class Stage {
     const mouth = FIRE_MOUTH[l.piece.defId];
     if (mouth && seg?.kind === 'clip' && seg.clip === 'atak' && !seg.reverse && l.piece.attack?.towardY !== undefined) {
       const dir = l.flip ? -1 : 1;
-      drawFire(ctx, now - l.segStart, seg.ms, x + dir * (mouth[0] - set.cx) * dw, gy + (mouth[1] - set.feet) * dh, l.piece.attack.towardX, l.piece.attack.towardY, dw);
+      drawFire(ctx, now - l.segStart, seg.ms, x + dir * (mouth[0] - set.cx) * dw, gy + (mouth[1] - set.feet) * dh, l.piece.attack.towardX, l.piece.attack.towardY, dw, dir);
     }
   }
 
