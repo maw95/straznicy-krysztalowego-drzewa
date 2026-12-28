@@ -276,6 +276,59 @@ interface AnimJson {
   feet?: number;
   cx?: number;
   body?: number;
+  /** Clips with a rhythm of their own (a slow wind-up, a fast blow, a slow way back): milliseconds of every frame and the moment the blow lands. */
+  timing?: Record<string, ClipTiming>;
+  /** Clips drawn on a bigger canvas than the standing picture (a weapon over the head): their frame, and where the standing frame's corner lies in it. */
+  boxes?: Record<string, ClipBox>;
+}
+
+export interface ClipTiming {
+  ms: number[];
+  hit: number;
+}
+
+export interface ClipBox {
+  frame: [number, number];
+  at: [number, number];
+}
+
+type ClipSource = Pick<SpriteSet, 'frames' | 'fps' | 'spec' | 'timing'>;
+
+/** How long a clip plays, in milliseconds: the sum of its own timing, or its frames at the unit's rate. */
+export function clipMs(set: ClipSource, clip: string): number {
+  const own = set.timing[clip];
+  return own ? own.ms.reduce((a, b) => a + b, 0) : ((set.frames[clip] ?? 1) / set.fps / (set.spec.speed[clip] ?? 1)) * 1000;
+}
+
+/** The blow of an attack clip without its own timing lands this far into it. */
+const IMPACT_AT = 0.45;
+/** When the blow of an attack clip lands, in milliseconds from its start. */
+export const clipHitMs = (set: ClipSource, clip: string): number => set.timing[clip]?.hit ?? clipMs(set, clip) * IMPACT_AT;
+
+/** The place in a clip (frames, with a fraction between two of them) at point t (0–1) of its time. A clip with its own timing shows whole frames: the fast ones of a blow must not melt into each other. */
+export function clipPos(set: ClipSource, clip: string, t: number): number {
+  const n = set.frames[clip] ?? 1;
+  const own = set.timing[clip];
+  if (!own) return Math.min(n - 1, t * (n - 1));
+  let left = t * clipMs(set, clip);
+  for (let i = 0; i < n; i++) if ((left -= own.ms[i] ?? 0) < 0) return i;
+  return n - 1;
+}
+
+/** Where a frame of a clip is in its sheet, and where it is drawn when the standing frame takes dw × dh from (0, 0). */
+export function clipCell(set: Pick<SpriteSet, 'boxes' | 'cols' | 'sheetW' | 'sheetH' | 'frameW' | 'frameH'>, clip: string, i: number, dw: number, dh: number) {
+  const box = set.boxes[clip];
+  const kx = set.sheetW / set.frameW;
+  const ky = set.sheetH / set.frameH;
+  const sw = box ? Math.round(box.frame[0] * kx) : set.sheetW;
+  const sh = box ? Math.round(box.frame[1] * ky) : set.sheetH;
+  const px = dw / set.frameW;
+  const py = dh / set.frameH;
+  return {
+    sx: (i % set.cols) * sw, sy: Math.floor(i / set.cols) * sh, sw, sh,
+    dx: box ? -box.at[0] * px : 0, dy: box ? -box.at[1] * py : 0,
+    dw: box ? box.frame[0] * px : dw, dh: box ? box.frame[1] * py : dh,
+  };
 }
 
 export interface SpriteSet {
@@ -298,6 +351,9 @@ export interface SpriteSet {
   fps: number;
   /** Frames per clip. */
   frames: Record<string, number>;
+  /** Clips with their own rhythm and their own frame size (see AnimJson). */
+  timing: Record<string, ClipTiming>;
+  boxes: Record<string, ClipBox>;
   /** The clip sheets, decoded ahead of time (`ImageBitmap`) and filled in as they arrive: a clip whose sheet is not there yet is simply not drawn. */
   sheets: Record<string, CanvasImageSource>;
   /** Settles when every sheet is in (or has failed): the stage can wait for it before a battle starts. */
@@ -424,7 +480,8 @@ export function loadSprites(defId: string): Promise<SpriteSet> {
         (loading[n] ??= (async () => {
           try {
             if (released.has(sheets)) return;
-            const sheet = await decodedSheet(url(`${n}.webp`), meta.frame, small);
+            const own = meta.boxes?.[n]?.frame;
+            const sheet = await decodedSheet(url(`${n}.webp`), own ?? meta.frame, own ? [Math.round((own[0] * small[0]) / meta.frame[0]), Math.round((own[1] * small[1]) / meta.frame[1])] : small);
             if (released.has(sheets)) (sheet as ImageBitmap).close?.();
             else sheets[n] = sheet;
           } catch {
@@ -451,6 +508,8 @@ export function loadSprites(defId: string): Promise<SpriteSet> {
         cols: meta.cols,
         fps: meta.fps,
         frames: meta.clips,
+        timing: meta.timing ?? {},
+        boxes: meta.boxes ?? {},
         sheets,
         ready,
         ensure,

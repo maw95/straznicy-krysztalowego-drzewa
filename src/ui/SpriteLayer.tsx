@@ -7,7 +7,7 @@ import { animClock } from './animSpeed';
 import { useEffect, useRef } from 'react';
 import { emitImpact } from './impact';
 import { sfx } from './sfx';
-import { loadSprites, lungeAt, releaseSpritesExcept, SPRITES, type SpriteSet } from './sprites';
+import { clipCell, clipHitMs, clipMs, clipPos, loadSprites, lungeAt, releaseSpritesExcept, SPRITES, type SpriteSet } from './sprites';
 
 export interface SpritePiece {
   key: string;
@@ -64,13 +64,11 @@ const FIRE_MOUTH: Record<string, [number, number]> = { goldDragon: [0.83, 0.66],
 const FLAME_FROM = 0.2;
 const FLAME_TO = 0.78;
 const FLAME_PUFFS = 46;
-/** The blow of an attack clip lands this far into it. */
-const IMPACT_AT = 0.45;
 
 /** One stretch of a unit's motion; they run one after another. */
 type Seg =
   | { kind: 'turn'; to: boolean; ms: number }
-  | { kind: 'clip'; clip: string; reverse: boolean; ms: number; then?: 'corpse' | 'stand'; /** An attack clip: announces its blow (once) when it gets there. */ impact?: { unit: string; done: boolean } }
+  | { kind: 'clip'; clip: string; reverse: boolean; ms: number; then?: 'corpse' | 'stand'; /** An attack clip: announces its blow (once) when it gets there. */ impact?: { unit: string; at: number; done: boolean } }
   | { kind: 'blink'; from: { x: number; y: number }; to: { x: number; y: number }; ms: number }
   | { kind: 'glide'; from: { x: number; y: number }; to: { x: number; y: number }; ms: number; /** Stops of a walker's way (from first to last), when it is not a straight line. */ path?: Array<{ x: number; y: number }>; walk?: boolean; /** Goes under the ground (Czerw Pustyni): only the mound at the end of this clip is seen on the way. */ under?: string };
 
@@ -94,8 +92,6 @@ interface Live {
   attackKey: number | null;
   rebirthKey: number | null;
 }
-
-const clipMs = (set: SpriteSet, clip: string) => ((set.frames[clip] ?? 1) / set.fps / (set.spec.speed[clip] ?? 1)) * 1000;
 
 class Stage {
   private ctx: CanvasRenderingContext2D | null;
@@ -205,7 +201,7 @@ class Stage {
         // Move, then turn to the target, then strike.
         this.faceTo(l, p.attack.towardX < l.endX);
         const clip = p.attack.melee && set.frames.atak_wrecz ? 'atak_wrecz' : 'atak';
-        if (set.frames[clip]) l.queue.push({ kind: 'clip', clip, reverse: false, ms: clipMs(set, clip), impact: { unit: p.key, done: false } });
+        if (set.frames[clip]) l.queue.push({ kind: 'clip', clip, reverse: false, ms: clipMs(set, clip), impact: { unit: p.key, at: clipHitMs(set, clip), done: false } });
         else window.setTimeout(() => emitImpact(p.key), 0); // no clip: the blow lands at once
       }
       // A rebirth (Feniks Świtu): the unit rose from its ashes where it stood, with no death in between: it plays the clip instead of a hit.
@@ -263,7 +259,7 @@ class Stage {
         if (next.kind === 'glide' && next.walk) sfx.walking(l.piece.key, true);
       }
       const seg = l.seg;
-      if (seg.kind === 'clip' && seg.impact && !seg.impact.done && now - l.segStart >= seg.ms * IMPACT_AT) {
+      if (seg.kind === 'clip' && seg.impact && !seg.impact.done && now - l.segStart >= seg.impact.at) {
         seg.impact.done = true;
         emitImpact(seg.impact.unit);
       }
@@ -303,7 +299,9 @@ class Stage {
   }
 
   private drawUnit(ctx: CanvasRenderingContext2D, l: Live, set: SpriteSet, now: number) {
-    const { frameW, frameH, sheetW, sheetH, cols } = set;
+    const { frameW, frameH } = set;
+    const dw = set.width;
+    const dh = (dw * frameH) / frameW;
     let x = l.x;
     let y = l.y;
     /** A teleport in progress: how visible the unit is and how much of its size it keeps. */
@@ -317,6 +315,8 @@ class Stage {
     /** The next frame of the clip and how far the clock is between the two: both are drawn, the second one faded in, so the motion
      *  is smooth at any screen rate (the clips have 12 frames a second, a screen 60 or more). */
     let blend: { sx: number; sy: number; alpha: number } | null = null;
+    /** Where the picture goes, from the corner of the standing frame (a clip can have a bigger frame of its own). */
+    let cell = { dx: 0, dy: 0, dw, dh };
     const seg = l.seg;
     /** Horizontal scale of a turn in progress: 1 → 0 → -1 (relative to the way it faced before). */
     let turn = 1;
@@ -368,22 +368,19 @@ class Stage {
         // Glide: the loop repeats for as long as it moves (its phase follows the clock, so a walk path does not restart the stride
         // at every turn); a clip plays once (a reversed one backwards).
         const looped = seg.kind === 'glide' && !seg.under;
-        const pos = seg.kind === 'glide' && seg.under ? n - 1 : looped ? ((now / 1000) * set.fps * (set.spec.speed[clip] ?? 1)) % n : Math.min(n - 1, t * (n - 1));
+        const pos = seg.kind === 'glide' && seg.under ? n - 1 : looped ? ((now / 1000) * set.fps * (set.spec.speed[clip] ?? 1)) % n : clipPos(set, clip, t);
         const frame = Math.floor(pos);
         const fade = pos - frame;
         const at = (f: number) => (seg.kind === 'clip' && seg.reverse ? n - 1 - f : f);
         const next = looped ? (frame + 1) % n : Math.min(n - 1, frame + 1);
-        const idx = at(frame);
         img = sheet;
-        sx = (idx % cols) * sheetW;
-        sy = Math.floor(idx / cols) * sheetH;
-        sw = sheetW;
-        sh = sheetH;
-        if (fade > 0.02 && next !== frame) blend = { sx: (at(next) % cols) * sheetW, sy: Math.floor(at(next) / cols) * sheetH, alpha: fade };
+        ({ sx, sy, sw, sh, ...cell } = clipCell(set, clip, at(frame), dw, dh));
+        if (fade > 0.02 && next !== frame) {
+          const c = clipCell(set, clip, at(next), dw, dh);
+          blend = { sx: c.sx, sy: c.sy, alpha: fade };
+        }
       }
     }
-    const dw = set.width;
-    const dh = (dw * frameH) / frameW;
     const bodyPx = dw * set.body;
     const gy = l.seg?.kind === 'glide' ? l.y : y;
     // Ring for the picked unit (no shadow: the pictures already stand on the ground).
@@ -420,6 +417,8 @@ class Stage {
     ctx.rotate(turnLean - (l.flip ? -1 : 1) * recoil * 0.12);
     ctx.scale((l.flip ? -1 : 1) * turn * k * shrink, k * shrink * (set.spec.stretchY ?? 1));
     ctx.translate(0, (set.corpse.dy * lie) / k);
+    const left = cell.dx - set.cx * dw;
+    const top = cell.dy - set.feet * dh;
     if (l.piece.outline && !l.piece.dead && this.outlineSince !== null) {
       // The silhouette tinted in the outline's colour, drawn a hair off in eight directions under the unit; it slowly fades out and back.
       const sil = this.silhouette(img, sx, sy, sw, sh, l.piece.outline);
@@ -427,13 +426,13 @@ class Stage {
       const wave = 0.5 + 0.5 * Math.cos(((now - this.outlineSince) / OUTLINE_PULSE_MS) * Math.PI * 2);
       // Squared: the eight copies overlap, which would otherwise keep the faint phase nearly opaque.
       ctx.globalAlpha = alpha * (OUTLINE_FAINT + (1 - OUTLINE_FAINT) * wave) ** 2;
-      for (const [ox, oy] of OUTLINE_DIRS) ctx.drawImage(sil, -set.cx * dw + ox * OUTLINE_PX, -set.feet * dh + oy * OUTLINE_PX, dw, dh);
+      for (const [ox, oy] of OUTLINE_DIRS) ctx.drawImage(sil, left + ox * OUTLINE_PX, top + oy * OUTLINE_PX, cell.dw, cell.dh);
       ctx.globalAlpha = alpha;
     }
-    ctx.drawImage(img, sx, sy, sw, sh, -set.cx * dw, -set.feet * dh, dw, dh);
+    ctx.drawImage(img, sx, sy, sw, sh, left, top, cell.dw, cell.dh);
     if (blend) {
       ctx.globalAlpha = blend.alpha;
-      ctx.drawImage(img, blend.sx, blend.sy, sw, sh, -set.cx * dw, -set.feet * dh, dw, dh);
+      ctx.drawImage(img, blend.sx, blend.sy, sw, sh, left, top, cell.dw, cell.dh);
     }
     ctx.restore();
     // The breath of a dragon: a big flame from the mouth to the target, longer than the small one painted in the clip.

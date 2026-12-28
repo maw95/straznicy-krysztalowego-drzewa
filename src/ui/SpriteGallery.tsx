@@ -4,7 +4,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { UNITS } from '../engine/data';
-import { SPRITES, loadSprites, type SpriteSet } from './sprites';
+import { SPRITES, clipCell, clipMs, clipPos, loadSprites, type SpriteSet } from './sprites';
 
 /** One clip (or a still) in a canvas: the frame outline, the feet line, the picture cut from its sheet. */
 function ClipView({ set, clip, slow }: { set: SpriteSet; clip: string; slow: number }) {
@@ -39,8 +39,9 @@ function ClipView({ set, clip, slow }: { set: SpriteSet; clip: string; slow: num
         const sheet = set.sheets[clip];
         const n = set.frames[clip];
         if (sheet && n) {
-          const i = Math.floor(((now - t0) / 1000) * set.fps * (set.spec.speed[clip] ?? 1) * slowRef.current) % n;
-          g.drawImage(sheet, (i % set.cols) * set.sheetW, Math.floor(i / set.cols) * set.sheetH, set.sheetW, set.sheetH, 0, 0, dw, dh);
+          const played = (((now - t0) * slowRef.current) / clipMs(set, clip)) % 1;
+          const c = clipCell(set, clip, set.timing[clip] ? clipPos(set, clip, played) : Math.floor(played * n), dw, dh);
+          g.drawImage(sheet, c.sx, c.sy, c.sw, c.sh, c.dx, c.dy, c.dw, c.dh);
         }
       }
       raf = requestAnimationFrame(draw);

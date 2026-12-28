@@ -5,7 +5,7 @@
 // Used where a unit is shown outside a battle (the barracks screen).
 
 import { useEffect, useRef, useState } from 'react';
-import { loadSprites, type SpriteSet } from './sprites';
+import { clipCell, clipMs, clipPos, loadSprites, type SpriteSet } from './sprites';
 
 /** About how long the unit moves before each blow (the walk cycle is repeated a whole number of times, so the loop never jumps). */
 const MOVE_SECS = 3;
@@ -38,7 +38,7 @@ export function UnitSprite({ unitId, size = 220, height = size, zoom }: { unitId
     const move = set.moveClip && set.frames[set.moveClip] ? set.moveClip : null;
     // The blows: the melee and the ranged one, one after the other when the unit has both.
     const blows = ['atak', 'atak_wrecz'].filter((c) => set.frames[c] && set.sheets[c]);
-    const clipSecs = (c: string) => set.frames[c] / (set.fps * (set.spec.speed[c] ?? 1));
+    const clipSecs = (c: string) => clipMs(set, c) / 1000;
     const k = zoom ? (set.width * zoom) / set.frameW : size / set.frameW;
     const dw = set.frameW * k;
     const dh = set.frameH * k;
@@ -84,9 +84,9 @@ export function UnitSprite({ unitId, size = 220, height = size, zoom }: { unitId
       const sheet = clip ? set.sheets[clip] : undefined;
       if (clip && sheet) {
         const n = set.frames[clip];
-        const f = Math.min(n - 1, Math.floor(at * set.fps * (set.spec.speed[clip] ?? 1)) % Math.max(n, 1));
-        const i = backwards ? n - 1 - f : f;
-        g.drawImage(sheet, (i % set.cols) * set.sheetW, Math.floor(i / set.cols) * set.sheetH, set.sheetW, set.sheetH, (size - dw) / 2, dy, dw, dh);
+        const f = set.timing[clip] ? clipPos(set, clip, at / clipSecs(clip)) : Math.min(n - 1, Math.floor(at * set.fps * (set.spec.speed[clip] ?? 1)) % Math.max(n, 1));
+        const c = clipCell(set, clip, backwards ? n - 1 - f : f, dw, dh);
+        g.drawImage(sheet, c.sx, c.sy, c.sw, c.sh, (size - dw) / 2 + c.dx, dy + c.dy, c.dw, c.dh);
       } else g.drawImage(set.stoi, (size - dw) / 2, dy, dw, dh);
       raf = requestAnimationFrame(draw);
     };

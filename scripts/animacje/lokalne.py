@@ -1,0 +1,330 @@
+"""Attack clips made on the author's own computer (Wan 2.2 in ComfyUI, ~/lokalne-wideo; docs/POTOK_ANIMACJI.md, "Animacje lokalne").
+Three short clips between painted poses: standing -> wind-up -> blow -> standing, so the way back is a motion of its own.
+
+  lokalne.py frame <id> [--h 0.46] [--x 0.40]   stoi.webp on a calm background of a colour the unit does not have -> kadr.png + uklad.json
+  lokalne.py poses <id> <wind-up.png> <blow.png> [--dy a,b]   takes in the painted poses (feet put on one line, colours of the standing picture)
+  lokalne.py queue                    generates everything that has poses and opis.json {"who","A","B","C"}; runs until the file STOP appears
+  lokalne.py sheet <id> [A B C]       contact sheet of the versions
+  lokalne.py pack <id> <A seed> <B seed> <C seed> [--ms 480,260,90,720] [--drop B5,B6] [--clip atak]   writes the clip and its timing into the game
+Work files: .tmp/lokalne-wideo/<id>/. Needs numpy, scipy, Pillow: run with ~/lokalne-wideo/venv/bin/python."""
+import argparse
+import json
+import math
+import re
+import shutil
+import sys
+import time
+import urllib.request
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw
+from scipy import ndimage
+
+ROOT = Path(__file__).resolve().parents[2]
+UNITS = ROOT / 'public/assets/jednostki'
+WORK = ROOT / '.tmp/lokalne-wideo'
+COMFY = Path.home() / 'lokalne-wideo/ComfyUI'
+API = 'http://127.0.0.1:8188'
+N = 1024  # the painted pictures
+GEN = 640  # the clips
+# A saturated background bleeds into the figure during fast motion (yellow and red limbs), a calm one does not.
+BACKGROUNDS = {'blue': (70, 95, 150), 'green': (70, 135, 80), 'magenta': (150, 75, 140), 'teal': (50, 130, 135)}
+LENGTH = {'A': 17, 'B': 17, 'C': 25}
+SEEDS = {"A": [1, 2], "B": [1, 2], "C": [1, 2]}
+ENDS = {'A': ('kadr', 'zamach'), 'B': ('zamach', 'cios'), 'C': ('cios', 'kadr')}
+NEGATIVE = 'blurry, motion blur, extra limbs, extra arms, second character, text, camera movement, zoom, changing background, shadow on background, deformed, static, motionless'
+
+
+def folder(uid):
+    m = re.search(rf"\b{uid}: {{ dir: 'jednostki/(\w+)'", (ROOT / 'src/ui/sprites.ts').read_text())
+    return UNITS / m.group(1)
+
+
+def chroma(c):
+    c = np.asarray(c, float)
+    r, g, b = c[..., 0], c[..., 1], c[..., 2]
+    return np.stack([-.169 * r - .331 * g + .5 * b, .5 * r - .419 * g - .081 * b], -1)
+
+
+def key(im, bg, lo):
+    """RGBA from a picture on the calm background: how far each pixel's colour goes towards the background's, whose share is then taken out."""
+    c = np.asarray(im.convert('RGB')).astype(float)
+    edge = np.concatenate([c[:12].reshape(-1, 3), c[:, :6].reshape(-1, 3)])
+    near = np.median(edge, 0)
+    bg = near if np.abs(near - bg).max() < 40 else np.array(bg, float)
+    d = chroma(bg)
+    u = chroma(c) @ d / (d @ d)
+    k = np.clip((u - lo) / (.86 - lo), 0, 1)
+    al = 1 - k
+    f = np.where(al[..., None] > .08, (c - bg * k[..., None]) / np.maximum(al, .08)[..., None], c)
+    f = np.clip(f, 0, 255)
+    over = np.clip(chroma(f) @ d / (d @ d) - lo, 0, None)[..., None]  # what is left of the background's colour on the edges
+    f = np.clip(f - (bg - bg.mean()) * over, 0, 255)
+    lab, n = ndimage.label(al > .5)
+    if n:
+        size = ndimage.sum(np.ones_like(lab), lab, range(1, n + 1))
+        big = np.isin(lab, 1 + np.flatnonzero(size > max(60, size.max() * .004)))
+        al = al * ndimage.binary_dilation(big, iterations=2)
+    return Image.fromarray(np.dstack([f, al * 255]).round().astype('uint8'), 'RGBA')
+
+
+def box(im, t=100):
+    return im.getchannel('A').point(lambda v: 255 if v > t else 0).getbbox()
+
+
+def ycc(im):
+    return np.asarray(im.convert('RGB').convert('YCbCr')).astype(float), np.asarray(im.getchannel('A')) > 200
+
+
+def level(im, ref):
+    """Mean, spread and range of the colours of a frame brought to those of the standing picture."""
+    y, m = ycc(im)
+    if m.sum() < 50:
+        return im
+    q = y[m]
+    for c in (1, 2):
+        v = (y[..., c] - q[:, c].mean()) * min(1, ref[:, c].std() / max(q[:, c].std(), 1)) + ref[:, c].mean()
+        y[..., c] = np.clip(v, *np.percentile(ref[:, c], (1, 99)))
+    g = q[:, 0].mean()
+    y[..., 0] = (y[..., 0] - g) * min(1.15, max(.85, ref[:, 0].std() / max(q[:, 0].std(), 1))) + g + (ref[:, 0].mean() - g) * .8
+    o = Image.fromarray(np.clip(y, 0, 255).astype('uint8'), 'YCbCr').convert('RGB').convert('RGBA')
+    o.putalpha(im.getchannel('A'))
+    return o
+
+
+def frame(o):
+    d = folder(o.id)
+    w = WORK / o.id
+    w.mkdir(parents=True, exist_ok=True)
+    im = Image.open(d / 'stoi.webp').convert('RGBA')
+    b = box(im)
+    s = min(o.h * N / (b[3] - b[1]), .46 * N / (b[2] - b[0]))
+    big = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
+    x = round(o.x * N - (b[0] + b[2]) / 2 * s)
+    y = round(.87 * N - b[3] * s)
+    px = np.asarray(im).astype(float)
+    px = px[px[..., 3] > 220][:, :3]
+    score = {n: float(np.percentile(chroma(px) @ chroma(c) / (chroma(c) @ chroma(c)), 99)) for n, c in BACKGROUNDS.items()}
+    name = o.bg or min(score, key=score.get)
+    lo = min(.6, max(.12, score[name] + .04))
+    can = Image.new('RGB', (N, N), BACKGROUNDS[name])
+    can.paste(big, (x, y), big)
+    can.save(w / 'kadr.png')
+    (w / 'uklad.json').write_text(json.dumps({'s': s, 'x': x, 'y': y, 'bg': BACKGROUNDS[name], 'bgname': name, 'lo': lo}))
+    print(o.id, d.name, name, {k: round(v, 2) for k, v in score.items()})
+
+
+def load(uid):
+    w = WORK / uid
+    u = json.loads((w / 'uklad.json').read_text())
+    d = folder(uid)
+    y, m = ycc(Image.open(d / 'stoi.webp').convert('RGBA'))
+    return w, u, d, y[m]
+
+
+def poses(o):
+    w, u, d, ref = load(o.id)
+    stand = key(Image.open(w / 'kadr.png'), u['bg'], u['lo'])
+    foot, area = box(stand)[3], (np.asarray(stand)[..., 3] > 128).sum()
+    dys = [None if v == 'a' else int(v) for v in (o.dy or 'a,a').split(',')]
+    show = [Image.open(w / 'kadr.png').convert('RGB')]
+    for name, src, dy in (('zamach', o.windup, dys[0]), ('cios', o.blow, dys[1])):
+        im = key(Image.open(src).convert('RGB').resize((N, N), Image.LANCZOS), u['bg'], u['lo'])
+        # The painter draws the poses larger than the standing figure: the same body covers about the same area (a little more with the limbs apart).
+        k = o.scale or min(1.05, max(.7, o.fit * math.sqrt(area / (np.asarray(im)[..., 3] > 128).sum())))
+        b = box(im)
+        mid = (b[0] + b[2]) / 2 if name == 'zamach' else b[0] + (b[2] - b[0]) * .4
+        small_ = Image.new('RGBA', (N, N), (0, 0, 0, 0))
+        small_.paste(im.resize((round(N * k),) * 2, Image.LANCZOS), (round(mid * (1 - k)), round(b[3] * (1 - k))))
+        im = small_
+        b = box(im)
+        if dy is None:
+            dy = foot - b[3] if abs(foot - b[3]) < .16 * N else 0
+        can = Image.new('RGBA', (N, N), (*u['bg'], 255))
+        im = level(im, ref)
+        t = Image.new('RGBA', (N, N), (0, 0, 0, 0))
+        t.paste(im, (0, dy))
+        can.alpha_composite(t)
+        can.convert('RGB').save(w / f'{name}.png')
+        show.append(can.convert('RGB'))
+        print(o.id, name, 'box', b, f'scale {k:.2f}', 'shifted', dy, 'EDGE' if min(b[0], b[1]) < 4 or b[2] > N - 4 else '')
+    s = Image.new('RGB', (1200, 400))
+    for i, p in enumerate(show):
+        s.paste(p.resize((400, 400)), (i * 400, 0))
+    s.save(w / 'pozy.jpg', quality=88)
+
+
+def post(g):
+    r = urllib.request.Request(API + '/prompt', json.dumps({'prompt': g}).encode(), {'Content-Type': 'application/json'})
+    return json.load(urllib.request.urlopen(r))['prompt_id']
+
+
+def graph(first, last, prompt, seed, length, tag):
+    def n(t, **i):
+        return {'class_type': t, 'inputs': i}
+    g = {'c': n('CLIPLoader', clip_name='umt5_xxl_fp8_e4m3fn_scaled.safetensors', type='wan', device='default'),
+         'v': n('VAELoader', vae_name='wan_2.1_vae.safetensors'),
+         'p': n('CLIPTextEncode', clip=['c', 0], text=prompt), 'q': n('CLIPTextEncode', clip=['c', 0], text=NEGATIVE),
+         'i1': n('LoadImage', image=first), 'i2': n('LoadImage', image=last)}
+    for k, half in (('h', 'High'), ('l', 'Low')):
+        g[k + 'u'] = n('UnetLoaderGGUF', unet_name=f'Wan2.2-I2V-A14B-{half}Noise-Q5_K_M.gguf')
+        g[k + 'r'] = n('LoraLoaderModelOnly', model=[k + 'u', 0], lora_name=f'wan2.2_i2v_lightx2v_4steps_lora_v1_{half.lower()}_noise.safetensors', strength_model=1.0)
+        g[k + 's'] = n('ModelSamplingSD3', model=[k + 'r', 0], shift=5.0)
+    g['w'] = n('WanFirstLastFrameToVideo', positive=['p', 0], negative=['q', 0], vae=['v', 0], width=GEN, height=GEN, length=length, batch_size=1, start_image=['i1', 0], end_image=['i2', 0])
+    ks = dict(positive=['w', 0], negative=['w', 1], sampler_name='euler', scheduler='simple', steps=4, cfg=1.0)
+    g['k1'] = n('KSamplerAdvanced', model=['hs', 0], add_noise='enable', noise_seed=seed, latent_image=['w', 2], start_at_step=0, end_at_step=2, return_with_leftover_noise='enable', **ks)
+    g['k2'] = n('KSamplerAdvanced', model=['ls', 0], add_noise='disable', noise_seed=0, latent_image=['k1', 0], start_at_step=2, end_at_step=4, return_with_leftover_noise='disable', **ks)
+    g['d'] = n('VAEDecode', samples=['k2', 0], vae=['v', 0])
+    g['z'] = n('SaveImage', images=['d', 0], filename_prefix=tag + '/f')
+    return g
+
+
+def queue(_):
+    """One clip at a time; the unit whose poses came first goes first."""
+    while not (WORK / 'STOP').exists():
+        todo = None
+        ready = [p.parent for p in sorted(WORK.glob('*/opis.json'), key=lambda p: p.stat().st_mtime) if (p.parent / 'cios.png').exists()]
+        # Rounds: the first version of every unit, then the second ones.
+        jobs = []
+        for i, w in enumerate(ready):
+            t = json.loads((w / 'opis.json').read_text())
+            for k, v in SEEDS.items():
+                jobs += [(n, i, 'BAC'.index(k), w, t, k, s) for n, s in enumerate(t.get('seeds', {}).get(k, v)) if not (w / k / f's{s}').exists()]
+        if jobs:
+            todo = min(jobs, key=lambda j: j[:3])[3:]
+        if not todo:
+            time.sleep(5)
+            continue
+        w, t, part, seed = todo
+        u = json.loads((w / 'uklad.json').read_text())
+        text = (f"Side view, locked static camera, plain solid muted {u['bgname']} background. {t['who']}. Painted fantasy game character, sharp details, "
+                f"natural colours, no motion blur. {t[part]}")
+        names = []
+        for e in ENDS[part]:
+            names.append(f'{w.name}_{e}.png')
+            shutil.copy(w / f'{e}.png', COMFY / 'input' / names[-1])
+        tag = f'{w.name}_{part}_{seed}_{int(time.time())}'
+        t0 = time.time()
+        pid = post(graph(*names, text, seed, LENGTH[part], tag))
+        while not (h := json.load(urllib.request.urlopen(f'{API}/history/{pid}')).get(pid)):
+            time.sleep(1)
+        if h['status']['status_str'] != 'success':
+            print('FAILED', w.name, part, seed, json.dumps(h['status'])[-600:], flush=True)
+            time.sleep(10)
+            continue
+        (w / part).mkdir(exist_ok=True)
+        shutil.move(COMFY / 'output' / tag, w / part / f's{seed}')
+        print(time.strftime('%H:%M'), w.name, part, seed, f'{time.time() - t0:.0f} s', flush=True)
+
+
+def clip(w, u, ref, part, seed):
+    return [level(key(Image.open(p), u['bg'], u['lo']), ref) for p in sorted((w / part / f's{seed}').glob('*.png'))]
+
+
+def sheet(o):
+    w, u, d, ref = load(o.id)
+    rows = []
+    for part in o.parts or 'BAC':
+        for s in sorted((w / part).glob('s*'), key=lambda p: int(p.name[1:])):
+            fr = clip(w, u, ref, part, s.name[1:])
+            r = Image.new('RGB', (10 * 180, 180), (70, 90, 60))
+            g = ImageDraw.Draw(r)
+            for i in range(10):
+                k = round(i * (len(fr) - 1) / 9)
+                m = fr[k].resize((180, 180))
+                r.paste(m, (i * 180, 0), m)
+                g.text((i * 180 + 3, 1), str(k), fill='white')
+            g.text((3, 164), part + s.name, fill='yellow')
+            rows.append(r)
+    can = Image.new('RGB', (1800, 180 * len(rows)))
+    for i, r in enumerate(rows):
+        can.paste(r, (0, i * 180))
+    can.save(w / 'arkusz.jpg', quality=86)
+    print(w / 'arkusz.jpg')
+
+
+def small(im):
+    c = Image.new('RGBA', im.size, (0, 90, 0, 255))
+    c.alpha_composite(im)
+    return np.asarray(c.convert('L').resize((160, 160))).astype(float)
+
+
+def thin(fr, keep):
+    """At most `keep` frames, spread evenly over the motion (not over time): still stretches lose frames, fast ones keep theirs."""
+    sm = [small(f) for f in fr]
+    way = np.concatenate([[0], np.cumsum([np.abs(a - b).mean() + .15 for a, b in zip(sm, sm[1:])])])
+    picks = sorted({int(np.abs(way - t).argmin()) for t in np.linspace(0, way[-1], keep)})
+    return [fr[i] for i in picks]
+
+
+def write(frames, path, cols):
+    w, h = frames[0].size
+    out = Image.new('RGBA', (min(cols, len(frames)) * w, math.ceil(len(frames) / cols) * h), (0, 0, 0, 0))
+    for i, f in enumerate(frames):
+        out.paste(f, (i % cols * w, i // cols * h))
+    out.save(path, quality=78, method=6)
+
+
+def pack(o):
+    w, u, d, ref = load(o.id)
+    ms = [int(v) for v in o.ms.split(',')]
+    drop = {(v[0], int(v[1:])) for v in o.drop.split(',') if v}
+    parts = {}
+    for part, seed in zip('ABC', (o.a, o.b, o.c)):
+        parts[part] = [f for i, f in enumerate(clip(w, u, ref, part, seed)) if (part, i) not in drop]
+    a, b, c = thin(parts['A'], 11), thin(parts['B'], 12)[1:], thin(parts['C'], 13)[1:]
+    # Slow at first and towards the end of the wind-up, the blow faster and faster, the way back even.
+    ta = np.interp(np.linspace(0, 1, len(a) + 1), [0, .25, .75, 1], [0, .28, .68, 1])
+    tb = np.linspace(0, 1, len(b) + 1) ** .72
+    times = [*np.diff(ta) * ms[0], *np.diff(tb) * ms[1], *([ms[3] / len(c)] * len(c))]
+    hit = ms[0] + ms[1] - times[len(a) + len(b) - 1]
+    times[len(a) + len(b) - 1] += ms[2]
+    seq = [*a, *b, *c]
+    meta = json.loads((d / 'anim.json').read_text())
+    fw, fh = meta['frame']
+    cols = meta['cols']
+    q = N / GEN / u['s']  # clip pixels -> sheet pixels
+    dx, dy = -u['x'] / u['s'], -u['y'] / u['s']
+    seq = [f.resize((round(f.width * q), round(f.height * q)), Image.LANCZOS) for f in seq]
+    bs = [box(f, 40) for f in seq]
+    # The clip gets a frame of its own, just big enough for the weapon over the head; the standing frame's corner lies at `at` in it.
+    m = 3
+    left, up = (math.ceil(max(0, m - min(b[k] for b in bs) - v)) for k, v in ((0, dx), (1, dy)))
+    right, down = (math.ceil(max(0, max(b[k] for b in bs) + v + m - size)) for k, v, size in ((2, dx, fw), (3, dy, fh)))
+    still = Image.new('RGBA', (fw + left + right, fh + up + down), (0, 0, 0, 0))
+    still.paste(Image.open(d / 'stoi.webp').convert('RGBA'), (left, up))
+    fw, fh, dx, dy = *still.size, dx + left, dy + up
+    done = []
+    for f in seq:
+        g = Image.new('RGBA', (fw, fh), (0, 0, 0, 0))
+        g.paste(f, (round(dx), round(dy)))
+        done.append(g)
+    done[-1] = done[0] = still
+    write(done, d / f'{o.clip}.webp', cols)
+    meta['clips'][o.clip] = len(done)
+    meta.setdefault('timing', {})[o.clip] = {'ms': [round(t) for t in times], 'hit': round(hit)}
+    meta.setdefault('boxes', {})[o.clip] = {'frame': [fw, fh], 'at': [left, up]}
+    (d / 'anim.json').write_text(json.dumps(meta, indent=1))
+    look = Image.new('RGBA', (12 * 150, math.ceil(len(done) / 12) * round(150 * fh / fw)), (70, 90, 60, 255))
+    for i, f in enumerate(done):
+        t = f.resize((150, round(150 * fh / fw)), Image.LANCZOS)
+        look.paste(t, (i % 12 * 150, i // 12 * t.height), t)
+    look.convert('RGB').save(w / 'gotowe.jpg', quality=88)
+    print(d.name, 'frame', (fw, fh), 'at', (left, up), len(done), 'frames', round(sum(times)), 'ms, hit', round(hit),
+          (d / f'{o.clip}.webp').stat().st_size // 1024, 'KB')
+
+
+if __name__ == '__main__':
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(dest='cmd', required=True)
+    c = sub.add_parser('frame'); c.add_argument('id'); c.add_argument('--h', type=float, default=.46); c.add_argument('--x', type=float, default=.4); c.add_argument('--bg')
+    c = sub.add_parser('poses'); c.add_argument('id'); c.add_argument('windup'); c.add_argument('blow'); c.add_argument('--dy'); c.add_argument('--scale', type=float); c.add_argument('--fit', type=float, default=1.13)
+    sub.add_parser('queue')
+    c = sub.add_parser('sheet'); c.add_argument('id'); c.add_argument('parts', nargs='*')
+    c = sub.add_parser('pack')
+    for k in ('id', 'a', 'b', 'c'):
+        c.add_argument(k)
+    c.add_argument('--ms', default='480,260,90,720'); c.add_argument('--drop', default=''); c.add_argument('--clip', default='atak')
+    o = p.parse_args()
+    {'frame': frame, 'poses': poses, 'queue': queue, 'sheet': sheet, 'pack': pack}[o.cmd](o)

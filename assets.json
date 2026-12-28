@@ -15544,6 +15544,20 @@
       "data": "2026-12-27",
       "ai": true,
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+    },
+    {
+      "id": "jednostki/ataki-lokalne",
+      "pliki": [
+        "public/assets/jednostki/troll_jaskiniowy/atak.webp"
+      ],
+      "typ": "klipy ataku (atak.webp) zrobione na komputerze autora, zastępują wcześniejsze klipy atak ze Scenario",
+      "opis": "Trzy ruchy między malowanymi pozami: postawa -> zamach -> cios -> postawa. Pozy zamachu i ciosu: siatki 2x2 po cztery postacie, 2048x2048, 5 CU za siatkę. Złożenie i rytm klatek: scripts/animacje/lokalne.py (docs/POTOK_ANIMACJI.md).",
+      "narzedzie": "ComfyUI 0.50 lokalnie (klipy), Scenario (pozy, plan płatny), Pillow",
+      "model": "Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki; pozy: GPT Image 2.5 Flare, jakość medium",
+      "prompt": "Klipy: \"Side view, locked static camera, plain solid muted blue background. <postać>. ... <ruch>\"; pozy: \"Edit the reference image: a grid of 2 by 2 separate game sprites ... Change only the poses ...\"",
+      "data": "2026-12-28",
+      "ai": true,
+      "licencja": "Wan 2.2: Apache 2.0; pozy: jak pozostałe grafiki ze Scenario"
     }
   ]
 }

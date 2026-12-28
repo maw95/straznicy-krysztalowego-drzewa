@@ -2,6 +2,12 @@
 // (commit hashes and Markdown marks dropped). Newest first. A new line in CHANGELOG.md needs its English here (tests/changelogEn.test.ts checks every line).
 import { register } from '../translate';
 
+// in preparation
+register({
+  "Troll Jaskiniowy ma nową, płynną animację ataku: bierze zamach maczugą zza głowy, uderza z rozmachem i osobnym ruchem wraca do postawy. Cios trafia dokładnie wtedy, gdy maczuga ląduje przed nim.":
+    "The Cave Troll has a new, smooth attack animation: it winds up with the club behind its head, swings it down hard and returns to its stance with a separate movement. The blow lands exactly when the club comes down in front of it.",
+});
+
 // 3.16.0
 register({
   "Artefakt i Boss: frakcja, która nie ma dla tych celów osobnych premii, gra teraz z premiami swojego poziomu gry, a nie z premiami z Imperium.":
