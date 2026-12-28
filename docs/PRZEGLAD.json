@@ -1,6 +1,84 @@
 {
  "sections": [
   {
+   "title": "Nowe ataki 48 postaci (28.12)",
+   "items": [
+    {
+     "id": "ataki-lokalne-1",
+     "title": "Młoty, topory, maczugi, miecz",
+     "text": "Ciosy z góry. Czy tempo i siła ciosu są dobre?",
+     "media": [
+      {
+       "kind": "link",
+       "src": "/.tmp/przeglad/media/ataki-1.mp4",
+       "label": "Film (12 postaci, tempo z gry)"
+      }
+     ],
+     "options": [
+      "Jest dobrze",
+      "Są uwagi (opisz niżej, która postać i co)"
+     ]
+    },
+    {
+     "id": "ataki-lokalne-2",
+     "title": "Pchnięcia, cięcia, pazury",
+     "text": "Trójząb, włócznia i rapier pchają; miecz lodowy, piła i pazury tną.",
+     "media": [
+      {
+       "kind": "link",
+       "src": "/.tmp/przeglad/media/ataki-2.mp4",
+       "label": "Film (12 postaci, tempo z gry)"
+      }
+     ],
+     "options": [
+      "Jest dobrze",
+      "Są uwagi (opisz niżej, która postać i co)"
+     ]
+    },
+    {
+     "id": "ataki-lokalne-3",
+     "title": "Magowie, miotacze, golemy",
+     "text": "Goblin Szaman i Cyklop mają nowy atak z daleka, a stary z bliska.",
+     "media": [
+      {
+       "kind": "link",
+       "src": "/.tmp/przeglad/media/ataki-3.mp4",
+       "label": "Film (12 postaci, tempo z gry)"
+      }
+     ],
+     "options": [
+      "Jest dobrze",
+      "Są uwagi (opisz niżej, która postać i co)"
+     ]
+    },
+    {
+     "id": "ataki-lokalne-4",
+     "title": "Kraby, zwierzęta, owady",
+     "text": "Szarże, szczypce, ugryzienia i ataki w locie.",
+     "media": [
+      {
+       "kind": "link",
+       "src": "/.tmp/przeglad/media/ataki-4.mp4",
+       "label": "Film (12 postaci, tempo z gry)"
+      }
+     ],
+     "options": [
+      "Jest dobrze",
+      "Są uwagi (opisz niżej, która postać i co)"
+     ]
+    },
+    {
+     "id": "ogien-smokow",
+     "title": "Ogień smoków rysowany w kodzie",
+     "text": "Złoty i Czarny Smok. Zobacz go w prawdziwej bitwie: tam jeszcze nie był sprawdzony.",
+     "options": [
+      "Jest dobrze",
+      "Są uwagi (opisz niżej)"
+     ]
+    }
+   ]
+  },
+  {
    "title": "Nowe w 3.14.0 (26.12)",
    "items": [
     {

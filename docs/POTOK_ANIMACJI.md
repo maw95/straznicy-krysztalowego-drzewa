@@ -119,6 +119,7 @@ Klipy powstają na komputerze autora (RTX 4070, 12 GB), w Scenario maluje się t
 **Rytm** jest w `anim.json`: `timing.atak` = czas każdej klatki (`ms`) i chwila trafienia (`hit`); `boxes.atak` = własny, większy kadr klipu, żeby broń nad głową się mieściła bez przerabiania innych arkuszy. Zamach ok. 480 ms, cios 260 ms, zatrzymanie 90 ms, powrót 720 ms.
 
 **Jak to uruchomić:** `scripts/animacje/lokalne.py` (opis poleceń na górze pliku; Pythonem z `~/lokalne-wideo/venv`). Kolejno `frame` → pozy w Scenario → `poses` → `opis.json` → `queue` → `sheet` (wybór wersji) → `pack` → podgląd `npx tsx scripts/browser/atak.ts <id>` (rysuje prawdziwa warstwa gry). ComfyUI i kolejka działają jako osobne usługi, więc zamknięcie aplikacji ich nie przerywa:
+- **Miotacze i strzelcy:** pocisk rysuje gra, więc klatki z lecącym pociskiem wyrzuć (`--drop B11,B12`) i pakuj z `--alone` (zostawia tylko postać, usuwa oderwane strzępy). Nie używaj `--alone` przy cienkiej broni (rapier): może ją odciąć. Strzał bez błysku i dymu trzeba napisać wprost w opisie ruchu.
 ```bash
 systemd-run --user --unit=skd-comfy --working-directory=$HOME/lokalne-wideo/ComfyUI $HOME/lokalne-wideo/venv/bin/python main.py --listen 127.0.0.1 --port 8188 --disable-auto-launch
 ```

@@ -1,6 +1,6 @@
-# AKTUALNIE (28.12.2026): nowe ataki postaci robione lokalnie (Wan 2.2), w toku; niewypchnięte
-Próba na Trollu udana, autor kazał zrobić wszystkie postacie, które tego potrzebują. Sposób pracy i uruchamianie: `docs/POTOK_ANIMACJI.md`, „Animacje lokalne”. Pliki robocze: `.tmp/lokalne-wideo/<id>/` (pozy, klatki, `arkusz.jpg`); lista: `.tmp/lokalne-wideo/lista.txt`.
-**Które są już w grze:** wpis `jednostki/ataki-lokalne` w `assets.json`. Pozostałe: `sheet`, wybór wersji, `pack`, commit partiami. Harpia pominięta (poza zamachu nie nadawała się), ma stary atak. Ogień smoków zrobiony w kodzie.
+# AKTUALNIE (28.12.2026): nowe ataki 48 postaci zrobione lokalnie (Wan 2.2) i scommitowane; niewypchnięte; czeka na ocenę autora
+Nic nie działa w tle (generator wyłączony, plik `.tmp/lokalne-wideo/STOP`; przed następną partią go usunąć). Sposób pracy i uruchamianie: `docs/POTOK_ANIMACJI.md`, „Animacje lokalne”. Pliki robocze: `.tmp/lokalne-wideo/<id>/`; filmy: `.tmp/przeglad/media/ataki-1..4.mp4`.
+**Czeka na autora:** formularz (`make przeglad`), sekcja „Nowe ataki 48 postaci”. **Zostało:** stary atak mają Harpia (poza zamachu nie nadawała się) oraz ciosy z bliska postaci z dwoma atakami (`atak_wrecz`: m.in. Goblin Szaman, Cyklop). Ogień smoków zrobiony w kodzie, niesprawdzony w prawdziwej bitwie.
 
 # AKTUALNIE (27.12.2026, noc): zgłoszenia A, C, D i research 123/124 gotowe; niewypchnięte; autor kazał po skończeniu wyłączyć komputer
 Nic nie działa w tle. **Zacznij od `docs/RAPORT_NOC_2026-12-26.md`** (co zrobione i pytania do autora). Backlog 125.
