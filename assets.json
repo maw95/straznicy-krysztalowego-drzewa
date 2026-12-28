@@ -15586,7 +15586,16 @@
         "public/assets/jednostki/wladca_wilkolakow/atak.webp",
         "public/assets/jednostki/szczurolak/atak.webp",
         "public/assets/jednostki/behemot_zaglady/atak.webp",
-        "public/assets/jednostki/bagienny_pelzacz/atak.webp"
+        "public/assets/jednostki/bagienny_pelzacz/atak.webp",
+        "public/assets/jednostki/kamienny_golem/atak.webp",
+        "public/assets/jednostki/rafowy_golem/atak.webp",
+        "public/assets/jednostki/krabolud_tarczownik/atak.webp",
+        "public/assets/jednostki/homar_pancerny/atak.webp",
+        "public/assets/jednostki/alabastrowy_odyniec/atak.webp",
+        "public/assets/jednostki/wol_pizmowy/atak.webp",
+        "public/assets/jednostki/jezozwierz/atak.webp",
+        "public/assets/jednostki/zolw_skorupiak/atak.webp",
+        "public/assets/jednostki/albatros/atak.webp"
       ],
       "typ": "klipy ataku (atak.webp) zrobione na komputerze autora, zastępują wcześniejsze klipy atak ze Scenario",
       "opis": "Trzy ruchy między malowanymi pozami: postawa -> zamach -> cios -> postawa. Pozy zamachu i ciosu: siatki 2x2 po cztery postacie, 2048x2048, 5 CU za siatkę. Złożenie i rytm klatek: scripts/animacje/lokalne.py (docs/POTOK_ANIMACJI.md).",
