@@ -10,9 +10,8 @@ import { UnitCard } from './UnitCard';
 
 export interface StatusInfo {
   label: string;
-  glyph: string;
-  /** Board-game marker for this state, when there is one. */
-  marker?: MarkerName;
+  /** The painted medallion of this state. */
+  marker: MarkerName;
   buff: boolean;
   /** Small value shown on the badge (e.g. −2, +1). */
   value?: string;
@@ -23,62 +22,54 @@ export function statusList(u: BattleUnit): StatusInfo[] {
   const s = u.status;
   const out: StatusInfo[] = [];
   // A marker carries its own number; the badge repeats it only when the value differs.
-  if (s.poisoned) out.push({ label: `Zatruty: traci ${ABILITY.poisonDamage * (u.scale ?? 1)} Ż na początku jeszcze ${s.poisoned} aktywacji`, glyph: 'sDrop', marker: 'poison', buff: false, value: String(s.poisoned) });
-  if (s.burning) out.push({ label: `Płonie: traci ${s.burning.damage} Ż na początku jeszcze ${s.burning.ticks} aktywacji`, glyph: 'sFlame', buff: false, value: String(s.burning.ticks) });
-  if (s.slowLater) out.push({ label: `−${s.slowLater} S w następnej aktywacji (Tarcza Wartownika)`, glyph: 'sRoot', marker: 'slowed', buff: false, value: `−${s.slowLater}` });
-  if (s.tauntedBy) out.push({ label: 'Wyzwany na Rykowisko: następny atak tylko w tego, kto wyzwał', glyph: 'sSkull', buff: false });
-  if (s.rootedNext) out.push({ label: 'Unieruchomiony w następnej aktywacji (Pajęcze Sidła)', glyph: 'sWeb', marker: 'rooted', buff: false });
-  if (s.slowNext < 0) out.push({ label: `+${-s.slowNext} S w tej aktywacji (Kacza Furia)`, glyph: 'sBoltG', marker: 'speed_up', buff: true, value: `+${-s.slowNext}` });
-  else if (s.slowNext) out.push({ label: `−${s.slowNext} S w następnej aktywacji (Splątane Korzenie)`, glyph: 'sRoot', marker: 'slowed', buff: false, value: s.slowNext !== 2 ? `−${s.slowNext}` : undefined });
-  if (s.spellSlow) out.push({ label: `−${s.spellSlow.by} S do końca rundy ${s.spellSlow.until} (Spowolnienie)`, glyph: 'sRoot', marker: 'slowed', buff: false, value: s.spellSlow.by !== 2 ? `−${s.spellSlow.by}` : undefined });
-  if (s.cursedNext) out.push({ label: `−${s.cursedNext} A przy następnym ataku (Złowroga Klątwa)`, glyph: 'sSkull', marker: 'cursed', buff: false, value: s.cursedNext !== 1 ? `−${s.cursedNext}` : undefined });
+  if (s.poisoned) out.push({ label: `Zatruty: traci ${ABILITY.poisonDamage * (u.scale ?? 1)} Ż na początku jeszcze ${s.poisoned} aktywacji`, marker: 'poison', buff: false, value: String(s.poisoned) });
+  if (s.burning) out.push({ label: `Płonie: traci ${s.burning.damage} Ż na początku jeszcze ${s.burning.ticks} aktywacji`, marker: 'burning', buff: false, value: String(s.burning.ticks) });
+  if (s.slowLater) out.push({ label: `−${s.slowLater} S w następnej aktywacji (Tarcza Wartownika)`, marker: 'slowed', buff: false, value: `−${s.slowLater}` });
+  if (s.tauntedBy) out.push({ label: 'Wyzwany na Rykowisko: następny atak tylko w tego, kto wyzwał', marker: 'taunted', buff: false });
+  if (s.rootedNext) out.push({ label: 'Unieruchomiony w następnej aktywacji (Pajęcze Sidła)', marker: 'rooted', buff: false });
+  if (s.slowNext < 0) out.push({ label: `+${-s.slowNext} S w tej aktywacji (Kacza Furia)`, marker: 'speed_up', buff: true, value: `+${-s.slowNext}` });
+  else if (s.slowNext) out.push({ label: `−${s.slowNext} S w następnej aktywacji (Splątane Korzenie)`, marker: 'slowed', buff: false, value: s.slowNext !== 2 ? `−${s.slowNext}` : undefined });
+  if (s.spellSlow) out.push({ label: `−${s.spellSlow.by} S do końca rundy ${s.spellSlow.until} (Spowolnienie)`, marker: 'slowed', buff: false, value: s.spellSlow.by !== 2 ? `−${s.spellSlow.by}` : undefined });
+  if (s.cursedNext) out.push({ label: `−${s.cursedNext} A przy następnym ataku (Złowroga Klątwa)`, marker: 'cursed', buff: false, value: s.cursedNext !== 1 ? `−${s.cursedNext}` : undefined });
   // The printed markers say "+3" and "+1": any other bonus (the digital numbers) takes the medallion without a number.
   // The Gold Dragon's own Słoneczny Blask bonus has its own "+3" marker; everyone else's next-attack bonus is Wzmocnienie Ataku.
   const sunburst = UNITS[u.defId].ability === 'sunburst' && s.nextAttackBonus >= ABILITY.sunburstSelfBonus * (u.scale ?? 1);
-  if (sunburst) out.push({ label: `+${s.nextAttackBonus} A przy następnym ataku (Słoneczny Blask)`, glyph: 'sBlade', marker: s.nextAttackBonus === ABILITY.sunburstSelfBonus ? 'attack_3' : 'attack_boost', buff: true, value: s.nextAttackBonus !== ABILITY.sunburstSelfBonus ? `+${s.nextAttackBonus}` : undefined });
-  else if (s.nextAttackBonus) out.push({ label: `+${s.nextAttackBonus} A przy następnym ataku`, glyph: 'sBlade', marker: s.nextAttackBonus === 1 ? 'attack_up' : 'attack_boost', buff: true, value: s.nextAttackBonus !== 1 ? `+${s.nextAttackBonus}` : undefined });
-  if (s.shieldArmed) out.push({ label: `${itemDef('shield', Boolean(u.digital)).name}: neguje następny atak`, glyph: 'sGuard', marker: 'shield', buff: true });
+  if (sunburst) out.push({ label: `+${s.nextAttackBonus} A przy następnym ataku (Słoneczny Blask)`, marker: s.nextAttackBonus === ABILITY.sunburstSelfBonus ? 'attack_3' : 'attack_boost', buff: true, value: s.nextAttackBonus !== ABILITY.sunburstSelfBonus ? `+${s.nextAttackBonus}` : undefined });
+  else if (s.nextAttackBonus) out.push({ label: `+${s.nextAttackBonus} A przy następnym ataku`, marker: s.nextAttackBonus === 1 ? 'attack_up' : 'attack_boost', buff: true, value: s.nextAttackBonus !== 1 ? `+${s.nextAttackBonus}` : undefined });
+  if (s.shieldArmed) out.push({ label: `${itemDef('shield', Boolean(u.digital)).name}: neguje następny atak`, marker: 'shield', buff: true });
   const baseHp = battleStats(u.defId, u.digital, u.scale, u.hpScale, u.arena, u.bonusShare, u.bonusTier).hp;
-  if (u.maxHp > baseHp) out.push({ label: `+${u.maxHp - baseHp} maks. Ż do końca bitwy (Eliksir Żywotności)`, glyph: 'sGuard', marker: 'vitality', buff: true, value: u.maxHp - baseHp !== 4 ? `+${u.maxHp - baseHp}` : undefined });
-  if (s.battleAttackBonus) out.push({ label: `+${s.battleAttackBonus} A do końca bitwy`, glyph: 'sBlade', marker: 'attack_boost', buff: true, value: `+${s.battleAttackBonus}` });
-  if (s.battleSpeedBonus) out.push({ label: `+${s.battleSpeedBonus} S do końca bitwy`, glyph: 'sBoltG', marker: 'speed_up', buff: true, value: s.battleSpeedBonus !== 3 ? `+${s.battleSpeedBonus}` : undefined });
+  if (u.maxHp > baseHp) out.push({ label: `+${u.maxHp - baseHp} maks. Ż do końca bitwy (Eliksir Żywotności)`, marker: 'vitality', buff: true, value: u.maxHp - baseHp !== 4 ? `+${u.maxHp - baseHp}` : undefined });
+  if (s.battleAttackBonus) out.push({ label: `+${s.battleAttackBonus} A do końca bitwy`, marker: 'attack_boost', buff: true, value: `+${s.battleAttackBonus}` });
+  if (s.battleSpeedBonus) out.push({ label: `+${s.battleSpeedBonus} S do końca bitwy`, marker: 'speed_up', buff: true, value: s.battleSpeedBonus !== 3 ? `+${s.battleSpeedBonus}` : undefined });
   // Dwór Wiecznego Szronu: frost builds up and freezes, a frozen unit loses an activation (and cracks with the third level of the Pałac Szronu).
-  if (s.stunned) out.push({ label: 'Traci następną aktywację (zamrożony lub ogłuszony)', glyph: 'sRoot', buff: false });
-  if (s.frost) out.push({ label: `Szron: ${s.frost} (po zebraniu progu szronu jednostka zamarza)`, glyph: 'sRoot', marker: 'frost_chill', buff: false, value: String(s.frost) });
-  if (s.brittle) out.push({ label: 'Kruchy lód: następny cios zada o 1 więcej obrażeń', glyph: 'sSkull', buff: false });
-  if (s.auraChill) out.push({ label: `−${s.auraChill} S (Zimne Światło)`, glyph: 'sRoot', buff: false, value: `−${s.auraChill}` });
+  if (s.stunned) out.push({ label: 'Traci następną aktywację (zamrożony lub ogłuszony)', marker: 'stunned', buff: false });
+  if (s.frost) out.push({ label: `Szron: ${s.frost} (po zebraniu progu szronu jednostka zamarza)`, marker: 'frost_chill', buff: false, value: String(s.frost) });
+  if (s.brittle) out.push({ label: 'Kruchy lód: następny cios zada o 1 więcej obrażeń', marker: 'brittle', buff: false });
+  if (s.auraChill) out.push({ label: `−${s.auraChill} S (Zimne Światło)`, marker: 'cold_light', buff: false, value: `−${s.auraChill}` });
   // Wolna Kompania: a mark (every attack of the marker's side hits harder this round), a veiled unit (the enemy does not see it), the Okop, a unit held by a trap.
-  if (s.marked) out.push({ label: 'Oznaczony do końca rundy: ataki Kompanii w tę jednostkę są silniejsze', glyph: 'sBlade', marker: 'free_mark', buff: false });
-  if (s.veiled) out.push({ label: 'Ukryty: wróg go nie widzi i nie może go wybrać na cel; pierwszy atak ma premię i go odsłania', glyph: 'sGuard', marker: u.defId === 'scorpionQueen' ? 'buried' : undefined, buff: true });
-  if (s.dugIn) out.push({ label: 'Okop: pancerz i nie da się odepchnąć', glyph: 'sStone', buff: true });
-  if (s.rootLater) out.push({ label: 'Złapany w sidła: nie ruszy się w swojej następnej aktywacji', glyph: 'sRoot', buff: false });
+  if (s.marked) out.push({ label: 'Oznaczony do końca rundy: ataki Kompanii w tę jednostkę są silniejsze', marker: 'free_mark', buff: false });
+  if (s.veiled) out.push({ label: 'Ukryty: wróg go nie widzi i nie może go wybrać na cel; pierwszy atak ma premię i go odsłania', marker: u.defId === 'scorpionQueen' ? 'buried' : 'veiled', buff: true });
+  if (s.dugIn) out.push({ label: 'Okop: pancerz i nie da się odepchnąć', marker: 'dug_in', buff: true });
+  if (s.rootLater) out.push({ label: 'Złapany w sidła: nie ruszy się w swojej następnej aktywacji', marker: 'snared', buff: false });
   // Pustynne Cesarstwo: a mirage (only its own side sees this), a puzzled enemy, a blinded one, a dormant stone guardian.
-  if (s.mirage) out.push({ label: 'Miraż: atrapa, której wróg nie odróżni od prawdziwej jednostki; nie atakuje, znika po trafieniu', glyph: 'sGuard', marker: 'mirage', buff: true });
-  if (s.riddled) out.push({ label: 'Zagadka: nie zaatakuje w swojej następnej aktywacji', glyph: 'sRoot', buff: false });
-  if (s.blindLater || s.blinded) out.push({ label: `Oślepiony: −${s.blinded ?? s.blindLater} A w następnej aktywacji (Pałac Mirażu)`, glyph: 'sBlade', buff: false });
-  if (s.dormant) out.push({ label: 'Uśpiony: stoi, dopóki wróg nie stanie obok albo go nie trafi', glyph: 'sStone', buff: true });
+  if (s.mirage) out.push({ label: 'Miraż: atrapa, której wróg nie odróżni od prawdziwej jednostki; nie atakuje, znika po trafieniu', marker: 'mirage', buff: true });
+  if (s.riddled) out.push({ label: 'Zagadka: nie zaatakuje w swojej następnej aktywacji', marker: 'riddled', buff: false });
+  if (s.blindLater || s.blinded) out.push({ label: `Oślepiony: −${s.blinded ?? s.blindLater} A w następnej aktywacji (Pałac Mirażu)`, marker: 'blinded', buff: false });
+  if (s.dormant) out.push({ label: 'Uśpiony: stoi, dopóki wróg nie stanie obok albo go nie trafi', marker: 'dormant', buff: true });
   // Rój Puszczy: the caterpillar that has turned into a butterfly.
-  if (s.winged) out.push({ label: 'Motyl Korzenny: po przepoczwarzeniu lata do końca bitwy', glyph: 'sBoltG', buff: true });
+  if (s.winged) out.push({ label: 'Motyl Korzenny: po przepoczwarzeniu lata do końca bitwy', marker: 'winged', buff: true });
   // Bractwo Przypływu: the pearl shield and the turtle in its shell.
-  if (s.pearl) out.push({ label: `Perłowa tarcza: pochłonie ${s.pearl} obrażeń z ciosów`, glyph: 'sStone', buff: true, value: `${s.pearl}` });
-  if (s.shelled) out.push({ label: 'W skorupie: nie traci Ż do swojej następnej aktywacji', glyph: 'sStone', buff: true });
-  if (s.damageReduction) out.push({ label: `−${s.damageReduction} otrzymanych obrażeń`, glyph: 'sStone', buff: true, value: `−${s.damageReduction}` });
+  if (s.pearl) out.push({ label: `Perłowa tarcza: pochłonie ${s.pearl} obrażeń z ciosów`, marker: 'pearl', buff: true, value: `${s.pearl}` });
+  if (s.shelled) out.push({ label: 'W skorupie: nie traci Ż do swojej następnej aktywacji', marker: 'shelled', buff: true });
+  if (s.damageReduction) out.push({ label: `−${s.damageReduction} otrzymanych obrażeń`, marker: 'stone_skin', buff: true, value: `−${s.damageReduction}` });
   return out;
 }
 
-/** Small gilded medallion: green for buffs, crimson for debuffs, value on a parchment tab. */
+/** Small painted medallion with its value on a parchment tab. */
 export function StatusBadge({ st, size = 22 }: { st: StatusInfo; size?: number }) {
   return (
     <span title={st.label} style={{ position: 'relative', width: size, height: size, flex: 'none', display: 'inline-block', filter: 'drop-shadow(0 2px 2px rgba(0,0,0,0.55))', animation: 'pop-in 0.3s ease-out both' }}>
-      {st.marker ? (
-        <img src={asset(`markers/${st.marker}.png`)} alt="" style={{ width: size, height: size, objectFit: 'contain', display: 'block' }} />
-      ) : (
-        <svg aria-hidden="true" width={size} height={size} viewBox="0 0 40 40">
-          <circle cx="20" cy="20" r="19" fill="url(#mRing)" stroke="#1E1204" strokeWidth="1.4" />
-          <circle cx="20" cy="20" r="15.4" fill={st.buff ? 'url(#stBuff)' : 'url(#stDebuff)'} stroke="#1E1204" strokeWidth="1" />
-          <use href={`#${st.glyph}`} />
-        </svg>
-      )}
+      <img src={asset(`markers/${st.marker}.png`)} alt="" style={{ width: size, height: size, objectFit: 'contain', display: 'block' }} />
       {st.value && (
         <span
           className="parch"

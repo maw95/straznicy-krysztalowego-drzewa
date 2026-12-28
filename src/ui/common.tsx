@@ -13,7 +13,7 @@ export const LIGHT = /^(cards\/(abilities|crests|frames)\/[^/]+|ui\/(logo|logo_e
 export const artId = (unitId: string) => unitId;
 /** Units whose ability has a picture of its own (the same ability on another unit keeps the shared one): `cards/abilities/u_<unit>.png`. */
 export const UNIT_ABILITY_ART: ReadonlySet<string> = new Set(['silverFox', 'dryadArcher', 'whiteStag', 'goblinSlinger', 'gargoyle', 'caveTroll', 'shadowWyvern', 'doomBehemoth',
-  'willOWisp', 'kostucha', 'wardCaptain', 'spectralArcher', 'ermine', 'blizzardWitch', 'iceKnight', 'camelPrince', 'sandScorpion', 'oasisCrocodile', 'caravanArcher', 'desertAstrologer', 'beeQueen', 'firefly', 'dustMoth', 'beetleGuard', 'fireflyArcher', 'mushroomSeer']);
+  'willOWisp', 'kostucha', 'wardCaptain', 'spectralArcher', 'ermine', 'blizzardWitch', 'iceKnight', 'camelPrince', 'sandScorpion', 'oasisCrocodile', 'caravanArcher', 'desertAstrologer', 'beeQueen', 'firefly', 'dustMoth', 'beetleGuard', 'fireflyArcher', 'mushroomSeer', 'toadGunner']);
 export const abilityArt = (ability: string, unitId?: string) => (unitId && UNIT_ABILITY_ART.has(unitId) ? `u_${unitId}` : ability);
 export const portrait = (unitId: string) => asset(`cards/portraits/${artId(unitId)}.jpg`);
 /**

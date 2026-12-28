@@ -8,7 +8,8 @@ import type { AttackRoll, BattleState } from '../engine/types';
 import { asset } from './common';
 import { useScales } from './statScale';
 
-export type MarkerName = 'ability_used' | 'rooted' | 'slowed' | 'cursed' | 'attack_up' | 'attack_3' | 'speed_up' | 'shield' | 'vitality' | 'damage_empty' | 'free_mark' | 'frost_chill' | 'mirage' | 'buried' | 'poison' | 'attack_boost';
+export type MarkerName = 'ability_used' | 'rooted' | 'slowed' | 'cursed' | 'attack_up' | 'attack_3' | 'speed_up' | 'shield' | 'vitality' | 'damage_empty' | 'free_mark' | 'frost_chill' | 'mirage' | 'buried' | 'poison' | 'attack_boost'
+  | 'burning' | 'taunted' | 'stunned' | 'brittle' | 'cold_light' | 'veiled' | 'dug_in' | 'snared' | 'riddled' | 'blinded' | 'dormant' | 'winged' | 'pearl' | 'shelled' | 'stone_skin';
 
 export function Marker({ name, size = 22, title }: { name: MarkerName; size?: number; title?: string }) {
   return <img src={asset(`markers/${name}.png`)} alt={title ?? ''} title={title} style={{ width: size, height: size, objectFit: 'contain', flex: 'none', verticalAlign: 'middle', filter: 'drop-shadow(0 2px 2px rgba(0,0,0,0.55))' }} />;

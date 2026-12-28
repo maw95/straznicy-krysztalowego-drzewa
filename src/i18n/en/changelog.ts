@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Bitwa: znaczniki stanów nad jednostkami (ogłuszenie, płonięcie, okop, ukrycie, sidła, zagadka, oślepienie, skorupa, perłowa tarcza i inne) to teraz malowane medaliony zamiast prostych rysunków, a zakopana Królowa Skorpionów ma nowy znacznik. Dwadzieścia zdolności ma nowe, malowane ikony, między innymi Podkop, Nurkowanie, Pajęcze Sidła, Runiczny Rdzeń i Lisi Uskok, a Ropuch z Hakownicą dostał własną ikonę Huku Hakownicy.": "Battle: the state markers above the units (stunned, burning, dug in, hidden, snared, riddled, blinded, in the shell, pearl shield and others) are now painted medallions instead of simple drawings, and the buried Scorpion Queen has a new marker. Twenty abilities have new, painted icons, among them Burrow, Dive, Spider Webs, Runic Core and Fox Dart, and the Toad Gunner has its own icon for Blast of the Arquebus.",
   "Kto na arenie wpadnie na ukrytego wroga (zakopaną Królową Skorpionów, Jenota Szpiega), odkrywa go i kończy turę. Wcześniej mógł jeszcze w tej samej turze podejść i go zaatakować.": "Whoever runs into a hidden enemy on the arena (the buried Scorpion Queen, the Raccoon Dog Spy) reveals it and ends its turn. Before, it could still step up and attack it in the same turn.",
   "Władca Wilkołaków ma na polu bitwy te same stonowane barwy co na portrecie, a Kruk Wieszczek nie góruje już nad innymi postaciami.":
     "The Werewolf Lord has the same muted colours on the battlefield as in his portrait, and the Raven Seer no longer towers over the other units.",

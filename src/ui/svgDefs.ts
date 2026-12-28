@@ -126,15 +126,4 @@ export const SVG_DEFS = `<linearGradient id="goldV" x1="0" y1="0" x2="0" y2="1">
 <path d="M70 42.5L74.5 50 70 57.5 65.5 50Z" fill="url(#oCrestGem)" style="stroke: var(--gem-edge, #0C2C52)" stroke-width="0.8"/>
 <path d="M70 42.5L65.5 50H70Z" fill="#FFFFFF" opacity="0.6"/>
 </g>
-<linearGradient id="ribShade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0.15"/><stop offset="0.75" stop-color="#000" stop-opacity="0.35"/><stop offset="1" stop-color="#000" stop-opacity="0.6"/></linearGradient>
-<radialGradient id="stBuff" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stop-color="#3E8A55"/><stop offset="1" stop-color="#0C2A16"/></radialGradient>
-<radialGradient id="stDebuff" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stop-color="#8E2A2E"/><stop offset="1" stop-color="#2E0608"/></radialGradient>
-<g id="sWeb" fill="none" stroke="#F6EBD0" stroke-width="1.6" stroke-linecap="round"><path d="M20 9v22M9 20h22M12.2 12.2l15.6 15.6M27.8 12.2L12.2 27.8"/><path d="M20 14.5l4 1.6 1.6 3.9-1.6 4-4 1.6-3.9-1.6-1.6-4 1.6-3.9z"/></g>
-<g id="sRoot" fill="none" stroke="#F6EBD0" stroke-width="2" stroke-linecap="round"><path d="M20 9v9M20 18c-2 4-6 5-9 6M20 18c2 4 6 5 9 6M20 18v6M20 24c-1.5 2.5-2.5 4.5-2.5 7M20 24c1.5 2.5 2.5 4.5 2.5 7"/></g>
-<g id="sSkull"><path d="M20 10c-5.6 0-9 3.6-9 8.4 0 3 1.4 5 3.2 6V28h11.6v-3.6c1.8-1 3.2-3 3.2-6C29 13.6 25.6 10 20 10z" fill="#F6EBD0"/><circle cx="16.4" cy="18.6" r="2.3" fill="#3A0A0C"/><circle cx="23.6" cy="18.6" r="2.3" fill="#3A0A0C"/><path d="M18 26.5v1.5M20 26.5v1.5M22 26.5v1.5" stroke="#3A0A0C" stroke-width="1.1"/></g>
-<g id="sBlade"><path d="M27.5 9.5l-11 11" stroke="#F6EBD0" stroke-width="3" stroke-linecap="round"/><path d="M12.5 19.5l8 8" stroke="#F2C860" stroke-width="2.6" stroke-linecap="round"/><path d="M14.5 25.5L10.5 29.5" stroke="#F6EBD0" stroke-width="3" stroke-linecap="round"/></g>
-<g id="sBoltG"><path d="M22 8.5L13 21h6l-2.4 10.5L27 18h-6.2z" fill="#F6EBD0"/></g>
-<g id="sGuard"><path d="M20 9.5l8.5 3v6.6c0 5.6-3.8 9.2-8.5 11.4-4.7-2.2-8.5-5.8-8.5-11.4v-6.6z" fill="#F6EBD0"/><path d="M20 12.8v14.4M14.6 17.8h10.8" stroke="#1E1204" stroke-width="1.4" opacity="0.55"/></g>
-<g id="sDrop"><path d="M20 9c4 6.5 8 10.6 8 15.2a8 8 0 0 1-16 0c0-4.6 4-8.7 8-15.2z" fill="#9BE070" stroke="#12330A" stroke-width="1.2"/><circle cx="17" cy="23.5" r="2" fill="#F6EBD0"/></g>
-<g id="sFlame"><path d="M21 8c1 5 8 9 8 16a9 9 0 0 1-18 0c0-4 2-6 4-8 0 3 1 4 3 5-1-5 0-9 3-13z" fill="#F2A03C" stroke="#3A0A0C" stroke-width="1.2"/></g>
-<g id="sStone"><path d="M20 10l8 6-3 13H15l-3-13z" fill="#F6EBD0"/><path d="M20 10l-8 6h16zM15 29l5-13 5 13" fill="none" stroke="#1E1204" stroke-width="1" opacity="0.5"/></g>`;
+<linearGradient id="ribShade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0.15"/><stop offset="0.75" stop-color="#000" stop-opacity="0.35"/><stop offset="1" stop-color="#000" stop-opacity="0.6"/></linearGradient>`;
