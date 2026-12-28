@@ -15551,7 +15551,11 @@
         "public/assets/jednostki/troll_jaskiniowy/atak.webp",
         "public/assets/jednostki/herszt_minotaurow/atak.webp",
         "public/assets/jednostki/rycerz_switu/atak.webp",
-        "public/assets/jednostki/wodz_hordy/atak.webp"
+        "public/assets/jednostki/wodz_hordy/atak.webp",
+        "public/assets/jednostki/ogr_zelazna_piesc/atak.webp",
+        "public/assets/jednostki/gwardia_mlota/atak.webp",
+        "public/assets/jednostki/stary_gormistrz/atak.webp",
+        "public/assets/jednostki/tan_zelaznobrody/atak.webp"
       ],
       "typ": "klipy ataku (atak.webp) zrobione na komputerze autora, zastępują wcześniejsze klipy atak ze Scenario",
       "opis": "Trzy ruchy między malowanymi pozami: postawa -> zamach -> cios -> postawa. Pozy zamachu i ciosu: siatki 2x2 po cztery postacie, 2048x2048, 5 CU za siatkę. Złożenie i rytm klatek: scripts/animacje/lokalne.py (docs/POTOK_ANIMACJI.md).",

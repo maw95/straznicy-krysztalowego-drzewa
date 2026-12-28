@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Nowe, płynne animacje ataku (zamach, cios, powrót do postawy): Ogr Żelazna Pięść, Gwardia Młota, Stary Górmistrz i Tan Żelaznobrody.":
+    "New, smooth attack animations (wind-up, blow, return to the stance): Iron Fist Ogre, Hammer Guard, Old Mountain-Master and Ironbeard the Thane.",
   "Herszt Minotaurów, Jaromir Setna Próba i Wódz Gniewosz mają nowe, płynne animacje ataku: pełny zamach, mocny cios i spokojny powrót do postawy.":
     "The Minotaur Chief, Jaromir Hundredth-Try and Warchief Gniewosz have new, smooth attack animations: a full wind-up, a strong blow and a calm return to the stance.",
   "Złoty Smok, Czarny Smok i Feniks Świtu zieją prawdziwym ogniem: szeroki strumień płomieni z iskrami i dymem rozlewa się na celu. Zniknęły różowe i białe plamy przy paszczach smoków.":
