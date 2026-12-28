@@ -4,8 +4,8 @@ import { register } from '../translate';
 
 // In preparation
 register({
-  "Menu główne: liczba nowości przy Kronice stoi w okrągłym znaczku, dokładnie na jego środku. Polecany cel gry jest teraz pierwszy na liście, ma cieplejsze tło ze złotą poświatą i złotą plakietkę „Polecane” napisaną ozdobnym pismem.":
-    "Main menu: the number of new Chronicle entries stands in a round badge, exactly in its middle. The recommended goal now comes first on the list, with a warmer background, a golden glow and a golden “Recommended” plaque in ornate letters.",
+  "Menu główne: liczba nowości przy Kronice stoi w okrągłym znaczku, dokładnie na jego środku. Polecany cel gry jest teraz pierwszy na liście, ma cieplejsze tło ze złotą poświatą i granatową plakietkę „Polecane” napisaną ozdobnym pismem.":
+    "Main menu: the number of new Chronicle entries stands in a round badge, exactly in its middle. The recommended goal now comes first on the list, with a warmer background, a golden glow and a navy “Recommended” plaque in ornate letters.",
   "Miejsca przy stole (cele „Kryształy do Drzewa” i „Przetrwanie”): każda drużyna ma teraz własną ramkę z tłem i herbem w barwach wybranej frakcji, więc obie kolumny nie zlewają się już w jedną tabelę.":
     "Seats at the table (the goals “Crystals to the Tree” and “Survival”): each team now has its own frame, with a background and a crest in the colours of the chosen faction, so the two columns no longer blend into one table.",
   "Portrety i karty dowódców Hordy (Wódz Gniewosz, Kapitan Zgrzyt, Szaman Morok) mają teraz ciemniejsze, ogniste barwy, takie same jak bohaterowie i pomocnicy tej frakcji.":
