@@ -1,3 +1,9 @@
+# AKTUALNIE (28.12.2026, noc): próba animacji lokalnie (Wan 2.2) na Trollu, przerwana przed pierwszym klipem
+Autor odrzucił wyginanie obrazka (GIF-y z `.tmp/research-anim/`) i powrót „tymi samymi klatkami od tyłu”; nie chce wydawać dużo CU. Zgoda na próbę: modele lokalne, najwyżej 15 CU (wydano 8 na dwie pozy). Do wyniku próby nie robić animacji w Scenario.
+**Gotowe:** `~/lokalne-wideo` (ComfyUI v0.50.0, dodatek GGUF, `venv` z PyTorch, modele w `modele/`, ścieżki w `ComfyUI/extra_model_paths.yaml`); w `.tmp/lokalne-wideo/`: `wan.py` (generowanie klatek), `zloz.py` (arkusz i film porównawczy; oba jeszcze niesprawdzone), `caveTroll/kadr.png`, `zamach.png` (`asset_YueodcsxNE7XqfZkXt9v7Bh6`), `cios.png` (`asset_e8Zei6wPxWjiFMjtRbk4r4iK`).
+**Dalej:** 1) dokończyć `UV_HTTP_TIMEOUT=600 uv pip install -r ComfyUI/requirements.txt -r ComfyUI/custom_nodes/ComfyUI-GGUF/requirements.txt` w `venv`; 2) sprawdzić sumy SHA-256 modeli (pliki mają pełny rozmiar, sum nie sprawdzono); 3) uruchomić ComfyUI na 127.0.0.1:8188; 4) klip z samego opisu; 5) trzy odcinki stoi → zamach → cios → stoi, kilkanaście wersji; 6) film obok obecnego ataku dla autora. Nieudana próba: usunąć `~/lokalne-wideo`.
+Przy okazji (0 CU): ogień Złotego Smoka w klatkach jest biały z różową obwódką po wycięciu tła, a gra dorysowuje drugi płomień; pomysł: usunąć go z klatek i narysować porządny strumień w kodzie.
+
 # AKTUALNIE (27.12.2026, noc): zgłoszenia A, C, D i research 123/124 gotowe; niewypchnięte; autor kazał po skończeniu wyłączyć komputer
 Nic nie działa w tle. **Zacznij od `docs/RAPORT_NOC_2026-12-26.md`** (co zrobione i pytania do autora). Backlog 125.
 
