@@ -34,7 +34,10 @@ pyta tylko o rzeczy nieodwracalne albo artystyczne (styl, nazwy, kierunek zasad)
   FLUX.3 Image Klein (własna licencja, konto i akceptacja warunków), Z-Image (brak wydanej wersji do edycji).
 - **Zestaw i ustawienia:** `scripts/animacje/lora_zestaw.py` (30 obrazów z opisami → `.tmp/lora-styl/zestaw`), `lora_styl.yaml` (ai-toolkit, 1500 kroków).
   Troll, Gwardzista Młota, Król Trytonów i Kot Szermierz są poza zestawem: służą do porównania.
-- **Stan (28.12):** próba na RTX 4070 udana (ok. 8 z 12 GB, 2,3 s na krok), pierwszy pełny trening puszczony: `~/lokalne-wideo/trenuj.sh <plik yaml>`. Nie uruchamiać razem z kolejką animacji (karta i RAM).
+- **Wynik (28.12):** pełny trening trwał godzinę (ok. 8 z 12 GB). Plik: `~/lokalne-wideo/modele/lora/gleamroot_styl_v1.safetensors`. Styl gry złapany; nowe postacie i sceny z samego opisu wyglądają jak nasze.
+- **Zmiana pozy z postawy** (`lora_edycja.py`, 4 postacie spoza zestawu, 8 póz, po jednej próbie): postać zostaje podobna także bez LoRA; LoRA poprawia pozę i skalę, ale częściej psuje broń (podwójna maczuga, kilka trójzębów, miecz zamiast rapiera). Do użycia nadaje się 2 z 8. Pozy do animacji nadal ze Scenario.
+- **Do decyzji autora (formularz):** drugi trening na parach „postawa → zamach / cios”.
+- Treningu ani prób nie uruchamiać razem z kolejką animacji (karta i RAM): `~/lokalne-wideo/trenuj.sh <plik yaml>`.
 
 ## Podjęte (4.11.2026)
 
