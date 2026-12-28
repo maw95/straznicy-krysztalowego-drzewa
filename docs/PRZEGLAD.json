@@ -19,28 +19,6 @@
       "Blisko, ale są uwagi (opisz niżej)",
       "Nie"
      ]
-    },
-    {
-     "id": "lora-pozy-1",
-     "title": "Nowe pozy istniejących postaci",
-     "text": "Zamach i cios zrobione z samej postawy, po jednej próbie na pozę. Z prawej to, co jest teraz w grze.",
-     "media": [
-      {
-       "kind": "img",
-       "src": "/.tmp/przeglad/media/lora-pozy-1.jpg",
-       "label": "Troll, Gwardzista Młota"
-      },
-      {
-       "kind": "img",
-       "src": "/.tmp/przeglad/media/lora-pozy-2.jpg",
-       "label": "Król Trytonów, Kot Szermierz"
-      }
-     ],
-     "options": [
-      "Trenujmy drugi model na parach póz",
-      "Zostajemy przy Scenario dla póz",
-      "Są uwagi (opisz niżej)"
-     ]
     }
    ]
   },

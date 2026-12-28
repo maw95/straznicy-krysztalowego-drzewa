@@ -36,7 +36,7 @@ pyta tylko o rzeczy nieodwracalne albo artystyczne (styl, nazwy, kierunek zasad)
   Troll, Gwardzista Młota, Król Trytonów i Kot Szermierz są poza zestawem: służą do porównania.
 - **Wynik (28.12):** pełny trening trwał godzinę (ok. 8 z 12 GB). Plik: `~/lokalne-wideo/modele/lora/gleamroot_styl_v1.safetensors`. Styl gry złapany; nowe postacie i sceny z samego opisu wyglądają jak nasze.
 - **Zmiana pozy z postawy** (`lora_edycja.py`, 4 postacie spoza zestawu, 8 póz, po jednej próbie): postać zostaje podobna także bez LoRA; LoRA poprawia pozę i skalę, ale częściej psuje broń (podwójna maczuga, kilka trójzębów, miecz zamiast rapiera). Do użycia nadaje się 2 z 8. Pozy do animacji nadal ze Scenario.
-- **Do decyzji autora (formularz):** drugi trening na parach „postawa → zamach / cios”.
+- **Drugi trening, na pozach (zgoda autora 28.12):** 89 par „postawa → zamach / cios” z 45 folderów postaci (`lora_pary.py`, `lora_pozy.yaml`, 2000 kroków, ok. 9 z 12 GB, ok. 3 godz.). Uczony od zera, bez LoRA stylu, bo ta psuła broń. Czwórka testowa ta sama. W toku.
 - Treningu ani prób nie uruchamiać razem z kolejką animacji (karta i RAM): `~/lokalne-wideo/trenuj.sh <plik yaml>`.
 
 ## Podjęte (4.11.2026)
