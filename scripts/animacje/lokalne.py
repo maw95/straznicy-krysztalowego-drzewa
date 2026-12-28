@@ -6,8 +6,12 @@ Three short clips between painted poses: standing -> wind-up -> blow -> standing
   lokalne.py hit <id>... [--frame N]  prepares <id>_traf: the hit, from the furthest frame of the clip the unit has now (0 CU); then queue, sheet, pack <id>_traf 1 - 1
                                       --words: no pose, one clip by the text alone; pack <id>_traf - - 1
   lokalne.py queue                    generates everything that has poses and opis.json {"who","A","B","C"}; runs until the file STOP appears
+  lokalne.py attack <plan.json>       prepares <id>_atak from two frames of the attack the unit has now (0 CU): {"id": {"wind": 12, "blow": 25, "who", "A", "B", "C", "h": 0.4}}
+  lokalne.py death <id> --who "..." --text "..."   prepares <id>_smierc: from the standing picture to the fallen one the unit has now
+  lokalne.py stand <id> [--lying lezy.png]   a new standing picture from kadr.png (and the fallen one), in a frame wide enough for both; every clip must then be packed anew
   lokalne.py sheet <id> [A B C]       contact sheet of the versions
   lokalne.py pack <id> <A seed> <B seed> <C seed> [--ms 480,260,90,720] [--drop B5,B6] [--clip atak]   writes the clip and its timing into the game
+                                      --wind <folder>: the wind-up comes from another folder of the unit; pack <id>_smierc - - 1 --clip smierc --ms 1600, pack <id>_chod - - 1 --clip chod
 Work files: .tmp/lokalne-wideo/<id>/. Needs numpy, scipy, Pillow: run with ~/lokalne-wideo/venv/bin/python."""
 import argparse
 import json
@@ -165,6 +169,60 @@ WORDS = ('A sudden hard blow from the right hits the figure: at once the head an
          'Then it slowly straightens up and stands calmly again in the first pose. All feet stay on the ground on the same spots, it does not walk, jump or attack, and everything it carries stays in the same hands.')
 
 
+def old_pose(w, uid, clip_name, k, u):
+    """Frame k of a clip the unit has now, on the canvas of kadr.png; its size and place are set right by the clip's first frame."""
+    d = folder(uid)
+    m, still = json.loads((d / 'anim.json').read_text()), Image.open(d / 'stoi.webp').convert('RGBA')
+    fw, fh = (m.get('boxes', {}).get(clip_name) or m)['frame']
+    im, c = Image.open(d / f'{clip_name}.webp').convert('RGBA'), m['cols']
+    first, f = (im.crop((i % c * fw, i // c * fh, (i % c + 1) * fw, (i // c + 1) * fh)) for i in (0, k))
+    a, b = box(first), box(still)
+    z = (b[3] - b[1]) / (a[3] - a[1])
+    z = z if .85 < z < 1.18 else 1
+    s = u['s'] * z
+    lay = Image.new('RGBA', (N, N), (0, 0, 0, 0))
+    big = f.resize((round(fw * s), round(fh * s)), Image.LANCZOS)
+    lay.paste(big, (round(u['x'] + (b[0] + b[2]) / 2 * u['s'] - (a[0] + a[2]) / 2 * s), round(u['y'] + b[3] * u['s'] - a[3] * s)))
+    b = box(lay)
+    if min(b[0], b[1]) < 6 or b[2] > N - 6:
+        print('  EDGE', w.name, clip_name, k, b)
+    can = Image.new('RGBA', (N, N), (*u['bg'], 255))
+    can.alpha_composite(level(lay, load(w.name)[3]))
+    return can.convert('RGB')
+
+
+def attack(o):
+    """Many old attacks have a good wind-up and a good blow in them; only the pace and the way back (the same frames backwards) are wrong."""
+    for uid, t in json.loads(Path(o.plan).read_text()).items():
+        w = WORK / f'{uid}_atak'
+        frame(argparse.Namespace(id=w.name, h=t.get('h', .46), x=t.get('x', .4), bg=None))
+        u = json.loads((w / 'uklad.json').read_text())
+        for name, k in (('zamach', t['wind']), ('cios', t['blow'])):
+            old_pose(w, uid, 'atak', k, u).save(w / f'{name}.png')
+        (w / 'opis.json').write_text(json.dumps({k: t[k] for k in ('who', 'A', 'B', 'C', 'seeds', 'length') if k in t}, indent=1))
+        s = Image.new('RGB', (1200, 400))
+        for i, f in enumerate(('kadr', 'zamach', 'cios')):
+            s.paste(Image.open(w / f'{f}.png').resize((400, 400)), (i * 400, 0))
+        s.save(w / 'pozy.jpg', quality=88)
+
+
+def death(o):
+    w = WORK / f'{o.id}_smierc'
+    frame(argparse.Namespace(id=w.name, h=.46, x=.4, bg=None))
+    u = json.loads((w / 'uklad.json').read_text())
+    shutil.copy(w / 'kadr.png', w / 'cios.png')
+    im = Image.open(folder(o.id) / 'martwy.webp').convert('RGBA')
+    im = im.resize((round(im.width * u['s']), round(im.height * u['s'])), Image.LANCZOS)
+    can = Image.new('RGBA', (N, N), (*u['bg'], 255))
+    lay = Image.new('RGBA', (N, N), (0, 0, 0, 0))
+    lay.paste(im, (u['x'], u['y']))
+    can.alpha_composite(lay)
+    for f in ('kadr', 'zamach'):  # clip C goes from cios.png to kadr.png
+        can.convert('RGB').save(w / f'{f}.png')
+    (w / 'opis.json').write_text(json.dumps({'who': o.who, 'A': '', 'B': '', 'C': o.text, 'seeds': {'A': [], 'B': []}, 'length': {'C': 33}}, indent=1))
+    print(w.name, box(lay))
+
+
 def hit(o):
     """The furthest frame of the present hit clip becomes the pose between standing and standing; its size and place are set right by the clip's first frame."""
     from trafienia import frames, rhythm
@@ -318,15 +376,49 @@ def alone(f):
     return Image.fromarray(a)
 
 
+def stand(o):
+    """stoi.webp and martwy.webp from the painted poses. All folders of the unit get the new corner of the frame; the old clips no longer fit."""
+    w, u, d, _ = load(o.id)
+    s = u['s']
+    ims = [key(Image.open(w / f), u['bg'], u['lo']) for f in ['kadr.png', *([o.lying] if o.lying else [])]]
+    bs = [box(i, 40) for i in ims]
+    meta = json.loads((d / 'anim.json').read_text())
+    x = round(min(b[0] for b in bs) - 5 * s)
+    fw, fh = math.ceil((max(b[2] for b in bs) - x) / s + 5), meta['frame'][1]
+    for im, name in zip(ims, ('stoi', 'martwy')):
+        g = Image.new('RGBA', (fw, fh), (0, 0, 0, 0))
+        g.paste(im.resize((round(im.width / s), round(im.height / s)), Image.LANCZOS), (round(-x / s), round(-u['y'] / s)))
+        g.save(d / f'{name}.webp', quality=88, method=6)
+    b = bs[0]
+    meta.update(frame=[fw, fh], feet=round((b[3] - u['y']) / s / fh, 4), cx=round(((b[0] + b[2]) / 2 - x) / s / fw, 4), body=round((b[2] - b[0]) / s / fw, 4))
+    meta['timing'], meta['boxes'] = {}, {}
+    (d / 'anim.json').write_text(json.dumps(meta, indent=1))
+    for v in WORK.glob(f'{o.id}*/uklad.json'):
+        if v.parent.name.split('_')[0] == o.id:
+            v.write_text(json.dumps({**json.loads(v.read_text()), 'x': x}))
+    print(d.name, 'frame', (fw, fh), 'feet', meta['feet'], 'cx', meta['cx'])
+
+
+def pack_whole(o, w, u, d, ref, drop):
+    """A clip that is no blow: a walk (a loop, its last frame is the first one again) or a death (it ends on martwy.webp)."""
+    seq = [f for i, f in enumerate(clip(w, u, ref, 'C', o.c)) if ('C', i) not in drop]
+    if o.clip == 'chod':
+        put_in_game(o, w, u, d, seq[:-1], None, 0, last=None)
+    else:
+        put_in_game(o, w, u, d, seq, [int(o.ms.split(',')[0]) / len(seq)] * len(seq), 0, last='martwy')
+
+
 def pack(o):
     w, u, d, ref = load(o.id)
+    if o.clip in ('chod', 'smierc'):
+        return pack_whole(o, w, u, d, ref, {(v[0], int(v[1:])) for v in o.drop.split(',') if v})
     ms = [int(v) for v in o.ms.split(',')]
     drop = {(v[0], int(v[1:])) for v in o.drop.split(',') if v}
     if o.b == '-':
         return pack_hit(o, w, u, d, ref, drop)
     parts = {}
     for part, seed in zip('ABC', (o.a, o.b, o.c)):
-        parts[part] = [f for i, f in enumerate(clip(w, u, ref, part, seed)) if (part, i) not in drop]
+        parts[part] = [f for i, f in enumerate(clip(WORK / o.wind if part == 'A' and o.wind else w, u, ref, part, seed)) if (part, i) not in drop]
     a, b, c = thin(parts['A'], 11), thin(parts['B'], 12)[1:], thin(parts['C'], 13)[1:]
     # Slow at first and towards the end of the wind-up, the blow faster and faster, the way back even.
     ta = np.interp(np.linspace(0, 1, len(a) + 1), [0, .25, .75, 1], [0, .28, .68, 1])
@@ -353,7 +445,7 @@ def pack_hit(o, w, u, d, ref, drop):
     put_in_game(o, w, u, d, [*a, *c], times, 110, first=False)
 
 
-def put_in_game(o, w, u, d, seq, times, hit, first=True):
+def put_in_game(o, w, u, d, seq, times, hit, first=True, last='stoi'):
     seq = list(seq)
     if o.alone:
         seq = [alone(f) for f in seq]
@@ -368,20 +460,24 @@ def put_in_game(o, w, u, d, seq, times, hit, first=True):
     m = 3
     left, up = (math.ceil(max(0, m - min(b[k] for b in bs) - v)) for k, v in ((0, dx), (1, dy)))
     right, down = (math.ceil(max(0, max(b[k] for b in bs) + v + m - size)) for k, v, size in ((2, dx, fw), (3, dy, fh)))
-    still = Image.new('RGBA', (fw + left + right, fh + up + down), (0, 0, 0, 0))
-    still.paste(Image.open(d / 'stoi.webp').convert('RGBA'), (left, up))
-    fw, fh, dx, dy = *still.size, dx + left, dy + up
+    still = {}
+    for name in ('stoi', 'martwy'):
+        still[name] = Image.new('RGBA', (fw + left + right, fh + up + down), (0, 0, 0, 0))
+        still[name].paste(Image.open(d / f'{name}.webp').convert('RGBA'), (left, up))
+    fw, fh, dx, dy = *still['stoi'].size, dx + left, dy + up
     done = []
     for f in seq:
         g = Image.new('RGBA', (fw, fh), (0, 0, 0, 0))
         g.paste(f, (round(dx), round(dy)))
         done.append(g)
-    done[-1] = still
+    if last:
+        done[-1] = still[last]
     if first:
-        done[0] = still
+        done[0] = still['stoi']
     write(done, d / f'{o.clip}.webp', cols)
     meta['clips'][o.clip] = len(done)
-    meta.setdefault('timing', {})[o.clip] = {'ms': [round(t) for t in times], 'hit': round(hit)}
+    if times:
+        meta.setdefault('timing', {})[o.clip] = {'ms': [round(t) for t in times], 'hit': round(hit)}
     meta.setdefault('boxes', {})[o.clip] = {'frame': [fw, fh], 'at': [left, up]}
     (d / 'anim.json').write_text(json.dumps(meta, indent=1))
     look = Image.new('RGBA', (12 * 150, math.ceil(len(done) / 12) * round(150 * fh / fw)), (70, 90, 60, 255))
@@ -389,7 +485,7 @@ def put_in_game(o, w, u, d, seq, times, hit, first=True):
         t = f.resize((150, round(150 * fh / fw)), Image.LANCZOS)
         look.paste(t, (i % 12 * 150, i // 12 * t.height), t)
     look.convert('RGB').save(w / 'gotowe.jpg', quality=88)
-    print(d.name, 'frame', (fw, fh), 'at', (left, up), len(done), 'frames', round(sum(times)), 'ms, hit', round(hit),
+    print(d.name, 'frame', (fw, fh), 'at', (left, up), len(done), 'frames', round(sum(times or [])), 'ms, hit', round(hit),
           (d / f'{o.clip}.webp').stat().st_size // 1024, 'KB')
 
 
@@ -399,11 +495,14 @@ if __name__ == '__main__':
     c = sub.add_parser('frame'); c.add_argument('id'); c.add_argument('--h', type=float, default=.46); c.add_argument('--x', type=float, default=.4); c.add_argument('--bg')
     c = sub.add_parser('poses'); c.add_argument('id'); c.add_argument('windup'); c.add_argument('blow'); c.add_argument('--dy'); c.add_argument('--scale', type=float); c.add_argument('--fit', type=float, default=1.13)
     sub.add_parser('queue')
+    c = sub.add_parser('attack'); c.add_argument('plan')
+    c = sub.add_parser('death'); c.add_argument('id'); c.add_argument('--who', required=True); c.add_argument('--text', required=True)
     c = sub.add_parser('hit'); c.add_argument('ids', nargs='+'); c.add_argument('--frame', type=int); c.add_argument('--words', action='store_true')
     c = sub.add_parser('sheet'); c.add_argument('id'); c.add_argument('parts', nargs='*')
     c = sub.add_parser('pack')
     for k in ('id', 'a', 'b', 'c'):
         c.add_argument(k)
-    c.add_argument('--ms', default='480,260,90,720'); c.add_argument('--drop', default=''); c.add_argument('--clip', default='atak'); c.add_argument('--alone', action='store_true')
+    c.add_argument('--ms', default='480,260,90,720'); c.add_argument('--drop', default=''); c.add_argument('--clip', default='atak'); c.add_argument('--alone', action='store_true'); c.add_argument('--wind')
+    c = sub.add_parser('stand'); c.add_argument('id'); c.add_argument('--lying')
     o = p.parse_args()
-    {'frame': frame, 'poses': poses, 'hit': hit, 'queue': queue, 'sheet': sheet, 'pack': pack}[o.cmd](o)
+    {'frame': frame, 'poses': poses, 'hit': hit, 'queue': queue, 'sheet': sheet, 'pack': pack, 'stand': stand, 'attack': attack, 'death': death}[o.cmd](o)

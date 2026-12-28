@@ -6,7 +6,7 @@
 - Commity: `.tmp/lokalne-wideo/zatwierdz.py` (nie zabiera cudzych linii z CHANGELOG, gdy równolegle pracuje inna sesja).
 
 # AKTUALNIE (28.12.2026): poprawki ataków po uwagach autora: pozy gotowe, 83 klipy czekają na wolną kartę; niewypchnięte
-**Nie uruchamiać kolejki, dopóki autor nie powie, że trening modelu się skończył (zajmuje kartę).** Potem: usunąć `.tmp/lokalne-wideo/STOP`, uruchomić `skd-comfy` i `skd-kolejka` (ok. 70 min), obejrzeć arkusze, `pack`, testy, commit, nowy film. Pozy i opisy ruchów są w `.tmp/lokalne-wideo/<id>/`, pierwsza wersja w `<id>/r1`; skale póz: `przyjmij.py`, `skale.json`.
+**Trening póz skończony 29.12 o 0:27, próg niespełniony (2 z 4 postaci): pozy ze Scenario, bez zgody autora żadnych CU.** Kolejka ruszyła 29.12 o 0:36 (82 klipy ataków), potem próba trafień na 6 postaciach (`<id>_traf`, `opis.czeka` → `opis.json`), dalej reszta z `traf.txt`. Potem: usunąć `.tmp/lokalne-wideo/STOP`, uruchomić `skd-comfy` i `skd-kolejka` (ok. 70 min), obejrzeć arkusze, `pack`, testy, commit, nowy film. Pozy i opisy ruchów są w `.tmp/lokalne-wideo/<id>/`, pierwsza wersja w `<id>/r1`; skale póz: `przyjmij.py`, `skale.json`.
 Poprawiane: rośnięcie w zamachu (14 postaci), zamiana rąk (11: Szczurołak, Kocur, Kaczka, Rekinołak, Tchórz, Procarz, golemy, Krabolud, Homar, Rosomak), zwierzęta atakujące w miejscu (5), Świstak rzuca beczką, Cyklop stale trzyma głaz (`cyclops`, `cyclops_wrecz`, `cyclops_trafiony`, `cyclops_smierc`, `cyclops_chod`: także nowe `stoi` i `martwy`). Szczypiec bez zmian: jedne wielkie szczypce ma też na portrecie. Sposób pracy: `docs/POTOK_ANIMACJI.md`. Harpia ma stary atak.
 
 Szczegóły dla następnej sesji (28.12):
