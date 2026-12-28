@@ -15555,7 +15555,14 @@
         "public/assets/jednostki/ogr_zelazna_piesc/atak.webp",
         "public/assets/jednostki/gwardia_mlota/atak.webp",
         "public/assets/jednostki/stary_gormistrz/atak.webp",
-        "public/assets/jednostki/tan_zelaznobrody/atak.webp"
+        "public/assets/jednostki/tan_zelaznobrody/atak.webp",
+        "public/assets/jednostki/krasnolud_tarczownik/atak.webp",
+        "public/assets/jednostki/kowal_bitewny/atak.webp",
+        "public/assets/jednostki/rosomak_zabijaka/atak.webp",
+        "public/assets/jednostki/borsuk_saper/atak.webp",
+        "public/assets/jednostki/rekinolak/atak.webp",
+        "public/assets/jednostki/mors_kapitan/atak.webp",
+        "public/assets/jednostki/krol_trytonow/atak.webp"
       ],
       "typ": "klipy ataku (atak.webp) zrobione na komputerze autora, zastępują wcześniejsze klipy atak ze Scenario",
       "opis": "Trzy ruchy między malowanymi pozami: postawa -> zamach -> cios -> postawa. Pozy zamachu i ciosu: siatki 2x2 po cztery postacie, 2048x2048, 5 CU za siatkę. Złożenie i rytm klatek: scripts/animacje/lokalne.py (docs/POTOK_ANIMACJI.md).",
