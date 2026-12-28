@@ -112,8 +112,9 @@ Dawne statyczne tła (`chest_bg.webp`, `spellbook_bg.webp`) zostały usunięte.
 Klipy powstają na komputerze autora (RTX 4070, 12 GB), w Scenario maluje się tylko pozy. Autor obejrzał próbę na Trollu i kazał zrobić tak pozostałe postacie.
 
 **Zasada.** Atak to trzy osobne klipy między malowanymi obrazami: A postawa → zamach (17 klatek), B zamach → cios (17), C cios → postawa (25). Powrót jest własnym ruchem; **klatek odtwarzanych od tyłu nie używamy** (autor to odrzucił), wyginania obrazka w kodzie też nie.
+**Ruch pasuje do broni (uwaga autora 28.12):** topory, maczugi, młoty i kilofy biją od góry; włócznie, trójzęby, piki i bosaki **pchają prosto**, nigdy nie zataczają łuku nad głową; mieczem można ciąć od góry, ciąć z boku albo pchnąć, więc różnicuj to między postaciami; rapier kłuje. W pozie zamachu do pchnięcia ostrze musi wskazywać cel (inaczej model zrobi z tego zamach), a w opisie ruchu dopisz „the weapon stays level and points to the right all the time, it is never raised or swung”. Sprawdź gotowy klip: Król Trytonów mimo opisu „thrusts” machnął trójzębem nad głową.
 **Pozy.** Cztery postacie na jednej siatce 2×2 (2048×2048, GPT Image 2.5 Flare, medium): 5 CU za siatkę, osobno zamach i cios, czyli 2,5 CU na postać. Do porównania: jeden klip w Scenario kosztował kilkanaście–kilkadziesiąt CU i nie dawało się go tanio powtórzyć.
-**Klipy.** Wan 2.2 I2V A14B (GGUF Q5_K_M) z LoRA lightx2v (4 kroki), pierwsza i ostatnia klatka, 640×640: 40–55 s za klip, po dwie wersje każdego.
+**Klipy.** Wan 2.2 I2V A14B (GGUF Q5_K_M) z LoRA lightx2v (4 kroki), pierwsza i ostatnia klatka, 640×640: 40–55 s za klip, jedna wersja zwykle wystarcza, dalsze przez `"seeds"` w `opis.json` (`"first": true` = poza kolejką).
 **Tło** spokojne, niebieskie (70, 95, 150). Nasycone tło przecieka na postać w szybkim ruchu (żółte i czerwone ręce).
 **Rytm** jest w `anim.json`: `timing.atak` = czas każdej klatki (`ms`) i chwila trafienia (`hit`); `boxes.atak` = własny, większy kadr klipu, żeby broń nad głową się mieściła bez przerabiania innych arkuszy. Zamach ok. 480 ms, cios 260 ms, zatrzymanie 90 ms, powrót 720 ms.
 

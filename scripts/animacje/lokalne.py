@@ -31,7 +31,7 @@ GEN = 640  # the clips
 # A saturated background bleeds into the figure during fast motion (yellow and red limbs), a calm one does not.
 BACKGROUNDS = {'blue': (70, 95, 150), 'green': (70, 135, 80), 'magenta': (150, 75, 140), 'teal': (50, 130, 135)}
 LENGTH = {'A': 17, 'B': 17, 'C': 25}
-SEEDS = {"A": [1, 2], "B": [1, 2], "C": [1, 2]}
+SEEDS = {'A': [1], 'B': [1], 'C': [1]}  # nearly always enough; more in opis.json, e.g. "seeds": {"B": [3, 4]}
 ENDS = {'A': ('kadr', 'zamach'), 'B': ('zamach', 'cios'), 'C': ('cios', 'kadr')}
 NEGATIVE = 'blurry, motion blur, extra limbs, extra arms, second character, text, camera movement, zoom, changing background, shadow on background, deformed, static, motionless'
 
@@ -185,12 +185,12 @@ def queue(_):
     while not (WORK / 'STOP').exists():
         todo = None
         ready = [p.parent for p in sorted(WORK.glob('*/opis.json'), key=lambda p: p.stat().st_mtime) if (p.parent / 'cios.png').exists()]
-        # Rounds: the first version of every unit, then the second ones.
+        # Rounds: the first version of every unit, then the second ones; a unit with "first": true goes before all.
         jobs = []
         for i, w in enumerate(ready):
             t = json.loads((w / 'opis.json').read_text())
             for k, v in SEEDS.items():
-                jobs += [(n, i, 'BAC'.index(k), w, t, k, s) for n, s in enumerate(t.get('seeds', {}).get(k, v)) if not (w / k / f's{s}').exists()]
+                jobs += [(n - 100 * bool(t.get('first')), i, 'BAC'.index(k), w, t, k, s) for n, s in enumerate(t.get('seeds', {}).get(k, v)) if not (w / k / f's{s}').exists()]
         if jobs:
             todo = min(jobs, key=lambda j: j[:3])[3:]
         if not todo:
