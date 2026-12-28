@@ -19,16 +19,15 @@ import type { GameState, Tile } from '../engine/types';
 import { details } from './details';
 import { inkMiddle } from './growthUi';
 import { StatIcon, StatText, ThingIcon } from './markers';
-import { asset, FACTION_RING, hasTileArt, Medal, Portrait, SIDE_RING, tileImage } from './common';
+import { asset, FACTION_RING, hasTileArt, Portrait, SIDE_RING, tileImage } from './common';
 
 /** The Boss's lair and the Artifact use a crystal record, but only a real crystal (and the Artifact) is drawn as one. */
 export const showsCrystal = (c: { id: string; decoy?: boolean }) => !c.decoy && c.id !== 'boss';
 
-/** What lies on a hex or in a hero's hands, by its crystal records: the Artifact is the crown from the choice of the goal, the rest are crystals. */
+/** What lies on a hex or in a hero's hands, by its crystal records: the Artifact is the crown from the choice of the goal, the rest are crystals in a golden setting. */
 export function CrystalSign({ ids, size }: { ids: string[]; size: number }) {
-  if (!ids.includes('artifact')) return <Medal fill="mBlue" glyph="gCrystal" size={size} />;
-  const big = size * 1.6; // a bare picture reads smaller than a medal
-  return <img src={asset('ikony/mapa/artefakt.webp')} alt="" data-artifact-sign width={big} height={big} style={{ display: 'block', filter: 'drop-shadow(0 2px 2px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 7px rgba(255, 214, 110, 0.95))' }} />;
+  const artifact = ids.includes('artifact');
+  return <img src={asset(artifact ? 'ikony/mapa/artefakt.webp' : 'ui/krysztal_oprawa.webp')} alt="" {...(artifact ? { 'data-artifact-sign': '' } : { 'data-crystal-sign': '' })} width={size} height={size} style={{ display: 'block', objectFit: 'contain', filter: `drop-shadow(0 2px 2px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 7px ${artifact ? 'rgba(255, 214, 110, 0.95)' : 'rgba(158, 228, 255, 0.8)'})` }} />;
 }
 
 /** What a hero carries, in words. */

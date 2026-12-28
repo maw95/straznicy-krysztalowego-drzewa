@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Zwykły kryształ ma nowy symbol: błękitny kryształ w złotej, zdobionej oprawie. Widać go na mapie, przy bohaterze, który go niesie, i w „Lokacjach na mapie”.": "The ordinary crystal has a new symbol: a blue crystal in an ornate golden setting. It shows on the map, by the hero who carries it and in “Map locations”.",
   "Nowe, płynne animacje ataku (zamach, cios, powrót do postawy): Kamienny Golem, Rafowy Golem, Krabolud Tarczownik, Homar Pancerny, Alabastrowy Odyniec, Wół Piżmowy, Jeżozwierz, Żółw Skorupiak i Albatros.":
     "New, smooth attack animations (wind-up, blow, return to the stance): Stone Golem, Reef Golem, Crabfolk Shieldbearer, Armoured Lobster, Alabaster Boar, Musk Ox, Porcupine, Shell Turtle and Albatross.",
   "Mapa świata: pola zaznaczone przez grę mają teraz złote, zdobione narożniki i miękkie światło zamiast bladoniebieskiej obwódki. Tak wygląda osada wybrana z listy i pole wskazane strzałkami, a pola wybrane Magiczną Mapą świecą na fioletowo i mają znak mapy.": "World map: the hexes marked by the game now have ornate golden corners and a soft light instead of a pale blue outline. This is how a settlement picked from the list and the hex chosen with the arrows look, while the hexes picked for the Magic Map glow violet and carry the sign of a map.",

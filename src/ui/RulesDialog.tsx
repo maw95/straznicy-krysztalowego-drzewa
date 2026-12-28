@@ -7,7 +7,7 @@ import { FACTION_NAMES, GUARDIANS, ITEMS, type FactionId, type ItemKind } from '
 import { SITE } from '../engine/sites';
 import { KINGDOM } from '../engine/kingdom';
 import { MINE_NAMES, OBJECT_NAMES, OBJECTS, SIEGE } from '../engine/economy';
-import { asset, Frame, Medal, Ribbon, TileFrame } from './common';
+import { asset, Frame, Ribbon, TileFrame } from './common';
 import { CloseSeal } from './TreasureButton';
 import { RulesArtifacts, RulesSpells } from './RulesCollections';
 import { DigitalContext } from './statScale';
@@ -119,7 +119,7 @@ const PLACES: Array<[string, string, number, string]> = [
 
 /** The signs the map draws over a tile, in the same shape as PLACES. */
 const SIGNS: typeof PLACES = [
-  ['Kryształ bez strażnika', 'meadow_1+crystal', 1, 'Leży tam, gdzie poległ bohater, który go niósł. Podnosi go bohater Przymierza, który wejdzie na to pole.'],
+  ['Kryształ bez strażnika', 'meadow_1+ui/krysztal_oprawa.webp', 1, 'Leży tam, gdzie poległ bohater, który go niósł. Podnosi go bohater Przymierza, który wejdzie na to pole.'],
   ['Przygaszone miejsce', 'obj_mlyn+used', 3, 'Szary znaczek u góry pola: miejsce jest już wykorzystane (np. kapliczka) albo chwilowo nieczynne (młyn, który jeszcze miele).'],
   ['Herb frakcji', 'obj_kopalnia+cards/crests/dawn.png', 4, 'Pokazuje, kto trzyma osadę, kopalnię, tartak albo źródło. Bez herbu miejsce jest niczyje.'],
   ['Liczba na osadzie', 'osadaDawn_1+3', 5, 'Tyle jednostek ma garnizon, który broni osady.'],
@@ -132,8 +132,7 @@ function PlaceTile({ picture }: { picture: string }) {
     <div className="rules-place-tile">
       <img className={`hex-clip ${on === 'used' ? 'dim' : ''}`} src={asset(`tiles/${tile}.jpg`)} alt="" />
       <TileFrame />
-      {on === 'crystal' ? <span className="on crystal"><Medal fill="mBlue" glyph="gCrystal" size={36} /></span>
-        : on === 'used' ? <span className="on used"><img src={asset('ikony/mapa/mlyn.webp')} alt="" /></span>
+      {on === 'used' ? <span className="on used"><img src={asset('ikony/mapa/mlyn.webp')} alt="" /></span>
         : /^\d+$/.test(on ?? '') ? <span className="on count">{on}</span>
         : on && <img className={`on ${on.includes('/portraits/') ? 'token' : on.includes('kontrola_') ? 'flag' : on.includes('/crests/') ? 'holder' : ''}`} src={asset(on)} alt="" />}
     </div>
