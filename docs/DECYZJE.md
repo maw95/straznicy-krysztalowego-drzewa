@@ -39,7 +39,11 @@ pyta tylko o rzeczy nieodwracalne albo artystyczne (styl, nazwy, kierunek zasad)
 - **Drugi trening, na pozach (zgoda autora 28.12):** 89 par „postawa → zamach / cios” z 45 folderów postaci (`lora_pary.py`, `lora_pozy.yaml`, 2000 kroków, ok. 9 z 12 GB, ok. 3 godz.). Uczony od zera, bez LoRA stylu, bo ta psuła broń. Czwórka testowa ta sama.
 - **Wynik drugiego treningu (28.12):** skala i ustawienie ciała są już jak w grze, ale broń i szczegóły dalej się psują (druga maczuga, zgubiona lub przeniesiona tarcza, drugi ogon, ludzka twarz Kota). Do użycia ok. 3 z 8 póz przy jednej próbie; najlepszy etap to 1000 kroków (`~/lokalne-wideo/modele/lora/gleamroot_pozy_v1_000001000.safetensors`), dłuższy trening nie pomaga. Król Trytonów i Kot nie wyszli na żadnym etapie.
 - **Więcej prób (28.12, `lora_proby.py`):** na każdą pozę 8 szybkich (klein-4B destylowany, 4 kroki, 6,5 s) i 3 dokładne (model bazowy, ok. 1 min). Szybkie są równiejsze i trzymają skalę. Udane 5 z 8 póz: Troll i Gwardzista w całości, u Króla Trytonów cios. Zamach Króla nie wyszedł ani razu, Kot w ciosie ma zawsze ludzką twarz i uszy. Kolory szybkiej wersji są cieplejsze niż w grze, zbroja Gwardzisty uproszczona.
-- **Rekomendacja (czeka na autora, formularz):** pozy do animacji dalej ze Scenario (2,5 CU na jednostkę), lokalny model stylu do szkiców. Lokalnie najwyżej duże postacie z maczugą, młotem lub toporem.
+- **Trzeci trening (28.12, `lora_pozy3.yaml`, 238 par w ciasnym kadrze, 2000 kroków, 3 godz. 37 min, 10,4 z 12 GB):** próg ustalony przed treningiem: co najmniej 3 z 4 postaci z dobrym zamachem i ciosem.
+  **Wynik: 2 z 4, próg niespełniony.** Po 24 próby na pozę (2000 kroków w 1024 i 768 px, 1000 kroków w 1024 px; ok. 9,5 s na obraz 1024 px). Gwardzista: obie pozy. Kot: obie, z kocią twarzą, ale zamach wyszedł raz na 24.
+  Troll: zamach dobry, przy ciosie za każdym razem ślad starej broni na plecach (gorzej niż po drugim treningu). Król Trytonów: zamach ani razu, cios najwyżej na granicy (cztery zęby, tarcza przy biodrze). Mniejszy obraz tego nie naprawia.
+  Plik: `~/lokalne-wideo/modele/lora/gleamroot_pozy_v2_000002000.safetensors`.
+- **Rekomendacja (czeka na autora, formularz):** pozy do animacji dalej ze Scenario (2,5 CU na jednostkę) i koniec treningów na pozach; lokalny model stylu do szkiców, Wan 2.2 dalej robi ruch.
 - Treningu ani prób nie uruchamiać razem z kolejką animacji (karta i RAM): `~/lokalne-wideo/trenuj.sh <plik yaml>`.
 
 ## Podjęte (4.11.2026)
