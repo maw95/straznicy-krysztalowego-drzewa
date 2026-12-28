@@ -34,7 +34,7 @@ pyta tylko o rzeczy nieodwracalne albo artystyczne (styl, nazwy, kierunek zasad)
   FLUX.3 Image Klein (własna licencja, konto i akceptacja warunków), Z-Image (brak wydanej wersji do edycji).
 - **Zestaw i ustawienia:** `scripts/animacje/lora_zestaw.py` (30 obrazów z opisami → `.tmp/lora-styl/zestaw`), `lora_styl.yaml` (ai-toolkit, 1500 kroków).
   Troll, Gwardzista Młota, Król Trytonów i Kot Szermierz są poza zestawem: służą do porównania.
-- **Stan:** nic nie pobrane i nie trenowane. Nie uruchamiać razem z kolejką animacji (karta i RAM).
+- **Stan (28.12):** próba na RTX 4070 udana (ok. 8 z 12 GB, 2,3 s na krok), pierwszy pełny trening puszczony: `~/lokalne-wideo/trenuj.sh <plik yaml>`. Nie uruchamiać razem z kolejką animacji (karta i RAM).
 
 ## Podjęte (4.11.2026)
 
