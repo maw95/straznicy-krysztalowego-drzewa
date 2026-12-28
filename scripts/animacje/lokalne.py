@@ -266,6 +266,16 @@ def write(frames, path, cols):
     out.save(path, quality=78, method=6)
 
 
+def alone(f):
+    """Only the character: stray scraps and things already thrown (the game draws the projectile itself) are taken out."""
+    from scipy import ndimage
+    a = np.array(f)
+    marks, n = ndimage.label(ndimage.binary_dilation(a[..., 3] > 60, iterations=2))
+    if n > 1:
+        a[marks != 1 + np.argmax(np.bincount(marks.ravel())[1:])] = 0
+    return Image.fromarray(a)
+
+
 def pack(o):
     w, u, d, ref = load(o.id)
     ms = [int(v) for v in o.ms.split(',')]
@@ -281,6 +291,8 @@ def pack(o):
     hit = ms[0] + ms[1] - times[len(a) + len(b) - 1]
     times[len(a) + len(b) - 1] += ms[2]
     seq = [*a, *b, *c]
+    if o.alone:
+        seq = [alone(f) for f in seq]
     meta = json.loads((d / 'anim.json').read_text())
     fw, fh = meta['frame']
     cols = meta['cols']
@@ -325,6 +337,6 @@ if __name__ == '__main__':
     c = sub.add_parser('pack')
     for k in ('id', 'a', 'b', 'c'):
         c.add_argument(k)
-    c.add_argument('--ms', default='480,260,90,720'); c.add_argument('--drop', default=''); c.add_argument('--clip', default='atak')
+    c.add_argument('--ms', default='480,260,90,720'); c.add_argument('--drop', default=''); c.add_argument('--clip', default='atak'); c.add_argument('--alone', action='store_true')
     o = p.parse_args()
     {'frame': frame, 'poses': poses, 'queue': queue, 'sheet': sheet, 'pack': pack}[o.cmd](o)

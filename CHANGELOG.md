@@ -6,9 +6,10 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Nowe, płynne animacje ataku (zamach, cios, powrót do postawy): Ćma Pyłowa, Motyl Korzenny, Dzielna Kaczka, Młody Olbrzym Szronu, Tchórz Smrodnik, Świstak Petardnik, Szczypiec, Młody Tur, Goblin Procarz, Cyklop Błyskotek, Żabi Skoczek i Borgar Dwa Topory.
 - Zwykły kryształ ma nowy symbol: błękitny kryształ w złotej, zdobionej oprawie. Widać go na mapie, przy bohaterze, który go niesie, i w „Lokacjach na mapie”.
 - Nowe, płynne animacje ataku (zamach, cios, powrót do postawy): Kamienny Golem, Rafowy Golem, Krabolud Tarczownik, Homar Pancerny, Alabastrowy Odyniec, Wół Piżmowy, Jeżozwierz, Żółw Skorupiak i Albatros.
-- Mapa świata: pola zaznaczone przez grę mają teraz złote, zdobione narożniki i miękkie światło zamiast bladoniebieskiej obwódki. Tak wygląda osada wybrana z listy i pole wskazane strzałkami, a pola wybrane Magiczną Mapą świecą na fioletowo i mają znak mapy.
+- Mapa świata: pola zaznaczone przez grę rozświetla teraz miękkie, złote światło od krawędzi do środka zamiast bladoniebieskiej obwódki. Tak wygląda osada wybrana z listy i pole wskazane strzałkami, a pola wybrane Magiczną Mapą świecą na fioletowo i mają znak mapy.
 - Cel Artefakt: na mapie leży teraz złota korona z fioletowym klejnotem, ta sama co na karcie wyboru celu, zamiast starego symbolu kryształu. Koronę widać też przy bohaterze, który ją niesie, i w „Lokacjach na mapie”, a opisy pól mówią o Artefakcie, nie o krysztale.
 - Mapa świata: kliknięte pole nie dostaje już grubej, bladoniebieskiej obwódki. Pole osady wybranej z listy „Osady” rozświetla się na chwilę, żeby było widać, gdzie ona leży.
 - Nowe, płynne animacje ataku (zamach, cios, powrót do postawy): Morska Wiedźma, Szaman Morok, Kruk Wieszczek, Płanetnik, Goblin Szaman, Władca Wilkołaków, Szczurołak, Behemot Zagłady i Bagienny Pełzacz.
