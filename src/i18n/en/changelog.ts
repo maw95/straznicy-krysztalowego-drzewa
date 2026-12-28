@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Herszt Minotaurów, Jaromir Setna Próba i Wódz Gniewosz mają nowe, płynne animacje ataku: pełny zamach, mocny cios i spokojny powrót do postawy.":
+    "The Minotaur Chief, Jaromir Hundredth-Try and Warchief Gniewosz have new, smooth attack animations: a full wind-up, a strong blow and a calm return to the stance.",
   "Złoty Smok, Czarny Smok i Feniks Świtu zieją prawdziwym ogniem: szeroki strumień płomieni z iskrami i dymem rozlewa się na celu. Zniknęły różowe i białe plamy przy paszczach smoków.":
     "The Golden Dragon, the Black Dragon and the Phoenix of Dawn breathe real fire: a wide stream of flames with sparks and smoke spreads over the target. The pink and white blots by the dragons' mouths are gone.",
   "Troll Jaskiniowy ma nową, płynną animację ataku: bierze zamach maczugą zza głowy, uderza z rozmachem i osobnym ruchem wraca do postawy. Cios trafia dokładnie wtedy, gdy maczuga ląduje przed nim.":
