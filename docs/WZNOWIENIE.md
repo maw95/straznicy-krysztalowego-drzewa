@@ -2,6 +2,16 @@
 **Nie uruchamiać kolejki, dopóki autor nie powie, że trening modelu się skończył (zajmuje kartę).** Potem: usunąć `.tmp/lokalne-wideo/STOP`, uruchomić `skd-comfy` i `skd-kolejka` (ok. 70 min), obejrzeć arkusze, `pack`, testy, commit, nowy film. Pozy i opisy ruchów są w `.tmp/lokalne-wideo/<id>/`, pierwsza wersja w `<id>/r1`; skale póz: `przyjmij.py`, `skale.json`.
 Poprawiane: rośnięcie w zamachu (14 postaci), zamiana rąk (11: Szczurołak, Kocur, Kaczka, Rekinołak, Tchórz, Procarz, golemy, Krabolud, Homar, Rosomak), zwierzęta atakujące w miejscu (5), Świstak rzuca beczką, Cyklop stale trzyma głaz (`cyclops`, `cyclops_wrecz`, `cyclops_trafiony`, `cyclops_smierc`, `cyclops_chod`: także nowe `stoi` i `martwy`). Szczypiec bez zmian: jedne wielkie szczypce ma też na portrecie. Sposób pracy: `docs/POTOK_ANIMACJI.md`. Harpia ma stary atak.
 
+Szczegóły dla następnej sesji (28.12):
+- Start po zgodzie autora: `rm .tmp/lokalne-wideo/STOP; systemctl --user start skd-comfy skd-kolejka`; na końcu oba zatrzymać. Kolejka sama bierze brakujące klipy z `<id>/opis.json`. Generator zajmuje ok. 24 z 31 GB RAM: testy tylko przez `.tmp/testy.sh npx vitest run --maxWorkers=6`.
+- Narzędzia w `.tmp/lokalne-wideo/` (Python: `~/lokalne-wideo/venv/bin/python`): `czekaj.sh <id…>` (czeka i robi arkusz przeglądu), `zrob.sh "<id>[/A/B/C][:klatki do usunięcia]"` (pakuje, testuje, commituje; `ALONE=--alone` zostawia samą postać, nie używać przy cienkiej broni, np. rapierze Kocura; `EXTRA="pliki"` dokłada pliki do commita), `zestaw.py <out.jpg> <id…>` (postawa/zamach/cios w jednej skali), `film.py <out.mp4> <id…>`. `partia.py` wpisuje do CHANGELOG „Nowe, płynne animacje ataku”: poprawki potrzebują własnego zdania.
+- Do obejrzenia w każdym klipie: ta sama ręka od zamachu do ciosu, stały rozmiar, zwierzęta nie odrywają nóg, rzucony przedmiot znika z obrazka (pocisk rysuje gra).
+- Cyklop: `cyclops` → `atak`, `cyclops_wrecz` → `atak_wrecz`, `cyclops_trafiony` → `trafienie`, `cyclops_smierc` → `smierc`, `cyclops_chod` → `chod`; `stoi.webp` z `cyclops/kadr.png`, `martwy.webp` z `cyclops/lezy.png`. Podmienić wszystko w jednym commicie, bo stare arkusze pokazują go bez głazu.
+- `film.py` rysuje arkusze bez skali z gry (Kruk i Borsuk wyszły za duże): przed nowym filmem ma brać `box` z `src/ui/sprites.ts`.
+- Na koniec: nowe filmy w `docs/PRZEGLAD.json` (sekcja „Nowe ataki 48 postaci”, dziś pokazuje starą wersję), wpisy w `assets.json`, BACKLOG 121.
+- Nieruszone: jaskrawa czerwień Ogra (portret ciemniejszy), stary atak Harpii, stary cios z bliska Goblina Szamana, ogień smoka niesprawdzony w prawdziwej bitwie.
+
+
 # AKTUALNIE (27.12.2026, noc): zgłoszenia A, C, D i research 123/124 gotowe; niewypchnięte; autor kazał po skończeniu wyłączyć komputer
 Nic nie działa w tle. **Zacznij od `docs/RAPORT_NOC_2026-12-26.md`** (co zrobione i pytania do autora). Backlog 125.
 
