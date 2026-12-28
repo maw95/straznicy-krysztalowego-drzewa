@@ -27,6 +27,15 @@ pyta tylko o rzeczy nieodwracalne albo artystyczne (styl, nazwy, kierunek zasad)
 - **Drabinka złożoności** (Przygoda → Wyprawa → Królestwo → Imperium → Legenda), każdy poziom jako preset przełączników;
   najprostszy poziom jest flagowy, wyższe jako aktualizacje (`ROZBUDOWA_CYFROWA.md`).
 
+## Lokalny model w stylu gry (28.12.2026)
+
+- **Zgoda na trening:** autor sprawdził, że wolno wytrenować prywatną LoRA na grafikach gry, na potrzeby tej gry. Nie udostępniamy ani LoRA, ani zestawu.
+- **Model:** FLUX.2 klein 4B (Apache 2.0, trening od 12 GB, edycja według obrazów wzorcowych). Odrzucone: klein 9B (licencja niekomercyjna),
+  FLUX.3 Image Klein (własna licencja, konto i akceptacja warunków), Z-Image (brak wydanej wersji do edycji).
+- **Zestaw i ustawienia:** `scripts/animacje/lora_zestaw.py` (30 obrazów z opisami → `.tmp/lora-styl/zestaw`), `lora_styl.yaml` (ai-toolkit, 1500 kroków).
+  Troll, Gwardzista Młota, Król Trytonów i Kot Szermierz są poza zestawem: służą do porównania.
+- **Stan:** nic nie pobrane i nie trenowane. Nie uruchamiać razem z kolejką animacji (karta i RAM).
+
 ## Podjęte (4.11.2026)
 
 - **Autopilot dla warstw:** zatwierdzony (rodzic na wyższym poziomie, dziecko na tej samej mapie z automatycznie zarządzanymi warstwami).
