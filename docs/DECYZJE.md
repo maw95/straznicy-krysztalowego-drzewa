@@ -36,7 +36,9 @@ pyta tylko o rzeczy nieodwracalne albo artystyczne (styl, nazwy, kierunek zasad)
   Troll, Gwardzista Młota, Król Trytonów i Kot Szermierz są poza zestawem: służą do porównania.
 - **Wynik (28.12):** pełny trening trwał godzinę (ok. 8 z 12 GB). Plik: `~/lokalne-wideo/modele/lora/gleamroot_styl_v1.safetensors`. Styl gry złapany; nowe postacie i sceny z samego opisu wyglądają jak nasze.
 - **Zmiana pozy z postawy** (`lora_edycja.py`, 4 postacie spoza zestawu, 8 póz, po jednej próbie): postać zostaje podobna także bez LoRA; LoRA poprawia pozę i skalę, ale częściej psuje broń (podwójna maczuga, kilka trójzębów, miecz zamiast rapiera). Do użycia nadaje się 2 z 8. Pozy do animacji nadal ze Scenario.
-- **Drugi trening, na pozach (zgoda autora 28.12):** 89 par „postawa → zamach / cios” z 45 folderów postaci (`lora_pary.py`, `lora_pozy.yaml`, 2000 kroków, ok. 9 z 12 GB, ok. 3 godz.). Uczony od zera, bez LoRA stylu, bo ta psuła broń. Czwórka testowa ta sama. W toku.
+- **Drugi trening, na pozach (zgoda autora 28.12):** 89 par „postawa → zamach / cios” z 45 folderów postaci (`lora_pary.py`, `lora_pozy.yaml`, 2000 kroków, ok. 9 z 12 GB, ok. 3 godz.). Uczony od zera, bez LoRA stylu, bo ta psuła broń. Czwórka testowa ta sama.
+- **Wynik drugiego treningu (28.12):** skala i ustawienie ciała są już jak w grze, ale broń i szczegóły dalej się psują (druga maczuga, zgubiona lub przeniesiona tarcza, drugi ogon, ludzka twarz Kota). Do użycia ok. 3 z 8 póz przy jednej próbie; najlepszy etap to 1000 kroków (`~/lokalne-wideo/modele/lora/gleamroot_pozy_v1_000001000.safetensors`), dłuższy trening nie pomaga. Król Trytonów i Kot nie wyszli na żadnym etapie.
+- **Rekomendacja (czeka na autora, formularz):** pozy do animacji dalej ze Scenario (2,5 CU na jednostkę), lokalny model stylu do szkiców.
 - Treningu ani prób nie uruchamiać razem z kolejką animacji (karta i RAM): `~/lokalne-wideo/trenuj.sh <plik yaml>`.
 
 ## Podjęte (4.11.2026)

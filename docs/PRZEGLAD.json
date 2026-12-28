@@ -19,6 +19,28 @@
       "Blisko, ale są uwagi (opisz niżej)",
       "Nie"
      ]
+    },
+    {
+     "id": "lora-pozy-2",
+     "title": "Pozy po drugim treningu",
+     "text": "Kolumny 500–2000 to kolejne etapy treningu. Z prawej to, co jest teraz w grze. Claude poleca zostać przy Scenario dla póz.",
+     "media": [
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/lora-pozy2-1.jpg",
+       "label": "Troll, Gwardzista Młota"
+      },
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/lora-pozy2-2.jpg",
+       "label": "Król Trytonów, Kot Szermierz"
+      }
+     ],
+     "options": [
+      "Zostajemy przy Scenario dla póz",
+      "Sprawdźmy jeszcze kilka prób na pozę",
+      "Są uwagi (opisz niżej)"
+     ]
     }
    ]
   },
