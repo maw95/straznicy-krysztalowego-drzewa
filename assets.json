@@ -9376,6 +9376,20 @@
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
     },
     {
+      "id": "ikony/mapa/artefakt",
+      "pliki": [
+        "public/assets/ikony/mapa/artefakt.webp"
+      ],
+      "typ": "ikona Artefaktu (cel gry) na mapie świata i przy niosącym go bohaterze: złota korona z fioletowym klejnotem",
+      "opis": "Korona wycięta z obrazka celu ui/menu/artefakt, bez tła i ramki; 128 px. Cięcie: scripts/assets/artefakt_mapa.py. Prompt jak w ui/menu/artefakt.",
+      "scenario_asset": "asset_9i6piFmKrHJv8hstNkjbovqs",
+      "narzedzie": "Scenario (plan płatny), wycięcie własnym skryptem (0 CU)",
+      "model": "GPT Image 2.5 Flare (model_openai-gpt-image-2-5-flare), jakość medium",
+      "data": "2026-12-28",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+    },
+    {
       "id": "ikony/mapa/walka",
       "pliki": [
         "public/assets/ikony/mapa/walka.webp",

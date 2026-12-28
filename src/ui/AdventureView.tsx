@@ -35,7 +35,7 @@ import { questPlaces } from '../engine/quests';
 import { RoundTrack } from './RoundTrack';
 import { roundWarning, roundExplained } from './roundWarning';
 import { asset, COMPACT_QUERY, SIDEWAYS_QUERY, FACTION_RING, Frame, landPicture, Medal, Modal, Portrait, Ribbon, SIDE_RING, SquarePortrait, tileImage, useMedia, TileFrame, GameButton } from './common';
-import { ControlFlag, CostTag, OwnerBanner, placeOwner, placeTitle, showsCrystal, TileDetails, TileStrip, tileArt, tileName, typeBadge, TypeTag } from './mapTileInfo';
+import { ControlFlag, CostTag, CrystalSign, OwnerBanner, placeOwner, placeTitle, showsCrystal, TileDetails, TileStrip, tileArt, tileName, typeBadge, TypeTag } from './mapTileInfo';
 import { StatText } from './markers';
 
 interface Props {
@@ -480,8 +480,8 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
                       <div style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', display: 'flex', alignItems: 'center' }}>
                         {crystal.guardian && !figureFor(crystal.guardian) && <Portrait unitId={crystal.guardian} size={W * 0.5} ring={SIDE_RING.neutral} title={UNITS[crystal.guardian].name} />}
                         {showsCrystal(crystal) && (
-                          <div className="twinkle" style={{ marginLeft: crystal.guardian && !figureFor(crystal.guardian) ? -W * 0.12 : 0 }} title="Kryształ">
-                            <Medal fill="mBlue" glyph="gCrystal" size={W * 0.28} />
+                          <div className={crystal.id === 'artifact' ? '' : 'twinkle'} style={{ marginLeft: crystal.guardian && !figureFor(crystal.guardian) ? -W * 0.12 : 0 }} title={crystal.id === 'artifact' ? 'Artefakt' : 'Kryształ'}>
+                            <CrystalSign ids={[crystal.id]} size={W * (crystal.id === 'artifact' ? 0.36 : 0.28)} />
                           </div>
                         )}
                       </div>
@@ -516,7 +516,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
                     // The figure is on the 3D layer: only the crystal it carries shows here, by its base.
                     return h.crystals.length > 0 ? (
                       <div key={h.id} className="token" style={{ position: 'absolute', left: x + size * 0.3, top: y - size * 0.75, zIndex: 8, pointerEvents: 'none' }}>
-                        <Medal fill="mBlue" glyph="gCrystal" size={W * 0.24} />
+                        <CrystalSign ids={h.crystals} size={W * 0.24} />
                       </div>
                     ) : null;
                   }
@@ -530,8 +530,8 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
                     >
                       <Portrait unitId={h.id} size={tokenSize} ring={FACTION_RING[raceOf(state, h.faction)]} title={UNITS[h.id].name} />
                       {h.crystals.length > 0 && (
-                        <div style={{ position: 'absolute', right: -6, top: -6 }}>
-                          <Medal fill="mBlue" glyph="gCrystal" size={W * 0.24} />
+                        <div style={{ position: 'absolute', ...(h.crystals.includes('artifact') ? { right: -W * 0.13, top: -W * 0.15 } : { right: -6, top: -6 }) }}>
+                          <CrystalSign ids={h.crystals} size={W * (h.crystals.includes('artifact') ? 0.2 : 0.24)} />
                         </div>
                       )}
                     </div>

@@ -99,7 +99,7 @@ const PLACES: Array<[string, string, number, string]> = [
   ['Łatwy teren', 'forest_1', 1, 'Polana, las, step, równina i most: wejście kosztuje 1 punkt ruchu.'],
   ['Trudny teren', 'swamp_1', 1, 'Wzgórza, rzeka, bagno, jaskinia i ruiny: wejście kosztuje 2 punkty ruchu.'],
   ['Nieprzejezdny teren', 'mountain_1', 1, 'Góry, przepaść, martwy gąszcz, ciernie i głęboka woda: nie da się tu wejść, trzeba je obejść.'],
-  ['Artefakt', 'highland_1+crystal', 3, 'W grze o Artefakt: leży na środku mapy, widoczny od początku. Wygrywa ten, kto zaniesie go do własnej bazy. Niosący ma o 1 punkt ruchu mniej, a gdy polegnie, upuszcza Artefakt.'],
+  ['Artefakt', 'highland_1+ikony/mapa/artefakt.webp', 3, 'W grze o Artefakt: leży na środku mapy, widoczny od początku. Wygrywa ten, kto zaniesie go do własnej bazy. Niosący ma o 1 punkt ruchu mniej, a gdy polegnie, upuszcza Artefakt.'],
   ['Kapliczka', 'obj_shrine', 3, SITE.texts.shrine],
   ['Obóz najemników', 'obj_camp', 3, SITE.texts.camp],
   ['Skrzynia', 'obj_chest', 3, `Pierwszy bohater, który tu stanie, dostaje artefakt (albo skarb, gdy nie ma co założyć). Od poziomu IV wybiera: artefakt albo ${KINGDOM.chestGold} zł.`],

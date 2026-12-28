@@ -19,10 +19,20 @@ import type { GameState, Tile } from '../engine/types';
 import { details } from './details';
 import { inkMiddle } from './growthUi';
 import { StatIcon, StatText, ThingIcon } from './markers';
-import { asset, FACTION_RING, hasTileArt, Portrait, SIDE_RING, tileImage } from './common';
+import { asset, FACTION_RING, hasTileArt, Medal, Portrait, SIDE_RING, tileImage } from './common';
 
 /** The Boss's lair and the Artifact use a crystal record, but only a real crystal (and the Artifact) is drawn as one. */
 export const showsCrystal = (c: { id: string; decoy?: boolean }) => !c.decoy && c.id !== 'boss';
+
+/** What lies on a hex or in a hero's hands, by its crystal records: the Artifact is the crown from the choice of the goal, the rest are crystals. */
+export function CrystalSign({ ids, size }: { ids: string[]; size: number }) {
+  if (!ids.includes('artifact')) return <Medal fill="mBlue" glyph="gCrystal" size={size} />;
+  const big = size * 1.6; // a bare picture reads smaller than a medal
+  return <img src={asset('ikony/mapa/artefakt.webp')} alt="" data-artifact-sign width={big} height={big} style={{ display: 'block', filter: 'drop-shadow(0 2px 2px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 7px rgba(255, 214, 110, 0.95))' }} />;
+}
+
+/** What a hero carries, in words. */
+const carried = (ids: string[]) => (ids.includes('artifact') ? 'Artefakt' : ids.length === 1 ? 'kryształ' : `${ids.length} kryształy`);
 
 /** Right button on a hex: the terrain, what lies there and who stands there, and how a fight with them would go, near or far. */
 export function TileDetails({ state, k }: { state: GameState; k: HexKey }) {
@@ -48,7 +58,7 @@ export function TileDetails({ state, k }: { state: GameState; k: HexKey }) {
       {!t.revealed && note('Teren i to, co tu leży, są jeszcze ukryte.')}
       {t.tree && objectiveOf(state) === 'crystals' && note(`Kryształowe Drzewo: Przymierze oddaje tu kryształy (${state.factions.dawn.delivered}/${state.crystalsNeeded}).`)}
       {state.control?.points.includes(t.key) && note(controlNote(state, t.key))}
-      {crystal && !crystal.guardian && showsCrystal(crystal) && note('Leży tu kryształ.')}
+      {crystal && !crystal.guardian && showsCrystal(crystal) && note(crystal.id === 'artifact' ? 'Leży tu Artefakt.' : 'Leży tu kryształ.')}
       {crystal?.guardian && (
         <div className="well" style={{ padding: '6px 8px', display: 'flex', gap: 10, alignItems: 'center' }}>
           <Portrait unitId={crystal.guardian} size={44} ring={SIDE_RING.neutral} preview={false} />
@@ -77,7 +87,7 @@ export function TileDetails({ state, k }: { state: GameState; k: HexKey }) {
             <div style={{ color: 'var(--muted)' }}>
               {h.playerId ? state.players.find((p) => p.id === h.playerId)?.name : 'Automat zła'} · {FACTION_NAMES[raceOf(state, h.faction)]}
             </div>
-            {h.crystals.length > 0 && <div style={{ color: '#9EE4FF' }}>Niesie {h.crystals.length === 1 ? 'kryształ' : `${h.crystals.length} kryształy`}</div>}
+            {h.crystals.length > 0 && <div style={{ color: '#9EE4FF' }}>Niesie {carried(h.crystals)}</div>}
           </div>
         </div>
       ))}
@@ -207,13 +217,13 @@ function tileLines(state: GameState, k: HexKey, reach: { cost: number; hostile: 
     }
     const crystal = Object.values(state.crystals).find((c) => c.at === k);
     if (crystal?.guardian && !reach?.hostile) lines.push(crystal.encounter ? `Strażnicy: ${crystal.encounter.map((id) => UNITS[id].name).join(', ')}` : `${crystal.decoy ? 'Strażnik' : 'Kryształ pod strażą'}: ${UNITS[crystal.guardian].name}`);
-    else if (crystal && !crystal.guardian && showsCrystal(crystal)) lines.push('Leży tu kryształ');
+    else if (crystal && !crystal.guardian && showsCrystal(crystal)) lines.push(crystal.id === 'artifact' ? 'Leży tu Artefakt' : 'Leży tu kryształ');
     if (t.treasureId) lines.push('Leży tu skarb');
     if (t.site && !t.site.used) lines.push(SITE.names[t.site.kind]);
     if (t.place && state.kingdom) lines.push(placeTitle(state, k));
     if (t.tree && objectiveOf(state) === 'crystals') lines.push(`Oddaj tu kryształy (${state.factions.dawn.delivered}/${state.crystalsNeeded})`);
     if (state.control?.points.includes(k)) lines.push(controlNote(state, k));
-    if (!reach?.hostile) for (const h of heroesAt(state, k)) lines.push(`${UNITS[h.id].name}${h.crystals.length ? ' · niesie kryształ' : ''}`);
+    if (!reach?.hostile) for (const h of heroesAt(state, k)) lines.push(`${UNITS[h.id].name}${h.crystals.includes('artifact') ? ' · niesie Artefakt' : h.crystals.length ? ' · niesie kryształ' : ''}`);
     if (reach && !reach.hostile) lines.push(`${heroName} dojdzie tu za ${reach.cost} pkt`);
   } else lines.push(t.side === 'dawn' ? 'Kraina Przymierza — teren nieznany' : 'Kraina Hordy — teren nieznany');
   return { title: tileName(state, t), lines, foes, level };

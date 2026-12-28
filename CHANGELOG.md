@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Cel Artefakt: na mapie leży teraz złota korona z fioletowym klejnotem, ta sama co na karcie wyboru celu, zamiast starego symbolu kryształu. Koronę widać też przy bohaterze, który ją niesie, i w „Lokacjach na mapie”, a opisy pól mówią o Artefakcie, nie o krysztale.
 - Mapa świata: kliknięte pole nie dostaje już grubej, bladoniebieskiej obwódki. Pole osady wybranej z listy „Osady” rozświetla się na chwilę, żeby było widać, gdzie ona leży.
 - Nowe, płynne animacje ataku (zamach, cios, powrót do postawy): Morska Wiedźma, Szaman Morok, Kruk Wieszczek, Płanetnik, Goblin Szaman, Władca Wilkołaków, Szczurołak, Behemot Zagłady i Bagienny Pełzacz.
 - Nowe, płynne animacje ataku (zamach, cios, powrót do postawy): Rycerz Lodowej Zbroi.
