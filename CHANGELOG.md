@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Władca Wilkołaków ma na polu bitwy te same stonowane barwy co na portrecie, a Kruk Wieszczek nie góruje już nad innymi postaciami.
 - Nowe, płynne animacje ataku (zamach, cios, powrót do postawy): Kocur Fechmistrz i Mosiężny Pająk.
 - Nowe, płynne animacje ataku (zamach, cios, powrót do postawy): Ćma Pyłowa, Motyl Korzenny, Dzielna Kaczka, Młody Olbrzym Szronu, Tchórz Smrodnik, Świstak Petardnik, Szczypiec, Młody Tur, Goblin Procarz, Cyklop Błyskotek, Żabi Skoczek i Borgar Dwa Topory.
 - Zwykły kryształ ma nowy symbol: błękitny kryształ w złotej, zdobionej oprawie. Widać go na mapie, przy bohaterze, który go niesie, i w „Lokacjach na mapie”.

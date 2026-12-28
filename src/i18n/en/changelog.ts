@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Władca Wilkołaków ma na polu bitwy te same stonowane barwy co na portrecie, a Kruk Wieszczek nie góruje już nad innymi postaciami.":
+    "The Werewolf Lord has the same muted colours on the battlefield as in his portrait, and the Raven Seer no longer towers over the other units.",
   "Nowe, płynne animacje ataku (zamach, cios, powrót do postawy): Kocur Fechmistrz i Mosiężny Pająk.":
     "New, smooth attack animations (wind-up, blow, return to the stance): Tomcat Fencer and Brass Spider.",
   "Nowe, płynne animacje ataku (zamach, cios, powrót do postawy): Ćma Pyłowa, Motyl Korzenny, Dzielna Kaczka, Młody Olbrzym Szronu, Tchórz Smrodnik, Świstak Petardnik, Szczypiec, Młody Tur, Goblin Procarz, Cyklop Błyskotek, Żabi Skoczek i Borgar Dwa Topory.":
