@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Bitwa: trafiona postać odskakuje teraz szybkim szarpnięciem i spokojnie wraca do postawy. Wcześniej każde trafienie wyglądało jak powolny ukłon. Nowe tempo mają prawie wszystkie postacie.
 - Dziennik zdarzeń ma nowe, malowane pieczęcie przy wpisach (ruch, walka, śmierć, skarb, kryształ, zwycięstwo, zdolność), a znak garnizonu przy osadzie to teraz malowane skrzyżowane miecze. Nowe obrazki dostały też Kacza Furia Dzielnej Kaczki oraz znaczniki mirażu i szronu w bitwie.
 - Królowa Skorpionów, która walczy sama, zostaje zakopana do końca swojej pierwszej tury. Wcześniej gra odkrywała ją zaraz po rozstawieniu, więc nie miała szans na zasadzkę.
 - Bitwa: znaczniki stanów nad jednostkami (ogłuszenie, płonięcie, okop, ukrycie, sidła, zagadka, oślepienie, skorupa, perłowa tarcza i inne) to teraz malowane medaliony zamiast prostych rysunków, a zakopana Królowa Skorpionów ma nowy znacznik. Dwadzieścia zdolności ma nowe, malowane ikony, między innymi Podkop, Nurkowanie, Pajęcze Sidła, Runiczny Rdzeń i Lisi Uskok, a Ropuch z Hakownicą dostał własną ikonę Huku Hakownicy.
