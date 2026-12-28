@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Mapa świata: kliknięte pole nie dostaje już grubej, bladoniebieskiej obwódki. Pole osady wybranej z listy „Osady” rozświetla się na chwilę, żeby było widać, gdzie ona leży.
 - Nowe, płynne animacje ataku (zamach, cios, powrót do postawy): Morska Wiedźma, Szaman Morok, Kruk Wieszczek, Płanetnik, Goblin Szaman, Władca Wilkołaków, Szczurołak, Behemot Zagłady i Bagienny Pełzacz.
 - Nowe, płynne animacje ataku (zamach, cios, powrót do postawy): Rycerz Lodowej Zbroi.
 - Nowe, płynne animacje ataku (zamach, cios, powrót do postawy): Krasnoludzki Tarczownik, Kowal Bitewny, Rosomak Zabijaka, Borsuk Saper, Rekinołak, Stary Mors Kapitan i Król Trytonów.
