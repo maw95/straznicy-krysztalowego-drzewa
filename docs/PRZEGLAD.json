@@ -21,24 +21,39 @@
      ]
     },
     {
-     "id": "lora-pozy-2",
-     "title": "Pozy po drugim treningu",
-     "text": "Kolumny 500–2000 to kolejne etapy treningu. Z prawej to, co jest teraz w grze. Claude poleca zostać przy Scenario dla póz.",
+     "id": "lora-pozy-3",
+     "title": "Pozy z lokalnego modelu: najlepsza z 11 prób",
+     "text": "Obok siebie: najlepsza próba lokalna i to, co jest w grze. Dalej wszystkie próby (S szybkie, D dokładne). Udały się Troll i Gwardzista oraz cios Króla Trytonów.",
      "media": [
       {
        "kind": "img",
-       "src": "/.tmp/przeglad/media/lora-pozy2-1.jpg",
-       "label": "Troll, Gwardzista Młota"
+       "src": "/.tmp/przeglad/media/lora-pozy3-wybor.jpg",
+       "label": "Najlepsze próby obok grafik z gry"
       },
       {
        "kind": "img",
-       "src": "/.tmp/przeglad/media/lora-pozy2-2.jpg",
-       "label": "Król Trytonów, Kot Szermierz"
+       "src": "/.tmp/przeglad/media/lora-pozy3-caveTroll.jpg",
+       "label": "Wszystkie próby: Troll"
+      },
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/lora-pozy3-hammerGuard.jpg",
+       "label": "Wszystkie próby: Gwardzista Młota"
+      },
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/lora-pozy3-tritonKing.jpg",
+       "label": "Wszystkie próby: Król Trytonów"
+      },
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/lora-pozy3-catFencer.jpg",
+       "label": "Wszystkie próby: Kot Szermierz"
       }
      ],
      "options": [
       "Zostajemy przy Scenario dla póz",
-      "Sprawdźmy jeszcze kilka prób na pozę",
+      "Najpierw lokalnie, Scenario gdy się nie uda",
       "Są uwagi (opisz niżej)"
      ]
     }
