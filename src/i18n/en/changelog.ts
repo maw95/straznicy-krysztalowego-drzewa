@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Nowe, płynne animacje ataku (zamach, cios, powrót do postawy): Rycerz Lodowej Zbroi.":
+    "New, smooth attack animations (wind-up, blow, return to the stance): Ice-Armoured Knight.",
   "Nowe, płynne animacje ataku (zamach, cios, powrót do postawy): Krasnoludzki Tarczownik, Kowal Bitewny, Rosomak Zabijaka, Borsuk Saper, Rekinołak, Stary Mors Kapitan i Król Trytonów.":
     "New, smooth attack animations (wind-up, blow, return to the stance): Dwarven Shieldbearer, Battle Smith, Wolverine Brawler, Badger Sapper, Sharkman, Old Walrus Captain and Triton King.",
   "Nowe, płynne animacje ataku (zamach, cios, powrót do postawy): Ogr Żelazna Pięść, Gwardia Młota, Stary Górmistrz i Tan Żelaznobrody.":
