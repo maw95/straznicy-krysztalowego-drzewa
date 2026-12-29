@@ -13,6 +13,7 @@ import type { GameState } from '../engine/types';
 import { asset, COMPACT_QUERY, useMedia } from './common';
 import { CostIcons } from './resources';
 import { details } from './details';
+import { TreeBranches } from './TreeBranches';
 import { useZoomPan } from './useZoomPan';
 
 const NODE_W = 272;
@@ -21,7 +22,9 @@ const GAP_X = 60;
 const GAP_Y = 16;
 /** Two nodes of one choice stand further apart: the "lub" badge sits in the gap. */
 const GAP_CHOICE = 30;
-const RADIUS = 10;
+const RADIUS = 14;
+/** Size of the emerald boss where a line branches. */
+const GEM = 38;
 /** The closest the tree can be zoomed to: a tile this many times its drawn size. */
 const MAX_SCALE = 1.5;
 /** On a phone the tree opens at this scale (the texts can be read) and a finger moves it; the minus button shows the whole tree. */
@@ -241,7 +244,8 @@ export function BuildingTree({ state, s, faction, order, picture, selected, onSe
   };
   const lines = bundles.map((b) => {
     const d = depthOf(b.children[0]);
-    const xc = colX(d);
+    // The line ends under the round picture of the child, whose edge stands a little inside the node.
+    const xc = colX(d) + 10;
     const pr = (p: NodeId) => colX(depthOf(p)) + NODE_W;
     const outX = hasBar(b.out) ? laneX(b.out!) : undefined;
     // What reaches the bar before the children: the single parent, or the middle of the bar that gathers several.
@@ -336,38 +340,14 @@ export function BuildingTree({ state, s, faction, order, picture, selected, onSe
       <div className={`tree-view ${zoom > 1 ? 'zoomed' : ''}`} data-tree-view ref={view}>
       <div ref={zoomed} style={{ width: width * scale, height: height * scale, flex: 'none', margin: 'auto' }}>
       <div style={{ position: 'relative', width, height, transform: `scale(${scale})`, transformOrigin: 'top left' }}>
+        <TreeBranches width={width} height={height} lines={lines} />
+        {/* The same lines without a colour: for the tests and the scripts that look at the tree. */}
         <svg width={width} height={height} style={{ position: 'absolute', inset: 0, pointerEvents: 'none', overflow: 'visible' }} aria-hidden="true">
-          <defs>
-            <linearGradient id="tree-line" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={width} y2="0">
-              <stop offset="0" stopColor="#FFE59A" /><stop offset="0.5" stopColor="#E8B94E" /><stop offset="1" stopColor="#D9A23A" />
-            </linearGradient>
-            <linearGradient id="tree-gold" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#FFF0B8" /><stop offset="0.5" stopColor="#E0AC42" /><stop offset="1" stopColor="#9A6718" />
-            </linearGradient>
-            <radialGradient id="tree-gem" cx="0.4" cy="0.35" r="0.75">
-              <stop offset="0" stopColor="#8DF5B4" /><stop offset="0.5" stopColor="#1FA45E" /><stop offset="1" stopColor="#0B4D2B" />
-            </radialGradient>
-          </defs>
-          {/* A gilded rope in a dark setting: the setting, the gold, the twist of the strands, the light along the top. The chosen building's lines glow. */}
-          {lines.map((l) => <path key={`${l.key}-shadow`} d={l.d} fill="none" stroke="#000" strokeOpacity={0.35} strokeWidth={13} strokeLinejoin="round" transform="translate(0 3)" />)}
-          {lines.map((l) => <path key={`${l.key}-rim`} d={l.d} fill="none" stroke="#2B1705" strokeWidth={10.5} strokeLinejoin="round" strokeLinecap="round" />)}
-          {lines.map((l) => (
-            <g key={l.key} fill="none" strokeLinejoin="round">
-              {l.on && <path d={l.d} stroke="#9EE4FF" strokeOpacity={0.55} strokeWidth={15} />}
-              <path d={l.d} data-tree-line={l.key} stroke={l.on ? '#BFEFFF' : 'url(#tree-line)'} strokeWidth={7} strokeLinecap="round" />
-              <path d={l.d} stroke={l.on ? '#2F7F9E' : '#7A4A10'} strokeOpacity={0.75} strokeWidth={7} strokeDasharray="2.2 6.8" />
-              <path d={l.d} stroke="#FFF6D2" strokeOpacity={0.85} strokeWidth={1.6} transform="translate(-0.8 -1.6)" />
-            </g>
-          ))}
-          {gems.map((g) => (
-            <g key={g.key} data-tree-gem={g.key} transform={`translate(${g.x} ${g.y})`}>
-              <path d="M 0 -15 Q 3 -3 15 0 Q 3 3 0 15 Q -3 3 -15 0 Q -3 -3 0 -15 Z" fill="url(#tree-gold)" stroke="#2B1705" strokeWidth={2} strokeLinejoin="round" />
-              <circle r={7.5} fill="#2B1705" />
-              <circle r={6} fill={g.on ? '#8FE3FF' : 'url(#tree-gem)'} />
-              <ellipse cx={-1.8} cy={-2.4} rx={2.2} ry={1.4} fill="#fff" fillOpacity={0.8} />
-            </g>
-          ))}
+          {lines.map((l) => <path key={l.key} d={l.d} data-tree-line={l.key} fill="none" />)}
         </svg>
+        {gems.map((g) => (
+          <img key={g.key} src={asset('ui/rada/wezel.webp')} alt="" data-tree-gem={g.key} width={GEM} height={GEM} style={{ position: 'absolute', left: g.x - GEM / 2, top: g.y - GEM / 2, pointerEvents: 'none', filter: g.on ? 'drop-shadow(0 0 5px #9EE4FF) brightness(1.2)' : 'drop-shadow(0 2px 2px rgba(0,0,0,.5))' }} />
+        ))}
         {badges.map((b) => (
           <span key={b.key} className="tree-or" data-tree-or style={{ left: b.x, top: b.y }}>lub</span>
         ))}

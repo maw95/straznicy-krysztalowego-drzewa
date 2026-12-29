@@ -15985,6 +15985,34 @@
       "data": "2026-12-29",
       "ai": true,
       "licencja": "Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "ui/rada/galaz",
+      "pliki": [
+        "public/assets/ui/rada/galaz.webp"
+      ],
+      "typ": "listwa linii drzewka budynków (powtarzalny pasek)",
+      "opis": "Wycięcie tła i złożenie: scripts/animacje/listwa.py; układa je src/ui/TreeBranches.tsx.",
+      "narzedzie": "ai-toolkit lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
+      "prompt": "gleamroot style, a thick heavy straight horizontal polished gold rod like a picture frame border, wrapped by a spiral of small carved gold oak leaves lying flat on it, a thin green vine winds around it, it runs from the left edge to the right edge of the picture, straight, the same thickness everywhere, centred on a plain flat blue background, seen straight on, a single object, nothing else in the picture",
+      "data": "2026-12-29",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0"
+    },
+    {
+      "id": "ui/rada/wezel",
+      "pliki": [
+        "public/assets/ui/rada/wezel.webp"
+      ],
+      "typ": "rozeta ze szmaragdem na rozgałęzieniach drzewka budynków",
+      "opis": "Wycięcie tła i złożenie: scripts/animacje/listwa.py; układa je src/ui/TreeBranches.tsx.",
+      "narzedzie": "ai-toolkit lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
+      "prompt": "gleamroot style, a small ornate gold boss, four carved acanthus leaves around a square cut emerald gem, symmetrical, centred on a plain flat blue background, seen straight on, a single object, nothing else in the picture",
+      "data": "2026-12-29",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0"
     }
   ]
 }
