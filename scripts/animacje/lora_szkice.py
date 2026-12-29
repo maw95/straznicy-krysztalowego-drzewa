@@ -1,6 +1,6 @@
 """Pictures from a description alone with the style LoRA (campaign scenes, portraits, icons) on the distilled klein 4B (4 steps).
-  python3 scripts/animacje/lora_szkice.py <name> <number of seeds> [base]
-Writes .tmp/lora-szkice/<name>.yaml; run it with ~/lokalne-wideo/trenuj.sh. `base` = the full model, 25 steps (slow). From the repo root."""
+  python3 scripts/animacje/lora_szkice.py <name> <number of seeds> [base] [lora=<file>] [only=<from>-<to>]
+Writes .tmp/lora-szkice/<name>.yaml; run it with ~/lokalne-wideo/trenuj.sh. `base` = the full model, 25 steps (slow); `only` = numbers of PICTURES from 0 (3-5 portraits, 6-11 icons). From the repo root."""
 import glob
 import os
 import sys
@@ -32,14 +32,16 @@ PICTURES = [
 
 if __name__ == '__main__':
     name, seeds, base = sys.argv[1], int(sys.argv[2]), 'base' in sys.argv[3:]
+    named = dict(a.split('=', 1) for a in sys.argv[3:] if '=' in a)
+    first, last = map(int, named.get('only', '0-11').split('-'))
     c = yaml.safe_load(open('scripts/animacje/lora_styl.yaml'))
     c['config']['name'] = name
     p = c['config']['process'][0]
     p['training_folder'] = OUT
-    p['network']['pretrained_lora_path'] = LORA
-    p['train'].update(steps=1, lr=1e-9, skip_first_sample=True)  # the job needs one step of training; the pictures come at the end
+    p['network']['pretrained_lora_path'] = os.path.abspath(named.get('lora', LORA))
+    p['train'].update(steps=1, lr=1e-9, skip_first_sample=True, disable_sampling=False)  # the job needs one step of training; the pictures come at the end
     p['sample'].update(sample_every=100000, samples=[
-        dict(prompt=f'gleamroot style, {t}', width=w, height=h, seed=n) for n in range(1, seeds + 1) for (w, h), t in PICTURES])
+        dict(prompt=f'gleamroot style, {t}', width=w, height=h, seed=n) for n in range(1, seeds + 1) for (w, h), t in PICTURES[first:last + 1]])
     if not base:
         p['model']['name_or_path'] = glob.glob(FAST)[0]
         p['sample'].update(sample_steps=4, guidance_scale=1)

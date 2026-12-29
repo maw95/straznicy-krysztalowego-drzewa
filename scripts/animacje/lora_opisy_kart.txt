@@ -1,0 +1,191 @@
+# name: what is on the card. {x} = one of the places at the top of lora_zestaw2.py. Left out for the test: frostWitch, foxCaptain, minotaurChief.
+albatross: a huge albatross with a red crest and spread wings diving over stormy waves at sunset
+ancientBear: a huge brown bear overgrown with leaves and vines roaring, a green forest with distant white towers
+arkar: a mountain ram with large curled horns and a red ribbon standing on a rock, {steppe}
+armoredBear: a brown bear in leather and steel armour with a banner on its back, {mountains}
+armoredSnail: a giant snail with a mossy shell of stone plates, {undergrowth}
+aurochsScout: a dark brown aurochs with a red collar walking through grass, {steppe}
+auroraSpirit: a ghostly woman of pale flowing light with a crown floating in a snowy forest at night under a pink and green aurora
+badgerSapper: a badger in a leather apron and a wide helmet with a pickaxe on the shoulder, {camp}
+barrowKing: a dead king in a crown and a dark cloak leaning on a long sword, {barrows}
+bastia: a black panther with a gold collar lying on red cushions in a sunny palace
+battleSmith: a red-bearded dwarf smith in a leather apron with a hammer on the shoulder and glowing tongs, {mountains}
+beaverEngineer: a beaver in an apron and a green cloak holding a hatchet and a rolled plan, {camp}
+bedouinNomad: a nomad in a white hooded robe with a red sash and a curved sword, {desert}
+beeQueen: a bee queen with a fur collar, a golden gown and transparent wings holding a sceptre, a glowing honey garden
+beetleGuard: a beetle warrior in dark brown chitin armour with a tall shield, {tunnel}
+bellKeeper: a pale green ghost of an old bearded man holding a bell, {barrows}
+blackDragon: a black and purple dragon with red wings standing on a rock, {lava}
+blizzardWitch: an old witch with long white hair flying on a broom through a snowstorm over a forest
+boar: a huge white boar with long tusks charging straight at the viewer in a forest
+bogCrawler: a hulking swamp monster of moss and roots with glowing eyes in a dark swamp
+bombardier: a brown bombardier beetle spraying a hot yellow cloud, {tunnel}
+boneDragon: a skeleton dragon with tattered wings rearing up under a stormy night sky
+brassSpider: a mechanical brass spider with a round body, {mountains}
+bronzeMole: a mechanical bronze mole with a drill nose and big claws, {mountains}
+bronzeSentinel: a bronze statue warrior holding a tall ribbed shield, {mountains}
+bullMoose: a bull moose with red ribbons on its antlers, {steppe}
+burrower: a giant armoured mole with huge claws breaking through the earth, a dark cave with blue and purple crystals
+camelPrince: a prince in white and red robes with a bow riding a white camel, an oasis with palms
+caravanArcher: a woman archer in a green headscarf and a red and white robe, an oasis with palms and a camel caravan
+catFencer: a ginger cat in a red coat and a feathered hat holding out a thin rapier, {camp}
+caveSpider: a giant dark hairy spider with fangs on a web, {lava}
+caveTroll: a cave troll in a loincloth with a spiked club on the shoulder, an erupting volcano behind
+centaur: a centaur woman in a green cloak drawing a bow, a sunny forest with rocky cliffs
+centipede: a giant red centipede with a raised front, {tunnel}
+clanColossus: a huge stone golem with a glowing furnace in its chest, {mountains}
+clanWarrior: a grey-bearded dwarf in furs swinging two axes, {mountains}
+cobra: a giant cobra with a spread hood coiled among ruined desert columns
+courtPage: a young page in a silver coat with a pink sash holding a lantern in front of a snowy palace
+crabShield: a crab warrior with one large raised claw and a shell shield, {shore}
+cyclops: a bearded one-eyed giant holding glowing blue crystals in a dark cave with torches
+desertAstrologer: an old astrologer in a red robe with a staff and a brass disc on a terrace under a starry sky
+djinnVizier: a djinn with a green turban and a red coat rising from golden swirling smoke, {desert}
+doomBehemoth: a huge black horned beast with open jaws and spikes on its back, {lava}
+dragonfly: a giant dragonfly warrior with golden wings and a spear over a dark forest pond
+drumElephant: an elephant with red ribbons on its tusks carrying a drummer, {steppe}
+duneArcher: a woman archer in orange robes drawing a bow, {desert}
+dustMoth: a large orange and cream moth with spread wings, golden dust in a dark forest
+dwarfCannon: a great bronze cannon with a ram head firing flames, dwarves at the wheels, {mountains}
+dziadMroz: an old man with a long white beard in a fur coat with a staff, a snowy village at dusk
+eagleHunter: a brown eagle with spread wings landing with open claws, {steppe}
+elderGiant: a huge white-bearded giant in torn furs holding up a great snowball, {snowpeaks}
+elderMycelium: an old mushroom sage with a red spotted cap, a beard of roots and a staff, a glowing mushroom forest
+elfDruid: an elf woman druid with long blond hair in a green and white robe holding a staff with a green gem, a green forest with distant white towers
+emperorCicada: a giant old cicada with long folded wings overgrown with roots, {tunnel}
+ermine: a white ermine in a dark green coat with a sword at its side in front of snowy palace stairs
+ermineHuntress: a huntress in a white fur cloak drawing a bow in a snowy forest
+firefly: a glowing firefly with a yellow lit belly and transparent wings, {undergrowth}
+fireflyArcher: a firefly archer in a green hood shooting a glowing arrow, {undergrowth}
+forestBison: a large bison with a red ribbon on its horn, {steppe}
+forgePriest: a dwarf priest in a brown robe and a golden breastplate holding a tall hammer staff, {mountains}
+frogLeaper: a thin frog warrior with weed hair crouching on a rock with a dagger, {shore}
+frostImp: a white furry imp with bat wings and horns in a snowy forest at violet dusk
+frostJarl: a white-bearded jarl in thick grey furs holding a long sword, {snowpeaks}
+frostMammoth: a white mammoth with long curved tusks covered with ice, {snowpeaks}
+frostSprite: a pale girl in a torn white dress dancing on a frozen lake among frosted trees
+gargoyle: a horned stone gargoyle with spread wings crouching on a rock, {lava}
+giantSlayer: a red-bearded dwarf in a horned helmet with a long spear beside a giant broken horn, {mountains}
+glacierYak: a white yak with an embroidered saddle cloth, {snowpeaks}
+goblinShaman: a goblin shaman with pointed ears in a red hood holding a staff with a fiery tip, half figure, {lava}
+goblinSlinger: a goblin in a red hood whirling a sling with a burning stone, {lava}
+goldDragon: a golden dragon with spread wings sitting on a rock, a green forest with a distant white castle
+goliathBeetle: a giant black and cream horned beetle, {tunnel}
+greatAurochs: a mighty brown aurochs with red ribbons on wide horns, {steppe}
+griffin: a griffin with spread wings standing on a nest with a blue crystal, {snowpeaks}
+hammerGuard: a dwarf guard in steel and gold armour with a crested helmet and a war hammer on the shoulder, {mountains}
+hareHerbalist: a hare woman in a dress and a green shawl carrying a basket of herbs, {camp}
+harpooneer: a green-skinned sea woman with a harpoon on the shoulder, {shore}
+harpy: a harpy woman with brown wings and claws attacking in flight, dark mountains and storm clouds
+hauntedArmor: an empty suit of plate armour with a shield and a mace, {barrows}
+headlessKnight: a headless knight in a black cloak on a black horse raising a sword, {barrows}
+hedgehog: a large hedgehog with long spines in a dark forest
+hellhound: a black hellhound with red glowing eyes and burning cracks in its skin, {lava}
+hydra: a three-headed green hydra rising from a dark swamp with ruins and a blue crystal
+iceKnight: a knight in silver armour and a white cloak holding a banner with a snowflake, a snowy castle gate
+iceSentinel: a knight of ice with a crystal sword and a crystal shield, a snowy iron gate
+indrik: a red-brown shaggy beast with antlers and a long horn on the forehead, {steppe}
+inkOctopus: a pink octopus sitting on coral rocks, {shore}
+ironFistOgre: an ogre in spiked armour and a red scarf holding a spiked club, {lava}
+ironThane: a dwarf lord in golden armour with a round golden shield, {mountains}
+jackalGuard: a jackal-headed guard in black and gold with a spear and an oval shield in front of an Egyptian temple
+kostucha: a hooded skeleton in a black robe holding a scythe, {barrows}
+kraken: a huge kraken with yellow eyes and thick tentacles in a stormy sea with lightning
+kulan: a brown wild horse with a red harness galloping, {steppe}
+lamassu: a white winged bull with a bearded human head and a golden crown in a desert temple
+lanternWraith: a ghostly veiled woman in a flowing pale dress holding a lantern, {barrows}
+leviathan: a green sea dragon with spines rising from the waves in front of a lighthouse
+lich: a skeleton sorcerer in a hooded robe with a staff with a green flame and a book, {barrows}
+lobsterKnight: an orange lobster warrior with two large claws and a coral crown, {shore}
+magpieThief: a magpie with a small satchel and a dagger, {camp}
+mantisQueen: a tall green praying mantis with a crown under giant red mushrooms
+marmotPetard: a fat marmot in a leather vest with bombs at the belt, {camp}
+martenSlasher: a marten in a hat and a green cloak swinging an axe, {camp}
+marzanna: a winter queen in a white gown with a fur collar and an ice crown in a snowy garden under a pink aurora
+mirageDancer: a dancer with long red hair in red and white veils in the desert, a mirage of a palace behind
+moonWolf: a white wolf with a green cloak and a green gem sitting with cubs, a white elven city behind
+mountainCrossbow: a dwarf crossbowman kneeling behind a tall shield and aiming, {mountains}
+mushroomGuard: a mushroom warrior with a red spotted cap, a halberd and a bark shield, a glowing mushroom forest
+mushroomSeer: a small mushroom sage with a morel cap in a brown robe with a lantern staff, a cave with purple crystals
+muskOx: a shaggy musk ox with a red ribbon, {steppe}
+mycoMother: a mushroom woman in a dress of white threads with a wide pale cap, golden roots glowing behind
+nymph: a nymph with long green hair and pink flowers pouring water from her hand by a forest waterfall
+oasisCrocodile: a crocodile with a red saddle cloth at an oasis with palms
+oldHailer: an old man in a pointed hat and a white fur coat with a crooked staff, {snowpeaks}
+oldMiner: an old white-bearded dwarf miner with a pickaxe and a lamp on the helmet, {mountains}
+otterScout: an otter in a green cape and a leather vest, {camp}
+otterSmuggler: an otter in a long coat and a wide hat with a crossbow by a river boat in an autumn forest
+passWarden: a ranger in a brown hooded cloak aiming a crossbow on a rock, {mountains}
+pearlPriestess: a sea priestess in a pale green gown holding a staff with a pearl, {shore}
+pegasus: a white pegasus flying above green hills under a cloudy blue sky
+penitentMonk: a skeleton monk in a brown hood holding a candle in front of a ruined church at dusk
+penitentShade: a green ghost of a woman in chains among graves at night
+pharaohMongoose: a mongoose with a gold collar standing on its hind legs in front of a wall with hieroglyphs
+pincer: a giant crab with one huge claw in the reeds of a lake at dusk
+planetnik: a storm shaman in a cloak of straw and antlers holding a staff with red ribbons, {steppe}
+polecatPoisoner: a polecat in a green hood raising a green flask, {camp}
+raccoonDogSpy: a raccoon dog in a dark hooded cloak hiding behind a tree in an autumn forest
+ramGoat: a mechanical armoured ram with huge curled horns, {mountains}
+ratman: a hunched ratman in black rags with a chain among burnt ruins, {lava}
+ravenSeer: a raven in a long red-brown robe with a crooked staff, {camp}
+reefGolem: a golem of corals and seaweed, {shore}
+roc: a giant golden eagle flying with spread wings above desert dunes
+rootButterfly: a glowing green butterfly with leaf wings, {tunnel}
+rootCaterpillar: a huge mossy caterpillar with small trees on its back, {tunnel}
+runeMatron: an old dwarf woman in a grey robe with a book and glowing runes over her hand, {mountains}
+salamander: a black fire lizard breathing a stream of flames, {lava}
+sandScorpion: a large amber scorpion with raised tail and claws, {desert}
+sandWyrm: a giant sand worm with a round mouth of teeth bursting from the dunes
+satyrHornlord: a satyr with ram horns blowing a horn with red ribbons and holding a staff, {steppe}
+satyrPiper: a satyr playing a pan flute, {steppe}
+scarecrow: a scarecrow in a wide hat and a torn coat with a sickle in a field at dusk
+scorpionQueen: a woman with a golden crown and the body of a red scorpion holding a spear, {desert}
+seaSerpent: a pale sea serpent with a pink crest coiled on wet sand, {shore}
+seaWitch: a sea witch in a cloak of seaweed with a staff with hanging charms by a hut, {shore}
+sefiran: a small spotted snake raising its head on a rock, {shore}
+shadowBat: a giant black bat with red wings flying over a ruined tower, {lava}
+shadowWyvern: a black wyvern with red wings on a rock in front of a volcano
+shardling: a small creature of sharp stone splinters in a dark cave with torches and blue crystals
+sharkman: a shark-headed warrior with a saw club standing in shallow water, {shore}
+shellTurtle: a turtle with pink corals on its shell, {shore}
+shieldDwarf: a red-bearded dwarf in chain mail with a large round shield, {mountains}
+sirenSinger: a green-haired siren in a pale gown singing with a coral staff, {shore}
+skarbnik: an old bearded mine spirit in a hood holding a lantern in a dark mine
+skeletonArcher: a skeleton archer in a hood drawing a bow, {barrows}
+skeletonSpear: a skeleton guard in a helmet with a halberd, {barrows}
+skyEagle: a white-headed eagle diving with open claws over blue mountains at sunset
+snowLynx: a white spotted lynx walking through snow by a stream under a pink sky
+soldierAnt: a red ant warrior with a spear and a shield, {tunnel}
+spectralArcher: a white ghost archer drawing a glowing bow, {barrows}
+sphinxWarden: a sphinx with a pharaoh headdress and wings lying in a temple
+sporeling: a small mushroom creature with big eyes and root legs, {undergrowth}
+squirrelArcher: a red squirrel in a green cloak and a feathered hat with a bow, {camp}
+steppeArcher: a horse archer drawing a bow at a gallop, {steppe}
+steppeLamignat: a horse with the head and wings of an eagle flying, {steppe}
+stoneGolem: a mossy stone golem with a glowing amber core in a cave with ruins
+stormKing: a crowned king of storm clouds and blue lightning above the sea
+strzyga: a pale wild-haired undead woman in a torn dress, {barrows}
+tentacle: a green sea tentacle with pink suckers rising in a storm by a wrecked ship
+thunderRam: a shaggy ram with huge horns and red ribbons, {steppe}
+toadGunner: a toad in a green coat firing a long musket from a rest, {camp}
+towerMonitor: a giant monitor lizard with a wooden tower on its back, {camp}
+treeGuardian: a walking tree giant with golden leaves in a sunny misty forest
+tritonGuard: a green-skinned sea warrior with a trident and a pink shell shield, {shore}
+tritonHarpoon: a green-skinned sea warrior with long hair and a harpoon, {shore}
+tritonKing: a green-skinned sea king with a crown, a trident and a large shell shield, {shore}
+unicornKing: a white unicorn with a golden mane and a green jewelled harness rearing in a green forest
+ushabti: a stone Egyptian statue warrior with a curved sword in front of a tomb
+vampire: a vampire lady in a dark red gown spread like wings, a full moon and a ruined chapel
+viy: a giant dark face of earth and roots with long heavy eyelids lifted by a small servant, one eye glowing
+walrusCaptain: a walrus in a green captain coat and a hat with a long staff, {shore}
+warRhino: a rhinoceros in stone and bone armour with a red ribbon on its horn, {steppe}
+wardCaptain: a knight in a plumed helmet and a cloak with a sword and a shield in front of a castle gate at dusk
+weaselKnife: a weasel in a green cloak running with two knives, {camp}
+werewolfLord: a huge werewolf in a red fur cloak reaching out with its claws, {lava}
+whiteStag: a white stag with blossoming antlers in a sunny forest with a waterfall
+wildcatBajka: a spotted wildcat woman in a green tunic leaping with a sword, {camp}
+willOWisp: a pale green ghost flame with a skull inside over a dark swamp
+windAntelope: an antelope with long horns and red ribbons running, {steppe}
+wolverine: a wolverine in a brown leather coat with an axe, {camp}
+youngAurochs: a brown aurochs lowering its horns, {steppe}
+youngGiant: a young giant in white furs swinging a club of ice in front of a frozen waterfall

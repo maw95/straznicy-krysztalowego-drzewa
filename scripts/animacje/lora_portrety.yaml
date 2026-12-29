@@ -1,0 +1,62 @@
+# Portrait LoRA (card art, 190 + 8 large pictures), continues the style LoRA. Set: lora_zestaw2.py. Run: ~/lokalne-wideo/trenuj.sh <this file>, never together with the ComfyUI queue.
+job: extension
+config:
+  name: gleamroot_portrety_v1
+  process:
+    - type: diffusion_trainer
+      training_folder: /home/maciek/WebstormProjects/straznicy-krysztalowego-drzewa/.tmp/lora-zestaw2-wynik
+      device: cuda
+      network: {type: lora, linear: 32, linear_alpha: 32, pretrained_lora_path: /home/maciek/lokalne-wideo/modele/lora/gleamroot_styl_v1.safetensors}
+      save: {dtype: bf16, save_every: 500, max_step_saves_to_keep: 8, save_format: diffusers}
+      datasets:
+        - folder_path: /home/maciek/WebstormProjects/straznicy-krysztalowego-drzewa/.tmp/lora-zestaw2/portrety
+          caption_ext: txt
+          caption_dropout_rate: 0.05
+          cache_latents_to_disk: true
+          resolution: [512]
+          num_repeats: 1
+        - folder_path: /home/maciek/WebstormProjects/straznicy-krysztalowego-drzewa/.tmp/lora-zestaw2/portrety_duze
+          caption_ext: txt
+          caption_dropout_rate: 0.05
+          cache_latents_to_disk: true
+          resolution: [768, 1024]
+          num_repeats: 2
+      train:
+        batch_size: 1
+        steps: 2500
+        gradient_checkpointing: true
+        train_unet: true
+        train_text_encoder: false
+        cache_text_embeddings: true
+        noise_scheduler: flowmatch
+        timestep_type: weighted
+        content_or_style: balanced
+        optimizer: adamw8bit
+        optimizer_params: {weight_decay: 0.0001}
+        lr: 0.0001
+        dtype: bf16
+        skip_first_sample: true
+        disable_sampling: true
+      model:
+        name_or_path: black-forest-labs/FLUX.2-klein-base-4B
+        arch: flux2_klein_4b
+        quantize: true
+        qtype: float8
+        quantize_te: true
+        qtype_te: float8
+        low_vram: true
+      sample:
+        sampler: flowmatch
+        sample_every: 250
+        width: 768
+        height: 768
+        guidance_scale: 4
+        sample_steps: 25
+        seed: 42
+        walk_seed: false
+        samples:  # none of these is in the training set
+          - prompt: "gleamroot style, a cave troll raising a stone club overhead, full body, side view facing right, plain blue background"
+          - prompt: "gleamroot style, a sea king with a trident, full body, side view facing right, plain blue background"
+          - prompt: "gleamroot style, a salamander wizard in a burnt robe holding a lantern in a volcanic cave"
+          - prompt: "gleamroot style, an old lighthouse on a cliff in a storm with small boats below"
+meta: {name: "[name]", version: "1.0"}

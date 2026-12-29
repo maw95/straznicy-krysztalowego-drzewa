@@ -1,0 +1,207 @@
+# file: rim: what is inside. Rims: iron, silver, purple, gold (= at the top of lora_zestaw2.py), none = a round glowing picture without a ring.
+# Left out for the test: galeSandals, stoneskin, gust, vigor. Loose objects are not here: their files are too small (96 px).
+artefakty/barkShoes: silver: a pair of boots made of bark and roots
+artefakty/blade1: iron: a plain iron short sword
+artefakty/blade2: purple: a glowing blue magic sword
+artefakty/bloodBlade: silver: a blood-red sword with a black hilt
+artefakty/boots1: iron: a pair of plain brown leather boots
+artefakty/boots2: purple: a pair of golden boots with white wings
+artefakty/boulderShield: silver: a round shield of grey stone
+artefakty/branchCrown: purple: a crown of branches with small glowing buds
+artefakty/buckler: iron: a round wooden shield with an iron boss
+artefakty/cleaverAxe: iron: a short axe with a wide blade
+artefakty/dawnDiadem: silver: a golden diadem with a shining sun
+artefakty/dawnShield: silver: a round golden shield with a sun
+artefakty/dawnSword: silver: a bright silver sword with a golden hilt
+artefakty/emberSceptre: silver: a golden sceptre with a burning head
+artefakty/focusCloak: iron: a dark hooded cloak with an eye sign
+artefakty/giantHelm: purple: a golden helmet with two large horns
+artefakty/groveWreath: silver: a wreath of leaves and white flowers
+artefakty/hazelWand: iron: a hazel wand with green leaves and a glowing tip
+artefakty/heavyBoots: iron: a pair of heavy black boots with steel toes
+artefakty/helm1: iron: a steel helmet with a red crest
+artefakty/hunterBlade: silver: a curved silver sabre
+artefakty/mail1: iron: a chain mail shirt with a leather belt
+artefakty/mail2: purple: a golden breastplate with purple gems
+artefakty/merchantBoots: silver: a pair of brown boots with gold coins falling out
+artefakty/merchantCoat: silver: a red merchant coat with a purse
+artefakty/merchantHat: silver: a blue top hat with a feather and a coin
+artefakty/mirrorBuckler: silver: a round mirror shield
+artefakty/mirrorMail: purple: a shining silver breastplate
+artefakty/mistBoots: silver: a pair of white boots in swirling mist
+artefakty/mossCloak: silver: a hooded cloak of green moss
+artefakty/noviceBand: iron: a leather headband with an amber stone
+artefakty/pilgrimBoots: iron: a pair of worn boots with a sea shell
+artefakty/pilgrimHat: iron: a brown wide hat with a sea shell
+artefakty/rootStaff: silver: a staff of roots holding a green crystal
+artefakty/rushBoots: silver: a pair of red boots with golden speed trails
+artefakty/scoutCrown: silver: a silver winged circlet with a blue eye
+artefakty/seerHood: silver: a purple hood with a glowing eye
+artefakty/sentinelBoots: silver: a pair of steel boots with an anchor sign
+artefakty/sentinelMail: silver: a steel breastplate with a tower sign
+artefakty/sentinelShield: silver: a blue shield with a silver tower
+artefakty/shadowBoots: silver: a pair of black boots in dark smoke
+artefakty/silenceHood: silver: a grey hood with a metal mouth mask
+artefakty/spikedBuckler: iron: a round iron shield with spikes
+artefakty/starCloak: silver: a dark blue cloak with golden stars
+artefakty/thornMail: silver: a black mail shirt with steel thorns
+artefakty/thunderMaul: purple: a war hammer with lightning
+artefakty/tideRobe: silver: a sea-green robe with waves at the hem
+artefakty/trapperBoots: silver: a pair of brown fur-lined boots
+artefakty/travelCloak: iron: a brown travel cloak with a clasp
+artefakty/treeAegis: purple: a golden shield with a glowing purple tree
+artefakty/turtleShell: silver: a breastplate made of a turtle shell
+artefakty/viperDagger: silver: a green snake dagger dripping venom
+artefakty/watchShield: silver: a steel shield with an eye
+artefakty/wrathMask: silver: a red demon mask with horns
+czary/ashBrand: gold: a burning rune on black rock
+czary/battleFever: gold: two crossed red-hot swords
+czary/blazeRing: gold: a knight inside a ring of fire
+czary/bolt: gold: a blue comet of energy over a dark forest
+czary/chargeWind: gold: a blue banner with a white bird waving in the wind
+czary/clearDew: gold: a drop of dew on green leaves
+czary/crystalCitadel: gold: a castle of pale purple crystals
+czary/crystalDust: gold: a swirl of sparkling crystal dust
+czary/crystalScale: gold: a breastplate of pale crystal scales
+czary/curse: gold: a purple skull above a dark figure
+czary/deepFreeze: gold: a frozen battlefield with ice spikes
+czary/emberRebirth: gold: a phoenix rising from embers
+czary/fireball: gold: an exploding ball of fire
+czary/flameCry: gold: a war horn blowing flames
+czary/frostTouch: gold: a hand half frozen and half in green light
+czary/groundTremor: gold: a cracking ground with a glowing gap
+czary/haste: gold: a golden winged boot with lightning
+czary/iceShackles: gold: two shackles covered with ice
+czary/inspire: gold: a hand raising a shining sword in front of a banner
+czary/lakeMirror: gold: an arrow reflected in a calm mountain lake
+czary/lightStep: gold: a white feather above a footprint
+czary/manaDrain: gold: a purple stream of magic flowing into a hand
+czary/mend: gold: a shining green heart among leaves
+czary/mountainHeart: gold: a glowing amber heart inside a mountain
+czary/portal: gold: a blue magic gate with a castle behind it
+czary/quicken: gold: a golden winged boot on green wind
+czary/renewRain: gold: rain and sun rays over a flowering meadow
+czary/rimeBreath: gold: a dragon of white frost in the wind
+czary/rockVerdict: gold: a huge rock falling and breaking the ground
+czary/rootGrip: gold: thick roots twisted around a leg
+czary/shield: gold: a blue shield with a golden star stopping a blast
+czary/slow: gold: a snail on a chained hourglass, purple background
+czary/soulTide: gold: ghosts rising from a blue wave
+czary/sparkBeam: gold: a purple beam bouncing between dark towers
+czary/sparkSwarm: gold: a swarm of orange sparks
+czary/stoneFeet: gold: two legs turned to stone
+czary/sunWrath: gold: a burning sun striking the ground
+czary/tempest: gold: lightning bolts over a stormy plain
+czary/thunder: gold: a blue lightning striking between two warriors
+czary/twinWinds: gold: two whirlwinds twisted together
+czary/unweave: gold: a purple knot being pulled apart
+czary/vision: gold: a blue eye in the sky over a green land
+czary/windCall: gold: a warrior lifted by a whirlwind
+czary/windTrail: gold: a path of wind through hills with a compass
+czary/wrathEmber: gold: a burning red heart
+umiejetnosci/airLore: gold: an open book with a whirlwind rising
+umiejetnosci/earthLore: gold: an open mossy book with a crystal
+umiejetnosci/fireLore: gold: an open book in flames
+umiejetnosci/waterLore: gold: an open book with a wave rising
+umiejetnosci/fortune: gold: a golden star above an open chest, purple background
+umiejetnosci/leader: gold: a purple banner with a golden lion
+umiejetnosci/marksman: gold: a bow with an arrow and a target, orange background
+umiejetnosci/might: gold: a silver sword, red background
+umiejetnosci/pathfinder: gold: a compass and a map with a footprint
+umiejetnosci/scholar: gold: an open book with a white tree growing from it, blue background
+umiejetnosci/scout: gold: the head and yellow eye of a hawk
+umiejetnosci/swift: gold: a white wing and a swirl of wind, blue background
+umiejetnosci/tactician: gold: a golden chess knight on a map
+umiejetnosci/treasureHunter: gold: a chest full of gold with a key
+menu/ekspedycja: gold: a compass and a lantern on a forest road at night
+menu/kampania: gold: two crossed swords and a banner over a sealed scroll
+menu/nowa_gra: gold: a sword in a tree of blue crystals
+menu/trening: gold: a young hero climbing stone hexagons towards a golden arrow
+menu/wczytaj: gold: an old book with an hourglass, purple background
+airHunt: none: a dragonfly chasing a small insect, yellow and green light
+anthill: none: an ant hill with a column of ants, yellow light
+armorPierce: none: a spear piercing a breastplate, pale grey-green light
+awakening: none: a stone pharaoh with glowing eyes, orange light
+barrowCall: none: a skeleton hand reaching for a floating crown, pale green light
+bellOfGlass: none: a glass bell with snowflakes, white and pink light
+blizzardTrail: none: a leaping white lynx with paw prints, white light
+bonesReturn: none: a skeleton putting itself together, pale green light
+breathAgain: none: a face breathing life over a grave, pale green light
+chitinWall: none: three shining beetles side by side, yellow light
+coil: none: a coiled centipede, green and yellow light
+coldLight: none: pink and white northern lights
+coverShot: none: a bow above a sand dune, orange light
+crystalArrow: none: an arrow of ice in swirling wind, white light
+daggerThrow: none: a thrown curved dagger, orange light
+dimLight: none: a dim iron lantern, pale green light
+dread: none: a scarecrow head with glowing eyes, pale green light
+frostArmor: none: a breastplate of ice, white light
+frostGrip: none: a leg caught in ice, white light
+frostSlow: none: a flying ice spike, white light
+gateWard: none: a winged bull with a human head, orange light
+graveBreath: none: a skeleton dragon breathing green fire
+greatChorus: none: a singing cicada with rings of sound, yellow light
+hailStones: none: falling balls of hail, white light
+hollow: none: an empty suit of armour, pale green light
+homeGround: none: a mushroom with a leaf shield and glowing roots, yellow light
+hypnosis: none: a cobra with glowing eyes, orange light
+iceBlow: none: an ice mace striking, white light
+iceWall: none: a wall of ice, white light
+incorporeal: none: an arrow flying through a ghost, pale green light
+jackalWatch: none: the head of a black jackal, orange light
+lastCut: none: two crossed mantis claws, green and yellow light
+longNight: none: a mammoth under a huge moon, white light
+manaReap: none: a skeleton hand over an open book with purple magic
+metamorphosis: none: a moth coming out of a cocoon, yellow light
+mirageMake: none: a dancer and her mirage, orange light
+puffball: none: a puffball mushroom bursting with spores, yellow light
+riddle: none: a sphinx face with a golden knot, orange light
+rocLift: none: a giant eagle carrying a warrior, orange light
+sandAmbush: none: a scorpion tail with a green sting, orange light
+sandPortal: none: a whirl of sand with a bright centre, orange light
+sleepSpores: none: a sleeping mushroom with floating spores, yellow light
+slimeTrail: none: a snail leaving a glowing trail, yellow light
+spectralCharge: none: a ghost rider on a ghost horse, pale green light
+spreadSpores: none: a cluster of glowing mushrooms, yellow light
+thickFur: none: thick white fur with arrows stuck in it, white light
+toll: none: a ringing bell with rings of sound, pale green light
+u_beetleGuard: none: a shining green beetle, yellow light
+u_blizzardWitch: none: a hand with swirling snowflakes, white light
+u_camelPrince: none: an archer on a camel, orange light
+u_caravanArcher: none: an archer drawing a bow, orange light
+u_desertAstrologer: none: a jug pouring water under a palm tree, orange light
+u_dustMoth: none: a moth shedding golden dust, yellow light
+u_ermine: none: a white ermine in the snow with paw prints, white light
+u_firefly: none: a flying firefly with a bright belly, yellow light
+u_fireflyArcher: none: a bow with a glowing arrow, yellow light
+u_iceKnight: none: a shield of ice with a snowflake, white light
+u_kostucha: none: a scythe cutting grass, pale green light
+u_mushroomSeer: none: a cauldron with a yellow brew and mushrooms, yellow light
+u_oasisCrocodile: none: crocodile jaws biting a spear, orange light
+u_sandScorpion: none: a scorpion sting with a green drop, orange light
+u_spectralArcher: none: two curved ghost arrows, pale green light
+u_wardCaptain: none: a hooded guard with a lantern and a shield, pale green light
+u_willOWisp: none: a wisp leading over a swamp with a lost boot, pale green light
+venomImmune: none: a mongoose in front of a cobra, orange light
+viyGaze: none: a huge green eye under a heavy eyelid
+wail: none: a screaming ghost woman with rings of sound, pale green light
+wyrmBurrow: none: a sand worm with open jaws in a whirl of sand, orange light
+backstab: none: a hooded thief with a dagger, purple light
+bogRegrowth: none: a green shoot growing from a stump in a swamp
+burrow: none: huge claws tearing the ground, orange light
+dive: none: an eagle diving, blue sky
+grab: none: two red crab claws, green water
+runeGolem: none: a stone chest with a glowing blue rune
+shardBurst: none: a burst of blue crystals
+stormKing: none: a lightning striking from dark clouds
+tentacles: none: tentacles around a yellow eye in the sea
+u_caveTroll: none: a muscular green arm with healing scars
+u_doomBehemoth: none: three burning claw marks on black rock
+u_dryadArcher: none: a wooden arrow with leaves, green light
+u_gargoyle: none: a back covered with stone spikes, red light
+u_goblinSlinger: none: a sling with a stone with a skull, purple light
+u_shadowWyvern: none: a black tail dripping green venom, purple light
+u_silverFox: none: a silver fox running through a forest
+u_toadGunner: none: a gun barrel firing, orange light
+u_whiteStag: none: a white stag head with shining antlers, green light
+web: none: a black spider on a white web, red light
