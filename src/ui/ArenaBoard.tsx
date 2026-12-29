@@ -2,10 +2,10 @@
 // and the animations over them.
 
 import { Area, Blocked, GridLines, type AreaTone } from './arenaGrid';
-import { memo, useMemo, useRef } from 'react';
+import { memo, useEffect, useState, useMemo, useRef } from 'react';
 import { cellsOf, deployHeads, leapOnlyCells, movePath, scaleOf, unitAt, unitDistance, wideCell, WIDE_ROWS } from '../engine/battle';
 import { SIEGE } from '../engine/economy';
-import { ABILITY } from '../engine/data';
+import { ABILITY, UNITS } from '../engine/data';
 import type { HexKey } from '../engine/hex';
 import { isDigital, type BattleState, type BattleUnit, type GameState } from '../engine/types';
 import { abilityArt, asset, Frame, Portrait, ACTIVE_FIGURE_RING, sideRing } from './common';
@@ -21,14 +21,29 @@ import type { AttackNow } from './useImpactHold';
 import { statusList, StatusBadge, UnitDetails } from './battleStatus';
 import type { ItemTargeting } from './ItemsPanel';
 import { WALK_STEP_MS, type BattleAnimations } from './useBattleAnimations';
+import { onRelease } from './impact';
+import { scaledMs } from './animSpeed';
+import { flightMs, markFlown, shotKind, type ShotKind } from './projectiles';
 import type { Deployment } from './useDeployment';
 
 /** The painted boards draw each hex with its own gold rim, and neighbouring rims do not always lie on
  *  each other (doubled, overlapping edges). One even gold grid on top covers them. */
-/** Units whose ranged attack is an arrow, not a ball of energy (the rest of the ranged ones are magic users). */
-const ARROW_SHOOTERS = new Set(['centaur']);
-/** The sea casters of the Tides throw a ball of sea water (the author, 25.11: a spell flying at the enemy instead of a splash in the clip). */
-const WATER_CASTERS = new Set(['sirenSinger', 'seaWitch']);
+type XY = { x: number; y: number };
+/** How long the light of a shot stays after it has landed. */
+const SHOT_FADE_MS = 700;
+/** A shot on its way: it flies from chest to chest, nose first; an arrow rises and falls a little; magic bursts where it lands. */
+function Shot({ kind, from, to }: { kind: ShotKind; from: XY; to: XY }) {
+  const dx = to.x - from.x, dy = to.y - from.y;
+  const dist = Math.hypot(dx, dy);
+  const vars = { ['--px' as string]: `${dx}px`, ['--py' as string]: `${dy}px`, ['--ang' as string]: `${Math.atan2(dy, dx)}rad`, ['--fly' as string]: `${flightMs(kind, dist)}ms`,
+    ['--arc' as string]: `${-Math.min(34, dist * 0.07)}px`, ['--tilt' as string]: `${(dx < 0 ? 1 : -1) * Math.min(14, dist * 0.03)}deg` } as React.CSSProperties;
+  return (
+    <div className="shot" data-shot={kind} style={{ left: from.x, top: from.y - 26, ...vars }}>
+      <div className="shot-way"><div className={`projectile ${kind}`} /></div>
+      {kind === 'leaf' && <span className="fx-sheet shot-burst" />}
+    </div>
+  );
+}
 
 const GoldGrid = memo(function GoldGrid({ cells, points }: { cells: readonly HexKey[]; points: Map<HexKey, string> }) {
   const dark = { stroke: 'rgba(52,34,8,0.85)', width: 3.4 };
@@ -153,6 +168,23 @@ export function ArenaBoard(p: Props) {
   const phone = view !== geo.fullView;
   const { walk, hitIds, strikes, seals, shards, bursts, fxs, ghosts, rollPops, floaters, lastStrike } = anim;
   const lastRoll = b.rolls?.[b.rolls.length - 1];
+
+  // A shot leaves when the attack clip lets go; the blow lands with it (projectiles.ts, impact.ts).
+  const [shots, setShots] = useState<Array<{ key: number; kind: ShotKind; from: XY; to: XY }>>([]);
+  const release = useRef<(unitId: string) => number>(() => 0);
+  release.current = (unitId) => {
+    const at = p.attackNow;
+    const u = b.units[unitId];
+    const target = at && at.unitId === unitId ? b.units[at.targetId] : undefined;
+    if (!u?.pos || !target?.pos || target === u || UNITS[u.defId].attackType !== 'ranged' || unitDistance(u, target) <= 1) return 0;
+    const shot = { key: Math.random(), kind: shotKind(u.defId), from: cellCenter(u.pos), to: cellCenter(target.pos) };
+    const ms = scaledMs(flightMs(shot.kind, Math.hypot(shot.to.x - shot.from.x, shot.to.y - shot.from.y)));
+    markFlown(unitId);
+    setShots((x) => [...x, shot]);
+    window.setTimeout(() => setShots((x) => x.filter((o) => o !== shot)), ms + scaledMs(SHOT_FADE_MS));
+    return ms;
+  };
+  useEffect(() => onRelease((id) => release.current(id)), []);
 
   // Digital ruleset: units with sprites are drawn by the sprite layer (corpses too), on one hex or two.
   // The way a walker took over the board since the last state (worked out here, from the two states, so the sprite layer gets it
@@ -555,19 +587,8 @@ export function ArenaBoard(p: Props) {
               </div>
             );
           })}
-          {strikes
-            .filter((st) => st.ranged)
-            .map((st) => {
-              const a = cellPos(st.from);
-              const t = cellPos(st.to);
-              return (
-                <div
-                  key={st.key}
-                  className={st.attacker === 'cyclops' ? 'projectile boulder' : ARROW_SHOOTERS.has(b.units[st.attacker]?.defId ?? st.attacker) ? 'projectile arrow' : WATER_CASTERS.has(b.units[st.attacker]?.defId ?? st.attacker) ? 'projectile water' : 'projectile'}
-                  style={{ left: a.x + W / 2 - 7, top: a.y + H / 2 - 20, ['--px' as string]: `${t.x - a.x}px`, ['--py' as string]: `${t.y - a.y}px`, ['--ang' as string]: `${Math.atan2(t.y - a.y, t.x - a.x)}rad` } as React.CSSProperties}
-                />
-              );
-            })}
+          {strikes.filter((st) => st.ranged && !st.flown).map((st) => <Shot key={st.key} kind={shotKind(b.units[st.attacker]?.defId ?? '')} from={cellCenter(st.from)} to={cellCenter(st.to)} />)}
+          {shots.map((sh) => <Shot key={sh.key} kind={sh.kind} from={sh.from} to={sh.to} />)}
           {rollPops.map((r) => (
             <div key={r.key} className="roll-pop" style={{ left: r.x, top: r.y }}>
               {r.roll.die !== null && <DieFace value={r.roll.die} size={28} />}

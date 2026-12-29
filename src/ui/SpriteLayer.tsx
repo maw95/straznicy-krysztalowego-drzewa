@@ -5,7 +5,7 @@
 
 import { animClock } from './animSpeed';
 import { useEffect, useRef } from 'react';
-import { emitImpact } from './impact';
+import { emitRelease } from './impact';
 import { sfx } from './sfx';
 import { drawFire, loadFire } from './dragonFire';
 import { clipCell, clipHitMs, clipMs, clipPos, loadSprites, lungeAt, releaseSpritesExcept, SPRITES, type SpriteSet } from './sprites';
@@ -200,7 +200,7 @@ class Stage {
         this.faceTo(l, p.attack.towardX < l.endX);
         const clip = p.attack.melee && set.frames.atak_wrecz ? 'atak_wrecz' : 'atak';
         if (set.frames[clip]) l.queue.push({ kind: 'clip', clip, reverse: false, ms: clipMs(set, clip), impact: { unit: p.key, at: clipHitMs(set, clip), done: false } });
-        else window.setTimeout(() => emitImpact(p.key), 0); // no clip: the blow lands at once
+        else window.setTimeout(() => emitRelease(p.key), 0); // no clip: the blow lands at once
       }
       // A rebirth (Feniks Świtu): the unit rose from its ashes where it stood, with no death in between: it plays the clip instead of a hit.
       let rose = false;
@@ -264,7 +264,7 @@ class Stage {
       const seg = l.seg;
       if (seg.kind === 'clip' && seg.impact && !seg.impact.done && now - l.segStart >= seg.impact.at) {
         seg.impact.done = true;
-        emitImpact(seg.impact.unit);
+        emitRelease(seg.impact.unit);
       }
       if (now - l.segStart < seg.ms) return;
       // Segment done.

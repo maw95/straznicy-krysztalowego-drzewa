@@ -262,59 +262,60 @@ html[data-faction='tides'] .prim:not(.r):not(.b) { background-image: url('/asset
 .token.lunge { animation: lunge 0.42s ease-in-out; }
 @keyframes ghost-out { 0% { opacity: 1; transform: none; filter: none; } 100% { opacity: 0; transform: translateY(10px) scale(0.85); filter: grayscale(1) brightness(0.6); } }
 .ghost { animation: ghost-out 0.9s ease-in both; }
-@keyframes fly-shot { 0% { transform: translate(0, 0) scale(0.6); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translate(var(--px), var(--py)) scale(1); opacity: 0; } }
+/* A shot on the arena (ArenaBoard, Shot): .shot stands at the shooter's chest, .shot-way carries it to the target in --fly, .projectile is the thing itself,
+   its nose at the middle of the box and turned to the target (--ang). */
+.shot { position: absolute; width: 0; height: 0; z-index: 9; pointer-events: none; }
+.shot-way { position: absolute; animation: shot-way var(--fly) linear forwards; }
+@keyframes shot-way { 0% { transform: translate(0, 0); opacity: 0; } 8% { opacity: 1; } 99% { opacity: 1; } 100% { transform: translate(var(--px), var(--py)); opacity: 0; } }
 .projectile {
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  z-index: 7;
-  pointer-events: none;
+  position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%;
   background: radial-gradient(circle, #fff 0%, #ffe9a0 35%, rgba(243, 210, 122, 0.6) 60%, rgba(243, 210, 122, 0) 72%);
   box-shadow: 0 0 12px 4px rgba(255, 220, 120, 0.7);
-  animation: fly-shot 0.45s ease-in both;
 }
-/* An arrow (Centaur): a thin shaft with a head and fletching, turned towards the target (--ang), flying straight. */
 .projectile.arrow {
-  width: 44px; height: 5px; margin: 4px 0 0 -14px; border-radius: 2px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
-  background: linear-gradient(90deg, #d8d8c8 0 14%, #7a5a2a 14% 86%, #cfcfcf 86%);
-  clip-path: polygon(0 0, 14% 0, 14% 20%, 88% 20%, 88% 0, 100% 50%, 88% 100%, 88% 80%, 14% 80%, 14% 100%, 0 100%);
-  animation: fly-arrow 0.4s ease-in both;
+  width: 150px; height: 11px; margin: -5.5px 0 0 -136px; border-radius: 0; box-shadow: none; transform-origin: 136px 50%;
+  /* The arrow at the right end, a pale streak of air behind it. */
+  background: url('/assets/efekty/pocisk_strzala.webp') right center / 84px 11px no-repeat, linear-gradient(90deg, rgba(255, 244, 214, 0), rgba(255, 244, 214, 0.55)) left center / 76px 2px no-repeat;
+  filter: brightness(1.35) drop-shadow(0 5px 3px rgba(0, 0, 0, 0.5));
+  animation: shot-arc var(--fly) linear both;
 }
-@keyframes fly-arrow {
-  0% { transform: translate(0, 0) rotate(var(--ang)); opacity: 0; }
-  12% { opacity: 1; }
-  88% { opacity: 1; }
-  100% { transform: translate(var(--px), var(--py)) rotate(var(--ang)); opacity: 0; }
+@keyframes shot-arc {
+  0% { transform: translateY(0) rotate(calc(var(--ang) + var(--tilt))); }
+  25% { transform: translateY(calc(var(--arc) * 0.75)) rotate(calc(var(--ang) + var(--tilt) * 0.5)); }
+  50% { transform: translateY(var(--arc)) rotate(var(--ang)); }
+  75% { transform: translateY(calc(var(--arc) * 0.75)) rotate(calc(var(--ang) - var(--tilt) * 0.5)); }
+  100% { transform: translateY(0) rotate(calc(var(--ang) - var(--tilt))); }
 }
-/* A ball of sea water (Siren, Sea Witch): a swirling sea-green orb with a foam rim and a short trail of droplets, a little bigger than the golden shot. */
+/* The green magic of the Alliance: a filmed loop (16 frames), its ball at 84% of the width; the tail grows as it leaves the hand. */
+.projectile.leaf {
+  width: 190px; height: 65px; margin: -32.5px 0 0 -159px; border-radius: 0; box-shadow: none; transform-origin: 159px 50%;
+  background: url('/assets/efekty/pocisk_magia_przymierze.webp') 0 0 / 1600% 100% no-repeat;
+  animation: shot-loop 0.8s steps(16, jump-none) infinite, shot-tail var(--fly) ease-out both;
+}
+@keyframes shot-loop { from { background-position: 0 0; } to { background-position: 100% 0; } }
+@keyframes shot-tail { 0% { transform: rotate(var(--ang)) scale(0.25, 0.6); } 45%, 100% { transform: rotate(var(--ang)) scale(1); } }
+.shot-burst {
+  left: var(--px); top: var(--py); width: 150px; height: 150px; margin: -75px 0 0 -75px; opacity: 0;
+  background-image: url('/assets/efekty/rozblysk_przymierze.webp'); background-size: 1600% 100%;
+  animation: shot-burst 0.65s var(--fly) steps(16, jump-none) forwards;
+}
+@keyframes shot-burst { from { background-position: 0 0; opacity: 1; } to { background-position: 100% 0; opacity: 1; } }
+/* A ball of sea water (Siren, Sea Witch): a swirling sea-green orb with a foam rim and a short trail of droplets. */
 .projectile.water {
-  width: 30px; height: 30px; margin: -8px 0 0 -8px;
+  width: 30px; height: 30px; margin: -15px 0 0 -15px; transform: rotate(var(--ang));
   background:
     radial-gradient(circle at 35% 30%, #ffffff 0 12%, rgba(255, 255, 255, 0) 22%),
     conic-gradient(from 0deg, #1f8f7a, #7fe0c4, #2aa58a, #c8fff0, #1f8f7a);
   box-shadow: 0 0 10px 3px rgba(120, 230, 200, 0.75), -10px 2px 0 -6px rgba(200, 255, 240, 0.9), -18px -3px 0 -8px rgba(160, 240, 215, 0.8), -26px 4px 0 -9px rgba(140, 225, 200, 0.6);
-  animation: fly-water 0.5s ease-in both;
 }
-@keyframes fly-water {
-  0% { transform: translate(0, 0) rotate(var(--ang)) scale(0.4); opacity: 0; }
-  15% { opacity: 1; }
-  85% { opacity: 1; }
-  100% { transform: translate(var(--px), var(--py)) rotate(var(--ang)) scale(1.1); opacity: 0; }
-}
-/* The Cyclops hurls a boulder: it leaves his hands when the throw of the attack clip lets go (sprites.ts: clip speed 2.2), flies in an arc and spins. */
+/* The Cyclops' boulder flies in an arc and spins. */
 .projectile.boulder {
-  width: 46px; height: 46px; margin: -62px 0 0 -16px; border-radius: 0; box-shadow: none; opacity: 0;
+  width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 0; box-shadow: none;
   background: url('/assets/ikony/mapa/glaz.webp') center / contain no-repeat;
   filter: drop-shadow(0 6px 5px rgba(0, 0, 0, 0.55));
-  animation: fly-boulder 0.5s 0.62s cubic-bezier(0.3, 0, 0.7, 1) forwards;
+  animation: fly-boulder var(--fly) linear both;
 }
-@keyframes fly-boulder {
-  0% { transform: translate(0, 0) rotate(0deg) scale(0.9); opacity: 1; }
-  50% { transform: translate(calc(var(--px) * 0.5), calc(var(--py) * 0.5 - 46px)) rotate(200deg) scale(1.05); opacity: 1; }
-  92% { opacity: 1; }
-  100% { transform: translate(var(--px), calc(var(--py) + 42px)) rotate(400deg) scale(1); opacity: 0; }
-}
+@keyframes fly-boulder { 0% { transform: translateY(-16px) rotate(0deg); } 25% { transform: translateY(-50px) rotate(100deg); } 50% { transform: translateY(-62px) rotate(200deg); } 75% { transform: translateY(-46px) rotate(300deg); } 100% { transform: translateY(8px) rotate(400deg); } }
 .dmg {
   position: absolute;
   left: 50%;
@@ -995,7 +996,7 @@ button.skill-card:hover, button.skill-card:focus-visible { transform: translateY
 .fx-battle.czar_okrzyk { background-image: url('/assets/efekty/czar_inspire.webp'); filter: hue-rotate(-35deg) saturate(1.5); }
 .fx-battle.czar_goraczka { background-image: url('/assets/efekty/czar_haste.webp'); filter: hue-rotate(-40deg) saturate(1.5); }
 .fx-battle.czar_rosa { background-image: url('/assets/efekty/czar_mend.webp'); filter: hue-rotate(110deg) saturate(1.2); }
-.fx-battle.czar_korzenie { background-image: url('/assets/efekty/czar_slow.webp'); filter: hue-rotate(-100deg) saturate(1.2); }
+.fx-battle.czar_korzenie { background-image: url('/assets/efekty/czar_korzenie.webp'); mix-blend-mode: normal; width: 170px; height: 170px; margin: -122px 0 0 -85px; }
 /* Faction moments: a mirage blown away (Pustynne Cesarstwo), the Great Choir and the caterpillar turning into a butterfly (Rój Puszczy) */
 .fx-battle.miraz_rozwiany { background-image: url('/assets/efekty/miraz_rozwiany.webp'); width: 180px; height: 180px; margin: -110px 0 0 -70px; }
 .fx-battle.wielki_chor { background-image: url('/assets/efekty/wielki_chor.webp'); width: 280px; height: 280px; margin: -140px 0 0 -140px; }

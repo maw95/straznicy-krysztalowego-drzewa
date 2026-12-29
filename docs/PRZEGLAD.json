@@ -39,6 +39,32 @@
       "Jest dobrze",
       "Są uwagi (opisz niżej, która postać i co)"
      ]
+    },
+    {
+     "id": "pociski-proba",
+     "title": "Pociski i czary z lokalnego modelu: próba",
+     "text": "Trzy wzory na resztę: strzała, magiczny pocisk Przymierza i czar Uścisk Korzeni. Nowe jest też to, że obrażenia, trafienie i śmierć czekają, aż pocisk doleci. Po Twojej zgodzie zrobię pozostałych strzelców (bełty, kamienie, kule i beczki z prochem, harpuny, magia innych frakcji) i czary.",
+     "media": [
+      {
+       "kind": "video",
+       "src": "/.tmp/przeglad/media/pocisk-strzala.mp4",
+       "label": "Strzała: Ruda Atamanka i Wiewiórka"
+      },
+      {
+       "kind": "video",
+       "src": "/.tmp/przeglad/media/pocisk-magia.mp4",
+       "label": "Magiczny pocisk: Elf Druid"
+      },
+      {
+       "kind": "video",
+       "src": "/.tmp/przeglad/media/czar-korzenie.mp4",
+       "label": "Uścisk Korzeni"
+      }
+     ],
+     "options": [
+      "Dobrze, rób resztę tak samo",
+      "Są uwagi (opisz niżej)"
+     ]
     }
    ]
   },

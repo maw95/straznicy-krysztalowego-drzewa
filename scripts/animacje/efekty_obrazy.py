@@ -17,7 +17,7 @@ WIDE, SQUARE = (1024, 512), (768, 768)
 PICTURES = {
     'strzala': (WIDE, f'one wooden arrow flying to the right, a sharp steel arrowhead at the right end, a straight thin shaft, grey feathers at the left end, {OBJECT}'),
     'magia_przymierze': (WIDE, f'a magic bolt flying to the right: a bright ball of green and gold light at the right, a long tapering tail of light, small leaves and sparks trailing to the left, {LIGHT}'),
-    'korzenie': (SQUARE, f'thick gnarled brown tree roots with moss burst out of the cracked ground and curl inwards to a closed grip, green magic light between them, seen from the front, {LIGHT}'),
+    'korzenie': (SQUARE, f'a ring of eight pointed thorny brown roots growing out of a small patch of cracked earth at the bottom, like the claws of a trap, curved inwards at the tips, an empty space in the middle with a faint green glow, no trunk, no tree, {LIGHT}'),
 }
 
 if __name__ == '__main__':

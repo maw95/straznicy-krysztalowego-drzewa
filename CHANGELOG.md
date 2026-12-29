@@ -6,6 +6,10 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Strzały łuczników to teraz namalowane pociski, które lecą lekkim łukiem i obracają się do celu.
+- Elf Druid, Nimfa i Arcydruid Sędziwój rzucają pociskiem z zielonego światła i liści, który rozbłyskuje na celu.
+- Obrażenia, trafienie i śmierć widać dopiero wtedy, gdy pocisk doleci do celu.
+- Uścisk Korzeni ma własną animację: z pękniętej ziemi wyrastają cierniste korzenie.
 - Cesarska Cykada tnie przednimi nogami i nie rośnie już podczas ataku.
 - Mangusta Faraona gryzie, wyciągając szyję; łapy stoją w miejscu.
 - Lamassu uderza przednimi kopytami, nie robiąc przy tym kroków.

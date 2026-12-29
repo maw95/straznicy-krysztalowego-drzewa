@@ -15793,6 +15793,49 @@
       "licencja": "Wan 2.2: Apache 2.0; pozy: jak pozostałe grafiki ze Scenario"
     },
     {
+      "id": "efekty/pocisk_strzala",
+      "pliki": [
+        "public/assets/efekty/pocisk_strzala.webp"
+      ],
+      "typ": "pocisk: strzała",
+      "opis": "Skrypty: efekty_obrazy.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu",
+      "prompt": "gleamroot style, one wooden arrow flying to the right, a sharp steel arrowhead at the right end, a straight thin shaft, grey feathers at the left end, seen exactly from the side, horizontal, centred on a plain flat blue background, a single object, no shadow, nothing else in the picture",
+      "data": "2026-12-29",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0"
+    },
+    {
+      "id": "efekty/magia_przymierze",
+      "pliki": [
+        "public/assets/efekty/pocisk_magia_przymierze.webp",
+        "public/assets/efekty/rozblysk_przymierze.webp"
+      ],
+      "typ": "pocisk magiczny Przymierza (pętla 16 klatek) i jego rozbłysk (16 klatek)",
+      "opis": "Obraz, z niego dwa klipy na czarnym tle; skrypty: efekty_obrazy.py, efekty_ruch.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit i ComfyUI 0.50 lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu; Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "gleamroot style, a magic bolt flying to the right: a bright ball of green and gold light at the right, a long tapering tail of light, small leaves and sparks trailing to the left, on a pure black background, nothing else in the picture | Locked static camera, pure black background. Painted fantasy game effect, sharp details. A magic bolt of green and gold light hangs in the middle of the picture and burns wildly: the ball of light pulses and flickers, the tail of light ripples, the leaves and sparks stream quickly backwards to the left and fade out. The bolt itself stays in its place. | Locked static camera, pure black background. Painted fantasy game effect, sharp details. The ball of green and gold light bursts: a quick bright flash, a ring of light, small green leaves and golden sparks fly out in every direction, then everything thins out, fades and is gone. Empty black at the end.",
+      "data": "2026-12-29",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "efekty/czar_korzenie",
+      "pliki": [
+        "public/assets/efekty/czar_korzenie.webp"
+      ],
+      "typ": "efekt czaru Uścisk Korzeni (24 klatki)",
+      "opis": "Obraz końcowy, z niego klip od czerni; skrypty: efekty_obrazy.py, efekty_ruch.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit i ComfyUI 0.50 lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu; Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "gleamroot style, a ring of eight pointed thorny brown roots growing out of a small patch of cracked earth at the bottom, like the claws of a trap, curved inwards at the tips, an empty space in the middle with a faint green glow, no trunk, no tree, on a pure black background, nothing else in the picture | Locked static camera, pure black background. Painted fantasy game effect, sharp details. The ground cracks with green light, then thick thorny brown roots burst quickly out of the crack, grow upwards and curl inwards like the claws of a trap.",
+      "data": "2026-12-29",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
+    },
+    {
       "id": "efekty/ogien_smoka",
       "pliki": [
         "public/assets/efekty/ogien_smoka.webp"

@@ -11,9 +11,7 @@ import { sfx, type Sfx } from './sfx';
 import { itemSound, spellSound } from './magicSound';
 import { scaledMs } from './animSpeed';
 import { spriteIdOf } from './sprites';
-
-/** The Cyclops' boulder leaves his hands 0.62 s after the blow is announced and flies for 0.5 s (styles.css, .projectile.boulder): the hit shows when it lands. */
-const BOULDER_LANDS_MS = 1120;
+import { flightMs, shotKind, takeFlown } from './projectiles';
 
 /** Time per cell when a unit walks along its path (matches .token.walking in styles.css). */
 export const WALK_STEP_MS = 170;
@@ -30,6 +28,8 @@ export interface Strike {
   to: HexKey;
   ranged: boolean;
   attacker: string;
+  /** Its shot was already seen flying before the blow landed (projectiles.ts). */
+  flown?: boolean;
 }
 
 export type BattleAnimations = ReturnType<typeof useBattleAnimations>;
@@ -122,6 +122,9 @@ export function useBattleAnimations(state: GameState) {
     healsSeen.current = allHeals.length;
     const healFresh: typeof fresh = [];
     const moved: Array<{ u: (typeof b.units)[string]; from: HexKey }> = [];
+    // Asked once per attacker: a shot that hurts several units is still one shot.
+    const flownNow = new Map<string, boolean>();
+    const flew = (id: string) => flownNow.get(id) ?? (flownNow.set(id, takeFlown(id)), flownNow.get(id)!);
     for (const u of Object.values(b.units)) {
       const prev = lastSeen.current[u.id];
       if (prev?.pos && u.pos && u.alive && prev.pos !== u.pos) moved.push({ u, from: prev.pos });
@@ -137,7 +140,7 @@ export function useBattleAnimations(state: GameState) {
           const attacker = blow && b.units[blow.attackerId];
           if (delta < 0 && attacker && attacker.id !== u.id && attacker.side !== u.side && attacker.pos) {
             // A shooter next to its target fights in melee: no arrow or boulder flies (it has its own close-combat clip).
-            newStrikes.push({ key: Math.random(), from: attacker.pos, to: where, ranged: UNITS[attacker.defId].attackType === 'ranged' && unitDistance(attacker, u) > 1, attacker: attacker.id });
+            newStrikes.push({ key: Math.random(), from: attacker.pos, to: where, ranged: UNITS[attacker.defId].attackType === 'ranged' && unitDistance(attacker, u) > 1, attacker: attacker.id, flown: flew(attacker.id) });
           }
         }
         if (delta < 0) hit.push(u.id);
@@ -257,8 +260,11 @@ export function useBattleAnimations(state: GameState) {
       setSeals((x) => [...x, ...newSeals]);
       later(() => setSeals((x) => x.filter((s) => !newSeals.includes(s))), 1400);
     }
-    // A thrown boulder is still in the air: the hit, its sparks and the damage numbers wait until it lands.
-    const wait = newStrikes.some((st) => st.ranged && st.attacker === 'cyclops') ? BOULDER_LANDS_MS : 0;
+    // A shot not shown before the blow (the board edition, a second attack in the same change) is still in the air: the hit, its sparks and the numbers wait until it lands.
+    const wait = Math.max(0, ...newStrikes.filter((st) => st.ranged && !st.flown).map((st) => {
+      const from = cellPos(st.from), to = cellPos(st.to);
+      return flightMs(shotKind(b.units[st.attacker]?.defId ?? ''), Math.hypot(to.x - from.x, to.y - from.y));
+    }));
     const whenLanded = (f: () => void) => (wait ? later(f, wait) : f());
     if (newShards.length) {
       whenLanded(() => {
