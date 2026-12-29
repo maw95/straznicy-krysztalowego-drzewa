@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Głowy ruszają się niezależnie w czasie chodu: Hydra z Zatopionych Ruin.
 - Poprawiona reakcja na trafienie: Cesarska Cykada.
 - Poprawione animacje ataku: Olbrzym Gradu i Szakalogłowy Strażnik.
 - Żuk Gwardzista stoi prosto z włócznią i tarczą i ma nowe animacje: pchnięcie włócznią, trafienie, chód i śmierć.
