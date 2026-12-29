@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Poprawione ataki (zwierzęta atakują w miejscu, postacie nie rosną w zamachu): Homar Pancerny, Alabastrowy Odyniec, Wół Piżmowy, Młody Tur, Żółw Skorupiak i Bagienny Pełzacz.
 - Poprawione ataki (stały rozmiar postaci, ta sama ręka od zamachu do ciosu, spokojny powrót): Władca Wilkołaków, Szczurołak, Rafowy Golem, Dzielna Kaczka, Krabolud Tarczownik, Jeżozwierz, Rekinołak, Kamienny Golem, Goblin Procarz, Rosomak Zabijaka, Tchórz Smrodnik, Kocur Fechmistrz i Świstak Petardnik.
 - Poprawione ataki (stały rozmiar postaci, broń cały czas w tej samej ręce, spokojny powrót): Troll Jaskiniowy, Ogr Żelazna Pięść, Herszt Minotaurów, Wódz Gniewosz, Młody Olbrzym Szronu, Borsuk Saper, Krasnoludzki Tarczownik, Kowal Bitewny, Tan Żelaznobrody, Stary Górmistrz, Gwardia Młota, Borgar Dwa Topory i Behemot Zagłady.
 - Bitwa: trafiona postać odskakuje teraz szybkim szarpnięciem i spokojnie wraca do postawy. Wcześniej każde trafienie wyglądało jak powolny ukłon. Nowe tempo mają prawie wszystkie postacie.

@@ -15606,7 +15606,8 @@
         "public/assets/jednostki/zabi_skoczek/atak.webp",
         "public/assets/jednostki/wojownik_klanu/atak.webp",
         "public/assets/jednostki/kocur_fechmistrz/atak.webp",
-        "public/assets/jednostki/mosiezny_pajak/atak.webp"
+        "public/assets/jednostki/mosiezny_pajak/atak.webp",
+        "public/assets/jednostki/cyklop/atak_wrecz.webp"
       ],
       "typ": "klipy ataku (atak.webp) zrobione na komputerze autora, zastępują wcześniejsze klipy atak ze Scenario",
       "opis": "Trzy ruchy między malowanymi pozami: postawa -> zamach -> cios -> postawa. Pozy zamachu i ciosu: siatki 2x2 po cztery postacie, 2048x2048, 5 CU za siatkę. Złożenie i rytm klatek: scripts/animacje/lokalne.py (docs/POTOK_ANIMACJI.md).",
@@ -15766,6 +15767,48 @@
       "data": "2026-12-28",
       "ai": true,
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+    },
+    {
+      "id": "jednostki/trafienia-lokalne",
+      "pliki": [
+        "public/assets/jednostki/cyklop/trafienie.webp"
+      ],
+      "typ": "klipy trafienia zrobione na komputerze autora, zastępują klipy ze Scenario",
+      "opis": "Ruch między postawą a pozą wyjętą z wcześniejszego klipu lub samym opisem; złożenie i rytm: scripts/animacje/lokalne.py (docs/POTOK_ANIMACJI.md).",
+      "narzedzie": "ComfyUI 0.50 lokalnie, Pillow",
+      "model": "Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "Klipy: \"Side view, locked static camera, plain solid muted blue background. <postać>. ... <ruch>\"",
+      "data": "2026-12-29",
+      "ai": true,
+      "licencja": "Wan 2.2: Apache 2.0; pozy: jak pozostałe grafiki ze Scenario"
+    },
+    {
+      "id": "jednostki/smierci-lokalne",
+      "pliki": [
+        "public/assets/jednostki/cyklop/smierc.webp"
+      ],
+      "typ": "klipy śmierci zrobione na komputerze autora, zastępują klipy ze Scenario",
+      "opis": "Ruch między postawą a pozą wyjętą z wcześniejszego klipu lub samym opisem; złożenie i rytm: scripts/animacje/lokalne.py (docs/POTOK_ANIMACJI.md).",
+      "narzedzie": "ComfyUI 0.50 lokalnie, Pillow",
+      "model": "Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "Klipy: \"Side view, locked static camera, plain solid muted blue background. <postać>. ... <ruch>\"",
+      "data": "2026-12-29",
+      "ai": true,
+      "licencja": "Wan 2.2: Apache 2.0; pozy: jak pozostałe grafiki ze Scenario"
+    },
+    {
+      "id": "jednostki/chody-lokalne",
+      "pliki": [
+        "public/assets/jednostki/cyklop/chod.webp"
+      ],
+      "typ": "klipy chodu zrobione na komputerze autora, zastępują klipy ze Scenario",
+      "opis": "Ruch między postawą a pozą wyjętą z wcześniejszego klipu lub samym opisem; złożenie i rytm: scripts/animacje/lokalne.py (docs/POTOK_ANIMACJI.md).",
+      "narzedzie": "ComfyUI 0.50 lokalnie, Pillow",
+      "model": "Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "Klipy: \"Side view, locked static camera, plain solid muted blue background. <postać>. ... <ruch>\"",
+      "data": "2026-12-29",
+      "ai": true,
+      "licencja": "Wan 2.2: Apache 2.0; pozy: jak pozostałe grafiki ze Scenario"
     }
   ]
 }
