@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Jak Lodowcowy w ataku staje dęba i spada na wroga z opuszczonymi rogami; futro porusza się na całym ciele.": "The Glacier Yak rears up in its attack and comes down on the enemy with lowered horns; the fur moves on its whole body.",
   "Lamassu w ataku staje dęba, bije skrzydłami i uderza kopytami; ciało już się nie wydłuża.": "The Lamassu rears up in its attack, beats its wings and strikes with its hooves; its body no longer stretches.",
   "Hydra atakuje trzema głowami po kolei: każda pochyla się do przodu w innej chwili i pod innym kątem.": "The Hydra attacks with its three heads in turn: each bends forward at its own moment and its own angle.",
   "Okno etapu Turnieju wygląda zupełnie inaczej: droga z rzymskimi numerami, karty obu bohaterów naprzeciw siebie i relikwie z własnymi obrazami.": "The window of a Tournament stage looks entirely new: a trail with Roman numerals, the cards of both heroes face to face, and relics with pictures of their own.",
