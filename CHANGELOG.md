@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Jak Lodowcowy atakuje rogami, nie przestępując z nogi na nogę.
 - Poprawiona reakcja na trafienie: Armata Klanów.
 - Poprawiona animacja ataku: Cyklop Błyskotek.
 - Głowy ruszają się niezależnie w czasie chodu: Hydra z Zatopionych Ruin.

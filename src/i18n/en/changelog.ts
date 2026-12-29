@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Jak Lodowcowy atakuje rogami, nie przestępując z nogi na nogę.": "The Glacier Yak strikes with its horns without shifting its feet.",
   "Poprawiona reakcja na trafienie: Armata Klanów.": "Improved hit reaction: Clan Cannon.",
   "Poprawiona animacja ataku: Cyklop Błyskotek.": "Improved attack animation: Trinket Cyclops.",
   "Głowy ruszają się niezależnie w czasie chodu: Hydra z Zatopionych Ruin.": "The heads move independently while walking: Hydra of the Sunken Ruins.",
