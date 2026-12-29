@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Jednostka, która żyje także wtedy, gdy stoi (ruszają się chmury i błyskawice): Król Burzy.
 - Goblin Szaman wygląda teraz jak goblin z tego samego plemienia co Procarz i ma nowe animacje.
 - Upiorna Łuczniczka stoi spokojnie z opuszczonym łukiem i napina go dopiero do strzału.
 - Hydra ma nową postać, podobną do tej z karty, i nowe animacje.

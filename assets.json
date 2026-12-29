@@ -15972,6 +15972,20 @@
       "data": "2026-12-29",
       "ai": true,
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "jednostki/postawy-zywe-lokalne",
+      "pliki": [
+        "public/assets/jednostki/krol_burzy/zyje.webp"
+      ],
+      "typ": "pętle postawy: jednostka rusza się także, gdy stoi",
+      "opis": "Ruch między postawą a pozą wyjętą z wcześniejszego klipu lub samym opisem; złożenie i rytm: scripts/animacje/lokalne.py (docs/POTOK_ANIMACJI.md).",
+      "narzedzie": "ComfyUI 0.50 lokalnie, Pillow",
+      "model": "Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "Klipy: \"Side view, locked static camera, plain solid muted blue background. <postać>. ... <ruch>\"",
+      "data": "2026-12-29",
+      "ai": true,
+      "licencja": "Wan 2.2: Apache 2.0; pozy: jak pozostałe grafiki ze Scenario"
     }
   ]
 }
