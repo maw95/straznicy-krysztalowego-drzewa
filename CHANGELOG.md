@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Olbrzym Gradu przekłada kulę do prawej ręki i nią rzuca, a nowa kula pojawia się w prawej ręce i wraca do lewej.
 - Jak Lodowcowy w ataku staje dęba i spada na wroga z opuszczonymi rogami; futro porusza się na całym ciele.
 - Lamassu w ataku staje dęba, bije skrzydłami i uderza kopytami; ciało już się nie wydłuża.
 - Hydra atakuje trzema głowami po kolei: każda pochyla się do przodu w innej chwili i pod innym kątem.

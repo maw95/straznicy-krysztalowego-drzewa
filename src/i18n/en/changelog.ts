@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Olbrzym Gradu przekłada kulę do prawej ręki i nią rzuca, a nowa kula pojawia się w prawej ręce i wraca do lewej.": "The Hail Giant passes the ball to its right hand and throws with it; a new ball appears in the right hand and goes back to the left.",
   "Jak Lodowcowy w ataku staje dęba i spada na wroga z opuszczonymi rogami; futro porusza się na całym ciele.": "The Glacier Yak rears up in its attack and comes down on the enemy with lowered horns; the fur moves on its whole body.",
   "Lamassu w ataku staje dęba, bije skrzydłami i uderza kopytami; ciało już się nie wydłuża.": "The Lamassu rears up in its attack, beats its wings and strikes with its hooves; its body no longer stretches.",
   "Hydra atakuje trzema głowami po kolei: każda pochyla się do przodu w innej chwili i pod innym kątem.": "The Hydra attacks with its three heads in turn: each bends forward at its own moment and its own angle.",
