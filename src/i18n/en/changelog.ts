@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Nowe animacje wzbicia się do lotu: Ważka Łowczyni i Cesarska Cykada.": "New take-off animations: Hunter Dragonfly and Imperial Cicada.",
   "Jednostka, która żyje także wtedy, gdy stoi (ruszają się chmury i błyskawice): Król Burzy.": "A unit that moves even while it stands (its clouds and lightning): Storm King.",
   "Goblin Szaman wygląda teraz jak goblin z tego samego plemienia co Procarz i ma nowe animacje.": "The Goblin Shaman now looks like a goblin of the same tribe as the Slinger and has new animations.",
   "Upiorna Łuczniczka stoi spokojnie z opuszczonym łukiem i napina go dopiero do strzału.": "The Spectral Archer stands calmly with her bow lowered and draws it only to shoot.",
