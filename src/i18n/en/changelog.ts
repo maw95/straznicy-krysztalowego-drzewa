@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Muzyka z menu nie gra już w tle, gdy zaczyna się walka: zawsze słychać tylko jeden utwór.": "The menu music no longer plays on under the battle music: only one piece is heard at a time.",
   "Trafiona Armata Klanów podskakuje i klekocze na kołach, a załoga ucieka jak dotąd.": "When hit, the Clans' Cannon jumps and clatters on its wheels, while the crew still scatters.",
   "Włócznia Szakalogłowego Strażnika nie wydłuża się już podczas ataku.": "The Jackal Guard's spear no longer grows longer when he attacks.",
   "Strzały łuczników to teraz namalowane pociski: wylatują z łuku w chwili puszczenia cięciwy, lecą lekkim łukiem i obracają się do celu.": "The archers' arrows are now painted: they leave the bow the moment the string is let go, fly in a low arc and turn towards the target.",

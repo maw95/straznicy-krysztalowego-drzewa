@@ -93,4 +93,29 @@ describe('music playlists', () => {
     win.nearEnd();
     expect(latest()).toBe(win);
   });
+
+  it('the menu music stops when a battle begins, also where no animation frame comes', async () => {
+    vi.useFakeTimers();
+    vi.stubGlobal('requestAnimationFrame', () => 0);
+    const { music } = await import('../src/ui/music');
+    music.unlock();
+    music.play('menu');
+    music.play('battle');
+    vi.advanceTimersByTime(2000);
+    expect(playing()).toEqual(['battle-fantasy-choir-1.mp3']);
+    vi.useRealTimers();
+  });
+
+  it('a track the browser refused is silenced, so it cannot come back under the next one', async () => {
+    const { music } = await import('../src/ui/music');
+    const play = vi.spyOn(FakeAudio.prototype, 'play').mockImplementationOnce(function (this: FakeAudio) { this.paused = false; return Promise.reject(new Error('NotAllowedError')); });
+    music.play('menu');
+    music.unlock();
+    await new Promise((f) => setTimeout(f, 0));
+    expect(playing()).toEqual([]);
+    music.unlock();
+    music.play('battle');
+    expect(playing()).toEqual(['battle-fantasy-choir-1.mp3']);
+    play.mockRestore();
+  });
 });

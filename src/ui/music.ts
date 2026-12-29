@@ -101,6 +101,8 @@ interface Voice {
   handedOver: boolean;
   /** Current fade, cancelled when a new one starts. */
   fadeId: number;
+  /** Fading out for good. */
+  leaving?: boolean;
 }
 
 class MusicPlayer {
@@ -112,6 +114,8 @@ class MusicPlayer {
   /** Where each rotating playlist starts next time (battles alternate between fights). */
   private rotation: Partial<Record<Theme, number>> = {};
   private fades = 0;
+  /** Every track with a sound element that may still play: at most one of them is `current`, the rest are on their way out. */
+  private voices = new Set<Voice>();
 
   get volume() {
     return this.settings.volume;
@@ -201,6 +205,7 @@ class MusicPlayer {
     audio.loop = pos >= 0 && this.loopsAlone(list);
     const voice: Voice = { audio, file, pos, handedOver: false, fadeId: 0 };
     this.current = voice;
+    this.voices.add(voice);
     if (pos >= 0 && list.loop.length > 1) this.rotation[this.theme] = pos + 1;
     audio.addEventListener('timeupdate', () => this.watch(voice));
     // Safety net: a track that ends without a handover (e.g. metadata came late) moves on now.
@@ -209,6 +214,8 @@ class MusicPlayer {
     });
     Promise.resolve(audio.play()).catch(() => {
       // Autoplay refused: the next gesture retries the current theme via unlock().
+      // The refused element is silenced for good: a browser may let it play later by itself, under the track that took its place.
+      this.drop(voice);
       if (this.current === voice) {
         this.current = null;
         this.unlocked = false;
@@ -230,17 +237,36 @@ class MusicPlayer {
     voice.handedOver = true;
     if (list.once && voice.pos >= list.loop.length - 1) return;
     const pos = voice.pos < 0 ? 0 : (voice.pos + 1) % list.loop.length;
-    this.fade(voice, 0, fadeMs, () => voice.audio.pause());
+    this.leave(voice, fadeMs);
     this.start(list.loop[pos], pos, fadeMs);
   }
 
   private stopCurrent(fadeMs: number) {
     const old = this.current;
     this.current = null;
-    if (old) {
-      old.handedOver = true;
-      this.fade(old, 0, fadeMs, () => old.audio.pause());
-    }
+    // Two pieces of music never play on together: whatever is not on its way out yet goes with the current track.
+    for (const v of this.voices) if (v === old || !v.leaving) this.leave(v, fadeMs);
+  }
+
+  /** Fades a track out and stops it; the timer stops it also where no animation frame comes (a hidden tab). */
+  private leave(voice: Voice, fadeMs: number) {
+    voice.handedOver = true;
+    voice.leaving = true;
+    this.fade(voice, 0, fadeMs, () => this.drop(voice));
+    if (fadeMs > 0) setTimeout(() => this.drop(voice), fadeMs + 200);
+  }
+
+  private drop(voice: Voice) {
+    voice.fadeId = -1;
+    voice.audio.pause();
+    this.voices.delete(voice);
+  }
+
+  /** Development only: a hot-replaced module must not leave its music playing under the new one's. */
+  silence() {
+    this.theme = 'none';
+    this.current = null;
+    for (const v of [...this.voices]) this.drop(v);
   }
 
   private fade(voice: Voice, to: number, ms: number, done?: () => void) {
@@ -267,3 +293,4 @@ class MusicPlayer {
 }
 
 export const music = new MusicPlayer();
+if (import.meta.hot) import.meta.hot.dispose(() => music.silence());
