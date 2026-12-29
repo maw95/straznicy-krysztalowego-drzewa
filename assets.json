@@ -15739,7 +15739,8 @@
         "public/assets/jednostki/sefiran_plamisty/trafienie.webp",
         "public/assets/jednostki/lamassu/trafienie.webp",
         "public/assets/jednostki/indrik/trafienie.webp",
-        "public/assets/jednostki/osmiornica_atramentowa/trafienie.webp"
+        "public/assets/jednostki/osmiornica_atramentowa/trafienie.webp",
+        "public/assets/jednostki/wazka_lowczyni/trafienie.webp"
       ],
       "typ": "klipy trafienia zrobione na komputerze autora, zastępują klipy ze Scenario",
       "opis": "Ruch między postawą a pozą wyjętą z wcześniejszego klipu lub samym opisem; złożenie i rytm: scripts/animacje/lokalne.py (docs/POTOK_ANIMACJI.md).",

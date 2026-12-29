@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Poprawione reakcje na trafienie: Hydra z Zatopionych Ruin, Ważka Łowczyni, Lamassu i Król Burzy.": "Improved hit reactions: Hydra of the Sunken Ruins, Hunter Dragonfly, Lamassu and Storm King.",
   "Poprawione animacje ataku: Hydra z Zatopionych Ruin, Cesarska Cykada, Kostucha i Ptak Rok.": "Improved attack animations: Hydra of the Sunken Ruins, Imperial Cicada, Reaper and Roc.",
   "Lot w takim samym rozmiarze jak na ziemi: Ważka Łowczyni.": "Flight in the same size as on the ground: Hunter Dragonfly.",
   "Błyskawice przebiegają przez chmury całego ciała, gdy jednostka stoi: Król Burzy.": "Lightning runs through the clouds of the whole body while the unit stands: Storm King.",
