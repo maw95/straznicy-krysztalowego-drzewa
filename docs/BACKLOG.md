@@ -94,7 +94,8 @@ Zadania:
   - Ataki: Troll, Kocur, Wilkołak, Olbrzym Gradu, Królowa Skorpionów, Szakalogłowy, Mangusta, Ryś, Jak, Gronostaj, Ptak Rok, Kostucha (cięcie od boku), Rycerz Lodowej Gwardii, Chrząszcz Goliat, Ważka, Lamassu, Harpia.
   - Trafienia: Waran, Armata (załoga), Indrik, Jak, Krabolud, Król Burzy, Lamassu, Marzanna, Ogr, Pogromca Olbrzymów, Satyr, Sfinks, Ślimak, Sefiran, Skolopendra, Paź, Troll, Żmij, Ośmiornica.
   - Król Burzy żyje także stojąc (klip `zyje`); ogień smoków jako osobna animacja z wideo zamiast rysunku w kodzie.
-  - Zrobione: wolniejsze trafienia, linie w Radzie Osady, kolory Procarza, głos Zgrzyta, film Ważki i Cykady.
+  - Zrobione i w grze (29.12, filmy w formularzu): Hydra, Szaman i Łuczniczka z nowymi postawami; ataki Trolla, Wilkołaka, Kocura, Rysia, Rycerza, Gronostaja, Olbrzyma, Szakalogłowego, Królowej, Goliata i Ważki; 17 trafień; żywy Król Burzy; starty Ważki i Cykady; ogień smoków; kolory Procarza, głos Zgrzyta, wolniejsze trafienia, obręcze Rady Osady.
+  - Zostało: Żuk Gwardzista (atak gubi tarczę, reszta ruchów gotowa w `.tmp/lokalne-wideo/nowe`); ataki Jaka, Roka, Kostuchy, Harpii, Lamassu, Mangusty; trafienia Armaty i Lamassu; linie w Radzie Osady (autor wybiera wariant A–F).
 
 **122. Nowi neutralni (wybór autora 24.12.2026; praca dopiero po pilocie animacji 121d).** Wybrane:
 - Kamień i góry: **Bazyliszek** (trafiony wróg traci następny ruch).

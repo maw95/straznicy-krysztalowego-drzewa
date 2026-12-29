@@ -27,6 +27,12 @@ pyta tylko o rzeczy nieodwracalne albo artystyczne (styl, nazwy, kierunek zasad)
 - **Drabinka złożoności** (Przygoda → Wyprawa → Królestwo → Imperium → Legenda), każdy poziom jako preset przełączników;
   najprostszy poziom jest flagowy, wyższe jako aktualizacje (`ROZBUDOWA_CYFROWA.md`).
 
+## Animacje i Rada Osady (29.12.2026)
+
+- Budżet Scenario na poprawki animacji: do 100 CU, tylko na postawy Hydry, Goblina Szamana, Upiornej Łuczniczki i Żuka Gwardzisty (wydane 48 CU). Cała reszta lokalnie, 0 CU, z samego opisu ruchu (`lokalne.py free` i `take`).
+- Królowa Skorpionów atakuje ogonem, włócznia zostaje nieruchoma. Ogień smoków to osobna animacja, nie rysunek w kodzie.
+- Rada Osady: każda frakcja ma własną obręcz w stylu Przymierza i Umarłych: smukła, zdobienia równo po okręgu, bez klejnotów i dużych ozdób (`docs/frakcje/BARWY.md`). Linie bez klejnotów i poprzecznych pasków, podświetlenie w kolorze frakcji; ostateczny wygląd linii autor wybiera w formularzu.
+
 ## Lokalny model w stylu gry (28.12.2026)
 
 - **Zgoda na trening:** autor sprawdził, że wolno wytrenować prywatną LoRA na grafikach gry, na potrzeby tej gry. Nie udostępniamy ani LoRA, ani zestawu.
