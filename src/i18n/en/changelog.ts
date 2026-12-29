@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Trafiona Armata Klanów podskakuje na kołach razem z przestraszoną załogą.": "When the Clans' Cannon is hit, it jolts on its wheels together with its frightened crew.",
   "Jak Lodowcowy atakuje rogami, nie przestępując z nogi na nogę.": "The Glacier Yak strikes with its horns without shifting its feet.",
   "Poprawiona reakcja na trafienie: Armata Klanów.": "Improved hit reaction: Clan Cannon.",
   "Poprawiona animacja ataku: Cyklop Błyskotek.": "Improved attack animation: Trinket Cyclops.",

@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Trafiona Armata Klanów podskakuje na kołach razem z przestraszoną załogą.
 - Jak Lodowcowy atakuje rogami, nie przestępując z nogi na nogę.
 - Poprawiona reakcja na trafienie: Armata Klanów.
 - Poprawiona animacja ataku: Cyklop Błyskotek.
