@@ -472,7 +472,7 @@ export function loadSprites(defId: string): Promise<SpriteSet> {
       const dy = lying ? 2 - scale * (lying.y1 / meta.frame[1] - feet) * dh : 0;
       // The sheets come in one after another, the ones a fight needs first (a blow, a hit, a death), while the unit already stands on the board.
       const sheets: Record<string, CanvasImageSource> = {};
-      const order = ['atak', 'atak_wrecz', 'trafienie', 'smierc', 'wzbicie', 'zanurzenie', 'lot', 'chod'];
+      const order = ['atak', 'atak_wrecz', 'trafienie', 'smierc', 'wzbicie', 'zanurzenie', 'lot', 'chod', 'zyje'];
       const loading: Record<string, Promise<void>> = {};
       const k = SHEET_SCALE();
       const small: [number, number] = [Math.round(meta.frame[0] * k), Math.round(meta.frame[1] * k)];

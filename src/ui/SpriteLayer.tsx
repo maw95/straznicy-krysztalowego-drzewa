@@ -7,7 +7,7 @@ import { animClock } from './animSpeed';
 import { useEffect, useRef } from 'react';
 import { emitImpact } from './impact';
 import { sfx } from './sfx';
-import { drawFire } from './dragonFire';
+import { drawFire, loadFire } from './dragonFire';
 import { clipCell, clipHitMs, clipMs, clipPos, loadSprites, lungeAt, releaseSpritesExcept, SPRITES, type SpriteSet } from './sprites';
 
 export interface SpritePiece {
@@ -117,6 +117,7 @@ class Stage {
       releaseSpritesExcept(ids);
       for (const id of [...this.sets.keys()]) if (!ids.has(id)) this.sets.delete(id);
     }
+    if (pieces.some((p) => FIRE_MOUTH[p.defId])) loadFire();
     for (const p of pieces) {
       if (!this.sets.has(p.defId)) {
         this.sets.set(p.defId, null as never);
@@ -243,8 +244,13 @@ class Stage {
     this.draw(now);
     // Keep drawing while anything moves; a still board needs no frames, except a few for the pulse of an outline.
     if (this.moving(now)) this.frame = requestAnimationFrame(this.tick);
-    else if (this.ctx && this.outlineSince !== null) this.idle = window.setTimeout(() => this.start(), OUTLINE_FRAME_MS);
+    else if (this.ctx && (this.outlineSince !== null || [...this.live.values()].some((l) => this.living(l)))) this.idle = window.setTimeout(() => this.start(), OUTLINE_FRAME_MS);
   };
+
+  /** A unit that never stands still (the clouds of Król Burzy): while it stands, its clip `zyje` goes round. */
+  private living(l: Live): boolean {
+    return !l.seg && l.rest === 'stand' && !l.piece.dead && Boolean(this.sets.get(l.piece.defId)?.frames.zyje);
+  }
 
   private advance(l: Live, now: number) {
     for (;;) {
@@ -377,6 +383,15 @@ class Stage {
           blend = { sx: c.sx, sy: c.sy, alpha: fade };
         }
       }
+    }
+    if (this.living(l) && set.sheets.zyje) {
+      const n = set.frames.zyje;
+      const pos = ((now / 1000) * set.fps) % n;
+      const frame = Math.floor(pos);
+      const c = clipCell(set, 'zyje', (frame + 1) % n, dw, dh);
+      img = set.sheets.zyje;
+      ({ sx, sy, sw, sh, ...cell } = clipCell(set, 'zyje', frame, dw, dh));
+      blend = { sx: c.sx, sy: c.sy, alpha: pos - frame };
     }
     const bodyPx = dw * set.body;
     const gy = l.seg?.kind === 'glide' ? l.y : y;

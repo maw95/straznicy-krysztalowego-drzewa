@@ -433,17 +433,19 @@ def stand(o):
 
 
 def pack_whole(o, w, u, d, ref, drop):
-    """A clip that is no blow: a walk (a loop, its last frame is the first one again) or a death (it ends on martwy.webp)."""
+    """A clip that is no blow: a walk or `zyje` (a unit that moves while it stands), which are loops, their last frame is the first one again; a take-off; a death (it ends on martwy.webp)."""
     seq = [f for i, f in enumerate(clip(w, u, ref, 'C', o.c)) if ('C', i) not in drop]
-    if o.clip == 'chod':
+    if o.clip in ('chod', 'zyje'):
         put_in_game(o, w, u, d, seq[:-1], None, 0, last=None)
+    elif o.clip == 'wzbicie':
+        put_in_game(o, w, u, d, seq, [int(o.ms.split(',')[0]) / len(seq)] * len(seq), 0, last=None)
     else:
         put_in_game(o, w, u, d, seq, [int(o.ms.split(',')[0]) / len(seq)] * len(seq), 0, last='martwy')
 
 
 def pack(o):
     w, u, d, ref = load(o.id)
-    if o.clip in ('chod', 'smierc'):
+    if o.clip in ('chod', 'smierc', 'zyje', 'wzbicie'):
         return pack_whole(o, w, u, d, ref, {(v[0], int(v[1:])) for v in o.drop.split(',') if v})
     ms = [int(v) for v in o.ms.split(',')]
     drop = {(v[0], int(v[1:])) for v in o.drop.split(',') if v}

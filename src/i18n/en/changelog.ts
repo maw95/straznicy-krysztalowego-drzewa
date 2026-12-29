@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Złoty Smok, Czarny Smok i Feniks Świtu zieją teraz prawdziwie wyglądającym ogniem: strumień się zapala, bije w cel i gaśnie w iskrach.": "The Golden Dragon, the Black Dragon and the Dawn Phoenix now breathe fire that looks real: the jet lights up, hits the target and dies down in sparks.",
   "Goblin Procarz ma spokojniejsze kolory, pasujące do reszty Hordy, a skrzydła Ważki Łowczyni i Cesarskiej Cykady nie mają już fioletowych obwódek w locie.": "The Goblin Slinger has calmer colours that match the rest of the Horde, and the wings of the Dragonfly Huntress and the Imperial Cicada no longer have purple rims in flight.",
   "Kapitan Zgrzyt ma nowy dźwięk śmierci: słychać w nim głos, a nie pisk.": "Captain Zgrzyt has a new death sound: you can hear a voice in it, not a squeal.",
   "Rada Osady: linie między budynkami to teraz złoty, skręcany sznur w ciemnej oprawie, z klejnotami na rozgałęzieniach.": "Settlement Council: the lines between buildings are now a gilded twisted rope in a dark setting, with gems where they branch.",

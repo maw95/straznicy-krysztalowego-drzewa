@@ -15971,6 +15971,20 @@
       "data": "2026-12-29",
       "ai": true,
       "licencja": "Wan 2.2: Apache 2.0; pozy: jak pozostałe grafiki ze Scenario"
+    },
+    {
+      "id": "efekty/ogien_smoka",
+      "pliki": [
+        "public/assets/efekty/ogien_smoka.webp"
+      ],
+      "typ": "animacja ognia smoków i feniksa (30 klatek: zapłon, strumień, wygasanie)",
+      "opis": "Dwa klipy na czarnym tle, z samego opisu; wycięcie czerni i złożenie: scripts/animacje/ogien.py.",
+      "narzedzie": "ComfyUI 0.50 lokalnie, Pillow",
+      "model": "Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "Side view, locked static camera, pure black background. A steady continuous jet of dragon fire blows from the left edge to the right without a break, like a strong flamethrower: white-hot and narrow at the left, widening into long ragged tongues of orange and dark red flame that stream quickly to the right, twist and tear off into sparks. The jet burns with the same strength for the whole time. Painterly realistic fire on black. No explosion, no smoke, no ground, no creature.",
+      "data": "2026-12-29",
+      "ai": true,
+      "licencja": "Wan 2.2: Apache 2.0"
     }
   ]
 }

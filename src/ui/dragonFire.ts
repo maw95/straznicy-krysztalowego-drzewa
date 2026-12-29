@@ -1,20 +1,11 @@
-// The breath of a dragon, drawn in code: a widening cone of ragged tongues of flame (white-hot at the mouth, then yellow, orange and dark red), sparks and smoke, which
-// billows over the target. Everything follows from the clock, so the same moment always gives the same picture and nothing has to be remembered between the frames.
+// The breath of a dragon: a jet of fire filmed by the local video model (scripts/animacje/ogien.py), stretched from the mouth to the target, with the light on the ground
+// and the sparks drawn in code. Everything follows from the clock, so the same moment always gives the same picture and nothing has to be remembered between the frames.
+
+import { asset } from './common';
 
 /** The flame burns from this far into the attack clip until that far (the clip is 0–1). */
 export const FLAME_FROM = 0.2;
 export const FLAME_TO = 0.64;
-
-const SIZE = 96;
-const SHAPES = 5;
-/** Colours of a tongue from its birth to its end: the heart and the edge. */
-const HEAT: ReadonlyArray<[string, string]> = [
-  ['255,252,226', '255,206,96'],
-  ['255,226,120', '255,140,26'],
-  ['255,164,44', '226,74,10'],
-  ['222,84,14', '136,26,6'],
-];
-const SMOKE: [string, string] = ['58,44,40', '36,28,28'];
 
 /** A number 0–1 that looks random and depends only on n. */
 const rnd = (n: number) => {
@@ -31,35 +22,27 @@ function noise(x: number, y: number): number {
   return (at(ix, iy) * (1 - fx) + at(ix + 1, iy) * fx) * (1 - fy) + (at(ix, iy + 1) * (1 - fx) + at(ix + 1, iy + 1) * fx) * fy;
 }
 
-let puffs: HTMLCanvasElement[][] | null | undefined;
+/** The sheet made by scripts/animacje/ogien.py: the jet lights up, burns, goes out; it leaves the mouth at ROOT of the frame's width, half way down. */
+const SHEET = { url: 'efekty/ogien_smoka.webp', w: 400, h: 325, cols: 6, light: 8, burn: 16, out: 6 };
+const ROOT = 0.065;
+const LIGHT_MS = 300;
+const OUT_MS = 330;
 
-/** Ragged puffs painted once: a row of shapes for every heat, the last row is smoke. Null where a canvas cannot be drawn on. */
-function paint(): HTMLCanvasElement[][] | null {
-  const rows = [...HEAT, SMOKE].map(([heart, edge], row) => {
-    const a = heart.split(',').map(Number), b = edge.split(',').map(Number);
-    return Array.from({ length: SHAPES }, (_, k) => {
-      const c = document.createElement('canvas');
-      c.width = c.height = SIZE;
-      const g = c.getContext('2d');
-      if (!g?.createImageData) return null;
-      const im = g.createImageData(SIZE, SIZE);
-      for (let y = 0; y < SIZE; y++) for (let x = 0; x < SIZE; x++) {
-        const u = (x / SIZE) * 2 - 1, v = (y / SIZE) * 2 - 1;
-        const seed = k * 17 + row * 5;
-        // Stretched along the stream (x), so that the wisps point where the fire goes.
-        const n = 0.55 * noise(u * 2.2 + seed, v * 4.5 + seed) + 0.3 * noise(u * 5 + seed, v * 10) + 0.15 * noise(u * 11, v * 20 + seed);
-        const body = 1 - Math.hypot(u, v * 1.15);
-        const f = Math.max(0, Math.min(1, (body * 1.25 + n - 0.64) * 1.55)) * Math.min(1, Math.max(0, body * 4));
-        const h = Math.max(0, Math.min(1, f * 1.5 - 0.45));
-        const i = (y * SIZE + x) * 4;
-        for (let j = 0; j < 3; j++) im.data[i + j] = b[j] + (a[j] - b[j]) * h;
-        im.data[i + 3] = 255 * f;
-      }
-      g.putImageData(im, 0, 0);
-      return c;
-    });
-  });
-  return rows.some((r) => r.some((c) => !c)) ? null : (rows as HTMLCanvasElement[][]);
+let sheet: HTMLImageElement | undefined;
+
+/** Starts loading the sheet, so that the first breath of a battle has it. */
+export function loadFire(): void {
+  if (sheet || typeof Image === 'undefined') return;
+  sheet = new Image();
+  sheet.src = asset(SHEET.url);
+}
+
+/** Which frame burns `ms` milliseconds after the start of a jet that lasts `lasts` ms (with a fraction between two frames), or null after its end. */
+export function fireFrame(ms: number, lasts: number): number | null {
+  if (ms < 0 || ms >= lasts + OUT_MS) return null;
+  if (ms < LIGHT_MS) return (ms / LIGHT_MS) * SHEET.light;
+  if (ms < lasts) return SHEET.light + ((ms - LIGHT_MS) / Math.max(1, lasts - LIGHT_MS)) * SHEET.burn;
+  return SHEET.light + SHEET.burn + ((ms - lasts) / OUT_MS) * SHEET.out;
 }
 
 /** One round of light. */
@@ -72,9 +55,6 @@ function glow(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, co
   ctx.fillRect(x - r, y - r, r * 2, r * 2);
 }
 
-/** Milliseconds between two tongues, and how long one lives. */
-const EVERY = 6;
-const LIFE = 620;
 const SPARK_EVERY = 34;
 const SPARK_LIFE = 780;
 /** The shortest stream, as a share of the dragon's frame. */
@@ -87,9 +67,8 @@ const REACH = 0.52;
 export function drawFire(ctx: CanvasRenderingContext2D, ms: number, length: number, mx: number, my: number, tx: number, ty: number, size: number, dir: number) {
   const from = length * FLAME_FROM;
   const to = length * FLAME_TO;
-  if (ms < from || ms > to + Math.max(LIFE, SPARK_LIFE)) return;
-  if (puffs === undefined) puffs = paint();
-  if (!puffs) return;
+  if (ms < from || ms > to + SPARK_LIFE) return;
+  loadFire();
   const dx = dir * Math.max(size * REACH, dir * (tx - mx) * 1.05);
   const dy = Math.max(-0.45, Math.min(0.45, (ty - my) / Math.max(size * 0.4, Math.abs(tx - mx)))) * Math.abs(dx);
   const dist = Math.hypot(dx, dy) || 1;
@@ -106,34 +85,26 @@ export function drawFire(ctx: CanvasRenderingContext2D, ms: number, length: numb
   glow(ctx, mx + dx * 0.55, my + dy * 0.55, dist * 0.55, '255,110,20', 0.13 * on * flicker);
   glow(ctx, mx + dx, my + dy, size * 0.36 * near, '255,120,30', 0.3 * on * flicker * Math.min(1, Math.max(0, (ms - from - 180) / 160)));
 
-  const first = Math.max(0, Math.ceil((ms - from - LIFE) / EVERY));
-  const last = Math.min(Math.floor((ms - from) / EVERY), Math.floor((to - from) / EVERY));
-  // Smoke first (behind), then the flames from the oldest to the youngest: the white heart by the mouth stays on top.
-  for (const smoke of [true, false]) {
-    for (let i = first; i <= last; i++) {
-      if (smoke && i % 6) continue;
-      const age = (ms - from - i * EVERY) / LIFE;
-      if (age < 0 || age >= 1 || (smoke && age < 0.55)) continue;
-      const a = rnd(i), b = rnd(i + 0.37), c = rnd(i + 0.71);
-      // Shot out fast, slowed down by the air; the ones that reach the target spread to the sides and rise.
-      const way = (1 - (1 - age) ** 1.8) * (0.92 + 0.3 * b);
-      const past = Math.max(0, way - 0.88);
-      const side = (a - 0.5) * 2;
-      const curl = (noise(i * 0.31, ms / 170) - 0.5) * wide * 0.7 * age;
-      const off = side * wide * (0.08 + 0.92 * Math.min(1, way) ** 1.25) + curl + side * past * size * 0.55 * near;
-      const along = Math.min(way, 0.88 + past * 0.55) * dist;
-      const x = mx + ux * along - uy * off;
-      const y = my + uy * along + ux * off - (age * age * 0.07 + past * 0.3 * near + (smoke ? (age - 0.5) * 0.3 : 0)) * size;
-      const r = size * (0.036 + 0.1 * Math.min(1, way) ** 0.8 + past * 0.14 * near) * near * (0.75 + 0.5 * c) * (smoke ? 1.35 : 1);
-      const heat = Math.min(HEAT.length - 1, Math.floor((age * 0.95 + Math.abs(side) * 0.22 + c * 0.14) * HEAT.length));
-      ctx.globalCompositeOperation = smoke ? 'source-over' : heat < 2 ? 'lighter' : 'source-over';
-      ctx.globalAlpha = smoke ? 0.34 * Math.sin(((age - 0.55) / 0.45) * Math.PI) : Math.min(1, age * 14) * (1 - age ** 3) * (heat < 2 ? 0.55 * near ** 1.5 : 0.58);
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(angle + (b - 0.5) * (0.5 + 2.4 * past + (smoke ? 3 : 0)));
-      ctx.drawImage(puffs[smoke ? HEAT.length : heat][i % SHAPES], -r * 1.45, -r, r * 2.9, r * 2);
-      ctx.restore();
-    }
+  const at = fireFrame(ms - from, to - from);
+  if (at !== null && sheet?.complete && sheet.naturalWidth) {
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.save();
+    ctx.translate(mx, my);
+    ctx.rotate(dir > 0 ? angle : angle - Math.PI);
+    ctx.scale(dir, 1);
+    // The target is reached a little before the end of the picture, where the flames already thin out.
+    const w = dist / (0.86 - ROOT);
+    const h = Math.min((w * SHEET.h) / SHEET.w, size * 0.8);
+    const i = Math.floor(at);
+    const last = SHEET.light + SHEET.burn + SHEET.out - 1;
+    const put = (f: number, alpha: number) => {
+      ctx.globalAlpha = alpha;
+      ctx.drawImage(sheet!, (f % SHEET.cols) * SHEET.w, Math.floor(f / SHEET.cols) * SHEET.h, SHEET.w, SHEET.h, -ROOT * w, -h / 2, w, h);
+    };
+    put(i, 1);
+    // Two frames melt together only in the steady jet: while it lights up they differ too much.
+    if (i >= SHEET.light && i < last) put(i + 1, at - i);
+    ctx.restore();
   }
   ctx.globalCompositeOperation = 'lighter';
   for (let i = Math.max(0, Math.ceil((ms - from - SPARK_LIFE) / SPARK_EVERY)); i <= Math.min((ms - from) / SPARK_EVERY, (to - from) / SPARK_EVERY); i++) {

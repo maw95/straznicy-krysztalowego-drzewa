@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { SPRITES, clipCell, clipHitMs, clipMs, clipPos } from '../src/ui/sprites';
+import { fireFrame } from '../src/ui/dragonFire';
 
 const set = { frames: { atak: 4, chod: 8 }, fps: 12, spec: { dir: '', speed: { atak: 2, chod: 1 } }, timing: { atak: { ms: [100, 50, 20, 230], hit: 150 } }, boxes: { atak: { frame: [300, 200] as [number, number], at: [40, 60] as [number, number] } }, cols: 2, sheetW: 100, sheetH: 50, frameW: 200, frameH: 100 };
 
@@ -29,5 +30,17 @@ describe('clips with a rhythm of their own', () => {
         expect(t.ms.reduce((a, b) => a + b, 0), `${id} ${clip}`).toBeGreaterThan(t.hit);
       }
     }
+  });
+});
+
+describe('the breath of a dragon', () => {
+  it('lights up, burns as long as the flame lasts and goes out', () => {
+    expect(fireFrame(-1, 900)).toBeNull();
+    expect(fireFrame(0, 900)).toBe(0);
+    expect(fireFrame(300, 900)).toBe(8);
+    expect(fireFrame(899, 900)).toBeLessThan(24);
+    expect(fireFrame(900, 900)).toBe(24);
+    expect(fireFrame(1229, 900)).toBeLessThan(30);
+    expect(fireFrame(1230, 900)).toBeNull();
   });
 });
