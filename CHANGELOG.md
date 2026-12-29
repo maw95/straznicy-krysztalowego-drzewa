@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Szakalogłowy Strażnik pcha włócznią poziomo, jedną ręką; w drugiej trzyma tarczę.
 - Olbrzym Gradu i Cyklop rzucają wolniej, z cięższym zamachem.
 - Trafiony Król Burzy wygina się do tyłu i nie wyrasta mu już płaszcz.
 - Trafiona Armata Klanów podskakuje na kołach razem z przestraszoną załogą.
