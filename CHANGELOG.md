@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Poprawione animacje ataku (postać nie rośnie, broń nie zmienia ręki): Troll Jaskiniowy, Władca Wilkołaków, Ryś Śnieżny, Rycerz Lodowej Gwardii, Chrząszcz Goliat, Ważka Łowczyni i Olbrzym Gradu.
 - Tła okien są gładkie i ostre także na dużych ekranach. Okna Wolnej Kompanii mają burgund zamiast brązu, a Pustynne Cesarstwo ma ciemne, czytelne litery na złotych oknach, wstęgach i przyciskach.
 - Złoty Smok, Czarny Smok i Feniks Świtu zieją teraz prawdziwie wyglądającym ogniem: strumień się zapala, bije w cel i gaśnie w iskrach.
 - Goblin Procarz ma spokojniejsze kolory, pasujące do reszty Hordy, a skrzydła Ważki Łowczyni i Cesarskiej Cykady nie mają już fioletowych obwódek w locie.

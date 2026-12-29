@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Poprawione animacje ataku (postać nie rośnie, broń nie zmienia ręki): Troll Jaskiniowy, Władca Wilkołaków, Ryś Śnieżny, Rycerz Lodowej Gwardii, Chrząszcz Goliat, Ważka Łowczyni i Olbrzym Gradu.": "Improved attack animations (the figure keeps its size, the weapon stays in the same hand): Cave Troll, Werewolf Lord, Snow Lynx, Knight of the Ice Guard, Goliath Beetle, Hunter Dragonfly and Hail Giant.",
   "Tła okien są gładkie i ostre także na dużych ekranach. Okna Wolnej Kompanii mają burgund zamiast brązu, a Pustynne Cesarstwo ma ciemne, czytelne litery na złotych oknach, wstęgach i przyciskach.":
     "The window backgrounds are smooth and sharp on big screens too. The windows of the Free Company are burgundy instead of brown, and the Desert Empire has dark, readable letters on its golden windows, ribbons and buttons.",
   "Złoty Smok, Czarny Smok i Feniks Świtu zieją teraz prawdziwie wyglądającym ogniem: strumień się zapala, bije w cel i gaśnie w iskrach.": "The Golden Dragon, the Black Dragon and the Dawn Phoenix now breathe fire that looks real: the jet lights up, hits the target and dies down in sparks.",
