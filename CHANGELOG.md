@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Trafiony Król Burzy wygina się do tyłu i nie wyrasta mu już płaszcz.
 - Trafiona Armata Klanów podskakuje na kołach razem z przestraszoną załogą.
 - Jak Lodowcowy atakuje rogami, nie przestępując z nogi na nogę.
 - Poprawiona reakcja na trafienie: Armata Klanów.
