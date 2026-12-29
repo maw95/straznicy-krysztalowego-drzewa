@@ -610,96 +610,6 @@
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
     },
     {
-      "id": "goblin_szaman/stoi",
-      "pliki": [
-        "public/assets/jednostki/goblin_szaman/stoi.webp"
-      ],
-      "typ": "grafika stoi",
-      "narzedzie": "Scenario (plan Starter)",
-      "model": "GPT Image 2.5 Flare 1024 px, high, ilustracja karty jako odniesienie",
-      "scenario_asset": "asset_BLFB8PnqL6RxSqCW22KpE73c",
-      "odniesienie": "asset_jW2L56ePSH6nBgRB4xJx4VHx (nowa ilustracja karty)",
-      "prompt": "Use the reference image only for the character design (a gaunt goblin shaman with olive-grey green skin, long pointed ears, a pointed hooded robe in rich deep crimson red with frayed trim, small bone and tarnished brass charms, holding a gnarled wooden staff topped with a glowing ember-orange gem). Draw this same character as a full-body game sprite in a strict side view, standing upright holding the staff in its left hand, facing right, in a serious painterly realistic style with rich but slightly muted crimson, charcoal, olive green and old brown tones, no blue anywhere on the character. The whole figure is fully inside the frame with a generous empty margin: it occupies at most 50% of the frame width and height, centred horizontally, its feet on a horizontal line about 84% of the way down. Plain solid pure blue background (#0000FF) everywhere, no ground, no shadow, no text.",
-      "data": "2026-11-21",
-      "ai": true,
-      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
-    },
-    {
-      "id": "goblin_szaman/martwy",
-      "pliki": [
-        "public/assets/jednostki/goblin_szaman/martwy.webp"
-      ],
-      "typ": "martwy (ostatnia klatka klipu śmierci)",
-      "narzedzie": "Scenario (plan Starter)",
-      "model": "ffmpeg -sseof -0.045 na klipie śmierci, 0 CU",
-      "scenario_asset": "asset_ecpYvxuGrNRbfFmC6i8eUgyj",
-      "odniesienie": "asset_jW2L56ePSH6nBgRB4xJx4VHx (nowa ilustracja karty)",
-      "prompt": "ostatnia klatka klipu „smierc” (bez generowania)",
-      "data": "2026-11-21",
-      "ai": true,
-      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
-    },
-    {
-      "id": "goblin_szaman/chod",
-      "pliki": [
-        "public/assets/jednostki/goblin_szaman/chod.webp"
-      ],
-      "typ": "pętla chodu",
-      "narzedzie": "Scenario (plan Starter)",
-      "model": "P-Video 2 720p 3 s, klatka początkowa = stoi",
-      "scenario_asset": "asset_r8LyLyqjujhPaeHD1nR8U81x",
-      "odniesienie": "asset_jW2L56ePSH6nBgRB4xJx4VHx (nowa ilustracja karty)",
-      "prompt": "Side view, locked static camera. The small goblin shaman walks in place with a steady shuffling walking cycle, robe swaying, holding its staff, always facing right, the body staying at the same spot in the frame as if on a treadmill. Plain solid blue background stays unchanged, no camera movement.",
-      "data": "2026-11-21",
-      "ai": true,
-      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
-    },
-    {
-      "id": "goblin_szaman/atak",
-      "pliki": [
-        "public/assets/jednostki/goblin_szaman/atak.webp"
-      ],
-      "typ": "atak (kula magii)",
-      "narzedzie": "Scenario (plan Starter)",
-      "model": "P-Video 2 720p 3 s, klatka początkowa = stoi",
-      "scenario_asset": "asset_Y4BhFEmGVGnEvStWD7xLJuPV",
-      "odniesienie": "asset_jW2L56ePSH6nBgRB4xJx4VHx (nowa ilustracja karty)",
-      "prompt": "Side view, locked static camera. The goblin shaman raises its staff high with both hands, the ember-orange gem glows, and it releases a ball of dark crimson and orange magic that flies away to the right, then it lowers the staff and settles back into its standing pose. The body stays at the same spot in the frame. Plain solid blue background stays unchanged, no camera movement.",
-      "data": "2026-11-21",
-      "ai": true,
-      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
-    },
-    {
-      "id": "goblin_szaman/smierc",
-      "pliki": [
-        "public/assets/jednostki/goblin_szaman/smierc.webp"
-      ],
-      "typ": "śmierć, koniec = martwy",
-      "narzedzie": "Scenario (plan Starter)",
-      "model": "P-Video 2 720p 3 s, klatka początkowa = stoi",
-      "scenario_asset": "asset_ecpYvxuGrNRbfFmC6i8eUgyj",
-      "odniesienie": "asset_jW2L56ePSH6nBgRB4xJx4VHx (nowa ilustracja karty)",
-      "prompt": "Side view, locked static camera. The goblin shaman sits down and rests, then lies down on its side and falls asleep. Plain solid blue background stays unchanged, no camera movement.",
-      "data": "2026-11-21",
-      "ai": true,
-      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
-    },
-    {
-      "id": "goblin_szaman/trafienie",
-      "pliki": [
-        "public/assets/jednostki/goblin_szaman/trafienie.webp"
-      ],
-      "typ": "trafienie",
-      "narzedzie": "Scenario (plan Starter)",
-      "model": "P-Video 2 720p 2 s, klatka początkowa = stoi",
-      "scenario_asset": "asset_qgDfvcGjZMbAMg2r25mLRTrv",
-      "odniesienie": "asset_jW2L56ePSH6nBgRB4xJx4VHx (nowa ilustracja karty)",
-      "prompt": "Side view, locked static camera. The goblin shaman standing in place is startled: it flinches and rocks backwards a little, its head jerks up, then it steadies itself and settles back to its standing pose. The feet stay on the same spot. Plain solid blue background stays unchanged, no camera movement.",
-      "data": "2026-11-21",
-      "ai": true,
-      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
-    },
-    {
       "id": "pajak_jaskiniowy/stoi",
       "pliki": [
         "public/assets/jednostki/pajak_jaskiniowy/stoi.webp"
@@ -2008,7 +1918,6 @@
       "id": "jednostki/atak-wrecz-strzelcow",
       "pliki": [
         "public/assets/jednostki/elf_druid/atak_wrecz.webp",
-        "public/assets/jednostki/goblin_szaman/atak_wrecz.webp",
         "public/assets/jednostki/cyklop/atak_wrecz.webp"
       ],
       "typ": "klipy ataku z bliska strzelców (gra używa ich, gdy cel stoi obok): Elf Druid i Goblin Szaman zamach laską, Cyklop zamach ręką (dawny klip ataku)",
@@ -6394,21 +6303,6 @@
       "prompt": "Use the reference image only for the creature's shape (<opis stworzenia>). Redraw it in a serious, grim palette: <węgiel, rdza, ciemny brąz, żarzące się oczy w kolorze żaru; bez fioletu i jaskrawej czerwieni>. The WHOLE creature is fully visible, occupying about 60% of the frame height, with generous empty space around it. Heroic fantasy card illustration in the style of Heroes of Might and Magic III painted art, darker and more serious, realistic oil painting, not cartoonish. Scorched volcanic background. Rich but slightly muted colours with vivid ember-orange accents as the only bright colour, dramatic warm rim light, no text, no frame.",
       "narzedzie": "Scenario (plan płatny)",
       "model": "GPT Image 2.5 Flare, jakość medium, 1008x704, ilustracja karty jako odniesienie",
-      "data": "2026-11-21",
-      "ai": true,
-      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
-    },
-    {
-      "id": "goblin_szaman/atak_wrecz",
-      "pliki": [
-        "public/assets/jednostki/goblin_szaman/atak_wrecz.webp"
-      ],
-      "typ": "atak wręcz (laska)",
-      "narzedzie": "Scenario (plan Starter)",
-      "model": "P-Video 2 720p 3 s, klatka początkowa = stoi",
-      "scenario_asset": "asset_2QFbH391kAYSerg7ReYXtgqZ",
-      "odniesienie": "asset_jW2L56ePSH6nBgRB4xJx4VHx (nowa ilustracja karty)",
-      "prompt": "Side view, locked static camera. The goblin shaman swings its gnarled staff forward to the right with both hands in a sweeping motion, then pulls it back and settles into its standing pose. The feet stay on the same spot and it does not walk forward. Plain solid blue background stays unchanged, no camera movement.",
       "data": "2026-11-21",
       "ai": true,
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
@@ -15564,7 +15458,8 @@
         "public/assets/jednostki/olbrzym_gradu/atak.webp",
         "public/assets/jednostki/strzyga/atak.webp",
         "public/assets/jednostki/hydra/atak.webp",
-        "public/assets/jednostki/upiorna_luczniczka/atak.webp"
+        "public/assets/jednostki/upiorna_luczniczka/atak.webp",
+        "public/assets/jednostki/goblin_szaman/atak_wrecz.webp"
       ],
       "typ": "klipy ataku (atak.webp) zrobione na komputerze autora, zastępują wcześniejsze klipy atak ze Scenario",
       "opis": "Trzy ruchy między malowanymi pozami: postawa -> zamach -> cios -> postawa. Pozy zamachu i ciosu: siatki 2x2 po cztery postacie, 2048x2048, 5 CU za siatkę. Złożenie i rytm klatek: scripts/animacje/lokalne.py (docs/POTOK_ANIMACJI.md).",
@@ -15861,7 +15756,8 @@
         "public/assets/jednostki/snity_muchomor/smierc.webp",
         "public/assets/jednostki/muchomor_gwardzista/smierc.webp",
         "public/assets/jednostki/hydra/smierc.webp",
-        "public/assets/jednostki/upiorna_luczniczka/smierc.webp"
+        "public/assets/jednostki/upiorna_luczniczka/smierc.webp",
+        "public/assets/jednostki/goblin_szaman/smierc.webp"
       ],
       "typ": "klipy śmierci zrobione na komputerze autora, zastępują klipy ze Scenario",
       "opis": "Ruch między postawą a pozą wyjętą z wcześniejszego klipu lub samym opisem; złożenie i rytm: scripts/animacje/lokalne.py (docs/POTOK_ANIMACJI.md).",
@@ -15877,7 +15773,8 @@
       "pliki": [
         "public/assets/jednostki/cyklop/chod.webp",
         "public/assets/jednostki/hydra/chod.webp",
-        "public/assets/jednostki/upiorna_luczniczka/chod.webp"
+        "public/assets/jednostki/upiorna_luczniczka/chod.webp",
+        "public/assets/jednostki/goblin_szaman/chod.webp"
       ],
       "typ": "klipy chodu zrobione na komputerze autora, zastępują klipy ze Scenario",
       "opis": "Ruch między postawą a pozą wyjętą z wcześniejszego klipu lub samym opisem; złożenie i rytm: scripts/animacje/lokalne.py (docs/POTOK_ANIMACJI.md).",
@@ -16055,6 +15952,22 @@
       "narzedzie": "Scenario (plan płatny), Pillow, ComfyUI lokalnie",
       "model": "GPT Image 2.5 Flare, jakość high (12 CU), portret karty jako odniesienie",
       "scenario_asset": "asset_vwyscAVqcjJfCpAF9a9ceinz",
+      "prompt": "The unit of the card portrait as a full-body game sprite in a strict side view facing right, standing calmly, plain blue background",
+      "data": "2026-12-29",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "goblin_szaman/postawa-2912",
+      "pliki": [
+        "public/assets/jednostki/goblin_szaman/stoi.webp",
+        "public/assets/jednostki/goblin_szaman/martwy.webp"
+      ],
+      "typ": "grafika jednostki: nowa postawa (stoi) i ostatnia klatka śmierci (martwy)",
+      "opis": "Postawa namalowana na nowo po uwagach autora; martwy.webp to koniec lokalnego klipu śmierci (Wan 2.2).",
+      "narzedzie": "Scenario (plan płatny), Pillow, ComfyUI lokalnie",
+      "model": "GPT Image 2.5 Flare, jakość high (12 CU), portret karty jako odniesienie",
+      "scenario_asset": "asset_jJDZA84sjoEqJ5uM2J6oqSEY",
       "prompt": "The unit of the card portrait as a full-body game sprite in a strict side view facing right, standing calmly, plain blue background",
       "data": "2026-12-29",
       "ai": true,

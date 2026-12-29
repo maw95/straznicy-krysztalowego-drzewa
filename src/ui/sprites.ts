@@ -37,7 +37,7 @@ export const SPRITES: Record<string, SpriteSpec> = {
   elfDruid: { dir: 'jednostki/elf_druid', box: SMALL, speed: { chod: 1.4, atak: 1.5, atak_wrecz: 1.5, smierc: 1.5, trafienie: 1.4 } },
   nymph: { dir: 'jednostki/nimfa', box: SMALL, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1.4 } },
   // Goblins are short: the shaman stands lower than the elf and the nymph.
-  goblinShaman: { dir: 'jednostki/goblin_szaman', box: [80, 72] as const, speed: { chod: 1.4, atak: 1.5, atak_wrecz: 1.5, smierc: 1.5, trafienie: 1.4 } },
+  goblinShaman: { dir: 'jednostki/goblin_szaman', box: [110, 98] as const, speed: { chod: 1.4, atak: 1.5, atak_wrecz: 1.5, smierc: 1.5, trafienie: 1.4 } },
   // The spider and the bat are wide and low: a wider box makes them big and menacing (they overhang their hex a little).
   caveSpider: { dir: 'jednostki/pajak_jaskiniowy', box: [92, 68] as const, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1.4 } },
   shadowBat: { dir: 'jednostki/nietoperz_cienia', box: [80, 80] as const, speed: { wzbicie: 2, lot: 1.25, atak: 1.5, smierc: 1.5, trafienie: 1.4 } },
