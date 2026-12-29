@@ -10,8 +10,8 @@ from PIL import Image, ImageDraw
 
 OUT = Path(__file__).resolve().parents[2] / 'public/assets/ui/rada'
 SIZE = 384  # the picture is 1.5 times the medallion (256 px = 112 px on the screen)
-ACROSS = 236  # the band of every ring is about this wide across ...
-HOLE = (146, 176)  # ... as long as the hole stays within these limits (the picture of the building is a circle of 194)
+ACROSS = 232  # the band of every ring is about this wide across ...
+HOLE = (150, 184)  # ... as long as the hole stays within these limits (the picture of the building is a circle of 194)
 
 
 def cut(path, colour):

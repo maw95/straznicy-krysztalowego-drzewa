@@ -15995,7 +15995,7 @@
       "opis": "Wycięcie tła i dopasowanie: scripts/animacje/obrecze.py.",
       "narzedzie": "ai-toolkit lokalnie, Pillow",
       "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
-      "prompt": "gleamroot style, an ornate round medallion frame, a ring of blackened forged iron with a crimson red enamel groove running around it, two curved dark horns with iron tips rise from its upper left and upper right like a horned helmet, a ruby in an iron setting at the top between them, a short iron spike at the bottom. The frame is a thin perfect circle with a big empty round hole, inside the hole there is only the plain green background. Symmetrical, elegant, few large clear shapes, seen straight on, centred on a plain flat bright green background, nothing else in the picture",
+      "prompt": "gleamroot style, a delicate round wreath frame, a slender ring of two thin blackened iron rods twisted around each other, with small curved iron thorns and a thin crimson red leather strap wound around it here and there. A thin elegant perfect circle, the band is narrow, the small ornaments are spread evenly all around the circle, no gem, nothing big at the top or at the bottom. A very big empty round hole in the middle where only the plain green background is visible. Seen straight on, centred on a plain flat bright green background, nothing else in the picture",
       "data": "2026-12-29",
       "ai": true,
       "licencja": "FLUX.2 klein 4B: Apache 2.0"
@@ -16009,7 +16009,7 @@
       "opis": "Wycięcie tła i dopasowanie: scripts/animacje/obrecze.py.",
       "narzedzie": "ai-toolkit lokalnie, Pillow",
       "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
-      "prompt": "gleamroot style, an ornate round medallion frame, a ring of warm bronze wrapped in smooth brown leather, two long curved pale ivory bull horns lie along its left and right side following the circle, their bases crossed and tied at the bottom, an amber gem in a bronze setting at the top. The frame is a thin perfect circle with a big empty round hole, inside the hole there is only the plain blue background. Symmetrical, elegant, few large clear shapes, seen straight on, centred on a plain flat bright blue background, nothing else in the picture",
+      "prompt": "gleamroot style, a delicate round wreath frame, a slender ring of braided brown leather cord with small carved bone beads and a few small brown and cream feathers lying close along the circle. A thin elegant perfect circle, the band is narrow, the small ornaments are spread evenly all around the circle, no gem, nothing big at the top or at the bottom. A very big empty round hole in the middle where only the plain blue background is visible. Seen straight on, centred on a plain flat bright blue background, nothing else in the picture",
       "data": "2026-12-29",
       "ai": true,
       "licencja": "FLUX.2 klein 4B: Apache 2.0"
@@ -16020,7 +16020,7 @@
         "public/assets/ui/rada/ring_undead.webp"
       ],
       "typ": "obręcz obrazka budynku w Radzie Osady, frakcja undead",
-      "opis": "Wycięcie tła i dopasowanie: scripts/animacje/obrecze.py.",
+      "opis": "Wycięcie tła i dopasowanie: scripts/animacje/obrecze.py. Ozdobę u góry zakrywa fragment tej samej obręczy.",
       "narzedzie": "ai-toolkit lokalnie, Pillow",
       "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
       "prompt": "gleamroot style, an ornate round medallion frame, a ring of bare thorny black branches twined around a slim band of dark tarnished gold, a few sharp thorns, no leaves, a violet amethyst in an old gold setting at the top, a small old gold lantern ornament at the bottom. The frame is a thin perfect circle with a big empty round hole, inside the hole there is only the plain green background. Symmetrical, elegant, few large clear shapes, seen straight on, centred on a plain flat bright green background, nothing else in the picture",
@@ -16037,7 +16037,7 @@
       "opis": "Wycięcie tła i dopasowanie: scripts/animacje/obrecze.py.",
       "narzedzie": "ai-toolkit lokalnie, Pillow",
       "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
-      "prompt": "gleamroot style, an ornate round medallion frame, a heavy ring of polished forged steel with bevelled edges and a dark engraved groove, four square riveted steel plates at the top, bottom, left and right, a smoky grey crystal set in the top plate. The frame is a thin perfect circle with a big empty round hole, inside the hole there is only the plain green background. Symmetrical, elegant, few large clear shapes, seen straight on, centred on a plain flat bright green background, nothing else in the picture",
+      "prompt": "gleamroot style, a delicate round wreath frame, a slender ring of polished forged steel engraved with fine interlaced knotwork, with a few tiny rivets. A thin elegant perfect circle, the band is narrow, the small ornaments are spread evenly all around the circle, no gem, nothing big at the top or at the bottom. A very big empty round hole in the middle where only the plain green background is visible. Seen straight on, centred on a plain flat bright green background, nothing else in the picture",
       "data": "2026-12-29",
       "ai": true,
       "licencja": "FLUX.2 klein 4B: Apache 2.0"
@@ -16048,10 +16048,10 @@
         "public/assets/ui/rada/ring_free.webp"
       ],
       "typ": "obręcz obrazka budynku w Radzie Osady, frakcja free",
-      "opis": "Wycięcie tła i dopasowanie: scripts/animacje/obrecze.py.",
+      "opis": "Wycięcie tła i dopasowanie: scripts/animacje/obrecze.py. Ozdobę u góry zakrywa fragment tej samej obręczy.",
       "narzedzie": "ai-toolkit lokalnie, Pillow",
       "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
-      "prompt": "gleamroot style, an ornate round medallion frame, a ring of polished brass with an inlay of burgundy red leather running around it, two crossed brass arrows behind the ring at the bottom, a dark red garnet in a brass setting at the top. The frame is a thin perfect circle with a big empty round hole, inside the hole there is only the plain green background. Symmetrical, elegant, few large clear shapes, seen straight on, centred on a plain flat bright green background, nothing else in the picture",
+      "prompt": "gleamroot style, a delicate round wreath frame, a slender ring of thin brass laurel twigs with small brass leaves, a narrow burgundy red ribbon wound around it. A thin elegant perfect circle, the band is narrow, the small ornaments are spread evenly all around the circle, no gem, nothing big at the top or at the bottom. A very big empty round hole in the middle where only the plain green background is visible. Seen straight on, centred on a plain flat bright green background, nothing else in the picture",
       "data": "2026-12-29",
       "ai": true,
       "licencja": "FLUX.2 klein 4B: Apache 2.0"
@@ -16065,7 +16065,7 @@
       "opis": "Wycięcie tła i dopasowanie: scripts/animacje/obrecze.py.",
       "narzedzie": "ai-toolkit lokalnie, Pillow",
       "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
-      "prompt": "gleamroot style, an ornate round medallion frame, a ring of pearly white silver, smooth and elegant, a small crown of clear white ice crystals rising at the top around a clear diamond, two small silver snowflakes at the left and right, white and silver only. The frame is a thin perfect circle with a big empty round hole, inside the hole there is only the plain green background. Symmetrical, elegant, few large clear shapes, seen straight on, centred on a plain flat bright green background, nothing else in the picture",
+      "prompt": "gleamroot style, a delicate round wreath frame, a slender ring of thin frosted silver twigs covered with hoarfrost, with tiny ice crystals and small delicate snowflakes, white and silver only. A thin elegant perfect circle, the band is narrow, the small ornaments are spread evenly all around the circle, no gem, nothing big at the top or at the bottom. A very big empty round hole in the middle where only the plain green background is visible. Seen straight on, centred on a plain flat bright green background, nothing else in the picture",
       "data": "2026-12-29",
       "ai": true,
       "licencja": "FLUX.2 klein 4B: Apache 2.0"
@@ -16079,7 +16079,7 @@
       "opis": "Wycięcie tła i dopasowanie: scripts/animacje/obrecze.py.",
       "narzedzie": "ai-toolkit lokalnie, Pillow",
       "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
-      "prompt": "gleamroot style, an ornate round medallion frame, a ring of bright yellow gold with a dark maroon enamel band running around it, short pointed golden sun rays around the outer edge, a golden topaz in a gold setting at the top, a small golden winged scarab at the bottom. The frame is a thin perfect circle with a big empty round hole, inside the hole there is only the plain blue background. Symmetrical, elegant, few large clear shapes, seen straight on, centred on a plain flat bright blue background, nothing else in the picture",
+      "prompt": "gleamroot style, a delicate round wreath frame, a slender ring of bright yellow gold made of small overlapping lotus petals, with a thin dark maroon enamel line running around it. A thin elegant perfect circle, the band is narrow, the small ornaments are spread evenly all around the circle, no gem, nothing big at the top or at the bottom. A very big empty round hole in the middle where only the plain blue background is visible. Seen straight on, centred on a plain flat bright blue background, nothing else in the picture",
       "data": "2026-12-29",
       "ai": true,
       "licencja": "FLUX.2 klein 4B: Apache 2.0"
@@ -16093,7 +16093,7 @@
       "opis": "Wycięcie tła i dopasowanie: scripts/animacje/obrecze.py.",
       "narzedzie": "ai-toolkit lokalnie, Pillow",
       "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
-      "prompt": "gleamroot style, an ornate round medallion frame, a ring of smooth glossy olive green beetle shell with old gold edges, two curved old gold stag beetle mandibles grow from the bottom along both sides and almost close at the top around a green peridot gem. The frame is a thin perfect circle with a big empty round hole, inside the hole there is only the plain blue background. Symmetrical, elegant, few large clear shapes, seen straight on, centred on a plain flat bright blue background, nothing else in the picture",
+      "prompt": "gleamroot style, a delicate round wreath frame, a slender ring of thin twisted olive brown roots with soft moss, tiny golden brown mushrooms and one or two tiny golden beetles. A thin elegant perfect circle, the band is narrow, the small ornaments are spread evenly all around the circle, no gem, nothing big at the top or at the bottom. A very big empty round hole in the middle where only the plain blue background is visible. Seen straight on, centred on a plain flat bright blue background, nothing else in the picture",
       "data": "2026-12-29",
       "ai": true,
       "licencja": "FLUX.2 klein 4B: Apache 2.0"
@@ -16107,7 +16107,7 @@
       "opis": "Wycięcie tła i dopasowanie: scripts/animacje/obrecze.py.",
       "narzedzie": "ai-toolkit lokalnie, Pillow",
       "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
-      "prompt": "gleamroot style, an ornate round medallion frame, a ring of smooth sea green jade with silver edges, silver wave scrolls on the left and right side, a silver scallop shell at the bottom, a few white pearls, an aquamarine gem in a silver setting at the top. The frame is a thin perfect circle with a big empty round hole, inside the hole there is only the plain blue background. Symmetrical, elegant, few large clear shapes, seen straight on, centred on a plain flat bright blue background, nothing else in the picture",
+      "prompt": "gleamroot style, a delicate round wreath frame, a slender ring of thin silver wave scrolls entwined with sea green seaweed, with tiny white pearls and very small shells. A thin elegant perfect circle, the band is narrow, the small ornaments are spread evenly all around the circle, no gem, nothing big at the top or at the bottom. A very big empty round hole in the middle where only the plain blue background is visible. Seen straight on, centred on a plain flat bright blue background, nothing else in the picture",
       "data": "2026-12-29",
       "ai": true,
       "licencja": "FLUX.2 klein 4B: Apache 2.0"
