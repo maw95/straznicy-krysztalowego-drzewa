@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Olbrzym Gradu i Cyklop rzucają wolniej, z cięższym zamachem.": "The Elder Giant and the Cyclops throw more slowly, with a heavier wind-up.",
   "Trafiony Król Burzy wygina się do tyłu i nie wyrasta mu już płaszcz.": "When hit, the Storm King bends backwards and no longer grows a cloak.",
   "Trafiona Armata Klanów podskakuje na kołach razem z przestraszoną załogą.": "When the Clans' Cannon is hit, it jolts on its wheels together with its frightened crew.",
   "Jak Lodowcowy atakuje rogami, nie przestępując z nogi na nogę.": "The Glacier Yak strikes with its horns without shifting its feet.",
