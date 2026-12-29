@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Włócznia Szakalogłowego Strażnika nie wydłuża się już podczas ataku.": "The Jackal Guard's spear no longer grows longer when he attacks.",
   "Strzały łuczników to teraz namalowane pociski, które lecą lekkim łukiem i obracają się do celu.": "The archers' arrows are now painted, fly in a low arc and turn towards the target.",
   "Elf Druid, Nimfa i Arcydruid Sędziwój rzucają pociskiem z zielonego światła i liści, który rozbłyskuje na celu.": "The Elf Druid, the Nymph and Archdruid Sendivoy throw a bolt of green light and leaves that bursts on the target.",
   "Obrażenia, trafienie i śmierć widać dopiero wtedy, gdy pocisk doleci do celu.": "The damage, the hit and the death are seen only when the shot reaches its target.",
