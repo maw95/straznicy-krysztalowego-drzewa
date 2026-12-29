@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Lamassu w ataku staje dęba, bije skrzydłami i uderza kopytami; ciało już się nie wydłuża.
 - Hydra atakuje trzema głowami po kolei: każda pochyla się do przodu w innej chwili i pod innym kątem.
 - Okno etapu Turnieju wygląda zupełnie inaczej: droga z rzymskimi numerami, karty obu bohaterów naprzeciw siebie i relikwie z własnymi obrazami.
 - Turniej ma w menu nową ikonę: złoty puchar na arenie.
