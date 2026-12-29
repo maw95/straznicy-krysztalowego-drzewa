@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Cesarska Cykada tnie przednimi nogami i nie rośnie już podczas ataku.
 - Mangusta Faraona gryzie, wyciągając szyję; łapy stoją w miejscu.
 - Lamassu uderza przednimi kopytami, nie robiąc przy tym kroków.
 - Ptak Rok atakuje, bijąc potężnymi skrzydłami.

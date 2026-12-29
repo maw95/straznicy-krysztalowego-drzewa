@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Cesarska Cykada tnie przednimi nogami i nie rośnie już podczas ataku.": "The Imperial Cicada slashes with its front legs and no longer grows while attacking.",
   "Mangusta Faraona gryzie, wyciągając szyję; łapy stoją w miejscu.": "The Pharaoh's Mongoose bites with a stretched neck; the paws stay in place.",
   "Lamassu uderza przednimi kopytami, nie robiąc przy tym kroków.": "The Lamassu strikes with the front hooves and no longer walks while attacking.",
   "Ptak Rok atakuje, bijąc potężnymi skrzydłami.": "The Roc attacks with a beat of its mighty wings.",
