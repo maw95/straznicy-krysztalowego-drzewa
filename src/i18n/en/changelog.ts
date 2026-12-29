@@ -6,7 +6,7 @@ import { register } from '../translate';
 register({
   "Trafiona Armata Klanów podskakuje i klekocze na kołach, a załoga ucieka jak dotąd.": "When hit, the Clans' Cannon jumps and clatters on its wheels, while the crew still scatters.",
   "Włócznia Szakalogłowego Strażnika nie wydłuża się już podczas ataku.": "The Jackal Guard's spear no longer grows longer when he attacks.",
-  "Strzały łuczników to teraz namalowane pociski, które lecą lekkim łukiem i obracają się do celu.": "The archers' arrows are now painted, fly in a low arc and turn towards the target.",
+  "Strzały łuczników to teraz namalowane pociski: wylatują z łuku w chwili puszczenia cięciwy, lecą lekkim łukiem i obracają się do celu.": "The archers' arrows are now painted: they leave the bow the moment the string is let go, fly in a low arc and turn towards the target.",
   "Elf Druid, Nimfa i Arcydruid Sędziwój rzucają pociskiem z zielonego światła i liści, który rozbłyskuje na celu.": "The Elf Druid, the Nymph and Archdruid Sendivoy throw a bolt of green light and leaves that bursts on the target.",
   "Obrażenia, trafienie i śmierć widać dopiero wtedy, gdy pocisk doleci do celu.": "The damage, the hit and the death are seen only when the shot reaches its target.",
   "Uścisk Korzeni ma własną animację: z pękniętej ziemi wyrastają cierniste korzenie.": "Root Grip has an animation of its own: thorny roots grow out of the cracked ground.",

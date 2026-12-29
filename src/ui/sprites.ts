@@ -74,7 +74,7 @@ export const SPRITES: Record<string, SpriteSpec> = {
   // Levels 5 and 6 (15.11): static stand-ins made by scripts/assets/figurki_statyczne.py: a standing and a lying picture, no clips yet
   // (the unit glides, its blow lands at once, a hit is a shake). The clips are on the list in docs/BACKLOG.md, section 2a.
   dawnKnight: { dir: 'jednostki/rycerz_switu', box: [70, 104] as const, speed: { trafienie: 1 } },
-  dawnHuntress: { dir: 'jednostki/lowczyni_gaju', box: [70, 100] as const, speed: {} },
+  dawnHuntress: { dir: 'jednostki/lowczyni_gaju', box: [70, 100] as const, speed: { atak: 1.3 } },
   dawnSage: { dir: 'jednostki/medrzec_gaju', box: [70, 104] as const, speed: {} },
   hordeWarlord: { dir: 'jednostki/wodz_hordy', box: [80, 104] as const, speed: {} },
   hordeCrossbow: { dir: 'jednostki/kapitan_kusznikow', box: [80, 78] as const, speed: {} },
@@ -83,7 +83,7 @@ export const SPRITES: Record<string, SpriteSpec> = {
   doomBehemoth: { dir: 'jednostki/behemot_zaglady', box: [170, 130] as const, speed: {} },
   silverFox: { dir: 'jednostki/srebrny_lis', box: [92, 70] as const, speed: {} },
   dawnOwl: { dir: 'jednostki/sowa_switu', box: [92, 92] as const, speed: { wzbicie: 2, lot: 1.25, atak: 1.5, smierc: 1.5, trafienie: 1.4 } },
-  dryadArcher: { dir: 'jednostki/driada_luczniczka', box: [70, 100] as const, speed: {} },
+  dryadArcher: { dir: 'jednostki/driada_luczniczka', box: [70, 100] as const, speed: { atak: 1.5 } },
   whiteStag: { dir: 'jednostki/bialy_jelen', box: [130, 130] as const, speed: {} },
   goblinSlinger: { dir: 'jednostki/goblin_procarz', box: [84, 76] as const, speed: {} },
   gargoyle: { dir: 'jednostki/gargulec', box: [92, 96] as const, speed: { wzbicie: 2, lot: 1.25, atak: 1.5, smierc: 1.5, trafienie: 1.4 } },

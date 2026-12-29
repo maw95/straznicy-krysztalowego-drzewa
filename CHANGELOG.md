@@ -8,7 +8,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 - Trafiona Armata Klanów podskakuje i klekocze na kołach, a załoga ucieka jak dotąd.
 - Włócznia Szakalogłowego Strażnika nie wydłuża się już podczas ataku.
-- Strzały łuczników to teraz namalowane pociski, które lecą lekkim łukiem i obracają się do celu.
+- Strzały łuczników to teraz namalowane pociski: wylatują z łuku w chwili puszczenia cięciwy, lecą lekkim łukiem i obracają się do celu.
 - Elf Druid, Nimfa i Arcydruid Sędziwój rzucają pociskiem z zielonego światła i liści, który rozbłyskuje na celu.
 - Obrażenia, trafienie i śmierć widać dopiero wtedy, gdy pocisk doleci do celu.
 - Uścisk Korzeni ma własną animację: z pękniętej ziemi wyrastają cierniste korzenie.

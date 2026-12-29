@@ -23,7 +23,7 @@ import type { ItemTargeting } from './ItemsPanel';
 import { WALK_STEP_MS, type BattleAnimations } from './useBattleAnimations';
 import { onRelease } from './impact';
 import { scaledMs } from './animSpeed';
-import { flightMs, markFlown, shotKind, type ShotKind } from './projectiles';
+import { flightMs, markFlown, muzzle, shotKind, type ShotKind } from './projectiles';
 import type { Deployment } from './useDeployment';
 
 /** The painted boards draw each hex with its own gold rim, and neighbouring rims do not always lie on
@@ -31,14 +31,16 @@ import type { Deployment } from './useDeployment';
 type XY = { x: number; y: number };
 /** How long the light of a shot stays after it has landed. */
 const SHOT_FADE_MS = 700;
-/** A shot on its way: it flies from chest to chest, nose first; an arrow rises and falls a little; magic bursts where it lands. */
+/** The chest of a unit on a cell: a shot goes to it, and comes from it when the shooter has no bow to show. */
+const chest = (c: XY): XY => ({ x: c.x, y: c.y - 26 });
+/** A shot on its way: it flies nose first; an arrow rises and falls a little; magic bursts where it lands. */
 function Shot({ kind, from, to }: { kind: ShotKind; from: XY; to: XY }) {
   const dx = to.x - from.x, dy = to.y - from.y;
   const dist = Math.hypot(dx, dy);
   const vars = { ['--px' as string]: `${dx}px`, ['--py' as string]: `${dy}px`, ['--ang' as string]: `${Math.atan2(dy, dx)}rad`, ['--fly' as string]: `${flightMs(kind, dist)}ms`,
     ['--arc' as string]: `${-Math.min(34, dist * 0.07)}px`, ['--tilt' as string]: `${(dx < 0 ? 1 : -1) * Math.min(14, dist * 0.03)}deg` } as React.CSSProperties;
   return (
-    <div className="shot" data-shot={kind} style={{ left: from.x, top: from.y - 26, ...vars }}>
+    <div className="shot" data-shot={kind} style={{ left: from.x, top: from.y, ...vars }}>
       <div className="shot-way"><div className={`projectile ${kind}`} /></div>
       {kind === 'leaf' && <span className="fx-sheet shot-burst" />}
     </div>
@@ -177,7 +179,8 @@ export function ArenaBoard(p: Props) {
     const u = b.units[unitId];
     const target = at && at.unitId === unitId ? b.units[at.targetId] : undefined;
     if (!u?.pos || !target?.pos || target === u || UNITS[u.defId].attackType !== 'ranged' || unitDistance(u, target) <= 1) return 0;
-    const shot = { key: Math.random(), kind: shotKind(u.defId), from: cellCenter(u.pos), to: cellCenter(target.pos) };
+    const to = chest(cellCenter(target.pos));
+    const shot = { key: Math.random(), kind: shotKind(u.defId), from: muzzle(u.defId, anchorOf({ head: u.pos, tail: u.tail }), to.x) ?? chest(cellCenter(u.pos)), to };
     const ms = scaledMs(flightMs(shot.kind, Math.hypot(shot.to.x - shot.from.x, shot.to.y - shot.from.y)));
     markFlown(unitId);
     setShots((x) => [...x, shot]);
@@ -587,7 +590,7 @@ export function ArenaBoard(p: Props) {
               </div>
             );
           })}
-          {strikes.filter((st) => st.ranged && !st.flown).map((st) => <Shot key={st.key} kind={shotKind(b.units[st.attacker]?.defId ?? '')} from={cellCenter(st.from)} to={cellCenter(st.to)} />)}
+          {strikes.filter((st) => st.ranged && !st.flown).map((st) => <Shot key={st.key} kind={shotKind(b.units[st.attacker]?.defId ?? '')} from={chest(cellCenter(st.from))} to={chest(cellCenter(st.to))} />)}
           {shots.map((sh) => <Shot key={sh.key} kind={sh.kind} from={sh.from} to={sh.to} />)}
           {rollPops.map((r) => (
             <div key={r.key} className="roll-pop" style={{ left: r.x, top: r.y }}>

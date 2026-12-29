@@ -6,6 +6,7 @@
 import { animClock } from './animSpeed';
 import { useEffect, useRef } from 'react';
 import { emitRelease } from './impact';
+import { releaseFrame } from './projectiles';
 import { sfx } from './sfx';
 import { drawFire, loadFire } from './dragonFire';
 import { clipCell, clipHitMs, clipMs, clipPos, loadSprites, lungeAt, releaseSpritesExcept, SPRITES, type SpriteSet } from './sprites';
@@ -199,7 +200,10 @@ class Stage {
         // Move, then turn to the target, then strike.
         this.faceTo(l, p.attack.towardX < l.endX);
         const clip = p.attack.melee && set.frames.atak_wrecz ? 'atak_wrecz' : 'atak';
-        if (set.frames[clip]) l.queue.push({ kind: 'clip', clip, reverse: false, ms: clipMs(set, clip), impact: { unit: p.key, at: clipHitMs(set, clip), done: false } });
+        // An archer's arrow leaves in the frame that lets the string go.
+        const loose = clip === 'atak' && !set.timing.atak ? releaseFrame(p.defId) : undefined;
+        const at = loose === undefined ? clipHitMs(set, clip) : (loose / (set.frames.atak - 1)) * clipMs(set, clip);
+        if (set.frames[clip]) l.queue.push({ kind: 'clip', clip, reverse: false, ms: clipMs(set, clip), impact: { unit: p.key, at, done: false } });
         else window.setTimeout(() => emitRelease(p.key), 0); // no clip: the blow lands at once
       }
       // A rebirth (Feniks Świtu): the unit rose from its ashes where it stood, with no death in between: it plays the clip instead of a hit.

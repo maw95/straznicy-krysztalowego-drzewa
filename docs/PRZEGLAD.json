@@ -4,28 +4,23 @@
    "title": "Poprawki po trzeciej rundzie uwag z 29.12",
    "items": [
     {
-     "id": "pociski-proba-2",
-     "title": "Pociski i czary z lokalnego modelu: próba",
-     "text": "Filmy z areny odtworzysz tutaj, każdy strzał najpierw w normalnym tempie, potem trzy razy wolniej. Trzy wzory na resztę: strzała, magiczny pocisk Przymierza i czar Uścisk Korzeni. Nowe jest też to, że obrażenia, trafienie i śmierć czekają, aż pocisk doleci. Po Twojej zgodzie zrobię pozostałych strzelców (bełty, kamienie, kule i beczki z prochem, harpuny, magia innych frakcji) i czary.",
+     "id": "strzala-2",
+     "title": "Strzała po poprawce",
+     "text": "Strzała jest o połowę krótsza i cieńsza, wylatuje z łuku, dokładnie w chwili puszczenia cięciwy (osobno ustawione dla każdego z 11 łuczników). Prędkość lotu bez zmian. Na filmie zbliżenie: najpierw normalne tempo, potem trzy razy wolniej.",
      "media": [
       {
        "kind": "video",
-       "src": "/.tmp/przeglad/media/pocisk-strzala.mp4",
-       "label": "Strzała: Ruda Atamanka i Wiewiórka"
+       "src": "/.tmp/przeglad/media/strzala2-kompania.mp4",
+       "label": "Ruda Atamanka i Wiewiórka"
       },
       {
        "kind": "video",
-       "src": "/.tmp/przeglad/media/pocisk-magia.mp4",
-       "label": "Magiczny pocisk: Elf Druid"
-      },
-      {
-       "kind": "video",
-       "src": "/.tmp/przeglad/media/czar-korzenie.mp4",
-       "label": "Uścisk Korzeni"
+       "src": "/.tmp/przeglad/media/strzala2-cesarstwo.mp4",
+       "label": "Książę na wielbłądzie i Łucznik Wydm"
       }
      ],
      "options": [
-      "Dobrze, rób resztę tak samo",
+      "Dobrze",
       "Są uwagi (opisz niżej)"
      ]
     }

@@ -15,6 +15,23 @@ const KIND: Record<string, ShotKind> = {
 };
 export const shotKind = (defId: string): ShotKind => KIND[defId] ?? 'orb';
 
+/**
+ * The archers' bows: the frame of the attack clip in which the arrow leaves the string, and where the hand holds the bow then
+ * (board pixels from the feet: forward, up). Read off the clips; a new attack clip needs new numbers.
+ */
+const BOW: Record<string, { frame: number; at: [forward: number, up: number] }> = {
+  centaur: { frame: 17, at: [61, 116] }, dryadArcher: { frame: 26, at: [27, 80] }, dawnHuntress: { frame: 21, at: [20, 82] }, steppeArcher: { frame: 9, at: [34, 110] },
+  skeletonArcher: { frame: 15, at: [25, 84] }, ermineHuntress: { frame: 20, at: [31, 90] }, foxCaptain: { frame: 35, at: [33, 88] }, squirrelArcher: { frame: 22, at: [33, 69] },
+  duneArcher: { frame: 16, at: [29, 83] }, camelPrince: { frame: 15, at: [22, 113] }, caravanArcher: { frame: 17, at: [21, 86] },
+};
+/** The frame of the attack clip that lets the shot go, when it is known. */
+export const releaseFrame = (defId: string): number | undefined => BOW[defId]?.frame;
+/** Where the shot starts, for a shooter whose feet are at `feet` and whose target is at `targetX`; null: from the chest. */
+export function muzzle(defId: string, feet: { x: number; y: number }, targetX: number): { x: number; y: number } | null {
+  const bow = BOW[defId];
+  return bow ? { x: feet.x + (targetX < feet.x ? -1 : 1) * bow.at[0], y: feet.y - bow.at[1] } : null;
+}
+
 /** Flight time (normal speed) over `dist` pixels of the board: a far shot flies longer, but not as long as the way would ask. */
 const PACE: Record<ShotKind, [base: number, perPx: number]> = { arrow: [150, 0.55], leaf: [220, 0.7], water: [250, 0.7], boulder: [380, 0.6], orb: [250, 0.6] };
 export const flightMs = (kind: ShotKind, dist: number): number => Math.round(PACE[kind][0] + PACE[kind][1] * dist);

@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { UNITS } from '../src/engine/data';
 import { emitRelease, onImpact, onRelease } from '../src/ui/impact';
-import { flightMs, markFlown, shotKind, takeFlown } from '../src/ui/projectiles';
+import { flightMs, markFlown, muzzle, releaseFrame, shotKind, takeFlown } from '../src/ui/projectiles';
 
 afterEach(() => void vi.useRealTimers());
 
@@ -35,5 +35,17 @@ describe('shots', () => {
   it('every shooter has a shot, and a far one flies longer', () => {
     for (const u of Object.values(UNITS)) if (u.attackType === 'ranged') expect(flightMs(shotKind(u.id), 600), u.id).toBeGreaterThan(flightMs(shotKind(u.id), 100));
     expect(shotKind('centaur')).toBe('arrow');
+  });
+
+  it('an arrow leaves from the bow, on the side of the target; every archer has a bow and the frame that lets go', () => {
+    for (const u of Object.values(UNITS)) if (u.attackType === 'ranged' && shotKind(u.id) === 'arrow') expect(releaseFrame(u.id), u.id).toBeGreaterThan(0);
+    const feet = { x: 500, y: 300 };
+    const right = muzzle('foxCaptain', feet, 900)!;
+    const left = muzzle('foxCaptain', feet, 100)!;
+    expect(right.x).toBeGreaterThan(feet.x);
+    expect(left.x).toBe(2 * feet.x - right.x);
+    expect(left.y).toBe(right.y);
+    expect(right.y).toBeLessThan(feet.y);
+    expect(muzzle('elfDruid', feet, 900)).toBeNull();
   });
 });

@@ -262,7 +262,7 @@ html[data-faction='tides'] .prim:not(.r):not(.b) { background-image: url('/asset
 .token.lunge { animation: lunge 0.42s ease-in-out; }
 @keyframes ghost-out { 0% { opacity: 1; transform: none; filter: none; } 100% { opacity: 0; transform: translateY(10px) scale(0.85); filter: grayscale(1) brightness(0.6); } }
 .ghost { animation: ghost-out 0.9s ease-in both; }
-/* A shot on the arena (ArenaBoard, Shot): .shot stands at the shooter's chest, .shot-way carries it to the target in --fly, .projectile is the thing itself,
+/* A shot on the arena (ArenaBoard, Shot): .shot stands where it leaves (the bow, else the chest), .shot-way carries it to the target in --fly, .projectile is the thing itself,
    its nose at the middle of the box and turned to the target (--ang). */
 .shot { position: absolute; width: 0; height: 0; z-index: 9; pointer-events: none; }
 .shot-way { position: absolute; animation: shot-way var(--fly) linear forwards; }
@@ -273,12 +273,14 @@ html[data-faction='tides'] .prim:not(.r):not(.b) { background-image: url('/asset
   box-shadow: 0 0 12px 4px rgba(255, 220, 120, 0.7);
 }
 .projectile.arrow {
-  width: 150px; height: 11px; margin: -5.5px 0 0 -136px; border-radius: 0; box-shadow: none; transform-origin: 136px 50%;
+  width: 74px; height: 5px; margin: -2.5px 0 0 -70px; border-radius: 0; box-shadow: none; transform-origin: 70px 50%;
   /* The arrow at the right end, a pale streak of air behind it. */
-  background: url('/assets/efekty/pocisk_strzala.webp') right center / 84px 11px no-repeat, linear-gradient(90deg, rgba(255, 244, 214, 0), rgba(255, 244, 214, 0.55)) left center / 76px 2px no-repeat;
-  filter: brightness(1.35) drop-shadow(0 5px 3px rgba(0, 0, 0, 0.5));
-  animation: shot-arc var(--fly) linear both;
+  background: url('/assets/efekty/pocisk_strzala.webp') right center / 40px 5.2px no-repeat, linear-gradient(90deg, rgba(255, 244, 214, 0), rgba(255, 244, 214, 0.5)) left center / 36px 1px no-repeat;
+  filter: brightness(1.45) drop-shadow(0 4px 2px rgba(0, 0, 0, 0.5));
+  animation: shot-arc var(--fly) linear both, shot-air 0.12s linear both;
 }
+/* The streak grows once the arrow has left the bow: it must not lie across the archer. */
+@keyframes shot-air { from { clip-path: inset(-12px 0 -12px 34px); } to { clip-path: inset(-12px 0 -12px 0); } }
 @keyframes shot-arc {
   0% { transform: translateY(0) rotate(calc(var(--ang) + var(--tilt))); }
   25% { transform: translateY(calc(var(--arc) * 0.75)) rotate(calc(var(--ang) + var(--tilt) * 0.5)); }
