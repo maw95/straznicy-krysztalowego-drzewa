@@ -256,6 +256,8 @@ export function BuildingTree({ state, s, faction, order, picture, selected, onSe
     for (const s of b.subs) parts.push(bar(laneX(s.seg), s.seg.y1, s.seg.y2, [], s.nodes.map((n) => ({ y: midY(n), x1: xc }))));
     return { key: b.key.replace(/\|/g, '+') + '-' + b.children.join('+'), d: parts.join(' '), on: [...b.parents, ...b.children].includes(selected ?? '') };
   });
+  // A gem sits where a line branches: on the bar, at the height of the line that feeds it.
+  const gems = bundles.filter((b) => hasBar(b.inn)).map((b) => ({ key: b.key, x: laneX(b.inn!), y: b.yFeed, on: [...b.parents, ...b.children].includes(selected ?? '') }));
   const label = (n: NodeId): ReactNode => {
     const have = { gold: goldOf(state, faction), res: resOf(state, faction) };
     if (n === COUNCIL) return <span className="tn-sub">stoi od początku</span>;
@@ -337,12 +339,33 @@ export function BuildingTree({ state, s, faction, order, picture, selected, onSe
         <svg width={width} height={height} style={{ position: 'absolute', inset: 0, pointerEvents: 'none', overflow: 'visible' }} aria-hidden="true">
           <defs>
             <linearGradient id="tree-line" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={width} y2="0">
-              <stop offset="0" stopColor="#F6DD8A" /><stop offset="0.5" stopColor="#C9983A" /><stop offset="1" stopColor="#8E6420" />
+              <stop offset="0" stopColor="#FFE59A" /><stop offset="0.5" stopColor="#E8B94E" /><stop offset="1" stopColor="#D9A23A" />
             </linearGradient>
+            <linearGradient id="tree-gold" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#FFF0B8" /><stop offset="0.5" stopColor="#E0AC42" /><stop offset="1" stopColor="#9A6718" />
+            </linearGradient>
+            <radialGradient id="tree-gem" cx="0.4" cy="0.35" r="0.75">
+              <stop offset="0" stopColor="#8DF5B4" /><stop offset="0.5" stopColor="#1FA45E" /><stop offset="1" stopColor="#0B4D2B" />
+            </radialGradient>
           </defs>
-          {lines.map((l) => <path key={`${l.key}-shadow`} d={l.d} fill="none" stroke="#0E0904" strokeOpacity={0.6} strokeWidth={6} strokeLinejoin="round" />)}
+          {/* A gilded rope in a dark setting: the setting, the gold, the twist of the strands, the light along the top. The chosen building's lines glow. */}
+          {lines.map((l) => <path key={`${l.key}-shadow`} d={l.d} fill="none" stroke="#000" strokeOpacity={0.35} strokeWidth={13} strokeLinejoin="round" transform="translate(0 3)" />)}
+          {lines.map((l) => <path key={`${l.key}-rim`} d={l.d} fill="none" stroke="#2B1705" strokeWidth={10.5} strokeLinejoin="round" strokeLinecap="round" />)}
           {lines.map((l) => (
-            <path key={l.key} d={l.d} data-tree-line={l.key} fill="none" stroke={l.on ? '#9EE4FF' : 'url(#tree-line)'} strokeWidth={l.on ? 3.5 : 3} strokeLinejoin="round" strokeLinecap="round" />
+            <g key={l.key} fill="none" strokeLinejoin="round">
+              {l.on && <path d={l.d} stroke="#9EE4FF" strokeOpacity={0.55} strokeWidth={15} />}
+              <path d={l.d} data-tree-line={l.key} stroke={l.on ? '#BFEFFF' : 'url(#tree-line)'} strokeWidth={7} strokeLinecap="round" />
+              <path d={l.d} stroke={l.on ? '#2F7F9E' : '#7A4A10'} strokeOpacity={0.75} strokeWidth={7} strokeDasharray="2.2 6.8" />
+              <path d={l.d} stroke="#FFF6D2" strokeOpacity={0.85} strokeWidth={1.6} transform="translate(-0.8 -1.6)" />
+            </g>
+          ))}
+          {gems.map((g) => (
+            <g key={g.key} data-tree-gem={g.key} transform={`translate(${g.x} ${g.y})`}>
+              <path d="M 0 -15 Q 3 -3 15 0 Q 3 3 0 15 Q -3 3 -15 0 Q -3 -3 0 -15 Z" fill="url(#tree-gold)" stroke="#2B1705" strokeWidth={2} strokeLinejoin="round" />
+              <circle r={7.5} fill="#2B1705" />
+              <circle r={6} fill={g.on ? '#8FE3FF' : 'url(#tree-gem)'} />
+              <ellipse cx={-1.8} cy={-2.4} rx={2.2} ry={1.4} fill="#fff" fillOpacity={0.8} />
+            </g>
           ))}
         </svg>
         {badges.map((b) => (
