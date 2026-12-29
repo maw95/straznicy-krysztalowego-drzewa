@@ -15836,7 +15836,11 @@
     {
       "id": "jednostki/smierci-lokalne",
       "pliki": [
-        "public/assets/jednostki/cyklop/smierc.webp"
+        "public/assets/jednostki/cyklop/smierc.webp",
+        "public/assets/jednostki/szronowy_paz/smierc.webp",
+        "public/assets/jednostki/szakal_straznik/smierc.webp",
+        "public/assets/jednostki/snity_muchomor/smierc.webp",
+        "public/assets/jednostki/muchomor_gwardzista/smierc.webp"
       ],
       "typ": "klipy śmierci zrobione na komputerze autora, zastępują klipy ze Scenario",
       "opis": "Ruch między postawą a pozą wyjętą z wcześniejszego klipu lub samym opisem; złożenie i rytm: scripts/animacje/lokalne.py (docs/POTOK_ANIMACJI.md).",
