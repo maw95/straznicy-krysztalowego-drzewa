@@ -15924,7 +15924,12 @@
         "public/assets/jednostki/wol_pizmowy/trafienie.webp",
         "public/assets/jednostki/zolw_skorupiak/trafienie.webp",
         "public/assets/jednostki/zubr_lesny/trafienie.webp",
-        "public/assets/jednostki/zuk_bombardier/trafienie.webp"
+        "public/assets/jednostki/zuk_bombardier/trafienie.webp",
+        "public/assets/jednostki/armata_klanow/trafienie.webp",
+        "public/assets/jednostki/slimak_pancerny/trafienie.webp",
+        "public/assets/jednostki/sefiran_plamisty/trafienie.webp",
+        "public/assets/jednostki/lamassu/trafienie.webp",
+        "public/assets/jednostki/indrik/trafienie.webp"
       ],
       "typ": "klipy trafienia zrobione na komputerze autora, zastępują klipy ze Scenario",
       "opis": "Ruch między postawą a pozą wyjętą z wcześniejszego klipu lub samym opisem; złożenie i rytm: scripts/animacje/lokalne.py (docs/POTOK_ANIMACJI.md).",
