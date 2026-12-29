@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Kostucha kosi na ukos: bierze zamach znad ramienia i prowadzi ostrze łukiem aż do ziemi.
 - Hydra z Zatopionych Ruin atakuje, stojąc w miejscu: każda z trzech głów rusza się inaczej, a sylwetka już nie rośnie.
 - Szakalogłowy Strażnik pcha włócznią poziomo, jedną ręką; w drugiej trzyma tarczę.
 - Olbrzym Gradu i Cyklop rzucają wolniej, z cięższym zamachem.

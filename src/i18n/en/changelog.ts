@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Kostucha kosi na ukos: bierze zamach znad ramienia i prowadzi ostrze łukiem aż do ziemi.": "The Reaper mows on the slant: a swing from over the shoulder, the blade in an arc down to the ground.",
   "Hydra z Zatopionych Ruin atakuje, stojąc w miejscu: każda z trzech głów rusza się inaczej, a sylwetka już nie rośnie.": "The Hydra of the Sunken Ruins attacks without walking: each of the three heads moves in its own way and the figure no longer grows.",
   "Szakalogłowy Strażnik pcha włócznią poziomo, jedną ręką; w drugiej trzyma tarczę.": "The Jackal-headed Guard thrusts his spear level with one hand; the other holds the shield.",
   "Olbrzym Gradu i Cyklop rzucają wolniej, z cięższym zamachem.": "The Hail Giant and the Cyclops throw more slowly, with a heavier wind-up.",
