@@ -277,22 +277,11 @@ def corners():
             Image.fromarray(im).save(f'{OUT}{UI}/corner_{f}_{c}.webp', quality=90, method=6)
 
 
-# The stone behind the windows: the middle colour. Letters on it are cream, so Szron and Cesarstwo are as pale as they can be (with a shadow, styles.css).
-SLATE = {'sands': '#94771C', 'frost': '#7A858F', 'undead': '#241A38'}
-
-
-def slate():
-    im = np.array(before(f'{UI}/slate_herds.jpg'))
-    h, s, v = to_hsv(im[..., :3])
-    if not OUT:  # brown instead of straw
-        Image.fromarray(from_hsv(np.full_like(h, 0.068), np.clip(s * 0.95, 0, 0.62), v * 0.92)).save(f'{UI}/slate_herds.jpg', quality=88)
-    for f, colour in SLATE.items():
-        k = (v / float(np.mean(v))) ** 0.75
-        Image.fromarray((np.clip(rgb(colour)[None, None] * k[..., None], 0, 1) * 255).astype(np.uint8)).save(f'{OUT}{UI}/slate_{f}.jpg', quality=86)
+# The stone behind the windows (ui/slate_<id>.jpg) is made by tla_okien.py.
 
 
 if __name__ == '__main__':
     todo = sys.argv[1:] or ['frames', 'ribbons', 'cloth']
     for step in todo:
-        {'crests': crests, 'swarm': swarm_crest, 'corners': corners, 'slate': slate, 'frames': frames, 'ribbons': ribbons, 'cloth': cloth}[step]()
+        {'crests': crests, 'swarm': swarm_crest, 'corners': corners, 'frames': frames, 'ribbons': ribbons, 'cloth': cloth}[step]()
         print(step)

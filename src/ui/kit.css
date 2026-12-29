@@ -127,3 +127,17 @@ button.skill-card:hover, button.skill-card:focus-visible { box-shadow: none; out
 @keyframes hex-mark-light { 50% { opacity: 0.6; } }
 @keyframes hex-mark-show { 0% { opacity: 0; } 12%, 65% { opacity: 1; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .hex-mark, .hex-mark > svg { animation: none !important; } }
+
+/* ---- Pustynne Cesarstwo: its gold is too bright for cream letters, so everything that lies on it (windows, ribbons, main buttons) has dark brown ones (29.12.2026). */
+.rib.sands .rib-text, html[data-faction='sands'] .rib.auto .rib-text { color: #2b1804; text-shadow: 0 1px 0 rgba(255, 244, 196, 0.6), 0 0 6px rgba(255, 236, 160, 0.55); }
+html[data-faction='sands'] .prim:not(.r):not(.b) { color: #2b1804; text-shadow: 0 1px 0 rgba(255, 244, 196, 0.6); }
+html[data-faction='sands'] .slate { color: #2b1804; text-shadow: none; --text: #2b1804; --muted: #4a3008; --label: #5a3206; --hi: #6b1f12; --good: #1d5220; --bad: #8a100a; }
+html[data-faction='sands'] .gi.slate { box-shadow: 0 0 0 2px #1e1204, inset 0 0 0 1px rgba(255, 226, 150, 0.45), inset 0 0 30px rgba(90, 56, 0, 0.35); }
+html[data-faction='sands'] .slate .well { background: rgba(255, 246, 214, 0.36); box-shadow: 0 0 0 1.5px #8e6214, inset 0 0 14px rgba(120, 80, 20, 0.25); }
+html[data-faction='sands'] .slate :is(.hero-name, .hero-owner, .xpbar-text, .xpbar-text span, .bk-legend, .bk-legend span, .bk-tier-line, .fancy-name, .bk-tier, .pager, .barracks-inner, .settlement-list, .settlement-garrison, .log-line:is(.round, .victory)) { color: #2b1804; text-shadow: none; }
+html[data-faction='sands'] .slate input { accent-color: #7a4a10; }
+html[data-faction='sands'] .slate .log-line.battle { color: #5a3206; }
+html[data-faction='sands'] .slate .log-line.death { color: #8a100a; }
+html[data-faction='sands'] .slate .log-line.item { color: #1d5220; }
+/* Light letters set in the components (inline), except on their own dark discs and on cards. */
+html[data-faction='sands'] .slate :is([style*='color: rgb(243, 210, 122)'], [style*='color: rgb(247, 237, 210)'], [style*='color: rgb(241, 221, 166)'], [style*='color: rgb(234, 219, 180)'], [style*='color: rgb(255, 244, 216)'], [style*='color: rgb(231, 207, 143)'], [style*='color: rgb(232, 213, 168)'], [style*='color: var(--cream)'], .sb-treasury, .sb-treasury b):not(.unit-card *, .treasure-badge *, .xpbar-level *, .prim.r) { color: #2b1804 !important; text-shadow: none !important; }

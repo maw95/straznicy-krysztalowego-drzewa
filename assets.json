@@ -7277,8 +7277,8 @@
         "public/assets/ui/cloth_menu.jpg"
       ],
       "typ": "granatowe tło paneli i tkanina głównych przycisków w menu i na ekranach bez frakcji; wersja „szkło” ma 85% krycia",
-      "opis": "Przemalowanie ui/slate.jpg i ui/cloth_g.jpg skryptem scripts/assets/slate_menu.py (PIL).",
-      "narzedzie": "scripts/assets/slate_menu.py",
+      "opis": "Przemalowanie ui/slate.jpg i ui/cloth_g.jpg. 29.12.2026 tła paneli wygładzone i powiększone do 1600x1600 (scripts/assets/tla_okien.py).",
+      "narzedzie": "scripts/assets/slate_menu.py, scripts/assets/tla_okien.py",
       "data": "2026-12-27",
       "ai": false,
       "licencja": "pochodna własnej tekstury ui/slate.jpg",
@@ -7299,8 +7299,8 @@
         "public/assets/ui/slate_tides.jpg"
       ],
       "typ": "tekstura paneli .slate w kolorach frakcji",
-      "opis": "Przemalowanie ui/slate.jpg skryptem (zmiana odcienia, nasycenia i jasności w PIL); tło paneli zmienia się z frakcją gracza przy ekranie.",
-      "narzedzie": "scripts/assets/slate_frakcji.py (PIL)",
+      "opis": "Przemalowanie ui/slate.jpg; 29.12.2026 wygładzone i powiększone do 1600x1600, Kompania burgundowa, Cesarstwo jaśniejsze i równe; tło paneli zmienia się z frakcją gracza przy ekranie.",
+      "narzedzie": "scripts/assets/tla_okien.py (OpenCV)",
       "model": "brak (bez Scenario)",
       "data": "2026-11-23",
       "ai": false,

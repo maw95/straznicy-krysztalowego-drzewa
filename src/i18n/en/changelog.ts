@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Tła okien są gładkie i ostre także na dużych ekranach. Okna Wolnej Kompanii mają burgund zamiast brązu, a Pustynne Cesarstwo ma ciemne, czytelne litery na złotych oknach, wstęgach i przyciskach.":
+    "The window backgrounds are smooth and sharp on big screens too. The windows of the Free Company are burgundy instead of brown, and the Desert Empire has dark, readable letters on its golden windows, ribbons and buttons.",
   "Złoty Smok, Czarny Smok i Feniks Świtu zieją teraz prawdziwie wyglądającym ogniem: strumień się zapala, bije w cel i gaśnie w iskrach.": "The Golden Dragon, the Black Dragon and the Dawn Phoenix now breathe fire that looks real: the jet lights up, hits the target and dies down in sparks.",
   "Goblin Procarz ma spokojniejsze kolory, pasujące do reszty Hordy, a skrzydła Ważki Łowczyni i Cesarskiej Cykady nie mają już fioletowych obwódek w locie.": "The Goblin Slinger has calmer colours that match the rest of the Horde, and the wings of the Hunter Dragonfly and the Imperial Cicada no longer have purple rims in flight.",
   "Kapitan Zgrzyt ma nowy dźwięk śmierci: słychać w nim głos, a nie pisk.": "Captain Gnash has a new death sound: you can hear a voice in it, not a squeal.",

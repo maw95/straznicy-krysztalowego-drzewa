@@ -35,9 +35,9 @@ body {
 button { font-family: inherit; }
 
 .slate { background: var(--slate-img, url('/assets/ui/slate_menu.jpg')) center / cover; }
-/* The pale stone of Cesarstwo and Szron: the cream letters get a dark edge; parchment inside has dark letters and none. */
-html:is([data-faction='sands'], [data-faction='frost']) .slate { text-shadow: 0 1px 1px rgba(24, 16, 6, 0.95), 0 0 3px rgba(24, 16, 6, 0.85), 0 0 7px rgba(24, 16, 6, 0.6); }
-html:is([data-faction='sands'], [data-faction='frost']) .slate :is(.parch, .sheet, .paper, .unit-card, input, select, textarea) { text-shadow: none; }
+/* The pale stone of Szron: the cream letters get a dark edge; parchment inside has dark letters and none (Cesarstwo has dark letters everywhere: kit.css). */
+html[data-faction='frost'] .slate { text-shadow: 0 1px 1px rgba(24, 16, 6, 0.95), 0 0 3px rgba(24, 16, 6, 0.85), 0 0 7px rgba(24, 16, 6, 0.6); }
+html[data-faction='frost'] .slate :is(.parch, .sheet, .paper, .unit-card, input, select, textarea) { text-shadow: none; }
 .parch { background: url('/assets/ui/parchment.jpg') center / cover; }
 
 .screen {
