@@ -59,6 +59,7 @@ pyta tylko o rzeczy nieodwracalne albo artystyczne (styl, nazwy, kierunek zasad)
 - **Trening portretów i ikon (29.12, `lora_zestaw2.py`, `lora_portrety.yaml`, `lora_ikony.yaml`):** 190 kart (8 także w dużym rozmiarze, start z LoRA stylu) i 205 ikon (od zera), po 2500 kroków, ok. 1 godz. każdy. Próg ustalony przed treningiem: portrety 3 z 3, ikony co najmniej 5 z 6.
   **Wynik: portrety 2 z 3, ikony 3 z 6 (2 na granicy), próg niespełniony.** Lepiej niż przed treningiem: kolory portretów bliższe grze, Minotaur ma jeden topór, medaliony wypełniają kadr i mają ramkę podobną do naszej.
   Dalej źle: Minotaur ma małpi pysk, sandały to chodaki, pięść wygląda na drewnianą, chmura nie dmucha, a kompozycja wszystkich 8 wersji jest prawie taka sama. Według umowy: portrety i ikony zostają w Scenario, koniec treningów. Najlepszy etap to ostatni (2500), pliki w `~/lokalne-wideo/modele/lora/`.
+- **Zasada autora (formularz, 29.12.2026), zastępuje „zostają w Scenario” dla portretów i ikon:** nową grafikę najpierw robimy lokalnie, najwyżej 3 próby; dopiero gdy żadna nie jest zadowalająca, bierzemy Scenario. Ikony autor uznał za w sumie dobre, niektóre portrety za udane.
 - Treningu ani prób nie uruchamiać razem z kolejką animacji (karta i RAM): `~/lokalne-wideo/trenuj.sh <plik yaml>`.
 
 ## Podjęte (4.11.2026)

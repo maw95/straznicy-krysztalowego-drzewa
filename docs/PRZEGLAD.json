@@ -1,32 +1,6 @@
 {
  "sections": [
   {
-   "title": "Poprawki po trzeciej rundzie uwag z 29.12",
-   "items": [
-    {
-     "id": "strzala-2",
-     "title": "Strzała po poprawce",
-     "text": "Strzała jest o połowę krótsza i cieńsza, wylatuje z łuku, dokładnie w chwili puszczenia cięciwy (osobno ustawione dla każdego z 11 łuczników). Prędkość lotu bez zmian. Na filmie zbliżenie: najpierw normalne tempo, potem trzy razy wolniej.",
-     "media": [
-      {
-       "kind": "video",
-       "src": "/.tmp/przeglad/media/strzala2-kompania.mp4",
-       "label": "Ruda Atamanka i Wiewiórka"
-      },
-      {
-       "kind": "video",
-       "src": "/.tmp/przeglad/media/strzala2-cesarstwo.mp4",
-       "label": "Książę na wielbłądzie i Łucznik Wydm"
-      }
-     ],
-     "options": [
-      "Dobrze",
-      "Są uwagi (opisz niżej)"
-     ]
-    }
-   ]
-  },
-  {
    "title": "Do zagrania i obejrzenia",
    "items": [
     {
@@ -45,37 +19,6 @@
      "options": [
       "Działa",
       "Nie działa (opisz niżej)"
-     ]
-    },
-    {
-     "id": "lora2-wynik",
-     "title": "Lokalny model po treningu na portretach i ikonach",
-     "text": "Próg nie został spełniony: portrety 2 z 3 (miało być 3), ikony 3 z 6 i 2 na granicy (miało być 5). Minotaur dalej ma małpi pysk, sandały to chodaki, pięść wygląda na drewnianą, a wiatr nie dmucha. Według umowy zostajemy przy Scenario i nie trenujemy więcej.",
-     "media": [
-      {
-       "kind": "img",
-       "src": "/.tmp/przeglad/media/lora2-portrety.jpg",
-       "label": "Portrety: w grze, przed treningiem, po treningu"
-      },
-      {
-       "kind": "img",
-       "src": "/.tmp/przeglad/media/lora2-ikony.jpg",
-       "label": "Ikony: w grze, przed treningiem, po treningu"
-      },
-      {
-       "kind": "img",
-       "src": "/.tmp/przeglad/media/lora2-portrety-w.jpg",
-       "label": "Portrety: wszystkie 8 wersji"
-      },
-      {
-       "kind": "img",
-       "src": "/.tmp/przeglad/media/lora2-ikony-w.jpg",
-       "label": "Ikony: wszystkie 8 wersji"
-      }
-     ],
-     "options": [
-      "Zgoda, zostają w Scenario",
-      "Są uwagi (opisz niżej)"
      ]
     }
    ]
