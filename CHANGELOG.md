@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Wyraźniejsze animacje trafienia: Koralowy Żmij i Ośmiornica Atramentowa.
 - Poprawione animacje ataku (broń nie zmienia ręki, Królowa Skorpionów kłuje ogonem): Kocur Fechmistrz, Gronostaj Dworski, Szakalogłowy Strażnik i Królowa Skorpionów.
 - Wyraźniejsze animacje trafienia: Waran Wieżowy, Indrik, Pan Zwierząt, Jak Lodowcowy, Król Burzy, Marzanna, Pani Zimy, Ogr Żelazna Pięść, Pogromca Olbrzymów, Satyr Rogogłos, Sfinks Strażnik, Sefiran Plamisty, Skolopendra Głębin, Szronowy Paź i Troll Jaskiniowy.
 - Poprawione animacje ataku (postać nie rośnie, broń nie zmienia ręki): Troll Jaskiniowy, Władca Wilkołaków, Ryś Śnieżny, Rycerz Lodowej Gwardii, Chrząszcz Goliat, Ważka Łowczyni i Olbrzym Gradu.
