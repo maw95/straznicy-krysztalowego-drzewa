@@ -43,7 +43,7 @@ pyta tylko o rzeczy nieodwracalne albo artystyczne (styl, nazwy, kierunek zasad)
   **Wynik: 2 z 4, próg niespełniony.** Po 24 próby na pozę (2000 kroków w 1024 i 768 px, 1000 kroków w 1024 px; ok. 9,5 s na obraz 1024 px). Gwardzista: obie pozy. Kot: obie, z kocią twarzą, ale zamach wyszedł raz na 24.
   Troll: zamach dobry, przy ciosie za każdym razem ślad starej broni na plecach (gorzej niż po drugim treningu). Król Trytonów: zamach ani razu, cios najwyżej na granicy (cztery zęby, tarcza przy biodrze). Mniejszy obraz tego nie naprawia.
   Plik: `~/lokalne-wideo/modele/lora/gleamroot_pozy_v2_000002000.safetensors`.
-- **Rekomendacja (czeka na autora, formularz):** pozy do animacji dalej ze Scenario (2,5 CU na jednostkę) i koniec treningów na pozach; lokalny model stylu do szkiców, Wan 2.2 dalej robi ruch.
+- **Decyzja autora (29.12.2026):** pozy do animacji dalej ze Scenario (2,5 CU na jednostkę), koniec treningów na pozach; lokalny model stylu do szkiców, Wan 2.2 dalej robi ruch.
 - Treningu ani prób nie uruchamiać razem z kolejką animacji (karta i RAM): `~/lokalne-wideo/trenuj.sh <plik yaml>`.
 
 ## Podjęte (4.11.2026)
