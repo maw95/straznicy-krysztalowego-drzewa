@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Lamassu uderza przednimi kopytami, nie robiąc przy tym kroków.": "The Lamassu strikes with the front hooves and no longer walks while attacking.",
   "Ptak Rok atakuje, bijąc potężnymi skrzydłami.": "The Roc attacks with a beat of its mighty wings.",
   "Kostucha kosi na ukos: bierze zamach znad ramienia i prowadzi ostrze łukiem aż do ziemi.": "The Reaper mows on the slant: a swing from over the shoulder, the blade in an arc down to the ground.",
   "Hydra z Zatopionych Ruin atakuje, stojąc w miejscu: każda z trzech głów rusza się inaczej, a sylwetka już nie rośnie.": "The Hydra of the Sunken Ruins attacks without walking: each of the three heads moves in its own way and the figure no longer grows.",
