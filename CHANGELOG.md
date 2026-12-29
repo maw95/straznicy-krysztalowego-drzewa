@@ -6,6 +6,8 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Okno etapu Turnieju wygląda zupełnie inaczej: droga z rzymskimi numerami, karty obu bohaterów naprzeciw siebie i relikwie z własnymi obrazami.
+- Turniej ma w menu nową ikonę: złoty puchar na arenie.
 - Ekspedycja nazywa się teraz Turniej, a wyprawa dnia to turniej dnia. Rozpoczęte wyprawy grają dalej.
 - Nowa kolejność trybów w menu: Potyczka, Kampania, Arena, Turniej, Moje mapy, Trening.
 - Muzyka z menu nie gra już w tle, gdy zaczyna się walka: zawsze słychać tylko jeden utwór.

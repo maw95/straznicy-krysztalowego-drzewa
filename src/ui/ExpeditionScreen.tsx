@@ -14,6 +14,9 @@ import { asset, Frame, Ribbon, GameButton } from './common';
 import { FactionPanel, FactionPicks, HeroPicks, SeatPart, supportsOf, UnitLook } from './setupShared';
 import { dailyDone, finishRun, readBattle, readProfile, readRun, saveRun } from './expeditionRun';
 import { StatText } from './markers';
+import { ArenaCardsContext, UnitCard } from './UnitCard';
+import { HpScaleContext } from './statScale';
+import { HP_SCALE } from '../engine/data';
 
 const heroName = (id: string) => UNITS[id]?.name ?? id;
 const factionName = (f: FactionId) => FACTION_PACKS[f].name;
@@ -95,45 +98,71 @@ export function ExpeditionScreen({ onStart, onLoad, onBack }: { onStart: (setup:
   );
 }
 
-/** The road of a run: its stages with their names, up to the boss; the ones ever cleared shine. */
-function Trail({ reached }: { reached: number }) {
+/** The road of a run: its stages with their names, up to the boss; the ones cleared shine, the one to play now glows. Nothing to click: the stages come in order. */
+function Trail({ reached, current = -1 }: { reached: number; current?: number }) {
   return (
     <ol className="exp-trail" data-expedition-trail>
-      {Array.from({ length: STAGES }, (_, i) => stageOf(i)).map((s) => (
-        <li key={s.index} className={`${s.index < reached ? 'done' : ''} ${s.boss ? 'boss' : ''}`}>
-          <i>{s.boss ? <img src={asset('ui/menu/boss.webp')} alt="" /> : s.index + 1}</i>
-          <span>{s.name}</span>
-        </li>
-      ))}
+      {Array.from({ length: STAGES }, (_, i) => stageOf(i)).map((s) => {
+        const state = s.index === current ? 'current' : s.index < reached ? 'done' : 'todo';
+        return (
+          <li key={s.index} data-stage={s.index} data-state={state} aria-current={state === 'current' ? 'step' : undefined} className={`${state} ${s.boss ? 'boss' : ''}`}>
+            <i>{s.boss ? <img src={asset('ui/menu/boss.webp')} alt="" /> : ROMAN[s.index]}</i>
+            <span>{s.name}</span>
+          </li>
+        );
+      })}
     </ol>
   );
 }
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
 
+/** The portrait of a relic in its golden ring. */
+const RelicPicture = ({ id }: { id: string }) => <img className="relic-picture" src={asset(`ikony/relikwie/${id}.webp`)} alt="" />;
+
+/** The page between the battles of a run: the road, the two heroes who meet now, and the relics held. All of it in the letters of the titles. */
 function RunPage({ run, battleKept, onFight, onAbandon, onBack }: { run: Run; battleKept: boolean; onFight: () => void; onAbandon: () => void; onBack: () => void }) {
   const stage = stageOf(run.cleared);
   const foe = opponentOf(run, stage.index);
+  const side = (hero: string, faction: FactionId) => (
+    <div className="tour-side" data-tour-hero={hero}>
+      {/* The numbers of the battle to come: the 6 on 6 arena with its own Życie. */}
+      <ArenaCardsContext.Provider value={6}>
+        <HpScaleContext.Provider value={HP_SCALE}>
+          <UnitCard unitId={hero} width={Math.round(Math.max(118, Math.min(210, window.innerWidth * 0.3, (window.innerHeight - 665) / 1.36)))} digital />
+        </HpScaleContext.Provider>
+      </ArenaCardsContext.Provider>
+      <span className="tour-faction"><img src={asset(`cards/crests/${faction}.png`)} alt="" />{factionName(faction)}</span>
+    </div>
+  );
+  /** The same relic held twice stands once, with its number. */
+  const held = [...new Set(run.relics)].map((id) => ({ relic: RELIC_BY_ID[id], times: run.relics.filter((r) => r === id).length }));
   return (
-    <div data-expedition-run>
-      <Frame crest style={{ width: 'min(1060px, 96vw)' }} innerClass="slate scroll" innerStyle={{ padding: '18px 24px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+    <div data-expedition-run className="tour">
+      <Frame crest style={{ width: 'min(1060px, 96vw)' }} innerClass="slate scroll" innerStyle={{ padding: '18px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}>
         <Ribbon style={{ width: 'min(520px, 90vw)', alignSelf: 'center' }}>{run.daily ? `Turniej dnia ${run.daily}` : 'Turniej'}</Ribbon>
-        <div style={{ display: 'flex', gap: 6, justifyContent: 'center', flexWrap: 'wrap' }}>
-          {Array.from({ length: STAGES }, (_, i) => (
-            <span key={i} data-stage={i} data-state={i < run.cleared ? 'done' : i === run.cleared ? 'current' : 'todo'} className="plate parch" style={{ width: 38, height: 38, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 17, outline: i === run.cleared ? '3px solid #9EE4FF' : undefined, opacity: i > run.cleared ? 0.55 : 1 }}>
-              {i < run.cleared ? '✓' : i + 1}
-            </span>
-          ))}
-        </div>
-        <div style={{ textAlign: 'center', fontSize: 20 }}>
+        <Trail reached={run.cleared} current={run.cleared} />
+        <div className="tour-stage">
           {`Etap ${stage.index + 1} z ${STAGES}:`} <b>{stage.name}</b>{stage.boss ? ` ${'(bitwa z bossem)'}` : ''}
         </div>
-        <div style={{ textAlign: 'center', fontSize: 16 }}>
-          {`${heroName(run.hero)} (${factionName(factionOfHero(run.hero))}) kontra ${heroName(foe.hero)} (${factionName(foe.faction)})`}
+        <div className="tour-meeting">
+          {side(run.hero, factionOfHero(run.hero))}
+          <div className="tour-versus"><img src={asset('ikony/przyciski/miecze.webp')} alt="" /><span>przeciwko</span></div>
+          {side(foe.hero, foe.faction)}
         </div>
-        <div data-expedition-relics style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 16 }}>
-          <b>{`Relikwie (${run.relics.length}):`}</b>
-          {run.relics.length === 0 ? <span style={{ color: 'var(--muted)' }}>Jeszcze żadnych: pierwsza czeka po pierwszej wygranej.</span> : run.relics.map((id, i) => <span key={i}>• <b>{RELIC_BY_ID[id].name}</b>{': '}<StatText text={RELIC_BY_ID[id].text} /></span>)}
+        <div className="tour-relics" data-expedition-relics>
+          <h3>{'Relikwie'}</h3>
+          {held.length === 0 ? <p>Jeszcze żadnych: pierwsza czeka po pierwszej wygranej.</p> : (
+            <ul>
+              {held.map(({ relic, times }) => (
+                <li key={relic.id} data-relic-held={relic.id}>
+                  <RelicPicture id={relic.id} />
+                  <div><b>{relic.name}{times > 1 ? ` ×${times}` : ''}</b><span><StatText text={relic.text} /></span></div>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
+        <div className="tour-buttons">
           <button className="btn plate parch wizard-nav" onClick={onBack}>← Do menu</button>
           <button className="btn plate parch" data-expedition-abandon style={{ padding: '6px 18px' }} onClick={onAbandon}>Porzuć turniej</button>
           <GameButton kind="main" icon="miecze" data-enter data-expedition-fight onClick={onFight}>{battleKept ? 'Wróć do bitwy' : 'Walcz'}</GameButton>
@@ -169,7 +198,7 @@ export function ExpeditionOver({ state, onStart, onMenu }: { state: GameState; o
     onStart(expeditionSetup(r));
   };
   return (
-    <div data-expedition-over={ended ? (won ? 'complete' : 'lost') : 'won'}>
+    <div className="tour" data-expedition-over={ended ? (won ? 'complete' : 'lost') : 'won'}>
       <Frame crest style={{ width: 'min(760px, 94vw)' }} innerStyle={{ padding: '22px 26px', display: 'flex', flexDirection: 'column', gap: 14 }}>
         <Ribbon style={{ width: 'min(520px, 88vw)', alignSelf: 'center' }}>{complete ? 'Turniej ukończony' : won ? `Etap ${run.cleared + 1}: zwycięstwo` : 'Koniec Turnieju'}</Ribbon>
         {ended ? (
@@ -182,9 +211,10 @@ export function ExpeditionOver({ state, onStart, onMenu }: { state: GameState; o
             <div style={{ fontSize: 18 }}>Wybierz relikwię, która zostanie z Tobą do końca turnieju:</div>
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }} data-relic-offer>
               {offer.map((r) => (
-                <button key={r.id} className="btn plate parch tile-btn" data-relic={r.id} aria-pressed={picked === r.id} onClick={() => setPicked(r.id)} style={{ flex: '1 1 200px', display: 'flex', flexDirection: 'column', gap: 4, padding: '10px 12px', textAlign: 'left', outline: picked === r.id ? '3px solid #9EE4FF' : undefined }}>
-                  <b style={{ fontSize: 19 }}>{r.name}</b>
-                  <span style={{ fontSize: 15 }}><StatText text={r.text} /></span>
+                <button key={r.id} className="btn plate parch tile-btn relic-offer" data-relic={r.id} aria-pressed={picked === r.id} onClick={() => setPicked(r.id)}>
+                  <RelicPicture id={r.id} />
+                  <b>{r.name}</b>
+                  <span><StatText text={r.text} /></span>
                 </button>
               ))}
             </div>

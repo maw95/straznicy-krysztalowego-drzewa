@@ -96,6 +96,53 @@
       "Jest dobrze",
       "Coś było mniejsze (opisz niżej)"
      ]
+    },
+    {
+     "id": "turniej-okno",
+     "title": "Turniej: okno etapu, relikwie i nowa ikona menu",
+     "text": "Etapy nie są już przyciskami, tylko drogą z numerami. Są karty obu bohaterów z napisem „przeciwko”, relikwie mają własne obrazy, a całość jest napisana czcionką Eagle Lake (poza samymi kartami). Obrazy relikwii i ikona pucharu powstały na Twoim komputerze, bez kredytów Scenario.",
+     "media": [
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/turniej-desktop.jpg",
+       "label": "Komputer"
+      },
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/turniej-telefon.jpg",
+       "label": "Telefon"
+      },
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/relikwie.jpg",
+       "label": "Relikwie z bliska"
+      },
+      {
+       "kind": "img",
+       "src": "/public/assets/ikony/menu/ekspedycja.webp",
+       "label": "Ikona w menu"
+      }
+     ],
+     "options": [
+      "Dobrze",
+      "Do poprawy (napisz co)"
+     ]
+    },
+    {
+     "id": "obraz-wzorcowy",
+     "title": "Lokalny model: obraz wzorcowy obok opisu",
+     "text": "Pomogło wyraźnie. Z samego opisu „herszt minotaurów” wychodził przypadkowy stwór (pierwszy rząd). Po pokazaniu modelowi karty postaci zostają rogi, zbroja i twarz, w nowej scenie (drugi rząd) i z boku (trzeci). Dlatego pominąłem dodatkowy trening na mniejszym zestawie. Słaby punkt: mała zmiana pozy bywa ignorowana (krab miał leżeć na grzbiecie).",
+     "media": [
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/wzorzec-obrazu.jpg",
+       "label": "Rzędy: sam opis; z wzorem; z wzorem z boku; to samo bez naszego stylu; krab"
+      }
+     ],
+     "options": [
+      "Tak robimy dalej",
+      "Mimo to zrób mniejszy trening"
+     ]
     }
    ]
   },

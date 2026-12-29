@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Okno etapu Turnieju wygląda zupełnie inaczej: droga z rzymskimi numerami, karty obu bohaterów naprzeciw siebie i relikwie z własnymi obrazami.": "The window of a Tournament stage looks entirely new: a trail with Roman numerals, the cards of both heroes face to face, and relics with pictures of their own.",
+  "Turniej ma w menu nową ikonę: złoty puchar na arenie.": "The Tournament has a new icon in the menu: a golden cup in the arena.",
   "Ekspedycja nazywa się teraz Turniej, a wyprawa dnia to turniej dnia. Rozpoczęte wyprawy grają dalej.": "The Roguelike Run is now called the Tournament, and the run of the day is the tournament of the day. Runs in progress go on.",
   "Nowa kolejność trybów w menu: Potyczka, Kampania, Arena, Turniej, Moje mapy, Trening.": "A new order of modes in the menu: Skirmish, Campaign, Arena, Tournament, My maps, Training.",
   "Muzyka z menu nie gra już w tle, gdy zaczyna się walka: zawsze słychać tylko jeden utwór.": "The menu music no longer plays on under the battle music: only one piece is heard at a time.",

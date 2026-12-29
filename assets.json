@@ -3091,11 +3091,10 @@
       "pliki": [
         "public/assets/ikony/menu/nowa_gra.webp",
         "public/assets/ikony/menu/kampania.webp",
-        "public/assets/ikony/menu/ekspedycja.webp",
         "public/assets/ikony/menu/wczytaj.webp"
       ],
       "typ": "ikony medalionowe przycisków menu głównego (Nowa gra, Kampania, Ekspedycja, Wczytaj grę)",
-      "opis": "Cztery medaliony 256 px (WebP, przycięte do koła): kryształowy miecz przed Drzewem (niebieski), mapa kampanii z pieczęcią i skrzyżowanymi mieczami (czerwony), kompas i latarnia na ścieżce do areny (zielony), otwarta księga z klepsydrą (fioletowy). Źródła 512 px poza repozytorium (Scenario).",
+      "opis": "Cztery medaliony 256 px (WebP, przycięte do koła): kryształowy miecz przed Drzewem (niebieski), mapa kampanii z pieczęcią i skrzyżowanymi mieczami (czerwony), kompas i latarnia na ścieżce do areny (zielony), otwarta księga z klepsydrą (fioletowy). Źródła 512 px poza repozytorium (Scenario). Medalion Ekspedycji zastąpiła 29.12 lokalna ikona Turnieju (ikony/menu/turniej).",
       "prompt": "Game UI icon, a single round medallion emblem centered on a transparent background. Ornate gold ring rim with subtle engraved detail, a deep <kolor> glowing enamel disc inside, <symbol>, soft warm glow. Dark-fantasy hand-painted style like Heroes of Might and Magic III, rich painterly shading, top-left lighting, bold simple silhouette readable at 64 px. No text, no shadow outside the medallion, nothing outside the circle.",
       "scenario_asset": {
         "nowa_gra": "asset_QzaFpQ6r539xYEAYdsSkYJqs",
@@ -16082,6 +16081,34 @@
       "data": "2026-12-29",
       "ai": true,
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "ikony/relikwie",
+      "pliki": [
+        "public/assets/ikony/relikwie/*.webp"
+      ],
+      "typ": "portrety sześciu relikwii Turnieju",
+      "opis": "Kryształ Many, Źródło Many, Zapasowa Księga, Skrzynia Mistrza, Torba Mędrca, Rynsztunek Wędrowca; 256 px, przezroczyste tło (scripts/assets/grafiki_lokalne.py).",
+      "narzedzie": "ComfyUI lokalnie (scripts/animacje/grafiki.py), Pillow",
+      "model": "FLUX.2 klein 4B + LoRA gleamroot_ikony_v1",
+      "prompt": "gleamroot style, <przedmiot>, a single object, seen slightly from above, centred, plain black background",
+      "data": "2026-12-29",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; własne LoRA wytrenowane na grafikach gry"
+    },
+    {
+      "id": "ikony/menu/turniej",
+      "pliki": [
+        "public/assets/ikony/menu/ekspedycja.webp"
+      ],
+      "typ": "ikona przycisku Turniej w menu głównym",
+      "opis": "Złoty puchar i skrzyżowane miecze z proporcami na tle areny; zastąpiła kompas z latarnią. Obraz wzorcowy: kampania.webp.",
+      "narzedzie": "ComfyUI lokalnie (scripts/animacje/grafiki.py), Pillow",
+      "model": "FLUX.2 klein 4B + LoRA gleamroot_ikony_v1",
+      "prompt": "gleamroot style, a round medallion icon with an ornate gold ring rim, inside the ring: a golden tournament cup in front of two crossed lances with red and blue pennants, a jousting arena behind, deep purple sky, plain black background",
+      "data": "2026-12-29",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; własne LoRA wytrenowane na grafikach gry"
     }
   ]
 }
