@@ -1283,7 +1283,7 @@ img[src*='_walls']:not(.settlement-pic) { object-fit: cover !important; border-r
 .tree-light[data-on] { opacity: 1; }
 .tree-node::before { transition: box-shadow 0.45s ease; }
 .tree-node:hover { transform: translateY(-2px); }
-.tree-node.on::before { box-shadow: 0 0 0 3px var(--tree-glow, #58DC86), 0 0 16px var(--tree-glow, #58DC86); }
+.tree-node.on::before { box-shadow: 0 0 0 2px color-mix(in srgb, var(--tree-glow, #58DC86) 70%, transparent), 0 0 30px 5px color-mix(in srgb, var(--tree-glow, #58DC86) 45%, transparent); }
 .tree-node > span { position: relative; }
 .tree-node > span:not(.tn-medal) { flex: 1; padding: 0 4px; }
 .tn-medal { flex: none; width: 112px; height: 112px; }

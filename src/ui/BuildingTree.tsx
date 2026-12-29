@@ -356,9 +356,8 @@ export function BuildingTree({ state, s, faction, order, picture, selected, onSe
           ))}
           {lines.map((l) => (
             <g key={l.key} className="tree-light" data-on={l.on || undefined} stroke={glow}>
-              <path d={l.d} strokeOpacity={0.2} strokeWidth={15} />
-              <path d={l.d} strokeOpacity={0.4} strokeWidth={10} />
-              <path d={l.d} strokeOpacity={0.85} strokeWidth={6} />
+              {/* A wide and weak light: many thin layers, so it fades towards its edge without a step. */}
+              {[38, 32, 26, 21, 16, 12, 8].map((w) => <path key={w} d={l.d} strokeOpacity={0.07} strokeWidth={w} />)}
             </g>
           ))}
           <g stroke="url(#tree-gold)" strokeWidth={3}>{lines.map((l) => <path key={l.key} d={l.d} data-tree-line={l.key} />)}</g>
