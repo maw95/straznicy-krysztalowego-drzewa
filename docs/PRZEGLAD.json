@@ -80,12 +80,12 @@
    ]
   },
   {
-   "title": "Nowe ataki 48 postaci (28.12)",
+   "title": "Nowe ataki 48 postaci, po poprawkach (29.12)",
    "items": [
     {
-     "id": "ataki-lokalne-1",
-     "title": "Młoty, topory, maczugi, miecz",
-     "text": "Ciosy z góry. Czy tempo i siła ciosu są dobre?",
+     "id": "ataki-poprawione-1",
+     "title": "Młoty, topory, maczugi",
+     "text": "Poprawione po Twoich uwagach z 28.12: postać nie rośnie w zamachu, broń trzyma cały czas ta sama ręka, zwierzęta atakują w miejscu. Film pokazuje postacie w skali z gry, na heksach areny.",
      "media": [
       {
        "kind": "link",
@@ -99,9 +99,9 @@
      ]
     },
     {
-     "id": "ataki-lokalne-2",
-     "title": "Pchnięcia, cięcia, pazury",
-     "text": "Trójząb, włócznia i rapier pchają; miecz lodowy, piła i pazury tną.",
+     "id": "ataki-poprawione-2",
+     "title": "Miecze, pchnięcia, pazury",
+     "text": "Poprawione po Twoich uwagach z 28.12: postać nie rośnie w zamachu, broń trzyma cały czas ta sama ręka, zwierzęta atakują w miejscu. Film pokazuje postacie w skali z gry, na heksach areny.",
      "media": [
       {
        "kind": "link",
@@ -115,9 +115,9 @@
      ]
     },
     {
-     "id": "ataki-lokalne-3",
-     "title": "Magowie, miotacze, golemy",
-     "text": "Goblin Szaman i Cyklop mają nowy atak z daleka, a stary z bliska.",
+     "id": "ataki-poprawione-3",
+     "title": "Cyklop, magowie, miotacze, golemy",
+     "text": "Poprawione po Twoich uwagach z 28.12: postać nie rośnie w zamachu, broń trzyma cały czas ta sama ręka, zwierzęta atakują w miejscu. Film pokazuje postacie w skali z gry, na heksach areny. Cyklop trzyma teraz głaz przez cały czas.",
      "media": [
       {
        "kind": "link",
@@ -131,13 +131,29 @@
      ]
     },
     {
-     "id": "ataki-lokalne-4",
+     "id": "ataki-poprawione-4",
      "title": "Kraby, zwierzęta, owady",
-     "text": "Szarże, szczypce, ugryzienia i ataki w locie.",
+     "text": "Poprawione po Twoich uwagach z 28.12: postać nie rośnie w zamachu, broń trzyma cały czas ta sama ręka, zwierzęta atakują w miejscu. Film pokazuje postacie w skali z gry, na heksach areny.",
      "media": [
       {
        "kind": "link",
        "src": "/.tmp/przeglad/media/ataki-4.mp4",
+       "label": "Film (12 postaci, tempo z gry)"
+      }
+     ],
+     "options": [
+      "Jest dobrze",
+      "Są uwagi (opisz niżej, która postać i co)"
+     ]
+    },
+    {
+     "id": "ataki-poprawione-5",
+     "title": "Mosiężny Pająk oraz trafienie, śmierć i chód Cyklopa",
+     "text": "Cyklop ma nowe wszystkie ruchy, bo stare pokazywały go bez głazu. Dostając cios, odchyla się do tyłu; ginąc, pada na plecy.",
+     "media": [
+      {
+       "kind": "link",
+       "src": "/.tmp/przeglad/media/ataki-5.mp4",
        "label": "Film (12 postaci, tempo z gry)"
       }
      ],
