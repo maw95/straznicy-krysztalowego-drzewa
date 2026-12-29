@@ -5,7 +5,7 @@
 // only resources missing for a new building (orange), a required building missing (grey stone), shut out for good (red).
 
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import type { FactionId, TeamId } from '../engine/data';
+import type { TeamId } from '../engine/data';
 import { buildingNames, BUILDING_PARENT, buildBlock, buildCost, buildingLevel, canPay, goldOf, resOf, type BuildingId, type Settlement } from '../engine/kingdom';
 import { mayBuildSpark, shardsOf, shardTotal } from '../engine/empire';
 import { resourcesOf, type Cost } from '../engine/economy';
@@ -18,23 +18,10 @@ import { useZoomPan } from './useZoomPan';
 
 const NODE_W = 272;
 const NODE_H = 120;
-/** Room above the first and below the last row for the horns, crowns and spikes of the rings. */
+/** Room above the first and below the last row for the leaves and thorns of the rings. */
 const STAND_OUT = 14;
 const GAP_X = 60;
 const GAP_Y = 16;
-/** The lines of a faction: the metal of its rings, the light on it and the core in its own colour (docs/frakcje/BARWY.md). */
-const ROD: Record<FactionId, { metal: string; light: string; core: string }> = {
-  dawn: { metal: '#D9A441', light: '#FFE9A8', core: '#1E8A4C' },
-  horde: { metal: '#4A4346', light: '#A79CA0', core: '#C22236' },
-  herds: { metal: '#B9803F', light: '#F0C68A', core: '#6A3B1D' },
-  undead: { metal: '#8F7A4A', light: '#D8C48C', core: '#5B2F9C' },
-  clans: { metal: '#9AA6B4', light: '#EEF4FA', core: '#4A5563' },
-  free: { metal: '#C79A48', light: '#F6DC9A', core: '#861C3E' },
-  frost: { metal: '#A9B4C2', light: '#FFFFFF', core: '#F1F5FA' },
-  sands: { metal: '#F0C22E', light: '#FFF3B0', core: '#7E1F26' },
-  swarm: { metal: '#B08E3C', light: '#EBD488', core: '#66701F' },
-  tides: { metal: '#B4C4C6', light: '#F6FFFF', core: '#14907A' },
-};
 /** Two nodes of one choice stand further apart: the "lub" badge sits in the gap. */
 const GAP_CHOICE = 30;
 const RADIUS = 14;
@@ -92,10 +79,9 @@ export function BuildingTree({ state, s, faction, order, picture, selected, onSe
   /** The button of the selected node (build, upgrade), drawn on the node itself; null when there is nothing to press. */
   action?: ReactNode;
 }) {
-  // The lines and the light of the chosen building belong to the faction whose buildings stand here.
+  // The light of the chosen building and of its lines belongs to the faction whose buildings stand here.
   const race = raceOf(state, s.land);
   const glow = FACTION_GLOW[race];
-  const rod = ROD[race];
   const extraOf = (n: NodeId) => (extras ?? []).find((e) => e.id === n);
   const parentsOf = (n: NodeId): NodeId[] => (n === COUNCIL ? [] : extraOf(n)?.parents ?? [BUILDING_PARENT[n as BuildingId] ?? COUNCIL]);
   const depthOf = (n: NodeId): number => (n === COUNCIL ? 0 : Math.max(...parentsOf(n).map(depthOf)) + 1);
@@ -355,18 +341,27 @@ export function BuildingTree({ state, s, faction, order, picture, selected, onSe
       <div className={`tree-view ${zoom > 1 ? 'zoomed' : ''}`} data-tree-view ref={view}>
       <div ref={zoomed} style={{ width: width * scale, height: height * scale, flex: 'none', margin: 'auto' }}>
       <div style={{ position: 'relative', width, height, contain: 'layout', transform: `scale(${scale})`, transformOrigin: 'top left' }}>
-        {/* A thin smooth rod: a dark edge, the metal, a core in the colour of the faction, a light along the upper side. Nothing goes across it. */}
-        <svg width={width} height={height} style={{ position: 'absolute', inset: 0, pointerEvents: 'none', overflow: 'visible' }} aria-hidden="true">
-          {[...lines.filter((l) => !l.on), ...lines.filter((l) => l.on)].map((l) => (
-            <g key={l.key} fill="none" strokeLinejoin="round">
-              {l.on && <path d={l.d} stroke={glow} strokeOpacity={0.3} strokeWidth={15} />}
-              {l.on && <path d={l.d} stroke={glow} strokeOpacity={0.85} strokeWidth={10} />}
-              <path d={l.d} data-tree-line={l.key} stroke="#1A1008" strokeOpacity={0.9} strokeWidth={7.6} />
-              <path d={l.d} stroke={rod.metal} strokeWidth={5.6} />
-              <path d={l.d} stroke={rod.light} strokeOpacity={0.8} strokeWidth={0.9} transform="translate(-1.7 -1.7)" />
-              <path d={l.d} stroke={rod.core} strokeWidth={2.4} />
+        {/* A thin golden thread with a soft shadow under it. The light of the chosen building's lines is always there and only fades in and out (CSS), so the lines keep their order. */}
+        <svg className="tree-lines" width={width} height={height} style={{ position: 'absolute', inset: 0, pointerEvents: 'none', overflow: 'visible' }} aria-hidden="true">
+          <defs>
+            <linearGradient id="tree-gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="60" y2="60" spreadMethod="reflect">
+              <stop offset="0" stopColor="#FFE9A8" />
+              <stop offset="0.5" stopColor="#D9A441" />
+              <stop offset="1" stopColor="#A8741F" />
+            </linearGradient>
+          </defs>
+          {/* Two layers, each flat inside, so lines that meet do not make a darker spot. */}
+          {[{ w: 10, o: 0.26 }, { w: 6, o: 0.62 }].map((k) => (
+            <g key={k.w} stroke="#0C0703" strokeWidth={k.w} opacity={k.o} transform="translate(1 3)">{lines.map((l) => <path key={l.key} d={l.d} />)}</g>
+          ))}
+          {lines.map((l) => (
+            <g key={l.key} className="tree-light" data-on={l.on || undefined} stroke={glow}>
+              <path d={l.d} strokeOpacity={0.2} strokeWidth={15} />
+              <path d={l.d} strokeOpacity={0.4} strokeWidth={10} />
+              <path d={l.d} strokeOpacity={0.85} strokeWidth={6} />
             </g>
           ))}
+          <g stroke="url(#tree-gold)" strokeWidth={3}>{lines.map((l) => <path key={l.key} d={l.d} data-tree-line={l.key} />)}</g>
         </svg>
         {badges.map((b) => (
           <span key={b.key} className="tree-or" data-tree-or style={{ left: b.x, top: b.y }}>lub</span>

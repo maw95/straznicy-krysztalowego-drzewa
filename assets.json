@@ -15808,7 +15808,7 @@
       "opis": "Wycięcie tła i dopasowanie: scripts/animacje/obrecze.py.",
       "narzedzie": "ai-toolkit lokalnie, Pillow",
       "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
-      "prompt": "gleamroot style, a delicate round wreath frame, a slender ring of two thin blackened iron rods twisted around each other, with small curved iron thorns and a thin crimson red leather strap wound around it here and there. A thin elegant perfect circle, the band is narrow, the small ornaments are spread evenly all around the circle, no gem, nothing big at the top or at the bottom. A very big empty round hole in the middle where only the plain green background is visible. Seen straight on, centred on a plain flat bright green background, nothing else in the picture",
+      "prompt": "gleamroot style, a delicate round wreath frame, a slender ring of crimson red lacquered iron, with small ivory fangs set evenly around the outer edge and thin brass wire wound around it. A thin elegant perfect circle, the band is narrow, the small ornaments are spread evenly all around the circle, no gem, nothing big at the top or at the bottom. A very big empty round hole in the middle where only the plain green background is visible. Seen straight on, centred on a plain flat bright green background, nothing else in the picture",
       "data": "2026-12-29",
       "ai": true,
       "licencja": "FLUX.2 klein 4B: Apache 2.0"
@@ -15833,7 +15833,7 @@
         "public/assets/ui/rada/ring_undead.webp"
       ],
       "typ": "obręcz obrazka budynku w Radzie Osady, frakcja undead",
-      "opis": "Wycięcie tła i dopasowanie: scripts/animacje/obrecze.py. Ozdobę u góry zakrywa fragment tej samej obręczy.",
+      "opis": "Wycięcie tła i dopasowanie: scripts/animacje/obrecze.py. Ozdobę u góry zakrywa fragment tej samej obręczy. Latarnia u dołu usunięta tak samo.",
       "narzedzie": "ai-toolkit lokalnie, Pillow",
       "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
       "prompt": "gleamroot style, an ornate round medallion frame, a ring of bare thorny black branches twined around a slim band of dark tarnished gold, a few sharp thorns, no leaves, a violet amethyst in an old gold setting at the top, a small old gold lantern ornament at the bottom. The frame is a thin perfect circle with a big empty round hole, inside the hole there is only the plain green background. Symmetrical, elegant, few large clear shapes, seen straight on, centred on a plain flat bright green background, nothing else in the picture",
@@ -15847,7 +15847,7 @@
         "public/assets/ui/rada/ring_clans.webp"
       ],
       "typ": "obręcz obrazka budynku w Radzie Osady, frakcja clans",
-      "opis": "Wycięcie tła i dopasowanie: scripts/animacje/obrecze.py.",
+      "opis": "Wycięcie tła i dopasowanie: scripts/animacje/obrecze.py. Pasmo ściśnięte do 62% grubości.",
       "narzedzie": "ai-toolkit lokalnie, Pillow",
       "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
       "prompt": "gleamroot style, a delicate round wreath frame, a slender ring of polished forged steel engraved with fine interlaced knotwork, with a few tiny rivets. A thin elegant perfect circle, the band is narrow, the small ornaments are spread evenly all around the circle, no gem, nothing big at the top or at the bottom. A very big empty round hole in the middle where only the plain green background is visible. Seen straight on, centred on a plain flat bright green background, nothing else in the picture",

@@ -1278,6 +1278,10 @@ img[src*='_walls']:not(.settlement-pic) { object-fit: cover !important; border-r
 /* A node of the tree: a painted medallion (the building in a golden ring, the state badge on it) over a framed card. The card's colour says what can be done. */
 .tree-node { --tn-top: #F3E6C4; --tn-bottom: #D9C592; --tn-disc: #3E6B4C; position: absolute; display: flex; gap: 2px; align-items: center; padding: 0 8px 0 0; border: 0; background: none; color: #3A2508; font: inherit; cursor: pointer; transition: transform 0.12s; box-sizing: border-box; }
 .tree-node::before { content: ''; position: absolute; left: 52px; right: 0; top: 4px; bottom: 4px; box-sizing: border-box; border: 14px solid transparent; border-image: url('/assets/ui/rada/panel.webp') 48 / 14px stretch; background: linear-gradient(var(--tn-top), var(--tn-bottom)) border-box, var(--tn-bottom); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6); }
+.tree-lines { fill: none; stroke-linejoin: round; }
+.tree-light { opacity: 0; transition: opacity 0.45s ease; }
+.tree-light[data-on] { opacity: 1; }
+.tree-node::before { transition: box-shadow 0.45s ease; }
 .tree-node:hover { transform: translateY(-2px); }
 .tree-node.on::before { box-shadow: 0 0 0 3px var(--tree-glow, #58DC86), 0 0 16px var(--tree-glow, #58DC86); }
 .tree-node > span { position: relative; }
@@ -1285,7 +1289,7 @@ img[src*='_walls']:not(.settlement-pic) { object-fit: cover !important; border-r
 .tn-medal { flex: none; width: 112px; height: 112px; }
 .tn-medal img { position: absolute; }
 .tn-pic { left: 12%; top: 12%; width: 76%; height: 76%; box-sizing: border-box; padding: 4px; border-radius: 50% !important; object-fit: cover; background: radial-gradient(circle at 50% 35%, var(--tn-disc), #142A1F); }
-/* The picture of a ring is 1.5 times the medallion: horns, crowns and rays stand out of the circle. */
+/* The picture of a ring is 1.5 times the medallion: leaves and thorns stand out of the circle. */
 .tn-medal .tn-ring { left: -25%; top: -25%; width: 150%; height: 150%; max-width: none; pointer-events: none; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.6)); }
 .tn-badge { right: -4px; bottom: -2px; width: 44px; height: 44px; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.85)); }
 .tn-sub { font-size: 15px; line-height: 1.15; color: #6B4A22; }

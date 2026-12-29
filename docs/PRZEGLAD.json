@@ -4,43 +4,6 @@
    "title": "Poprawki po Twoich uwagach z 29.12",
    "items": [
     {
-     "id": "rada-linie",
-     "title": "Rada Osady: jakie linie między budynkami?",
-     "text": "Sześć propozycji na tle osad Przymierza, Hordy i Szronu. Polecam A na co dzień, a B tylko dla linii wybranego budynku. W grze są na razie poprzednie linie.",
-     "media": [
-      {
-       "kind": "img",
-       "src": "/.tmp/przeglad/media/rada7-linie.png",
-       "label": "Linie A–F"
-      }
-     ],
-     "options": [
-      "A, a wybrany budynek jak B",
-      "A, cienka złota nić",
-      "B, świetlista nić w barwie frakcji",
-      "C, podwójna złota linia",
-      "D, ścieżka z kropek",
-      "E, jasna kreska z cieniem",
-      "F, splot z obręczy"
-     ]
-    },
-    {
-     "id": "rada-obrecze",
-     "title": "Rada Osady: smukłe obręcze dziesięciu frakcji",
-     "text": "Bez klejnotów i dużych ozdób. Tło i obrazki budynków w podglądzie są zastępcze.",
-     "media": [
-      {
-       "kind": "img",
-       "src": "/.tmp/przeglad/media/rada7-obrecze.png",
-       "label": "Wszystkie frakcje"
-      }
-     ],
-     "options": [
-      "Jest dobrze",
-      "Są uwagi (opisz niżej, która postać i co)"
-     ]
-    },
-    {
      "id": "nowe-postawy",
      "title": "Nowe postacie: Hydra, Goblin Szaman, Upiorna Łuczniczka",
      "text": "Hydra jak na portrecie, Szaman z tego samego plemienia co Procarz, Łuczniczka z opuszczonym łukiem. Kolejno: chód, atak, trafienie, śmierć. Żuk Gwardzista jeszcze w pracy.",

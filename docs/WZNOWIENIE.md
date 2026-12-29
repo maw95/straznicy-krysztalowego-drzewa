@@ -1,7 +1,7 @@
 # AKTUALNIE (29.12.2026, popołudnie): poprawki po uwagach autora w większości w grze; niewypchnięte
 **Działa w tle:** `skd-comfy` i `skd-kolejka` (powtórki słabszych klipów, lista w BACKLOG 121f „Zostało”). Gdy skończą, zatrzymać obie usługi: wtedy sam ruszy `skd-treningi` innej sesji (3–4 godz.); nie włączać wtedy `skd-comfy`.
 **Narzędzia (`.tmp/lokalne-wideo/`):** `w_klip.py` i `w_calosc.py` (podgląd), `take` → `paczka.py` (commit); nowa postawa: `zloz_nowa.py <id>` → `nowa_ark.py` → `wstaw_nowa.py`.
-**Czeka na autora:** formularz (`make przeglad`): wariant linii w Radzie Osady i nowe filmy.
+**Czeka na autora:** formularz (`make przeglad`): nowe filmy.
 
 # WCZEŚNIEJ (29.12.2026, rano): nowe ataki, trafienia i śmierci w grze; niewypchnięte
 Nic nie działa w tle (`skd-kolejka` i `skd-comfy` zatrzymane). W grze są: 83 poprawione klipy ataków, wszystkie ruchy Cyklopa, 46 ataków z listy autora, 4 śmierci, 112 trafień. Testy przechodzą, wydane 0 CU.
