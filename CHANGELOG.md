@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Nowa, płynna animacja ataku: Strzyga.
 - Nowe animacje śmierci (postać powoli upada, zamiast od razu leżeć): Szronowy Paź, Szakalogłowy Strażnik, Śniący Muchomor i Muchomor Gwardzista.
 - Nowe, płynne animacje ataku (szybki cios i spokojny powrót), kolejne postacie: Szkielet Łucznik, Skolopendra Głębin, Jarl Szronu, Krokodyl Oazowy, Ślimak Pancerny, Śniący Muchomor, Gronostaj Dworski, Kostucha, Pszczoła Królowa, Nawiedzona Zbroja, Strach Polny, Ryś Śnieżny, Mrówka Wojowniczka, Kamienny Strażnik Grobowca, Jak Lodowcowy, Chochlik Szronu, Zjawa Pokutnika, Muchomor Gwardzista i Olbrzym Gradu.
 - Nowe, płynne animacje ataku (szybki cios i spokojny powrót), dalsze postacie: Skorpion Piaskowy, Chrząszcz Goliat, Szakalogłowy Strażnik, Mangusta Faraona, Szkielet Halabardnik, Ptak Rok, Grzybowy Wróżbita, Wielbłądzi Książę, Beduin Nomada, Tancerka Fata Morgany, Stary Gradowy, Żuk Gwardzista, Wij Podziemny, Rycerz Lodowej Gwardii, Ważka Łowczyni, Świetlik i Królowa Skorpionów.
