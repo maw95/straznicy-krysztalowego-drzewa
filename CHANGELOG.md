@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Hydra ma nową postać, podobną do tej z karty, i nowe animacje.
 - Wyraźniejsze animacje trafienia: Koralowy Żmij i Ośmiornica Atramentowa.
 - Poprawione animacje ataku (broń nie zmienia ręki, Królowa Skorpionów kłuje ogonem): Kocur Fechmistrz, Gronostaj Dworski, Szakalogłowy Strażnik i Królowa Skorpionów.
 - Wyraźniejsze animacje trafienia: Waran Wieżowy, Indrik, Pan Zwierząt, Jak Lodowcowy, Król Burzy, Marzanna, Pani Zimy, Ogr Żelazna Pięść, Pogromca Olbrzymów, Satyr Rogogłos, Sfinks Strażnik, Sefiran Plamisty, Skolopendra Głębin, Szronowy Paź i Troll Jaskiniowy.
