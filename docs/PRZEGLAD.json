@@ -1,6 +1,48 @@
 {
  "sections": [
   {
+   "title": "Poprawki po trzeciej rundzie uwag z 29.12",
+   "items": [
+    {
+     "id": "ataki-runda-3",
+     "title": "Poprawione ataki 10 postaci",
+     "text": "Film 1: Hydra (stoi, każda głowa rusza się inaczej), Kostucha (kosi na ukos), Szakalogłowy (poziome pchnięcie jedną ręką), Cykada (nie rośnie, tnie przednimi nogami), Olbrzym Gradu i Cyklop (wolniej). Film 2: Rok (bije skrzydłami), Lamassu, Mangusta i Jak (bez kroków).",
+     "media": [
+      {
+       "kind": "link",
+       "src": "/.tmp/przeglad/media/runda3-ataki-1.mp4",
+       "label": "Film 1"
+      },
+      {
+       "kind": "link",
+       "src": "/.tmp/przeglad/media/runda3-ataki-2.mp4",
+       "label": "Film 2"
+      }
+     ],
+     "options": [
+      "Jest dobrze",
+      "Są uwagi (opisz niżej, która postać i co)"
+     ]
+    },
+    {
+     "id": "trafienia-runda-3",
+     "title": "Trafienia Armaty i Króla Burzy",
+     "text": "Armata podskakuje razem z załogą. Król Burzy wygina własną chmurę, bez płaszcza na plecach.",
+     "media": [
+      {
+       "kind": "link",
+       "src": "/.tmp/przeglad/media/runda3-trafienia.mp4",
+       "label": "Film"
+      }
+     ],
+     "options": [
+      "Jest dobrze",
+      "Są uwagi (opisz niżej, która postać i co)"
+     ]
+    }
+   ]
+  },
+  {
    "title": "Do zagrania i obejrzenia",
    "items": [
     {
