@@ -1,11 +1,16 @@
-# AKTUALNIE (28.12.2026, noc): trafienia w nowym tempie, narzędzia do nowych klipów gotowe; kolejka czeka na koniec treningu; niewypchnięte
+# AKTUALNIE (29.12.2026, rano): nowe ataki, trafienia i śmierci w grze; niewypchnięte
+Nic nie działa w tle (`skd-kolejka` i `skd-comfy` zatrzymane). W grze są: 83 poprawione klipy ataków, wszystkie ruchy Cyklopa, 46 ataków z listy autora, 4 śmierci, 112 trafień. Testy przechodzą, wydane 0 CU.
+**Czeka na autora:** ocena filmów w formularzu (`make przeglad`): `ataki-poprawione-*`, `ataki-lista-*`, `smierci-1`, `trafienia-*`. Poprawki po uwagach: nowe ziarno w `.tmp/lokalne-wideo/<id>_atak/opis.json` (lub `_traf`), uruchomić obie usługi (`docs/POTOK_ANIMACJI.md`), spakować `paczka.py`.
+**Zostało:** lista w BACKLOG 121e. Trening póz się nie udał (2 z 4 postaci), więc nowe pozy tylko ze Scenario, za zgodą autora. W prawdziwej bitwie sprawdzona jedna walka (pustynia przeciw Hordzie), reszta w podglądzie.
+
+# WCZEŚNIEJ (28.12.2026, noc): trafienia w nowym tempie, narzędzia do nowych klipów gotowe; kolejka czeka na koniec treningu; niewypchnięte
 - **Trafienia:** `scripts/animacje/trafienia.py` nadał 203 postaciom rytm szarpnięcie 110 ms → zatrzymanie 70 ms → powrót 430 ms (tylko `timing.trafienie` w `anim.json`, arkusze bez zmian). 107 klipów ma zły rysunek (lista: uruchomić skrypt bez `--write`).
 - **Nowe klipy trafień, 0 CU:** `lokalne.py hit <id>` bierze pozę odchylenia ze starego klipu, `--words` robi klip z samego opisu (72 postacie, u których stara poza pochyla się do przodu: `.tmp/lokalne-wideo/traf_slowa.txt`). Przygotowane w `<id>_traf/`, ale wstrzymane: kolejka weźmie je po zmianie `opis.czeka` na `opis.json`. Najpierw pilotaż na 6 postaciach, po atakach.
 - Postacie z listy autora (21.12) mają pierwszeństwo: Kuna, Żbiczka, Zajęczyca, Sroka, Wiewiórka, Tchórz, Ropuch, Bóbr, Kocur, Waran, Król Kurhanu.
 - `film.py` pokazuje postacie w skali z gry, na heksach areny; `film.py out.mp4 id:trafienie` pokazuje inny klip niż atak.
 - Commity: `.tmp/lokalne-wideo/zatwierdz.py` (nie zabiera cudzych linii z CHANGELOG, gdy równolegle pracuje inna sesja).
 
-# AKTUALNIE (28.12.2026): poprawki ataków po uwagach autora: pozy gotowe, 83 klipy czekają na wolną kartę; niewypchnięte
+# WCZEŚNIEJ (28.12.2026): poprawki ataków po uwagach autora: pozy gotowe, 83 klipy czekają na wolną kartę; niewypchnięte
 **Trening póz skończony 29.12 o 0:27, próg niespełniony (2 z 4 postaci): pozy ze Scenario, bez zgody autora żadnych CU.** Kolejka ruszyła 29.12 o 0:36 (82 klipy ataków), potem próba trafień na 6 postaciach (`<id>_traf`, `opis.czeka` → `opis.json`), dalej reszta z `traf.txt`. Potem: usunąć `.tmp/lokalne-wideo/STOP`, uruchomić `skd-comfy` i `skd-kolejka` (ok. 70 min), obejrzeć arkusze, `pack`, testy, commit, nowy film. Pozy i opisy ruchów są w `.tmp/lokalne-wideo/<id>/`, pierwsza wersja w `<id>/r1`; skale póz: `przyjmij.py`, `skale.json`.
 Poprawiane: rośnięcie w zamachu (14 postaci), zamiana rąk (11: Szczurołak, Kocur, Kaczka, Rekinołak, Tchórz, Procarz, golemy, Krabolud, Homar, Rosomak), zwierzęta atakujące w miejscu (5), Świstak rzuca beczką, Cyklop stale trzyma głaz (`cyclops`, `cyclops_wrecz`, `cyclops_trafiony`, `cyclops_smierc`, `cyclops_chod`: także nowe `stoi` i `martwy`). Szczypiec bez zmian: jedne wielkie szczypce ma też na portrecie. Sposób pracy: `docs/POTOK_ANIMACJI.md`. Harpia ma stary atak.
 

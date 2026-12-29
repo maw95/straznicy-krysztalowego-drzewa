@@ -174,6 +174,208 @@
    ]
   },
   {
+   "title": "Nowe ataki i śmierci postaci z Twojej listy (29.12)",
+   "items": [
+    {
+     "id": "ataki-lista-1",
+     "title": "Dzicy i część Umarłych",
+     "text": "Postacie z Twojej listy animacji do poprawy. Pozy zamachu i ciosu pochodzą ze starych klipów, a ruch między nimi jest nowy: szybki cios i spokojny powrót zamiast ruchu puszczonego od tyłu. Skala i tempo jak w grze.",
+     "media": [
+      {
+       "kind": "link",
+       "src": "/.tmp/przeglad/media/ataki-6.mp4",
+       "label": "Film (12 postaci)"
+      }
+     ],
+     "options": [
+      "Jest dobrze",
+      "Są uwagi (opisz niżej, która postać i co)"
+     ]
+    },
+    {
+     "id": "ataki-lista-2",
+     "title": "Umarli i Szron",
+     "text": "Postacie z Twojej listy animacji do poprawy. Pozy zamachu i ciosu pochodzą ze starych klipów, a ruch między nimi jest nowy: szybki cios i spokojny powrót zamiast ruchu puszczonego od tyłu. Skala i tempo jak w grze.",
+     "media": [
+      {
+       "kind": "link",
+       "src": "/.tmp/przeglad/media/ataki-7.mp4",
+       "label": "Film (12 postaci)"
+      }
+     ],
+     "options": [
+      "Jest dobrze",
+      "Są uwagi (opisz niżej, która postać i co)"
+     ]
+    },
+    {
+     "id": "ataki-lista-3",
+     "title": "Olbrzym Gradu, pustynia, Śniący Muchomor",
+     "text": "Postacie z Twojej listy animacji do poprawy. Pozy zamachu i ciosu pochodzą ze starych klipów, a ruch między nimi jest nowy: szybki cios i spokojny powrót zamiast ruchu puszczonego od tyłu. Skala i tempo jak w grze. Olbrzym po rzucie wraca z pustą dłonią, nowa kula pojawia się na końcu.",
+     "media": [
+      {
+       "kind": "link",
+       "src": "/.tmp/przeglad/media/ataki-8.mp4",
+       "label": "Film (12 postaci)"
+      }
+     ],
+     "options": [
+      "Jest dobrze",
+      "Są uwagi (opisz niżej, która postać i co)"
+     ]
+    },
+    {
+     "id": "ataki-lista-4",
+     "title": "Rój i grzyby",
+     "text": "Postacie z Twojej listy animacji do poprawy. Pozy zamachu i ciosu pochodzą ze starych klipów, a ruch między nimi jest nowy: szybki cios i spokojny powrót zamiast ruchu puszczonego od tyłu. Skala i tempo jak w grze.",
+     "media": [
+      {
+       "kind": "link",
+       "src": "/.tmp/przeglad/media/ataki-9.mp4",
+       "label": "Film (10 postaci)"
+      }
+     ],
+     "options": [
+      "Jest dobrze",
+      "Są uwagi (opisz niżej, która postać i co)"
+     ]
+    },
+    {
+     "id": "smierci-1",
+     "title": "Cztery śmierci",
+     "text": "Szronowy Paź, Szakalogłowy Strażnik, Śniący Muchomor i Muchomor Gwardzista powoli upadają, zamiast od razu leżeć.",
+     "media": [
+      {
+       "kind": "link",
+       "src": "/.tmp/przeglad/media/smierci-1.mp4",
+       "label": "Film (4 postacie)"
+      }
+     ],
+     "options": [
+      "Jest dobrze",
+      "Są uwagi (opisz niżej, która postać i co)"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Nowe trafienia 112 postaci (29.12)",
+   "items": [
+    {
+     "id": "trafienia-1",
+     "title": "Trafienia, część 1 z 7 (zaczyna się od Twojej listy)",
+     "text": "Trafienie to teraz szybkie szarpnięcie do tyłu i spokojny powrót do postawy. Skala i tempo jak w grze.",
+     "media": [
+      {
+       "kind": "link",
+       "src": "/.tmp/przeglad/media/trafienia-2.mp4",
+       "label": "Film (16 postaci)"
+      }
+     ],
+     "options": [
+      "Jest dobrze",
+      "Są uwagi (opisz niżej, która postać i co)"
+     ]
+    },
+    {
+     "id": "trafienia-2",
+     "title": "Trafienia, część 2 z 7",
+     "text": "Trafienie to teraz szybkie szarpnięcie do tyłu i spokojny powrót do postawy. Skala i tempo jak w grze.",
+     "media": [
+      {
+       "kind": "link",
+       "src": "/.tmp/przeglad/media/trafienia-3.mp4",
+       "label": "Film (16 postaci)"
+      }
+     ],
+     "options": [
+      "Jest dobrze",
+      "Są uwagi (opisz niżej, która postać i co)"
+     ]
+    },
+    {
+     "id": "trafienia-3",
+     "title": "Trafienia, część 3 z 7",
+     "text": "Trafienie to teraz szybkie szarpnięcie do tyłu i spokojny powrót do postawy. Skala i tempo jak w grze.",
+     "media": [
+      {
+       "kind": "link",
+       "src": "/.tmp/przeglad/media/trafienia-4.mp4",
+       "label": "Film (16 postaci)"
+      }
+     ],
+     "options": [
+      "Jest dobrze",
+      "Są uwagi (opisz niżej, która postać i co)"
+     ]
+    },
+    {
+     "id": "trafienia-4",
+     "title": "Trafienia, część 4 z 7",
+     "text": "Trafienie to teraz szybkie szarpnięcie do tyłu i spokojny powrót do postawy. Skala i tempo jak w grze.",
+     "media": [
+      {
+       "kind": "link",
+       "src": "/.tmp/przeglad/media/trafienia-5.mp4",
+       "label": "Film (16 postaci)"
+      }
+     ],
+     "options": [
+      "Jest dobrze",
+      "Są uwagi (opisz niżej, która postać i co)"
+     ]
+    },
+    {
+     "id": "trafienia-5",
+     "title": "Trafienia, część 5 z 7",
+     "text": "Trafienie to teraz szybkie szarpnięcie do tyłu i spokojny powrót do postawy. Skala i tempo jak w grze.",
+     "media": [
+      {
+       "kind": "link",
+       "src": "/.tmp/przeglad/media/trafienia-6.mp4",
+       "label": "Film (16 postaci)"
+      }
+     ],
+     "options": [
+      "Jest dobrze",
+      "Są uwagi (opisz niżej, która postać i co)"
+     ]
+    },
+    {
+     "id": "trafienia-6",
+     "title": "Trafienia, część 6 z 7",
+     "text": "Trafienie to teraz szybkie szarpnięcie do tyłu i spokojny powrót do postawy. Skala i tempo jak w grze. Pancerny Ślimak rusza się tylko lekko: przy mocniejszym ruchu muszla zmieniała kształt.",
+     "media": [
+      {
+       "kind": "link",
+       "src": "/.tmp/przeglad/media/trafienia-7.mp4",
+       "label": "Film (16 postaci)"
+      }
+     ],
+     "options": [
+      "Jest dobrze",
+      "Są uwagi (opisz niżej, która postać i co)"
+     ]
+    },
+    {
+     "id": "trafienia-7",
+     "title": "Trafienia, część 7 z 7",
+     "text": "Trafienie to teraz szybkie szarpnięcie do tyłu i spokojny powrót do postawy. Skala i tempo jak w grze.",
+     "media": [
+      {
+       "kind": "link",
+       "src": "/.tmp/przeglad/media/trafienia-8.mp4",
+       "label": "Film (16 postaci)"
+      }
+     ],
+     "options": [
+      "Jest dobrze",
+      "Są uwagi (opisz niżej, która postać i co)"
+     ]
+    }
+   ]
+  },
+  {
    "title": "Nowe w 3.14.0 (26.12)",
    "items": [
     {
