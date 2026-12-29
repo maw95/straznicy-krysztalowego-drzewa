@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Wolniejsze trafienia: Indrik i Jak Lodowcowy.": "Slower hit reactions: the Indrik and the Glacier Yak.",
   "Wyraźniejsze animacje trafienia: Krabolud Tarczownik i Ślimak Pancerny.": "Clearer hit animations: Crabfolk Shieldbearer and Armoured Snail.",
   "Nowe animacje wzbicia się do lotu: Ważka Łowczyni i Cesarska Cykada.": "New take-off animations: Hunter Dragonfly and Imperial Cicada.",
   "Jednostka, która żyje także wtedy, gdy stoi (ruszają się chmury i błyskawice): Król Burzy.": "A unit that moves even while it stands (its clouds and lightning): Storm King.",

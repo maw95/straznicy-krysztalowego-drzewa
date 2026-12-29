@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Wolniejsze trafienia: Indrik i Jak Lodowcowy.
 - Wyraźniejsze animacje trafienia: Krabolud Tarczownik i Ślimak Pancerny.
 - Nowe animacje wzbicia się do lotu: Ważka Łowczyni i Cesarska Cykada.
 - Jednostka, która żyje także wtedy, gdy stoi (ruszają się chmury i błyskawice): Król Burzy.
