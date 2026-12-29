@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Poprawione animacje ataku: Hydra z Zatopionych Ruin, Cesarska Cykada, Kostucha i Ptak Rok.
 - Lot w takim samym rozmiarze jak na ziemi: Ważka Łowczyni.
 - Błyskawice przebiegają przez chmury całego ciała, gdy jednostka stoi: Król Burzy.
 - Nowy lot: pełny rozmiar i mocne uderzenia skrzydeł: Ważka Łowczyni i Cesarska Cykada.
