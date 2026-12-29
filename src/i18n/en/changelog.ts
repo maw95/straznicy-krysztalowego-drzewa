@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Ekspedycja nazywa się teraz Turniej, a wyprawa dnia to turniej dnia. Rozpoczęte wyprawy grają dalej.": "The Roguelike Run is now called the Tournament, and the run of the day is the tournament of the day. Runs in progress go on.",
+  "Nowa kolejność trybów w menu: Potyczka, Kampania, Arena, Turniej, Moje mapy, Trening.": "A new order of modes in the menu: Skirmish, Campaign, Arena, Tournament, My maps, Training.",
   "Muzyka z menu nie gra już w tle, gdy zaczyna się walka: zawsze słychać tylko jeden utwór.": "The menu music no longer plays on under the battle music: only one piece is heard at a time.",
   "Trafiona Armata Klanów podskakuje i klekocze na kołach, a załoga ucieka jak dotąd.": "When hit, the Clans' Cannon jumps and clatters on its wheels, while the crew still scatters.",
   "Włócznia Szakalogłowego Strażnika nie wydłuża się już podczas ataku.": "The Jackal Guard's spear no longer grows longer when he attacks.",

@@ -138,7 +138,7 @@ function describe(save: SaveFile): string {
     const heroes = save.setup.seats.map((x) => x.name).join(', ');
     const campaign = scenarioOf(save.setup);
     if (campaign) return `Kampania: ${campaign.scenario.title} · runda ${s.round}`;
-    if (save.setup.expedition) return `Ekspedycja: etap ${save.setup.expedition.stage + 1} · runda ${s.round} · ${heroes}`;
+    if (save.setup.expedition) return `Turniej: etap ${save.setup.expedition.stage + 1} · runda ${s.round} · ${heroes}`;
     const mode = save.setup.mode === 'coop' ? 'Kooperacja' : save.setup.mode === 'arena' ? 'Arena' : save.setup.rules?.ruleset === 'digital' ? 'Potyczka' : 'Rywalizacja';
     return `${mode} · runda ${s.round} · ${heroes}`;
   } catch {

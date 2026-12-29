@@ -1214,7 +1214,7 @@ export function App() {
         <LeaveDialog
           open={showLeave}
           canSave={(!isOnline || isOnlineOwner) && !game.setup.expedition}
-          note={game.setup.expedition && game.phase !== 'over' ? (game.setup.expedition.daily ? 'Wyjście z wyprawy dnia kończy ją: liczą się etapy przebyte do tej pory.' : 'Bitwa Ekspedycji zapisuje się sama: wrócisz do niej z ekranu wyprawy.') : undefined}
+          note={game.setup.expedition && game.phase !== 'over' ? (game.setup.expedition.daily ? 'Wyjście z turnieju dnia kończy go: liczą się etapy przebyte do tej pory.' : 'Bitwa Turnieju zapisuje się sama: wrócisz do niej z ekranu Turnieju.') : undefined}
           defaultName={defaultSaveName}
           onClose={() => setShowLeave(false)}
           onLeave={() => {

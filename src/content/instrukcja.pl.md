@@ -7,7 +7,7 @@ Format: `##` to rozdział, `###` to część rozdziału. Linia zaczynająca się
 
 **Gleamroot: Strażnicy Kryształowego Drzewa** to gra o kryształach, które mają wrócić do Drzewa, zanim jego blask zgaśnie. Przymierze Świtu wędruje po mapie, pokonuje strażników i zbiera kryształy. Mroczna Horda próbuje je powstrzymać. Bitwy toczą się na arenie z heksów, na zmianę, jednostka po jednostce.
 
-Ta instrukcja opisuje **wersję komputerową** w jej obecnym kształcie: wszystkie poziomy złożoności (od Spaceru do Imperium), tryby, cele, kampanię, Ekspedycję i grę online. Dotychczasowa instrukcja do druku opisuje **wersję planszową** i zostaje nietknięta: znajdziesz ją na dole tej strony.
+Ta instrukcja opisuje **wersję komputerową** w jej obecnym kształcie: wszystkie poziomy złożoności (od Spaceru do Imperium), tryby, cele, kampanię, Turniej i grę online. Dotychczasowa instrukcja do druku opisuje **wersję planszową** i zostaje nietknięta: znajdziesz ją na dole tej strony.
 
 **Jeśli czegoś nie rozumiesz, kliknij to prawym przyciskiem myszy** (na telefonie przytrzymaj palec): gra pokaże wyjaśnienie przycisku, jednostki, pola, skarbu albo opcji kreatora. Puszczasz i okno znika.
 
@@ -31,8 +31,8 @@ W pierwszej partii pojawia się krótki samouczek z podpowiedziami; wyłączysz 
 @słowa: menu, przyciski, powieść, kronika, nowa gra, kampania, ekspedycja, wczytaj, autorzy, wprowadzenie, dla testerów, ekran startowy, flaga, język
 
 Menu główne ma dwa duże przyciski:
-- **Nowa gra:** druga strona pyta o **tryb**: potyczka, arena ([Tryby gry](#tryby-gry)), **Kampania** (dziesięć kampanii frakcji po osiem scenariuszy, [Kampania](#kampania)) albo **Ekspedycja** (osiem bitew na arenie pod rząd, jedno życie, [Ekspedycja](#ekspedycja)); jest tu też **Moje mapy**, czyli [kreator map](#kreator-map). Potyczka i arena prowadzą dalej do kreatora partii (rozdział [Kreator nowej gry](#kreator-nowej-gry)); Kampania i Ekspedycja mają własne ekrany.
-- **Wczytaj grę:** wraca do zapisanej partii: ostatniej (autozapis), zapisanej pod nazwą albo z pliku. Wyprawa Ekspedycji w toku ma tam wpis „Ekspedycja w toku” z przyciskiem „Wznów”.
+- **Nowa gra:** druga strona pyta o **tryb**: potyczka, arena ([Tryby gry](#tryby-gry)), **Kampania** (dziesięć kampanii frakcji po osiem scenariuszy, [Kampania](#kampania)) albo **Turniej** (osiem bitew na arenie pod rząd, jedno życie, [Turniej](#turniej)); jest tu też **Moje mapy**, czyli [kreator map](#kreator-map). Potyczka i arena prowadzą dalej do kreatora partii (rozdział [Kreator nowej gry](#kreator-nowej-gry)); Kampania i Turniej mają własne ekrany.
+- **Wczytaj grę:** wraca do zapisanej partii: ostatniej (autozapis), zapisanej pod nazwą albo z pliku. Rozpoczęty Turniej ma tam wpis „Turniej w toku” z przyciskiem „Wznów”.
 
 U dołu menu jest mały link **Wersja planszowa**: prowadzi tą samą ścieżką (tryb, miejsce, kreator), ale gra się w wersji planszowej ([Kreator nowej gry](#kreator-nowej-gry)).
 
@@ -487,7 +487,7 @@ Podziemne królestwo grzybni, chrząszczy i modliszek pod korzeniami starego las
 - **Osada:** **Serce Grzybni** (mechanika, wymaga Szpitala), **Ogród Grzybów** (wymaga Skarbca: +1 drewna i +1 rudy co 2 rundy z osady; na poziomie II co rundę) i **Podziemne Korytarze** (wymaga Koszar: wolne kopalnie w promieniu 2 pól od osady przechodzą na początku rundy do Roju, a wrogi bohater, który na nie wejdzie, zajmuje je jak zwykle; na poziomie II promień 3). Ołtarz Iskry: Matecznik (grzybnia pokrywa strefę Roju i środek areny od początku każdej bitwy).
 
 ### Gdzie można nimi grać
-Wszystkie dziesięć frakcji jest dostępnych w trybie **Potyczka** w celach Kontrola, Boss, Podbój i Relikt, w **Arenie**, przy stole online (każde miejsce wybiera własną frakcję) oraz w **Ekspedycji**; każda ma też własną **kampanię**.
+Wszystkie dziesięć frakcji jest dostępnych w trybie **Potyczka** w celach Kontrola, Boss, Podbój i Relikt, w **Arenie**, przy stole online (każde miejsce wybiera własną frakcję) oraz w **Turnieju**; każda ma też własną **kampanię**.
 
 ## Nietypowe mechaniki krok po kroku
 @słowa: szron, zamarzanie, zamrożenie, miraż, atrapa, sidła, pułapka, oznaczenie, ukrycie, grzybnia, trucizna, zatrucie, odepchnięcie, zderzenie, tętent, mur tarcz, runy, przypływ, perłowa tarcza, wieczna warta, blask świtu, żądza krwi, stan, statusy, jak walczyć z, kontra, spowolnienie, unieruchomienie, ogłuszenie, klątwa, przykład
@@ -657,16 +657,16 @@ Kropka przy wpisie znaczy, że jeszcze go nie czytałeś. Kronika zapisuje się 
 
 **Cytaty i rozmowy.** Każda jednostka i każdy artefakt ma swój cytat: pod dużą kartą jednostki i w oknie artefaktu (prawy przycisk myszy). Gdy spotykają się dwaj bohaterowie, na początku bitwy zamieniają po zdaniu, zależnie od tego, kto przed kim stoi. Dymki znikają same i nie blokują klikania.
 
-## Ekspedycja
-@słowa: ekspedycja, wyprawa dnia, roguelike, relikwie, osiem bitew, jedno życie, boss, czarny smok, wybór bohatera, losowa frakcja, ranking dnia, kryształ many, źródło many, zapasowa księga, skrzynia mistrza
+## Turniej
+@słowa: turniej, turniej dnia, ekspedycja, roguelike, relikwie, osiem bitew, jedno życie, boss, czarny smok, wybór bohatera, losowa frakcja, ranking dnia, kryształ many, źródło many, zapasowa księga, skrzynia mistrza
 
-**Ekspedycja** to tryb roguelike z **ośmiu bitew na arenie 6 na 6 pod rząd**. Masz **jedno życie**: przegrana bitwa kończy wyprawę. Wybierasz **dowolnego bohatera dowolnej frakcji** (wszyscy są dostępni od razu, także Dzielna Kaczka) i przechodzisz kolejne etapy: Brama Lasu, Rozstaje, Zgliszcza, Kamienny Bród, Bagna Cienia, Przełęcz Wilków, Czarna Fosa i Ostatni Tron. Na każdym etapie stajesz przeciw **losowej innej frakcji** niż Twoja (nigdy tej samej dwa razy z rzędu) i jednemu z jej bohaterów, a ostatni etap to **boss**: przywódca wylosowanej frakcji (np. Czarny Smok Hordy albo Złoty Smok Przymierza). Komputer z etapu na etap robi się silniejszy (więcej many, czarów i artefaktów).
+**Turniej** to tryb roguelike z **ośmiu bitew na arenie 6 na 6 pod rząd**. Masz **jedno życie**: przegrana bitwa kończy turniej. Wybierasz **dowolnego bohatera dowolnej frakcji** (wszyscy są dostępni od razu, także Dzielna Kaczka) i przechodzisz kolejne etapy: Brama Lasu, Rozstaje, Zgliszcza, Kamienny Bród, Bagna Cienia, Przełęcz Wilków, Czarna Fosa i Ostatni Tron. Na każdym etapie stajesz przeciw **losowej innej frakcji** niż Twoja (nigdy tej samej dwa razy z rzędu) i jednemu z jej bohaterów, a ostatni etap to **boss**: przywódca wylosowanej frakcji (np. Czarny Smok Hordy albo Złoty Smok Przymierza). Komputer z etapu na etap robi się silniejszy (więcej many, czarów i artefaktów).
 
-Po każdej wygranej wybierasz jedną z trzech **relikwii**, które zostają do końca wyprawy: **Kryształ Many** (+1 many), **Źródło Many** (+2), **Zapasowa Księga** (jeden dodatkowy czar), **Skrzynia Mistrza** (jeden dodatkowy artefakt), **Torba Mędrca** (+1 many i czar) i **Rynsztunek Wędrowca** (artefakt i +1 many).
+Po każdej wygranej wybierasz jedną z trzech **relikwii**, które zostają do końca turnieju: **Kryształ Many** (+1 many), **Źródło Many** (+2), **Zapasowa Księga** (jeden dodatkowy czar), **Skrzynia Mistrza** (jeden dodatkowy artefakt), **Torba Mędrca** (+1 many i czar) i **Rynsztunek Wędrowca** (artefakt i +1 many).
 
-**Wyprawa dnia** to ta sama wyprawa dla wszystkich graczy danego dnia (ci sami przeciwnicy dla tej samej frakcji i te same oferty). Wynik zalogowanych graczy trafia do **rankingu dnia**.
+**Turniej dnia** to ten sam turniej dla wszystkich graczy danego dnia (ci sami przeciwnicy dla tej samej frakcji i te same oferty). Wynik zalogowanych graczy trafia do **rankingu dnia**.
 
-**Zapis:** wyprawa zapisuje się sama między bitwami, więc zamknięcie karty jej nie gubi; w menu „Wczytaj grę” jest wpis „Ekspedycja w toku” z przyciskiem „Wznów”. W bitwie Ekspedycji nie ma ręcznego zapisu, bo wyprawa ma jedno życie. Wyjście z bitwy zwykłej wyprawy nie daje powtórki: bitwa czeka w tym samym stanie, a na stronie wyprawy przycisk zmienia się w „Wróć do bitwy”. Wyjście z bitwy wyprawy dnia kończy ją, a liczą się etapy przebyte do tej pory.
+**Zapis:** turniej zapisuje się sam między bitwami, więc zamknięcie karty go nie gubi; w menu „Wczytaj grę” jest wpis „Turniej w toku” z przyciskiem „Wznów”. W bitwie Turnieju nie ma ręcznego zapisu, bo turniej ma jedno życie. Wyjście z bitwy zwykłego turnieju nie daje powtórki: bitwa czeka w tym samym stanie, a na stronie turnieju przycisk zmienia się w „Wróć do bitwy”. Wyjście z bitwy turnieju dnia kończy go, a liczą się etapy przebyte do tej pory.
 
 ## Gra online i ranking
 @słowa: online, internet, konto, logowanie, nowe konto, pokój, kod pokoju, zaproszenie, znajomi, ranking, punkty, wygrane, stół, zapisane gry online

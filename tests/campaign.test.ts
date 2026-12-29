@@ -264,7 +264,7 @@ describe('labels of saved games', () => {
     const campaign = CAMPAIGNS[0];
     const scenario = campaign.scenarios[0];
     expect(describeSave({ setup: scenarioSetup(campaign, scenario, 5), actions: [] })).toContain(`Kampania: ${scenario.title}`);
-    expect(describeSave({ setup: expeditionSetup(newRun(7, 'goldDragon')), actions: [] })).toContain('Ekspedycja: etap 1');
+    expect(describeSave({ setup: expeditionSetup(newRun(7, 'goldDragon')), actions: [] })).toContain('Turniej: etap 1');
   });
 });
 

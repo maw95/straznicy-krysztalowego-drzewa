@@ -7,7 +7,7 @@ Format: `##` is a chapter, `###` is a part of a chapter. A line starting with `@
 
 **Gleamroot: Wardens of the Crystal Tree** is a game about crystals that must return to the Tree before its glow goes out. The Dawn Covenant travels across the map, defeats guardians and collects crystals. The Dark Horde tries to stop it. Battles are fought on an arena of hexes, in turns, unit by unit.
 
-This manual describes the **computer version** as it is now: all complexity levels (from Walk to Empire), the modes, goals, the campaign, the Roguelike Run and online play. The earlier printable manual describes the **board version** and stays untouched: you will find it at the bottom of this page (it is in Polish only).
+This manual describes the **computer version** as it is now: all complexity levels (from Walk to Empire), the modes, goals, the campaign, the Tournament and online play. The earlier printable manual describes the **board version** and stays untouched: you will find it at the bottom of this page (it is in Polish only).
 
 **If you do not understand something, right-click it** (on a phone, press and hold): the game shows an explanation of the button, unit, hex, treasure or wizard option. Let go and the window goes away.
 
@@ -31,8 +31,8 @@ In your first game a short tutorial with hints appears; you can switch it off wi
 @words: menu, buttons, novel, chronicle, new game, campaign, roguelike run, load, credits, introduction, for testers, start screen, flag, language
 
 The main menu has two big buttons:
-- **New game:** the second page asks for the **mode**: skirmish, arena ([Game modes](#game-modes)), the **Campaign** (ten faction campaigns of eight scenarios each, [Campaign](#campaign)) or the **Roguelike Run** (eight arena battles in a row, one life, [Roguelike Run](#roguelike-run)); **My maps**, the [map editor](#map-editor), is here too. Skirmish and arena lead on to the game wizard (chapter [New game wizard](#new-game-wizard)); the Campaign and the Roguelike Run have screens of their own.
-- **Load a game:** returns to a saved game: the last one (autosave), one saved under a name, or one from a file. A Roguelike Run in progress has an entry there, "Roguelike Run in progress", with a "Resume" button.
+- **New game:** the second page asks for the **mode**: skirmish, arena ([Game modes](#game-modes)), the **Campaign** (ten faction campaigns of eight scenarios each, [Campaign](#campaign)) or the **Tournament** (eight arena battles in a row, one life, [Tournament](#tournament)); **My maps**, the [map editor](#map-editor), is here too. Skirmish and arena lead on to the game wizard (chapter [New game wizard](#new-game-wizard)); the Campaign and the Tournament have screens of their own.
+- **Load a game:** returns to a saved game: the last one (autosave), one saved under a name, or one from a file. A Tournament in progress has an entry there, "Tournament in progress", with a "Resume" button.
 
 At the bottom of the menu there is a small **Board version** link: it follows the same path (mode, place, wizard), but you play the board version ([New game wizard](#new-game-wizard)).
 
@@ -487,7 +487,7 @@ An underground kingdom of mycelium, beetles and mantises beneath the roots of an
 - **Settlement:** the **Mycelium Heart** (mechanic, requires the Hospital), the **Mushroom Garden** (requires the Treasury: +1 wood and +1 ore every 2 rounds from the settlement; every round on level II) and the **Underground Tunnels** (requires the Barracks: free mines within 2 hexes of the settlement pass to the Swarm at the start of the round, and an enemy hero who steps on them takes them as usual; radius 3 on level II). Spark Altar: the Brood Chamber (mycelium covers the Swarm's zone and the middle of the arena from the start of every battle).
 
 ### Where you can play them
-All ten factions are available in **Skirmish** in the goals Control, Boss, Conquest and Relic, in the **Arena**, at an online table (each seat picks its own faction) and in the **Expedition**; each also has its own **campaign**.
+All ten factions are available in **Skirmish** in the goals Control, Boss, Conquest and Relic, in the **Arena**, at an online table (each seat picks its own faction) and in the **Tournament**; each also has its own **campaign**.
 
 ## Unusual mechanics step by step
 @words: frost, freezing, frozen, mirage, decoy, snares, trap, mark, hidden, mycelium, poison, poisoned, push, collision, stampede, shield wall, runes, tide, pearl shield, eternal watch, light of dawn, bloodlust, state, statuses, how to fight, counter, slow, root, stun, curse, example
@@ -657,16 +657,16 @@ A dot by an entry means you have not read it yet. The Chronicle is saved in this
 
 **Quotes and exchanges.** Every unit and every artifact has a quote of its own: under the large card of a unit and in an artifact's window (right mouse button). When two heroes meet, they exchange a sentence at the start of the battle, depending on who is facing whom. The bubbles go away by themselves and do not block clicks.
 
-## Roguelike Run
-@words: roguelike run, run of the day, roguelike, relics, eight battles, one life, boss, black dragon, choice of hero, random faction, ranking of the day, mana crystal, mana spring, spare book, master's chest
+## Tournament
+@words: tournament, tournament of the day, roguelike, relics, eight battles, one life, boss, black dragon, choice of hero, random faction, ranking of the day, mana crystal, mana spring, spare book, master's chest
 
-The **Roguelike Run** is a roguelike mode of **eight 6 vs 6 arena battles in a row**. You have **one life**: a lost battle ends the run. You choose **any hero of any faction** (all of them are open from the start, the Brave Duck too) and go through consecutive stages: Forest Gate, Crossroads, Ashes, Stone Ford, Shadow Marsh, Wolf Pass, Black Moat and the Last Throne. At each stage you face a **random faction other than yours** (never the same one twice in a row) and one of its heroes, and the last stage is a **boss**: the leader of the drawn faction (e.g. the Horde's Black Dragon or the Covenant's Golden Dragon). The computer grows stronger from stage to stage (more mana, spells and artifacts).
+The **Tournament** is a roguelike mode of **eight 6 vs 6 arena battles in a row**. You have **one life**: a lost battle ends the tournament. You choose **any hero of any faction** (all of them are open from the start, the Brave Duck too) and go through consecutive stages: Forest Gate, Crossroads, Ashes, Stone Ford, Shadow Marsh, Wolf Pass, Black Moat and the Last Throne. At each stage you face a **random faction other than yours** (never the same one twice in a row) and one of its heroes, and the last stage is a **boss**: the leader of the drawn faction (e.g. the Horde's Black Dragon or the Covenant's Golden Dragon). The computer grows stronger from stage to stage (more mana, spells and artifacts).
 
-After each win you choose one of three **relics** that stay until the end of the run: **Mana Crystal** (+1 mana), **Mana Spring** (+2), **Spare Book** (one extra spell), **Master's Chest** (one extra artifact), **Sage's Satchel** (+1 mana and a spell) and **Wanderer's Kit** (an artifact and +1 mana).
+After each win you choose one of three **relics** that stay until the end of the tournament: **Mana Crystal** (+1 mana), **Mana Spring** (+2), **Spare Book** (one extra spell), **Master's Chest** (one extra artifact), **Sage's Satchel** (+1 mana and a spell) and **Wanderer's Kit** (an artifact and +1 mana).
 
-The **Run of the day** is the same run for all players on a given day (the same opponents for the same faction, and the same offers). The result of logged-in players goes to the **ranking of the day**.
+The **Tournament of the day** is the same tournament for all players on a given day (the same opponents for the same faction, and the same offers). The result of logged-in players goes to the **ranking of the day**.
 
-**Saving:** the run saves itself between battles, so closing the tab does not lose it; "Load a game" has a "Roguelike Run in progress" entry with a "Resume" button. There is no manual save in a battle, because a run has one life. Leaving a battle of an ordinary run gives no retry: the battle waits in the same state, and the run page's button becomes "Back to the battle". Leaving a battle of the run of the day ends it, and the stages cleared so far count.
+**Saving:** the tournament saves itself between battles, so closing the tab does not lose it; "Load a game" has a "Tournament in progress" entry with a "Resume" button. There is no manual save in a battle, because a tournament has one life. Leaving a battle of an ordinary tournament gives no retry: the battle waits in the same state, and the tournament page's button becomes "Back to the battle". Leaving a battle of the tournament of the day ends it, and the stages cleared so far count.
 
 ## Online play and ranking
 @words: online, internet, account, login, new account, room, room code, invitation, friends, ranking, points, wins, table, saved online games

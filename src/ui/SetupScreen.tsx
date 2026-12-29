@@ -112,7 +112,7 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
   const [pastWizard, setPastWizard] = useState(false);
   /** The digital edition (2D units, its rules) or the board edition (3D figures, the board game's rules); remembered in this browser. */
   const [digital, setDigitalState] = useState(true);
-  /** The mode picked on the menu's second page (the wizard goes on from it); Kampania and Ekspedycja have pages of their own. */
+  /** The mode picked on the menu's second page (the wizard goes on from it); Kampania and Turniej have pages of their own. */
   const [wizardMode, setWizardMode] = useState<Mode>('coop');
   /** The goal of an adventure game (the digital edition only): the crystals, or the control points. */
   const [objective, setObjective] = useState<ObjectiveId>('crystals');
@@ -417,6 +417,13 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
       <span className="opt-card-text">Krótkie gry z prowadzeniem krok po kroku, po jednej na każdy poziom złożoności. Dobry początek, jeśli grasz pierwszy raz.</span>
     </button>
   );
+  const modeCard = (m: Mode, title: string, img: string, text: string) => (
+    <button key={m} className="opt-card" data-mode={m} onClick={() => { setWizardMode(m); setLastTable(null); setStep('where'); }}>
+      <span className="opt-card-img"><img src={asset(`ui/menu/${img}.webp`)} alt="" /></span>
+      <span className="opt-card-title">{title}</span>
+      <span className="opt-card-text">{text}</span>
+    </button>
+  );
   if (editing) {
     return (
       <MapEditor
@@ -527,13 +534,8 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
           {!digital && <div style={{ fontSize: 14, color: 'var(--muted)', textAlign: 'center', marginTop: -6 }}>Wersja planszowa</div>}
           <div className={`opt-grid compact ${digital ? 'two' : 'three'}`} data-wizard-page="mode">
             {digital && newcomer && trainingCard}
-            {((digital ? [['pvp', 'Potyczka', 'rywal', TIPS.skirmish], ['arena', 'Arena', 'arena', TIPS.arenaMode]] : [['pvp', 'Rywalizacja', 'rywal', TIPS.pvp], ['coop', 'Kooperacja', 'koop', TIPS.coop], ['arena', 'Arena', 'arena', TIPS.arenaMode]]) as ReadonlyArray<readonly [Mode, string, string, string]>).map(([m, title, img, text]) => (
-              <button key={m} className="opt-card" data-mode={m} onClick={() => { setWizardMode(m); setLastTable(null); setStep('where'); }}>
-                <span className="opt-card-img"><img src={asset(`ui/menu/${img}.webp`)} alt="" /></span>
-                <span className="opt-card-title">{title}</span>
-                <span className="opt-card-text">{text}</span>
-              </button>
-            ))}
+            {digital && modeCard('pvp', 'Potyczka', 'rywal', TIPS.skirmish)}
+            {!digital && [modeCard('pvp', 'Rywalizacja', 'rywal', TIPS.pvp), modeCard('coop', 'Kooperacja', 'koop', TIPS.coop), modeCard('arena', 'Arena', 'arena', TIPS.arenaMode)]}
             {digital && (
               <>
                 <button className="opt-card" data-campaign-open onClick={() => setStep('campaign')}>
@@ -541,10 +543,11 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
                   <span className="opt-card-title">Kampania</span>
                   <span className="opt-card-text">Dziesięć frakcji i dziesięć opowieści po osiem scenariuszy, a po nich pięć kampanii finałowych. Bohaterowie zachowują doświadczenie, umiejętności, artefakty i czary między scenariuszami.</span>
                 </button>
+                {modeCard('arena', 'Arena', 'arena', TIPS.arenaMode)}
                 <button className="opt-card" data-expedition-open onClick={() => setStep('expedition')}>
                   <span className="opt-card-img"><img src={asset('ikony/menu/ekspedycja.webp')} alt="" /></span>
-                  <span className="opt-card-title">Ekspedycja</span>
-                  <span className="opt-card-text">Osiem bitew na arenie pod rząd, jedno życie i relikwie po każdej wygranej. Jest też wyprawa dnia z rankingiem.</span>
+                  <span className="opt-card-title">Turniej</span>
+                  <span className="opt-card-text">Osiem bitew na arenie pod rząd, jedno życie i relikwie po każdej wygranej. Jest też turniej dnia z rankingiem.</span>
                 </button>
                 <button className="opt-card" data-maps-open onClick={() => setStep('maps')}>
                   <span className="opt-card-img"><img src={asset('ui/menu/wlasne.webp')} alt="" /></span>
@@ -588,7 +591,7 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
             {expeditionRun && (
               <div className="well" data-load-expedition style={{ padding: '8px 14px', display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
                 <div style={{ flex: 1, minWidth: 200 }}>
-                  <b style={{ color: '#F3D27A' }}>{expeditionRun.daily ? `Ekspedycja: wyprawa dnia ${expeditionRun.daily}` : 'Ekspedycja w toku'}</b>
+                  <b style={{ color: '#F3D27A' }}>{expeditionRun.daily ? `Turniej dnia ${expeditionRun.daily}` : 'Turniej w toku'}</b>
                   <div style={{ fontSize: 14, color: 'var(--muted)' }}>{`Etap ${stageOf(expeditionRun.cleared).index + 1} z ${STAGES} · relikwie: ${expeditionRun.relics.length}`}</div>
                 </div>
                 <GameButton kind="main" icon="wczytaj" small onClick={() => setStep('expedition')}>Wznów</GameButton>

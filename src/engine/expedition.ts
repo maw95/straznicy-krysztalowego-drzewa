@@ -1,4 +1,4 @@
-// "Ekspedycja": a roguelike run made of the 6 on 6 arena matches. A run is a row of STAGES; the person has one life (the first lost battle ends the run), the
+// "Turniej" (until 29.12.2026 "Ekspedycja"): a roguelike run made of the 6 on 6 arena matches. A run is a row of STAGES; the person has one life (the first lost battle ends the run), the
 // computer's side grows stronger stage by stage, and after each won battle the person picks one of three RELICS that stay for the rest of the run. Everything
 // here is plain data and pure functions: `expeditionSetup` turns a stage into the set-up of an ordinary arena game, marked with `setup.expedition`, and the
 // engine plays it as any other (the relics are `rules.arenaBoost`, the computer's growth is `rules.arenaHandicap`). The run itself (which relics, how far) is

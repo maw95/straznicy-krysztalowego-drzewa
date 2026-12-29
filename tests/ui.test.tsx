@@ -385,7 +385,7 @@ describe('start screen', () => {
     expect(button(doc, 'Dla testerów')).toBeTruthy();
     expect(localStorage.getItem('skd-play-offline')).toBe('1');
     await click(doc, 'Nowa gra');
-    for (const m of ['Potyczka', 'Arena', 'Kampania', 'Ekspedycja']) expect(pick(doc, m)).toBeTruthy();
+    for (const m of ['Potyczka', 'Arena', 'Kampania', 'Turniej']) expect(pick(doc, m)).toBeTruthy();
     await click(doc, 'Potyczka');
     expect(pick(doc, 'Ten komputer')).toBeTruthy();
     expect(pick(doc, 'Przez internet')).toBeTruthy();
