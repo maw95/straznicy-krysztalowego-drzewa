@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Upiorna Łuczniczka stoi spokojnie z opuszczonym łukiem i napina go dopiero do strzału.": "The Spectral Archer stands calmly with her bow lowered and draws it only to shoot.",
   "Hydra ma nową postać, podobną do tej z karty, i nowe animacje.": "The Hydra has a new figure, like the one on her card, and new animations.",
   "Wyraźniejsze animacje trafienia: Koralowy Żmij i Ośmiornica Atramentowa.": "Clearer hit animations: Coral Wyrm and Ink Octopus.",
   "Poprawione animacje ataku (broń nie zmienia ręki, Królowa Skorpionów kłuje ogonem): Kocur Fechmistrz, Gronostaj Dworski, Szakalogłowy Strażnik i Królowa Skorpionów.": "Improved attack animations (the weapon stays in the same hand, the Scorpion Queen stings with her tail): Tomcat Fencer, Court Ermine, Jackal-headed Guard and Scorpion Queen.",

@@ -15130,7 +15130,6 @@
         "public/assets/jednostki/swietlik/trafienie.webp",
         "public/assets/jednostki/swietlikowa_luczniczka/trafienie.webp",
         "public/assets/jednostki/tan_zelaznobrody/trafienie.webp",
-        "public/assets/jednostki/upiorna_luczniczka/trafienie.webp",
         "public/assets/jednostki/wampir/trafienie.webp",
         "public/assets/jednostki/wartownik_z_brazu/trafienie.webp",
         "public/assets/jednostki/wazka_lowczyni/trafienie.webp",
@@ -15564,7 +15563,8 @@
         "public/assets/jednostki/muchomor_gwardzista/atak.webp",
         "public/assets/jednostki/olbrzym_gradu/atak.webp",
         "public/assets/jednostki/strzyga/atak.webp",
-        "public/assets/jednostki/hydra/atak.webp"
+        "public/assets/jednostki/hydra/atak.webp",
+        "public/assets/jednostki/upiorna_luczniczka/atak.webp"
       ],
       "typ": "klipy ataku (atak.webp) zrobione na komputerze autora, zastępują wcześniejsze klipy atak ze Scenario",
       "opis": "Trzy ruchy między malowanymi pozami: postawa -> zamach -> cios -> postawa. Pozy zamachu i ciosu: siatki 2x2 po cztery postacie, 2048x2048, 5 CU za siatkę. Złożenie i rytm klatek: scripts/animacje/lokalne.py (docs/POTOK_ANIMACJI.md).",
@@ -15860,7 +15860,8 @@
         "public/assets/jednostki/szakal_straznik/smierc.webp",
         "public/assets/jednostki/snity_muchomor/smierc.webp",
         "public/assets/jednostki/muchomor_gwardzista/smierc.webp",
-        "public/assets/jednostki/hydra/smierc.webp"
+        "public/assets/jednostki/hydra/smierc.webp",
+        "public/assets/jednostki/upiorna_luczniczka/smierc.webp"
       ],
       "typ": "klipy śmierci zrobione na komputerze autora, zastępują klipy ze Scenario",
       "opis": "Ruch między postawą a pozą wyjętą z wcześniejszego klipu lub samym opisem; złożenie i rytm: scripts/animacje/lokalne.py (docs/POTOK_ANIMACJI.md).",
@@ -15875,7 +15876,8 @@
       "id": "jednostki/chody-lokalne",
       "pliki": [
         "public/assets/jednostki/cyklop/chod.webp",
-        "public/assets/jednostki/hydra/chod.webp"
+        "public/assets/jednostki/hydra/chod.webp",
+        "public/assets/jednostki/upiorna_luczniczka/chod.webp"
       ],
       "typ": "klipy chodu zrobione na komputerze autora, zastępują klipy ze Scenario",
       "opis": "Ruch między postawą a pozą wyjętą z wcześniejszego klipu lub samym opisem; złożenie i rytm: scripts/animacje/lokalne.py (docs/POTOK_ANIMACJI.md).",
@@ -16037,6 +16039,22 @@
       "narzedzie": "Scenario (plan płatny), Pillow, ComfyUI lokalnie",
       "model": "GPT Image 2.5 Flare, jakość high (12 CU), portret karty jako odniesienie",
       "scenario_asset": "asset_7qCaZm59BFBhmpXykhjRrUuH",
+      "prompt": "The unit of the card portrait as a full-body game sprite in a strict side view facing right, standing calmly, plain blue background",
+      "data": "2026-12-29",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "upiorna_luczniczka/postawa-2912",
+      "pliki": [
+        "public/assets/jednostki/upiorna_luczniczka/stoi.webp",
+        "public/assets/jednostki/upiorna_luczniczka/martwy.webp"
+      ],
+      "typ": "grafika jednostki: nowa postawa (stoi) i ostatnia klatka śmierci (martwy)",
+      "opis": "Postawa namalowana na nowo po uwagach autora; martwy.webp to koniec lokalnego klipu śmierci (Wan 2.2).",
+      "narzedzie": "Scenario (plan płatny), Pillow, ComfyUI lokalnie",
+      "model": "GPT Image 2.5 Flare, jakość high (12 CU), portret karty jako odniesienie",
+      "scenario_asset": "asset_vwyscAVqcjJfCpAF9a9ceinz",
       "prompt": "The unit of the card portrait as a full-body game sprite in a strict side view facing right, standing calmly, plain blue background",
       "data": "2026-12-29",
       "ai": true,

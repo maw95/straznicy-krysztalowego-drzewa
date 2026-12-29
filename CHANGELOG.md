@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Upiorna Łuczniczka stoi spokojnie z opuszczonym łukiem i napina go dopiero do strzału.
 - Hydra ma nową postać, podobną do tej z karty, i nowe animacje.
 - Wyraźniejsze animacje trafienia: Koralowy Żmij i Ośmiornica Atramentowa.
 - Poprawione animacje ataku (broń nie zmienia ręki, Królowa Skorpionów kłuje ogonem): Kocur Fechmistrz, Gronostaj Dworski, Szakalogłowy Strażnik i Królowa Skorpionów.
