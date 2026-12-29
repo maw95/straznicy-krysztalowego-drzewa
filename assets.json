@@ -15288,7 +15288,7 @@
     {
       "id": "ui/rada_medalion",
       "pliki": [
-        "public/assets/ui/rada/ring.webp"
+        "public/assets/ui/rada/ring_dawn.webp"
       ],
       "typ": "ramka medalionu w Radzie Osady",
       "prompt": "A single ornate round medallion frame for a fantasy strategy game UI in the style of Heroes of Might and Magic III: thick carved antique gold ring wrapped with living silver-green vines and small oak leaves, a small emerald crystal set at the top, transparent centre and background. No text.",
@@ -15987,281 +15987,127 @@
       "licencja": "Wan 2.2: Apache 2.0"
     },
     {
-      "id": "ui/rada/listwa_dawn",
+      "id": "ui/rada/ring_horde",
       "pliki": [
-        "public/assets/ui/rada/listwa_dawn.webp"
+        "public/assets/ui/rada/ring_horde.webp"
       ],
-      "typ": "listwa linii drzewka budynków, frakcja dawn",
-      "opis": "Wycięcie tła i złożenie: scripts/animacje/listwa.py; układa src/ui/TreeBranches.tsx.",
+      "typ": "obręcz obrazka budynku w Radzie Osady, frakcja horde",
+      "opis": "Wycięcie tła i dopasowanie: scripts/animacje/obrecze.py.",
       "narzedzie": "ai-toolkit lokalnie, Pillow",
       "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
-      "prompt": "gleamroot style, a slim plain straight horizontal rod, a thin moulding of polished warm gold with a small carved leaf collar at even distances, a thin emerald green enamel stripe along the middle, elegant and restrained, smooth straight edges, nothing sticks out, it runs from the left edge to the right edge of the picture, the same thickness everywhere, centred on a plain flat bright blue background, seen straight on, a single object, nothing else in the picture",
+      "prompt": "gleamroot style, an ornate round medallion frame, a ring of blackened forged iron with a crimson red enamel groove running around it, two curved dark horns with iron tips rise from its upper left and upper right like a horned helmet, a ruby in an iron setting at the top between them, a short iron spike at the bottom. The frame is a thin perfect circle with a big empty round hole, inside the hole there is only the plain green background. Symmetrical, elegant, few large clear shapes, seen straight on, centred on a plain flat bright green background, nothing else in the picture",
       "data": "2026-12-29",
       "ai": true,
       "licencja": "FLUX.2 klein 4B: Apache 2.0"
     },
     {
-      "id": "ui/rada/wezel_dawn",
+      "id": "ui/rada/ring_herds",
       "pliki": [
-        "public/assets/ui/rada/wezel_dawn.webp"
+        "public/assets/ui/rada/ring_herds.webp"
       ],
-      "typ": "klejnot na rozgałęzieniach drzewka budynków, frakcja dawn",
-      "opis": "Wycięcie tła i złożenie: scripts/animacje/listwa.py; układa src/ui/TreeBranches.tsx.",
+      "typ": "obręcz obrazka budynku w Radzie Osady, frakcja herds",
+      "opis": "Wycięcie tła i dopasowanie: scripts/animacje/obrecze.py.",
       "narzedzie": "ai-toolkit lokalnie, Pillow",
       "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
-      "prompt": "gleamroot style, a small round boss, a simple compact ornament of gold around one round emerald green gem, symmetrical, centred on a plain flat bright blue background, seen straight on, a single object, nothing else in the picture",
+      "prompt": "gleamroot style, an ornate round medallion frame, a ring of warm bronze wrapped in smooth brown leather, two long curved pale ivory bull horns lie along its left and right side following the circle, their bases crossed and tied at the bottom, an amber gem in a bronze setting at the top. The frame is a thin perfect circle with a big empty round hole, inside the hole there is only the plain blue background. Symmetrical, elegant, few large clear shapes, seen straight on, centred on a plain flat bright blue background, nothing else in the picture",
       "data": "2026-12-29",
       "ai": true,
       "licencja": "FLUX.2 klein 4B: Apache 2.0"
     },
     {
-      "id": "ui/rada/listwa_horde",
+      "id": "ui/rada/ring_undead",
       "pliki": [
-        "public/assets/ui/rada/listwa_horde.webp"
+        "public/assets/ui/rada/ring_undead.webp"
       ],
-      "typ": "listwa linii drzewka budynków, frakcja horde",
-      "opis": "Wycięcie tła i złożenie: scripts/animacje/listwa.py; układa src/ui/TreeBranches.tsx.",
+      "typ": "obręcz obrazka budynku w Radzie Osady, frakcja undead",
+      "opis": "Wycięcie tła i dopasowanie: scripts/animacje/obrecze.py.",
       "narzedzie": "ai-toolkit lokalnie, Pillow",
       "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
-      "prompt": "gleamroot style, a slim plain straight horizontal rod, a thin moulding of black wrought iron with rivets, tightly wrapped at even distances with dark crimson leather bands, elegant and restrained, smooth straight edges, nothing sticks out, it runs from the left edge to the right edge of the picture, the same thickness everywhere, centred on a plain flat bright green background, seen straight on, a single object, nothing else in the picture",
+      "prompt": "gleamroot style, an ornate round medallion frame, a ring of bare thorny black branches twined around a slim band of dark tarnished gold, a few sharp thorns, no leaves, a violet amethyst in an old gold setting at the top, a small old gold lantern ornament at the bottom. The frame is a thin perfect circle with a big empty round hole, inside the hole there is only the plain green background. Symmetrical, elegant, few large clear shapes, seen straight on, centred on a plain flat bright green background, nothing else in the picture",
       "data": "2026-12-29",
       "ai": true,
       "licencja": "FLUX.2 klein 4B: Apache 2.0"
     },
     {
-      "id": "ui/rada/wezel_horde",
+      "id": "ui/rada/ring_clans",
       "pliki": [
-        "public/assets/ui/rada/wezel_horde.webp"
+        "public/assets/ui/rada/ring_clans.webp"
       ],
-      "typ": "klejnot na rozgałęzieniach drzewka budynków, frakcja horde",
-      "opis": "Wycięcie tła i złożenie: scripts/animacje/listwa.py; układa src/ui/TreeBranches.tsx.",
+      "typ": "obręcz obrazka budynku w Radzie Osady, frakcja clans",
+      "opis": "Wycięcie tła i dopasowanie: scripts/animacje/obrecze.py.",
       "narzedzie": "ai-toolkit lokalnie, Pillow",
       "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
-      "prompt": "gleamroot style, a small round boss, a simple compact ornament of black wrought iron with short blunt spikes around one round crimson red gem, symmetrical, centred on a plain flat bright green background, seen straight on, a single object, nothing else in the picture",
+      "prompt": "gleamroot style, an ornate round medallion frame, a heavy ring of polished forged steel with bevelled edges and a dark engraved groove, four square riveted steel plates at the top, bottom, left and right, a smoky grey crystal set in the top plate. The frame is a thin perfect circle with a big empty round hole, inside the hole there is only the plain green background. Symmetrical, elegant, few large clear shapes, seen straight on, centred on a plain flat bright green background, nothing else in the picture",
       "data": "2026-12-29",
       "ai": true,
       "licencja": "FLUX.2 klein 4B: Apache 2.0"
     },
     {
-      "id": "ui/rada/listwa_herds",
+      "id": "ui/rada/ring_free",
       "pliki": [
-        "public/assets/ui/rada/listwa_herds.webp"
+        "public/assets/ui/rada/ring_free.webp"
       ],
-      "typ": "listwa linii drzewka budynków, frakcja herds",
-      "opis": "Wycięcie tła i złożenie: scripts/animacje/listwa.py; układa src/ui/TreeBranches.tsx.",
+      "typ": "obręcz obrazka budynku w Radzie Osady, frakcja free",
+      "opis": "Wycięcie tła i dopasowanie: scripts/animacje/obrecze.py.",
       "narzedzie": "ai-toolkit lokalnie, Pillow",
       "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
-      "prompt": "gleamroot style, a slim plain straight horizontal rod, a thin moulding of braided dark brown leather with bronze collars at even distances, elegant and restrained, smooth straight edges, nothing sticks out, it runs from the left edge to the right edge of the picture, the same thickness everywhere, centred on a plain flat bright blue background, seen straight on, a single object, nothing else in the picture",
+      "prompt": "gleamroot style, an ornate round medallion frame, a ring of polished brass with an inlay of burgundy red leather running around it, two crossed brass arrows behind the ring at the bottom, a dark red garnet in a brass setting at the top. The frame is a thin perfect circle with a big empty round hole, inside the hole there is only the plain green background. Symmetrical, elegant, few large clear shapes, seen straight on, centred on a plain flat bright green background, nothing else in the picture",
       "data": "2026-12-29",
       "ai": true,
       "licencja": "FLUX.2 klein 4B: Apache 2.0"
     },
     {
-      "id": "ui/rada/wezel_herds",
+      "id": "ui/rada/ring_frost",
       "pliki": [
-        "public/assets/ui/rada/wezel_herds.webp"
+        "public/assets/ui/rada/ring_frost.webp"
       ],
-      "typ": "klejnot na rozgałęzieniach drzewka budynków, frakcja herds",
-      "opis": "Wycięcie tła i złożenie: scripts/animacje/listwa.py; układa src/ui/TreeBranches.tsx.",
+      "typ": "obręcz obrazka budynku w Radzie Osady, frakcja frost",
+      "opis": "Wycięcie tła i dopasowanie: scripts/animacje/obrecze.py.",
       "narzedzie": "ai-toolkit lokalnie, Pillow",
       "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
-      "prompt": "gleamroot style, a small round boss, a simple compact ornament of bronze and brown leather around one round amber brown gem, symmetrical, centred on a plain flat bright blue background, seen straight on, a single object, nothing else in the picture",
+      "prompt": "gleamroot style, an ornate round medallion frame, a ring of pearly white silver, smooth and elegant, a small crown of clear white ice crystals rising at the top around a clear diamond, two small silver snowflakes at the left and right, white and silver only. The frame is a thin perfect circle with a big empty round hole, inside the hole there is only the plain green background. Symmetrical, elegant, few large clear shapes, seen straight on, centred on a plain flat bright green background, nothing else in the picture",
       "data": "2026-12-29",
       "ai": true,
       "licencja": "FLUX.2 klein 4B: Apache 2.0"
     },
     {
-      "id": "ui/rada/listwa_undead",
+      "id": "ui/rada/ring_sands",
       "pliki": [
-        "public/assets/ui/rada/listwa_undead.webp"
+        "public/assets/ui/rada/ring_sands.webp"
       ],
-      "typ": "listwa linii drzewka budynków, frakcja undead",
-      "opis": "Wycięcie tła i złożenie: scripts/animacje/listwa.py; układa src/ui/TreeBranches.tsx.",
+      "typ": "obręcz obrazka budynku w Radzie Osady, frakcja sands",
+      "opis": "Wycięcie tła i dopasowanie: scripts/animacje/obrecze.py.",
       "narzedzie": "ai-toolkit lokalnie, Pillow",
       "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
-      "prompt": "gleamroot style, a slim plain straight horizontal rod, a thin moulding of blackened bronze with small pale bone inlays at even distances, a dark violet enamel stripe along the middle, elegant and restrained, smooth straight edges, nothing sticks out, it runs from the left edge to the right edge of the picture, the same thickness everywhere, centred on a plain flat bright green background, seen straight on, a single object, nothing else in the picture",
+      "prompt": "gleamroot style, an ornate round medallion frame, a ring of bright yellow gold with a dark maroon enamel band running around it, short pointed golden sun rays around the outer edge, a golden topaz in a gold setting at the top, a small golden winged scarab at the bottom. The frame is a thin perfect circle with a big empty round hole, inside the hole there is only the plain blue background. Symmetrical, elegant, few large clear shapes, seen straight on, centred on a plain flat bright blue background, nothing else in the picture",
       "data": "2026-12-29",
       "ai": true,
       "licencja": "FLUX.2 klein 4B: Apache 2.0"
     },
     {
-      "id": "ui/rada/wezel_undead",
+      "id": "ui/rada/ring_swarm",
       "pliki": [
-        "public/assets/ui/rada/wezel_undead.webp"
+        "public/assets/ui/rada/ring_swarm.webp"
       ],
-      "typ": "klejnot na rozgałęzieniach drzewka budynków, frakcja undead",
-      "opis": "Wycięcie tła i złożenie: scripts/animacje/listwa.py; układa src/ui/TreeBranches.tsx.",
+      "typ": "obręcz obrazka budynku w Radzie Osady, frakcja swarm",
+      "opis": "Wycięcie tła i dopasowanie: scripts/animacje/obrecze.py.",
       "narzedzie": "ai-toolkit lokalnie, Pillow",
       "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
-      "prompt": "gleamroot style, a small round boss, a simple compact ornament of blackened bronze with small bones around one round dark violet gem, symmetrical, centred on a plain flat bright green background, seen straight on, a single object, nothing else in the picture",
+      "prompt": "gleamroot style, an ornate round medallion frame, a ring of smooth glossy olive green beetle shell with old gold edges, two curved old gold stag beetle mandibles grow from the bottom along both sides and almost close at the top around a green peridot gem. The frame is a thin perfect circle with a big empty round hole, inside the hole there is only the plain blue background. Symmetrical, elegant, few large clear shapes, seen straight on, centred on a plain flat bright blue background, nothing else in the picture",
       "data": "2026-12-29",
       "ai": true,
       "licencja": "FLUX.2 klein 4B: Apache 2.0"
     },
     {
-      "id": "ui/rada/listwa_clans",
+      "id": "ui/rada/ring_tides",
       "pliki": [
-        "public/assets/ui/rada/listwa_clans.webp"
+        "public/assets/ui/rada/ring_tides.webp"
       ],
-      "typ": "listwa linii drzewka budynków, frakcja clans",
-      "opis": "Wycięcie tła i złożenie: scripts/animacje/listwa.py; układa src/ui/TreeBranches.tsx.",
+      "typ": "obręcz obrazka budynku w Radzie Osady, frakcja tides",
+      "opis": "Wycięcie tła i dopasowanie: scripts/animacje/obrecze.py.",
       "narzedzie": "ai-toolkit lokalnie, Pillow",
       "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
-      "prompt": "gleamroot style, a slim plain straight horizontal rod, a thin moulding of brushed grey steel with an engraved knotwork band and rivets at even distances, elegant and restrained, smooth straight edges, nothing sticks out, it runs from the left edge to the right edge of the picture, the same thickness everywhere, centred on a plain flat bright green background, seen straight on, a single object, nothing else in the picture",
-      "data": "2026-12-29",
-      "ai": true,
-      "licencja": "FLUX.2 klein 4B: Apache 2.0"
-    },
-    {
-      "id": "ui/rada/wezel_clans",
-      "pliki": [
-        "public/assets/ui/rada/wezel_clans.webp"
-      ],
-      "typ": "klejnot na rozgałęzieniach drzewka budynków, frakcja clans",
-      "opis": "Wycięcie tła i złożenie: scripts/animacje/listwa.py; układa src/ui/TreeBranches.tsx.",
-      "narzedzie": "ai-toolkit lokalnie, Pillow",
-      "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
-      "prompt": "gleamroot style, a small round boss, a simple compact ornament of grey steel with engraved knotwork around one round smoky grey gem, symmetrical, centred on a plain flat bright green background, seen straight on, a single object, nothing else in the picture",
-      "data": "2026-12-29",
-      "ai": true,
-      "licencja": "FLUX.2 klein 4B: Apache 2.0"
-    },
-    {
-      "id": "ui/rada/listwa_free",
-      "pliki": [
-        "public/assets/ui/rada/listwa_free.webp"
-      ],
-      "typ": "listwa linii drzewka budynków, frakcja free",
-      "opis": "Wycięcie tła i złożenie: scripts/animacje/listwa.py; układa src/ui/TreeBranches.tsx.",
-      "narzedzie": "ai-toolkit lokalnie, Pillow",
-      "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
-      "prompt": "gleamroot style, a slim plain straight horizontal rod, a thin moulding of dark walnut wood with brass collars at even distances, a burgundy leather strip along the middle, elegant and restrained, smooth straight edges, nothing sticks out, it runs from the left edge to the right edge of the picture, the same thickness everywhere, centred on a plain flat bright green background, seen straight on, a single object, nothing else in the picture",
-      "data": "2026-12-29",
-      "ai": true,
-      "licencja": "FLUX.2 klein 4B: Apache 2.0"
-    },
-    {
-      "id": "ui/rada/wezel_free",
-      "pliki": [
-        "public/assets/ui/rada/wezel_free.webp"
-      ],
-      "typ": "klejnot na rozgałęzieniach drzewka budynków, frakcja free",
-      "opis": "Wycięcie tła i złożenie: scripts/animacje/listwa.py; układa src/ui/TreeBranches.tsx.",
-      "narzedzie": "ai-toolkit lokalnie, Pillow",
-      "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
-      "prompt": "gleamroot style, a small round boss, a simple compact ornament of brass around one round burgundy red gem, symmetrical, centred on a plain flat bright green background, seen straight on, a single object, nothing else in the picture",
-      "data": "2026-12-29",
-      "ai": true,
-      "licencja": "FLUX.2 klein 4B: Apache 2.0"
-    },
-    {
-      "id": "ui/rada/listwa_frost",
-      "pliki": [
-        "public/assets/ui/rada/listwa_frost.webp"
-      ],
-      "typ": "listwa linii drzewka budynków, frakcja frost",
-      "opis": "Wycięcie tła i złożenie: scripts/animacje/listwa.py; układa src/ui/TreeBranches.tsx.",
-      "narzedzie": "ai-toolkit lokalnie, Pillow",
-      "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
-      "prompt": "gleamroot style, a slim plain straight horizontal rod, a thin moulding of pearly white silver with fine engraved frost patterns and small clear crystals at even distances, elegant and restrained, smooth straight edges, nothing sticks out, it runs from the left edge to the right edge of the picture, the same thickness everywhere, centred on a plain flat bright green background, seen straight on, a single object, nothing else in the picture",
-      "data": "2026-12-29",
-      "ai": true,
-      "licencja": "FLUX.2 klein 4B: Apache 2.0"
-    },
-    {
-      "id": "ui/rada/wezel_frost",
-      "pliki": [
-        "public/assets/ui/rada/wezel_frost.webp"
-      ],
-      "typ": "klejnot na rozgałęzieniach drzewka budynków, frakcja frost",
-      "opis": "Wycięcie tła i złożenie: scripts/animacje/listwa.py; układa src/ui/TreeBranches.tsx.",
-      "narzedzie": "ai-toolkit lokalnie, Pillow",
-      "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
-      "prompt": "gleamroot style, a small round boss, a simple compact ornament of pearly white silver like a snowflake around one round clear white crystal gem, symmetrical, centred on a plain flat bright green background, seen straight on, a single object, nothing else in the picture",
-      "data": "2026-12-29",
-      "ai": true,
-      "licencja": "FLUX.2 klein 4B: Apache 2.0"
-    },
-    {
-      "id": "ui/rada/listwa_sands",
-      "pliki": [
-        "public/assets/ui/rada/listwa_sands.webp"
-      ],
-      "typ": "listwa linii drzewka budynków, frakcja sands",
-      "opis": "Wycięcie tła i złożenie: scripts/animacje/listwa.py; układa src/ui/TreeBranches.tsx.",
-      "narzedzie": "ai-toolkit lokalnie, Pillow",
-      "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
-      "prompt": "gleamroot style, a slim plain straight horizontal rod, a thin moulding of bright yellow gold with ancient desert geometric bands and small ivory inlays at even distances, elegant and restrained, smooth straight edges, nothing sticks out, it runs from the left edge to the right edge of the picture, the same thickness everywhere, centred on a plain flat bright blue background, seen straight on, a single object, nothing else in the picture",
-      "data": "2026-12-29",
-      "ai": true,
-      "licencja": "FLUX.2 klein 4B: Apache 2.0"
-    },
-    {
-      "id": "ui/rada/wezel_sands",
-      "pliki": [
-        "public/assets/ui/rada/wezel_sands.webp"
-      ],
-      "typ": "klejnot na rozgałęzieniach drzewka budynków, frakcja sands",
-      "opis": "Wycięcie tła i złożenie: scripts/animacje/listwa.py; układa src/ui/TreeBranches.tsx.",
-      "narzedzie": "ai-toolkit lokalnie, Pillow",
-      "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
-      "prompt": "gleamroot style, a small round boss, a simple compact ornament of bright yellow gold like a sun disc around one round golden topaz gem, symmetrical, centred on a plain flat bright blue background, seen straight on, a single object, nothing else in the picture",
-      "data": "2026-12-29",
-      "ai": true,
-      "licencja": "FLUX.2 klein 4B: Apache 2.0"
-    },
-    {
-      "id": "ui/rada/listwa_swarm",
-      "pliki": [
-        "public/assets/ui/rada/listwa_swarm.webp"
-      ],
-      "typ": "listwa linii drzewka budynków, frakcja swarm",
-      "opis": "Wycięcie tła i złożenie: scripts/animacje/listwa.py; układa src/ui/TreeBranches.tsx.",
-      "narzedzie": "ai-toolkit lokalnie, Pillow",
-      "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
-      "prompt": "gleamroot style, a slim plain straight horizontal rod, a thin moulding of segmented glossy olive brown beetle chitin with old gold collars at even distances, elegant and restrained, smooth straight edges, nothing sticks out, it runs from the left edge to the right edge of the picture, the same thickness everywhere, centred on a plain flat bright blue background, seen straight on, a single object, nothing else in the picture",
-      "data": "2026-12-29",
-      "ai": true,
-      "licencja": "FLUX.2 klein 4B: Apache 2.0"
-    },
-    {
-      "id": "ui/rada/wezel_swarm",
-      "pliki": [
-        "public/assets/ui/rada/wezel_swarm.webp"
-      ],
-      "typ": "klejnot na rozgałęzieniach drzewka budynków, frakcja swarm",
-      "opis": "Wycięcie tła i złożenie: scripts/animacje/listwa.py; układa src/ui/TreeBranches.tsx.",
-      "narzedzie": "ai-toolkit lokalnie, Pillow",
-      "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
-      "prompt": "gleamroot style, a small round boss, a simple compact ornament of old gold and olive beetle chitin around one round olive green gem, symmetrical, centred on a plain flat bright blue background, seen straight on, a single object, nothing else in the picture",
-      "data": "2026-12-29",
-      "ai": true,
-      "licencja": "FLUX.2 klein 4B: Apache 2.0"
-    },
-    {
-      "id": "ui/rada/listwa_tides",
-      "pliki": [
-        "public/assets/ui/rada/listwa_tides.webp"
-      ],
-      "typ": "listwa linii drzewka budynków, frakcja tides",
-      "opis": "Wycięcie tła i złożenie: scripts/animacje/listwa.py; układa src/ui/TreeBranches.tsx.",
-      "narzedzie": "ai-toolkit lokalnie, Pillow",
-      "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
-      "prompt": "gleamroot style, a slim plain straight horizontal rod, a thin moulding of sea green jade with silver collars and single small pearls at even distances, elegant and restrained, smooth straight edges, nothing sticks out, it runs from the left edge to the right edge of the picture, the same thickness everywhere, centred on a plain flat bright blue background, seen straight on, a single object, nothing else in the picture",
-      "data": "2026-12-29",
-      "ai": true,
-      "licencja": "FLUX.2 klein 4B: Apache 2.0"
-    },
-    {
-      "id": "ui/rada/wezel_tides",
-      "pliki": [
-        "public/assets/ui/rada/wezel_tides.webp"
-      ],
-      "typ": "klejnot na rozgałęzieniach drzewka budynków, frakcja tides",
-      "opis": "Wycięcie tła i złożenie: scripts/animacje/listwa.py; układa src/ui/TreeBranches.tsx.",
-      "narzedzie": "ai-toolkit lokalnie, Pillow",
-      "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
-      "prompt": "gleamroot style, a small round boss, a simple compact ornament of silver and small pearls around one round sea green jade gem, symmetrical, centred on a plain flat bright blue background, seen straight on, a single object, nothing else in the picture",
+      "prompt": "gleamroot style, an ornate round medallion frame, a ring of smooth sea green jade with silver edges, silver wave scrolls on the left and right side, a silver scallop shell at the bottom, a few white pearls, an aquamarine gem in a silver setting at the top. The frame is a thin perfect circle with a big empty round hole, inside the hole there is only the plain blue background. Symmetrical, elegant, few large clear shapes, seen straight on, centred on a plain flat bright blue background, nothing else in the picture",
       "data": "2026-12-29",
       "ai": true,
       "licencja": "FLUX.2 klein 4B: Apache 2.0"

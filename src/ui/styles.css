@@ -1285,7 +1285,8 @@ img[src*='_walls']:not(.settlement-pic) { object-fit: cover !important; border-r
 .tn-medal { flex: none; width: 112px; height: 112px; }
 .tn-medal img { position: absolute; }
 .tn-pic { left: 12%; top: 12%; width: 76%; height: 76%; box-sizing: border-box; padding: 4px; border-radius: 50% !important; object-fit: cover; background: radial-gradient(circle at 50% 35%, var(--tn-disc), #142A1F); }
-.tn-ring { inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.6)); }
+/* The picture of a ring is 1.5 times the medallion: horns, crowns and rays stand out of the circle. */
+.tn-medal .tn-ring { left: -25%; top: -25%; width: 150%; height: 150%; max-width: none; pointer-events: none; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.6)); }
 .tn-badge { right: -4px; bottom: -2px; width: 44px; height: 44px; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.85)); }
 .tn-sub { font-size: 15px; line-height: 1.15; color: #6B4A22; }
 .tree-node.open { --tn-top: #E3F5CC; --tn-bottom: #B4DC8C; --tn-disc: #4C8A3E; }

@@ -5,7 +5,7 @@
 // only resources missing for a new building (orange), a required building missing (grey stone), shut out for good (red).
 
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import type { TeamId } from '../engine/data';
+import type { FactionId, TeamId } from '../engine/data';
 import { buildingNames, BUILDING_PARENT, buildBlock, buildCost, buildingLevel, canPay, goldOf, resOf, type BuildingId, type Settlement } from '../engine/kingdom';
 import { mayBuildSpark, shardsOf, shardTotal } from '../engine/empire';
 import { resourcesOf, type Cost } from '../engine/economy';
@@ -14,18 +14,30 @@ import { raceOf } from '../engine/teams';
 import { asset, COMPACT_QUERY, FACTION_GLOW, useMedia } from './common';
 import { CostIcons } from './resources';
 import { details } from './details';
-import { TreeBranches } from './TreeBranches';
 import { useZoomPan } from './useZoomPan';
 
 const NODE_W = 272;
 const NODE_H = 120;
+/** Room above the first and below the last row for the horns, crowns and spikes of the rings. */
+const STAND_OUT = 14;
 const GAP_X = 60;
 const GAP_Y = 16;
+/** The lines of a faction: the metal of its rings, the light on it and the core in its own colour (docs/frakcje/BARWY.md). */
+const ROD: Record<FactionId, { metal: string; light: string; core: string }> = {
+  dawn: { metal: '#D9A441', light: '#FFE9A8', core: '#1E8A4C' },
+  horde: { metal: '#4A4346', light: '#A79CA0', core: '#C22236' },
+  herds: { metal: '#B9803F', light: '#F0C68A', core: '#6A3B1D' },
+  undead: { metal: '#8F7A4A', light: '#D8C48C', core: '#5B2F9C' },
+  clans: { metal: '#9AA6B4', light: '#EEF4FA', core: '#4A5563' },
+  free: { metal: '#C79A48', light: '#F6DC9A', core: '#861C3E' },
+  frost: { metal: '#A9B4C2', light: '#FFFFFF', core: '#F1F5FA' },
+  sands: { metal: '#F0C22E', light: '#FFF3B0', core: '#7E1F26' },
+  swarm: { metal: '#B08E3C', light: '#EBD488', core: '#66701F' },
+  tides: { metal: '#B4C4C6', light: '#F6FFFF', core: '#14907A' },
+};
 /** Two nodes of one choice stand further apart: the "lub" badge sits in the gap. */
 const GAP_CHOICE = 30;
 const RADIUS = 14;
-/** Size of the boss with the faction's gem where a line branches. */
-const GEM = 25;
 /** The closest the tree can be zoomed to: a tile this many times its drawn size. */
 const MAX_SCALE = 1.5;
 /** On a phone the tree opens at this scale (the texts can be read) and a finger moves it; the minus button shows the whole tree. */
@@ -83,6 +95,7 @@ export function BuildingTree({ state, s, faction, order, picture, selected, onSe
   // The lines and the light of the chosen building belong to the faction whose buildings stand here.
   const race = raceOf(state, s.land);
   const glow = FACTION_GLOW[race];
+  const rod = ROD[race];
   const extraOf = (n: NodeId) => (extras ?? []).find((e) => e.id === n);
   const parentsOf = (n: NodeId): NodeId[] => (n === COUNCIL ? [] : extraOf(n)?.parents ?? [BUILDING_PARENT[n as BuildingId] ?? COUNCIL]);
   const depthOf = (n: NodeId): number => (n === COUNCIL ? 0 : Math.max(...parentsOf(n).map(depthOf)) + 1);
@@ -140,14 +153,14 @@ export function BuildingTree({ state, s, faction, order, picture, selected, onSe
   };
   const laid = layout(unitOf.get(COUNCIL)!);
   const top = Math.min(...[...laid.con.values()].map(([t]) => t));
-  const height = Math.max(...[...laid.con.values()].map(([, b]) => b)) - top;
+  const height = Math.max(...[...laid.con.values()].map(([, b]) => b)) - top + 2 * STAND_OUT;
   const pos = new Map<NodeId, { x: number; y: number }>();
   const badges: Array<{ key: string; x: number; y: number }> = [];
   for (const u of units) {
     const first = laid.ys.get(u)! - unitH(u) / 2 - top;
     u.nodes.forEach((n, i) => {
-      pos.set(n, { x: colX(u.col), y: first + i * STEP });
-      if (i > 0) badges.push({ key: n, x: colX(u.col) + NODE_W / 2, y: first + i * STEP - GAP_CHOICE / 2 });
+      pos.set(n, { x: colX(u.col), y: STAND_OUT + first + i * STEP });
+      if (i > 0) badges.push({ key: n, x: colX(u.col) + NODE_W / 2, y: STAND_OUT + first + i * STEP - GAP_CHOICE / 2 });
     });
   }
   const at = (n: NodeId) => pos.get(n)!;
@@ -264,8 +277,6 @@ export function BuildingTree({ state, s, faction, order, picture, selected, onSe
     for (const s of b.subs) parts.push(bar(laneX(s.seg), s.seg.y1, s.seg.y2, [], s.nodes.map((n) => ({ y: midY(n), x1: xc }))));
     return { key: b.key.replace(/\|/g, '+') + '-' + b.children.join('+'), d: parts.join(' '), on: [...b.parents, ...b.children].includes(selected ?? '') };
   });
-  // A gem sits where a line branches: on the bar, at the height of the line that feeds it.
-  const gems = bundles.filter((b) => hasBar(b.inn)).map((b) => ({ key: b.key, x: laneX(b.inn!), y: b.yFeed, on: [...b.parents, ...b.children].includes(selected ?? '') }));
   const label = (n: NodeId): ReactNode => {
     const have = { gold: goldOf(state, faction), res: resOf(state, faction) };
     if (n === COUNCIL) return <span className="tn-sub">stoi od początku</span>;
@@ -297,7 +308,7 @@ export function BuildingTree({ state, s, faction, order, picture, selected, onSe
       <button key={n} className={`tree-node ${st} ${selected === n ? 'on' : ''}`} data-tree-node={n} data-node-state={st} style={{ left: x, top: y, width: NODE_W, height: NODE_H }} onClick={() => onSelect(n)} {...(info ? details(() => info(n)) : {})}>
         <span className="tn-medal">
           <img src={asset(pic)} alt="" className="tn-pic" />
-          <img src={asset('ui/rada/ring.webp')} alt="" className="tn-ring" />
+          <img src={asset(`ui/rada/ring_${race}.webp`)} alt="" className="tn-ring" />
           <img src={asset(`ui/rada/badge_${st === 'full' ? 'built' : st}.webp`)} alt="" className="tn-badge" />
         </span>
         <span style={{ display: 'flex', flexDirection: 'column', gap: 3, textAlign: 'left', minWidth: 0 }}>
@@ -343,15 +354,20 @@ export function BuildingTree({ state, s, faction, order, picture, selected, onSe
       <div className="tree-stage">
       <div className={`tree-view ${zoom > 1 ? 'zoomed' : ''}`} data-tree-view ref={view}>
       <div ref={zoomed} style={{ width: width * scale, height: height * scale, flex: 'none', margin: 'auto' }}>
-      <div style={{ position: 'relative', width, height, transform: `scale(${scale})`, transformOrigin: 'top left' }}>
-        <TreeBranches width={width} height={height} lines={lines} race={race} glow={glow} />
-        {/* The same lines without a colour: for the tests and the scripts that look at the tree. */}
+      <div style={{ position: 'relative', width, height, contain: 'layout', transform: `scale(${scale})`, transformOrigin: 'top left' }}>
+        {/* A thin smooth rod: a dark edge, the metal, a core in the colour of the faction, a light along the upper side. Nothing goes across it. */}
         <svg width={width} height={height} style={{ position: 'absolute', inset: 0, pointerEvents: 'none', overflow: 'visible' }} aria-hidden="true">
-          {lines.map((l) => <path key={l.key} d={l.d} data-tree-line={l.key} fill="none" />)}
+          {[...lines.filter((l) => !l.on), ...lines.filter((l) => l.on)].map((l) => (
+            <g key={l.key} fill="none" strokeLinejoin="round">
+              {l.on && <path d={l.d} stroke={glow} strokeOpacity={0.3} strokeWidth={15} />}
+              {l.on && <path d={l.d} stroke={glow} strokeOpacity={0.85} strokeWidth={10} />}
+              <path d={l.d} data-tree-line={l.key} stroke="#1A1008" strokeOpacity={0.9} strokeWidth={7.6} />
+              <path d={l.d} stroke={rod.metal} strokeWidth={5.6} />
+              <path d={l.d} stroke={rod.light} strokeOpacity={0.8} strokeWidth={0.9} transform="translate(-1.7 -1.7)" />
+              <path d={l.d} stroke={rod.core} strokeWidth={2.4} />
+            </g>
+          ))}
         </svg>
-        {gems.map((g) => (
-          <img key={g.key} src={asset(`ui/rada/wezel_${race}.webp`)} alt="" data-tree-gem={g.key} width={GEM} height={GEM} style={{ position: 'absolute', left: g.x - GEM / 2, top: g.y - GEM / 2, pointerEvents: 'none', filter: g.on ? `drop-shadow(0 0 4px ${glow}) brightness(1.15)` : 'drop-shadow(0 2px 2px rgba(0,0,0,.5))' }} />
-        ))}
         {badges.map((b) => (
           <span key={b.key} className="tree-or" data-tree-or style={{ left: b.x, top: b.y }}>lub</span>
         ))}
