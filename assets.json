@@ -15771,7 +15771,13 @@
     {
       "id": "jednostki/trafienia-lokalne",
       "pliki": [
-        "public/assets/jednostki/cyklop/trafienie.webp"
+        "public/assets/jednostki/cyklop/trafienie.webp",
+        "public/assets/jednostki/kuna_rebajlo/trafienie.webp",
+        "public/assets/jednostki/bobr_inzynier/trafienie.webp",
+        "public/assets/jednostki/alabastrowy_odyniec/trafienie.webp",
+        "public/assets/jednostki/troll_jaskiniowy/trafienie.webp",
+        "public/assets/jednostki/herszt_minotaurow/trafienie.webp",
+        "public/assets/jednostki/goblin_procarz/trafienie.webp"
       ],
       "typ": "klipy trafienia zrobione na komputerze autora, zastępują klipy ze Scenario",
       "opis": "Ruch między postawą a pozą wyjętą z wcześniejszego klipu lub samym opisem; złożenie i rytm: scripts/animacje/lokalne.py (docs/POTOK_ANIMACJI.md).",

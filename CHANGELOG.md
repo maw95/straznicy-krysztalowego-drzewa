@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Nowe animacje trafienia (szarpnięcie do tyłu od ciosu z przodu i spokojny powrót): Kuna Rębajło, Bóbr Inżynier, Alabastrowy Odyniec, Troll Jaskiniowy, Herszt Minotaurów i Goblin Procarz.
 - Cyklop Błyskotek trzyma głaz przez cały czas: nowa postawa, rzut, cios wręcz, trafienie, chód i śmierć.
 - Poprawione ataki (zwierzęta atakują w miejscu, postacie nie rosną w zamachu): Homar Pancerny, Alabastrowy Odyniec, Wół Piżmowy, Młody Tur, Żółw Skorupiak i Bagienny Pełzacz.
 - Poprawione ataki (stały rozmiar postaci, ta sama ręka od zamachu do ciosu, spokojny powrót): Władca Wilkołaków, Szczurołak, Rafowy Golem, Dzielna Kaczka, Krabolud Tarczownik, Jeżozwierz, Rekinołak, Kamienny Golem, Goblin Procarz, Rosomak Zabijaka, Tchórz Smrodnik, Kocur Fechmistrz i Świstak Petardnik.
