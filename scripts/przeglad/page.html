@@ -17,6 +17,7 @@
   label.opt { display: block; padding: 3px 0; cursor: pointer; }
   textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 8px; border: 1px solid #8e6214; border-radius: 6px; background: #fffaf0; min-height: 44px; margin-top: 8px; }
   img { max-width: 100%; border-radius: 6px; }
+  .imgs video { width: 100%; border-radius: 6px; background: #000; }
   .imgs { display: flex; flex-wrap: wrap; gap: 8px; }
   .imgs figure { margin: 0; flex: 1 1 260px; }
   .snd { display: grid; grid-template-columns: minmax(150px, 1fr) 260px auto; gap: 8px; align-items: center; border-top: 1px solid #d8c49a; padding: 4px 0; }
@@ -56,10 +57,22 @@ function set(id, key, value) {
   clearTimeout(timer); timer = setTimeout(save, 500);
 }
 
+/** A film from the memory of the page: the server sends no parts of files, and without them the browser cannot rewind or repeat it. */
+function film(m) {
+  const video = el('video', { controls: true, loop: true, muted: true, playsInline: true });
+  const caption = el('figcaption', { textContent: m.label ?? '' });
+  fetch(m.src).then((r) => (r.ok ? r.blob() : Promise.reject())).then((b) => { video.src = URL.createObjectURL(b); }).catch(() => { caption.textContent = `${m.label ?? ''} (brak pliku ${m.src})`; });
+  return el('figure', { style: 'flex-basis: 100%' }, video, caption);
+}
+
+const KINDS = ['img', 'link', 'audio', 'video'];
 function media(list) {
+  const unknown = (list ?? []).filter((m) => !KINDS.includes(m.kind));
   const images = (list ?? []).filter((m) => m.kind === 'img');
   return el('div', {},
     images.length ? el('div', { className: 'imgs' }, ...images.map((m) => el('figure', {}, el('img', { src: m.src, alt: m.label ?? '' }), el('figcaption', { textContent: m.label ?? '' })))) : null,
+    ...unknown.map((m) => el('p', { textContent: `Formularz nie umie pokazać: ${m.kind} ${m.src}` })),
+    el('div', { className: 'imgs' }, ...(list ?? []).filter((m) => m.kind === 'video').map(film)),
     ...(list ?? []).filter((m) => m.kind === 'link').map((m) => el('p', {}, el('a', { href: m.src, target: '_blank', textContent: m.label }))),
     ...(list ?? []).filter((m) => m.kind === 'audio').map((m) => el('div', { className: 'snd' }, el('span', { textContent: m.label }), el('audio', { controls: true, preload: 'none', src: m.src }))),
   );
