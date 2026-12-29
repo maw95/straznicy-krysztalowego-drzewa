@@ -9,7 +9,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 - Złoty Smok, Czarny Smok i Feniks Świtu zieją teraz prawdziwie wyglądającym ogniem: strumień się zapala, bije w cel i gaśnie w iskrach.
 - Goblin Procarz ma spokojniejsze kolory, pasujące do reszty Hordy, a skrzydła Ważki Łowczyni i Cesarskiej Cykady nie mają już fioletowych obwódek w locie.
 - Kapitan Zgrzyt ma nowy dźwięk śmierci: słychać w nim głos, a nie pisk.
-- Rada Osady: linie między budynkami to teraz malowana złota listwa z liśćmi dębu i zielonym pnączem, ze szmaragdową rozetą na rozgałęzieniach.
+- Rada Osady: linie między budynkami są malowane i każda frakcja ma własne (u Hordy żelazo i skóra, u Klanu stalowa plecionka, u Przypływu jadeit z perłami), z klejnotem na rozgałęzieniach. Wybrany budynek świeci barwą frakcji.
 - Bitwa: trafienia wszystkich postaci są spokojniejsze (ok. 0,9 s zamiast 0,6 s), więc widać, co się dzieje.
 - Nowe animacje otrzymania trafienia (wyraźne szarpnięcie i spokojny powrót): Armata Klanów, Ślimak Pancerny, Sefiran Plamisty, Lamassu i Indrik, Pan Zwierząt.
 - Nowe animacje otrzymania trafienia (wyraźne szarpnięcie i spokojny powrót): Satyr Rogogłos, Sfinks Strażnik, Skolopendra Głębin, Skorpion Piaskowy, Słoń z Bębnem, Srebrny Lis, Stary Gradowy, Strażniczka Przełęczy, Szaman Morok, Szczypiec, Szkielet Łucznik, Szronowy Paź, Trytoński Harpunnik, Wielki Tur, Ojciec Stada, Turzy Zagończyk, Upiorna Łuczniczka, Koralowy Żmij, Władca Wilkołaków, Borgar Dwa Topory, Wół Piżmowy, Żółw Skorupiak, Żubr Puszczański i Żuk Bombardier.

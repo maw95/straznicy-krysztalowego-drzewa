@@ -1,11 +1,12 @@
-// The lines of the building tree: a painted gilded moulding with golden oak leaves and a green vine (scripts/animacje/listwa.py), laid along each line in thin slices, so it follows the
+// The lines of the building tree: a thin painted rod made of the material of the faction (scripts/animacje/listwa.py), laid along each line in thin slices, so it follows the
 // rounded corners as well. The lines come as SVG paths of the commands M, H, V and Q only.
 
 import { useEffect, useRef } from 'react';
+import type { FactionId } from '../engine/data';
 import { asset } from './common';
 
 /** Height of the strip on the board (leaves included) and the distance between two slices. */
-const STRIP = 25;
+const STRIP = 10;
 const STEP = 0.5;
 
 interface Spot { x: number; y: number; angle: number; at: number }
@@ -43,6 +44,7 @@ export function walk(d: string): Spot[][] {
   return runs;
 }
 
+/** The line of a faction is made of its own material: ui/rada/listwa_<faction>.webp. */
 const pictures: Record<string, Promise<HTMLImageElement>> = {};
 const picture = (file: string) =>
   (pictures[file] ??= new Promise((ok, no) => {
@@ -55,12 +57,12 @@ const picture = (file: string) =>
     im.src = asset(`ui/rada/${file}.webp`);
   }));
 
-export function TreeBranches({ width, height, lines }: { width: number; height: number; lines: Array<{ key: string; d: string; on: boolean }> }) {
+export function TreeBranches({ width, height, lines, race, glow }: { width: number; height: number; race: FactionId; glow: string; lines: Array<{ key: string; d: string; on: boolean }> }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const look = JSON.stringify(lines);
   useEffect(() => {
     let gone = false;
-    picture('galaz').then((im) => {
+    picture(`listwa_${race}`).then((im) => {
       const c = canvas.current;
       const ctx = c?.getContext('2d');
       if (gone || !c || !ctx) return;
@@ -74,8 +76,9 @@ export function TreeBranches({ width, height, lines }: { width: number; height: 
       // The lines of the chosen building go on top, with a light under them.
       for (const l of [...list.filter((v) => !v.on), ...list.filter((v) => v.on)]) {
         const path = new Path2D(l.d);
+        // A dark edge and a hairline of gold, like the frames of the cards, so that dark materials stand out as well.
         ctx.lineJoin = 'round';
-        for (const [w, colour] of l.on ? ([[34, 'rgba(120,215,255,.25)'], [27, 'rgba(165,232,255,.75)'], [20, '#2B1705']] as const) : ([[25, 'rgba(0,0,0,.2)'], [20, '#2B1705']] as const)) {
+        for (const [w, colour] of l.on ? ([[STRIP + 13, `${glow}40`], [STRIP + 7.5, `${glow}D0`], [STRIP + 3.6, '#1E1206'], [STRIP + 1.8, '#C9973F']] as const) : ([[STRIP + 6, 'rgba(0,0,0,.22)'], [STRIP + 3.6, '#1E1206'], [STRIP + 1.8, '#C9973F']] as const)) {
           ctx.lineWidth = w;
           ctx.strokeStyle = colour;
           ctx.stroke(path);
@@ -96,6 +99,6 @@ export function TreeBranches({ width, height, lines }: { width: number; height: 
     return () => {
       gone = true;
     };
-  }, [look, width, height]);
+  }, [look, width, height, race, glow]);
   return <canvas ref={canvas} style={{ position: 'absolute', inset: 0, width, height, pointerEvents: 'none' }} aria-hidden="true" />;
 }

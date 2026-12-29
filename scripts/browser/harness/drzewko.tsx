@@ -3,13 +3,16 @@ import { createRoot } from 'react-dom/client';
 import '../../../src/ui/styles.css';
 import { createGame } from '../../../src/engine/game';
 import { buildingsFor, dwellingOf, recruitsOf, DWELLING_COST, DWELLING_NAMES, settlementAt } from '../../../src/engine/kingdom';
+import type { FactionId } from '../../../src/engine/data';
 import { DEFAULT_RULES, type GameState } from '../../../src/engine/types';
 import { BuildingTree, type ExtraNode } from '../../../src/ui/BuildingTree';
 
 const f = (new URLSearchParams(location.search).get('f') ?? 'horde') as 'dawn' | 'horde';
+/** Another faction in that seat: ?r=tides (its lines, its light, its buildings). */
+const race = new URLSearchParams(location.search).get('r') as FactionId | null;
 const state: GameState = createGame({
   mode: 'pvp', mapSize: 'medium', battleMode: 'arena', seed: 3,
-  seats: [{ name: 'A', faction: 'dawn', controller: 'bot', heroId: 'ancientBear' }, { name: 'B', faction: 'horde', controller: 'bot', heroId: 'werewolfLord' }],
+  seats: [{ name: 'A', faction: 'dawn', controller: 'bot', heroId: 'ancientBear', ...(race && f === 'dawn' ? { race } : {}) }, { name: 'B', faction: 'horde', controller: 'bot', heroId: 'werewolfLord' }],
   rules: { ...DEFAULT_RULES, ruleset: 'digital', heroGrowth: true, kingdom: true, economy: true, realm: true, empire: true },
 });
 const s = settlementAt(state, Object.values(state.tiles).find((t) => t.home === f)!.key)!;
@@ -21,6 +24,6 @@ const extras: ExtraNode[] = [2, 3, 4, 5, 6].flatMap((tier) => {
 void dwellingOf;
 createRoot(document.getElementById('root')!).render(
   <div style={{ width: 1500, height: 860, position: 'relative' }}>
-    <BuildingTree state={state} s={s} faction={f} order={buildingsFor(state, f)} picture={() => 'osady/dwelling_hedgehog.webp'} selected={null} onSelect={() => {}} council={{ picture: 'osady/dwelling_hedgehog.webp', name: 'Rada Osady' }} extras={extras} />
+    <BuildingTree state={state} s={s} faction={f} order={buildingsFor(state, f)} picture={() => 'osady/dwelling_hedgehog.webp'} selected={new URLSearchParams(location.search).get('on') as never} onSelect={() => {}} council={{ picture: 'osady/dwelling_hedgehog.webp', name: 'Rada Osady' }} extras={extras} />
   </div>,
 );

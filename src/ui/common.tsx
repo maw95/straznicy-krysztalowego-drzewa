@@ -108,6 +108,10 @@ export const FACTION_RIBBON: Record<FactionId, string> = {
 export const FACTION_RING: Record<FactionId, string> = {
   dawn: '#2C7048', horde: '#9A2226', herds: '#93603A', undead: '#5E4391', clans: '#6A7686', frost: '#C9D6E2', free: '#6B1A33', sands: '#F0C22E', swarm: '#8A8330', tides: '#20927C',
 };
+/** The light of a chosen thing in the colour of a faction: the guide colour, made bright enough to glow on any background. */
+export const FACTION_GLOW: Record<FactionId, string> = {
+  dawn: '#58DC86', horde: '#F4484F', herds: '#E0924E', undead: '#A07CE8', clans: '#BCCADC', frost: '#F4F9FF', free: '#E24C82', sands: '#FFDA4E', swarm: '#CFC64E', tides: '#42DABC',
+};
 /** The ribbon (or ring) key of a team seat: the faction that sits there, not the seat itself (a Covenant player in the second seat does not get the Horde's red). */
 export const teamFaction = (state: unknown, team: Side | FactionId | 'draw' | null | undefined): Side | FactionId => (!team || team === 'draw' || team === 'neutral' ? 'neutral' : raceOf(state, team as TeamId));
 

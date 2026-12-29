@@ -4,13 +4,14 @@
 // fully upgraded (beige), has a next level (turquoise, with its name and price; the price turns red where something is missing), can be built now (green),
 // only resources missing for a new building (orange), a required building missing (grey stone), shut out for good (red).
 
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import type { TeamId } from '../engine/data';
 import { buildingNames, BUILDING_PARENT, buildBlock, buildCost, buildingLevel, canPay, goldOf, resOf, type BuildingId, type Settlement } from '../engine/kingdom';
 import { mayBuildSpark, shardsOf, shardTotal } from '../engine/empire';
 import { resourcesOf, type Cost } from '../engine/economy';
 import type { GameState } from '../engine/types';
-import { asset, COMPACT_QUERY, useMedia } from './common';
+import { raceOf } from '../engine/teams';
+import { asset, COMPACT_QUERY, FACTION_GLOW, useMedia } from './common';
 import { CostIcons } from './resources';
 import { details } from './details';
 import { TreeBranches } from './TreeBranches';
@@ -23,8 +24,8 @@ const GAP_Y = 16;
 /** Two nodes of one choice stand further apart: the "lub" badge sits in the gap. */
 const GAP_CHOICE = 30;
 const RADIUS = 14;
-/** Size of the emerald boss where a line branches. */
-const GEM = 38;
+/** Size of the boss with the faction's gem where a line branches. */
+const GEM = 25;
 /** The closest the tree can be zoomed to: a tile this many times its drawn size. */
 const MAX_SCALE = 1.5;
 /** On a phone the tree opens at this scale (the texts can be read) and a finger moves it; the minus button shows the whole tree. */
@@ -79,6 +80,9 @@ export function BuildingTree({ state, s, faction, order, picture, selected, onSe
   /** The button of the selected node (build, upgrade), drawn on the node itself; null when there is nothing to press. */
   action?: ReactNode;
 }) {
+  // The lines and the light of the chosen building belong to the faction whose buildings stand here.
+  const race = raceOf(state, s.land);
+  const glow = FACTION_GLOW[race];
   const extraOf = (n: NodeId) => (extras ?? []).find((e) => e.id === n);
   const parentsOf = (n: NodeId): NodeId[] => (n === COUNCIL ? [] : extraOf(n)?.parents ?? [BUILDING_PARENT[n as BuildingId] ?? COUNCIL]);
   const depthOf = (n: NodeId): number => (n === COUNCIL ? 0 : Math.max(...parentsOf(n).map(depthOf)) + 1);
@@ -335,18 +339,18 @@ export function BuildingTree({ state, s, faction, order, picture, selected, onSe
     opened.current = el.scrollHeight > el.clientHeight;
   }, [zoom, scale]);
   return (
-    <div className="building-tree" data-building-tree ref={outer}>
+    <div className="building-tree" data-building-tree ref={outer} style={{ '--tree-glow': glow } as CSSProperties}>
       <div className="tree-stage">
       <div className={`tree-view ${zoom > 1 ? 'zoomed' : ''}`} data-tree-view ref={view}>
       <div ref={zoomed} style={{ width: width * scale, height: height * scale, flex: 'none', margin: 'auto' }}>
       <div style={{ position: 'relative', width, height, transform: `scale(${scale})`, transformOrigin: 'top left' }}>
-        <TreeBranches width={width} height={height} lines={lines} />
+        <TreeBranches width={width} height={height} lines={lines} race={race} glow={glow} />
         {/* The same lines without a colour: for the tests and the scripts that look at the tree. */}
         <svg width={width} height={height} style={{ position: 'absolute', inset: 0, pointerEvents: 'none', overflow: 'visible' }} aria-hidden="true">
           {lines.map((l) => <path key={l.key} d={l.d} data-tree-line={l.key} fill="none" />)}
         </svg>
         {gems.map((g) => (
-          <img key={g.key} src={asset('ui/rada/wezel.webp')} alt="" data-tree-gem={g.key} width={GEM} height={GEM} style={{ position: 'absolute', left: g.x - GEM / 2, top: g.y - GEM / 2, pointerEvents: 'none', filter: g.on ? 'drop-shadow(0 0 5px #9EE4FF) brightness(1.2)' : 'drop-shadow(0 2px 2px rgba(0,0,0,.5))' }} />
+          <img key={g.key} src={asset(`ui/rada/wezel_${race}.webp`)} alt="" data-tree-gem={g.key} width={GEM} height={GEM} style={{ position: 'absolute', left: g.x - GEM / 2, top: g.y - GEM / 2, pointerEvents: 'none', filter: g.on ? `drop-shadow(0 0 4px ${glow}) brightness(1.15)` : 'drop-shadow(0 2px 2px rgba(0,0,0,.5))' }} />
         ))}
         {badges.map((b) => (
           <span key={b.key} className="tree-or" data-tree-or style={{ left: b.x, top: b.y }}>lub</span>

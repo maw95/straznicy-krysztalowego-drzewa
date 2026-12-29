@@ -15987,29 +15987,281 @@
       "licencja": "Wan 2.2: Apache 2.0"
     },
     {
-      "id": "ui/rada/galaz",
+      "id": "ui/rada/listwa_dawn",
       "pliki": [
-        "public/assets/ui/rada/galaz.webp"
+        "public/assets/ui/rada/listwa_dawn.webp"
       ],
-      "typ": "listwa linii drzewka budynków (powtarzalny pasek)",
-      "opis": "Wycięcie tła i złożenie: scripts/animacje/listwa.py; układa je src/ui/TreeBranches.tsx.",
+      "typ": "listwa linii drzewka budynków, frakcja dawn",
+      "opis": "Wycięcie tła i złożenie: scripts/animacje/listwa.py; układa src/ui/TreeBranches.tsx.",
       "narzedzie": "ai-toolkit lokalnie, Pillow",
       "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
-      "prompt": "gleamroot style, a thick heavy straight horizontal polished gold rod like a picture frame border, wrapped by a spiral of small carved gold oak leaves lying flat on it, a thin green vine winds around it, it runs from the left edge to the right edge of the picture, straight, the same thickness everywhere, centred on a plain flat blue background, seen straight on, a single object, nothing else in the picture",
+      "prompt": "gleamroot style, a slim plain straight horizontal rod, a thin moulding of polished warm gold with a small carved leaf collar at even distances, a thin emerald green enamel stripe along the middle, elegant and restrained, smooth straight edges, nothing sticks out, it runs from the left edge to the right edge of the picture, the same thickness everywhere, centred on a plain flat bright blue background, seen straight on, a single object, nothing else in the picture",
       "data": "2026-12-29",
       "ai": true,
       "licencja": "FLUX.2 klein 4B: Apache 2.0"
     },
     {
-      "id": "ui/rada/wezel",
+      "id": "ui/rada/wezel_dawn",
       "pliki": [
-        "public/assets/ui/rada/wezel.webp"
+        "public/assets/ui/rada/wezel_dawn.webp"
       ],
-      "typ": "rozeta ze szmaragdem na rozgałęzieniach drzewka budynków",
-      "opis": "Wycięcie tła i złożenie: scripts/animacje/listwa.py; układa je src/ui/TreeBranches.tsx.",
+      "typ": "klejnot na rozgałęzieniach drzewka budynków, frakcja dawn",
+      "opis": "Wycięcie tła i złożenie: scripts/animacje/listwa.py; układa src/ui/TreeBranches.tsx.",
       "narzedzie": "ai-toolkit lokalnie, Pillow",
       "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
-      "prompt": "gleamroot style, a small ornate gold boss, four carved acanthus leaves around a square cut emerald gem, symmetrical, centred on a plain flat blue background, seen straight on, a single object, nothing else in the picture",
+      "prompt": "gleamroot style, a small round boss, a simple compact ornament of gold around one round emerald green gem, symmetrical, centred on a plain flat bright blue background, seen straight on, a single object, nothing else in the picture",
+      "data": "2026-12-29",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0"
+    },
+    {
+      "id": "ui/rada/listwa_horde",
+      "pliki": [
+        "public/assets/ui/rada/listwa_horde.webp"
+      ],
+      "typ": "listwa linii drzewka budynków, frakcja horde",
+      "opis": "Wycięcie tła i złożenie: scripts/animacje/listwa.py; układa src/ui/TreeBranches.tsx.",
+      "narzedzie": "ai-toolkit lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
+      "prompt": "gleamroot style, a slim plain straight horizontal rod, a thin moulding of black wrought iron with rivets, tightly wrapped at even distances with dark crimson leather bands, elegant and restrained, smooth straight edges, nothing sticks out, it runs from the left edge to the right edge of the picture, the same thickness everywhere, centred on a plain flat bright green background, seen straight on, a single object, nothing else in the picture",
+      "data": "2026-12-29",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0"
+    },
+    {
+      "id": "ui/rada/wezel_horde",
+      "pliki": [
+        "public/assets/ui/rada/wezel_horde.webp"
+      ],
+      "typ": "klejnot na rozgałęzieniach drzewka budynków, frakcja horde",
+      "opis": "Wycięcie tła i złożenie: scripts/animacje/listwa.py; układa src/ui/TreeBranches.tsx.",
+      "narzedzie": "ai-toolkit lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
+      "prompt": "gleamroot style, a small round boss, a simple compact ornament of black wrought iron with short blunt spikes around one round crimson red gem, symmetrical, centred on a plain flat bright green background, seen straight on, a single object, nothing else in the picture",
+      "data": "2026-12-29",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0"
+    },
+    {
+      "id": "ui/rada/listwa_herds",
+      "pliki": [
+        "public/assets/ui/rada/listwa_herds.webp"
+      ],
+      "typ": "listwa linii drzewka budynków, frakcja herds",
+      "opis": "Wycięcie tła i złożenie: scripts/animacje/listwa.py; układa src/ui/TreeBranches.tsx.",
+      "narzedzie": "ai-toolkit lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
+      "prompt": "gleamroot style, a slim plain straight horizontal rod, a thin moulding of braided dark brown leather with bronze collars at even distances, elegant and restrained, smooth straight edges, nothing sticks out, it runs from the left edge to the right edge of the picture, the same thickness everywhere, centred on a plain flat bright blue background, seen straight on, a single object, nothing else in the picture",
+      "data": "2026-12-29",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0"
+    },
+    {
+      "id": "ui/rada/wezel_herds",
+      "pliki": [
+        "public/assets/ui/rada/wezel_herds.webp"
+      ],
+      "typ": "klejnot na rozgałęzieniach drzewka budynków, frakcja herds",
+      "opis": "Wycięcie tła i złożenie: scripts/animacje/listwa.py; układa src/ui/TreeBranches.tsx.",
+      "narzedzie": "ai-toolkit lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
+      "prompt": "gleamroot style, a small round boss, a simple compact ornament of bronze and brown leather around one round amber brown gem, symmetrical, centred on a plain flat bright blue background, seen straight on, a single object, nothing else in the picture",
+      "data": "2026-12-29",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0"
+    },
+    {
+      "id": "ui/rada/listwa_undead",
+      "pliki": [
+        "public/assets/ui/rada/listwa_undead.webp"
+      ],
+      "typ": "listwa linii drzewka budynków, frakcja undead",
+      "opis": "Wycięcie tła i złożenie: scripts/animacje/listwa.py; układa src/ui/TreeBranches.tsx.",
+      "narzedzie": "ai-toolkit lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
+      "prompt": "gleamroot style, a slim plain straight horizontal rod, a thin moulding of blackened bronze with small pale bone inlays at even distances, a dark violet enamel stripe along the middle, elegant and restrained, smooth straight edges, nothing sticks out, it runs from the left edge to the right edge of the picture, the same thickness everywhere, centred on a plain flat bright green background, seen straight on, a single object, nothing else in the picture",
+      "data": "2026-12-29",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0"
+    },
+    {
+      "id": "ui/rada/wezel_undead",
+      "pliki": [
+        "public/assets/ui/rada/wezel_undead.webp"
+      ],
+      "typ": "klejnot na rozgałęzieniach drzewka budynków, frakcja undead",
+      "opis": "Wycięcie tła i złożenie: scripts/animacje/listwa.py; układa src/ui/TreeBranches.tsx.",
+      "narzedzie": "ai-toolkit lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
+      "prompt": "gleamroot style, a small round boss, a simple compact ornament of blackened bronze with small bones around one round dark violet gem, symmetrical, centred on a plain flat bright green background, seen straight on, a single object, nothing else in the picture",
+      "data": "2026-12-29",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0"
+    },
+    {
+      "id": "ui/rada/listwa_clans",
+      "pliki": [
+        "public/assets/ui/rada/listwa_clans.webp"
+      ],
+      "typ": "listwa linii drzewka budynków, frakcja clans",
+      "opis": "Wycięcie tła i złożenie: scripts/animacje/listwa.py; układa src/ui/TreeBranches.tsx.",
+      "narzedzie": "ai-toolkit lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
+      "prompt": "gleamroot style, a slim plain straight horizontal rod, a thin moulding of brushed grey steel with an engraved knotwork band and rivets at even distances, elegant and restrained, smooth straight edges, nothing sticks out, it runs from the left edge to the right edge of the picture, the same thickness everywhere, centred on a plain flat bright green background, seen straight on, a single object, nothing else in the picture",
+      "data": "2026-12-29",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0"
+    },
+    {
+      "id": "ui/rada/wezel_clans",
+      "pliki": [
+        "public/assets/ui/rada/wezel_clans.webp"
+      ],
+      "typ": "klejnot na rozgałęzieniach drzewka budynków, frakcja clans",
+      "opis": "Wycięcie tła i złożenie: scripts/animacje/listwa.py; układa src/ui/TreeBranches.tsx.",
+      "narzedzie": "ai-toolkit lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
+      "prompt": "gleamroot style, a small round boss, a simple compact ornament of grey steel with engraved knotwork around one round smoky grey gem, symmetrical, centred on a plain flat bright green background, seen straight on, a single object, nothing else in the picture",
+      "data": "2026-12-29",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0"
+    },
+    {
+      "id": "ui/rada/listwa_free",
+      "pliki": [
+        "public/assets/ui/rada/listwa_free.webp"
+      ],
+      "typ": "listwa linii drzewka budynków, frakcja free",
+      "opis": "Wycięcie tła i złożenie: scripts/animacje/listwa.py; układa src/ui/TreeBranches.tsx.",
+      "narzedzie": "ai-toolkit lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
+      "prompt": "gleamroot style, a slim plain straight horizontal rod, a thin moulding of dark walnut wood with brass collars at even distances, a burgundy leather strip along the middle, elegant and restrained, smooth straight edges, nothing sticks out, it runs from the left edge to the right edge of the picture, the same thickness everywhere, centred on a plain flat bright green background, seen straight on, a single object, nothing else in the picture",
+      "data": "2026-12-29",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0"
+    },
+    {
+      "id": "ui/rada/wezel_free",
+      "pliki": [
+        "public/assets/ui/rada/wezel_free.webp"
+      ],
+      "typ": "klejnot na rozgałęzieniach drzewka budynków, frakcja free",
+      "opis": "Wycięcie tła i złożenie: scripts/animacje/listwa.py; układa src/ui/TreeBranches.tsx.",
+      "narzedzie": "ai-toolkit lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
+      "prompt": "gleamroot style, a small round boss, a simple compact ornament of brass around one round burgundy red gem, symmetrical, centred on a plain flat bright green background, seen straight on, a single object, nothing else in the picture",
+      "data": "2026-12-29",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0"
+    },
+    {
+      "id": "ui/rada/listwa_frost",
+      "pliki": [
+        "public/assets/ui/rada/listwa_frost.webp"
+      ],
+      "typ": "listwa linii drzewka budynków, frakcja frost",
+      "opis": "Wycięcie tła i złożenie: scripts/animacje/listwa.py; układa src/ui/TreeBranches.tsx.",
+      "narzedzie": "ai-toolkit lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
+      "prompt": "gleamroot style, a slim plain straight horizontal rod, a thin moulding of pearly white silver with fine engraved frost patterns and small clear crystals at even distances, elegant and restrained, smooth straight edges, nothing sticks out, it runs from the left edge to the right edge of the picture, the same thickness everywhere, centred on a plain flat bright green background, seen straight on, a single object, nothing else in the picture",
+      "data": "2026-12-29",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0"
+    },
+    {
+      "id": "ui/rada/wezel_frost",
+      "pliki": [
+        "public/assets/ui/rada/wezel_frost.webp"
+      ],
+      "typ": "klejnot na rozgałęzieniach drzewka budynków, frakcja frost",
+      "opis": "Wycięcie tła i złożenie: scripts/animacje/listwa.py; układa src/ui/TreeBranches.tsx.",
+      "narzedzie": "ai-toolkit lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
+      "prompt": "gleamroot style, a small round boss, a simple compact ornament of pearly white silver like a snowflake around one round clear white crystal gem, symmetrical, centred on a plain flat bright green background, seen straight on, a single object, nothing else in the picture",
+      "data": "2026-12-29",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0"
+    },
+    {
+      "id": "ui/rada/listwa_sands",
+      "pliki": [
+        "public/assets/ui/rada/listwa_sands.webp"
+      ],
+      "typ": "listwa linii drzewka budynków, frakcja sands",
+      "opis": "Wycięcie tła i złożenie: scripts/animacje/listwa.py; układa src/ui/TreeBranches.tsx.",
+      "narzedzie": "ai-toolkit lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
+      "prompt": "gleamroot style, a slim plain straight horizontal rod, a thin moulding of bright yellow gold with ancient desert geometric bands and small ivory inlays at even distances, elegant and restrained, smooth straight edges, nothing sticks out, it runs from the left edge to the right edge of the picture, the same thickness everywhere, centred on a plain flat bright blue background, seen straight on, a single object, nothing else in the picture",
+      "data": "2026-12-29",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0"
+    },
+    {
+      "id": "ui/rada/wezel_sands",
+      "pliki": [
+        "public/assets/ui/rada/wezel_sands.webp"
+      ],
+      "typ": "klejnot na rozgałęzieniach drzewka budynków, frakcja sands",
+      "opis": "Wycięcie tła i złożenie: scripts/animacje/listwa.py; układa src/ui/TreeBranches.tsx.",
+      "narzedzie": "ai-toolkit lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
+      "prompt": "gleamroot style, a small round boss, a simple compact ornament of bright yellow gold like a sun disc around one round golden topaz gem, symmetrical, centred on a plain flat bright blue background, seen straight on, a single object, nothing else in the picture",
+      "data": "2026-12-29",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0"
+    },
+    {
+      "id": "ui/rada/listwa_swarm",
+      "pliki": [
+        "public/assets/ui/rada/listwa_swarm.webp"
+      ],
+      "typ": "listwa linii drzewka budynków, frakcja swarm",
+      "opis": "Wycięcie tła i złożenie: scripts/animacje/listwa.py; układa src/ui/TreeBranches.tsx.",
+      "narzedzie": "ai-toolkit lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
+      "prompt": "gleamroot style, a slim plain straight horizontal rod, a thin moulding of segmented glossy olive brown beetle chitin with old gold collars at even distances, elegant and restrained, smooth straight edges, nothing sticks out, it runs from the left edge to the right edge of the picture, the same thickness everywhere, centred on a plain flat bright blue background, seen straight on, a single object, nothing else in the picture",
+      "data": "2026-12-29",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0"
+    },
+    {
+      "id": "ui/rada/wezel_swarm",
+      "pliki": [
+        "public/assets/ui/rada/wezel_swarm.webp"
+      ],
+      "typ": "klejnot na rozgałęzieniach drzewka budynków, frakcja swarm",
+      "opis": "Wycięcie tła i złożenie: scripts/animacje/listwa.py; układa src/ui/TreeBranches.tsx.",
+      "narzedzie": "ai-toolkit lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
+      "prompt": "gleamroot style, a small round boss, a simple compact ornament of old gold and olive beetle chitin around one round olive green gem, symmetrical, centred on a plain flat bright blue background, seen straight on, a single object, nothing else in the picture",
+      "data": "2026-12-29",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0"
+    },
+    {
+      "id": "ui/rada/listwa_tides",
+      "pliki": [
+        "public/assets/ui/rada/listwa_tides.webp"
+      ],
+      "typ": "listwa linii drzewka budynków, frakcja tides",
+      "opis": "Wycięcie tła i złożenie: scripts/animacje/listwa.py; układa src/ui/TreeBranches.tsx.",
+      "narzedzie": "ai-toolkit lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
+      "prompt": "gleamroot style, a slim plain straight horizontal rod, a thin moulding of sea green jade with silver collars and single small pearls at even distances, elegant and restrained, smooth straight edges, nothing sticks out, it runs from the left edge to the right edge of the picture, the same thickness everywhere, centred on a plain flat bright blue background, seen straight on, a single object, nothing else in the picture",
+      "data": "2026-12-29",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0"
+    },
+    {
+      "id": "ui/rada/wezel_tides",
+      "pliki": [
+        "public/assets/ui/rada/wezel_tides.webp"
+      ],
+      "typ": "klejnot na rozgałęzieniach drzewka budynków, frakcja tides",
+      "opis": "Wycięcie tła i złożenie: scripts/animacje/listwa.py; układa src/ui/TreeBranches.tsx.",
+      "narzedzie": "ai-toolkit lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B + LoRA gleamroot_styl_v1 (4 kroki)",
+      "prompt": "gleamroot style, a small round boss, a simple compact ornament of silver and small pearls around one round sea green jade gem, symmetrical, centred on a plain flat bright blue background, seen straight on, a single object, nothing else in the picture",
       "data": "2026-12-29",
       "ai": true,
       "licencja": "FLUX.2 klein 4B: Apache 2.0"

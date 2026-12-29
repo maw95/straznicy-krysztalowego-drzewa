@@ -1279,7 +1279,7 @@ img[src*='_walls']:not(.settlement-pic) { object-fit: cover !important; border-r
 .tree-node { --tn-top: #F3E6C4; --tn-bottom: #D9C592; --tn-disc: #3E6B4C; position: absolute; display: flex; gap: 2px; align-items: center; padding: 0 8px 0 0; border: 0; background: none; color: #3A2508; font: inherit; cursor: pointer; transition: transform 0.12s; box-sizing: border-box; }
 .tree-node::before { content: ''; position: absolute; left: 52px; right: 0; top: 4px; bottom: 4px; box-sizing: border-box; border: 14px solid transparent; border-image: url('/assets/ui/rada/panel.webp') 48 / 14px stretch; background: linear-gradient(var(--tn-top), var(--tn-bottom)) border-box, var(--tn-bottom); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6); }
 .tree-node:hover { transform: translateY(-2px); }
-.tree-node.on::before { box-shadow: 0 0 0 3px #9EE4FF, 0 0 16px rgba(158, 228, 255, 0.7); }
+.tree-node.on::before { box-shadow: 0 0 0 3px var(--tree-glow, #58DC86), 0 0 16px var(--tree-glow, #58DC86); }
 .tree-node > span { position: relative; }
 .tree-node > span:not(.tn-medal) { flex: 1; padding: 0 4px; }
 .tn-medal { flex: none; width: 112px; height: 112px; }
