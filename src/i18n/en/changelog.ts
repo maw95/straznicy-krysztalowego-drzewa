@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Poprawiona reakcja na trafienie: Cesarska Cykada.": "Improved hit reaction: Imperial Cicada.",
   "Poprawione animacje ataku: Olbrzym Gradu i Szakalogłowy Strażnik.": "Improved attack animations: Hail Giant and Jackal-headed Guard.",
   "Żuk Gwardzista stoi prosto z włócznią i tarczą i ma nowe animacje: pchnięcie włócznią, trafienie, chód i śmierć.": "The Beetle Guard stands upright with spear and shield and has new animations: a spear thrust, a hit, a walk and a death.",
   "Poprawione reakcje na trafienie: Hydra z Zatopionych Ruin, Ważka Łowczyni, Lamassu i Król Burzy.": "Improved hit reactions: Hydra of the Sunken Ruins, Hunter Dragonfly, Lamassu and Storm King.",
