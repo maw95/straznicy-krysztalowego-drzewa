@@ -162,13 +162,11 @@ def poses(o):
     s.save(w / 'pozy.jpg', quality=88)
 
 
-HIT = {'A': "A sudden hard blow from the right hits {it}: the head and the chest are knocked back to the left. The feet stay on the same spots.",
-       'C': "{It} catches its balance, slowly straightens up and stands calmly again in the first pose. The feet stay on the same spots."}
-
-WORDS = ('A sudden hard blow from the right hits the figure: at once the head and the chest are knocked back to the left, the body leans backwards, away from the right side. '
-         'Then it slowly straightens up and stands calmly again in the first pose. All feet stay on the ground on the same spots, it does not walk, jump or attack, and everything it carries stays in the same hands.')
-
-
+# No word of a blow or of an enemy: the model would paint the enemy's arm or axe.
+HIT = {'A': 'The figure flinches in sudden pain: the head and the chest jerk back to the left. The feet stay on the same spots. The figure is alone, nothing else appears.',
+       'C': 'The figure catches its balance, slowly straightens up and stands calmly again in the first pose. The feet stay on the same spots. The figure is alone, nothing else appears.'}
+WORDS = ('The figure flinches in sudden pain: at once the head and the chest jerk far back to the left and the body leans backwards. Then it slowly straightens up and stands calmly again '
+         'in the first pose. The feet stay on the same spots, it does not walk or jump, and everything it carries stays in the same hands. The figure is alone, nothing else appears.')
 def old_pose(w, uid, clip_name, k, u):
     """Frame k of a clip the unit has now, on the canvas of kadr.png; its size and place are set right by the clip's first frame."""
     d = folder(uid)
