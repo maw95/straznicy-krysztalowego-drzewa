@@ -55,7 +55,10 @@ pyta tylko o rzeczy nieodwracalne albo artystyczne (styl, nazwy, kierunek zasad)
   Udane 5 z 12: smok w jaskini, król szkieletów, Kapitan Lis, klepsydra, żuk. Na granicy 4: Wiedźma Szronu (za różowa, cyfrowa) i medaliony pięści, wiatru i serca. Nieudane 3: król mórz z syreną (nogi, nadmiarowe trójzęby), Minotaur (małpia twarz, dwa topory), sandały.
   Wniosek: dobrze idzie jedna postać lub jeden przedmiot bez broni; kilka postaci i broń się psują. Kolory są mocniejsze i ostrzejsze niż w grze, czasem pojawia się fałszywy podpis w rogu.
 - **Uwagi autora (formularz, 29.12.2026):** styl modelu to nasz styl. Obrazy do kampanii: lokalnie tylko szkice, gotowe ze Scenario. Portrety i ikony: na razie gorsze niż ze Scenario, ale autor widzi potencjał po odpowiednim treningu.
-  Materiał jest: 205 obrazów kart i portretów (640×442) oraz ok. 170 ikon (96–256 px) i 680 plików ikon zdolności. Trening jeszcze niezlecony.
+  Materiał jest: 205 obrazów kart i portretów (640×442) oraz ok. 170 ikon (96–256 px) i 680 plików ikon zdolności. Autor zlecił oba treningi 29.12 („Trenuj oba”).
+- **Trening portretów i ikon (29.12, `lora_zestaw2.py`, `lora_portrety.yaml`, `lora_ikony.yaml`):** 190 kart (8 także w dużym rozmiarze, start z LoRA stylu) i 205 ikon (od zera), po 2500 kroków, ok. 1 godz. każdy. Próg ustalony przed treningiem: portrety 3 z 3, ikony co najmniej 5 z 6.
+  **Wynik: portrety 2 z 3, ikony 3 z 6 (2 na granicy), próg niespełniony.** Lepiej niż przed treningiem: kolory portretów bliższe grze, Minotaur ma jeden topór, medaliony wypełniają kadr i mają ramkę podobną do naszej.
+  Dalej źle: Minotaur ma małpi pysk, sandały to chodaki, pięść wygląda na drewnianą, chmura nie dmucha, a kompozycja wszystkich 8 wersji jest prawie taka sama. Według umowy: portrety i ikony zostają w Scenario, koniec treningów. Najlepszy etap to ostatni (2500), pliki w `~/lokalne-wideo/modele/lora/`.
 - Treningu ani prób nie uruchamiać razem z kolejką animacji (karta i RAM): `~/lokalne-wideo/trenuj.sh <plik yaml>`.
 
 ## Podjęte (4.11.2026)

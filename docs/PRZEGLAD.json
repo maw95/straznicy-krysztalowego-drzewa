@@ -20,6 +20,37 @@
       "Działa",
       "Nie działa (opisz niżej)"
      ]
+    },
+    {
+     "id": "lora2-wynik",
+     "title": "Lokalny model po treningu na portretach i ikonach",
+     "text": "Próg nie został spełniony: portrety 2 z 3 (miało być 3), ikony 3 z 6 i 2 na granicy (miało być 5). Minotaur dalej ma małpi pysk, sandały to chodaki, pięść wygląda na drewnianą, a wiatr nie dmucha. Według umowy zostajemy przy Scenario i nie trenujemy więcej.",
+     "media": [
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/lora2-portrety.jpg",
+       "label": "Portrety: w grze, przed treningiem, po treningu"
+      },
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/lora2-ikony.jpg",
+       "label": "Ikony: w grze, przed treningiem, po treningu"
+      },
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/lora2-portrety-w.jpg",
+       "label": "Portrety: wszystkie 8 wersji"
+      },
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/lora2-ikony-w.jpg",
+       "label": "Ikony: wszystkie 8 wersji"
+      }
+     ],
+     "options": [
+      "Zgoda, zostają w Scenario",
+      "Są uwagi (opisz niżej)"
+     ]
     }
    ]
   },
