@@ -32,6 +32,7 @@ pyta tylko o rzeczy nieodwracalne albo artystyczne (styl, nazwy, kierunek zasad)
 - Budżet Scenario na poprawki animacji: do 100 CU, tylko na postawy Hydry, Goblina Szamana, Upiornej Łuczniczki i Żuka Gwardzisty (wydane 48 CU). Cała reszta lokalnie, 0 CU, z samego opisu ruchu (`lokalne.py free` i `take`).
 - Królowa Skorpionów atakuje ogonem, włócznia zostaje nieruchoma. Ogień smoków to osobna animacja, nie rysunek w kodzie.
 - Rada Osady: każda frakcja ma własną obręcz w stylu Przymierza i Umarłych: smukła, zdobienia równo po okręgu, bez klejnotów i dużych ozdób (`docs/frakcje/BARWY.md`). Linie bez klejnotów i poprzecznych pasków, wybrany wariant A: cienka złota nić z cieniem, a przy wybranym budynku poświata w kolorze frakcji, która płynnie się pojawia i znika.
+- **Druga runda (29.12 po południu):** poświata linii w Radzie Osady słaba i szeroka; głowy Hydry ruszają się niezależnie od siebie; jednostka latająca nie maleje w locie; Król Burzy nigdy nie ma nóg. Ogień smoków przyjęty, głos Kapitana „ujdzie” (zostaje).
 
 ## Lokalny model w stylu gry (28.12.2026)
 

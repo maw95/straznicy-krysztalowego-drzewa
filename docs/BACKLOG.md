@@ -96,7 +96,7 @@ Zadania:
   - Król Burzy żyje także stojąc (klip `zyje`); ogień smoków jako osobna animacja z wideo zamiast rysunku w kodzie.
   - Zrobione i w grze (29.12, filmy w formularzu): Hydra, Szaman i Łuczniczka z nowymi postawami; ataki Trolla, Wilkołaka, Kocura, Rysia, Rycerza, Gronostaja, Olbrzyma, Szakalogłowego, Królowej, Goliata i Ważki; 17 trafień; żywy Król Burzy; starty Ważki i Cykady; ogień smoków; kolory Procarza, głos Zgrzyta, wolniejsze trafienia, obręcze Rady Osady.
   - Druga runda uwag (29.12 po południu, odpowiedzi: `.tmp/przeglad/odpowiedzi-2912b.json`; klipy: `.tmp/lokalne-wideo/uwagi3.py`): Hydra (każda głowa rusza się osobno), Olbrzym (potężny zamach, druga ręka podaje następną kulę), Szakalogłowy (pchnięcie na wysokości pasa), Cyklop (bez kroków w miejscu), Król Burzy (trafienie bez nóg, chmury i błyskawice w ciele w ruchu), Ważka (maleje w locie, słabe trafienie), Cykada (lot ze skrzydłami, atak, trafienie). Dobre: Szaman, Łuczniczka, ogień smoków, pozostałe ataki i trafienia; głos Kapitana „ujdzie”. Zrobione: wolniejsze trafienia Indrika i Jaka.
-  - Zostało: Żuk Gwardzista (atak gubi tarczę, reszta ruchów gotowa w `.tmp/lokalne-wideo/nowe`); ataki Jaka, Roka, Kostuchy, Harpii, Lamassu, Mangusty; trafienia Armaty i Lamassu.
+  - Druga runda zrobiona i w grze (29.12 wieczorem): wszystkie postacie z obu list, także Żuk Gwardzista, Armata, Jak, Rok, Kostucha, Harpia, Lamassu i Mangusta. Czeka na ocenę autora w formularzu (`ataki-runda-2`, `trafienia-runda-2`, `ruch-runda-2`, `zuk-gwardzista`).
 
 **122. Nowi neutralni (wybór autora 24.12.2026; praca dopiero po pilocie animacji 121d).** Wybrane:
 - Kamień i góry: **Bazyliszek** (trafiony wróg traci następny ruch).
