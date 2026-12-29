@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Błyskawice przebiegają przez chmury całego ciała, gdy jednostka stoi: Król Burzy.
 - Nowy lot: pełny rozmiar i mocne uderzenia skrzydeł: Ważka Łowczyni i Cesarska Cykada.
 - Poprawione animacje ataku: Jak Lodowcowy, Harpia, Lamassu i Mangusta Faraona.
 - Wolniejsze trafienia: Indrik i Jak Lodowcowy.

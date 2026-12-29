@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Błyskawice przebiegają przez chmury całego ciała, gdy jednostka stoi: Król Burzy.": "Lightning runs through the clouds of the whole body while the unit stands: Storm King.",
   "Nowy lot: pełny rozmiar i mocne uderzenia skrzydeł: Ważka Łowczyni i Cesarska Cykada.": "New flight: full size and strong wing beats: Hunter Dragonfly and Imperial Cicada.",
   "Poprawione animacje ataku: Jak Lodowcowy, Harpia, Lamassu i Mangusta Faraona.": "Improved attack animations: Glacier Yak, Harpy, Lamassu and Pharaoh's Mongoose.",
   "Wolniejsze trafienia: Indrik i Jak Lodowcowy.": "Slower hit reactions: the Indrik and the Glacier Yak.",
