@@ -1,6 +1,105 @@
 {
  "sections": [
   {
+   "title": "Z nocy 29/30.12",
+   "items": [
+    {
+     "id": "czcionka",
+     "title": "Czcionka w całej grze",
+     "text": "Te same ekrany w pięciu wersjach. Eagle Lake wszędzie: ładna, ale szeroka i cienka, w małych tekstach męczy oko, a jedynka wygląda jak litera I. Polecam C (Fondamento) do zwykłych tekstów i Eagle Lake do tytułów: jest równie „pisana ręcznie”, a czyta się prawie tak dobrze jak obecna. Almendra skraca dłuższe nazwy, Metamorphous ma dziwne „u” i „d”. Wszystkie mają polskie litery i licencję pozwalającą na płatną grę. W grze Eagle Lake jest na razie tylko w oknie Turnieju.",
+     "media": [
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/czcionki-instrukcja.jpg",
+       "label": "Dłuższy tekst: instrukcja"
+      },
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/czcionki-panel.jpg",
+       "label": "Mały tekst i liczby: panel w bitwie (powiększony 2 razy)"
+      },
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/czcionki-telefon.jpg",
+       "label": "Telefon: pasek w bitwie (powiększony 2 razy)"
+      }
+     ],
+     "options": [
+      "C: Fondamento, tytuły Eagle Lake (polecam)",
+      "A: Eagle Lake wszędzie",
+      "B: Almendra",
+      "D: Metamorphous",
+      "Zostaje jak teraz"
+     ]
+    },
+    {
+     "id": "interfejs-walka",
+     "title": "Interfejs areny walki: projekt",
+     "text": "W grze nic się nie zmieniło, to tylko projekt nałożony na prawdziwy ekran. Zmiany: jedna wspólna rama i cienkie złote linie zamiast czterech ram z przerwami, więc pole walki jest większe; każda jednostka ma swoją tabliczkę z większym portretem, a liczba życia jest na pasku; efekty to same duże malowane ikony z liczbą, opis pokazuje się po najechaniu; rezerwa to portrety zamiast nazw; nazwy ozdobną czcionką.",
+     "media": [
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/interfejs-walka-teraz.jpg",
+       "label": "Teraz"
+      },
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/interfejs-walka-projekt.jpg",
+       "label": "Projekt"
+      }
+     ],
+     "options": [
+      "Robimy tak",
+      "Robimy, ale ze zmianami (opisz niżej)",
+      "Nie, zostaje jak teraz"
+     ]
+    },
+    {
+     "id": "interfejs-mapa",
+     "title": "Interfejs mapy świata: projekt",
+     "text": "To samo dla mapy: jedna rama, większa mapa, sekcje panelu bohatera oddzielone cienką linią zamiast osobnych ramek, większe miejsca na artefakty, nagłówki ozdobną czcionką.",
+     "media": [
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/interfejs-mapa-teraz.jpg",
+       "label": "Teraz"
+      },
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/interfejs-mapa-projekt.jpg",
+       "label": "Projekt"
+      }
+     ],
+     "options": [
+      "Robimy tak",
+      "Robimy, ale ze zmianami (opisz niżej)",
+      "Nie, zostaje jak teraz"
+     ]
+    },
+    {
+     "id": "pole-walki",
+     "title": "Wielkość pola walki w Turnieju i Arenie",
+     "text": "Zmierzyłem: Turniej, Arena i Potyczka mają już takie samo pole (13 na 9 pól) i tak samo duże okno. Nic więc nie zmieniałem. Jeśli w Turnieju coś wyglądało na mniejsze, napisz co: może figurki, ustawienie jednostek albo rozmiar okna przeglądarki.",
+     "media": [
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/pole-exp.png",
+       "label": "Turniej"
+      },
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/pole-pvp.png",
+       "label": "Potyczka"
+      }
+     ],
+     "options": [
+      "Jest dobrze",
+      "Coś było mniejsze (opisz niżej)"
+     ]
+    }
+   ]
+  },
+  {
    "title": "Do zagrania i obejrzenia",
    "items": [
     {
