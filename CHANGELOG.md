@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Hydra z Zatopionych Ruin atakuje, stojąc w miejscu: każda z trzech głów rusza się inaczej, a sylwetka już nie rośnie.
 - Szakalogłowy Strażnik pcha włócznią poziomo, jedną ręką; w drugiej trzyma tarczę.
 - Olbrzym Gradu i Cyklop rzucają wolniej, z cięższym zamachem.
 - Trafiony Król Burzy wygina się do tyłu i nie wyrasta mu już płaszcz.
