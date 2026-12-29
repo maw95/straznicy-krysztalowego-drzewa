@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Hydra atakuje trzema głowami po kolei: każda pochyla się do przodu w innej chwili i pod innym kątem.
 - Okno etapu Turnieju wygląda zupełnie inaczej: droga z rzymskimi numerami, karty obu bohaterów naprzeciw siebie i relikwie z własnymi obrazami.
 - Turniej ma w menu nową ikonę: złoty puchar na arenie.
 - Ekspedycja nazywa się teraz Turniej, a wyprawa dnia to turniej dnia. Rozpoczęte wyprawy grają dalej.

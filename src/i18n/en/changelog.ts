@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Hydra atakuje trzema głowami po kolei: każda pochyla się do przodu w innej chwili i pod innym kątem.": "The Hydra attacks with its three heads in turn: each bends forward at its own moment and its own angle.",
   "Okno etapu Turnieju wygląda zupełnie inaczej: droga z rzymskimi numerami, karty obu bohaterów naprzeciw siebie i relikwie z własnymi obrazami.": "The window of a Tournament stage looks entirely new: a trail with Roman numerals, the cards of both heroes face to face, and relics with pictures of their own.",
   "Turniej ma w menu nową ikonę: złoty puchar na arenie.": "The Tournament has a new icon in the menu: a golden cup in the arena.",
   "Ekspedycja nazywa się teraz Turniej, a wyprawa dnia to turniej dnia. Rozpoczęte wyprawy grają dalej.": "The Roguelike Run is now called the Tournament, and the run of the day is the tournament of the day. Runs in progress go on.",
