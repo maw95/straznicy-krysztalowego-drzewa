@@ -44,6 +44,9 @@ pyta tylko o rzeczy nieodwracalne albo artystyczne (styl, nazwy, kierunek zasad)
   Troll: zamach dobry, przy ciosie za każdym razem ślad starej broni na plecach (gorzej niż po drugim treningu). Król Trytonów: zamach ani razu, cios najwyżej na granicy (cztery zęby, tarcza przy biodrze). Mniejszy obraz tego nie naprawia.
   Plik: `~/lokalne-wideo/modele/lora/gleamroot_pozy_v2_000002000.safetensors`.
 - **Decyzja autora (29.12.2026):** pozy do animacji dalej ze Scenario (2,5 CU na jednostkę), koniec treningów na pozach; lokalny model stylu do szkiców, Wan 2.2 dalej robi ruch.
+- **Próba innych grafik (29.12, `lora_szkice.py`, LoRA stylu, model destylowany):** 3 obrazy do kampanii, 3 portrety i 6 ikon z samego opisu, po 8 wersji; ok. 4 s na obraz, 0 CU. Wszystkie mają odpowiedniki w grze i nie było ich w treningu.
+  Udane 5 z 12: smok w jaskini, król szkieletów, Kapitan Lis, klepsydra, żuk. Na granicy 4: Wiedźma Szronu (za różowa, cyfrowa) i medaliony pięści, wiatru i serca. Nieudane 3: król mórz z syreną (nogi, nadmiarowe trójzęby), Minotaur (małpia twarz, dwa topory), sandały.
+  Wniosek: dobrze idzie jedna postać lub jeden przedmiot bez broni; kilka postaci i broń się psują. Kolory są mocniejsze i ostrzejsze niż w grze, czasem pojawia się fałszywy podpis w rogu. **Czeka na autora (formularz).**
 - Treningu ani prób nie uruchamiać razem z kolejką animacji (karta i RAM): `~/lokalne-wideo/trenuj.sh <plik yaml>`.
 
 ## Podjęte (4.11.2026)
