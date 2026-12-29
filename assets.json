@@ -15027,8 +15027,7 @@
         "public/assets/jednostki/wampir/trafienie.webp",
         "public/assets/jednostki/wartownik_z_brazu/trafienie.webp",
         "public/assets/jednostki/wazka_lowczyni/trafienie.webp",
-        "public/assets/jednostki/zuk_bombardier/trafienie.webp",
-        "public/assets/jednostki/zuk_gwardzista/trafienie.webp"
+        "public/assets/jednostki/zuk_bombardier/trafienie.webp"
       ],
       "typ": "animacje trafienia (0,8–1 s): postać odchyla się od ciosu z przodu i wraca do pozy",
       "opis": "Dla każdej postaci poza szczytowa trafienia z obrazu stoi, klip od stoi do tej pozy, odtworzony tam i z powrotem. Gdzie ruch wychodził poza kadr, przepakowane też pozostałe arkusze postaci (sama większa ramka).",
@@ -15740,7 +15739,8 @@
         "public/assets/jednostki/lamassu/trafienie.webp",
         "public/assets/jednostki/indrik/trafienie.webp",
         "public/assets/jednostki/osmiornica_atramentowa/trafienie.webp",
-        "public/assets/jednostki/wazka_lowczyni/trafienie.webp"
+        "public/assets/jednostki/wazka_lowczyni/trafienie.webp",
+        "public/assets/jednostki/zuk_gwardzista/trafienie.webp"
       ],
       "typ": "klipy trafienia zrobione na komputerze autora, zastępują klipy ze Scenario",
       "opis": "Ruch między postawą a pozą wyjętą z wcześniejszego klipu lub samym opisem; złożenie i rytm: scripts/animacje/lokalne.py (docs/POTOK_ANIMACJI.md).",
@@ -15761,7 +15761,8 @@
         "public/assets/jednostki/muchomor_gwardzista/smierc.webp",
         "public/assets/jednostki/hydra/smierc.webp",
         "public/assets/jednostki/upiorna_luczniczka/smierc.webp",
-        "public/assets/jednostki/goblin_szaman/smierc.webp"
+        "public/assets/jednostki/goblin_szaman/smierc.webp",
+        "public/assets/jednostki/zuk_gwardzista/smierc.webp"
       ],
       "typ": "klipy śmierci zrobione na komputerze autora, zastępują klipy ze Scenario",
       "opis": "Ruch między postawą a pozą wyjętą z wcześniejszego klipu lub samym opisem; złożenie i rytm: scripts/animacje/lokalne.py (docs/POTOK_ANIMACJI.md).",
@@ -15778,7 +15779,8 @@
         "public/assets/jednostki/cyklop/chod.webp",
         "public/assets/jednostki/hydra/chod.webp",
         "public/assets/jednostki/upiorna_luczniczka/chod.webp",
-        "public/assets/jednostki/goblin_szaman/chod.webp"
+        "public/assets/jednostki/goblin_szaman/chod.webp",
+        "public/assets/jednostki/zuk_gwardzista/chod.webp"
       ],
       "typ": "klipy chodu zrobione na komputerze autora, zastępują klipy ze Scenario",
       "opis": "Ruch między postawą a pozą wyjętą z wcześniejszego klipu lub samym opisem; złożenie i rytm: scripts/animacje/lokalne.py (docs/POTOK_ANIMACJI.md).",
@@ -16020,6 +16022,22 @@
       "data": "2026-12-29",
       "ai": true,
       "licencja": "Wan 2.2: Apache 2.0; pozy: jak pozostałe grafiki ze Scenario"
+    },
+    {
+      "id": "zuk_gwardzista/postawa-2912",
+      "pliki": [
+        "public/assets/jednostki/zuk_gwardzista/stoi.webp",
+        "public/assets/jednostki/zuk_gwardzista/martwy.webp"
+      ],
+      "typ": "grafika jednostki: nowa postawa (stoi) i ostatnia klatka śmierci (martwy)",
+      "opis": "Postawa namalowana na nowo po uwagach autora; martwy.webp to koniec lokalnego klipu śmierci (Wan 2.2).",
+      "narzedzie": "Scenario (plan płatny), Pillow, ComfyUI lokalnie",
+      "model": "GPT Image 2.5 Flare, jakość high (12 CU), portret karty jako odniesienie",
+      "scenario_asset": "asset_XpceiP7mqAciCJyCtn6dzUBF",
+      "prompt": "The unit of the card portrait as a full-body game sprite in a strict side view facing right, standing calmly, plain blue background",
+      "data": "2026-12-29",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem; Wan 2.2: Apache 2.0"
     }
   ]
 }

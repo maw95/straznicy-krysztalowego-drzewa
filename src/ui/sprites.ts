@@ -249,7 +249,7 @@ export const SPRITES: Record<string, SpriteSpec> = {
   centipede: { dir: 'jednostki/skolopendra_glebin', box: LARGE, speed: { chod: 1.4, atak: 0.8, smierc: 1.1, trafienie: 1 } },
   armoredSnail: { dir: 'jednostki/slimak_pancerny', box: LARGE, speed: { chod: 1.4, atak: 1.1, smierc: 1.5, trafienie: 1 } },
   emperorCicada: { dir: 'jednostki/cykada_cesarska', box: [150, 120] as const, speed: { wzbicie: 2, lot: 1.25, atak: 1.2, smierc: 1, trafienie: 1 } },
-  beetleGuard: { dir: 'jednostki/zuk_gwardzista', box: SMALL, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1 } },
+  beetleGuard: { dir: 'jednostki/zuk_gwardzista', box: [90, 104] as const, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1 } },
   fireflyArcher: { dir: 'jednostki/swietlikowa_luczniczka', box: SMALL, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1 } },
   mushroomSeer: { dir: 'jednostki/grzybowy_wrozbita', box: SMALL, speed: { chod: 1.4, atak: 0.8, smierc: 1.5, trafienie: 1 } },
 };
