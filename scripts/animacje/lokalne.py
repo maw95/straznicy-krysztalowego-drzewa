@@ -8,6 +8,7 @@ Three short clips between painted poses: standing -> wind-up -> blow -> standing
   lokalne.py queue                    generates everything that has poses and opis.json {"who","A","B","C"}; runs until the file STOP appears
   lokalne.py attack <plan.json>       prepares <id>_atak from two frames of the attack the unit has now (0 CU): {"id": {"wind": 12, "blow": 25, "who", "A", "B", "C", "h": 0.4}}
   lokalne.py free <plan.json>         no poses at all (0 CU): {"<id>_a2" or "<id>_t2": {"who", "W": the whole motion from the stance, "C": the way back, "length"}}; queue, sheet, then
+                                      "lock": [[x0, y0, x1, y1], ...] (parts of kadr.png, 0-1): what lies there stays as in the standing picture, e.g. the legs of a unit that must not walk or grow
   lokalne.py take <folder> <seed> <wind-up frame> <blow frame>   the chosen clip gives the poses and the way there; queue makes the way back; pack <folder> 1 1 1 (a hit: the same frame twice, then pack 1 - 1)
   lokalne.py death <id> --who "..." --text "..."   prepares <id>_smierc: from the standing picture to the fallen one the unit has now
   lokalne.py stand <id> [--lying lezy.png]   a new standing picture from kadr.png (and the fallen one), in a frame wide enough for both; every clip must then be packed anew
@@ -27,7 +28,7 @@ import urllib.request
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -261,7 +262,7 @@ def free(o):
     for name, t in json.loads(Path(o.plan).read_text()).items():
         w = WORK / name
         frame(argparse.Namespace(id=name, h=t.get('h', .46), x=t.get('x', .4), bg=None))
-        (w / 'opis.json').write_text(json.dumps({'who': t['who'], 'W': t['W'], 'A': '', 'B': '', 'C': t.get('C', BACK_TO_STANCE), 'seeds': {'W': t.get('seeds', [1, 2, 3]), 'A': [], 'B': [], 'C': []},
+        (w / 'opis.json').write_text(json.dumps({**({'lock': t['lock']} if 'lock' in t else {}), 'who': t['who'], 'W': t['W'], 'A': '', 'B': '', 'C': t.get('C', BACK_TO_STANCE), 'seeds': {'W': t.get('seeds', [1, 2, 3]), 'A': [], 'B': [], 'C': []},
                                                  'length': {'W': t.get('length', 33), 'C': 25 if name.endswith('_a2') else 21}}, indent=1))
 
 
@@ -291,7 +292,16 @@ def post(g):
     return json.load(urllib.request.urlopen(r))['prompt_id']
 
 
-def graph(first, last, prompt, seed, length, tag):
+def lock_mask(boxes, size=GEN):
+    """White where the model may paint, black (soft edges) where the standing picture stays."""
+    m = Image.new('L', (size, size), 255)
+    g = ImageDraw.Draw(m)
+    for b in boxes:
+        g.rectangle([v * size for v in b], fill=0)
+    return m.filter(ImageFilter.GaussianBlur(size * .012))
+
+
+def graph(first, last, prompt, seed, length, tag, lock=None):
     def n(t, **i):
         return {'class_type': t, 'inputs': i}
     g = {'c': n('CLIPLoader', clip_name='umt5_xxl_fp8_e4m3fn_scaled.safetensors', type='wan', device='default'),
@@ -305,9 +315,21 @@ def graph(first, last, prompt, seed, length, tag):
         g[k + 'r'] = n('LoraLoaderModelOnly', model=[k + 'u', 0], lora_name=f'wan2.2_i2v_lightx2v_4steps_lora_v1_{half.lower()}_noise.safetensors', strength_model=1.0)
         g[k + 's'] = n('ModelSamplingSD3', model=[k + 'r', 0], shift=5.0)
     g['w'] = n('WanFirstLastFrameToVideo', positive=['p', 0], negative=['q', 0], vae=['v', 0], width=GEN, height=GEN, length=length, batch_size=1, start_image=['i1', 0], **({'end_image': ['i2', 0]} if last else {}))
+    start = ['w', 2]
+    if lock:  # the legs of the standing picture in every frame, put in at each step while the motion is laid out (the first two steps); the last two may smooth the seam
+        still, mask = lock
+        g['ls1'] = n('LoadImage', image=still)
+        g['ls2'] = n('ImageScale', image=['ls1', 0], upscale_method='lanczos', width=GEN, height=GEN, crop='disabled')
+        g['ls3'] = n('RepeatImageBatch', image=['ls2', 0], amount=length)
+        g['ls4'] = n('VAEEncode', pixels=['ls3', 0], vae=['v', 0])
+        g['ls5'] = n('LoadImageMask', image=mask, channel='red')
+        g['ls6'] = n('SetLatentNoiseMask', samples=['ls4', 0], mask=['ls5', 0])
+        g['ls7'] = n('SolidMask', value=1.0, width=GEN, height=GEN)
+        g['ls8'] = n('SetLatentNoiseMask', samples=['k1', 0], mask=['ls7', 0])
+        start = ['ls6', 0]
     ks = dict(positive=['w', 0], negative=['w', 1], sampler_name='euler', scheduler='simple', steps=4, cfg=1.0)
-    g['k1'] = n('KSamplerAdvanced', model=['hs', 0], add_noise='enable', noise_seed=seed, latent_image=['w', 2], start_at_step=0, end_at_step=2, return_with_leftover_noise='enable', **ks)
-    g['k2'] = n('KSamplerAdvanced', model=['ls', 0], add_noise='disable', noise_seed=0, latent_image=['k1', 0], start_at_step=2, end_at_step=4, return_with_leftover_noise='disable', **ks)
+    g['k1'] = n('KSamplerAdvanced', model=['hs', 0], add_noise='enable', noise_seed=seed, latent_image=start, start_at_step=0, end_at_step=2, return_with_leftover_noise='enable', **ks)
+    g['k2'] = n('KSamplerAdvanced', model=['ls', 0], add_noise='disable', noise_seed=0, latent_image=['ls8' if lock else 'k1', 0], start_at_step=2, end_at_step=4, return_with_leftover_noise='disable', **ks)
     g['d'] = n('VAEDecode', samples=['k2', 0], vae=['v', 0])
     g['z'] = n('SaveImage', images=['d', 0], filename_prefix=tag + '/f')
     return g
@@ -337,9 +359,13 @@ def queue(_):
         for e in ENDS[part]:
             names.append(f'{w.name}_{e}.png')
             shutil.copy(w / f'{e}.png', COMFY / 'input' / names[-1])
-        tag = f'{w.name}_{part}_{seed}_{int(time.time())}'
+        tag, lock = f'{w.name}_{part}_{seed}_{int(time.time())}', None
+        if t.get('lock'):
+            lock = (f'{w.name}_kadr.png', f'{w.name}_lock.png')
+            shutil.copy(w / 'kadr.png', COMFY / 'input' / lock[0])
+            lock_mask(t['lock']).convert('RGB').save(COMFY / 'input' / lock[1])
         t0 = time.time()
-        pid = post(graph(names[0], names[1] if len(names) > 1 else None, text, seed, t.get('length', {}).get(part, LENGTH[part]), tag))
+        pid = post(graph(names[0], names[1] if len(names) > 1 else None, text, seed, t.get('length', {}).get(part, LENGTH[part]), tag, lock))
         while not (h := json.load(urllib.request.urlopen(f'{API}/history/{pid}')).get(pid)):
             time.sleep(1)
         if h['status']['status_str'] != 'success':
@@ -348,6 +374,10 @@ def queue(_):
             continue
         (w / part).mkdir(exist_ok=True)
         shutil.move(COMFY / 'output' / tag, w / part / f's{seed}')
+        if lock:
+            still, mask = Image.open(w / 'kadr.png').convert('RGB').resize((GEN, GEN), Image.LANCZOS), lock_mask(t['lock'])
+            for p in (w / part / f's{seed}').glob('*.png'):
+                Image.composite(Image.open(p).convert('RGB'), still, mask).save(p)
         print(time.strftime('%H:%M'), w.name, part, seed, f'{time.time() - t0:.0f} s', flush=True)
 
 
