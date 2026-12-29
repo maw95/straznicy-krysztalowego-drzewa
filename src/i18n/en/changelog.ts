@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Nowe, płynne animacje ataku (szybki cios i spokojny powrót zamiast ruchu puszczonego od tyłu): Kuna Rębajło, Żbiczka Bajdurka, Zajęczyca Zielarka, Wydra Przemytniczka, Sroka Złodziejka, Łasica Nożowniczka, Bóbr Inżynier, Waran Wieżowy i Król Kurhanu.": "New, smooth attack animations (a quick blow and a calm way back instead of the motion played backwards): Marten Cutthroat, Wildcat Bajdurka, Hare Herbalist, Otter Smuggler, Magpie Thief, Weasel Knifer, Beaver Engineer, Tower Monitor and Barrow King.",
   "Nowe animacje trafienia (szarpnięcie do tyłu od ciosu z przodu i spokojny powrót): Kuna Rębajło, Bóbr Inżynier, Alabastrowy Odyniec, Troll Jaskiniowy, Herszt Minotaurów i Goblin Procarz.": "New hit animations (a jerk back from a blow in front and a calm return): Marten Cutthroat, Beaver Engineer, Alabaster Boar, Cave Troll, Minotaur Chief and Goblin Slinger.",
   "Cyklop Błyskotek trzyma głaz przez cały czas: nowa postawa, rzut, cios wręcz, trafienie, chód i śmierć.": "The Trinket Cyclops holds his boulder all the time: a new stance, throw, melee blow, hit, walk and death.",
   "Poprawione ataki (zwierzęta atakują w miejscu, postacie nie rosną w zamachu): Homar Pancerny, Alabastrowy Odyniec, Wół Piżmowy, Młody Tur, Żółw Skorupiak i Bagienny Pełzacz.": "Corrected attacks (animals strike on the spot, characters no longer grow in the wind-up): Armoured Lobster, Alabaster Boar, Musk Ox, Young Aurochs, Shell Turtle and Swamp Crawler.",

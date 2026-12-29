@@ -15607,7 +15607,16 @@
         "public/assets/jednostki/wojownik_klanu/atak.webp",
         "public/assets/jednostki/kocur_fechmistrz/atak.webp",
         "public/assets/jednostki/mosiezny_pajak/atak.webp",
-        "public/assets/jednostki/cyklop/atak_wrecz.webp"
+        "public/assets/jednostki/cyklop/atak_wrecz.webp",
+        "public/assets/jednostki/kuna_rebajlo/atak.webp",
+        "public/assets/jednostki/zbiczka_bajdurka/atak.webp",
+        "public/assets/jednostki/zajeczyca_zielarka/atak.webp",
+        "public/assets/jednostki/wydra_przemytniczka/atak.webp",
+        "public/assets/jednostki/sroka_zlodziejka/atak.webp",
+        "public/assets/jednostki/lasica_z_nozem/atak.webp",
+        "public/assets/jednostki/bobr_inzynier/atak.webp",
+        "public/assets/jednostki/waran_wiezowy/atak.webp",
+        "public/assets/jednostki/krol_kurhanu/atak.webp"
       ],
       "typ": "klipy ataku (atak.webp) zrobione na komputerze autora, zastępują wcześniejsze klipy atak ze Scenario",
       "opis": "Trzy ruchy między malowanymi pozami: postawa -> zamach -> cios -> postawa. Pozy zamachu i ciosu: siatki 2x2 po cztery postacie, 2048x2048, 5 CU za siatkę. Złożenie i rytm klatek: scripts/animacje/lokalne.py (docs/POTOK_ANIMACJI.md).",
