@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Nowe animacje otrzymania trafienia (wyraźne szarpnięcie i spokojny powrót): Żbiczka Bajdurka, Zajęczyca Zielarka, Sroka Złodziejka, Wiewiórka Łuczniczka, Tchórz Smrodnik, Ropuch z Hakownicą, Kocur Fechmistrz, Waran Wieżowy, Król Kurhanu, Albatros, Pędziwiatr, Wódz Antylop, Arkar, Astrolog Pustyni, Bagienny Pełzacz, Baran Gromowładny, Behemot Zagłady, Bezgłowy Jeździec, Biały Jeleń, Błędny Ognik, Czarny Smok, Duch Zorzy, Dzielna Kaczka, Dżin Wezyr, Goblin Szaman, Gronostaj Dworski i Gryf Złodziej Skarbów.
 - Nowa, płynna animacja ataku: Strzyga.
 - Nowe animacje śmierci (postać powoli upada, zamiast od razu leżeć): Szronowy Paź, Szakalogłowy Strażnik, Śniący Muchomor i Muchomor Gwardzista.
 - Nowe, płynne animacje ataku (szybki cios i spokojny powrót), kolejne postacie: Szkielet Łucznik, Skolopendra Głębin, Jarl Szronu, Krokodyl Oazowy, Ślimak Pancerny, Śniący Muchomor, Gronostaj Dworski, Kostucha, Pszczoła Królowa, Nawiedzona Zbroja, Strach Polny, Ryś Śnieżny, Mrówka Wojowniczka, Kamienny Strażnik Grobowca, Jak Lodowcowy, Chochlik Szronu, Zjawa Pokutnika, Muchomor Gwardzista i Olbrzym Gradu.
