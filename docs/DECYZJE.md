@@ -46,7 +46,9 @@ pyta tylko o rzeczy nieodwracalne albo artystyczne (styl, nazwy, kierunek zasad)
 - **Decyzja autora (29.12.2026):** pozy do animacji dalej ze Scenario (2,5 CU na jednostkę), koniec treningów na pozach; lokalny model stylu do szkiców, Wan 2.2 dalej robi ruch.
 - **Próba innych grafik (29.12, `lora_szkice.py`, LoRA stylu, model destylowany):** 3 obrazy do kampanii, 3 portrety i 6 ikon z samego opisu, po 8 wersji; ok. 4 s na obraz, 0 CU. Wszystkie mają odpowiedniki w grze i nie było ich w treningu.
   Udane 5 z 12: smok w jaskini, król szkieletów, Kapitan Lis, klepsydra, żuk. Na granicy 4: Wiedźma Szronu (za różowa, cyfrowa) i medaliony pięści, wiatru i serca. Nieudane 3: król mórz z syreną (nogi, nadmiarowe trójzęby), Minotaur (małpia twarz, dwa topory), sandały.
-  Wniosek: dobrze idzie jedna postać lub jeden przedmiot bez broni; kilka postaci i broń się psują. Kolory są mocniejsze i ostrzejsze niż w grze, czasem pojawia się fałszywy podpis w rogu. **Czeka na autora (formularz).**
+  Wniosek: dobrze idzie jedna postać lub jeden przedmiot bez broni; kilka postaci i broń się psują. Kolory są mocniejsze i ostrzejsze niż w grze, czasem pojawia się fałszywy podpis w rogu.
+- **Uwagi autora (formularz, 29.12.2026):** styl modelu to nasz styl. Obrazy do kampanii: lokalnie tylko szkice, gotowe ze Scenario. Portrety i ikony: na razie gorsze niż ze Scenario, ale autor widzi potencjał po odpowiednim treningu.
+  Materiał jest: 205 obrazów kart i portretów (640×442) oraz ok. 170 ikon (96–256 px) i 680 plików ikon zdolności. Trening jeszcze niezlecony.
 - Treningu ani prób nie uruchamiać razem z kolejką animacji (karta i RAM): `~/lokalne-wideo/trenuj.sh <plik yaml>`.
 
 ## Podjęte (4.11.2026)
