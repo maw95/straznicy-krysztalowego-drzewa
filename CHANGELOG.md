@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Poprawione animacje ataku: Jak Lodowcowy, Harpia, Lamassu i Mangusta Faraona.
 - Wolniejsze trafienia: Indrik i Jak Lodowcowy.
 - Wyraźniejsze animacje trafienia: Krabolud Tarczownik i Ślimak Pancerny.
 - Nowe animacje wzbicia się do lotu: Ważka Łowczyni i Cesarska Cykada.

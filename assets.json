@@ -15459,7 +15459,9 @@
         "public/assets/jednostki/strzyga/atak.webp",
         "public/assets/jednostki/hydra/atak.webp",
         "public/assets/jednostki/upiorna_luczniczka/atak.webp",
-        "public/assets/jednostki/goblin_szaman/atak_wrecz.webp"
+        "public/assets/jednostki/goblin_szaman/atak_wrecz.webp",
+        "public/assets/jednostki/harpia/atak.webp",
+        "public/assets/jednostki/lamassu/atak.webp"
       ],
       "typ": "klipy ataku (atak.webp) zrobione na komputerze autora, zastępują wcześniejsze klipy atak ze Scenario",
       "opis": "Trzy ruchy między malowanymi pozami: postawa -> zamach -> cios -> postawa. Pozy zamachu i ciosu: siatki 2x2 po cztery postacie, 2048x2048, 5 CU za siatkę. Złożenie i rytm klatek: scripts/animacje/lokalne.py (docs/POTOK_ANIMACJI.md).",

@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Poprawione animacje ataku: Jak Lodowcowy, Harpia, Lamassu i Mangusta Faraona.": "Improved attack animations: Glacier Yak, Harpy, Lamassu and Pharaoh's Mongoose.",
   "Wolniejsze trafienia: Indrik i Jak Lodowcowy.": "Slower hit reactions: the Indrik and the Glacier Yak.",
   "Wyraźniejsze animacje trafienia: Krabolud Tarczownik i Ślimak Pancerny.": "Clearer hit animations: Crabfolk Shieldbearer and Armoured Snail.",
   "Nowe animacje wzbicia się do lotu: Ważka Łowczyni i Cesarska Cykada.": "New take-off animations: Hunter Dragonfly and Imperial Cicada.",
