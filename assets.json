@@ -4018,14 +4018,14 @@
         "public/assets/dzwieki/jednostki/hordeCrossbow_smierc.mp3"
       ],
       "typ": "dźwięk śmierci jednostki hordeCrossbow (poziomy 5-6)",
-      "prompt": "A small goblin dies: high raspy goblin voice squeals and trails off in a gurgling groan, then a wooden crossbow drops and rattles on the ground. Cartoon fantasy game sound effect, no music",
-      "scenario_asset": "asset_JePycMNy1duyeTwnRa1WqoC9",
-      "narzedzie": "Scenario (plan płatny)",
+      "prompt": "Jęk Rycerza Świtu (Human knight in plate armour defeated: a short groan and heavy armour clattering to the ground, fantasy game sound effect, no music), podniesiony o ok. 3 półtony, żeby brzmiał jak goblin",
+      "scenario_asset": "asset_VeaRu1HpWKwX7GJerhhyYqEX",
+      "narzedzie": "Scenario (plan płatny), przeróbka ffmpeg",
       "model": "ElevenLabs Sound Effects v3, promptInfluence 0.6, mp3 44,1 kHz 128 kb/s",
-      "data": "2026-12-26",
+      "data": "2026-12-29",
       "ai": true,
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem",
-      "uwagi": "bez odsłuchu przez Claude: do sprawdzenia przez autora"
+      "uwagi": "29.12: autorowi poprzedni dźwięk nie brzmiał jak ludzki głos; przeróbka za 0 CU, bez odsłuchu przez Claude"
     },
     {
       "id": "dzwieki/jednostki/hordeShadow_atak",

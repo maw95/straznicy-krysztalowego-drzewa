@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Kapitan Zgrzyt ma nowy dźwięk śmierci: słychać w nim głos, a nie pisk.
 - Rada Osady: linie między budynkami to teraz złoty, skręcany sznur w ciemnej oprawie, z klejnotami na rozgałęzieniach.
 - Bitwa: trafienia wszystkich postaci są spokojniejsze (ok. 0,9 s zamiast 0,6 s), więc widać, co się dzieje.
 - Nowe animacje otrzymania trafienia (wyraźne szarpnięcie i spokojny powrót): Armata Klanów, Ślimak Pancerny, Sefiran Plamisty, Lamassu i Indrik, Pan Zwierząt.

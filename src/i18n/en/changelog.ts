@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Kapitan Zgrzyt ma nowy dźwięk śmierci: słychać w nim głos, a nie pisk.": "Captain Zgrzyt has a new death sound: you can hear a voice in it, not a squeal.",
   "Rada Osady: linie między budynkami to teraz złoty, skręcany sznur w ciemnej oprawie, z klejnotami na rozgałęzieniach.": "Settlement Council: the lines between buildings are now a gilded twisted rope in a dark setting, with gems where they branch.",
   "Bitwa: trafienia wszystkich postaci są spokojniejsze (ok. 0,9 s zamiast 0,6 s), więc widać, co się dzieje.": "Battle: the hits of all characters are calmer (about 0.9 s instead of 0.6 s), so you can see what happens.",
   "Nowe animacje otrzymania trafienia (wyraźne szarpnięcie i spokojny powrót): Armata Klanów, Ślimak Pancerny, Sefiran Plamisty, Lamassu i Indrik, Pan Zwierząt.": "New hit animations (a clear recoil and a calm way back): Clan Cannon, Armoured Snail, Sefiran the Spotted, Lamassu and Indrik, Lord of Beasts.",
