@@ -16003,6 +16003,21 @@
       "data": "2026-12-29",
       "ai": true,
       "licencja": "Wan 2.2: Apache 2.0; pozy: jak pozostałe grafiki ze Scenario"
+    },
+    {
+      "id": "jednostki/loty-lokalne",
+      "pliki": [
+        "public/assets/jednostki/wazka_lowczyni/lot.webp",
+        "public/assets/jednostki/cykada_cesarska/lot.webp"
+      ],
+      "typ": "pętle lotu zrobione na komputerze autora",
+      "opis": "Ruch między postawą a pozą wyjętą z wcześniejszego klipu lub samym opisem; złożenie i rytm: scripts/animacje/lokalne.py (docs/POTOK_ANIMACJI.md).",
+      "narzedzie": "ComfyUI 0.50 lokalnie, Pillow",
+      "model": "Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "Klipy: \"Side view, locked static camera, plain solid muted blue background. <postać>. ... <ruch>\"",
+      "data": "2026-12-29",
+      "ai": true,
+      "licencja": "Wan 2.2: Apache 2.0; pozy: jak pozostałe grafiki ze Scenario"
     }
   ]
 }
