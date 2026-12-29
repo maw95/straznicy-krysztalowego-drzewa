@@ -7,6 +7,8 @@ Three short clips between painted poses: standing -> wind-up -> blow -> standing
                                       --words: no pose, one clip by the text alone; pack <id>_traf - - 1
   lokalne.py queue                    generates everything that has poses and opis.json {"who","A","B","C"}; runs until the file STOP appears
   lokalne.py attack <plan.json>       prepares <id>_atak from two frames of the attack the unit has now (0 CU): {"id": {"wind": 12, "blow": 25, "who", "A", "B", "C", "h": 0.4}}
+  lokalne.py free <plan.json>         no poses at all (0 CU): {"<id>_a2" or "<id>_t2": {"who", "W": the whole motion from the stance, "C": the way back, "length"}}; queue, sheet, then
+  lokalne.py take <folder> <seed> <wind-up frame> <blow frame>   the chosen clip gives the poses and the way there; queue makes the way back; pack <folder> 1 1 1 (a hit: the same frame twice, then pack 1 - 1)
   lokalne.py death <id> --who "..." --text "..."   prepares <id>_smierc: from the standing picture to the fallen one the unit has now
   lokalne.py stand <id> [--lying lezy.png]   a new standing picture from kadr.png (and the fallen one), in a frame wide enough for both; every clip must then be packed anew
   lokalne.py sheet <id> [A B C]       contact sheet of the versions
@@ -16,6 +18,7 @@ Work files: .tmp/lokalne-wideo/<id>/. Needs numpy, scipy, Pillow: run with ~/lok
 import argparse
 import json
 import math
+import os
 import re
 import shutil
 import sys
@@ -28,7 +31,7 @@ from PIL import Image, ImageDraw
 from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parents[2]
-UNITS = ROOT / 'public/assets/jednostki'
+UNITS = Path(os.environ.get('SKD_UNITS') or ROOT / 'public/assets/jednostki')  # a unit with a new stance is built in a copy and put into the game when every clip is ready
 WORK = ROOT / '.tmp/lokalne-wideo'
 COMFY = Path.home() / 'lokalne-wideo/ComfyUI'
 API = 'http://127.0.0.1:8188'
@@ -36,9 +39,9 @@ N = 1024  # the painted pictures
 GEN = 640  # the clips
 # A saturated background bleeds into the figure during fast motion (yellow and red limbs), a calm one does not.
 BACKGROUNDS = {'blue': (70, 95, 150), 'green': (70, 135, 80), 'magenta': (150, 75, 140), 'teal': (50, 130, 135)}
-LENGTH = {'A': 17, 'B': 17, 'C': 25}
-SEEDS = {'A': [1], 'B': [1], 'C': [1]}  # nearly always enough; more in opis.json, e.g. "seeds": {"B": [3, 4]}
-ENDS = {'A': ('kadr', 'zamach'), 'B': ('zamach', 'cios'), 'C': ('cios', 'kadr')}
+LENGTH = {'A': 17, 'B': 17, 'C': 25, 'W': 33}
+SEEDS = {'A': [1], 'B': [1], 'C': [1], 'W': []}  # nearly always enough; more in opis.json, e.g. "seeds": {"B": [3, 4]}
+ENDS = {'W': ('kadr',), 'A': ('kadr', 'zamach'), 'B': ('zamach', 'cios'), 'C': ('cios', 'kadr')}
 NEGATIVE = 'blurry, motion blur, extra limbs, extra arms, second character, text, camera movement, zoom, changing background, shadow on background, deformed, static, motionless'
 
 
@@ -253,6 +256,36 @@ def hit(o):
         print(w.name, 'frame', k, f'size {z:.2f}')
 
 
+def free(o):
+    """No pose at all: clips that start in the stance and go where the text says (0 CU). The figure and its size stay true, as every frame comes from the standing picture."""
+    for name, t in json.loads(Path(o.plan).read_text()).items():
+        w = WORK / name
+        frame(argparse.Namespace(id=name, h=t.get('h', .46), x=t.get('x', .4), bg=None))
+        (w / 'opis.json').write_text(json.dumps({'who': t['who'], 'W': t['W'], 'A': '', 'B': '', 'C': t.get('C', BACK_TO_STANCE), 'seeds': {'W': t.get('seeds', [1, 2, 3]), 'A': [], 'B': [], 'C': []},
+                                                 'length': {'W': t.get('length', 33), 'C': 25 if name.endswith('_a2') else 21}}, indent=1))
+
+
+BACK_TO_STANCE = 'The figure slowly returns to the first pose and stands calmly again. The feet stay on the same spots. The figure is alone, nothing else appears.'
+
+
+def take(o):
+    """Frames 0..wind of a free clip become A, wind..blow become B; the way back (C) starts from the blow and still has to be generated."""
+    w = WORK / o.id
+    fr = sorted((w / 'W' / f's{o.seed}').glob('*.png'))
+    for part, a, b in (('A', 0, o.wind), ('B', o.wind, o.blow)):
+        d = w / part / 's1'
+        shutil.rmtree(d, ignore_errors=True)
+        d.mkdir(parents=True)
+        for f in fr[a:b + 1]:
+            shutil.copy(f, d / f.name)
+    for name, k in (('zamach', o.wind), ('cios', o.blow)):
+        Image.open(fr[k]).convert('RGB').resize((N, N), Image.LANCZOS).save(w / f'{name}.png')
+    shutil.rmtree(w / 'C', ignore_errors=True)
+    t = json.loads((w / 'opis.json').read_text())
+    t['seeds'].update(W=[], C=[1, 2])
+    (w / 'opis.json').write_text(json.dumps(t, indent=1))
+
+
 def post(g):
     r = urllib.request.Request(API + '/prompt', json.dumps({'prompt': g}).encode(), {'Content-Type': 'application/json'})
     return json.load(urllib.request.urlopen(r))['prompt_id']
@@ -264,12 +297,14 @@ def graph(first, last, prompt, seed, length, tag):
     g = {'c': n('CLIPLoader', clip_name='umt5_xxl_fp8_e4m3fn_scaled.safetensors', type='wan', device='default'),
          'v': n('VAELoader', vae_name='wan_2.1_vae.safetensors'),
          'p': n('CLIPTextEncode', clip=['c', 0], text=prompt), 'q': n('CLIPTextEncode', clip=['c', 0], text=NEGATIVE),
-         'i1': n('LoadImage', image=first), 'i2': n('LoadImage', image=last)}
+         'i1': n('LoadImage', image=first)}
+    if last:
+        g['i2'] = n('LoadImage', image=last)
     for k, half in (('h', 'High'), ('l', 'Low')):
         g[k + 'u'] = n('UnetLoaderGGUF', unet_name=f'Wan2.2-I2V-A14B-{half}Noise-Q5_K_M.gguf')
         g[k + 'r'] = n('LoraLoaderModelOnly', model=[k + 'u', 0], lora_name=f'wan2.2_i2v_lightx2v_4steps_lora_v1_{half.lower()}_noise.safetensors', strength_model=1.0)
         g[k + 's'] = n('ModelSamplingSD3', model=[k + 'r', 0], shift=5.0)
-    g['w'] = n('WanFirstLastFrameToVideo', positive=['p', 0], negative=['q', 0], vae=['v', 0], width=GEN, height=GEN, length=length, batch_size=1, start_image=['i1', 0], end_image=['i2', 0])
+    g['w'] = n('WanFirstLastFrameToVideo', positive=['p', 0], negative=['q', 0], vae=['v', 0], width=GEN, height=GEN, length=length, batch_size=1, start_image=['i1', 0], **({'end_image': ['i2', 0]} if last else {}))
     ks = dict(positive=['w', 0], negative=['w', 1], sampler_name='euler', scheduler='simple', steps=4, cfg=1.0)
     g['k1'] = n('KSamplerAdvanced', model=['hs', 0], add_noise='enable', noise_seed=seed, latent_image=['w', 2], start_at_step=0, end_at_step=2, return_with_leftover_noise='enable', **ks)
     g['k2'] = n('KSamplerAdvanced', model=['ls', 0], add_noise='disable', noise_seed=0, latent_image=['k1', 0], start_at_step=2, end_at_step=4, return_with_leftover_noise='disable', **ks)
@@ -282,13 +317,13 @@ def queue(_):
     """One clip at a time; the unit whose poses came first goes first."""
     while not (WORK / 'STOP').exists():
         todo = None
-        ready = [p.parent for p in sorted(WORK.glob('*/opis.json'), key=lambda p: p.stat().st_mtime) if (p.parent / 'cios.png').exists()]
+        ready = [p.parent for p in sorted(WORK.glob('*/opis.json'), key=lambda p: p.stat().st_mtime) if (p.parent / 'cios.png').exists() or 'W' in json.loads(p.read_text())]
         # Rounds: the first version of every unit, then the second ones; a unit with "first": true goes before all.
         jobs = []
         for i, w in enumerate(ready):
             t = json.loads((w / 'opis.json').read_text())
             for k, v in SEEDS.items():
-                jobs += [(n - 100 * bool(t.get('first')), i, 'BAC'.index(k), w, t, k, s) for n, s in enumerate(t.get('seeds', {}).get(k, v)) if not (w / k / f's{s}').exists()]
+                jobs += [(n - 100 * bool(t.get('first')), i, 'WBAC'.index(k), w, t, k, s) for n, s in enumerate(t.get('seeds', {}).get(k, v)) if not (w / k / f's{s}').exists()]
         if jobs:
             todo = min(jobs, key=lambda j: j[:3])[3:]
         if not todo:
@@ -297,14 +332,14 @@ def queue(_):
         w, t, part, seed = todo
         u = json.loads((w / 'uklad.json').read_text())
         text = (f"Side view, locked static camera, plain solid muted {u['bgname']} background. {t['who']}. Painted fantasy game character, sharp details, "
-                f"natural colours, no motion blur. {t[part]}")
+                f"natural colours, no motion blur. {t[part]}") if not t.get('raw') else t[part]
         names = []
         for e in ENDS[part]:
             names.append(f'{w.name}_{e}.png')
             shutil.copy(w / f'{e}.png', COMFY / 'input' / names[-1])
         tag = f'{w.name}_{part}_{seed}_{int(time.time())}'
         t0 = time.time()
-        pid = post(graph(*names, text, seed, t.get('length', {}).get(part, LENGTH[part]), tag))
+        pid = post(graph(names[0], names[1] if len(names) > 1 else None, text, seed, t.get('length', {}).get(part, LENGTH[part]), tag))
         while not (h := json.load(urllib.request.urlopen(f'{API}/history/{pid}')).get(pid)):
             time.sleep(1)
         if h['status']['status_str'] != 'success':
@@ -323,7 +358,7 @@ def clip(w, u, ref, part, seed):
 def sheet(o):
     w, u, d, ref = load(o.id)
     rows = []
-    for part in o.parts or 'BAC':
+    for part in o.parts or 'WBAC':
         for s in sorted((w / part).glob('s*'), key=lambda p: int(p.name[1:])):
             fr = clip(w, u, ref, part, s.name[1:])
             r = Image.new('RGB', (10 * 180, 180), (70, 90, 60))
@@ -428,19 +463,19 @@ def pack(o):
 
 
 def pack_hit(o, w, u, d, ref, drop):
-    """A jerk to the furthest point in a tenth of a second, a short stop, a calm way back."""
+    """A jerk to the furthest point, a short stop, a calm way back."""
+    from trafienia import BACK, HOLD, UP, rhythm
     if o.a == '-':  # one clip there and back: its rhythm is found by measuring
-        from trafienia import rhythm
         c = [f for i, f in enumerate(clip(w, u, ref, 'C', o.c)) if ('C', i) not in drop]
         ms, _, peak, top, bad = rhythm(c, c[0])
         print(w.name, 'furthest', peak, f'size {top:.2f}', '; '.join(bad))
         o.clip = 'trafienie'
-        return put_in_game(o, w, u, d, *zip(*[(f, v) for f, v in zip(c, ms) if v]), 110, first=False)
+        return put_in_game(o, w, u, d, *zip(*[(f, v) for f, v in zip(c, ms) if v]), UP, first=False)
     a, c = ([f for i, f in enumerate(clip(w, u, ref, p, s)) if (p, i) not in drop] for p, s in (('A', o.a), ('C', o.c)))
     a, c = thin(a, 5)[1:], thin(c, 12)[1:]
-    times = [110 / (len(a) - 1)] * (len(a) - 1) + [70] + [430 / len(c)] * len(c)
+    times = [UP / (len(a) - 1)] * (len(a) - 1) + [HOLD] + [BACK / len(c)] * len(c)
     o.clip = 'trafienie'
-    put_in_game(o, w, u, d, [*a, *c], times, 110, first=False)
+    put_in_game(o, w, u, d, [*a, *c], times, UP, first=False)
 
 
 def put_in_game(o, w, u, d, seq, times, hit, first=True, last='stoi'):
@@ -494,6 +529,8 @@ if __name__ == '__main__':
     c = sub.add_parser('poses'); c.add_argument('id'); c.add_argument('windup'); c.add_argument('blow'); c.add_argument('--dy'); c.add_argument('--scale', type=float); c.add_argument('--fit', type=float, default=1.13)
     sub.add_parser('queue')
     c = sub.add_parser('attack'); c.add_argument('plan')
+    c = sub.add_parser('free'); c.add_argument('plan')
+    c = sub.add_parser('take'); c.add_argument('id'); c.add_argument('seed'); c.add_argument('wind', type=int); c.add_argument('blow', type=int)
     c = sub.add_parser('death'); c.add_argument('id'); c.add_argument('--who', required=True); c.add_argument('--text', required=True)
     c = sub.add_parser('hit'); c.add_argument('ids', nargs='+'); c.add_argument('--frame', type=int); c.add_argument('--words', action='store_true')
     c = sub.add_parser('sheet'); c.add_argument('id'); c.add_argument('parts', nargs='*')
@@ -503,4 +540,4 @@ if __name__ == '__main__':
     c.add_argument('--ms', default='480,260,90,720'); c.add_argument('--drop', default=''); c.add_argument('--clip', default='atak'); c.add_argument('--alone', action='store_true'); c.add_argument('--wind')
     c = sub.add_parser('stand'); c.add_argument('id'); c.add_argument('--lying')
     o = p.parse_args()
-    {'frame': frame, 'poses': poses, 'hit': hit, 'queue': queue, 'sheet': sheet, 'pack': pack, 'stand': stand, 'attack': attack, 'death': death}[o.cmd](o)
+    {'frame': frame, 'poses': poses, 'hit': hit, 'queue': queue, 'sheet': sheet, 'pack': pack, 'stand': stand, 'attack': attack, 'death': death, 'free': free, 'take': take}[o.cmd](o)

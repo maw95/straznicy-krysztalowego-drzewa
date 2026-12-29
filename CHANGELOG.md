@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Bitwa: trafienia wszystkich postaci są spokojniejsze (ok. 0,9 s zamiast 0,6 s), więc widać, co się dzieje.
 - Nowe animacje otrzymania trafienia (wyraźne szarpnięcie i spokojny powrót): Armata Klanów, Ślimak Pancerny, Sefiran Plamisty, Lamassu i Indrik, Pan Zwierząt.
 - Nowe animacje otrzymania trafienia (wyraźne szarpnięcie i spokojny powrót): Satyr Rogogłos, Sfinks Strażnik, Skolopendra Głębin, Skorpion Piaskowy, Słoń z Bębnem, Srebrny Lis, Stary Gradowy, Strażniczka Przełęczy, Szaman Morok, Szczypiec, Szkielet Łucznik, Szronowy Paź, Trytoński Harpunnik, Wielki Tur, Ojciec Stada, Turzy Zagończyk, Upiorna Łuczniczka, Koralowy Żmij, Władca Wilkołaków, Borgar Dwa Topory, Wół Piżmowy, Żółw Skorupiak, Żubr Puszczański i Żuk Bombardier.
 - Nowe animacje otrzymania trafienia (wyraźne szarpnięcie i spokojny powrót): Macka Krakena, Mamut Wiecznej Zimy, Mangusta Faraona, Mantykora Zmierzchu, Marzanna, Pani Zimy, Matka Grzybni, Matka Run, Arcydruid Sędziwój, Młody Tur, Morska Wiedźma, Mosiężny Pająk, Mrówka Wojowniczka, Nietoperz Cienia, Nosorożec Bojowy, Ogr Żelazna Pięść, Opiekun Drzewa, Orzeł Skalny, Płanetnik, Podkopnik, Pogromca Olbrzymów, Pokutny Mnich, Prastary Niedźwiedź, Ptak Rok, Purchawka, Rusałka Szronu i Ryś Śnieżny.

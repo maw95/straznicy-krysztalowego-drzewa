@@ -1,4 +1,4 @@
-"""The rhythm of the hit clips (trafienie), 0 CU: a jerk back from the blow in about a tenth of a second, a short stop, a calm way back to the stance.
+"""The rhythm of the hit clips (trafienie), 0 CU: a jerk back from the blow in about a fifth of a second, a short stop, a calm way back to the stance.
 The clips were made as an even, slow bow (half a second to the furthest point). The sheets stay as they are: anim.json gets `timing.trafienie`,
 where a frame with 0 ms is not shown (the still start, the still end, too many frames on the way).
 
@@ -13,7 +13,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 UNITS = Path(__file__).resolve().parents[2] / 'public/assets/jednostki'
-UP, HOLD, BACK = 110, 70, 430  # ms: to the furthest point, the stop there, back to the stance
+UP, HOLD, BACK = 180, 100, 620  # ms: to the furthest point, the stop there, back to the stance (slower since 29.12: 110, 70, 430 was too quick for the author)
 
 
 def frames(d, m, clip):
@@ -45,7 +45,7 @@ def rhythm(fr, still):
         ms[i] = UP / len(up)
     ms[peak] = HOLD
     for i in back:
-        ms[i] = min(75, BACK / len(back))
+        ms[i] = min(110, BACK / len(back))
     bad = []
     if top < .25:
         bad.append('hardly moves')
