@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Poprawione animacje ataku (broń nie zmienia ręki, Królowa Skorpionów kłuje ogonem): Kocur Fechmistrz, Gronostaj Dworski, Szakalogłowy Strażnik i Królowa Skorpionów.": "Improved attack animations (the weapon stays in the same hand, the Scorpion Queen stings with her tail): Tomcat Fencer, Court Ermine, Jackal-headed Guard and Scorpion Queen.",
   "Wyraźniejsze animacje trafienia: Waran Wieżowy, Indrik, Pan Zwierząt, Jak Lodowcowy, Król Burzy, Marzanna, Pani Zimy, Ogr Żelazna Pięść, Pogromca Olbrzymów, Satyr Rogogłos, Sfinks Strażnik, Sefiran Plamisty, Skolopendra Głębin, Szronowy Paź i Troll Jaskiniowy.": "Clearer hit animations: Tower Monitor, Indrik, Lord of Beasts, Glacier Yak, Storm King, Marzanna, Lady of Winter, Iron Fist Ogre, Giant Slayer, Satyr Hornlord, Sphinx Warden, Sefiran the Spotted, Deep Centipede, Frost Page and Cave Troll.",
   "Poprawione animacje ataku (postać nie rośnie, broń nie zmienia ręki): Troll Jaskiniowy, Władca Wilkołaków, Ryś Śnieżny, Rycerz Lodowej Gwardii, Chrząszcz Goliat, Ważka Łowczyni i Olbrzym Gradu.": "Improved attack animations (the figure keeps its size, the weapon stays in the same hand): Cave Troll, Werewolf Lord, Snow Lynx, Knight of the Ice Guard, Goliath Beetle, Hunter Dragonfly and Hail Giant.",
   "Tła okien są gładkie i ostre także na dużych ekranach. Okna Wolnej Kompanii mają burgund zamiast brązu, a Pustynne Cesarstwo ma ciemne, czytelne litery na złotych oknach, wstęgach i przyciskach.":
