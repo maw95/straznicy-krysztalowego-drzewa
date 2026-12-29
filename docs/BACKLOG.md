@@ -35,14 +35,16 @@ Zrobione punkty są usuwane (numery nie są ponownie używane, więc w kolejce s
 ### Nowe punkty (uwagi autora 26.11.2026)
 
 **129. Zadania autora z 29.12.2026.** Start, gdy skończą się obie obecne prace: pociski i czary (126b, 126c) oraz „Poprawki animacji ataków” (121f). Kolejność jak u autora; 129h na samym końcu.
-  - [ ] 129a **Propozycja autora:** zmiana nazwy trybu „Ekspedycja” na „Turniej” (menu, Instrukcja PL i EN, dziennik, ranking, słownik EN, kanon: `docs/UNIWERSUM.md`). Do decyzji, jeszcze nie wdrażać.
+  **Decyzje autora na noc 29/30.12 (autor śpi, nieosiągalny):** model do dźwięków wolno pobrać (do 20 GB, oficjalne źródło, licencja pozwalająca na płatną grę). Po 3 nieudanych próbach lokalnych najlepsza wersja idzie do formularza; Scenario 0 CU. Gdy ta i druga sesja („Poprawki animacji ataków”) skończą, wyłączyć komputer; jeśli prace trwają do rana, pracować dalej. Nic nie wypychać.
+  - [ ] 129a Tryb „Ekspedycja” nazywa się „Turniej” (decyzja autora 29.12: już teraz): menu, Instrukcja PL i EN, dziennik, ranking, słownik EN, kanon `docs/UNIWERSUM.md`. Nowa ikona w menu głównym, zrobiona lokalnie.
   - [ ] 129b Kolejność trybów gry w menu: Potyczka, Kampania, Arena, Ekspedycja/Turniej, Moje mapy, Trening.
-  - [ ] 129c Walki w Ekspedycji i na Arenie na polu walki tej samej wielkości co w Potyczce. Uwaga: zmienia siłę strzelców i szybkich jednostek, więc po zmianie pomiar balansu obu trybów; golden tylko, jeśli obejmuje te walki.
+  - [ ] 129c Walki w Ekspedycji i na Arenie na polu walki tej samej wielkości co w Potyczce. Uwaga: zmienia siłę strzelców i szybkich jednostek, więc po zmianie pomiar balansu obu trybów; golden tylko, jeśli obejmuje te walki. Przy wyraźnej zmianie dostroić samemu, tylko liczby tych dwóch trybów; Potyczka i kampanie bez zmian.
   - [ ] 129d Błąd: po rozpoczęciu walki w Ekspedycji gra muzyka walki, a w tle dalej muzyka z menu głównego (dwa utwory naraz). Sprawdzić też inne przejścia: Arena, Kampania, powrót do menu.
   - [ ] 129e Okno etapu Ekspedycji (`src/ui/ExpeditionScreen.tsx`) od nowa: etapy 1–8 nie jako przyciski (nie da się ich wybrać) i ładniej; całość czcionką Eagle Lake; zamiast napisu „Czarny Smok (Mroczna Horda) kontra Królowa Skorpionów (Pustynne Cesarstwo)” karty obu bohaterów i ozdobny napis „przeciwko”; sekcja relikwii od nowa, każda relikwia z własnym portretem (najpierw lokalnie, 3 próby, potem Scenario).
-  - [ ] 129f Interfejs areny walki i mapy świata: czcionka, stare ikony efektów, ramki i ich ozdobniki, dużo pustego miejsca między sekcjami.
-  - [ ] 129g Czcionka: autor rozważa Eagle Lake wszędzie. Zrobić próbę na prawdziwych ekranach (też telefon i drobny tekst, polskie litery); jeśli czytelność bardzo ucierpi, zaproponować inną ozdobną i klimatyczną, ale czytelniejszą. Porównanie do formularza. Rozstrzygnąć przed 129e i 129f, bo od tego zależy ich wygląd.
-  - [ ] 129h Na samym końcu: nowi neutralni z punktu 122, grafiki i dźwięki lokalnie, bez Scenario.
+  - [ ] 129f Interfejs areny walki i mapy świata: czcionka, stare ikony efektów, ramki i ich ozdobniki, dużo pustego miejsca między sekcjami. W nocy tylko projekt do formularza (jak jest, jak mogłoby być), w grze bez zmian.
+  - [ ] 129g Czcionka: autor rozważa Eagle Lake wszędzie. Zrobić próbę na prawdziwych ekranach (też telefon i drobny tekst, polskie litery); jeśli czytelność bardzo ucierpi, zaproponować inną ozdobną i klimatyczną, ale czytelniejszą. Porównanie do formularza (Eagle Lake i 2–3 czytelniejsze); w grze na razie Eagle Lake tylko w oknie Turnieju.
+  - [ ] 129i Przed 129h: obraz wzorcowy obok opisu w FLUX.2 klein (np. Minotaur z gry); jeśli nie pomoże, trening na 20–40 starannie wybranych obrazach (zalecenie autorów modelu; dotąd dawaliśmy ok. 200).
+  - [ ] 129h Na samym końcu: nowi neutralni z punktu 122, grafiki, animacje i dźwięki lokalnie, bez Scenario, **razem z zasadami, kartami, instrukcją i strojeniem, od razu na mapach** (golden się zmieni). Zdolność, która powtarza jednostkę frakcji, zamienić na własną i opisać w formularzu. Brakujące miejsca w motywach zajmują istniejące jednostki.
 
 **Formularz przeglądu 26.12.2026 (decyzje autora).** Animacje: na razie zostawiamy (bez próbki 3D i nowych póz). Wydanie: po chatkach, razem z poprawkami. Dźwięki osady, oblężenia i mapy: dobre.
 
