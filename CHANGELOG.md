@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Bitwa jest czytelniejsza: znaczniki efektów są mniejsze i stoją za plecami jednostki, zamiast zasłaniać jej głowę. Smuklejszy pasek życia odsuwa się na bok, gdy ktoś stoi pod nim. Kolejka ma większe, prostokątne portrety w kolorze strony i wyraźny znak następnej rundy.
 - Nowe, wyraźniejsze ikony ośmiu znaczników w bitwie: Życie, Atak, Prędkość, spowolnienie, klątwa, pajęczyna, zużyta zdolność i tarcza. Premia Złotego Smoka ma ten sam znak co każda premia ataku.
 - Opcje są podzielone na działy: Gra, Dźwięk, Wygląd i język, Zapis i osobno skróty klawiszowe. Doszła wielkość interfejsu: 100, 115 albo 130% (na komputerze). Najmniejsze napisy w grze mają teraz co najmniej 14 pikseli.
 - Zakryte pola mapy są ciemniejsze niż odkryte; jasne rewersy (Szron, Cesarstwo, Klan) przyciemniono mocniej, żeby każda frakcja wyglądała równo.

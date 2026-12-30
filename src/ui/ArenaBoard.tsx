@@ -9,7 +9,7 @@ import { ABILITY, UNITS } from '../engine/data';
 import type { HexKey } from '../engine/hex';
 import { SPELLS, spellFx, type SpellId } from '../engine/magic';
 import { isDigital, type BattleState, type BattleUnit, type GameState } from '../engine/types';
-import { abilityArt, asset, Frame, Portrait, ACTIVE_FIGURE_RING, sideRing } from './common';
+import { abilityArt, asset, Frame, HpBar, Portrait, ACTIVE_FIGURE_RING, sideRing } from './common';
 import { geometryOf, TOKEN_H as H, TOKEN_W as W } from './arenaGeometry';
 import { wideObstacleGroups } from '../engine/battle';
 import { obstacleStyle } from './obstacleFit';
@@ -151,6 +151,20 @@ interface Props {
 const OBSTACLE_RIM = '#A88414';
 /** How far below the middle of its hex(es) a sprite unit stands (its feet). */
 const FEET = 24;
+
+/** The effects beside a unit: their size, and how many are shown before the rest becomes a number (the panel lists them all). */
+const EFFECT_SIZE = 19;
+const EFFECTS_SHOWN = 3;
+
+/** How far to the side the life bar of a unit goes, so that it hides as little as possible of those who stand in front of it (`x`: the middle of the bar when it is not moved). */
+function lifeShift(id: string, x: number, pieces: SpritePiece[]): number {
+  const own = pieces.find((p) => p.key === id);
+  if (!own) return 0;
+  const wide = UNITS[own.defId]?.size === 2;
+  const front = pieces.filter((p) => !p.dead && p.y > own.y + 10 && p.y < own.y + 125);
+  const hidden = (at: number) => front.reduce((sum, p) => sum + Math.max(0, 17 + (UNITS[p.defId]?.size === 2 ? 44 : 15) - Math.abs(p.x - at)), 0);
+  return (wide ? [0, 26, -26, 40, -40] : [0, 13, -13]).reduce((best, s) => (hidden(x + s) < hidden(x + best) - 4 ? s : best), 0);
+}
 
 export function ArenaBoard(p: Props) {
   const { state, view, scale, anim, deploy, targeting, hover, setHover, active, moves, hops, targets, approach } = p;
@@ -544,23 +558,17 @@ export function ArenaBoard(p: Props) {
                   ring={sideRing(state, u.side)}
                   glow={isActive ? '0 0 0 3px #9EE4FF, 0 0 20px 6px rgba(158,228,255,0.75)' : isTarget ? '0 0 0 3px #E0503C, 0 0 18px 5px rgba(224,80,60,0.7)' : '0 0 0 1.5px #1E1204, 0 8px 12px rgba(0,0,0,0.55)'}
                 />}
-                {statuses.length > 0 && (
-                  <div style={{ position: 'absolute', left: '50%', top: -13, transform: 'translateX(-50%)', pointerEvents: 'none', display: 'flex', gap: 1, zIndex: 3 }}>
-                    {statuses.map((st) => (
-                      <StatusBadge key={st.label} st={st} size={25} />
-                    ))}
+                {(statuses.length > 0 || u.abilityUsed) && (
+                  <div className="token-effects" data-effects style={{ [spritePieces.find((x) => x.key === u.id)?.flip ? 'left' : 'right']: 'calc(100% - 10px)' }}>
+                    {u.abilityUsed && <Marker name="ability_used" size={EFFECT_SIZE} title="Zdolność zużyta" />}
+                    {(statuses.length > EFFECTS_SHOWN ? statuses.slice(0, EFFECTS_SHOWN - 1) : statuses).map((st) => <StatusBadge key={st.label} st={st} size={EFFECT_SIZE} />)}
+                    {statuses.length > EFFECTS_SHOWN && <span className="more">+{statuses.length - EFFECTS_SHOWN + 1}</span>}
                   </div>
                 )}
-                {u.abilityUsed && (
-                  <span style={{ position: 'absolute', left: -12, bottom: -2, pointerEvents: 'none', zIndex: 3 }}>
-                    <Marker name="ability_used" size={24} title="Zdolność zużyta" />
-                  </span>
-                )}
                 {isDigital(state.rules) ? (
-                  // Digital ruleset: a slim life bar (green → red) with the number inside, instead of the big plate.
-                  <div title={`Życie ${u.hp}/${u.maxHp}`} style={{ position: 'absolute', left: '50%', bottom: sprite ? -4 : 2, transform: 'translateX(-50%)', width: 42, height: 9, borderRadius: 5, background: 'rgba(12,8,4,0.78)', border: '1px solid rgba(228,193,110,0.7)', overflow: 'hidden', pointerEvents: 'none' }}>
-                    <div style={{ width: `${Math.max(0, Math.min(1, u.hp / u.maxHp)) * 100}%`, height: '100%', background: u.hp / u.maxHp > 0.5 ? '#6FB45A' : u.hp / u.maxHp > 0.25 ? '#D9A93A' : '#C8452E' }} />
-                    <span style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 9, fontWeight: 800, color: '#FFF6DC', textShadow: '0 0 2px #000, 0 0 2px #000' }}>{u.hp}</span>
+                  <div className="token-life" title={`Życie ${u.hp}/${u.maxHp}`} style={sprite ? { ['--grow' as string]: Math.min(1.5, Math.max(1, 0.8 / scale)), marginLeft: lifeShift(u.id, x + W / 2, spritePieces) } : { bottom: 4 }}>
+                    <HpBar hp={u.hp} max={u.maxHp} />
+                    <b>{u.hp}</b>
                   </div>
                 ) : (
                 <div className="plate parch" style={{ position: 'absolute', right: -16, bottom: 0, height: 22, padding: '0 6px 0 4px', display: 'flex', alignItems: 'center', gap: 3, fontWeight: 800, fontSize: 16, pointerEvents: 'none' }}>
@@ -574,7 +582,7 @@ export function ArenaBoard(p: Props) {
                     style={{ position: 'absolute', left: '50%', top: preview.parts ? -48 : -34, transform: 'translateX(-50%)', padding: '1px 8px', whiteSpace: 'nowrap', fontWeight: 800, fontSize: 15, color: preview.lethal ? '#8A1A1A' : '#2B1D10', boxShadow: preview.lethal ? '0 0 0 2px #E0503C, 0 0 10px rgba(224,80,60,0.6)' : undefined, pointerEvents: 'none', zIndex: 5 }}
                   >
                     <StatText text={preview.text} />
-                    {preview.parts && <div data-blow-parts style={{ fontSize: 11.5, fontWeight: 700, lineHeight: 1.1, color: '#5A4420', paddingBottom: 2 }}>{preview.parts}</div>}
+                    {preview.parts && <div data-blow-parts style={{ fontSize: 14, fontWeight: 700, lineHeight: 1.1, color: '#5A4420', paddingBottom: 2 }}>{preview.parts}</div>}
                   </div>
                 )}
               </button>

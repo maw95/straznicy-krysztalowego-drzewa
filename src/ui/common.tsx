@@ -368,13 +368,14 @@ export function SquarePortrait({ unitId, ring, className = '', style, ...rest }:
 }
 
 /** The colour of a bar of life: green, amber from half down, red from a quarter. */
-export const lifeColour = (hp: number, max: number): string => (hp / max > 0.5 ? 'linear-gradient(180deg,#9BE88A,#2E8A3A)' : hp / max > 0.25 ? 'linear-gradient(180deg,#F2D06A,#B8860E)' : 'linear-gradient(180deg,#F07A4A,#A8321E)');
+export const lifeColour = (hp: number, max: number): string => (hp / max > 0.5 ? 'linear-gradient(180deg, #7FD06B, #3E9A3F 48%, #1F6B2C)' : hp / max > 0.25 ? 'linear-gradient(180deg, #F5CF5C, #D09A1F 48%, #8E6209)' : 'linear-gradient(180deg, #F2795A, #C43A22 48%, #7E1B10)');
 
-export function HpBar({ hp, max }: { hp: number; max: number }) {
-  const pct = Math.max(0, Math.min(1, hp / max));
+/** A bar of life: a dark groove in a thin gold rim, the life in it shining like glass, and with `label` the number on it. */
+export function HpBar({ hp, max, label }: { hp: number; max: number; label?: string }) {
   return (
-    <div className="hpbar">
-      <div style={{ width: `${pct * 100}%`, background: lifeColour(hp, max) }} />
+    <div className="hpbar" title={label ? 'Życie' : undefined}>
+      <i style={{ width: `${Math.max(0, Math.min(1, hp / max)) * 100}%`, background: lifeColour(hp, max) }} />
+      {label && <b>{label}</b>}
     </div>
   );
 }

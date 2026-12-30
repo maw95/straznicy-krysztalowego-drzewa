@@ -4,7 +4,7 @@ import { UNITS, type TeamId, type Side } from '../engine/data';
 import { unitAttackBase, unitSpeed } from '../engine/battle';
 import type { BattleUnit, GameState } from '../engine/types';
 import { raceOf, sideName } from '../engine/teams';
-import { asset, Frame, lifeColour, Portrait, sideRing } from './common';
+import { asset, Frame, HpBar, Portrait, sideRing } from './common';
 import { StatIcon } from './markers';
 import { details } from './details';
 import { StatusSigns, UnitDetails } from './battleStatus';
@@ -32,10 +32,7 @@ export function SidePanel({ s, state, active, onUnit }: Props) {
           <Portrait unitId={spriteIdOf(u)} size={many ? 52 : 74} ring={sideRing(state, s)} dim={!u.alive} />
           <div style={{ minWidth: 0 }}>
             <div className="unit-row-name">{UNITS[u.defId].name}</div>
-            <div className="unit-row-life" title="Życie">
-              <i style={{ width: `${Math.max(0, Math.min(1, u.hp / u.maxHp)) * 100}%`, background: lifeColour(u.hp, u.maxHp) }} />
-              <b>{u.hp}/{u.maxHp}</b>
-            </div>
+            <HpBar hp={u.hp} max={u.maxHp} label={`${u.hp}/${u.maxHp}`} />
             <div className="unit-row-stats">
               <span><StatIcon stat="A" light /> {unitAttackBase(u)}</span>
               <span><StatIcon stat="S" light /> {unitSpeed(u)}</span>

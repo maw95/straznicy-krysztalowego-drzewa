@@ -4,8 +4,9 @@ import { abilityTextFor, FACTION_NAMES, scaleText, supportTier, UNITS, type Team
 import { FACTION_MECHANICS } from '../engine/empire';
 import { abilityOf, CELL_ABILITIES, livingUnits, unitSpeed, UNTARGETED_ABILITIES } from '../engine/battle';
 import { isDigital, type Action, type BattleState, type BattleUnit, type GameState } from '../engine/types';
-import { abilityArt, asset, Frame, Modal, Portrait, sideRing, GameButton } from './common';
+import { abilityArt, asset, Frame, Modal, Portrait, portrait, sideRing, GameButton } from './common';
 import { statusList, StatusBadge } from './battleStatus';
+import { hoverCard } from './hover';
 import { riseChoices } from '../engine/primitives';
 import { spriteIdOf } from './sprites';
 import { StatText } from './markers';
@@ -65,6 +66,17 @@ interface Props {
   onAction: (a: Action) => void;
   reset: () => void;
   footer: React.ReactNode;
+}
+
+/** One unit in the queue: its portrait and its Speed in the corner. */
+function QueueTile({ state, unit, current = false, later = false }: { state: GameState; unit: BattleUnit; current?: boolean; later?: boolean }) {
+  const name = UNITS[unit.defId].name;
+  return (
+    <span className={`queue-tile ${current ? 'current' : ''} ${later ? 'later' : ''}`} style={{ ['--side' as string]: sideRing(state, unit.side) }} title={later ? `${name} — następna runda` : name} {...hoverCard(spriteIdOf(unit))}>
+      <img src={portrait(spriteIdOf(unit))} alt="" />
+      <b>{unitSpeed(unit)}</b>
+    </span>
+  );
 }
 
 export function ActivationBar({ state, active, hint, myTurn, deploySide, placing, trapSlots = 0, traps = [], trapMode = false, setTrapMode, attackAbility, useAbility, setUseAbility, freeAbilityReady, freeAbility, setFreeAbility, allyPick = null, mirageSwap = false, tideSwap = false, tideMode = false, setTideMode, mirage, riseOpen = false, setRiseOpen, onAction, reset, footer }: Props) {
@@ -178,24 +190,11 @@ export function ActivationBar({ state, active, hint, myTurn, deploySide, placing
           </button>
         </div>
       )}
-      <div className="well hide-mobile" style={{ height: 76, padding: '0 12px', display: 'flex', alignItems: 'center', gap: 7, overflow: 'hidden', maxWidth: 520 }}>
-        <div className="lbl" style={{ marginRight: 2 }}>Kolejka</div>
-        {queue
-          .filter((q) => !q.done || q.current)
-          .map((q) => (
-            <div key={q.id} style={{ position: 'relative', flex: 'none' }} title={UNITS[b.units[q.id].defId].name}>
-              <Portrait unitId={spriteIdOf(b.units[q.id])} size={q.current ? 48 : 38} ring={sideRing(state, b.units[q.id].side)} glow={q.current ? '0 0 0 2.5px #9EE4FF' : undefined} />
-              <div className="plate parch" style={{ position: 'absolute', right: -6, bottom: -6, width: 20, height: 18, padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 14 }}>{unitSpeed(b.units[q.id])}</div>
-            </div>
-          ))}
-        <div title="Następna runda" style={{ flex: 'none', alignSelf: 'stretch', display: 'flex', alignItems: 'center', gap: 4, margin: '0 2px', color: '#E7CF8F', fontWeight: 800, fontSize: 14 }}>
-          <div style={{ width: 2, height: '60%', background: 'linear-gradient(#0000, #B88A35, #0000)' }} />R{b.round + 1}
-        </div>
-        {nextRound.map((id) => (
-          <div key={`n${id}`} style={{ flex: 'none', opacity: 0.6 }} title={`${UNITS[b.units[id].defId].name} — następna runda`}>
-            <Portrait unitId={spriteIdOf(b.units[id])} size={30} ring={sideRing(state, b.units[id].side)} />
-          </div>
-        ))}
+      {/* The order of the round: square portraits with an edge in the colour of their side; a gem and the round's number part this round from the next. */}
+      <div className="turn-queue hide-mobile" data-queue aria-label="Kolejka">
+        {queue.filter((q) => !q.done || q.current).map((q) => <QueueTile key={q.id} state={state} unit={b.units[q.id]} current={q.current} />)}
+        <div className="turn-queue-break" title={`Od tego miejsca: runda ${b.round + 1}`}><b>{b.round + 1}</b></div>
+        {nextRound.map((id) => <QueueTile key={`n${id}`} state={state} unit={b.units[id]} later />)}
       </div>
       {/* On a phone the next few units only: the one acting is on the arena with its blue glow. */}
       <div className="show-mobile queue-mini" data-queue-mini aria-label="Następne jednostki">

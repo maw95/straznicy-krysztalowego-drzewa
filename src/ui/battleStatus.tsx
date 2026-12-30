@@ -31,9 +31,9 @@ export function statusList(u: BattleUnit): StatusInfo[] {
   else if (s.slowNext) out.push({ label: `−${s.slowNext} S w następnej aktywacji (Splątane Korzenie)`, marker: 'slowed', buff: false, value: `−${s.slowNext}` });
   if (s.spellSlow) out.push({ label: `−${s.spellSlow.by} S do końca rundy ${s.spellSlow.until} (Spowolnienie)`, marker: 'slowed', buff: false, value: `−${s.spellSlow.by}` });
   if (s.cursedNext) out.push({ label: `−${s.cursedNext} A przy następnym ataku`, marker: 'cursed', buff: false, value: `−${s.cursedNext}` });
-  // The Gold Dragon's own Słoneczny Blask bonus has its own marker; everyone else's next-attack bonus is Wzmocnienie Ataku.
+  // The Gold Dragon's own Słoneczny Blask bonus says where it comes from; the sign is the same for every next-attack bonus.
   const sunburst = UNITS[u.defId].ability === 'sunburst' && s.nextAttackBonus >= ABILITY.sunburstSelfBonus * (u.scale ?? 1);
-  if (sunburst) out.push({ label: `+${s.nextAttackBonus} A przy następnym ataku (Słoneczny Blask)`, marker: 'attack_3', buff: true, value: `+${s.nextAttackBonus}` });
+  if (sunburst) out.push({ label: `+${s.nextAttackBonus} A przy następnym ataku (Słoneczny Blask)`, marker: 'attack_up', buff: true, value: `+${s.nextAttackBonus}` });
   else if (s.nextAttackBonus) out.push({ label: `+${s.nextAttackBonus} A przy następnym ataku`, marker: 'attack_up', buff: true, value: `+${s.nextAttackBonus}` });
   if (s.shieldArmed) out.push({ label: `${itemDef('shield', Boolean(u.digital)).name}: neguje następny atak`, marker: 'shield', buff: true });
   const baseHp = battleStats(u.defId, u.digital, u.scale, u.hpScale, u.arena, u.bonusShare, u.bonusTier).hp;
@@ -76,7 +76,7 @@ export function StatusBadge({ st, size = 22 }: { st: StatusInfo; size?: number }
     <span title={st.label} style={{ position: 'relative', width: size, height: size, flex: 'none', display: 'inline-block', filter: 'drop-shadow(0 2px 2px rgba(0,0,0,0.55))', animation: 'pop-in 0.3s ease-out both' }}>
       <img src={asset(`markers/${st.marker}.png`)} alt="" style={{ width: size, height: size, objectFit: 'contain', display: 'block' }} />
       {st.value && (
-        <span className={`status-value ${st.buff ? 'good' : 'bad'}`} style={{ fontSize: Math.max(10, Math.round(size * 0.44)) }}>
+        <span className={`status-value ${st.buff ? 'good' : 'bad'}`} style={{ fontSize: Math.max(12, Math.round(size * 0.44)) }}>
           {st.value}
         </span>
       )}
