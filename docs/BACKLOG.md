@@ -41,7 +41,7 @@ Zrobione punkty są usuwane, numery nie są używane ponownie. Zmiana liczb lub 
 
 **121. Animacje: co zostało.** Metoda i narzędzia: `docs/grafika/POTOK_ANIMACJI.md`. Moment ciosu ma własny zapis u 109 z 214 postaci, trafienie u 211.
 - [ ] 121b (M, 0 CU) Chód: najlepszy wycinek pętli na postać (w pomiarze z 24.12 skok na styku miało 48 ze 162), start od tej samej klatki, prędkość (`WALK_SPEED` = 300, wspólna) dobrana do długości kroku, żeby stopy się nie ślizgały.
-- [ ] 121e (0 CU) Postacie wskazane w formularzu 30.12: gotowe klipy są w grze, a lista tych, które czekają na kolejne podejście, jest w `docs/WZNOWIENIE.md`.
+- [ ] 121e (0 CU) Szronowy Paź: strzał bez kroku w przód. Trzy próby bez namalowanej pozy nie naciągały cięciwy; następny sposób: poza z naciągniętym łukiem (FLUX lokalnie) i klip do niej i z powrotem. Pytanie w formularzu: `an-paz-atak`. Reszta postaci z formularza 30.12 jest gotowa.
 
 **133. Nauka bota na grach ludzi** (zlecenie autora 30.12.2026). Zapis partii działa lokalnie i jest gotowy na serwerze; plan gier: `docs/pomiary/PLAN_GIER.md`.
 - [ ] 133a (autor) Zagrać gry z planu, najlepiej od góry; potem napisać „przeanalizuj gry”.
