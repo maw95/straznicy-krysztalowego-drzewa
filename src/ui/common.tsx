@@ -87,6 +87,10 @@ export const landPicture = (race: FactionId): string => `osady/land_${race}.jpg`
 /** The same land far away in the mist, soft at any size: the background of the world map (scripts/assets/tla_mapy.py). */
 export const mistPicture = (race: FactionId): string => `osady/mgla_${race}.webp`;
 
+/** How strongly the reverse of a hidden tile is drawn over the dark ground: every faction's a little darker than the uncovered land, the bright ones (snow, sand, steel) more. */
+const REVERSE_STRENGTH: Partial<Record<FactionId, number>> = { frost: 0.68, sands: 0.76, clans: 0.8, swarm: 0.84, dawn: 0.84 };
+export const reverseStrength = (race?: FactionId): number => (race && REVERSE_STRENGTH[race]) || 0.87;
+
 export const tileImage = (t: Tile, art?: string, race?: FactionId) => {
   const own = race ? FACTION_TILE_ART[race] : undefined;
   // The reverse of the faction's own deck; the Covenant and the Horde have theirs (a Horde in the first seat, whose side is called 'dawn', is still

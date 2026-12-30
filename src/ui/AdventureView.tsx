@@ -35,7 +35,7 @@ import { HutPanel, HutWindow, useHutWindow } from './HutPanel';
 import { questPlaces } from '../engine/quests';
 import { RoundTrack } from './RoundTrack';
 import { roundWarning, roundExplained } from './roundWarning';
-import { asset, COMPACT_QUERY, SIDEWAYS_QUERY, FACTION_RING, Frame, mistPicture, Modal, Portrait, Ribbon, SIDE_RING, SquarePortrait, tileImage, useMedia, TileFrame, HexMark, GameButton } from './common';
+import { asset, COMPACT_QUERY, SIDEWAYS_QUERY, FACTION_RING, Frame, mistPicture, Modal, Portrait, Ribbon, SIDE_RING, SquarePortrait, tileImage, reverseStrength, useMedia, TileFrame, HexMark, GameButton } from './common';
 import { ControlFlag, CostTag, CrystalSign, OwnerBanner, placeOwner, placeTitle, showsCrystal, TileDetails, TileStrip, tileArt, tileName, typeBadge, TypeTag } from './mapTileInfo';
 import { StatText } from './markers';
 
@@ -428,7 +428,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
                   >
                     <div className="hex-clip" style={{ position: 'absolute', inset: -0.5, background: '#7A5518' }} />
                     <div key={t.revealed ? 'r' : 'h'} className={`hex-clip ${freshlyRevealed.has(t.key) ? 'flip-in' : ''}`} style={{ position: 'absolute', inset: 0, overflow: 'hidden', background: '#10201F' }}>
-                      <img src={tileImage(t, tileArt(state, t), raceOf(state, t.side))} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', transform: 'scale(1.08)', ...(t.revealed && t.place?.kind === 'object' && state.kingdom && !objectReady(state.kingdom.objects?.[t.place.id] ?? { kind: 'mill' }, state.round) ? { filter: 'saturate(0.4) brightness(0.7)' } : {}) }} />
+                      <img src={tileImage(t, tileArt(state, t), raceOf(state, t.side))} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', transform: 'scale(1.08)', opacity: t.revealed ? undefined : reverseStrength(raceOf(state, t.side)), ...(t.revealed && t.place?.kind === 'object' && state.kingdom && !objectReady(state.kingdom.objects?.[t.place.id] ?? { kind: 'mill' }, state.round) ? { filter: 'saturate(0.4) brightness(0.7)' } : {}) }} />
                       {!t.revealed && <div className="fog" style={{ opacity: 0.18, animationDelay: `${-((t.row * 7 + t.col * 13) % 60)}s` }} />}
                       {(r || onPath) && <div style={{ position: 'absolute', inset: 0, background: onPath ? 'rgba(158,228,255,0.35)' : 'rgba(158,228,255,0.18)', boxShadow: 'inset 0 0 18px rgba(158,228,255,0.7)' }} />}
                     </div>
