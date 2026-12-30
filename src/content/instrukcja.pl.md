@@ -699,6 +699,8 @@ Po wyborze trybu w menu („gdzie grasz”) wybierz **online**. Zakładasz **kon
 
 W lobby jest **czat ogólny**, w pokoju **czat pokoju** (wiadomości żyją tylko, dopóki działa serwer) oraz lista graczy online z przyciskiem „Zaproś”. Gra online i lokalna używają tego samego silnika, więc zasady są identyczne.
 
+Ukończone partie online i partie zalogowanych graczy serwer zapisuje w całości, ale bez nazw graczy. Autor sprawdza na nich balans i uczy komputer lepszej gry.
+
 ## Tryb rodzinny
 @słowa: ułatwienia, początkujący, dziecko, rodzic, rodzinny, autopilot, spacer, dzieci, mały gracz, pomoc dla dziecka, podpowiedź
 

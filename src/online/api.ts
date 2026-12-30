@@ -563,7 +563,7 @@ export async function fetchCampaignHall(campaignId: string): Promise<{ top: Camp
 export async function submitResult(setup: unknown, actions: unknown[]): Promise<{ counted: true; fresh: boolean; won: boolean; points: number; campaign?: { score: number; points: number } } | { counted: false; reason: string }> {
   const token = savedToken();
   if (!token) throw new ServerError('Nie jesteś zalogowany.');
-  return request('/results', { method: 'POST', headers: { authorization: `Bearer ${token}` }, body: JSON.stringify({ setup, actions }) });
+  return request('/results', { method: 'POST', headers: { authorization: `Bearer ${token}` }, body: JSON.stringify({ setup, actions, version: __APP_VERSION__ }) });
 }
 
 /** The Expedition's run of the day: the ranking of a date (`points` = the run's score, `games` = stages cleared). */

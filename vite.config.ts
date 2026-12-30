@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -37,6 +38,39 @@ function bugReports(): Plugin {
 }
 
 /**
+ * Every game played on the development server is kept as a file in rozgrywki/ (the browser's own journal forgets the moves of older games): the set-up, all the
+ * moves and the commit whose rules it was played by. `make gry` studies them (scripts/gry.ts).
+ */
+function playedGames(): Plugin {
+  const git = (...args: string[]) => {
+    try {
+      return execFileSync('git', args, { encoding: 'utf8' }).trim();
+    } catch {
+      return '';
+    }
+  };
+  const handler: Connect.NextHandleFunction = (req, res, next) => {
+    if (req.method !== 'POST' || !req.url?.endsWith('/__game')) return next();
+    let body = '';
+    req.on('data', (chunk) => (body += chunk));
+    req.on('end', () => {
+      try {
+        const game = JSON.parse(body);
+        const file = join('rozgrywki', `${String(game.startedAt).slice(0, 19).replace(/[^0-9]+/g, '-')}-${Number(game.save.setup.seed) || 0}.json`);
+        mkdirSync('rozgrywki', { recursive: true });
+        // The rules may change between the start of a game and its end: the commit of the latest write counts, `dirty` = the engine had changes not committed.
+        writeFileSync(file, JSON.stringify({ ...game, source: 'local', commit: git('rev-parse', '--short', 'HEAD'), dirty: git('status', '--porcelain', 'src/engine') !== '' }));
+        res.end('{}');
+      } catch {
+        res.statusCode = 400;
+        res.end('{}');
+      }
+    });
+  };
+  return { name: 'played-games', configureServer: (server) => void server.middlewares.use(handler) };
+}
+
+/**
  * asset-hashes.json in the built game: the hash of every picture, sound and model. The service worker (public/sw.js) compares it with the one of the version
  * before and forgets only the files that changed, so a new release does not make players download everything again.
  */
@@ -64,7 +98,7 @@ export default defineConfig({
   base: './',
   // The game version (package.json), shown in the main menu.
   define: { __APP_VERSION__: JSON.stringify(version) },
-  plugins: [react(), bugReports(), assetHashes()],
+  plugins: [react(), bugReports(), playedGames(), assetHashes()],
   build: {
     rollupOptions: {
       output: {

@@ -10,7 +10,7 @@ OPTIONS ?= full
 BATTLE ?= arena
 
 .DEFAULT_GOAL := help
-.PHONY: rozmiar placeholders frakcja-lista help install dev build preview test test-engine test-ui test-slow test-watch typecheck check sim sim-all sim-matrix sim-battles sim-kraken sim-bossy sim-supports sim-arena sim-tabele sim-trudnosc sim-krolestwo sim-magia sim-czary sim-artefakty sim-nowe sim-diagnoza raport-frakcji report zgloszenia modele figurki druk silnik clean
+.PHONY: rozmiar placeholders frakcja-lista help install dev build preview test test-engine test-ui test-slow test-watch typecheck check sim sim-all sim-matrix sim-battles sim-kraken sim-bossy sim-supports sim-arena sim-tabele sim-trudnosc sim-krolestwo sim-magia sim-czary sim-artefakty sim-nowe sim-diagnoza raport-frakcji report zgloszenia gry modele figurki druk silnik clean
 
 help: ## Lista komend
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[33m%-12s\033[0m %s\n", $$1, $$2}'
@@ -143,6 +143,9 @@ report: node_modules ## Odtworzenie zgłoszeń błędów z bug-reports/ (albo FI
 
 zgloszenia: node_modules ## Nowe zgłoszenia błędów i opinie z serwera gry: pobranie, odtworzenie, podsumowanie (ACK=0: bez oznaczania)
 	npx tsx scripts/zgloszenia.ts $(if $(filter 0,$(ACK)),--no-ack,)
+
+gry: node_modules ## Rozegrane partie a bot w tym samym miejscu: raport w rozgrywki/RAPORT.md (SERWER=1 dociąga partie z serwera, N=60 gier bota na partię, PLAN=1 sprawdza plan gier)
+	npx tsx scripts/gry.ts --gier=$(or $(N),30) $(if $(SERWER),--serwer) $(if $(PLAN),--plan)
 
 # Figure models for the game: source file (docs/wersja_planszowa/druk3d/figurki/z_teksturami/<faction>/<name>/<name>.glb) → unit id.
 FIGURES := przymierze_zloty_smok:goldDragon przymierze_jednorozec:unicornKing przymierze_niedzwiedz:ancientBear \

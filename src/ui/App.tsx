@@ -57,7 +57,7 @@ import { runOf } from '../engine/expedition';
 import { readAutosave, replay, saveNamed, writeAutosave, type BugReport, type SaveFile } from './saves';
 import { BugReportDialog } from './BugReportDialog';
 import { TesterDialog } from './TesterDialog';
-import { isTestRun, recordGame } from './journal';
+import { isTestRun, recordGame, markPlanned } from './journal';
 import { BattleBanter } from './BattleBanter';
 import { TouchHint } from './TouchHint';
 import { discover, entriesIn, unreadCount } from './chronicle';
@@ -244,6 +244,23 @@ export function App() {
     // Effects run twice in development: the log starts afresh each time.
     history.current = test.actions;
     setGame(test.state);
+  }, []);
+
+  // ?plan=3 (development build): starts a game of the plan for the study of balance (docs/pomiary/PLAN_GIER.md); the address forgets it, so a reload goes on with the game.
+  useEffect(() => {
+    const id = import.meta.env.DEV ? new URLSearchParams(window.location.search).get('plan') : null;
+    if (!id) return;
+    window.history.replaceState(null, '', window.location.pathname);
+    void import('./planGames').then(({ plannedSetup }) => {
+      const setup = plannedSetup(id, Math.floor(Math.random() * 1_000_000_000));
+      if (!setup) return;
+      markPlanned(id, setup.seed);
+      setShowIntro(false);
+      setShowTitle(false);
+      setShowWelcome(false);
+      start(setup);
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Online the server holds the game: every state it sends replaces ours.

@@ -91,7 +91,20 @@ export function recordGame(save: SaveFile, game: GameState) {
   entry.save = save;
   entry.result = game.phase === 'over' ? { winner: game.winner ?? 'none', reason: game.endReason ?? '', round: game.round } : null;
   writeJournal(j);
+  // The development server keeps the whole game as a file (vite.config.ts, `make gry`).
+  if (import.meta.env.DEV && import.meta.env.MODE !== 'test') {
+    const plan = plannedGame(save.setup.seed);
+    void fetch('/__game', { method: 'POST', body: JSON.stringify({ ...entry, id, ...(plan ? { plan } : {}) }) }).catch(() => undefined);
+  }
 }
+
+const PLAN_KEY = 'skd-plan';
+/** Which game of the plan (planGames.ts) a seed belongs to; kept for the page's reloads. */
+function plannedGame(seed: number): string | null {
+  const [id, of] = (localStorage.getItem(PLAN_KEY) ?? '').split(':');
+  return Number(of) === seed ? id : null;
+}
+export const markPlanned = (id: string, seed: number) => localStorage.setItem(PLAN_KEY, `${id}:${seed}`);
 
 export interface JournalStats {
   played: number;

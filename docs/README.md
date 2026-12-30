@@ -15,7 +15,7 @@ Na wierzchu leżą tylko pliki, do których zagląda się co dzień. Reszta jest
 | `grafika/` | źródła obrazów (okładka, karty, portrety, ikony, kafelki, areny, kursory, mapa świata), `POTOK_ANIMACJI.md` (jak powstają animacje), `PRZEPIS_JEDNOSTKI.md`, `STYL_JEDNOSTEK.md`, `RESEARCH_GRAFIKA_AI.md` |
 | `muzyka/` | źródła muzyki, `MUZYKA_LUKI.md` (czego brakuje i kandydaci) |
 | `technika/` | `INFRASTRUKTURA.md` (serwery, wydania, sekrety), `TURY_JEDNOCZESNE.md`, `PLAN_STEAM.md`, `RESEARCH_UI_UX.md` |
-| `pomiary/` | `TABELA_FRAKCJI.md` (kto z kim wygrywa), `BALANS_BLOKADY.md` i dane, z których kreator bierze blokady |
+| `pomiary/` | **`PLAN_GIER.md`** (partie do zagrania, z których uczymy bota; `make gry`), `TABELA_FRAKCJI.md` (kto z kim wygrywa), `BALANS_BLOKADY.md` i dane, z których kreator bierze blokady |
 | `archiwum/` | zamknięte projekty i dawne pomiary; nie ma w nich zadań |
 | `wersja_planszowa/` | gotowa wersja papierowa |
 

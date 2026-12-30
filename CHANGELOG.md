@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Każda gra na komputerze autora i każda ukończona gra na serwerze (bez nazw graczy) jest zapisywana w całości, żeby sprawdzać na niej balans i uczyć komputer lepszej gry.
 - Żbiczka Bajdurka naprawdę skacze w Szalonym Skoku. Nowe śmierci: Bojowy Nosorożec i Herszt Minotaurów. Nowe trafienia: Szronowy Paź i Piekielny Ogar.
 - Mapa działa płynniej: złote paski przewijania nie obciążają już przeglądarki w każdej klatce, a ruch myszy odświeża tylko te pola, które się zmieniają.
 - Nowe, pełne ataki: Strażniczka Przełęczy (nie traci już głowy), Ośmiornica Atramentowa (biczuje mackami), Król Burzy, Kret z Brązu, Bastia, Gargulec, Bojowy Nosorożec, Baran Gromu i Wiwerna Cienia. Trafiony Król Burzy porusza się spokojniej.
