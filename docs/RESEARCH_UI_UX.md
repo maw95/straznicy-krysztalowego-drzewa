@@ -1,6 +1,6 @@
 # Research: UI i UX w podobnych grach (punkt 124)
 
-Data: 26.12.2026. Autor wybiera, co wdrażamy. Nic w kodzie nie zostało zmienione.
+Data: 26.12.2026; stan na dzień badania. **Co z tego jest już w grze, a co zostało: `BACKLOG.md`, punkt 132 (30.12.2026).**
 
 Oznaczenia: **[W]** widziałem na zrzucie (ich grze albo naszej), **[Ź]** przeczytałem w źródle, **[I]** mój wniosek albo propozycja.
 Rozmiar: S ≈ godzina, M ≈ kilka godzin, L ≈ dzień i więcej. Koszt: 0 CU (sam kod) albo szacunek CU.

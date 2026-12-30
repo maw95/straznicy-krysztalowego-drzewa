@@ -61,6 +61,126 @@
    ]
   },
   {
+   "title": "Interfejs: decyzje (z raportu UI/UX)",
+   "items": [
+    {
+     "id": "ux-osady",
+     "title": "Osady w panelu mapy",
+     "text": "Dziś osada to mała nazwa z herbem, a obok jest osobny przycisk „Wejdź do osady”. Propozycja: kafel z obrazkiem osady i znaczkami „można budować” i „są rekruci”. Klik w kafel otwiera osadę, przycisk znika. Polecam.",
+     "media": [
+      {
+       "kind": "image",
+       "src": "/.tmp/przeglad/media/ux-mapa.jpg",
+       "label": "Mapa dzisiaj"
+      }
+     ],
+     "options": [
+      "Zrób kafle, usuń przycisk",
+      "Zrób kafle, przycisk zostaw",
+      "Zostaw, jak jest"
+     ]
+    },
+    {
+     "id": "ux-rewers",
+     "title": "Zakryte pola mapy",
+     "text": "Zielone i czerwone zakryte pola są najjaskrawsze na ekranie i zagłuszają odkryte. Propozycja: przyciemnić je o 10–15%. Polecam.",
+     "options": [
+      "Przyciemnij",
+      "Zostaw, jak jest"
+     ]
+    },
+    {
+     "id": "ux-przed-bitwa",
+     "title": "Okno przed bitwą z oceną zagrożenia",
+     "text": "Obie strony naprzeciw siebie i jedno słowo: łatwa, wyrównana albo groźna walka (samo słowo wybrałeś 26.12). Pytanie, kiedy je pokazywać. Polecam: jako okienko przy wrogu, zanim na niego wejdziesz, bo nie dokłada kliknięć.",
+     "options": [
+      "Okienko po najechaniu na wroga",
+      "Osobne okno przed każdą bitwą",
+      "Jedno i drugie",
+      "Nie rób tego"
+     ]
+    },
+    {
+     "id": "ux-kolejka",
+     "title": "Kolejka w bitwie (komputer)",
+     "text": "Portrety w kolejce są małe, a następna runda ledwo widoczna. Propozycja: większe portrety z obwódką w barwie strony i wyraźna kreska między rundami. Telefon bez zmian. Polecam.",
+     "media": [
+      {
+       "kind": "image",
+       "src": "/.tmp/przeglad/media/ux-bitwa.jpg",
+       "label": "Bitwa dzisiaj"
+      }
+     ],
+     "options": [
+      "Powiększ",
+      "Zostaw, jak jest"
+     ]
+    },
+    {
+     "id": "ux-boki",
+     "title": "Puste miejsce po bokach walki",
+     "text": "Pod kartami jednostek jest dużo pustego tła. Propozycja: 3–4 ostatnie ciosy z dziennika („Paź trafia Hydrę za 2”).",
+     "options": [
+      "Dodaj ostatnie ciosy",
+      "Zostaw puste"
+     ]
+    },
+    {
+     "id": "ux-slowa",
+     "title": "Słowa kluczowe z objaśnieniem",
+     "text": "Trucizna, Unieruchomienie, Tarcza i podobne byłyby podkreślone, a po najechaniu pokazywałyby krótkie wyjaśnienie. Polecam.",
+     "options": [
+      "Zrób",
+      "Nie trzeba"
+     ]
+    },
+    {
+     "id": "ux-skala",
+     "title": "Wielkość interfejsu i małe teksty",
+     "text": "W Opcjach suwak 100 / 115 / 130%, a najmniejszy tekst w grze to 14 px (dziś bywa 11–13). Przed Steamem i tak będzie potrzebne. Polecam najpierw małe teksty.",
+     "options": [
+      "Najpierw małe teksty, suwak później",
+      "Oba od razu",
+      "Dopiero przed Steamem"
+     ]
+    },
+    {
+     "id": "ux-opcje",
+     "title": "Okno Opcji",
+     "text": "Podział na działy: Gra, Dźwięk, Wygląd i język, Zapis. Skróty klawiszowe w osobnym dziale, a nie drobnym drukiem. Polecam.",
+     "media": [
+      {
+       "kind": "image",
+       "src": "/.tmp/przeglad/media/ux-opcje.jpg",
+       "label": "Opcje dzisiaj"
+      }
+     ],
+     "options": [
+      "Podziel na działy",
+      "Zostaw, jak jest"
+     ]
+    },
+    {
+     "id": "ux-zagrozone",
+     "title": "Zasięg wszystkich wrogów naraz",
+     "text": "Przełącznik, który pokazuje wszystkie pola, na których wróg może uderzyć w swojej następnej aktywacji. Dziś Ctrl pokazuje to dla jednej jednostki.",
+     "options": [
+      "Dodaj przełącznik",
+      "Ctrl wystarczy"
+     ]
+    },
+    {
+     "id": "ux-bohater",
+     "title": "Ekran bohatera",
+     "text": "Osobny duży ekran: postać z miejscami na artefakty, duże statystyki, umiejętności jako medaliony. Najwięcej pracy z tej listy, więc polecam na koniec.",
+     "options": [
+      "Tak, na koniec",
+      "Nie, panel wystarczy"
+     ]
+    }
+   ]
+  },
+  {
    "title": "Twoje sprawy (bez pośpiechu)",
    "items": [
     {

@@ -35,6 +35,19 @@ Planszówka jest zakończona (autor, 30.12.2026). Pomiary, dawne decyzje i histo
 
 Zrobione punkty są usuwane, numery nie są używane ponownie. Zmiana liczb lub AI: `make sim-trudnosc` i `make raport-frakcji`, golden `-u` w **osobnym commicie**. Serwer dzieli silnik: po zmianie reguł lub akcji zsynchronizować po wydaniu.
 
+**132. Interfejs: co zostało z raportu `docs/RESEARCH_UI_UX.md`** (oznaczenia Z, D, U jak w raporcie; przejrzane na zrzutach 30.12.2026). Już w grze: Z1, Z2, Z4, Z5, Z6, Z7, D1, D3 („Zostało”), D6, U1, U3, U4, ramki kafli z Z9. Wszystko 0 CU. Czeka na wybór autora w formularzu (sekcja „Interfejs: decyzje”), chyba że napisano inaczej.
+- [ ] 132a (M, Z8 + U2) Osady w panelu mapy jako kafle z obrazkiem i znaczkami „można budować”, „są rekruci”; klik otwiera osadę, przycisk „Wejdź do osady X” znika. Formularz: `ux-osady`.
+- [ ] 132b (S, Z9) Zakryte pola mapy o 10–15% ciemniejsze, żeby odkryte wychodziły na pierwszy plan. Formularz: `ux-rewers`.
+- [ ] 132c (M, D2) Okno przed bitwą: obie strony naprzeciw siebie i ocena zagrożenia **samym słowem** (decyzja 26.12). Formularz: `ux-przed-bitwa` (kiedy je pokazywać).
+- [ ] 132d (S–M, Z12) Kolejka bitwy na desktopie: większe portrety w barwie strony, wyraźny podział rund; telefon bez zmian (decyzja 17.11). Formularz: `ux-kolejka`.
+- [ ] 132e (M, D8) Puste boki walki: ostatnie ciosy z dziennika pod kartami jednostek. Formularz: `ux-boki`.
+- [ ] 132f (M, D4) Słowa kluczowe (Trucizna, Unieruchomienie, Tarcza…) podkreślone, z dymkiem. Formularz: `ux-slowa`.
+- [ ] 132g (M–L, D5 + Z13) Wielkość interfejsu w Opcjach (100 / 115 / 130%) i żaden tekst poniżej 14 px (dziś ok. 58 miejsc na desktopie ma 11–13,5 px). Potrzebne przed Steamem. Formularz: `ux-skala`.
+- [ ] 132h (S, Z14) Opcje w działach: Gra, Dźwięk, Wygląd i język, Zapis; skróty klawiszowe osobno. Formularz: `ux-opcje`.
+- [ ] 132i (S–M, D7) Zasięg wszystkich wrogów naraz (przełącznik obok Ctrl). Formularz: `ux-zagrozone`.
+- [ ] 132j (L, D9) Ekran bohatera: sylwetka z artefaktami, duże statystyki, umiejętności jako medaliony. Formularz: `ux-bohater`.
+- [ ] 132k (S, U6) „Zgłoś błąd” tylko w Opcjach w wersji na Steam: przy pracy nad 119b, bez decyzji.
+
 **121. Animacje: co zostało.** Metoda i narzędzia: `docs/POTOK_ANIMACJI.md`. Moment ciosu ma własny zapis u 109 z 214 postaci, trafienie u 211.
 - [ ] 121b (M, 0 CU) Chód: najlepszy wycinek pętli na postać (w pomiarze z 24.12 skok na styku miało 48 ze 162), start od tej samej klatki, prędkość (`WALK_SPEED` = 300, wspólna) dobrana do długości kroku, żeby stopy się nie ślizgały.
 - [ ] 121e (0 CU) Postacie do poprawy: lista z podglądem w formularzu (`animacje-do-poprawy`); robimy te, które wskaże autor.
