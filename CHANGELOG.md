@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Nowy pasek przewijania: smukły, skręcany złoty pręt na cienkiej nici zamiast grubego paska w ciemnym rowku.
 - Tło mapy świata nie jest już rozpikselowane: za kafelkami widać krainę twojej frakcji we mgle, miękką na każdym ekranie.
 - Mapa świata i pole walki mają nową ramkę: złotą gałązkę z listkami przy samej krawędzi ekranu, bez ozdób w rogach. Jednostki po bokach walki dostały większe karty: z Życiem na pasku, ikonami efektów i portretami rezerwy.
 - Lawowy Ślimak nie ma już oka na głowie: patrzy oczami na czułkach.

@@ -3,7 +3,6 @@
 - **Karta graficzna:** `skd-straz` tworzy `.tmp/GRA`, gdy gra działa, i zatrzymuje generator; `skd-obrazy` (`.tmp/kolejka-gpu.sh`, dziennik `.tmp/kolejka-gpu.log`) czeka i po grze robi: kółka etapów, 3 znaczniki, 10 skarbów, 20 relikwii, pozy Raroga i Biesa, szerokie tła `dawn` i `horde` na próbę. Obie usługi zatrzymać na końcu.
 - **Skarby i relikwie:** gałąź `robocze/skarby-relikwie` (kopia robocza w katalogu sesji), testy zielone. Na master dopiero z obrazami: `cards/treasures/cyfrowe/<skarb>.jpg`, `ikony/relikwie/<id>.webp`, `markers/{thorns,renewal,last_stand}.png`.
 - **Szerokie tła aren:** `scripts/assets/arena_szeroka.py --write` oraz lista `SCENERY` w `src/ui/ArenaBoard.tsx` (kod gotowy, niezapisany w commicie, dopóki nie ma obrazów).
-- **Czeka na wybór autora (formularz):** `tlo-mapy` (generator `.tmp/tla/gen.py`) i `pasek` (style `.tmp/ramki/paski.ts`). Ramka Pnącza już w grze (`src/ui/frame.css`).
 - **Potem:** klip Króla Burzy (`lokalne.py free .tmp/plany/burza.json`, jedna próba), śmierć Biesa z nowej pozy, nowy Raróg w całości, formularz z obrazami i filmami.
 
 # WCZEŚNIEJ (29.12.2026, wieczór): obie rundy uwag autora do animacji w grze; niewypchnięte

@@ -8,7 +8,7 @@ describe('the golden scrollbar', () => {
     expect(thumbOf(400, 500, 1000, 500)).toEqual({ length: 200, offset: 200 });
   });
   it('keeps a thumb big enough to grab and inside the groove', () => {
-    expect(thumbOf(400, 500, 50000, 49500)).toEqual({ length: 40, offset: 360 });
+    expect(thumbOf(400, 500, 50000, 49500)).toEqual({ length: 72, offset: 328 });
     expect(thumbOf(60, 500, 50000, 99999)).toEqual({ length: 30, offset: 30 });
   });
   it('ends before the corners of the frame and the buttons in its way', () => {

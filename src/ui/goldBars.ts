@@ -7,7 +7,8 @@
 const BAR = 9;
 const EDGE = 4;
 const GAP = 5;
-const MIN_THUMB = 40;
+/** The turned ends of the rod take 60 px. */
+const MIN_THUMB = 72;
 /** Free space at both ends of the groove, and between the groove and an ornament or a button in its way. */
 const END = 4;
 /** Buttons that lie over the edge of a box that scrolls: the groove ends before them, as before the corners of a frame. */

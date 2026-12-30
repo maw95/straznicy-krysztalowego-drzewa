@@ -16967,6 +16967,44 @@
       "data": "2026-12-30",
       "ai": false,
       "licencja": "własna"
+    },
+    {
+      "id": "osady/mgla",
+      "pliki": [
+        "public/assets/osady/mgla_dawn.webp",
+        "public/assets/osady/mgla_horde.webp",
+        "public/assets/osady/mgla_herds.webp",
+        "public/assets/osady/mgla_undead.webp",
+        "public/assets/osady/mgla_clans.webp",
+        "public/assets/osady/mgla_frost.webp",
+        "public/assets/osady/mgla_free.webp",
+        "public/assets/osady/mgla_sands.webp",
+        "public/assets/osady/mgla_swarm.webp",
+        "public/assets/osady/mgla_tides.webp"
+      ],
+      "typ": "tło mapy świata: kraina frakcji we mgle",
+      "opis": "Przetworzone z osady/land_<frakcja>.jpg (rozmycie, mgła); scripts/assets/tla_mapy.py.",
+      "narzedzie": "Python, PIL, numpy",
+      "model": null,
+      "prompt": null,
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "jak osady/land_*.jpg"
+    },
+    {
+      "id": "ui/pasek-nic",
+      "pliki": [
+        "public/assets/ui/pasek_nic.webp",
+        "public/assets/ui/pasek_nic_x.webp"
+      ],
+      "typ": "uchwyt paska przewijania „Złota nić”",
+      "opis": "Skręcany złoty pręt policzony jak bryła w świetle; scripts/assets/pasek_nic.py, bez generatora.",
+      "narzedzie": "Python, numpy, PIL",
+      "model": null,
+      "prompt": null,
+      "data": "2026-12-30",
+      "ai": false,
+      "licencja": "własna"
     }
   ]
 }

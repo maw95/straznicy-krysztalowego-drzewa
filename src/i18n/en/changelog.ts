@@ -1565,4 +1565,5 @@ register({
   "Lawowy Ślimak nie ma już oka na głowie: patrzy oczami na czułkach.": "The Lava Snail no longer has an eye on its head: it looks with the eyes on its stalks.",
   "Mapa świata i pole walki mają nową ramkę: złotą gałązkę z listkami przy samej krawędzi ekranu, bez ozdób w rogach. Jednostki po bokach walki dostały większe karty: z Życiem na pasku, ikonami efektów i portretami rezerwy.": "The world map and the battlefield have a new frame: a golden twig with leaves right at the edge of the screen, without ornaments in the corners. The units beside the battle got bigger cards: with Health on the bar, signs of their effects and portraits of the reserve.",
   "Tło mapy świata nie jest już rozpikselowane: za kafelkami widać krainę twojej frakcji we mgle, miękką na każdym ekranie.": "The background of the world map is no longer pixelated: behind the tiles lies the land of your faction in the mist, soft on every screen.",
+  "Nowy pasek przewijania: smukły, skręcany złoty pręt na cienkiej nici zamiast grubego paska w ciemnym rowku.": "A new scrollbar: a slim twisted golden rod on a thin thread instead of a thick bar in a dark groove.",
 });

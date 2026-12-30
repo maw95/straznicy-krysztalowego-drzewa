@@ -42,8 +42,8 @@ Zrobione punkty są usuwane (numery nie są ponownie używane, więc w kolejce s
   - [ ] 130e (30.12: zasady 20 relikwii gotowe na gałęzi `robocze/skarby-relikwie`; brakuje obrazów i kółek) Turniej: ładniejsze kółka etapów (tło i obwódka), relikwie ozdobniejsze, w stylu grafik skarbów, i razem ok. 20 (najmniej 15); Kryształ Many nie może być słabszą kopią Źródła Many. Układ okna i ikona trybu przyjęte.
   - [ ] 130f (30.12: 10 skarbów gotowych na gałęzi `robocze/skarby-relikwie`; brakuje obrazów) Ok. 10 nowych skarbów (tylko edycja cyfrowa, planszowa jest zamrożona).
   - [ ] 130g (30.12: Armata i Lawowy Ślimak gotowe, bez generatora; Raróg, Bies i Król Burzy czekają na kartę, plany `.tmp/plany/postacie3.json` i `burza.json`) Animacje: Armata Klanów (przy trafieniu lufa rusza się osobno od kół, jak w starszej wersji), Król Burzy (w trafieniu widać stopy; jedna próba, jak się nie uda, zostaje), Raróg (za podobny do gryfa lub orła, w ataku wydłużają się łapy), Lawowy Ślimak (bez oka na polu walki), Bies (w śmierci znikają rogi).
-  - [ ] 130h (30.12, autor) Tło mapy świata jest rozpikselowane (obraz 1280 px rozciągnięty): pięć propozycji w formularzu, punkt „tlo-mapy”; generator `.tmp/tla/gen.py`. Wdrożenie po wyborze.
-  - [ ] 130i (30.12, autor) Pasek przewijania: cztery wzory w formularzu, punkt „pasek”; style `.tmp/ramki/paski.ts`. Wdrożenie po wyborze (`.gold-bar`, `goldBars.ts`).
+  - [x] 130h (30.12) Tło mapy świata: kraina frakcji we mgle (`osady/mgla_*.webp`, `scripts/assets/tla_mapy.py`), zamiast rozciągniętego obrazu 1280 px.
+  - [x] 130i (30.12) Pasek przewijania „Złota nić”: skręcany złoty pręt (`scripts/assets/pasek_nic.py`, `.gold-bar`).
   - Przyjęte bez uwag: obraz wzorcowy zamiast treningu, ataki z czwartej rundy, pociski, czary żywiołów, głosy i pozostali nowi neutralni.
 
 **129. Zadania autora z 29.12.2026.** Start, gdy skończą się obie obecne prace: pociski i czary (126b, 126c) oraz „Poprawki animacji ataków” (121f). Kolejność jak u autora; 129h na samym końcu.
