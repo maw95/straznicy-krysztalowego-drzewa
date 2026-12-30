@@ -2013,14 +2013,15 @@ html.no-motion .unfold { transition: none; }
 .exp-trail { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); }
 .exp-trail li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 5px; color: #CFC2A2; }
 /* The road itself: a golden thread from one medal to the next. */
-.exp-trail li + li::before { content: ''; position: absolute; top: 21px; right: calc(50% + 24px); width: calc(100% - 48px); height: 2px; background: linear-gradient(90deg, rgba(243, 210, 122, 0.2), rgba(243, 210, 122, 0.65), rgba(243, 210, 122, 0.2)); }
-.exp-trail i { display: grid; place-items: center; box-sizing: border-box; width: 44px; height: 44px; border-radius: 50%; border: 2px solid #8A6A2E; background: radial-gradient(circle at 50% 35%, #23474A, #0B1C1F); box-shadow: 0 0 0 1.5px #1E1204, 0 3px 6px rgba(0, 0, 0, 0.55); font-family: var(--title); font-style: normal; font-size: 21px; line-height: 1; color: #E9DDBC; }
-.exp-trail i img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.exp-trail li + li::before { content: ''; position: absolute; top: 31px; right: calc(50% + 34px); width: calc(100% - 68px); height: 3px; border-radius: 2px; background: linear-gradient(180deg, #ffe9a6, #c08a2a 45%, #5e3d0c); box-shadow: 0 0 0 1px rgba(30, 18, 4, 0.8); opacity: 0.55; }
+.exp-trail li:is(.done, .current)::before { opacity: 1; }
+.exp-trail i { display: grid; place-items: center; width: 66px; height: 66px; background: url('/assets/ui/turniej/etap.webp') center / contain no-repeat; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.6)); font-family: var(--title); font-style: normal; font-size: 23px; line-height: 1; color: #F3E3B4; text-shadow: 0 1px 2px #000, 0 0 5px #000; }
+.exp-trail i img { width: 58%; height: 58%; border-radius: 50%; object-fit: cover; }
 .exp-trail span { font-size: 13.5px; line-height: 1.1; font-weight: 700; text-align: center; text-wrap: balance; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8); }
 .exp-trail .done { color: #F7DE9C; }
-.exp-trail .done i { border-color: #F3C842; background: radial-gradient(circle at 50% 35%, #A9771F, #4A2E08); color: #FFF1D0; box-shadow: 0 0 0 1.5px #1E1204, 0 0 10px 2px rgba(243, 200, 66, 0.45); }
+.exp-trail .done i { background-image: url('/assets/ui/turniej/etap_wygrany.webp'); color: #4A2A04; text-shadow: 0 1px 0 rgba(255, 246, 208, 0.7); }
 .exp-trail .boss { color: #F3D27A; }
-.exp-trail .boss i { border-color: #F3C842; }
+.exp-trail .boss i { background-image: url('/assets/ui/turniej/etap_boss.webp'); }
 .exp-profile { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 26px; font-size: 16px; color: #CFC2A2; }
 .exp-profile b { color: #F3D27A; }
 .exp-buttons { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 14px; }
@@ -2032,7 +2033,7 @@ html.no-motion .unfold { transition: none; }
 .exp-daily-rows { columns: 260px; column-gap: 24px; }
 .exp-daily-rows > div { break-inside: avoid; overflow-wrap: anywhere; }
 .exp-trail .current { color: #FFF1D0; }
-.exp-trail .current i { border-color: #FFF1D0; transform: scale(1.18); background: radial-gradient(circle at 50% 35%, #2F7F86, #0B2A30); color: #FFF; box-shadow: 0 0 0 1.5px #1E1204, 0 0 14px 4px rgba(158, 228, 255, 0.6); }
+.exp-trail .current i { transform: scale(1.14); color: #FFF; filter: drop-shadow(0 0 7px rgba(158, 228, 255, 0.95)) drop-shadow(0 0 14px rgba(158, 228, 255, 0.5)); }
 /* The page of a run and the end of its battle. */
 /* Always in reach, however many relics there are. */
 .tour-buttons { position: sticky; bottom: -18px; z-index: 2; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin: 0 -24px -18px; padding: 14px 24px 16px; background: linear-gradient(to bottom, rgba(6, 14, 24, 0), rgba(6, 14, 24, 0.82) 38%); }

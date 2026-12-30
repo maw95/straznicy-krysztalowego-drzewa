@@ -16085,20 +16085,6 @@
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem; Wan 2.2: Apache 2.0"
     },
     {
-      "id": "ikony/relikwie",
-      "pliki": [
-        "public/assets/ikony/relikwie/*.webp"
-      ],
-      "typ": "portrety sześciu relikwii Turnieju",
-      "opis": "Kryształ Many, Źródło Many, Zapasowa Księga, Skrzynia Mistrza, Torba Mędrca, Rynsztunek Wędrowca; 256 px, przezroczyste tło (scripts/assets/grafiki_lokalne.py).",
-      "narzedzie": "ComfyUI lokalnie (scripts/animacje/grafiki.py), Pillow",
-      "model": "FLUX.2 klein 4B + LoRA gleamroot_ikony_v1",
-      "prompt": "gleamroot style, <przedmiot>, a single object, seen slightly from above, centred, plain black background",
-      "data": "2026-12-29",
-      "ai": true,
-      "licencja": "FLUX.2 klein 4B: Apache 2.0; własne LoRA wytrenowane na grafikach gry"
-    },
-    {
       "id": "ikony/menu/turniej",
       "pliki": [
         "public/assets/ikony/menu/ekspedycja.webp"
@@ -17005,6 +16991,94 @@
       "data": "2026-12-30",
       "ai": false,
       "licencja": "własna"
+    },
+    {
+      "id": "cards/skarby-3012",
+      "pliki": [
+        "public/assets/cards/treasures/cyfrowe/frost_vial.jpg",
+        "public/assets/cards/treasures/cyfrowe/fire_flask.jpg",
+        "public/assets/cards/treasures/cyfrowe/weak_scroll.jpg",
+        "public/assets/cards/treasures/cyfrowe/hunter_net.jpg",
+        "public/assets/cards/treasures/cyfrowe/dew.jpg",
+        "public/assets/cards/treasures/cyfrowe/fury.jpg",
+        "public/assets/cards/treasures/cyfrowe/unity_bell.jpg",
+        "public/assets/cards/treasures/cyfrowe/thorn_rune.jpg",
+        "public/assets/cards/treasures/cyfrowe/renewal_rune.jpg",
+        "public/assets/cards/treasures/cyfrowe/phoenix_feather.jpg"
+      ],
+      "typ": "dziesięć nowych skarbów wersji cyfrowej",
+      "opis": "Po trzy próby, wybrane okiem.",
+      "prompt": "frost_vial: gleamroot style, bright, colourful, richly detailed fantasy game card illustration, the same painting style as the reference picture, strong clean shapes, polished gold, glossy highlights, magical glow. A single object, large, in the centre: a slender crystal vial bound with silver, filled with pale ice-blue liquid, its glass covered with frost and icicles, snowflakes swirling around it. Behind it: snowy mountains under a clear blue sky. No people, no text, no frame, no border. | fire_flask: gleamroot style, bright, colourful, richly detailed fantasy game card illustration, the same painting style as the reference picture, strong clean shapes, polished gold, glossy highlights, magical glow. A single object, large, in the centre: a round clay-and-gold flask with burning orange fire inside, a flaming wick instead of a cork, sparks and small flames around it. Behind it: a volcanic valley at dusk, dark rocks, orange glow. No people, no text, no frame, no border. | weak_scroll: gleamroot style, bright, colourful, richly detailed fantasy game card illustration, the same painting style as the reference picture, strong clean shapes, polished gold, glossy highlights, magical glow. A single object, large, in the centre: an unrolled parchment scroll with black iron rollers, a glowing violet emblem of a broken sword on it, violet smoke rising from it. Behind it: a gloomy hall of an old library with violet light. No people, no text, no frame, no border. | hunter_net: gleamroot style, bright, colourful, richly detailed fantasy game card illustration, the same painting style as the reference picture, strong clean shapes, polished gold, glossy highlights, magical glow. A single object, large, in the centre: a rope net with golden weights and hooks, spread like a fan and tied with a leather strap to a carved wooden handle. Behind it: a sunny forest clearing with ferns. No people, no text, no frame, no border. | dew: gleamroot style, bright, colourful, richly detailed fantasy game card illustration, the same painting style as the reference picture, strong clean shapes, polished gold, glossy highlights, magical glow. A single object, large, in the centre: a big green leaf holding three large shining drops of clear dew, a tiny silver bowl under it, soft golden light. Behind it: a morning meadow with white flowers and a waterfall. No people, no text, no frame, no border. | fury: gleamroot style, bright, colourful, richly detailed fantasy game card illustration, the same painting style as the reference picture, strong clean shapes, polished gold, glossy highlights, magical glow. A single object, large, in the centre: a bulging red glass flask with a golden lid shaped like a roaring bear head, boiling crimson elixir, red steam and embers around it. Behind it: red cliffs and a stormy red sky. No people, no text, no frame, no border. | unity_bell: gleamroot style, bright, colourful, richly detailed fantasy game card illustration, the same painting style as the reference picture, strong clean shapes, polished gold, glossy highlights, magical glow. A single object, large, in the centre: a large ornate golden bell engraved with leaves, hanging from a carved wooden arch, blue ribbons, rings of golden light spreading from it. Behind it: a white temple in sunny mountains. No people, no text, no frame, no border. | thorn_rune: gleamroot style, bright, colourful, richly detailed fantasy game card illustration, the same painting style as the reference picture, strong clean shapes, polished gold, glossy highlights, magical glow. A single object, large, in the centre: an oval standing stone with a glowing green rune carved in it, wrapped in thick thorny vines with long sharp thorns. Behind it: an old forest with rays of green light. No people, no text, no frame, no border. | renewal_rune: gleamroot style, bright, colourful, richly detailed fantasy game card illustration, the same painting style as the reference picture, strong clean shapes, polished gold, glossy highlights, magical glow. A single object, large, in the centre: a smooth round standing stone with a glowing warm golden rune of a sprouting leaf carved in it, young green shoots and white flowers growing around it. Behind it: a sunny grove with a spring. No people, no text, no frame, no border. | phoenix_feather: gleamroot style, bright, colourful, richly detailed fantasy game card illustration, the same painting style as the reference picture, strong clean shapes, polished gold, glossy highlights, magical glow. A single object, large, in the centre: one long phoenix feather, red, orange and gold, its edges burning with gentle fire, floating upright above a golden stand. Behind it: a sunrise over mountains. No people, no text, no frame, no border.",
+      "narzedzie": "ComfyUI lokalnie; scripts/animacje/grafiki.py, scripts/assets/grafiki_lokalne.py",
+      "model": "FLUX.2 klein 4B (Apache 2.0) + własne LoRA wytrenowane na grafikach gry",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; własne LoRA wytrenowane na grafikach gry"
+    },
+    {
+      "id": "ui/turniej-etapy",
+      "pliki": [
+        "public/assets/ui/turniej/etap.webp",
+        "public/assets/ui/turniej/etap_wygrany.webp",
+        "public/assets/ui/turniej/etap_boss.webp"
+      ],
+      "typ": "medaliony etapów Turnieju",
+      "opis": "Etap, etap wygrany, boss.",
+      "prompt": "kolo: gleamroot style, a round medallion of a fantasy board game, seen exactly from the front, perfectly round: a wide richly engraved golden rim with leaf scrolls and four small emerald gems at the top, bottom, left and right, the field is dark green enamel with a faint engraved pattern. The middle is a large empty smooth round field with nothing on it. Centred, plain black background, no text, no numbers. | kolo_boss: gleamroot style, a round medallion of a fantasy board game, seen exactly from the front, perfectly round: a wide golden rim shaped like dragon wings and claws holding four rubies, the field is dark crimson enamel with a faint engraved pattern. The middle is a large empty smooth round field with nothing on it. Centred, plain black background, no text, no numbers. | kolo_zwyciestwo: gleamroot style, a round medallion of a fantasy board game, seen exactly from the front, perfectly round: a wide shining golden rim made of a laurel wreath with four diamonds, the field is warm polished gold with a faint sunburst. The middle is a large empty smooth round field with nothing on it. Centred, plain black background, no text, no numbers.",
+      "narzedzie": "ComfyUI lokalnie; scripts/animacje/grafiki.py, scripts/assets/grafiki_lokalne.py",
+      "model": "FLUX.2 klein 4B (Apache 2.0) + własne LoRA wytrenowane na grafikach gry",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; własne LoRA wytrenowane na grafikach gry"
+    },
+    {
+      "id": "markers/skarby-3012",
+      "pliki": [
+        "public/assets/markers/thorns.png",
+        "public/assets/markers/renewal.png",
+        "public/assets/markers/last_stand.png"
+      ],
+      "typ": "znaczniki efektów: Ciernie, Odnowa, Ostatnia szansa",
+      "opis": "Wzór ramki: markers/poison.png.",
+      "prompt": "thorns: gleamroot style, a round game status medallion exactly like the reference picture: an engraved round golden rim, a dark enamel ground, one simple bold glowing emblem in the middle: a crossed pair of thorny green branches with long sharp thorns. Seen straight from the front, centred, plain black background, no text. | renewal: gleamroot style, a round game status medallion exactly like the reference picture: an engraved round golden rim, a dark enamel ground, one simple bold glowing emblem in the middle: a green sprouting leaf inside a turning golden arrow ring. Seen straight from the front, centred, plain black background, no text. | last_stand: gleamroot style, a round game status medallion exactly like the reference picture: an engraved round golden rim, a dark enamel ground, one simple bold glowing emblem in the middle: a burning orange phoenix feather. Seen straight from the front, centred, plain black background, no text.",
+      "narzedzie": "ComfyUI lokalnie; scripts/animacje/grafiki.py, scripts/assets/grafiki_lokalne.py",
+      "model": "FLUX.2 klein 4B (Apache 2.0) + własne LoRA wytrenowane na grafikach gry",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; własne LoRA wytrenowane na grafikach gry"
+    },
+    {
+      "id": "ikony/relikwie",
+      "pliki": [
+        "public/assets/ikony/relikwie/lionFang.webp",
+        "public/assets/ikony/relikwie/livingSpring.webp",
+        "public/assets/ikony/relikwie/manaCrystal.webp",
+        "public/assets/ikony/relikwie/manaSpring.webp",
+        "public/assets/ikony/relikwie/masterChest.webp",
+        "public/assets/ikony/relikwie/oakHeart.webp",
+        "public/assets/ikony/relikwie/oathBanner.webp",
+        "public/assets/ikony/relikwie/phoenixAsh.webp",
+        "public/assets/ikony/relikwie/roadBread.webp",
+        "public/assets/ikony/relikwie/sageSatchel.webp",
+        "public/assets/ikony/relikwie/shadowSeal.webp",
+        "public/assets/ikony/relikwie/silverMirror.webp",
+        "public/assets/ikony/relikwie/spareBook.webp",
+        "public/assets/ikony/relikwie/stormFlask.webp",
+        "public/assets/ikony/relikwie/thornCrown.webp",
+        "public/assets/ikony/relikwie/wanderersKit.webp",
+        "public/assets/ikony/relikwie/warDrum.webp",
+        "public/assets/ikony/relikwie/wardStone.webp",
+        "public/assets/ikony/relikwie/windFeather.webp",
+        "public/assets/ikony/relikwie/winterBell.webp"
+      ],
+      "typ": "dwadzieścia relikwii Turnieju",
+      "opis": "Po trzy próby, wybrane okiem; tło wycięte.",
+      "narzedzie": "ComfyUI lokalnie; scripts/animacje/grafiki.py, scripts/assets/grafiki_lokalne.py",
+      "model": "FLUX.2 klein 4B (Apache 2.0) + własne LoRA wytrenowane na grafikach gry",
+      "prompt": "manaCrystal: gleamroot style, richly ornamented fantasy treasure painted like the reference picture: polished gold filigree, faceted gems, glossy highlights, magical glow, saturated colours. A cluster of three faceted sapphire crystals of different height growing from a golden crown-shaped base with leaves and pearls, blue light inside. A single object, seen slightly from above, centred, whole, plain black background. No text, no frame. | manaSpring: gleamroot style, richly ornamented fantasy treasure painted like the reference picture: polished gold filigree, faceted gems, glossy highlights, magical glow, saturated colours. A white marble fountain bowl on a golden foot shaped like roots, glowing blue water springing up in arcs, silver drops. A single object, seen slightly from above, centred, whole, plain black background. No text, no frame. | spareBook: gleamroot style, richly ornamented fantasy treasure painted like the reference picture: polished gold filigree, faceted gems, glossy highlights, magical glow, saturated colours. A thick violet leather spell book with golden corners, a big star amethyst on the cover, golden clasps, glowing violet page edges, silk ribbon bookmarks. A single object, seen slightly from above, centred, whole, plain black background. No text, no frame. | masterChest: gleamroot style, richly ornamented fantasy treasure painted like the reference picture: polished gold filigree, faceted gems, glossy highlights, magical glow, saturated colours. An open treasure chest of red wood with golden fittings and rubies, inside it a golden helmet, a jewelled dagger and a glowing amulet. A single object, seen slightly from above, centred, whole, plain black background. No text, no frame. | sageSatchel: gleamroot style, richly ornamented fantasy treasure painted like the reference picture: polished gold filigree, faceted gems, glossy highlights, magical glow, saturated colours. A rich brown leather satchel with golden embroidery and a sapphire buckle, scrolls with golden rollers and a white quill sticking out, a small glowing blue flask at its side. A single object, seen slightly from above, centred, whole, plain black background. No text, no frame. | wanderersKit: gleamroot style, richly ornamented fantasy treasure painted like the reference picture: polished gold filigree, faceted gems, glossy highlights, magical glow, saturated colours. A round golden shield with an engraved compass rose, a silver sword and a lit golden lantern leaning against it, tied with a green cloak. A single object, seen slightly from above, centred, whole, plain black background. No text, no frame. | oakHeart: gleamroot style, richly ornamented fantasy treasure painted like the reference picture: polished gold filigree, faceted gems, glossy highlights, magical glow, saturated colours. A heart carved of oak wood, bound with golden roots and oak leaves with golden acorns, a warm green gem glowing in its middle. A single object, seen slightly from above, centred, whole, plain black background. No text, no frame. | lionFang: gleamroot style, richly ornamented fantasy treasure painted like the reference picture: polished gold filigree, faceted gems, glossy highlights, magical glow, saturated colours. A huge curved ivory fang set in a golden mount shaped like a lion head with ruby eyes, on a golden chain. A single object, seen slightly from above, centred, whole, plain black background. No text, no frame. | wardStone: gleamroot style, richly ornamented fantasy treasure painted like the reference picture: polished gold filigree, faceted gems, glossy highlights, magical glow, saturated colours. A shield-shaped slab of blue-grey stone with a golden rim, a glowing blue rune in its middle, sapphires in the corners. A single object, seen slightly from above, centred, whole, plain black background. No text, no frame. | silverMirror: gleamroot style, richly ornamented fantasy treasure painted like the reference picture: polished gold filigree, faceted gems, glossy highlights, magical glow, saturated colours. An oval hand mirror of shining silver with leaf filigree and pearls, a bright white glint across the glass. A single object, seen slightly from above, centred, whole, plain black background. No text, no frame. | thornCrown: gleamroot style, richly ornamented fantasy treasure painted like the reference picture: polished gold filigree, faceted gems, glossy highlights, magical glow, saturated colours. A crown of dark golden thorny branches with long sharp thorns and blood-red rubies like drops. A single object, seen slightly from above, centred, whole, plain black background. No text, no frame. | livingSpring: gleamroot style, richly ornamented fantasy treasure painted like the reference picture: polished gold filigree, faceted gems, glossy highlights, magical glow, saturated colours. A tall golden chalice with emeralds and vine ornaments, filled to the brim with glowing turquoise water, a small green sprout and drops above it. A single object, seen slightly from above, centred, whole, plain black background. No text, no frame. | oathBanner: gleamroot style, richly ornamented fantasy treasure painted like the reference picture: polished gold filigree, faceted gems, glossy highlights, magical glow, saturated colours. A short war banner of deep blue silk with golden fringe and a golden tree embroidered on it, on a golden pole with a spear head. A single object, seen slightly from above, centred, whole, plain black background. No text, no frame. | roadBread: gleamroot style, richly ornamented fantasy treasure painted like the reference picture: polished gold filigree, faceted gems, glossy highlights, magical glow, saturated colours. A round golden-brown loaf of bread with a leaf pattern cut in the crust, wrapped in an embroidered white cloth with a golden cord, a warm glow, ears of wheat. A single object, seen slightly from above, centred, whole, plain black background. No text, no frame. | windFeather: gleamroot style, richly ornamented fantasy treasure painted like the reference picture: polished gold filigree, faceted gems, glossy highlights, magical glow, saturated colours. A long white and sky-blue feather in a golden holder with a turquoise gem, ribbons of wind curling around it. A single object, seen slightly from above, centred, whole, plain black background. No text, no frame. | warDrum: gleamroot style, richly ornamented fantasy treasure painted like the reference picture: polished gold filigree, faceted gems, glossy highlights, magical glow, saturated colours. A big war drum of red wood with golden bands, a rope lacing and a painted sun on the skin, two crossed drumsticks with golden heads. A single object, seen slightly from above, centred, whole, plain black background. No text, no frame. | winterBell: gleamroot style, richly ornamented fantasy treasure painted like the reference picture: polished gold filigree, faceted gems, glossy highlights, magical glow, saturated colours. A bell of ice-blue crystal with a silver crown and snowflake ornaments, icicles hanging from its rim, frosty mist. A single object, seen slightly from above, centred, whole, plain black background. No text, no frame. | shadowSeal: gleamroot style, richly ornamented fantasy treasure painted like the reference picture: polished gold filigree, faceted gems, glossy highlights, magical glow, saturated colours. A round black obsidian seal with a silver rim, a glowing violet crescent and eye engraved in it, violet smoke curling around it. A single object, seen slightly from above, centred, whole, plain black background. No text, no frame. | phoenixAsh: gleamroot style, richly ornamented fantasy treasure painted like the reference picture: polished gold filigree, faceted gems, glossy highlights, magical glow, saturated colours. A golden urn with an engraved phoenix, open, glowing ash and small flames rising from it in the shape of a wing. A single object, seen slightly from above, centred, whole, plain black background. No text, no frame. | stormFlask: gleamroot style, richly ornamented fantasy treasure painted like the reference picture: polished gold filigree, faceted gems, glossy highlights, magical glow, saturated colours. A round glass bottle in a golden cage with a stopper shaped like a cloud, a dark blue storm with bright lightning inside. A single object, seen slightly from above, centred, whole, plain black background. No text, no frame.",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; własne LoRA wytrenowane na grafikach gry"
     }
   ]
 }

@@ -12,8 +12,12 @@ CARDS = {'basilisk': ('karty/basilisk_3', .56, .33, .62), 'drowner': ('karty/dro
          'rarog': ('karty/rarog_2', .56, .42, .8), 'lavaSnail': ('slimak/lavaSnail_4', .55, .45, .84), 'lightEater': ('karty/lightEater_2', .6, .42, .76)}
 ABILITIES = {'stoneGaze': 'zdolnosci/stoneGaze_1', 'dragUnder': 'zdolnosci/dragUnder_1', 'lure': 'zdolnosci/lure_1', 'growForest': 'zdolnosci/growForest_1', 'trample': 'strat/trample_1',
              'snatch': 'zdolnosci/snatch_2', 'firstFlame': 'zdolnosci/firstFlame_1', 'lavaTrail': 'zdolnosci/lavaTrail_1', 'lightFeast': 'zdolnosci/lightFeast_3'}
-RELICS = {'manaCrystal': 'relikwie/manaCrystal_3', 'manaSpring': 'relikwie/manaSpring_3', 'spareBook': 'ksiega/spareBook_1', 'masterChest': 'relikwie/masterChest_4',
-          'sageSatchel': 'relikwie/sageSatchel_3', 'wanderersKit': 'relikwie/wanderersKit_3'}
+RELICS = {name: f'relikwie2/{name}_{n}' for name, n in {
+    'manaCrystal': 3, 'manaSpring': 2, 'spareBook': 1, 'masterChest': 3, 'sageSatchel': 1, 'wanderersKit': 3, 'oakHeart': 2, 'lionFang': 3, 'wardStone': 2, 'silverMirror': 1,
+    'thornCrown': 3, 'livingSpring': 3, 'oathBanner': 1, 'roadBread': 3, 'windFeather': 2, 'warDrum': 3, 'winterBell': 2, 'shadowSeal': 1, 'phoenixAsh': 2, 'stormFlask': 3}.items()}
+TREASURES = {'frost_vial': 2, 'fire_flask': 3, 'weak_scroll': 2, 'hunter_net': 1, 'dew': 1, 'fury': 2, 'unity_bell': 3, 'thorn_rune': 2, 'renewal_rune': 2, 'phoenix_feather': 1}
+# Relics with real holes: the black seen through a loop, a crown or a chain goes too
+HOLES = ('windFeather', 'thornCrown', 'lionFang', 'oathBanner', 'wanderersKit', 'spareBook')
 MENU = 'turniej/puchar_wzor_3'
 
 
@@ -68,6 +72,9 @@ def relics():
         lab, _ = ndimage.label(light < 13)
         rim = np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))
         out = np.isin(lab, rim[rim > 0])
+        if r in HOLES:
+            size = np.bincount(lab.ravel()); size[0] = 0
+            out |= np.isin(lab, np.nonzero(size > 900)[0])
         near = ndimage.binary_dilation(out, iterations=4)
         a = np.where(out, 0., np.where(near, np.clip((light - 6) / 40, .3, 1), 1.))
         im = Image.fromarray(np.dstack([np.clip(c / np.maximum(a, .25)[..., None], 0, 255), a * 255]).astype('uint8'), 'RGBA')
@@ -82,6 +89,25 @@ def tournament():
     disc(source(MENU), 256).save(f'{OUT}/ikony/menu/ekspedycja.webp', quality=90, method=6)
 
 
-PARTS = {'karty': cards, 'zdolnosci': abilities, 'relikwie': relics, 'turniej': tournament}
+def stages():
+    """The medallions of the road of the Tournament (130e): a stage, a stage cleared, the boss."""
+    os.makedirs(f'{OUT}/ui/turniej', exist_ok=True)
+    for name, f in {'etap': 'kola/kolo_2', 'etap_wygrany': 'kola/kolo_zwyciestwo_2', 'etap_boss': 'kola/kolo_boss_2'}.items():
+        disc(source(f), 192).save(f'{OUT}/ui/turniej/{name}.webp', quality=90, method=6)
+
+
+def treasures():
+    """The ten treasures of 130f, in the size of the older pictures."""
+    for name, n in TREASURES.items():
+        source(f'skarby/{name}_{n}').resize((400, 400), Image.LANCZOS).save(f'{OUT}/cards/treasures/cyfrowe/{name}.jpg', quality=85, optimize=True, progressive=True)
+
+
+def markers():
+    """The signs of the three new effects of 130f, in the size of the older ones."""
+    for name in ('thorns', 'renewal', 'last_stand'):
+        disc(source(f'znaczniki/{name}_2'), 128).save(f'{OUT}/markers/{name}.png', optimize=True)
+
+
+PARTS = {'karty': cards, 'zdolnosci': abilities, 'relikwie': relics, 'turniej': tournament, 'etapy': stages, 'znaczniki': markers, 'skarby': treasures}
 for part in sys.argv[1:] or PARTS:
     PARTS[part]()
