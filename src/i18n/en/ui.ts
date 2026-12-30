@@ -110,6 +110,7 @@ register({
   "kryształ(y)": "crystal(s)",
   "DRUGI BOHATER": "SECOND HERO",
   "(poległ)": "(fallen)",
+  "Przynieś": "Bring",
   "Przynieś:": "Bring:",
   "Nie masz jeszcze tego, o co prosi chatka.": "You do not have what the hut asks for yet.",
   "Osadami i surowcami zarządza dorosły z Twojej drużyny.": "Settlements and resources are managed by an adult from your team.",
