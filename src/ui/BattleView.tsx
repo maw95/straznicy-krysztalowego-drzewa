@@ -78,6 +78,8 @@ interface Props {
 /** How far the arena zooms in on a phone, as a multiple of the scale that shows all of it. */
 const MAX_ARENA_ZOOM = 2.6;
 
+const NO_REACH = { walk: new Set<HexKey>(), hit: new Set<HexKey>() };
+
 export function BattleView({ state: liveState, canAct: canActNow, onAction: sendAction, onShowCard, footer, attack: heldAttack }: Props) {
   // The blow of a unit with sprites lands when its attack animation does: until then the state before it stays on screen.
   const impact = useImpactHold(liveState);
@@ -432,8 +434,10 @@ export function BattleView({ state: liveState, canAct: canActNow, onAction: send
 
   /** The reach of the unit under the cursor while Ctrl is held: the cells it can walk to, and the ones it can
    *  hit (melee: from any of those; shooters: only from where they stand, see unitReach). */
-  const reachOf = ctrlHeld && hover ? livingUnits(b).find((u) => u.pos === hover) ?? null : null;
-  const reach = useMemo(() => (reachOf?.pos ? unitReach(state, reachOf) : { walk: new Set<HexKey>(), hit: new Set<HexKey>() }), [reachOf, state]);
+  const reachOf = ctrlHeld && hover ? livingUnits(b).find((u) => cellsOf(u).includes(hover)) ?? null : null;
+  const reach = useMemo(() => (reachOf?.pos ? unitReach(state, reachOf) : null), [reachOf, state]);
+  /** What the two colours mean for this unit: a shooter that walks does not shoot, so its red cells are counted from where it stands. */
+  const reachNote = !reach ? null : reach.from === 'walk' ? 'Niebieskie pola: dokąd dojdzie. Czerwone: w co uderzy po dojściu.' : reach.from === 'stand' ? 'Czerwone pola: w co trafi, strzelając z miejsca. Niebieska linia: dokąd dojdzie zamiast strzału.' : 'Wróg stoi tuż obok, więc strzelec atakuje tylko sąsiednie pola (czerwone).';
 
   /** Predicted result of attacking `t` now (shown on hover). */
   function attackPreview(t: BattleUnit, moved = act?.movedDistance ?? 0): { text: string; lethal: boolean; parts?: string } {
@@ -670,7 +674,8 @@ export function BattleView({ state: liveState, canAct: canActNow, onAction: send
           moveCursor={moveCursor}
           approach={approach}
           setApproach={setApproach}
-          reach={reach}
+          reach={reach ?? NO_REACH}
+          reachNote={reachNote}
           breathPreview={breathPreview}
           approachCells={approachCells}
           unitCursor={unitCursor}

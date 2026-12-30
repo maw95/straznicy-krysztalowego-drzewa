@@ -404,13 +404,13 @@ export function attackTargets(state: GameState, u: BattleUnit, from: HexKey | nu
  * What the unit can reach this turn, for the Ctrl-hover display: the cells it can walk to, and the cells it could hit. A unit that may attack after
  * moving hits from where it stands or from any of those cells (next to its head or, for a large unit, its tail), and only cells it cannot walk to are
  * marked (blue walk, red the rest). A shooter that moves does not shoot, so it hits only from where it stands: its line of fire (every cell in sight of its
- * head), or, with an enemy next to it, only the cells around it. It follows `attackTargets`.
+ * head, also the ones it could walk to), or, with an enemy next to it (`engaged`), only the cells around it. It follows `attackTargets`.
  */
-export function unitReach(state: GameState, u: BattleUnit): { walk: Set<HexKey>; hit: Set<HexKey> } {
+export function unitReach(state: GameState, u: BattleUnit): { walk: Set<HexKey>; hit: Set<HexKey>; from: 'walk' | 'stand' | 'engaged' } {
   const b = state.battle!;
   const heads = [...reachableCells(state, u).keys()];
   const hit = new Set<HexKey>();
-  if (!u.pos) return { walk: new Set(heads), hit };
+  if (!u.pos) return { walk: new Set(heads), hit, from: 'walk' };
   // A large unit may lie with its tail on any legal cell beside the head, so every such footprint counts (and its tails are walkable cells too).
   const large = isLarge(state, u);
   const footprints = heads.flatMap((k) => (large ? tailOptions(b, u, k).map((t) => ({ head: k, cells: [k, t] })) : [{ head: k, cells: [k] }]));
@@ -422,12 +422,12 @@ export function unitReach(state: GameState, u: BattleUnit): { walk: Set<HexKey>;
   const engaged = ranged && enemiesOf(b, u).some((e) => cellsOf(e).some((c) => cellsOf(u).some((m) => adjacent(m, c))));
   const obstacles = obstacleSet(b);
   const own = new Set(cellsOf(u));
-  // Blue: where the unit can walk. Red: the other cells it could hit something on (a shooter: its line of fire from where it stands).
+  // Blue: where the unit can walk. Red: the other cells it could hit something on (a shooter: its whole line of fire from where it stands).
   for (const c of layoutCells(b)) {
-    if (obstacles.has(c) || own.has(c) || walk.has(c)) continue;
+    if (obstacles.has(c) || own.has(c) || (moves && walk.has(c))) continue;
     if (stands.some((s) => s.cells.some((m) => adjacent(m, c)) || (ranged && !engaged && hasLineOfSight(state, s.head, c)))) hit.add(c);
   }
-  return { walk, hit };
+  return { walk, hit, from: moves ? 'walk' : engaged ? 'engaged' : 'stand' };
 }
 
 /**

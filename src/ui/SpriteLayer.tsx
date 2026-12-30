@@ -20,10 +20,10 @@ export interface SpritePiece {
   /** Faces left (the sprites face right). */
   flip: boolean;
   dead: boolean;
-  /** Outline round the feet (CSS colour) marking the active unit. */
-  ring?: string | null;
-  /** A thin line round the whole silhouette (CSS colour), as in the classic games: the unit whose turn it is. */
-  outline?: string | null;
+  /** A soft pulsing glow round the whole silhouette (CSS colour): the unit whose turn it is. */
+  glow?: string | null;
+  /** A darker halo under the glow, for a bright ground (sand, snow) on which yellow alone is lost. */
+  glowUnder?: string | null;
   /** A melee blow: a new `key` plays the attack once; the unit turns towards `towardX` while it lasts. */
   attack?: { key: number; towardX: number; towardY?: number; /** The target stands next to the attacker: a shooter uses its close-combat clip (`atak_wrecz`) when it has one. */ melee?: boolean } | null;
   /** Just hit: a short shake and flash. */
@@ -41,13 +41,12 @@ export interface SpritePiece {
 /** A teleport: half of it fading out where the unit stood, half fading in at its new place. */
 const BLINK_MS = 760;
 
-/** The outline of the active unit: how far (layout pixels) the tinted silhouette is drawn off, and in which directions. */
-const OUTLINE_PX = 1.6;
-/** It fades out and back once per this time (down to OUTLINE_FAINT); on a still board it is redrawn every OUTLINE_FRAME_MS. */
-const OUTLINE_PULSE_MS = 2000;
-const OUTLINE_FAINT = 0.08;
-const OUTLINE_FRAME_MS = 33;
-const OUTLINE_DIRS: ReadonlyArray<[number, number]> = [[1, 0], [-1, 0], [0, 1], [0, -1], [0.71, 0.71], [-0.71, 0.71], [0.71, -0.71], [-0.71, -0.71]];
+/** The glow round the active unit: a soft halo behind its silhouette (blur in layout pixels) that swells and fades once per GLOW_PULSE_MS, never below
+ *  GLOW_FAINT; on a still board it is redrawn every GLOW_FRAME_MS. */
+const GLOW_BLUR = 11;
+const GLOW_PULSE_MS = 2200;
+const GLOW_FAINT = 0.35;
+const GLOW_FRAME_MS = 33;
 
 /** Flight speed over the board (canvas pixels per second); take-off and landing add their own time. */
 const FLY_SPEED = 420;
@@ -100,10 +99,10 @@ class Stage {
   private disposed = false;
   /** Canvas pixels per layout pixel: the board is scaled on the screen, and screens are denser than 1:1. */
   private res = 1;
-  /** The next redraw of a still board with a pulsing outline. */
+  /** The next redraw of a still board with a pulsing glow. */
   private idle = 0;
-  /** When the outline last appeared (its pulse starts there, at full strength), or null while it is hidden. */
-  private outlineSince: number | null = null;
+  /** When the glow last appeared (its pulse starts there, at full strength), or null while it is hidden. */
+  private glowSince: number | null = null;
 
   constructor(private canvas: HTMLCanvasElement) {
     this.ctx = canvas.getContext('2d');
@@ -246,9 +245,9 @@ class Stage {
     if (this.disposed) return;
     now = animClock(now);
     this.draw(now);
-    // Keep drawing while anything moves; a still board needs no frames, except a few for the pulse of an outline.
+    // Keep drawing while anything moves; a still board needs no frames, except a few for the pulse of a glow.
     if (this.moving(now)) this.frame = requestAnimationFrame(this.tick);
-    else if (this.ctx && (this.outlineSince !== null || [...this.live.values()].some((l) => this.living(l)))) this.idle = window.setTimeout(() => this.start(), OUTLINE_FRAME_MS);
+    else if (this.ctx && (this.glowSince !== null || [...this.live.values()].some((l) => this.living(l)))) this.idle = window.setTimeout(() => this.start(), GLOW_FRAME_MS);
   };
 
   /** A unit that never stands still (the clouds of Król Burzy): while it stands, its clip `zyje` goes round. */
@@ -293,10 +292,10 @@ class Stage {
     ctx.imageSmoothingQuality = 'high';
     const lives = [...this.live.values()];
     for (const l of lives) this.advance(l, now);
-    // The outline waits until the board is still: it is never seen on a walk or during a blow.
-    const outlined = !this.moving(now) && lives.some((l) => l.piece.outline && !l.piece.dead);
-    if (!outlined) this.outlineSince = null;
-    else this.outlineSince ??= now;
+    // The glow waits until the board is still: it is never seen on a walk or during a blow.
+    const glowing = !this.moving(now) && lives.some((l) => l.piece.glow && !l.piece.dead);
+    if (!glowing) this.glowSince = null;
+    else this.glowSince ??= now;
     // Corpses lie under the living; the rest are drawn from the back (top of the board) to the front.
     lives.sort((a, b) => Number(isCorpse(b)) - Number(isCorpse(a)) || a.y - b.y);
     for (const l of lives) {
@@ -402,13 +401,6 @@ class Stage {
     // Ring for the picked unit (no shadow: the pictures already stand on the ground).
     ctx.save();
     ctx.globalAlpha = vis;
-    if (l.piece.ring && !l.piece.dead) {
-      ctx.strokeStyle = l.piece.ring;
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.ellipse(x, gy + 2, bodyPx * 0.44, bodyPx * 0.13, 0, 0, Math.PI * 2);
-      ctx.stroke();
-    }
     // Hit: shake and flash.
     const since = now - l.hitStart;
     let recoil = 0;
@@ -435,14 +427,18 @@ class Stage {
     ctx.translate(0, (set.corpse.dy * lie) / k);
     const left = cell.dx - set.cx * dw;
     const top = cell.dy - set.feet * dh;
-    if (l.piece.outline && !l.piece.dead && this.outlineSince !== null) {
-      // The silhouette tinted in the outline's colour, drawn a hair off in eight directions under the unit; it slowly fades out and back.
-      const sil = this.silhouette(img, sx, sy, sw, sh, l.piece.outline);
+    if (l.piece.glow && !l.piece.dead && this.glowSince !== null) {
+      // The picture's own shadow, blurred and without an offset, is the halo; twice, so that it is seen on a bright ground too. The unit itself is drawn over it.
       const alpha = ctx.globalAlpha;
-      const wave = 0.5 + 0.5 * Math.cos(((now - this.outlineSince) / OUTLINE_PULSE_MS) * Math.PI * 2);
-      // Squared: the eight copies overlap, which would otherwise keep the faint phase nearly opaque.
-      ctx.globalAlpha = alpha * (OUTLINE_FAINT + (1 - OUTLINE_FAINT) * wave) ** 2;
-      for (const [ox, oy] of OUTLINE_DIRS) ctx.drawImage(sil, left + ox * OUTLINE_PX, top + oy * OUTLINE_PX, cell.dw, cell.dh);
+      const wave = 0.5 + 0.5 * Math.cos(((now - this.glowSince) / GLOW_PULSE_MS) * Math.PI * 2);
+      ctx.globalAlpha = alpha * (GLOW_FAINT + (1 - GLOW_FAINT) * wave);
+      for (const [color, blur] of [[l.piece.glowUnder ?? l.piece.glow, GLOW_BLUR], [l.piece.glow, l.piece.glowUnder ? GLOW_BLUR * 0.45 : GLOW_BLUR]] as const) {
+        ctx.shadowColor = color;
+        ctx.shadowBlur = blur * this.res; // canvas pixels: the transform does not scale a shadow
+        for (let i = 0; i < (l.piece.glowUnder ? 2 : 1); i++) ctx.drawImage(img, sx, sy, sw, sh, left, top, cell.dw, cell.dh);
+      }
+      ctx.shadowColor = 'transparent';
+      ctx.shadowBlur = 0;
       ctx.globalAlpha = alpha;
     }
     ctx.drawImage(img, sx, sy, sw, sh, left, top, cell.dw, cell.dh);
@@ -457,25 +453,6 @@ class Stage {
       const dir = l.flip ? -1 : 1;
       drawFire(ctx, now - l.segStart, seg.ms, x + dir * (mouth[0] - set.cx) * dw, gy + (mouth[1] - set.feet) * dh, l.piece.attack.towardX, l.piece.attack.towardY, dw, dir);
     }
-  }
-
-  private tint: HTMLCanvasElement | null = null;
-
-  /** One frame of a sheet as a flat shape of `color` (its own alpha kept), on a canvas reused from frame to frame. */
-  private silhouette(img: CanvasImageSource, sx: number, sy: number, sw: number, sh: number, color: string): HTMLCanvasElement {
-    const c = (this.tint ??= document.createElement('canvas'));
-    if (c.width !== sw || c.height !== sh) {
-      c.width = sw;
-      c.height = sh;
-    }
-    const g = c.getContext('2d')!;
-    g.globalCompositeOperation = 'source-over';
-    g.clearRect(0, 0, sw, sh);
-    g.drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
-    g.globalCompositeOperation = 'source-in';
-    g.fillStyle = color;
-    g.fillRect(0, 0, sw, sh);
-    return c;
   }
 
   /** The canvas covers w × h layout pixels, drawn with `res` canvas pixels each (the bitmap is that much sharper). */

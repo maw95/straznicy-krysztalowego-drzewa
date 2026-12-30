@@ -1,7 +1,7 @@
 // The arena itself: the painted board with its grid and lit cells, the unit tokens and 3D figures,
 // and the animations over them.
 
-import { Area, Blocked, GridLines, type AreaTone } from './arenaGrid';
+import { ActiveCells, Area, Blocked, BRIGHT, GridLines, type AreaTone } from './arenaGrid';
 import { memo, useEffect, useState, useMemo, useRef } from 'react';
 import { cellsOf, deployHeads, leapOnlyCells, movePath, scaleOf, unitAt, unitDistance, wideCell, WIDE_ROWS } from '../engine/battle';
 import { SIEGE } from '../engine/economy';
@@ -111,8 +111,9 @@ interface Props {
   moveCursor: string;
   approach: { targetId: string; cell: HexKey } | null;
   setApproach: (a: null) => void;
-  /** Ctrl-hover reach of the unit under the pointer. */
+  /** Ctrl-hover reach of the unit under the pointer, and what its colours mean. */
   reach: { walk: Set<HexKey>; hit: Set<HexKey> };
+  reachNote: string | null;
   breathPreview: Array<BattleUnit | null>;
   approachCells: (u: BattleUnit) => HexKey[];
   unitCursor: (u: BattleUnit) => string;
@@ -256,13 +257,11 @@ export function ArenaBoard(p: Props) {
     const way = movePaths.current[u.id];
     const off = way ? { x: a.x - cellCenter(fp.head).x, y: a.y - (cellCenter(fp.head).y + FEET) } : null;
     const path = way && off ? way.map((k) => ({ x: cellCenter(k).x + off.x, y: cellCenter(k).y + FEET + off.y })) : null;
-    // In a fight the blue cells already mark the active unit; the ring only shows which unit is picked while deploying.
-    const ring = deploySide && (picked === u.id || (deploy.mirageMode && deploy.mirageChoice.includes(u.id))) ? ACTIVE_FIGURE_RING : null;
     const lastJump = b.teleports?.[b.teleports.length - 1];
     const blink = lastJump?.unitId === u.id && lastJump.to === u.pos && lastJump.kind !== 'burrow';
-    // The unit whose turn it is (or the one picked while deploying) has a thin outline round its whole silhouette.
-    const outline = (deploySide ? picked === u.id : active?.id === u.id && !p.acting) && u.alive ? ACTIVE_FIGURE_RING : null;
-    return [{ key: u.id, defId: spriteIdOf(u), x: a.x, y: a.y, flip, dead: !u.alive, blink, ring, outline, attack: p.attackNow && p.attackNow.unitId === u.id ? { key: p.attackNow.key, melee: b.units[p.attackNow.targetId] ? unitDistance(u, b.units[p.attackNow.targetId]) === 1 : false, towardX: cellCenter(b.units[p.attackNow.targetId]?.pos ?? b.units[p.attackNow.targetId]?.corpse ?? fp.head).x, towardY: cellCenter(b.units[p.attackNow.targetId]?.pos ?? b.units[p.attackNow.targetId]?.corpse ?? fp.head).y } : null, hit: hitIds.includes(u.id), snap: b.stage === 'deploy', path, rebirth: u.pos ? fxs.find((e) => e.kind === 'odrodzenie' && e.cell === u.pos)?.key : undefined }];
+    // The unit whose turn it is (or the one picked while deploying) glows softly round its whole silhouette; the hexes it stands on glow too (ActiveCells).
+    const glow = (deploySide ? picked === u.id || (deploy.mirageMode && deploy.mirageChoice.includes(u.id)) : active?.id === u.id && !p.acting) && u.alive ? ACTIVE_FIGURE_RING : null;
+    return [{ key: u.id, defId: spriteIdOf(u), x: a.x, y: a.y, flip, dead: !u.alive, blink, glow, glowUnder: glow && wide && BRIGHT.has(b.arena) ? '#8A4200' : null, attack: p.attackNow && p.attackNow.unitId === u.id ? { key: p.attackNow.key, melee: b.units[p.attackNow.targetId] ? unitDistance(u, b.units[p.attackNow.targetId]) === 1 : false, towardX: cellCenter(b.units[p.attackNow.targetId]?.pos ?? b.units[p.attackNow.targetId]?.corpse ?? fp.head).x, towardY: cellCenter(b.units[p.attackNow.targetId]?.pos ?? b.units[p.attackNow.targetId]?.corpse ?? fp.head).y } : null, hit: hitIds.includes(u.id), snap: b.stage === 'deploy', path, rebirth: u.pos ? fxs.find((e) => e.kind === 'odrodzenie' && e.cell === u.pos)?.key : undefined }];
   });
   /** What lies on a cell, in words: a charged field, the Swarm's mycelium, a trap this screen may know of. */
   const groundHint = (k: HexKey): string | undefined => {
@@ -273,6 +272,10 @@ export function ArenaBoard(p: Props) {
     if ((b.fields ?? []).some((f) => f.cell === k)) return `Pole Naładowane: rani o ${ABILITY.chargedFieldDamage * scaleOf(state)} każdego, kto na nie wejdzie`;
     return lying.some((g) => g.kind === 'claimed') ? 'Grzybnia Roju: jednostki Roju są na niej silniejsze' : undefined;
   };
+  /** The hexes under the unit whose turn it is, or under the one picked while deploying. */
+  const litUnit = deploySide ? p.living.find((u) => u.id === picked) : active;
+  const litAt = litUnit && !p.acting ? footprintOf(litUnit) : null;
+  const lit = litAt && [litAt.head, litAt.tail].filter((k): k is HexKey => Boolean(k));
   const leaps = useMemo(() => (active && moves.size ? leapOnlyCells(state, active) : new Set<HexKey>()), [state, active, moves]);
   return (
     <Frame crest className="grow arena-frame" innerClass="" innerStyle={{ background: '#14100A' }}>
@@ -302,6 +305,7 @@ export function ArenaBoard(p: Props) {
           </div>
         )}
       </div>
+      {p.reachNote && <div className="reach-note" data-reach-note>{p.reachNote}</div>}
       <div ref={p.wrapRef} className="scroll" style={{ position: 'absolute', inset: 0, overflow: 'auto', display: 'flex' }}>
         <div style={{ position: 'relative', flex: 'none', margin: 'auto', width: view.w * scale, height: view.h * scale, overflow: 'hidden' }}>
         <div style={{ position: 'absolute', left: 0, top: 0, width: CANVAS_W, height: CANVAS_H, transform: `translate(${-view.x * scale}px, ${-view.y * scale}px) scale(${scale})`, transformOrigin: '0 0' }}>
@@ -381,7 +385,7 @@ export function ArenaBoard(p: Props) {
             {p.catapult.map((k) => (
               <polygon key={`cat${k}`} data-catapult={k} points={hexPoints(k, 2)} fill={hover === k ? 'rgba(255,170,60,0.5)' : 'rgba(255,170,60,0.22)'} stroke="#FFAA3C" strokeWidth="3" strokeDasharray="7 4" className="cur-pointer" onMouseEnter={() => setHover(k)} onMouseLeave={() => setHover(null)} onClick={() => p.onCatapult(k)} data-title={`Strzał katapulty (jeden na rundę): ${b.siege?.gate === k ? `brama, wytrzyma jeszcze ${b.siege.gateHp}` : b.siege?.towers.includes(k) ? 'wieżyczka' : 'mur'}`} />
             ))}
-            {active && area('active', 'reach', cellsOf(active), true)}
+            {wide && lit && <ActiveCells outlines={CELL_POINTS} cells={lit} arena={b.arena} />}
             {area('deploy', 'deploy', deployable, Boolean(picked))}
             {!wide && active &&
               cellsOf(active).map((k) => <polygon key={`ac${k}`} points={hexPoints(k, 2)} fill="rgba(158,228,255,0.15)" stroke="#9EE4FF" strokeWidth="3" pointerEvents="none" />)}
@@ -424,8 +428,8 @@ export function ArenaBoard(p: Props) {
             {!wide && [...deployable].map((k) => (
               <polygon key={`dp${k}`} points={hexPoints(k, 3)} fill="none" stroke="#F3D27A" strokeWidth={hover === k && picked ? 3.5 : 2} strokeDasharray={picked ? undefined : '5 4'} pointerEvents="none" />
             ))}
-            {area('ctrl-walk', 'reach', p.reach.walk)}
             {area('ctrl-hit', 'foe', p.reach.hit)}
+            {area('ctrl-walk', 'reach', p.reach.walk)}
             {!wide && [...p.reach.walk].map((k) => (
               <polygon key={`rw${k}`} points={hexPoints(k, 3)} fill="rgba(158,228,255,0.24)" stroke="rgba(190,240,255,0.8)" strokeWidth="1.5" pointerEvents="none" />
             ))}

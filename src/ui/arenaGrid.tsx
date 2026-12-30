@@ -109,7 +109,8 @@ const TONES: Record<AreaTone, Tone> = {
   // Violet: spells and the leap that can be made once a battle.
   spell: { fill: 'rgba(146,114,186,0.17)', glow: '#A583CF', glowBright: '#5E3594', edge: 'rgba(184,164,208,0.66)', under: 'rgba(34,14,58,0.5)' },
 };
-const BRIGHT = new Set(['frost', 'sands', 'tides', 'herds']);
+/** Arenas with a bright ground: marks on them need darker colours. */
+export const BRIGHT = new Set(['frost', 'sands', 'tides', 'herds']);
 
 /** A lit area: a light fill, a narrow glow along its border and one muted line round the whole. A wide inner glow makes the area look like a
  *  cushion, and a bright line shouts over the units (the author, 27.12): keep both quiet. */
@@ -133,6 +134,29 @@ export const Area = memo(function Area({ outlines, cells, arena, tone, id, stron
       </g>
       <path d={d} fill="none" stroke={t.under} strokeWidth="3" strokeLinejoin="round" />
       <path d={d} fill="none" stroke={t.edge} strokeWidth={strong ? 2 : 1.4} strokeLinejoin="round" />
+    </g>
+  );
+});
+
+/** The hexes under the active unit: a golden light that swells and fades with the glow round the unit (styles.css, .arena-active). */
+export const ActiveCells = memo(function ActiveCells({ outlines, cells, arena }: { outlines: Map<HexKey, string>; cells: HexKey[]; arena: string }) {
+  if (!cells.length) return null;
+  const bright = BRIGHT.has(arena);
+  const d = borderPath(meshOf(outlines), cells);
+  return (
+    <g pointerEvents="none" data-area="active" className="arena-active">
+      <clipPath id="area-active"><path d={d} clipRule="evenodd" /></clipPath>
+      <path d={d} fill={bright ? 'rgba(255,240,96,0.5)' : 'rgba(255,206,84,0.2)'} fillRule="evenodd" />
+      <g fill="none" stroke={bright ? '#8A4200' : '#FFD25E'} strokeLinejoin="round">
+        <path d={d} strokeWidth="12" opacity={bright ? 0.24 : 0.16} />
+        <path d={d} strokeWidth="6" opacity={bright ? 0.34 : 0.22} />
+      </g>
+      <g fill="none" stroke={bright ? '#FFF07A' : '#FFD25E'} strokeLinejoin="round">
+        <g clipPath="url(#area-active)">
+          <path d={d} strokeWidth="26" opacity="0.16" />
+          <path d={d} strokeWidth="13" opacity="0.24" />
+        </g>
+      </g>
     </g>
   );
 });
