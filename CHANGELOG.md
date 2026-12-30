@@ -10,7 +10,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 - Przyciski muzyki i pełnego ekranu to teraz same cienkie złote znaki, bez ramki i tła. Stoją trochę niżej i bardziej w lewo, więc nie nachodzą na ramkę ekranu.
 - Okna (osada, Turniej, zmiana tury, opcje) mają prostą złotą ramkę bez ozdób w rogach, tak jak mapa i pole walki.
 - Raróg wygląda od nowa: ptak z żaru o wężowym ogonie, bez łap. Zionie ogniem, a pokonany opada na ziemię i gaśnie jak węgiel.
-- Król Burzy przy trafieniu rozwiewa się w kłęby chmur i zaraz zbiera z powrotem; nie widać już stóp ani płaszcza.
+- Król Burzy przy trafieniu cały odchyla się do tyłu, jego chmury rozrywają się i zaraz zbierają z powrotem; nie widać już stóp ani płaszcza.
 - Pole walki wypełnia cały ekran: na szerszym ekranie arena ma po prostu więcej wolnej ziemi, a drzewa i skały stoją przy jego brzegach. Zniknęły lustrzane odbicia obrazu wokół planszy.
 - Bies po śmierci kładzie głowę na ziemi i zachowuje róg.
 - Pasek osady na laptopie nie ucina już podpowiedzi w połowie zdania, gdy obok stoi bohater z pełnym garnizonem.
