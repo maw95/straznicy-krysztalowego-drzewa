@@ -76,9 +76,9 @@ export function FullscreenButton() {
   const out = 'M2 6V2h4 M10 2h4v4 M14 10v4h-4 M6 14H2v-4';
   const inward = 'M6 2v4H2 M10 2v4h4 M14 10h-4v4 M2 10h4v4';
   return (
-    <button className="btn plate parch fullscreen-btn" data-fullscreen-control title={label} aria-label={label} onClick={toggleFullscreen}>
-      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-        <path d={on ? inward : out} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    <button className="corner-btn fullscreen-btn" data-fullscreen-control title={label} aria-label={label} onClick={toggleFullscreen}>
+      <svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true">
+        <path d={on ? inward : out} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     </button>
   );

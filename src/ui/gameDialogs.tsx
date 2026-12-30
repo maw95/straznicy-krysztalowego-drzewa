@@ -54,7 +54,7 @@ export function AppChrome({ error, onDismissError, showRules, onCloseRules, show
     <>
       <SvgDefs />
       <button
-        className="btn plate parch music-btn"
+        className="corner-btn music-btn"
         title={music.muted ? 'Włącz muzykę' : 'Wycisz muzykę'}
         aria-label={music.muted ? 'Włącz muzykę' : 'Wycisz muzykę'}
         onClick={() => {
@@ -62,7 +62,14 @@ export function AppChrome({ error, onDismissError, showRules, onCloseRules, show
           music.toggleMute();
         }}
       >
-        {music.muted ? '🔇' : '♪'}
+        <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true">
+          <g fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M6 12V3.6l7-1.6v8.4" />
+            <ellipse cx="4.3" cy="12.2" rx="1.8" ry="1.5" fill="currentColor" />
+            <ellipse cx="11.3" cy="10.6" rx="1.8" ry="1.5" fill="currentColor" />
+            {music.muted && <path d="M2 2l12 12.4" />}
+          </g>
+        </svg>
       </button>
       <FullscreenButton />
       <QuietTitles />
