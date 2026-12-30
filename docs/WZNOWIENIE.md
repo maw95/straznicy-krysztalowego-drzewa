@@ -1,4 +1,11 @@
-# AKTUALNIE (29.12.2026, wieczór): obie rundy uwag autora do animacji w grze; niewypchnięte
+# AKTUALNIE (30.12.2026, 13:45): punkt 130, autor gra w PoE2; niewypchnięte
+
+- **Karta graficzna:** `skd-straz` tworzy `.tmp/GRA`, gdy gra działa, i zatrzymuje generator; `skd-obrazy` (`.tmp/kolejka-gpu.sh`, dziennik `.tmp/kolejka-gpu.log`) czeka i po grze robi: kółka etapów, 3 znaczniki, 10 skarbów, 20 relikwii, pozy Raroga i Biesa, szerokie tła `dawn` i `horde` na próbę. Obie usługi zatrzymać na końcu.
+- **Skarby i relikwie:** gałąź `robocze/skarby-relikwie` (kopia robocza w katalogu sesji), testy zielone. Na master dopiero z obrazami: `cards/treasures/cyfrowe/<skarb>.jpg`, `ikony/relikwie/<id>.webp`, `markers/{thorns,renewal,last_stand}.png`.
+- **Szerokie tła aren:** `scripts/assets/arena_szeroka.py --write` oraz lista `SCENERY` w `src/ui/ArenaBoard.tsx` (kod gotowy, niezapisany w commicie, dopóki nie ma obrazów).
+- **Potem:** klip Króla Burzy (`lokalne.py free .tmp/plany/burza.json`, jedna próba), śmierć Biesa z nowej pozy, nowy Raróg w całości, formularz z obrazami i filmami.
+
+# WCZEŚNIEJ (29.12.2026, wieczór): obie rundy uwag autora do animacji w grze; niewypchnięte
 **Karta graficzna:** `skd-comfy` i `skd-kolejka` zatrzymane; po 3 minutach rusza `skd-treningi` innej sesji (3–4 godz.), do jego końca nie włączać `skd-comfy`.
 **Czeka na autora:** formularz (`make przeglad`): `ataki-runda-2`, `trafienia-runda-2`, `ruch-runda-2`, `zuk-gwardzista`.
 **Narzędzia (`.tmp/lokalne-wideo/`):** `w_klip.py` i `w_calosc.py` (podgląd), `take` → `paczka.py` (commit); nowa postawa: `zloz_nowa.py <id>` → `nowa_ark.py` → `wstaw_nowa.py`; film z wysokimi klatkami: `H=520 film.py`.
@@ -138,13 +145,6 @@ Ten plik opisuje, co jest rozpoczęte i jak to dokończyć bez znajomości rozmo
 Zasady stałe: `CLAUDE.md`. Nie pushujemy gry. Serwer (`../straznicy-krysztalowego-drzewa-backend`) ma lokalny commit, **nie jest wdrożony**
 (dostaje silnik dopiero z wydaniem gry).
 
-
-## Stan 30.12.2026, 13:45 (punkt 130, autor gra w PoE2)
-
-- **Karta graficzna:** `skd-straz` tworzy `.tmp/GRA`, gdy gra działa, i zatrzymuje generator; `skd-obrazy` (`.tmp/kolejka-gpu.sh`, dziennik `.tmp/kolejka-gpu.log`) czeka i po grze robi: kółka etapów, 3 znaczniki, 10 skarbów, 20 relikwii, pozy Raroga i Biesa, szerokie tła `dawn` i `horde` na próbę. Obie usługi zatrzymać na końcu.
-- **Skarby i relikwie:** gałąź `robocze/skarby-relikwie` (kopia robocza w katalogu sesji), testy zielone. Na master dopiero z obrazami: `cards/treasures/cyfrowe/<skarb>.jpg`, `ikony/relikwie/<id>.webp`, `markers/{thorns,renewal,last_stand}.png`.
-- **Szerokie tła aren:** `scripts/assets/arena_szeroka.py --write` oraz lista `SCENERY` w `src/ui/ArenaBoard.tsx` (kod gotowy, niezapisany w commicie, dopóki nie ma obrazów).
-- **Potem:** klip Króla Burzy (`lokalne.py free .tmp/plany/burza.json`, jedna próba), śmierć Biesa z nowej pozy, nowy Raróg w całości, formularz z obrazami i filmami.
 
 ## PLAN NA TERAZ (ustalony z autorem 20.11 wieczorem; wykonuj po kolei, aktualizuj tu odhaczenia)
 1. [x] 58a, 58b zrobione 20.11; 56 i 57 odłożone na bliżej nieokreśloną przyszłość (decyzja autora).

@@ -60,6 +60,27 @@
    ]
   },
   {
+   "title": "Animacje po Twoich uwagach",
+   "items": [
+    {
+     "id": "armata-slimak",
+     "title": "Armata Klanów i Lawowy Ślimak",
+     "text": "Armata: po trafieniu lufa podrywa się i grzechocze w jarzmie osobno, koła tylko lekko drgają, a załoga ucieka jak dotąd. Ślimak: oko na głowie zniknęło w każdym ruchu, zostały oczy na czułkach. Raróg, Bies i Król Burzy dojdą później.",
+     "media": [
+      {
+       "kind": "video",
+       "src": "/.tmp/przeglad/media/armata-slimak.mp4",
+       "label": "Trafienie Armaty oraz atak, trafienie i chód Ślimaka"
+      }
+     ],
+     "options": [
+      "Jest dobrze",
+      "Są uwagi (opisz niżej, która postać i co)"
+     ]
+    }
+   ]
+  },
+  {
    "title": "Do zagrania i obejrzenia",
    "items": [
     {
