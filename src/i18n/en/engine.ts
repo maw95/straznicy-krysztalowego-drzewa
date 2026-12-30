@@ -455,6 +455,8 @@ register({
   "Kamienna Grzęda": "Stone Perch",
   "Labirynt Minotaurów": "Minotaur Labyrinth",
   "Duży targ": "Large Market",
+  "Pozwala wymieniać złoto, drewno, rudę i Gwiezdny Pył. Sprzedaje też artefakty: {0} w ofercie, nowe co {1} rundy.": "Lets you exchange gold, wood, ore and Star Dust. It also sells artifacts: {0} on offer, new ones every {1} rounds.",
+  "Lepszy kurs wymiany: drewno i ruda po {0} zł (zamiast {1}), Pył po {2} zł (zamiast {3}), a drewno na rudę {4} (zamiast {5}). W ofercie {6} artefaktów.": "Better exchange rates: wood and ore for {0} gold (instead of {1}), Dust for {2} gold (instead of {3}), and wood for ore at {4} (instead of {5}). {6} artifacts on offer.",
   "Kuźnia": "Forge",
   "Wielka kuźnia": "Great Forge",
   "Mury z wieżyczkami": "Walls with Turrets",

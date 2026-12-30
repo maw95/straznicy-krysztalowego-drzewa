@@ -270,7 +270,18 @@ export const buildingNames = (state: Pick<GameState, 'rules'>, b: BuildingId): s
 export const buildingTexts = (state: Pick<GameState, 'rules'>, b: BuildingId): string[] =>
   b === 'magic' && state.rules.experimental
     ? CIRCLE_WORDS.slice(0, 4).map((w, i) => (i ? `Uczy też czarów ${w} kręgu swoich dwóch szkół i czarów ogólnych.` : `Uczy bohaterów czarów ${w} kręgu swoich dwóch szkół i czarów ogólnych.`))
-    : BUILDING_TEXTS[b];
+    : b === 'market' && state.rules.economy
+      ? MARKET_TRADE_TEXTS()
+      : BUILDING_TEXTS[b];
+
+/** The market from level V on, where it also exchanges resources; the numbers come from the rates themselves. */
+const MARKET_TRADE_TEXTS = (): string[] => {
+  const { tradeBuy: buy, barter } = ECONOMY;
+  return [
+    `Pozwala wymieniać złoto, drewno, rudę i Gwiezdny Pył. Sprzedaje też artefakty: ${KINGDOM.offers[0]} w ofercie, nowe co ${KINGDOM.stockRounds} rundy.`,
+    `Lepszy kurs wymiany: drewno i ruda po ${buy.wood[2]} zł (zamiast ${buy.wood[1]}), Pył po ${buy.dust[2]} zł (zamiast ${buy.dust[1]}), a drewno na rudę ${barter.same[1].join(' : ')} (zamiast ${barter.same[0].join(' : ')}). W ofercie ${KINGDOM.offers[1]} artefaktów.`,
+  ];
+};
 
 /** The best forge among the faction's settlements (0: none). */
 export const forgeLevel = (state: GameState, f: TeamId): number => (state.rules.economy ? Math.max(0, ...settlementsOf(state, f).map((s) => buildingLevel(s, 'forge'))) : 0);
