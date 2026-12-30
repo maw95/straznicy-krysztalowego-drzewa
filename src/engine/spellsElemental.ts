@@ -7,8 +7,6 @@ import type { SpellDef } from './magic';
 export type School = 'fire' | 'water' | 'air' | 'earth';
 export const SCHOOLS: School[] = ['fire', 'water', 'air', 'earth'];
 export const SCHOOL_NAMES: Record<School, string> = { fire: 'Ogień', water: 'Woda', air: 'Powietrze', earth: 'Ziemia' };
-/** The genitive for "czary ognia" and the like. */
-export const SCHOOL_OF: Record<School, string> = { fire: 'ognia', water: 'wody', air: 'powietrza', earth: 'ziemi' };
 
 export type ElementalSpellId =
   | 'sparkSwarm' | 'wrathEmber' | 'blazeRing' | 'flameCry' | 'ashBrand' | 'battleFever' | 'sunWrath' | 'emberRebirth'

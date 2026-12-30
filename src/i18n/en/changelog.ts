@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Mapa działa płynniej: złote paski przewijania nie obciążają już przeglądarki w każdej klatce, a ruch myszy odświeża tylko te pola, które się zmieniają.": "The map runs more smoothly: the golden scrollbars no longer load the browser in every frame, and moving the pointer redraws only the hexes that change.",
   "Nowe, pełne ataki: Strażniczka Przełęczy (nie traci już głowy), Ośmiornica Atramentowa (biczuje mackami), Król Burzy, Kret z Brązu, Bastia, Gargulec, Bojowy Nosorożec, Baran Gromu i Wiwerna Cienia. Trafiony Król Burzy porusza się spokojniej.": "New, full attacks: the Pass Warden (her head is no longer cut off), the Ink Octopus (whips with its tentacles), the Storm King, the Bronze Mole, Bastia, the Gargoyle, the War Rhino, the Thunder Ram and the Shadow Wyvern. The Storm King moves more calmly when hit.",
   "Feniks Świtu i Srebrny Lis nie zmieniają już kolorów w czasie ataku.": "The Dawn Phoenix and the Silver Fox no longer change colour during the attack.",
   "Nowa karta bohatera: postać na tle swojej krainy między miejscami na artefakty, duże liczby Życia, Ataku, Szybkości i many (takie, z jakimi bohater naprawdę wchodzi do bitwy, z umiejętnościami i artefaktami), a umiejętności jako medaliony z opisem.": "A new hero card: the figure in its own land between the artifact slots, large numbers of Health, Attack, Speed and mana (the ones the hero really enters a battle with, skills and artifacts included), and the skills as medallions with a description.",

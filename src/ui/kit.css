@@ -49,7 +49,7 @@
 .paper .manual-body th { color: #6b1f12; background: rgba(120, 80, 20, 0.16); }
 .paper .manual-body :is(th, td) { border-color: rgba(142, 98, 20, 0.45); }
 .paper :is(.manual-body code, .manual-hit, .manual-toc-toggle) { color: #4a2a08; background: rgba(120, 80, 20, 0.12); }
-.paper .manual-note { background: rgba(142, 98, 20, 0.12); border-color: rgba(142, 98, 20, 0.5); }
+
 @media (max-width: 1100px) { .paper .manual-toc { background: #efdfb6; } }
 /* What a character says: the same sheet; the portraits overlap its torn edge, so the old golden arrow is not needed. */
 .talk-sheet.sheet { border: 0; outline: 0; box-shadow: none; background: none; }

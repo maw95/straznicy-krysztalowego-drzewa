@@ -17,7 +17,8 @@ const BUTTONS = '.modal-x, .close-seal, .treasure-btn, .music-btn, .fullscreen-b
 const NO_ROOM = '.tree-view, .map-view, .map-scroll, .arena-frame .scroll, textarea';
 
 type Axis = 'y' | 'x';
-interface Bar { box: HTMLElement; axis: Axis; track: HTMLElement; thumb: HTMLElement; /** Pixels of scroll for one pixel of the thumb. */ ratio: number; shown: string }
+interface Bar { box: HTMLElement; axis: Axis; track: HTMLElement; thumb: HTMLElement; /** Pixels of scroll for one pixel of the thumb. */ ratio: number; shown: string; /** The free groove found at the last look at the page around the box. */ groove?: Groove }
+interface Groove { /** Place of the box it was found for. */ place: string; at: number; part: [number, number] | null }
 
 /** Length and place of the thumb in a groove `track` px long (pure, for tests). */
 export function thumbOf(track: number, view: number, content: number, scroll: number): { length: number; offset: number } {
@@ -37,6 +38,9 @@ export function freePart(start: number, end: number, blocks: [number, number][])
   }
   return [from, to];
 }
+
+/** How long (ms) a found groove holds for a box that stays in its place: asking the browser what lies on the screen is slow. */
+const LOOK_AGAIN = 200;
 
 const scrolls = (box: HTMLElement, axis: Axis) => (axis === 'y' ? box.scrollHeight - box.clientHeight : box.scrollWidth - box.clientWidth) > 1;
 
@@ -103,12 +107,22 @@ export function installGoldBars(): void {
     return found;
   };
 
+  /** The part of the edge of the box where its bar may lie; null when a window covers the box. */
+  const findGroove = (box: HTMLElement, y: boolean, across: number, start: number, end: number): [number, number] | null => {
+    // Under an open window the bars of the screen would shine through its dark background.
+    if ([...document.querySelectorAll('.overlay')].some((o) => !o.contains(box))) return null;
+    const blocks = ornaments(box)
+      .filter((o) => (y ? o.left < across + BAR && o.right > across : o.top < across + BAR && o.bottom > across))
+      .map((o): [number, number] => (y ? [o.top, o.bottom] : [o.left, o.right]));
+    const [from, to] = freePart(start, end, blocks);
+    const seen = (part: number) => { const along = from + (to - from) * part; return y ? visibleAt(box, across + BAR / 2, along) : visibleAt(box, along, across + BAR / 2); };
+    return to - from > 24 && seen(0.1) && seen(0.5) && seen(0.9) ? [from, to] : null;
+  };
+
   const place = (bar: Bar) => {
     const { box, axis, track, thumb } = bar;
     let next = '';
-    // Under an open window the bars of the screen would shine through its dark background.
-    const covered = [...document.querySelectorAll('.overlay')].some((o) => !o.contains(box));
-    if (box.isConnected && !covered && scrolls(box, axis)) {
+    if (box.isConnected && scrolls(box, axis)) {
       const r = box.getBoundingClientRect();
       // `zoom` and animations of a window scale the box: the groove is measured on the screen.
       const scale = box.offsetWidth ? r.width / box.offsetWidth : 1;
@@ -120,18 +134,17 @@ export function installGoldBars(): void {
       // Two bars leave the corner between them free.
       const other = scrolls(box, y ? 'x' : 'y') && bars.some((b) => b.box === box && b !== bar) ? BAR + EDGE : 0;
       const across = y ? left + width - BAR - EDGE : top + height - BAR - EDGE;
-      const blocks = ornaments(box)
-        .filter((o) => (y ? o.left < across + BAR && o.right > across : o.top < across + BAR && o.bottom > across))
-        .map((o): [number, number] => (y ? [o.top, o.bottom] : [o.left, o.right]));
-      const [from, to] = freePart((y ? top : left) + END, (y ? top + height : left + width) - END - other, blocks);
-      const length = to - from;
-      const x0 = y ? across : from;
-      const y0 = y ? from : across;
-      const mid = (part: number): [number, number] => (y ? [x0 + BAR / 2, y0 + length * part] : [x0 + length * part, y0 + BAR / 2]);
-      if (length > 24 && visibleAt(box, ...mid(0.1)) && visibleAt(box, ...mid(0.5)) && visibleAt(box, ...mid(0.9))) {
+      const start = (y ? top : left) + END;
+      const end = (y ? top + height : left + width) - END - other;
+      const spot = `${across} ${start} ${end}`;
+      const now = performance.now();
+      if (bar.groove?.place !== spot || now - bar.groove.at > LOOK_AGAIN) bar.groove = { place: spot, at: now, part: findGroove(box, y, across, start, end) };
+      if (bar.groove.part) {
+        const [from, to] = bar.groove.part;
+        const length = to - from;
         const t = y ? thumbOf(length, box.clientHeight, box.scrollHeight, box.scrollTop) : thumbOf(length, box.clientWidth, box.scrollWidth, box.scrollLeft);
-        bar.ratio = ((y ? box.scrollHeight - box.clientHeight : box.scrollWidth - box.clientWidth)) / Math.max(1, length - t.length);
-        next = [x0, y0, length, t.length, t.offset].map((n) => n.toFixed(1)).join(' ');
+        bar.ratio = (y ? box.scrollHeight - box.clientHeight : box.scrollWidth - box.clientWidth) / Math.max(1, length - t.length);
+        next = [y ? across : from, y ? from : across, length, t.length, t.offset].map((n) => n.toFixed(1)).join(' ');
       }
     }
     if (next === bar.shown) return;
@@ -171,6 +184,7 @@ export function installGoldBars(): void {
         add(box, axis);
       }
     }
+    for (const b of bars) b.groove = undefined;
     if (bars.length && !frame) follow();
   };
 

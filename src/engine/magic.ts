@@ -87,8 +87,6 @@ export const SPELLS: Record<SpellId, SpellDef> = {
 export const SPELL_IDS = (Object.keys(SPELLS) as SpellId[]).filter((id) => !SPELLS[id].experimental);
 /** Every spell, the experimental ones too (simulations, the test panel). */
 export const ALL_SPELL_IDS = Object.keys(SPELLS) as SpellId[];
-/** The spells of this game. */
-export const spellIdsOf = (state: Pick<GameState, 'rules'>): SpellId[] => (state.rules.experimental ? ALL_SPELL_IDS : SPELL_IDS);
 /** The school of a spell in experimental magic (undefined: a general spell). */
 export const schoolOf = (spell: SpellId): School | undefined => SPELLS[spell].school ?? OLD_SPELL_SCHOOLS[spell];
 /** The spells a main hero knows from the start of a level 5 game (a commander learns in a tower). */

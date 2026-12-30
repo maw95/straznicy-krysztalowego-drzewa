@@ -271,16 +271,6 @@ function reachDanger(reach: Reach[], mine: readonly HexKey[], spared?: string): 
   return total;
 }
 
-/** For the simulations (backlog 106 E): the active unit's Życie, how many of its cells are safe from a felling blow next round, and of how many. */
-export function heroSafety(state: GameState): { hp: number; maxHp: number; safe: number; cells: number; danger: number } | null {
-  const b = state.battle;
-  const u = b?.activation ? b.units[b.activation.unitId] : undefined;
-  if (!b || !u?.pos) return null;
-  const reach = enemyReach(state, u);
-  const cells = [u.pos, ...(b.activation!.moved ? [] : reachableCells(state, u).keys())];
-  return { hp: u.hp, maxHp: u.maxHp, safe: cells.filter((k) => reachDanger(reach, plannedFootprint(state, u, k)) < u.hp).length, cells: cells.length, danger: reachDanger(reach, cellsOf(u)) };
-}
-
 export function chooseSupports(state: GameState, faction: TeamId): Action {
   const pool = [...state.factions[faction].supportsAlive];
   const automaton = state.setup.mode === 'coop' && faction === 'horde';

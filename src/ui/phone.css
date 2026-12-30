@@ -31,11 +31,11 @@
   /* Past the first page the logo and the links give their room to the choices. */
   .setup-screen:not([data-step="home"]):not([data-step="table"]) .menu-top { display: none !important; }
   .setup-screen:not([data-step="home"]) { padding-top: 12px !important; gap: 10px !important; }
-  .rules-frame .rib, .rules-frame .rules-close { display: none; }
+  .rules-frame .rib { display: none; }
   .rules-frame > .gi { padding: 8px 10px !important; gap: 8px !important; }
   .rules-tabs { flex-wrap: nowrap !important; justify-content: flex-start !important; overflow-x: auto; flex: none; margin-right: 44px; padding: 3px; scrollbar-width: none; }
   .rules-tabs .btn { flex: none; min-height: 38px; padding: 4px 12px !important; font-size: 15px !important; }
-  .overlay .btn:not(.btn-bare):not(.zoom-btn):not(.pick-btn) { min-height: 38px; }
+  .overlay .btn:not(.btn-bare):not(.zoom-btn) { min-height: 38px; }
 }
 
 /* ---------------------------------------------------------------- held sideways */
