@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Znaczki efektów w bitwie pokazują prawdziwą liczbę: znak dodatkowego życia mówił zawsze „+4”, nawet gdy dodano więcej. Liczba jest teraz drobnym, jasnym napisem przy znaczku, bez ramki.
 - Okno pola na mapie pokazuje prawdziwe Życie i Atak strażnika, takie jak w bitwie (dotąd od poziomu Wyprawa były trzy razy za małe). Macka to część Krakena: nie ma jej już na liście jednostek ani wśród strażników.
 - Rada Osady: siedlisko zamknięte przez wybór drugiego ma nowy znaczek, zabite deski zamiast czerwonego krzyżyka.
 - Opisy celów gry są krótkie i proste: najwyżej dwa zdania. Szczegółowe zasady każdego celu są w instrukcji, w rozdziale „Cele gry”.

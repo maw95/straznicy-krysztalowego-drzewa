@@ -2406,3 +2406,8 @@ body:has(.map-editor) :is(.music-btn, .fullscreen-btn, .lang-switch:not(.inline)
 .spell-school.air { background: #4C6B7E; }
 .spell-school.earth { background: #55702A; }
 .spell-school.general { padding-left: 8px; }
+
+/* The number on an effect's medallion in battle: small light letters over its lower edge, without a plate. */
+.status-value { position: absolute; right: -3px; bottom: -4px; font-weight: 700; line-height: 1; white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; text-shadow: 0 0 2px #140C04, 0 0 2px #140C04, 0 1px 3px #140C04; }
+.status-value.good { color: #F6E9C2; }
+.status-value.bad { color: #FFC2B4; }

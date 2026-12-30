@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Znaczki efektów w bitwie pokazują prawdziwą liczbę: znak dodatkowego życia mówił zawsze „+4”, nawet gdy dodano więcej. Liczba jest teraz drobnym, jasnym napisem przy znaczku, bez ramki.": "The effect badges in battle show the real number: the sign of extra health always said \"+4\", even when more was added. The number is now small light lettering by the badge, without a frame.",
   "Okno pola na mapie pokazuje prawdziwe Życie i Atak strażnika, takie jak w bitwie (dotąd od poziomu Wyprawa były trzy razy za małe). Macka to część Krakena: nie ma jej już na liście jednostek ani wśród strażników.": "The window of a map tile shows the guard's real Health and Attack, the same as in battle (from the Run level on they were three times too small). The tentacle is a part of the Kraken: it is no longer on the list of units or among the guards.",
   "Rada Osady: siedlisko zamknięte przez wybór drugiego ma nowy znaczek, zabite deski zamiast czerwonego krzyżyka.": "Settlement Council: a dwelling closed by choosing the other one has a new sign, nailed boards instead of a red cross.",
   "Opisy celów gry są krótkie i proste: najwyżej dwa zdania. Szczegółowe zasady każdego celu są w instrukcji, w rozdziale „Cele gry”.": "The descriptions of the game's goals are short and simple: two sentences at most. The detailed rules of every goal are in the manual, in the chapter \"Goals of the game\".",

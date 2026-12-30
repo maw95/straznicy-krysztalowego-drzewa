@@ -858,7 +858,7 @@ register({
   "+{0} A przy następnym ataku (Słoneczny Blask)": "+{0} ATK on the next attack (Sunlight)",
   "+{0} A przy następnym ataku": "+{0} ATK on the next attack",
   "{0}: neguje następny atak": "{0}: negates the next attack",
-  "+{0} maks. Ż do końca bitwy (Eliksir Żywotności)": "+{0} max HP until the end of the battle (Elixir of Vitality)",
+  "+{0} maks. Ż do końca bitwy": "+{0} max HP until the end of the battle",
   "+{0} A do końca bitwy": "+{0} ATK until the end of the battle",
   "+{0} S do końca bitwy": "+{0} SPD until the end of the battle",
   "−{0} otrzymanych obrażeń": "−{0} damage taken",

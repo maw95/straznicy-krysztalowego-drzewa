@@ -29,4 +29,14 @@ describe('markers of the new factions', () => {
     expect(new Set(markers).size).toBe(15);
     for (const m of markers) expect(existsSync(`public/assets/markers/${m}.png`), m).toBe(true);
   });
+
+  it('the badge writes the real bonus, whatever gave it', () => {
+    const u = makeBattleUnit('goldDragon', 'A' as never);
+    u.maxHp += 4;
+    Object.assign(u.status, { nextAttackBonus: 1, battleSpeedBonus: 3, cursedNext: 1 });
+    const value = (m: string) => statusList(u).find((s) => s.marker === m)?.value;
+    expect([value('vitality'), value('attack_up'), value('speed_up'), value('cursed')]).toEqual(['+4', '+1', '+3', '−1']);
+    u.maxHp += 5;
+    expect(value('vitality')).toBe('+9');
+  });
 });

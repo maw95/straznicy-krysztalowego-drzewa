@@ -83,7 +83,7 @@ export function ActivationBar({ state, active, hint, myTurn, deploySide, placing
             <Portrait unitId={spriteIdOf(active)} size={56} ring={sideRing(state, active.side)} glow="0 0 0 2.5px #9EE4FF" />
             {/* The active unit's markers (e.g. the Gold Dragon's +3 after Słoneczny Blask) on the portrait's lower edge. */}
             <span style={{ position: 'absolute', left: '50%', bottom: -8, transform: 'translateX(-50%)', display: 'flex', gap: 1 }}>
-              {statusList(active).map((st) => <StatusBadge key={st.label} st={{ ...st, value: undefined }} size={20} />)}
+              {statusList(active).map((st) => <StatusBadge key={st.label} st={st} size={20} />)}
             </span>
           </span>
         )}
