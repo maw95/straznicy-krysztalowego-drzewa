@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Nowe, wyraźniejsze ikony ośmiu znaczników w bitwie: Życie, Atak, Prędkość, spowolnienie, klątwa, pajęczyna, zużyta zdolność i tarcza. Premia Złotego Smoka ma ten sam znak co każda premia ataku.
 - Opcje są podzielone na działy: Gra, Dźwięk, Wygląd i język, Zapis i osobno skróty klawiszowe. Doszła wielkość interfejsu: 100, 115 albo 130% (na komputerze). Najmniejsze napisy w grze mają teraz co najmniej 14 pikseli.
 - Zakryte pola mapy są ciemniejsze niż odkryte; jasne rewersy (Szron, Cesarstwo, Klan) przyciemniono mocniej, żeby każda frakcja wyglądała równo.
 - Osady w panelu mapy są kaflami z obrazkiem miasta: klik otwiera osadę, kowadło mówi, że stać Cię na budowę, hełm, że czekają rekruci, a kompas pokazuje osadę na mapie. Osobny przycisk „Wejdź do osady” zniknął.

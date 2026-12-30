@@ -17169,6 +17169,39 @@
       "data": "2026-12-30",
       "ai": true,
       "licencja": "FLUX.2 klein 4B: Apache 2.0; własne LoRA wytrenowane na grafikach gry"
+    },
+    {
+      "id": "znaczniki/lokalne-3012",
+      "pliki": [
+        "public/assets/markers/vitality.png",
+        "public/assets/markers/attack_up.png",
+        "public/assets/markers/speed_up.png",
+        "public/assets/markers/slowed.png",
+        "public/assets/markers/cursed.png",
+        "public/assets/markers/rooted.png",
+        "public/assets/markers/ability_used.png",
+        "public/assets/markers/shield.png"
+      ],
+      "typ": "znaczniki efektów na jednostkach w bitwie",
+      "narzedzie": "ComfyUI lokalnie: scripts/animacje/grafiki.py, scripts/assets/znaczniki_lokalne.py",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA ikon",
+      "prompt": "The same round medallion with the same golden ornamented ring and four small points, but the picture inside is changed: ... (serce z plusem, skrzyżowane miecze, but ze skrzydłem, kula z łańcuchem, złamany miecz, pajęczyna, klepsydra, tarcza)",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; własne LoRA wytrenowane na grafikach gry"
+    },
+    {
+      "id": "osady/kafle-3012",
+      "pliki": [
+        "public/assets/osady/kafel_<rasa>.webp"
+      ],
+      "typ": "kafle osad w panelu mapy (jeden na frakcję)",
+      "narzedzie": "scripts/assets/kafle_osad.py: tło i siedziba osady z gotowych obrazów gry",
+      "model": "brak (złożenie istniejących grafik)",
+      "prompt": "",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; własne LoRA wytrenowane na grafikach gry"
     }
   ]
 }
