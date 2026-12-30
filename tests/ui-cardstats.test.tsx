@@ -29,3 +29,11 @@ describe('UnitCard: the type symbol', () => {
     expect(unitType('dustMoth')).toBe('ranged');
   });
 });
+
+describe('UnitCard: the tier of a recruit', () => {
+  const tierOf = (id: string) => render(<UnitCard unitId={id} digital />).container.querySelector('[data-card-tier]')?.textContent;
+  it('stands beside the role of a support; a hero and a guard have none', () => {
+    expect([tierOf('squirrelArcher'), tierOf('towerMonitor')]).toEqual(['I', 'VI']);
+    expect([tierOf('ravenSeer'), tierOf('stormKing')]).toEqual([undefined, undefined]);
+  });
+});

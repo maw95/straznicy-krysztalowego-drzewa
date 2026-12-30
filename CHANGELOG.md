@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Umiejętności bohatera w panelu mapy leżą pod swoim nagłówkiem, a karta pomocnika ma obok roli drobną rzymską cyfrę: poziom jednostki (I–VI).
 - Jednostka, której jest tura, świeci lekko pulsującą żółtą poświatą, tak samo pola pod nią; zniknęły żółte kółko i ostra obwódka. Ctrl nad strzelcem pokazuje teraz wszystkie pola, w które trafi z miejsca (wcześniej brakowało tych, na które mógł też wejść), działa na obu polach dużej jednostki i wyjaśnia kolory.
 - Znaczki efektów w bitwie pokazują prawdziwą liczbę: znak dodatkowego życia mówił zawsze „+4”, nawet gdy dodano więcej. Liczba jest teraz drobnym, jasnym napisem przy znaczku, bez ramki.
 - Okno pola na mapie pokazuje prawdziwe Życie i Atak strażnika, takie jak w bitwie (dotąd od poziomu Wyprawa były trzy razy za małe). Macka to część Krakena: nie ma jej już na liście jednostek ani wśród strażników.
