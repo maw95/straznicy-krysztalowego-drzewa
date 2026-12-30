@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Błędny Ognik po śmierci gaśnie i blednie, bez fioletowej plamy na ziemi.": "The Will-o-the-Wisp goes out and turns pale when it dies, with no purple patch on the ground.",
   "Mantykora Zmierzchu uderza łapą i wraca do tej samej pozy, a Salamandra Popiołu kuli się po ciosie.": "The Dusk Manticore strikes with its paw and returns to the same pose, and the Ash Salamander cowers when hit.",
   "Motyl Korzenny ginie wyraźnie: spada na ziemię i zostaje z rozłożonymi skrzydłami.": "The Root Butterfly dies clearly: it falls to the ground and lies with its wings spread.",
   "Orzeł Stepowy Łowca, Łamignat Stepowy i Albatros wzbijają się i lądują szybciej, tak jak inne ptaki.": "The Steppe Eagle Hunter, the Steppe Lamignat and the Albatross take off and land faster, like the other birds.",

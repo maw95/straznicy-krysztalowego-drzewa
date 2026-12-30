@@ -188,7 +188,7 @@ export const SPRITES: Record<string, SpriteSpec> = {
   headlessKnight: { dir: 'jednostki/bezglowy_jezdziec', box: LARGE, speed: { chod: 1.4, atak: 1, smierc: 1.5, trafienie: 1 } },
   bellKeeper: { dir: 'jednostki/duch_dzwonnika', box: SMALL, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1 } },
   skeletonSpear: { dir: 'jednostki/szkielet_halabardnik', box: SMALL, speed: { chod: 1.4, atak: 1.2, smierc: 1.5, trafienie: 1.3 } },
-  willOWisp: { dir: 'jednostki/bledny_ognik', box: [56, 56] as const, speed: { lot: 1.25, atak: 1.5, smierc: 1.5, trafienie: 1 } },
+  willOWisp: { dir: 'jednostki/bledny_ognik', box: [56, 56] as const, speed: { lot: 1.25, atak: 1.5, smierc: 1, trafienie: 1 } },
   penitentShade: { dir: 'jednostki/zjawa_pokutnika', box: SMALL, speed: { chod: 1.4, atak: 1.2, smierc: 1.5, trafienie: 1.3 } },
   skeletonArcher: { dir: 'jednostki/szkielet_lucznik', box: SMALL, speed: { chod: 1.4, atak: 1, smierc: 1.5, trafienie: 1.3 } },
   hauntedArmor: { dir: 'jednostki/nawiedzona_zbroja', box: SMALL, speed: { chod: 1.4, atak: 1.2, smierc: 1.5, trafienie: 1.3 } },
