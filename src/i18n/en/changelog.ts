@@ -1560,4 +1560,5 @@ register({
     "The event log has new painted seals next to its entries (movement, battle, death, treasure, crystal, victory, ability), and the garrison sign next to a settlement is now a painted pair of crossed swords. The Brave Duck’s Duck Fury and the mirage and frost markers in battle have new pictures too.",
   "Nowa czcionka w całej grze: teksty mają krój Fondamento, a tytuły Eagle Lake.": "A new typeface in the whole game: the texts are set in Fondamento and the titles in Eagle Lake.",
   "Nagłówki sekcji są wszędzie pisane rozstrzelonymi wielkimi literami, a nad paskiem poziomu bohatera stoi nagłówek „Doświadczenie”.": "Section headings are set in spaced capitals everywhere, and the hero's level bar has the heading “Experience”.",
+  "Koszary na niskim laptopie: pasek surowców nie zasłania już przycisku „Rekrutuj”.": "The barracks on a low laptop: the resource bar no longer covers the “Recruit” button.",
 });

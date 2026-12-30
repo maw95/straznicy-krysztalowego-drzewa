@@ -50,7 +50,7 @@ export function UnitControl({ state, s, faction, act, unitId, ico = 22 }: { stat
   const cost = { gold: r.cost, ...(r.dust ? { dust: r.dust } : {}) };
   return (
     <GameButton kind="main" icon="helm" data-recruit={r.id} disabled={!mayHire || locked || gold < r.cost || dust < (r.dust ?? 0)} title={locked ? lockText : undefined} onClick={(e) => { e.stopPropagation(); act({ type: 'kingdomRecruit', settlementId: s.id, unitId: r.id }); }}>
-      Rekrutuj <CostIcons cost={cost} have={have} size={ico} light />
+      <span style={{ margin: '0 4px 0 6px' }}>Rekrutuj</span> <CostIcons cost={cost} have={have} size={ico} light />
     </GameButton>
   );
 }
@@ -77,7 +77,9 @@ export function BarracksScreen({ state, s, faction, act, footer, picture }: { st
   // A low window (a phone held sideways) keeps only the animated unit on the right: the big card would not fit, and the shelf scrolls.
   const low = room.h < 480;
   // In a low window the unit leaves room for the name, the recruit button, the line below and the footer (resources and the way out), so nothing overlaps.
-  const stage = wide ? Math.round(low ? Math.max(70, Math.min(room.h * 0.6, room.h - CTL_H - 80 - (footer ? 112 : 0))) : Math.max(150, Math.min(room.h * 0.44, 460))) : Math.round(Math.min(room.w - 40, 240));
+  // In a taller one it gives way to the smallest big card, the recruit button and the footer (a low laptop).
+  const spare = room.h - 60 - CTL_H - (footer ? FOOT_H : 0) - 150 * CARD_RATIO;
+  const stage = wide ? Math.round(low ? Math.max(70, Math.min(room.h * 0.6, room.h - CTL_H - 80 - (footer ? 112 : 0))) : Math.max(110, Math.min(room.h * 0.44, 460, spare))) : Math.round(Math.min(room.w - 40, 240));
   const bigCard = low || !wide ? 0 : Math.round(Math.max(150, Math.min(380, (room.h - stage - 60 - CTL_H - (footer ? FOOT_H : 0)) / CARD_RATIO)));
   const side = wide ? Math.max(bigCard, low ? Math.round(Math.max(110, Math.min(room.h * 0.6, 460))) : stage) + 34 : 0;
   // The first tier (three supports) lies in two columns of two rows, or, where the window is tall enough for the bigger cards, in one column of three rows.
@@ -139,7 +141,7 @@ export function BarracksScreen({ state, s, faction, act, footer, picture }: { st
         </div>
         </div>
         <div className="bk-detail" data-bk-detail={sel.id} style={wide ? { flexBasis: side } : undefined}>
-          <UnitSprite unitId={sel.id} size={wide ? side - 14 : stage} height={stage} zoom={stage / 185} />
+          <UnitSprite unitId={sel.id} size={wide ? side - 16 : stage} height={stage} zoom={stage / 185} />
           {bigCard > 0 && <UnitCard unitId={sel.id} width={bigCard} digital />}
           {bigCard === 0 && <div className="bk-name">{UNITS[sel.id].name}</div>}
           <div className="bk-ctl bk-ctl-side" style={{ width: bigCard > 0 ? bigCard + 2 : Math.min(side || room.w - 40, 280) }}><UnitControl state={state} s={s} faction={faction} act={act} unitId={sel.id} ico={ico} /></div>
