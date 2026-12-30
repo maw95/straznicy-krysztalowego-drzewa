@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Mangusta Faraona w ataku rzuca się nisko do przodu całym ciałem i gryzie; szyja już się nie wydłuża.": "The Pharaoh's Mongoose lunges low with its whole body in its attack and bites; its neck no longer stretches.",
   "Król Burzy trafiony odchyla się do tyłu, a za jego plecami kłębią się chmury zamiast płaszcza.": "The Storm King flinches back when hit, and clouds billow behind his back instead of a cloak.",
   "Olbrzym Gradu przekłada kulę do prawej ręki i nią rzuca, a nowa kula pojawia się w prawej ręce i wraca do lewej.": "The Hail Giant passes the ball to its right hand and throws with it; a new ball appears in the right hand and goes back to the left.",
   "Jak Lodowcowy w ataku staje dęba i spada na wroga z opuszczonymi rogami; futro porusza się na całym ciele.": "The Glacier Yak rears up in its attack and comes down on the enemy with lowered horns; the fur moves on its whole body.",

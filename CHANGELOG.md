@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Mangusta Faraona w ataku rzuca się nisko do przodu całym ciałem i gryzie; szyja już się nie wydłuża.
 - Król Burzy trafiony odchyla się do tyłu, a za jego plecami kłębią się chmury zamiast płaszcza.
 - Olbrzym Gradu przekłada kulę do prawej ręki i nią rzuca, a nowa kula pojawia się w prawej ręce i wraca do lewej.
 - Jak Lodowcowy w ataku staje dęba i spada na wroga z opuszczonymi rogami; futro porusza się na całym ciele.
