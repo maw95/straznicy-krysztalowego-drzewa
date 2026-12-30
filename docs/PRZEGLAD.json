@@ -1,81 +1,71 @@
 {
  "sections": [
   {
-   "title": "Nowy interfejs: wybór ramki",
+   "title": "Mapa świata i pasek przewijania",
    "items": [
     {
-     "id": "ramki",
-     "title": "Ramki pola walki i mapy: cztery propozycje",
-     "text": "To makiety na prawdziwych ekranach, w grze nic się jeszcze nie zmieniło. Rogi nie są zaokrąglone, ramka dotyka krawędzi ekranu, a ozdobniki leżą w środku, więc nic nie wystaje. Linie między częściami ekranu mają ten sam wzór co ramka. Polecam Pnącza: najlepiej pasują do Kryształowego Drzewa i są najbardziej misterne, a nie zabierają miejsca. Kolory paneli zostają po frakcji. Po Twoim wyborze wdrożę ramkę razem z nowymi kartami jednostek po bokach.",
+     "id": "tlo-mapy",
+     "title": "Tło mapy świata",
+     "text": "Dzisiejsze tło to obraz krainy szerokości 1280 px rozciągnięty na cały ekran, stąd widoczne piksele. Pięć nowych teł jest rysowanych w 2560 px, a każde zajmuje 40–100 KB. Mgły miałyby osobną barwę dla każdej frakcji, a kraina we mgle osobny obraz. Ostatnia możliwość to namalowanie dzisiejszych krain od nowa w dużym rozmiarze na Twojej karcie, po grze. Zrzuty mają już ramkę Pnącza bez ozdób w rogach.",
      "media": [
       {
        "kind": "img",
-       "src": "/.tmp/przeglad/media/ramka-walka-pnacza.jpg",
-       "label": "Walka: Pnącza"
+       "src": "/.tmp/przeglad/media/tlo-mapy-teraz.jpg",
+       "label": "Teraz: obraz krainy rozciągnięty z 1280 px"
       },
       {
        "kind": "img",
-       "src": "/.tmp/przeglad/media/ramka-mapa-pnacza.jpg",
-       "label": "Mapa: Pnącza"
+       "src": "/.tmp/przeglad/media/tlo-mapy-niebo.jpg",
+       "label": "A. Nocne niebo (polecam)"
       },
       {
        "kind": "img",
-       "src": "/.tmp/przeglad/media/ramka-walka-splot.jpg",
-       "label": "Walka: Splot"
+       "src": "/.tmp/przeglad/media/tlo-mapy-mgly.jpg",
+       "label": "B. Mgły w barwie frakcji"
       },
       {
        "kind": "img",
-       "src": "/.tmp/przeglad/media/ramka-mapa-splot.jpg",
-       "label": "Mapa: Splot"
+       "src": "/.tmp/przeglad/media/tlo-mapy-pergamin.jpg",
+       "label": "C. Stara mapa kartografa"
       },
       {
        "kind": "img",
-       "src": "/.tmp/przeglad/media/ramka-walka-perly.jpg",
-       "label": "Walka: Perły"
+       "src": "/.tmp/przeglad/media/tlo-mapy-stol.jpg",
+       "label": "D. Dębowy stół narad"
       },
       {
        "kind": "img",
-       "src": "/.tmp/przeglad/media/ramka-mapa-perly.jpg",
-       "label": "Mapa: Perły"
-      },
-      {
-       "kind": "img",
-       "src": "/.tmp/przeglad/media/ramka-walka-koronka.jpg",
-       "label": "Walka: Koronka"
-      },
-      {
-       "kind": "img",
-       "src": "/.tmp/przeglad/media/ramka-mapa-koronka.jpg",
-       "label": "Mapa: Koronka"
+       "src": "/.tmp/przeglad/media/tlo-mapy-kraina.jpg",
+       "label": "E. Kraina frakcji we mgle"
       }
      ],
      "options": [
-      "Pnącza",
-      "Splot",
-      "Perły",
-      "Koronka",
+      "A. Nocne niebo",
+      "B. Mgły w barwie frakcji",
+      "C. Stara mapa kartografa",
+      "D. Dębowy stół narad",
+      "E. Kraina frakcji we mgle",
+      "F. Dzisiejsze krainy, namalowane od nowa w dużym rozmiarze",
       "Jeszcze inne (opisz niżej)"
      ]
-    }
-   ]
-  },
-  {
-   "title": "Animacje po Twoich uwagach",
-   "items": [
+    },
     {
-     "id": "armata-slimak",
-     "title": "Armata Klanów i Lawowy Ślimak",
-     "text": "Armata: po trafieniu lufa podrywa się i grzechocze w jarzmie osobno, koła tylko lekko drgają, a załoga ucieka jak dotąd. Ślimak: oko na głowie zniknęło w każdym ruchu, zostały oczy na czułkach. Raróg, Bies i Król Burzy dojdą później.",
+     "id": "pasek",
+     "title": "Pasek przewijania",
+     "text": "Cztery wzory obok dzisiejszego: w oknie zasad (pergamin), w panelu bohatera (ciemne tło) i poziomo pod mapą. We wszystkich znika ciemny rowek, zostaje cienka linia. Klejnot i kryształ mają barwę frakcji. Polecam Gałązkę, bo pasuje do ramki Pnącza.",
      "media": [
       {
-       "kind": "video",
-       "src": "/.tmp/przeglad/media/armata-slimak.mp4",
-       "label": "Trafienie Armaty oraz atak, trafienie i chód Ślimaka"
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/paski-przewijania.jpg",
+       "label": "Teraz oraz cztery propozycje, powiększone dwukrotnie"
       }
      ],
      "options": [
-      "Jest dobrze",
-      "Są uwagi (opisz niżej, która postać i co)"
+      "A. Gałązka",
+      "B. Złota nić",
+      "C. Klejnot",
+      "D. Kryształ",
+      "Jeszcze inne (opisz niżej)"
      ]
     }
    ]
