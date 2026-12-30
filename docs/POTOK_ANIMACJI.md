@@ -157,6 +157,7 @@ Osobna animacja z wideo zamiast rysunku w kodzie (uwaga autora): `public/assets/
 
 ## Obrazy lokalne: wnioski z 30.12
 - **Szerokie tła aren** (`scripts/assets/arena_szeroka.py <frakcja|all> --seed N [--write]`, 0 CU, ok. 1,5 min na arenę): stary obraz rozcięty w wolnej ziemi, brzegi z drzewami odsunięte, ziemia między nimi dołożona ze złożonych odbić; model maluje tylko pasy nad i pod dołożoną ziemią. Pierwsza wersja (nowy krajobraz po bokach) odrzucona przez autora 30.12: zamalowany brzeg obrazu wchodził pod skrajne heksy. Do proporcji 1,8 : 1 gra rozciąga zwykły obraz do ramki (`.arena-ground` w `frame.css`). Nowa arena = wpis w `LAND`.
+- **Zmiana broni postaci** (Szronowy Paź): gdy model źle trzyma łuk, pomaga wzór pozy z innej postaci gry i wzór wyglądu **bez broni**; obraz z błędną bronią użyty jako wzór powtarza błąd. Niebieska broń: tło klipów zielone i maska z jednolitego tła, bo `wytnij.py` usuwa niebieskie części.
 - **Postać bez nóg**: słowa „no legs” i „wings forward” dorabiają łapy; działa „snake-bird, limbless, smooth belly without any limbs” i ruch samą szyją. Łapę z gotowego obrazu usuwa się poleceniem „Remove the front leg…” z tym obrazem jako wzorem.
 - **Ta sama postać na karcie**: gdy model na karcie dorabia szczegóły, lepiej złożyć kartę z wyciętej postaci i osobno namalowanego nieba.
 - **Rogi i inne twarde części w pozie leżącej** muszą mieć długość jak na stojąco, inaczej w klipie śmierci rosną; najpewniej przenieść je ze stojącej postaci.

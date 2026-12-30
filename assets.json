@@ -17135,6 +17135,28 @@
       "data": "2026-12-30",
       "ai": true,
       "licencja": "FLUX.2 klein 4B: Apache 2.0; własne LoRA wytrenowane na grafikach gry"
+    },
+    {
+      "id": "jednostki/szronowy-paz-luk-3012",
+      "pliki": [
+        "public/assets/cards/art/courtPage.jpg",
+        "public/assets/cards/portraits/courtPage.jpg",
+        "public/assets/jednostki/szronowy_paz/stoi.webp",
+        "public/assets/jednostki/szronowy_paz/martwy.webp",
+        "public/assets/jednostki/szronowy_paz/atak.webp",
+        "public/assets/jednostki/szronowy_paz/trafienie.webp",
+        "public/assets/jednostki/szronowy_paz/chod.webp",
+        "public/assets/jednostki/szronowy_paz/smierc.webp",
+        "public/assets/dzwieki/jednostki/courtPage_atak.mp3"
+      ],
+      "typ": "Szronowy Paź z lodowym łukiem: karta, portret, postać i jej ruchy, dźwięk ataku",
+      "opis": "Karta i postać przemalowane z dawnych obrazów (włócznia i latarnia zamienione na łuk i kołczan); postawa i chwila strzału złożone ręcznie z dwóch obrazów. Klipy na zielonym tle, bo łuk jest niebieski.",
+      "narzedzie": "ComfyUI lokalnie: scripts/animacje/grafiki.py, nowa_jednostka.py, lokalne.py; scripts/assets/dzwieki_lokalne.py, unit_sounds.py",
+      "model": "FLUX.2 klein 4B (LoRA styl), Wan 2.2, MOSS-SoundEffect v2.0",
+      "prompt": "The same painting, but the boy holds a tall elegant recurve bow of clear blue ice instead of the spear and has a quiver with crystal arrows on the back.",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; własne LoRA wytrenowane na grafikach gry"
     }
   ]
 }

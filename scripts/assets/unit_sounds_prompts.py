@@ -25,7 +25,7 @@ U = {
  'oldHailer': ('Old hail master', 'hailstones rattling and a gruff old voice shouting', 'an old man groaning and hail pattering to the ground'),
  'frostImp': ('Frost imp', 'a mischievous cackle and an icy zap', 'a squeak and tinkling shards of ice'),
  'ermine': ('Court ermine', 'a quick squeaky hiss and a nimble rapier poke', 'a small squeal and a soft thump in snow'),
- 'courtPage': ('Frost court page', 'a young voice shouting and a light rapier swish', 'a short cry and a soft fall with a clink of a fencing blade'),
+ 'courtPage': ('Frost court page', 'a crisp bowstring twang and an icy arrow whoosh with a faint crystal chime', 'a short cry and a soft fall with a clink of a fencing blade'),
  'blizzardWitch': ('Blizzard witch', 'a howling blizzard wind and a magical ice blast', 'a witch screaming, carried off by a gust of wind'),
  'glacierYak': ('Glacier yak', 'a deep bovine bellow and horns slamming with a heavy thud', 'a bellow fading and a huge animal collapsing in snow'),
  'iceSentinel': ('Ice armour knight', 'ice armour creaking and a halberd thrust with a frozen clang', 'ice shattering and armour falling into pieces'),

@@ -62,7 +62,7 @@ const MUZZLE: Record<string, { frame?: number; at: [forward: number, up: number]
   strzyga: { at: [59, 72] }, spectralArcher: { at: [40, 84] }, penitentMonk: { frame: 13, at: [40, 77] }, runeMatron: { frame: 11, at: [35, 75] },
   passWarden: { frame: 16, at: [50, 98] }, brassSpider: { at: [26, 78] }, skarbnik: { frame: 14, at: [37, 86] }, dwarfCannon: { frame: 3, at: [55, 67] },
   mountainCrossbow: { frame: 16, at: [41, 66] }, forgePriest: { frame: 16, at: [-15, 110] }, marzanna: { frame: 13, at: [55, 87] }, oldHailer: { at: [77, 86] },
-  frostImp: { at: [62, 35] }, courtPage: { frame: 14, at: [61, 70] }, blizzardWitch: { frame: 12, at: [50, 87] }, frostSprite: { frame: 13, at: [42, 52] },
+  frostImp: { at: [62, 35] }, courtPage: { at: [54, 78] }, blizzardWitch: { frame: 12, at: [50, 87] }, frostSprite: { frame: 13, at: [42, 52] },
   elderGiant: { at: [53, 136] }, auroraSpirit: { frame: 21, at: [40, 81] }, frostWitch: { frame: 12, at: [35, 82] }, ravenSeer: { at: [50, 82] },
   otterSmuggler: { at: [37, 86] }, polecatPoisoner: { at: [67, 64] }, toadGunner: { frame: 5, at: [60, 67] }, hareHerbalist: { at: [42, 101] },
   djinnVizier: { frame: 8, at: [40, 84] }, mirageDancer: { at: [60, 80] }, desertAstrologer: { frame: 14, at: [48, 69] }, elderMycelium: { at: [32, 86] },

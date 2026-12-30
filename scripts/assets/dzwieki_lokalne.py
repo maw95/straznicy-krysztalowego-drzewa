@@ -16,6 +16,7 @@ SOUNDS = {  # name: (seconds, what is heard)
     'drowner_smierc': (4, 'A swamp monster gurgles and chokes, bubbles rise, a wet body collapses into shallow water.'),
     'drownedMaid_atak': (3, 'A ghostly female whisper and wail rises quickly, then a sharp splash of cold water.'),
     'drownedMaid_smierc': (4, 'A ghostly female wail fades away into dripping water and a soft sigh.'),
+    'courtPage_atak': (2, 'A bowstring is drawn with a light creak and released with a crisp twang, an icy arrow whooshes away with a faint crystal chime.'),
     'leshy_atak': (3, 'A giant tree creature groans deeply, wood creaks, then a massive wooden limb smashes down.'),
     'leshy_smierc': (4, 'A huge old tree cracks, groans and falls with a crash of breaking branches and rustling leaves.'),
     'bies_atak': (3, 'A big demonic bull snorts and roars, a few heavy hoof beats, then a brutal impact of horns.'),
