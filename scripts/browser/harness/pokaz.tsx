@@ -9,6 +9,8 @@ const query = new URLSearchParams(location.search);
 const ids = (query.get('ids') ?? 'caveTroll').split(',');
 const cols = Number(query.get('cols') ?? 2);
 const [W, H] = [420, 230];
+/** Shapes that are no units of their own. */
+const EXTRA: Record<string, string> = { rootButterfly: 'Motyl Korzenny' };
 
 function Show() {
   const [s, setS] = useState({ x: 0, attack: 0, hit: false, dead: false });
@@ -25,7 +27,7 @@ function Show() {
   return (
     <>
       <SpriteLayer width={cols * W} height={Math.ceil(ids.length / cols) * H} pieces={pieces} />
-      {ids.map((id, i) => <div key={id} style={{ position: 'absolute', left: at[i].x + 8, top: at[i].y + 4, font: '15px sans-serif', color: '#f3e3b8' }}>{UNITS[id].name}</div>)}
+      {ids.map((id, i) => <div key={id} style={{ position: 'absolute', left: at[i].x + 8, top: at[i].y + 4, font: '15px sans-serif', color: '#f3e3b8' }}>{UNITS[id]?.name ?? EXTRA[id] ?? id}</div>)}
     </>
   );
 }

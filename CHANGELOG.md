@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Mantykora Zmierzchu uderza łapą i wraca do tej samej pozy, a Salamandra Popiołu kuli się po ciosie.
 - Motyl Korzenny ginie wyraźnie: spada na ziemię i zostaje z rozłożonymi skrzydłami.
 - Orzeł Stepowy Łowca, Łamignat Stepowy i Albatros wzbijają się i lądują szybciej, tak jak inne ptaki.
 - Szronowy Paź pada razem z łukiem, Centaur ma nowe trafienie, a Bezgłowy Jeździec staje dęba i uderza mieczem.

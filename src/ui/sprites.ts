@@ -51,7 +51,7 @@ export const SPRITES: Record<string, SpriteSpec> = {
   treeGuardian: { dir: 'jednostki/opiekun_drzewa', box: LARGE, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1.4 } },
   ratman: { dir: 'jednostki/szczurolak', box: SMALL, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1.4 } },
   hellhound: { dir: 'jednostki/piekielny_ogar', box: [100, 80] as const, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1 } },
-  salamander: { dir: 'jednostki/salamandra_popiolu', box: [164, 96] as const, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1.4 } },
+  salamander: { dir: 'jednostki/salamandra_popiolu', box: [164, 96] as const, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1 } },
   minotaurChief: { dir: 'jednostki/herszt_minotaurow', box: LARGE, speed: { chod: 1.4, atak: 1.5, smierc: 1, trafienie: 1.4 } },
   // The wild neutrals (30.12.2026): everything about them was made on the author's own computer (scripts/animacje/nowa_jednostka.py).
   basilisk: { dir: 'jednostki/bazyliszek', box: [172, 140] as const, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1.4 } },
@@ -67,7 +67,7 @@ export const SPRITES: Record<string, SpriteSpec> = {
   hydra: { dir: 'jednostki/hydra', box: [165, 130] as const, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1.4 } },
   griffin: { dir: 'jednostki/gryf', box: [172, 140] as const, speed: { wzbicie: 1, lot: 1, atak: 1, smierc: 1, trafienie: 1 } },
   moonWolf: { dir: 'jednostki/srebrna_wilczyca', box: [104, 84] as const, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1.4 } },
-  duskManticore: { dir: 'jednostki/mantykora_zmierzchu', box: LARGE, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1.4 } },
+  duskManticore: { dir: 'jednostki/mantykora_zmierzchu', box: LARGE, speed: { chod: 1.4, atak: 1, smierc: 1.5, trafienie: 1.4 } },
   braveDuck: { dir: 'jednostki/dzielna_kaczka', box: SMALL, speed: { lot: 1.25, atak: 1.5, smierc: 1.5, trafienie: 1.4 } },
   ancientBear: { dir: 'jednostki/prastary_niedzwiedz', box: LARGE, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1.4 } },
   // The neutral encounter units (11.11). The two bosses on two hexes use LARGE; the weak ones sit in one-hex boxes.
