@@ -29,4 +29,4 @@ grafik do wygenerowania) robi Claude. Skopiuj do `docs/frakcje/<id>.md` i wypeł
 - Lista zasobów: portrety, jednostki, karty, kafle osady, ikony zdolności; wpisy w `assets.json`.
 
 ## Balans (wypełnia Claude)
-- Cel (decyzja autora 2.12.2026, zastępuje kontry z 20.11): **nie** stroimy kontr; średnia wygranych przeciw grywalnym frakcjom 47–53% na każdym poziomie złożoności, pary wychodzą, jak wyjdą (kontry mogą powstać same). Narzędzie: `scripts/sim/stroj-nowa.ts` (`SIM_TIER` dla niższych poziomów); tabela par: `docs/TABELA_FRAKCJI.md`.
+- Cel (decyzja autora 2.12.2026, zastępuje kontry z 20.11): **nie** stroimy kontr; średnia wygranych przeciw grywalnym frakcjom 47–53% na każdym poziomie złożoności, pary wychodzą, jak wyjdą (kontry mogą powstać same). Narzędzie: `scripts/sim/stroj-nowa.ts` (`SIM_TIER` dla niższych poziomów); tabela par: `docs/pomiary/TABELA_FRAKCJI.md`.

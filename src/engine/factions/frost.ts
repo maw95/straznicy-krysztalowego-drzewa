@@ -1,6 +1,6 @@
 import type { FactionPack } from './types';
 
-// Dwór Wiecznego Szronu (docs/frakcje/frost.md, docs/FRAKCJE_PROPOZYCJE.md section 7). Gate G1: data, pack and abilities; the numbers wait for the balance gate (G2).
+// Dwór Wiecznego Szronu (docs/frakcje/frost.md, docs/archiwum/FRAKCJE_PROPOZYCJE.md section 7). Gate G1: data, pack and abilities; the numbers wait for the balance gate (G2).
 export const FROST: FactionPack = {
   id: 'frost',
   name: 'Dwór Wiecznego Szronu',

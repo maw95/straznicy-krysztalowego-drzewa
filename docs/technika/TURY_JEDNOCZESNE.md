@@ -113,7 +113,7 @@ Liczymy dla każdej pary stron A i B z różnych grup. Serwer zna całą mapę, 
 **Etap 4. Klient**:
 - Przełącznik „Tury jednoczesne” przy stole (`OnlineScreen.tsx`/`setupShared.tsx`, tylko Potyczka cyfrowa).
 - `TurnWait` z „Czekamy na: …”; znaczek przy rundzie; przeskok figur bez animacji (sprawdzić `FigureLayer` i animacje mapy).
-- Słownik EN (`node scripts/i18n_extract.mjs --missing`), nowy podrozdział w rozdziale o grze online w `instrukcja.pl.md` i `instrukcja.en.md`, sekcja zasad w `docs/NOTATKI_DLA_AGENTA_PLANSZOWKI.md`, CHANGELOG.
+- Słownik EN (`node scripts/i18n_extract.mjs --missing`), nowy podrozdział w rozdziale o grze online w `instrukcja.pl.md` i `instrukcja.en.md`, sekcja zasad w `docs/zasady/NOTATKI_DLA_AGENTA_PLANSZOWKI.md`, CHANGELOG.
 
 **Etap 5. Sprawdzenie i wydanie**:
 - Serwer testowy (`PORT=8090`, baza tymczasowa, `ALLOWED_ORIGINS=http://localhost:5180`), dwa klienty w przeglądarce (wzór `scripts/browser/tura-online.ts`) na mapie `giant`: ruchy naraz, powrót kolejki po kontakcie, restart serwera.

@@ -65,7 +65,7 @@ export function applyMilestones(hero: HeroState | undefined, unit: BattleUnit): 
 
 export type SkillId = 'might' | 'vigor' | 'swift' | 'leader' | 'pathfinder' | 'fortune' | 'marksman' | 'tactician' | 'scout' | 'treasureHunter' | 'scholar' | BranchId | LoreId;
 
-/** Experimental magic (docs/MAGIA_ZYWIOLOW.md): Wtajemniczenie, one skill for each school; offered only with `rules.experimental` on level 5 and higher. */
+/** Experimental magic (docs/zasady/MAGIA_ZYWIOLOW.md): Wtajemniczenie, one skill for each school; offered only with `rules.experimental` on level 5 and higher. */
 export type LoreId = 'fireLore' | 'waterLore' | 'airLore' | 'earthLore';
 export const LORE_SKILLS: LoreId[] = ['fireLore', 'waterLore', 'airLore', 'earthLore'];
 const LORE_NAMES: Record<LoreId, string> = { fireLore: 'Wtajemniczenie Ognia', waterLore: 'Wtajemniczenie Wody', airLore: 'Wtajemniczenie Powietrza', earthLore: 'Wtajemniczenie Ziemi' };

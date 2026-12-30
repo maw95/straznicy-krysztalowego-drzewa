@@ -55,7 +55,7 @@ if (raw) {
   Object.assign(HERO_GUARD, o.heroGuard ?? {});
   if (o.artifact) Object.assign(ARTIFACT, o.artifact);
   Object.assign(ARENA_RULES, o.arena ?? {});
-  // Experimental magic (docs/MAGIA_ZYWIOLOW.md): "elem":{"beamDamage":1} patches ELEM, "spells":{"clearDew":{"mana":2}} a spell's mana or circle,
+  // Experimental magic (docs/zasady/MAGIA_ZYWIOLOW.md): "elem":{"beamDamage":1} patches ELEM, "spells":{"clearDew":{"mana":2}} a spell's mana or circle,
   // "elemArtifacts":{"rootStaff":{"attack":-1}} an experimental artifact, "elemSets":{"bloodOath":[{"count":2,"attack":2}]} the tiers of a set.
   Object.assign(ELEM, o.elem ?? {});
   for (const [id, patch] of Object.entries(o.spells ?? {})) Object.assign(SPELLS[id as SpellId], patch);

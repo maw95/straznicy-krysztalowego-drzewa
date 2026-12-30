@@ -1,6 +1,6 @@
 import type { FactionPack } from './types';
 
-// Rój Puszczy (docs/frakcje/swarm.md, docs/FRAKCJE_PROPOZYCJE.md section 9). Gate G1: data, pack and abilities; the numbers wait for the balance gate (G2).
+// Rój Puszczy (docs/frakcje/swarm.md, docs/archiwum/FRAKCJE_PROPOZYCJE.md section 9). Gate G1: data, pack and abilities; the numbers wait for the balance gate (G2).
 // The tavern commanders (Żuk Gwardzista, Świetlikowa Łuczniczka, Grzybowy Wróżbita) are in realm.ts, the fourth hero (Pszczoła Królowa) is `EXTRA_HEROES` in data.ts.
 export const SWARM: FactionPack = {
   id: 'swarm',

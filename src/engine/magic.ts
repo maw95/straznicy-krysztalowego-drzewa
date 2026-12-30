@@ -1,6 +1,6 @@
 // Level 5 "Królestwo" (rule `realm`): magic. Heroes have mana, learn spells in the mage tower of a settlement (building `magic`) and cast them
 // in a battle (the hero's unit, once per activation, on top of its move and attack) or on the map (in the hero's turn). Every number is provisional.
-// Spells are the same for both factions; the sage commanders are the better casters. Design: docs/ZASADY_CYFROWE.md ("Poziom 5", "Magia").
+// Spells are the same for both factions; the sage commanders are the better casters. Design: docs/zasady/ZASADY_CYFROWE.md ("Poziom 5", "Magia").
 
 import { UNITS, type TeamId } from './data';
 import { battleFx, cellsOf, checkBattleEnd, dealDamage, endActivation, feedOnLight, hpScaleOf, livingUnits, resistsStatus, scaleOf, unitAttackBase, unitDistance } from './battle';
@@ -30,7 +30,7 @@ export interface SpellDef {
   target: 'enemy' | 'ally' | 'none' | 'any' | 'self' | 'enemyHero';
   /** The element the spell belongs to (experimental magic; missing = a general spell). */
   school?: School;
-  /** Only with `rules.experimental` (docs/MAGIA_ZYWIOLOW.md). */
+  /** Only with `rules.experimental` (docs/zasady/MAGIA_ZYWIOLOW.md). */
   experimental?: true;
   /** Rule text in the board game's numbers (the screen scales "N obrażeń" and "N Ż"). */
   text: string;

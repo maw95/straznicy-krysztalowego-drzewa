@@ -6,7 +6,7 @@ złoto (ramka herbu, ciernie na rewersie, godło) zostaje złote u wszystkich. H
 
 | Frakcja (`id`) | Barwa | Hex | Skąd |
 |---|---|---|---|
-| Przymierze Świtu (`dawn`) | szmaragdowa zieleń | `#2F8F4E` | tabela w FRAKCJE_PROPOZYCJE.md |
+| Przymierze Świtu (`dawn`) | szmaragdowa zieleń | `#2F8F4E` | tabela w docs/archiwum/FRAKCJE_PROPOZYCJE.md |
 | Mroczna Horda (`horde`) | karmazyn | `#B22234` | j.w. (bordo), rozjaśnione |
 | Dzikie Stado (`herds`) | skórzany brąz | `#7A4A28` | decyzja autora 27.12 (było: ochra) |
 | Królestwo Umarłych (`undead`) | prawie czarny fiolet | `#2E1C4E` | decyzja autora 27.12; wcześniej grafit (23.12) i popielata zieleń |

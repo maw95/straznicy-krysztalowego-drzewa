@@ -1,4 +1,4 @@
-# Finale I: the Grey Summer (docs/POWIESC.md, chapter 16; docs/KAMPANIE_FINALOWE.md, section 4).
+# Finale I: the Grey Summer (docs/swiat/POWIESC.md, chapter 16; docs/swiat/KAMPANIE_FINALOWE.md, section 4).
 from finale_common import RULES, mirror, plain
 
 C = plain(dict(

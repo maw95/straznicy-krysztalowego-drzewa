@@ -1,6 +1,6 @@
 # Karta frakcji: Wolna Kompania (`free`) — G0 zatwierdzona wstępnie (20.11.2026)
 
-Stan: 20.11.2026. Autor wstępnie zatwierdził kartę (skład, dowódcy, mechanika); **liczby Ż/A/S, koszty i zdolności „N” ustali balans przy bramce G2**. Treść przeniesiona z `FRAKCJE_PROPOZYCJE.md` (sekcja 6) po uwagach autora z 19.11 i 20.11; ta karta jest teraz źródłem prawdy. Szablon: `KARTA_FRAKCJI_SZABLON.md`. Odrzucone pomysły: `ODRZUCONE_POMYSLY.md`. Bramki: G1 dane i paczka, G2 balans, G3 próbka jednostki (autor), G4 grafika, G5 instrukcja.
+Stan: 20.11.2026. Autor wstępnie zatwierdził kartę (skład, dowódcy, mechanika); **liczby Ż/A/S, koszty i zdolności „N” ustali balans przy bramce G2**. Treść przeniesiona z `docs/archiwum/FRAKCJE_PROPOZYCJE.md` (sekcja 6) po uwagach autora z 19.11 i 20.11; ta karta jest teraz źródłem prawdy. Szablon: `docs/frakcje/KARTA_FRAKCJI_SZABLON.md`. Odrzucone pomysły: `ODRZUCONE_POMYSLY.md`. Bramki: G1 dane i paczka, G2 balans, G3 próbka jednostki (autor), G4 grafika, G5 instrukcja.
 
 
 **EN:** Free Company · **Rola:** kontrola + mobilność · **DLC**
@@ -91,7 +91,7 @@ omijania strażników, zbiera skrzynie. **Nie wolno mu:** znać pułapek i mira�
 - Lista zasobów w `docs/BACKLOG.md`, sekcja 2a, po G1.
 
 ## Balans (wypełnia Claude)
-- Cel (decyzja autora 2.12.2026, zastępuje kontry z 20.11): **nie** stroimy kontr; średnia wygranych przeciw grywalnym frakcjom 47–53% na każdym poziomie złożoności, pary wychodzą, jak wyjdą (kontry mogą powstać same). Narzędzie: `scripts/sim/stroj-nowa.ts` (`SIM_TIER` dla niższych poziomów); tabela par: `docs/TABELA_FRAKCJI.md`.
+- Cel (decyzja autora 2.12.2026, zastępuje kontry z 20.11): **nie** stroimy kontr; średnia wygranych przeciw grywalnym frakcjom 47–53% na każdym poziomie złożoności, pary wychodzą, jak wyjdą (kontry mogą powstać same). Narzędzie: `scripts/sim/stroj-nowa.ts` (`SIM_TIER` dla niższych poziomów); tabela par: `docs/pomiary/TABELA_FRAKCJI.md`.
 
 ## Decyzje implementacyjne (G1, 20.11.2026)
 - **Pułapki (Sidła):** `BattleState.ground` (`GroundEffect`, `hidden: true`). Kładzie się je w `deployUnits` (pole `traps`; ile: `trapSlots`: Warsztat Sideł 1/2/2/3 wg poziomu + 2 z Iskry; nieustawione układa `autoTrapCells`) na swojej połowie (`trapZone`: poza kolumnami startowymi i środkową). Wchodzący wróg dostaje 2 obrażenia (`ABILITY.trapDamage`), pułapka znika, a piechur zatrzymuje się na pierwszej pułapce swojej drogi (lot, skok i odskok trafiają tylko w pole lądowania). Poziom III: trafiony nie rusza się w następnej aktywacji (`rootLater`). Własna pułapka nie działa na własnych.

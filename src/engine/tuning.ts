@@ -1,6 +1,6 @@
 // Digital ruleset: balance levers on top of the level presets (types.ts LEVEL_RULES), so the board game's levels stay as printed.
 // createGame applies the matching entries to the rules of the game (the setup keeps the preset: ranking and saves read it as before).
-// Tuned with `SIM_DIGITAL=1 [SIM_OBJECTIVE=control] make sim-tabele` (see docs/ZASADY_CYFROWE.md for the targets and results).
+// Tuned with `SIM_DIGITAL=1 [SIM_OBJECTIVE=control] make sim-tabele` (see docs/zasady/ZASADY_CYFROWE.md for the targets and results).
 
 import { presetLevel } from './scoring';
 import { advantageRules, HELL_TREASURES_NO_SETTLEMENTS, isDigital, type MapShape, type RulesConfig, type SetupOptions } from './types';

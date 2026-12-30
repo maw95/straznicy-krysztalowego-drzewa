@@ -1,4 +1,4 @@
-"""Shrinks a unit's finished sprite sheets in place (docs/POTOK_ANIMACJI.md, "Pamięć i płynność").
+"""Shrinks a unit's finished sprite sheets in place (docs/grafika/POTOK_ANIMACJI.md, "Pamięć i płynność").
 
 A 512 px frame sheet of a long clip is ~19 megapixels (80 MB decoded): the browser stalls for 200-400 ms on its first draw, cannot keep
 more than a couple of them decoded, and decodes them again and again. This makes every clip sheet smaller: frames are scaled by SCALE

@@ -1880,7 +1880,7 @@
       "ai": true,
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem",
       "scenario_asset": "shadowBat: stoi asset_aQPgtfKPjVtpccCKDWYA1Y48, wzbicie asset_frPJAHyPLFeuk9dTWtfRMPjV, atak asset_FX1PMFRKE8ydA4ScCFS1x3vp, smierc asset_3Vzff2n1tkgwnbT78rPpCDT8, trafienie asset_mmmH3rhvmg2aHUV5QjdLaZk3; pegasus: stoi asset_S4MbhCQnafbusi9ACXnnonEE, wzbicie asset_ex7kmJTzHDQfSJTyQikdkRJP, atak asset_xrYDaAeb9qLLRvAsEWkWVhKu, smierc asset_XpDCqeCKKAZ37hohgoviBP1x, trafienie asset_ybhS6c8gQGmCYzn1c9VJ36hR; blackDragon: stoi asset_8wuZqoizWvhDWUV2brXA5tXz, wzbicie asset_2mr9o4S1pmnmZLXiAGvH8LQa, atak asset_YrDJAYarabwyiiHCdpGLoCGB, smierc asset_DD1ZXKP6xkbmHqgYKh4cfDQP, trafienie asset_aX8vghth5bek9s6KjtPSpzxM; caveSpider atak asset_r8bokfH4BxCGoLtu9fBFwuQb; cyclops atak asset_sx9FwuVsufHGLnZrsFTGwwtm; unicornKing atak asset_4HtpUqmyepAz8mJWWzoezSH7; griffin atak asset_StbqCa6y4QGkYSBV9HcBGJFj; elfDruid: martwy asset_7jFcZbriWNUkF1cPrckNov5P, smierc asset_4Dbn9VwVR7Vh7Dvak4AkVZCL; goblinShaman: martwy asset_2XWdNoBzgJwfxfzZjk1iNJjC, smierc asset_XyQ2T8KyW4pqtuBmihw6pckC; werewolfLord: martwy asset_jtNMiJ7SGfgmbrnMv7xaGHeo, smierc asset_biQnJQZ3prYf83Fvr4HcN51u (martwy w grze = ostatnia klatka klipu śmierci)",
-      "prompt": "Pozy: 'The same <jednostka> as in the reference image ..., same painterly realistic style, same colours and same body size, but now it is NOT flying: it <sits perched on the ground like a menacing gargoyle, wings folded like a cloak | stands calmly on all four legs, wings folded | stands firmly on all four legs, wings half-closed above its back> in a strict side view facing right ... Plain solid pure blue background (#0000FF)'. Klipy: 'Side view, locked static camera. ... Plain solid blue background stays unchanged, no camera movement.' — wzbicie: 'unfolds its wings, pushes off the ground and takes off straight up ... ends hovering'; ataki: uderzenie w miejscu (bat: rears up, snaps its fangs forward; pegasus: rears up and kicks out with both front hooves; black dragon: thrusts its head forward exhaling a short stream of fire; spider: rears up, spreads its fangs and snaps forward, no jumping; cyclops: heaves up a huge round grey boulder above its head and hurls it to the right; unicorn: rears up and jabs its horn forward and down, stamping; griffin: reaches both front legs sharply forward in a sweeping motion). Pełne brzmienie i lekcje: docs/PRZEPIS_JEDNOSTKI.md."
+      "prompt": "Pozy: 'The same <jednostka> as in the reference image ..., same painterly realistic style, same colours and same body size, but now it is NOT flying: it <sits perched on the ground like a menacing gargoyle, wings folded like a cloak | stands calmly on all four legs, wings folded | stands firmly on all four legs, wings half-closed above its back> in a strict side view facing right ... Plain solid pure blue background (#0000FF)'. Klipy: 'Side view, locked static camera. ... Plain solid blue background stays unchanged, no camera movement.' — wzbicie: 'unfolds its wings, pushes off the ground and takes off straight up ... ends hovering'; ataki: uderzenie w miejscu (bat: rears up, snaps its fangs forward; pegasus: rears up and kicks out with both front hooves; black dragon: thrusts its head forward exhaling a short stream of fire; spider: rears up, spreads its fangs and snaps forward, no jumping; cyclops: heaves up a huge round grey boulder above its head and hurls it to the right; unicorn: rears up and jabs its horn forward and down, stamping; griffin: reaches both front legs sharply forward in a sweeping motion). Pełne brzmienie i lekcje: docs/grafika/PRZEPIS_JEDNOSTKI.md."
     },
     {
       "id": "cards/treasures/cyfrowe",
@@ -2040,7 +2040,7 @@
         "trafienie": "asset_7fShCKLgiHKEUGBXR7tT3juG",
         "smierc": "asset_GAFNEWhqx4UutXCzutUdgqTf"
       },
-      "opis": "Potok jak w docs/POTOK_ANIMACJI.md: niebieskie tło #0000FF, wycięcie chromakey, pack_unit.py (512 px) i shrink_unit.py. Obrazy źródłowe: docs/grafika/jednostki/kruszyniec",
+      "opis": "Potok jak w docs/grafika/POTOK_ANIMACJI.md: niebieskie tło #0000FF, wycięcie chromakey, pack_unit.py (512 px) i shrink_unit.py. Obrazy źródłowe: docs/grafika/jednostki/kruszyniec",
       "narzedzie": "Scenario (plan płatny)",
       "data": "2026-11-11",
       "ai": true,
@@ -2067,7 +2067,7 @@
         "trafienie": "asset_VmV5Nc4YFaBFQBRZ3Ce1EcSw",
         "smierc": "asset_ZtbCcJXYteXKCwwudHrn8MUY"
       },
-      "opis": "Potok jak w docs/POTOK_ANIMACJI.md: niebieskie tło #0000FF, wycięcie chromakey, pack_unit.py (512 px) i shrink_unit.py. Obrazy źródłowe: docs/grafika/jednostki/podkopnik",
+      "opis": "Potok jak w docs/grafika/POTOK_ANIMACJI.md: niebieskie tło #0000FF, wycięcie chromakey, pack_unit.py (512 px) i shrink_unit.py. Obrazy źródłowe: docs/grafika/jednostki/podkopnik",
       "narzedzie": "Scenario (plan płatny)",
       "data": "2026-11-11",
       "ai": true,
@@ -2094,7 +2094,7 @@
         "trafienie": "asset_DwSgJaQRjxwFpC4YSeZTyf6p",
         "smierc": "asset_nqZD2M6wvKa6wctzzWT5ozwS"
       },
-      "opis": "Potok jak w docs/POTOK_ANIMACJI.md: niebieskie tło #0000FF, wycięcie chromakey, pack_unit.py (512 px) i shrink_unit.py. Obrazy źródłowe: docs/grafika/jednostki/orzel_skalny",
+      "opis": "Potok jak w docs/grafika/POTOK_ANIMACJI.md: niebieskie tło #0000FF, wycięcie chromakey, pack_unit.py (512 px) i shrink_unit.py. Obrazy źródłowe: docs/grafika/jednostki/orzel_skalny",
       "narzedzie": "Scenario (plan płatny)",
       "data": "2026-11-11",
       "ai": true,
@@ -2121,7 +2121,7 @@
         "trafienie": "asset_JfHaRKbGWHNDhCMiSrF7zJxZ",
         "smierc": "asset_E17LjQzgqP3buur6Ywp2zrhw"
       },
-      "opis": "Potok jak w docs/POTOK_ANIMACJI.md: niebieskie tło #0000FF, wycięcie chromakey, pack_unit.py (512 px) i shrink_unit.py. Obrazy źródłowe: docs/grafika/jednostki/harpia",
+      "opis": "Potok jak w docs/grafika/POTOK_ANIMACJI.md: niebieskie tło #0000FF, wycięcie chromakey, pack_unit.py (512 px) i shrink_unit.py. Obrazy źródłowe: docs/grafika/jednostki/harpia",
       "narzedzie": "Scenario (plan płatny)",
       "data": "2026-11-11",
       "ai": true,
@@ -2148,7 +2148,7 @@
         "trafienie": "asset_hsz3L7opng6x3oYtAneKriJd",
         "smierc": "asset_eokEbkJPyRphVhHk6Je2cfyo"
       },
-      "opis": "Potok jak w docs/POTOK_ANIMACJI.md: niebieskie tło #0000FF, wycięcie chromakey, pack_unit.py (512 px) i shrink_unit.py. Obrazy źródłowe: docs/grafika/jednostki/szczypiec",
+      "opis": "Potok jak w docs/grafika/POTOK_ANIMACJI.md: niebieskie tło #0000FF, wycięcie chromakey, pack_unit.py (512 px) i shrink_unit.py. Obrazy źródłowe: docs/grafika/jednostki/szczypiec",
       "narzedzie": "Scenario (plan płatny)",
       "data": "2026-11-11",
       "ai": true,
@@ -2175,7 +2175,7 @@
         "trafienie": "asset_cb5QxaNXbMaLdJrQGfu2REZX",
         "smierc": "asset_D6b6hi88ATFY8L4QP8i91rLM"
       },
-      "opis": "Potok jak w docs/POTOK_ANIMACJI.md: niebieskie tło #0000FF, wycięcie chromakey, pack_unit.py (512 px) i shrink_unit.py. Obrazy źródłowe: docs/grafika/jednostki/bagienny_pelzacz",
+      "opis": "Potok jak w docs/grafika/POTOK_ANIMACJI.md: niebieskie tło #0000FF, wycięcie chromakey, pack_unit.py (512 px) i shrink_unit.py. Obrazy źródłowe: docs/grafika/jednostki/bagienny_pelzacz",
       "narzedzie": "Scenario (plan płatny)",
       "data": "2026-11-11",
       "ai": true,
@@ -2202,7 +2202,7 @@
         "trafienie": "asset_C99s2d5PaBg34AELQGko5jjN",
         "smierc": "asset_PY3TBKJtQpSm55G9fAgr28Ls"
       },
-      "opis": "Potok jak w docs/POTOK_ANIMACJI.md: niebieskie tło #0000FF, wycięcie chromakey, pack_unit.py (512 px) i shrink_unit.py. Obrazy źródłowe: docs/grafika/jednostki/kamienny_golem",
+      "opis": "Potok jak w docs/grafika/POTOK_ANIMACJI.md: niebieskie tło #0000FF, wycięcie chromakey, pack_unit.py (512 px) i shrink_unit.py. Obrazy źródłowe: docs/grafika/jednostki/kamienny_golem",
       "narzedzie": "Scenario (plan płatny)",
       "data": "2026-11-11",
       "ai": true,
@@ -2229,7 +2229,7 @@
         "trafienie": "asset_x7pBNYMTNVz92FfLBpTTT9hM",
         "smierc": "asset_4v1o3jkRiPk6qPCANinkGyfP"
       },
-      "opis": "Potok jak w docs/POTOK_ANIMACJI.md: niebieskie tło #0000FF, wycięcie chromakey, pack_unit.py (512 px) i shrink_unit.py. Obrazy źródłowe: docs/grafika/jednostki/krol_burzy",
+      "opis": "Potok jak w docs/grafika/POTOK_ANIMACJI.md: niebieskie tło #0000FF, wycięcie chromakey, pack_unit.py (512 px) i shrink_unit.py. Obrazy źródłowe: docs/grafika/jednostki/krol_burzy",
       "narzedzie": "Scenario (plan płatny)",
       "data": "2026-11-11",
       "ai": true,
@@ -2254,7 +2254,7 @@
         "trafienie": "asset_TGCcbpDxmkXa2M6ykf5jM1U2",
         "smierc": "asset_WyAFjgXuEwJGGncQb5rrcWFZ"
       },
-      "opis": "Potok jak w docs/POTOK_ANIMACJI.md: niebieskie tło #0000FF, wycięcie chromakey, pack_unit.py (512 px) i shrink_unit.py. Obrazy źródłowe: docs/grafika/jednostki/kraken",
+      "opis": "Potok jak w docs/grafika/POTOK_ANIMACJI.md: niebieskie tło #0000FF, wycięcie chromakey, pack_unit.py (512 px) i shrink_unit.py. Obrazy źródłowe: docs/grafika/jednostki/kraken",
       "narzedzie": "Scenario (plan płatny)",
       "data": "2026-11-11",
       "ai": true,
@@ -2279,7 +2279,7 @@
         "trafienie": "asset_kQcswCtKYjDAJWWGU2X56NPj",
         "smierc": "asset_wk1AMFASEHvY78ndZb3MTeX3"
       },
-      "opis": "Potok jak w docs/POTOK_ANIMACJI.md; obrazy źródłowe w docs/grafika/jednostki/macka_krakena",
+      "opis": "Potok jak w docs/grafika/POTOK_ANIMACJI.md; obrazy źródłowe w docs/grafika/jednostki/macka_krakena",
       "narzedzie": "Scenario (plan płatny)",
       "data": "2026-11-11",
       "ai": true,
@@ -3282,7 +3282,7 @@
         "public/assets/jednostki/herszt_minotaurow/"
       ],
       "typ": "obrazy i animacje 2D ośmiu pomocników poziomu 3",
-      "opis": "Arkusze klatek (WebP, zmniejszone shrink_unit.py 0.75/2): stoi, martwy, chod, atak, smierc, trafienie według docs/PRZEPIS_JEDNOSTKI.md. Bez klipu śmierci: Herszt Minotaurów; bez klipu trafienia: Centaur, Piekielny Ogar, Salamandra Popiołu (kod używa drgnięcia). Prompty i ID zasobów Scenario: .tmp/zrodla/<id>/manifest.json (poza gitem).",
+      "opis": "Arkusze klatek (WebP, zmniejszone shrink_unit.py 0.75/2): stoi, martwy, chod, atak, smierc, trafienie według docs/grafika/PRZEPIS_JEDNOSTKI.md. Bez klipu śmierci: Herszt Minotaurów; bez klipu trafienia: Centaur, Piekielny Ogar, Salamandra Popiołu (kod używa drgnięcia). Prompty i ID zasobów Scenario: .tmp/zrodla/<id>/manifest.json (poza gitem).",
       "narzedzie": "Scenario (plan płatny)",
       "model": "GPT Image 2.5 Flare (obrazy), P-Video 2 (klipy 720p)",
       "data": "2026-11-13",
@@ -4207,7 +4207,7 @@
         "smierc": "asset_RKwrDuhYtM1BBLkPjeyXgwm9"
       },
       "model": "GPT Image 2.5 Flare (stoi high, martwy medium) + P-Video 2",
-      "uwagi": "potok: docs/PRZEPIS_JEDNOSTKI.md; zastępuje statyczną figurkę z 15.11; dźwięki ataku i śmierci osobno",
+      "uwagi": "potok: docs/grafika/PRZEPIS_JEDNOSTKI.md; zastępuje statyczną figurkę z 15.11; dźwięki ataku i śmierci osobno",
       "narzedzie": "Scenario (plan płatny)",
       "data": "2026-11-16",
       "ai": true,
@@ -4251,7 +4251,7 @@
         "smierc": "asset_xhjN87sxn9epxyzYDmaJk3d3"
       },
       "model": "GPT Image 2.5 Flare + P-Video 2",
-      "uwagi": "Strzala w klipie widoczna jako mala kreska (kod moze rysowac wlasna). Trafienie: srodkowe klatki rozmyte (ruch). Smierc konczy sie jak martwy (lezy na boku, glowa w prawo). Postac nieco wysoka w kadrze (ok. 55% wysokosci). Zastępuje statyczną figurkę z 15.11; potok: docs/PRZEPIS_JEDNOSTKI.md.",
+      "uwagi": "Strzala w klipie widoczna jako mala kreska (kod moze rysowac wlasna). Trafienie: srodkowe klatki rozmyte (ruch). Smierc konczy sie jak martwy (lezy na boku, glowa w prawo). Postac nieco wysoka w kadrze (ok. 55% wysokosci). Zastępuje statyczną figurkę z 15.11; potok: docs/grafika/PRZEPIS_JEDNOSTKI.md.",
       "narzedzie": "Scenario (plan płatny)",
       "data": "2026-11-16",
       "ai": true,
@@ -4274,7 +4274,7 @@
         "smierc": "asset_urKXNRYqj5QKCEqofRxrVtMK"
       },
       "model": "GPT Image 2.5 Flare + P-Video 2",
-      "uwagi": "Atak: laska unosi sie w gore (bardziej w gore niz w prawo), blask ma niebieskawa poswiate i jest przyciety przy gornej krawedzi kadru; kod moze dolozyc wlasny blysk. Martwy obejrzany tylko w klatkach konca klipu smierci (OK). Zastępuje statyczną figurkę z 15.11; potok: docs/PRZEPIS_JEDNOSTKI.md.",
+      "uwagi": "Atak: laska unosi sie w gore (bardziej w gore niz w prawo), blask ma niebieskawa poswiate i jest przyciety przy gornej krawedzi kadru; kod moze dolozyc wlasny blysk. Martwy obejrzany tylko w klatkach konca klipu smierci (OK). Zastępuje statyczną figurkę z 15.11; potok: docs/grafika/PRZEPIS_JEDNOSTKI.md.",
       "narzedzie": "Scenario (plan płatny)",
       "data": "2026-11-16",
       "ai": true,
@@ -4297,7 +4297,7 @@
         "smierc": "asset_wUSYWu6k1sg4j9gYwmRXbAjs"
       },
       "model": "GPT Image 2.5 Flare + P-Video 2",
-      "uwagi": "Atak: bolt not in clip, a white muzzle flash appears (code should draw the bolt). Trafienie ends with the crossbow slightly lowered, not exactly as stoi. Atak first try blocked (15 CU lost). Zastępuje statyczną figurkę z 15.11; potok: docs/PRZEPIS_JEDNOSTKI.md.",
+      "uwagi": "Atak: bolt not in clip, a white muzzle flash appears (code should draw the bolt). Trafienie ends with the crossbow slightly lowered, not exactly as stoi. Atak first try blocked (15 CU lost). Zastępuje statyczną figurkę z 15.11; potok: docs/grafika/PRZEPIS_JEDNOSTKI.md.",
       "narzedzie": "Scenario (plan płatny)",
       "data": "2026-11-16",
       "ai": true,
@@ -4320,7 +4320,7 @@
         "smierc": "asset_QqLtYU2gPknYnpp2t7quS1F3"
       },
       "model": "GPT Image 2.5 Flare + P-Video 2",
-      "uwagi": "Figure is tall (staff reaches ~8% from top, robe hem reaches ~91% of height, feet slightly below 84% line). Atak: the staff is swung wide and flies near-horizontal, glow is purple/blue-ish flash with ring, not a dark flash; the staff in the swing is blurry. Smierc: staff lands in front, slightly lower than martwy pose. Zastępuje statyczną figurkę z 15.11; potok: docs/PRZEPIS_JEDNOSTKI.md.",
+      "uwagi": "Figure is tall (staff reaches ~8% from top, robe hem reaches ~91% of height, feet slightly below 84% line). Atak: the staff is swung wide and flies near-horizontal, glow is purple/blue-ish flash with ring, not a dark flash; the staff in the swing is blurry. Smierc: staff lands in front, slightly lower than martwy pose. Zastępuje statyczną figurkę z 15.11; potok: docs/grafika/PRZEPIS_JEDNOSTKI.md.",
       "narzedzie": "Scenario (plan płatny)",
       "data": "2026-11-16",
       "ai": true,
@@ -4564,7 +4564,7 @@
         "smierc": "asset_BbzXa3vEVXqp2aj1wcHFraMD"
       },
       "model": "GPT Image 2.5 Flare + P-Video 2",
-      "uwagi": "Stoi is a 3/4-ish side view facing right (not strict profile). Martwy is a long low shape; smierc ends matching it. Slight purple fringe on spikes from chroma key. Body 44% of frame width. Static backup in .tmp/behemot_zaglady_static_backup. Concurrency limit 429 hit once (free). Zastępuje statyczną figurkę z 15.11; potok: docs/PRZEPIS_JEDNOSTKI.md.",
+      "uwagi": "Stoi is a 3/4-ish side view facing right (not strict profile). Martwy is a long low shape; smierc ends matching it. Slight purple fringe on spikes from chroma key. Body 44% of frame width. Static backup in .tmp/behemot_zaglady_static_backup. Concurrency limit 429 hit once (free). Zastępuje statyczną figurkę z 15.11; potok: docs/grafika/PRZEPIS_JEDNOSTKI.md.",
       "narzedzie": "Scenario (plan płatny)",
       "data": "2026-11-16",
       "ai": true,
@@ -4591,7 +4591,7 @@
         "odrodzenie": "asset_6TyH6RLZmPstuguDN6RDRrZk"
       },
       "model": "GPT Image 2.5 Flare + P-Video 2",
-      "uwagi": "Trafienie (17.11, 10 CU): image i lastFrameImage = stoi, \"Side view, locked static camera. The phoenix standing on the ground is startled: it flinches and rocks backwards a little with its wings staying folded against its body, then steadies itself and stands as before, upright, still facing right. The feet stay on the same spot. Plain solid blue background stays unchanged, no camera movement.\" (2 s); pierwszy klip trafienia odrzucony (ptak konczyl w innej pozie), plik w .tmp/zrodla/_odrzucone_feniks. Odrodzenie: fioletowa obwodka (chromakey) na jasnym blasku w srodkowych klatkach. Szerokosc ciala 56% kadru (skrzydla). Atak: dziob+skrzydlo, w miejscu. Backup statyki w .tmp/feniks_switu_static_backup. Zastępuje statyczną figurkę z 15.11; potok: docs/PRZEPIS_JEDNOSTKI.md.",
+      "uwagi": "Trafienie (17.11, 10 CU): image i lastFrameImage = stoi, \"Side view, locked static camera. The phoenix standing on the ground is startled: it flinches and rocks backwards a little with its wings staying folded against its body, then steadies itself and stands as before, upright, still facing right. The feet stay on the same spot. Plain solid blue background stays unchanged, no camera movement.\" (2 s); pierwszy klip trafienia odrzucony (ptak konczyl w innej pozie), plik w .tmp/zrodla/_odrzucone_feniks. Odrodzenie: fioletowa obwodka (chromakey) na jasnym blasku w srodkowych klatkach. Szerokosc ciala 56% kadru (skrzydla). Atak: dziob+skrzydlo, w miejscu. Backup statyki w .tmp/feniks_switu_static_backup. Zastępuje statyczną figurkę z 15.11; potok: docs/grafika/PRZEPIS_JEDNOSTKI.md.",
       "narzedzie": "Scenario (plan płatny)",
       "data": "2026-11-16",
       "ai": true,
@@ -4615,7 +4615,7 @@
         "smierc": "asset_mJxPWbU1ppSscTofwN98oSAe"
       },
       "model": "GPT Image 2.5 Flare + P-Video 2",
-      "uwagi": "Smierc bez klatki koncowej (z klatka koncowa zablokowal filtr, 15 CU); martwy.webp = ostatnia klatka klipu smierc. Atak: proca rozkrecana nad glowa, wyrzut w prawo (kamien maly, w klipie malo widoczny). Dodatkowo jedna blokada filtra (smierc z lastFrameImage). Zastępuje statyczną figurkę z 15.11; potok: docs/PRZEPIS_JEDNOSTKI.md.",
+      "uwagi": "Smierc bez klatki koncowej (z klatka koncowa zablokowal filtr, 15 CU); martwy.webp = ostatnia klatka klipu smierc. Atak: proca rozkrecana nad glowa, wyrzut w prawo (kamien maly, w klipie malo widoczny). Dodatkowo jedna blokada filtra (smierc z lastFrameImage). Zastępuje statyczną figurkę z 15.11; potok: docs/grafika/PRZEPIS_JEDNOSTKI.md.",
       "narzedzie": "Scenario (plan płatny)",
       "data": "2026-11-16",
       "ai": true,
@@ -4638,7 +4638,7 @@
         "atak": "asset_Szc46C2TcjZc2yu8cXTqwK3L"
       },
       "model": "GPT Image 2.5 Flare + P-Video 2",
-      "uwagi": "Atak (17.11 po 2 blokadach filtra z maczuga, 15 CU): prompt bez broni \"Side view, locked static camera. The troll leans forward and pushes his weight to the right in a lunge, one arm reaching sharply forward in a sweeping motion with a loud roar, then returns to his standing pose, still facing right. The feet stay on the same spot. Plain solid blue background stays unchanged, no camera movement.\" (3 s, 720p, 24 fps). Smierc: w srodku klipu dziwna poza w skoku z zolta plamka (kolczyk), koniec zgodny z martwy. Trafienie konczy sie z maczuga lekko odchylona od ramienia. Zastępuje statyczną figurkę z 15.11; potok: docs/PRZEPIS_JEDNOSTKI.md.",
+      "uwagi": "Atak (17.11 po 2 blokadach filtra z maczuga, 15 CU): prompt bez broni \"Side view, locked static camera. The troll leans forward and pushes his weight to the right in a lunge, one arm reaching sharply forward in a sweeping motion with a loud roar, then returns to his standing pose, still facing right. The feet stay on the same spot. Plain solid blue background stays unchanged, no camera movement.\" (3 s, 720p, 24 fps). Smierc: w srodku klipu dziwna poza w skoku z zolta plamka (kolczyk), koniec zgodny z martwy. Trafienie konczy sie z maczuga lekko odchylona od ramienia. Zastępuje statyczną figurkę z 15.11; potok: docs/grafika/PRZEPIS_JEDNOSTKI.md.",
       "narzedzie": "Scenario (plan płatny)",
       "data": "2026-11-16",
       "ai": true,
@@ -4663,7 +4663,7 @@
         "smierc": "asset_ho5M6euRLZ8DneTLQYafybcZ"
       },
       "model": "GPT Image 2.5 Flare + P-Video 2",
-      "uwagi": "Pierwsze podejscie do smierci: blad wewnetrzny (15 CU), drugie udane. Wzbicie ma jedna rozmyta klatke w srodku. Atak: machniecie skrzydlem w miejscu. Zastępuje statyczną figurkę z 15.11; potok: docs/PRZEPIS_JEDNOSTKI.md.",
+      "uwagi": "Pierwsze podejscie do smierci: blad wewnetrzny (15 CU), drugie udane. Wzbicie ma jedna rozmyta klatke w srodku. Atak: machniecie skrzydlem w miejscu. Zastępuje statyczną figurkę z 15.11; potok: docs/grafika/PRZEPIS_JEDNOSTKI.md.",
       "narzedzie": "Scenario (plan płatny)",
       "data": "2026-11-16",
       "ai": true,
@@ -4688,7 +4688,7 @@
         "smierc": "asset_vPdVvMnrXo8cN6aG2Nv7HaFW"
       },
       "model": "GPT Image 2.5 Flare + P-Video 2",
-      "uwagi": "Pierwsze podejscie do smierci: blad wewnetrzny (15 CU). martwy zajmuje prawie cala szerokosc kadru (ryzyko uciecia przy krawedziach). Trafienie ma w srodku furkot skrzydel. Zastępuje statyczną figurkę z 15.11; potok: docs/PRZEPIS_JEDNOSTKI.md.",
+      "uwagi": "Pierwsze podejscie do smierci: blad wewnetrzny (15 CU). martwy zajmuje prawie cala szerokosc kadru (ryzyko uciecia przy krawedziach). Trafienie ma w srodku furkot skrzydel. Zastępuje statyczną figurkę z 15.11; potok: docs/grafika/PRZEPIS_JEDNOSTKI.md.",
       "narzedzie": "Scenario (plan płatny)",
       "data": "2026-11-16",
       "ai": true,
@@ -4711,7 +4711,7 @@
         "portret": "asset_yP8uu9NP1EAiuQBNCfiZHb16"
       },
       "model": "GPT Image 2.5 Flare + P-Video 2",
-      "uwagi": "Chod bardziej klus, pod koniec lekko dryfuje w prawo; w skoku ataku klatki posrednie rozmyte/kolorowe artefakty na lapach (krotko). Reszta czysta, bez niebieskiej obwodki. Zastępuje statyczną figurkę z 15.11; potok: docs/PRZEPIS_JEDNOSTKI.md.",
+      "uwagi": "Chod bardziej klus, pod koniec lekko dryfuje w prawo; w skoku ataku klatki posrednie rozmyte/kolorowe artefakty na lapach (krotko). Reszta czysta, bez niebieskiej obwodki. Zastępuje statyczną figurkę z 15.11; potok: docs/grafika/PRZEPIS_JEDNOSTKI.md.",
       "narzedzie": "Scenario (plan płatny)",
       "data": "2026-11-16",
       "ai": true,
@@ -4735,7 +4735,7 @@
         "portret": "asset_zSRDeq9c7tkXH3BHzrYTvdr1"
       },
       "model": "GPT Image 2.5 Flare + P-Video 2",
-      "uwagi": "Trafienie (17.11, 10 CU): image i lastFrameImage = stoi, prompt \"Side view, locked static camera. The dryad woman is startled: she flinches and rocks backwards a little while still holding her wooden bow firmly in her hand, then steadies herself and stands as before, still facing right. The feet stay on the same spot. Plain solid blue background stays unchanged, no camera movement.\" (2 s); konczy sie z lukiem w rece, jedna rozmyta klatka w srodku. Pierwsze trafienie (odrzucone) konczylo sie bez luku. Postac wysoka (ok. 85% kadru). Atak (naciag i strzal) wyszedl dobrze, strzala znika w kadrze. Smierc: w polowie klipu klatki z klekaniem, koniec zgodny z martwy. Zastępuje statyczną figurkę z 15.11; potok: docs/PRZEPIS_JEDNOSTKI.md.",
+      "uwagi": "Trafienie (17.11, 10 CU): image i lastFrameImage = stoi, prompt \"Side view, locked static camera. The dryad woman is startled: she flinches and rocks backwards a little while still holding her wooden bow firmly in her hand, then steadies herself and stands as before, still facing right. The feet stay on the same spot. Plain solid blue background stays unchanged, no camera movement.\" (2 s); konczy sie z lukiem w rece, jedna rozmyta klatka w srodku. Pierwsze trafienie (odrzucone) konczylo sie bez luku. Postac wysoka (ok. 85% kadru). Atak (naciag i strzal) wyszedl dobrze, strzala znika w kadrze. Smierc: w polowie klipu klatki z klekaniem, koniec zgodny z martwy. Zastępuje statyczną figurkę z 15.11; potok: docs/grafika/PRZEPIS_JEDNOSTKI.md.",
       "narzedzie": "Scenario (plan płatny)",
       "data": "2026-11-16",
       "ai": true,
@@ -4758,7 +4758,7 @@
         "portret": "asset_9n3zna8shDeF22uXBGu6uJ6U"
       },
       "model": "GPT Image 2.5 Flare + P-Video 2",
-      "uwagi": "Poroze w ruchu ataku lekko rozmyte (kwiaty), reszta czysta. Atak pochyla glowe w miejscu, bez biegu. Trafienie konczy sie z lekko przechylona glowa. Zastępuje statyczną figurkę z 15.11; potok: docs/PRZEPIS_JEDNOSTKI.md.",
+      "uwagi": "Poroze w ruchu ataku lekko rozmyte (kwiaty), reszta czysta. Atak pochyla glowe w miejscu, bez biegu. Trafienie konczy sie z lekko przechylona glowa. Zastępuje statyczną figurkę z 15.11; potok: docs/grafika/PRZEPIS_JEDNOSTKI.md.",
       "narzedzie": "Scenario (plan płatny)",
       "data": "2026-11-16",
       "ai": true,
@@ -4783,7 +4783,7 @@
         "portret": "asset_KNq5w8rCvsjkPk8FGag2ghUQ"
       },
       "model": "GPT Image 2.5 Flare + P-Video 2",
-      "uwagi": "Wydano 108 CU z 130 (z tego 15 CU na nieudany klip lot). Martwy: sowa lezy z glowa zwrocona bokiem do widza (nietypowo, ale czytelnie). Atak i trafienie maja klatki posrednie z rozmytymi skrzydlami. Lot: pierwsza klatka to skrzydla wysoko, petla dziala; wzbicie konczy sie jak lot. Zastępuje statyczną figurkę z 15.11; potok: docs/PRZEPIS_JEDNOSTKI.md.",
+      "uwagi": "Wydano 108 CU z 130 (z tego 15 CU na nieudany klip lot). Martwy: sowa lezy z glowa zwrocona bokiem do widza (nietypowo, ale czytelnie). Atak i trafienie maja klatki posrednie z rozmytymi skrzydlami. Lot: pierwsza klatka to skrzydla wysoko, petla dziala; wzbicie konczy sie jak lot. Zastępuje statyczną figurkę z 15.11; potok: docs/grafika/PRZEPIS_JEDNOSTKI.md.",
       "narzedzie": "Scenario (plan płatny)",
       "data": "2026-11-16",
       "ai": true,
@@ -7008,7 +7008,7 @@
         "smierc": "asset_rD8bHui9KmGN9zUtWTvhLTDm",
         "siedlisko": "asset_birUs1BwodWAAECea2yiKHqr"
       },
-      "prompt": "Karta: A drum elephant: a huge African savanna elephant with smooth bare grey wrinkled skin, NO fur and NO hair at all, large fan-shaped ears, a long trunk, long ivory tusks, ochre-red tribal war paint stripes, carrying a great round war drum painted with red symbols, a small satyr drummer behind the drum, red cloth ribbons and bone charms (reszta jak w herds/karty-i-portrety). Figurka: szablon z docs/PRZEPIS_JEDNOSTKI.md z kartą jako odniesieniem.",
+      "prompt": "Karta: A drum elephant: a huge African savanna elephant with smooth bare grey wrinkled skin, NO fur and NO hair at all, large fan-shaped ears, a long trunk, long ivory tusks, ochre-red tribal war paint stripes, carrying a great round war drum painted with red symbols, a small satyr drummer behind the drum, red cloth ribbons and bone charms (reszta jak w herds/karty-i-portrety). Figurka: szablon z docs/grafika/PRZEPIS_JEDNOSTKI.md z kartą jako odniesieniem.",
       "narzedzie": "Scenario (plan płatny) + skrypty Pillow/ffmpeg",
       "model": "GPT Image 2.5 Flare (obrazy), P-Video 2 (klipy 720p, 24 fps)",
       "data": "2026-11-23",
@@ -12564,7 +12564,7 @@
       "typ": "sprite'y i animacje (chód/lot, atak, śmierć) 19 postaci frakcji umarli; trafienie rysowane w kodzie",
       "narzedzie": "Scenario + scripts/animacje/pack_unit.py + shrink_unit.py",
       "model": "model_openai-gpt-image-2-5-flare (obraz bazowy z karty) + model_pruna-p-video-2 (draft)",
-      "prompt": "per unit in .tmp/zrodla/<id>/prompts.txt (not in the repo); recipe: docs/PRZEPIS_JEDNOSTKI.md",
+      "prompt": "per unit in .tmp/zrodla/<id>/prompts.txt (not in the repo); recipe: docs/grafika/PRZEPIS_JEDNOSTKI.md",
       "scenario_asset": {
         "barrowKing": "stoi asset_msYEh8Szk39ENiN7GfFYcWtE, chod asset_nPYEaEu4q9BAqFtqDxmV9aj4, atak asset_ppG7QDHMDqHzUfebGMAFtmXb, smierc asset_9Fi6jPfQQ9wcoXjyKQ9FcREL",
         "lanternWraith": "stoi asset_6P4XtBTUHwQKDqUYeKseWtY1, lot asset_DsR7kyXZmwryefjgakmrhMA7, atak asset_XQNerPYDijvv2QQN2SN47HgD, smierc asset_gRM9Yajs3vf1qoNqBTdTS9v1",
@@ -12616,7 +12616,7 @@
       "typ": "sprite'y i animacje (chód/lot, atak, śmierć) 19 postaci frakcji szron; trafienie rysowane w kodzie",
       "narzedzie": "Scenario + scripts/animacje/pack_unit.py + shrink_unit.py",
       "model": "model_openai-gpt-image-2-5-flare (obraz bazowy z karty) + model_pruna-p-video-2 (draft)",
-      "prompt": "per unit in .tmp/zrodla/<id>/prompts.txt (not in the repo); recipe: docs/PRZEPIS_JEDNOSTKI.md",
+      "prompt": "per unit in .tmp/zrodla/<id>/prompts.txt (not in the repo); recipe: docs/grafika/PRZEPIS_JEDNOSTKI.md",
       "scenario_asset": {
         "marzanna": "stoi asset_u9DczYCJVZMucvCe7cJedbty, chod asset_PTg8DRX5GoPA4MDJGc2HFbZC, atak asset_UGWt3FEeNvmtBLEMWpe4wihb, smierc asset_FRKesYet6HX2SPHiriqC1GeT",
         "frostJarl": "stoi asset_m7AGaG7vDu34nJ9v7D6532fB, chod asset_g4BNYqHvXSqH2MGkaBDbga99, atak pose asset_pxfWUvoQmrJotU57dYuvPDsN / clip asset_H817iyngbigJqQebmhdoFzCs (rejected full clips asset_86Ecidg15jRLswujjqLFgwnz, asset_fJ6k4ZQLoraWq6etjmZSiPWb), smierc asset_pPPYoW7g1SmPEDxLuF1rnNWN",
@@ -12668,7 +12668,7 @@
       "typ": "sprite'y i animacje (chód/lot, atak, śmierć) 19 postaci frakcji cesarstwo; trafienie rysowane w kodzie",
       "narzedzie": "Scenario + scripts/animacje/pack_unit.py + shrink_unit.py",
       "model": "model_openai-gpt-image-2-5-flare (obraz bazowy z karty) + model_pruna-p-video-2 (draft)",
-      "prompt": "per unit in .tmp/zrodla/<id>/prompts.txt (not in the repo); recipe: docs/PRZEPIS_JEDNOSTKI.md",
+      "prompt": "per unit in .tmp/zrodla/<id>/prompts.txt (not in the repo); recipe: docs/grafika/PRZEPIS_JEDNOSTKI.md",
       "scenario_asset": {
         "djinnVizier": "stoi asset_rGY87wqPHnYtrjaoFrG5WVLM, lot asset_T25SexdEcGPmXeH2Fm8hCmvp, atak asset_smGDAuUAYid8UW84GJoqgyYw, smierc asset_tECdMwwfZCc8XBUKMcSVLbvf",
         "sphinxWarden": "stoi asset_hiQxh5XwF3E8gnouZN8R4b4o, chod asset_jhKrRPZTDQqo441eqkJjkXL2, atak asset_dKuhZFNk1FwwC2MdCTQCeMYA, smierc asset_EwjbmU32N98nJkiUSmW9ggJz",
@@ -12720,7 +12720,7 @@
       "typ": "sprite'y i animacje (chód/lot, atak, śmierć) 19 postaci frakcji roj; trafienie rysowane w kodzie",
       "narzedzie": "Scenario + scripts/animacje/pack_unit.py + shrink_unit.py",
       "model": "model_openai-gpt-image-2-5-flare (obraz bazowy z karty) + model_pruna-p-video-2 (draft)",
-      "prompt": "per unit in .tmp/zrodla/<id>/prompts.txt (not in the repo); recipe: docs/PRZEPIS_JEDNOSTKI.md",
+      "prompt": "per unit in .tmp/zrodla/<id>/prompts.txt (not in the repo); recipe: docs/grafika/PRZEPIS_JEDNOSTKI.md",
       "scenario_asset": {
         "mantisQueen": "stoi asset_QD2kwaKZX63sxZwrNKizbrGs, chod asset_njrVCddvvtnKfu3nsUGyMcPa, atak asset_b6PVDzkxAsV3NsNs5fYouxfb, smierc asset_WBEUCckHSTDLhi8PGSTn7Bay",
         "elderMycelium": "stoi asset_cJveJpYk7VjEfVWFqxmbaSNy, chod asset_tdKe41dSqeQV3C2Zm4RHiFUy, atak asset_99y24kqACuWUD54krsfzZYtC (v1 rejected asset_Vn8a3QDPhcVcQdrSbQUHzWqx), smierc asset_cHrJXk3LhRa8ADArP9WLKvAn",
@@ -13262,7 +13262,7 @@
       "typ": "grafika karty Motyla Korzennego (forma po przepoczwarzeniu Gąsienicy Korzennej, frakcja swarm) oraz sprite'y i animacje (lot, atak, śmierć); trafienie rysowane w kodzie",
       "narzedzie": "Scenario + scripts/animacje/pack_unit.py + shrink_unit.py",
       "model": "model_openai-gpt-image-2-5-flare (karta z karty Gąsienicy, obraz bazowy z nowej karty) + model_pruna-p-video-2 (draft)",
-      "prompt": "w .tmp/zrodla/rootButterfly/prompts.txt (nie w repo); przepis: docs/PRZEPIS_JEDNOSTKI.md",
+      "prompt": "w .tmp/zrodla/rootButterfly/prompts.txt (nie w repo); przepis: docs/grafika/PRZEPIS_JEDNOSTKI.md",
       "scenario_asset": {
         "rootButterfly": "karta asset_RKSZJAMXg7EwiGtnEzbooYNr, stoi asset_EGbjWELKDJcof4ge51vPs5ED, lot asset_XGVm2giBPfYt8AUePpH66zgc, atak asset_PLBMG6macLjPGEy1U3WvTVEu, smierc asset_ehspZVgoeBD2PHihrHjLfaYY"
       },
@@ -13435,7 +13435,7 @@
         "public/assets/ui/kampanie/ostatni-zjazd-epilog-nasiono.webp"
       ],
       "typ": "slajdy pięciu kampanii finałowych (otwarcie, zwrot akcji, zamknięcie) i dziesięć slajdów epilogu (CampaignScreen.tsx, SLIDE_ART)",
-      "opis": "25 obrazów 1600x912 przyciętych do 1600x900, WebP 78. Sceny według docs/POWIESC.md, rozdziały 16-20 i epilog.",
+      "opis": "25 obrazów 1600x912 przyciętych do 1600x900, WebP 78. Sceny według docs/swiat/POWIESC.md, rozdziały 16-20 i epilog.",
       "prompt": {
         "szare-lato-opening": "Wide 16:9 storybook illustration for a fantasy board game, hand-painted in oils with visible brushwork, in the style of classic high-fantasy card art. Midsummer night seen from high above: ten bright lights burn at once over ten different lands around one great mountain. In the centre on the summit glows the colossal Crystal Tree with leaves of pale blue, aqua, rose and gold; around it in the distance shine a forge fire in a mountain, a pearl-white glow over a calm sea, a golden light over a desert pyramid, a red ember under a volcano, a warm lantern on burial mounds, rain clouds glowing over a steppe. In the near foreground a tabby wildcat girl in a patched green coat and dark red scarf sits on a hilltop with her back half turned to us, watching the lights, a little worried. Festive but with a hint of unease. The most important subjects sit in the upper two thirds of the picture; the lowest quarter is calm and darker, simple ground and soft shadow without important details. Natural believable shapes, clear composition, rich vivid colours, warm and cool light in balance. Not a digital 3D render, no text, no letters, no signature, no border.",
         "szare-lato-ktory-sie-najadl": "Wide 16:9 storybook illustration for a fantasy board game, hand-painted in oils with visible brushwork, in the style of classic high-fantasy card art. Night at a small campfire by an old stone road. Five unlikely friends sit together around the fire: a tall grey werewolf lord in a fur cloak, a gentle ghostly woman in a pale misty gown holding a small glowing lantern, a white unicorn king with a silver crown, a mermaid singer with long teal hair wrapped in a wet cloak, and an old dwarf rune-mother with glowing runes on her staff. Someone is laughing, someone pours a hot drink. Grey colourless fields lie in the darkness behind them, while everything the fire touches has warm full colour. Friendly, quiet and hopeful. The most important subjects sit in the upper two thirds of the picture; the lowest quarter is calm and darker, simple ground and soft shadow without important details. Natural believable shapes, clear composition, rich vivid colours, warm and cool light in balance. Not a digital 3D render, no text, no letters, no signature, no border.",
@@ -15464,7 +15464,7 @@
         "public/assets/jednostki/cykada_cesarska/atak.webp"
       ],
       "typ": "klipy ataku (atak.webp) zrobione na komputerze autora, zastępują wcześniejsze klipy atak ze Scenario",
-      "opis": "Trzy ruchy między malowanymi pozami: postawa -> zamach -> cios -> postawa. Pozy zamachu i ciosu: siatki 2x2 po cztery postacie, 2048x2048, 5 CU za siatkę. Złożenie i rytm klatek: scripts/animacje/lokalne.py (docs/POTOK_ANIMACJI.md).",
+      "opis": "Trzy ruchy między malowanymi pozami: postawa -> zamach -> cios -> postawa. Pozy zamachu i ciosu: siatki 2x2 po cztery postacie, 2048x2048, 5 CU za siatkę. Złożenie i rytm klatek: scripts/animacje/lokalne.py (docs/grafika/POTOK_ANIMACJI.md).",
       "narzedzie": "ComfyUI 0.50 lokalnie (klipy), Scenario (pozy, plan płatny), Pillow",
       "model": "Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki; pozy: GPT Image 2.5 Flare, jakość medium",
       "prompt": "Klipy: \"Side view, locked static camera, plain solid muted blue background. <postać>. ... <ruch>\"; pozy: \"Edit the reference image: a grid of 2 by 2 separate game sprites ... Change only the poses ...\"",
@@ -15744,7 +15744,7 @@
         "public/assets/jednostki/cykada_cesarska/trafienie.webp"
       ],
       "typ": "klipy trafienia zrobione na komputerze autora, zastępują klipy ze Scenario",
-      "opis": "Ruch między postawą a pozą wyjętą z wcześniejszego klipu lub samym opisem; złożenie i rytm: scripts/animacje/lokalne.py (docs/POTOK_ANIMACJI.md).",
+      "opis": "Ruch między postawą a pozą wyjętą z wcześniejszego klipu lub samym opisem; złożenie i rytm: scripts/animacje/lokalne.py (docs/grafika/POTOK_ANIMACJI.md).",
       "narzedzie": "ComfyUI 0.50 lokalnie, Pillow",
       "model": "Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
       "prompt": "Klipy: \"Side view, locked static camera, plain solid muted blue background. <postać>. ... <ruch>\"",
@@ -15766,7 +15766,7 @@
         "public/assets/jednostki/zuk_gwardzista/smierc.webp"
       ],
       "typ": "klipy śmierci zrobione na komputerze autora, zastępują klipy ze Scenario",
-      "opis": "Ruch między postawą a pozą wyjętą z wcześniejszego klipu lub samym opisem; złożenie i rytm: scripts/animacje/lokalne.py (docs/POTOK_ANIMACJI.md).",
+      "opis": "Ruch między postawą a pozą wyjętą z wcześniejszego klipu lub samym opisem; złożenie i rytm: scripts/animacje/lokalne.py (docs/grafika/POTOK_ANIMACJI.md).",
       "narzedzie": "ComfyUI 0.50 lokalnie, Pillow",
       "model": "Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
       "prompt": "Klipy: \"Side view, locked static camera, plain solid muted blue background. <postać>. ... <ruch>\"",
@@ -15784,7 +15784,7 @@
         "public/assets/jednostki/zuk_gwardzista/chod.webp"
       ],
       "typ": "klipy chodu zrobione na komputerze autora, zastępują klipy ze Scenario",
-      "opis": "Ruch między postawą a pozą wyjętą z wcześniejszego klipu lub samym opisem; złożenie i rytm: scripts/animacje/lokalne.py (docs/POTOK_ANIMACJI.md).",
+      "opis": "Ruch między postawą a pozą wyjętą z wcześniejszego klipu lub samym opisem; złożenie i rytm: scripts/animacje/lokalne.py (docs/grafika/POTOK_ANIMACJI.md).",
       "narzedzie": "ComfyUI 0.50 lokalnie, Pillow",
       "model": "Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
       "prompt": "Klipy: \"Side view, locked static camera, plain solid muted blue background. <postać>. ... <ruch>\"",
@@ -16029,7 +16029,7 @@
         "public/assets/jednostki/krol_burzy/zyje.webp"
       ],
       "typ": "pętle postawy: jednostka rusza się także, gdy stoi",
-      "opis": "Ruch między postawą a pozą wyjętą z wcześniejszego klipu lub samym opisem; złożenie i rytm: scripts/animacje/lokalne.py (docs/POTOK_ANIMACJI.md).",
+      "opis": "Ruch między postawą a pozą wyjętą z wcześniejszego klipu lub samym opisem; złożenie i rytm: scripts/animacje/lokalne.py (docs/grafika/POTOK_ANIMACJI.md).",
       "narzedzie": "ComfyUI 0.50 lokalnie, Pillow",
       "model": "Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
       "prompt": "Klipy: \"Side view, locked static camera, plain solid muted blue background. <postać>. ... <ruch>\"",
@@ -16044,7 +16044,7 @@
         "public/assets/jednostki/cykada_cesarska/wzbicie.webp"
       ],
       "typ": "klipy wzbicia się do lotu zrobione na komputerze autora",
-      "opis": "Ruch między postawą a pozą wyjętą z wcześniejszego klipu lub samym opisem; złożenie i rytm: scripts/animacje/lokalne.py (docs/POTOK_ANIMACJI.md).",
+      "opis": "Ruch między postawą a pozą wyjętą z wcześniejszego klipu lub samym opisem; złożenie i rytm: scripts/animacje/lokalne.py (docs/grafika/POTOK_ANIMACJI.md).",
       "narzedzie": "ComfyUI 0.50 lokalnie, Pillow",
       "model": "Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
       "prompt": "Klipy: \"Side view, locked static camera, plain solid muted blue background. <postać>. ... <ruch>\"",
@@ -16059,7 +16059,7 @@
         "public/assets/jednostki/cykada_cesarska/lot.webp"
       ],
       "typ": "pętle lotu zrobione na komputerze autora",
-      "opis": "Ruch między postawą a pozą wyjętą z wcześniejszego klipu lub samym opisem; złożenie i rytm: scripts/animacje/lokalne.py (docs/POTOK_ANIMACJI.md).",
+      "opis": "Ruch między postawą a pozą wyjętą z wcześniejszego klipu lub samym opisem; złożenie i rytm: scripts/animacje/lokalne.py (docs/grafika/POTOK_ANIMACJI.md).",
       "narzedzie": "ComfyUI 0.50 lokalnie, Pillow",
       "model": "Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
       "prompt": "Klipy: \"Side view, locked static camera, plain solid muted blue background. <postać>. ... <ruch>\"",
@@ -16174,7 +16174,7 @@
       "opis": "Postawa, leżący, atak z trzech ruchów, trafienie, chód albo lot, śmierć (scripts/animacje/nowa_jednostka.py).",
       "narzedzie": "ComfyUI lokalnie, Pillow",
       "model": "FLUX.2 klein 4B (Apache 2.0) + własne LoRA wytrenowane na grafikach gry; ruch: Wan 2.2 I2V A14B (Apache 2.0)",
-      "prompt": "opisy ruchu: docs/POTOK_ANIMACJI.md, „Nowa jednostka bez Scenario”",
+      "prompt": "opisy ruchu: docs/grafika/POTOK_ANIMACJI.md, „Nowa jednostka bez Scenario”",
       "data": "2026-12-30",
       "ai": true,
       "licencja": "Apache 2.0 (oba modele); własne LoRA"
@@ -17222,7 +17222,7 @@
       "zrodlo": "lokalnie (ComfyUI)",
       "narzedzie": "scripts/animacje/lokalne.py",
       "model": "Wan 2.2 I2V A14B + FLUX.2 klein 4B (pozy)",
-      "prompt": "opisy ruchu w .tmp/lokalne-wideo/<jednostka>_<ruch>/opis.json, zasady w docs/POTOK_ANIMACJI.md",
+      "prompt": "opisy ruchu w .tmp/lokalne-wideo/<jednostka>_<ruch>/opis.json, zasady w docs/grafika/POTOK_ANIMACJI.md",
       "data": "2026-12-30",
       "ai": true,
       "licencja": "Wan 2.2: Apache 2.0; FLUX.2 klein 4B: Apache 2.0"

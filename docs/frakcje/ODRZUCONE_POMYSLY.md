@@ -1,6 +1,6 @@
 # Odrzucone pomysły na frakcje
 
-Stan: 19.11.2026. Jednostki, nazwy i mechaniki wycięte z `FRAKCJE_PROPOZYCJE.md` po uwagach autora. Nie są w grze i nie
+Stan: 19.11.2026. Jednostki, nazwy i mechaniki wycięte z `docs/archiwum/FRAKCJE_PROPOZYCJE.md` po uwagach autora. Nie są w grze i nie
 mają kart; leżą tu, bo mogą się przydać przy frakcjach zapasowych, DLC albo jako zamienniki. **Zasada: żadnych nowych wilków
 ani psów** (wilki mają już Przymierze i Horda).
 

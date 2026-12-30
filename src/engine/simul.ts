@@ -1,4 +1,4 @@
-// Simultaneous turns of the online game (backlog 109, docs/TURY_JEDNOCZESNE.md).
+// Simultaneous turns of the online game (backlog 109, docs/technika/TURY_JEDNOCZESNE.md).
 //
 // While two sides cannot meet in the round, they need not wait for each other. At the start of every round the engine finds the pairs of sides whose
 // reach (where their heroes could walk this round, with every jump) touches; the sides that are in contact, directly or through a third one, make a

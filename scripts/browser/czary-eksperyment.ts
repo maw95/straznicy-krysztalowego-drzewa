@@ -1,4 +1,4 @@
-// Click check of the experimental magic (backlog 96, docs/MAGIA_ZYWIOLOW.md) through the test panel: the scene "Nowe czary żywiołów w bitwie", the spell
+// Click check of the experimental magic (backlog 96, docs/zasady/MAGIA_ZYWIOLOW.md) through the test panel: the scene "Nowe czary żywiołów w bitwie", the spell
 // book with the new spells, Nawałnica cast on the hero itself (a spell with no target of its own), then a trade spell on an enemy in the next activation;
 // at the end the mage tower with its two schools. Screenshots -> .tmp/eksp-*.png. Usage: npx tsx scripts/browser/czary-eksperyment.ts
 import { openGame } from './game';

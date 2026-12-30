@@ -1,4 +1,4 @@
-# Finale III: the Song of the Stones (docs/POWIESC.md, chapter 18; docs/KAMPANIE_FINALOWE.md, section 6).
+# Finale III: the Song of the Stones (docs/swiat/POWIESC.md, chapter 18; docs/swiat/KAMPANIE_FINALOWE.md, section 6).
 from finale_common import RULES, mirror, plain
 
 C = plain(dict(

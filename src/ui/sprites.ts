@@ -1,4 +1,4 @@
-// 2D unit sprites (the digital edition): sheets of frames cut from AI clips (docs/POTOK_ANIMACJI.md).
+// 2D unit sprites (the digital edition): sheets of frames cut from AI clips (docs/grafika/POTOK_ANIMACJI.md).
 // A unit has one sheet per clip plus two stills; every unit faces right, the other side is a mirror image.
 
 import { asset } from './common';

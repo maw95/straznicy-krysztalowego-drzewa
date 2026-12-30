@@ -1,4 +1,4 @@
-// The slides of the epilogue (src/engine/epilogue.ts, docs/KAMPANIE_FINALOWE.md). Generated from the story data; English texts in src/i18n/en/campaign.ts.
+// The slides of the epilogue (src/engine/epilogue.ts, docs/swiat/KAMPANIE_FINALOWE.md). Generated from the story data; English texts in src/i18n/en/campaign.ts.
 
 import type { EpilogueSlide } from '../epilogue';
 

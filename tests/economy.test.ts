@@ -136,7 +136,7 @@ describe('level 4: huts with a quest', () => {
 });
 
 describe('level 4: the forge and the exchange', () => {
-  it('keeps the building tree: each building waits for its one parent (docs/BUDYNKI.md 0a), upgrades are never blocked', () => {
+  it('keeps the building tree: each building waits for its one parent (docs/archiwum/BUDYNKI.md 0a), upgrades are never blocked', () => {
     const s = economy();
     const home = ownStart(s);
     home.buildings.barracks = 0;
@@ -159,7 +159,7 @@ describe('level 4: the forge and the exchange', () => {
     expect(buildingsOf(s)).toContain('forge');
     s.kingdom!.gold.dawn = 40;
     s.kingdom!.res!.dawn = { wood: 0, ore: 6, dust: 2 };
-    // The forge needs the barracks first (docs/BUDYNKI.md 0a).
+    // The forge needs the barracks first (docs/archiwum/BUDYNKI.md 0a).
     expect(() => applyAction(s, { type: 'kingdomBuild', settlementId: home.id, building: 'forge' })).toThrow('Najpierw: Koszary');
     home.buildings.barracks = 1;
     s = applyAction(s, { type: 'kingdomBuild', settlementId: home.id, building: 'forge' });

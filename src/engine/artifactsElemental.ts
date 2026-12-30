@@ -1,4 +1,4 @@
-// Experimental artifacts and sets (backlog 97, docs/MAGIA_ZYWIOLOW.md), and what a hero's gear does for its magic. Data and pure functions with no
+// Experimental artifacts and sets (backlog 97, docs/zasady/MAGIA_ZYWIOLOW.md), and what a hero's gear does for its magic. Data and pure functions with no
 // runtime imports: magic.ts reads gearMagic without pulling in sites.ts (whose imports lead back to magic.ts). sites.ts re-exports all of it.
 
 import type { ArtifactDef, SetDef, SetId, SetTier } from './sites';
@@ -15,7 +15,7 @@ export const EXPERIMENTAL_SETS: Partial<Record<SetId, SetDef>> = {
 };
 
 const X = { experimental: true as const };
-/** Experimental artifacts (docs/MAGIA_ZYWIOLOW.md): in the game only with `rules.experimental`. */
+/** Experimental artifacts (docs/zasady/MAGIA_ZYWIOLOW.md): in the game only with `rules.experimental`. */
 export const EXPERIMENTAL_ARTIFACTS: ArtifactDef[] = [
   // Szaty Kręgu Gwiazd
   { ...X, id: 'seerHood', slot: 'helmet', rarity: 2, set: 'starCircle', name: 'Kaptur Wieszcza', mana: 2, hp: 2, text: '+2 many, +2 Ż.' },

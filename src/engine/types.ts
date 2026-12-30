@@ -116,7 +116,7 @@ export interface RulesConfig {
   /** Experiment (backlog 4.2): units standing between shooter and target block the shot like obstacles. Off by default. */
   unitsBlockSight?: boolean;
   /**
-   * Experimental content (backlog 96, 97, docs/MAGIA_ZYWIOLOW.md): the schools of magic, the new spells, the fourth level of the mage tower, the school
+   * Experimental content (backlog 96, 97, docs/zasady/MAGIA_ZYWIOLOW.md): the schools of magic, the new spells, the fourth level of the mage tower, the school
    * skills, the new artifacts and sets. On from level 5 (Królestwo) with magic (`withRuleset`); the simulations turn it on with EXPERIMENTAL=1.
    */
   experimental?: boolean;

@@ -1,6 +1,6 @@
 // The options of the new-game wizard that are not offered (backlog 103, the author's decisions of 27–28.11): a goal on a map size and shape, sometimes only with one
-// player a side (or only with two or more), whose games fall far outside the balance band. The rules come from the measurement in docs/balans_blokady.jsonl
-// (400 games a cell, docs/BALANS_BLOKADY.md): a combination is blocked when in most of its measured layers the Przymierze's win rate lies more than 10 points
+// player a side (or only with two or more), whose games fall far outside the balance band. The rules come from the measurement in docs/pomiary/balans_blokady.jsonl
+// (400 games a cell, docs/pomiary/BALANS_BLOKADY.md): a combination is blocked when in most of its measured layers the Przymierze's win rate lies more than 10 points
 // outside the band even after the measurement's uncertainty (±4.9 points) is taken off. `tests/blocks.test.ts` recomputes the list from the data.
 // The ready levels and the online tables block; "Własne ustawienia" only warn. Custom (ready, hand-made) maps are never blocked.
 

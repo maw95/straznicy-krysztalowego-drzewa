@@ -5,13 +5,13 @@ pyta tylko o rzeczy nieodwracalne albo artystyczne (styl, nazwy, kierunek zasad)
 
 ## Podjęte (3.11.2026)
 
-- Wydanie cyfrowe jest rozszerzane niezależnie od planszówki; zasady planszówki zamrożone jako tryb „Klasyczny” (`ROZBUDOWA_CYFROWA.md`).
+- Wydanie cyfrowe jest rozszerzane niezależnie od planszówki; zasady planszówki zamrożone jako tryb „Klasyczny” (`docs/archiwum/ROZBUDOWA_CYFROWA.md`).
 - Cztery kierunki: mapy i cele, pełna ekonomia jak w Heroesach, nowe frakcje, kampania + wyprawa roguelike.
 - Armia to drużyna pojedynczych jednostek (bez stosów); lista jednostek każdej frakcji zostaje rozszerzona (ok. 3 bohaterów + 7 jednostek).
 - Zasoby: złoto, drewno, ruda/kamień + jeden rzadki, magiczny (nazwa niżej).
 - Frakcje na premierę: Przymierze Świtu, Mroczna Horda + Żelazny Klan, Dzikie Stado, Królestwo Umarłych.
   Pozostałe (Wolna Kompania, Dwór Wiecznego Szronu, Pustynne Cesarstwo, Rój Puszczy, Bractwo Przypływu) jako DLC / aktualizacje.
-- Workflow: ta kolejka decyzji, karta frakcji jako specyfikacja (`KARTA_FRAKCJI_SZABLON.md`), automatyczny balans symulacjami,
+- Workflow: ta kolejka decyzji, karta frakcji jako specyfikacja (`docs/frakcje/KARTA_FRAKCJI_SZABLON.md`), automatyczny balans symulacjami,
   przewodnik stylu i manifest zasobów (`assets.json`), arkusz kontaktowy do wyboru grafik, równoległe gałęzie z bramką jakości.
 
 - Rzadki zasób nazywa się **Gwiezdny Pył**.
@@ -25,7 +25,7 @@ pyta tylko o rzeczy nieodwracalne albo artystyczne (styl, nazwy, kierunek zasad)
 - **Pozycjonowanie rodzinne:** „przygoda w stylu Heroesów, która rośnie razem z dziećmi”; priorytet: hotseat, tryb rodzinny,
   wspólna gra rodzic + dziecko.
 - **Drabinka złożoności** (Przygoda → Wyprawa → Królestwo → Imperium → Legenda), każdy poziom jako preset przełączników;
-  najprostszy poziom jest flagowy, wyższe jako aktualizacje (`ROZBUDOWA_CYFROWA.md`).
+  najprostszy poziom jest flagowy, wyższe jako aktualizacje (`docs/archiwum/ROZBUDOWA_CYFROWA.md`).
 
 ## Animacje i Rada Osady (29.12.2026)
 
@@ -98,7 +98,7 @@ pyta tylko o rzeczy nieodwracalne albo artystyczne (styl, nazwy, kierunek zasad)
 - **Martwe jednostki zostają na planszy, ale nie zajmują heksa** (jak w Heroesach): inne jednostki mogą po nich chodzić.
   Wymaga zmiany silnika bitwy w trybie rozszerzonym (tryb „Klasyczny” bez zmian).
 - **Animacje Złotego Smoka (4.11): zaakceptowane** (lot: wzbicie + pętla + lądowanie jako wzbicie od tyłu; śmierć). Autor: „jak na animację
-  z AI nieźle”. Szczegóły potoku, lekcje i koszty: `POTOK_ANIMACJI.md`. Pierwszy test poniżej (obiecujący, z poprawkami). Potok: obraz jednostki na zielonym tle (przesłany do Scenario)
+  z AI nieźle”. Szczegóły potoku, lekcje i koszty: `docs/grafika/POTOK_ANIMACJI.md`. Pierwszy test poniżej (obiecujący, z poprawkami). Potok: obraz jednostki na zielonym tle (przesłany do Scenario)
   → P-Video 2 (3 s, 720p, 24 kl./s, klatka początkowa i końcowa, 15 CU) → wycięcie tła ffmpeg `chromakey` → klatki PNG z alfą.
   Lot: skrzydła naprawdę machają, pętla się domyka. Śmierć: płynny upadek, ostatnia klatka zgodna z obrazem trupa. Złoto nie znosi
   filtra `despill` (przebarwia na czerwono): wycinamy bez niego. Do poprawy: zostawić margines w kadrze (skrzydła i ogon wychodziły
@@ -115,7 +115,7 @@ pyta tylko o rzeczy nieodwracalne albo artystyczne (styl, nazwy, kierunek zasad)
   Stare figurki i nowe grafiki nie mogą współistnieć w jednej frakcji, więc wymiana idzie frakcjami, nie pojedynczymi jednostkami.
 
 - **Atak Złotego Smoka: zionięcie ogniem (4.11), klip wygenerowany.** Jedna próba, 15 CU, klatka początkowa = smok stojący, 3 s. Wyszło
-  czytelnie (zamach głową, strumień ognia, powrót do pozy); ogień ucięty przez prawą krawędź kadru. Szczegóły: `POTOK_ANIMACJI.md`.
+  czytelnie (zamach głową, strumień ognia, powrót do pozy); ogień ucięty przez prawą krawędź kadru. Szczegóły: `docs/grafika/POTOK_ANIMACJI.md`.
 
 ## Czekają na decyzję
 
@@ -124,13 +124,13 @@ pyta tylko o rzeczy nieodwracalne albo artystyczne (styl, nazwy, kierunek zasad)
 
 
 1. **Dalsze kroki animacji:** (klip ataku zrobiony), test trafienia w kodzie, pętla chodu dla jednostki naziemnej, potem integracja z grą
-   (arkusze klatek, jednostki na 2 heksy, trup bez zajmowania heksa). Potok: `POTOK_ANIMACJI.md`.
+   (arkusze klatek, jednostki na 2 heksy, trup bez zajmowania heksa). Potok: `docs/grafika/POTOK_ANIMACJI.md`.
 2. **Odniesienia wizualne do mrocznego stylu** dla Hordy i neutralnych: Claude dobiera propozycje, autor ocenia.
    Kierunek: bardziej poważny, mroczny.
 
 ## Przyjęte domyślnie (do przejrzenia)
 
-- Zasoby na mapie: kopalnie dają dochód co rundę; cykl tygodniowy = 7 rund (etap 2 w `ROZBUDOWA_CYFROWA.md`).
+- Zasoby na mapie: kopalnie dają dochód co rundę; cykl tygodniowy = 7 rund (etap 2 w `docs/archiwum/ROZBUDOWA_CYFROWA.md`).
 - Kolejność prac: etap 0 (pole `ruleset`) → pierwszy cel (punkty kontrolne) → generator map (prostokąt).
 
 ## Podjęte (13.11.2026): poziom 3, premiera, menu

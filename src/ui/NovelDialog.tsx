@@ -1,5 +1,5 @@
 // The novel of the world in the menu ("Powieść"): a title page with the contents, then one chapter at a time on parchment; the chapter last read is remembered.
-// Polish and English texts of the same chapters (src/content/powiesc.*.md; the Polish one comes from docs/POWIESC.md, the English one is edited in place), each loaded only
+// Polish and English texts of the same chapters (src/content/powiesc.*.md; the Polish one comes from docs/swiat/POWIESC.md, the English one is edited in place), each loaded only
 // for its language; the same books as PDFs are in public/assets/powiesc/ (scripts/docs/ksiega_pdf.py --powiesc [--en]).
 
 import { useEffect, useMemo, useRef, useState } from 'react';

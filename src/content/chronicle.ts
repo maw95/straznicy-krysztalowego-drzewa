@@ -1,5 +1,5 @@
 // The Chronicle (ChronicleDialog.tsx): the peoples and the places of the world. Heroes and creatures take their words from heroLore.ts, dwellingLore.ts and
-// quotes.ts. What opens an entry: src/ui/chronicle.ts. Canon: docs/UNIWERSUM.md. English: src/i18n/en/chronicle.ts.
+// quotes.ts. What opens an entry: src/ui/chronicle.ts. Canon: docs/swiat/UNIWERSUM.md. English: src/i18n/en/chronicle.ts.
 import type { FactionId } from '../engine/data';
 
 export interface PeopleEntry {

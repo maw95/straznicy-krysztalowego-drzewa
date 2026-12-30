@@ -1,4 +1,4 @@
-"""A new unit from pictures painted on the author's computer (grafiki.py): its folder in the game and the orders of all its clips (docs/POTOK_ANIMACJI.md, "Animacje lokalne").
+"""A new unit from pictures painted on the author's computer (grafiki.py): its folder in the game and the orders of all its clips (docs/grafika/POTOK_ANIMACJI.md, "Animacje lokalne").
   ~/lokalne-wideo/venv/bin/python scripts/animacje/nowa_jednostka.py start <plan.json> [id ...]    stoi.webp, martwy.webp, anim.json and the work folders; then lokalne.py queue makes the clips
   ... nowa_jednostka.py pack <plan.json> [id ...]                                              puts the first version of every clip into the game
 Plan: {"<id>": {"dir", "stand", "lying", "windup", "blow": pictures; "who", "A", "B", "C": the attack; "death", "walk": texts; "fly", "violet": yes or no; "ms": rhythm of the attack}}

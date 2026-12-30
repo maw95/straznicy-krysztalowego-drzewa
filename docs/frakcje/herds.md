@@ -1,7 +1,7 @@
 # Karta frakcji: Dzikie Stado (`herds`) — szkic G0 do zatwierdzenia
 
-Stan: 18.11.2026, zsynchronizowane z `FRAKCJE_PROPOZYCJE.md` po uwagach autora z 19.11 (mamut do Szronu, Łamignat, Łoś, Nosorożec na poziom 5). **Szkic Claude'a na bazie `FRAKCJE_PROPOZYCJE.md` (sekcja 3)**: liczby są propozycją na skali Przymierza i Hordy
-i zostaną dostrojone symulacjami przy bramce G2. Do decyzji autora: sekcja „Pytania” na końcu. Szablon: `KARTA_FRAKCJI_SZABLON.md`.
+Stan: 18.11.2026, zsynchronizowane z `docs/archiwum/FRAKCJE_PROPOZYCJE.md` po uwagach autora z 19.11 (mamut do Szronu, Łamignat, Łoś, Nosorożec na poziom 5). **Szkic Claude'a na bazie `docs/archiwum/FRAKCJE_PROPOZYCJE.md` (sekcja 3)**: liczby są propozycją na skali Przymierza i Hordy
+i zostaną dostrojone symulacjami przy bramce G2. Do decyzji autora: sekcja „Pytania” na końcu. Szablon: `docs/frakcje/KARTA_FRAKCJI_SZABLON.md`.
 
 ## Tożsamość
 - **Nazwa / id:** Dzikie Stado / `herds` (EN: Wild Herd).
@@ -58,7 +58,7 @@ Paleta: płowa sierść, ochra, brąz, kość rogów, zgaszona zieleń, czerwone
 - **Zmiany jednostek z 20.11.2026 (zatwierdzone przez autora):** Kulan Stepowy (T1, zamiast Kozicy Skalnej; stepowy dziki osioł, smukły, piaskowy, z ciemnym pasem na grzbiecie), Łucznik Stepowy (T2A, **satyr z łukiem ujeżdżający tarpana**, decyzja autora 20.11; zamiast Fauna Procarza; zdolność i dystans bez zmian, **otwarte pytanie:** sam tarpan z łukiem czy łucznik na tarpanie), Wół Piżmowy (T2B, zamiast Tarpana; rola i Rozpęd starego Tarpana), Arkar (T3B, zamiast Satyra Kopijnika; wielki dziki baran z zakręconymi rogami, Przebicie), Łamignat Stepowy (T4A, zamiast Hipogryfa; 2 pola, lot, Lot na Strzelców), dowódcy: Orzeł Stepowy Łowca (zamiast Fauna Oszczepnika) i Płanetnik (zamiast Satyra Wróżbity); Turzy Zagończyk bez zmian. Zdolności i liczby starych jednostek przechodzą do nowych; balans zrobi G2. Siedliska: Łucznicze Błonia, Piżmowe Zimowisko, Pasmo Arkarów, Gniazdo na Urwisku.
 
 ## Grafika (po zatwierdzeniu)
-10 postaci × ok. 88 CU (3 bohaterów + 7 jednostek; w tabeli powyżej są 12 jednostek, bo tiery mają A/B, patrz „Pytania”), osada z 3 unikalnymi budynkami i siedliskami, arena, kafle, herb, 2–3 utwory muzyki. Szacunek i procedura: `BACKLOG.md` (sekcja 8) i `PRZEPIS_JEDNOSTKI.md`.
+10 postaci × ok. 88 CU (3 bohaterów + 7 jednostek; w tabeli powyżej są 12 jednostek, bo tiery mają A/B, patrz „Pytania”), osada z 3 unikalnymi budynkami i siedliskami, arena, kafle, herb, 2–3 utwory muzyki. Szacunek i procedura: `BACKLOG.md` (sekcja 8) i `docs/grafika/PRZEPIS_JEDNOSTKI.md`.
 
 ## Balans (G2)
 Cel autora w G2 (19.11): 45–55% w każdej parze (przyjmowane 42–58%). **Zastąpiony 20.11:** frakcje mają się kontrować (średnia 45–55%, kierunek pary wg tabeli „Kto z kim”; zob. BACKLOG sekcja 5), więc G2 tych frakcji do powtórzenia w nowym kluczu. Pomiar: `make sim-nowe GAMES=600` (`scripts/sim/nowe-frakcje.ts`): 600 gier na komórkę (±4 pkt), poziom Imperium, mapa długa prostokątna, miejsca na zmianę, cele Kontrola / Podbój / Relikt. Pierwsza liczba to wygrane tej frakcji w %.
@@ -85,7 +85,7 @@ Zmierzone 19.11.2026, przed strojeniem i po (Kontrola / Podbój / Relikt):
 **Zostaje do decyzji autora:** Podbój jest u Stada stale 5–6 pkt słabszy od Kontroli (z Przymierzem 41 wobec 47); przyczyny nie badałem (karta zapowiada słabość wobec murów osad bez Nosorożca). Bot nie ustawia jednostek pod rozpęd (G4), więc Tętent działa tylko przy przypadkowych biegach; kolejny zysk tożsamości dałoby dopiero to ustawianie, a nie liczby. Próg rozpędu (`herdsRun` 3→2) nie zmienił wyniku ani o jedną grę: przypuszczalnie dlatego, że Kamień Tętentu w grach botów praktycznie nie powstaje (nie sprawdzałem tego osobno).
 
 ## Pytania do autora (decyzje potrzebne do G1)
-1. Satyrowie, tury i faun: zostają, czy wolisz centaury i minotaury z pomysłu z 3.11 (kolizja z Centaurem Przymierza i Herszta Minotaurów Hordy; propozycje zastępcze w `FRAKCJE_PROPOZYCJE.md`)?
+1. Satyrowie, tury i faun: zostają, czy wolisz centaury i minotaury z pomysłu z 3.11 (kolizja z Centaurem Przymierza i Herszta Minotaurów Hordy; propozycje zastępcze w `docs/archiwum/FRAKCJE_PROPOZYCJE.md`)?
 2. Czy każda frakcja ma 7 jednostek rekrutowanych (1 + 4 poziomy po jednej + legenda) w wersji podstawowej, a drugi z pary A/B tylko na poziomie 6, tak jak Przymierze i Horda? (Tak jest w tej tabeli: 2A/3A/4A/5A to wersja podstawowa, B to alternatywa poziomu 6.)
 3. Czy 3 jednostki poziomu 1 (Dudziarz, Młody Tur, Kulan) są dobre jako „pomocnicy startowi”?
 4. Czy zderzenie ma ranić także własne jednostki, o które uderzy odepchnięty wróg (proponuję: tak, jednostkę w którą uderza)?

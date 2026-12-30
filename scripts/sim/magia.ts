@@ -1,4 +1,4 @@
-// Experimental magic (backlog 96, 97, docs/MAGIA_ZYWIOLOW.md): what the bots do with the new spells, skills and artifacts, and how the games change.
+// Experimental magic (backlog 96, 97, docs/zasady/MAGIA_ZYWIOLOW.md): what the bots do with the new spells, skills and artifacts, and how the games change.
 // Every game is played twice on the same seed: without the experimental content and with it. The report shows the faction win rates in both, the
 // length of the games, how often each spell was cast, which artifacts and school skills the heroes ended with and how many towers reached level 4.
 //   npx tsx scripts/sim/magia.ts [games = 240]      SIM_TIER=realm|empire (default empire), SIM_GOALS=control,conquest, SIM_WORKERS (default 12)

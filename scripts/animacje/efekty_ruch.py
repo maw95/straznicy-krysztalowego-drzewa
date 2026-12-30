@@ -1,4 +1,4 @@
-"""Motion for projectiles and spell effects (backlog 126): Wan 2.2 through a running ComfyUI (docs/POTOK_ANIMACJI.md, "Animacje lokalne"), on black.
+"""Motion for projectiles and spell effects (backlog 126): Wan 2.2 through a running ComfyUI (docs/grafika/POTOK_ANIMACJI.md, "Animacje lokalne"), on black.
   ~/lokalne-wideo/venv/bin/python scripts/animacje/efekty_ruch.py [id ...] [seed ...]     .tmp/efekty/<id>/{pierwsza,ostatnia}.png -> .tmp/efekty/<id>/s<seed>/*.png (one that is there is not made again)"""
 import json
 import shutil

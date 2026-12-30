@@ -1,7 +1,7 @@
 # Nowe frakcje — propozycje (8 nowych, razem 10)
 
-Stan: 18.11.2026, uwagi autora z 19.11 i 20.11 naniesione (punkt 14). Dokument do przeczytania i skreślania. Rozwija macierz z `FRAKCJE_MACIERZ_I_PRYMITYWY.md` (role, prymitywy,
-kolizje) i pomysły autora z `ROZBUDOWA_CYFROWA.md` (3.11) w pełne karty frakcji. **Nie ma tu kosztów budynków ani statystyk**
+Stan: 18.11.2026, uwagi autora z 19.11 i 20.11 naniesione (punkt 14). Dokument do przeczytania i skreślania. Rozwija macierz z `docs/archiwum/FRAKCJE_MACIERZ_I_PRYMITYWY.md` (role, prymitywy,
+kolizje) i pomysły autora z `docs/archiwum/ROZBUDOWA_CYFROWA.md` (3.11) w pełne karty frakcji. **Nie ma tu kosztów budynków ani statystyk**
 (Ż, A, S): te ustalają symulacje balansu przy bramce G2. Każda frakcja ma też sekcję **Alternatywy** (inne jednostki, budynki,
 mechanika), a na końcu są **frakcje zapasowe**, gdyby któraś z ośmiu nie przypadła do gustu.
 
@@ -15,7 +15,7 @@ Kolejność wdrażania zostaje jak w backlogu (punkty 52–55): **Dzikie Stado �
 - *Rozm.*: 1 albo 2 heksy (duża jednostka). *Ruch*: chód / lot. *Walka*: wręcz / dyst. (dystansowa).
 - *Typ bohatera* (poziom 5): wojownik (+Ż z poziomem), łowca (+A co 2 poziomy), mędrzec (+mana, mocniejsze czary).
 - *Specjalność* korzysta z pól, które silnik już zna (`heroTypes.ts`): `supportHp`, `move`, `spellPower`, `marksman`, `xp`, `gold`, `regen`.
-- *Prymityw*: klocek silnika ze zdolności (`FRAKCJE_MACIERZ_I_PRYMITYWY.md`). **★ = nowy prymityw**, którego jeszcze nie ma
+- *Prymityw*: klocek silnika ze zdolności (`docs/archiwum/FRAKCJE_MACIERZ_I_PRYMITYWY.md`). **★ = nowy prymityw**, którego jeszcze nie ma
   ani w `battle.ts`, ani w `primitives.ts`. „reuse: X” = ta sama logika co istniejąca zdolność X, inna nazwa i wygląd.
 - „N” w opisach to liczba do ustalenia przy balansie.
 
@@ -54,7 +54,7 @@ Kolejność wdrażania zostaje jak w backlogu (punkty 52–55): **Dzikie Stado �
 | 10 | **Bractwo Przypływu** (`tides`) | Brotherhood of the Tide | obrona + kontrola | **Przypływ** — zamiana miejsc z sojusznikiem (Świątynia Pływów) | Perłowa Tarcza (pochłania 2) | morska zieleń |
 
 Barwa w UI to kolor miejsca w kreatorze (`SEAT_TINT`) i herbu. Niebieski jest tu dozwolony; zakaz niebieskiego dotyczy tylko
-grafik jednostek (tło do wycinania #0000FF, `STYL_JEDNOSTEK.md`).
+grafik jednostek (tło do wycinania #0000FF, `docs/grafika/STYL_JEDNOSTEK.md`).
 
 ### Kto z kim (zamysł kontr; cel balansu wg decyzji autora z 20.11)
 
@@ -697,7 +697,7 @@ Schody, Mewia Skała, Port Siedmiu Fal, Bursztynowy Brzeg, Lagunowy Dwór, Przyl
 ### Wygląd i dźwięk
 - **Paleta:** zieleń morska, jadeit, koral, perła, piasek, brąz, oliwkowe wodorosty, róż muszli. **Bez błękitu i turkusu
   w jednostkach.** Morska frakcja bez niebieskiego jest trudna: **zalecam dla niej inne tło kluczowe** (magenta #FF00FF,
-  wtedy unikać czystego różu) albo wycinanie maską; sprawdzić w `PRZEPIS_JEDNOSTKI.md` przy próbce G3.
+  wtedy unikać czystego różu) albo wycinanie maską; sprawdzić w `docs/grafika/PRZEPIS_JEDNOSTKI.md` przy próbce G3.
 - **Herb:** trójząb w muszli. **Arena:** plaża przy rafie w czasie odpływu, skały, sieci, kałuże (przeszkody).
 - **Muzyka:** harfa, chór, szum fal, róg z muszli.
 

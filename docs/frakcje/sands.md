@@ -2,7 +2,7 @@
 
 **Zmiany z 20.11.2026 (zatwierdzone przez autora):** nazwa frakcji Pustynne Cesarstwo; Dżin Burzy Piaskowej usunięty z T5A; nowy Beduin Nomada (T2A; człowiek pustyni w burnusie z szablą, zwinny, bez konia); Skorpion Piaskowy na T3B; Kamienny Strażnik Grobowca na T4A; Lamassu na T5A; Dżin Wezyr zostaje bohaterem. Karta bez kodu (G0).
 
-Stan: 20.11.2026. Autor wstępnie zatwierdził kartę (skład, dowódcy, mechanika); **liczby Ż/A/S, koszty i zdolności „N” ustali balans przy bramce G2**. Treść przeniesiona z `FRAKCJE_PROPOZYCJE.md` (sekcja 8) po uwagach autora z 19.11 i 20.11; ta karta jest teraz źródłem prawdy. Szablon: `KARTA_FRAKCJI_SZABLON.md`. Odrzucone pomysły: `ODRZUCONE_POMYSLY.md`. Bramki: G1 dane i paczka, G2 balans, G3 próbka jednostki (autor), G4 grafika, G5 instrukcja.
+Stan: 20.11.2026. Autor wstępnie zatwierdził kartę (skład, dowódcy, mechanika); **liczby Ż/A/S, koszty i zdolności „N” ustali balans przy bramce G2**. Treść przeniesiona z `docs/archiwum/FRAKCJE_PROPOZYCJE.md` (sekcja 8) po uwagach autora z 19.11 i 20.11; ta karta jest teraz źródłem prawdy. Szablon: `docs/frakcje/KARTA_FRAKCJI_SZABLON.md`. Odrzucone pomysły: `ODRZUCONE_POMYSLY.md`. Bramki: G1 dane i paczka, G2 balans, G3 próbka jednostki (autor), G4 grafika, G5 instrukcja.
 
 
 **EN:** Desert Empire · **Rola:** mobilność · **DLC**
@@ -93,13 +93,13 @@ Zrobione: paczka `src/engine/factions/sands.ts` według tabeli wyżej (A: Beduin
 - **Bot:** miraże dostają najcenniejsze jednostki, Królowa leży najbliżej strzelców wroga (i przenosi się tam Iskrą, gdy wróg już stoi), Iskra odsuwa rannych i strzelców od wrogiej piechoty, ranna jednostka zamienia się z mirażem, Wezyr wynosi rannych i stawia wojowników przy strzelcach wroga, Czerw wynurza się przy wrogu, Brama Wydm skraca drogę.
 - **Ekran:** odznaka „Miraż” tylko u właściciela, przyciski zdolności (dwa kroki: sojusznik, potem pole), „Zamiana z mirażem”, Rzut Sztyletem jako przełącznik zdolności, Królowa na całej połowie przy rozstawieniu, podpowiedź kroku Iskry; przy jednym ekranie zasłona rozstawienia i „Podejrzyj miraże”.
 - Angielski `src/i18n/en/sands.ts`; testy `tests/sands.test.ts`; próbka `scripts/sim/piaski.ts`; przeglądarka `scripts/browser/piaski.ts` (`SKD_BROWSER_PORT`).
-- Decyzje do przejrzenia: `NOTATKI_DLA_AGENTA_PLANSZOWKI.md`, sekcja 17. Zostaje: liczby (G2), grafika (lista w `BACKLOG.md` 2a), instrukcja (G5).
+- Decyzje do przejrzenia: `docs/zasady/NOTATKI_DLA_AGENTA_PLANSZOWKI.md`, sekcja 17. Zostaje: liczby (G2), grafika (lista w `BACKLOG.md` 2a), instrukcja (G5).
 
 ## Grafika (wypełnia Claude od G4)
 - Lista zasobów w `docs/BACKLOG.md`, sekcja 2a, po G1.
 
 ## Balans (wypełnia Claude)
-- Cel (decyzja autora 2.12.2026, zastępuje kontry z 20.11): **nie** stroimy kontr; średnia wygranych przeciw grywalnym frakcjom 47–53% na każdym poziomie złożoności, pary wychodzą, jak wyjdą (kontry mogą powstać same). Narzędzie: `scripts/sim/stroj-nowa.ts` (`SIM_TIER` dla niższych poziomów); tabela par: `docs/TABELA_FRAKCJI.md`.
+- Cel (decyzja autora 2.12.2026, zastępuje kontry z 20.11): **nie** stroimy kontr; średnia wygranych przeciw grywalnym frakcjom 47–53% na każdym poziomie złożoności, pary wychodzą, jak wyjdą (kontry mogą powstać same). Narzędzie: `scripts/sim/stroj-nowa.ts` (`SIM_TIER` dla niższych poziomów); tabela par: `docs/pomiary/TABELA_FRAKCJI.md`.
 
 ## G2 w nowym kluczu (2.12.2026, Claude)
 Premia cyfrowa (`FACTION_DIGITAL_BONUS`) strojona `scripts/sim/stroj-nowa.ts sands 1500` przeciw pięciu grywalnym frakcjom: pełne gry botów, Imperium, Kontrola + Podbój, mapy średnia/długa/bardzo długa, ±2,5 pkt (pary ±5,4). Cel: średnia 47–53%. Pustynne Cesarstwo: pomocnicy +2 Ż (premia cyfrowa {Ż +2, A +2}); 48,6% (Przymierze 45, Horda 51, Stado 48, Klan 51, Bractwo 48). Kontr nie stroimy (decyzja 2.12); niższe poziomy: sekcja niżej albo `TIER_BONUS`.

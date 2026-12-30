@@ -1,5 +1,5 @@
 // The tree of the settlement's buildings (the Rada Osady view): a node per building, joined by lines that run straight and bend at right angles with
-// rounded corners (like Heroes: Olden Era). The graph is the engine's BUILDING_PARENT (docs/BUDYNKI.md 0a); the council is its root and always stands.
+// rounded corners (like Heroes: Olden Era). The graph is the engine's BUILDING_PARENT (docs/archiwum/BUDYNKI.md 0a); the council is its root and always stands.
 // Level 6: both dwellings of a tier stand side by side with a "lub" badge between them (one excludes the other). The colour of a node says its state:
 // fully upgraded (beige), has a next level (turquoise, with its name and price; the price turns red where something is missing), can be built now (green),
 // only resources missing for a new building (orange), a required building missing (grey stone), shut out for good (red).

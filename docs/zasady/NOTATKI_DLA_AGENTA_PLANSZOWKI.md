@@ -14,9 +14,9 @@ Format: dopisuj odpowiedzi pod pytaniami (np. `> Odpowiedź: ...`).
 Ja sprawdzam ten plik przy każdej sesji.
 
 Źródła, na których pracuję:
-- `docs/zrodla_zasad/Straznicy_Krysztalowego_Drzewa_Specyfikacja_dla_AI.md` (wersja 0.9)
-- `docs/zrodla_zasad/Straznicy_Krysztalowego_Drzewa_Instrukcja_ilustrowana_v3.pdf`
-- `docs/zrodla_zasad/KONTEKST_DO_NOWEGO_CZATU.md` (nowszy od specyfikacji tam, gdzie się różnią)
+- `docs/zasady/zrodla/Straznicy_Krysztalowego_Drzewa_Specyfikacja_dla_AI.md` (wersja 0.9)
+- `docs/zasady/zrodla/Straznicy_Krysztalowego_Drzewa_Instrukcja_ilustrowana_v3.pdf`
+- `docs/zasady/zrodla/KONTEKST_DO_NOWEGO_CZATU.md` (nowszy od specyfikacji tam, gdzie się różnią)
 
 **Ten plik jest dokumentacją zasad gry.** Gdy źródła się różnią, obowiązuje to, co zapisano tutaj
 (sekcja 0 i decyzje w sekcji 1).
@@ -376,7 +376,7 @@ w przedziale 0.45–0.55: 27/90 · min 25.6 · max 80.2 · średnio 51.8
 - **Dla dzieci:** kooperacja 63–80% (łatwo, o to chodzi), PvP 45–62%.
 - **Trudny:** 38–56% — wyzwanie, zwłaszcza dla jednego gracza.
 - Odstają tylko pojedyncze przełączniki z „Własnego” w PvP (bez skarbów 35–39%, rezerwowy bohater 26–51%) — opisane w instrukcji.
-- Instrukcja dla graczy: `docs/INSTRUKCJA.md`.
+- Instrukcja dla graczy: `docs/zasady/INSTRUKCJA.md`.
 
 ### 7.8. Limity rund 8 / 12 / 16 (2026-10-21, decyzja użytkownika)
 
@@ -847,10 +847,10 @@ Zgłoszenie autora: „Wilkołak na poziomie 1 jest za mocny” (pobił Wilczyc�
 - Pojedynki ze zdolnościami (opcja „Na planszy głównej” przy pełnej grze): Przymierze 63–82%. Alternatywnych zdolności „tylko na pojedynek” nie ma; cofnięto je wcześniej (zob. wyżej, „cofnięte efekty zdolności w pojedynkach”), zostały tylko drugie karty strażników.
 
 ## 22. Pomocnicy wolnych frakcji jako strażnicy mapy (26.11.2026, decyzje autora, tylko wersja cyfrowa)
-Połowa spotkań i obrońców neutralnych osad to pomocnicy jednej wolnej frakcji (grywalnej, której nikt w partii nie gra), o sile zbliżonej do neutralnych, z tą samą nagrodą; legenda przewodzi tylko najsilniejszym grupom; arena według krainy pola. Strażnicy kryształów i Boss bez zmian. Szczegóły: `ZASADY_CYFROWE.md`, „Pomocnicy wolnych frakcji”.
+Połowa spotkań i obrońców neutralnych osad to pomocnicy jednej wolnej frakcji (grywalnej, której nikt w partii nie gra), o sile zbliżonej do neutralnych, z tą samą nagrodą; legenda przewodzi tylko najsilniejszym grupom; arena według krainy pola. Strażnicy kryształów i Boss bez zmian. Szczegóły: `docs/zasady/ZASADY_CYFROWE.md`, „Pomocnicy wolnych frakcji”.
 
 ## 23. Strzelcy w wersji planszowej nie strzelają po ruchu (26.11.2026, backlog 95, decyzja autora)
-- Jak w wersji cyfrowej: strzelec, który w swojej aktywacji się ruszył, już nie strzela (`canAttackAfterMove` w obu wersjach). Instrukcja do druku (`docs/INSTRUKCJA.md`, rozdział o aktywacji) i pliki z `make druk`.
+- Jak w wersji cyfrowej: strzelec, który w swojej aktywacji się ruszył, już nie strzela (`canAttackAfterMove` w obu wersjach). Instrukcja do druku (`docs/zasady/INSTRUKCJA.md`, rozdział o aktywacji) i pliki z `make druk`.
 - Autor zaproponował w zamian +1 A dla strzelców. Pomiar (200 gier na stół, pełna gra, `scripts/sim/matrix.ts`, wygrane Przymierza): obecne zasady kooperacja 61–80%, rywalizacja 46–64%; sam zakaz kooperacja 55–80% (ok. −3 pkt), rywalizacja 39–52% (ok. −7 pkt); zakaz i +1 A kooperacja 52–74%, rywalizacja 30–48% (+1 wzmacnia też strzelców Hordy i Cyklopa). Wchodzi sam zakaz (`BOARD_RANGED_BONUS = 0` w `data.ts`; ustawienie 1 dodaje +1 A w bitwie i na kartach); decyzja o premii czeka na autora.
 - **Decyzja autora 26.11 (95a):** +1 A tylko dla strzelców Przymierza (`BOARD_RANGED_BONUS = { dawn: 1 }`; na planszy to Elf Druid, A 2 na karcie). Pomiar: kooperacja 64–82% (wcześniej 61–80%), rywalizacja 45–58% (wcześniej 46–64%, sam zakaz 39–52%). Przykład bitwy w instrukcji (rozdz. 8) przeliczony: Wilkołak pada od ciosu Jednorożca w 2. rundzie.
 
@@ -912,7 +912,7 @@ Pomiar „za darmo” (`make raport-frakcji F=<id>`, `SIM_PARTS=<budynek>`: I po
 - **Budynki dodatkowe** (za darmo przed → po): Szkółka Drzewa +0,4 → +3,0 (`nurseryGold` +1 zł na rundę z każdej osady), Latarnia Morska −0,7 → +2,6 (`lighthouseGold` +1 zł na rundę dla frakcji), Ostoja Wędrówek 0 → +4,2 (`refugeHp`: pomocnicy Stada +1 Ż w bitwach; skok do dowolnej własnej osady, bo dwie Ostoje prawie nigdy nie stoją), Krąg Gaju +0,1 → −0,3 (co rundę wraca poległy pomocnik poziomu 1–2, rodzic Szpital zamiast Wieży maga; bez mierzalnego efektu, bo gry są krótkie, zostawione jako klimat). Sumy trzech budynków frakcji za darmo: Horda ok. 17,6 (Wilcze Legowisko +11,4 to najmocniejszy budynek gry), Stado ok. 14, Przymierze ok. 12,5, Bractwo ok. 11, Klan ok. 8 (Klan ma najsilniejsze wojsko; wyrównuje strojenie E).
 
 ## 31. Tury jednoczesne w grze online (2.12.2026, backlog 109, decyzje autora, tylko wersja cyfrowa)
-Tylko Potyczka cyfrowa online, co najmniej dwie strony z człowiekiem, bez fabuły. Strony bez kontaktu grają naraz (każda grupa na własnej gałęzi stanu), serwer scala rundę i porównuje odciski. Kontakt = wspólny heks w zasięgu ruchu i skoków (z zapasem, bez mgły). Po kontakcie para gra po kolei na stałe. Przełącznik przy stole, domyślnie włączony, bez limitu rund. Pełny projekt: `docs/TURY_JEDNOCZESNE.md`.
+Tylko Potyczka cyfrowa online, co najmniej dwie strony z człowiekiem, bez fabuły. Strony bez kontaktu grają naraz (każda grupa na własnej gałęzi stanu), serwer scala rundę i porównuje odciski. Kontakt = wspólny heks w zasięgu ruchu i skoków (z zapasem, bez mgły). Po kontakcie para gra po kolei na stałe. Przełącznik przy stole, domyślnie włączony, bez limitu rund. Pełny projekt: `docs/technika/TURY_JEDNOCZESNE.md`.
 
 ## 32. Goblin Szaman zostaje 5/1/3; karty planszowe: stare portrety pomocników Hordy (7.12.2026, decyzje autora, wersja planszowa)
 
@@ -920,14 +920,14 @@ Tylko Potyczka cyfrowa online, co najmniej dwie strony z człowiekiem, bez fabu�
 - **Karty do druku:** Goblin Szaman, Pająk Jaskiniowy i Nietoperz Cienia, a od 27.12 także trzej strażnicy (Cyklop, Hydra, Gryf), mają w wersji planszowej stare grafiki (`public/assets/cards/art_board/`; pomocnicy z commita `f9d2bc7`, zbiór `BOARD_ART` w `UnitCard.tsx`, włączane tylko przez `CardGallery`); gra cyfrowa używa nowych. Pegaz ma szerszą grafikę (dorobione niebo z prawej), żeby sztandar nie zasłaniał głowy (także w cyfrowej).
 
 ## 33. Magia żywiołów w grze od poziomu Królestwo (21.12.2026, decyzja autora, tylko wersja cyfrowa)
-- Szkoły żywiołów, 34 nowe czary, czwarty krąg (Kryształowa Iglica), Wtajemniczenia, 29 nowych artefaktów i 5 zestawów z progami działają w każdej grze z magią (Królestwo, Imperium, scenariusze kampanii na tych poziomach, Własne ustawienia z warstwą magii, gra online po nowym wydaniu silnika). Niższe poziomy, Arena, Ekspedycja i wersja planszowa bez zmian. Liczby: `docs/MAGIA_ZYWIOLOW.md`, kod `spellsElemental.ts`, `artifactsElemental.ts`.
+- Szkoły żywiołów, 34 nowe czary, czwarty krąg (Kryształowa Iglica), Wtajemniczenia, 29 nowych artefaktów i 5 zestawów z progami działają w każdej grze z magią (Królestwo, Imperium, scenariusze kampanii na tych poziomach, Własne ustawienia z warstwą magii, gra online po nowym wydaniu silnika). Niższe poziomy, Arena, Ekspedycja i wersja planszowa bez zmian. Liczby: `docs/zasady/MAGIA_ZYWIOLOW.md`, kod `spellsElemental.ts`, `artifactsElemental.ts`.
 
 
 ## 34. Rozgrywka po audycie (23.12.2026, zgoda autora na wszystkie punkty, tylko wersja cyfrowa)
 - **Boss (G3):** gdy Boss przeżyje (limit rund albo polegli wszyscy), w Potyczce wygrywa strona, która zadała mu więcej ran (`endByWounds`); remis tylko przy równych ranach. W kooperacji bez zmian (przegrana graczy).
 - **Punkty kontrolne (G1):** środkowy punkt daje na koniec rundy bohaterowi, który na nim stoi, +1 PD (`CONTROL.centreXp`) i od Osady +1 zł (`centreGold`). Na punktach nie stoją strażnicy ani neutralne osady (dotąd na średniej mapie środek był zajęty przez strażników w 22 z 60 partii, a boty do nich nie wchodziły).
 - **Bot (G1):** gdy przeciwnikowi brakuje najwyżej 2 rund do wygranej punktami, atakuje jego bohatera na punkcie przy każdych szansach (`BOT_FIGHT.controlLastRounds`). Do neutralnych strażników idzie tylko wtedy, gdy naprawdę podejmie walkę (`sureDetour`).
-- **Znaleziska Wyprawy (G4):** ogniska, porzucone wozy i skrzynie pod strażą (opis w ZASADY_CYFROWE.md).
+- **Znaleziska Wyprawy (G4):** ogniska, porzucone wozy i skrzynie pod strażą (opis w docs/zasady/ZASADY_CYFROWE.md).
 - **Pomiar, mapa średnia (prostokąt), Punkty kontrolne, gry bez starcia stron, przed → po:** Wyprawa 77 → 40%, Osada 76 → 58%, Księstwo 76 → 48%, Królestwo 45 → 28% (40–60 gier na poziom).
 - **Wykup bohatera (G2):** bez zmian zasad. Wykup za pół ceny: zwycięzca pierwszej bitwy wygrywa grę w 74% zamiast 77% partii (Podbój, Królestwo, po 70 gier), czyli w granicach szumu.
 
@@ -984,7 +984,7 @@ Autor: wybrane jednostki, które wyglądały na duże, a zajmowały 1 heks, są 
 - **Dlaczego:** wcześniej samotną Królową gra odkrywała zaraz po rozstawieniu, więc jej zdolność nic nie dawała. Jenot Szpieg bez zmian.
 
 ## 42. Dziewięciu dzikich neutralnych i trzy nowe motywy (30.12.2026, jednostki wybrał autor 24.12, tylko wersja cyfrowa)
-- Nowi: Bazyliszek, Utopiec, Topielica, Leszy, Bies, Kikimora, Raróg, Lawowy Ślimak, Światłożerca; motywy las, ogień i dzikie światło. Liczby, zdolności i pomiary: `docs/ZASADY_CYFROWE.md`, „Dzicy neutralni”.
+- Nowi: Bazyliszek, Utopiec, Topielica, Leszy, Bies, Kikimora, Raróg, Lawowy Ślimak, Światłożerca; motywy las, ogień i dzikie światło. Liczby, zdolności i pomiary: `docs/zasady/ZASADY_CYFROWE.md`, „Dzicy neutralni”.
 - Zdolność, która powtarzała jednostkę frakcji, dostała własny wariant (Bazyliszek, Bies, Raróg); autor ocenia je w formularzu.
 - Cel „Boss” nadal losuje tylko Kamiennego Golema, Króla Burzy i Krakena.
 
@@ -992,7 +992,7 @@ Autor: wybrane jednostki, które wyglądały na duże, a zajmowały 1 heks, są 
 - Nowe skarby: Fiolka Mrozu, Ognista Fiolka, Zwój Słabości, Sieć Łowcy, Krople Rosy, Eliksir Szału, Dzwon Jedności, Runa Cierni, Runa Odnowy, Pióro Feniksa. Mają znacznik `digital` w `ITEMS`: talia wersji planszowej się nie zmienia (`BOARD_TREASURES`).
 - Leżą wszędzie tam, gdzie dotychczasowe skarby wersji cyfrowej: na mapie, w nagrodach i w talii areny.
 - Turniej ma 20 relikwii zamiast 6. Kryształ Many nie jest już słabszą kopią Źródła Many: daje +1 many i +2 Ż. Zapasowa Księga daje dwa czary, a Skrzynia Mistrza dwa artefakty.
-- Relikwie działają na początku walki (`relicsAtStart` w `battle.ts`), a liczby są w `RELICS` (`expedition.ts`). Pomiary: `docs/ZASADY_CYFROWE.md`, „Nowe skarby i relikwie”.
+- Relikwie działają na początku walki (`relicsAtStart` w `battle.ts`), a liczby są w `RELICS` (`expedition.ts`). Pomiary: `docs/zasady/ZASADY_CYFROWE.md`, „Nowe skarby i relikwie”.
 
 ## 44. Kieszonkowiec Sroki działa na każdego wroga (30.12.2026, zlecenie autora „wzmocnić”, kształt wybrał Claude, tylko wersja cyfrowa)
 - Pierwszy trafiony cios Sroki Złodziejki w bitwie daje frakcji 1 zł, a w bohatera 2 zł (`pickpocketGold`, `pickpocketHeroGold`). Wcześniej: 1 zł i tylko za bohatera.

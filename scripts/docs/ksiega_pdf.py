@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""The book of the world: the world map, docs/POWIESC.md (the novel) and docs/UNIWERSUM.md (world description),
+"""The book of the world: the world map, docs/swiat/POWIESC.md (the novel) and docs/swiat/UNIWERSUM.md (world description),
 as one PDF with a clickable table of contents (with page numbers) and PDF bookmarks.
 
-  python3 scripts/docs/ksiega_pdf.py            -> docs/Gleamroot_swiat_i_opowiesc.pdf (the author's book: large map, novel, world description)
+  python3 scripts/docs/ksiega_pdf.py            -> docs/swiat/Gleamroot_swiat_i_opowiesc.pdf (the author's book: large map, novel, world description)
   python3 scripts/docs/ksiega_pdf.py --powiesc  -> the players' edition, the novel alone: public/assets/powiesc/Gleamroot_Opowiesc_o_peknietej_Iskrze.pdf
                                                    and src/content/powiesc.pl.md (the reader in the game, NovelDialog.tsx)
   … --powiesc --en                              -> the same in English, from src/content/powiesc.en.md: public/assets/powiesc/Gleamroot_The_Tale_of_the_Cracked_Spark.pdf
@@ -26,7 +26,7 @@ import mapa_swiata  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 TMP = ROOT / '.tmp/ksiega'
-OUT = ROOT / 'docs/Gleamroot_swiat_i_opowiesc.pdf'
+OUT = ROOT / 'docs/swiat/Gleamroot_swiat_i_opowiesc.pdf'
 NOVEL_OUT = ROOT / 'public/assets/powiesc/Gleamroot_Opowiesc_o_peknietej_Iskrze.pdf'
 NOVEL_MD = ROOT / 'src/content/powiesc.pl.md'
 NOVEL_EN_OUT = ROOT / 'public/assets/powiesc/Gleamroot_The_Tale_of_the_Cracked_Spark.pdf'
@@ -52,7 +52,7 @@ def section(text, start, end=None):
 
 
 def universe_md():
-    t = (ROOT / 'docs/UNIWERSUM.md').read_text(encoding='utf-8')
+    t = (ROOT / 'docs/swiat/UNIWERSUM.md').read_text(encoding='utf-8')
     body = section(t, '## 1. Świat w pięciu zdaniach', '## 12. Jak pogodzić kampanie')
     extra = section(t, '### Uzupełnienia z kampanii', '## 13. Zasady pisania')
     extra = extra.replace('### Uzupełnienia z kampanii (22.12)', '## 12. Uzupełnienia z kampanii')
@@ -68,7 +68,7 @@ def universe_md():
 def novel_md():
     if EN:
         return NOVEL_EN_MD.read_text(encoding='utf-8')
-    t = (ROOT / 'docs/POWIESC.md').read_text(encoding='utf-8')
+    t = (ROOT / 'docs/swiat/POWIESC.md').read_text(encoding='utf-8')
     head = t[:t.index('\n> **Dla autora')]
     head = head.replace('# Gleamroot. Opowieść o pękniętej Iskrze', '')
     body = section(t, '## Prolog. Karczma Pod Sową', '## Uwagi dla autora')
@@ -240,7 +240,7 @@ def main():
     if novel:
         out.parent.mkdir(parents=True, exist_ok=True)
         if not EN:
-            NOVEL_MD.write_text('<!-- Generated from docs/POWIESC.md by scripts/docs/ksiega_pdf.py --powiesc: change the text there. -->\n\n' + novel_md(), encoding='utf-8')
+            NOVEL_MD.write_text('<!-- Generated from docs/swiat/POWIESC.md by scripts/docs/ksiega_pdf.py --powiesc: change the text there. -->\n\n' + novel_md(), encoding='utf-8')
     first = TMP / 'pass1.pdf'
     render(build_html({}, novel=novel), first)
     pages = heading_pages(first)

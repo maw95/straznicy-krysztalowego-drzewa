@@ -1,6 +1,6 @@
 // Intro shown on the first launch: a short slide show with the story only (the rules are taught by the trainings and the manual). Bajdurka the Wildcat tells
 // it, as she tells the campaigns and the novel. It asks the questions the campaigns answer (who broke the Spark, why the Dragon struck, what the bell means)
-// and must not give the answers away: docs/UNIWERSUM.md, section 11. The slides themselves are drawn by SlideShow.tsx.
+// and must not give the answers away: docs/swiat/UNIWERSUM.md, section 11. The slides themselves are drawn by SlideShow.tsx.
 
 import { SlideShow, type Slide } from './SlideShow';
 

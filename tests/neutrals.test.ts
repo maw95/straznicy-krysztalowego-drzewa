@@ -1,4 +1,4 @@
-// Digital ruleset: the weak units and bosses of the neutral encounters (docs/ZASADY_CYFROWE.md, "Neutralni").
+// Digital ruleset: the weak units and bosses of the neutral encounters (docs/zasady/ZASADY_CYFROWE.md, "Neutralni").
 import { describe, expect, it } from 'vitest';
 import { arenaCell, attackTargets, battleAttack, battleItem, battleMove, battleTeleport, dealDamage, fromBehind, makeBattleUnit, predictDamage, teleportCells, endActivation } from '../src/engine/battle';
 import { chooseAction } from '../src/engine/ai';

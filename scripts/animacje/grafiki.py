@@ -1,5 +1,5 @@
 """Still pictures made on the author's own computer: FLUX.2 klein 4B with our own LoRAs, through the same running ComfyUI as the clips,
-so pictures and clips stand in one queue (docs/POTOK_ANIMACJI.md, "Animacje lokalne"). Needs in ~/lokalne-wideo/modele: unet/flux-2-klein-4b,
+so pictures and clips stand in one queue (docs/grafika/POTOK_ANIMACJI.md, "Animacje lokalne"). Needs in ~/lokalne-wideo/modele: unet/flux-2-klein-4b,
 vae/flux2_ae, text_encoders/qwen3_4b, loras/gleamroot_{styl,portrety,ikony}_v1.
 
   ~/lokalne-wideo/venv/bin/python scripts/animacje/grafiki.py <plan.json> [id ...] [--seeds 1,2,3] [--sheet]

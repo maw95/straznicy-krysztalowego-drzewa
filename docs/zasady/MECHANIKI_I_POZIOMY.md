@@ -1,6 +1,6 @@
 # Mechaniki wersji cyfrowej według poziomów drabinki
 
-Stan z 10.11.2026. Wszystkie mechaniki (zbudowane i wymyślone) w jednym miejscu, posortowane według poziomu drabinki z `ROZBUDOWA_CYFROWA.md`:
+Stan z 10.11.2026. Wszystkie mechaniki (zbudowane i wymyślone) w jednym miejscu, posortowane według poziomu drabinki z `docs/archiwum/ROZBUDOWA_CYFROWA.md`:
 0 Spacer, 1 Przygoda, 2 Wyprawa, 3 Osada, 4 Księstwo, 5 Królestwo, 6 Imperium (nazwy i podział 4–6 ustalone 15.11.2026, niżej). Przypisanie do poziomów jest **propozycją do dyskusji**, o ile nie napisano „decyzja autora”.
 Znaczniki: [x] zbudowane, [ ] do zbudowania. Zakres premiery (decyzja autora): poziomy 1, 2 i 3.
 
@@ -33,7 +33,7 @@ Znaczniki: [x] zbudowane, [ ] do zbudowania. Zakres premiery (decyzja autora): p
   - **Złoty Smok** (Słoneczny Blask, sojusznicy / Smok): start +1 / +3 → poz. 3: +2 / +3 → poz. 6: +2 / +4 → poz. 9: +2 / +5.
   - **Król Jednorożców** (Szarża Światła): +2 → 3 → 4 → 5 A.
   - **Prastary Niedźwiedź** (Opiekun Gaju, ignorowane obrażenia): 3 → 5 → 5 i **dowolny sojusznik** (nie tylko sąsiad) → 7.
-  - **Czarny Smok** (Ognisty Oddech): brak wcześniejszych ustaleń, propozycja Claude'a do akceptacji (10.11): poz. 3: +1 A w Oddechu, poz. 6: +2 A, poz. 9: +2 A i drugi Oddech w bitwie (do sprawdzenia symulacjami; w razie przesady: ponowne naładowanie po 3 rundach albo +3 A). **Zrobione 11.11:** Oddech rani też sojuszników w linii (tylko wersja cyfrowa, boty to uwzględniają; `ZASADY_CYFROWE.md`).
+  - **Czarny Smok** (Ognisty Oddech): brak wcześniejszych ustaleń, propozycja Claude'a do akceptacji (10.11): poz. 3: +1 A w Oddechu, poz. 6: +2 A, poz. 9: +2 A i drugi Oddech w bitwie (do sprawdzenia symulacjami; w razie przesady: ponowne naładowanie po 3 rundach albo +3 A). **Zrobione 11.11:** Oddech rani też sojuszników w linii (tylko wersja cyfrowa, boty to uwzględniają; `docs/zasady/ZASADY_CYFROWE.md`).
   - **Władca Wilkołaków** (Zew Krwi): +1 → 2 → 3 → 4 A na rannego wroga.
   - **Ogr Żelazna Pięść** (Twardogłowy): ignoruje 2 → 3 → 4 → 5 obrażeń.
   - **Dzielna Kaczka** (zaakceptowane przez autora 10.11): po zabiciu wroga leczy się o 1 → 2 → 3 Ż; na poz. 9 dodatkowa aktywacja daje też +1 S.
@@ -41,7 +41,7 @@ Znaczniki: [x] zbudowane, [ ] do zbudowania. Zakres premiery (decyzja autora): p
 
 **Do zbudowania — artefakty**
 - [x] (10.11) 5 slotów: hełm u góry, w środku broń–zbroja–tarcza, na dole buty (układ jak w Heroes III i Tibii). Puste sloty z malowanymi ikonami już są.
-- [x] (10.11, 15 artefaktów, tabela w `ZASADY_CYFROWE.md`) Trzy rzadkości: zwykły, rzadki, legendarny. Efekty różnorodne, nie same „+Ż”; efekt jest taki sam dla każdego nosiciela.
+- [x] (10.11, 15 artefaktów, tabela w `docs/zasady/ZASADY_CYFROWE.md`) Trzy rzadkości: zwykły, rzadki, legendarny. Efekty różnorodne, nie same „+Ż”; efekt jest taki sam dla każdego nosiciela.
 - [x] (10.11, razem z „minimum 1 obrażenia”) Obrona jako liczba (tarcze 1 / 2 / 3 pkt) ma sens dopiero po zwiększeniu statystyk (patrz „Skala statystyk”), z zasadą „minimum 1 obrażenia”.
 - [ ] Przykłady efektów: Hełm Olbrzyma (+Ż bohatera, −1 S), Hełm Dowódcy (+Ż pomocników), Korona Zwiadowcy (odkrywa pola w promieniu 2), Kolczuga Cierni (atakujący w zwarciu traci 1 Ż),
   Ostrze Rannych (+A przeciw rannym), tarcza zmniejszająca pierwszy cios w bitwie (nazwa do wymyślenia). Sandały Skoczka do przemyślenia.
@@ -64,7 +64,7 @@ Znaczniki: [x] zbudowane, [ ] do zbudowania. Zakres premiery (decyzja autora): p
 
 **Do zbudowania — mapy i inne**
 - [ ] Skala statystyk A i Ż (decyzja autora w toku; patrz niżej).
-- [x] Rozmiary map: XS, S, M, L (dzisiejsze cztery) oraz nowe XL i XXL (11.11; tylko wersja cyfrowa, szczegóły i wyniki strojenia w `ZASADY_CYFROWE.md`).
+- [x] Rozmiary map: XS, S, M, L (dzisiejsze cztery) oraz nowe XL i XXL (11.11; tylko wersja cyfrowa, szczegóły i wyniki strojenia w `docs/zasady/ZASADY_CYFROWE.md`).
 - [ ] Boss „wszyscy przeciw Bossowi” bez Hordy, własna grafika Bossa (10.7: robić teraz).
 - [ ] Autopilot warstw (rodzic na wyższym poziomie, dziecko na tej samej mapie z automatycznie zarządzanymi warstwami).
 - [ ] Kość obrażeń i zasłanianie strzału zostają opcjami „Własnymi”.
@@ -109,7 +109,7 @@ Odrzucone: machiny wojenne (poza katapultą), morale i szczęście, neutralne st
 - [ ] **Cel „Relikt”** (poszukiwanie Pierwotnej Iskry):
   - **Odłamki Pierwotnej Iskry** leżą na specjalnych kafelkach mapy; liczba zależy od rozmiaru mapy (robocze); gracz widzi licznik „3/6”;
   - odłamek działa jak artefakt, ale jest tylko w plecaku (nie da się go założyć); wygrywając z bohaterem, zabierasz mu jego odłamki;
-  - po zebraniu wszystkich gracz dostaje komunikat i idzie z nimi do osady, gdzie może wybudować **budynek Pierwotnej Iskry** (kosztem są wszystkie odłamki; nazwa zależna od frakcji, np. Sanktuarium u Przymierza, Czarna Kuźnia u Hordy); budynek daje duży bonus zależny od frakcji (pole „Bonus Reliktu” w `KARTA_FRAKCJI_SZABLON.md`);
+  - po zebraniu wszystkich gracz dostaje komunikat i idzie z nimi do osady, gdzie może wybudować **budynek Pierwotnej Iskry** (kosztem są wszystkie odłamki; nazwa zależna od frakcji, np. Sanktuarium u Przymierza, Czarna Kuźnia u Hordy); budynek daje duży bonus zależny od frakcji (pole „Bonus Reliktu” w `docs/frakcje/KARTA_FRAKCJI_SZABLON.md`);
   - **w celu „Relikt” zbudowanie tego budynku wygrywa grę.**
 
 ## Do przypisania do poziomu

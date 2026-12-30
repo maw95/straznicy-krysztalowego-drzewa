@@ -8,7 +8,7 @@ import { mapNeighbors, reachableFrom, homeKey, treeKey } from '../src/engine/map
 import { DEFAULT_RULES, type GameState } from '../src/engine/types';
 import { battleFixture, playOut, playUntil, setup } from './helpers/engine';
 
-describe('unit budgets and specialisations (docs/NOTATKI_DLA_AGENTA_PLANSZOWKI.md, sections 7.11 and 9)', () => {
+describe('unit budgets and specialisations (docs/zasady/NOTATKI_DLA_AGENTA_PLANSZOWKI.md, sections 7.11 and 9)', () => {
   const typeCost = (id: string) => (UNITS[id].attackType === 'ranged' ? 2 : 0) + (UNITS[id].movement === 'fly' ? 1 : 0);
   const budget = (id: string) => UNITS[id].hp + UNITS[id].attack + UNITS[id].speed + typeCost(id);
   // Heroes have no budget any more (the user's decision); each faction keeps its toughest and its fastest hero.

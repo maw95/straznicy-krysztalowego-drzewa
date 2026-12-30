@@ -1,4 +1,4 @@
-// Level 3 recruits, tiers 2-5 (docs/JEDNOSTKI_POZIOMU_3.md): the abilities of the eight new supports.
+// Level 3 recruits, tiers 2-5: the abilities of the eight new supports.
 import { describe, expect, it } from 'vitest';
 import { arenaCell, battleAttack, battleHop, endActivation, makeBattleUnit, predictDamage, scaleOf } from '../src/engine/battle';
 import { createGame } from '../src/engine/game';
@@ -152,7 +152,7 @@ describe('recruits', () => {
   });
 });
 
-// ------------------------------------------------------------------ artifact sets (docs/ZESTAWY_ARTEFAKTOW.md)
+// ------------------------------------------------------------------ artifact sets (docs/zasady/ZESTAWY_ARTEFAKTOW.md)
 import { applyGear, applySupportGear, ARTIFACTS, artifactPool, completeSets, gearReveal, SETS } from '../src/engine/sites';
 import { artifactCost, incomeOf, KINGDOM } from '../src/engine/kingdom';
 import { dealDamage } from '../src/engine/battle';

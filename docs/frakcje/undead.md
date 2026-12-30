@@ -1,7 +1,7 @@
 # Karta frakcji: Królestwo Umarłych (`undead`) — G1 zrobiona, liczby czekają na G2
 
-Stan: 19.11.2026. Karta powstała z `FRAKCJE_PROPOZYCJE.md` (sekcja 4, zatwierdzona przez autora) i z rozstrzygnięć z rozmowy: **Wij Podziemny na 4A, Lisz (nie Licz) na 5A, Kostucha na 5B, zamiast Kurhanowego Olbrzyma i Jeźdźca na Zmorze**.
-Szablon: `KARTA_FRAKCJI_SZABLON.md`. Liczby Ż/A/S i koszty są przybliżone (skala Przymierza i Stad) i zostaną dostrojone przy bramce G2. Czego **nie** robić: `ODRZUCONE_POMYSLY.md` (żadnych nowych wilków ani psów, więc bez Wilkołaka-widma).
+Stan: 19.11.2026. Karta powstała z `docs/archiwum/FRAKCJE_PROPOZYCJE.md` (sekcja 4, zatwierdzona przez autora) i z rozstrzygnięć z rozmowy: **Wij Podziemny na 4A, Lisz (nie Licz) na 5A, Kostucha na 5B, zamiast Kurhanowego Olbrzyma i Jeźdźca na Zmorze**.
+Szablon: `docs/frakcje/KARTA_FRAKCJI_SZABLON.md`. Liczby Ż/A/S i koszty są przybliżone (skala Przymierza i Stad) i zostaną dostrojone przy bramce G2. Czego **nie** robić: `ODRZUCONE_POMYSLY.md` (żadnych nowych wilków ani psów, więc bez Wilkołaka-widma).
 
 **Zmiany jednostek z 20.11.2026 (zatwierdzone przez autora):** Płaczka → Wampir (T3B, zdolność Lament); Kościana Wróżka → Strzyga (T4B, zdolność Ponowny Oddech). Wygląd Strzygi: blada, dzika, drugie oblicze na plecach i dwa rzędy kłów, nie przesadnie makabryczna (bez krwi i wnętrzności). Kostucha zostaje. Siedliska: Krypta Wampira, Dom Strzygi. Liczby do G2.
 
@@ -55,7 +55,7 @@ Paleta: kość, popiel, mech, wosk świec, stare srebro, rdza; poświata duchów
 - **Nie dublowane:** `slow`, `root`, `poison`, `curse` zostają w silniku; odporność sprawdza się w miejscach, gdzie status jest nakładany.
 
 ## Balans (G2)
-Cel (decyzja autora 2.12.2026, zastępuje kontry z 20.11): **nie** stroimy kontr; średnia wygranych przeciw grywalnym frakcjom 47–53% na każdym poziomie złożoności, pary wychodzą, jak wyjdą (kontry mogą powstać same). Narzędzie: `scripts/sim/stroj-nowa.ts` (`SIM_TIER` dla niższych poziomów); tabela par: `docs/TABELA_FRAKCJI.md`.
+Cel (decyzja autora 2.12.2026, zastępuje kontry z 20.11): **nie** stroimy kontr; średnia wygranych przeciw grywalnym frakcjom 47–53% na każdym poziomie złożoności, pary wychodzą, jak wyjdą (kontry mogą powstać same). Narzędzie: `scripts/sim/stroj-nowa.ts` (`SIM_TIER` dla niższych poziomów); tabela par: `docs/pomiary/TABELA_FRAKCJI.md`.
 
 Zmierzone 19.11.2026, przed strojeniem i po (Kontrola / Podbój / Relikt):
 

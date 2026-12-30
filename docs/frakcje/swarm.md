@@ -1,6 +1,6 @@
 # Karta frakcji: Rój Puszczy (`swarm`) — G0 zatwierdzona wstępnie, G1 zrobione (20.11.2026)
 
-Stan: 20.11.2026. Autor wstępnie zatwierdził kartę (skład, dowódcy, mechanika); **liczby Ż/A/S, koszty i zdolności „N” ustali balans przy bramce G2**. Treść przeniesiona z `FRAKCJE_PROPOZYCJE.md` (sekcja 9) po uwagach autora z 19.11 i 20.11; ta karta jest teraz źródłem prawdy. Szablon: `KARTA_FRAKCJI_SZABLON.md`. Odrzucone pomysły: `ODRZUCONE_POMYSLY.md`. Bramki: G1 dane i paczka, G2 balans, G3 próbka jednostki (autor), G4 grafika, G5 instrukcja.
+Stan: 20.11.2026. Autor wstępnie zatwierdził kartę (skład, dowódcy, mechanika); **liczby Ż/A/S, koszty i zdolności „N” ustali balans przy bramce G2**. Treść przeniesiona z `docs/archiwum/FRAKCJE_PROPOZYCJE.md` (sekcja 9) po uwagach autora z 19.11 i 20.11; ta karta jest teraz źródłem prawdy. Szablon: `docs/frakcje/KARTA_FRAKCJI_SZABLON.md`. Odrzucone pomysły: `ODRZUCONE_POMYSLY.md`. Bramki: G1 dane i paczka, G2 balans, G3 próbka jednostki (autor), G4 grafika, G5 instrukcja.
 
 
 **Zmiana z 20.11.2026 (zatwierdzona przez autora):** nazwa frakcji Rój Puszczy.
@@ -85,13 +85,13 @@ Zrobione: paczka `src/engine/factions/swarm.ts` według tabeli wyżej (A: Gąsie
 - **Bot:** razem i na grzybni, unika trującej grzybni wroga, Rozsiew pod własne jednostki, Wielki Chór przy dwóch wrogach; Korytarze w jednej osadzie.
 - **Ekran:** grzybnia na arenie, Rozsiew podświetla pola w zasięgu (plus „Najlepsze pole”), Wielki Chór jednym kliknięciem, odznaka Motyla Korzennego, kursor lotu po przemianie.
 - Angielski `src/i18n/en/swarm.ts`; testy `tests/swarm.test.ts`; próbka `scripts/sim/roj.ts` (20 gier na parę: Rój wygrywa ok. 35%, liczby czekają na G2); przeglądarka `scripts/browser/roj.ts` (`SKD_BROWSER_PORT`).
-- Decyzje do przejrzenia: `NOTATKI_DLA_AGENTA_PLANSZOWKI.md`, sekcja 18. Zostaje: liczby (G2), grafika (lista w `BACKLOG.md` 2a), instrukcja (G5).
+- Decyzje do przejrzenia: `docs/zasady/NOTATKI_DLA_AGENTA_PLANSZOWKI.md`, sekcja 18. Zostaje: liczby (G2), grafika (lista w `BACKLOG.md` 2a), instrukcja (G5).
 
 ## Grafika (wypełnia Claude od G4)
 - Lista zasobów w `docs/BACKLOG.md`, sekcja 2a, po G1.
 
 ## Balans (wypełnia Claude)
-- Cel (decyzja autora 2.12.2026, zastępuje kontry z 20.11): **nie** stroimy kontr; średnia wygranych przeciw grywalnym frakcjom 47–53% na każdym poziomie złożoności, pary wychodzą, jak wyjdą (kontry mogą powstać same). Narzędzie: `scripts/sim/stroj-nowa.ts` (`SIM_TIER` dla niższych poziomów); tabela par: `docs/TABELA_FRAKCJI.md`.
+- Cel (decyzja autora 2.12.2026, zastępuje kontry z 20.11): **nie** stroimy kontr; średnia wygranych przeciw grywalnym frakcjom 47–53% na każdym poziomie złożoności, pary wychodzą, jak wyjdą (kontry mogą powstać same). Narzędzie: `scripts/sim/stroj-nowa.ts` (`SIM_TIER` dla niższych poziomów); tabela par: `docs/pomiary/TABELA_FRAKCJI.md`.
 
 ## G2 w nowym kluczu (2.12.2026, Claude)
 Premia cyfrowa (`FACTION_DIGITAL_BONUS`) strojona `scripts/sim/stroj-nowa.ts swarm 1500` przeciw pięciu grywalnym frakcjom: pełne gry botów, Imperium, Kontrola + Podbój, mapy średnia/długa/bardzo długa, ±2,5 pkt (pary ±5,4). Cel: średnia 47–53%. Rój Puszczy: premia bez zmian; 51,7% (Przymierze 46, Horda 56, Stado 54, Klan 49, Bractwo 54). Kontr nie stroimy (decyzja 2.12); niższe poziomy: sekcja niżej albo `TIER_BONUS`.

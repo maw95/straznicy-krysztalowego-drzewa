@@ -1,4 +1,4 @@
-// Experimental magic (backlog 96, 97, docs/MAGIA_ZYWIOLOW.md): hidden without `rules.experimental`, and every new spell, skill and artifact works with it.
+// Experimental magic (backlog 96, 97, docs/zasady/MAGIA_ZYWIOLOW.md): hidden without `rules.experimental`, and every new spell, skill and artifact works with it.
 
 import { describe, expect, it } from 'vitest';
 import { chooseAction } from '../src/engine/ai';

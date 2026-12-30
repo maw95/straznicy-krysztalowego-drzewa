@@ -1,8 +1,8 @@
 import { byPack, FACTION_PACKS, type PackId } from './factions';
 import { FACTION_DIGITAL_BONUS, TIER_BONUS, TIER_BONUS_DUEL } from './factionBonus';
 // Game content: units, guardians, treasures and terrain.
-// Numbers started from docs/zrodla_zasad/Straznicy_Krysztalowego_Drzewa_Specyfikacja_dla_AI.md
-// and were tuned with simulations (docs/NOTATKI_DLA_AGENTA_PLANSZOWKI.md, section 7).
+// Numbers started from docs/zasady/zrodla/Straznicy_Krysztalowego_Drzewa_Specyfikacja_dla_AI.md
+// and were tuned with simulations (docs/zasady/NOTATKI_DLA_AGENTA_PLANSZOWKI.md, section 7).
 // They are TEST values meant to be tuned, so the
 // engine never hard-codes them — it always reads from these tables.
 
@@ -38,7 +38,7 @@ export type AbilityId =
   | 'stoneSkin' // Kamienna Skóra (Cyklop)
   | 'thiefClaw' // Złodziejski Szpon (Gryf)
   | 'regrowth' // Odrastające Głowy (Hydra)
-  // Neutral encounters (digital ruleset): weak units and bosses of the three motifs (docs/ZASADY_CYFROWE.md, "Neutralni").
+  // Neutral encounters (digital ruleset): weak units and bosses of the three motifs (docs/zasady/ZASADY_CYFROWE.md, "Neutralni").
   | 'none' // no ability (Kraken's tentacles)
   | 'shardBurst' // Rozprysk (Kruszyniec)
   | 'burrow' // Podkop (Podkopnik)
@@ -49,7 +49,7 @@ export type AbilityId =
   | 'runeGolem' // Kamienna Skóra, Runiczny Rdzeń and Trzęsienie (Kamienny Golem)
   | 'stormKing' // Teleport, Pole Naładowane and Wyładowanie (Król Burzy)
   | 'tentacles' // Macki (Kraken)
-  // Level 3 recruits (docs/JEDNOSTKI_POZIOMU_3.md).
+  // Level 3 recruits.
   | 'quills' // Kolce (Jeżozwierz, passive)
   | 'gallop' // Strzał i Galop (Centaur, hop after the attack)
   | 'headlong' // Czołowe Natarcie (Alabastrowy Odyniec, passive)
@@ -555,7 +555,7 @@ export const DIGITAL_STATS: Record<string, Partial<Pick<UnitDef, 'hp' | 'attack'
  * Objective 'control' (digital ruleset): three control points on the map (one in the middle, worth `centreWeight`, one on each side, mirrored,
  * worth 1). A side holds a point while its hero stands on it at the end of the round; the side that holds more points (by worth) for
  * `roundsToWin` rounds in a row wins. At the round limit the side that led for more rounds wins (level goes to the Horde, as the limit does in the
- * crystals game). Tuned with simulations (docs/ZASADY_CYFROWE.md).
+ * crystals game). Tuned with simulations (docs/zasady/ZASADY_CYFROWE.md).
  */
 export const CONTROL = {
   points: 3,
@@ -573,7 +573,7 @@ export const CONTROL = {
 /**
  * Objective 'survival' (digital ruleset): the Przymierze win when `rounds` rounds have passed with at least one hero alive;
  * the Horde win when every hero falls. Every `waveEvery` rounds the automaton's reserves arrive (a new hero in the Horde base)
- * while it fields fewer heroes than the Przymierze have alive plus `extra`. Tuned with simulations (docs/ZASADY_CYFROWE.md).
+ * while it fields fewer heroes than the Przymierze have alive plus `extra`. Tuned with simulations (docs/zasady/ZASADY_CYFROWE.md).
  */
 export const SURVIVAL = {
   waveEvery: 2,
@@ -606,7 +606,7 @@ export const SHAPE_ROUND_FACTOR = { triangle: 1, rectangle: 1.25, ring: 1.5, isl
 /**
  * Objective 'boss' (digital ruleset): a guardian (the Hydra or the Cyclops) with `hp` Życie sits in a lair in the middle of the map and is
  * challenged like any guardian, but by both sides; the wounds stay between fights, and whoever strikes the last blow wins the game.
- * At the round limit the Horde win (as in the other goals). Tuned with simulations (docs/ZASADY_CYFROWE.md).
+ * At the round limit the Horde win (as in the other goals). Tuned with simulations (docs/zasady/ZASADY_CYFROWE.md).
  */
 export const BOSS = {
   hp: { short: 54, medium: 54, long: 62, veryLong: 92, huge: 104, giant: 116, colossal: 130 } as Record<MapSize, number>,
@@ -630,7 +630,7 @@ export const BOSS = {
 /**
  * Objective 'artifact' (digital ruleset): the artifact lies in the middle of the map; the hero that carries it to its own base wins. The carrier
  * has `carrierSlow` move points fewer (a heavy load), so the other side can catch up. A fallen carrier drops it where it fell. At the round limit
- * the Horde win. Tuned with simulations (docs/ZASADY_CYFROWE.md).
+ * the Horde win. Tuned with simulations (docs/zasady/ZASADY_CYFROWE.md).
  */
 export const ARTIFACT = {
   carrierSlow: 1,
@@ -654,7 +654,7 @@ export const UNITS: Record<string, UnitDef> = Object.fromEntries(
     u({ id: 'elfDruid', name: 'Elf Druid', side: 'dawn', kind: 'support', hp: 4, attack: 1, speed: 4, movement: 'walk', attackType: 'ranged', ability: 'entanglingRoots', abilityName: 'Splątane Korzenie', abilityText: `Raz na bitwę: trafiony wróg ma −${ABILITY.rootsSlow} S w swojej następnej aktywacji.` }),
     u({ id: 'nymph', name: 'Nimfa', side: 'dawn', kind: 'support', hp: 5, attack: 2, speed: 4, movement: 'walk', attackType: 'melee', ability: 'giftOfLife', abilityName: 'Dar Życia', abilityText: `Raz na bitwę: +${ABILITY.giftOfLifeHeal} Ż sojusznikowi, do maksimum.` }),
     u({ id: 'pegasus', name: 'Pegaz', side: 'dawn', kind: 'support', size: 2, hp: 4, attack: 2, speed: 4, movement: 'fly', attackType: 'melee', ability: 'airDash', abilityName: 'Powietrzny Zryw', abilityText: `Raz na bitwę: po ataku odskok do ${ABILITY.airDashRange} pól.` }),
-    // Neutral encounters (digital ruleset). Stats are in the small scale, like the guardians'; see docs/ZASADY_CYFROWE.md.
+    // Neutral encounters (digital ruleset). Stats are in the small scale, like the guardians'; see docs/zasady/ZASADY_CYFROWE.md.
     u({ id: 'shardling', name: 'Kruszyniec', side: 'neutral', kind: 'neutral', hp: 8, attack: 2, speed: 2, movement: 'walk', attackType: 'ranged', ability: 'shardBurst', abilityName: 'Rozprysk', abilityText: `Po śmierci rozpryskuje się i rani o ${ABILITY.shardBurstDamage} wszystkie sąsiednie jednostki (także swoje).` }),
     u({ id: 'burrower', name: 'Podkopnik', side: 'neutral', kind: 'neutral', hp: 9, attack: 2, speed: 3, movement: 'walk', attackType: 'melee', ability: 'burrow', abilityName: 'Podkop', abilityText: `Zamiast ruchu znika pod ziemią i wyłania się na dowolnym wolnym polu w odległości do ${ABILITY.burrowRange}; w tej aktywacji nie atakuje.` }),
     u({ id: 'skyEagle', name: 'Orzeł Skalny', side: 'neutral', kind: 'neutral', hp: 7, attack: 2, speed: 6, movement: 'fly', attackType: 'melee', ability: 'dive', abilityName: 'Nurkowanie', abilityText: `Jeśli przed atakiem przeleciał co najmniej ${ABILITY.diveMinMove} pola, zadaje +${ABILITY.diveBonus} obrażeń.` }),
@@ -924,7 +924,7 @@ export const WILD_BOSSES = ['leshy', 'lavaSnail', 'lightEater'];
 
 /**
  * Neutral encounters on the adventure map (digital Expedition, hero growth): groups of neutral units guard a hex; the deeper from the bases, the
- * stronger the group and the rarer the reward (docs/ZASADY_CYFROWE.md, "Neutralni"). Each motif has its guardian, two weak units and a boss.
+ * stronger the group and the rarer the reward (docs/zasady/ZASADY_CYFROWE.md, "Neutralni"). Each motif has its guardian, two weak units and a boss.
  */
 export const ENCOUNTER_MOTIFS = {
   stone: { weak: ['shardling', 'burrower'], guardian: ['cyclops', 'basilisk'], boss: 'stoneGolem' },
@@ -1370,7 +1370,7 @@ export const STAT_SCALE = 3;
 /**
  * The same for Życie: its own scale, larger than Atak's, so that a hero needs two to four blows to bring another hero down (with the same
  * scale a hero with a strong blow took one: report 674974). Chosen on the hero matrix: with ×5 Życie and ×3 Atak no pair of heroes is finished
- * in one blow, 93% of the pairs in two to four (mean 2.8), the rest are the Ogre's blows on the Bear. See docs/ZASADY_CYFROWE.md.
+ * in one blow, 93% of the pairs in two to four (mean 2.8), the rest are the Ogre's blows on the Bear. See docs/zasady/ZASADY_CYFROWE.md.
  */
 export const HP_SCALE = 5;
 

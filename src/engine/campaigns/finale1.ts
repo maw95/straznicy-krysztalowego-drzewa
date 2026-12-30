@@ -1,4 +1,4 @@
-// Finale campaign 1 of the story (src/engine/campaign.ts, docs/KAMPANIE_FINALOWE.md). Generated from the story data; English texts in src/i18n/en/campaign.ts.
+// Finale campaign 1 of the story (src/engine/campaign.ts, docs/swiat/KAMPANIE_FINALOWE.md). Generated from the story data; English texts in src/i18n/en/campaign.ts.
 
 import type { Campaign } from '../campaign';
 

@@ -1,6 +1,6 @@
 # Kampanie finałowe: zwieńczenie historii
 
-Stan: 15.12.2026, uzgodnione z nowym kanonem 22.12 (Relikty, dziesięć kamieni, Źródło na Koronie, zagadka Sfinksa, zwrotka Stada). **Zatwierdzone przez autora:** morał, Drużyna Latarni i Straż Reliktów, rola Złotego i Czarnego Smoka, dwie śmierci, przemiany bohaterów, wybory gracza i epilog ze slajdów (wzór: Fallout 1 i 2). Szczegóły wyborów i slajdów (sekcje 13–14) to szkic. Kanon świata: `UNIWERSUM.md`. Jak powstają kampanie: `KAMPANIA.md`.
+Stan: 15.12.2026, uzgodnione z nowym kanonem 22.12 (Relikty, dziesięć kamieni, Źródło na Koronie, zagadka Sfinksa, zwrotka Stada). **Zatwierdzone przez autora:** morał, Drużyna Latarni i Straż Reliktów, rola Złotego i Czarnego Smoka, dwie śmierci, przemiany bohaterów, wybory gracza i epilog ze slajdów (wzór: Fallout 1 i 2). Szczegóły wyborów i slajdów (sekcje 13–14) to szkic. Kanon świata: `docs/swiat/UNIWERSUM.md`. Jak powstają kampanie: `docs/swiat/KAMPANIA.md`.
 Dokument zdradza całe zakończenie.
 
 **Ustalone przez autora (15.12):** każda z 10 frakcji ma własną kampanię. Po ukończeniu wszystkich dziesięciu odblokowują się kolejno
@@ -72,7 +72,7 @@ dokłada kogoś nowego. W kampanii V drogę do Źródła otwierają właśnie te
 
 **Przeciwnicy: Straż Reliktów.** Tworzą ją ci, którym podział się opłaca: Arcydruid Sędziwój, Wódz Gniewosz, Lisz, Wielbłądzi Książę i podobni.
 Na początku każdy podburza tylko swoich. W kampanii V wychodzi na jaw, że od dawna ze sobą współpracują. Świat dzieli się więc
-na dwie mieszane drużyny, a nie na dobre i złe ludy. Wszystkie te postacie: `UNIWERSUM.md`, sekcja 5a.
+na dwie mieszane drużyny, a nie na dobre i złe ludy. Wszystkie te postacie: `docs/swiat/UNIWERSUM.md`, sekcja 5a.
 
 **Złoty Smok** nie jest jednym z nich. Chce dobrze: widzi wojny o światło, więc postanawia skleić wszystkie kawałki Iskry w jedną,
 żeby nie było o co walczyć. Mówi „robimy to dla wszystkich”, ale **nikogo nie zapytał**, czego mu potrzeba. Kuźnia, Perła i Drzewo
@@ -197,7 +197,7 @@ jednorożec opowiadają tę historię swoim dzieciom. Jedno z nich pyta, kto w t
 
 - Złoty Smok w każdym tekście mówi „dla wszystkich” i nigdy „dla nas”.
 - W każdej kampanii frakcji jest jedna scena, w której pomaga ktoś z „wrogiego” ludu, i jedna, w której szkodzi ktoś ze „swoich”.
-- W kamiennych kręgach stoi dziesięć kamieni, a ludów z Reliktami jest dziewięć; dziesiąty ma znak torby i skrzydła, którego nikt nie zna (notatka na mapie, bez komentarza; to kamień posłańców, `UNIWERSUM.md`). Jedenasty kamień pojawia się dopiero w finale.
+- W kamiennych kręgach stoi dziesięć kamieni, a ludów z Reliktami jest dziewięć; dziesiąty ma znak torby i skrzydła, którego nikt nie zna (notatka na mapie, bez komentarza; to kamień posłańców, `docs/swiat/UNIWERSUM.md`). Jedenasty kamień pojawia się dopiero w finale.
 - Po każdym wzniesionym Relikcie coś gaśnie u sąsiada: jedno zdanie w epilogu kampanii.
 - Wolna Kompania żartuje z „listu, którego nikt nie otworzył”.
 - Bezgłowy Jeździec „wcale nie szuka głowy” (już jest w grze).
@@ -325,7 +325,7 @@ Gorsza wersja nie jest karą: świat i tak ocalał, tylko ktoś w nim został tr
 
 ## 15. Wdrożenie (23.12.2026)
 
-Pięć kampanii i epilog są w grze, według `docs/POWIESC.md` (rozdziały 16–20 i epilog). Odstępstwa od szkicu, wymuszone przez silnik:
+Pięć kampanii i epilog są w grze, według `docs/swiat/POWIESC.md` (rozdziały 16–20 i epilog). Odstępstwa od szkicu, wymuszone przez silnik:
 - przy stole muszą być dwie różne frakcje, więc w „Pierwszej Gościnie” (V.2) obroną legowiska watahy dowodzi Prastary Niedźwiedź, a mówi Władca Wilkołaków; w „Pytaniu do Sfinksa” (III.3) przeciwnikiem są Umarli Lisza;
 - bohaterem wroga jest konkretna postać z opowieści (np. Wódz Gniewosz, Arcydruid Sędziwój, Wielbłądzi Książę);
 - decyzja o Sędziwoju i Gniewoszu jest po ostatniej bitwie, więc nie ma kosztu: pamięta ją tylko epilog;

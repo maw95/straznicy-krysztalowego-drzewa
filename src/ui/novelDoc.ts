@@ -1,4 +1,4 @@
-// The novel of the world (src/content/powiesc.pl.md, generated from docs/POWIESC.md) as data for its reader (NovelDialog.tsx): chapters with paragraphs.
+// The novel of the world (src/content/powiesc.pl.md, generated from docs/swiat/POWIESC.md) as data for its reader (NovelDialog.tsx): chapters with paragraphs.
 // `# ` starts a part of the book, `## ` a chapter, `---` closes one; a paragraph is all the lines up to an empty one. Pure functions, no React.
 
 import { parseInline, type Inline } from './manualDoc';

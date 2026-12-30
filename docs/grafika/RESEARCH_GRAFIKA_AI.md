@@ -47,7 +47,7 @@ Pozostali laureaci [Vibe Jam 2026](https://levels.io/vibe-jam-2026-winners-quali
 ## 3. Drogi produkcji
 
 ### A. Wideo-AI → klatki (to, co mamy)
-[Nasz potok](POTOK_ANIMACJI.md) jest na poziomie publicznych narzędzi lub wyżej. Do podpatrzenia: wymuszanie pozy końcowej obrazem (zamach i cios jako cele), ściskanie ataku do 12–20 wybranych klatek z przypiętym ciosem, przemalowanie tylko zepsutych klatek zamiast nowego losowania całości.
+[Nasz potok](docs/grafika/POTOK_ANIMACJI.md) jest na poziomie publicznych narzędzi lub wyżej. Do podpatrzenia: wymuszanie pozy końcowej obrazem (zamach i cios jako cele), ściskanie ataku do 12–20 wybranych klatek z przypiętym ciosem, przemalowanie tylko zepsutych klatek zamiast nowego losowania całości.
 
 Ceny wideo **poza Scenario** ([fal.ai](https://fal.ai/pricing), za sekundę) [spr.]: Veo 3.1 Fast 0,15 USD, Kling v3 0,14, Kling 2.5 Turbo / 2.6 0,07, Wan 3.0 i Grok Imagine Video 0,05, Grok Imagine Video 1.5 0,01, PixVerse V6 0,005. Czyli klip 3 s za 0,015–0,45 USD wobec naszych ok. 0,11–0,15 USD (15 CU). **Tańszy model nie usunie problemu znikającej broni**, a wymagałby nowego konta i przeróbki potoku.
 
@@ -166,7 +166,7 @@ Pieniądze nie są tu główną barierą; są nią czas na przegląd i spójnoś
 | spine-animation-ai | **nie** (PolyForm Noncommercial) | |
 | See-through | kod Apache-2.0 | przed użyciem sprawdzić licencje wszystkich modeli |
 
-**Steam** ([ankieta Valve](https://partner.steamgames.com/doc/gettingstarted/contentsurvey)) [spr.]: ujawnia się treści zrobione z pomocą AI, które trafiają do gry i które widzi lub słyszy gracz (grafika, dźwięk, teksty, tłumaczenia), także przygotowane wcześniej. Narzędzia przyspieszające pracę (asystent kodu) nie są przedmiotem ankiety. Sprite'y z modeli 3D od AI i klatki wygięte skryptem z grafik AI też się ujawnia. Zob. [PLAN_STEAM](PLAN_STEAM.md), sekcja 7.
+**Steam** ([ankieta Valve](https://partner.steamgames.com/doc/gettingstarted/contentsurvey)) [spr.]: ujawnia się treści zrobione z pomocą AI, które trafiają do gry i które widzi lub słyszy gracz (grafika, dźwięk, teksty, tłumaczenia), także przygotowane wcześniej. Narzędzia przyspieszające pracę (asystent kodu) nie są przedmiotem ankiety. Sprite'y z modeli 3D od AI i klatki wygięte skryptem z grafik AI też się ujawnia. Zob. [PLAN_STEAM](docs/technika/PLAN_STEAM.md), sekcja 7.
 
 ## 7. Proponowane piloty (w tej kolejności)
 

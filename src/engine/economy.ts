@@ -1,7 +1,7 @@
 import type { TeamId } from './data';
 // Level 4 "Księstwo" (digital, rule `economy`, built on level 3): wood, ore and Gwiezdny Pył next to gold. Wood and ore pay for buildings and their upgrades,
 // gold for units, Gwiezdny Pył only for the rare things (a legendary artifact in the market, the second level of a building). One building a round per faction.
-// Every number is provisional: the simulations tune them (docs/ZASADY_CYFROWE.md, "Poziom 4"). Data and pure helpers only; the rules live in kingdom.ts.
+// Every number is provisional: the simulations tune them (docs/zasady/ZASADY_CYFROWE.md, "Poziom 4"). Data and pure helpers only; the rules live in kingdom.ts.
 
 export type ResourceId = 'wood' | 'ore' | 'dust';
 export type Resources = Record<ResourceId, number>;
@@ -42,7 +42,7 @@ export const ECONOMY = {
     walls: [{ gold: 4, wood: 3 }, { gold: 6, ore: 4, dust: 1 }],
     tavern: [{ gold: 5, wood: 3 }],
     magic: [{ gold: 5, ore: 2, dust: 1 }, { gold: 8, ore: 3, dust: 3 }, { gold: 11, ore: 4, dust: 4 }],
-    // Level 6, the buildings of one faction each (docs/BUDYNKI.md 0). Kapliczka Świtu and Jama Krwi are the mechanics of the factions (four levels).
+    // Level 6, the buildings of one faction each (docs/archiwum/BUDYNKI.md 0). Kapliczka Świtu and Jama Krwi are the mechanics of the factions (four levels).
     shrine: [{ gold: 3, wood: 2, dust: 1 }, { gold: 4, dust: 2 }, { gold: 6, dust: 3 }, { gold: 8, dust: 5 }],
     bloodPit: [{ gold: 3, wood: 2, dust: 1 }, { gold: 4, dust: 2 }, { gold: 6, dust: 3 }, { gold: 8, dust: 5 }],
     nursery: [{ gold: 3, wood: 2 }, { gold: 5, ore: 2, dust: 1 }],

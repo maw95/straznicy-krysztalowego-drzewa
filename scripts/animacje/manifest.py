@@ -1,4 +1,4 @@
-"""Adds the assets of one unit to assets.json (see docs/POTOK_ANIMACJI.md).
+"""Adds the assets of one unit to assets.json (see docs/grafika/POTOK_ANIMACJI.md).
 
 Usage: python3 scripts/animacje/manifest.py <unit folder> <manifest json>
 The manifest json (written while generating) looks like:

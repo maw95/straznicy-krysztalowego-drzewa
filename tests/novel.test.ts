@@ -1,4 +1,4 @@
-// The novel in the menu: cut into chapters, in step with its source (docs/POWIESC.md), without the notes for the author.
+// The novel in the menu: cut into chapters, in step with its source (docs/swiat/POWIESC.md), without the notes for the author.
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import en from '../src/content/powiesc.en.md?raw';
@@ -22,8 +22,8 @@ describe('the novel', () => {
     expect(existsSync(`public/assets/${NOVEL_PDF.en}`)).toBe(true);
   });
 
-  it('is the text of docs/POWIESC.md (after a change: python3 scripts/docs/ksiega_pdf.py --powiesc)', () => {
-    const source = readFileSync('docs/POWIESC.md', 'utf8');
+  it('is the text of docs/swiat/POWIESC.md (after a change: python3 scripts/docs/ksiega_pdf.py --powiesc)', () => {
+    const source = readFileSync('docs/swiat/POWIESC.md', 'utf8');
     const start = source.indexOf('## Prolog.');
     const body = source.slice(start, source.indexOf('## Uwagi dla autora')).replace(/\n---\s*$/, '').trimEnd();
     expect(md).toContain(body);

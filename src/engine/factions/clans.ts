@@ -1,6 +1,6 @@
 import type { FactionPack } from './types';
 
-// Żelazny Klan (docs/frakcje/clans.md, docs/FRAKCJE_PROPOZYCJE.md section 5). Gate G1: data, pack and abilities; the numbers wait for the balance gate (G2).
+// Żelazny Klan (docs/frakcje/clans.md, docs/archiwum/FRAKCJE_PROPOZYCJE.md section 5). Gate G1: data, pack and abilities; the numbers wait for the balance gate (G2).
 export const CLANS: FactionPack = {
   id: 'clans',
   name: 'Żelazny Klan',

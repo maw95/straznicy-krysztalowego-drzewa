@@ -1,4 +1,4 @@
-// The campaign of tides (src/engine/campaign.ts, docs/KAMPANIA.md). Generated from the story data; English texts in src/i18n/en/campaign.ts.
+// The campaign of tides (src/engine/campaign.ts, docs/swiat/KAMPANIA.md). Generated from the story data; English texts in src/i18n/en/campaign.ts.
 
 import type { Campaign } from '../campaign';
 

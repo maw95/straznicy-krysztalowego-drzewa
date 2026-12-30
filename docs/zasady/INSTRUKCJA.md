@@ -746,7 +746,7 @@ Kupować można bez limitu na turę; ogranicza tylko cena. Budynki pokazuje wido
 Miejsc w drużynie jest na starcie 2, potem +1 na 3. poziomie bohatera, +1 na 6. i +1 z rozbudowanych koszar, razem najwyżej 5. Każda frakcja ma 7 pomocników: trzech obecnych (poziom 1) i po jednym nowym na poziomach 2 do 5 (3, 5, 8 i 12 zł, robocze ceny). W armii jest jeden pomocnik każdego rodzaju. Przymierze: Jeżozwierz (Kolce), Centaur (Strzał i Galop), Alabastrowy Odyniec (Czołowe Natarcie), Opiekun Drzewa (Korzenie Drzewa). Horda: Szczurołak (Zatruty Pazur), Piekielny Ogar (Obława), Salamandra Popiołu (Pożoga), Herszt Minotaurów (Bitewny Szał). Teksty zdolności są na kartach.
 
 ### Zestawy artefaktów
-Cztery zestawy po trzy rzadkie elementy (Strój Gajowego, Rynsztunek Brzasku, Pancerz Wartownika, Strój Kupca) wypadają tylko na tym poziomie. Komplet 3 z 3 daje premię; karta bohatera pokazuje „2/3 zestawu”. Elementy zakłada się ręcznie. Szczegóły: `ZESTAWY_ARTEFAKTOW.md`.
+Cztery zestawy po trzy rzadkie elementy (Strój Gajowego, Rynsztunek Brzasku, Pancerz Wartownika, Strój Kupca) wypadają tylko na tym poziomie. Komplet 3 z 3 daje premię; karta bohatera pokazuje „2/3 zestawu”. Elementy zakłada się ręcznie. Szczegóły: `docs/zasady/ZESTAWY_ARTEFAKTOW.md`.
 
 ### Automat zła w kooperacji
 Horda sterowana przez automat nie zbiera złota: co kilka rund wracają do niej polegli pomocnicy.

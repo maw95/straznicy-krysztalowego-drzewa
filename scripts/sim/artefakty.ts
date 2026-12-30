@@ -1,4 +1,4 @@
-// Experimental artifacts (backlog 97, docs/MAGIA_ZYWIOLOW.md): what each artifact and set is worth in a fight, next to the old artifacts.
+// Experimental artifacts (backlog 97, docs/zasady/MAGIA_ZYWIOLOW.md): what each artifact and set is worth in a fight, next to the old artifacts.
 // Two heroes of level LEVEL with their starting supports, both knowing Magiczny Pocisk (SIM_SPELLS=a,b for others), fight in the digital Królestwo;
 // one wears the artifact (or the set: its first two pieces, or all of them). Every item is played on the same battles from both seats.
 //   npx tsx scripts/sim/artefakty.ts [battles per item and seat = 300] [level = 5]     SIM_ITEMS=a:rootStaff,set:bloodOath (only these), SIM_WORKERS

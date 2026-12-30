@@ -7,7 +7,7 @@ Kompanii, kampanie opowiada Żbiczka Bajdurka, reputacja ludów (5a), Arcydruid 
 **dziesięć** kamieni, jedenasty dopiero w finale; jedna wielka góra, której zbocza należą do różnych ludów; Zjazd nie musi być na wyspach;
 światło nigdy „nie ciągnie”; zagadka Sfinksa ma treść i odpowiedź; Kamień Klątw ma mieć sens.
 
-Fabuła finału i morał: `KAMPANIE_FINALOWE.md`. Cała historia opowiedziana w całości: `POWIESC.md`. Dokument zdradza tajemnice.
+Fabuła finału i morał: `docs/swiat/KAMPANIE_FINALOWE.md`. Cała historia opowiedziana w całości: `docs/swiat/POWIESC.md`. Dokument zdradza tajemnice.
 
 ## 1. Świat w pięciu zdaniach
 
@@ -324,5 +324,5 @@ Szczegóły dopisane przy przepisywaniu kampanii; obowiązują jak reszta kanonu
 - [x] Rozmowy postaci w trakcie scenariuszy, wszystkie 15 kampanii (23.12, styl zaakceptowany przez autora).
 - [x] Powieść w menu z PDF-em, bez opisu uniwersum (23.12).
 - [x] Lore w trakcie gry (23.12, `src/content/quotes.ts`, `src/content/banter.ts`): cytaty na kartach i artefaktach, odzywki bohaterów zależne od przeciwnika.
-- [x] Pięć kampanii finałowych po 8 scenariuszy (`KAMPANIE_FINALOWE.md`), 23.12.
+- [x] Pięć kampanii finałowych po 8 scenariuszy (`docs/swiat/KAMPANIE_FINALOWE.md`), 23.12.
 - [x] Mapa świata: schemat `docs/grafika/mapa_swiata.svg` i ilustracja `docs/grafika/mapa_swiata.webp` (pilot w Scenario, 4 CU, 22.12). Do decyzji autora: czy mapa trafia do gry (np. do Kroniki albo wstępu).

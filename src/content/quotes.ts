@@ -1,4 +1,4 @@
-// Short sayings of every unit and artifact, shown under the card and in the artifact's window. World and voices of the peoples: docs/UNIWERSUM.md (section 9).
+// Short sayings of every unit and artifact, shown under the card and in the artifact's window. World and voices of the peoples: docs/swiat/UNIWERSUM.md (section 9).
 // English: src/i18n/en/chronicle.ts.
 export const UNIT_QUOTES: Record<string, string> = {
   goldDragon: "Robię to dla wszystkich. Tak się przynajmniej mówi, kiedy nikt nie pyta wszystkich.",

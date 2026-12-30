@@ -1,4 +1,4 @@
-"""Clips made from a peak pose (docs/PRZEPIS_JEDNOSTKI.md, "Atak z pozą szczytową"): frames the unit for the video model, fits the result back onto the
+"""Clips made from a peak pose (docs/grafika/PRZEPIS_JEDNOSTKI.md, "Atak z pozą szczytową"): frames the unit for the video model, fits the result back onto the
 standing picture, plays the motion there and back in the same tempo and packs the unit's sheets again. Needs Pillow and ffmpeg.
 
   peak.py frame <id>                       .tmp/zrodla/<id>/stoi.png -> r2312/kadr.png (1820x1024, the unit at 40% of the width)

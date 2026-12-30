@@ -1,4 +1,4 @@
-"""Pack unit clips and stills into compact WebP sprite sheets (see docs/POTOK_ANIMACJI.md).
+"""Pack unit clips and stills into compact WebP sprite sheets (see docs/grafika/POTOK_ANIMACJI.md).
 
 Usage: python3 scripts/animacje/pack_unit.py <ffmpeg exe> <source dir> <output dir> [size=512] [cols=8]
 Source dir holds: <name>.mp4 (blue-key clips) and <name>.png (blue-key stills). Output: <name>.webp sheets

@@ -55,7 +55,7 @@ export interface ArtifactDef {
   firstHit?: true;
   /** Every hex of the map costs the hero 1 move point. */
   trapper?: true;
-  /** Set pieces (level 3 and higher, docs/ZESTAWY_ARTEFAKTOW.md): the set this artifact belongs to; its bonus works with all three pieces worn. */
+  /** Set pieces (level 3 and higher, docs/zasady/ZESTAWY_ARTEFAKTOW.md): the set this artifact belongs to; its bonus works with all three pieces worn. */
   set?: SetId;
   /** Set effects of the single piece. Pomocnicy +S (Wianek Gajowy). */
   supportSpeed?: number;
@@ -79,7 +79,7 @@ export interface ArtifactDef {
   marketDiscount?: number;
   chestGold?: number;
   firstPlaceGold?: number;
-  /** Experimental artifacts (docs/MAGIA_ZYWIOLOW.md), only with `rules.experimental`. */
+  /** Experimental artifacts (docs/zasady/MAGIA_ZYWIOLOW.md), only with `rules.experimental`. */
   experimental?: true;
   /** Most mana +n, mana back at the end of every round +n, power of every spell +n, power of the spells of one school +n. */
   mana?: number;
@@ -135,7 +135,7 @@ export interface SetDef {
   guardAura?: number;
   /** Income of the faction, once. */
   income?: number;
-  /** Experimental sets: bonuses by the number of pieces worn (docs/MAGIA_ZYWIOLOW.md). */
+  /** Experimental sets: bonuses by the number of pieces worn (docs/zasady/MAGIA_ZYWIOLOW.md). */
   tiers?: SetTier[];
   experimental?: true;
 }

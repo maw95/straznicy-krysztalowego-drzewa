@@ -1,4 +1,4 @@
-// Rules agreed with the designer in docs/NOTATKI_DLA_AGENTA_PLANSZOWKI.md (section "Zasady obowiązujące").
+// Rules agreed with the designer in docs/zasady/NOTATKI_DLA_AGENTA_PLANSZOWKI.md (section "Zasady obowiązujące").
 import { raceOf } from '../src/engine/teams';
 import { describe, expect, it } from 'vitest';
 import { ABILITY, RESURRECTION_CARDS, TERRAIN_COST, TILE_POOLS, UNITS } from '../src/engine/data';

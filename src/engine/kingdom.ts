@@ -1,5 +1,5 @@
 // Level 3 "Osada" (digital, rule `kingdom`, built on hero growth): gold, settlements with buildings, gold mines, a market of artifacts, a hospital,
-// recruitment of supports and a team that grows. Design: docs/POZIOM_3_KROLESTWO.md (the author's decisions of 13.11.2026). Every number here is
+// recruitment of supports and a team that grows. Rules: docs/zasady/ZASADY_CYFROWE.md (the author's decisions of 13.11.2026). Every number here is
 // provisional: the simulations tune them. Gold is small (the cheapest thing costs 1) and shared by the whole faction.
 
 import { planned, plannedHexes, propsAt } from './customMaps';
@@ -93,7 +93,7 @@ export const KINGDOM = {
 export const artifactCost = (hero: HeroState, art: ArtifactDef): number =>
   Math.max(1, KINGDOM.artifactPrice[art.rarity - 1] - gearOf(hero).reduce((n, a) => n + (a.marketDiscount ?? 0), 0));
 
-/** Prices of the recruits by tier (provisional: tuned with the simulations, docs/JEDNOSTKI_POZIOMU_3.md). */
+/** Prices of the recruits by tier (provisional: tuned with the simulations). */
 export const RECRUIT_COSTS = [2, 3, 5, 8, 12];
 
 /** The supports a faction can recruit, by tier: tier 1 are the supports it starts the game with in the other levels, tiers 2–5 are the new units (tiers 4–5 need upgraded barracks). */
@@ -667,7 +667,7 @@ export function initKingdom(state: GameState): void {
     if (start?.gold !== undefined) k.gold[f] = start.gold;
     if (k.res) for (const r of RESOURCE_IDS) if (start?.[r] !== undefined) k.res[f][r] = start[r];
   }
-  // Every faction starts with its three tier-1 supports, as in the other levels; the recruits are the new tiers (RECRUITS, docs/JEDNOSTKI_POZIOMU_3.md).
+  // Every faction starts with its three tier-1 supports, as in the other levels; the recruits are the new tiers (RECRUITS).
 }
 
 /** A quest: what the hut asks for and what it pays (about `hutProfit` times as much, in a different thing). */
@@ -967,7 +967,7 @@ export function payCost(state: GameState, f: TeamId, c: Cost): void {
 }
 
 /**
- * Which building's first level must stand in the settlement before another can be started (docs/BUDYNKI.md 0a: a tree, one parent each;
+ * Which building's first level must stand in the settlement before another can be started (docs/archiwum/BUDYNKI.md 0a: a tree, one parent each;
  * the Rada Osady, the root, is always there; the Iskra needs only the shards, the dwellings the barracks, see `kingdomDwelling`).
  */
 export const BUILDING_PARENT: Partial<Record<BuildingId, BuildingId>> = { forge: 'barracks', walls: 'barracks', hospital: 'barracks', magic: 'hospital', tavern: 'market', shrine: 'barracks', grove: 'hospital', nursery: 'treasury', bloodPit: 'forge', wolfDen: 'walls', plunder: 'market', hoofStone: 'barracks', pastures: 'market', refuge: 'tavern', barrow: 'hospital', ossuary: 'treasury', bellTower: 'barracks', shieldHall: 'barracks', runeForge: 'forge', deepMine: 'treasury', frostPalace: 'magic', crystalGrotto: 'treasury', blizzardTower: 'walls', trapWorkshop: 'market', fence: 'market', smugglerTrails: 'tavern', mirageHall: 'market', caravanRoad: 'market', sandGate: 'tavern', myceliumHeart: 'hospital', mushroomGarden: 'treasury', tunnels: 'barracks', tideTemple: 'barracks', pearlBanks: 'treasury', lighthouse: 'market' };

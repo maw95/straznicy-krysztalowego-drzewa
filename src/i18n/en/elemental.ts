@@ -1,4 +1,4 @@
-// English of the experimental magic (backlog 96, 97, 113; docs/MAGIA_ZYWIOLOW.md): the four schools, the spells of the elements, the experimental
+// English of the experimental magic (backlog 96, 97, 113; docs/zasady/MAGIA_ZYWIOLOW.md): the four schools, the spells of the elements, the experimental
 // artifacts and sets, Wtajemniczenie (the school skills) and the texts the new spells write in the battle log. Stats: A = ATK, Ż = HP, S = SPD.
 import { register } from '../translate';
 
@@ -114,7 +114,7 @@ register({
   // experiment switch of the test panel
   'Nowe czary żywiołów w bitwie (eksperyment)': 'New elemental spells in battle (experiment)',
   'Włącza magię eksperymentalną; bohater na 8. poziomie zna wszystkie czary bitewne (nowe też) i ma pełną manę; zaczyna się walka z neutralnymi.': 'Turns on the experimental magic; the hero is level 8, knows every battle spell (the new ones too) and has full mana; a fight with neutrals begins.',
-  'Magia żywiołów, nowe czary, artefakty i zestawy (docs/MAGIA_ZYWIOLOW.md): tylko w tej grze testowej': 'Elemental magic, new spells, artifacts and sets (docs/MAGIA_ZYWIOLOW.md): only in this test game',
+  'Magia żywiołów, nowe czary, artefakty i zestawy (docs/zasady/MAGIA_ZYWIOLOW.md): tylko w tej grze testowej': 'Elemental magic, new spells, artifacts and sets (docs/zasady/MAGIA_ZYWIOLOW.md): only in this test game',
   'Magia eksperymentalna włączona': 'Experimental magic is on', 'Eksperyment włączony': 'Experiment on', 'Włącz eksperyment': 'Turn on the experiment', '(eksperyment)': '(experiment)',
   // Zew Wiatru: the second step (the player picks the landing hex)
   'Czar {0}: wskaż pole lądowania (Esc: inny sojusznik) ·': 'Spell {0}: choose the landing hex (Esc: another ally) ·',

@@ -74,7 +74,7 @@ export function DevPanel({ game, onChange, onClose }: { game: GameState; onChang
         <button className="btn" style={btn} data-dev="level" disabled={!hero} onClick={() => run('Poziom ustawiony', (s) => setHeroLevel(s, hero!.id, level))}>Ustaw poziom</button>
         <button className="btn" style={btn} data-dev="xp" disabled={!hero || !game.rules.heroGrowth} title="Dodaje 2 PD tak, jakby bohater wygrał walkę" onClick={() => run('PD dodane', (s) => giveXp(s, hero!.id, 2))}>+2 PD</button>
         <button className="btn" style={btn} data-dev="spells" disabled={!hero || !game.rules.realm} onClick={() => run('Wszystkie czary', (s) => (s.rules.experimental ? ALL_SPELL_IDS : SPELL_IDS).forEach((id) => learnSpell(s, hero!.id, id)))}>Wszystkie czary</button>
-        <button className="btn" style={btn} data-dev="experimental" disabled={Boolean(game.rules.experimental)} title="Magia żywiołów, nowe czary, artefakty i zestawy (docs/MAGIA_ZYWIOLOW.md): tylko w tej grze testowej" onClick={() => run('Magia eksperymentalna włączona', (s) => enableExperimental(s))}>{game.rules.experimental ? 'Eksperyment włączony' : 'Włącz eksperyment'}</button>
+        <button className="btn" style={btn} data-dev="experimental" disabled={Boolean(game.rules.experimental)} title="Magia żywiołów, nowe czary, artefakty i zestawy (docs/zasady/MAGIA_ZYWIOLOW.md): tylko w tej grze testowej" onClick={() => run('Magia eksperymentalna włączona', (s) => enableExperimental(s))}>{game.rules.experimental ? 'Eksperyment włączony' : 'Włącz eksperyment'}</button>
       </div>
       <div style={row}>
         <select value={artifact} onChange={(e) => setArtifact(e.target.value)} style={{ maxWidth: 200 }} aria-label="Artefakt">

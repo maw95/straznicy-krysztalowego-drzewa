@@ -1,12 +1,12 @@
 # Przepis: jednostka w nowej grafice (obrazy + animacje ze Scenario)
 
-Sprawdzony na Złotym Smoku i Prastarym Niedźwiedziu. Potok i lekcje: `POTOK_ANIMACJI.md`, zasady: `ZASADY_CYFROWE.md`.
+Sprawdzony na Złotym Smoku i Prastarym Niedźwiedziu. Potok i lekcje: `docs/grafika/POTOK_ANIMACJI.md`, zasady: `docs/zasady/ZASADY_CYFROWE.md`.
 Konto: zespół `team_zDf2maTQWeujYog6ZCYKPQia`, projekt `proj_uSX9K6bwwMNRjZA1FdLS5Wit` (podawaj w każdym wywołaniu MCP Scenario).
 Modele: obrazy `model_openai-gpt-image-2-5-flare`, wideo `model_pruna-p-video-2`.
 Koszt jednostki: ok. 75–90 CU (obraz bazowy ~14, trup ~4, cztery klipy 15 + 15 + 15 + 10). **Limit na jednostkę: 100 CU.** Jeden ponowny
 podejście na zasób (zablokowane przez filtr treści też kosztuje!), potem raport „nie wyszło” i następna jednostka.
 
-**Od 28.12.2026 klip ataku robimy lokalnie, nie w Scenario:** `docs/POTOK_ANIMACJI.md`, „Animacje lokalne”.
+**Od 28.12.2026 klip ataku robimy lokalnie, nie w Scenario:** `docs/grafika/POTOK_ANIMACJI.md`, „Animacje lokalne”.
 
 ## Pliki robocze (poza gitem)
 

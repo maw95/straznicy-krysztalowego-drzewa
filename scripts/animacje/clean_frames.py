@@ -2,7 +2,7 @@
 
 Usage: python3 scripts/animacje/clean_frames.py <dir with f001.png ...> <output dir>
 
-Frames come from `ffmpeg -vf "chromakey=0x0000ff:0.18:0.05" in.mp4 dir/f%03d.png` (blue key; see docs/POTOK_ANIMACJI.md).
+Frames come from `ffmpeg -vf "chromakey=0x0000ff:0.18:0.05" in.mp4 dir/f%03d.png` (blue key; see docs/grafika/POTOK_ANIMACJI.md).
 Needs only Pillow. Blue is clamped to green on the edge band only (no change inside the unit); the mask is eroded by 1 px and slightly blurred.
 Do NOT use ffmpeg's `despill`: it turns gold red. Keep blue out of the unit's own palette.
 """

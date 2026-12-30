@@ -9,7 +9,7 @@ import { UNITS } from '../src/engine/data';
 import { FACTION_PACKS, PACK_IDS } from '../src/engine/factions';
 import { artId } from '../src/ui/common';
 
-/** The colour of each faction's placeholders (docs/FRAKCJE_PROPOZYCJE.md, section 1). */
+/** The colour of each faction's placeholders (docs/archiwum/FRAKCJE_PROPOZYCJE.md, section 1). */
 const COLORS: Record<string, [number, number, number]> = {
   dawn: [44, 112, 72],
   horde: [154, 34, 38],

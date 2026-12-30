@@ -1,4 +1,4 @@
-"""Builds docs/wersja_planszowa/instrukcja_szablon/index.html from the rule text (docs/INSTRUKCJA.md, hand-laid into pages).
+"""Builds docs/wersja_planszowa/instrukcja_szablon/index.html from the rule text (docs/zasady/INSTRUKCJA.md, hand-laid into pages).
 
 Some pages take their text from INSTRUKCJA.md (tables, units, edge cases, cheat sheet); others are written
 here. After a change run: python3 scripts/assets/manual_build.py && python3 scripts/assets/manual.py
@@ -8,7 +8,7 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, 'docs/wersja_planszowa/instrukcja_szablon/index.html')
-MD = open(os.path.join(ROOT, 'docs/INSTRUKCJA.md'), encoding='utf-8').read()
+MD = open(os.path.join(ROOT, 'docs/zasady/INSTRUKCJA.md'), encoding='utf-8').read()
 
 import shutil
 from PIL import Image
@@ -793,7 +793,7 @@ html = ['<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="
         '<title>Gleamroot: Strażnicy Kryształowego Drzewa — instrukcja</title><link rel="stylesheet" href="style.css"></head><body>',
         '<div class="hint">Instrukcja • Format A4 • Aby zapisać jako PDF: Ctrl+P → Zapisz jako PDF → marginesy „Brak” → włącz „Grafika w tle”</div>',
         '<div id="overflow-report"></div>',
-        '<!-- Strony generuje skrypt z treści docs/INSTRUKCJA.md; można je też edytować ręcznie. Każda strona to blok <section class="sheet">. -->',
+        '<!-- Strony generuje skrypt z treści docs/zasady/INSTRUKCJA.md; można je też edytować ręcznie. Każda strona to blok <section class="sheet">. -->',
         ]
 for n, (cls, left, right, foot, body, key) in enumerate(pages, start=1):
     body = body.replace('@@TOC@@', toc_html)

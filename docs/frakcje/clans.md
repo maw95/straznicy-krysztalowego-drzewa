@@ -1,7 +1,7 @@
 # Karta frakcji: Żelazny Klan (`clans`) — G1 zrobiona, liczby czekają na G2
 
-Stan: 19.11.2026. Karta powstała z `FRAKCJE_PROPOZYCJE.md` (sekcja 5, zatwierdzona przez autora) i z rozstrzygnięć z rozmowy: **Kozioł Taranowy na 3B zamiast Wiropłatu, Kret z Brązu zamiast Górnika, Strażniczka Przełęczy zamiast Mistrza Balisty, Armata Klanów zamiast Tarana, Skarbnik na 4B, Runiczna Kuźnia trwała (zatwierdzona)**.
-Szablon: `KARTA_FRAKCJI_SZABLON.md`. Liczby Ż/A/S i koszty są przybliżone (skala Przymierza, Stad i Umarłych; autor kazał się nimi nie przejmować) i zostaną dostrojone przy bramce G2. Czego **nie** robić: `ODRZUCONE_POMYSLY.md` (żadnych nowych wilków ani psów; Wiropłat, Taran, Górnik i Mistrz Balisty poza składem).
+Stan: 19.11.2026. Karta powstała z `docs/archiwum/FRAKCJE_PROPOZYCJE.md` (sekcja 5, zatwierdzona przez autora) i z rozstrzygnięć z rozmowy: **Kozioł Taranowy na 3B zamiast Wiropłatu, Kret z Brązu zamiast Górnika, Strażniczka Przełęczy zamiast Mistrza Balisty, Armata Klanów zamiast Tarana, Skarbnik na 4B, Runiczna Kuźnia trwała (zatwierdzona)**.
+Szablon: `docs/frakcje/KARTA_FRAKCJI_SZABLON.md`. Liczby Ż/A/S i koszty są przybliżone (skala Przymierza, Stad i Umarłych; autor kazał się nimi nie przejmować) i zostaną dostrojone przy bramce G2. Czego **nie** robić: `ODRZUCONE_POMYSLY.md` (żadnych nowych wilków ani psów; Wiropłat, Taran, Górnik i Mistrz Balisty poza składem).
 
 ## Tożsamość
 - **Nazwa / id:** Żelazny Klan / `clans` (EN: Iron Clan).

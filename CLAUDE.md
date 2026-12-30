@@ -12,13 +12,13 @@ answer in Polish; code, comments and commit messages in English; CHANGELOG.md an
   `BattleView.tsx` + `ArenaBoard`, `ActivationBar`, `ItemsPanel`, `BattleSidePanel`, `useBattleAnimations`,
   `useDeployment`, `battleStatus.tsx` (arena), `DuelView.tsx`, `SetupScreen.tsx` / `OnlineScreen.tsx` + `setupShared.tsx`,
   `FigureLayer.tsx` (3D), `arenaGeometry.ts`, `styles.css` (phone layout: media queries, `COMPACT_QUERY` in common.tsx).
-- `src/content/instrukcja.pl.md` — the in-game manual of the digital game (Zasady i karty → Instrukcja), rendered by `ManualView.tsx` / `manualDoc.ts` (TOC, search; `tests/manual.test.ts` checks links). Its English translation is `instrukcja.en.md` (same chapters in the same order, `@words:` for keywords; `tests/manual.test.ts` compares the two). **Update both in the same commit when a rule or feature changes.** `docs/INSTRUKCJA.md` is only the printable board manual.
-- `src/content/powiesc.pl.md` is generated from `docs/POWIESC.md` (`python3 scripts/docs/ksiega_pdf.py --powiesc`); `powiesc.en.md` is edited in place, paragraph for paragraph (`--powiesc --en` makes its PDF). Change both together. The Chronicle: `src/content/chronicle.ts`, `quotes.ts`, `banter.ts`, `src/ui/ChronicleDialog.tsx`.
+- `src/content/instrukcja.pl.md` — the in-game manual of the digital game (Zasady i karty → Instrukcja), rendered by `ManualView.tsx` / `manualDoc.ts` (TOC, search; `tests/manual.test.ts` checks links). Its English translation is `instrukcja.en.md` (same chapters in the same order, `@words:` for keywords; `tests/manual.test.ts` compares the two). **Update both in the same commit when a rule or feature changes.** `docs/zasady/INSTRUKCJA.md` is only the printable board manual.
+- `src/content/powiesc.pl.md` is generated from `docs/swiat/POWIESC.md` (`python3 scripts/docs/ksiega_pdf.py --powiesc`); `powiesc.en.md` is edited in place, paragraph for paragraph (`--powiesc --en` makes its PDF). Change both together. The Chronicle: `src/content/chronicle.ts`, `quotes.ts`, `banter.ts`, `src/ui/ChronicleDialog.tsx`.
 - `src/online/` — client of the game server (`api.ts`, `useOnline.ts`).
 - **Interrupted work (limits, account change): read `docs/WZNOWIENIE.md` first** (running background jobs, worktrees, order of tasks).
-- `docs/BACKLOG.md` — open work only; start here. `docs/BACKLOG_ARCHIWUM.md` — balance measurements, old decisions, credit history (no tasks). `docs/NOTATKI_DLA_AGENTA_PLANSZOWKI.md` — the official
-  rules and every rule decision (add new ones as a section). `docs/INSTRUKCJA.md` — player rulebook.
-  `docs/INFRASTRUKTURA.md` — servers, releases, secrets.
+- `docs/BACKLOG.md` — open work only; start here. `docs/archiwum/BACKLOG_ARCHIWUM.md` — balance measurements, old decisions, credit history (no tasks). `docs/zasady/NOTATKI_DLA_AGENTA_PLANSZOWKI.md` — the official
+  rules and every rule decision (add new ones as a section). `docs/zasady/INSTRUKCJA.md` — player rulebook.
+  `docs/technika/INFRASTRUKTURA.md` — servers, releases, secrets.
 - **Board edition: finished (author, 30.12.2026).** Do not plan, remind of or suggest work on it; the files stay in `docs/wersja_planszowa/`.
 - `tests/` — `golden.test.ts` (62 bot games hashed: any change to game results fails it; update the snapshot with
   `npx vitest run tests/golden.test.ts -u` only for intended rule/AI changes, and say so in the commit), `helpers/engine.ts`.

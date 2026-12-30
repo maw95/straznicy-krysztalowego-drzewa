@@ -16,7 +16,7 @@ if (!id) {
 const lines: string[] = [];
 const todo = (ok: boolean, text: string) => lines.push(`${ok ? '[x]' : '[ ]'} ${text}`);
 
-todo(existsSync(`docs/frakcje/${id}.md`), `G0 karta frakcji docs/frakcje/${id}.md (szablon: docs/KARTA_FRAKCJI_SZABLON.md)`);
+todo(existsSync(`docs/frakcje/${id}.md`), `G0 karta frakcji docs/frakcje/${id}.md (szablon: docs/frakcje/KARTA_FRAKCJI_SZABLON.md)`);
 const pack = (FACTION_PACKS as Record<string, (typeof FACTION_PACKS)[keyof typeof FACTION_PACKS]>)[id];
 todo(!!pack, `G1 paczka src/engine/factions/${id}.ts w rejestrze (index.ts)`);
 if (pack) {

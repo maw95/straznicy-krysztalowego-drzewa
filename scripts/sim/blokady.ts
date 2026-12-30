@@ -1,5 +1,5 @@
 // The measurement behind the set-up blocks (backlog 103): for every combination the wizard offers (goal × map size × shape × Przymierza seats × layer)
-// the Przymierza's wins in `GAMES` games with Normal bots on both sides (draws count a half), written one line per cell to docs/balans_blokady.jsonl.
+// the Przymierza's wins in `GAMES` games with Normal bots on both sides (draws count a half), written one line per cell to docs/pomiary/balans_blokady.jsonl.
 // Crystals and Survival are measured at the step of their role table (tuningRolesData.ts, from tuneRoles.ts); the other goals as they are (the level tuning applies).
 // New seeds (from 1001), so the numbers are not the ones the tuner picked its steps on. A cell already in the file is skipped (BLOK_REDO=1 measures it again).
 // Usage: npx tsx scripts/sim/blokady.ts [games = 400]   BLOK_GOALS=crystals,control  BLOK_SIZES=short,medium  BLOK_LIMIT=<cells>  SIM_WORKERS=<processes>
@@ -13,7 +13,7 @@ import { ROLE_TUNING, roleKey, type RoleLayer } from '../../src/engine/tuningRol
 import type { MapShape, ObjectiveId } from '../../src/engine/types';
 import { probe, type Cell } from './tuneRoles';
 
-export const OUT = 'docs/balans_blokady.jsonl';
+export const OUT = 'docs/pomiary/balans_blokady.jsonl';
 export interface Measured { key: string; objective: ObjectiveId; zero: boolean; map: MapSize; players: number; growth: boolean; layer: RoleLayer; shape: MapShape; step: number; games: number; dawn: number }
 
 const SEED_OFFSET = 1000;

@@ -1,6 +1,6 @@
 import type { FactionPack } from './types';
 
-// Dzikie Stado (docs/frakcje/herds.md, docs/FRAKCJE_PROPOZYCJE.md section 3). Gate G1: data, pack and abilities; the numbers wait for the balance gate (G2).
+// Dzikie Stado (docs/frakcje/herds.md, docs/archiwum/FRAKCJE_PROPOZYCJE.md section 3). Gate G1: data, pack and abilities; the numbers wait for the balance gate (G2).
 export const HERDS: FactionPack = {
   id: 'herds',
   name: 'Dzikie Stado',

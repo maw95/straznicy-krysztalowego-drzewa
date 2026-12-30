@@ -1,4 +1,4 @@
-<!-- Generated from docs/POWIESC.md by scripts/docs/ksiega_pdf.py --powiesc: change the text there. -->
+<!-- Generated from docs/swiat/POWIESC.md by scripts/docs/ksiega_pdf.py --powiesc: change the text there. -->
 
 *Spisane z opowieści Żbiczki Bajdurki z Wolnej Kompanii, która opowiada wiarygodne bajki i niewiarygodne prawdy.*
 

@@ -1,4 +1,4 @@
-# The epilogue of the whole story (docs/POWIESC.md, Epilog; docs/KAMPANIE_FINALOWE.md, section 14): ten slides told by Bajdurka. The first and the last are
+# The epilogue of the whole story (docs/swiat/POWIESC.md, Epilog; docs/swiat/KAMPANIE_FINALOWE.md, section 14): ten slides told by Bajdurka. The first and the last are
 # always the same; the others are built of paragraphs that depend on one choice each (options: [what was given up, what was kept]).
 from finale_common import plain
 

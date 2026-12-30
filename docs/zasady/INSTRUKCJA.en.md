@@ -737,7 +737,7 @@ You can buy without a limit per turn; only the price limits you. The buildings a
 At the start there are 2 places in the party, then +1 at hero level 3, +1 at level 6 and +1 from the upgraded barracks, 5 at most in all. Each faction has 7 supports: the three existing ones (tier 1) and one new one at each of tiers 2 to 5 (3, 5, 8 and 12 gold, working prices). In the army there is one support of each kind. Covenant: Porcupine (Spikes), Centaur (Shot and Gallop), Alabaster Boar (Frontal Charge), Tree Guardian (Tree Roots). Horde: Ratman (Poisoned Claw), Hellhound (Manhunt), Ash Salamander (Blaze), Minotaur Chief (Battle Frenzy). The ability texts are on the cards.
 
 ### Artifact sets
-Four sets of three rare pieces each (Forester's Outfit, Dawn Panoply, Sentinel's Plate, Merchant's Outfit) drop only on this level. A complete 3 of 3 gives a bonus; the hero card shows "2/3 of the set". Pieces are put on by hand. Details: `ZESTAWY_ARTEFAKTOW.md`.
+Four sets of three rare pieces each (Forester's Outfit, Dawn Panoply, Sentinel's Plate, Merchant's Outfit) drop only on this level. A complete 3 of 3 gives a bonus; the hero card shows "2/3 of the set". Pieces are put on by hand. Details: `docs/zasady/ZESTAWY_ARTEFAKTOW.md`.
 
 ### The evil automaton in co-op
 A Horde led by the automaton does not collect gold: every few rounds its fallen supports return.

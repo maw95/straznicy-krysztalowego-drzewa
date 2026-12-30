@@ -1,6 +1,6 @@
 // Automatic faction balancer (gate G2 for any number of factions): greedy coordinate descent over small DIGITAL stat bonuses per faction
 // (Życie and Atak of heroes and of supports, src/engine/factionBonus.ts) so that every pair follows the counter table ("Kto z kim",
-// docs/FRAKCJE_PROPOZYCJE.md, approved 20.11): countering faction 60-70%, countered 30-40%, no relation 45-55%, and the average of every faction 45-55%.
+// docs/archiwum/FRAKCJE_PROPOZYCJE.md, approved 20.11): countering faction 60-70%, countered 30-40%, no relation 45-55%, and the average of every faction 45-55%.
 // Only the factions in the registry take part. It prints a summary instead of every step (to keep a reading session cheap), saves its state after
 // every accepted change to .tmp/sim/tuneFactions.json (start again to continue) and with --apply writes src/engine/factionBonus.ts.
 // Usage: node --import tsx scripts/sim/tuneFactions.ts [games per pair and goal = 200] [goals = control,conquest,relic] [--apply] [--report]

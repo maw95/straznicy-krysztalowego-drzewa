@@ -1,4 +1,4 @@
-"""Attack clips made on the author's own computer (Wan 2.2 in ComfyUI, ~/lokalne-wideo; docs/POTOK_ANIMACJI.md, "Animacje lokalne").
+"""Attack clips made on the author's own computer (Wan 2.2 in ComfyUI, ~/lokalne-wideo; docs/grafika/POTOK_ANIMACJI.md, "Animacje lokalne").
 Three short clips between painted poses: standing -> wind-up -> blow -> standing, so the way back is a motion of its own.
 
   lokalne.py frame <id> [--h 0.46] [--x 0.40]   stoi.webp on a calm background of a colour the unit does not have -> kadr.png + uklad.json

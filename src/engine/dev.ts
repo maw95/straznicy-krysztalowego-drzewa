@@ -22,7 +22,7 @@ const heroOf = (state: GameState, heroId: string): HeroState => {
 };
 
 /**
- * Experimental content (backlog 96, 97, docs/MAGIA_ZYWIOLOW.md) in this test game: the schools of magic, the new spells, the fourth tower level, the
+ * Experimental content (backlog 96, 97, docs/zasady/MAGIA_ZYWIOLOW.md) in this test game: the schools of magic, the new spells, the fourth tower level, the
  * school skills, the new artifacts and sets. Only the panel and the simulations turn it on.
  */
 export function enableExperimental(state: GameState): void {

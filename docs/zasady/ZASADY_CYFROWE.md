@@ -1,8 +1,8 @@
 # Zasady wydania cyfrowego (tryb `digital`)
 
-Zasady planszówki (`NOTATKI_DLA_AGENTA_PLANSZOWKI.md`) są zamrożone jako tryb „Klasyczny” (`ruleset: 'classic'`, `golden.test.ts`).
+Zasady planszówki (`docs/zasady/NOTATKI_DLA_AGENTA_PLANSZOWKI.md`) są zamrożone jako tryb „Klasyczny” (`ruleset: 'classic'`, `golden.test.ts`).
 Wszystko poniżej działa tylko przy `ruleset: 'digital'` (w kodzie: `isDigital(rules)`). Brak pola `ruleset` = klasyczny.
-Etapy rozbudowy: `ROZBUDOWA_CYFROWA.md`; kolejność prac: `BACKLOG.md`; decyzje autora: `DECYZJE.md`.
+Etapy rozbudowy: `docs/archiwum/ROZBUDOWA_CYFROWA.md`; kolejność prac: `BACKLOG.md`; decyzje autora: `DECYZJE.md`.
 
 ## Bitwa
 
@@ -501,7 +501,7 @@ Włącza go reguła `kingdom` (poziom w kreatorze „Osada”, `tier: 'kingdom'`
 - **Złoto:** wspólne dla frakcji, start 2 zł, najtańsza rzecz kosztuje 1. **Dochód** na koniec rundy: osada startowa +2, każda zdobyta osada +1, kopalnia +1, skarbiec +1. Walki nie dają złota; źródła to dochód i skrzynie (do wyboru artefakt albo 3 zł; do czasu wyboru nic innego nie działa).
 - **Osady:** startowa na bazie każdej frakcji i osady do zdobycia (2 / 4 / 4 / 6 / 6 / 8 według rozmiaru mapy, po równo po stronie Przymierza i Hordy, na małych mapach tyle, ile się zmieści), każda z neutralnymi obrońcami (strażnik i dwóch słabych). Kto stanie na osadzie albo kopalni, przejmuje ją (osada zachowuje budynki); obrona to stanie na polu. Nazwa osady jest losowa z listy frakcji, na której ziemi leży.
 - **Budynki** (trzeba kupić, bohater stoi w osadzie własnej frakcji; ceny: koszary 3 i 6, targ 3 i 5, szpital 3 i 5, skarbiec 4): *Koszary* (rekrutacja pomocników; rozbudowane: +1 miejsce w drużynie i jednostki poziomów 4–5), *Targ* (3 artefakty w ofercie, po rozbudowie 5, nowa oferta co 3 rundy; ceny 2 / 5 / 10 zł według rzadkości), *Szpital* (wskrzeszenie poległego pomocnika za 1/2 ceny, po ulepszeniu 1/3), *Skarbiec* (+1 zł na rundę). Osada zdobyta przez inną frakcję daje dochód, targ i szpital, ale **nie rekrutuje**.
-- **Drużyna:** w bitwę idzie tylu pomocników, ile miejsc: 2 na start, +1 na 3. i +1 na 6. poziomie bohatera, +1 za rozbudowane koszary, najwyżej 5 (`teamSlots`). Pomocnicy wspólni dla frakcji, każdy typ w jednym egzemplarzu. Trzech obecnych to poziom 1 (od początku w drużynie); poziomy 2–5 dojdą z nowymi jednostkami (`docs/JEDNOSTKI_POZIOMU_3.md`).
+- **Drużyna:** w bitwę idzie tylu pomocników, ile miejsc: 2 na start, +1 na 3. i +1 na 6. poziomie bohatera, +1 za rozbudowane koszary, najwyżej 5 (`teamSlots`). Pomocnicy wspólni dla frakcji, każdy typ w jednym egzemplarzu. Trzech obecnych to poziom 1 (od początku w drużynie); poziomy 2–5 dojdą z nowymi jednostkami (`docs/zasady/ZASADY_CYFROWE.md`).
 - **Automat zła w koopie** nie zbiera złota ani nie kupuje: co 3 rundy wracają jego polegli pomocnicy (posiłki).
 - **Boty** kupują w osadzie, w której stoją (koszary, rekrutacja, szpital, skarbiec, targ), a po zakupy wracają dopiero z dużym zapasem złota (12 zł); kopalnie i osady zajmują, gdy leżą tuż obok.
 - **Punkty rankingowe:** poziom nie daje ich, dopóki jego trudność nie jest zmierzona (jak „Własne ustawienia”).

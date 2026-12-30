@@ -1,7 +1,7 @@
 # Karta frakcji: Dwór Wiecznego Szronu (`frost`) — G1 zrobiona, liczby czekają na G2
 
-Stan: 19.11.2026. Karta powstała z `FRAKCJE_PROPOZYCJE.md` (sekcja 7, zatwierdzona przez autora) i z rozstrzygnięć z 19.11: **żadnych wilków ani psów (Ryś Śnieżny zamiast Wilczycy Zamieci, Mamut Wiecznej Zimy zamiast Białego Wilka Zimy; Mamut przeszedł ze Stad do Szronu)**.
-Szablon: `KARTA_FRAKCJI_SZABLON.md`. Liczby Ż/A/S i koszty są przybliżone (skala Przymierza, Stad, Umarłych i Klanów; autor kazał się nimi nie przejmować) i zostaną dostrojone przy bramce G2. Szron był w backlogu jako DLC (po Klanach); wdrożony wcześniej na polecenie autora. Czego **nie** robić: `ODRZUCONE_POMYSLY.md`.
+Stan: 19.11.2026. Karta powstała z `docs/archiwum/FRAKCJE_PROPOZYCJE.md` (sekcja 7, zatwierdzona przez autora) i z rozstrzygnięć z 19.11: **żadnych wilków ani psów (Ryś Śnieżny zamiast Wilczycy Zamieci, Mamut Wiecznej Zimy zamiast Białego Wilka Zimy; Mamut przeszedł ze Stad do Szronu)**.
+Szablon: `docs/frakcje/KARTA_FRAKCJI_SZABLON.md`. Liczby Ż/A/S i koszty są przybliżone (skala Przymierza, Stad, Umarłych i Klanów; autor kazał się nimi nie przejmować) i zostaną dostrojone przy bramce G2. Szron był w backlogu jako DLC (po Klanach); wdrożony wcześniej na polecenie autora. Czego **nie** robić: `ODRZUCONE_POMYSLY.md`.
 
 **Zmiana jednostki z 20.11.2026 (zatwierdzona przez autora):** Strzyga Wichru → Dziad Mróz (T4B, zdolność Uścisk Mrozu (zamiast Porwania); stary władca mrozu z brodą z sopli). Siedlisko: Chata Dziada Mroza. Strzyga przechodzi do Umarłych (zamiast Kościanej Wróżki).
 
@@ -54,7 +54,7 @@ Paleta: biel, srebro, perłowa szarość, zimne złoto, ciemna zieleń świerkó
 - **Powtórki:** Zajście od tyłu (Harpia), Złowroga Klątwa, Twardogłowy, Lament, dochód Sztolni (Grota).
 
 ## Balans (G2)
-Cel (decyzja autora 2.12.2026, zastępuje kontry z 20.11): **nie** stroimy kontr; średnia wygranych przeciw grywalnym frakcjom 47–53% na każdym poziomie złożoności, pary wychodzą, jak wyjdą (kontry mogą powstać same). Narzędzie: `scripts/sim/stroj-nowa.ts` (`SIM_TIER` dla niższych poziomów); tabela par: `docs/TABELA_FRAKCJI.md`.
+Cel (decyzja autora 2.12.2026, zastępuje kontry z 20.11): **nie** stroimy kontr; średnia wygranych przeciw grywalnym frakcjom 47–53% na każdym poziomie złożoności, pary wychodzą, jak wyjdą (kontry mogą powstać same). Narzędzie: `scripts/sim/stroj-nowa.ts` (`SIM_TIER` dla niższych poziomów); tabela par: `docs/pomiary/TABELA_FRAKCJI.md`.
 
 Zmierzone 19.11.2026, przed strojeniem i po (Kontrola / Podbój / Relikt):
 

@@ -1,5 +1,5 @@
 // Simultaneous turns (backlog 109, stages 1-2): the contact between sides, the groups of a round, and the branches that play a round at once and
-// are merged back into the real game (src/engine/simul.ts, docs/TURY_JEDNOCZESNE.md).
+// are merged back into the real game (src/engine/simul.ts, docs/technika/TURY_JEDNOCZESNE.md).
 import { describe, expect, it } from 'vitest';
 import { chooseAction } from '../src/engine/ai';
 import { FACTION_HEROES } from '../src/engine/data';

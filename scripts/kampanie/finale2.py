@@ -1,4 +1,4 @@
-# Finale II: the Unopened Letter (docs/POWIESC.md, chapter 17; docs/KAMPANIE_FINALOWE.md, section 5).
+# Finale II: the Unopened Letter (docs/swiat/POWIESC.md, chapter 17; docs/swiat/KAMPANIE_FINALOWE.md, section 5).
 from finale_common import RULES, mirror, plain
 
 C = plain(dict(

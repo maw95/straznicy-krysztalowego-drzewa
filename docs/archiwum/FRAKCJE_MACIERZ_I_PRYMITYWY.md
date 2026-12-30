@@ -1,6 +1,6 @@
 # Nowe frakcje: macierz mechanik i biblioteka prymitywów (faza 0 planu wdrażania)
 
-Dokument fazy 0 z planu w `BACKLOG.md` (sekcja „Parking”): zanim powstanie pierwsza nowa frakcja, ustalamy **czym każda ma się różnić** i **z jakich klocków silnika się składa**, żeby karta frakcji (`KARTA_FRAKCJI_SZABLON.md`) była składana z gotowych, przetestowanych prymitywów, a nie pisana od zera. Stan: 17.11.2026. Wszystko oznaczone **[propozycja]** czeka na zatwierdzenie autora przy karcie danej frakcji (bramka G0).
+Dokument fazy 0 z planu w `BACKLOG.md` (sekcja „Parking”): zanim powstanie pierwsza nowa frakcja, ustalamy **czym każda ma się różnić** i **z jakich klocków silnika się składa**, żeby karta frakcji (`docs/frakcje/KARTA_FRAKCJI_SZABLON.md`) była składana z gotowych, przetestowanych prymitywów, a nie pisana od zera. Stan: 17.11.2026. Wszystko oznaczone **[propozycja]** czeka na zatwierdzenie autora przy karcie danej frakcji (bramka G0).
 
 ## 1. Biblioteka prymitywów
 

@@ -1,4 +1,4 @@
-// Experimental magic (backlog 96, docs/MAGIA_ZYWIOLOW.md): what the new spells do in a battle and on the map, and how a bot picks one.
+// Experimental magic (backlog 96, docs/zasady/MAGIA_ZYWIOLOW.md): what the new spells do in a battle and on the map, and how a bot picks one.
 // magic.ts checks the cast (mana, target, once per activation) and calls castElemental; the numbers are ELEM in spellsElemental.ts.
 
 import { UNITS } from './data';

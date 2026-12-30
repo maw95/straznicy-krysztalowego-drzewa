@@ -114,7 +114,7 @@ for f in present:
       }},
     }},""")
     # Campaigns without slides of their own: the description (but its last paragraph, on the rules) and the first paragraph of the ending.
-    body = f"""// {'Finale campaign ' + str(C['finale']) + ' of the story' if C.get('finale') else 'The campaign of ' + C['faction']} (src/engine/campaign.ts, {'docs/KAMPANIE_FINALOWE.md' if C.get('finale') else 'docs/KAMPANIA.md'}). Generated from the story data; English texts in src/i18n/en/campaign.ts.
+    body = f"""// {'Finale campaign ' + str(C['finale']) + ' of the story' if C.get('finale') else 'The campaign of ' + C['faction']} (src/engine/campaign.ts, {'docs/swiat/KAMPANIE_FINALOWE.md' if C.get('finale') else 'docs/swiat/KAMPANIA.md'}). Generated from the story data; English texts in src/i18n/en/campaign.ts.
 
 import type {{ Campaign }} from '../campaign';
 
@@ -136,14 +136,14 @@ export const {C['var']}: Campaign = {{
 
 if talks: print('scenes of unknown scenarios:', list(talks)); problems += len(talks)
 
-# The epilogue: the slides after the last campaign (docs/KAMPANIE_FINALOWE.md, section 14). Each part of a slide is a fixed text or a pair of texts by
+# The epilogue: the slides after the last campaign (docs/swiat/KAMPANIE_FINALOWE.md, section 14). Each part of a slide is a fixed text or a pair of texts by
 # the choice of a campaign.
 import epilogue
 def part(p):
     if 'text' in p: return '{ text: ' + q(pl(p['text'])) + ' }'
     return "{ campaign: " + q(p['campaign']) + ", options: [" + ', '.join(q(pl(x)) for x in p['options']) + '] }'
 slides = ''.join(f"  {{\n    id: {q(s['id'])},\n    title: {q(pl(s['title']))},\n    land: '{s['land']}',\n    parts: [\n" + ''.join(f'      {part(p)},\n' for p in s['parts']) + '    ],\n  },\n' for s in epilogue.E)
-open(os.path.join(ROOT, 'src/engine/campaigns/epilogue.ts'), 'w').write(f"""// The slides of the epilogue (src/engine/epilogue.ts, docs/KAMPANIE_FINALOWE.md). Generated from the story data; English texts in src/i18n/en/campaign.ts.
+open(os.path.join(ROOT, 'src/engine/campaigns/epilogue.ts'), 'w').write(f"""// The slides of the epilogue (src/engine/epilogue.ts, docs/swiat/KAMPANIE_FINALOWE.md). Generated from the story data; English texts in src/i18n/en/campaign.ts.
 
 import type {{ EpilogueSlide }} from '../epilogue';
 

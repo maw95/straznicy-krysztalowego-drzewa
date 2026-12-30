@@ -1,4 +1,4 @@
-// The wizard's blocks (src/engine/blocks.ts) must follow from the stored measurement (docs/balans_blokady.jsonl) and the author's threshold: every block is justified
+// The wizard's blocks (src/engine/blocks.ts) must follow from the stored measurement (docs/pomiary/balans_blokady.jsonl) and the author's threshold: every block is justified
 // by the data, and the data asks for no block that is missing.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
@@ -6,7 +6,7 @@ import { BLOCK_MARGIN, BLOCK_THRESHOLD, OPTION_BLOCKS, blockReason, optionAllowe
 import type { SetupOptions } from '../src/engine/types';
 
 interface Row { objective: string; map: string; shape: string; players: number; dawn: number }
-const rows: Row[] = readFileSync('docs/balans_blokady.jsonl', 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+const rows: Row[] = readFileSync('docs/pomiary/balans_blokady.jsonl', 'utf8').trim().split('\n').map((l) => JSON.parse(l));
 const band = (o: string) => (o === 'crystals' || o === 'survival' ? [45, 55] : [45, 65]);
 const off = (r: Row) => {
   const [lo, hi] = band(r.objective);

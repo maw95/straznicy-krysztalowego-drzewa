@@ -2,7 +2,7 @@
 // one carries it (it cannot be worn; it is counted apart from the backpack). A hero that beats another hero takes its shards; shards of a hero
 // beaten by anybody else fall back onto the map. A faction whose living heroes hold every shard can raise the Ołtarz Iskry building in
 // one of its settlements (the hero whose turn it is has to stand there): the shards are its price, it gives the faction a great bonus, and in the
-// goal 'relic' it wins the game. Every number is provisional. Design: docs/MECHANIKI_I_POZIOMY.md ("Poziom 6").
+// goal 'relic' it wins the game. Every number is provisional. Design: docs/zasady/MECHANIKI_I_POZIOMY.md ("Poziom 6").
 
 import { planned, plannedHexes } from './customMaps';
 import { raceOf } from './teams';

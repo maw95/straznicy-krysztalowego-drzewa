@@ -1,6 +1,6 @@
 import type { FactionPack } from './types';
 
-// Bractwo Przypływu (docs/frakcje/tides.md, docs/FRAKCJE_PROPOZYCJE.md section 10). Gate G1: data, pack and abilities; the numbers wait for the balance gate (G2).
+// Bractwo Przypływu (docs/frakcje/tides.md, docs/archiwum/FRAKCJE_PROPOZYCJE.md section 10). Gate G1: data, pack and abilities; the numbers wait for the balance gate (G2).
 // The tavern commanders (Koralin Strażnik Rafy, Harpunniczka, Syrena Pieśniarka) are in realm.ts, the fourth hero (Stary Mors Kapitan) is `EXTRA_HEROES` in data.ts.
 export const TIDES: FactionPack = {
   id: 'tides',

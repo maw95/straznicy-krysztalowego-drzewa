@@ -1,4 +1,4 @@
-# Finale IV: the Great Merging (docs/POWIESC.md, chapter 19; docs/KAMPANIE_FINALOWE.md, section 7).
+# Finale IV: the Great Merging (docs/swiat/POWIESC.md, chapter 19; docs/swiat/KAMPANIE_FINALOWE.md, section 7).
 from finale_common import RULES, mirror, plain
 
 C = plain(dict(

@@ -1,4 +1,4 @@
-// Experimental magic (backlog 96, docs/MAGIA_ZYWIOLOW.md): what each battle spell is worth in a fight. A hero of level LEVEL that knows one spell (and has
+// Experimental magic (backlog 96, docs/zasady/MAGIA_ZYWIOLOW.md): what each battle spell is worth in a fight. A hero of level LEVEL that knows one spell (and has
 // its natural mana) fights an enemy hero of the same level that knows none, each with its starting supports, in the digital Królestwo. Every spell is played
 // on the same games from both seats; the result is the win rate of the side with the spell, and the difference to the same games with no spell at all.
 //   npx tsx scripts/sim/czary.ts [games per spell and seat = 60] [level = 5]     SIM_SPELLS=a,b (only these), SIM_WORKERS (default 12)

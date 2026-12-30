@@ -1,4 +1,4 @@
-// Experimental magic (backlog 96, docs/MAGIA_ZYWIOLOW.md): the schools of the elements and the new spells. Only with `rules.experimental`
+// Experimental magic (backlog 96, docs/zasady/MAGIA_ZYWIOLOW.md): the schools of the elements and the new spells. Only with `rules.experimental`
 // (simulations, the test panel): without it no tower teaches them and no list shows them. Data only; the effects are in magicElemental.ts.
 // Numbers are the board game's scale, like the rest of the spells, and provisional: tune them with the simulations.
 

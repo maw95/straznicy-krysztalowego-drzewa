@@ -14,7 +14,7 @@ Poniżej ustalenia z rozmowy; sekcje 2 i 3 niżej są historyczne (propozycje i 
 Graf zależności („co blokuje co”) jest ustalony w sekcji 0a poniżej.
 
 **Zasady ogólne**
-- **Limit „jeden budynek na rundę” znika, na wszystkich poziomach gry.** Ogranicza złoto i surowce. Skutki: `mayBuildNow` i `KingdomState.built` do usunięcia, komunikat „W tej rundzie budowaliście już” też; boty budują tyle, na ile je stać; **golden, pasma i `tuneLevels.ts` do przestrojenia**; zaktualizować `INSTRUKCJA.md`, `ZASADY_CYFROWE.md` (sekcja o osadach), `ROZBUDOWA_CYFROWA.md`.
+- **Limit „jeden budynek na rundę” znika, na wszystkich poziomach gry.** Ogranicza złoto i surowce. Skutki: `mayBuildNow` i `KingdomState.built` do usunięcia, komunikat „W tej rundzie budowaliście już” też; boty budują tyle, na ile je stać; **golden, pasma i `tuneLevels.ts` do przestrojenia**; zaktualizować `docs/zasady/INSTRUKCJA.md`, `docs/zasady/ZASADY_CYFROWE.md` (sekcja o osadach), `docs/archiwum/ROZBUDOWA_CYFROWA.md`.
 - **Dwa systemy rekrutacji zostają:** poziomy 3–5: Koszary I/II z progami tierów (jak dziś); poziom 6: siedliska.
 - **Koszary II dają +1 miejsce pomocnika w drużynie** (już tak jest, maks. 5). Jeśli to za mało, dodatkowy bonus dopiero po testach. Pomysł K1 (pojemność garnizonu zależna od Koszar) odrzucony.
 - **Zasada „najlepszy poziom w całej frakcji”** dla budynków dających efekt bitewny lub globalny (Kuźnia, Kapliczka Świtu, Jama Krwi). **Budynki dające dochód lub zasoby (Skarbiec, Szkółka Drzewa, Szabrownia) sumują efekty ze wszystkich osad.**

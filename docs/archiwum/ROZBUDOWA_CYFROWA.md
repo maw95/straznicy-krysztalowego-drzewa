@@ -1,7 +1,7 @@
 # Rozbudowa wydania cyfrowego
 
 Ustalenia z 3.11.2026. Wersja cyfrowa przestaje być odbiciem planszówki: zasady planszówki są **zamrożone** jako tryb
-„Klasyczny” (`NOTATKI_DLA_AGENTA_PLANSZOWKI.md`), a nowe możliwości są dodawane obok, za przełącznikami w `RulesConfig`.
+„Klasyczny” (`docs/zasady/NOTATKI_DLA_AGENTA_PLANSZOWKI.md`), a nowe możliwości są dodawane obok, za przełącznikami w `RulesConfig`.
 Cztery kierunki wybrane przez autora: (1) mapy i cele, (2) pełna ekonomia jak w Heroesach, (3) trzy lub więcej nowych
 frakcji, (4) kampania fabularna i wyprawa roguelike. Punkty oznaczone **[do potwierdzenia]** czekają na decyzję autora.
 

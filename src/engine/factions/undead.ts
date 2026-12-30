@@ -1,6 +1,6 @@
 import type { FactionPack } from './types';
 
-// Królestwo Umarłych (docs/frakcje/undead.md, docs/FRAKCJE_PROPOZYCJE.md section 4). Gate G1: data, pack and abilities; the numbers wait for the balance gate (G2).
+// Królestwo Umarłych (docs/frakcje/undead.md, docs/archiwum/FRAKCJE_PROPOZYCJE.md section 4). Gate G1: data, pack and abilities; the numbers wait for the balance gate (G2).
 export const UNDEAD: FactionPack = {
   id: 'undead',
   name: 'Królestwo Umarłych',

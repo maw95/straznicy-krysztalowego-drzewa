@@ -1,5 +1,5 @@
 """Packs a light effect clip (bright on pure black) into a one-row WebP sheet with alpha taken from brightness
-(alpha = max(r, g, b), colour un-premultiplied), for effects drawn on top of the arena (docs/POTOK_ANIMACJI.md).
+(alpha = max(r, g, b), colour un-premultiplied), for effects drawn on top of the arena (docs/grafika/POTOK_ANIMACJI.md).
 
 Usage: python3 scripts/animacje/pack_fx.py <ffmpeg exe> <clip.mp4> <out.webp> <frame px> <fps> <first frame> <last frame>
 Prints the frame count; the game plays the sheet with CSS steps() (see .fx-sheet in styles.css)."""

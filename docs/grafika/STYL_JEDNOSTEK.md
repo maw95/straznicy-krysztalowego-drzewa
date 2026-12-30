@@ -1,7 +1,7 @@
 # Przewodnik stylu jednostek 2D
 
 Stan na 5.11.2026. Źródło: dwie jednostki zaakceptowane przez autora (Złoty Smok, Prastary Niedźwiedź) i areny cyfrowe. Przepis techniczny:
-`PRZEPIS_JEDNOSTKI.md`.
+`docs/grafika/PRZEPIS_JEDNOSTKI.md`.
 
 ## Wspólne dla wszystkich
 

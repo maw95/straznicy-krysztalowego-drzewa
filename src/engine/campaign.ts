@@ -1,5 +1,5 @@
 // The story campaigns: one per playable faction, each a list of scenarios on hand-drawn maps with their own goal, level of complexity, hero, enemy faction
-// and story (docs/KAMPANIA.md). The content lives in src/engine/campaigns/<faction>.ts; this file holds the shapes and turns a scenario into the set-up of
+// and story (docs/swiat/KAMPANIA.md). The content lives in src/engine/campaigns/<faction>.ts; this file holds the shapes and turns a scenario into the set-up of
 // an ordinary game (`scenarioSetup`), marked with `setup.campaign` so that the screen tells the story and keeps the progress.
 //
 // A hero's growth goes on from one scenario to the next: what a hero of the campaign's faction had at the end of a won scenario (experience, skills, worn
@@ -44,7 +44,7 @@ export interface ChoiceOption {
 
 /**
  * A choice the player makes after winning a scenario. The game never says which way is right; the finale campaigns and the last slides of the story
- * remember it (docs/KAMPANIE_FINALOWE.md, sections 13-14). By rule option 0 is the one that gives something up.
+ * remember it (docs/swiat/KAMPANIE_FINALOWE.md, sections 13-14). By rule option 0 is the one that gives something up.
  */
 export interface ScenarioChoice {
   text: string;

@@ -2,7 +2,7 @@
 // played (simulated difficulty on the 1–10 scale of the rulebook, chapter 13). The biggest map on the
 // hard level scores 30, every other variant proportionally less.
 // The ratings are the rulebook tables: round(1 + 9 × (1 − Przymierze win rate)) from the balance
-// simulations (docs/NOTATKI_DLA_AGENTA_PLANSZOWKI.md, section 7); update them after rebalancing.
+// simulations (docs/zasady/NOTATKI_DLA_AGENTA_PLANSZOWKI.md, section 7); update them after rebalancing.
 
 import type { TeamId, MapSize } from './data';
 import { BOT_LEVELS, DEFAULT_RULES, type Level, type SetupOptions } from './types';

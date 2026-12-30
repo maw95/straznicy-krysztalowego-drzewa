@@ -2,7 +2,7 @@
 // an archetype (warrior, archer, sage) with a drawn name, its own pawn, experience, skills and artifacts. It fights with the faction's supports
 // like the main hero does (supports are shared by the faction since level 3). A fallen hero (commander or main) can be bought back in a tavern,
 // any number of times; a side that has lost its heroes stays in the game while it holds a settlement (author's decision 1.12, backlog 105).
-// Every number is provisional. Design: docs/MECHANIKI_I_POZIOMY.md ("Poziom 5").
+// Every number is provisional. Design: docs/zasady/MECHANIKI_I_POZIOMY.md ("Poziom 5").
 
 import { raceOf } from './teams';
 import { FACTION_NAMES, UNITS, type FactionId, type TeamId } from './data';

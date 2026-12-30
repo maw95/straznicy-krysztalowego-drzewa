@@ -1,6 +1,6 @@
 # Karta frakcji: Bractwo Przypływu (`tides`) — G0 zatwierdzona wstępnie, G1 zrobione (20.11.2026)
 
-Stan: 20.11.2026. Autor wstępnie zatwierdził kartę (skład, dowódcy, mechanika); **liczby Ż/A/S, koszty i zdolności „N” ustali balans przy bramce G2**. Treść przeniesiona z `FRAKCJE_PROPOZYCJE.md` (sekcja 10) po uwagach autora z 19.11 i 20.11; ta karta jest teraz źródłem prawdy. Szablon: `KARTA_FRAKCJI_SZABLON.md`. Odrzucone pomysły: `ODRZUCONE_POMYSLY.md`. Bramki: G1 dane i paczka, G2 balans, G3 próbka jednostki (autor), G4 grafika, G5 instrukcja.
+Stan: 20.11.2026. Autor wstępnie zatwierdził kartę (skład, dowódcy, mechanika); **liczby Ż/A/S, koszty i zdolności „N” ustali balans przy bramce G2**. Treść przeniesiona z `docs/archiwum/FRAKCJE_PROPOZYCJE.md` (sekcja 10) po uwagach autora z 19.11 i 20.11; ta karta jest teraz źródłem prawdy. Szablon: `docs/frakcje/KARTA_FRAKCJI_SZABLON.md`. Odrzucone pomysły: `ODRZUCONE_POMYSLY.md`. Bramki: G1 dane i paczka, G2 balans, G3 próbka jednostki (autor), G4 grafika, G5 instrukcja.
 
 
 **EN:** Brotherhood of the Tide · **Rola:** obrona + kontrola · **DLC**
@@ -59,7 +59,7 @@ Schody, Mewia Skała, Port Siedmiu Fal, Bursztynowy Brzeg, Lagunowy Dwór, Przyl
 - **Wygląd wzorcowy Sefirana (wąż zbożowy autora Stefan):** `docs/frakcje/ZWIERZAKI_AUTORA.md`.
 - **Paleta:** zieleń morska, jadeit, koral, perła, piasek, brąz, oliwkowe wodorosty, róż muszli. **Bez błękitu i turkusu
   w jednostkach.** Morska frakcja bez niebieskiego jest trudna: **zalecam dla niej inne tło kluczowe** (magenta #FF00FF,
-  wtedy unikać czystego różu) albo wycinanie maską; sprawdzić w `PRZEPIS_JEDNOSTKI.md` przy próbce G3.
+  wtedy unikać czystego różu) albo wycinanie maską; sprawdzić w `docs/grafika/PRZEPIS_JEDNOSTKI.md` przy próbce G3.
 - **Herb:** trójząb w muszli. **Arena:** plaża przy rafie w czasie odpływu, skały, sieci, kałuże (przeszkody).
 - **Muzyka:** harfa, chór, szum fal, róg z muszli.
 
@@ -92,10 +92,10 @@ Zrobione: paczka `src/engine/factions/tides.ts` według tabeli wyżej (A: Krabol
 - **Bot:** rannego cofa zamianą na miejsce świeżego, świeży wręcz wchodzi za rannego; nie zamienia się na pole obok pułapki, którą widzi, ani obok grzybni wroga; Syrena trzyma się z tyłu i ściąga strzelców, Wąż oplata, Żółw chowa się, gdy by padł, Wiedźma przerzuca strzelca wroga na miejsce swojego wojownika, Lewiatan ciągnie, gdy złapie dwóch.
 - **Ekran:** przycisk „Przypływ” podświetla sojuszników w zasięgu, Odpływ w dwóch krokach (jednostka, potem pole drugiej; „Wybierz za mnie”), celowanie Syreny, Węża i Kapłanki, odznaki perłowej tarczy i skorupy.
 - Angielski `src/i18n/en/tides.ts`; testy `tests/tides.test.ts`; próbka `scripts/sim/przyplyw.ts` (20 gier na parę: Bractwo wygrywa ok. 32%, najsłabiej z Przymierzem 2/20; liczby czekają na G2); przeglądarka `scripts/browser/przyplyw.ts` (`SKD_BROWSER_PORT`).
-- Decyzje do przejrzenia: `NOTATKI_DLA_AGENTA_PLANSZOWKI.md`, sekcja 19. Zostaje: liczby (G2), grafika (lista w `BACKLOG.md` 2a), instrukcja (G5).
+- Decyzje do przejrzenia: `docs/zasady/NOTATKI_DLA_AGENTA_PLANSZOWKI.md`, sekcja 19. Zostaje: liczby (G2), grafika (lista w `BACKLOG.md` 2a), instrukcja (G5).
 
 ## Grafika (wypełnia Claude od G4)
 - Lista zasobów w `docs/BACKLOG.md`, sekcja 2a, po G1.
 
 ## Balans (wypełnia Claude)
-- Cel (decyzja autora 20.11): frakcje się kontrują, więc **nie** celujemy w 45–55% w każdej parze. (1) Średnia wygranych przeciw wszystkim pozostałym ok. 45–55%. (2) Kierunek każdej pary zgodny z tabelą „Kto z kim” w `FRAKCJE_PROPOZYCJE.md`: kontra ok. 60–70%, kontrowana ok. 30–40%, brak relacji ok. 45–55% (progi potwierdzone przez autora 20.11). (3) Żadna para poniżej 30% ani powyżej 70%. Narzędzie: `make sim-nowe`; wyniki i zmiany liczb po G2.
+- Cel (decyzja autora 20.11): frakcje się kontrują, więc **nie** celujemy w 45–55% w każdej parze. (1) Średnia wygranych przeciw wszystkim pozostałym ok. 45–55%. (2) Kierunek każdej pary zgodny z tabelą „Kto z kim” w `docs/archiwum/FRAKCJE_PROPOZYCJE.md`: kontra ok. 60–70%, kontrowana ok. 30–40%, brak relacji ok. 45–55% (progi potwierdzone przez autora 20.11). (3) Żadna para poniżej 30% ani powyżej 70%. Narzędzie: `make sim-nowe`; wyniki i zmiany liczb po G2.

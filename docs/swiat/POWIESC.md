@@ -3,8 +3,8 @@
 *Spisane z opowieści Żbiczki Bajdurki z Wolnej Kompanii, która opowiada wiarygodne bajki i niewiarygodne prawdy.*
 
 > **Dla autora (22.12.2026, wersja druga).** Powieść przepisana od nowa po Twoich uwagach do rozdziałów 1–7. Część pierwsza opowiada kanon
-> z `UNIWERSUM.md` (też przepisanego 22.12). Część druga idzie za tekstami dziesięciu kampanii frakcji, poprawionymi tego samego dnia tak,
-> żeby zgadzały się z kanonem. Część trzecia i epilog to finał z `KAMPANIE_FINALOWE.md`; tych kampanii jeszcze nie ma w grze. Tam, gdzie gra
+> z `docs/swiat/UNIWERSUM.md` (też przepisanego 22.12). Część druga idzie za tekstami dziesięciu kampanii frakcji, poprawionymi tego samego dnia tak,
+> żeby zgadzały się z kanonem. Część trzecia i epilog to finał z `docs/swiat/KAMPANIE_FINALOWE.md`; tych kampanii jeszcze nie ma w grze. Tam, gdzie gra
 > daje graczowi wybór, Bajdurka opowiada jedną drogę i wspomina drugą. Co się zmieniło względem pierwszej wersji: „Uwagi dla autora” na końcu.
 > Dokument zdradza wszystko.
 
@@ -1906,7 +1906,7 @@ po dwóch stronach brodu. Któregoś wieczoru jedno z dzieci zapytało, kto w ta
    miejsce, gdzie stapia się Odłamki i oddaje ich światło Reliktowi.
 2. **Jedna nazwa góry: Korona Świata.** Krater Iskry został tylko jako nazwa mapy w grze, w powieści go nie ma.
 3. **Topografia.** Korona stoi pośrodku świata, a jej zbocza należą do różnych ludów (Przymierze na wschodzie, Horda na zachodzie, Umarli
-   na północy). Źródło Wszystkich Rzek bije pod Drzewem na szczycie, cztery rzeki spływają na cztery strony. Pełna mapa w tekście: `UNIWERSUM.md`,
+   na północy). Źródło Wszystkich Rzek bije pod Drzewem na szczycie, cztery rzeki spływają na cztery strony. Pełna mapa w tekście: `docs/swiat/UNIWERSUM.md`,
    sekcja 10. Szlak Stada, przełęcze Klanu, port, Zatoka Gości i Rozstaje leżą tak samo w powieści i w kampaniach.
 4. **Żar** nie jest już „najżyźniejszą glebą”. Ziemia Hordy zawsze była uboga: rodziła tyle, ile pozwalało ciepło Żaru.
 5. **Dziesięć kamieni**, jeden **Krąg** przy Źródle, a w krainach kręgi drogowe (drogowskazy, bez mocy). Jedenasty kamień stawia się dopiero
@@ -1938,7 +1938,7 @@ po dwóch stronach brodu. Któregoś wieczoru jedno z dzieci zapytało, kto w ta
     gorzkie pytanie Roju na końcu jego rozdziału). Tekst jest dłuższy, a Bajdurka mówi spokojniej.
 
 **Kampanie w grze** zostały przepisane do tego samego kanonu (commit 54dbc235). Kampanie finałowe (część trzecia) mają w grze tylko plan
-w `KAMPANIE_FINALOWE.md`, który też uzgodniłem z kanonem. Każdy wybór gracza ma w powieści obie drogi.
+w `docs/swiat/KAMPANIE_FINALOWE.md`, który też uzgodniłem z kanonem. Każdy wybór gracza ma w powieści obie drogi.
 
 **Gdzie zgadłem więcej, niż było w ustaleniach** (do Twojej oceny): gospodarzem ostatniego Zjazdu jest Horda; posłańcy mają własną,
 dziesiątą zwrotkę i śpiewa ją Bajdurka; Czarny Smok oddaje Drzewu Łzę, którą wypił, a nie samą żywicę; to, co zdziczało przez sto lat pod

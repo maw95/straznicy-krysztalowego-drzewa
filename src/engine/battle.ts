@@ -1439,7 +1439,7 @@ export function predictDamage(
     if (victim.gear.firstHit) dmg = Math.ceil(dmg / 2);
     if (victim.gear.defense && armour) dmg = Math.max(1, dmg - victim.gear.defense);
   }
-  // Set pieces (docs/ZESTAWY_ARTEFAKTOW.md): a blow that lands takes at least 1.
+  // Set pieces (docs/zasady/ZESTAWY_ARTEFAKTOW.md): a blow that lands takes at least 1.
   if (dmg > 0) {
     const weaker = (points: number) => Math.max(1, Math.round((points * scaleOf(state)) / STAT_SCALE));
     if (armour && victim.gear?.rangedDefense && UNITS[att.defId].attackType === 'ranged') dmg = Math.max(1, dmg - victim.gear.rangedDefense);

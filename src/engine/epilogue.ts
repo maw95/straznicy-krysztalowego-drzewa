@@ -1,5 +1,5 @@
 // The epilogue of the whole story: slides told after the last finale campaign. The first and the last are always the same; the ones between them depend on
-// what the player chose in the campaigns (docs/KAMPANIE_FINALOWE.md, section 14). The texts are in campaigns/epilogue.ts.
+// what the player chose in the campaigns (docs/swiat/KAMPANIE_FINALOWE.md, section 14). The texts are in campaigns/epilogue.ts.
 
 import { campaignById, type StorySlide } from './campaign';
 import type { FactionId } from './data';

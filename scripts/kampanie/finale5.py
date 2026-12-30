@@ -1,4 +1,4 @@
-# Finale V: the Last Gathering (docs/POWIESC.md, chapter 20; docs/KAMPANIE_FINALOWE.md, section 8).
+# Finale V: the Last Gathering (docs/swiat/POWIESC.md, chapter 20; docs/swiat/KAMPANIE_FINALOWE.md, section 8).
 from finale_common import RULES, mirror, plain
 
 C = plain(dict(
