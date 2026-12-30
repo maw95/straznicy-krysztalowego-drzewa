@@ -1,9 +1,8 @@
-# AKTUALNIE (30.12.2026, 13:45): punkt 130, autor gra w PoE2; niewypchnięte
+# AKTUALNIE (30.12.2026, popołudnie): punkt 130 skończony; niewypchnięte
 
-- **Karta graficzna:** `skd-straz` tworzy `.tmp/GRA`, gdy gra działa, i zatrzymuje generator; `skd-obrazy` (`.tmp/kolejka-gpu.sh`, dziennik `.tmp/kolejka-gpu.log`) czeka i po grze robi: kółka etapów, 3 znaczniki, 10 skarbów, 20 relikwii, pozy Raroga i Biesa, szerokie tła `dawn` i `horde` na próbę. Obie usługi zatrzymać na końcu.
-- **Skarby i relikwie:** gałąź `robocze/skarby-relikwie` (kopia robocza w katalogu sesji), testy zielone. Na master dopiero z obrazami: `cards/treasures/cyfrowe/<skarb>.jpg`, `ikony/relikwie/<id>.webp`, `markers/{thorns,renewal,last_stand}.png`.
-- **Szerokie tła aren:** `scripts/assets/arena_szeroka.py --write` oraz lista `SCENERY` w `src/ui/ArenaBoard.tsx` (kod gotowy, niezapisany w commicie, dopóki nie ma obrazów).
-- **Potem:** klip Króla Burzy (`lokalne.py free .tmp/plany/burza.json`, jedna próba), śmierć Biesa z nowej pozy, nowy Raróg w całości, formularz z obrazami i filmami.
+- **W tle nic nie działa** (`skd-comfy`, `skd-obrazy`, `skd-ciag`, `skd-straz` zatrzymane). 0 CU. Nic nie wypchnięte.
+- **Czeka na autora:** formularz (`make przeglad`), sekcja „Obrazy i animacje z 30.12”: relikwie i Turniej, skarby, szerokie tła aren, Raróg/Bies/Król Burzy, ozdoby w rogach okien.
+- **Poprawki po uwagach:** obrazy relikwii i skarbów: inne ziarno w `scripts/assets/grafiki_lokalne.py` (są po trzy próby w `.tmp/grafiki/{relikwie2,skarby}`); arena: `arena_szeroka.py <frakcja> --seed N --write`; wnioski w `docs/POTOK_ANIMACJI.md`.
 
 # WCZEŚNIEJ (29.12.2026, wieczór): obie rundy uwag autora do animacji w grze; niewypchnięte
 **Karta graficzna:** `skd-comfy` i `skd-kolejka` zatrzymane; po 3 minutach rusza `skd-treningi` innej sesji (3–4 godz.), do jego końca nie włączać `skd-comfy`.

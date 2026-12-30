@@ -162,3 +162,6 @@ Osobna animacja z wideo zamiast rysunku w kodzie (uwaga autora): `public/assets/
 - **Rogi i inne twarde części w pozie leżącej** muszą mieć długość jak na stojąco, inaczej w klipie śmierci rosną; najpewniej przenieść je ze stojącej postaci.
 - **Ogień na niebieskim tle** zostawia fioletowe brzegi: czyścić przed zleceniem klipów, nie po.
 - Karta graficzna: najpierw wszystkie obrazy, potem wszystkie klipy; na zmianę traci się ok. 40 s przy każdym przełączeniu modeli.
+- **Arena powtarza ten sam obiekt** (młyn cztery razy): maluj bez wzoru, `arena_szeroka.py <frakcja> --no-ref`. Barwy boków dopasowuje do środka `tone()`. Arena bez nieba dostaje w opisie „seen steeply from above, no horizon”.
+- **Śmierć psuje się pod koniec**, gdy leżąca poza za bardzo różni się od tego, co klip sam wymyślił (martwy ptak podnosił skrzydło): utnij klip na dobrej klatce i z niej zrób `martwy.webp`. Żar gaśnie w numpy, bez generatora.
+- **Barwy uciekają w złoto** przy ogniu: dopisz do opisu „feathers stay black like charcoal in every frame, never golden, never bright”.
