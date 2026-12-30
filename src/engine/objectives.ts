@@ -58,7 +58,7 @@ export const objectiveOf = (state: Pick<GameState, 'rules'>): ObjectiveId => {
 const crystals: Objective = {
   id: 'crystals',
   name: 'Kryształy do Drzewa',
-  summary: 'Cel planszówki: Przymierze zanosi wszystkie kryształy do Kryształowego Drzewa, a Horda przerywa je rytuałem przy Drzewie.',
+  summary: 'Obrońcy wygrywają, gdy zaniosą wszystkie kryształy do Kryształowego Drzewa. Napastnicy wygrywają, gdy obrońcy nie zdążą przed limitem rund.',
   init() {},
   checkVictory(state) {
     if (state.factions.dawn.delivered >= state.crystalsNeeded) finish(state, 'dawn', 'Wszystkie kryształy wróciły do Drzewa.');
@@ -339,7 +339,7 @@ function rewardCentre(state: GameState) {
 const control: Objective = {
   id: 'control',
   name: 'Punkty kontrolne',
-  summary: 'Na mapie leżą trzy punkty kontrolne: środkowy wart 2, boczne po 1. Kto utrzyma więcej (bohater stoi na punkcie na koniec rundy) przez kilka rund z rzędu, wygrywa. Środkowy daje też co rundę 1 PD, a tam, gdzie jest złoto, także 1 zł.',
+  summary: 'Na mapie są trzy punkty kontrolne. Wygrywa strona, która przez kilka rund z rzędu trzyma ich więcej.',
   init(state) {
     clearTree(state);
     const points = placeControlPoints(state);
@@ -421,7 +421,7 @@ export function clearTree(state: GameState): void {
 const survival: Objective = {
   id: 'survival',
   name: 'Przetrwanie',
-  summary: 'Obrońcy i napastnicy: co dwie rundy w bazie napastników pojawia się kolejny bohater. Obrońcy wygrywają, gdy przetrwają wyznaczoną liczbę rund, napastnicy, gdy polegną wszyscy bohaterowie obrońców.',
+  summary: 'Obrońcy wygrywają, gdy choć jeden ich bohater dotrwa do ostatniej rundy. Napastnikom co dwie rundy przybywa nowy bohater.',
   init(state) {
     state.survival = { rounds: Math.max(1, SURVIVAL.rounds[state.setup.mapSize] + Math.round(state.rules.survivalRoundsBonus ?? 0)), waves: 0 };
     clearTree(state);
@@ -481,7 +481,7 @@ export function endByWounds(state: GameState, why: string) {
 const boss: Objective = {
   id: 'boss',
   name: 'Boss',
-  summary: 'W środku mapy jest legowisko Bossa. Obie strony mogą go wyzywać, a rany zostają między walkami. Kto zada ostatni cios, wygrywa. Gdy Boss przeżyje, w Potyczce wygrywa strona, która zadała mu więcej ran.',
+  summary: 'W środku mapy mieszka potężny Boss. Wygrywa ten, kto zada mu ostatni cios.',
   init(state) {
     clearTree(state);
     const rng = new Rng((state.setup.seed ^ 0x5bd1e995) | 0);
@@ -535,7 +535,7 @@ const carried = (lead: string) => (lead.endsWith('ło') ? 'zaniosło' : lead.end
 const artifact: Objective = {
   id: 'artifact',
   name: 'Artefakt',
-  summary: 'W środku mapy leży Artefakt. Kto zaniesie go do swojej bazy, wygrywa. Bohater, który go niesie, może zginąć, a wtedy Artefakt upada na pole i podnosi go następny.',
+  summary: 'W środku mapy leży Artefakt. Wygrywa ten, kto zaniesie go do swojej bazy.',
   init(state) {
     clearTree(state);
     const at = placeControlPoints(state)[0];
@@ -588,7 +588,7 @@ export const conquestHeld = (state: GameState, side: TeamId): number => conquest
 const conquest: Objective = {
   id: 'conquest',
   name: 'Podbój',
-  summary: 'Wygrywa ten, kto na koniec rundy trzyma wszystkie osady na ziemi wroga: jego stolicę i osady do zdobycia na jego połowie mapy. Garnizony i mury bronią ich, gdy bohater odejdzie.',
+  summary: 'Zdobądź wszystkie osady na ziemi wroga. Wygrywasz, gdy trzymasz je na koniec rundy.',
   init(state) {
     clearTree(state);
   },
@@ -631,7 +631,7 @@ const conquest: Objective = {
 const relic: Objective = {
   id: 'relic',
   name: 'Relikt',
-  summary: 'Na mapie leżą Odłamki Pierwotnej Iskry. Kto zbierze wszystkie i wzniesie w swojej osadzie Ołtarz Iskry, wygrywa. Pokonany bohater oddaje swoje Odłamki zwycięzcy.',
+  summary: 'Zbierz wszystkie Odłamki Pierwotnej Iskry. Wygrywa ten, kto wzniesie z nich Ołtarz Iskry w swojej osadzie.',
   init(state) {
     clearTree(state);
   },

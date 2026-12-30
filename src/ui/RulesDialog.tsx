@@ -5,6 +5,7 @@ import { lazy, Suspense, useContext, useState } from 'react';
 import { ErrorBoundary } from './ErrorBoundary';
 import { FACTION_NAMES, GUARDIANS, ITEMS, type FactionId, type ItemKind } from '../engine/data';
 import { SITE } from '../engine/sites';
+import { OBJECTIVES } from '../engine/objectives';
 import { KINGDOM } from '../engine/kingdom';
 import { MINE_NAMES, OBJECT_NAMES, OBJECTS, SIEGE } from '../engine/economy';
 import { asset, Frame, Ribbon, TileFrame } from './common';
@@ -40,10 +41,8 @@ const RULES: Array<[string, string[]]> = [
     'Tryby: potyczka (pełna gra na mapie, 1–8 graczy, najwyżej 3 na stronę; Hordę może prowadzić komputer) i arena (jedna bitwa 3 na 3 albo 6 na 6), a do tego kampanie, Turniej (osiem bitew pod rząd) i Trening. Gra lokalna z botami, hot-seat przy jednym ekranie albo online z kontem.',
   ]],
   ['Cel gry', [
-    'Kryształy do Drzewa (domyślny): Przymierze Świtu wygrywa, gdy zaniesie do Kryształowego Drzewa wszystkie potrzebne kryształy (2 przy jednym bohaterze, 3 przy dwóch lub trzech). Pokonanie bohaterów Hordy nie wystarczy.',
-    'Mroczna Horda wygrywa, gdy minie limit rund (8 / 12 / 18 / 24 i więcej na największych mapach), gdy polegną wszyscy bohaterowie Przymierza albo gdy ukończy rytuał przy Drzewie.',
-    'Od poziomu III do wyboru: Punkty kontrolne (kto utrzyma więcej punktów przez kilka rund), Przetrwanie (fale Hordy), Boss (legowisko pośrodku mapy, wygrywa zadający ostatni cios) i Artefakt (kto zaniesie go do swojej bazy).',
-    'Od poziomu V: Podbój (kto trzyma wszystkie osady na ziemi wroga). Na poziomie VII: Relikt (kto zbierze Odłamki Pierwotnej Iskry i wzniesie z nich budynek w swojej osadzie).',
+    ...(Object.values(OBJECTIVES).map((o) => `${o.name}: ${o.summary}`)),
+    'Poza Kryształami i Przetrwaniem, gdy minie limit rund, wygrywa strona, która była bliżej wygranej. Dokładne zasady każdego celu są w Instrukcji, w rozdziale „Cele gry”.',
   ]],
   ['Runda i ruch', [
     'W każdej rundzie każdy żyjący bohater ma jedną turę: 3 punkty ruchu (rozwój, artefakty i umiejętności mogą je zwiększyć). Teren łatwy kosztuje 1, trudny 2; góry, woda, przepaści, martwy gąszcz i ciernie są nieprzejezdne. Niewykorzystane punkty przepadają.',

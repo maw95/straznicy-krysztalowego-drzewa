@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Opisy celów gry są krótkie i proste: najwyżej dwa zdania. Szczegółowe zasady każdego celu są w instrukcji, w rozdziale „Cele gry”.": "The descriptions of the game's goals are short and simple: two sentences at most. The detailed rules of every goal are in the manual, in the chapter \"Goals of the game\".",
   "Opis Targu w Radzie Osady mówi, że można tam wymieniać surowce, a opis Dużego targu podaje, o ile lepszy jest kurs wymiany.": "The Market's description in the Settlement Council says you can exchange resources there, and the Large Market's says how much better its rates are.",
   "Dziewięć nowych dzikich istot na mapach: Bazyliszek, Utopiec, Topielica, Leszy, Bies, Kikimora, Raróg, Lawowy Ślimak i Światłożerca. Każda ma własną zdolność, kartę, animacje i głos; opisy są w Zasadach.": "Nine new wild creatures on the maps: the Basilisk, the Drowner, the Drowned Maid, the Leshy, the Bies, the Kikimora, the Rarog, the Lava Snail and the Light Eater. Each has an ability, a card, animations and a voice of its own; the Rules describe them.",
   "Każdy strzelec ma własny namalowany pocisk: bełt, kamień, kulę, harpun, sopel, flakon, atrament albo magię w kolorze swojej frakcji. Pocisk wylatuje z broni i obraca się w locie.": "Every shooter has a painted projectile of its own: a bolt, a stone, a ball, a harpoon, an icicle, a flask, ink or magic in the colour of its faction. It leaves the weapon and turns in flight.",
