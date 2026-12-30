@@ -1561,4 +1561,5 @@ register({
   "Nowa czcionka w całej grze: teksty mają krój Fondamento, a tytuły Eagle Lake.": "A new typeface in the whole game: the texts are set in Fondamento and the titles in Eagle Lake.",
   "Nagłówki sekcji są wszędzie pisane rozstrzelonymi wielkimi literami, a nad paskiem poziomu bohatera stoi nagłówek „Doświadczenie”.": "Section headings are set in spaced capitals everywhere, and the hero's level bar has the heading “Experience”.",
   "Koszary na niskim laptopie: pasek surowców nie zasłania już przycisku „Rekrutuj”.": "The barracks on a low laptop: the resource bar no longer covers the “Recruit” button.",
+  "Trafiona Armata Klanów podrywa lufę, która grzechocze w jarzmie osobno od kół; załoga ucieka jak dotąd.": "When it is hit, the Clans' Cannon throws its barrel up, and the barrel rattles in its yoke apart from the wheels; the crew runs as before.",
 });

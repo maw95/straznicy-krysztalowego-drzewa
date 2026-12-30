@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Trafiona Armata Klanów podrywa lufę, która grzechocze w jarzmie osobno od kół; załoga ucieka jak dotąd.
 - Nowa czcionka w całej grze: teksty mają krój Fondamento, a tytuły Eagle Lake.
 - Nagłówki sekcji są wszędzie pisane rozstrzelonymi wielkimi literami, a nad paskiem poziomu bohatera stoi nagłówek „Doświadczenie”.
 - Koszary na niskim laptopie: pasek surowców nie zasłania już przycisku „Rekrutuj”.
