@@ -17202,6 +17202,20 @@
       "data": "2026-12-30",
       "ai": true,
       "licencja": "FLUX.2 klein 4B: Apache 2.0; własne LoRA wytrenowane na grafikach gry"
+    },
+    {
+      "id": "jednostki/animacje-lokalne-3012",
+      "pliki": [
+        "public/assets/jednostki/feniks_switu/atak.webp",
+        "public/assets/jednostki/srebrny_lis/atak.webp"
+      ],
+      "zrodlo": "lokalnie (ComfyUI)",
+      "narzedzie": "scripts/animacje/lokalne.py",
+      "model": "Wan 2.2 I2V A14B + FLUX.2 klein 4B (pozy)",
+      "prompt": "opisy ruchu w .tmp/lokalne-wideo/<jednostka>_<ruch>/opis.json, zasady w docs/POTOK_ANIMACJI.md",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "Wan 2.2: Apache 2.0; FLUX.2 klein 4B: Apache 2.0"
     }
   ]
 }
