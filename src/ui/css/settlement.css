@@ -1,0 +1,344 @@
+/* The settlement window, its building tree and bars, the treasures and the spell book.
+   The files of this folder are loaded in the order given in styles.css: a later rule wins. */
+
+/* Settlement window */
+
+/* A building is a piece of the landscape: just its picture, no frame and no caption; hovering lights its silhouette with a golden glow. */
+.settlement-bld { position: absolute; display: block; padding: 0; border: 0; background: none; line-height: 0; cursor: pointer; }
+.settlement-pic { display: block; width: 100%; height: 100%; transition: filter 0.15s; }
+/* A painted layer lights up without an outline glow: a glow would trace the patch of ground cut out with the building. */
+.settlement-bld:hover > .settlement-pic, .settlement-bld:focus-visible > .settlement-pic { filter: brightness(1.28) saturate(1.12); }
+.settlement-bld.loose:hover > .settlement-pic, .settlement-bld.loose:focus-visible > .settlement-pic { filter: brightness(1.18) drop-shadow(0 0 2px #FFE08A) drop-shadow(0 0 6px #F3C24A); }
+/* A picture that is not part of this town's painting (a conqueror's own building) keeps its own shadow. */
+.settlement-bld.loose > .settlement-pic { object-fit: contain; object-position: bottom; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.55)); }
+.settlement-bld:focus-visible { outline: none; }
+/* The modal wrapper's animation leaves a transform on its body, which would make `fixed` relative to it: the whole-screen settlement drops it. */
+.overlay:has(.settlement-full) { padding: 0; }
+.overlay > .modal-body:has(> .settlement-full) { animation: none; transform: none; margin: 0; max-width: none; width: 100%; height: 100%; }
+/* The settlement as a whole screen: a stage with the landscape's own shape (1280:600) scaled to cover the screen, so buildings keep their place on the terrain. */
+.settlement-full { position: fixed; inset: 0; z-index: 70; display: flex; flex-direction: column; overflow: hidden; background: #06100c; color: #3A2508; }
+.settlement-view { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; container-type: size; background-size: cover; background-position: center; }
+/* The town painting (2048x960) covers the view, but never so large that more than 16% of its height is cut off: on a wide screen (a phone held
+   sideways) the sides show the darkened empty town instead. The cut is taken mostly from the bottom (the walls), so the back row stays in sight. */
+.settlement-stage { --stage-w: min(max(100cqw, calc(100cqh * 32 / 15)), calc(100cqh * 32 / 15 / 0.84)); position: absolute; left: 50%; top: calc((100cqh - var(--stage-w) * 15 / 32) / 4); width: var(--stage-w); aspect-ratio: 32 / 15; transform: translateX(-50%); background-size: 100% 100%; container-type: size; }
+/* Only on a screen so wide that the picture stops short of its sides do the picture's edges fade out; otherwise they would thin the ends of the wall. */
+@container (min-aspect-ratio: 254 / 100) { .settlement-stage { mask-image: linear-gradient(90deg, transparent, #000 2.5%, #000 97.5%, transparent); } }
+.settlement-top { position: relative; z-index: 2; flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 14px 14px; background: linear-gradient(rgba(4, 8, 8, 0.9), rgba(4, 8, 8, 0)); pointer-events: none; }
+.settlement-view > .settlement-top { position: absolute; left: 0; right: 0; top: 0; z-index: 2; background: none; }
+
+/* The tree and the barracks are pages of the same screen: header, a field that scrolls on its own, a foot. Nothing can push the exit button off the screen. */
+.settlement-page { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; }
+.settlement-field { position: relative; flex: 1 1 0; min-height: 0; overflow: auto; }
+.settlement-field.tree { display: flex; align-items: center; justify-content: center; }
+.settlement-field.sheet { display: flex; align-items: stretch; justify-content: center; padding: 4px 16px; overflow: hidden; }
+
+.settlement-foot { flex: none; display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap; padding: 24px 12px 10px; background: linear-gradient(rgba(4, 8, 8, 0), rgba(4, 8, 8, 0.88) 30%); }
+.settlement-foot > .gf { flex: 1 1 0; min-width: 0; align-self: flex-end; }
+.tree-detail-in { display: flex; align-items: safe center; gap: 16px; padding: 10px 18px; box-sizing: border-box; color: #F4E3B8; height: 128px; overflow-y: auto; }
+.td-trailing { flex: none; display: flex; align-items: center; gap: 10px; margin-left: auto; padding-left: 12px; border-left: 1px solid rgba(244, 227, 184, 0.25); }
+.td-pic { flex: none; width: 74px; height: 74px; object-fit: contain; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6)); }
+.td-text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.td-title { font-size: 21px; font-weight: 800; color: #FFE9A8; text-shadow: 0 2px 3px #000; line-height: 1.1; }
+.td-desc { font-size: 15px; line-height: 1.3; }
+.td-note { font-size: 14px; line-height: 1.3; color: #BFA66F; }
+.td-note.bad { color: #E0A090; }
+.td-card { flex: none; }
+.td-buy { flex: none; display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 130px; color: #F4E3B8; }
+.td-buy .btn { padding: 5px 22px; font-size: 17px; }
+.td-ok { color: #8FE08A; }
+.td-no { color: #E0A090; max-width: 180px; text-align: center; font-size: 14px; }
+.td-modal { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 4px 8px 8px; }
+.td-modal .td-text { flex: none; align-items: center; }
+.td-modal .td-title { color: #3A2508; text-shadow: none; font-size: 24px; padding-right: 0; }
+.td-modal .td-note { color: #6B4A22; }
+.td-modal .td-buy { flex-direction: column; color: #3A2508; }
+.settlement-actions { display: flex; flex-direction: column; gap: 8px; justify-content: flex-end; align-items: stretch; flex: none; margin-left: auto; }
+.settlement-actions.row { flex-direction: row; align-items: center; flex-wrap: wrap; }
+.settlement-modal .close-seal { top: 8px; right: 10px; }
+/* The text of the window flows around its cross. */
+.settlement-modal .gf > .gi.parch::before { content: ""; float: right; width: 36px; height: 30px; }
+
+/* A low laptop: the garrison and the team in one row under the label; the barracks without the line that repeats the settlement's name. */
+@media (max-height: 760px) and (min-width: 1101px) {
+  .settlement-bar .sb-garrison { display: grid; grid-template-columns: auto auto; align-items: center; gap: 2px 12px; }
+  .settlement-bar .sb-label { grid-column: 1 / -1; }
+  .settlement-bar .sb-slot { width: 44px; height: 44px; }
+  .settlement-bar .sb-team .sb-sub { max-width: 90px; }
+  .bk-detail .bk-tier-line { display: none; }
+}
+/* The map and the arena fit the window by themselves. */
+@media (min-width: 901px) { .screen.play { overflow: hidden; } }
+/* A menu frame that does not scroll inside keeps its height: the page scrolls. */
+.setup-screen > .gf:not(:has(> .gi.scroll)) { flex-shrink: 0; }
+.settlement-modal { display: flex; flex-direction: column; gap: 10px; width: min(760px, calc(94 * var(--vw))); color: #3A2508; }
+.settlement-modal .gi { max-height: calc(calc(100 * var(--dvh)) - 60px); overflow-y: auto; }
+
+.settlement-modal > .rib { align-self: center; margin-bottom: -30px; z-index: 4; }
+.settlement-modal > .rib + .gf .gi { padding-top: 30px !important; }
+/* The market window: section headings and the exchange (MarketPanel.tsx). */
+.market-head { font-family: var(--caps); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 800; font-size: 15px; color: #4A2E0A; border-bottom: 2px solid rgba(138, 90, 58, 0.55); padding: 6px 0 3px; margin-top: 4px; }
+.market-head:first-child { margin-top: 0; }
+.market-exchange { display: flex; flex-direction: column; gap: 8px; }
+.mx-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.mx-label { font-family: var(--caps); letter-spacing: 0.1em; text-transform: uppercase; font-size: 14px; min-width: 104px; font-weight: 700; color: #6B4A22; }
+.mx-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.mx-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px 3px 4px; border-radius: 8px; border: 2px solid rgba(107, 74, 34, 0.45); background: rgba(255, 246, 220, 0.55); color: #3A2508; font: inherit; font-size: 15px; cursor: pointer; }
+.mx-chip:hover { border-color: #B8862E; }
+.mx-chip.on { border-color: #C9962F; background: linear-gradient(#FFE9A8, #E9C46A); box-shadow: 0 0 0 1.5px #6B4A22; font-weight: 700; }
+.mx-count { min-width: 18px; padding: 0 5px; border-radius: 9px; background: rgba(58, 37, 8, 0.78); color: #FFE9A8; font-size: 14px; text-align: center; }
+.mx-amount { display: flex; align-items: center; gap: 6px; }
+.mx-step { width: 34px; padding: 2px 0 !important; font-size: 20px !important; }
+.mx-input { width: 64px; padding: 4px 6px; font: inherit; font-size: 17px; text-align: center; border: 2px solid rgba(107, 74, 34, 0.55); border-radius: 6px; background: #FFF8E6; color: #3A2508; }
+.mx-all { padding: 3px 12px !important; font-size: 15px !important; }
+.mx-sum { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: space-between; font-size: 16px; padding: 6px 10px; border-radius: 8px; background: rgba(255, 246, 220, 0.6); }
+.mx-sum img { vertical-align: middle; }
+.mx-sum .bad { color: #8A2A1A; }
+.mx-sum .btn { padding: 4px 22px; font-size: 17px; }
+.mx-rate { font-size: 14px; color: #6B4A22; }
+@media (max-width: 560px) { .mx-label { min-width: 0; width: 100%; } .mx-name { display: none; } .mx-chip { padding-right: 6px; } }
+/* A dwelling's window: the story, the card and the recruiting side by side; on a narrow screen they stack. */
+.td-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 22px; width: 100%; }
+.td-lore { flex: 1 1 190px; max-width: 250px; margin: 0; font-size: 17px; font-style: italic; line-height: 1.45; color: #5A3E14; text-align: center; }
+.td-row .td-buy { flex: 1 1 150px; max-width: 250px; }
+.td-row .td-buy .bk-state { color: #3A2508; text-shadow: none; }
+@media (max-height: 560px) { .td-lore { font-size: 14px; line-height: 1.3; }  .settlement-modal .gi { padding: 8px 18px !important; } .settlement-modal .td-modal { gap: 5px; padding-bottom: 0; } .settlement-modal .td-modal .td-title { font-size: 19px; } .settlement-modal .gi { max-height: calc(calc(100 * var(--dvh)) - 40px); } }
+/* The bottom bar: one ornate strip glued to the lower edge, like in Heroes III (dark wood, a gold rail with studs, corner ornaments). */
+.settlement-bar { position: relative; flex: none; z-index: 4; min-height: clamp(108px, calc(15 * var(--vh)), 140px); box-sizing: border-box; display: flex; align-items: center; gap: 16px; padding: 24px 10px 20px; color: #F4E3B8; font-size: 15px; line-height: 1.25;
+  border-style: solid; border-width: 0 34px; border-image: url('/assets/ui/pasek_osady.webp') 0 70 fill / 0 34px stretch; filter: drop-shadow(0 -6px 12px rgba(0, 0, 0, 0.55)); }
+/* The gems of the bar in the colour of the faction at the screen (scripts/assets/pasek_osady_frakcji.py); outside a faction they stay blue. */
+html[data-faction='dawn'] .settlement-bar { border-image-source: url('/assets/ui/pasek_osady_dawn.webp'); }
+html[data-faction='horde'] .settlement-bar { border-image-source: url('/assets/ui/pasek_osady_horde.webp'); }
+html[data-faction='herds'] .settlement-bar { border-image-source: url('/assets/ui/pasek_osady_herds.webp'); }
+html[data-faction='undead'] .settlement-bar { border-image-source: url('/assets/ui/pasek_osady_undead.webp'); }
+html[data-faction='clans'] .settlement-bar { border-image-source: url('/assets/ui/pasek_osady_clans.webp'); }
+html[data-faction='frost'] .settlement-bar { border-image-source: url('/assets/ui/pasek_osady_frost.webp'); }
+html[data-faction='free'] .settlement-bar { border-image-source: url('/assets/ui/pasek_osady_free.webp'); }
+html[data-faction='sands'] .settlement-bar { border-image-source: url('/assets/ui/pasek_osady_sands.webp'); }
+html[data-faction='swarm'] .settlement-bar { border-image-source: url('/assets/ui/pasek_osady_swarm.webp'); }
+html[data-faction='tides'] .settlement-bar { border-image-source: url('/assets/ui/pasek_osady_tides.webp'); }
+.settlement-bar b { color: #FFE9A8; }
+.settlement-bar > * { position: relative; z-index: 1; }
+.sb-sub { display: block; font-size: 14px; color: #BFA66F; }
+.sb-hero { flex: none; display: flex; align-items: center; gap: 10px; padding-right: 14px; border-right: 1px solid rgba(199, 154, 63, 0.4); }
+.sb-garrison { flex: none; display: flex; flex-direction: column; gap: 4px; padding-right: 14px; border-right: 1px solid rgba(199, 154, 63, 0.4); }
+.sb-label { font-family: var(--caps); letter-spacing: 0.1em; text-transform: uppercase; font-size: 14px; display: flex; align-items: center; gap: 6px; font-weight: 700; color: #FFE9A8; }
+.sb-slots, .sb-team { display: flex; align-items: center; gap: 6px; }
+.sb-slot { display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border-radius: 6px; border: 2px solid #8A6A2C; background: radial-gradient(#0C0804, #2A1C0C); box-shadow: inset 0 0 8px #000, 0 0 0 1px #3A280E; color: #8A6A2C; font-size: 20px; }
+.sb-slot.small { width: 38px; height: 38px; cursor: pointer; }
+button.sb-slot.full { cursor: pointer; }
+button.sb-slot:hover:not(:disabled) { border-color: #F3C24A; box-shadow: inset 0 0 8px #000, 0 0 8px rgba(243, 194, 74, 0.8); }
+button.sb-slot:disabled { cursor: default; }
+.sb-info { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px; max-height: 100px; overflow: hidden; container-type: inline-size; }
+/* A hero and a full garrison leave little room: the general hint goes as a whole rather than cut off (audit of 30.12). */
+@container (max-width: 230px) { .sb-info > .sb-sub { display: none; } }
+@container (max-width: 90px) { .sb-info > * { display: none; } }
+.sb-treasury { flex: none; display: flex; flex-direction: row; align-items: center; gap: 2px; }
+/* Outside the bar (the tree and the barracks pages) the strip lies on the dark foot of the screen. */
+.settlement-foot .sb-treasury, .settlement-actions .sb-treasury { color: #F4E3B8; text-shadow: 0 1px 3px #000; }
+
+.sb-exit { flex: none; width: 78px; height: 78px; padding: 0; border: 0; background: none; cursor: pointer; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6)); transition: transform 0.12s, filter 0.15s; }
+.sb-exit img { width: 100%; height: 100%; display: block; }
+.sb-exit:hover { transform: scale(1.07); filter: drop-shadow(0 0 8px rgba(243, 194, 74, 0.85)) drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6)); }
+.sb-exit:focus-visible { outline: 3px solid #9EE4FF; outline-offset: 2px; border-radius: 50%; }
+.sb-exit.back img { transform: scaleX(-1); }
+.sb-exit.small { width: 60px; height: 60px; }
+@media (max-height: 560px) and (max-width: 1100px) { .settlement-view > .settlement-top { padding: 2px 8px 4px; transform: scale(0.72); transform-origin: top center; } }
+@media (max-height: 560px) and (max-width: 1100px) {  .tree-detail-in { padding: 6px 12px; gap: 10px; height: 92px; } .td-pic { width: 52px; height: 52px; } .td-title { font-size: 17px; } .td-desc { font-size: 13px; } .td-buy .btn { padding: 3px 14px; font-size: 15px; } .settlement-page .settlement-top { display: none; } .settlement-foot { padding-top: 8px; } .sb-hero > div, .sb-team .sb-sub { display: none; } .sb-hero, .sb-garrison { padding-right: 8px; } .sb-label { font-size: 13px; } .settlement-bar { gap: 10px; padding: 8px 12px 6px; font-size: 13px; min-height: 76px; } .sb-slot { width: 42px; height: 42px; } .sb-slot.small { width: 32px; height: 32px; } .sb-info { max-height: 64px; } .sb-exit { width: 58px; height: 58px; } .settlement-foot > .plate { max-height: calc(30 * var(--vh)); } }
+.building-tree { display: flex; flex-direction: column; justify-content: center; width: 100%; height: 100%; overflow: hidden; padding: 8px 14px; box-sizing: border-box; }
+.tree-stage { position: relative; flex: 0 1 auto; display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+/* Two fingers zoom the tree (not the page); one finger scrolls it. */
+.tree-view { display: flex; flex: 0 1 auto; min-height: 0; overflow: auto; padding: 6px; touch-action: pan-x pan-y; }
+.tree-view.zoomed { cursor: grab; }
+.tree-zoom { position: absolute; left: 0; bottom: 4px; z-index: 5; display: flex; flex-direction: column; gap: 6px; }
+/* The walls are a long strip along the town's edge: as a thumbnail they show its middle (the gate, the steps over the moat). */
+img[src*='_walls']:not(.settlement-pic) { object-fit: cover !important; border-radius: 8px; }
+.tree-action { position: absolute; z-index: 4; transform-origin: top center; white-space: nowrap; }
+.tree-action .btn { padding: 4px 22px; font-size: 19px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7); }
+/* A building just raised: it grows out of the landscape and glows for a moment. */
+.settlement-bld.rising { animation: bld-rise 2.2s ease-out both; }
+@keyframes bld-rise { 0% { opacity: 0; filter: brightness(2.2) drop-shadow(0 0 0 #F3D27A); } 50% { opacity: 1; filter: brightness(1.6) drop-shadow(0 0 18px #F3D27A); } 100% { opacity: 1; filter: none; } }
+@media (prefers-reduced-motion: reduce) { .settlement-bld.rising { animation: none; } }
+/* A node of the tree: a painted medallion (the building in a golden ring, the state badge on it) over a framed card. The card's colour says what can be done. */
+.tree-node { --tn-top: #F3E6C4; --tn-bottom: #D9C592; --tn-disc: #3E6B4C; position: absolute; display: flex; gap: 2px; align-items: center; padding: 0 8px 0 0; border: 0; background: none; color: #3A2508; font: inherit; cursor: pointer; transition: transform 0.12s; box-sizing: border-box; }
+.tree-node::before { content: ''; position: absolute; left: 52px; right: 0; top: 4px; bottom: 4px; box-sizing: border-box; border: 14px solid transparent; border-image: url('/assets/ui/rada/panel.webp') 48 / 14px stretch; background: linear-gradient(var(--tn-top), var(--tn-bottom)) border-box, var(--tn-bottom); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6); }
+.tree-lines { fill: none; stroke-linejoin: round; }
+.tree-light { opacity: 0; transition: opacity 0.45s ease; }
+.tree-light[data-on] { opacity: 1; }
+.tree-node::before { transition: box-shadow 0.45s ease; }
+.tree-node:hover { transform: translateY(-2px); }
+.tree-node.on::before { box-shadow: 0 0 0 2px color-mix(in srgb, var(--tree-glow, #58DC86) 70%, transparent), 0 0 30px 5px color-mix(in srgb, var(--tree-glow, #58DC86) 45%, transparent); }
+.tree-node > span { position: relative; }
+.tree-node > span:not(.tn-medal) { flex: 1; padding: 0 4px; }
+.tn-medal { flex: none; width: 112px; height: 112px; }
+.tn-medal img { position: absolute; }
+.tn-pic { left: 12%; top: 12%; width: 76%; height: 76%; box-sizing: border-box; padding: 4px; border-radius: 50% !important; object-fit: cover; background: radial-gradient(circle at 50% 35%, var(--tn-disc), #142A1F); }
+/* The picture of a ring is 1.5 times the medallion: leaves and thorns stand out of the circle. */
+.tn-medal .tn-ring { left: -25%; top: -25%; width: 150%; height: 150%; max-width: none; pointer-events: none; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.6)); }
+.tn-badge { right: -4px; bottom: -2px; width: 44px; height: 44px; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.85)); }
+.tn-sub { font-size: 15px; line-height: 1.15; color: #6B4A22; }
+.tree-node.open { --tn-top: #E3F5CC; --tn-bottom: #B4DC8C; --tn-disc: #4C8A3E; }
+.tree-node.upgrade { --tn-top: #D9F2F0; --tn-bottom: #9BD3D2; --tn-disc: #2A7F86; }
+.tn-up { font-weight: 700; color: #11606B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.tree-node.poor { --tn-top: #FBD3AE; --tn-bottom: #EC9D62; --tn-disc: #9A5A24; }
+.tree-node.blocked { --tn-top: #CFD2D7; --tn-bottom: #A3A8B0; --tn-disc: #5A606A; color: #2C2F35; }
+.tree-node.blocked .tn-pic { filter: grayscale(0.8) brightness(0.85); }
+.tree-node.blocked .tn-ring { filter: grayscale(0.55) drop-shadow(0 3px 5px rgba(0, 0, 0, 0.6)); }
+.tree-node.blocked .tn-sub { color: #33373E; }
+.tree-node.excluded { --tn-top: #EBD0CB; --tn-bottom: #CF968D; --tn-disc: #7A3A36; color: #4A1A18; }
+.tree-node.excluded b { text-decoration: line-through; }
+.tree-node.excluded .tn-pic { filter: grayscale(0.6) brightness(0.75); }
+.tree-or { font-family: var(--caps); position: absolute; transform: translate(-50%, -50%); z-index: 2; padding: 1px 9px; border-radius: 10px; border: 2px solid #E2B04A; background: linear-gradient(#7A5A22, #3A2508); color: #FFE9A8; font-size: 14px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; box-shadow: 0 0 0 1.5px #1E1204; }
+
+/* Wizard: map shape buttons (a picture of hexes over the name) and size buttons (a big code over the name). */
+.shape-btn { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 120px; padding: 10px 14px; font-size: 17px; font-weight: 700; }
+.size-btn { width: 124px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 0; min-width: 118px; padding: 10px 16px; font-size: 17px; line-height: 1.15; }
+.level-btn { width: 124px; min-width: 124px; height: 126px; box-sizing: border-box; justify-content: center; }
+.level-btn span:not(.level-btn-icon) { text-align: center; }
+.wizard-nav { width: 190px; height: 52px; padding: 0; font-size: 21px; display: inline-flex; align-items: center; justify-content: center; }
+.level-btn-icon { display: block; width: 56px; height: 56px; color: #8A3B12; margin-bottom: 2px; }
+.level-btn.on .level-btn-icon { color: #124F7A; }
+/* The codes of the map sizes (XS, S, M…) in the ornate letters of the titles. */
+.size-code { font-family: var(--title); font-weight: 400; }
+.size-btn .size-code { font-size: 32px; line-height: 1.3; color: #8A3B12; }
+.size-btn.on .size-code { color: #124F7A; }
+
+.level-icon { display: inline-block; background-color: currentColor; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
+
+/* The spell book window: an open book painted by Scenario (leather cover, two parchment pages, spine), stretched with border-image so the corners keep their shape */
+
+/* An icon with its name under it: a treasure in the chest or a spell in the book. */
+.slot { display: flex; flex-direction: column; align-items: center; gap: 4px; background: none; border: 0; padding: 4px 2px; font: inherit; color: inherit; cursor: pointer; min-width: 0; border-radius: 8px; }
+.slot:hover { transform: translateY(-2px); filter: brightness(1.1); }
+.slot:focus-visible { outline: 2px solid #F3D27A; outline-offset: 2px; }
+.slot-pic { position: relative; display: block; line-height: 0; }
+.slot-count { position: absolute; right: -0.4em; top: -0.35em; line-height: 1; padding: 0.12em 0.4em; border-radius: 999px; background: #2A1804; color: #FFE9A8; border: 1.5px solid #E3B54A; font-size: 0.95em; font-weight: 800; box-shadow: 0 1px 4px #000; }
+.chest-items .slot-count { font-size: 2.3cqw; }
+.slot > img, .slot-pic img, .slot-icon img { width: 100%; max-width: 64px; aspect-ratio: 1; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px #B88A35, 0 0 0 3.5px #3A2508, 0 3px 6px rgba(0, 0, 0, 0.55); }
+.slot-name { font-weight: 800; font-size: 14px; line-height: 1.1; text-align: center; overflow-wrap: anywhere; }
+.slot.off { opacity: 0.5; filter: grayscale(0.85); cursor: help; }
+.slot.off:hover { transform: none; filter: grayscale(0.85); }
+
+/* The cross that closes a window (in its top corner): painted gold, no disc behind it; the gem in its socket takes the colour of the faction. */
+.close-seal { position: absolute; top: 4px; right: 6px; z-index: 3; width: 44px; height: 44px; padding: 4px; border: 0; background: none; cursor: pointer; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.75)); transition: transform 0.15s, filter 0.15s; }
+.close-seal:hover { transform: scale(1.12) rotate(90deg); filter: drop-shadow(0 0 6px rgba(243, 210, 122, 0.8)) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.7)); }
+.close-seal:active { transform: scale(0.94); }
+/* The windows' common cross (Modal): not where the window paints its own, nor in the full-screen town (its door is the way out). */
+.modal-body:has(.close-seal:not(.modal-x)) > .modal-x, .modal-body:has(> .settlement-full) > .modal-x { display: none; }
+.close-seal:focus-visible { outline: 2px solid #F3D27A; border-radius: 8px; }
+@media (prefers-reduced-motion: reduce) { .close-seal, .close-seal:hover { transform: none; transition: none; } }
+.pager { display: flex; align-items: center; justify-content: center; gap: 12px; color: #F3D27A; font-weight: 800; font-size: 16px; text-shadow: 0 1px 2px #000; }
+.pager-btn { width: 3.2em; height: 2.4em; padding: 0; border: 0; background: none; cursor: pointer; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.7)); transition: transform 0.12s, filter 0.15s; }
+.pager-btn:hover:not(:disabled) { transform: scale(1.1); filter: drop-shadow(0 0 6px rgba(243, 194, 74, 0.9)) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.7)); }
+.pager-btn:focus-visible { outline: 2px solid #9EE4FF; outline-offset: 2px; border-radius: 6px; }
+.pager-btn:disabled { opacity: 0.3; cursor: default; filter: grayscale(0.7) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5)); }
+
+.chest-empty { text-align: center; font-style: italic; font-size: 3.4cqw; color: #F3D27A; text-shadow: 0 1px 2px #000; }
+
+.overlay > .modal-body:has(> .chestbox, > .spellbook) { animation: none; position: relative; }
+.overlay.leaving:has(.chestbox, .spellbook) { animation: fade-out 0.7s ease-in both; }
+.overlay.leaving > .modal-body:has(> .chestbox, > .spellbook) { animation: none; }
+/* the closed one: a big painted icon in the middle that fades as the window opens */
+@media (prefers-reduced-motion: reduce) { .overlay.leaving:has(.chestbox, .spellbook) { animation-duration: 0.01s; } }
+
+/* The treasure chest (backlog 58d): a sheet of four painted frames (closed, ajar, half open, open) played in steps; the treasures lie in the open chest. */
+.chestbox { position: relative; width: min(760px, calc(96 * var(--vw)), calc(86 * var(--vh))); aspect-ratio: 600 / 556; container-type: inline-size; }
+.chest-art { position: absolute; inset: 0; background: url('/assets/ui/skrzynia_klatki.webp') 100% 0 / 1200% 100% no-repeat; will-change: background-position; animation: chest-frames-in 0.8s steps(1, end) both; }
+.chestbox::before { content: ''; position: absolute; left: 8%; right: 8%; bottom: 1%; height: 6%; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.7), transparent 70%); }
+.chest-items { position: absolute; left: 11%; top: 41%; width: 78%; height: 19%; display: flex; align-items: flex-start; justify-content: center; gap: 1.2cqw; animation: chest-content-in 0.9s ease-out both; }
+.chest-items .slot { width: 9.2cqw; flex: none; }
+.chest-items .slot-name { overflow-wrap: normal; word-break: normal; hyphens: manual; }
+.chest-items .slot-pic img { width: 8cqw; max-width: none; }
+.chest-items .slot-name { font-size: 1.45cqw; line-height: 1.05; letter-spacing: -0.01em; color: #F6DD93; text-shadow: 0 1px 2px #000, 0 0 5px #000; }
+.chestbox .chest-empty { position: absolute; left: 11%; top: 41%; width: 78%; height: 19%; display: grid; place-items: center; animation: chest-content-in 0.9s ease-out both; }
+.chestbox .pager { position: absolute; left: 11%; width: 78%; top: 60.5%; font-size: 2.6cqw; gap: 2cqw; animation: chest-content-in 0.9s ease-out both; }
+.chestbox .close-seal { animation: chest-content-in 0.9s ease-out both; }
+.leaving .chest-art { animation: chest-frames-out 0.65s steps(1, end) both; }
+.leaving .chest-items, .leaving .chestbox .chest-empty, .leaving .chestbox .pager, .leaving .chestbox .close-seal { animation: chest-content-out 0.25s ease-in both; }
+@container (max-width: 480px) { .chest-items .slot-name { display: none; } }
+@keyframes chest-frames-in { 0% { background-position: 0% 0; } 8.333% { background-position: 9.0909% 0; } 16.667% { background-position: 18.1818% 0; } 25% { background-position: 27.2727% 0; } 33.333% { background-position: 36.3636% 0; } 41.667% { background-position: 45.4545% 0; } 50% { background-position: 54.5455% 0; } 58.333% { background-position: 63.6364% 0; } 66.667% { background-position: 72.7273% 0; } 75% { background-position: 81.8182% 0; } 83.333% { background-position: 90.9091% 0; } 91.667% { background-position: 100% 0; } 100% { background-position: 100% 0; } }
+@keyframes chest-frames-out { 0% { background-position: 100% 0; } 8.333% { background-position: 90.9091% 0; } 16.667% { background-position: 81.8182% 0; } 25% { background-position: 72.7273% 0; } 33.333% { background-position: 63.6364% 0; } 41.667% { background-position: 54.5455% 0; } 50% { background-position: 45.4545% 0; } 58.333% { background-position: 36.3636% 0; } 66.667% { background-position: 27.2727% 0; } 75% { background-position: 18.1818% 0; } 83.333% { background-position: 9.0909% 0; } 91.667% { background-position: 0% 0; } 100% { background-position: 0% 0; } }
+@keyframes chest-content-in { 0%, 70% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes chest-content-out { 0% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .chest-art, .chest-items, .chestbox .chest-empty, .chestbox .pager, .chestbox .close-seal { animation: none !important; } }
+
+/* The spell book (backlog 58d): a sheet of twelve painted frames (the cover swings open around the spine) played in steps; the spells stand on the two pages, three to a page. */
+.spellbook { position: relative; width: min(840px, calc(96 * var(--vw)), calc(98 * var(--vh))); aspect-ratio: 640 / 551; container-type: inline-size; }
+.book-art { position: absolute; inset: 0; background: url('/assets/ui/ksiega_klatki.webp') 100% 0 / 1200% 100% no-repeat; will-change: background-position; filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.7)); animation: book-frames-in 0.9s steps(1, end) both; }
+.book-page { position: absolute; top: 13.2%; height: 72.5%; width: 30%; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; color: #3A2508; animation: chest-content-in 0.95s ease-out both; }
+.book-page.left { left: 18.6%; width: 28%; }
+.book-page.right { left: 56%; width: 28%; }
+.spell-slot { width: 100%; height: calc(100% / 6); flex: none; flex-direction: row; justify-content: flex-start; align-items: center; gap: 1.6cqw; text-align: left; padding: 0 0.6cqw; }
+.spell-text { display: flex; flex-direction: column; align-items: flex-start; gap: 0.2cqw; min-width: 0; }
+.spell-slot > .slot-icon-wrap { flex: none; }
+.spell-slot > .slot-icon-wrap img { width: 7.6cqw; aspect-ratio: 1; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px #B88A35, 0 0 0 3.5px #3A2508, 0 3px 6px rgba(0, 0, 0, 0.45); display: block; }
+.spell-slot .slot-name { font-size: 2.35cqw; text-align: left; color: #3A2508; text-shadow: 0 1px 0 rgba(255, 240, 200, 0.5); }
+.spell-cost { display: inline-flex; align-items: center; gap: 0.5cqw; font-size: 2.1cqw; font-weight: 700; color: #4A2C8C; }
+.spell-cost img, .book-mana img { height: 1.15em; width: auto; flex: none; }
+.map-mana { display: inline-flex; align-items: center; gap: 3px; }
+.map-mana img { height: 1.9em; width: auto; flex: none; }
+.book-mana { position: absolute; left: 50%; top: 1.2%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 0.8cqw; padding: 0.3cqw 1.6cqw; border-radius: 999px; background: rgba(35, 20, 60, 0.9); color: #E4D8FF; font-size: 2.8cqw; font-weight: 700; box-shadow: 0 0 0 0.25cqw #B88A35, 0 2px 4px rgba(0, 0, 0, 0.6); animation: chest-content-in 0.95s ease-out both; }
+.book-mana b { color: #fff; }
+.book-empty { position: absolute; left: 14%; top: 40%; width: 72%; text-align: center; font-style: italic; font-size: 3.2cqw; color: #3A2508; animation: chest-content-in 0.95s ease-out both; }
+.spellbook .pager { position: absolute; left: 50%; bottom: 2.4%; transform: translateX(-50%); color: #F3D27A; font-size: 2.8cqw; animation: chest-content-in 0.95s ease-out both; }
+.spellbook .pager-btn { width: 6.4cqw; height: 4.6cqw; font-size: 2.6cqw; }
+.spellbook .close-seal { top: 0.5%; right: 0.5%; width: 6cqw; height: 6cqw; animation: chest-content-in 0.95s ease-out both; }
+.leaving .book-art { animation: book-frames-out 0.7s steps(1, end) both; }
+.leaving .book-page, .leaving .book-mana, .leaving .book-empty, .leaving .spellbook .pager, .leaving .spellbook .close-seal { animation: chest-content-out 0.25s ease-in both; }
+@keyframes book-frames-in { 0% { background-position: 0% 0; } 8.333% { background-position: 9.0909% 0; } 16.667% { background-position: 18.1818% 0; } 25% { background-position: 27.2727% 0; } 33.333% { background-position: 36.3636% 0; } 41.667% { background-position: 45.4545% 0; } 50% { background-position: 54.5455% 0; } 58.333% { background-position: 63.6364% 0; } 66.667% { background-position: 72.7273% 0; } 75% { background-position: 81.8182% 0; } 83.333% { background-position: 90.9091% 0; } 91.667% { background-position: 100% 0; } 100% { background-position: 100% 0; } }
+@keyframes book-frames-out { 0% { background-position: 100% 0; } 8.333% { background-position: 90.9091% 0; } 16.667% { background-position: 81.8182% 0; } 25% { background-position: 72.7273% 0; } 33.333% { background-position: 63.6364% 0; } 41.667% { background-position: 54.5455% 0; } 50% { background-position: 45.4545% 0; } 58.333% { background-position: 36.3636% 0; } 66.667% { background-position: 27.2727% 0; } 75% { background-position: 18.1818% 0; } 83.333% { background-position: 9.0909% 0; } 91.667% { background-position: 0% 0; } 100% { background-position: 0% 0; } }
+@media (prefers-reduced-motion: reduce) { .book-art, .book-page, .book-mana, .book-empty, .spellbook .pager, .spellbook .close-seal { animation: none !important; } }
+
+/* With the enlarged interface the bar has room for two lines: the signs say enough without the heading. */
+[data-ui-large] :is(.turn-left-label, .turn-left-what) { display: none; }
+[data-ui-large] [data-turn-left] { font-size: 14px !important; }
+
+/* The options: sections in two columns (one on a phone). */
+.options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; }
+.options-section { display: flex; flex-direction: column; gap: 9px; padding: 10px 14px 12px; }
+.options-section h3 { margin: 0; }
+.options-section.key-hints { grid-column: 1 / -1; }
+.option-row { display: flex; align-items: center; gap: 10px; }
+.option-row > span:first-child { min-width: 128px; }
+.option-row input[type='range'] { flex: 1; min-width: 60px; }
+.option-row > b { min-width: 76px; }
+.scale-choice { display: flex; gap: 6px; }
+.scale-choice .count-chip { width: auto; min-width: 58px; padding: 2px 8px; border-radius: 8px; font-size: 16px; }
+.scale-choice .count-chip.on { background: #F3D27A; color: #3A1D05; box-shadow: 0 0 0 2px #7A4A12, 0 0 8px rgba(255, 214, 110, 0.8); font-weight: 700; }
+.scale-choice .count-chip:disabled { opacity: 0.45; cursor: default; }
+.shortcut-list { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 16px; }
+.shortcut-list kbd { display: inline-block; min-width: 22px; padding: 0 6px; border: 1px solid #A97B2E; border-radius: 5px; background: rgba(0, 0, 0, 0.35); color: #F3D27A; font: inherit; text-align: center; }
+
+/* The own settlements in the side panel of the map: a picture of the town with its crest, name and badges; the whole picture opens it. */
+.settlement-list { display: flex; flex-direction: column; gap: 6px; color: #F6EBD0; text-shadow: 0 1px 3px #000, 0 0 6px rgba(0, 0, 0, 0.6); }
+.settlement-rows { display: flex; flex-direction: column; gap: 6px; }
+.settlement-tile { position: relative; height: 78px; border-radius: 8px; border: 1px solid #A97B2E; background: #1E1204 center 40% / cover no-repeat; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.6), 0 2px 5px rgba(0, 0, 0, 0.5); overflow: hidden; }
+.settlement-tile::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(14, 8, 2, 0.88), rgba(14, 8, 2, 0.35) 42%, transparent 70%); }
+.settlement-tile:hover, .settlement-tile:focus-within { border-color: #F3D27A; filter: brightness(1.1); }
+.settlement-tile.here { border-color: #F3D27A; }
+.settlement-tile.flash { outline: 2px solid #F3D27A; }
+.settlement-open { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 7px; padding: 4px 8px; background: none; border: 0; color: inherit; font: inherit; font-size: 18px; font-weight: 700; text-align: left; text-shadow: inherit; cursor: pointer; }
+.settlement-crest { flex: none; width: 28px; height: 30px; object-fit: contain; filter: drop-shadow(0 1px 2px #000); }
+.settlement-name { padding-bottom: 2px; }
+.settlement-badges { position: absolute; right: 6px; bottom: 5px; display: flex; align-items: center; gap: 5px; pointer-events: none; }
+.settlement-badges > * { pointer-events: auto; }
+.settlement-badges i { display: grid; width: 34px; height: 34px; padding: 3px; border-radius: 50%; border: 1px solid #E0B25C; background: rgba(20, 12, 4, 0.78); box-shadow: 0 0 6px rgba(255, 214, 110, 0.75); }
+.settlement-badges i img { width: 100%; height: 100%; object-fit: contain; }
+.settlement-find { position: absolute; top: 4px; right: 5px; width: 28px; height: 28px; padding: 0; border: 0; background: none; opacity: 0.8; cursor: pointer; filter: drop-shadow(0 1px 2px #000); }
+.settlement-find:hover, .settlement-find:focus-visible { opacity: 1; }
+.settlement-find img { width: 100%; height: 100%; object-fit: contain; }
+.settlement-garrison { display: inline-flex; align-items: center; gap: 3px; font-size: 15px; color: #F3D27A; }
+/* Main-menu cards on a low phone: a smaller medal and tighter text, so the 2x2 grid fits better. */
+@media (max-height: 560px) and (max-width: 1100px) {
+  .home-big { gap: 10px; }
+  .opt-card.home-card { padding: 8px 14px; column-gap: 14px; }
+  .home-card .opt-card-img { width: 72px; height: 72px; }
+  .home-card .opt-card-title { font-size: 22px; }
+  .home-card .opt-card-text { font-size: 13px; line-height: 1.25; }
+}
+/* Map size buttons: one line of text each, so every button has the same size (the name "Bardzo duża" used to wrap and made XL taller). */
+.map-size-btn { width: 128px; padding: 10px 4px; white-space: nowrap; }
+.map-size-btn > span:not(.size-code) { font-size: 16px; }
+/* Player count buttons: big numerals in the colours of the map size codes (S, M, L). */
+.count-chip { min-width: 54px; padding: 2px 12px; font-size: 30px; font-weight: 900; line-height: 1.2; letter-spacing: 1px; color: #8A3B12; }
+.count-chip.on { color: #124F7A; }
+

@@ -1,0 +1,484 @@
+/* Motion, the arena, projectiles, hits, cards.
+   The files of this folder are loaded in the order given in styles.css: a later rule wins. */
+
+/* ---------------------------------------------------------------- motion */
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(14px) scale(0.94); } to { opacity: 1; transform: none; } }
+@keyframes pop-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(10px) scale(0.96); } }
+@keyframes screen-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes reveal { from { opacity: 0; transform: scale(1.12); filter: brightness(1.8); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes float-up { 0% { opacity: 0; transform: translate(-50%, 0) scale(0.7); } 15% { opacity: 1; transform: translate(-50%, -6px) scale(1.15); } 100% { opacity: 0; transform: translate(-50%, -46px) scale(1); } }
+@keyframes hit-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@keyframes pulse-glow { 0%, 100% { filter: drop-shadow(0 0 0 rgba(158, 228, 255, 0)); } 50% { filter: drop-shadow(0 0 8px rgba(158, 228, 255, 0.9)); } }
+
+.screen-enter { animation: screen-in 0.35s ease-out both; }
+.reveal { animation: reveal 0.45s ease-out both; }
+/* Fog tile turning over like a card when revealed */
+@keyframes flip-in { 0% { transform: perspective(400px) rotateY(90deg); filter: brightness(1.8); } 60% { transform: perspective(400px) rotateY(-12deg); } 100% { transform: none; filter: none; } }
+.flip-in { animation: flip-in 0.55s ease-out both; }
+.token { transition: left 0.3s ease-in-out, top 0.3s ease-in-out, opacity 0.3s; }
+.token.walking { transition: left 0.17s linear, top 0.17s linear, opacity 0.3s; }
+.token.hit > .medal-ring { animation: hit-shake 0.3s ease-in-out; }
+@keyframes lunge { 0%, 100% { transform: translate(0, 0); } 40% { transform: translate(var(--lx), var(--ly)); } }
+.token.lunge { animation: lunge 0.42s ease-in-out; }
+@keyframes ghost-out { 0% { opacity: 1; transform: none; filter: none; } 100% { opacity: 0; transform: translateY(10px) scale(0.85); filter: grayscale(1) brightness(0.6); } }
+.ghost { animation: ghost-out 0.9s ease-in both; }
+/* A shot on the arena (ArenaBoard, Shot): .shot stands where it leaves (the bow, else the chest), .shot-way carries it to the target in --fly, .projectile is the thing itself,
+   its nose at the middle of the box and turned to the target (--ang). */
+.shot { position: absolute; width: 0; height: 0; z-index: 9; pointer-events: none; }
+.shot-way { position: absolute; animation: shot-way var(--fly) linear forwards; }
+@keyframes shot-way { 0% { transform: translate(0, 0); opacity: 0; } 8% { opacity: 1; } 99% { opacity: 1; } 100% { transform: translate(var(--px), var(--py)); opacity: 0; } }
+.projectile {
+  position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%;
+  background: radial-gradient(circle, #fff 0%, #ffe9a0 35%, rgba(243, 210, 122, 0.6) 60%, rgba(243, 210, 122, 0) 72%);
+  box-shadow: 0 0 12px 4px rgba(255, 220, 120, 0.7);
+}
+.projectile.arrow {
+  width: 74px; height: 5px; margin: -2.5px 0 0 -70px; border-radius: 0; box-shadow: none; transform-origin: 70px 50%;
+  /* The arrow at the right end, a pale streak of air behind it. */
+  background: url('/assets/efekty/pocisk_strzala.webp') right center / 40px 5.2px no-repeat, linear-gradient(90deg, rgba(255, 244, 214, 0), rgba(255, 244, 214, 0.5)) left center / 36px 1px no-repeat;
+  filter: brightness(1.45) drop-shadow(0 4px 2px rgba(0, 0, 0, 0.5));
+  animation: shot-arc var(--fly) linear both, shot-air 0.12s linear both;
+}
+/* The streak grows once the arrow has left the bow: it must not lie across the archer. */
+@keyframes shot-air { from { clip-path: inset(-12px 0 -12px 34px); } to { clip-path: inset(-12px 0 -12px 0); } }
+@keyframes shot-arc {
+  0% { transform: translateY(0) rotate(calc(var(--ang) + var(--tilt))); }
+  25% { transform: translateY(calc(var(--arc) * 0.75)) rotate(calc(var(--ang) + var(--tilt) * 0.5)); }
+  50% { transform: translateY(var(--arc)) rotate(var(--ang)); }
+  75% { transform: translateY(calc(var(--arc) * 0.75)) rotate(calc(var(--ang) - var(--tilt) * 0.5)); }
+  100% { transform: translateY(0) rotate(calc(var(--ang) - var(--tilt))); }
+}
+/* The same arrow of a ghost and of the glowing archer of the swarm. */
+.projectile.ghostArrow, .projectile.lightArrow {
+  width: 74px; height: 5px; margin: -2.5px 0 0 -70px; border-radius: 0; transform-origin: 70px 50%; box-shadow: none;
+  background: url('/assets/efekty/pocisk_strzala.webp') right center / 40px 5.2px no-repeat, linear-gradient(90deg, rgba(150, 240, 255, 0), rgba(150, 240, 255, 0.8)) left center / 40px 2px no-repeat;
+  filter: grayscale(1) brightness(2) sepia(0.6) hue-rotate(130deg) saturate(2.5) drop-shadow(0 0 5px rgba(140, 235, 255, 0.95));
+  opacity: 0.9;
+  animation: shot-arc var(--fly) linear both, shot-air 0.12s linear both;
+}
+.projectile.lightArrow { filter: brightness(1.8) drop-shadow(0 0 4px rgba(214, 255, 90, 1)) drop-shadow(0 0 9px rgba(190, 255, 60, 0.8)); opacity: 1; }
+/* Long things fly nose first (the nose at the right end of the picture): --long how long, --thick how thick. */
+.projectile.bolt, .projectile.harpoon, .projectile.icicle, .projectile.shard, .projectile.ink {
+  width: var(--long); height: var(--thick); margin: calc(var(--thick) / -2) 0 0 calc(var(--long) * -1); border-radius: 0; box-shadow: none; transform-origin: 100% 50%;
+  background: center / contain no-repeat; filter: brightness(1.25) drop-shadow(0 4px 2px rgba(0, 0, 0, 0.5)); animation: shot-arc var(--fly) linear both;
+}
+.projectile.bolt { --long: 30px; --thick: 8px; background-image: url('/assets/efekty/pocisk_belt.webp'); }
+.projectile.harpoon { --long: 62px; --thick: 12px; background-image: url('/assets/efekty/pocisk_harpun.webp'); }
+.projectile.icicle { --long: 42px; --thick: 14px; background-image: url('/assets/efekty/pocisk_sopel.webp'); filter: drop-shadow(0 0 5px rgba(150, 220, 255, 0.9)); }
+.projectile.shard { --long: 36px; --thick: 16px; background-image: url('/assets/efekty/pocisk_odlamek.webp'); filter: brightness(1.15) drop-shadow(0 0 5px rgba(255, 170, 60, 0.8)); }
+.projectile.ink { --long: 62px; --thick: 24px; background-image: url('/assets/efekty/pocisk_atrament.webp'); filter: drop-shadow(0 0 2px rgba(150, 140, 220, 0.9)); }
+/* Round things: --round how big. */
+.projectile.stone, .projectile.ball, .projectile.pellet, .projectile.hail, .projectile.flask {
+  width: var(--round); height: var(--round); margin: calc(var(--round) / -2) 0 0 calc(var(--round) / -2); border-radius: 0; box-shadow: none;
+  background: center / contain no-repeat; filter: brightness(1.2) drop-shadow(0 5px 3px rgba(0, 0, 0, 0.5)); animation: fly-spin var(--fly) linear both;
+}
+.projectile.stone { --round: 17px; background-image: url('/assets/efekty/pocisk_kamien.webp'); }
+.projectile.hail { --round: 36px; background-image: url('/assets/efekty/pocisk_grad.webp'); filter: drop-shadow(0 0 6px rgba(170, 225, 255, 0.8)); }
+.projectile.flask { --round: 27px; background-image: url('/assets/efekty/pocisk_flakon.webp'); }
+.projectile.ball { --round: 20px; background-image: url('/assets/efekty/pocisk_kula.webp'); }
+.projectile.pellet { --round: 10px; background-image: url('/assets/efekty/pocisk_kula.webp'); }
+/* The smoke behind a ball of iron. */
+.projectile.ball, .projectile.pellet { animation: none; transform: rotate(var(--ang)); }
+.projectile.ball::before, .projectile.pellet::before {
+  content: ''; position: absolute; right: 50%; top: 15%; width: calc(var(--round) * 4); height: 70%; z-index: -1;
+  background: linear-gradient(90deg, rgba(190, 180, 170, 0), rgba(200, 190, 180, 0.55) 70%, rgba(255, 190, 90, 0.8)); border-radius: 50% 0 0 50%; filter: blur(2px);
+}
+@keyframes fly-spin {
+  0% { transform: translateY(0) rotate(0deg); } 25% { transform: translateY(calc(var(--arc) * 1.1)) rotate(120deg); } 50% { transform: translateY(calc(var(--arc) * 1.5)) rotate(240deg); }
+  75% { transform: translateY(calc(var(--arc) * 1.1)) rotate(360deg); } 100% { transform: translateY(0) rotate(480deg); }
+}
+/* Magic: a filmed loop (16 frames, the sheet comes from ArenaBoard), its ball at 84% of the width; the tail grows as it leaves the hand. */
+.projectile.magic {
+  width: 190px; height: 65px; margin: -32.5px 0 0 -159px; border-radius: 0; box-shadow: none; transform-origin: 159px 50%;
+  background: 0 0 / 1600% 100% no-repeat;
+  animation: shot-loop 0.8s steps(16, jump-none) infinite, shot-tail var(--fly) ease-out both;
+}
+@keyframes shot-loop { from { background-position: 0 0; } to { background-position: 100% 0; } }
+@keyframes shot-tail { 0% { transform: rotate(var(--ang)) scale(0.25, 0.6); } 45%, 100% { transform: rotate(var(--ang)) scale(1); } }
+.shot-burst {
+  left: var(--px); top: var(--py); width: 150px; height: 150px; margin: -75px 0 0 -75px; opacity: 0;
+  background-size: 1600% 100%;
+  animation: shot-burst 0.65s var(--fly) steps(16, jump-none) forwards;
+}
+@keyframes shot-burst { from { background-position: 0 0; opacity: 1; } to { background-position: 100% 0; opacity: 1; } }
+/* The Cyclops' boulder flies in an arc and spins. */
+.projectile.boulder {
+  width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 0; box-shadow: none;
+  background: url('/assets/ikony/mapa/glaz.webp') center / contain no-repeat;
+  filter: drop-shadow(0 6px 5px rgba(0, 0, 0, 0.55));
+  animation: fly-boulder var(--fly) linear both;
+}
+@keyframes fly-boulder { 0% { transform: translateY(-16px) rotate(0deg); } 25% { transform: translateY(-50px) rotate(100deg); } 50% { transform: translateY(-62px) rotate(200deg); } 75% { transform: translateY(-46px) rotate(300deg); } 100% { transform: translateY(8px) rotate(400deg); } }
+.dmg {
+  position: absolute;
+  left: 50%;
+  top: -6px;
+  z-index: 6;
+  pointer-events: none;
+  font-weight: 900;
+  font-size: 24px;
+  color: #ff6a50;
+  text-shadow: 0 2px 0 #1e1204, 0 0 6px rgba(0, 0, 0, 0.8);
+  animation: float-up 1.1s ease-out both;
+}
+.dmg.heal { color: #8de58a; }
+/* Crystal marker on the round track */
+.track-crystal { animation: twinkle 2.6s ease-in-out infinite; }
+/* Die roll over the target: pops in, stays readable for a moment, fades. */
+.roll-pop { position: absolute; z-index: 7; pointer-events: none; display: flex; align-items: center; gap: 4px; animation: roll-pop 2.2s ease-out both; }
+@keyframes roll-pop { 0% { opacity: 0; transform: translate(-50%, 0) scale(0.6) rotate(-20deg); } 12% { opacity: 1; transform: translate(-50%, -6px) scale(1.15) rotate(6deg); } 22% { transform: translate(-50%, -6px) scale(1) rotate(0); } 80% { opacity: 1; transform: translate(-50%, -6px) scale(1); } 100% { opacity: 0; transform: translate(-50%, -16px) scale(1); } }
+.btn { transition: filter 0.15s, transform 0.12s, box-shadow 0.2s; }
+.btn:active:not(:disabled) { transform: translateY(1px) scale(0.98); }
+.active-token { animation: pulse-glow 1.6s ease-in-out infinite; }
+.token.active-token { animation-name: pulse-white; }
+.token.active-token .medal-ring.hazy { --lc: #FFFFFF; }
+@keyframes pulse-white { 0%, 100% { filter: drop-shadow(0 0 0 rgba(255, 255, 255, 0)); } 50% { filter: drop-shadow(0 0 7px rgba(255, 255, 255, 0.85)); } }
+/* The round limit is near: the track and its remaining sockets pulse. */
+.track-warning { animation: track-warning 1.6s ease-in-out infinite; }
+@keyframes track-warning { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* ---------------------------------------------------------------- layout */
+.main-row { flex: 1; display: flex; gap: 26px; min-height: 0; }
+.side { flex: none; }
+.side-adv { width: 340px; }
+.side-battle { width: 262px; }
+/* Six on six on a low laptop: the list of a side scrolls inside its frame. */
+.side-battle > .gi { overflow: hidden auto; }
+.side-battle > .gi > * { flex: none; }
+.grow { flex: 1; }
+/* The music and full-screen signs in the top right corner: thin gold lines only, quiet until pointed at, inside the frame of the screen. */
+.corner-btn { position: fixed; top: 20px; z-index: 60; width: 30px; height: 30px; padding: 0; display: inline-flex; align-items: center; justify-content: center; background: none; border: 0; color: #D9AE52; opacity: 0.75; cursor: pointer; filter: drop-shadow(0 0 1px rgba(30, 14, 0, 0.95)) drop-shadow(0 0 1px rgba(30, 14, 0, 0.9)) drop-shadow(0 1px 3px rgba(0, 0, 0, 0.8)); transition: opacity 0.15s; }
+.corner-btn:hover, .corner-btn:focus-visible { opacity: 1; }
+.music-btn { right: 22px; }
+.fullscreen-btn { right: 54px; }
+/* The language flags: top right, left of the full-screen button; inline ones sit in a dialog. */
+.lang-switch { position: fixed; right: 96px; top: 20px; z-index: 61; display: flex; gap: 6px; }
+.lang-switch.inline { position: static; }
+.title-screen .lang-switch { right: 14px; top: 10px; z-index: 5; }
+@media (pointer: coarse) { .title-screen .lang-switch { right: 14px; } }
+.lang-flag { width: 40px; height: 30px; padding: 0; display: inline-flex; align-items: center; justify-content: center; background: none; border: 0; border-radius: 3px; opacity: 0.6; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6)); transition: opacity 0.15s, transform 0.15s; }
+.lang-flag:hover, .lang-flag:focus-visible { opacity: 0.9; transform: scale(1.08); }
+.lang-flag.on { opacity: 1; filter: drop-shadow(0 0 4px #9EE4FF) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6)); }
+@media (pointer: coarse) { .lang-flag { width: 44px; height: 44px; } .lang-switch { right: 112px; } }
+.show-mobile { display: none !important; }
+/* Map zoom on phones; two fingers on the map zoom the map, not the page. */
+.zoom-btn { width: 42px; height: 42px; padding: 0; font-size: 26px; font-weight: 800; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+/* A finger needs 44 px: the round buttons of every screen grow on touch screens. */
+@media (pointer: coarse) {
+  .corner-btn { width: 44px; height: 44px; top: 14px; }
+  .music-btn { right: 16px; }
+  .fullscreen-btn { right: 60px; }
+  .zoom-btn { width: 44px; height: 44px; }
+  .btn-bar { min-height: 44px; }
+  .settlement-find { width: 40px; height: 40px; padding: 4px; }
+  .backpack-btn { min-width: 44px; min-height: 44px; }
+}
+.map-scroll { touch-action: pan-x pan-y; }
+/* Phones: smaller zoom buttons and treasure icon on the map. */
+@media (max-width: 900px), (max-height: 560px) and (max-width: 1100px) {
+  .zoom-btn { width: 30px !important; height: 30px !important; font-size: 20px; }
+  .treasure-btn .treasure-icon { width: 38px; height: 38px; }
+  .treasure-btn .treasure-icon img { width: 100%; height: 100%; }
+  .treasure-btn .treasure-badge { transform: scale(0.75); transform-origin: top right; }
+}
+/* The player over the hero in the map's side panel, beside the portrait. */
+.hero-owner { font: 400 20px/1.25 var(--title); -webkit-text-stroke: 0.04em currentColor; text-shadow: 0 1px 2px #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hero-names .hero-name { font-size: 16px; line-height: 1.25; color: #F7EDD2; }
+.hero-stats [data-shards] b, .hero-stats .map-mana b { font: 400 16px/1.2 var(--title); -webkit-text-stroke: 0.04em currentColor; white-space: nowrap; }
+/* Phones, the map's side panel: the name beside the portrait is smaller (the corner ornament only touches the name); the Shards, mana and move line goes under them as everywhere. */
+@media (max-width: 900px), (max-height: 560px) and (max-width: 1100px) {
+  .hero-names { padding-right: 26px; }
+  .hero-names .hero-owner { font-size: 16px; }
+  .hero-names .hero-name { font-size: 14px; }
+  .hero-stats { font-size: 14px !important; column-gap: 7px !important; }
+  .hero-stats img { width: 20px; height: 20px; }
+  .hero-stats [data-shards] b, .hero-stats .map-mana b { font-size: 12.5px; word-spacing: -0.2em; }
+}
+/* Phones: the music and full-screen signs in the corner are smaller, with a darker shadow, so they read on any picture. */
+@media (max-width: 900px), (max-height: 560px) and (max-width: 1100px) {
+  .corner-btn { width: 26px !important; height: 26px !important; opacity: 0.9; filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.95)) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.8)); }
+  .music-btn { right: 6px !important; top: 6px !important; }
+  .fullscreen-btn { right: 34px !important; top: 6px !important; }
+  .corner-btn svg { width: 15px; height: 15px; }
+  .lang-switch { right: 64px !important; top: 6px !important; }
+  .title-screen .lang-switch { right: 64px !important; }
+}
+.bar { flex: none; }
+/* The bar under the map: a number and its income stay in one line, and on a narrower window the turn's label gives way first. */
+.res-strip, .res-strip *, [data-gold-box], [data-gold-box] * { white-space: nowrap; }
+@media (min-width: 901px) and (max-width: 1500px) {
+  .adv-bar > .gi { gap: 12px !important; }
+  .adv-bar [data-turn-label] { width: auto !important; flex: 0 1 150px; overflow: hidden; }
+  .adv-bar .res-strip, .adv-bar [data-gold-box] { gap: 10px !important; }
+  .adv-bar [data-gold-box] img { width: 32px; height: 32px; }
+  .adv-bar [data-gold-box] b { font-size: 24px !important; }
+  .adv-bar [data-gold-box] b ~ span, .adv-bar [data-gold-box] b > span + span { font-size: 18px !important; }
+}
+
+/* Phones and narrow windows: stack panels, let the page scroll. */
+@media (max-width: 900px), (max-height: 560px) and (max-width: 1100px) {
+  html, body, #root { height: auto; min-height: 100%; }
+  body { overflow: auto; }
+  .screen { height: auto; min-height: calc(100 * var(--vh)); padding: 40px 12px 14px; gap: 30px; overflow: clip visible; }
+  .main-row { flex-direction: column; gap: 26px; flex: none; }
+  .side, .side-adv, .side-battle { width: 100% !important; }
+  .map-frame { flex: none !important; height: min(calc(125 * var(--vw)), calc(82 * var(--vh))); }
+  .arena-frame { flex: none !important; width: 100%; height: min(520px, calc(75 * var(--vh))); }
+  .battle-row .arena-frame { order: -1; }
+  /* Upright phones: the frame takes the arena's own shape (the cells and a little of the painting). */
+  .arena-frame { height: auto; aspect-ratio: 806 / 616; max-height: calc(75 * var(--vh)); }
+  .bar { height: auto !important; }
+  .bar > .gi { flex-wrap: wrap; padding: 10px 12px !important; row-gap: 10px; }
+  .hide-mobile { display: none !important; }
+  .show-mobile { display: flex !important; }
+  .sticky-mobile { position: sticky; bottom: 8px; z-index: 30; }
+  .footer-slot { flex: 0 0 auto !important; margin-left: auto; }
+  /* Compact battle bar so the arena stays visible */
+  .bar > .gi { gap: 8px !important; row-gap: 6px !important; padding: 6px 8px !important; }
+  .act-info { width: auto !important; flex: 1 1 100%; }
+  .act-btn { width: auto !important; height: 40px !important; flex-direction: row !important; gap: 6px !important; padding: 0 10px !important; }
+  .act-btn svg { width: 22px; height: 22px; }
+  .act-btn span { font-size: 13px !important; }
+  .setup-row { flex-direction: column; }
+  .rib-text { font-size: 18px; }
+  .rib-text.long { font-size: 16px; }
+  .crest { width: 112px; height: 53px; margin-left: -56px; top: -36.5px; }
+  .items-float { right: 12px !important; bottom: 132px !important; position: fixed !important; }
+}
+
+/* Phones held sideways: the map or arena on the left, the panel on the right, everything on one screen. */
+@media (max-height: 560px) and (max-width: 1100px) and (orientation: landscape) {
+  .screen.play { height: calc(100 * var(--vh)); height: calc(100 * var(--dvh)); min-height: 0; padding: 6px 8px; gap: 6px; }
+  .screen.play .crest { display: none; }
+  .play-row { flex-direction: row !important; flex: 1 1 auto !important; min-height: 0; gap: 8px; }
+  .play-row .map-frame, .play-row .arena-frame { flex: 1 1 auto !important; width: auto; height: auto !important; order: 0; aspect-ratio: auto; max-height: none; }
+  .play-row .side-adv { width: 240px !important; }
+  .play-row .side-adv > .gi { overflow-y: auto; padding: 10px 10px !important; }
+  .play-row .side-battle { display: none; }
+  .screen.play .sticky-mobile { position: relative; bottom: auto; }
+  .screen.play .bar > .gi { flex-wrap: nowrap; }
+  /* The map's bar holds more than a low screen is wide (the turn, the counters, the gold and the three buttons): it takes a second row instead of losing the buttons. */
+  /* A phone held sideways: the map and the arena are what the screen is for, so the bar and the side panel shrink (zoom scales text, icons and padding together). */
+  .screen.play .bar.adv-bar > .gi { flex-wrap: nowrap; gap: 8px !important; padding: 2px 8px !important; zoom: 0.68; }
+  .screen.play .bar.adv-bar .footer-slot { flex: 1 1 auto !important; }
+  .screen.play .bar:not(.adv-bar) > .gi { zoom: 0.76; }
+  .play-row .side-adv { width: 172px !important; }
+  .play-row .side-adv > .gi { zoom: 0.72; padding: 40px 8px 40px !important; }
+  /* The round buttons in the corner are smaller too (a finger still reaches them: they stand apart). */
+  .music-btn, .fullscreen-btn { width: 34px !important; height: 30px !important; }
+  .music-btn { right: 6px; top: 4px; }
+  .fullscreen-btn { right: 44px; top: 4px; }
+  .lang-switch { right: 84px; top: 4px; }
+  .lang-flag { width: 34px !important; height: 30px !important; }
+  /* Dialogs: less margin and no crest, so more of them fits on the low screen. */
+  .overlay { --overlay-pad: 6px; padding: 6px 8px; }
+  .overlay .crest { display: none; }
+}
+
+.log-line { font-size: 15px; line-height: 1.3; }
+.log-line.battle { color: #f3d27a; }
+.log-line.death { color: #f08a7a; }
+.log-line.crystal { color: #9ee4ff; }
+.log-line.item { color: #c8e6a0; }
+.log-line.round, .log-line.victory { color: #fff; font-weight: 700; }
+
+/* Form controls styled like the parchment option buttons */
+input[type='number'],
+input[type='text'],
+input[type='password'],
+select {
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  height: 36px;
+  padding: 0 12px;
+  border: 2px solid #b88a35;
+  border-radius: 6px;
+  background: url('/assets/ui/parchment.jpg') center / cover;
+  box-shadow: 0 0 0 1px #3a2508, inset 0 0 16px rgba(120, 80, 20, 0.35), 0 4px 10px rgba(0, 0, 0, 0.35);
+  color: var(--ink);
+  outline: none;
+  transition: box-shadow 0.2s;
+}
+select {
+  appearance: none;
+  padding-right: 34px;
+  cursor: pointer;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10' viewBox='0 0 14 10'%3E%3Cpath d='M1 1l6 7 6-7z' fill='%238E6214' stroke='%232A1804' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") right 12px center / 14px 10px no-repeat,
+    url('/assets/ui/parchment.jpg') center / cover;
+}
+select option { background: #f3e7c9; color: var(--ink); font-weight: 600; }
+input[type='number'] { appearance: textfield; -moz-appearance: textfield; }
+input[type='number']::-webkit-inner-spin-button { -webkit-appearance: none; }
+input[type='text']:focus,
+input[type='password']:focus,
+input[type='number']:focus,
+select:focus-visible {
+  box-shadow: 0 0 0 2px #9ee4ff, 0 0 12px 3px rgba(158, 228, 255, 0.55), inset 0 0 16px rgba(120, 80, 20, 0.35);
+}
+input[type='checkbox'] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  flex: none;
+  border: 2px solid #b88a35;
+  border-radius: 5px;
+  background: url('/assets/ui/parchment.jpg') center / cover;
+  box-shadow: 0 0 0 1px #3a2508, inset 0 0 8px rgba(120, 80, 20, 0.35);
+  cursor: pointer;
+  display: inline-grid;
+  place-content: center;
+  transition: box-shadow 0.2s;
+}
+input[type='checkbox']::after {
+  content: '';
+  width: 12px;
+  height: 7px;
+  border-left: 3px solid #1d5233;
+  border-bottom: 3px solid #1d5233;
+  transform: translateY(-2px) rotate(-45deg) scale(0);
+  transition: transform 0.15s ease-out;
+}
+input[type='checkbox']:checked { box-shadow: 0 0 0 2px #9ee4ff, 0 0 10px 2px rgba(158, 228, 255, 0.5), inset 0 0 8px rgba(120, 80, 20, 0.35); }
+input[type='checkbox']:checked::after { transform: translateY(-2px) rotate(-45deg) scale(1); }
+input[type='checkbox']:focus-visible { outline: 3px solid #9ee4ff; outline-offset: 2px; }
+label { cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+input[type='range'] { accent-color: #c99a3c; }
+
+/* ================================================================ polish */
+
+/* Drifting fog over unrevealed hexes */
+/* The drift ends a whole number of fog tiles away (260 px and 380 px, see background-size), so the loop has no seam: with other numbers the fog
+   jumped once a minute, and as every hex starts at another moment, single hidden hexes seemed to blink (report 11.4). */
+@keyframes fog-drift { from { background-position: 0 0, 0 0; } to { background-position: 520px 260px, -380px 380px; } }
+.fog {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url('/assets/ui/fog.png'), url('/assets/ui/fog.png');
+  background-size: 260px 260px, 380px 380px;
+  opacity: 0.32;
+  animation: fog-drift 60s linear infinite;
+  mix-blend-mode: screen;
+}
+
+/* Crystal Tree: glow that grows with delivered crystals, rising sparks */
+@keyframes tree-pulse { 0%, 100% { opacity: calc(var(--glow) * 0.75); transform: scale(0.95); } 50% { opacity: var(--glow); transform: scale(1.05); } }
+.tree-glow {
+  position: absolute;
+  inset: -18%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(170, 235, 255, 0.85) 0%, rgba(120, 200, 255, 0.35) 40%, rgba(120, 200, 255, 0) 70%);
+  animation: tree-pulse 3.2s ease-in-out infinite;
+}
+@keyframes spark-rise { 0% { transform: translate(0, 0) scale(0.6); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(var(--sx), -60px) scale(1); opacity: 0; } }
+.spark {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, #fff 0%, #bdebff 45%, rgba(189, 235, 255, 0) 70%);
+  box-shadow: 0 0 6px 2px rgba(158, 228, 255, 0.7);
+  animation: spark-rise var(--sd, 3s) ease-out infinite;
+  animation-delay: var(--sdl, 0s);
+}
+.spark.gold { background: radial-gradient(circle, #fff 0%, #ffe9a0 45%, rgba(255, 233, 160, 0) 70%); box-shadow: 0 0 6px 2px rgba(243, 210, 122, 0.8); }
+
+/* Crystals and treasures twinkle on the map */
+@keyframes twinkle { 0%, 100% { filter: drop-shadow(0 0 2px rgba(158, 228, 255, 0.4)); } 50% { filter: drop-shadow(0 0 9px rgba(158, 228, 255, 1)) brightness(1.25); } }
+.twinkle { animation: twinkle 2.2s ease-in-out infinite; }
+@keyframes glint { 0%, 70%, 100% { filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5)); } 80% { filter: drop-shadow(0 0 10px rgba(255, 220, 120, 1)) brightness(1.35); } }
+.glint { animation: glint 3.4s ease-in-out infinite; }
+
+/* Walked path this turn */
+/* The border of a lit area of the arena (arenaGrid.tsx) breathes a little. */
+/* The way walked this round: red dashes of a treasure map in a cream edge, flowing towards the hero. */
+
+/* Ability seal bursting over a unit */
+@keyframes seal-burst { 0% { transform: translate(-50%, -50%) scale(0.3); opacity: 0; } 25% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; } 70% { opacity: 1; } 100% { transform: translate(-50%, -70%) scale(1.5); opacity: 0; } }
+@keyframes ring-wave { 0% { transform: translate(-50%, -50%) scale(0.4); opacity: 0.9; } 100% { transform: translate(-50%, -50%) scale(2.6); opacity: 0; } }
+.seal { position: absolute; width: 74px; height: 74px; pointer-events: none; z-index: 8; animation: seal-burst 1.3s ease-out both; filter: drop-shadow(0 0 12px rgba(255, 230, 150, 0.9)); }
+.ring-wave { position: absolute; width: 70px; height: 70px; border-radius: 50%; pointer-events: none; z-index: 7; border: 3px solid var(--rc, #f3d27a); box-shadow: 0 0 18px var(--rc, #f3d27a); animation: ring-wave 0.9s ease-out both; }
+
+/* Hits: red flash and flying shards; lethal blows throw gold sparks */
+@keyframes hit-flash { 0% { filter: none; } 30% { filter: brightness(1.6) sepia(1) saturate(6) hue-rotate(-30deg); } 100% { filter: none; } }
+.token.hit .medal-ring { animation: hit-shake 0.3s ease-in-out, hit-flash 0.45s ease-out; }
+@keyframes shard { 0% { transform: translate(0, 0) rotate(0); opacity: 1; } 100% { transform: translate(var(--hx), var(--hy)) rotate(220deg); opacity: 0; } }
+.shard { position: absolute; width: 6px; height: 3px; border-radius: 1px; pointer-events: none; z-index: 7; background: #ffd0a0; box-shadow: 0 0 4px #ff8a50; animation: shard 0.6s ease-out both; }
+.shard.gold { background: #fff1b8; box-shadow: 0 0 6px #f3d27a; height: 4px; }
+
+/* Title screen: slow Ken Burns, fireflies, glinting crest */
+@keyframes ken-burns { 0% { transform: scale(1.02) translate(0, 0); } 50% { transform: scale(1.1) translate(-2%, 1%); } 100% { transform: scale(1.02) translate(0, 0); } }
+.ken-burns { animation: ken-burns 60s ease-in-out infinite; }
+@keyframes firefly { 0% { transform: translate(0, 0); opacity: 0; } 20% { opacity: 1; } 50% { transform: translate(var(--fx), var(--fy)); opacity: 0.6; } 80% { opacity: 1; } 100% { transform: translate(calc(var(--fx) * -0.6), calc(var(--fy) * 1.4)); opacity: 0; } }
+.firefly { position: absolute; width: 4px; height: 4px; border-radius: 50%; pointer-events: none; background: #fff6c8; box-shadow: 0 0 8px 3px rgba(255, 230, 140, 0.7); animation: firefly var(--fd, 9s) ease-in-out infinite; animation-delay: var(--fdl, 0s); }
+/* Main-menu logo: slowly brightens, slowly fades, and starts again at once. */
+@keyframes logo-glow { 0%, 100% { filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 2px rgba(200, 245, 255, 0)); } 50% { filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 18px rgba(200, 245, 255, 0.95)) brightness(1.3); } }
+.logo-glow { animation: logo-glow 6s ease-in-out infinite; }
+@keyframes crest-glint { 0%, 80%, 100% { filter: drop-shadow(0 0 4px rgba(158, 228, 255, 0.4)); } 88% { filter: drop-shadow(0 0 18px rgba(200, 245, 255, 1)) brightness(1.4); } }
+.crest-glint { animation: crest-glint 5s ease-in-out infinite; }
+
+/* Cards: sheen sweeping across on hover, flip from the back */
+.card-sheen { position: relative; }
+.card-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  pointer-events: none;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0) 30%, rgba(255, 250, 220, 0.45) 45%, rgba(255, 255, 255, 0) 60%);
+  background-size: 250% 100%;
+  background-position: 120% 0;
+  mix-blend-mode: overlay;
+  transition: background-position 0.9s ease;
+}
+.card-sheen:hover::after { background-position: -40% 0; }
+@keyframes card-flip { 0% { transform: perspective(900px) rotateY(0deg); } 50% { transform: perspective(900px) rotateY(90deg); } 100% { transform: perspective(900px) rotateY(0deg); } }
+.card-flip { animation: card-flip 0.9s ease-in-out both; }
+@keyframes rise-in { from { transform: translateY(40px) scale(0.8); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Victory screens */
+@keyframes rays-spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+.victory-rays {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 180vmax;
+  height: 180vmax;
+  pointer-events: none;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 225, 140, 0.16) 0deg 6deg, rgba(255, 225, 140, 0) 6deg 18deg);
+  mask-image: radial-gradient(circle, #000 0%, rgba(0, 0, 0, 0.6) 30%, transparent 60%);
+  -webkit-mask-image: radial-gradient(circle, #000 0%, rgba(0, 0, 0, 0.6) 30%, transparent 60%);
+  animation: rays-spin 60s linear infinite;
+  transform: translate(-50%, -50%);
+}
+@keyframes petal-fall { 0% { transform: translate(0, -10vh) rotate(0); opacity: 0; } 10% { opacity: 1; } 100% { transform: translate(var(--px), calc(110 * var(--vh))) rotate(var(--pr)); opacity: 0.8; } }
+.petal { position: fixed; top: 0; width: 10px; height: 7px; border-radius: 60% 0 60% 0; pointer-events: none; background: linear-gradient(135deg, #fff6d0, #f3d27a); animation: petal-fall var(--pd, 8s) linear infinite; animation-delay: var(--pdl, 0s); }
+@keyframes red-fog { 0%, 100% { opacity: 0.55; } 50% { opacity: 0.85; } }
+.defeat-fog { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 60%, rgba(0, 0, 0, 0) 20%, rgba(90, 0, 0, 0.55) 70%, rgba(30, 0, 0, 0.85)); animation: red-fog 4s ease-in-out infinite; }
+.defeat-fog::after { content: ''; position: absolute; inset: 0; background-image: url('/assets/ui/fog.png'); background-size: 500px 500px; opacity: 0.35; filter: sepia(1) saturate(5) hue-rotate(-40deg); animation: fog-drift 50s linear infinite; }
+@keyframes quake { 0%, 100% { transform: none; } 20% { transform: translate(-6px, 3px); } 40% { transform: translate(5px, -4px); } 60% { transform: translate(-4px, 2px); } 80% { transform: translate(3px, -1px); } }
+.quake { animation: quake 0.6s ease-in-out 2; }
+
+/* Entering a battle: dark vignette closing and opening */
+@keyframes battle-curtain { 0% { opacity: 1; background-size: 100% 100%; } 100% { opacity: 0; background-size: 400% 400%; } }
+.battle-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0) 0%, rgba(5, 8, 10, 0.92) 35%, #050809 60%) center / 100% 100% no-repeat;
+  animation: battle-curtain 0.9s ease-in both;
+}
+
