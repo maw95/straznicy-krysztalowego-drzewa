@@ -42,6 +42,9 @@ export function freePart(start: number, end: number, blocks: [number, number][])
 /** How long (ms) a found groove holds for a box that stays in its place: asking the browser what lies on the screen is slow. */
 const LOOK_AGAIN = 200;
 
+/** A window that is still sliding in or out: its bar would hang over the page before the window can be seen. */
+const sliding = (box: HTMLElement) => box.closest('.overlay > .modal-body')?.getAnimations?.().some((a) => a.playState === 'running') ?? false;
+
 const scrolls = (box: HTMLElement, axis: Axis) => (axis === 'y' ? box.scrollHeight - box.clientHeight : box.scrollWidth - box.clientWidth) > 1;
 
 export function installGoldBars(): void {
@@ -122,7 +125,7 @@ export function installGoldBars(): void {
   const place = (bar: Bar) => {
     const { box, axis, track, thumb } = bar;
     let next = '';
-    if (box.isConnected && scrolls(box, axis)) {
+    if (box.isConnected && scrolls(box, axis) && !sliding(box)) {
       const r = box.getBoundingClientRect();
       // `zoom` and animations of a window scale the box: the groove is measured on the screen.
       const scale = box.offsetWidth ? r.width / box.offsetWidth : 1;

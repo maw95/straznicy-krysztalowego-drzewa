@@ -311,6 +311,9 @@ async function check({ screen, view }: (typeof jobs)[number], lines: string[]) {
     await screen.go?.(p);
     await p.evaluate(() => Promise.all([...document.images].map((i) => (i.complete ? null : new Promise((ok) => { i.onload = i.onerror = ok; setTimeout(ok, 4000); })))));
     await p.waitForTimeout(600);
+    // A busy computer may still be sliding the window in.
+    await p.waitForFunction(() => ![...document.querySelectorAll('.overlay > .modal-body')].some((m) => m.getAnimations().some((x) => x.playState === 'running')), null, { timeout: 8000 }).catch(() => undefined);
+    await p.waitForTimeout(250);
     const r = (await p.evaluate(INSPECT)) as { hscroll: number; cut: string[]; over: string[]; off: string[]; small: string[]; hover: number; polish: string[] };
     const bad = r.hscroll > 0 || r.off.length > 0 || r.cut.length > 0 || r.over.length > 0;
     if (bad) failed++;
