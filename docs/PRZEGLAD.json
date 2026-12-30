@@ -61,6 +61,142 @@
    ]
   },
   {
+   "title": "Animacje: które poprawić?",
+   "items": [
+    {
+     "id": "animacje-do-poprawy",
+     "title": "1. Uszkodzony obraz (poprawiłbym wszystkie)",
+     "text": "Zaznacz postacie do poprawy. Strażniczka strzela z uciętą głową. Po atramencie Ośmiornicy i dymie Armaty zostały same kontury. Smuga Dziada Mroza jest poszarpana. Kapitanowi w ataku znika tarcza. Martwa Gąsienica wygląda jak inne zwierzę.",
+     "media": [
+      {
+       "kind": "video",
+       "src": "/.tmp/przeglad/media/anim-uszkodzone.mp4",
+       "label": "Tempo i wielkość jak w grze"
+      }
+     ],
+     "options": [
+      "Strażniczka Przełęczy",
+      "Ośmiornica Atramentowa",
+      "Armata Klanów",
+      "Dziad Mróz",
+      "Kapitan Warty",
+      "Gąsienica Korzenna",
+      "Żadnej, zostaw jak jest"
+     ],
+     "multi": true
+    },
+    {
+     "id": "animacje-kolory",
+     "title": "2. Obce kolory (żółte i fioletowe plamy)",
+     "text": "Skrzydła Sowy, Gryfa, Orła i Feniksa oraz łapy Lisa łapią w ataku żółte i fioletowe plamy. Fioletowe resztki ma też Dżin. Błędny Ognik i Skolopendra mają je przy śmierci.",
+     "media": [
+      {
+       "kind": "video",
+       "src": "/.tmp/przeglad/media/anim-kolory.mp4",
+       "label": "Tempo i wielkość jak w grze"
+      }
+     ],
+     "options": [
+      "Sowa Świtu",
+      "Srebrny Lis",
+      "Gryf Złodziej Skarbów",
+      "Orzeł Stepowy Łowca",
+      "Dżin Wezyr",
+      "Feniks Świtu",
+      "Błędny Ognik",
+      "Skolopendra Głębin",
+      "Żadnej, zostaw jak jest"
+     ],
+     "multi": true
+    },
+    {
+     "id": "animacje-slabe",
+     "title": "3. Słaby atak (prawie nie widać ciosu)",
+     "text": "Król Burzy opuszcza ręce zamiast uderzyć. Kret, Bastia, Jeździec i Gundar ledwie się ruszają. Gargulec rusza tylko skrzydłami, a Nosorożec unosi głowę i nie bodzie.",
+     "media": [
+      {
+       "kind": "video",
+       "src": "/.tmp/przeglad/media/anim-slabe.mp4",
+       "label": "Tempo i wielkość jak w grze"
+      }
+     ],
+     "options": [
+      "Król Burzy",
+      "Kret z Brązu",
+      "Bastia Cienista",
+      "Bezgłowy Jeździec",
+      "Gargulec",
+      "Gundar Zza Tarczy",
+      "Nosorożec Bojowy",
+      "Żadnej, zostaw jak jest"
+     ],
+     "multi": true
+    },
+    {
+     "id": "animacje-powrot",
+     "title": "4. Po ataku przeskok do innej pozy",
+     "text": "Atak kończy się w innej pozie niż stanie, więc postać przeskakuje. Baran gubi przy tym wstążki, a Kolos w połowie ciosu wygląda jak inna figura.",
+     "media": [
+      {
+       "kind": "video",
+       "src": "/.tmp/przeglad/media/anim-inna-postac.mp4",
+       "label": "Tempo i wielkość jak w grze"
+      }
+     ],
+     "options": [
+      "Baran Gromowładny",
+      "Kolos Kuźni",
+      "Orzeł Skalny",
+      "Mantykora Zmierzchu",
+      "Wiwerna Cienia",
+      "Żadnej, zostaw jak jest"
+     ],
+     "multi": true
+    },
+    {
+     "id": "animacje-smierc",
+     "title": "5. Śmierć mało czytelna",
+     "text": "Orzeł, Nosorożec i Podkopnik wyglądają na odpoczywających, a Motyl po prostu opada. Wampir najpierw siada i kładzie się głową w lewo.",
+     "media": [
+      {
+       "kind": "video",
+       "src": "/.tmp/przeglad/media/anim-smierc.mp4",
+       "label": "Tempo i wielkość jak w grze"
+      }
+     ],
+     "options": [
+      "Orzeł Skalny",
+      "Nosorożec Bojowy",
+      "Podkopnik",
+      "Wampir",
+      "Motyl Korzenny",
+      "Żadnej, zostaw jak jest"
+     ],
+     "multi": true
+    },
+    {
+     "id": "animacje-braki",
+     "title": "6. Brakujące animacje",
+     "text": "Centaur, Piekielny Ogar i Salamandra nie mają animacji trafienia (gra tylko nimi potrząsa), a Herszt Minotaurów nie ma animacji śmierci. Film pokazuje ich ataki, żeby było wiadomo, o kogo chodzi.",
+     "media": [
+      {
+       "kind": "video",
+       "src": "/.tmp/przeglad/media/anim-braki.mp4",
+       "label": "Tempo i wielkość jak w grze"
+      }
+     ],
+     "options": [
+      "Centaur: trafienie",
+      "Piekielny Ogar: trafienie",
+      "Salamandra Popiołu: trafienie",
+      "Herszt Minotaurów: śmierć",
+      "Żadnej, zostaw jak jest"
+     ],
+     "multi": true
+    }
+   ]
+  },
+  {
    "title": "Interfejs: decyzje (z raportu UI/UX)",
    "items": [
     {

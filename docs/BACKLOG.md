@@ -50,7 +50,7 @@ Zrobione punkty są usuwane, numery nie są używane ponownie. Zmiana liczb lub 
 
 **121. Animacje: co zostało.** Metoda i narzędzia: `docs/POTOK_ANIMACJI.md`. Moment ciosu ma własny zapis u 109 z 214 postaci, trafienie u 211.
 - [ ] 121b (M, 0 CU) Chód: najlepszy wycinek pętli na postać (w pomiarze z 24.12 skok na styku miało 48 ze 162), start od tej samej klatki, prędkość (`WALK_SPEED` = 300, wspólna) dobrana do długości kroku, żeby stopy się nie ślizgały.
-- [ ] 121e (0 CU) Postacie do poprawy: lista z podglądem w formularzu (`animacje-do-poprawy`); robimy te, które wskaże autor.
+- [ ] 121e (0 CU) Postacie do poprawy: przejrzane 214 postaci (30.12), 33 postacie w sześciu grupach czeka w formularzu z filmami (`animacje-do-poprawy`, `animacje-kolory`, `animacje-slabe`, `animacje-powrot`, `animacje-smierc`, `animacje-braki`); robimy te, które wskaże autor.
 
 **122a. Dzikie światło: więcej jednostek** (prośba autora, „nie na dzisiaj”). Punkt wyjścia: Zdziczały Korzeń, Szarak z Szarości, Odłamkowy Sobowtór, Zabłąkana Latarnia.
 
