@@ -138,6 +138,14 @@ Ten plik opisuje, co jest rozpoczęte i jak to dokończyć bez znajomości rozmo
 Zasady stałe: `CLAUDE.md`. Nie pushujemy gry. Serwer (`../straznicy-krysztalowego-drzewa-backend`) ma lokalny commit, **nie jest wdrożony**
 (dostaje silnik dopiero z wydaniem gry).
 
+
+## Stan 30.12.2026, 13:45 (punkt 130, autor gra w PoE2)
+
+- **Karta graficzna:** `skd-straz` tworzy `.tmp/GRA`, gdy gra działa, i zatrzymuje generator; `skd-obrazy` (`.tmp/kolejka-gpu.sh`, dziennik `.tmp/kolejka-gpu.log`) czeka i po grze robi: kółka etapów, 3 znaczniki, 10 skarbów, 20 relikwii, pozy Raroga i Biesa, szerokie tła `dawn` i `horde` na próbę. Obie usługi zatrzymać na końcu.
+- **Skarby i relikwie:** gałąź `robocze/skarby-relikwie` (kopia robocza w katalogu sesji), testy zielone. Na master dopiero z obrazami: `cards/treasures/cyfrowe/<skarb>.jpg`, `ikony/relikwie/<id>.webp`, `markers/{thorns,renewal,last_stand}.png`.
+- **Szerokie tła aren:** `scripts/assets/arena_szeroka.py --write` oraz lista `SCENERY` w `src/ui/ArenaBoard.tsx` (kod gotowy, niezapisany w commicie, dopóki nie ma obrazów).
+- **Potem:** klip Króla Burzy (`lokalne.py free .tmp/plany/burza.json`, jedna próba), śmierć Biesa z nowej pozy, nowy Raróg w całości, formularz z obrazami i filmami.
+
 ## PLAN NA TERAZ (ustalony z autorem 20.11 wieczorem; wykonuj po kolei, aktualizuj tu odhaczenia)
 1. [x] 58a, 58b zrobione 20.11; 56 i 57 odłożone na bliżej nieokreśloną przyszłość (decyzja autora).
 2. [x] Ikona `huntDive` wygenerowana 20.11 (3 CU, `scripts/assets/ability_icon_glyph.py`).
