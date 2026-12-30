@@ -3,7 +3,7 @@
 // Tuned with `SIM_DIGITAL=1 [SIM_OBJECTIVE=control] make sim-tabele` (see docs/zasady/ZASADY_CYFROWE.md for the targets and results).
 
 import { presetLevel } from './scoring';
-import { advantageRules, HELL_TREASURES_NO_SETTLEMENTS, isDigital, type MapShape, type RulesConfig, type SetupOptions } from './types';
+import { advantageRules, CONTROL_LONG_TREASURES, HELL_TREASURES_NO_SETTLEMENTS, isDigital, type MapShape, type RulesConfig, type SetupOptions } from './types';
 import { tuningSizes, type MapSize } from './data';
 import { AUTO_TUNING } from './tuningAuto';
 import { roleRules } from './tuningRoles';
@@ -183,7 +183,8 @@ export function digitalRules(setup: SetupOptions): RulesConfig {
   const level = presetLevel(base.kingdom ? { ...setup, rules: { ...base, kingdom: false, economy: false } } : setup);
   // Levels at the bots (backlog 94): the computer's advantages of the highest level among them that has any (advantagedFaction says which sides get them).
   const top = setup.seatLevels ? (['hell', 'veryHard'] as const).find((l) => setup.seats.some((s) => s.controller === 'bot' && s.botLevel === l)) : undefined;
-  const seats = top ? { ...advantageRules(top), ...(top === 'hell' && !base.kingdom ? { computerTreasures: HELL_TREASURES_NO_SETTLEMENTS } : {}) } : null;
+  const seats: Partial<RulesConfig> | null = top ? { ...advantageRules(top), ...(top === 'hell' && !base.kingdom ? { computerTreasures: HELL_TREASURES_NO_SETTLEMENTS } : {}) } : null;
+  if (top && seats && base.objective === 'control' && !['short', 'medium'].includes(setup.mapSize)) seats.computerTreasures = (seats.computerTreasures ?? 0) + CONTROL_LONG_TREASURES[top];
   const withSeats = (r: RulesConfig): RulesConfig => (seats ? { ...r, ...seats } : r);
   // Only the ready-made levels are tuned; "Własny" is exactly what the player switched on.
   if (level === 'custom') return withSeats(base);

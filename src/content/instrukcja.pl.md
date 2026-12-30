@@ -80,8 +80,8 @@ Trudność mówi, jak dobrze gra **komputer**. W potyczce wybierasz ją raz, w k
 - **Sielanka** (królik, łatwy): bot często się myli w konkretnych miejscach: zbacza z drogi na mapie, uderza w słabszy cel, rusza się w bitwie bez patrzenia na zagrożenie, wchodzi w walkę z silniejszym, mija skarby, bierze drugą w kolejności umiejętność albo odpuszcza zakup w osadzie.
 - **Równy bój** (wilk, normalny): bot gra porządnie, ale te same błędy popełnia od czasu do czasu.
 - **Wyzwanie** (niedźwiedź, trudny): bot prawie się nie myli.
-- **Udręka** (smok, bardzo trudny): bot prawie się nie myli, a strona grana przez same boty ma przewagę: o 2 losowe skarby więcej na start, o połowę większe dochody, a na poziomach z osadami dodatkowe surowce na start (3 drewna, 3 rudy, 2 Pyły). Od Wyprawy główny bohater dostaje też 2 artefakty.
-- **Piekło** (diabeł, skrajnie trudny): bot nie popełnia żadnych błędów, a przewaga strony grającej samymi botami jest największa: o 3 losowe skarby więcej na start (o 6 na poziomach bez osad), podwójne dochody, więcej surowców na start (5 drewna, 5 rudy, 3 Pyły) i od Wyprawy 3 artefakty dla głównego bohatera.
+- **Udręka** (smok, bardzo trudny): bot prawie się nie myli, a strona grana przez same boty ma przewagę: o 2 losowe skarby więcej na start, o połowę większe dochody, a na poziomach z osadami dodatkowe surowce na start (3 drewna, 3 rudy, 2 Pyły). Od Wyprawy główny bohater dostaje też 2 artefakty. W celu Punkty kontrolne na dużych mapach dochodzi jeszcze 1 skarb.
+- **Piekło** (diabeł, skrajnie trudny): bot nie popełnia żadnych błędów, a przewaga strony grającej samymi botami jest największa: o 3 losowe skarby więcej na start (o 6 na poziomach bez osad), podwójne dochody, więcej surowców na start (5 drewna, 5 rudy, 3 Pyły) i od Wyprawy 3 artefakty dla głównego bohatera. W celu Punkty kontrolne na dużych mapach dochodzą jeszcze 4 skarby.
 
 Jednostki komputera mają na każdym poziomie tyle samo Życia co twoje.
 

@@ -1005,3 +1005,9 @@ Autor: wybrane jednostki, które wyglądały na duże, a zajmowały 1 heks, są 
 - **Strzał z Gałęzi** Wiewiórki działa też bez Kruka: +1 A przeciw wrogowi, którego w tej rundzie trafił już atakiem ktoś z jej strony (`status.struck`). Oznaczenie i trafienie nie sumują się: premia zdolności to zawsze +1.
 - **Poziom na karcie** mają też strażnicy (`unitTier.ts`). Liczy się go z potencjału bojowego (`unitPotential.ts`): poziom, którego środkowy pomocnik jest najbliżej, a VII dla strażnika silniejszego od każdego pomocnika VI poziomu (dziś Król Burzy). To tylko informacja, żadna zasada jej nie używa.
 - Król Ślimak i macki Krakena zostają bez zmian.
+
+## 46. Strojenie frakcji i Kontroli na dużych mapach (30.12.2026, zlecenie autora „strojenie na koniec”, liczby wybrał Claude, tylko wersja cyfrowa)
+
+- Premie pomocników: Rój na Osadzie +2 Życia (0 → 2), Stado na Księstwie +2 (−2 → 0), Kompania na Królestwie +2 (−1 → 1). Po zmianie każda frakcja wygrywa 47–53% na Wyprawie, Osadzie, Księstwie i Królestwie; na Imperium 46,6–52,6%.
+- Kontrola na mapach długich i większych: strona komputera dostaje na start o 1 skarb więcej na Udręce i o 4 więcej w Piekle (`CONTROL_LONG_TREASURES`). Człowiek (bot Normalny) wygrywał tam w Piekle 21–28%, teraz 13–18%.
+- Odświeżona siła bojowa jednostek (`unitPotential.ts`), więc doświadczenie za bitwy lekko się zmieniło.

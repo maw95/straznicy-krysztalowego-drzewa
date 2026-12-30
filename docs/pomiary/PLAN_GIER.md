@@ -22,8 +22,8 @@ Graj od góry. **Pierwsze 5** dotyka dziesięciu frakcji, pięciu celów i pięc
 | gra | zasady | cel | grasz | przeciwnik | trudność | mapa | bot na Twoim miejscu wygrywa | rund u bota | czego się z niej dowiem |
 |---|---|---|---|---|---|---|---|---|---|
 | [1](http://localhost:5173/?plan=1) | Osada | Kontrola | **Przymierze Świtu** (Złoty Smok) | Mroczna Horda (Władca Wilkołaków) | Wyzwanie | średnia, prostokąt | 22% | 4 | punkt odniesienia: najprostsze zasady z osadą |
-| [2](http://localhost:5173/?plan=2) | Królestwo | Podbój | **Żelazny Klan** (Matka Run) | Pustynne Cesarstwo (Dżin Wezyr) | Wyzwanie | średnia, prostokąt | 50% | 11 | gospodarka, magia i oblężenia przy równych szansach |
-| [3](http://localhost:5173/?plan=3) | Imperium | Relikt | **Rój Puszczy** (Królowa Modliszek) | Dwór Wiecznego Szronu (Marzanna, Pani Zimy) | Wyzwanie | średnia, prostokąt | 18% | 13 | wszystkie warstwy zasad; bot gra tu słabo |
+| [2](http://localhost:5173/?plan=2) | Królestwo | Podbój | **Żelazny Klan** (Matka Run) | Pustynne Cesarstwo (Dżin Wezyr) | Wyzwanie | średnia, prostokąt | 48% | 10 | gospodarka, magia i oblężenia przy równych szansach |
+| [3](http://localhost:5173/?plan=3) | Imperium | Relikt | **Rój Puszczy** (Królowa Modliszek) | Dwór Wiecznego Szronu (Marzanna, Pani Zimy) | Wyzwanie | średnia, prostokąt | 18% | 14 | wszystkie warstwy zasad; bot gra tu słabo |
 | [4](http://localhost:5173/?plan=4) | Wyprawa | Artefakt | **Dzikie Stado** (Pędziwiatr, Wódz Antylop) | Królestwo Umarłych (Król Kurhanu) | Równy bój | średnia, prostokąt | 45% | 5 | poziom Równy bój: czy grasz lepiej niż zwykły bot |
 | [5](http://localhost:5173/?plan=5) | Księstwo | Boss | **Wolna Kompania** (Borsuk Saper) | Bractwo Przypływu (Król Trytonów) | Udręka | średnia, prostokąt | 13% | 6 | jak bardzo przewaga komputera na Udręce jest odczuwalna |
 
@@ -31,26 +31,26 @@ Graj od góry. **Pierwsze 5** dotyka dziesięciu frakcji, pięciu celów i pięc
 
 | gra | zasady | cel | grasz | przeciwnik | trudność | mapa | bot na Twoim miejscu wygrywa | rund u bota | czego się z niej dowiem |
 |---|---|---|---|---|---|---|---|---|---|
-| [6](http://localhost:5173/?plan=6) | Królestwo | Podbój | **Mroczna Horda** (Czarny Smok) | Żelazny Klan (Tan Żelaznobrody) | Równy bój | średnia, pierścień | 23% | 19 | długa partia, w której bot sobie nie radzi |
-| [7](http://localhost:5173/?plan=7) | Imperium | Podbój | **Królestwo Umarłych** (Latarniczka Mgieł) | Przymierze Świtu (Król Jednorożców) | Udręka | średnia, prostokąt | 3% | 11 | bot prawie zawsze przegrywa: czy Udręka nie jest za trudna |
-| [8](http://localhost:5173/?plan=8) | Osada | Kontrola | **Bractwo Przypływu** (Sefiran Plamisty) | Rój Puszczy (Śniący Muchomor) | Wyzwanie | duża, prostokąt | 67% | 7 | dwie frakcje z mechanikami planszy na dużej mapie |
-| [9](http://localhost:5173/?plan=9) | Królestwo | Artefakt | **Dwór Wiecznego Szronu** (Jarl Szronu) | Wolna Kompania (Kruk Wieszczek) | Wyzwanie | średnia, prostokąt | 25% | 10 | Szron i Kompania: ukryte pułapki przeciwko człowiekowi |
-| [10](http://localhost:5173/?plan=10) | Księstwo | Podbój | **Pustynne Cesarstwo** (Królowa Skorpionów) | Dzikie Stado (Wielki Tur, Ojciec Stada) | Wyzwanie | średnia, wyspy | 53% | 7 | mapa z wyspami: czy bot dobrze wybiera drogi |
+| [6](http://localhost:5173/?plan=6) | Królestwo | Podbój | **Mroczna Horda** (Czarny Smok) | Żelazny Klan (Tan Żelaznobrody) | Równy bój | średnia, pierścień | 25% | 20 | długa partia, w której bot sobie nie radzi |
+| [7](http://localhost:5173/?plan=7) | Imperium | Podbój | **Królestwo Umarłych** (Latarniczka Mgieł) | Przymierze Świtu (Król Jednorożców) | Udręka | średnia, prostokąt | 5% | 11 | bot prawie zawsze przegrywa: czy Udręka nie jest za trudna |
+| [8](http://localhost:5173/?plan=8) | Osada | Kontrola | **Bractwo Przypływu** (Sefiran Plamisty) | Rój Puszczy (Śniący Muchomor) | Wyzwanie | duża, prostokąt | 50% | 7 | dwie frakcje z mechanikami planszy na dużej mapie |
+| [9](http://localhost:5173/?plan=9) | Królestwo | Artefakt | **Dwór Wiecznego Szronu** (Jarl Szronu) | Wolna Kompania (Kruk Wieszczek) | Wyzwanie | średnia, prostokąt | 25% | 11 | Szron i Kompania: ukryte pułapki przeciwko człowiekowi |
+| [10](http://localhost:5173/?plan=10) | Księstwo | Podbój | **Pustynne Cesarstwo** (Królowa Skorpionów) | Dzikie Stado (Wielki Tur, Ojciec Stada) | Wyzwanie | średnia, wyspy | 50% | 7 | mapa z wyspami: czy bot dobrze wybiera drogi |
 
 ### Gry 11–20
 
 | gra | zasady | cel | grasz | przeciwnik | trudność | mapa | bot na Twoim miejscu wygrywa | rund u bota | czego się z niej dowiem |
 |---|---|---|---|---|---|---|---|---|---|
-| [11](http://localhost:5173/?plan=11) | Imperium | Relikt | **Żelazny Klan** (Strażniczka Przełęczy) | Królestwo Umarłych (Bezgłowy Jeździec) | Równy bój | duża, prostokąt | 73% | 15 | długa rozbudowa; bot wygrywa tu często |
+| [11](http://localhost:5173/?plan=11) | Imperium | Relikt | **Żelazny Klan** (Strażniczka Przełęczy) | Królestwo Umarłych (Bezgłowy Jeździec) | Równy bój | duża, prostokąt | 70% | 15 | długa rozbudowa; bot wygrywa tu często |
 | [12](http://localhost:5173/?plan=12) | Wyprawa | Kontrola | **Rój Puszczy** (Chrząszcz Goliat) | Mroczna Horda (Ogr Żelazna Pięść) | Wyzwanie | średnia, pierścień | 70% | 7 | czy szybka Kontrola na niskim poziomie ma sens |
-| [13](http://localhost:5173/?plan=13) | Królestwo | Boss | **Przymierze Świtu** (Prastary Niedźwiedź) | Dwór Wiecznego Szronu (Ryś Śnieżny) | Udręka | średnia, prostokąt | 12% | 17 | długi wyścig do Bossa z przewagą komputera |
+| [13](http://localhost:5173/?plan=13) | Królestwo | Boss | **Przymierze Świtu** (Prastary Niedźwiedź) | Dwór Wiecznego Szronu (Ryś Śnieżny) | Udręka | średnia, prostokąt | 10% | 18 | długi wyścig do Bossa z przewagą komputera |
 | [14](http://localhost:5173/?plan=14) | Imperium | Podbój | **Wolna Kompania** (Żbiczka Bajdurka) | Pustynne Cesarstwo (Bastia Cienista) | Piekło | średnia, prostokąt | 5% | 9 | czy Piekło da się wygrać |
 | [15](http://localhost:5173/?plan=15) | Księstwo | Artefakt | **Bractwo Przypływu** (Koralowy Żmij) | Żelazny Klan (Matka Run) | Równy bój | średnia, prostokąt | 37% | 7 | Artefakt przy równych szansach |
 | [16](http://localhost:5173/?plan=16) | Osada | Boss | **Mroczna Horda** (Władca Wilkołaków) | Bractwo Przypływu (Sefiran Plamisty) | Wyzwanie | duża, pierścień | 28% | 8 | Boss na mapie pierścieniu |
-| [17](http://localhost:5173/?plan=17) | Królestwo | Kontrola | **Królestwo Umarłych** (Bezgłowy Jeździec) | Wolna Kompania (Borsuk Saper) | Wyzwanie | średnia, wyspy | 65% | 11 | bot prawie nie ma tu wyborów: co robisz inaczej |
+| [17](http://localhost:5173/?plan=17) | Królestwo | Kontrola | **Królestwo Umarłych** (Bezgłowy Jeździec) | Wolna Kompania (Borsuk Saper) | Wyzwanie | średnia, wyspy | 53% | 12 | bot prawie nie ma tu wyborów: co robisz inaczej |
 | [18](http://localhost:5173/?plan=18) | Imperium | Kontrola | **Dzikie Stado** (Satyr Rogogłos) | Rój Puszczy (Królowa Modliszek) | Udręka | średnia, pierścień | 48% | 11 | mechaniki Stada i Roju w Imperium |
 | [19](http://localhost:5173/?plan=19) | Wyprawa | Boss | **Pustynne Cesarstwo** (Dżin Wezyr) | Przymierze Świtu (Złoty Smok) | Udręka | duża, prostokąt | 17% | 6 | Boss bez osad |
-| [20](http://localhost:5173/?plan=20) | Księstwo | Podbój | **Dwór Wiecznego Szronu** (Marzanna, Pani Zimy) | Dzikie Stado (Pędziwiatr, Wódz Antylop) | Równy bój | duża, prostokąt | 83% | 10 | kontrola: tu powinno być łatwo |
+| [20](http://localhost:5173/?plan=20) | Księstwo | Podbój | **Dwór Wiecznego Szronu** (Marzanna, Pani Zimy) | Dzikie Stado (Pędziwiatr, Wódz Antylop) | Równy bój | duża, prostokąt | 78% | 9 | kontrola: tu powinno być łatwo |
 
 ### Areny, gdy jest mało czasu
 

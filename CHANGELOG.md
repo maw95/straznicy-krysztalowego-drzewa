@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Wyrównane siły frakcji: mocniejsi pomocnicy Roju na Osadzie, Stada na Księstwie i Kompanii na Królestwie. W Punktach kontrolnych na dużych mapach komputer na Udręce i w Piekle ma na start więcej skarbów.
 - Błędny Ognik po śmierci gaśnie i blednie, bez fioletowej plamy na ziemi.
 - Mantykora Zmierzchu uderza łapą i wraca do tej samej pozy, a Salamandra Popiołu kuli się po ciosie.
 - Motyl Korzenny ginie wyraźnie: spada na ziemię i zostaje z rozłożonymi skrzydłami.

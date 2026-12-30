@@ -226,6 +226,10 @@ const HARD_RULES: Partial<RulesConfig> = { extraEvilHero: true, minEvilHeroes: 2
 /** "Piekło" without settlements (Przygoda, Wyprawa): income and resources are worth nothing there, so more treasures (measured 27.12.2026: the stand-in 20 → 13 percent). */
 export const HELL_TREASURES_NO_SETTLEMENTS = 6;
 
+/** "Kontrola" on the long maps: three points far apart need more heroes than fighting strength, so the computer's side gets a few treasures more there
+ *  (measured 30.12.2026, make sim-trudnosc: the stand-in won 21-40 percent in Piekło there and 7-12 on the medium map). */
+export const CONTROL_LONG_TREASURES: Record<'veryHard' | 'hell', number> = { veryHard: 1, hell: 4 };
+
 /** The rules that carry the computer's advantages of a level (COMPUTER_HANDICAP). */
 export function advantageRules(level: Level): Partial<RulesConfig> {
   const h = COMPUTER_HANDICAP[level];

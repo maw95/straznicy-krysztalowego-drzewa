@@ -52,8 +52,6 @@ Zrobione punkty są usuwane, numery nie są używane ponownie. Zmiana liczb lub 
 
 **125e. Siła frakcji w celu Artefakt** (zmienia wyniki). Pomiar 27.12, mała próba: Rój wygrywa na Imperium 26–31%, Horda ok. 40%, Umarli jako pierwsi 65%; Przymierze 24.12: 64%. Liczby jednostek prawie na to nie działają, dźwigni szukać na mapie (`scripts/sim/artefakt-wyscig.ts`, `stroj-cel.ts`). Najpierw nowy pomiar na większej próbie.
 
-**105b. Tabela doświadczenia po strojeniu frakcji** (decyzja autora 27.12: „odśwież po strojeniu”). Gdy strojenie celów Artefakt i Boss (`scripts/sim/stroj-cel.ts`, `TIER_BONUS_DUEL`) będzie zapisane w commicie: `npx tsx scripts/sim/potencjal.ts 10 --write` (ok. 25 min na 8 procesach), testy i pomiar całych partii przed i po (`raport-frakcji.ts 48`), bo zmieni się tempo zdobywania doświadczenia: próbny pomiar 27.12 dał np. Szczurołakowi 8,7 zamiast 2,9. Usunąć wtedy z nagłówka `unitPotential.ts` dopisek o 14 jednostkach. Strojenie liczyło się na starych rozmiarach jednostek (sprzed `881f32c6`).
-
 **119. Wydanie na Steamie: premiera 13–14 lipca 2027.** Plan, progi i źródła: `docs/technika/PLAN_STEAM.md`. Decyzje autora 26.12: przeglądarka jako demo i prywatne repozytorium pełnej gry: tak; ilustrator: nie; cel: pasja, która ma się zwrócić; ok. 5 h tygodniowo na promocję od stycznia do lipca: tak. Zadania:
 - *Styczeń, Claude:*
   - [ ] 119a (M) Próbny Electron: gra uruchamia się na Windows i Linuksie, działa nakładka Steam (testowe ID aplikacji).
@@ -108,3 +106,4 @@ Dźwięk 1 CU; obraz Flare `medium` 3 CU (z obrazem odniesienia 4–5), `high` 1
 Nowe wpisy z datą i numerem punktu; po akceptacji autora do archiwum.
 - 30.12.2026, **karta bohatera (132j):** hełm, broń i buty stoją po lewej stronie postaci, zbroja i tarcza po prawej; liczby są takie jak na początku bitwy (z umiejętnościami, typem i artefaktami), a pełna karta jednostki pokazuje się po najechaniu na postać.
 - 30.12.2026, **porządek w `docs/`:** usunięte raporty z nocnych prac i projekty już wdrożone (poziom 3, jednostki poziomu 3, chatki, diagnoza frakcji, szkice instrukcji pięciu frakcji); są w historii gita. Reszta w folderach, spis w `docs/README.md`.
+- 30.12.2026, **strojenie:** pomocnicy Roju +2 Życia na Osadzie, Stada +2 na Księstwie, Kompanii +2 na Królestwie. W Kontroli na długich mapach komputer na Udręce ma 1, a w Piekle 4 skarby więcej, bo człowiek wygrywał tam za łatwo (Piekło 21–28%, teraz 13–18%).

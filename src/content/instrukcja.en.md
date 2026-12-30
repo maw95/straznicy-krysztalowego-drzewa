@@ -80,8 +80,8 @@ Difficulty says how well the **computer** plays. In a skirmish you choose it onc
 - **Idyll** (rabbit, easy): the bot often makes mistakes in particular places: it strays from its way on the map, hits the weaker target, moves in battle without looking at the danger, takes on a stronger enemy, walks past treasures, takes the second-best skill or lets a purchase in a settlement go.
 - **Fair Fight** (wolf, normal): the bot plays well, but makes the same mistakes now and then.
 - **Challenge** (bear, hard): the bot hardly ever makes a mistake.
-- **Torment** (dragon, very hard): the bot hardly ever makes a mistake, and a side played by bots only has an advantage: 2 more random treasures at the start, income one and a half times larger, and on levels with settlements extra resources at the start (3 wood, 3 ore, 2 Dust). From Expedition up the main hero also gets 2 artifacts.
-- **Hell** (devil, extremely hard): the bot makes no mistakes at all, and the advantage of a side played by bots only is the biggest: 3 more random treasures at the start (6 on the levels without settlements), double income, more resources at the start (5 wood, 5 ore, 3 Dust) and, from Expedition up, 3 artifacts for the main hero.
+- **Torment** (dragon, very hard): the bot hardly ever makes a mistake, and a side played by bots only has an advantage: 2 more random treasures at the start, income one and a half times larger, and on levels with settlements extra resources at the start (3 wood, 3 ore, 2 Dust). From Expedition up the main hero also gets 2 artifacts. With the goal Control points on large maps it has 1 treasure more.
+- **Hell** (devil, extremely hard): the bot makes no mistakes at all, and the advantage of a side played by bots only is the biggest: 3 more random treasures at the start (6 on the levels without settlements), double income, more resources at the start (5 wood, 5 ore, 3 Dust) and, from Expedition up, 3 artifacts for the main hero. With the goal Control points on large maps it has 4 treasures more.
 
 The computer's units have the same Health as yours on every level.
 
