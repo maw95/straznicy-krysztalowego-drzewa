@@ -668,11 +668,19 @@ A dot by an entry means you have not read it yet. The Chronicle is saved in this
 **Quotes and exchanges.** Every unit and every artifact has a quote of its own: under the large card of a unit and in an artifact's window (right mouse button). When two heroes meet, they exchange a sentence at the start of the battle, depending on who is facing whom. The bubbles go away by themselves and do not block clicks.
 
 ## Tournament
-@words: tournament, tournament of the day, roguelike, relics, eight battles, one life, boss, black dragon, choice of hero, random faction, ranking of the day, mana crystal, mana spring, spare book, master's chest
+@words: tournament, tournament of the day, roguelike, relics, eight battles, one life, boss, black dragon, choice of hero, random faction, ranking of the day, mana crystal, mana spring, spare book, master's chest, heart of oak, wind feather, phoenix ash
 
 The **Tournament** is a roguelike mode of **eight 6 vs 6 arena battles in a row**. You have **one life**: a lost battle ends the tournament. You choose **any hero of any faction** (all of them are open from the start, the Brave Duck too) and go through consecutive stages: Forest Gate, Crossroads, Ashes, Stone Ford, Shadow Marsh, Wolf Pass, Black Moat and the Last Throne. At each stage you face a **random faction other than yours** (never the same one twice in a row) and one of its heroes, and the last stage is a **boss**: the leader of the drawn faction (e.g. the Horde's Black Dragon or the Covenant's Golden Dragon). The computer grows stronger from stage to stage (more mana, spells and artifacts).
 
-After each win you choose one of three **relics** that stay until the end of the tournament: **Mana Crystal** (+1 mana), **Mana Spring** (+2), **Spare Book** (one extra spell), **Master's Chest** (one extra artifact), **Sage's Satchel** (+1 mana and a spell) and **Wanderer's Kit** (an artifact and +1 mana).
+After each win you choose one of three **relics** that stay until the end of the tournament. There are 20 of them:
+
+- **Magic and gear:** Mana Crystal (+1 mana and +2 HP), Mana Spring (+2 mana), Spare Book (two extra spells), Master's Chest (two extra artifacts), Sage's Satchel (+1 mana and a spell), Wanderer's Kit (an artifact and +1 mana).
+- **The hero:** Heart of Oak (+4 HP), Lion's Fang (+1 ATK), Warden's Stone (every blow 1 weaker), Silver Mirror (the first blow does nothing), Crown of Thorns (whoever wounds the hero in melee loses 2 HP), Chalice of Living Water (+1 HP at the start of every round).
+- **The team:** Banner of the Oath (supports +1 ATK), Wanderers' Bread (supports +1 HP), Wind Feather (everyone +1 SPD), War Drum (the first attack of each unit +2 ATK).
+- **Against the enemy:** Winter Bell (−2 SPD in the first activation), Seal of Shadow (the enemy hero starts 3 HP short).
+- **A treasure in every battle:** Phoenix Ash (a Phoenix Feather), Storm Flask (a Lightning in a Bottle).
+
+You can hold the same relic twice, and its bonuses then add up. The exceptions are the Warden's Stone and the Silver Mirror: you can hold only one of each.
 
 The **Tournament of the day** is the same tournament for all players on a given day (the same opponents for the same faction, and the same offers). The result of logged-in players goes to the **ranking of the day**.
 

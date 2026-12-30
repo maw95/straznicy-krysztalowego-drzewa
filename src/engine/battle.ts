@@ -9,7 +9,7 @@ import { log } from './log';
 import { Rng } from './rng';
 import { ARENA_COLUMNS, MIDDLE_HALF, arenaCell, cellOf, columnCells, inArena, WIDE_COLUMNS, WIDE_MIDDLE_ROW, WIDE_ROWS, wideCell, wideCellOf, layoutCells, inLayout, wideColumnCells, WIDE_SET } from './arenaLayout';
 export * from './arenaLayout';
-import { isDigital, type BattleState, type BattleUnit, type GameState, type SiegeState, type UnitStatus } from './types';
+import { computerFaction, isDigital, type BattleState, type BattleUnit, type GameState, type SiegeState, type UnitStatus } from './types';
 import { SIEGE } from './economy';
 import { pushWithCollision, previewPush, pushedThisRound, taunter, canBeMoved, raiseUnit, fallenSupports, drainMana, pushAway } from './primitives';
 import { FACTION_MECHANICS, hasSpark, mechanicLevel, SPARK_NAMES } from './empire';
@@ -607,10 +607,40 @@ export function sparkFrost(state: GameState): void {
   }
 }
 
+/** Turniej: what the relics of the person's side give to the units of the battle (its mana, spells, artifacts and treasures come with the preparations, game.ts). */
+function relicsAtStart(state: GameState): void {
+  const boost = state.rules.arenaBoost;
+  const b = state.battle!;
+  if (!boost || state.setup.mode !== 'arena') return;
+  const k = scaleOf(state);
+  const hk = hpScaleOf(state);
+  for (const u of Object.values(b.units)) {
+    if (u.side === 'neutral' || !u.alive) continue;
+    const hero = UNITS[u.defId].kind === 'hero';
+    if (computerFaction(state, u.side)) {
+      if (boost.foeSlow) u.status.slowNext += boost.foeSlow;
+      if (hero && boost.foeHeroHp) u.hp = Math.max(1, u.hp - boost.foeHeroHp * hk);
+      continue;
+    }
+    const life = ((hero ? boost.heroHp : boost.supportHp) ?? 0) * hk;
+    u.maxHp += life;
+    u.hp += life;
+    u.status.battleAttackBonus += ((hero ? boost.heroAttack : boost.supportAttack) ?? 0) * k;
+    u.status.battleSpeedBonus += boost.speed ?? 0;
+    u.status.nextAttackBonus += (boost.firstAttack ?? 0) * k;
+    if (!hero) continue;
+    u.status.damageReduction += (boost.heroArmor ?? 0) * k;
+    if (boost.heroShield) u.status.shieldArmed = true;
+    if (boost.heroThorns) (u.gear ??= {}).thorns = (u.gear.thorns ?? 0) + boost.heroThorns * hk;
+    if (boost.heroRegen) (u.gear ??= {}).regen = (u.gear.regen ?? 0) + boost.heroRegen * hk;
+  }
+}
+
 function beginFight(state: GameState) {
   const b = state.battle!;
   b.stage = 'fight';
   log(state, 'battle', 'Bitwa się rozpoczyna.');
+  relicsAtStart(state);
   sparkFrost(state);
   // Grzybnia: the deploy cells of the Swarm (and with its Spark the middle of the arena) are its mycelium from the start.
   myceliumAtStart(state);
@@ -2612,6 +2642,50 @@ const ITEM_HANDLERS: Record<ItemKind, (use: ItemUse) => void> = {
     const idx = b.order.indexOf(t.id);
     if (idx >= 0) b.order[idx] = reserve;
   },
+  frost_vial: (use) => {
+    const t = enemyUnit(use, use.args.targetId);
+    if (resistsStatus(use.state, t, true)) throw new Error('Na tę jednostkę spowolnienie nie działa.');
+    t.status.slowNext += ITEM_EFFECT.frostSlow;
+  },
+  fire_flask: (use) => {
+    const t = enemyUnit(use, use.args.targetId);
+    // Who stands beside the target is settled before the flask breaks: the blow may kill the target or move its neighbours.
+    const near = livingUnits(use.b, t.side).filter((x) => x.id !== t.id && unitsAdjacent(x, t));
+    dealDamage(use.state, t, ITEM_EFFECT.fireDamage * scaleOf(use.state), use.name);
+    for (const x of near) if (x.alive) dealDamage(use.state, x, ITEM_EFFECT.fireSplash * scaleOf(use.state), use.name);
+  },
+  weak_scroll: (use) => void (enemyUnit(use, use.args.targetId).status.battleAttackBonus -= ITEM_EFFECT.weakness * scaleOf(use.state)),
+  hunter_net: (use) => {
+    const t = enemyUnit(use, use.args.targetId);
+    if (resistsStatus(use.state, t, true)) throw new Error('Tej jednostki nie da się unieruchomić.');
+    t.status.rootedNext = true;
+  },
+  dew: (use) => {
+    const t = ownLiving(use, use.args.targetId);
+    const s = t.status;
+    s.slowNext = Math.min(0, s.slowNext);
+    s.cursedNext = 0;
+    s.rootedNext = false;
+    for (const k of ['poisoned', 'burning', 'stunned', 'frost', 'brittle', 'slowLater', 'rootLater', 'spellSlow', 'blinded', 'blindLater'] as const) delete s[k];
+    t.hp = Math.min(t.maxHp, t.hp + ITEM_EFFECT.dewHeal * hpScaleOf(use.state));
+  },
+  fury: (use) => {
+    const t = ownLiving(use, use.args.targetId);
+    t.status.battleAttackBonus += ITEM_EFFECT.furyAttack * scaleOf(use.state);
+    t.status.damageReduction -= ITEM_EFFECT.furyFrail * scaleOf(use.state);
+  },
+  unity_bell: ({ state, b, faction }) => {
+    for (const t of livingUnits(b, faction)) t.status.nextAttackBonus += ITEM_EFFECT.bellAttack * scaleOf(state);
+  },
+  thorn_rune: (use) => {
+    const t = ownLiving(use, use.args.targetId);
+    (t.gear ??= {}).thorns = (t.gear.thorns ?? 0) + ITEM_EFFECT.thorns * hpScaleOf(use.state);
+  },
+  renewal_rune: (use) => {
+    const t = ownLiving(use, use.args.targetId);
+    (t.gear ??= {}).regen = (t.gear.regen ?? 0) + ITEM_EFFECT.renewal * hpScaleOf(use.state);
+  },
+  phoenix_feather: (use) => void ((ownLiving(use, use.args.targetId).gear ??= {}).lastStand = true),
   map: () => {
     throw new Error('Magiczną Mapę używa się na mapie przygody.');
   },

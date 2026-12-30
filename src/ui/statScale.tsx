@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react';
-import { itemDef, type ItemDef, type ItemKind } from '../engine/data';
+import { itemDef, ITEMS, type ItemDef, type ItemKind } from '../engine/data';
 import { asset } from './common';
 
 /** Set by the app while a game with scaled Życie and Atak is on (`rules.statScale`); 1 elsewhere. */
@@ -18,7 +18,7 @@ export const DigitalContext = createContext(false);
 
 /** Treasure pictures the digital ruleset has of its own (public/assets/cards/treasures/cyfrowe). */
 const DIGITAL_ART: ItemKind[] = ['sword', 'boots', 'shield'];
-export const itemArt = (kind: ItemKind, digital: boolean) => asset(digital && DIGITAL_ART.includes(kind) ? `cards/treasures/cyfrowe/${kind}.jpg` : `cards/treasures/${kind}.jpg`);
+export const itemArt = (kind: ItemKind, digital: boolean) => asset(digital && (DIGITAL_ART.includes(kind) || ITEMS[kind].digital) ? `cards/treasures/cyfrowe/${kind}.jpg` : `cards/treasures/${kind}.jpg`);
 
 /** A treasure card (name, text) and its picture as the game on screen shows them. */
 export function useItem(kind: ItemKind): { def: ItemDef; art: string } {

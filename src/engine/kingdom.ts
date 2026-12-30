@@ -5,7 +5,7 @@
 import { planned, plannedHexes, propsAt } from './customMaps';
 import { ALL_TEAM_IDS, byTeam, raceOf, teamsOf } from './teams';
 import { byPack } from './factions';
-import { ABILITY, FACTION_NAMES, itemDef, NON_RESURRECTION_ITEMS, SUPPORTS_PER_BATTLE, UNITS, supportTier, type FactionId, type TeamId } from './data';
+import { ABILITY, FACTION_NAMES, itemDef, otherTreasures, SUPPORTS_PER_BATTLE, UNITS, supportTier, type FactionId, type TeamId } from './data';
 import { distance, parseKey, type HexKey } from './hex';
 import { courierDeadline, parcelsFor, questBlock, QUESTS, visitHut } from './quests';
 import { factionShare, guardRng, guardUnits, neutralGroup, stillConnected } from './encounters';
@@ -772,7 +772,7 @@ export function collectIncome(state: GameState): void {
     const fs = state.factions[f];
     if (bestLevel(state, f, 'fence') >= 2 && state.round % FACTION_MECHANICS.fenceTreasureEvery === 0 && fs.fenceRound !== state.round) {
       fs.fenceRound = state.round;
-      const kind = new Rng((state.setup.seed ^ 0x2f4a7c15 ^ (state.round * 7919)) | 0).pick(NON_RESURRECTION_ITEMS);
+      const kind = new Rng((state.setup.seed ^ 0x2f4a7c15 ^ (state.round * 7919)) | 0).pick(otherTreasures(isDigital(state.rules)));
       const item = { id: `it${Object.keys(state.items).length + 1}`, kind, owner: f, foundBy: null };
       state.items[item.id] = item;
       fs.inventory.push(item.id);

@@ -64,9 +64,9 @@ describe('expedition', () => {
     expect(setup.rules.arenaSize).toBe(6);
     expect(setup.rules.ruleset).toBe('digital');
     expect(createGame(setup).battle?.layout).toBe('wide');
-    expect(setup.rules.arenaBoost).toEqual({ mana: 1, spells: 0, gear: 1 });
+    expect(setup.rules.arenaBoost).toEqual({ mana: 1, spells: 0, gear: 2, heroHp: 2 });
     expect(runOf(setup)).toEqual(run);
-    expect(boostOf(run.relics)).toEqual({ mana: 1, spells: 0, gear: 1 });
+    expect(boostOf(run.relics)).toEqual({ mana: 1, spells: 0, gear: 2, heroHp: 2 });
   });
 
   it('gives the relics to the hero of the person only', () => {

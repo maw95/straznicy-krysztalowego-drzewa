@@ -25,6 +25,8 @@ const ITEM_SOUNDS: Record<ItemKind, Sfx | null> = {
   resurrection: 'item_potion', heal: 'item_potion', vitality: 'item_potion', sword: 'item_potion', boots: 'item_potion',
   seed: 'magic_heal', stone: 'magic_stone', shield: 'magic_cast', hourglass: 'magic_cast',
   horn: 'item_horn', courage_horn: 'item_horn',
+  frost_vial: 'magic_cast', fire_flask: 'magic_attack', weak_scroll: 'magic_cast', hunter_net: 'magic_cast',
+  dew: 'magic_heal', fury: 'item_potion', unity_bell: 'item_horn', thorn_rune: 'magic_stone', renewal_rune: 'magic_heal', phoenix_feather: 'magic_heal',
   teleport: null, map: null,
 };
 

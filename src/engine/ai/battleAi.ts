@@ -303,7 +303,7 @@ export function chooseSupports(state: GameState, faction: TeamId): Action {
  * How much a treasure is worth to the bot in an arena draft. Kinds it cannot use (see itemToUse)
  * are worth nothing, so it never drafts them unless nothing else is offered.
  */
-export const DRAFT_VALUE: Partial<Record<ItemKind, number>> = { resurrection: 9, stone: 8, sword: 7, seed: 7, lightning: 7, heal: 6, damage_scroll: 6, shield: 6, vitality: 6, boots: 4, teleport: 3 };
+export const DRAFT_VALUE: Partial<Record<ItemKind, number>> = { resurrection: 9, stone: 8, sword: 7, seed: 7, lightning: 7, heal: 6, damage_scroll: 6, shield: 6, vitality: 6, boots: 4, teleport: 3, fire_flask: 7, phoenix_feather: 6, renewal_rune: 6, weak_scroll: 5, thorn_rune: 5, fury: 6, unity_bell: 6, hunter_net: 5, frost_vial: 4, dew: 4 };
 
 /**
  * Arena draft: the hard bot takes the most valuable card, the normal one usually does (now and then
@@ -901,6 +901,54 @@ function itemToUse(state: GameState, u: BattleUnit): Action | null {
       case 'boots':
         // Not the coop automaton: it keeps to the rulebook's list of treasures it uses.
         if (!followsRulebook(state, u) && UNITS[u.defId].kind === 'hero' && b.round === 1) return { type: 'battleItem', itemId: item.id, targetId: u.id };
+        break;
+      case 'phoenix_feather': {
+        // For the leader, once the enemy could soon bring it down.
+        const t = sideLeader(b, faction) ?? u;
+        if (t.alive && !t.gear?.lastStand && t.hp * 2 <= t.maxHp) return { type: 'battleItem', itemId: item.id, targetId: t.id };
+        break;
+      }
+      case 'renewal_rune':
+      case 'thorn_rune': {
+        // The sooner the better, for the unit that lives the longest in the thick of it.
+        const t = sideLeader(b, faction) ?? u;
+        if (t.alive && b.round <= 2) return { type: 'battleItem', itemId: item.id, targetId: t.id };
+        break;
+      }
+      case 'fury':
+        // A leader about to strike, with Życie to spare for the harder blows.
+        if (UNITS[u.defId].kind === 'hero' && u.hp * 2 > u.maxHp && planActivation(state, u).target) return { type: 'battleItem', itemId: item.id, targetId: u.id };
+        break;
+      case 'weak_scroll': {
+        const t = [...enemies].sort((x, y) => unitAttackBase(y) - unitAttackBase(x) || (x.id < y.id ? -1 : 1))[0];
+        if (t && b.round <= 2 && unitAttackBase(t) > ITEM_EFFECT.weakness * scaleOf(state)) return { type: 'battleItem', itemId: item.id, targetId: t.id };
+        break;
+      }
+      case 'fire_flask': {
+        const dmg = ITEM_EFFECT.fireDamage * scaleOf(state);
+        const beside = (e: BattleUnit) => enemies.filter((x) => x.id !== e.id && unitDistance(x, e) === 1).length;
+        const t = enemies.find((e) => e.hp <= dmg) ?? [...enemies].sort((x, y) => beside(y) - beside(x) || (x.id < y.id ? -1 : 1))[0];
+        if (t && (t.hp <= dmg || beside(t) >= 1)) return { type: 'battleItem', itemId: item.id, targetId: t.id };
+        break;
+      }
+      case 'hunter_net':
+      case 'frost_vial': {
+        // A fighter on its way that nobody stops yet: it loses its next approach.
+        const t = enemies
+          .filter((e) => UNITS[e.defId].attackType === 'melee' && !resistsStatus(state, e, true) && !e.status.rootedNext && own.every((x) => unitDistance(x, e) > 1) && own.some((x) => unitDistance(x, e) <= unitSpeed(e) + 1))
+          .sort((x, y) => unitAttackBase(y) - unitAttackBase(x) || (x.id < y.id ? -1 : 1))[0];
+        if (t) return { type: 'battleItem', itemId: item.id, targetId: t.id };
+        break;
+      }
+      case 'dew': {
+        const ill = (x: BattleUnit) => Number(Boolean(x.status.stunned)) * 3 + Number(Boolean(x.status.poisoned)) * 2 + Number(Boolean(x.status.burning)) * 2 + Number(x.status.rootedNext) + Number(x.status.cursedNext > 0);
+        const t = own.find((x) => ill(x) >= 2 || (x.hp * 2 <= x.maxHp && x.maxHp - x.hp >= ITEM_EFFECT.dewHeal * hpScaleOf(state)));
+        if (t) return { type: 'battleItem', itemId: item.id, targetId: t.id };
+        break;
+      }
+      case 'unity_bell':
+        // When at least three of the side can strike soon.
+        if (own.filter((x) => enemies.some((e) => unitDistance(x, e) <= unitSpeed(x) + 1)).length >= Math.min(3, own.length)) return { type: 'battleItem', itemId: item.id };
         break;
       case 'courage_horn': {
         // The next attack of the hero hits harder: blow it when the hero is about to strike this activation.

@@ -22,6 +22,14 @@ const DUEL_ITEMS: Partial<Record<ItemKind, 'self' | 'enemy' | 'none'>> = {
   boots: 'self',
   stone: 'self',
   courage_horn: 'self',
+  fire_flask: 'enemy',
+  weak_scroll: 'enemy',
+  dew: 'self',
+  fury: 'self',
+  unity_bell: 'none',
+  thorn_rune: 'self',
+  renewal_rune: 'self',
+  phoenix_feather: 'self',
 };
 
 interface Props {

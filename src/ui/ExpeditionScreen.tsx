@@ -15,8 +15,6 @@ import { FactionPanel, FactionPicks, HeroPicks, SeatPart, supportsOf, UnitLook }
 import { dailyDone, finishRun, readBattle, readProfile, readRun, saveRun } from './expeditionRun';
 import { StatText } from './markers';
 import { ArenaCardsContext, UnitCard } from './UnitCard';
-import { HpScaleContext } from './statScale';
-import { HP_SCALE } from '../engine/data';
 
 const heroName = (id: string) => UNITS[id]?.name ?? id;
 const factionName = (f: FactionId) => FACTION_PACKS[f].name;
@@ -125,11 +123,9 @@ function RunPage({ run, battleKept, onFight, onAbandon, onBack }: { run: Run; ba
   const foe = opponentOf(run, stage.index);
   const side = (hero: string, faction: FactionId) => (
     <div className="tour-side" data-tour-hero={hero}>
-      {/* The numbers of the battle to come: the 6 on 6 arena with its own Życie. */}
+      {/* The numbers of the battle to come: the 6 on 6 arena plays with the numbers of the cards. */}
       <ArenaCardsContext.Provider value={6}>
-        <HpScaleContext.Provider value={HP_SCALE}>
-          <UnitCard unitId={hero} width={Math.round(Math.max(118, Math.min(210, window.innerWidth * 0.3, (window.innerHeight - 665) / 1.36)))} digital />
-        </HpScaleContext.Provider>
+        <UnitCard unitId={hero} width={Math.round(Math.max(118, Math.min(210, window.innerWidth * 0.3, (window.innerHeight - 665) / 1.36)))} digital />
       </ArenaCardsContext.Provider>
       <span className="tour-faction"><img src={asset(`cards/crests/${faction}.png`)} alt="" />{factionName(faction)}</span>
     </div>

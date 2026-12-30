@@ -32,6 +32,15 @@ const ITEM_TARGET: Partial<Record<ItemKind, ItemTargeting['kind']>> = {
   courage_horn: 'courage',
   teleport: 'teleport',
   horn: 'horn',
+  frost_vial: 'enemy',
+  fire_flask: 'enemy',
+  weak_scroll: 'enemy',
+  hunter_net: 'enemy',
+  dew: 'ownLiving',
+  fury: 'ownLiving',
+  thorn_rune: 'ownLiving',
+  renewal_rune: 'ownLiving',
+  phoenix_feather: 'ownLiving',
 };
 
 interface Props {

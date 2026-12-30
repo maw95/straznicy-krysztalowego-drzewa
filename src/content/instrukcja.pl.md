@@ -668,11 +668,19 @@ Kropka przy wpisie znaczy, że jeszcze go nie czytałeś. Kronika zapisuje się 
 **Cytaty i rozmowy.** Każda jednostka i każdy artefakt ma swój cytat: pod dużą kartą jednostki i w oknie artefaktu (prawy przycisk myszy). Gdy spotykają się dwaj bohaterowie, na początku bitwy zamieniają po zdaniu, zależnie od tego, kto przed kim stoi. Dymki znikają same i nie blokują klikania.
 
 ## Turniej
-@słowa: turniej, turniej dnia, ekspedycja, roguelike, relikwie, osiem bitew, jedno życie, boss, czarny smok, wybór bohatera, losowa frakcja, ranking dnia, kryształ many, źródło many, zapasowa księga, skrzynia mistrza
+@słowa: turniej, turniej dnia, ekspedycja, roguelike, relikwie, osiem bitew, jedno życie, boss, czarny smok, wybór bohatera, losowa frakcja, ranking dnia, kryształ many, źródło many, zapasowa księga, skrzynia mistrza, serce dębu, pióro wiatru, popiół feniksa
 
 **Turniej** to tryb roguelike z **ośmiu bitew na arenie 6 na 6 pod rząd**. Masz **jedno życie**: przegrana bitwa kończy turniej. Wybierasz **dowolnego bohatera dowolnej frakcji** (wszyscy są dostępni od razu, także Dzielna Kaczka) i przechodzisz kolejne etapy: Brama Lasu, Rozstaje, Zgliszcza, Kamienny Bród, Bagna Cienia, Przełęcz Wilków, Czarna Fosa i Ostatni Tron. Na każdym etapie stajesz przeciw **losowej innej frakcji** niż Twoja (nigdy tej samej dwa razy z rzędu) i jednemu z jej bohaterów, a ostatni etap to **boss**: przywódca wylosowanej frakcji (np. Czarny Smok Hordy albo Złoty Smok Przymierza). Komputer z etapu na etap robi się silniejszy (więcej many, czarów i artefaktów).
 
-Po każdej wygranej wybierasz jedną z trzech **relikwii**, które zostają do końca turnieju: **Kryształ Many** (+1 many), **Źródło Many** (+2), **Zapasowa Księga** (jeden dodatkowy czar), **Skrzynia Mistrza** (jeden dodatkowy artefakt), **Torba Mędrca** (+1 many i czar) i **Rynsztunek Wędrowca** (artefakt i +1 many).
+Po każdej wygranej wybierasz jedną z trzech **relikwii**, które zostają do końca turnieju. Jest ich 20:
+
+- **Magia i ekwipunek:** Kryształ Many (+1 many i +2 Ż), Źródło Many (+2 many), Zapasowa Księga (dwa dodatkowe czary), Skrzynia Mistrza (dwa dodatkowe artefakty), Torba Mędrca (+1 many i czar), Rynsztunek Wędrowca (artefakt i +1 many).
+- **Bohater:** Serce Dębu (+4 Ż), Kieł Lwa (+1 A), Kamień Strażnika (każdy cios o 1 słabszy), Srebrne Zwierciadło (pierwszy cios nic nie robi), Cierniowa Korona (kto zrani bohatera wręcz, traci 2 Ż), Czara Żywej Wody (+1 Ż na początku każdej rundy).
+- **Drużyna:** Sztandar Przysięgi (pomocnicy +1 A), Chleb Wędrowców (pomocnicy +1 Ż), Pióro Wiatru (wszyscy +1 S), Bęben Wojny (pierwszy atak każdej jednostki +2 A).
+- **Przeciw wrogom:** Dzwon Zimy (−2 S w pierwszej aktywacji), Pieczęć Cienia (wrogi bohater zaczyna bez 3 Ż).
+- **Skarb w każdej bitwie:** Popiół Feniksa (Pióro Feniksa), Butla Burz (Błyskawica w Butelce).
+
+Tę samą relikwię możesz mieć dwa razy i wtedy jej premie się sumują. Wyjątkiem są Kamień Strażnika i Srebrne Zwierciadło: te masz najwyżej raz.
 
 **Turniej dnia** to ten sam turniej dla wszystkich graczy danego dnia (ci sami przeciwnicy dla tej samej frakcji i te same oferty). Wynik zalogowanych graczy trafia do **rankingu dnia**.
 

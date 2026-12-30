@@ -987,3 +987,9 @@ Autor: wybrane jednostki, które wyglądały na duże, a zajmowały 1 heks, są 
 - Nowi: Bazyliszek, Utopiec, Topielica, Leszy, Bies, Kikimora, Raróg, Lawowy Ślimak, Światłożerca; motywy las, ogień i dzikie światło. Liczby, zdolności i pomiary: `docs/ZASADY_CYFROWE.md`, „Dzicy neutralni”.
 - Zdolność, która powtarzała jednostkę frakcji, dostała własny wariant (Bazyliszek, Bies, Raróg); autor ocenia je w formularzu.
 - Cel „Boss” nadal losuje tylko Kamiennego Golema, Króla Burzy i Krakena.
+
+## 43. Dziesięć nowych skarbów i dwadzieścia relikwii Turnieju (30.12.2026, zlecenie autora, tylko wersja cyfrowa)
+- Nowe skarby: Fiolka Mrozu, Ognista Fiolka, Zwój Słabości, Sieć Łowcy, Krople Rosy, Eliksir Szału, Dzwon Jedności, Runa Cierni, Runa Odnowy, Pióro Feniksa. Mają znacznik `digital` w `ITEMS`: talia wersji planszowej się nie zmienia (`BOARD_TREASURES`).
+- Leżą wszędzie tam, gdzie dotychczasowe skarby wersji cyfrowej: na mapie, w nagrodach i w talii areny.
+- Turniej ma 20 relikwii zamiast 6. Kryształ Many nie jest już słabszą kopią Źródła Many: daje +1 many i +2 Ż. Zapasowa Księga daje dwa czary, a Skrzynia Mistrza dwa artefakty.
+- Relikwie działają na początku walki (`relicsAtStart` w `battle.ts`), a liczby są w `RELICS` (`expedition.ts`). Pomiary: `docs/ZASADY_CYFROWE.md`, „Nowe skarby i relikwie”.

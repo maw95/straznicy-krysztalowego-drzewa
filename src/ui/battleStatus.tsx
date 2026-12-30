@@ -39,7 +39,8 @@ export function statusList(u: BattleUnit): StatusInfo[] {
   if (s.shieldArmed) out.push({ label: `${itemDef('shield', Boolean(u.digital)).name}: neguje następny atak`, marker: 'shield', buff: true });
   const baseHp = battleStats(u.defId, u.digital, u.scale, u.hpScale, u.arena, u.bonusShare, u.bonusTier).hp;
   if (u.maxHp > baseHp) out.push({ label: `+${u.maxHp - baseHp} maks. Ż do końca bitwy (Eliksir Żywotności)`, marker: 'vitality', buff: true, value: u.maxHp - baseHp !== 4 ? `+${u.maxHp - baseHp}` : undefined });
-  if (s.battleAttackBonus) out.push({ label: `+${s.battleAttackBonus} A do końca bitwy`, marker: 'attack_boost', buff: true, value: `+${s.battleAttackBonus}` });
+  if (s.battleAttackBonus < 0) out.push({ label: `−${-s.battleAttackBonus} A do końca bitwy`, marker: 'cursed', buff: false, value: `−${-s.battleAttackBonus}` });
+  else if (s.battleAttackBonus) out.push({ label: `+${s.battleAttackBonus} A do końca bitwy`, marker: 'attack_boost', buff: true, value: `+${s.battleAttackBonus}` });
   if (s.battleSpeedBonus) out.push({ label: `+${s.battleSpeedBonus} S do końca bitwy`, marker: 'speed_up', buff: true, value: s.battleSpeedBonus !== 3 ? `+${s.battleSpeedBonus}` : undefined });
   // Dwór Wiecznego Szronu: frost builds up and freezes, a frozen unit loses an activation (and cracks with the third level of the Pałac Szronu).
   if (s.stunned) out.push({ label: 'Traci następną aktywację (zamrożony lub ogłuszony)', marker: 'stunned', buff: false });
@@ -61,7 +62,12 @@ export function statusList(u: BattleUnit): StatusInfo[] {
   // Bractwo Przypływu: the pearl shield and the turtle in its shell.
   if (s.pearl) out.push({ label: `Perłowa tarcza: pochłonie ${s.pearl} obrażeń z ciosów`, marker: 'pearl', buff: true, value: `${s.pearl}` });
   if (s.shelled) out.push({ label: 'W skorupie: nie traci Ż do swojej następnej aktywacji', marker: 'shelled', buff: true });
-  if (s.damageReduction) out.push({ label: `−${s.damageReduction} otrzymanych obrażeń`, marker: 'stone_skin', buff: true, value: `−${s.damageReduction}` });
+  // What a treasure or an artifact gives until the end of the battle.
+  if (u.gear?.thorns) out.push({ label: `Ciernie: kto zrani wręcz, traci ${u.gear.thorns} Ż`, marker: 'thorns', buff: true, value: `${u.gear.thorns}` });
+  if (u.gear?.regen) out.push({ label: `Odzyskuje ${u.gear.regen} Ż na początku rundy`, marker: 'renewal', buff: true, value: `+${u.gear.regen}` });
+  if (u.gear?.lastStand) out.push({ label: 'Raz w tej bitwie zostanie z 1 Ż, zamiast polec', marker: 'last_stand', buff: true });
+  if (s.damageReduction < 0) out.push({ label: `+${-s.damageReduction} otrzymanych obrażeń`, marker: 'brittle', buff: false, value: `+${-s.damageReduction}` });
+  else if (s.damageReduction) out.push({ label: `−${s.damageReduction} otrzymanych obrażeń`, marker: 'stone_skin', buff: true, value: `−${s.damageReduction}` });
   return out;
 }
 

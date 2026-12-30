@@ -622,3 +622,24 @@ Komputer na Bardzo trudnym (`COMPUTER_HANDICAP.veryHard` w `types.ts`) **nie ma 
 - Ruch, Brama Wydm i Magiczna Mapa liczą się z wiedzą własnej frakcji (`knowsHex`). Bot planuje na widoku własnej frakcji (`adventureAction`).
 - Dziennik: wpis ma `by` (frakcja w turze albo strony bitwy); rundy, koniec gry, oddanie kryształów i rany Bossa są wspólne. Hot-seat: ekran pokazuje mapę i dziennik gracza w turze (zasłona przekazania między ludźmi już była). Online: serwer wysyła `redactHidden` i odfiltrowuje dziennik.
 - Wydanie planszowe: wspólna mapa bez zmian.
+
+## Nowe skarby i relikwie Turnieju (30.12.2026, punkty 130e i 130f)
+
+Kod: `ITEMS` i `ITEM_EFFECT` w `data.ts`, działanie w `battle.ts`, wybór bota w `ai/battleAi.ts`; relikwie w `expedition.ts`. Testy: `tests/newTreasures.test.ts`, `tests/expedition.test.ts`.
+
+**Skarby.** `npx tsx scripts/sim/skarby.ts [bitwy] [skarby]`: jedna strona dostaje jeden skarb, druga nic; 50% znaczy, że skarb nic nie daje. 80 bitew na skarb, więc wynik ma niepewność około 5–6 punktów.
+
+| Skarb | Wygrane | | Skarb | Wygrane |
+|---|---|---|---|---|
+| Ognista Fiolka | 61% | | Krople Rosy | 54% |
+| Sieć Łowcy | 59% | | Runa Cierni (przy 1 Ż, przed wzmocnieniem) | 50% |
+| Dzwon Jedności, Runa Odnowy, Eliksir Szału, Fiolka Mrozu | 55% | | Pióro Feniksa | 50% |
+| | | | Zwój Słabości | 48% |
+
+Dawne skarby mieszczą się w tym pomiarze między 48% (Klepsydra Czasu) a 71% (Eliksir Odrodzenia). Runa Cierni odbiera po pomiarze 2 Ż zamiast 1.
+
+**Relikwie.** `npx tsx scripts/sim/relikwie.ts [bitwy] [etap] [relikwie]`: bot z jedną relikwią na etapie 5; bez relikwii wygrywa 34–38%. 50–100 bitew na relikwię.
+
+- 50% i więcej: Skrzynia Mistrza 58, Pióro Wiatru 54, Bęben Wojny 53, Srebrne Zwierciadło 50.
+- 45–48%: Serce Dębu, Źródło Many, Dzwon Zimy, Rynsztunek Wędrowca, Pieczęć Cienia, Chleb Wędrowców, Popiół Feniksa.
+- 38–43%: Butla Burz, Sztandar Przysięgi, Kryształ Many, Kamień Strażnika, Torba Mędrca, Czara Żywej Wody, Cierniowa Korona, Kieł Lwa, Zapasowa Księga. Bot słabo korzysta z dodatkowych czarów, bo brakuje mu many; człowiek zyska na nich więcej.

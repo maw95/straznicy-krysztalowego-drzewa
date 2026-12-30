@@ -8,7 +8,7 @@ import type { AttackRoll, BattleState } from '../engine/types';
 import { asset } from './common';
 import { useScales } from './statScale';
 
-export type MarkerName = 'ability_used' | 'rooted' | 'slowed' | 'cursed' | 'attack_up' | 'attack_3' | 'speed_up' | 'shield' | 'vitality' | 'damage_empty' | 'free_mark' | 'frost_chill' | 'mirage' | 'buried' | 'poison' | 'attack_boost'
+export type MarkerName = 'thorns' | 'renewal' | 'last_stand' | 'ability_used' | 'rooted' | 'slowed' | 'cursed' | 'attack_up' | 'attack_3' | 'speed_up' | 'shield' | 'vitality' | 'damage_empty' | 'free_mark' | 'frost_chill' | 'mirage' | 'buried' | 'poison' | 'attack_boost'
   | 'burning' | 'taunted' | 'stunned' | 'brittle' | 'cold_light' | 'veiled' | 'dug_in' | 'snared' | 'riddled' | 'blinded' | 'dormant' | 'winged' | 'pearl' | 'shelled' | 'stone_skin';
 
 export function Marker({ name, size = 22, title }: { name: MarkerName; size?: number; title?: string }) {

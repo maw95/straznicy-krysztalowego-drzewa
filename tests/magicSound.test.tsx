@@ -67,6 +67,16 @@ describe('sounds of spells and treasures in battle', () => {
     ['hourglass', 'magic_cast', { targetId: 'silverFox' }],
     ['courage_horn', 'item_horn', { targetIds: ['ancientBear'] }],
     ['horn', 'item_horn', { targetId: 'silverFox', hornMode: 'extra' }],
+    ['frost_vial', 'magic_cast', { targetId: 'werewolfLord' }],
+    ['fire_flask', 'magic_attack', { targetId: 'werewolfLord' }],
+    ['weak_scroll', 'magic_cast', { targetId: 'werewolfLord' }],
+    ['hunter_net', 'magic_cast', { targetId: 'werewolfLord' }],
+    ['dew', 'magic_heal', { targetId: 'silverFox' }],
+    ['fury', 'item_potion', { targetId: 'silverFox' }],
+    ['unity_bell', 'item_horn', {}],
+    ['thorn_rune', 'magic_stone', { targetId: 'silverFox' }],
+    ['renewal_rune', 'magic_heal', { targetId: 'silverFox' }],
+    ['phoenix_feather', 'magic_heal', { targetId: 'silverFox' }],
   ];
   it.each(items)('treasure %s: %s', (kind, sound, args) => {
     const s = battle();

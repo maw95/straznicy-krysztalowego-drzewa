@@ -984,6 +984,16 @@ export type ItemKind =
   | 'lightning'
   | 'hourglass'
   | 'courage_horn'
+  | 'frost_vial'
+  | 'fire_flask'
+  | 'weak_scroll'
+  | 'hunter_net'
+  | 'dew'
+  | 'fury'
+  | 'unity_bell'
+  | 'thorn_rune'
+  | 'renewal_rune'
+  | 'phoenix_feather'
   | 'teleport'
   | 'stone';
 
@@ -993,6 +1003,8 @@ export interface ItemDef {
   text: string;
   /** Where the item may be used. */
   usableIn: Array<'map' | 'battle'>;
+  /** Only in the digital ruleset: the box of the board edition has no such card. */
+  digital?: true;
 }
 
 /**
@@ -1021,6 +1033,23 @@ export const ITEM_EFFECT = {
   courageAttack: 2,
   /** Magiczna Mapa: hidden hexes revealed. */
   mapReveal: 3,
+  /** Fiolka Mrozu: Szybkość an enemy loses in its next activation. */
+  frostSlow: 3,
+  /** Ognista Fiolka: damage to the enemy hit and to every enemy next to it. */
+  fireDamage: 2,
+  fireSplash: 1,
+  /** Zwój Słabości: Atak an enemy loses until the end of the battle. */
+  weakness: 1,
+  /** Krople Rosy: Życie restored besides the bad states taken off. */
+  dewHeal: 3,
+  /** Eliksir Szału: Atak gained, and how much harder every blow hits the unit, until the end of the battle. */
+  furyAttack: 3,
+  furyFrail: 1,
+  /** Dzwon Jedności: Atak of every own unit at its next attack. */
+  bellAttack: 1,
+  /** Runa Cierni: Życie a melee attacker loses. Runa Odnowy: Życie regained at the start of every round. */
+  thorns: 2,
+  renewal: 1,
 };
 
 const E = ITEM_EFFECT;
@@ -1041,6 +1070,16 @@ export const ITEMS: Record<ItemKind, ItemDef> = {
   courage_horn: { kind: 'courage_horn', name: 'Róg Odwagi', text: `+${E.courageAttack} A do następnego ataku jednostki i jednego sąsiedniego sojusznika.`, usableIn: ['battle'] },
   teleport: { kind: 'teleport', name: 'Zwój Teleportacji', text: 'Teleport na wolne pole sąsiadujące z sojusznikiem.', usableIn: ['battle'] },
   stone: { kind: 'stone', name: 'Kamień Ochrony', text: `−${E.stoneReduction} otrzymanych obrażeń z każdego ataku do końca bitwy.`, usableIn: ['battle'] },
+  frost_vial: { kind: 'frost_vial', name: 'Fiolka Mrozu', text: `Wróg ma −${E.frostSlow} S w następnej aktywacji.`, usableIn: ['battle'], digital: true },
+  fire_flask: { kind: 'fire_flask', name: 'Ognista Fiolka', text: `${E.fireDamage} obrażenia wrogowi i ${E.fireSplash} obrażenie każdemu wrogowi obok niego.`, usableIn: ['battle'], digital: true },
+  weak_scroll: { kind: 'weak_scroll', name: 'Zwój Słabości', text: `Wróg ma −${E.weakness} A do końca bitwy.`, usableIn: ['battle'], digital: true },
+  hunter_net: { kind: 'hunter_net', name: 'Sieć Łowcy', text: 'Wróg nie rusza się w następnej aktywacji. Może atakować.', usableIn: ['battle'], digital: true },
+  dew: { kind: 'dew', name: 'Krople Rosy', text: `Zdejmuje z jednostki truciznę, ogień, klątwę, szron, ogłuszenie i spowolnienie oraz przywraca do ${E.dewHeal} Ż.`, usableIn: ['battle'], digital: true },
+  fury: { kind: 'fury', name: 'Eliksir Szału', text: `+${E.furyAttack} A jednej jednostce do końca bitwy, ale każdy cios rani ją o ${E.furyFrail} mocniej.`, usableIn: ['battle'], digital: true },
+  unity_bell: { kind: 'unity_bell', name: 'Dzwon Jedności', text: `+${E.bellAttack} A każdej własnej jednostce do jej następnego ataku.`, usableIn: ['battle'], digital: true },
+  thorn_rune: { kind: 'thorn_rune', name: 'Runa Cierni', text: `Kto zrani jednostkę wręcz, traci ${E.thorns} Ż. Do końca bitwy.`, usableIn: ['battle'], digital: true },
+  renewal_rune: { kind: 'renewal_rune', name: 'Runa Odnowy', text: `Jednostka odzyskuje ${E.renewal} Ż na początku każdej rundy.`, usableIn: ['battle'], digital: true },
+  phoenix_feather: { kind: 'phoenix_feather', name: 'Pióro Feniksa', text: 'Raz w tej bitwie jednostka zostaje z 1 Ż, zamiast polec.', usableIn: ['battle'], digital: true },
 };
 
 /**
@@ -1061,14 +1100,17 @@ export const DIGITAL_ABILITY_TEXTS: Record<string, string> = {
 };
 export const abilityTextFor = (defId: string, digital: boolean | undefined): string => (digital ? DIGITAL_ABILITY_TEXTS[defId] : undefined) ?? UNITS[defId].abilityText;
 
-export const NON_RESURRECTION_ITEMS: ItemKind[] = (Object.keys(ITEMS) as ItemKind[]).filter((k) => k !== 'resurrection');
+/** Every treasure but the Eliksir Odrodzenia, one card of each: the board edition's box, and the digital ruleset's (with the cards only it has). */
+export const BOARD_TREASURES: ItemKind[] = (Object.keys(ITEMS) as ItemKind[]).filter((k) => k !== 'resurrection' && !ITEMS[k].digital);
+export const DIGITAL_TREASURES: ItemKind[] = (Object.keys(ITEMS) as ItemKind[]).filter((k) => k !== 'resurrection');
+export const otherTreasures = (digital: boolean): ItemKind[] => (digital ? DIGITAL_TREASURES : BOARD_TREASURES);
 
 /** Arena: Eliksiry Odrodzenia in the shared draft deck (the user's choice: 2, not the box's 6). */
 export const ARENA_RESURRECTIONS = 2;
 /** Arena draft deck: every treasure that works in battle once (so no Magiczna Mapa), plus the Eliksiry. */
-export const ARENA_DECK: ItemKind[] = [
+export const arenaDeck = (digital: boolean): ItemKind[] => [
   ...Array<ItemKind>(ARENA_RESURRECTIONS).fill('resurrection'),
-  ...NON_RESURRECTION_ITEMS.filter((k) => ITEMS[k].usableIn.includes('battle')),
+  ...otherTreasures(digital).filter((k) => ITEMS[k].usableIn.includes('battle')),
 ];
 /** Arena: treasures each side drafts, and cards shown per pick. */
 export const ARENA_PICKS = 2;

@@ -18,8 +18,8 @@ import {
   MAP_SIZE_ORDER,
   SHAPE_ROUND_FACTOR,
   REALM_ROUNDS,
-  NON_RESURRECTION_ITEMS,
-  ARENA_DECK,
+  otherTreasures,
+  arenaDeck,
   ARENA_OFFER,
   ARENA_PICKS,
   ARENA_RULES,
@@ -168,6 +168,23 @@ function checkSides(setup: SetupOptions, rules: SetupOptions['rules']) {
   }
 }
 
+/** How many treasures only the digital ruleset has. */
+const DIGITAL_ONLY = otherTreasures(true).length - otherTreasures(false).length;
+
+/**
+ * A shuffle of a deck that holds the treasures of the digital ruleset as well. They are drawn from a stream of their own, and the game's stream
+ * moves on exactly as with the board edition's deck: so the map of a seed (campaigns, trainings, scenarios) does not depend on how many treasures there are.
+ */
+function shuffleDeck<T>(rng: Rng, deck: readonly T[], extra: number): T[] {
+  if (!extra) return rng.shuffle(deck);
+  const own = new Rng(rng.state ^ 0x3c6ef372);
+  for (let i = deck.length - extra; i > 1; i--) rng.next();
+  return own.shuffle(deck);
+}
+
+const shuffledTreasures = (rng: Rng, digital: boolean, keep: (k: ItemKind) => boolean = () => true): ItemKind[] =>
+  shuffleDeck(rng, otherTreasures(digital).filter(keep), digital ? DIGITAL_ONLY : 0);
+
 export function createGame(setup: SetupOptions): GameState {
   const tuned = digitalRules(setup);
   // Hero growth (the Expedition level and higher) plays with the larger numbers; an explicit `statScale` (tests, simulations) wins.
@@ -182,7 +199,7 @@ export function createGame(setup: SetupOptions): GameState {
   // A player's own map that places the treasures itself has exactly that many (as far as the box goes).
   const placed = planned(setup, 'treasure').length;
   const elixirs = placed ? Math.min(placed, variant.resurrections) : variant.resurrections;
-  const others = rng.shuffle(NON_RESURRECTION_ITEMS).slice(0, placed ? placed - elixirs : variant.otherTreasures);
+  const others = shuffledTreasures(rng, isDigital(rules)).slice(0, placed ? placed - elixirs : variant.otherTreasures);
   const pool: ItemKind[] = rules.treasures
     ? rng.shuffle([...Array(elixirs).fill('resurrection'), ...others])
     : Array(placed ? Math.min(placed, variant.onlyResurrections) : variant.onlyResurrections).fill('resurrection');
@@ -190,7 +207,7 @@ export function createGame(setup: SetupOptions): GameState {
   const starts = rules.treasures ? setup.customMap?.start : undefined;
   const named = new Set<string>([...planned(setup, 'treasure').map((k) => propsAt(setup, k)?.item), ...Object.values(starts ?? {}).flatMap((s) => s?.items ?? [])].filter((k) => k && k !== 'random' && k !== 'resurrection') as string[]);
   if (rules.treasures && named.size) {
-    const spare = rng.shuffle(NON_RESURRECTION_ITEMS.filter((k) => !named.has(k) && !others.includes(k)));
+    const spare = shuffledTreasures(rng, isDigital(rules), (k) => !named.has(k) && !others.includes(k));
     const other = new Map(others.filter((k) => named.has(k)).map((k) => [k, spare.pop() ?? k]));
     for (const list of [pool, others]) list.forEach((k, i) => (list[i] = other.get(k) ?? k));
   }
@@ -332,7 +349,7 @@ export function createGame(setup: SetupOptions): GameState {
 function dealStartTreasures(state: GameState, rng: Rng, faction: TeamId, start: { resurrections: number; others: number; random?: number } | undefined, dealt: Set<ItemKind>, onMap: ItemKind[]) {
   if (!start || !state.rules.treasures) return;
   const kinds: ItemKind[] = Array(start.resurrections).fill('resurrection');
-  const rest = () => rng.shuffle(NON_RESURRECTION_ITEMS.filter((k) => !dealt.has(k)));
+  const rest = () => shuffledTreasures(rng, isDigital(state.rules), (k) => !dealt.has(k));
   for (const k of rest().slice(0, start.others)) (kinds.push(k), dealt.add(k));
   for (let i = 0; i < (start.random ?? 0); i++) {
     // A random card of what is left in the box: Eliksiry Odrodzenia and one of each other treasure.
@@ -366,7 +383,7 @@ function startArena(state: GameState) {
   const extra = (['dawn', 'horde'] as TeamId[]).flatMap((f) => Array<TeamId>(ARENA_RULES.extraPicks[raceOf(state, f)] + (computerFaction(state, f) ? state.rules.computerDraft?.picks ?? 0 : 0)).fill(f));
   // ARENA_PICKS each, snaking: A, B, B, A, A, B, …
   const picks = Array.from({ length: ARENA_PICKS }, (_, i) => (i % 2 ? [second, first] : [first, second])).flat();
-  state.draft = { deck: [...ARENA_DECK], order: [...picks, ...extra], offer: [] };
+  state.draft = { deck: arenaDeck(isDigital(state.rules)), order: [...picks, ...extra], offer: [] };
   log(state, 'battle', `Arena: ${UNITS[hero('dawn').id].name} kontra ${UNITS[hero('horde').id].name}. Pierwsza wybiera ${FACTION_NAMES[raceOf(state, first)]}.`);
   startBattle(state, { kind: 'heroes', attackerHero: hero(first).id, defenderHero: hero(second).id, mapHex: hero(first).pos, from: hero(first).pos });
   const b = state.battle!;
@@ -382,7 +399,10 @@ function startArena(state: GameState) {
     for (const f of ['dawn', 'horde'] as TeamId[]) {
       if (hc && computerFaction(state, f)) hero(f).manaBonus = hc.mana;
       // Expedition: the relics of the person's hero.
-      else if (state.rules.arenaBoost && !computerFaction(state, f)) hero(f).manaBonus = (hero(f).manaBonus ?? 0) + state.rules.arenaBoost.mana;
+      else if (state.rules.arenaBoost && !computerFaction(state, f)) {
+        hero(f).manaBonus = (hero(f).manaBonus ?? 0) + state.rules.arenaBoost.mana;
+        for (const kind of state.rules.arenaBoost.items ?? []) giveItem(state, newItem(state, kind), f, hero(f).id);
+      }
     }
     state.draft!.gear = { order: [first, second], offer: arenaGearOffer(state, first) };
     b.stage = 'gear';
@@ -440,7 +460,7 @@ function pickSpells(state: GameState, faction: TeamId, spells: SpellId[]) {
 function dealOffer(state: GameState) {
   const d = state.draft!;
   const rng = new Rng(state.rng);
-  d.offer = [...new Set(rng.shuffle(d.deck))].slice(0, ARENA_OFFER + ARENA_RULES.extraOffer[raceOf(state, d.order[0])] + (computerFaction(state, d.order[0]) ? state.rules.computerDraft?.offer ?? 0 : 0));
+  d.offer = [...new Set(shuffleDeck(rng, d.deck, isDigital(state.rules) ? DIGITAL_ONLY : 0))].slice(0, ARENA_OFFER + ARENA_RULES.extraOffer[raceOf(state, d.order[0])] + (computerFaction(state, d.order[0]) ? state.rules.computerDraft?.offer ?? 0 : 0));
   state.rng = rng.state;
 }
 
@@ -1625,7 +1645,7 @@ function battleReport(state: GameState, b: BattleState): BattleReport {
 function guardianHoard(state: GameState, heroId: string) {
   if (!state.rules.treasures) return;
   const used = new Set(simItems(state).map((i) => i.kind));
-  const left = NON_RESURRECTION_ITEMS.filter((k) => !used.has(k) && ITEMS[k].usableIn.includes('battle'));
+  const left = otherTreasures(isDigital(state.rules)).filter((k) => !used.has(k) && ITEMS[k].usableIn.includes('battle'));
   if (!left.length) return;
   const rng = new Rng(state.rng);
   const hero = state.heroes[heroId];
@@ -1651,7 +1671,7 @@ function guardianHoard(state: GameState, heroId: string) {
 export function findTreasure(state: GameState, hero: HeroState): boolean {
   if (!state.rules.treasures) return false;
   const used = new Set(simItems(state).map((i) => i.kind));
-  const left = NON_RESURRECTION_ITEMS.filter((k) => !used.has(k) && ITEMS[k].usableIn.includes('battle'));
+  const left = otherTreasures(isDigital(state.rules)).filter((k) => !used.has(k) && ITEMS[k].usableIn.includes('battle'));
   if (!left.length) return false;
   const rng = new Rng(state.rng);
   const kind = rng.pick(left);

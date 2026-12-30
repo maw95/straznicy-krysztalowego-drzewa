@@ -1,6 +1,6 @@
 // Arena: one 3-on-3 battle, supports chosen and two treasures drafted per side from a shared deck.
 import { describe, expect, it } from 'vitest';
-import { ARENA_DECK, FACTION_HEROES, ITEMS, type FactionId, type TeamId } from '../src/engine/data';
+import { arenaDeck, FACTION_HEROES, ITEMS, type FactionId, type TeamId } from '../src/engine/data';
 import { seatTable } from '../src/engine/teams';
 import { chooseAction } from '../src/engine/ai';
 import { applyAction, createGame, currentActor } from '../src/engine/game';
@@ -34,9 +34,9 @@ describe('arena', () => {
   });
 
   it('drafts from a shared deck: two Eliksiry, no Magiczna Mapa, picks A, B, B, A', () => {
-    expect(ARENA_DECK.filter((k) => k === 'resurrection')).toHaveLength(2);
-    expect(ARENA_DECK).not.toContain('map');
-    expect(ARENA_DECK.every((k) => ITEMS[k].usableIn.includes('battle'))).toBe(true);
+    expect(arenaDeck(false).filter((k) => k === 'resurrection')).toHaveLength(2);
+    expect(arenaDeck(false)).not.toContain('map');
+    expect(arenaDeck(false).every((k) => ITEMS[k].usableIn.includes('battle'))).toBe(true);
     let s = toDraft(3);
     expect(s.battle!.stage).toBe('draft');
     const first = s.battle!.attacker as 'dawn' | 'horde';
@@ -65,7 +65,7 @@ describe('arena', () => {
     const s = toDraft(4);
     const d = s.draft!;
     const other = d.order[0] === 'dawn' ? 'horde' : 'dawn';
-    const missing = ARENA_DECK.find((k) => !d.offer.includes(k))!;
+    const missing = arenaDeck(false).find((k) => !d.offer.includes(k))!;
     expect(() => applyAction(s, { type: 'draftPick', faction: d.order[0], kind: missing })).toThrow();
     expect(() => applyAction(s, { type: 'draftPick', faction: other, kind: d.offer[0] })).toThrow();
     expect(currentActor(s)).toMatchObject({ kind: 'bot', faction: d.order[0] });

@@ -4,13 +4,16 @@
 // engine plays it as any other (the relics are `rules.arenaBoost`, the computer's growth is `rules.arenaHandicap`). The run itself (which relics, how far) is
 // kept by the screen (src/ui/expeditionRun.ts); the same seed always gives the same opponents and the same offers, which is what the daily run relies on.
 
-import { FACTION_HEROES, raceOfHero, SECRET_HEROES, type FactionId, type TeamId } from './data';
+import { FACTION_HEROES, raceOfHero, SECRET_HEROES, type FactionId, type ItemKind, type TeamId } from './data';
 import { PLAYABLE_IDS } from './factions';
 import { Rng } from './rng';
 import { seatTable } from './teams';
 import { arenaSetup, type ArenaHandicap, type SetupOptions } from './types';
 
-/** What the person's side gets on top in the 6 on 6 arena (the mirror of `ArenaHandicap`, which the computer's side gets at the high difficulties). */
+/**
+ * What the person's side gets on top in the 6 on 6 arena (the first three mirror `ArenaHandicap`, which the computer's side gets at the high difficulties).
+ * Życie and Atak are the numbers of the cards, which the arena plays with. The units get theirs in `relicsAtStart` (battle.ts).
+ */
 export interface ArenaBoost {
   /** More mana for the hero. */
   mana: number;
@@ -18,6 +21,26 @@ export interface ArenaBoost {
   spells: number;
   /** More artifacts for the hero (of other slots than the ones worn). */
   gear: number;
+  heroHp?: number;
+  heroAttack?: number;
+  /** Every blow on the hero is this much weaker. */
+  heroArmor?: number;
+  /** The first blow on the hero does nothing. */
+  heroShield?: number;
+  /** Życie a melee attacker of the hero loses, and Życie the hero regains at the start of every round. */
+  heroThorns?: number;
+  heroRegen?: number;
+  supportHp?: number;
+  supportAttack?: number;
+  /** Szybkość of every unit. */
+  speed?: number;
+  /** Atak of every unit at its first attack. */
+  firstAttack?: number;
+  /** The enemy: Szybkość every unit lacks in its first activation, and Życie its hero has lost before the battle. */
+  foeSlow?: number;
+  foeHeroHp?: number;
+  /** Treasures the side holds in every battle. */
+  items?: ItemKind[];
 }
 
 export const NO_BOOST: ArenaBoost = { mana: 0, spells: 0, gear: 0 };
@@ -27,29 +50,42 @@ export interface Relic {
   name: string;
   text: string;
   boost: Partial<ArenaBoost>;
+  /** A second one would add nothing, so it is not offered again. */
+  once?: true;
 }
 
 export const RELICS: Relic[] = [
-  { id: 'manaCrystal', name: 'Kryształ Many', text: 'Bohater ma o 1 punkt many więcej.', boost: { mana: 1 } },
+  { id: 'manaCrystal', name: 'Kryształ Many', text: 'Bohater ma o 1 punkt many i 2 Ż więcej.', boost: { mana: 1, heroHp: 2 } },
   { id: 'manaSpring', name: 'Źródło Many', text: 'Bohater ma o 2 punkty many więcej.', boost: { mana: 2 } },
-  { id: 'spareBook', name: 'Zapasowa Księga', text: 'Bohater zna jeden dodatkowy czar.', boost: { spells: 1 } },
-  { id: 'masterChest', name: 'Skrzynia Mistrza', text: 'Bohater zakłada jeden dodatkowy artefakt.', boost: { gear: 1 } },
+  { id: 'spareBook', name: 'Zapasowa Księga', text: 'Bohater zna dwa dodatkowe czary.', boost: { spells: 2 } },
+  { id: 'masterChest', name: 'Skrzynia Mistrza', text: 'Bohater zakłada dwa dodatkowe artefakty.', boost: { gear: 2 } },
   { id: 'sageSatchel', name: 'Torba Mędrca', text: 'Bohater ma o 1 punkt many więcej i zna jeden dodatkowy czar.', boost: { mana: 1, spells: 1 } },
   { id: 'wanderersKit', name: 'Rynsztunek Wędrowca', text: 'Jeden dodatkowy artefakt i o 1 punkt many więcej.', boost: { gear: 1, mana: 1 } },
+  { id: 'oakHeart', name: 'Serce Dębu', text: 'Bohater ma o 4 Ż więcej.', boost: { heroHp: 4 } },
+  { id: 'lionFang', name: 'Kieł Lwa', text: 'Bohater ma o 1 A więcej.', boost: { heroAttack: 1 } },
+  { id: 'wardStone', name: 'Kamień Strażnika', text: 'Każdy cios zadaje bohaterowi o 1 obrażenie mniej.', boost: { heroArmor: 1 }, once: true },
+  { id: 'silverMirror', name: 'Srebrne Zwierciadło', text: 'Pierwszy cios wymierzony w bohatera nic mu nie robi.', boost: { heroShield: 1 }, once: true },
+  { id: 'thornCrown', name: 'Cierniowa Korona', text: 'Kto zrani bohatera wręcz, traci 2 Ż.', boost: { heroThorns: 2 } },
+  { id: 'livingSpring', name: 'Czara Żywej Wody', text: 'Bohater odzyskuje 1 Ż na początku każdej rundy.', boost: { heroRegen: 1 } },
+  { id: 'oathBanner', name: 'Sztandar Przysięgi', text: 'Pomocnicy mają o 1 A więcej.', boost: { supportAttack: 1 } },
+  { id: 'roadBread', name: 'Chleb Wędrowców', text: 'Pomocnicy mają o 1 Ż więcej.', boost: { supportHp: 1 } },
+  { id: 'windFeather', name: 'Pióro Wiatru', text: 'Wszystkie Twoje jednostki mają o 1 S więcej.', boost: { speed: 1 } },
+  { id: 'warDrum', name: 'Bęben Wojny', text: 'Pierwszy atak każdej Twojej jednostki ma o 2 A więcej.', boost: { firstAttack: 2 } },
+  { id: 'winterBell', name: 'Dzwon Zimy', text: 'Wrogowie mają o 2 S mniej w swojej pierwszej aktywacji.', boost: { foeSlow: 2 } },
+  { id: 'shadowSeal', name: 'Pieczęć Cienia', text: 'Wrogi bohater zaczyna bitwę bez 3 Ż.', boost: { foeHeroHp: 3 } },
+  { id: 'phoenixAsh', name: 'Popiół Feniksa', text: 'W każdej bitwie masz Pióro Feniksa.', boost: { items: ['phoenix_feather'] } },
+  { id: 'stormFlask', name: 'Butla Burz', text: 'W każdej bitwie masz Błyskawicę w Butelce.', boost: { items: ['lightning'] } },
 ];
 
 export const RELIC_BY_ID: Record<string, Relic> = Object.fromEntries(RELICS.map((r) => [r.id, r]));
 
 /** The boosts of all the relics held, added up. */
 export function boostOf(relics: string[]): ArenaBoost {
-  const sum = { ...NO_BOOST };
+  const sum: ArenaBoost = { ...NO_BOOST };
   for (const id of relics) {
-    const b = RELIC_BY_ID[id]?.boost;
-    if (b) {
-      sum.mana += b.mana ?? 0;
-      sum.spells += b.spells ?? 0;
-      sum.gear += b.gear ?? 0;
-    }
+    const { items, ...numbers } = RELIC_BY_ID[id]?.boost ?? {};
+    for (const [k, n] of Object.entries(numbers) as Array<[Exclude<keyof ArenaBoost, 'items'>, number]>) sum[k] = (sum[k] ?? 0) + n;
+    if (items) sum.items = [...(sum.items ?? []), ...items];
   }
   return sum;
 }
@@ -128,11 +164,11 @@ export function opponentOf(run: Run, stage: number): Foe {
   return { faction, hero: heroes[new Rng(run.seed * 31 + stage).int(heroes.length)] };
 }
 
-/** Three different relics to choose from after a stage (not the ones that would only repeat a held one more than twice). */
+/** Three different relics to choose from after a stage: at most two of the same, and one of those a second would add nothing to. */
 export function relicOffer(run: Run, stage: number): Relic[] {
   const rng = new Rng(run.seed * 17 + stage * 101 + 7);
   const held = (id: string) => run.relics.filter((r) => r === id).length;
-  const pool = RELICS.filter((r) => held(r.id) < 2);
+  const pool = RELICS.filter((r) => held(r.id) < (r.once ? 1 : 2));
   return rng.shuffle(pool).slice(0, 3);
 }
 
@@ -157,7 +193,7 @@ export function expeditionSetup(run: Run, name = 'Gracz'): SetupOptions {
       // The Expedition belongs to the digital edition: the wide arena, sprites and digital unit numbers, as in the menu's Arena.
       ruleset: 'digital',
       arenaHandicap: stage.handicap,
-      ...(boost.mana || boost.spells || boost.gear ? { arenaBoost: boost } : {}),
+      ...(run.relics.length ? { arenaBoost: boost } : {}),
     },
     expedition: { stage: stage.index, seed: run.seed, relics: run.relics, ...(run.daily ? { daily: run.daily } : {}) },
   };

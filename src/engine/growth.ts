@@ -3,7 +3,7 @@
 // level presets of the family mode switch it on), so games without it are untouched.
 
 import { raceOf } from './teams';
-import { ABILITY_TIERS, FACTION_NAMES, itemDef, MILESTONE_TIER, NON_RESURRECTION_ITEMS, UNITS, type FactionId, type ItemKind } from './data';
+import { ABILITY_TIERS, FACTION_NAMES, itemDef, MILESTONE_TIER, otherTreasures, UNITS, type FactionId, type ItemKind } from './data';
 import { activeHero, grantTreasure, scoutAround } from './game';
 import { scaleOf } from './battle';
 import { log } from './log';
@@ -223,7 +223,7 @@ function grantFortune(state: GameState, hero: HeroState): void {
   // A simultaneous round counts only the items its group may see (simul.ts); without one these are all of them.
   const items = simItems(state);
   const used = new Set(items.map((i) => i.kind));
-  const left = NON_RESURRECTION_ITEMS.filter((k) => !used.has(k));
+  const left = otherTreasures(isDigital(state.rules)).filter((k) => !used.has(k));
   if (!left.length) return;
   const rng = new Rng((state.setup.seed ^ 0x51ed270b ^ items.length) | 0);
   const kind = rng.pick(left);
