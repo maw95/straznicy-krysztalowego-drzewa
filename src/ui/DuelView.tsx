@@ -9,6 +9,7 @@ import { abilityArt, asset, Frame, HpBar, Ribbon, teamFaction, GameButton } from
 import { DamageDrop, DieFace, LastAttack, Marker, StatIcon } from './markers';
 import { UnitCard } from './UnitCard';
 import { itemArt } from './statScale';
+import { viewWidth } from './uiScale';
 
 /** Treasures that make sense with only two units on the field, and who they target. */
 const DUEL_ITEMS: Partial<Record<ItemKind, 'self' | 'enemy' | 'none'>> = {
@@ -100,7 +101,7 @@ export function DuelView({ state, canAct, onAction, footer }: Props) {
     return (
       <div key={u.id} style={{ position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, opacity: u.alive ? 1 : 0.4, transition: 'opacity 0.4s' }}>
         <div className={isActive ? 'active-token' : undefined} style={{ borderRadius: 14, boxShadow: isActive ? '0 0 0 3px #9EE4FF, 0 0 24px 6px rgba(158,228,255,0.55)' : 'none', transition: 'box-shadow 0.3s' }}>
-          <UnitCard unitId={u.defId} duel={Boolean(u.ability)} width={Math.min(230, (window.innerWidth - 90) / 2)} hp={u.hp} attack={UNITS[u.defId].attack + u.status.battleAttackBonus} speed={unitSpeed(u)} digital={isDigital(state.rules)} />
+          <UnitCard unitId={u.defId} duel={Boolean(u.ability)} width={Math.min(230, (viewWidth() - 90) / 2)} hp={u.hp} attack={UNITS[u.defId].attack + u.status.battleAttackBonus} speed={unitSpeed(u)} digital={isDigital(state.rules)} />
         </div>
         <div style={{ width: '90%' }}>
           <HpBar hp={u.hp} max={u.maxHp} />
@@ -136,7 +137,7 @@ export function DuelView({ state, canAct, onAction, footer }: Props) {
   return (
     <div className="overlay" style={{ zIndex: 40 }}>
       <div className="modal-body">
-        <Frame crest style={{ width: 'min(620px, 96vw)' }} innerStyle={{ padding: '18px 16px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}>
+        <Frame crest style={{ width: 'min(620px, calc(96 * var(--vw)))' }} innerStyle={{ padding: '18px 16px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}>
           <Ribbon side={teamFaction(state, units[0].side)} style={{ width: 'min(420px, 90%)' }}>{`Pojedynek · runda ${b.round}`}</Ribbon>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             {fighter(units[0])}

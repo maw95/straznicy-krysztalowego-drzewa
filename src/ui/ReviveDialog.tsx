@@ -6,6 +6,7 @@ import { Frame } from './common';
 import { hoverCard } from './hover';
 import { CloseSeal, useEscapeClose } from './TreasureButton';
 import { CARD_H, UnitCard } from './UnitCard';
+import { viewHeight, viewWidth } from './uiScale';
 
 export interface ReviveChoice {
   /** What the choice stands for: the battle unit in a battle, the unit id on the map. */
@@ -21,8 +22,8 @@ const MIN_CARD = 130;
 /** Cards as large as the screen allows: up to four in a row and the whole card visible above the button. */
 function cardWidth(count: number): number {
   const columns = Math.max(1, Math.min(count, 4));
-  const byWidth = (Math.min(window.innerWidth, 1200) - 90 - (columns - 1) * 18) / columns;
-  const byHeight = ((window.innerHeight - 190) * 300) / CARD_H;
+  const byWidth = (Math.min(viewWidth(), 1200) - 90 - (columns - 1) * 18) / columns;
+  const byHeight = ((viewHeight() - 190) * 300) / CARD_H;
   return Math.round(Math.max(MIN_CARD, Math.min(MAX_CARD, byWidth, byHeight)));
 }
 

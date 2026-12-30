@@ -2,6 +2,7 @@
 // counts as a click), and the view kept past the round track in the top left corner (padX, padY).
 
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
+import { uiScale } from './uiScale';
 
 /** The widest a hex gets when zoomed in (px). */
 export const MAX_HEX_W = 150;
@@ -76,7 +77,7 @@ export function useMapZoom(
     const wheel = (e: WheelEvent) => {
       e.preventDefault();
       const rect = el.getBoundingClientRect();
-      zoomRef.current(wRef.current * (e.deltaY < 0 ? 1.15 : 1 / 1.15), { x: e.clientX - rect.left, y: e.clientY - rect.top });
+      zoomRef.current(wRef.current * (e.deltaY < 0 ? 1.15 : 1 / 1.15), { x: (e.clientX - rect.left) / uiScale(), y: (e.clientY - rect.top) / uiScale() });
     };
     let drag: { x: number; y: number; sl: number; st: number; moved: boolean } | null = null;
     const down = (e: MouseEvent) => {
@@ -90,8 +91,8 @@ export function useMapZoom(
       const dy = e.clientY - drag.y;
       if (!drag.moved && Math.hypot(dx, dy) < 6) return;
       drag.moved = true;
-      el.scrollLeft = drag.sl - dx;
-      el.scrollTop = drag.st - dy;
+      el.scrollLeft = drag.sl - dx / uiScale();
+      el.scrollTop = drag.st - dy / uiScale();
     };
     const up = () => {
       if (drag?.moved) dragged.current = true;

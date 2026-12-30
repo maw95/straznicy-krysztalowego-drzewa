@@ -9,6 +9,7 @@ import { isDigital, type GameState } from '../engine/types';
 import { asset, Frame, Portrait, Ribbon, sideRing, teamFaction } from './common';
 import { ARTIFACT_BY_ID, RARITY_NAMES } from '../engine/sites';
 import { ARENA_SPELL_PICKS, ARENA_SPELL_POOL, SPELLS, type SpellId, spellIconId } from '../engine/magic';
+import { viewWidth } from './uiScale';
 
 import { ArtifactMedal, SLOT_NAMES } from './growthUi';
 import { TreasureCard } from './TreasureCard';
@@ -38,7 +39,7 @@ export function ArenaPrep({ state }: { state: GameState }) {
       <div className="arena-prep-row">
         {(['dawn', 'horde'] as TeamId[]).map((f, i) => (
           <div key={f} className="arena-prep-side" style={{ order: i * 2 }}>
-            <UnitCard unitId={heroOf(state, f)} width={Math.min(260, window.innerWidth / 3.4)} digital={isDigital(state.rules)} />
+            <UnitCard unitId={heroOf(state, f)} width={Math.min(260, viewWidth() / 3.4)} digital={isDigital(state.rules)} />
             <div className="arena-prep-supports" aria-label={`Pomocnicy: ${FACTION_NAMES[raceOf(state, f)]}`}>
               {b
                 ? Object.values(b.units)
@@ -69,12 +70,12 @@ export function DraftDialog({ state, faction, covered, onReveal, onPick }: { sta
   const [chosen, setChosen] = useState<ItemKind | null>(null);
   const mine = state.factions[faction].inventory.map((id) => state.items[id].kind);
   const pickNo = mine.length + 1;
-  const width = Math.min(d.offer.length > 3 ? 200 : 230, (window.innerWidth - 120) / d.offer.length);
+  const width = Math.min(d.offer.length > 3 ? 200 : 230, (viewWidth() - 120) / d.offer.length);
   if (covered) {
     return (
       <div>
-        <Frame crest style={{ width: 'min(560px, 94vw)' }} innerStyle={{ padding: 26, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16, textAlign: 'center' }}>
-          <Ribbon side={teamFaction(state, faction)} style={{ width: 'min(420px, 90vw)' }}>Kolej: {FACTION_NAMES[raceOf(state, faction)]}</Ribbon>
+        <Frame crest style={{ width: 'min(560px, calc(94 * var(--vw)))' }} innerStyle={{ padding: 26, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16, textAlign: 'center' }}>
+          <Ribbon side={teamFaction(state, faction)} style={{ width: 'min(420px, calc(90 * var(--vw)))' }}>Kolej: {FACTION_NAMES[raceOf(state, faction)]}</Ribbon>
           <div style={{ fontSize: 19 }}>Skarby są tajne. Przekaż urządzenie graczowi tej strony — drugi gracz niech nie patrzy.</div>
           <button className="btn prim btn-big" data-enter onClick={onReveal} autoFocus>
             Pokaż skarby
@@ -85,8 +86,8 @@ export function DraftDialog({ state, faction, covered, onReveal, onPick }: { sta
   }
   return (
     <div>
-      <Frame crest style={{ width: d.offer.length > 3 ? 'min(960px, 96vw)' : 'min(820px, 96vw)' }} innerStyle={{ padding: 22, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}>
-        <Ribbon side={teamFaction(state, faction)} style={{ width: 'min(460px, 92vw)' }}>
+      <Frame crest style={{ width: d.offer.length > 3 ? 'min(960px, calc(96 * var(--vw)))' : 'min(820px, calc(96 * var(--vw)))' }} innerStyle={{ padding: 22, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}>
+        <Ribbon side={teamFaction(state, faction)} style={{ width: 'min(460px, calc(92 * var(--vw)))' }}>
           Wybierz skarb ({pickNo} z {picksOf(state, faction)})
         </Ribbon>
         <div style={{ fontSize: 16, color: 'var(--muted)', textAlign: 'center' }}>Pozostałe wracają do talii. Przeciwnik nie zobaczy Twoich skarbów, dopóki ich nie użyjesz.</div>
@@ -112,8 +113,8 @@ export function GearDialog({ state, faction, onPick }: { state: GameState; facti
   const [chosen, setChosen] = useState<string | null>(null);
   return (
     <div>
-      <Frame crest style={{ width: 'min(820px, 96vw)' }} innerStyle={{ padding: 22, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}>
-        <Ribbon side={teamFaction(state, faction)} style={{ width: 'min(460px, 92vw)' }}>Wybierz artefakt bohatera</Ribbon>
+      <Frame crest style={{ width: 'min(820px, calc(96 * var(--vw)))' }} innerStyle={{ padding: 22, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}>
+        <Ribbon side={teamFaction(state, faction)} style={{ width: 'min(460px, calc(92 * var(--vw)))' }}>Wybierz artefakt bohatera</Ribbon>
         <div style={{ fontSize: 16, color: 'var(--muted)', textAlign: 'center' }}>Bohater zakłada go do tej bitwy. Potem wybierzesz mu dwa czary z kręgów I–II.</div>
         <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', justifyContent: 'center' }}>
           {offer.map((a) => (
@@ -139,8 +140,8 @@ export function SpellPickDialog({ state, faction, onPick }: { state: GameState; 
   const toggle = (id: SpellId) => setChosen(chosen.includes(id) ? chosen.filter((x) => x !== id) : [...chosen, id].slice(-ARENA_SPELL_PICKS));
   return (
     <div>
-      <Frame crest style={{ width: 'min(900px, 96vw)' }} innerStyle={{ padding: 22, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}>
-        <Ribbon side={teamFaction(state, faction)} style={{ width: 'min(460px, 92vw)' }}>Wybierz dwa czary bohatera</Ribbon>
+      <Frame crest style={{ width: 'min(900px, calc(96 * var(--vw)))' }} innerStyle={{ padding: 22, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}>
+        <Ribbon side={teamFaction(state, faction)} style={{ width: 'min(460px, calc(92 * var(--vw)))' }}>Wybierz dwa czary bohatera</Ribbon>
         <div style={{ fontSize: 16, color: 'var(--muted)', textAlign: 'center' }}>Zaklęcia rzuca się w bitwie w aktywacji bohatera, za manę. Wybrane: {chosen.length} z {ARENA_SPELL_PICKS}.</div>
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center' }}>
           {ARENA_SPELL_POOL.map((id) => (
@@ -148,7 +149,7 @@ export function SpellPickDialog({ state, faction, onPick }: { state: GameState; 
               <img src={asset(`ikony/czary/${spellIconId(id)}.webp`)} alt="" width={56} height={56} style={{ flex: 'none', borderRadius: '50%' }} />
               <span style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                 <b className="fancy-name" style={{ fontSize: 18 }}>{SPELLS[id].name}</b>
-                <span style={{ fontSize: 13, color: '#5A3A8C', fontWeight: 700 }}>Koszt: {SPELLS[id].mana} many · krąg {SPELLS[id].circle}</span>
+                <span style={{ fontSize: 14, color: '#5A3A8C', fontWeight: 700 }}>Koszt: {SPELLS[id].mana} many · krąg {SPELLS[id].circle}</span>
                 <span style={{ fontSize: 14, lineHeight: 1.25 }}><RuleText text={SPELLS[id].text} /></span>
               </span>
             </button>

@@ -57,7 +57,7 @@ export function OnlineScreen({ intent, preset, session, onSession, onLocalGame, 
     <div className="screen slate screen-enter setup-screen" data-step="online" style={{ alignItems: 'center', paddingTop: 16, gap: 14 }}>
       <img src={cover} alt="" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top', opacity: 0.3 }} />
       <h1 style={{ margin: 0, lineHeight: 0, position: 'relative' }}>
-        <Logo style={{ height: 'clamp(70px, 11vh, 110px)' }} />
+        <Logo style={{ height: 'clamp(70px, calc(11 * var(--vh)), 110px)' }} />
       </h1>
       <div className="menu-links" data-menu-links style={{ position: 'relative' }}>
         <GameButton icon="zasady" small onClick={links.onRules}>Zasady i karty</GameButton>
@@ -67,7 +67,7 @@ export function OnlineScreen({ intent, preset, session, onSession, onLocalGame, 
       {session ? (
         <Home intent={intent} preset={preset} session={session} onSignOut={() => onSession(null)} onLocalGame={onLocalGame} links={links} />
       ) : checking ? (
-        <Frame crest style={{ width: 'min(420px, 94vw)', position: 'relative' }} innerStyle={{ padding: 26, textAlign: 'center', fontSize: 19 }}>
+        <Frame crest style={{ width: 'min(420px, calc(94 * var(--vw)))', position: 'relative' }} innerStyle={{ padding: 26, textAlign: 'center', fontSize: 19 }}>
           Łączenie z serwerem gry…
         </Frame>
       ) : (
@@ -95,8 +95,8 @@ function Welcome({ problem, onRetry, onUser, onOffline }: { problem: string | nu
     }
   };
   return (
-    <Frame crest style={{ width: 'min(460px, 94vw)', position: 'relative' }} innerStyle={{ padding: '24px 28px', display: 'flex', flexDirection: 'column', gap: 14 }}>
-      <Ribbon style={{ width: 'min(340px, 80vw)', alignSelf: 'center' }}>Witaj, Strażniku!</Ribbon>
+    <Frame crest style={{ width: 'min(460px, calc(94 * var(--vw)))', position: 'relative' }} innerStyle={{ padding: '24px 28px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <Ribbon style={{ width: 'min(340px, calc(80 * var(--vw)))', alignSelf: 'center' }}>Witaj, Strażniku!</Ribbon>
       <div style={{ fontSize: 17, textAlign: 'center', lineHeight: 1.35 }}>Zaloguj się, żeby grać ze znajomymi przez internet i walczyć o miejsce w rankingu.</div>
       <div style={{ display: 'flex', gap: 10, justifyContent: 'center' }}>
         <button className={choice(kind === 'login')} style={{ padding: '4px 16px', fontSize: 17 }} onClick={() => setKind('login')}>Logowanie</button>
@@ -188,8 +188,8 @@ function Home({ intent, preset, session, onSignOut, onLocalGame, links }: { inte
       {room ? (
         <RoomLobby session={session} room={room} me={user} online={online} />
       ) : loading ? (
-        <Frame crest style={{ width: 'min(900px, 96vw)', position: 'relative' }} innerClass="slate scroll" innerStyle={{ padding: '20px 26px', display: 'flex', flexDirection: 'column', gap: 12 }}>
-          <Ribbon style={{ width: 'min(520px, 90vw)', alignSelf: 'center' }}>Zapisane gry online</Ribbon>
+        <Frame crest style={{ width: 'min(900px, calc(96 * var(--vw)))', position: 'relative' }} innerClass="slate scroll" innerStyle={{ padding: '20px 26px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <Ribbon style={{ width: 'min(520px, calc(90 * var(--vw)))', alignSelf: 'center' }}>Zapisane gry online</Ribbon>
           <div data-wizard-page="load-online" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {online.saves === null && <i style={{ color: 'var(--muted)', textAlign: 'center' }}>Wczytywanie…</i>}
             {online.saves?.length === 0 && <div style={{ textAlign: 'center', color: 'var(--muted)', fontStyle: 'italic' }}>Brak zapisanych gier. W trakcie partii, jako założyciel pokoju, zapiszesz ją w Opcjach („Zapisz grę”) albo przy wyjściu z gry.</div>}
@@ -223,7 +223,7 @@ function Home({ intent, preset, session, onSignOut, onLocalGame, links }: { inte
       ) : (
         <div className="main-row setup-row" style={{ width: '100%', gap: 16 }}>
           <Frame crest className="grow" innerClass="slate scroll" innerStyle={{ padding: '20px 26px', display: 'flex', flexDirection: 'column', gap: 14, alignItems: 'center' }}>
-            <Ribbon style={{ width: 'min(380px, 80vw)' }}>Graj ze znajomymi</Ribbon>
+            <Ribbon style={{ width: 'min(380px, calc(80 * var(--vw)))' }}>Graj ze znajomymi</Ribbon>
             <div style={{ display: 'flex', gap: 18, flexWrap: 'wrap', justifyContent: 'center' }}>
               <GameButton kind="main" icon="korona" disabled={!online.connected} onClick={() => setWizard(true)}>
                 Nowa gra
@@ -258,7 +258,7 @@ function Home({ intent, preset, session, onSignOut, onLocalGame, links }: { inte
               </div>
             </div>
           </Frame>
-          <Frame className="side" style={{ width: 'min(360px, 94vw)', flex: 'none' }} innerClass="slate scroll" innerStyle={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 10, height: '100%' }}>
+          <Frame className="side" style={{ width: 'min(360px, calc(94 * var(--vw)))', flex: 'none' }} innerClass="slate scroll" innerStyle={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 10, height: '100%' }}>
             <PlayersOnline session={session} online={online} />
             <ChatBox title="Czat ogólny" messages={online.generalChat} onSend={(text) => session.send({ type: 'generalChat', text })} />
           </Frame>
@@ -285,7 +285,7 @@ function PlayersOnline({ session, online }: { session: OnlineSession; online: On
           <div key={p.id} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 17 }}>
             <span style={{ color: STATUS_COLOR[p.status] }}>●</span>
             <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{p.nick}</span>
-            <span style={{ fontSize: 13, color: 'var(--muted)' }}>{inRoom.has(p.id) ? 'w Twoim pokoju' : STATUS_LABEL[p.status]}</span>
+            <span style={{ fontSize: 14, color: 'var(--muted)' }}>{inRoom.has(p.id) ? 'w Twoim pokoju' : STATUS_LABEL[p.status]}</span>
             {!inRoom.has(p.id) && !roomStarted && (
               <button className="btn prim" style={{ padding: '2px 10px', fontSize: 14 }} disabled={p.status === 'game' || !online.connected} title={p.status === 'game' ? `${p.nick} właśnie gra` : `Zaproś ${p.nick} do pokoju`} onClick={() => session.send({ type: 'invite', userId: p.id })}>
                 Zaproś
@@ -326,7 +326,7 @@ function RankingTable({ me, refreshKey }: { me: User; refreshKey: unknown }) {
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
             {podium >= 0 && <img src={asset(`ui/puchar_${TROPHY[podium]}.png`)} alt={`${r.place}. miejsce`} style={{ width: 28, height: 28 }} />}
             {r.nick}
-            {r.id === me.id && <span style={{ fontSize: 13, color: 'var(--muted)', fontWeight: 500 }}>(Ty)</span>}
+            {r.id === me.id && <span style={{ fontSize: 14, color: 'var(--muted)', fontWeight: 500 }}>(Ty)</span>}
           </span>
         </td>
         <td style={{ textAlign: 'right' }}>{r.points}</td>
@@ -337,7 +337,7 @@ function RankingTable({ me, refreshKey }: { me: User; refreshKey: unknown }) {
   };
   return (
     <div style={{ width: '100%', maxWidth: 560, display: 'flex', flexDirection: 'column', gap: 6, marginTop: 6 }}>
-      <Ribbon style={{ width: 'min(300px, 70vw)', alignSelf: 'center' }}>Ranking</Ribbon>
+      <Ribbon style={{ width: 'min(300px, calc(70 * var(--vw)))', alignSelf: 'center' }}>Ranking</Ribbon>
       <div style={{ display: 'flex', gap: 8, justifyContent: 'center' }}>
         <button className={`btn ${arena6 ? 'plate parch' : 'prim'}`} aria-pressed={!arena6} onClick={() => setArena6(false)}>Gra i arena 3 na 3</button>
         <button className={`btn ${arena6 ? 'prim' : 'plate parch'}`} aria-pressed={arena6} onClick={() => setArena6(true)}>Arena 6 na 6</button>
@@ -521,7 +521,7 @@ function RoomLobby({ session, room, me, online }: { session: OnlineSession; room
           )}
         </div>
       </Frame>
-      <Frame style={{ width: 'min(340px, 94vw)', flex: 'none' }} innerClass="slate scroll" innerStyle={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 10, height: '100%' }}>
+      <Frame style={{ width: 'min(340px, calc(94 * var(--vw)))', flex: 'none' }} innerClass="slate scroll" innerStyle={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 10, height: '100%' }}>
         <div className="lbl">W pokoju</div>
         {room.members.map((m) => (
           <div key={m.id} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 17 }}>
@@ -601,7 +601,7 @@ export function OnlineOverlay({ session, onAccept }: { session: OnlineSession; o
         </div>
       )}
       {online.invitations.map((i) => (
-        <Frame key={i.code} crest style={{ width: 'min(340px, 92vw)', pointerEvents: 'auto' }} innerStyle={{ padding: '14px 18px', display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'center', textAlign: 'center' }}>
+        <Frame key={i.code} crest style={{ width: 'min(340px, calc(92 * var(--vw)))', pointerEvents: 'auto' }} innerStyle={{ padding: '14px 18px', display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'center', textAlign: 'center' }}>
           <div style={{ fontSize: 19 }}>
             <b style={{ color: '#F3D27A' }}>{i.from.nick}</b> zaprasza Cię do gry
           </div>

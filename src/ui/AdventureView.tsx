@@ -387,7 +387,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
               {/* Only when it has something to say: the count of rounds stands by the track itself. */}
               {(warning || state.sim) && <div className="plate parch" style={{ padding: '2px 14px', fontWeight: 700, fontSize: 15, pointerEvents: 'auto', textAlign: 'center' }}>
                 {warning && <div data-round-warning={warning.level} style={{ fontWeight: 900, fontSize: 17, color: warning.level === 'last' ? '#9A140C' : '#8A4B00' }}>{warning.text}</div>}
-                {state.sim && <div data-sim-badge title="Strony, które jeszcze nie mogą się spotkać, grają naraz i nie czekają na siebie. Gdy dwie mogą się spotkać, ich tury idą po kolei." style={{ fontSize: 12, color: '#6b4a1f' }}>⇄ Tury jednoczesne</div>}
+                {state.sim && <div data-sim-badge title="Strony, które jeszcze nie mogą się spotkać, grają naraz i nie czekają na siebie. Gdy dwie mogą się spotkać, ich tury idą po kolei." style={{ fontSize: 14, color: '#6b4a1f' }}>⇄ Tury jednoczesne</div>}
               </div>}
             </div>
           </div>
@@ -632,7 +632,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
             {state.rules.empire && (hero.shards ?? 0) > 0 && canAct && passTargets(state, hero).length > 0 && (
               <div data-pass-row style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                 {passTargets(state, hero).map((h) => (
-                      <button key={h.id} className="btn plate parch" data-pass-shards={h.id} style={{ padding: '1px 8px', fontSize: 13 }} onClick={() => onAction({ type: 'passArtifact', artifactId: SHARDS_ID, toHeroId: h.id })}>Przekaż Odłamki: {UNITS[h.id].name}</button>
+                      <button key={h.id} className="btn plate parch" data-pass-shards={h.id} style={{ padding: '1px 8px', fontSize: 14 }} onClick={() => onAction({ type: 'passArtifact', artifactId: SHARDS_ID, toHeroId: h.id })}>Przekaż Odłamki: {UNITS[h.id].name}</button>
                     ))}
               </div>
             )}
@@ -653,7 +653,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
             if (!mates.length) return null;
             return (
               <div data-hero-mates style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
-                <span style={{ fontSize: 13, letterSpacing: 1, color: '#9FB3B0' }}>DRUGI BOHATER</span>
+                <span style={{ fontSize: 14, letterSpacing: 1, color: '#9FB3B0' }}>DRUGI BOHATER</span>
                 {mates.map((h) => {
                   // The main hero and the commander share a turn: a click (or Tab) hands it to the other one; the right button shows the card.
                   const switchable = canAct && switchTargets(state).some((x) => x.id === h.id);
@@ -670,7 +670,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
                       <Portrait unitId={h.id} size={compact ? 40 : 48} ring={FACTION_RING[raceOf(state, h.faction)]} />
                       <span style={{ display: 'flex', flexDirection: 'column' }}>
                         <span style={{ fontWeight: 700, fontSize: 16, color: '#F3D27A' }}>{heroLabel(h)}</span>
-                        {when && <i data-mate-when style={{ fontSize: 13, color: '#9FB3B0' }}>{when}</i>}
+                        {when && <i data-mate-when style={{ fontSize: 14, color: '#9FB3B0' }}>{when}</i>}
                       </span>
                     </button>
                   );
@@ -710,7 +710,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
                   return (
                     <div className="plate parch" data-autopilot style={{ padding: '6px 12px', textAlign: 'center', fontSize: 16, fontWeight: 700 }}>
                       {adult ? <>Osadami i surowcami zarządza <b>{adult.name}</b></> : 'Osadami i surowcami zarządza komputer'}
-                      <div style={{ fontSize: 13, fontWeight: 400 }}>{adult ? 'w swojej turze (ułatwienie)' : '(ułatwienie)'}</div>
+                      <div style={{ fontSize: 14, fontWeight: 400 }}>{adult ? 'w swojej turze (ułatwienie)' : '(ułatwienie)'}</div>
                     </div>
                   );
                 })()}
@@ -820,8 +820,8 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
       </Modal>
       <Modal open={Boolean(state.kingdom?.chest) && canAct && Boolean(viewer)}>
         {state.kingdom?.chest && hero && (
-          <div className="hero-sheet" data-chest style={{ width: 'min(520px, 94vw)', alignItems: 'center' }}>
-            <Ribbon style={{ width: 'min(380px, 90vw)' }}>Skrzynia</Ribbon>
+          <div className="hero-sheet" data-chest style={{ width: 'min(520px, calc(94 * var(--vw)))', alignItems: 'center' }}>
+            <Ribbon style={{ width: 'min(380px, calc(90 * var(--vw)))' }}>Skrzynia</Ribbon>
             <div style={{ textAlign: 'center', fontSize: 18 }}>Co bierzesz: artefakt czy złoto?</div>
             <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', justifyContent: 'center' }}>
               <button className="btn prim" data-chest-artifact style={{ padding: '10px 20px', fontSize: 20 }} onClick={() => onAction({ type: 'chestTake', what: 'artifact' })}>Artefakt</button>

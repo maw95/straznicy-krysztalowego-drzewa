@@ -1,35 +1,30 @@
 // Pieces of the App screen that need nothing but their props: the music theme, the controls and layers
 // every screen has, and the small game dialogs (confirm, "since your last turn", a found treasure,
-// a card, the options) and the end-of-game effects.
+// a card) and the end-of-game effects.
 
-import { banterOn, setBanterOn } from './BattleBanter';
 import { UNIT_QUOTES } from '../content/quotes';
 import { StatText } from './markers';
-import { InstallHint } from './InstallHint';
 import { LanguageSwitch } from './LanguageSwitch';
 import { QuietTitles } from './QuietTitles';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState } from 'react';
 import { ITEMS, raceOfHero, UNITS, type FactionId, type ItemKind } from '../engine/data';
 import { activeHero, ritualFormed } from '../engine/game';
 import { raceOf } from '../engine/teams';
 import { GROWTH, levelOf, skillRank, type SkillId } from '../engine/growth';
-import { isDigital, type GameState, type HeroState } from '../engine/types';
-import type { BotSpeed, RoomView } from '../online/api';
-import { BOT_SPEEDS } from '../online/api';
-import { COMPACT_QUERY, Frame, GameButton, Modal, Ribbon, SvgDefs, useMedia } from './common';
+import { type GameState, type HeroState } from '../engine/types';
+import { COMPACT_QUERY, GameButton, Modal, Ribbon, SvgDefs, useMedia } from './common';
 import { CardFor, hoverCard } from './hover';
 import { DetailsLayer } from './details';
 import { FullscreenButton } from './fullscreen';
 import { SkillCard, XpBar, XpIcon } from './growthUi';
 import { factionTheme, music, type Theme } from './music';
-import { sfx } from './sfx';
 import { RulesDialog } from './RulesDialog';
 import { TreasureCard } from './TreasureCard';
 import { TreasureReveal } from './CardBack';
 import { UnitCard } from './UnitCard';
-import { ANIM_SPEED_NAMES, ANIM_SPEEDS, animSpeedLevel, setAnimSpeedLevel } from './animSpeed';
 import { FightPill } from './fightBadges';
 import type { FightLevel } from '../engine/difficulty';
+import { viewWidth } from './uiScale';
 
 /**
  * The music for what is on screen: menu, map, battle, a guardian fight or the ritual (the victory music at the end of the game, whoever won). On the map a faction with music of its
@@ -148,8 +143,8 @@ export function FoundTreasure({ kind, open, onClose }: { kind: ItemKind | null; 
     <Modal open={open}>
       {kind && (
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }} onClick={onClose}>
-          <Ribbon style={{ width: 'min(360px, 90vw)' }}>Znaleziono skarb!</Ribbon>
-          <TreasureReveal kind={kind} width={Math.min(300, window.innerWidth - 60)} />
+          <Ribbon style={{ width: 'min(360px, calc(90 * var(--vw)))' }}>Znaleziono skarb!</Ribbon>
+          <TreasureReveal kind={kind} width={Math.min(300, viewWidth() - 60)} />
           <button className="btn prim" data-enter autoFocus style={{ padding: '6px 26px', fontSize: 18 }} onClick={onClose}>
             Do ekwipunku
           </button>
@@ -167,7 +162,7 @@ export function SkillDialog({ hero, onChoose, earned = [] }: { hero: HeroState |
     <Modal open={Boolean(hero?.offer?.length)}>
       {hero?.offer && (
         <div className="skill-dialog">
-          <Ribbon style={{ width: 'min(420px, 90vw)' }}>Poziom {levelOf(hero)}: wybierz umiejętność</Ribbon>
+          <Ribbon style={{ width: 'min(420px, calc(90 * var(--vw)))' }}>Poziom {levelOf(hero)}: wybierz umiejętność</Ribbon>
           <div className="skill-dialog-hero">
             <b>{UNITS[hero.id].name}</b>
             <XpBar hero={hero} />
@@ -197,13 +192,13 @@ export function TreasureDialog({ hero, onChoose }: { hero: HeroState | null; onC
   return (
     <Modal open={Boolean(pick?.kinds.length)}>
       {hero && pick && (
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, maxWidth: 'min(960px, 94vw)' }}>
-          <Ribbon style={{ width: 'min(460px, 90vw)' }}>Skarb strażnika: wybierz {pick.take > 1 ? `(jeszcze ${pick.take})` : 'jeden'}</Ribbon>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, maxWidth: 'min(960px, calc(94 * var(--vw)))' }}>
+          <Ribbon style={{ width: 'min(460px, calc(90 * var(--vw)))' }}>Skarb strażnika: wybierz {pick.take > 1 ? `(jeszcze ${pick.take})` : 'jeden'}</Ribbon>
           <div style={{ fontSize: 18 }}>{UNITS[hero.id].name}</div>
           <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', justifyContent: 'center' }}>
             {pick.kinds.map((k) => (
               <button key={k} className="treasure-pick" onClick={() => onChoose(k)} style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer' }} aria-label={ITEMS[k].name}>
-                <TreasureCard kind={k} width={Math.min(220, (window.innerWidth - 60) / 2)} />
+                <TreasureCard kind={k} width={Math.min(220, (viewWidth() - 60) / 2)} />
               </button>
             ))}
           </div>
@@ -245,7 +240,7 @@ export function CardDialog({ card, onClose }: { card: string | null; onClose: ()
     <Modal open={Boolean(card)} onClose={onClose}>
       {card && (
         <div onClick={onClose}>
-          {card.startsWith('item:') ? <TreasureCard kind={card.slice(5) as ItemKind} width={Math.min(360, window.innerWidth - 40)} /> : <UnitCard unitId={card} width={Math.min(360, window.innerWidth - 40)} />}
+          {card.startsWith('item:') ? <TreasureCard kind={card.slice(5) as ItemKind} width={Math.min(360, viewWidth() - 40)} /> : <UnitCard unitId={card} width={Math.min(360, viewWidth() - 40)} />}
           {UNIT_QUOTES[card] && <blockquote className="lore-quote on-dark" data-unit-quote>{UNIT_QUOTES[card]}</blockquote>}
         </div>
       )}
@@ -265,96 +260,5 @@ export function VictoryEffects({ game, show = true }: { game: GameState; show?: 
         <span key={i} className="petal" style={{ left: `${(i * 37) % 100}%`, ['--px' as string]: `${((i * 23) % 120) - 60}px`, ['--pr' as string]: `${200 + i * 30}deg`, ['--pd' as string]: `${6 + (i % 5)}s`, ['--pdl' as string]: `${-(i * 0.6)}s` } as React.CSSProperties} />
       ))}
     </div>
-  );
-}
-
-/** Options and test tools. Online, the bot pace belongs to the room and only its owner sets it. */
-export function OptionsDialog(props: {
-  open: boolean;
-  onClose: () => void;
-  game: GameState;
-  room: RoomView | null;
-  isOwner: boolean;
-  onRoomSpeed: (speed: BotSpeed) => void;
-  speed: BotSpeed;
-  onSpeed: (speed: BotSpeed) => void;
-  autoplay: boolean;
-  onAutoplay: (on: boolean) => void;
-  figures: boolean;
-  onFigures: (on: boolean) => void;
-  onRules: () => void;
-  onLog: () => void;
-  /** Keeps the game under a name (offline games only; undefined online). */
-  /** False: the save was not kept. */
-  onSaveGame?: (name: string) => boolean | void;
-  defaultSaveName: string;
-  onLeave: () => void;
-  onReport: () => void;
-}) {
-  const { room } = props;
-  const [banter, setBanter] = useState(banterOn);
-  const [animLevel, setAnimLevel] = useState(animSpeedLevel());
-  const [saveName, setSaveName] = useState('');
-  const [saved, setSaved] = useState<string | null>(null);
-  /** The bot pace as a slider over the three speeds (slow, normal, fast). */
-  const speeds = (value: BotSpeed, onChange: (s: BotSpeed) => void, disabled = false): ReactNode => (
-    <>
-      <input type="range" min={0} max={BOT_SPEEDS.length - 1} step={1} value={BOT_SPEEDS.indexOf(value)} disabled={disabled} data-bot-speed onChange={(e) => onChange(BOT_SPEEDS[Number(e.target.value)])} style={{ flex: 1 }} />
-      <b style={{ minWidth: 80 }}>{value}</b>
-    </>
-  );
-  return (
-    <Modal open={props.open} onClose={props.onClose}>
-      <div>
-        <Frame crest style={{ width: 'min(560px, 94vw)' }} innerStyle={{ padding: 22, display: 'flex', flexDirection: 'column', gap: 12, fontSize: 17 }}>
-          <Ribbon>Opcje</Ribbon>
-          {room ? (
-            <label style={{ display: 'flex', alignItems: 'center', gap: 10 }} title={props.isOwner ? 'Tempo ruchów komputera dla wszystkich w pokoju' : 'Tempo ustawia założyciel pokoju'}>
-              Tempo botów (dla całego pokoju) {speeds(room.botSpeed, props.onRoomSpeed, !props.isOwner)}
-            </label>
-          ) : (
-            <label style={{ display: 'flex', alignItems: 'center', gap: 10 }}>Tempo botów {speeds(props.speed, props.onSpeed)}</label>
-          )}
-          <label style={{ display: 'flex', alignItems: 'center', gap: 10 }} title="Szybsze animacje skracają walki: ruchy, ciosy i efekty trwają krócej">
-            Szybkość animacji
-            <input type="range" min={0} max={ANIM_SPEEDS.length - 1} step={1} value={animLevel} data-anim-speed onChange={(e) => (setAnimLevel(Number(e.target.value)), setAnimSpeedLevel(Number(e.target.value)))} style={{ flex: 1 }} />
-            <b style={{ minWidth: 110 }}>{ANIM_SPEED_NAMES[animLevel]}</b>
-          </label>
-          <label style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            Muzyka
-            <input type="range" min={0} max={1} step={0.05} value={music.volume} onChange={(e) => music.setVolume(Number(e.target.value))} style={{ flex: 1 }} />
-            <input type="checkbox" checked={!music.muted} onChange={() => music.toggleMute()} /> włączona
-          </label>
-          <label style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            Efekty
-            <input type="range" min={0} max={1} step={0.05} value={sfx.volume} onChange={(e) => sfx.setVolume(Number(e.target.value))} onPointerUp={() => sfx.play('sword_hit')} style={{ flex: 1 }} />
-            <input type="checkbox" checked={!sfx.muted} onChange={() => sfx.toggleMute()} /> włączone
-          </label>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>Język <LanguageSwitch inline /></div>
-          <InstallHint />
-          {!room && <label><input type="checkbox" checked={props.autoplay} onChange={(e) => props.onAutoplay(e.target.checked)} /> Autoplay: boty grają także za ludzi</label>}
-          <label title="Krótkie kwestie dwóch bohaterów na początku ich bitwy"><input type="checkbox" checked={banter} data-banter-switch onChange={(e) => { setBanter(e.target.checked); setBanterOn(e.target.checked); }} /> Rozmowy bohaterów przed bitwą</label>
-          {!isDigital(props.game.rules) && (
-            <label title="Na słabszym komputerze albo telefonie możesz wrócić do okrągłych portretów">
-              <input type="checkbox" checked={props.figures} onChange={(e) => props.onFigures(e.target.checked)} /> Figurki 3D na planszy
-            </label>
-          )}
-          <div className="key-hints" style={{ fontSize: 14, color: 'var(--muted)' }}>Skróty: Spacja — koniec tury/aktywacji · U — cofnij · F — przewiń boty · D — dziennik · R — zasady · Z — zdolność · S — skarby · Ctrl na jednostce — jej zasięg · Esc — zamknij</div>
-          {props.onSaveGame && (
-            <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-              <input type="text" value={saveName} maxLength={40} placeholder={props.defaultSaveName} aria-label="Nazwa zapisu" onChange={(e) => { setSaveName(e.target.value); setSaved(null); }} style={{ flex: 1, minWidth: 160, fontSize: 17, padding: '5px 10px' }} />
-              <GameButton icon="zapis" data-save-game onClick={() => { const n = saveName.trim() || props.defaultSaveName; if (props.onSaveGame!(n) !== false) setSaved(n); }}>Zapisz grę</GameButton>
-              {saved && <span style={{ color: '#8FE3A0', fontSize: 15 }}>Zapisano: {saved}</span>}
-            </div>
-          )}
-          <div className="gb-row">
-            <GameButton icon="zasady" onClick={props.onRules}>Zasady i karty</GameButton>
-            <GameButton icon="dziennik" data-open-log title="Dziennik zdarzeń (D)" onClick={props.onLog}>Dziennik</GameButton>
-            <GameButton icon="blad" title="Opisz błąd — zapisze się razem z partią (B)" data-open-report onClick={props.onReport}>Zgłoś błąd</GameButton>
-            <GameButton kind="danger" icon="wyjscie" data-leave onClick={props.onLeave}>Wyjdź z gry</GameButton>
-          </div>
-        </Frame>
-      </div>
-    </Modal>
   );
 }

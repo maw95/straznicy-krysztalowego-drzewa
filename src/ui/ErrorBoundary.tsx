@@ -17,14 +17,14 @@ export class ErrorBoundary extends Component<{ children: ReactNode; onClose?: ()
     const { onClose } = this.props;
     const old = missingFile(error);
     return (
-      <div role="alert" data-error-screen className="plate parch" style={{ margin: onClose ? 0 : '12vh auto', width: 'min(560px, 92vw)', maxHeight: '80vh', overflow: 'auto', padding: '20px 24px', display: 'flex', flexDirection: 'column', gap: 14, fontSize: 17 }}>
+      <div role="alert" data-error-screen className="plate parch" style={{ margin: onClose ? 0 : 'calc(12 * var(--vh)) auto', width: 'min(560px, calc(92 * var(--vw)))', maxHeight: 'calc(80 * var(--vh))', overflow: 'auto', padding: '20px 24px', display: 'flex', flexDirection: 'column', gap: 14, fontSize: 17 }}>
         <b style={{ fontSize: 22 }}>{old ? 'Jest nowa wersja gry' : 'Coś poszło nie tak'}</b>
         <span>{old ? 'Tej części gry nie udało się pobrać: wyszła nowa wersja albo nie ma połączenia z internetem.' : 'Ten ekran przestał działać przez błąd w grze.'} Trwająca partia jest zapisana: po odświeżeniu wróć do niej przez „Wczytaj grę”.</span>
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
           <button className="btn prim" style={{ padding: '8px 22px', fontSize: 18 }} onClick={() => window.location.reload()}>Odśwież grę</button>
           {onClose && <button className="btn plate parch" style={{ padding: '8px 22px', fontSize: 18 }} onClick={onClose}>Zamknij</button>}
         </div>
-        {!old && <details><summary>Szczegóły błędu</summary><pre style={{ whiteSpace: 'pre-wrap', fontSize: 12 }}>{error.message}{'\n'}{error.stack}</pre></details>}
+        {!old && <details><summary>Szczegóły błędu</summary><pre style={{ whiteSpace: 'pre-wrap', fontSize: 14 }}>{error.message}{'\n'}{error.stack}</pre></details>}
       </div>
     );
   }

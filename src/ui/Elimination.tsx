@@ -82,7 +82,7 @@ export function useEliminations(game: GameState | null, atThisScreen: (p: Player
 export function EliminationDialog({ state, out, onClose }: { state: GameState; out: Elimination; onClose: () => void }) {
   const race = raceOf(state, out.faction);
   return (
-    <Frame crest className="out-frame" style={{ width: 'min(540px, 94vw)' }} innerClass="slate out-dialog">
+    <Frame crest className="out-frame" style={{ width: 'min(540px, calc(94 * var(--vw)))' }} innerClass="slate out-dialog">
       <Ribbon side={teamFaction(state, out.faction)} style={{ width: 'min(420px, 100%)' }}>{`${out.name} wypada z gry`}</Ribbon>
       <Portrait unitId={out.heroId} size={110} ring={FACTION_RING[race]} dim />
       <div data-eliminated={out.playerId} className="out-text">

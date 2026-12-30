@@ -45,7 +45,8 @@ import { SetupScreen } from './SetupScreen';
 import { OBJECTIVE_ICON } from './setupShared';
 import { TurnLeftBar } from './TurnLeft';
 import { music, type Theme } from './music';
-import { AppChrome, CardDialog, ConfirmDialog, FoundTreasure, musicTheme, LeaveDialog, OptionsDialog, SkillDialog, TreasureDialog, VictoryEffects, type Confirmation } from './gameDialogs';
+import { OptionsDialog } from './OptionsDialog';
+import { AppChrome, CardDialog, ConfirmDialog, FoundTreasure, musicTheme, LeaveDialog, SkillDialog, TreasureDialog, VictoryEffects, type Confirmation } from './gameDialogs';
 import { FightPill, fightLevelAt, fightXpAt } from './fightBadges';
 import type { FightLevel } from '../engine/difficulty';
 import { ArenaCardsContext, BonusShareContext, DigitalCardsContext, UnitCard } from './UnitCard';
@@ -82,6 +83,7 @@ import { ChatBox, OnlineOverlay, OnlineScreen } from './OnlineScreen';
 import { figuresOn, setFiguresEdition, setFiguresOn } from './FigureLayer';
 import { savedToken, submitDaily, submitResult, type BotSpeed, type Invitation, type OnlineSession, type OnlineState } from '../online/api';
 import { useOnline } from '../online/useOnline';
+import { viewHeight, viewWidth } from './uiScale';
 
 // The novel (~170 kB of text) is a file of its own, fetched when it is opened.
 const NovelDialog = lazy(() => import('./NovelDialog').then((m) => ({ default: m.NovelDialog })));
@@ -1036,7 +1038,7 @@ export function App() {
         <GameButton icon="list" small title={unread ? `Czat z graczami — nowe wiadomości: ${unread}` : 'Czat z graczami'} style={{ position: 'relative' }} onClick={() => setShowChat(true)}>
           Czat
           {unread > 0 && (
-            <span aria-label={`nowe wiadomości: ${unread}`} style={{ position: 'absolute', top: -8, right: -8, minWidth: 20, height: 20, padding: '0 5px', borderRadius: 10, background: '#B0262B', color: '#FFF', fontSize: 13, fontWeight: 800, lineHeight: '20px', boxShadow: '0 0 0 2px #1E1204' }}>
+            <span aria-label={`nowe wiadomości: ${unread}`} style={{ position: 'absolute', top: -8, right: -8, minWidth: 20, height: 20, padding: '0 5px', borderRadius: 10, background: '#B0262B', color: '#FFF', fontSize: 14, fontWeight: 800, lineHeight: '20px', boxShadow: '0 0 0 2px #1E1204' }}>
               {unread}
             </span>
           )}
@@ -1122,7 +1124,7 @@ export function App() {
       {!arenaShown && !game.battle?.duel && <TouchHint key={game.phase === 'battle' ? 'battle' : 'map'} place={game.phase === 'battle' ? 'battle' : 'map'} />}
       <Modal open={showChat && isOnline} onClose={() => setShowChat(false)}>
         {showChat && online && session && (
-          <Frame crest style={{ width: 'min(460px, 94vw)' }} innerStyle={{ padding: 18, display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <Frame crest style={{ width: 'min(460px, calc(94 * var(--vw)))' }} innerStyle={{ padding: 18, display: 'flex', flexDirection: 'column', gap: 10 }}>
             <ChatBox title="Czat pokoju" messages={online.chat} onSend={(text) => session.send({ type: 'chat', text })} />
           </Frame>
         )}
@@ -1165,7 +1167,7 @@ export function App() {
       <TreasureDialog hero={humanTurn && !needsHandoff && !held && !reportPending && game.phase === 'adventure' && !steps.length && !activeHero(game)?.offer ? activeHero(game) : null} onChoose={(kind) => dispatch({ type: 'chooseTreasure', kind })} />
       <SkillDialog hero={humanTurn && !needsHandoff && !held && !reportPending && game.phase === 'adventure' && !steps.length ? activeHero(game) : null} earned={game.log.flatMap((e) => (e.event?.type === 'xp' && e.event.heroId === activeHero(game)?.id ? [`+${e.event.amount} PD (${e.event.reason})`] : [])).slice(-4)} onChoose={(skill) => dispatch({ type: 'chooseSkill', skill })} />
       {hintNow && (
-        <div className="plate parch" role="status" style={{ position: 'fixed', top: 12, left: '50%', transform: 'translateX(-50%)', zIndex: 50, padding: '8px 16px', fontSize: 18, maxWidth: 'min(640px, 92vw)', cursor: 'pointer' }} onClick={() => setHint(null)}>
+        <div className="plate parch" role="status" style={{ position: 'fixed', top: 12, left: '50%', transform: 'translateX(-50%)', zIndex: 50, padding: '8px 16px', fontSize: 18, maxWidth: 'min(640px, calc(92 * var(--vw)))', cursor: 'pointer' }} onClick={() => setHint(null)}>
           💡 <StatText text={hintNow.text} />
         </div>
       )}
@@ -1197,7 +1199,7 @@ export function App() {
       <Modal open={artifactNews.length > 0 && !summary && !held && !eliminations.length && !found} onClose={() => setArtifactNews((a) => a.slice(1))} cross={false}>
         {artifactNews[0] && (
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
-            <Ribbon style={{ width: 'min(380px, 90vw)' }}>Artefakt!</Ribbon>
+            <Ribbon style={{ width: 'min(380px, calc(90 * var(--vw)))' }}>Artefakt!</Ribbon>
             <ArtifactFound event={artifactNews[0]} faction={raceOf(game, game.heroes[artifactNews[0].heroId]?.faction ?? 'dawn')} />
             <GameButton kind="main" onClick={() => setArtifactNews((a) => a.slice(1))}>Rozumiem</GameButton>
           </div>
@@ -1330,11 +1332,11 @@ function SupportSelect({ state, faction, level, onPick }: { state: GameState; fa
   const toggle = (id: string) => setPicked(picked.includes(id) ? picked.filter((x) => x !== id) : [...picked, id].slice(-n));
   // A phone held sideways is lower than the cards: they shrink to the height that is left under the title and above the button (a card is about 1.5 times as tall as wide).
   const low = useMedia('(max-height: 560px)');
-  const cardW = low ? Math.max(90, Math.min(200, (window.innerHeight - 175) / 1.5)) : Math.min(200, (window.innerWidth - 120) / 2);
+  const cardW = low ? Math.max(90, Math.min(200, (viewHeight() - 175) / 1.5)) : Math.min(200, (viewWidth() - 120) / 2);
   return (
     <div>
-      <Frame crest={!low} style={{ width: 'min(760px, 94vw)' }} innerStyle={{ padding: low ? '8px 18px' : 22, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: low ? 8 : 14 }}>
-        <Ribbon side={teamFaction(state, faction)} style={{ width: 'min(420px, 94vw)' }}>{n === 2 ? 'Wybierz dwóch pomocników' : `Wybierz pomocników do bitwy (${n})`}</Ribbon>
+      <Frame crest={!low} style={{ width: 'min(760px, calc(94 * var(--vw)))' }} innerStyle={{ padding: low ? '8px 18px' : 22, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: low ? 8 : 14 }}>
+        <Ribbon side={teamFaction(state, faction)} style={{ width: 'min(420px, calc(94 * var(--vw)))' }}>{n === 2 ? 'Wybierz dwóch pomocników' : `Wybierz pomocników do bitwy (${n})`}</Ribbon>
         {level && <FightPill level={level} size={17} />}
         <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', justifyContent: 'center' }}>
           {pool.map((id) => (
@@ -1364,7 +1366,7 @@ function Handoff({ state, playerId, note, onConfirm }: { state: GameState; playe
           <image href={asset(`cards/crests/${raceOf(state, player.faction)}.png`)} x="0" y="0" width="60" height="60" />
         </svg>
       ))}
-      <Frame crest style={{ width: 'min(480px, 94vw)' }} innerStyle={{ padding: '26px 30px 24px', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 12 }}>
+      <Frame crest style={{ width: 'min(480px, calc(94 * var(--vw)))' }} innerStyle={{ padding: '26px 30px 24px', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 12 }}>
         <div className="lbl">Runda {state.round}</div>
         <Ribbon side={teamFaction(state, player.faction)} style={{ width: 340, height: 48 }}>Przekaż urządzenie</Ribbon>
         <Portrait unitId={hero.id} size={124} ring={FACTION_RING[raceOf(state, player.faction)]} glow="0 0 0 2px #1E1204, 0 0 34px 10px rgba(158,228,255,0.28)" />
@@ -1390,10 +1392,10 @@ function GameOver({ state, online, rankingNote, onNew, onLog }: { state: GameSta
   const many = teamsOf(state).length > 2;
   return (
     <div className={state.winner === 'horde' ? 'quake' : undefined}>
-      <Frame crest style={{ width: 'min(620px, 94vw)' }} innerStyle={{ padding: 26, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, textAlign: 'center' }}>
+      <Frame crest style={{ width: 'min(620px, calc(94 * var(--vw)))' }} innerStyle={{ padding: 26, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, textAlign: 'center' }}>
         {state.winner && (
           <img data-winner-crest={state.winner} src={asset(`cards/crests/${state.winner === 'neutral' ? 'neutral' : raceOf(state, state.winner)}.png`)} alt="" onError={(e) => { e.currentTarget.style.display = 'none'; }}
-            style={{ display: 'block', width: 'min(150px, 22vh)', height: 'min(150px, 22vh)', objectFit: 'contain', filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.6))', marginBottom: -4 }} />
+            style={{ display: 'block', width: 'min(150px, calc(22 * var(--vh)))', height: 'min(150px, calc(22 * var(--vh)))', objectFit: 'contain', filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.6))', marginBottom: -4 }} />
         )}
         <Ribbon side={teamFaction(state, state.winner)} style={{ width: 460, height: 50 }}>{state.winner ? `Wygrywa: ${state.winner === 'neutral' ? FACTION_NAMES.neutral : teamLabel(state, state.winner)}` : 'Remis'}</Ribbon>
         <div style={{ fontSize: 20 }}>{state.endReason}</div>
@@ -1441,7 +1443,7 @@ function LogDialog({ entries }: { entries: LogEntry[] }) {
   }, []);
   return (
     <div>
-      <Frame paper style={{ width: 'min(720px, 94vw)', height: '80vh' }} innerStyle={{ padding: 18, display: 'flex', flexDirection: 'column', gap: 10 }}>
+      <Frame paper style={{ width: 'min(720px, calc(94 * var(--vw)))', height: 'calc(80 * var(--vh))' }} innerStyle={{ padding: 18, display: 'flex', flexDirection: 'column', gap: 10 }}>
         <Ribbon>Dziennik zdarzeń</Ribbon>
         <div className="scroll" style={{ flex: 1 }}>
           {entries.map((l, i) => (

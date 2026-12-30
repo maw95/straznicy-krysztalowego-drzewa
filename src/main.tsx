@@ -11,6 +11,7 @@ import { installDomTranslator } from './i18n/dom';
 import { getLang, setDictionaryLoader } from './i18n/lang';
 import { installGoldBars } from './ui/goldBars';
 import { registerPwa } from './pwa';
+import { installUiScale } from './ui/uiScale';
 
 // The review pages (?figury, ?sprity, ?cards) are files of their own: players never download them.
 const CardGallery = lazy(() => import('./ui/CardGallery').then((m) => ({ default: m.CardGallery })));
@@ -24,6 +25,8 @@ setDictionaryLoader(loadEnglish);
 // The right button belongs to the game (details under it, as in Heroes): the browser's menu never opens.
 // Text fields keep copying and pasting with Ctrl+C / Ctrl+V.
 window.addEventListener('contextmenu', (e) => e.preventDefault());
+
+installUiScale();
 
 const render = () => createRoot(document.getElementById('root')!).render(
   <StrictMode>

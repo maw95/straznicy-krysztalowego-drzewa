@@ -55,7 +55,7 @@ export function StoryWindow({ page, mine, earlier, onNext, onSkip }: { page: Sto
   if (!page.scene.length) {
     return (
       <div className="story-page sheet" data-story="narrator">
-        {page.title && <Ribbon style={{ width: 'min(420px, 82vw)' }}>{page.title}</Ribbon>}
+        {page.title && <Ribbon style={{ width: 'min(420px, calc(82 * var(--vw)))' }}>{page.title}</Ribbon>}
         <p key={page.key} className="story-words story-initial">{page.text}</p>
         <span className="story-flourish" aria-hidden="true">❦</span>
         {next}

@@ -10,6 +10,7 @@ import { releaseFrame } from './projectiles';
 import { sfx } from './sfx';
 import { drawFire, loadFire } from './dragonFire';
 import { clipCell, clipHitMs, clipMs, clipPos, loadSprites, lungeAt, releaseSpritesExcept, SPRITES, type SpriteSet } from './sprites';
+import { uiScale } from './uiScale';
 
 export interface SpritePiece {
   key: string;
@@ -520,7 +521,7 @@ export function SpriteLayer({ width, height, pieces, scale = 1, style }: { width
     };
   }, []);
   const dpr = typeof window === 'undefined' ? 1 : window.devicePixelRatio || 1;
-  const res = Math.max(1, Math.min(3, scale * dpr, MAX_SIDE / width, MAX_SIDE / height));
+  const res = Math.max(1, Math.min(3, scale * uiScale() * dpr, MAX_SIDE / width, MAX_SIDE / height));
   useEffect(() => stage.current?.resize(width, height, res), [width, height, res]);
   useEffect(() => stage.current?.update(pieces), [pieces]);
 

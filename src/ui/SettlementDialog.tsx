@@ -21,6 +21,7 @@ import { StatIcon, StatText, RuleText } from './markers';
 import { CostIcons, ResourceStrip } from './resources';
 import { MarketExchange, MarketHead, MarketSale } from './MarketPanel';
 import { details } from './details';
+import { viewHeight } from './uiScale';
 
 import { sfx } from './sfx';
 import { BarracksScreen, UnitControl } from './BarracksScreen';
@@ -207,7 +208,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
               <div key={r.id} style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
                 <Portrait unitId={r.id} size={44} />
                 <div style={{ flex: 1 }}>
-                  <b>{UNITS[r.id].name}</b> <span style={{ fontSize: 13, color: '#6B4A22' }}>poziom {r.tier}</span>
+                  <b>{UNITS[r.id].name}</b> <span style={{ fontSize: 14, color: '#6B4A22' }}>poziom {r.tier}</span>
                   <div style={{ fontSize: 14 }}><StatIcon stat="Ż" /> {UNITS[r.id].hp} · <StatIcon stat="A" /> {UNITS[r.id].attack} · <StatIcon stat="S" /> {UNITS[r.id].speed}{state.rules.empire && <> · <span className="fancy-name">{UNITS[r.id].abilityName}</span></>}</div>
                 </div>
                 {have ? <b style={{ color: '#2E7A32' }}>{garrison.includes(r.id) || !(fs.supportsAlive.includes(r.id) || fs.supportsDead.includes(r.id)) ? 'W garnizonie' : 'W drużynie'}</b> : needsDwelling(state, r) && dwellingOf(state, faction, r.tier) === undefined ? (
@@ -301,7 +302,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
               <div key={id} style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
                 <img src={asset(`ikony/czary/${spellIconId(id)}.webp`)} alt="" width={46} height={46} />
                 <div style={{ flex: 1, fontSize: 15, lineHeight: 1.25 }}>
-                  <b className="fancy-name">{SPELLS[id].name}</b> <span style={{ fontSize: 13, color: '#6B4A22' }}>krąg {SPELLS[id].circle} · mana {SPELLS[id].mana} · {SPELLS[id].where === 'map' ? 'na mapie' : 'w bitwie'}</span>
+                  <b className="fancy-name">{SPELLS[id].name}</b> <span style={{ fontSize: 14, color: '#6B4A22' }}>krąg {SPELLS[id].circle} · mana {SPELLS[id].mana} · {SPELLS[id].where === 'map' ? 'na mapie' : 'w bitwie'}</span>
                   <div><RuleText text={SPELLS[id].text} /></div>
                 </div>
                 {known ? <b style={{ color: '#2E7A32' }}>Znany</b> : (
@@ -325,7 +326,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
             <div data-fallen-main style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
               <Portrait unitId={main.id} size={52} dim />
               <div style={{ flex: 1 }}>
-                <b>{heroLabel(main)}</b> <span style={{ fontSize: 13, color: '#6B4A22' }}>{`poziom ${levelOf(main)} · bohater główny`}</span>
+                <b>{heroLabel(main)}</b> <span style={{ fontSize: 14, color: '#6B4A22' }}>{`poziom ${levelOf(main)} · bohater główny`}</span>
                 <div style={{ fontSize: 14 }}>{mayRansom(state, main) ? 'Poległ. Możesz go wykupić: zachowa poziom, umiejętności i czary, artefakty stracił.' : 'Poległ. Wykup będzie możliwy od następnej rundy.'}</div>
               </div>
               <button className="btn prim" data-ransom={main.id} disabled={!mayRansom(state, main) || gold < ransomPrice(main)} onClick={() => act({ type: 'kingdomRansom', settlementId: s.id, heroId: main.id })} style={{ padding: '3px 14px', fontSize: 16 }}>
@@ -337,7 +338,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
             <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
               <Portrait unitId={mine.id} size={52} dim={!mine.alive} />
               <div style={{ flex: 1 }}>
-                <b>{heroLabel(mine)}</b> <span style={{ fontSize: 13, color: '#6B4A22' }}>poziom {levelOf(mine)} · {ARCHETYPE_NAMES[archetypeOf(mine.id) ?? 'warrior']}</span>
+                <b>{heroLabel(mine)}</b> <span style={{ fontSize: 14, color: '#6B4A22' }}>poziom {levelOf(mine)} · {ARCHETYPE_NAMES[archetypeOf(mine.id) ?? 'warrior']}</span>
                 <div style={{ fontSize: 14 }}>{mine.alive ? 'Twój dowódca jest w drodze. Gracz prowadzi jednego dowódcę.' : mayRansom(state, mine) ? 'Poległ. Możesz go wykupić: zachowa poziom i umiejętności, artefakty stracił.' : 'Poległ. Wykup będzie możliwy od następnej rundy.'}</div>
               </div>
               {!mine.alive && (
@@ -353,7 +354,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
                 <div key={id} style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
                   <Portrait unitId={id} size={52} />
                   <div style={{ flex: 1 }}>
-                    <b>{UNITS[id].name}</b> <span style={{ fontSize: 13, color: '#6B4A22' }}>{ARCHETYPE_NAMES[archetypeOf(id) ?? 'warrior']}</span>
+                    <b>{UNITS[id].name}</b> <span style={{ fontSize: 14, color: '#6B4A22' }}>{ARCHETYPE_NAMES[archetypeOf(id) ?? 'warrior']}</span>
                     <div style={{ fontSize: 14 }}><StatIcon stat="Ż" /> {UNITS[id].hp} · <StatIcon stat="A" /> {UNITS[id].attack} · <StatIcon stat="S" /> {UNITS[id].speed} · <span className="fancy-name">{UNITS[id].abilityName}</span></div>
                   </div>
                   <button className="btn prim" data-hire={id} disabled={!buyer?.playerId || gold < REALM.hireGold} onClick={() => act({ type: 'kingdomHire', settlementId: s.id, unitId: id })} style={{ padding: '3px 14px', fontSize: 16 }}>
@@ -384,7 +385,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
             return (
               <div key={id} style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
                 <Portrait unitId={id} size={44} dim />
-                <div style={{ flex: 1 }}><b>{UNITS[id].name}</b> <span style={{ fontSize: 13, color: '#6B4A22' }}>poległ</span></div>
+                <div style={{ flex: 1 }}><b>{UNITS[id].name}</b> <span style={{ fontSize: 14, color: '#6B4A22' }}>poległ</span></div>
                 <GameButton kind="main" icon="feniks" small disabled={gold < cost} data-heal={id} onClick={() => act({ type: 'kingdomHeal', settlementId: s.id, unitId: id })}>
                   Wskrześ (<StatText text={`${cost} zł`} />)
                 </GameButton>
@@ -423,7 +424,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
           {pool.map((id) => (
             <div key={id} data-rune-unit={id} style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
               <Portrait unitId={id} size={44} dim={fs.supportsDead.includes(id)} />
-              <div style={{ flex: 1 }}><b>{UNITS[id].name}</b> <span style={{ fontSize: 13, color: '#6B4A22' }}>{runesOf(state, faction, id).map((r) => RUNE_NAMES[r]).join(', ') || 'bez run'}</span></div>
+              <div style={{ flex: 1 }}><b>{UNITS[id].name}</b> <span style={{ fontSize: 14, color: '#6B4A22' }}>{runesOf(state, faction, id).map((r) => RUNE_NAMES[r]).join(', ') || 'bez run'}</span></div>
               {RUNES.map((r) => {
                 const why = runeBlock(state, faction, s, id, r);
                 return (
@@ -516,7 +517,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
     );
     return (
       <DetailPlate id={`dwelling-${unitId}`} modal={modal} picture={dwellingArt(unitId)} title={DWELLING_NAMES[unitId]} text={DWELLING_TEXTS[unitId]} note={note}
-        card={modal ? <UnitCard unitId={unitId} width={Math.round(Math.max(110, Math.min(190, (window.innerHeight - 210) / 1.36)))} digital /> : undefined} lore={DWELLING_LORE[unitId]} cost={built ? undefined : <CostIcons cost={price} have={{ gold, res: resOf(state, faction) }} size={26} />} action={onTree && !built ? undefined : action} />
+        card={modal ? <UnitCard unitId={unitId} width={Math.round(Math.max(110, Math.min(190, (viewHeight() - 210) / 1.36)))} digital /> : undefined} lore={DWELLING_LORE[unitId]} cost={built ? undefined : <CostIcons cost={price} have={{ gold, res: resOf(state, faction) }} size={26} />} action={onTree && !built ? undefined : action} />
     );
   };
   // The button that goes onto the selected node of the tree (instead of the plate under it, where players did not find it).
@@ -621,7 +622,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
   const modalTitle = modal && !modal.startsWith('dwelling-') ? nameOf(modal as BuildingId) : '';
   const header = (
     <div className="settlement-top">
-      <Ribbon side={teamFaction(state, faction)} style={{ width: 'min(520px, 90vw)' }}>{s.name}</Ribbon>
+      <Ribbon side={teamFaction(state, faction)} style={{ width: 'min(520px, calc(90 * var(--vw)))' }}>{s.name}</Ribbon>
     </div>
   );
   const exitButton = <button className="sb-exit" data-enter title="Wyjdź z osady" aria-label="Wyjdź z osady" onClick={onClose}><img src={asset('ui/wyjscie.webp')} alt="" /></button>;
@@ -723,7 +724,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
       <Modal open={modal !== null} onClose={() => setModal(null)}>
         {modal && (
           <div className="settlement-modal" data-service>
-            <Ribbon side={teamFaction(state, faction)} style={{ width: 'min(440px, 86vw)' }}>{modal.startsWith('dwelling-') ? DWELLING_NAMES[dwellingOf(state, faction, Number(modal.slice(9))) ?? ''] ?? '' : modalTitle}</Ribbon>
+            <Ribbon side={teamFaction(state, faction)} style={{ width: 'min(440px, calc(86 * var(--vw)))' }}>{modal.startsWith('dwelling-') ? DWELLING_NAMES[dwellingOf(state, faction, Number(modal.slice(9))) ?? ''] ?? '' : modalTitle}</Ribbon>
             <div className="gf">
               <CloseSeal onClose={() => setModal(null)} />
               <div className="gi parch" style={{ padding: '14px 18px' }}>

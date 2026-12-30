@@ -63,7 +63,7 @@ export function TesterDialog({ download }: { download: (name: string, text: stri
 
   return (
     <div>
-      <Frame paper style={{ width: 'min(760px, 96vw)' }} innerClass="scroll" innerStyle={{ padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: 12, fontSize: 17, maxHeight: '86vh' }}>
+      <Frame paper style={{ width: 'min(760px, calc(96 * var(--vw)))' }} innerClass="scroll" innerStyle={{ padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: 12, fontSize: 17, maxHeight: 'calc(86 * var(--vh))' }}>
         <Ribbon>Dla testerów</Ribbon>
         <div>
           Dziękuję, że testujesz grę <b>Gleamroot: Strażnicy Kryształowego Drzewa</b>! Każda uwaga pomoże.

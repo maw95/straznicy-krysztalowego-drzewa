@@ -35,7 +35,7 @@ export const MUSIC: Track[] = [
 export function CreditsDialog() {
   return (
     <div>
-      <Frame paper style={{ width: 'min(760px, 96vw)' }} innerClass="scroll" innerStyle={{ padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: 14, fontSize: 17, maxHeight: '86vh', overflowY: 'auto' }}>
+      <Frame paper style={{ width: 'min(760px, calc(96 * var(--vw)))' }} innerClass="scroll" innerStyle={{ padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: 14, fontSize: 17, maxHeight: 'calc(86 * var(--vh))', overflowY: 'auto' }}>
         <Ribbon>Autorzy</Ribbon>
         <section data-credits="game">
           <h3 className="credits-h">Gra</h3>

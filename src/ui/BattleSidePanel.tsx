@@ -26,7 +26,7 @@ export function SidePanel({ s, state, active, onUnit }: Props) {
     <Frame className="side side-battle" innerClass={`slate scroll ${many ? 'unit-rows-many' : ''}`} innerStyle={{ padding: '16px 14px', display: 'flex', flexDirection: 'column', gap: 12 }}>
       {/* The faction's crest instead of a ribbon with its name (the name did not fit): the name is in the hint. */}
       <img data-side-crest={s} src={asset(`cards/crests/${s === 'neutral' ? 'neutral' : raceOf(state, s)}.png`)} alt={sideName(state, s)} title={sideName(state, s)} onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }}
-        style={{ display: 'block', alignSelf: 'center', width: many ? 'min(64px, 9vh)' : 'min(84px, 12vh)', height: many ? 'min(64px, 9vh)' : 'min(84px, 12vh)', objectFit: 'contain', filter: 'drop-shadow(0 3px 5px rgba(0,0,0,0.55))' }} />
+        style={{ display: 'block', alignSelf: 'center', width: many ? 'min(64px, calc(9 * var(--vh)))' : 'min(84px, calc(12 * var(--vh)))', height: many ? 'min(64px, calc(9 * var(--vh)))' : 'min(84px, calc(12 * var(--vh)))', objectFit: 'contain', filter: 'drop-shadow(0 3px 5px rgba(0,0,0,0.55))' }} />
       {units.map((u) => (
         <button key={u.id} className={`btn unit-row ${active?.id === u.id ? 'on' : ''} ${u.alive ? '' : 'dead'}`} onClick={() => onUnit(u)} {...details(() => <UnitDetails u={u} />, { pin: true })}>
           <Portrait unitId={spriteIdOf(u)} size={many ? 52 : 74} ring={sideRing(state, s)} dim={!u.alive} />

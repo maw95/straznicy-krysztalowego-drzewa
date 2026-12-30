@@ -7,7 +7,7 @@ export function BattleSummary({ report, onClose, name, faction }: { report: Batt
   const sides: Side[] = [report.attacker, report.defender];
   const title = report.winner === 'draw' ? 'Remis — obie strony poległy' : `Zwycięstwo: ${name(report.winner)}`;
   return (
-    <Frame crest style={{ width: 'min(720px, 94vw)' }} innerStyle={{ padding: '22px 20px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+    <Frame crest style={{ width: 'min(720px, calc(94 * var(--vw)))' }} innerStyle={{ padding: '22px 20px', display: 'flex', flexDirection: 'column', gap: 14 }}>
       <Ribbon side={report.winner === 'draw' ? 'neutral' : faction ? faction(report.winner) : report.winner} style={{ width: 'min(460px, 100%)', alignSelf: 'center' }}>
         {title}
       </Ribbon>

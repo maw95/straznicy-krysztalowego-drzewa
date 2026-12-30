@@ -39,7 +39,7 @@ export function DevPanel({ game, onChange, onClose }: { game: GameState; onChang
   const row = { display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' as const };
   const btn = { padding: '2px 10px', fontSize: 13 };
   return (
-    <div className="plate parch" data-dev-panel style={{ position: 'fixed', left: 8, top: 8, zIndex: 200, width: min ? 150 : 330, maxHeight: '86vh', overflowY: 'auto', padding: '10px 12px', display: 'flex', flexDirection: 'column', gap: 8, fontSize: 13 }}>
+    <div className="plate parch" data-dev-panel style={{ position: 'fixed', left: 8, top: 8, zIndex: 200, width: min ? 150 : 330, maxHeight: 'calc(86 * var(--vh))', overflowY: 'auto', padding: '10px 12px', display: 'flex', flexDirection: 'column', gap: 8, fontSize: 13 }}>
       <div style={{ ...row, justifyContent: 'space-between' }}>
         <b style={{ fontSize: 16 }}>Panel testowy</b>
         <span style={row}>

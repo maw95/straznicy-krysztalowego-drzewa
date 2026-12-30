@@ -444,7 +444,7 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
       </div>
       <div className="menu-top" style={{ position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
         <h1 style={{ margin: 0, lineHeight: 0 }}>
-          <Logo style={{ height: step === 'home' ? 'clamp(90px, 15vh, 150px)' : 'clamp(60px, 10vh, 100px)' }} />
+          <Logo style={{ height: step === 'home' ? 'clamp(90px, calc(15 * var(--vh)), 150px)' : 'clamp(60px, calc(10 * var(--vh)), 100px)' }} />
         </h1>
         {step !== 'table' && menuLinks}
       </div>
@@ -529,8 +529,8 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
       {step === 'maps' && <MyMapsScreen onBack={() => setStep('mode')} onEdit={setEditing} onPlay={playMap} />}
       {step === 'expedition' && <ExpeditionScreen onStart={onStart} onLoad={onLoad} onBack={() => setStep('mode')} />}
       {step === 'mode' && (
-        <Frame crest style={{ width: 'min(1100px, 96vw)', position: 'relative' }} innerClass="slate scroll" innerStyle={{ padding: '20px 26px', display: 'flex', flexDirection: 'column', gap: 16 }}>
-          <Ribbon style={{ width: 'min(520px, 90vw)', alignSelf: 'center' }}>Jaki tryb gry?</Ribbon>
+        <Frame crest style={{ width: 'min(1100px, calc(96 * var(--vw)))', position: 'relative' }} innerClass="slate scroll" innerStyle={{ padding: '20px 26px', display: 'flex', flexDirection: 'column', gap: 16 }}>
+          <Ribbon style={{ width: 'min(520px, calc(90 * var(--vw)))', alignSelf: 'center' }}>Jaki tryb gry?</Ribbon>
           {!digital && <div style={{ fontSize: 14, color: 'var(--muted)', textAlign: 'center', marginTop: -6 }}>Wersja planszowa</div>}
           <div className={`opt-grid compact ${digital ? 'two' : 'three'}`} data-wizard-page="mode">
             {digital && newcomer && trainingCard}
@@ -562,8 +562,8 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
         </Frame>
       )}
       {step === 'where' && (
-        <Frame crest style={{ width: 'min(900px, 96vw)', position: 'relative' }} innerClass="slate scroll" innerStyle={{ padding: '20px 26px', display: 'flex', flexDirection: 'column', gap: 16 }}>
-          <Ribbon style={{ width: 'min(520px, 90vw)', alignSelf: 'center' }}>{intent === 'new' ? 'Gdzie grasz?' : 'Skąd wczytać grę?'}</Ribbon>
+        <Frame crest style={{ width: 'min(900px, calc(96 * var(--vw)))', position: 'relative' }} innerClass="slate scroll" innerStyle={{ padding: '20px 26px', display: 'flex', flexDirection: 'column', gap: 16 }}>
+          <Ribbon style={{ width: 'min(520px, calc(90 * var(--vw)))', alignSelf: 'center' }}>{intent === 'new' ? 'Gdzie grasz?' : 'Skąd wczytać grę?'}</Ribbon>
           <div className="opt-grid" data-wizard-page="where">
             <button className="opt-card" onClick={() => pickWhere('here')}>
               <span className="opt-card-img"><img src={asset('ui/menu/komputer.webp')} alt="" /></span>
@@ -585,8 +585,8 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
       )}
 
       {step === 'load' && (
-        <Frame crest style={{ width: 'min(900px, 96vw)', position: 'relative' }} innerClass="slate scroll" innerStyle={{ padding: '20px 26px', display: 'flex', flexDirection: 'column', gap: 12 }}>
-          <Ribbon style={{ width: 'min(520px, 90vw)', alignSelf: 'center' }}>Zapisane gry</Ribbon>
+        <Frame crest style={{ width: 'min(900px, calc(96 * var(--vw)))', position: 'relative' }} innerClass="slate scroll" innerStyle={{ padding: '20px 26px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <Ribbon style={{ width: 'min(520px, calc(90 * var(--vw)))', alignSelf: 'center' }}>Zapisane gry</Ribbon>
           <div data-wizard-page="load" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {expeditionRun && (
               <div className="well" data-load-expedition style={{ padding: '8px 14px', display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
@@ -650,7 +650,7 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
       {step === 'table' && (
         <div className="main-row setup-row" style={{ position: 'relative', width: '100%', maxWidth: 1400 }}>
           <Frame crest className="grow" innerClass="slate scroll" innerStyle={{ padding: '20px 26px', display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <Ribbon style={{ width: 'min(520px, 90vw)', alignSelf: 'center' }}>Miejsca przy stole</Ribbon>
+            <Ribbon style={{ width: 'min(520px, calc(90 * var(--vw)))', alignSelf: 'center' }}>Miejsca przy stole</Ribbon>
             {!digital && <div style={{ fontSize: 14, color: 'var(--muted)', textAlign: 'center', marginTop: -6 }}>Wersja planszowa</div>}
             {levelsAtBots && seats.some((s) => s.controller === 'bot') && (pastWizard ? <DifficultyPicker value={botLevel} onChange={setBotLevel} /> : <DifficultyLine value={botLevel} />)}
             {roleGoal ? (

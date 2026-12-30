@@ -8,13 +8,13 @@
 /* A plain sheet under the torn one: without it the joints of the nine slices show as thin dark lines on some screen scales. */
 .sheet::after { content: ''; position: absolute; inset: 0; z-index: -2; background: #dfc795; pointer-events: none; }
 .sheet-title { font-family: var(--title); font-size: 23px; line-height: 1.2; color: #6b1f12; }
-.sheet-window { width: min(480px, calc(94vw - 28px)); margin: 14px; padding: 24px 26px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
-.foes-window { width: min(700px, calc(94vw - 28px)); }
+.sheet-window { width: min(480px, calc(calc(94 * var(--vw)) - 28px)); margin: 14px; padding: 24px 26px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+.foes-window { width: min(700px, calc(calc(94 * var(--vw)) - 28px)); }
 /* The reward for winning the announced fight (Eagle Lake has one weight: the stroke makes it bold). */
 .fight-prize { display: flex; align-items: center; justify-content: center; gap: 5px; font: 400 27px/1.2 var(--title); -webkit-text-stroke: 0.8px currentColor; }
 .foe-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 /* A whole window of parchment (`Frame paper`): the text scrolls inside, the sheet stays. */
-.sheet.paper { --hi: #7a1c12; --good: #2c6b2a; --bad: #9a140c; display: flex; flex-direction: column; margin: 14px; max-width: calc(100vw - 36px); max-height: calc(100dvh - 28px - 2 * var(--overlay-pad, 24px)); box-sizing: border-box; }
+.sheet.paper { --hi: #7a1c12; --good: #2c6b2a; --bad: #9a140c; display: flex; flex-direction: column; margin: 14px; max-width: calc(calc(100 * var(--vw)) - 36px); max-height: calc(calc(100 * var(--dvh)) - 28px - 2 * var(--overlay-pad, 24px)); box-sizing: border-box; }
 .paper-in { flex: 1 1 auto; min-height: 0; box-sizing: border-box; }
 .sheet .well { background: rgba(120, 80, 20, 0.1); box-shadow: 0 0 0 1px rgba(142, 98, 20, 0.55); }
 .sheet .lbl { color: var(--label); }
@@ -39,7 +39,7 @@
 .paper .log-line.item { color: #2c6b2a; }
 .paper .log-line:is(.round, .victory) { color: #2b1d10; }
 .paper .hero-sheet { width: 100%; max-height: none; border-radius: 0; background: none; box-shadow: none; }
-.hero-paper { width: min(980px, 96vw); }
+.hero-paper { width: min(980px, calc(96 * var(--vw))); }
 .sheet :is(textarea, input[type='text'], input:not([type])) { color: var(--ink); background: rgba(255, 250, 232, 0.75); border: 2px solid #b08a45; border-radius: 6px; }
 /* The manual on parchment: dark titles and links. */
 .paper .manual-body :is(h2, h3), .paper :is(.manual-toc-ch, .manual-hit-crumb, .manual-print a) { color: #7a1c12; }
@@ -54,7 +54,7 @@
 /* What a character says: the same sheet; the portraits overlap its torn edge, so the old golden arrow is not needed. */
 .talk-sheet.sheet { border: 0; outline: 0; box-shadow: none; background: none; }
 .story-talk .talk-sheet.sheet::before { display: block; inset: -14px; border: 44px solid transparent; border-image: url('/assets/ui/pergamin_stary.webp') 90 fill / 44px stretch; }
-.story-page.sheet { border: 0; outline: 0; box-shadow: none; background: none; width: min(620px, calc(94vw - 28px)); margin: 14px; box-sizing: border-box; }
+.story-page.sheet { border: 0; outline: 0; box-shadow: none; background: none; width: min(620px, calc(calc(94 * var(--vw)) - 28px)); margin: 14px; box-sizing: border-box; }
 
 /* The storyteller's portrait beside a tip. */
 .teller { flex: none; width: 76px; height: 76px; border-radius: 50%; padding: 3px; background: conic-gradient(from -50deg, #f6dd92, #a87722 22%, #5d3e0c 45%, #8e6214 60%, #e2b04a 82%, #f6dd92); box-shadow: 0 0 0 1.5px #1e1204, 0 3px 5px rgba(0, 0, 0, 0.45); }
@@ -96,7 +96,7 @@
 .modal-body:has(> .modal-x) > .gf > .gi > .rib, .modal-body:has(> .modal-x) > div > .gf > .gi > .rib { margin-left: 44px; margin-right: 44px; }
 
 /* ---- the skill cards: sheets of parchment, the whole card is the button */
-.skill-dialog { max-width: min(860px, 96vw); }
+.skill-dialog { max-width: min(860px, calc(96 * var(--vw))); }
 .skill-dialog-cards { gap: 34px; padding: 14px; }
 .skill-card { background: none; box-shadow: none; border-radius: 0; padding: 16px 12px 12px; }
 .skill-card::before { inset: -12px; border-width: 34px; border-image-width: 34px; }

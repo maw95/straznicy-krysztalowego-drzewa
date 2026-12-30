@@ -166,7 +166,7 @@ export function MapCellDialog({ map, cell, mirrored, onProps, onStart, onEverySi
   const has = (p: Exclude<keyof CellProps, 'at'>) => PLACE_PROPS[place]!.includes(p);
   const set = <K extends Exclude<keyof CellProps, 'at'>>(key: K, value: CellProps[K]) => onProps({ ...props, [key]: value });
   return (
-    <Frame style={{ width: 'min(680px, 95vw)' }} innerClass="slate scroll" innerStyle={{ padding: '18px 20px', maxHeight: '82dvh' }}>
+    <Frame style={{ width: 'min(680px, calc(95 * var(--vw)))' }} innerClass="slate scroll" innerStyle={{ padding: '18px 20px', maxHeight: 'calc(82 * var(--dvh))' }}>
       <div className="map-form cell-form" data-cell-dialog={cell.join()}>
         <b className="scenario-title">{TITLE(map, cell, place)}</b>
         {mirrored && <div className="map-note" data-cell-mirrored>Symetria jest włączona: to samo dostaje pole po drugiej stronie.</div>}

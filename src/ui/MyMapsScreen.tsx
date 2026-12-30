@@ -50,7 +50,7 @@ function ShareDialog({ map, onClose }: { map: PlayerMap | null; onClose: () => v
   return (
     <Modal open={map !== null} onClose={onClose}>
       {map && (
-        <Frame paper style={{ width: 'min(560px, 94vw)' }} innerStyle={{ padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <Frame paper style={{ width: 'min(560px, calc(94 * var(--vw)))' }} innerStyle={{ padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: 12 }}>
           <b className="scenario-title">{map.name}</b>
           <div>Wyślij komuś ten kod albo plik. W „Moje mapy” wklei go przyciskiem „Wczytaj mapę”.</div>
           <textarea readOnly rows={5} value={code} className="map-code" aria-label="Kod mapy" data-map-code onFocus={(e) => e.target.select()} />
@@ -76,7 +76,7 @@ function ImportDialog({ open, onClose, onMap }: { open: boolean; onClose: () => 
   };
   return (
     <Modal open={open} onClose={onClose} cross={false}>
-      <Frame paper style={{ width: 'min(560px, 94vw)' }} innerStyle={{ padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <Frame paper style={{ width: 'min(560px, calc(94 * var(--vw)))' }} innerStyle={{ padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: 12 }}>
         <div>Wklej kod mapy albo wybierz plik.</div>
         <textarea rows={5} value={text} className="map-code" aria-label="Kod mapy" data-import-code onChange={(e) => setText(e.target.value)} />
         {error && <p role="alert" className="map-problem error">{error}</p>}
@@ -139,8 +139,8 @@ export function MyMapsScreen({ onBack, onEdit, onPlay }: { onBack: () => void; o
     return entry;
   };
   return (
-    <Frame crest style={{ width: 'min(1100px, 96vw)', position: 'relative' }} innerClass="slate scroll" innerStyle={{ padding: '20px 26px', display: 'flex', flexDirection: 'column', gap: 14 }}>
-      <Ribbon style={{ width: 'min(520px, 90vw)', alignSelf: 'center' }}>Moje mapy</Ribbon>
+    <Frame crest style={{ width: 'min(1100px, calc(96 * var(--vw)))', position: 'relative' }} innerClass="slate scroll" innerStyle={{ padding: '20px 26px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <Ribbon style={{ width: 'min(520px, calc(90 * var(--vw)))', alignSelf: 'center' }}>Moje mapy</Ribbon>
       <div className="my-map-buttons" style={{ justifyContent: 'center' }}>
         <button className="btn prim btn-wide" onClick={() => setChoosing(!choosing)} aria-expanded={choosing} data-map-new>Nowa mapa</button>
         <button className="btn plate parch btn-wide" onClick={() => setImporting(true)} data-map-import>Wczytaj mapę</button>

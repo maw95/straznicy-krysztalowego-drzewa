@@ -450,10 +450,10 @@ export function FactionDetails({ race }: { race: FactionId }) {
         <div style={{ fontWeight: 800, fontSize: 21, lineHeight: 1.1 }}>{FACTION_NAMES[race]}</div>
       </div>
       <div style={{ fontSize: 15, lineHeight: 1.3 }}>{FACTION_BLURBS[race]}</div>
-      <div style={{ fontFamily: 'var(--caps)', fontWeight: 800, fontSize: 13, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#6B4A22' }}>Pomocnicy</div>
+      <div style={{ fontFamily: 'var(--caps)', fontWeight: 800, fontSize: 14, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#6B4A22' }}>Pomocnicy</div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
         {supports.map((id) => (
-          <div key={id} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2, textAlign: 'center', fontSize: 12, lineHeight: 1.1, fontWeight: 700 }}>
+          <div key={id} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2, textAlign: 'center', fontSize: 14, lineHeight: 1.1, fontWeight: 700 }}>
             <Portrait unitId={id} size={44} preview={false} title={UNITS[id].name} />
             {UNITS[id].name}
           </div>

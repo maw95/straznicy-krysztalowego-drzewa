@@ -2,6 +2,7 @@
 // cursor, and dragging with the left button once zoomed in (a drag never counts as a click). One finger scrolls the view by itself.
 
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
+import { uiScale } from './uiScale';
 
 export function useZoomPan(view: RefObject<HTMLElement>, content: RefObject<HTMLElement>, maxZoom: number, start = 1) {
   // `start`: the zoom it opens with (a phone sees a readable part of the tree first); once the player zooms, the choice is theirs.
@@ -38,7 +39,7 @@ export function useZoomPan(view: RefObject<HTMLElement>, content: RefObject<HTML
     const spread = (e: TouchEvent) => Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
     const local = (x: number, y: number) => {
       const rect = el.getBoundingClientRect();
-      return { x: x - rect.left, y: y - rect.top };
+      return { x: (x - rect.left) / uiScale(), y: (y - rect.top) / uiScale() };
     };
     let pinch: { d: number; zoom: number } | null = null;
     const start = (e: TouchEvent) => {
@@ -70,8 +71,8 @@ export function useZoomPan(view: RefObject<HTMLElement>, content: RefObject<HTML
       if (!drag.moved && Math.hypot(dx, dy) < 6) return;
       drag.moved = true;
       e.preventDefault();
-      el.scrollLeft = drag.left - dx;
-      el.scrollTop = drag.top - dy;
+      el.scrollLeft = drag.left - dx / uiScale();
+      el.scrollTop = drag.top - dy / uiScale();
     };
     const up = () => {
       if (drag?.moved) dragged = true;

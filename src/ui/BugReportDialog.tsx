@@ -53,7 +53,7 @@ export function BugReportDialog({ game, save, onSaved, onClose, roomCode }: Prop
 
   return (
     <div>
-      <Frame paper style={{ width: 'min(600px, 94vw)' }} innerStyle={{ padding: 22, display: 'flex', flexDirection: 'column', gap: 12, fontSize: 17 }}>
+      <Frame paper style={{ width: 'min(600px, calc(94 * var(--vw)))' }} innerStyle={{ padding: 22, display: 'flex', flexDirection: 'column', gap: 12, fontSize: 17 }}>
         <Ribbon>Zgłoś błąd</Ribbon>
         {done ? (
           <>

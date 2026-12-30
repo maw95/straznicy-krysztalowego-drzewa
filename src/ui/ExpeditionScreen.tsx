@@ -15,6 +15,7 @@ import { FactionPanel, FactionPicks, HeroPicks, SeatPart, supportsOf, UnitLook }
 import { dailyDone, finishRun, readBattle, readProfile, readRun, saveRun } from './expeditionRun';
 import { StatText } from './markers';
 import { ArenaCardsContext, UnitCard } from './UnitCard';
+import { viewHeight, viewWidth } from './uiScale';
 
 const heroName = (id: string) => UNITS[id]?.name ?? id;
 const factionName = (f: FactionId) => FACTION_PACKS[f].name;
@@ -53,7 +54,7 @@ export function ExpeditionScreen({ onStart, onLoad, onBack }: { onStart: (setup:
     <div className="main-row setup-row exp-choice" data-expedition style={{ position: 'relative', width: '100%', maxWidth: 1400 }}>
       <div className="grow exp-main">
         <Frame crest className="fp-frame" innerClass="slate scroll" innerStyle={{ padding: '14px 26px', display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <Ribbon style={{ width: 'min(520px, 90vw)', alignSelf: 'center' }}>Turniej</Ribbon>
+          <Ribbon style={{ width: 'min(520px, calc(90 * var(--vw)))', alignSelf: 'center' }}>Turniej</Ribbon>
           <div className="exp-intro">
             Osiem bitew na arenie 6 na 6 pod rząd, jedno życie. Po każdej wygranej wybierasz jedną z trzech relikwii, a komputer z każdą bitwą rośnie w siłę. Grasz dowolnym bohaterem, a na każdym etapie stajesz przeciw losowej innej frakcji. Ostatnia bitwa to boss: przywódca jednej z nich.
           </div>
@@ -125,7 +126,7 @@ function RunPage({ run, battleKept, onFight, onAbandon, onBack }: { run: Run; ba
     <div className="tour-side" data-tour-hero={hero}>
       {/* The numbers of the battle to come: the 6 on 6 arena plays with the numbers of the cards. */}
       <ArenaCardsContext.Provider value={6}>
-        <UnitCard unitId={hero} width={Math.round(Math.max(118, Math.min(210, window.innerWidth * 0.3, (window.innerHeight - 665) / 1.36)))} digital />
+        <UnitCard unitId={hero} width={Math.round(Math.max(118, Math.min(210, viewWidth() * 0.3, (viewHeight() - 665) / 1.36)))} digital />
       </ArenaCardsContext.Provider>
       <span className="tour-faction"><img src={asset(`cards/crests/${faction}.png`)} alt="" />{factionName(faction)}</span>
     </div>
@@ -134,8 +135,8 @@ function RunPage({ run, battleKept, onFight, onAbandon, onBack }: { run: Run; ba
   const held = [...new Set(run.relics)].map((id) => ({ relic: RELIC_BY_ID[id], times: run.relics.filter((r) => r === id).length }));
   return (
     <div data-expedition-run className="tour">
-      <Frame crest style={{ width: 'min(1060px, 96vw)' }} innerClass="slate scroll" innerStyle={{ padding: '18px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}>
-        <Ribbon style={{ width: 'min(520px, 90vw)', alignSelf: 'center' }}>{run.daily ? `Turniej dnia ${run.daily}` : 'Turniej'}</Ribbon>
+      <Frame crest style={{ width: 'min(1060px, calc(96 * var(--vw)))' }} innerClass="slate scroll" innerStyle={{ padding: '18px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+        <Ribbon style={{ width: 'min(520px, calc(90 * var(--vw)))', alignSelf: 'center' }}>{run.daily ? `Turniej dnia ${run.daily}` : 'Turniej'}</Ribbon>
         <Trail reached={run.cleared} current={run.cleared} />
         <div className="tour-stage">
           {`Etap ${stage.index + 1} z ${STAGES}:`} <b>{stage.name}</b>{stage.boss ? ` ${'(bitwa z bossem)'}` : ''}
@@ -195,8 +196,8 @@ export function ExpeditionOver({ state, onStart, onMenu }: { state: GameState; o
   };
   return (
     <div className="tour" data-expedition-over={ended ? (won ? 'complete' : 'lost') : 'won'}>
-      <Frame crest style={{ width: 'min(760px, 94vw)' }} innerStyle={{ padding: '22px 26px', display: 'flex', flexDirection: 'column', gap: 14 }}>
-        <Ribbon style={{ width: 'min(520px, 88vw)', alignSelf: 'center' }}>{complete ? 'Turniej ukończony' : won ? `Etap ${run.cleared + 1}: zwycięstwo` : 'Koniec Turnieju'}</Ribbon>
+      <Frame crest style={{ width: 'min(760px, calc(94 * var(--vw)))' }} innerStyle={{ padding: '22px 26px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+        <Ribbon style={{ width: 'min(520px, calc(88 * var(--vw)))', alignSelf: 'center' }}>{complete ? 'Turniej ukończony' : won ? `Etap ${run.cleared + 1}: zwycięstwo` : 'Koniec Turnieju'}</Ribbon>
         {ended ? (
           <div style={{ fontSize: 19, lineHeight: 1.45, display: 'flex', flexDirection: 'column', gap: 8 }}>
             <p style={{ margin: 0 }}>{complete ? `${heroName(boss)} pada, a Turniej dobiegł końca.` : `Turniej kończy się na etapie ${run.cleared + 1} z ${STAGES}.`}</p>

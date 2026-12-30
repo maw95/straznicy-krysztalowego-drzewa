@@ -51,9 +51,9 @@ export function AccountDialog({ open, nick, onClose, onGone }: { open: boolean; 
   };
   return (
     <Modal open={open} onClose={close}>
-      <div data-account style={{ width: 'min(620px, 94vw)' }}>
-        <Frame paper innerClass="scroll" innerStyle={{ padding: '18px 24px', display: 'flex', flexDirection: 'column', gap: 14, fontSize: 17, maxHeight: '86dvh', overflowY: 'auto' }}>
-          <Ribbon style={{ width: 'min(320px, 70vw)', alignSelf: 'center' }}>Moje konto</Ribbon>
+      <div data-account style={{ width: 'min(620px, calc(94 * var(--vw)))' }}>
+        <Frame paper innerClass="scroll" innerStyle={{ padding: '18px 24px', display: 'flex', flexDirection: 'column', gap: 14, fontSize: 17, maxHeight: 'calc(86 * var(--dvh))', overflowY: 'auto' }}>
+          <Ribbon style={{ width: 'min(320px, calc(70 * var(--vw)))', alignSelf: 'center' }}>Moje konto</Ribbon>
           <div style={{ textAlign: 'center' }}>Nick: <b style={{ color: 'var(--hi)' }}>{nick}</b></div>
           {note && <div role="alert" data-account-note style={{ textAlign: 'center', fontWeight: 700, color: note.bad ? 'var(--bad)' : 'var(--good)' }}>{note.text}</div>}
           <form onSubmit={change} className="well" style={{ padding: '10px 14px', display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'end' }}>

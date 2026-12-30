@@ -122,7 +122,7 @@ export function ActivationBar({ state, active, hint, myTurn, deploySide, placing
       )}
       {myTurn && active && riseChoices(state, active).length > 1 && (
         <Modal open={riseOpen} onClose={() => setRiseOpen?.(false)} cross={false}>
-          <Frame crest style={{ width: 'min(560px, 96vw)' }} innerStyle={{ padding: '20px 18px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, textAlign: 'center' }}>
+          <Frame crest style={{ width: 'min(560px, calc(96 * var(--vw)))' }} innerStyle={{ padding: '20px 18px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, textAlign: 'center' }}>
             <div className="fancy-name" style={{ fontSize: 20, color: '#F3D27A' }}>{UNITS[active.defId].abilityName}</div>
             <div style={{ fontSize: 16 }}>Kto ma wstać z martwych?</div>
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
@@ -130,7 +130,7 @@ export function ActivationBar({ state, active, hint, myTurn, deploySide, placing
                 <button key={f.id} className="btn plate parch tile-btn" data-rise={f.id} style={{ width: 120, padding: '8px 6px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }} onClick={() => { setRiseOpen?.(false); onAction({ type: 'battleAbility', targetId: f.id }); }}>
                   <Portrait unitId={f.defId} size={56} ring={sideRing(state, f.side)} preview={false} />
                   <span style={{ fontWeight: 700, fontSize: 14, lineHeight: 1.1 }}>{UNITS[f.defId].name}</span>
-                  <span style={{ fontSize: 13, opacity: 0.85 }}><StatText text={`Poziom ${supportTier(f.defId)} · Ż ${Math.ceil(f.maxHp / 2)}/${f.maxHp}`} /></span>
+                  <span style={{ fontSize: 14, opacity: 0.85 }}><StatText text={`Poziom ${supportTier(f.defId)} · Ż ${Math.ceil(f.maxHp / 2)}/${f.maxHp}`} /></span>
                 </button>
               ))}
             </div>
@@ -158,19 +158,19 @@ export function ActivationBar({ state, active, hint, myTurn, deploySide, placing
             </button>
           )}
           {freeAbility && allyPick && (
-            <button className="btn plate parch act-btn" data-auto-cell style={{ width: 96, height: 74, fontSize: 13 }} title={ab === 'ebbTide' ? 'Wskaż drugą jednostkę albo pozwól wybrać grze.' : 'Wskaż pole na arenie albo wybierz najlepsze pole za mnie.'} onClick={() => { onAction({ type: 'battleAbility', targetId: allyPick }); reset(); }}>{ab === 'ebbTide' ? 'Wybierz za mnie' : 'Najlepsze pole'}</button>
+            <button className="btn plate parch act-btn" data-auto-cell style={{ width: 96, height: 74, fontSize: 14 }} title={ab === 'ebbTide' ? 'Wskaż drugą jednostkę albo pozwól wybrać grze.' : 'Wskaż pole na arenie albo wybierz najlepsze pole za mnie.'} onClick={() => { onAction({ type: 'battleAbility', targetId: allyPick }); reset(); }}>{ab === 'ebbTide' ? 'Wybierz za mnie' : 'Najlepsze pole'}</button>
           )}
           {mirageSwap && (
-            <button className="btn plate parch act-btn" data-mirage-swap style={{ width: 96, height: 74, fontSize: 13 }} title="Pałac Mirażu: raz na bitwę jednostka zamienia się miejscami ze swoim mirażem." onClick={() => onAction({ type: 'battleMirageSwap' })}>Zamiana z mirażem</button>
+            <button className="btn plate parch act-btn" data-mirage-swap style={{ width: 96, height: 74, fontSize: 14 }} title="Pałac Mirażu: raz na bitwę jednostka zamienia się miejscami ze swoim mirażem." onClick={() => onAction({ type: 'battleMirageSwap' })}>Zamiana z mirażem</button>
           )}
           {tideSwap && (
-            <button className={`btn plate parch act-btn ${tideMode ? 'on' : ''}`} data-tide-swap style={{ width: 96, height: 74, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 2, fontSize: 13 }} title={`Świątynia Pływów: zanim jednostka się ruszy, zamienia się miejscami z sojusznikiem w zasięgu ${FACTION_MECHANICS.tideRange} pól (wskaż go na arenie).`} onClick={() => setTideMode?.(!tideMode)}>
+            <button className={`btn plate parch act-btn ${tideMode ? 'on' : ''}`} data-tide-swap style={{ width: 96, height: 74, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 2, fontSize: 14 }} title={`Świątynia Pływów: zanim jednostka się ruszy, zamienia się miejscami z sojusznikiem w zasięgu ${FACTION_MECHANICS.tideRange} pól (wskaż go na arenie).`} onClick={() => setTideMode?.(!tideMode)}>
               <img src={asset('cards/abilities/ebbTide.png')} alt="" style={{ width: 34, height: 34 }} />
               <span style={{ lineHeight: 1.05 }}>Przypływ{tideMode ? ' ✓' : ''}</span>
             </button>
           )}
           {freeAbility && ab && CELL_ABILITIES.includes(ab) && (
-            <button className="btn plate parch act-btn" data-auto-cell style={{ width: 96, height: 74, fontSize: 13 }} title="Zdolność działa na polu: wskaż je na arenie albo wybierz najlepsze pole za mnie." onClick={() => onAction({ type: 'battleAbility' })}>Najlepsze pole</button>
+            <button className="btn plate parch act-btn" data-auto-cell style={{ width: 96, height: 74, fontSize: 14 }} title="Zdolność działa na polu: wskaż je na arenie albo wybierz najlepsze pole za mnie." onClick={() => onAction({ type: 'battleAbility' })}>Najlepsze pole</button>
           )}
           <button className="btn prim act-btn" style={{ width: 96, height: 74, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 2, fontSize: 15 }} onClick={() => { reset(); onAction({ type: 'endActivation' }); }}>
             <img src={asset('ikony/przyciski/klepsydra.webp')} alt="" width={32} height={32} style={{ flex: 'none', objectFit: 'contain' }} />
@@ -185,10 +185,10 @@ export function ActivationBar({ state, active, hint, myTurn, deploySide, placing
           .map((q) => (
             <div key={q.id} style={{ position: 'relative', flex: 'none' }} title={UNITS[b.units[q.id].defId].name}>
               <Portrait unitId={spriteIdOf(b.units[q.id])} size={q.current ? 48 : 38} ring={sideRing(state, b.units[q.id].side)} glow={q.current ? '0 0 0 2.5px #9EE4FF' : undefined} />
-              <div className="plate parch" style={{ position: 'absolute', right: -6, bottom: -6, width: 20, height: 18, padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 12 }}>{unitSpeed(b.units[q.id])}</div>
+              <div className="plate parch" style={{ position: 'absolute', right: -6, bottom: -6, width: 20, height: 18, padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 14 }}>{unitSpeed(b.units[q.id])}</div>
             </div>
           ))}
-        <div title="Następna runda" style={{ flex: 'none', alignSelf: 'stretch', display: 'flex', alignItems: 'center', gap: 4, margin: '0 2px', color: '#E7CF8F', fontWeight: 800, fontSize: 13 }}>
+        <div title="Następna runda" style={{ flex: 'none', alignSelf: 'stretch', display: 'flex', alignItems: 'center', gap: 4, margin: '0 2px', color: '#E7CF8F', fontWeight: 800, fontSize: 14 }}>
           <div style={{ width: 2, height: '60%', background: 'linear-gradient(#0000, #B88A35, #0000)' }} />R{b.round + 1}
         </div>
         {nextRound.map((id) => (

@@ -57,7 +57,7 @@ export function NovelDialog() {
   const download = <a className="btn plate parch novel-btn" href={asset(NOVEL_PDF[lang])} download data-novel-pdf>Pobierz PDF</a>;
 
   return (
-    <Frame paper style={{ width: 'min(920px, 96vw)', height: '90vh' }} innerStyle={{ padding: '18px 16px 14px', display: 'flex', flexDirection: 'column', gap: 10 }}>
+    <Frame paper style={{ width: 'min(920px, calc(96 * var(--vw)))', height: 'calc(90 * var(--vh))' }} innerStyle={{ padding: '18px 16px 14px', display: 'flex', flexDirection: 'column', gap: 10 }}>
       <Ribbon style={{ width: 'min(420px, 100%)', alignSelf: 'center' }}>Powieść</Ribbon>
       <div className="novel-page" ref={pageRef} tabIndex={-1} data-novel={at ?? 'title'}>
         {ch ? (

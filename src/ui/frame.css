@@ -38,7 +38,7 @@
 .unit-rows-many .unit-row { grid-template-columns: 52px minmax(0, 1fr); gap: 2px 10px; padding: 6px 8px; }
 .unit-rows-many .unit-row-name { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .unit-rows-many .unit-row-life { height: 15px; margin: 3px 0; }
-.unit-rows-many .unit-row-life b { font-size: 12.5px; line-height: 15px; }
+.unit-rows-many .unit-row-life b { font-size: 14px; line-height: 15px; }
 .unit-rows-many .unit-row-stats { font-size: 15px; gap: 2px 10px; }
 .unit-rows-many .unit-row-effects { margin: 0; gap: 6px; }
 .reserve { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 0 4px 8px; }

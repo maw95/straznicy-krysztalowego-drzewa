@@ -41,7 +41,7 @@ export function MapNoteDialog({ map, note, onChange, onPick, onDelete, onClose }
   const pages = storyPages([{ type: 'story', id: note.id, lines: lines.filter((l) => l.text.trim()).map((l) => { const who = stand(l.who); return { ...(who ? { who } : {}), text: l.text }; }) }]);
   const hexes = when.at?.length ?? 0;
   return (
-    <Frame style={{ width: 'min(680px, 95vw)' }} innerClass="slate scroll" innerStyle={{ padding: '18px 20px', maxHeight: '82dvh' }}>
+    <Frame style={{ width: 'min(680px, calc(95 * var(--vw)))' }} innerClass="slate scroll" innerStyle={{ padding: '18px 20px', maxHeight: 'calc(82 * var(--dvh))' }}>
       <div className="map-form cell-form" data-note-dialog={note.id}>
         <b className="scenario-title">Komunikat w grze</b>
         <label>

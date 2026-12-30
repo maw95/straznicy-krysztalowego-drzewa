@@ -16,6 +16,7 @@ import { savedDigital } from './NewGameWizard';
 import { TreasureCard } from './TreasureCard';
 import { ruleUnitSections } from './rulesUnits';
 import { UnitCard } from './UnitCard';
+import { viewWidth } from './uiScale';
 
 // The manual (both languages, ~130 kB of text) is a file of its own, fetched when its tab is opened.
 const ManualView = lazy(() => import('./ManualView').then((m) => ({ default: m.ManualView })));
@@ -170,11 +171,11 @@ export function RulesDialog({ onClose }: { onClose: () => void }) {
   /** Treasure cards in the edition being played (the menu: the edition picked last time). */
   const digitalCards = useContext(DigitalContext) || savedDigital();
   // Three cards fill the width of the dialog (min(1080px, 96vw)); on phones they stay readable and wrap.
-  const cardW = Math.max(160, Math.min(320, (Math.min(1080, window.innerWidth * 0.96) - 100) / 3));
+  const cardW = Math.max(160, Math.min(320, (Math.min(1080, viewWidth() * 0.96) - 100) / 3));
   // Cards sit at most three to a row.
   const cardRow = { display: 'flex', flexWrap: 'wrap', gap: 14, justifyContent: 'center', margin: '0 auto' } as const;
   return (
-    <Frame paper className={`rules-frame ${tab === 'manual' ? 'rules-manual' : ''}`} style={{ width: 'min(1080px, 96vw)', height: '86vh' }} innerStyle={{ padding: '18px 16px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+    <Frame paper className={`rules-frame ${tab === 'manual' ? 'rules-manual' : ''}`} style={{ width: 'min(1080px, calc(96 * var(--vw)))', height: 'calc(86 * var(--vh))' }} innerStyle={{ padding: '18px 16px', display: 'flex', flexDirection: 'column', gap: 12 }}>
       <Ribbon style={{ width: 'min(420px, 100%)', alignSelf: 'center' }}>Zasady i karty</Ribbon>
       <div className="rules-tabs" style={{ display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap' }}>
         {TABS.map(([id, label]) => (

@@ -80,7 +80,7 @@ export function ItemsPanel({ state, side, active, targeting, setTargeting, freeA
   }
 
   return (
-    <div className="items-float" style={{ position: 'absolute', right: 300, bottom: 150, zIndex: 20, display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 6, maxWidth: 'calc(100vw - 24px)' }}>
+    <div className="items-float" style={{ position: 'absolute', right: 300, bottom: 150, zIndex: 20, display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 6, maxWidth: 'calc(calc(100 * var(--vw)) - 24px)' }}>
       {targeting && targeting.kind !== 'ownDead' && (
         <div className="plate parch" style={{ padding: '6px 12px', display: 'flex', gap: 10, alignItems: 'center', fontSize: 15 }}>
           <b className="fancy-name">{itemDef(state.items[targeting.itemId].kind, isDigital(state.rules)).name}:</b>

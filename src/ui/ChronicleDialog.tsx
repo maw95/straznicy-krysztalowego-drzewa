@@ -73,7 +73,7 @@ export function ChronicleDialog() {
     });
 
   return (
-    <Frame paper className="chron-frame" style={{ width: 'min(1180px, 96vw)', height: 'min(92vh, 100vh - 28px - 2 * var(--overlay-pad, 24px))' }} innerStyle={{ padding: '18px 16px 14px', display: 'flex', flexDirection: 'column', gap: 10 }}>
+    <Frame paper className="chron-frame" style={{ width: 'min(1180px, calc(96 * var(--vw)))', height: 'min(calc(92 * var(--vh)), calc(100 * var(--vh)) - 28px - 2 * var(--overlay-pad, 24px))' }} innerStyle={{ padding: '18px 16px 14px', display: 'flex', flexDirection: 'column', gap: 10 }}>
       <Ribbon style={{ width: 'min(420px, 100%)', alignSelf: 'center' }}>Kronika</Ribbon>
       <div className="chron-tabs" role="tablist">
         {TABS.map((t) => (

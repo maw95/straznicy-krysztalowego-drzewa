@@ -60,7 +60,7 @@ export function TileDetails({ state, k }: { state: GameState; k: HexKey }) {
         <img className="hex-clip" src={tileImage(t, tileArt(state, t), raceOf(state, t.side))} alt="" style={{ width: 70, height: 80, flex: 'none', objectFit: 'cover' }} />
         <div>
           <div style={{ fontWeight: 800, fontSize: 20, lineHeight: 1.1 }} data-tile-title>{tileName(state, t)}</div>
-          {t.revealed && tileName(state, t) !== TERRAIN_NAMES[t.terrain] && <div style={{ fontSize: 13, fontStyle: 'italic', color: '#6B5233' }}>{TERRAIN_NAMES[t.terrain]}</div>}
+          {t.revealed && tileName(state, t) !== TERRAIN_NAMES[t.terrain] && <div style={{ fontSize: 14, fontStyle: 'italic', color: '#6B5233' }}>{TERRAIN_NAMES[t.terrain]}</div>}
           <div style={{ fontWeight: 600, fontSize: 15, marginTop: 3 }}>
             {!t.revealed ? (t.side === 'dawn' ? 'Kraina Przymierza' : 'Kraina Hordy') : cost === null ? 'Nieprzechodnie' : `Koszt ruchu: ${cost}${cost === 2 ? ' (teren trudny)' : ''}`}
           </div>

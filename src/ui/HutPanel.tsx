@@ -61,7 +61,7 @@ export function HutWindow({ state, hero, canAct, closed, onClose, onAction }: { 
     <Modal open={Boolean(talk) && !closed}>
       {talk && (
         <div className="sheet sheet-window hut-window" data-hut={talk.kind}>
-          <Ribbon style={{ width: 'min(340px, 80vw)' }}>{talk.voice.who}</Ribbon>
+          <Ribbon style={{ width: 'min(340px, calc(80 * var(--vw)))' }}>{talk.voice.who}</Ribbon>
           <img className="hut-picture" src={tileImage(tile, tileArt(state, tile), raceOf(state, tile.side))} alt="" />
           <div className="hut-says">{talk.voice.says}</div>
           <div className="well hut-deal">

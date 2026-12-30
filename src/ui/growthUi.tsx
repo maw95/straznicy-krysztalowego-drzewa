@@ -162,7 +162,7 @@ export function HeroGrowth({ hero, compact = false, onOpenPack }: { hero: HeroSt
       <XpBar hero={hero} />
       <span className="lbl">Umiejętności</span>
       <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-        {skills.length === 0 && <span className="lbl" data-no-skills style={{ fontSize: 11, color: 'var(--cream)' }}>brak</span>}
+        {skills.length === 0 && <span className="lbl" data-no-skills style={{ fontSize: 14, color: 'var(--cream)' }}>brak</span>}
         {skills.map((s) => (
           <span key={s} title={`${SKILL_NAMES[raceOfHero(hero.id)][s]} ${ROMAN[skillRank(hero, s)]}: ${scaleText(skillText(s, skillRank(hero, s)), scale[0], scale[1])}`} style={{ position: 'relative' }}>
             <SkillIcon skill={s} size={36} />
@@ -231,10 +231,10 @@ export function GearPanel({ hero, state, onAction }: { hero: HeroState; state?: 
           {allies.map((h) => (
             <button key={h.id} className="btn plate parch" onClick={() => act({ type: 'passArtifact', artifactId: picked.id, toHeroId: h.id })} data-pass={h.id}>Przekaż: {UNITS[h.id].name}</button>
           ))}
-          {allies.length === 0 && <span style={{ fontSize: 13, color: '#6B4A22' }}>Przekazać artefakt można sojusznikowi na sąsiednim polu.</span>}
+          {allies.length === 0 && <span style={{ fontSize: 14, color: '#6B4A22' }}>Przekazać artefakt można sojusznikowi na sąsiednim polu.</span>}
         </div>
       ) : (
-        <div style={{ fontSize: 13, color: '#6B4A22', maxWidth: 250, textAlign: 'center', lineHeight: 1.3 }}>
+        <div style={{ fontSize: 14, color: '#6B4A22', maxWidth: 250, textAlign: 'center', lineHeight: 1.3 }}>
           Po jednym artefakcie na miejsce; rzadszy sam zastępuje pospolitszy, reszta trafia do plecaka.{onAction ? ' Kliknij artefakt, żeby go założyć, zdjąć albo przekazać sojusznikowi obok.' : ''}
         </div>
       )}
@@ -245,9 +245,9 @@ export function GearPanel({ hero, state, onAction }: { hero: HeroState; state?: 
 /** The window the backpack icon opens: only the gear and the backpack. */
 export function PackDialog({ hero, state, onAction }: { hero: HeroState; state?: GameState; onAction?: (a: Action) => void }) {
   return (
-    <div className="sheet paper" data-pack-dialog style={{ width: 'min(520px, 94vw)' }}>
+    <div className="sheet paper" data-pack-dialog style={{ width: 'min(520px, calc(94 * var(--vw)))' }}>
       <div className="paper-in hero-sheet">
-      <Ribbon side={state ? teamFaction(state, hero.faction) : hero.faction} style={{ width: 'min(420px, 88vw)', alignSelf: 'center' }}>Wyposażenie i plecak</Ribbon>
+      <Ribbon side={state ? teamFaction(state, hero.faction) : hero.faction} style={{ width: 'min(420px, calc(88 * var(--vw)))', alignSelf: 'center' }}>Wyposażenie i plecak</Ribbon>
       <GearPanel hero={hero} state={state} onAction={onAction} />
       </div>
     </div>
@@ -286,7 +286,7 @@ function Milestones({ hero }: { hero: HeroState }) {
           );
         })}
       </div>
-      <div style={{ fontSize: 12, color: '#6B4A22', lineHeight: 1.3 }}>Kamienie milowe to ulepszenia umiejętności specjalnej, które odblokowują się wraz z doświadczeniem bohatera.</div>
+      <div style={{ fontSize: 14, color: '#6B4A22', lineHeight: 1.3 }}>Kamienie milowe to ulepszenia umiejętności specjalnej, które odblokowują się wraz z doświadczeniem bohatera.</div>
     </div>
   );
 }
@@ -297,10 +297,10 @@ export function HeroSheet({ hero, state, onAction }: { hero: HeroState; state?: 
   return (
     <div className="sheet paper hero-paper" data-hero-sheet>
       <div className="paper-in hero-sheet hero-sheet-wide">
-      <Ribbon side={state ? teamFaction(state, hero.faction) : hero.faction} style={{ width: 'min(420px, 88vw)', alignSelf: 'center' }}>{heroLabel(hero)}</Ribbon>
+      <Ribbon side={state ? teamFaction(state, hero.faction) : hero.faction} style={{ width: 'min(420px, calc(88 * var(--vw)))', alignSelf: 'center' }}>{heroLabel(hero)}</Ribbon>
       <div className="hero-sheet-body">
         <div className="hero-sheet-col" style={{ alignItems: 'center' }}>
-          <div style={{ width: 300, maxWidth: '86vw' }}><XpBar hero={hero} /></div>
+          <div style={{ width: 300, maxWidth: 'calc(86 * var(--vw))' }}><XpBar hero={hero} /></div>
           <UnitCard unitId={hero.id} width={300} />
         </div>
         <GearPanel hero={hero} state={state} onAction={onAction} />
@@ -341,13 +341,13 @@ export function ArtifactFound({ event, faction }: { event: Extract<LogEvent, { t
   const art = ARTIFACT_BY_ID[event.artifactId];
   if (!art) return null;
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, maxWidth: 'min(460px, 92vw)', textAlign: 'center' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, maxWidth: 'min(460px, calc(92 * var(--vw)))', textAlign: 'center' }}>
       <div className="skill-card sheet" style={{ width: 240, cursor: 'default' }}>
         <div className="skill-card-art">
           <ArtifactMedal art={art} size={100} />
         </div>
         <div className="skill-card-name">{art.name}</div>
-        <div style={{ fontFamily: 'var(--caps)', fontSize: 13, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#8A5A2E' }}>
+        <div style={{ fontFamily: 'var(--caps)', fontSize: 14, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#8A5A2E' }}>
           Artefakt · {SLOT_NAMES[art.slot]} · <span className={`rarity r${art.rarity}`}>{RARITY_NAMES[art.rarity]}</span>
         </div>
         <div className="skill-card-text"><RuleText text={art.text} /></div>

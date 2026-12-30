@@ -20,6 +20,7 @@ import { LEVEL_ANIMAL, LevelIcon } from './LevelIcons';
 import { ScenarioMap } from './ScenarioPicker';
 import { chip, openFactions } from './setupShared';
 import { SlideShow, type Slide } from './SlideShow';
+import { viewHeight } from './uiScale';
 
 /** The animal of each campaign difficulty, as on the difficulty buttons of the new-game wizard. */
 
@@ -88,8 +89,8 @@ export function CampaignScreen({ onStart, onBack, onNovel }: { onStart: (setup: 
 function CampaignPicks({ onPick, onBack, onNovel }: { onPick: (c: Campaign) => void; onBack: () => void; onNovel?: () => void }) {
   return (
     <div data-campaigns>
-      <Frame crest style={{ width: 'min(1100px, 96vw)' }} innerClass="slate scroll" innerStyle={{ padding: '18px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}>
-        <Ribbon style={{ width: 'min(520px, 90vw)', alignSelf: 'center' }}>Wybierz kampanię</Ribbon>
+      <Frame crest style={{ width: 'min(1100px, calc(96 * var(--vw)))' }} innerClass="slate scroll" innerStyle={{ padding: '18px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+        <Ribbon style={{ width: 'min(520px, calc(90 * var(--vw)))', alignSelf: 'center' }}>Wybierz kampanię</Ribbon>
         <div style={{ textAlign: 'center', fontSize: 16, color: 'var(--muted)' }}>Każda frakcja ma własną kampanię: osiem scenariuszy na ręcznie rysowanych mapach. Bohaterowie zachowują doświadczenie, umiejętności, artefakty i czary między scenariuszami.</div>
         {[false, true].filter((finale) => shownCampaigns().some((c) => Boolean(c.finale) === finale)).map((finale) => (
         <Fragment key={String(finale)}>
@@ -150,16 +151,16 @@ function CampaignView({ campaign, onStart, onBack }: { campaign: Campaign; onSta
     requestAnimationFrame(() => {
       const side = document.querySelector('.campaign-side');
       const top = side?.getBoundingClientRect().top ?? 0;
-      if (side?.scrollIntoView && (top < -20 || top > window.innerHeight * 0.5)) side.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (side?.scrollIntoView && (top < -20 || top > viewHeight() * 0.5)) side.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   };
   return (
     <div data-campaign={campaign.id}>
       {telling && <SlideShow label={campaign.name} slides={telling === 'closing' ? slidesAfter(campaign) : slidesBefore(campaign, telling)} onClose={() => (telling === 'closing' ? setTelling(null) : go(telling))} />}
-      <Frame crest style={{ width: 'min(1180px, 97vw)' }} innerClass="slate scroll" innerStyle={{ padding: '16px 22px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <Frame crest style={{ width: 'min(1180px, calc(97 * var(--vw)))' }} innerClass="slate scroll" innerStyle={{ padding: '16px 22px', display: 'flex', flexDirection: 'column', gap: 12 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12 }}>
           <img src={asset(`cards/crests/${campaign.faction}.png`)} alt={FACTION_NAMES[campaign.faction]} style={{ height: 54, width: 'auto' }} />
-          <Ribbon side={campaign.faction} style={{ width: 'min(520px, 80vw)' }}>{campaign.name}</Ribbon>
+          <Ribbon side={campaign.faction} style={{ width: 'min(520px, calc(80 * var(--vw)))' }}>{campaign.name}</Ribbon>
         </div>
         <div className="campaign-cols">
           <div className="campaign-list">
@@ -332,8 +333,8 @@ export function CampaignOver({ state, rankingNote, onStart, onMenu }: { state: G
           onClose={() => { setTelling(null); if (telling !== 'closing') go(telling); }}
         />
       )}
-      <Frame crest style={{ width: 'min(760px, 94vw)' }} innerStyle={{ padding: '22px 26px', display: 'flex', flexDirection: 'column', gap: 14 }}>
-        <Ribbon side={leadOf(run.campaign, run.scenario)} style={{ width: 'min(480px, 88vw)', alignSelf: 'center' }}>{won ? `${run.scenario.title}: zwycięstwo` : `${run.scenario.title}: porażka`}</Ribbon>
+      <Frame crest style={{ width: 'min(760px, calc(94 * var(--vw)))' }} innerStyle={{ padding: '22px 26px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+        <Ribbon side={leadOf(run.campaign, run.scenario)} style={{ width: 'min(480px, calc(88 * var(--vw)))', alignSelf: 'center' }}>{won ? `${run.scenario.title}: zwycięstwo` : `${run.scenario.title}: porażka`}</Ribbon>
         <div className="campaign-told">
           <Speaker unitId={run.scenario.speaker ?? run.scenario.hero} />
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 19, lineHeight: 1.45, minWidth: 0 }}>

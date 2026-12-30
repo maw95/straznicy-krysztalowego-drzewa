@@ -7,6 +7,8 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { StatText } from './markers';
+import { viewHeight, viewWidth } from './uiScale';
+import { uiScale } from './uiScale';
 
 /** A finger held this long (ms) opens the window. */
 const LONG_PRESS_MS = 450;
@@ -59,7 +61,7 @@ function hintOf(el: Element | null): string | null {
 
 /** The window of a plain hint. */
 const hintWindow = (text: string) => (
-  <div className="plate parch" data-hint-window style={{ padding: '8px 14px', fontSize: 16, lineHeight: 1.35, maxWidth: 'min(340px, 90vw)' }}>
+  <div className="plate parch" data-hint-window style={{ padding: '8px 14px', fontSize: 16, lineHeight: 1.35, maxWidth: 'min(340px, calc(90 * var(--vw)))' }}>
     <StatText text={text} />
   </div>
 );
@@ -184,10 +186,12 @@ export function DetailsLayer() {
   const [place, setPlace] = useState<{ left: number; top: number } | null>(null);
   useLayoutEffect(() => {
     if (!shown || !box.current) return setPlace(null);
-    const { width, height } = box.current.getBoundingClientRect();
+    const k = uiScale();
+    const { width, height } = { width: box.current.offsetWidth, height: box.current.offsetHeight };
+    const [x, y] = [shown.x / k, shown.y / k];
     const gap = 18;
-    const left = shown.x + gap + width < window.innerWidth - 8 ? shown.x + gap : Math.max(8, shown.x - gap - width);
-    const top = Math.max(8, Math.min(window.innerHeight - height - 8, shown.y - height / 2));
+    const left = x + gap + width < viewWidth() - 8 ? x + gap : Math.max(8, x - gap - width);
+    const top = Math.max(8, Math.min(viewHeight() - height - 8, y - height / 2));
     setPlace({ left, top });
   }, [shown]);
 

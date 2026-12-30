@@ -125,7 +125,7 @@ export function StatusChips({ u }: { u: BattleUnit }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 6 }}>
       {list.map((x) => (
-        <div key={x.label} style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 13, lineHeight: 1.15, color: x.buff ? '#BFE6B0' : '#F2B6AA' }}>
+        <div key={x.label} style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 14, lineHeight: 1.15, color: x.buff ? '#BFE6B0' : '#F2B6AA' }}>
           <StatusBadge st={{ ...x, value: undefined }} size={18} />
           <StatText text={x.label} />
         </div>

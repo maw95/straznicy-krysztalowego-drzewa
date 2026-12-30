@@ -87,7 +87,7 @@ export function SpriteGallery() {
   const ids = Object.keys(SPRITES).filter((id) => !words.length || words.some((w) => id.toLowerCase().includes(w) || SPRITES[id].dir.includes(w) || (UNITS[id]?.name ?? '').toLowerCase().includes(w)));
   const [slow, setSlow] = useState(1);
   return (
-    <div className="screen slate" style={{ alignItems: 'flex-start', padding: 16, gap: 10, overflow: 'auto', height: '100vh' }}>
+    <div className="screen slate" style={{ alignItems: 'flex-start', padding: 16, gap: 10, overflow: 'auto', height: 'calc(100 * var(--vh))' }}>
       <div style={{ color: '#F3D27A' }}>
         Tempo:{' '}
         {[1, 0.5, 0.25].map((v) => (

@@ -15,7 +15,7 @@ export function StatsDialog() {
 
   return (
     <div>
-      <Frame paper style={{ width: 'min(820px, 96vw)' }} innerClass="scroll" innerStyle={{ padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: 12, fontSize: 17, maxHeight: '86vh' }}>
+      <Frame paper style={{ width: 'min(820px, calc(96 * var(--vw)))' }} innerClass="scroll" innerStyle={{ padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: 12, fontSize: 17, maxHeight: 'calc(86 * var(--vh))' }}>
         <Ribbon>Twoje partie — dokładne dane</Ribbon>
         {rows.length === 0 ? (
           <div style={{ textAlign: 'center', color: 'var(--muted)', padding: 20 }}>Nie rozegrano jeszcze żadnej partii w tej przeglądarce.</div>

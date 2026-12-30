@@ -16,8 +16,8 @@ const seed = () => Math.floor(Math.random() * 1e6);
 /** The intro of a training and its start button (also used by the welcome window). */
 export function TrainingIntro({ training, onStart, onBack }: { training: Training; onStart: (setup: SetupOptions) => void; onBack: () => void }) {
   return (
-    <Frame crest style={{ width: 'min(720px, 94vw)' }} innerStyle={{ padding: '22px 26px', display: 'flex', flexDirection: 'column', gap: 14 }}>
-      <Ribbon style={{ width: 'min(480px, 88vw)', alignSelf: 'center' }}>{`Trening: ${training.title}`}</Ribbon>
+    <Frame crest style={{ width: 'min(720px, calc(94 * var(--vw)))' }} innerStyle={{ padding: '22px 26px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <Ribbon style={{ width: 'min(480px, calc(88 * var(--vw)))', alignSelf: 'center' }}>{`Trening: ${training.title}`}</Ribbon>
       <div data-training-intro style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 19, lineHeight: 1.45 }}>
         {training.intro.map((p, i) => <p key={i} style={{ margin: 0 }}><StatText text={p} /></p>)}
       </div>
@@ -34,8 +34,8 @@ export function TrainingScreen({ onStart, onBack }: { onStart: (setup: SetupOpti
   const [told, setTold] = useState<Training | null>(null);
   return (
     <div data-training>
-      <Frame crest style={{ width: 'min(960px, 96vw)' }} innerClass="slate scroll" innerStyle={{ padding: '18px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}>
-        <Ribbon style={{ width: 'min(520px, 90vw)', alignSelf: 'center' }}>Trening</Ribbon>
+      <Frame crest style={{ width: 'min(960px, calc(96 * var(--vw)))' }} innerClass="slate scroll" innerStyle={{ padding: '18px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+        <Ribbon style={{ width: 'min(520px, calc(90 * var(--vw)))', alignSelf: 'center' }}>Trening</Ribbon>
         <div style={{ textAlign: 'center', fontSize: 17, color: 'var(--muted)' }}>Krótkie gry z prowadzeniem krok po kroku: każda uczy tego, co dodaje jeden poziom złożoności. Możesz je powtarzać, ile chcesz.</div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           {TRAININGS.map((t) => {
@@ -72,8 +72,8 @@ export function TrainingOver({ state, onStart, onMenu, onList }: { state: GameSt
   const next = won ? TRAININGS[TRAININGS.indexOf(t) + 1] : undefined;
   return (
     <div data-training-over={won ? 'won' : 'lost'}>
-      <Frame crest style={{ width: 'min(720px, 94vw)' }} innerStyle={{ padding: '22px 26px', display: 'flex', flexDirection: 'column', gap: 14 }}>
-        <Ribbon style={{ width: 'min(480px, 88vw)', alignSelf: 'center' }}>{won ? `${t.title}: ukończony` : `${t.title}: spróbuj jeszcze raz`}</Ribbon>
+      <Frame crest style={{ width: 'min(720px, calc(94 * var(--vw)))' }} innerStyle={{ padding: '22px 26px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+        <Ribbon style={{ width: 'min(480px, calc(88 * var(--vw)))', alignSelf: 'center' }}>{won ? `${t.title}: ukończony` : `${t.title}: spróbuj jeszcze raz`}</Ribbon>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 19, lineHeight: 1.45 }}>
           {(won ? t.win : t.lose).map((p, i) => <p key={i} style={{ margin: 0 }}><StatText text={p} /></p>)}
         </div>
@@ -91,8 +91,8 @@ export function TrainingOver({ state, onStart, onMenu, onList }: { state: GameSt
 /** The window of the first launch: a welcome, the rule of the right button, and the offer of a short training. */
 export function WelcomeDialog({ onTraining, onClose }: { onTraining: () => void; onClose: () => void }) {
   return (
-    <Frame paper style={{ width: 'min(640px, 94vw)' }} innerStyle={{ padding: '22px 26px', display: 'flex', flexDirection: 'column', gap: 14 }}>
-      <Ribbon style={{ width: 'min(480px, 88vw)', alignSelf: 'center' }}>Witaj, nowy graczu!</Ribbon>
+    <Frame paper style={{ width: 'min(640px, calc(94 * var(--vw)))' }} innerStyle={{ padding: '22px 26px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <Ribbon style={{ width: 'min(480px, calc(88 * var(--vw)))', alignSelf: 'center' }}>Witaj, nowy graczu!</Ribbon>
       <div data-welcome style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 19, lineHeight: 1.45 }}>
         <p style={{ margin: 0 }}>Pierwszy raz w Krainie Kryształowego Drzewa? Zagraj krótki trening: kilka minut z podpowiedziami krok po kroku nauczy cię podstaw.</p>
         <p style={{ margin: 0, fontWeight: 700 }}>{RIGHT_CLICK_RULE}</p>

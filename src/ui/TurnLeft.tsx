@@ -51,7 +51,7 @@ export function TurnLeftBar({ game }: { game: GameState }) {
         <span style={{ fontStyle: 'italic', color: 'var(--muted)' }}>Wszystko zrobione, możesz zakończyć turę</span>
       ) : (
         <>
-          <span className="lbl">Zostało</span>
+          <span className="lbl turn-left-label">Zostało</span>
           {left.heroes.map((h) => (
             <Item key={h.id} kind="move" icon="ikony/przyciski/ruch.webp" title="Ten bohater może się jeszcze ruszyć w tej turze.">
               <span>{UNITS[h.id].name}</span>
@@ -60,12 +60,12 @@ export function TurnLeftBar({ game }: { game: GameState }) {
           ))}
           {left.build.length > 0 && (
             <Item kind="build" icon="ikony/przyciski/kowadlo.webp" title={`Stać cię na budynek w osadzie: ${left.build.join(', ')}`}>
-              <span>{towns(left.build)}: <span>można budować</span></span>
+              <span>{towns(left.build)}<span className="turn-left-what">: <span>można budować</span></span></span>
             </Item>
           )}
           {left.recruit.length > 0 && (
             <Item kind="recruit" icon="ikony/przyciski/helm.webp" title={`Stać cię na nową jednostkę w osadzie: ${left.recruit.join(', ')}`}>
-              <span>{towns(left.recruit)}: <span>można werbować</span></span>
+              <span>{towns(left.recruit)}<span className="turn-left-what">: <span>można werbować</span></span></span>
             </Item>
           )}
         </>

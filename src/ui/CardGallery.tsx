@@ -13,7 +13,7 @@ export function CardGallery() {
   const width = Number(params.get('w')) || (only ? 520 : 270);
   const ids = only ? only.split(',') : [...Object.keys(UNITS), ...Object.keys(ITEMS)];
   return (
-    <div className="slate" style={{ minHeight: '100vh', padding: 20, display: 'flex', flexWrap: 'wrap', gap: 18, alignContent: 'flex-start' }}>
+    <div className="slate" style={{ minHeight: 'calc(100 * var(--vh))', padding: 20, display: 'flex', flexWrap: 'wrap', gap: 18, alignContent: 'flex-start' }}>
       {ids.includes('back') && <CardBack width={width} />}
       {ids.filter((id) => id !== 'back').map((id) => {
         const [unitId, variant] = id.split(':');

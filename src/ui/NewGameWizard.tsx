@@ -293,9 +293,9 @@ export function NewGameWizard({ online, onBack, onFinish, links, initial, mode: 
   const last = at >= pages.length - 1;
 
   return (
-    <Frame crest className="wizard-frame" style={{ width: 'min(1100px, 96vw)', position: 'relative' }} innerClass="slate scroll" innerStyle={{ padding: '18px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+    <Frame crest className="wizard-frame" style={{ width: 'min(1100px, calc(96 * var(--vw)))', position: 'relative' }} innerClass="slate scroll" innerStyle={{ padding: '18px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}>
       {links}
-      <Ribbon style={{ width: 'min(520px, 90vw)', alignSelf: 'center' }}>{page === 'map' && !fullMap && !scenarioOffer && !ownOffer ? 'Jak duża mapa?' : page === 'map' && levelsAtBots(d) ? 'Mapa i trudność' : page === 'players' && online && levelsAtBots(d) ? 'Ilu graczy?' : page === 'players' && !online && !arena ? 'Trudność' : TITLES[page]}</Ribbon>
+      <Ribbon style={{ width: 'min(520px, calc(90 * var(--vw)))', alignSelf: 'center' }}>{page === 'map' && !fullMap && !scenarioOffer && !ownOffer ? 'Jak duża mapa?' : page === 'map' && levelsAtBots(d) ? 'Mapa i trudność' : page === 'players' && online && levelsAtBots(d) ? 'Ilu graczy?' : page === 'players' && !online && !arena ? 'Trudność' : TITLES[page]}</Ribbon>
       <div style={{ fontSize: 14, color: 'var(--muted)', textAlign: 'center', marginTop: -6 }}>
         {page === 'tier' && !picked.tier ? 'Krok 1' : `Krok ${at + 1} z ${pages.length}`}{d.digital ? '' : ' · wersja planszowa'}{online ? ' · stół online' : ''}
       </div>
