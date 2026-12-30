@@ -114,6 +114,8 @@ interface Props {
   /** Ctrl-hover reach of the unit under the pointer, and what its colours mean. */
   reach: { walk: Set<HexKey>; hit: Set<HexKey> };
   reachNote: string | null;
+  /** Where the shown unit hits from (engine `unitReach`), null while Ctrl is up: then the active unit's own cells are shown instead. */
+  reachFrom: 'walk' | 'stand' | 'engaged' | null;
   breathPreview: Array<BattleUnit | null>;
   approachCells: (u: BattleUnit) => HexKey[];
   unitCursor: (u: BattleUnit) => string;
@@ -333,7 +335,7 @@ export function ArenaBoard(p: Props) {
                 <polygon key={`ob${k}`} points={hexPoints(k, 1.5)} fill="none" stroke={OBSTACLE_RIM} strokeWidth="3.2" strokeLinejoin="round" />
               ))}
             </g>
-            {area('reach', 'reach', new Set([...moves.keys()].filter((k) => !leaps.has(k)).concat(hops)))}
+            {!p.reachFrom && area('reach', 'reach', new Set([...moves.keys()].filter((k) => !leaps.has(k)).concat(hops)))}
             {area('leap', 'spell', [...moves.keys()].filter((k) => leaps.has(k)))}
             {area('teleport', 'spell', CELLS.filter(teleportTo))}
             {area('aim', 'deploy', p.aimCells ?? [])}
@@ -429,7 +431,7 @@ export function ArenaBoard(p: Props) {
               <polygon key={`dp${k}`} points={hexPoints(k, 3)} fill="none" stroke="#F3D27A" strokeWidth={hover === k && picked ? 3.5 : 2} strokeDasharray={picked ? undefined : '5 4'} pointerEvents="none" />
             ))}
             {area('ctrl-hit', 'foe', p.reach.hit)}
-            {area('ctrl-walk', 'reach', p.reach.walk)}
+            {wide && <Area id="ctrl-walk" tone="reach" line={p.reachFrom === 'stand'} arena={b.arena} outlines={CELL_POINTS} cells={[...p.reach.walk]} />}
             {!wide && [...p.reach.walk].map((k) => (
               <polygon key={`rw${k}`} points={hexPoints(k, 3)} fill="rgba(158,228,255,0.24)" stroke="rgba(190,240,255,0.8)" strokeWidth="1.5" pointerEvents="none" />
             ))}
@@ -440,7 +442,7 @@ export function ArenaBoard(p: Props) {
             {!wide && (p.aims ?? []).flatMap((t) =>
               cellsOf(t).map((k) => <polygon key={`aim${t.id}${k}`} data-spell-aim={t.id} points={hexPoints(k, 2)} fill="rgba(170,110,255,0.22)" stroke="#B58CFF" strokeWidth="3.5" pointerEvents="none" />),
             )}
-            {targets.map((t) => area(`foe-${t.id}`, 'foe', cellsOf(t)))}
+            {!p.reachFrom && targets.map((t) => area(`foe-${t.id}`, 'foe', cellsOf(t)))}
             {!wide && targets.flatMap((t) =>
               cellsOf(t).map((k) => <polygon key={`${t.id}${k}`} points={hexPoints(k, 2)} fill="rgba(224,80,60,0.16)" stroke="#E0503C" strokeWidth="3" pointerEvents="none" />),
             )}

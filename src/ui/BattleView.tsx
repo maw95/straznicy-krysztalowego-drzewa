@@ -676,6 +676,7 @@ export function BattleView({ state: liveState, canAct: canActNow, onAction: send
           setApproach={setApproach}
           reach={reach ?? NO_REACH}
           reachNote={reachNote}
+          reachFrom={reach?.from ?? null}
           breathPreview={breathPreview}
           approachCells={approachCells}
           unitCursor={unitCursor}

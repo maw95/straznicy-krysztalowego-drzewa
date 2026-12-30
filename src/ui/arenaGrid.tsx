@@ -114,7 +114,7 @@ export const BRIGHT = new Set(['frost', 'sands', 'tides', 'herds']);
 
 /** A lit area: a light fill, a narrow glow along its border and one muted line round the whole. A wide inner glow makes the area look like a
  *  cushion, and a bright line shouts over the units (the author, 27.12): keep both quiet. */
-export const Area = memo(function Area({ outlines, cells, arena, tone, id, strong }: { outlines: Map<HexKey, string>; cells: HexKey[]; arena: string; tone: AreaTone; id: string; strong?: boolean }) {
+export const Area = memo(function Area({ outlines, cells, arena, tone, id, strong, line }: { outlines: Map<HexKey, string>; cells: HexKey[]; arena: string; tone: AreaTone; id: string; strong?: boolean; /** Only the border, over another area. */ line?: boolean }) {
   if (!cells.length) return null;
   const d = borderPath(meshOf(outlines), cells);
   const t = TONES[tone];
@@ -122,18 +122,18 @@ export const Area = memo(function Area({ outlines, cells, arena, tone, id, stron
   return (
     <g pointerEvents="none" data-area={id} className="arena-area">
       <clipPath id={`area-${id}`}><path d={d} clipRule="evenodd" /></clipPath>
-      <path d={d} fill={t.fill} fillRule="evenodd" />
+      {!line && <path d={d} fill={t.fill} fillRule="evenodd" />}
       {strong && <path d={d} fill={t.fill} fillRule="evenodd" />}
-      <g fill="none" stroke={BRIGHT.has(arena) ? t.glowBright : t.glow} strokeLinejoin="round">
+      {!line && <g fill="none" stroke={BRIGHT.has(arena) ? t.glowBright : t.glow} strokeLinejoin="round">
         <path d={d} strokeWidth="8" opacity="0.1" />
         <g clipPath={`url(#area-${id})`}>
           {cells.length > 2 && <path d={inner} strokeWidth="1" opacity="0.28" />}
           <path d={d} strokeWidth="16" opacity="0.08" />
           <path d={d} strokeWidth="9" opacity="0.12" />
         </g>
-      </g>
+      </g>}
       <path d={d} fill="none" stroke={t.under} strokeWidth="3" strokeLinejoin="round" />
-      <path d={d} fill="none" stroke={t.edge} strokeWidth={strong ? 2 : 1.4} strokeLinejoin="round" />
+      <path d={d} fill="none" stroke={t.edge} strokeWidth={line ? 2.4 : strong ? 2 : 1.4} strokeLinejoin="round" />
     </g>
   );
 });
