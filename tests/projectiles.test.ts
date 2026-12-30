@@ -35,6 +35,10 @@ describe('shots', () => {
   it('every shooter has a shot, and a far one flies longer', () => {
     for (const u of Object.values(UNITS)) if (u.attackType === 'ranged') expect(flightMs(shotKind(u.id), 600), u.id).toBeGreaterThan(flightMs(shotKind(u.id), 100));
     expect(shotKind('centaur')).toBe('arrow');
+    // Nobody is left with the plain golden ball, and only the Alliance's casters shoot from the chest.
+    const shooters = Object.values(UNITS).filter((u) => u.attackType === 'ranged').map((u) => u.id);
+    expect(shooters.filter((id) => shotKind(id) === 'orb')).toEqual([]);
+    expect(shooters.filter((id) => !muzzle(id, { x: 0, y: 0 }, 1)).sort()).toEqual(['dawnSage', 'elfDruid']);
   });
 
   it('an arrow leaves from the bow, on the side of the target; every archer has a bow and the frame that lets go', () => {

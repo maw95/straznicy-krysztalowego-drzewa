@@ -7,6 +7,7 @@ import { cellsOf, deployHeads, leapOnlyCells, movePath, scaleOf, unitAt, unitDis
 import { SIEGE } from '../engine/economy';
 import { ABILITY, UNITS } from '../engine/data';
 import type { HexKey } from '../engine/hex';
+import { SPELLS, spellFx, type SpellId } from '../engine/magic';
 import { isDigital, type BattleState, type BattleUnit, type GameState } from '../engine/types';
 import { abilityArt, asset, Frame, Portrait, ACTIVE_FIGURE_RING, sideRing } from './common';
 import { geometryOf, TOKEN_H as H, TOKEN_W as W } from './arenaGeometry';
@@ -23,7 +24,7 @@ import type { ItemTargeting } from './ItemsPanel';
 import { WALK_STEP_MS, type BattleAnimations } from './useBattleAnimations';
 import { onRelease } from './impact';
 import { scaledMs } from './animSpeed';
-import { flightMs, markFlown, muzzle, shotKind, type ShotKind } from './projectiles';
+import { burstOf, flightMs, isMagic, markFlown, muzzle, shotKind, shotPictures, type ShotKind } from './projectiles';
 import type { Deployment } from './useDeployment';
 
 /** The painted boards draw each hex with its own gold rim, and neighbouring rims do not always lie on
@@ -37,12 +38,15 @@ const chest = (c: XY): XY => ({ x: c.x, y: c.y - 26 });
 function Shot({ kind, from, to }: { kind: ShotKind; from: XY; to: XY }) {
   const dx = to.x - from.x, dy = to.y - from.y;
   const dist = Math.hypot(dx, dy);
+  const burst = burstOf(kind);
   const vars = { ['--px' as string]: `${dx}px`, ['--py' as string]: `${dy}px`, ['--ang' as string]: `${Math.atan2(dy, dx)}rad`, ['--fly' as string]: `${flightMs(kind, dist)}ms`,
     ['--arc' as string]: `${-Math.min(34, dist * 0.07)}px`, ['--tilt' as string]: `${(dx < 0 ? 1 : -1) * Math.min(14, dist * 0.03)}deg` } as React.CSSProperties;
   return (
     <div className="shot" data-shot={kind} style={{ left: from.x, top: from.y, ...vars }}>
-      <div className="shot-way"><div className={`projectile ${kind}`} /></div>
-      {kind === 'leaf' && <span className="fx-sheet shot-burst" />}
+      <div className="shot-way">
+        <div className={`projectile ${isMagic(kind) ? 'magic' : kind}`} style={isMagic(kind) ? { backgroundImage: `url(${asset(`efekty/pocisk_magia_${kind}.webp`)})` } : undefined} />
+      </div>
+      {burst && <span className={`fx-sheet shot-burst ${burst}`} style={{ backgroundImage: `url(${asset(`efekty/rozblysk_${burst}.webp`)})` }} />}
     </div>
   );
 }
@@ -168,7 +172,7 @@ export function ArenaBoard(p: Props) {
   const artSrc = asset(wide ? `arena/cyfrowa/${b.arena}.webp` : `arena/${b.arena}.jpg`);
   /** Phones show only the cells and a little of the painting (see arenaGeometry), and the rest of the frame gets a soft backdrop. */
   const phone = view !== geo.fullView;
-  const { walk, hitIds, strikes, seals, shards, bursts, fxs, ghosts, rollPops, floaters, lastStrike } = anim;
+  const { walk, hitIds, strikes, seals, shards, bursts, fxs, flights, standing, ghosts, rollPops, floaters, lastStrike } = anim;
   const lastRoll = b.rolls?.[b.rolls.length - 1];
 
   // A shot leaves when the attack clip lets go; the blow lands with it (projectiles.ts, impact.ts).
@@ -188,6 +192,16 @@ export function ArenaBoard(p: Props) {
     return ms;
   };
   useEffect(() => onRelease((id) => release.current(id)), []);
+  // The first shot must not fly unseen while its picture is still on the way.
+  const shooters = Object.values(b.units).filter((u) => UNITS[u.defId].attackType === 'ranged').map((u) => u.defId).join();
+  useEffect(() => {
+    for (const file of shotPictures(shooters.split(','))) new Image().src = asset(`efekty/${file}.webp`);
+  }, [shooters]);
+  // The same for the spells the heroes of this battle know.
+  const spells = Object.values(b.units).flatMap((u) => state.heroes[u.id]?.spells ?? []).filter((id) => SPELLS[id].where === 'battle').join();
+  useEffect(() => {
+    for (const file of new Set((spells ? spells.split(',') : []).map((id) => spellFx(id as SpellId)))) new Image().src = asset(`efekty/${file}.webp`);
+  }, [spells]);
 
   // Digital ruleset: units with sprites are drawn by the sprite layer (corpses too), on one hex or two.
   // The way a walker took over the board since the last state (worked out here, from the two states, so the sprite layer gets it
@@ -293,7 +307,7 @@ export function ArenaBoard(p: Props) {
           {/* The ground of the blocked cells darkens under the obstacles, not over them. */}
           {wide && <svg aria-hidden="true" width={CANVAS_W} height={CANVAS_H} style={{ position: 'absolute', left: 0, top: 0, pointerEvents: 'none' }}><Blocked outlines={CELL_POINTS} cells={b.obstacles} /></svg>}
           {/* Digital arena: obstacles are pictures standing on their cells. */}
-          {wide && b.siege && <SiegeArt b={b} cellCenter={cellCenter} scale={scaleOf(state)} />}
+          {wide && b.siege && <SiegeArt b={b} siege={standing ?? b.siege} cellCenter={cellCenter} scale={scaleOf(state)} />}
           {wide && !b.siege &&
             wideObstacleGroups(b.arena, b.obstacleLayout).map((g) => (
               <img key={`ob${g.art}${g.cells[0]}`} data-obstacle={g.art} src={asset(`arena/cyfrowa/${g.art}.webp`)} alt="" style={{ position: 'absolute', maxWidth: 'none', pointerEvents: 'none', ...obstacleStyle(g.art, g.cells.map(cellCenter)), filter: b.arena === 'horde' ? 'brightness(1.55) contrast(1.05)' : undefined }} />
@@ -591,7 +605,7 @@ export function ArenaBoard(p: Props) {
             );
           })}
           {strikes.filter((st) => st.ranged && !st.flown).map((st) => <Shot key={st.key} kind={shotKind(b.units[st.attacker]?.defId ?? '')} from={chest(cellCenter(st.from))} to={chest(cellCenter(st.to))} />)}
-          {shots.map((sh) => <Shot key={sh.key} kind={sh.kind} from={sh.from} to={sh.to} />)}
+          {[...shots, ...flights].map((sh) => <Shot key={sh.key} kind={sh.kind} from={sh.from} to={sh.to} />)}
           {rollPops.map((r) => (
             <div key={r.key} className="roll-pop" style={{ left: r.x, top: r.y }}>
               {r.roll.die !== null && <DieFace value={r.roll.die} size={28} />}
@@ -618,8 +632,7 @@ export function ArenaBoard(p: Props) {
 }
 
 /** Siege: the moat, the wall with its gate and towers (rubble where the catapult hit), and the attacker's catapult by its edge of the board. */
-function SiegeArt({ b, cellCenter, scale }: { b: BattleState; cellCenter: (k: HexKey) => { x: number; y: number }; scale: number }) {
-  const s = b.siege!;
+function SiegeArt({ b, siege: s, cellCenter, scale }: { b: BattleState; siege: NonNullable<BattleState['siege']>; cellCenter: (k: HexKey) => { x: number; y: number }; scale: number }) {
   const rows = Array.from({ length: WIDE_ROWS }, (_, r) => r);
   const wallCells = s.level >= 2 ? rows.map((r) => wideCell(SIEGE.wallColumn, r)) : [];
   // The wall, gate and tower are drawn in the defender's style (the Alliance's pale marble and gold, the Horde's black iron); the rest is neutral.

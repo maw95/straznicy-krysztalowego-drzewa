@@ -16109,6 +16109,717 @@
       "data": "2026-12-29",
       "ai": true,
       "licencja": "FLUX.2 klein 4B: Apache 2.0; własne LoRA wytrenowane na grafikach gry"
+    },
+    {
+      "id": "efekty/pocisk_belt",
+      "pliki": [
+        "public/assets/efekty/pocisk_belt.webp"
+      ],
+      "typ": "pocisk: bełt",
+      "opis": "Skrypty: efekty_obrazy.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu",
+      "prompt": "gleamroot style, one short thick crossbow bolt flying to the right, a heavy square steel tip at the right end, a stout dark wooden shaft, two short leather vanes at the left end, seen exactly from the side, horizontal, centred on a plain flat blue background, a single object, no shadow, nothing else in the picture",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0"
+    },
+    {
+      "id": "efekty/pocisk_kamien",
+      "pliki": [
+        "public/assets/efekty/pocisk_kamien.webp"
+      ],
+      "typ": "pocisk: kamień z procy",
+      "opis": "Skrypty: efekty_obrazy.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu",
+      "prompt": "gleamroot style, one round grey sling stone the size of a fist, chipped, with a crude red goblin mark painted on it, seen exactly from the side, horizontal, centred on a plain flat blue background, a single object, no shadow, nothing else in the picture",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0"
+    },
+    {
+      "id": "efekty/pocisk_kula",
+      "pliki": [
+        "public/assets/efekty/pocisk_kula.webp"
+      ],
+      "typ": "pocisk: kula armatnia",
+      "opis": "Skrypty: efekty_obrazy.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu",
+      "prompt": "gleamroot style, one round black iron cannonball, dented, a warm glint of fire on its rim, seen exactly from the side, horizontal, centred on a plain flat blue background, a single object, no shadow, nothing else in the picture",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0"
+    },
+    {
+      "id": "efekty/pocisk_grad",
+      "pliki": [
+        "public/assets/efekty/pocisk_grad.webp"
+      ],
+      "typ": "pocisk: kula gradu",
+      "opis": "Skrypty: efekty_obrazy.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu",
+      "prompt": "gleamroot style, one big rough ball of ice, a giant hailstone, white and pale blue, frosted, with cracks, on a pure black background, nothing else in the picture",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0"
+    },
+    {
+      "id": "efekty/pocisk_harpun",
+      "pliki": [
+        "public/assets/efekty/pocisk_harpun.webp"
+      ],
+      "typ": "pocisk: harpun",
+      "opis": "Skrypty: efekty_obrazy.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu",
+      "prompt": "gleamroot style, one harpoon flying to the right, a barbed bronze head at the right end, a long straight driftwood shaft with a wrap of rope at the left end, seen exactly from the side, horizontal, centred on a plain flat blue background, a single object, no shadow, nothing else in the picture",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0"
+    },
+    {
+      "id": "efekty/pocisk_sopel",
+      "pliki": [
+        "public/assets/efekty/pocisk_sopel.webp"
+      ],
+      "typ": "pocisk: sopel",
+      "opis": "Skrypty: efekty_obrazy.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu",
+      "prompt": "gleamroot style, one long sharp icicle flying to the right like a dart, its point at the right end, clear pale blue ice, white frost at the left end, on a pure black background, nothing else in the picture",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0"
+    },
+    {
+      "id": "efekty/pocisk_flakon",
+      "pliki": [
+        "public/assets/efekty/pocisk_flakon.webp"
+      ],
+      "typ": "pocisk: flakon",
+      "opis": "Skrypty: efekty_obrazy.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu",
+      "prompt": "gleamroot style, one small round glass flask with a cork, full of bubbling yellow liquid, a cord round its neck, seen exactly from the side, horizontal, centred on a plain flat blue background, a single object, no shadow, nothing else in the picture",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0"
+    },
+    {
+      "id": "efekty/pocisk_odlamek",
+      "pliki": [
+        "public/assets/efekty/pocisk_odlamek.webp"
+      ],
+      "typ": "pocisk: odłamek kryształu",
+      "opis": "Skrypty: efekty_obrazy.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu",
+      "prompt": "gleamroot style, one sharp shard of brown rock flying to the right, its point at the right end, glowing amber cracks in it, seen exactly from the side, horizontal, centred on a plain flat blue background, a single object, no shadow, nothing else in the picture",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0"
+    },
+    {
+      "id": "efekty/pocisk_atrament",
+      "pliki": [
+        "public/assets/efekty/pocisk_atrament.webp"
+      ],
+      "typ": "pocisk: struga atramentu",
+      "opis": "Skrypty: efekty_obrazy.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu",
+      "prompt": "gleamroot style, a glossy black blob of ink flying to the right, round at the right, a long tapering tail trailing to the left, small black drops, seen exactly from the side, horizontal, centred on a plain flat green background, a single object, no shadow, nothing else in the picture",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0"
+    },
+    {
+      "id": "efekty/magia_horda",
+      "pliki": [
+        "public/assets/efekty/pocisk_magia_horda.webp",
+        "public/assets/efekty/rozblysk_horda.webp"
+      ],
+      "typ": "pocisk magiczny Mrocznej Hordy (pętla 16 klatek) i jego rozbłysk (16 klatek)",
+      "opis": "Obraz, z niego dwa klipy na czarnym tle; skrypty: efekty_obrazy.py, efekty_ruch.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit i ComfyUI 0.50 lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu; Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "gleamroot style, a magic bolt flying to the right: a bright ball of crimson and orange fire at the right, a long tapering tail trailing to the left of red flame, dark smoke and embers, on a pure black background, nothing else in the picture | Locked static camera, pure black background. Painted fantasy game effect, sharp details. A magic bolt of crimson and orange fire hangs in the middle of the picture and burns wildly: the ball pulses and flickers, its tail ripples, the flames, smoke and embers stream quickly backwards to the left and fade out. The bolt itself stays in its place. | Locked static camera, pure black background. Painted fantasy game effect, sharp details. The ball of crimson and orange fire bursts: a quick bright flash, a ring of light, tongues of red fire, embers and dark smoke fly out in every direction, then everything thins out, fades and is gone. Empty black at the end.",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "efekty/magia_umarli",
+      "pliki": [
+        "public/assets/efekty/pocisk_magia_umarli.webp",
+        "public/assets/efekty/rozblysk_umarli.webp"
+      ],
+      "typ": "pocisk magiczny Królestwa Umarłych (pętla 16 klatek) i jego rozbłysk (16 klatek)",
+      "opis": "Obraz, z niego dwa klipy na czarnym tle; skrypty: efekty_obrazy.py, efekty_ruch.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit i ComfyUI 0.50 lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu; Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "gleamroot style, a magic bolt flying to the right: a bright ball of pale turquoise ghost fire at the right, a long tapering tail trailing to the left of violet mist and thin wisps of souls, on a pure black background, nothing else in the picture | Locked static camera, pure black background. Painted fantasy game effect, sharp details. A magic bolt of turquoise ghost fire hangs in the middle of the picture and burns wildly: the ball pulses and flickers, its tail ripples, the violet mist and wisps stream quickly backwards to the left and fade out. The bolt itself stays in its place. | Locked static camera, pure black background. Painted fantasy game effect, sharp details. The ball of turquoise ghost fire bursts: a quick bright flash, a ring of light, wisps of violet mist and pale ghost fire fly out in every direction, then everything thins out, fades and is gone. Empty black at the end.",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "efekty/magia_klany",
+      "pliki": [
+        "public/assets/efekty/pocisk_magia_klany.webp",
+        "public/assets/efekty/rozblysk_klany.webp"
+      ],
+      "typ": "pocisk magiczny Żelaznego Klanu (pętla 16 klatek) i jego rozbłysk (16 klatek)",
+      "opis": "Obraz, z niego dwa klipy na czarnym tle; skrypty: efekty_obrazy.py, efekty_ruch.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit i ComfyUI 0.50 lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu; Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "gleamroot style, a magic bolt flying to the right: a bright ball of molten gold at the right, a long tapering tail trailing to the left of orange sparks and small glowing square dwarven runes, on a pure black background, nothing else in the picture | Locked static camera, pure black background. Painted fantasy game effect, sharp details. A magic bolt of molten gold hangs in the middle of the picture and burns wildly: the ball pulses and flickers, its tail ripples, the sparks and runes stream quickly backwards to the left and fade out. The bolt itself stays in its place. | Locked static camera, pure black background. Painted fantasy game effect, sharp details. The ball of molten gold bursts: a quick bright flash, a ring of light, drops of molten gold, orange sparks and small glowing runes fly out in every direction, then everything thins out, fades and is gone. Empty black at the end.",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "efekty/magia_mroz",
+      "pliki": [
+        "public/assets/efekty/pocisk_magia_mroz.webp",
+        "public/assets/efekty/rozblysk_mroz.webp"
+      ],
+      "typ": "pocisk magiczny Mroźnej Północy (pętla 16 klatek) i jego rozbłysk (16 klatek)",
+      "opis": "Obraz, z niego dwa klipy na czarnym tle; skrypty: efekty_obrazy.py, efekty_ruch.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit i ComfyUI 0.50 lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu; Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "gleamroot style, a magic bolt flying to the right: a bright ball of ice blue and white light at the right, a long tapering tail trailing to the left of snowflakes, frost and small splinters of ice, on a pure black background, nothing else in the picture | Locked static camera, pure black background. Painted fantasy game effect, sharp details. A magic bolt of ice blue and white light hangs in the middle of the picture and burns wildly: the ball pulses and flickers, its tail ripples, the snow and splinters of ice stream quickly backwards to the left and fade out. The bolt itself stays in its place. | Locked static camera, pure black background. Painted fantasy game effect, sharp details. The ball of ice blue and white light bursts: a quick bright flash, a ring of light, splinters of ice, snowflakes and white frost fly out in every direction, then everything thins out, fades and is gone. Empty black at the end.",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "efekty/magia_stada",
+      "pliki": [
+        "public/assets/efekty/pocisk_magia_stada.webp",
+        "public/assets/efekty/rozblysk_stada.webp"
+      ],
+      "typ": "pocisk magiczny Wolnych Stad (pętla 16 klatek) i jego rozbłysk (16 klatek)",
+      "opis": "Obraz, z niego dwa klipy na czarnym tle; skrypty: efekty_obrazy.py, efekty_ruch.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit i ComfyUI 0.50 lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu; Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "gleamroot style, a magic bolt flying to the right: a bright ball of whirling amber wind at the right, a long tapering tail trailing to the left of curling golden gusts, brown feathers and blades of dry grass, on a pure black background, nothing else in the picture | Locked static camera, pure black background. Painted fantasy game effect, sharp details. A magic bolt of whirling amber wind hangs in the middle of the picture and burns wildly: the ball pulses and flickers, its tail ripples, the gusts, feathers and grass stream quickly backwards to the left and fade out. The bolt itself stays in its place. | Locked static camera, pure black background. Painted fantasy game effect, sharp details. The ball of whirling amber wind bursts: a quick bright flash, a ring of light, golden gusts of wind, brown feathers and blades of grass fly out in every direction, then everything thins out, fades and is gone. Empty black at the end.",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "efekty/magia_kompania",
+      "pliki": [
+        "public/assets/efekty/pocisk_magia_kompania.webp",
+        "public/assets/efekty/rozblysk_kompania.webp"
+      ],
+      "typ": "pocisk magiczny Wolnej Kompanii (pętla 16 klatek) i jego rozbłysk (16 klatek)",
+      "opis": "Obraz, z niego dwa klipy na czarnym tle; skrypty: efekty_obrazy.py, efekty_ruch.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit i ComfyUI 0.50 lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu; Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "gleamroot style, a magic bolt flying to the right: a bright ball of violet and blue light at the right, a long tapering tail trailing to the left of purple light and dark raven feathers with bright rims, on a pure black background, nothing else in the picture | Locked static camera, pure black background. Painted fantasy game effect, sharp details. A magic bolt of violet and blue light hangs in the middle of the picture and burns wildly: the ball pulses and flickers, its tail ripples, the light and raven feathers stream quickly backwards to the left and fade out. The bolt itself stays in its place. | Locked static camera, pure black background. Painted fantasy game effect, sharp details. The ball of violet and blue light bursts: a quick bright flash, a ring of light, dark raven feathers and violet sparks fly out in every direction, then everything thins out, fades and is gone. Empty black at the end.",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "efekty/magia_piaski",
+      "pliki": [
+        "public/assets/efekty/pocisk_magia_piaski.webp",
+        "public/assets/efekty/rozblysk_piaski.webp"
+      ],
+      "typ": "pocisk magiczny Pustynnego Cesarstwa (pętla 16 klatek) i jego rozbłysk (16 klatek)",
+      "opis": "Obraz, z niego dwa klipy na czarnym tle; skrypty: efekty_obrazy.py, efekty_ruch.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit i ComfyUI 0.50 lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu; Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "gleamroot style, a magic bolt flying to the right: a bright ball of whirling golden sand at the right, a long tapering tail trailing to the left of streaming sand with turquoise glints, on a pure black background, nothing else in the picture | Locked static camera, pure black background. Painted fantasy game effect, sharp details. A magic bolt of whirling golden sand hangs in the middle of the picture and burns wildly: the ball pulses and flickers, its tail ripples, the streams of sand stream quickly backwards to the left and fade out. The bolt itself stays in its place. | Locked static camera, pure black background. Painted fantasy game effect, sharp details. The ball of whirling golden sand bursts: a quick bright flash, a ring of light, golden sand and turquoise glints fly out in every direction, then everything thins out, fades and is gone. Empty black at the end.",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "efekty/magia_roj",
+      "pliki": [
+        "public/assets/efekty/pocisk_magia_roj.webp",
+        "public/assets/efekty/rozblysk_roj.webp"
+      ],
+      "typ": "pocisk magiczny Roju Puszczy (pętla 16 klatek) i jego rozbłysk (16 klatek)",
+      "opis": "Obraz, z niego dwa klipy na czarnym tle; skrypty: efekty_obrazy.py, efekty_ruch.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit i ComfyUI 0.50 lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu; Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "gleamroot style, a magic bolt flying to the right: a bright ball of yellow green glowing spores at the right, a long tapering tail trailing to the left of floating spores and pollen like fireflies, on a pure black background, nothing else in the picture | Locked static camera, pure black background. Painted fantasy game effect, sharp details. A magic bolt of yellow green spores hangs in the middle of the picture and burns wildly: the ball pulses and flickers, its tail ripples, the spores and pollen stream quickly backwards to the left and fade out. The bolt itself stays in its place. | Locked static camera, pure black background. Painted fantasy game effect, sharp details. The ball of yellow green spores bursts: a quick bright flash, a ring of light, clouds of yellow green spores and pollen fly out in every direction, then everything thins out, fades and is gone. Empty black at the end.",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "efekty/magia_przyplywy",
+      "pliki": [
+        "public/assets/efekty/pocisk_magia_przyplywy.webp",
+        "public/assets/efekty/rozblysk_przyplywy.webp"
+      ],
+      "typ": "pocisk magiczny Przypływów (pętla 16 klatek) i jego rozbłysk (16 klatek)",
+      "opis": "Obraz, z niego dwa klipy na czarnym tle; skrypty: efekty_obrazy.py, efekty_ruch.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit i ComfyUI 0.50 lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu; Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "gleamroot style, a magic bolt flying to the right: a bright ball of sea green water with white foam at the right, a long tapering tail trailing to the left of splashing water, drops and bubbles, on a pure black background, nothing else in the picture | Locked static camera, pure black background. Painted fantasy game effect, sharp details. A magic bolt of sea green water hangs in the middle of the picture and burns wildly: the ball pulses and flickers, its tail ripples, the water, drops and bubbles stream quickly backwards to the left and fade out. The bolt itself stays in its place. | Locked static camera, pure black background. Painted fantasy game effect, sharp details. The ball of sea green water bursts: a quick bright flash, a ring of light, splashes of sea green water, drops and white foam fly out in every direction, then everything thins out, fades and is gone. Empty black at the end.",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "efekty/magia_burza",
+      "pliki": [
+        "public/assets/efekty/pocisk_magia_burza.webp",
+        "public/assets/efekty/rozblysk_burza.webp"
+      ],
+      "typ": "pocisk magiczny Króla Burzy (pętla 16 klatek) i jego rozbłysk (16 klatek)",
+      "opis": "Obraz, z niego dwa klipy na czarnym tle; skrypty: efekty_obrazy.py, efekty_ruch.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit i ComfyUI 0.50 lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu; Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "gleamroot style, a magic bolt flying to the right: a bright ball of blue white lightning at the right, a long tapering tail trailing to the left of crackling jagged lightning, on a pure black background, nothing else in the picture | Locked static camera, pure black background. Painted fantasy game effect, sharp details. A magic bolt of blue white lightning hangs in the middle of the picture and burns wildly: the ball pulses and flickers, its tail ripples, the jagged lightning stream quickly backwards to the left and fade out. The bolt itself stays in its place. | Locked static camera, pure black background. Painted fantasy game effect, sharp details. The ball of blue white lightning bursts: a quick bright flash, a ring of light, short jagged bolts of blue white lightning and sparks fly out in every direction, then everything thins out, fades and is gone. Empty black at the end.",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "efekty/magia_wrzatek",
+      "pliki": [
+        "public/assets/efekty/pocisk_magia_wrzatek.webp",
+        "public/assets/efekty/rozblysk_wrzatek.webp"
+      ],
+      "typ": "pocisk magiczny Bombardiera (wrzątek) (pętla 16 klatek) i jego rozbłysk (16 klatek)",
+      "opis": "Obraz, z niego dwa klipy na czarnym tle; skrypty: efekty_obrazy.py, efekty_ruch.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit i ComfyUI 0.50 lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu; Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "gleamroot style, a jet of boiling liquid flying to the right: a bright ball of steaming amber acid at the right, a long tapering tail trailing to the left of orange drops and white steam, on a pure black background, nothing else in the picture | Locked static camera, pure black background. Painted fantasy game effect, sharp details. A magic bolt of steaming amber acid hangs in the middle of the picture and burns wildly: the ball pulses and flickers, its tail ripples, the drops and steam stream quickly backwards to the left and fade out. The bolt itself stays in its place. | Locked static camera, pure black background. Painted fantasy game effect, sharp details. The ball of steaming amber acid bursts: a quick bright flash, a ring of light, orange drops and white steam fly out in every direction, then everything thins out, fades and is gone. Empty black at the end.",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "efekty/rozblysk_wybuch",
+      "pliki": [
+        "public/assets/efekty/rozblysk_wybuch.webp"
+      ],
+      "typ": "wybuch kuli armatniej (16 klatek)",
+      "opis": "Obraz, z niego klip na czarnym tle; skrypty: efekty_obrazy.py, efekty_ruch.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit i ComfyUI 0.50 lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu; Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "gleamroot style, a small bright explosion, a ball of yellow and orange fire with sparks, on a pure black background, nothing else in the picture | Locked static camera, pure black background. Painted fantasy game effect, sharp details. A cannonball explodes: a quick blinding flash, a ball of orange fire swells, sparks and dark smoke fly out in every direction, then it thins out, fades and is gone. Empty black at the end.",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "efekty/rozblysk_opary",
+      "pliki": [
+        "public/assets/efekty/rozblysk_opary.webp"
+      ],
+      "typ": "opary rozbitego flakonu (16 klatek)",
+      "opis": "Obraz, z niego klip na czarnym tle; skrypty: efekty_obrazy.py, efekty_ruch.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit i ComfyUI 0.50 lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu; Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "gleamroot style, a small burst of yellow green vapour with splinters of broken glass and drops, on a pure black background, nothing else in the picture | Locked static camera, pure black background. Painted fantasy game effect, sharp details. A glass flask shatters: splinters and drops fly out, a cloud of yellow green vapour swells and curls, then it thins out, fades and is gone. Empty black at the end.",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "efekty/czar_sparkSwarm",
+      "pliki": [
+        "public/assets/efekty/czar_sparkSwarm.webp"
+      ],
+      "typ": "efekt czaru Rój Iskier (24 klatki)",
+      "opis": "Obraz końcowy, z niego klip od czerni; skrypty: efekty_obrazy.py, efekty_ruch.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit i ComfyUI 0.50 lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu; Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "gleamroot style, a dense swarm of many small fiery sparks like burning bees whirling in a loose cloud, orange and yellow, short trails of light, seen from the side, centred, no person, no creature, on a pure black background, nothing else in the picture | Locked static camera, pure black background. Painted fantasy game effect, sharp details. Quickly, out of nothing, in the middle of the picture: fiery sparks fly in from every side and whirl round and round like a swarm of angry bees.",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "efekty/czar_wrathEmber",
+      "pliki": [
+        "public/assets/efekty/czar_wrathEmber.webp"
+      ],
+      "typ": "efekt czaru Żar Gniewu (24 klatki)",
+      "opis": "Obraz końcowy, z niego klip od czerni; skrypty: efekty_obrazy.py, efekty_ruch.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit i ComfyUI 0.50 lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu; Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "gleamroot style, one big glowing red ember of coal burning fiercely, wreathed in angry crimson flames that rise high, seen from the side, centred, no person, no creature, on a pure black background, nothing else in the picture | Locked static camera, pure black background. Painted fantasy game effect, sharp details. Quickly, out of nothing, in the middle of the picture: an ember lights up, glows red and bursts into fierce crimson flames that leap high.",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "efekty/czar_flameCry",
+      "pliki": [
+        "public/assets/efekty/czar_flameCry.webp"
+      ],
+      "typ": "efekt czaru Okrzyk Płomienia (24 klatki)",
+      "opis": "Obraz końcowy, z niego klip od czerni; skrypty: efekty_obrazy.py, efekty_ruch.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit i ComfyUI 0.50 lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu; Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "gleamroot style, three rings of golden flame one inside the other, spreading outwards like a shout, tongues of fire on their rims, seen from the side, centred, no person, no creature, on a pure black background, nothing else in the picture | Locked static camera, pure black background. Painted fantasy game effect, sharp details. Quickly, out of nothing, in the middle of the picture: rings of golden flame spread outwards one after another like a loud shout.",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "efekty/czar_ashBrand",
+      "pliki": [
+        "public/assets/efekty/czar_ashBrand.webp"
+      ],
+      "typ": "efekt czaru Piętno Popiołu (24 klatki)",
+      "opis": "Obraz końcowy, z niego klip od czerni; skrypty: efekty_obrazy.py, efekty_ruch.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit i ComfyUI 0.50 lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu; Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "gleamroot style, a round burning brand mark of a flame drawn in glowing orange lines, grey ash and embers falling from it, seen from the side, centred, no person, no creature, on a pure black background, nothing else in the picture | Locked static camera, pure black background. Painted fantasy game effect, sharp details. Quickly, out of nothing, in the middle of the picture: glowing orange lines burn a round brand mark into the air, ash and embers fall from it.",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "efekty/czar_battleFever",
+      "pliki": [
+        "public/assets/efekty/czar_battleFever.webp"
+      ],
+      "typ": "efekt czaru Gorączka Bitwy (24 klatki)",
+      "opis": "Obraz końcowy, z niego klip od czerni; skrypty: efekty_obrazy.py, efekty_ruch.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit i ComfyUI 0.50 lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu; Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "gleamroot style, a pillar of hot red haze rising from a glowing circle on the ground, streaks of crimson light and sparks going up, seen from the side, centred, no person, no creature, on a pure black background, nothing else in the picture | Locked static camera, pure black background. Painted fantasy game effect, sharp details. Quickly, out of nothing, in the middle of the picture: a red circle lights up on the ground and a pillar of hot crimson haze and sparks shoots up from it.",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "efekty/czar_sunWrath",
+      "pliki": [
+        "public/assets/efekty/czar_sunWrath.webp"
+      ],
+      "typ": "efekt czaru Gniew Słońca (24 klatki)",
+      "opis": "Obraz końcowy, z niego klip od czerni; skrypty: efekty_obrazy.py, efekty_ruch.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit i ComfyUI 0.50 lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu; Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "gleamroot style, a blazing golden sun with long sharp rays striking down in a broad beam of light, a wave of fire at the bottom, seen from the side, centred, no person, no creature, on a pure black background, nothing else in the picture | Locked static camera, pure black background. Painted fantasy game effect, sharp details. Quickly, out of nothing, in the middle of the picture: a golden sun flares up, its rays strike down in a broad blinding beam and a wave of fire spreads at the bottom.",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "efekty/czar_emberRebirth",
+      "pliki": [
+        "public/assets/efekty/czar_emberRebirth.webp"
+      ],
+      "typ": "efekt czaru Żar Odrodzenia (24 klatki)",
+      "opis": "Obraz końcowy, z niego klip od czerni; skrypty: efekty_obrazy.py, efekty_ruch.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit i ComfyUI 0.50 lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu; Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "gleamroot style, a pair of open wings made of golden and orange flame rising from a heap of glowing embers, seen from the side, centred, no person, no creature, on a pure black background, nothing else in the picture | Locked static camera, pure black background. Painted fantasy game effect, sharp details. Quickly, out of nothing, in the middle of the picture: embers begin to glow and two great wings of flame rise out of them and spread wide.",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "efekty/czar_clearDew",
+      "pliki": [
+        "public/assets/efekty/czar_clearDew.webp"
+      ],
+      "typ": "efekt czaru Czysta Rosa (24 klatki)",
+      "opis": "Obraz końcowy, z niego klip od czerni; skrypty: efekty_obrazy.py, efekty_ruch.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit i ComfyUI 0.50 lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu; Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "gleamroot style, a round crown splash of clear water seen from slightly above, a ring of water rising with many shining drops leaping from its rim, pale blue light and sparkles, fine spray, seen from the side, centred, no person, no creature, on a pure black background, nothing else in the picture | Locked static camera, pure black background. Painted fantasy game effect, sharp details. Quickly, out of nothing, in the middle of the picture: a drop falls and a round crown of clear water leaps up, its shining drops fly out and sparkle.",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "efekty/czar_rimeBreath",
+      "pliki": [
+        "public/assets/efekty/czar_rimeBreath.webp"
+      ],
+      "typ": "efekt czaru Szronowy Oddech (24 klatki)",
+      "opis": "Obraz końcowy, z niego klip od czerni; skrypty: efekty_obrazy.py, efekty_ruch.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit i ComfyUI 0.50 lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu; Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "gleamroot style, a broad curling cloud of freezing breath, white and pale blue, full of small ice needles and snowflakes, seen from the side, centred, no person, no creature, on a pure black background, nothing else in the picture | Locked static camera, pure black background. Painted fantasy game effect, sharp details. Quickly, out of nothing, in the middle of the picture: a freezing breath blows in and curls into a cloud of snow, frost and ice needles.",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "efekty/czar_lakeMirror",
+      "pliki": [
+        "public/assets/efekty/czar_lakeMirror.webp"
+      ],
+      "typ": "efekt czaru Tafla Jeziora (24 klatki)",
+      "opis": "Obraz końcowy, z niego klip od czerni; skrypty: efekty_obrazy.py, efekty_ruch.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit i ComfyUI 0.50 lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu; Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "gleamroot style, an upright round mirror of still blue water with a thin silver rim of ripples, a soft reflection of light on it, seen from the side, centred, no person, no creature, on a pure black background, nothing else in the picture | Locked static camera, pure black background. Painted fantasy game effect, sharp details. Quickly, out of nothing, in the middle of the picture: water rises, spreads into an upright round mirror, ripples run over it and it becomes still.",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "efekty/czar_renewRain",
+      "pliki": [
+        "public/assets/efekty/czar_renewRain.webp"
+      ],
+      "typ": "efekt czaru Ulewa Odnowy (24 klatki)",
+      "opis": "Obraz końcowy, z niego klip od czerni; skrypty: efekty_obrazy.py, efekty_ruch.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit i ComfyUI 0.50 lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu; Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "gleamroot style, soft shining turquoise rain falling in long bright streaks, small splashes and rings of light at the bottom, seen from the side, centred, no person, no creature, on a pure black background, nothing else in the picture | Locked static camera, pure black background. Painted fantasy game effect, sharp details. Quickly, out of nothing, in the middle of the picture: soft shining turquoise rain begins to fall, its drops splash into rings of light at the bottom.",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "efekty/czar_iceShackles",
+      "pliki": [
+        "public/assets/efekty/czar_iceShackles.webp"
+      ],
+      "typ": "efekt czaru Okowy Lodu (24 klatki)",
+      "opis": "Obraz końcowy, z niego klip od czerni; skrypty: efekty_obrazy.py, efekty_ruch.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit i ComfyUI 0.50 lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu; Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "gleamroot style, heavy chains of clear blue ice crossed over an empty space, thick frosted links, icicles hanging from them, seen from the side, centred, no person, no creature, on a pure black background, nothing else in the picture | Locked static camera, pure black background. Painted fantasy game effect, sharp details. Quickly, out of nothing, in the middle of the picture: chains of blue ice shoot in from the sides, cross, snap tight and freeze over with frost.",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "efekty/czar_soulTide",
+      "pliki": [
+        "public/assets/efekty/czar_soulTide.webp"
+      ],
+      "typ": "efekt czaru Przypływ Dusz (24 klatki)",
+      "opis": "Obraz końcowy, z niego klip od czerni; skrypty: efekty_obrazy.py, efekty_ruch.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit i ComfyUI 0.50 lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu; Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "gleamroot style, a tall curling wave of glowing teal water with pale lights of souls in its crest, white foam, seen from the side, centred, no person, no creature, on a pure black background, nothing else in the picture | Locked static camera, pure black background. Painted fantasy game effect, sharp details. Quickly, out of nothing, in the middle of the picture: a wave of glowing teal water rises, grows tall and curls over with pale lights in its crest.",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "efekty/czar_deepFreeze",
+      "pliki": [
+        "public/assets/efekty/czar_deepFreeze.webp"
+      ],
+      "typ": "efekt czaru Wielka Zmarzlina (24 klatki)",
+      "opis": "Obraz końcowy, z niego klip od czerni; skrypty: efekty_obrazy.py, efekty_ruch.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit i ComfyUI 0.50 lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu; Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "gleamroot style, a wide star of huge sharp blue ice crystals bursting out of the ground in every direction, frost and snow around, seen from the side, centred, no person, no creature, on a pure black background, nothing else in the picture | Locked static camera, pure black background. Painted fantasy game effect, sharp details. Quickly, out of nothing, in the middle of the picture: huge sharp ice crystals burst out of the ground in every direction, snow is thrown up around them.",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "efekty/czar_lightStep",
+      "pliki": [
+        "public/assets/efekty/czar_lightStep.webp"
+      ],
+      "typ": "efekt czaru Lekki Krok (24 klatki)",
+      "opis": "Obraz końcowy, z niego klip od czerni; skrypty: efekty_obrazy.py, efekty_ruch.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit i ComfyUI 0.50 lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu; Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "gleamroot style, a small pair of white feathery wings made of wind over a swirl of pale air near the ground, a few loose feathers, seen from the side, centred, no person, no creature, on a pure black background, nothing else in the picture | Locked static camera, pure black background. Painted fantasy game effect, sharp details. Quickly, out of nothing, in the middle of the picture: pale air swirls near the ground and a pair of white feathery wings unfolds above it and beats once.",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "efekty/czar_windCall",
+      "pliki": [
+        "public/assets/efekty/czar_windCall.webp"
+      ],
+      "typ": "efekt czaru Zew Wiatru (24 klatki)",
+      "opis": "Obraz końcowy, z niego klip od czerni; skrypty: efekty_obrazy.py, efekty_ruch.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit i ComfyUI 0.50 lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu; Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "gleamroot style, a tall slim whirlwind of white and silver air, spiral bands of wind, a few leaves in it, seen from the side, centred, no person, no creature, on a pure black background, nothing else in the picture | Locked static camera, pure black background. Painted fantasy game effect, sharp details. Quickly, out of nothing, in the middle of the picture: the air begins to spin and grows into a tall slim whirlwind that turns fast.",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "efekty/czar_sparkBeam",
+      "pliki": [
+        "public/assets/efekty/czar_sparkBeam.webp"
+      ],
+      "typ": "efekt czaru Wiązka Iskier (24 klatki)",
+      "opis": "Obraz końcowy, z niego klip od czerni; skrypty: efekty_obrazy.py, efekty_ruch.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit i ComfyUI 0.50 lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu; Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "gleamroot style, three thin bright beams of violet and white lightning spreading from one shining point, small sparks, seen from the side, centred, no person, no creature, on a pure black background, nothing else in the picture | Locked static camera, pure black background. Painted fantasy game effect, sharp details. Quickly, out of nothing, in the middle of the picture: a point of violet light flashes and three thin beams of lightning shoot out of it, flickering.",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "efekty/czar_chargeWind",
+      "pliki": [
+        "public/assets/efekty/czar_chargeWind.webp"
+      ],
+      "typ": "efekt czaru Wicher Natarcia (24 klatki)",
+      "opis": "Obraz końcowy, z niego klip od czerni; skrypty: efekty_obrazy.py, efekty_ruch.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit i ComfyUI 0.50 lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu; Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "gleamroot style, strong horizontal gusts of golden white wind rushing to the right like galloping horses, long streaks of air and dust, seen from the side, centred, no person, no creature, on a pure black background, nothing else in the picture | Locked static camera, pure black background. Painted fantasy game effect, sharp details. Quickly, out of nothing, in the middle of the picture: strong gusts of golden white wind rush from the left to the right in long streaks.",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "efekty/czar_tempest",
+      "pliki": [
+        "public/assets/efekty/czar_tempest.webp"
+      ],
+      "typ": "efekt czaru Nawałnica (24 klatki)",
+      "opis": "Obraz końcowy, z niego klip od czerni; skrypty: efekty_obrazy.py, efekty_ruch.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit i ComfyUI 0.50 lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu; Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "gleamroot style, a dark blue storm cloud at the top with many jagged bright lightning bolts striking down to the ground, flashes at the bottom, seen from the side, centred, no person, no creature, on a pure black background, nothing else in the picture | Locked static camera, pure black background. Painted fantasy game effect, sharp details. Quickly, out of nothing, in the middle of the picture: a dark storm cloud gathers at the top, then lightning bolts strike down one after another, flashing brightly.",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "efekty/czar_twinWinds",
+      "pliki": [
+        "public/assets/efekty/czar_twinWinds.webp"
+      ],
+      "typ": "efekt czaru Wichry Przeznaczenia (24 klatki)",
+      "opis": "Obraz końcowy, z niego klip od czerni; skrypty: efekty_obrazy.py, efekty_ruch.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit i ComfyUI 0.50 lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu; Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "gleamroot style, two twisting ribbons of wind, one silver and one golden, winding round each other in a double spiral, bright stars between them, seen from the side, centred, no person, no creature, on a pure black background, nothing else in the picture | Locked static camera, pure black background. Painted fantasy game effect, sharp details. Quickly, out of nothing, in the middle of the picture: a silver and a golden ribbon of wind fly in and wind round each other in a fast double spiral.",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "efekty/czar_stoneFeet",
+      "pliki": [
+        "public/assets/efekty/czar_stoneFeet.webp"
+      ],
+      "typ": "efekt czaru Kamienne Stopy (24 klatki)",
+      "opis": "Obraz końcowy, z niego klip od czerni; skrypty: efekty_obrazy.py, efekty_ruch.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit i ComfyUI 0.50 lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu; Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "gleamroot style, a low ring of rough grey boulders and stone slabs closed together on the ground, dust around them, an empty space in the middle, seen from the side, centred, no person, no creature, on a pure black background, nothing else in the picture | Locked static camera, pure black background. Painted fantasy game effect, sharp details. Quickly, out of nothing, in the middle of the picture: rough grey stones rise out of the ground and close together in a low ring with a cloud of dust.",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "efekty/czar_crystalDust",
+      "pliki": [
+        "public/assets/efekty/czar_crystalDust.webp"
+      ],
+      "typ": "efekt czaru Pył Kryształu (24 klatki)",
+      "opis": "Obraz końcowy, z niego klip od czerni; skrypty: efekty_obrazy.py, efekty_ruch.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit i ComfyUI 0.50 lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu; Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "gleamroot style, a glittering cloud of fine pink and white crystal dust with small sharp sparkles, seen from the side, centred, no person, no creature, on a pure black background, nothing else in the picture | Locked static camera, pure black background. Painted fantasy game effect, sharp details. Quickly, out of nothing, in the middle of the picture: a cloud of pink and white crystal dust puffs up, spreads and glitters.",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "efekty/czar_groundTremor",
+      "pliki": [
+        "public/assets/efekty/czar_groundTremor.webp"
+      ],
+      "typ": "efekt czaru Drżenie Ziemi (24 klatki)",
+      "opis": "Obraz końcowy, z niego klip od czerni; skrypty: efekty_obrazy.py, efekty_ruch.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit i ComfyUI 0.50 lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu; Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "gleamroot style, a wide patch of ground split by deep cracks glowing orange, slabs of earth and stones thrown up, dust, seen from the side, centred, no person, no creature, on a pure black background, nothing else in the picture | Locked static camera, pure black background. Painted fantasy game effect, sharp details. Quickly, out of nothing, in the middle of the picture: the ground shakes and splits, orange cracks open and slabs of earth and stones are thrown up.",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "efekty/czar_mountainHeart",
+      "pliki": [
+        "public/assets/efekty/czar_mountainHeart.webp"
+      ],
+      "typ": "efekt czaru Serce Góry (24 klatki)",
+      "opis": "Obraz końcowy, z niego klip od czerni; skrypty: efekty_obrazy.py, efekty_ruch.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit i ComfyUI 0.50 lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu; Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "gleamroot style, a big heart shaped stone of dark granite with a warm golden light glowing through its cracks, small stones floating around it, seen from the side, centred, no person, no creature, on a pure black background, nothing else in the picture | Locked static camera, pure black background. Painted fantasy game effect, sharp details. Quickly, out of nothing, in the middle of the picture: stones fly together into a big heart of granite and golden light begins to beat in its cracks.",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "efekty/czar_crystalCitadel",
+      "pliki": [
+        "public/assets/efekty/czar_crystalCitadel.webp"
+      ],
+      "typ": "efekt czaru Kryształowa Cytadela (24 klatki)",
+      "opis": "Obraz końcowy, z niego klip od czerni; skrypty: efekty_obrazy.py, efekty_ruch.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit i ComfyUI 0.50 lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu; Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "gleamroot style, a ring of tall rose and white crystal towers like the walls of a fortress, light shining from within, seen from the side, centred, no person, no creature, on a pure black background, nothing else in the picture | Locked static camera, pure black background. Painted fantasy game effect, sharp details. Quickly, out of nothing, in the middle of the picture: tall crystal towers grow up out of the ground one after another and close into a ring, shining.",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "efekty/czar_rockVerdict",
+      "pliki": [
+        "public/assets/efekty/czar_rockVerdict.webp"
+      ],
+      "typ": "efekt czaru Wyrok Skały (24 klatki)",
+      "opis": "Obraz końcowy, z niego klip od czerni; skrypty: efekty_obrazy.py, efekty_ruch.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit i ComfyUI 0.50 lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu; Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "gleamroot style, one huge jagged pointed rock falling straight down onto cracked ground, stones and dust flying to the sides, seen from the side, centred, no person, no creature, on a pure black background, nothing else in the picture | Locked static camera, pure black background. Painted fantasy game effect, sharp details. Quickly, out of nothing, in the middle of the picture: a huge jagged rock falls straight down from above and slams into the ground, stones and dust fly to the sides.",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "efekty/czar_unweave",
+      "pliki": [
+        "public/assets/efekty/czar_unweave.webp"
+      ],
+      "typ": "efekt czaru Zgaszenie Uroku (24 klatki)",
+      "opis": "Obraz końcowy, z niego klip od czerni; skrypty: efekty_obrazy.py, efekty_ruch.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit i ComfyUI 0.50 lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu; Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "gleamroot style, glowing violet threads of magic in a round woven knot coming apart, loose ends curling away and turning to sparks, seen from the side, centred, no person, no creature, on a pure black background, nothing else in the picture | Locked static camera, pure black background. Painted fantasy game effect, sharp details. Quickly, out of nothing, in the middle of the picture: a knot of glowing violet threads appears, comes undone and its loose ends curl away in sparks.",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "efekty/czar_manaDrain",
+      "pliki": [
+        "public/assets/efekty/czar_manaDrain.webp"
+      ],
+      "typ": "efekt czaru Wyssanie Many (24 klatki)",
+      "opis": "Obraz końcowy, z niego klip od czerni; skrypty: efekty_obrazy.py, efekty_ruch.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit i ComfyUI 0.50 lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu; Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "gleamroot style, a spiral whirlpool of deep blue magic light being sucked into one small bright point in the middle, seen from the side, centred, no person, no creature, on a pure black background, nothing else in the picture | Locked static camera, pure black background. Painted fantasy game effect, sharp details. Quickly, out of nothing, in the middle of the picture: streams of deep blue light spin inwards in a spiral and are sucked into one bright point.",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
     }
   ]
 }

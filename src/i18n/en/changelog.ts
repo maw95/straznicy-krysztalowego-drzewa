@@ -4,6 +4,9 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Każdy strzelec ma własny namalowany pocisk: bełt, kamień, kulę, harpun, sopel, flakon, atrament albo magię w kolorze swojej frakcji. Pocisk wylatuje z broni i obraca się w locie.": "Every shooter has a painted projectile of its own: a bolt, a stone, a ball, a harpoon, an icicle, a flask, ink or magic in the colour of its faction. It leaves the weapon and turns in flight.",
+  "Wieżyczka osady strzela namalowaną strzałą, a katapulta rzuca głazem z łyżki.": "The settlement's tower shoots a painted arrow, and the catapult throws its boulder from the cup.",
+  "Każdy bitewny czar żywiołów ma własną animację: na przykład burzową chmurę, ogniste skrzydła, falę dusz albo lodowe łańcuchy.": "Every battle spell of the elements has an animation of its own: a storm cloud, wings of fire, a wave of souls, chains of ice and more.",
   "Mangusta Faraona w ataku rzuca się nisko do przodu całym ciałem i gryzie; szyja już się nie wydłuża.": "The Pharaoh's Mongoose lunges low with its whole body in its attack and bites; its neck no longer stretches.",
   "Król Burzy trafiony odchyla się do tyłu, a za jego plecami kłębią się chmury zamiast płaszcza.": "The Storm King flinches back when hit, and clouds billow behind his back instead of a cloak.",
   "Olbrzym Gradu przekłada kulę do prawej ręki i nią rzuca, a nowa kula pojawia się w prawej ręce i wraca do lewej.": "The Hail Giant passes the ball to its right hand and throws with it; a new ball appears in the right hand and goes back to the left.",

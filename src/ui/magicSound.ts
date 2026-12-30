@@ -4,19 +4,20 @@ import { DIGITAL_ITEM_NAMES, ITEMS, type ItemKind } from '../engine/data';
 import type { LogEntry, SpellFx } from '../engine/types';
 import type { Sfx } from './sfx';
 
-const SPELL_SOUNDS: Record<SpellFx, Sfx> = {
-  czar_bolt: 'magic_attack', czar_curse: 'magic_attack',
-  czar_thunder: 'magic_thunder',
-  czar_fireball: 'magic_fire', czar_plomienie: 'magic_fire', czar_iskry: 'magic_fire', czar_okrzyk: 'magic_fire', czar_goraczka: 'magic_fire',
-  czar_slow: 'magic_ice', czar_lod: 'magic_ice',
-  czar_haste: 'magic_wind', czar_wicher: 'magic_wind',
-  czar_stoneskin: 'magic_stone', czar_krysztal: 'magic_stone', czar_korzenie: 'magic_stone',
-  czar_mend: 'magic_heal', czar_rosa: 'magic_heal',
-  czar_shield: 'magic_cast', czar_inspire: 'magic_cast',
+const HEARD: Partial<Record<Sfx, SpellFx[]>> = {
+  magic_attack: ['czar_bolt', 'czar_curse', 'czar_unweave', 'czar_manaDrain'],
+  magic_thunder: ['czar_thunder', 'czar_sparkBeam', 'czar_tempest'],
+  magic_fire: ['czar_fireball', 'czar_plomienie', 'czar_sparkSwarm', 'czar_wrathEmber', 'czar_flameCry', 'czar_ashBrand', 'czar_battleFever', 'czar_sunWrath', 'czar_emberRebirth'],
+  magic_ice: ['czar_slow', 'czar_lod', 'czar_rimeBreath', 'czar_iceShackles', 'czar_deepFreeze'],
+  magic_wind: ['czar_haste', 'czar_wicher', 'czar_lightStep', 'czar_windCall', 'czar_chargeWind', 'czar_twinWinds'],
+  magic_stone: ['czar_stoneskin', 'czar_krysztal', 'czar_korzenie', 'czar_stoneFeet', 'czar_crystalDust', 'czar_groundTremor', 'czar_mountainHeart', 'czar_crystalCitadel', 'czar_rockVerdict'],
+  magic_heal: ['czar_mend', 'czar_clearDew', 'czar_renewRain', 'czar_soulTide'],
+  magic_cast: ['czar_shield', 'czar_inspire', 'czar_lakeMirror'],
 };
+const SPELL_SOUNDS = Object.fromEntries(Object.entries(HEARD).flatMap(([sound, kinds]) => kinds.map((k) => [k, sound as Sfx]))) as Partial<Record<string, Sfx>>;
 
 /** The sound of a light effect on the arena (BattleState.fx); null for the effects that are no spell (the siege, a rebirth). */
-export const spellSound = (kind: string): Sfx | null => SPELL_SOUNDS[kind as SpellFx] ?? null;
+export const spellSound = (kind: string): Sfx | null => SPELL_SOUNDS[kind] ?? null;
 
 /** Null: the Zwój Teleportacji is already heard with its burst of light (BattleState.teleports). */
 const ITEM_SOUNDS: Record<ItemKind, Sfx | null> = {

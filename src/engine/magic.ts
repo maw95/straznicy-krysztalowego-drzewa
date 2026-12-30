@@ -103,21 +103,10 @@ export const manaOf = (hero: HeroState): number => hero.mana ?? maxMana(hero);
 export const spellPower = (hero: HeroState, spell?: SpellId): number =>
   Math.floor(levelOf(hero) / MAGIC.powerLevels) + (hero.kind === 'sage' || isSage(hero.id) ? 1 : 0) + (specialtyOf(hero)?.spellPower ?? 0) + schoolPower(hero, spell);
 
-/** The light effect of a spell: its own sheet, or for an experimental spell (no pictures yet) the sheet of an old spell of its school. */
-const SCHOOL_FX: Record<School, SpellFx> = { fire: 'czar_plomienie', water: 'czar_lod', air: 'czar_wicher', earth: 'czar_krysztal' };
-/** The magic of the elements: the effect of each spell where the school sheet would not fit (the rest take SCHOOL_FX). */
-const ELEMENTAL_FX: Partial<Record<SpellId, SpellFx>> = {
-  sparkSwarm: 'czar_iskry', wrathEmber: 'czar_fireball', sunWrath: 'czar_fireball', flameCry: 'czar_okrzyk', battleFever: 'czar_goraczka',
-  clearDew: 'czar_rosa', renewRain: 'czar_rosa', soulTide: 'czar_rosa', lakeMirror: 'czar_shield', iceShackles: 'czar_slow',
-  sparkBeam: 'czar_thunder', tempest: 'czar_thunder',
-  rootGrip: 'czar_korzenie', stoneFeet: 'czar_stoneskin', mountainHeart: 'czar_stoneskin',
-  unweave: 'czar_curse', manaDrain: 'czar_curse',
-};
-export const spellFx = (spell: SpellId): SpellFx => {
-  const def = SPELLS[spell];
-  if (!def.experimental) return `czar_${spell}` as SpellFx;
-  return ELEMENTAL_FX[spell] ?? (def.school ? SCHOOL_FX[def.school] : 'czar_bolt');
-};
+/** The spells of the elements that show the sheet of their school (it was painted for them); every other spell has a sheet of its own, czar_<id>. */
+const SHARED_FX: Partial<Record<SpellId, SpellFx>> = { blazeRing: 'czar_plomienie', frostTouch: 'czar_lod', gust: 'czar_wicher', windTrail: 'czar_wicher', crystalScale: 'czar_krysztal', rootGrip: 'czar_korzenie' };
+/** The light effect of a spell. */
+export const spellFx = (spell: SpellId): SpellFx => SHARED_FX[spell] ?? (`czar_${spell}` as SpellFx);
 
 /** The icon of a spell (public/assets/ikony/czary/<id>.webp): every spell, the experimental ones too, has its own. */
 export const spellIconId = (spell: SpellId): SpellId => spell;

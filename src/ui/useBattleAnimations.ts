@@ -6,12 +6,13 @@ import { UNITS, type Side } from '../engine/data';
 import { movePath, unitDistance } from '../engine/battle';
 import { distance, parseKey, type HexKey } from '../engine/hex';
 import type { AttackRoll, GameState } from '../engine/types';
+import { WIDE_ROWS, wideCell } from '../engine/arenaLayout';
 import { geometryOf, TOKEN_H as H, TOKEN_W as W } from './arenaGeometry';
 import { sfx, type Sfx } from './sfx';
 import { itemSound, spellSound } from './magicSound';
 import { scaledMs } from './animSpeed';
 import { spriteIdOf } from './sprites';
-import { flightMs, shotKind, takeFlown } from './projectiles';
+import { catapultCup, flightMs, shotKind, takeFlown, towerTop, type ShotKind } from './projectiles';
 
 /** Time per cell when a unit walks along its path (matches .token.walking in styles.css). */
 export const WALK_STEP_MS = 170;
@@ -94,6 +95,28 @@ export function useBattleAnimations(state: GameState) {
   const teleportsSeen = useRef(0);
   const fxSeen = useRef(0);
   const [fxs, setFxs] = useState<Array<{ key: number; cell: HexKey; kind: string; to?: HexKey }>>([]);
+  /** Shots of no unit's own attack: a tower's bolt, the turret on the Waran's back, the catapult's boulder. */
+  const [flights, setFlights] = useState<Array<{ key: number; kind: ShotKind; from: { x: number; y: number }; to: { x: number; y: number } }>>([]);
+  /** Sends one on its way; the answer: how long (ms, normal speed) it flies. */
+  const fly = (kind: ShotKind, from: { x: number; y: number }, to: { x: number; y: number }): number => {
+    const ms = flightMs(kind, Math.hypot(to.x - from.x, to.y - from.y));
+    const one = { key: Math.random(), kind, from, to };
+    setFlights((x) => [...x, one]);
+    later(() => setFlights((x) => x.filter((o) => o !== one)), ms + 700);
+    return ms;
+  };
+  const middle = (cell: HexKey) => { const { x, y } = cellPos(cell); return { x: x + W / 2, y: y + H / 2 }; };
+  // The walls stand as they stood until the boulder comes down on them.
+  const siegeSeen = useRef(b.siege);
+  const [standing, setStanding] = useState<typeof b.siege | null>(null);
+  useLayoutEffect(() => {
+    const was = siegeSeen.current;
+    siegeSeen.current = b.siege;
+    const hit = [...(b.fx ?? [])].reverse().find((f) => f.kind === 'oblezenie_kamien');
+    if (!was || !b.siege || !hit || b.siege.shot <= was.shot) return;
+    setStanding(was);
+    later(() => setStanding((x) => (x === was ? null : x)), fly('boulder', catapultCup(middle(wideCell(0, WIDE_ROWS - 1))), middle(hit.cell)));
+  }, [b]);
   // Effects of the mechanics (Tides, Herds, Clans) are worked out here from what changed on the board: no engine events needed.
   const actStart = useRef<{ id: string; pos: HexKey | null }>({ id: '', pos: null });
   const logSeen = useRef(0);
@@ -164,9 +187,14 @@ export function useBattleAnimations(state: GameState) {
     const newFx: Array<{ key: number; cell: HexKey; kind: string }> = allFx.slice(fxSeen.current).map((f) => ({ key: Math.random(), cell: f.cell, kind: f.kind }));
     fxSeen.current = allFx.length;
     const magic = new Set<Sfx | null>(newFx.map((f) => spellSound(f.kind)));
-    if (newFx.length) {
-      setFxs((x) => [...x, ...newFx]);
-      later(() => setFxs((x) => x.filter((e) => !newFx.includes(e))), 1800);
+    for (const e of newFx) {
+      // The stones and dust of the catapult's hit wait for the boulder.
+      const from = e.kind === 'oblezenie_kamien' ? catapultCup(middle(wideCell(0, WIDE_ROWS - 1))) : null;
+      const to = middle(e.cell);
+      later(() => {
+        setFxs((x) => [...x, e]);
+        later(() => setFxs((x) => x.filter((o) => o !== e)), 1800);
+      }, from ? flightMs('boulder', Math.hypot(to.x - from.x, to.y - from.y)) : 0);
     }
     prevActive.current = b.activation?.unitId ?? null;
     // Ability seals: a unit's ability flag flipped since the last render.
@@ -191,6 +219,8 @@ export function useBattleAnimations(state: GameState) {
     if (state.log.length < logSeen.current) logSeen.current = 0;
     for (const l of state.log.slice(logSeen.current)) magic.add(itemSound(l));
     if (newsHeard) for (const n of magic) if (n) sfx.play(n);
+    // "Wieżyczka → name: …": the towers of a siege shoot in turn; otherwise it is the turret on a unit's back.
+    const towerTargets = newsHeard ? state.log.slice(logSeen.current).filter((l) => l.kind === 'damage' && l.text.startsWith('Wieżyczka → ')).map((l) => l.text.slice(12).split(':')[0]) : [];
     const newLog = state.log.slice(logSeen.current).filter((l) => l.kind === 'ability').map((l) => l.text);
     logSeen.current = state.log.length;
     const told = (u: { defId: string }, what: string) => newLog.some((t) => t.includes(UNITS[u.defId].name) && t.includes(what));
@@ -261,7 +291,16 @@ export function useBattleAnimations(state: GameState) {
       later(() => setSeals((x) => x.filter((s) => !newSeals.includes(s))), 1400);
     }
     // A shot not shown before the blow (the board edition, a second attack in the same change) is still in the air: the hit, its sparks and the numbers wait until it lands.
-    const wait = Math.max(0, ...newStrikes.filter((st) => st.ranged && !st.flown).map((st) => {
+    const turret = Object.values(b.units).find((x) => x.pos && UNITS[x.defId].ability === 'towerShot');
+    const towerFlights = towerTargets.map((name, i) => {
+      const from = b.siege?.towers[i] ?? turret?.pos;
+      const at = hit.map((id) => b.units[id]).find((x) => UNITS[x.defId].name === name);
+      const to = at && (at.pos ?? lastSeen.current[at.id]?.pos);
+      if (!from || !to) return 0;
+      const chest = middle(to);
+      return fly('bolt', towerTop(middle(from)), { x: chest.x, y: chest.y - 26 });
+    });
+    const wait = Math.max(0, ...towerFlights, ...newStrikes.filter((st) => st.ranged && !st.flown).map((st) => {
       const from = cellPos(st.from), to = cellPos(st.to);
       return flightMs(shotKind(b.units[st.attacker]?.defId ?? ''), Math.hypot(to.x - from.x, to.y - from.y));
     }));
@@ -324,5 +363,5 @@ export function useBattleAnimations(state: GameState) {
     later(() => setRollPops((p) => p.filter((x) => !pops.includes(x))), 2200);
   }, [b]);
 
-  return { walk, floaters, hitIds, strikes, ghosts, seals, shards, bursts, fxs, rollPops, lastStrike };
+  return { walk, floaters, hitIds, strikes, ghosts, seals, shards, bursts, fxs, flights, standing, rollPops, lastStrike };
 }

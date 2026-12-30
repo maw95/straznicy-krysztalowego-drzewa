@@ -288,28 +288,59 @@ html[data-faction='tides'] .prim:not(.r):not(.b) { background-image: url('/asset
   75% { transform: translateY(calc(var(--arc) * 0.75)) rotate(calc(var(--ang) - var(--tilt) * 0.5)); }
   100% { transform: translateY(0) rotate(calc(var(--ang) - var(--tilt))); }
 }
-/* The green magic of the Alliance: a filmed loop (16 frames), its ball at 84% of the width; the tail grows as it leaves the hand. */
-.projectile.leaf {
+/* The same arrow of a ghost and of the glowing archer of the swarm. */
+.projectile.ghostArrow, .projectile.lightArrow {
+  width: 74px; height: 5px; margin: -2.5px 0 0 -70px; border-radius: 0; transform-origin: 70px 50%; box-shadow: none;
+  background: url('/assets/efekty/pocisk_strzala.webp') right center / 40px 5.2px no-repeat, linear-gradient(90deg, rgba(150, 240, 255, 0), rgba(150, 240, 255, 0.8)) left center / 40px 2px no-repeat;
+  filter: grayscale(1) brightness(2) sepia(0.6) hue-rotate(130deg) saturate(2.5) drop-shadow(0 0 5px rgba(140, 235, 255, 0.95));
+  opacity: 0.9;
+  animation: shot-arc var(--fly) linear both, shot-air 0.12s linear both;
+}
+.projectile.lightArrow { filter: brightness(1.8) drop-shadow(0 0 4px rgba(214, 255, 90, 1)) drop-shadow(0 0 9px rgba(190, 255, 60, 0.8)); opacity: 1; }
+/* Long things fly nose first (the nose at the right end of the picture): --long how long, --thick how thick. */
+.projectile.bolt, .projectile.harpoon, .projectile.icicle, .projectile.shard, .projectile.ink {
+  width: var(--long); height: var(--thick); margin: calc(var(--thick) / -2) 0 0 calc(var(--long) * -1); border-radius: 0; box-shadow: none; transform-origin: 100% 50%;
+  background: center / contain no-repeat; filter: brightness(1.25) drop-shadow(0 4px 2px rgba(0, 0, 0, 0.5)); animation: shot-arc var(--fly) linear both;
+}
+.projectile.bolt { --long: 30px; --thick: 8px; background-image: url('/assets/efekty/pocisk_belt.webp'); }
+.projectile.harpoon { --long: 62px; --thick: 12px; background-image: url('/assets/efekty/pocisk_harpun.webp'); }
+.projectile.icicle { --long: 42px; --thick: 14px; background-image: url('/assets/efekty/pocisk_sopel.webp'); filter: drop-shadow(0 0 5px rgba(150, 220, 255, 0.9)); }
+.projectile.shard { --long: 36px; --thick: 16px; background-image: url('/assets/efekty/pocisk_odlamek.webp'); filter: brightness(1.15) drop-shadow(0 0 5px rgba(255, 170, 60, 0.8)); }
+.projectile.ink { --long: 62px; --thick: 24px; background-image: url('/assets/efekty/pocisk_atrament.webp'); filter: drop-shadow(0 0 2px rgba(150, 140, 220, 0.9)); }
+/* Round things: --round how big. */
+.projectile.stone, .projectile.ball, .projectile.pellet, .projectile.hail, .projectile.flask {
+  width: var(--round); height: var(--round); margin: calc(var(--round) / -2) 0 0 calc(var(--round) / -2); border-radius: 0; box-shadow: none;
+  background: center / contain no-repeat; filter: brightness(1.2) drop-shadow(0 5px 3px rgba(0, 0, 0, 0.5)); animation: fly-spin var(--fly) linear both;
+}
+.projectile.stone { --round: 17px; background-image: url('/assets/efekty/pocisk_kamien.webp'); }
+.projectile.hail { --round: 36px; background-image: url('/assets/efekty/pocisk_grad.webp'); filter: drop-shadow(0 0 6px rgba(170, 225, 255, 0.8)); }
+.projectile.flask { --round: 27px; background-image: url('/assets/efekty/pocisk_flakon.webp'); }
+.projectile.ball { --round: 20px; background-image: url('/assets/efekty/pocisk_kula.webp'); }
+.projectile.pellet { --round: 10px; background-image: url('/assets/efekty/pocisk_kula.webp'); }
+/* The smoke behind a ball of iron. */
+.projectile.ball, .projectile.pellet { animation: none; transform: rotate(var(--ang)); }
+.projectile.ball::before, .projectile.pellet::before {
+  content: ''; position: absolute; right: 50%; top: 15%; width: calc(var(--round) * 4); height: 70%; z-index: -1;
+  background: linear-gradient(90deg, rgba(190, 180, 170, 0), rgba(200, 190, 180, 0.55) 70%, rgba(255, 190, 90, 0.8)); border-radius: 50% 0 0 50%; filter: blur(2px);
+}
+@keyframes fly-spin {
+  0% { transform: translateY(0) rotate(0deg); } 25% { transform: translateY(calc(var(--arc) * 1.1)) rotate(120deg); } 50% { transform: translateY(calc(var(--arc) * 1.5)) rotate(240deg); }
+  75% { transform: translateY(calc(var(--arc) * 1.1)) rotate(360deg); } 100% { transform: translateY(0) rotate(480deg); }
+}
+/* Magic: a filmed loop (16 frames, the sheet comes from ArenaBoard), its ball at 84% of the width; the tail grows as it leaves the hand. */
+.projectile.magic {
   width: 190px; height: 65px; margin: -32.5px 0 0 -159px; border-radius: 0; box-shadow: none; transform-origin: 159px 50%;
-  background: url('/assets/efekty/pocisk_magia_przymierze.webp') 0 0 / 1600% 100% no-repeat;
+  background: 0 0 / 1600% 100% no-repeat;
   animation: shot-loop 0.8s steps(16, jump-none) infinite, shot-tail var(--fly) ease-out both;
 }
 @keyframes shot-loop { from { background-position: 0 0; } to { background-position: 100% 0; } }
 @keyframes shot-tail { 0% { transform: rotate(var(--ang)) scale(0.25, 0.6); } 45%, 100% { transform: rotate(var(--ang)) scale(1); } }
 .shot-burst {
   left: var(--px); top: var(--py); width: 150px; height: 150px; margin: -75px 0 0 -75px; opacity: 0;
-  background-image: url('/assets/efekty/rozblysk_przymierze.webp'); background-size: 1600% 100%;
+  background-size: 1600% 100%;
   animation: shot-burst 0.65s var(--fly) steps(16, jump-none) forwards;
 }
 @keyframes shot-burst { from { background-position: 0 0; opacity: 1; } to { background-position: 100% 0; opacity: 1; } }
-/* A ball of sea water (Siren, Sea Witch): a swirling sea-green orb with a foam rim and a short trail of droplets. */
-.projectile.water {
-  width: 30px; height: 30px; margin: -15px 0 0 -15px; transform: rotate(var(--ang));
-  background:
-    radial-gradient(circle at 35% 30%, #ffffff 0 12%, rgba(255, 255, 255, 0) 22%),
-    conic-gradient(from 0deg, #1f8f7a, #7fe0c4, #2aa58a, #c8fff0, #1f8f7a);
-  box-shadow: 0 0 10px 3px rgba(120, 230, 200, 0.75), -10px 2px 0 -6px rgba(200, 255, 240, 0.9), -18px -3px 0 -8px rgba(160, 240, 215, 0.8), -26px 4px 0 -9px rgba(140, 225, 200, 0.6);
-}
 /* The Cyclops' boulder flies in an arc and spins. */
 .projectile.boulder {
   width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 0; box-shadow: none;
@@ -989,15 +1020,41 @@ button.skill-card:hover, button.skill-card:focus-visible { transform: translateY
 .fx-battle.czar_curse { background-image: url('/assets/efekty/czar_curse.webp'); }
 .fx-battle.czar_shield { background-image: url('/assets/efekty/czar_shield.webp'); }
 .fx-battle.czar_inspire { background-image: url('/assets/efekty/czar_inspire.webp'); }
-/* The magic of the elements: one sheet per school, and tinted variants of the older sheets */
+/* The magic of the elements: one sheet per school */
 .fx-battle.czar_plomienie { background-image: url('/assets/efekty/czar_plomienie.webp'); width: 200px; height: 200px; margin: -110px 0 0 -100px; }
 .fx-battle.czar_lod { background-image: url('/assets/efekty/czar_lod.webp'); }
 .fx-battle.czar_wicher { background-image: url('/assets/efekty/czar_wicher.webp'); width: 180px; height: 180px; margin: -110px 0 0 -90px; }
 .fx-battle.czar_krysztal { background-image: url('/assets/efekty/czar_krysztal.webp'); width: 180px; height: 180px; margin: -120px 0 0 -90px; }
-.fx-battle.czar_iskry { background-image: url('/assets/efekty/czar_bolt.webp'); filter: hue-rotate(170deg) saturate(1.4); }
-.fx-battle.czar_okrzyk { background-image: url('/assets/efekty/czar_inspire.webp'); filter: hue-rotate(-35deg) saturate(1.5); }
-.fx-battle.czar_goraczka { background-image: url('/assets/efekty/czar_haste.webp'); filter: hue-rotate(-40deg) saturate(1.5); }
-.fx-battle.czar_rosa { background-image: url('/assets/efekty/czar_mend.webp'); filter: hue-rotate(110deg) saturate(1.2); }
+/* A sheet for each spell. Ice, crystal and stone are things: drawn normally, not as light. */
+.fx-battle.czar_sparkSwarm { background-image: url('/assets/efekty/czar_sparkSwarm.webp'); width: 180px; height: 180px; margin: -105px 0 0 -90px; }
+.fx-battle.czar_wrathEmber { background-image: url('/assets/efekty/czar_wrathEmber.webp'); width: 170px; height: 170px; margin: -115px 0 0 -85px; }
+.fx-battle.czar_flameCry { background-image: url('/assets/efekty/czar_flameCry.webp'); width: 200px; height: 200px; margin: -105px 0 0 -100px; }
+.fx-battle.czar_ashBrand { background-image: url('/assets/efekty/czar_ashBrand.webp'); width: 150px; height: 150px; margin: -95px 0 0 -75px; }
+.fx-battle.czar_battleFever { background-image: url('/assets/efekty/czar_battleFever.webp'); width: 210px; height: 210px; margin: -150px 0 0 -105px; }
+.fx-battle.czar_sunWrath { background-image: url('/assets/efekty/czar_sunWrath.webp'); width: 260px; height: 260px; margin: -170px 0 0 -130px; }
+.fx-battle.czar_emberRebirth { background-image: url('/assets/efekty/czar_emberRebirth.webp'); width: 230px; height: 230px; margin: -150px 0 0 -115px; }
+.fx-battle.czar_clearDew { background-image: url('/assets/efekty/czar_clearDew.webp'); width: 170px; height: 170px; margin: -100px 0 0 -85px; }
+.fx-battle.czar_rimeBreath { background-image: url('/assets/efekty/czar_rimeBreath.webp'); width: 200px; height: 200px; margin: -110px 0 0 -100px; }
+.fx-battle.czar_lakeMirror { background-image: url('/assets/efekty/czar_lakeMirror.webp'); width: 170px; height: 170px; margin: -115px 0 0 -85px; }
+.fx-battle.czar_renewRain { background-image: url('/assets/efekty/czar_renewRain.webp'); width: 220px; height: 220px; margin: -140px 0 0 -110px; }
+.fx-battle.czar_iceShackles { background-image: url('/assets/efekty/czar_iceShackles.webp'); width: 170px; height: 170px; margin: -100px 0 0 -85px; }
+.fx-battle.czar_soulTide { background-image: url('/assets/efekty/czar_soulTide.webp'); width: 230px; height: 230px; margin: -140px 0 0 -115px; }
+.fx-battle.czar_deepFreeze { background-image: url('/assets/efekty/czar_deepFreeze.webp'); width: 250px; height: 250px; margin: -150px 0 0 -125px; }
+.fx-battle.czar_lightStep { background-image: url('/assets/efekty/czar_lightStep.webp'); width: 170px; height: 170px; margin: -115px 0 0 -85px; }
+.fx-battle.czar_windCall { background-image: url('/assets/efekty/czar_windCall.webp'); width: 190px; height: 190px; margin: -135px 0 0 -95px; }
+.fx-battle.czar_sparkBeam { background-image: url('/assets/efekty/czar_sparkBeam.webp'); width: 210px; height: 210px; margin: -110px 0 0 -105px; }
+.fx-battle.czar_chargeWind { background-image: url('/assets/efekty/czar_chargeWind.webp'); width: 230px; height: 230px; margin: -120px 0 0 -115px; }
+.fx-battle.czar_tempest { background-image: url('/assets/efekty/czar_tempest.webp'); width: 250px; height: 250px; margin: -175px 0 0 -125px; }
+.fx-battle.czar_twinWinds { background-image: url('/assets/efekty/czar_twinWinds.webp'); width: 200px; height: 200px; margin: -130px 0 0 -100px; }
+.fx-battle.czar_stoneFeet { background-image: url('/assets/efekty/czar_stoneFeet.webp'); width: 170px; height: 170px; margin: -100px 0 0 -85px; }
+.fx-battle.czar_crystalDust { background-image: url('/assets/efekty/czar_crystalDust.webp'); width: 180px; height: 180px; margin: -105px 0 0 -90px; }
+.fx-battle.czar_groundTremor { background-image: url('/assets/efekty/czar_groundTremor.webp'); width: 230px; height: 230px; margin: -130px 0 0 -115px; }
+.fx-battle.czar_mountainHeart { background-image: url('/assets/efekty/czar_mountainHeart.webp'); width: 160px; height: 160px; margin: -110px 0 0 -80px; }
+.fx-battle.czar_crystalCitadel { background-image: url('/assets/efekty/czar_crystalCitadel.webp'); width: 220px; height: 220px; margin: -140px 0 0 -110px; }
+.fx-battle.czar_rockVerdict { background-image: url('/assets/efekty/czar_rockVerdict.webp'); width: 210px; height: 210px; margin: -150px 0 0 -105px; }
+.fx-battle.czar_unweave { background-image: url('/assets/efekty/czar_unweave.webp'); width: 170px; height: 170px; margin: -100px 0 0 -85px; }
+.fx-battle.czar_manaDrain { background-image: url('/assets/efekty/czar_manaDrain.webp'); width: 170px; height: 170px; margin: -100px 0 0 -85px; }
+.fx-battle.czar_iceShackles, .fx-battle.czar_deepFreeze, .fx-battle.czar_stoneFeet, .fx-battle.czar_groundTremor, .fx-battle.czar_mountainHeart, .fx-battle.czar_crystalCitadel, .fx-battle.czar_rockVerdict { mix-blend-mode: normal; }
 .fx-battle.czar_korzenie { background-image: url('/assets/efekty/czar_korzenie.webp'); mix-blend-mode: normal; width: 170px; height: 170px; margin: -122px 0 0 -85px; }
 /* Faction moments: a mirage blown away (Pustynne Cesarstwo), the Great Choir and the caterpillar turning into a butterfly (Rój Puszczy) */
 .fx-battle.miraz_rozwiany { background-image: url('/assets/efekty/miraz_rozwiany.webp'); width: 180px; height: 180px; margin: -110px 0 0 -70px; }

@@ -3,8 +3,9 @@ import type { SkillId } from './growth';
 import type { SpellId } from './magic';
 /** The light effect sheets of the spells (public/assets/efekty). */
 export type SpellFx = 'czar_bolt' | 'czar_mend' | 'czar_slow' | 'czar_stoneskin' | 'czar_fireball' | 'czar_haste' | 'czar_thunder' | 'czar_curse' | 'czar_shield' | 'czar_inspire'
-  // the magic of the elements: own sheets (plomienie, lod, wicher, krysztal) and tinted variants of the sheets above (styles.css)
-  | 'czar_plomienie' | 'czar_lod' | 'czar_wicher' | 'czar_krysztal' | 'czar_iskry' | 'czar_okrzyk' | 'czar_goraczka' | 'czar_rosa' | 'czar_korzenie';
+  // the magic of the elements: a sheet of its own for a spell; blazeRing, frostTouch, gust, crystalScale (and windTrail) have the sheet of their school
+  | 'czar_plomienie' | 'czar_lod' | 'czar_wicher' | 'czar_krysztal' | 'czar_korzenie' | `czar_${Exclude<ElementalSpellId, 'rootGrip'>}`;
+import type { ElementalSpellId } from './spellsElemental';
 import type { HeroType } from './heroTypes';
 import type { SiteKind, Slot } from './sites';
 import type { HexKey } from './hex';

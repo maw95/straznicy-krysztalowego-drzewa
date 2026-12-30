@@ -30,20 +30,31 @@ try {
       await p.waitForTimeout(1200);
     }
     const all = p.locator('[data-catapult]');
-    const titles = await all.evaluateAll((els) => els.map((e) => e.textContent ?? ''));
-    const gate = titles.findIndex((t) => t.includes('brama'));
-    console.log('targets', titles.length, 'gate:', titles[gate]);
-    if (gate < 0) {
+    const gate = (await all.count()) - 1; // siegeObstacles: the walls, then the gate
+    console.log('targets', gate + 1);
+    if (gate < 0 || !(await count('brama'))) {
       await p.screenshot({ path: '.tmp/oblezenie-stan.png' });
       console.log('buttons:', (await p.getByRole('button').allInnerTexts()).filter(Boolean).join(' | ').slice(0, 400));
       break;
     }
+    // The boulder flies first; the wall falls and the stones fly apart when it lands. The arena notes what it saw, and when.
+    await p.evaluate(`(() => {
+      window.seen = window.seen || [];
+      if (window.watch) return;
+      const start = performance.now(); let last = '';
+      window.watch = setInterval(() => {
+        const now = [...document.querySelectorAll('[data-shot]')].map((e) => 'shot ' + e.dataset.shot).concat([...document.querySelectorAll('[data-fx]')].map((e) => e.dataset.fx)).join() + ' | gate ' + document.querySelectorAll('[data-siege="brama"]').length;
+        if (now !== last) window.seen.push(Math.round(performance.now() - start) + ' ms: ' + now);
+        last = now;
+      }, 30);
+    })()`);
     await all.nth(gate).click({ force: true });
-    await p.waitForTimeout(600);
+    await p.waitForTimeout(3000);
     console.log('targets after the shot', await p.locator('[data-catapult]').count(), 'gate standing', await count('brama'));
   }
   await p.locator('.arena-frame').screenshot({ path: '.tmp/oblezenie2.png' });
   console.log('rubble', await count('gruz'));
+  console.log((await p.evaluate('window.seen || []') as string[]).join('\n'));
   if (game.errors.length) console.log(game.errors.join('\n'));
 } finally {
   await game.close();
