@@ -1,5 +1,7 @@
 # Postęp produkcji — 3 egzemplarze wersji planszowej
 
+**ZAKOŃCZONE (autor, 30.12.2026): planszówka jest gotowa.** Niżej zostaje dziennik; nieodhaczone pola nie są już zadaniami.
+
 Dziennik i tablica zadań. Autor pisze do Claude „co mam teraz zrobić?”, a Claude czyta ten plik, podaje **następny
 konkretny krok** z dokładną instrukcją (z `PLAN_KROK_PO_KROKU.md`) i po wykonaniu odhacza go tutaj, z datą.
 Szczegóły „jak” są w planie, zakupy w `ZAKUPY_3_EGZEMPLARZE.md` — tu jest tylko stan.

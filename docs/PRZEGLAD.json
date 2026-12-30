@@ -1,146 +1,45 @@
 {
  "sections": [
   {
-   "title": "Obrazy i animacje z 30.12",
-   "items": [
-    {
-     "id": "relikwie-turniej",
-     "title": "Turniej: 20 relikwii i medaliony etapów",
-     "text": "Relikwie mają nowe obrazy w stylu skarbów. Etapy to medaliony: zielony przed tobą, złoty po wygranej, czerwony z bossem. Napisz nazwy relikwii, które chcesz mieć namalowane inaczej.",
-     "media": [
-      {
-       "kind": "img",
-       "src": "/.tmp/przeglad/media/turniej.jpg",
-       "label": "Okno Turnieju"
-      },
-      {
-       "kind": "img",
-       "src": "/.tmp/przeglad/media/relikwie.jpg",
-       "label": "Wszystkie relikwie"
-      }
-     ],
-     "options": [
-      "Jest dobrze",
-      "Są uwagi (opisz niżej)"
-     ]
-    },
-    {
-     "id": "skarby-nowe",
-     "title": "Dziesięć nowych skarbów",
-     "text": "Tylko wersja cyfrowa. Opisy działania są w grze: Zasady i karty → Skarby. Oceń obrazy, a po kilku bitwach także siłę.",
-     "media": [
-      {
-       "kind": "img",
-       "src": "/.tmp/przeglad/media/skarby.jpg",
-       "label": "Nowe skarby"
-      }
-     ],
-     "options": [
-      "Jest dobrze",
-      "Są uwagi (opisz niżej)"
-     ]
-    },
-    {
-     "id": "areny-szerokie",
-     "title": "Szerokie tła dziesięciu aren",
-     "text": "Zamiast lustrzanych odbić krajobraz ciągnie się dalej po bokach, u góry i u dołu. Środek planszy się nie zmienił. Zdjęcia są z ekranu 2560×1080; przeszkody na nich pochodzą zawsze ze Świtu, w grze każda arena ma swoje.",
-     "media": [
-      {
-       "kind": "img",
-       "src": "/.tmp/przeglad/media/arena-dawn.jpg",
-       "label": "Przymierze Świtu"
-      },
-      {
-       "kind": "img",
-       "src": "/.tmp/przeglad/media/arena-horde.jpg",
-       "label": "Mroczna Horda"
-      },
-      {
-       "kind": "img",
-       "src": "/.tmp/przeglad/media/arena-herds.jpg",
-       "label": "Dzikie Stado"
-      },
-      {
-       "kind": "img",
-       "src": "/.tmp/przeglad/media/arena-undead.jpg",
-       "label": "Królestwo Umarłych"
-      },
-      {
-       "kind": "img",
-       "src": "/.tmp/przeglad/media/arena-clans.jpg",
-       "label": "Żelazny Klan"
-      },
-      {
-       "kind": "img",
-       "src": "/.tmp/przeglad/media/arena-frost.jpg",
-       "label": "Dwór Wiecznego Szronu"
-      },
-      {
-       "kind": "img",
-       "src": "/.tmp/przeglad/media/arena-free.jpg",
-       "label": "Wolna Kompania"
-      },
-      {
-       "kind": "img",
-       "src": "/.tmp/przeglad/media/arena-sands.jpg",
-       "label": "Pustynne Cesarstwo"
-      },
-      {
-       "kind": "img",
-       "src": "/.tmp/przeglad/media/arena-swarm.jpg",
-       "label": "Rój Puszczy"
-      },
-      {
-       "kind": "img",
-       "src": "/.tmp/przeglad/media/arena-tides.jpg",
-       "label": "Bractwo Przypływu"
-      }
-     ],
-     "options": [
-      "Jest dobrze",
-      "Są uwagi (opisz niżej)"
-     ]
-    },
-    {
-     "id": "animacje-3012",
-     "title": "Raróg, Bies i Król Burzy",
-     "text": "Raróg jest teraz żarowym ptakiem o wężowym ciele, bez łap, i zionie ogniem. Bies po śmierci zachowuje róg. Królowi Burzy przy trafieniu rozwiewają się chmury i nie widać stóp.",
-     "media": [
-      {
-       "kind": "video",
-       "src": "/.tmp/przeglad/media/rarog-nowy.mp4",
-       "label": "Raróg: lot, atak, trafienie, śmierć"
-      },
-      {
-       "kind": "video",
-       "src": "/.tmp/przeglad/media/bies-smierc.mp4",
-       "label": "Bies: śmierć"
-      },
-      {
-       "kind": "video",
-       "src": "/.tmp/przeglad/media/krol-burzy-traf.mp4",
-       "label": "Król Burzy: trafienie"
-      }
-     ],
-     "options": [
-      "Jest dobrze",
-      "Są uwagi (opisz niżej)"
-     ]
-    },
-    {
-     "id": "okna-rogi",
-     "title": "Ozdoby w rogach okien",
-     "text": "Ramka walki i mapy jest już bez ozdób w rogach. Okna (osada, Turniej, zmiana tury) nadal je mają. Czy tam też je usunąć?",
-     "options": [
-      "Usunąć też w oknach",
-      "Zostawić w oknach"
-     ]
-    }
-   ]
-  },
-  {
    "title": "Do zagrania i obejrzenia",
    "items": [
+    {
+     "id": "paz-luk",
+     "title": "Szronowy Paź z łukiem",
+     "text": "Zamiast włóczni ma lodowy łuk i kołczan: karta, wszystkie ruchy i nowy dźwięk strzału. Zasady bez zmian.",
+     "media": [
+      {
+       "kind": "image",
+       "src": "/public/assets/cards/art/courtPage.jpg",
+       "label": "Nowa karta"
+      },
+      {
+       "kind": "video",
+       "src": "/.tmp/przeglad/media/paz-luk.mp4",
+       "label": "Atak, chód, trafienie, śmierć"
+      }
+     ],
+     "options": [
+      "Jest dobrze",
+      "Są uwagi (opisz niżej)"
+     ]
+    },
+    {
+     "id": "krol-burzy-trafienie-2",
+     "title": "Król Burzy: trafienie",
+     "text": "Odchyla się całe ciało, a rozerwane chmury zbierają się z powrotem.",
+     "media": [
+      {
+       "kind": "video",
+       "src": "/.tmp/przeglad/media/krol-burzy-trafienie-2.mp4",
+       "label": "Trafienie"
+      }
+     ],
+     "options": [
+      "Jest dobrze",
+      "Są uwagi (opisz niżej)"
+     ]
+    },
     {
      "id": "chatki",
      "title": "Nowe zadania w chatkach (od poziomu Księstwo)",
@@ -153,7 +52,7 @@
     {
      "id": "telefon",
      "title": "Gra i instalacja (PWA) na telefonie",
-     "text": "Po następnym wydaniu. Jeśli nie działa, napisz model telefonu, przeglądarkę i co się dzieje.",
+     "text": "Poprawka jest już w wydaniu 3.16.0. Jeśli nie działa, napisz model telefonu, przeglądarkę i co się dzieje.",
      "options": [
       "Działa",
       "Nie działa (opisz niżej)"
@@ -172,7 +71,7 @@
      "options": [
       "Konto Steamworks, opłata 100 USD, wywiad podatkowy",
       "Test z 5–10 osobami spoza rodziny",
-      "Wyceny 3 ilustratorów, doradca podatkowy, pytanie do Scenario o muzykę, nazwa w EUIPO i UPRP"
+      "Doradca podatkowy, pytanie do Scenario o muzykę, nazwa w EUIPO i UPRP"
      ]
     }
    ]

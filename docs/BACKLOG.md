@@ -34,6 +34,14 @@ Zrobione punkty są usuwane (numery nie są ponownie używane, więc w kolejce s
 
 ### Nowe punkty (uwagi autora 26.11.2026)
 
+**131. Uwagi autora z formularza (30.12.2026 wieczór, odpowiedzi: `.tmp/przeglad/odpowiedzi-3012d.json`).** Przyjęte: Turniej z relikwiami, dziesięć nowych skarbów, Bies, Raróg (słaba jednostka neutralna, więc nie musi wyglądać groźnie). Planszówka jest gotowa: temat zamknięty.
+  - [x] 131a Areny: wracają dawne obrazy, tylko szersze. Do 1,8 : 1 stary obraz lekko rozciągnięty do ramki, na szerszych ekranach `*_szeroka.webp` z większą ilością ziemi (`scripts/assets/arena_szeroka.py`, `.arena-ground` w `frame.css`). Heksy zawsze leżą na wolnej ziemi.
+  - [x] 131b Okna bez ozdób w rogach.
+  - [x] 131d Przyciski muzyki i pełnego ekranu (uwaga autora 30.12): same złote znaki bez ramki i tła, niżej i bardziej w lewo (`.corner-btn` w `styles.css`).
+  - [x] 131c Trafienie Króla Burzy: odchyla się całe ciało, dół nie stoi w miejscu. Cios z klipu, powrót złożony z jego postawy (`scripts/animacje/burza_powrot.py`), bo każdy z pięciu klipów powrotu domalowywał nogę.
+  - [x] 131e Chatka: okno z zadaniem otwiera się samo po wejściu na pole (`HutWindow` w `HutPanel.tsx`); zamykają je tylko przyciski, żeby dwuklik go nie zgasił. Ponownie otwiera je przycisk w panelu.
+  - [x] 131f Szronowy Paź wygląda jak strzelec: lodowy łuk zamiast włóczni (karta, portret, wszystkie ruchy, dźwięk). Zasady bez zmian, bo zdolność to Kryształowa Strzała, a opis mówi o łuku.
+
 **130. Uwagi autora z formularza (30.12.2026, odpowiedzi: `.tmp/przeglad/odpowiedzi-3012.json`).** Autor gra w tym czasie w PoE2: karta graficzna dopiero, gdy gra jest wyłączona (`.tmp/GRA` istnieje, gdy gra działa; pilnuje `skd-straz`), polecenia przez `.tmp/lekko.sh`.
   - [x] 130a (30.12: Fondamento i Eagle Lake w całej grze) Czcionka w całej grze: Fondamento w tekstach, Eagle Lake w tytułach (wybór autora, zamyka 129g).
   - [x] 130b (30.12: nagłówki w targu, osadzie, bitwie, chatce i kampanii, „Doświadczenie” nad paskiem poziomu) Nagłówki sekcji wielkimi, rozstrzelonymi literami w większej liczbie miejsc (autorowi podobał się ten sposób; napis „Brak” zostaje biały); nad paskiem poziomu nagłówek „DOŚWIADCZENIE”.
@@ -80,7 +88,7 @@ Zrobione punkty są usuwane (numery nie są ponownie używane, więc w kolejce s
 - *Styczeń, autor:*
   - [ ] 119d Konto Steamworks i opłata 100 USD, wywiad podatkowy.
   - [ ] 119e Test z 5–10 osobami spoza rodziny (Claude przygotuje kartkę z pytaniami).
-  - [ ] 119f Wyceny 3 ilustratorów, doradca podatkowy, pytanie do Scenario o muzykę ElevenLabs, nazwa w EUIPO i UPRP.
+  - [ ] 119f Doradca podatkowy, pytanie do Scenario o muzykę ElevenLabs, nazwa w EUIPO i UPRP.
 - *Luty–marzec, Claude:*
   - [ ] 119g (M) Zapisy, kampanie i mapy w plikach oraz chmura Steam.
   - [ ] 119h (M) Logowanie biletem Steam, łączenie z dotychczasowym kontem.
@@ -238,10 +246,9 @@ Pomiary, narzędzia i liczby: `docs/RAPORT_105_NOC.md`, CHANGELOG (3.5.0 i „W 
 ## 2. Tylko autor (Claude tego nie bierze)
 - **Premiera na Steamie** (L): strona sklepu, zrzuty, trailer (Higgsfield odłożony), ujawnienie użycia AI, przegląd licencji, osiągnięcia, opakowanie komputerowe (Electron/Tauri), zapis profilu, chmura Steam, test z parami rodzic + dziecko, przegląd konkurencji. Numer wydania premiery: **3.0** (potwierdzone 17.11).
 - Domeny i konta, znak towarowy (brak wpisów), tytuł w sklepie Steam.
-- Pliki w `docs/wersja_planszowa/` (`logo_zolte_*`, `okladki_przod_tyl_grzbiet.pdf`, `Instrukcja_Straznicy.docx`) mają starą nazwę (binarne, po ostatecznym potwierdzeniu nazwy).
 - Odsłuch dźwięków (Claude nie ma jak ich odsłuchać): 7 z 15.11 (`catapult.mp3`, `tower_shot.mp3`, `moat.mp3`, `shard_pickup.mp3`, `spark.mp3`, `portal.mp3`, `tavern_hire.mp3`) i 32 z 16.11 (`public/assets/dzwieki/jednostki/<id>_atak|_smierc.mp3` dla 16 jednostek poziomów 5–6); co się nie podoba, Claude wygeneruje od nowa (1 CU za sztukę).
 - **Test na telefonach (dawny punkt 47):** skrypt `scripts/browser/telefon.ts` nie wykazał przewijania poziomego ani elementów poza ekranem. Zostaje: ekrany nieprzejrzane skryptem (dalsze strony kreatora, lobby online, `Własne ustawienia`, okno bohatera w bitwie), monit „obróć telefon” w pionie oraz **prawdziwe urządzenia** (Android i iPhone: pasek adresu iOS, wycięcie ekranu, wydajność WebGL; `vite --host`; pełny ekran po instalacji PWA). Usterki zgłasza autor.
-- Pierwsza strona instrukcji planszowej (imienna wiadomość autora) i kąt kamery z wielkością figurek 3D: autor, po obejrzeniu na żywo (decyzja 17.11: poza parkingiem, bez terminu).
+- Kąt kamery z wielkością figurek 3D: autor, po obejrzeniu na żywo (bez terminu).
 
 ## 2a. Zastępcza grafika do wygenerowania (lista dla autora; reguła: każda zastępcza grafika ma tu dokładny opis)
 
