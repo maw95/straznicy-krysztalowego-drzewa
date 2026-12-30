@@ -542,6 +542,8 @@ export interface UnitStatus {
   slowLater?: number;
   /** Dzikie Stado: the round the unit was last pushed in (Lot na Strzelców). */
   pushedRound?: number;
+  /** The round the unit last took damage from an enemy's blow, and the side that struck (Strzał z Gałęzi). */
+  struck?: { by: TeamId | 'neutral'; round: number };
   /** Rykowisko: the unit that challenged this one; its next attack may only be at that unit. */
   tauntedBy?: string;
   /** Bęben Wędrówki: S the unit has from a drum in its neighbourhood (recounted at the start of every round and activation). */

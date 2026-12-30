@@ -6,6 +6,8 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Poziom jednostki na karcie jest teraz małą rzymską cyfrą na dole ramki. Mają go też strażnicy, według ich prawdziwej siły w walce; VII to strażnik silniejszy od każdego pomocnika (Król Burzy).
+- Strzał z Gałęzi Wiewiórki działa też bez Kruka: +1 Ataku przeciw wrogowi, którego w tej rundzie trafił już ktoś z jej strony. Sroka Złodziejka ma o 1 Życia więcej.
 - Bitwa jest czytelniejsza: znaczniki efektów są mniejsze i stoją za plecami jednostki, zamiast zasłaniać jej głowę. Smuklejszy pasek życia odsuwa się na bok, gdy ktoś stoi pod nim. Kolejka ma większe, prostokątne portrety w kolorze strony i wyraźny znak następnej rundy.
 - Nowe, wyraźniejsze ikony ośmiu znaczników w bitwie: Życie, Atak, Prędkość, spowolnienie, klątwa, pajęczyna, zużyta zdolność i tarcza. Premia Złotego Smoka ma ten sam znak co każda premia ataku.
 - Opcje są podzielone na działy: Gra, Dźwięk, Wygląd i język, Zapis i osobno skróty klawiszowe. Doszła wielkość interfejsu: 100, 115 albo 130% (na komputerze). Najmniejsze napisy w grze mają teraz co najmniej 14 pikseli.

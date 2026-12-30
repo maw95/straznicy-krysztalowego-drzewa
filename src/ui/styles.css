@@ -208,6 +208,10 @@ html[data-faction='tides'] .prim:not(.r):not(.b) { background-image: url('/asset
 .medal-ring.hazy::after, .unit-square::after { content: ''; position: absolute; inset: -0.5px; border-radius: 50%; pointer-events: none; box-shadow: inset 0 0 var(--glow) color-mix(in srgb, var(--lc) var(--in), transparent); }
 .map-scroll .medal-ring.hazy { --out: 100%; --in: 95%; }
 
+/* The level of a unit on the bottom strip of its card. */
+[data-card-tier] { position: absolute; transform: translateY(-50%); font-family: var(--caps); font-size: 23px; font-weight: 800; line-height: 1; letter-spacing: 0.06em; color: #F7DC8E; text-shadow: 0 0 3px #1A0E04, 0 0 3px #1A0E04, 0 0 5px #1A0E04, 0 1px 1px #1A0E04; }
+[data-card-tier].on-light { color: #241204; text-shadow: 0 0 2px #FFF6DC, 0 0 3px #FFF6DC, 0 0 4px rgba(255, 246, 220, 0.8); }
+
 /* A bar of life: a dark groove, a thin gold rim with pointed ends, a glassy light over the colour. */
 .hpbar { position: relative; height: 9px; background: linear-gradient(180deg, #0A0704, #2A1C0E); box-shadow: 0 0 0 1px #1A1006, 0 0 0 2px #C79A45, 0 0 0 3px rgba(26, 16, 6, 0.85); border-radius: 3px; overflow: clip; overflow-clip-margin: 4px; }
 .hpbar > i { position: absolute; inset: 0 auto 0 0; border-radius: 2px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset -1px 0 0 rgba(255, 255, 255, 0.35); transition: width 0.35s; }

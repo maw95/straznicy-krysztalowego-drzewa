@@ -366,6 +366,19 @@ describe('Oznaczenie, Ukryty, rany, łup', () => {
     expect(dmg(s, 'weaselKnife', 'ancientBear')).toBe(plain);
   });
 
+  it('Strzał z Gałęzi: without a mark, the arrow is stronger at an enemy her side has already struck in this round', () => {
+    const s = fight([['squirrelArcher', 'dawn', 2, 6], ['weaselKnife', 'dawn', 6, 8], BEAR], 1);
+    const arrow = dmg(s, 'squirrelArcher', 'ancientBear');
+    const bear = at(s, 'ancientBear');
+    bear.status.struck = { by: 'horde', round: 1 };
+    expect(dmg(s, 'squirrelArcher', 'ancientBear')).toBe(arrow);
+    bear.status.struck = { by: 'dawn', round: 1 };
+    expect(dmg(s, 'squirrelArcher', 'ancientBear')).toBe(arrow + ABILITY.branchBonus * scaleOf(s));
+    expect(dmg(s, 'weaselKnife', 'ancientBear')).toBe(dmg({ ...s, battle: { ...s.battle!, round: 2 } }, 'weaselKnife', 'ancientBear'));
+    s.battle!.round = 2;
+    expect(dmg(s, 'squirrelArcher', 'ancientBear')).toBe(arrow);
+  });
+
   it('Ukryty: the Jenot cannot be chosen as a target nor seen by the enemy, its first attack is harder and uncovers it', () => {
     const s = fight([['raccoonDogSpy', 'dawn', 6, 8], ['ancientBear', 'horde', 7, 9, 99]], 1);
     const spy = at(s, 'raccoonDogSpy');

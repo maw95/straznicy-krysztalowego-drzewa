@@ -998,4 +998,10 @@ Autor: wybrane jednostki, które wyglądały na duże, a zajmowały 1 heks, są 
 - Pierwszy trafiony cios Sroki Złodziejki w bitwie daje frakcji 1 zł, a w bohatera 2 zł (`pickpocketGold`, `pickpocketHeroGold`). Wcześniej: 1 zł i tylko za bohatera.
 - Okradziony, jeśli przeżył i nie jest odporny na klątwy, ma −1 A w następnym ataku (`pickpocketMinus`, mała skala). To działa też tam, gdzie nie ma złota (arena, strażnicy na mapie).
 - Pomiar (30 bitew na parę z 13 znanymi jednostkami): potencjał 1,2 → 1,5 (liczby cyfrowe) i 1,5 → 1,7 (liczby z karty). Sroka nadal jest najsłabsza ze swojej grupy; zysk to głównie złoto. Golden bez zmian.
-- Strzał z Gałęzi Wiewiórki bez zmian: działa tylko z Krukiem Wieszczkiem w drużynie, bo tylko on oznacza cel. Karta mówi to teraz wprost.
+- Strzał z Gałęzi Wiewiórki: patrz punkt 45.
+
+## 45. Sroka, Wiewiórka i poziomy strażników (30.12.2026, decyzje autora z formularza, tylko wersja cyfrowa)
+- **Sroka Złodziejka** ma o 1 Życia więcej (na karcie 5, w liczbach cyfrowych 8).
+- **Strzał z Gałęzi** Wiewiórki działa też bez Kruka: +1 A przeciw wrogowi, którego w tej rundzie trafił już atakiem ktoś z jej strony (`status.struck`). Oznaczenie i trafienie nie sumują się: premia zdolności to zawsze +1.
+- **Poziom na karcie** mają też strażnicy (`unitTier.ts`). Liczy się go z potencjału bojowego (`unitPotential.ts`): poziom, którego środkowy pomocnik jest najbliżej, a VII dla strażnika silniejszego od każdego pomocnika VI poziomu (dziś Król Burzy). To tylko informacja, żadna zasada jej nie używa.
+- Król Ślimak i macki Krakena zostają bez zmian.

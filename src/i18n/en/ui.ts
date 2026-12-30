@@ -902,6 +902,8 @@ register({
   "Autoplay: boty grają także za ludzi": "Autoplay: bots play for people too",
   "Na słabszym komputerze albo telefonie możesz wrócić do okrągłych portretów": "On a weaker computer or a phone you can go back to round portraits",
   "Dźwięk": "Sound",
+  "Siła strażnika: poziom {0}": "Strength of the guardian: level {0}",
+  "Od tego miejsca: runda {0}": "From here: round {0}",
   "Skróty klawiszowe": "Keyboard shortcuts",
   "Wygląd i język": "Look and language",
   "Wielkość interfejsu": "Interface size",

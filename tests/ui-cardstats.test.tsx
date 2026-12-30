@@ -30,10 +30,10 @@ describe('UnitCard: the type symbol', () => {
   });
 });
 
-describe('UnitCard: the tier of a recruit', () => {
+describe('UnitCard: the level of a unit', () => {
   const tierOf = (id: string) => render(<UnitCard unitId={id} digital />).container.querySelector('[data-card-tier]')?.textContent;
-  it('stands beside the role of a support; a hero and a guard have none', () => {
+  it('stands at the bottom of the card of a support and of a guardian (by its strength); a hero has none', () => {
     expect([tierOf('squirrelArcher'), tierOf('towerMonitor')]).toEqual(['I', 'VI']);
-    expect([tierOf('ravenSeer'), tierOf('stormKing')]).toEqual([undefined, undefined]);
+    expect([tierOf('ravenSeer'), tierOf('stormKing')]).toEqual([undefined, 'VII']);
   });
 });

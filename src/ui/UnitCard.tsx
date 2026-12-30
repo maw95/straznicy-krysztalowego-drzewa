@@ -7,7 +7,8 @@ import { useLang } from '../i18n/lang';
 import { translate } from '../i18n/translate';
 import { createContext, useContext, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { CARD_CROPS } from './cardCrops';
-import { abilityTextFor, battleStats, boardRangedBonus, DIGITAL_RANGED_BONUS, scaleText, supportTier, UNITS } from '../engine/data';
+import { abilityTextFor, battleStats, boardRangedBonus, DIGITAL_RANGED_BONUS, scaleText, UNITS } from '../engine/data';
+import { unitTier } from '../engine/unitTier';
 import { abilityArt, artId, asset } from './common';
 import { StatText } from './markers';
 import { abilityTextAt, milestoneTier } from '../engine/growth';
@@ -174,7 +175,9 @@ const BOARD_ART = new Set(['goblinShaman', 'caveSpider', 'shadowBat', 'cyclops',
 /** Role plate: the Horde has its own names for heroes and supports (the rules call them all heroes and supports). */
 const ROLE = { hero: 'Bohater', support: 'Pomocnik', neutral: 'Strażnik' } as const;
 const HORDE_ROLE = { hero: 'Wódz', support: 'Poplecznik', neutral: 'Strażnik' } as const;
-const TIER_ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI'];
+const TIER_ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
+/** Frames with a light bottom strip: the level on them is dark. */
+const LIGHT_STRIP = ['frost_support', 'clans_support', 'sands_support'];
 const STAT_LABEL = ['Życie', 'Atak', 'Szybkość'];
 const STAT_ICON = ['hp', 'attack', 'speed'];
 
@@ -280,7 +283,7 @@ export function UnitCard({ unitId, width = 300, hp, attack, speed, duel = false,
   const def = card ? { ...base, hp: card.hp * hpScale, abilityName: card.abilityName, abilityText: card.abilityText } : level ? { ...base, abilityText: abilityTextAt(unitId, abilityTextFor(unitId, digital), milestoneTier(level)) } : { ...base, abilityText: abilityTextFor(unitId, digital) };
   // The name as the player reads it: an English one may be longer than the Polish one.
   const abilityShown = lang === 'en' ? translate(def.abilityName) ?? def.abilityName : def.abilityName;
-  const tier = supportTier(unitId);
+  const tier = unitTier(unitId);
   const L = frameFor(unitId);
   const scale = width / FRAME_W;
   const { at, circle, kx, ky, X, Y } = cardSpace(L.bounds);
@@ -310,9 +313,12 @@ export function UnitCard({ unitId, width = 300, hp, attack, speed, duel = false,
         )}
         <div style={{ ...at(L.role), ...centered, fontFamily: 'var(--caps)', fontWeight: 800, fontSize: 19, letterSpacing: '0.1em', textTransform: 'uppercase', color: L.roleOnDark ? '#F7EDD2' : '#2B1D10', textShadow: L.roleOnDark ? '0 1px 0 rgba(0,0,0,0.6)' : 'none' }}>
           <span>{card ? 'Pojedynek' : (def.side === 'horde' ? HORDE_ROLE : ROLE)[def.kind]}</span>
-          {/* The tier of a recruit, small and faint beside its role. */}
-          {!boardArt && !card && tier > 0 && <span data-card-tier title={`Poziom ${tier}`} style={{ marginLeft: 8, fontSize: 16, fontWeight: 700, letterSpacing: '0.04em', opacity: 0.62 }}>{TIER_ROMAN[tier]}</span>}
         </div>
+
+        {/* The unit's level, small on the frame's bottom strip, to the right of its gem. */}
+        {!boardArt && !card && tier > 0 && (
+          <span data-card-tier className={LIGHT_STRIP.includes(L.file) ? 'on-light' : ''} title={def.kind === 'neutral' ? `Siła strażnika: poziom ${TIER_ROMAN[tier]}` : `Poziom ${TIER_ROMAN[tier]}`} style={{ left: X(298), top: Y(L.file === 'neutral_hero' ? 672 : 665) }}>{TIER_ROMAN[tier]}</span>
+        )}
 
         <img
           src={asset(`cards/types/${unitType(unitId)}.png`)}

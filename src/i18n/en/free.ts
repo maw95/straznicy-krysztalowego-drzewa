@@ -79,7 +79,7 @@ register({
   'Kieszonkowiec': 'Pickpocket',
   'Stała: jej pierwszy cios w bitwie daje frakcji +{0} zł (w bohatera +{1} zł), a okradziony ma −{2} A w następnym ataku.': 'Passive: its first blow in the battle gives the faction +{0} gold (+{1} gold off a hero), and the robbed one has −{2} ATK in its next attack.',
   'Strzał z Gałęzi': 'Branch Shot',
-  'Stała: dodatkowe +{0} A przeciw wrogowi, którego w tej rundzie oznaczył Kruk Wieszczek (Oko Kruka).': 'Passive: an extra +{0} ATK against an enemy marked this round by the Raven Seer (Raven\'s Eye).',
+  'Stała: dodatkowe +{0} A przeciw wrogowi, którego w tej rundzie trafił już ktoś z jej strony albo oznaczył Kruk Wieszczek (Oko Kruka).': 'Passive: an extra +{0} ATK against an enemy that her side has already hit this round, or that the Raven Seer has marked (Raven\'s Eye).',
   'Cios w Plecy': 'Backstab',
   'Smrodliwa Mikstura': 'Stink Potion',
   'Raz na bitwę: trafiony i jego sąsiedzi są zatruci (tracą {0} Ż na początku {1} następnych aktywacji).': 'Once per battle: the unit hit and its neighbours are poisoned (they lose {0} HP at the start of their next {1} activations).',

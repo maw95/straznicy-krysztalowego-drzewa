@@ -524,9 +524,12 @@ export function attackDamage(state: GameState, att: BattleUnit, target: BattleUn
     if (ab === 'giantBane' && isLarge(state, target)) dmg += ABILITY.giantBonus * scaleOf(state);
     // Strzał zza Wydmy: the archer next to an obstacle shoots harder.
     if (ab === 'coverShot' && att.pos && cellsOf(att).some((c) => neighborKeys(c).some((k) => obstacleSet(state.battle!).has(k)))) dmg += ABILITY.coverBonus * scaleOf(state);
-    // Wolna Kompania. Oznaczenie: every attack of the marker's side on a marked target (this round) hits harder, and the squirrel's arrow harder still.
+    // Wolna Kompania. Oznaczenie: every attack of the marker's side on a marked target (this round) hits harder.
     const mark = target.status.marked;
-    if (mark && mark.by === att.side && mark.round === state.battle!.round) dmg += (ABILITY.markBonus + (ab === 'branchShot' ? ABILITY.branchBonus : 0)) * scaleOf(state);
+    const marked = mark?.by === att.side && mark.round === state.battle!.round;
+    if (marked) dmg += ABILITY.markBonus * scaleOf(state);
+    // Strzał z Gałęzi: the squirrel's arrow is stronger at an enemy marked in this round or already struck in it by her side.
+    if (ab === 'branchShot' && (marked || (target.status.struck?.by === att.side && target.status.struck.round === state.battle!.round))) dmg += ABILITY.branchBonus * scaleOf(state);
     if (ab === 'woundFury') dmg += Math.min(ABILITY.furyMax, Math.floor((att.maxHp - att.hp) / (ABILITY.furyStep * hpScaleOf(state)))) * scaleOf(state);
     if (ab === 'veiled' && att.status.veiled) dmg += ABILITY.veilBonus * scaleOf(state);
     if (ab === 'wildLeap' && state.battle!.activation?.unitId === att.id && state.battle!.activation.leaped) dmg += ABILITY.wildLeapBonus * scaleOf(state);
@@ -1507,6 +1510,8 @@ function resolveAttack(state: GameState, att: BattleUnit, target: BattleUnit, us
   recordRoll(state, att, victim, p.base, die, p.damage);
   if (victim.gear?.firstHit && p.damage > 0) delete victim.gear.firstHit;
   dealDamage(state, victim, p.damage, unitName(att));
+  // Only a side with a squirrel needs to know whom it has struck.
+  if (p.damage > 0 && victim.side !== att.side && livingUnits(b).some((x) => x.side === att.side && abilityOf(x) === 'branchShot')) victim.status.struck = { by: att.side, round: b.round };
   if (victim.status.brittle && p.damage > 0) {
     delete victim.status.brittle;
     log(state, 'ability', `Lód na ${unitName(victim)} pęka.`);
