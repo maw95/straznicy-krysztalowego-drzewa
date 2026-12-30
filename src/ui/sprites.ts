@@ -46,7 +46,7 @@ export const SPRITES: Record<string, SpriteSpec> = {
   // The throw is played fast so that the boulder (a projectile drawn by the arena, styles.css) leaves his hands with the blow.
   // Level 3 recruits (Osada).
   hedgehog: { dir: 'jednostki/jezozwierz', box: [84, 70] as const, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1.4 } },
-  centaur: { dir: 'jednostki/centaur', box: [130, 126] as const, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1.4 } },
+  centaur: { dir: 'jednostki/centaur', box: [130, 126] as const, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1 } },
   boar: { dir: 'jednostki/alabastrowy_odyniec', box: [134, 102] as const, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1.4 } },
   treeGuardian: { dir: 'jednostki/opiekun_drzewa', box: LARGE, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1.4 } },
   ratman: { dir: 'jednostki/szczurolak', box: SMALL, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1.4 } },
@@ -185,7 +185,7 @@ export const SPRITES: Record<string, SpriteSpec> = {
   // Barrow Kingdom and Court of Everfrost (17.12.2026): chod/lot, atak and smierc clips only; the hit is drawn in code (recoil).
   barrowKing: { dir: 'jednostki/krol_kurhanu', box: SMALL, speed: { chod: 1.4, atak: 1.2, smierc: 1.5, trafienie: 1.3 } },
   lanternWraith: { dir: 'jednostki/latarniczka_mgiel', box: [76, 100] as const, speed: { lot: 1.25, atak: 1.5, smierc: 1.5, trafienie: 1 } },
-  headlessKnight: { dir: 'jednostki/bezglowy_jezdziec', box: LARGE, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1 } },
+  headlessKnight: { dir: 'jednostki/bezglowy_jezdziec', box: LARGE, speed: { chod: 1.4, atak: 1, smierc: 1.5, trafienie: 1 } },
   bellKeeper: { dir: 'jednostki/duch_dzwonnika', box: SMALL, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1 } },
   skeletonSpear: { dir: 'jednostki/szkielet_halabardnik', box: SMALL, speed: { chod: 1.4, atak: 1.2, smierc: 1.5, trafienie: 1.3 } },
   willOWisp: { dir: 'jednostki/bledny_ognik', box: [56, 56] as const, speed: { lot: 1.25, atak: 1.5, smierc: 1.5, trafienie: 1 } },
@@ -208,7 +208,7 @@ export const SPRITES: Record<string, SpriteSpec> = {
   oldHailer: { dir: 'jednostki/stary_gradowy', box: SMALL, speed: { chod: 1.4, smierc: 1.5, trafienie: 1, atak: 1.4 } },
   frostImp: { dir: 'jednostki/chochlik_szronu', box: [60, 70] as const, speed: { lot: 1.25, smierc: 1.5, atak: 1.4, trafienie: 1 } },
   ermine: { dir: 'jednostki/gronostaj_dworski', box: SMALL, speed: { chod: 1.4, atak: 1.2, smierc: 1.5, trafienie: 1 } },
-  courtPage: { dir: 'jednostki/szronowy_paz', box: SMALL, speed: { chod: 1.4, atak: 1.5, smierc: 0.8, trafienie: 1 } },
+  courtPage: { dir: 'jednostki/szronowy_paz', box: SMALL, speed: { chod: 1.4, atak: 1.5, smierc: 1, trafienie: 1 } },
   blizzardWitch: { dir: 'jednostki/wiedzma_zamieci', box: SMALL, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1 } },
   glacierYak: { dir: 'jednostki/jak_lodowcowy', box: [136, 104] as const, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1 } },
   iceSentinel: { dir: 'jednostki/rycerz_lodowej_zbroi', box: SMALL, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1 } },

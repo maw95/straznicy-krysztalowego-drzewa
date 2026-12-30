@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Szronowy Paź pada razem z łukiem, Centaur ma nowe trafienie, a Bezgłowy Jeździec staje dęba i uderza mieczem.": "The Frost Page falls together with his bow, the Centaur has a new reaction to a hit, and the Headless Rider rears up and strikes with his sword.",
   "Nowa, czytelna śmierć Podkopnika i Skolopendry Głębin; Orzeł Stepowy Łowca atakuje szponami.": "A new, clear death of the Burrower and the Deep Centipede; the Steppe Hunter Eagle attacks with its talons.",
   "Harpia stoi na ziemi, wzbija się, leci i ląduje; ma nowy atak, trafienie i śmierć. Sowa Świtu ma nowy, żywszy atak szponami.": "The Harpy stands on the ground, takes off, flies and lands; it has a new attack, reaction to a hit and death. The Dawn Owl has a new, livelier attack with its talons.",
   "Nazwy bohaterów w kreatorze drużyn nie nachodzą na siebie, a złoty pasek przewijania nie pojawia się, zanim otworzy się okno.": "Hero names in the team wizard no longer overlap, and the golden scrollbar no longer shows before its window opens.",

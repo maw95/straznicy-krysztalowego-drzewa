@@ -17208,6 +17208,8 @@
       "pliki": [
         "public/assets/jednostki/baran_gromu/atak.webp",
         "public/assets/jednostki/bastia_cienista/atak.webp",
+        "public/assets/jednostki/bezglowy_jezdziec/atak.webp",
+        "public/assets/jednostki/centaur/trafienie.webp",
         "public/assets/jednostki/feniks_switu/atak.webp",
         "public/assets/jednostki/gargulec/atak.webp",
         "public/assets/jednostki/gryf/atak.webp",
@@ -17248,6 +17250,8 @@
         "public/assets/jednostki/sowa_switu/atak.webp",
         "public/assets/jednostki/srebrny_lis/atak.webp",
         "public/assets/jednostki/straznniczka_przeleczy/atak.webp",
+        "public/assets/jednostki/szronowy_paz/martwy.webp",
+        "public/assets/jednostki/szronowy_paz/smierc.webp",
         "public/assets/jednostki/szronowy_paz/trafienie.webp",
         "public/assets/jednostki/wiwerna_cienia/atak.webp",
         "public/assets/jednostki/zbiczka_bajdurka/skok.webp"
