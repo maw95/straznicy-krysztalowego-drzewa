@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Na szerokim ekranie krajobraz areny ciągnie się dalej po bokach, u góry i u dołu: las z ruinami, rzeki lawy, step, kopalnia. Zniknęły lustrzane odbicia obrazu wokół planszy.
 - Bies po śmierci kładzie głowę na ziemi i zachowuje róg.
 - Pasek osady na laptopie nie ucina już podpowiedzi w połowie zdania, gdy obok stoi bohater z pełnym garnizonem.
 - Nowy pasek przewijania: smukły, skręcany złoty pręt na cienkiej nici zamiast grubego paska w ciemnym rowku.

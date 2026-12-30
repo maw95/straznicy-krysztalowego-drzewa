@@ -68,6 +68,16 @@ const GoldGrid = memo(function GoldGrid({ cells, points }: { cells: readonly Hex
 
 /** Mirror copies of the picture round the board: [columns, rows] away from it (a very wide screen needs two columns each side). */
 const MIRRORS: Array<[number, number]> = [-2, -1, 0, 1, 2].flatMap((dx) => [-1, 0, 1].map((dy): [number, number] => [dx, dy])).filter(([dx, dy]) => dx !== 0 || dy !== 0);
+/**
+ * Wide arenas whose landscape is painted further on every side (public/assets/arena/cyfrowa/<name>_szeroka.webp, scripts/assets/arena_szeroka.py): on a wide
+ * screen it shows instead of the mirror copies. The margins are shares of the board's picture; the outer edge fades into a blurred copy.
+ */
+const SCENERY = new Set<string>(['dawn', 'horde', 'herds', 'undead', 'clans', 'frost', 'free', 'sands', 'swarm', 'tides']);
+const SCENERY_SIDE = 1024 / 1536;
+const SCENERY_TOP = 256 / 1024;
+const SCENERY_FADE = 'linear-gradient(to right, transparent 0, #000 3%, #000 97%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 6%, #000 94%, transparent 100%)';
+/** The edge of the board's own picture is painted anew in the wide one, so only its middle lies on top. */
+const SCENERY_MIDDLE = 'linear-gradient(to right, transparent 10.5%, #000 11.5%, #000 88.5%, transparent 89.5%), linear-gradient(to bottom, transparent 5.6%, #000 6.6%, #000 93.4%, transparent 94.4%)';
 /** A picture laid over one cell of the arena (its box is the bounding box of the cell's outline). */
 function HexImage({ points, href, opacity, filter }: { points: string; href: string; opacity?: number; filter?: string }) {
   const pts = points.split(' ').map((q) => q.split(',').map(Number));
@@ -169,6 +179,7 @@ export function ArenaBoard(p: Props) {
   const area = (id: string, tone: AreaTone, cells: Iterable<HexKey>, strong = false) => wide && <Area key={id} id={id} tone={tone} strong={strong} arena={b.arena} outlines={CELL_POINTS} cells={[...cells]} />;
   const { cellCenter, cellPos, hexPoints, cells: CELLS, cellPoints: CELL_POINTS, canvasW: CANVAS_W, canvasH: CANVAS_H, art: ART_SIZE } = geo;
   const { deployable, picked, deploySide, posOf } = deploy;
+  const scenery = wide && SCENERY.has(b.arena) ? asset(`arena/cyfrowa/${b.arena}_szeroka.webp`) : null;
   const artSrc = asset(wide ? `arena/cyfrowa/${b.arena}.webp` : `arena/${b.arena}.jpg`);
   /** Phones show only the cells and a little of the painting (see arenaGeometry), and the rest of the frame gets a soft backdrop. */
   const phone = view !== geo.fullView;
@@ -291,20 +302,30 @@ export function ArenaBoard(p: Props) {
             )}
           </>
         ) : (
+          <>
+          {scenery && <img src={scenery} alt="" style={{ position: 'absolute', inset: -20, width: 'calc(100% + 40px)', height: 'calc(100% + 40px)', objectFit: 'cover', filter: 'blur(9px) brightness(0.7)' }} />}
           <div style={{ position: 'absolute', left: '50%', top: '50%', width: CANVAS_W, height: CANVAS_H, transformOrigin: '0 0', transform: `translate(${-(view.w * scale) / 2 - view.x * scale}px, ${-(view.h * scale) / 2 - view.y * scale}px) scale(${scale})` }}>
-            {MIRRORS.map(([dx, dy]) => (
+            {scenery ? (
+              <img
+                src={scenery}
+                alt=""
+                data-scenery
+                style={{ position: 'absolute', maxWidth: 'none', left: -SCENERY_SIDE * CANVAS_W, top: -SCENERY_TOP * CANVAS_H, width: (1 + 2 * SCENERY_SIDE) * CANVAS_W, height: (1 + 2 * SCENERY_TOP) * CANVAS_H, maskImage: SCENERY_FADE, WebkitMaskImage: SCENERY_FADE, maskComposite: 'intersect', WebkitMaskComposite: 'source-in' }}
+              />
+            ) : MIRRORS.map(([dx, dy]) => (
               <div key={`${dx},${dy}`} style={{ position: 'absolute', left: dx * CANVAS_W, top: dy * CANVAS_H, width: CANVAS_W, height: CANVAS_H, overflow: 'hidden', transform: `scale(${dx % 2 ? -1 : 1}, ${dy % 2 ? -1 : 1})` }}>
                 <img src={artSrc} alt="" style={{ width: ART_SIZE.w, height: ART_SIZE.h, display: 'block' }} />
               </div>
             ))}
           </div>
+          </>
         )}
       </div>
       <div ref={p.wrapRef} className="scroll" style={{ position: 'absolute', inset: 0, overflow: 'auto', display: 'flex' }}>
         <div style={{ position: 'relative', flex: 'none', margin: 'auto', width: view.w * scale, height: view.h * scale, overflow: 'hidden' }}>
         <div style={{ position: 'absolute', left: 0, top: 0, width: CANVAS_W, height: CANVAS_H, transform: `translate(${-view.x * scale}px, ${-view.y * scale}px) scale(${scale})`, transformOrigin: '0 0' }}>
           {/* The painted board of the half of the map where the fight broke out. */}
-          <img src={asset(wide ? `arena/cyfrowa/${b.arena}.webp` : `arena/${b.arena}.jpg`)} alt="" style={{ position: 'absolute', left: 0, top: 0, width: ART_SIZE.w, height: ART_SIZE.h }} />
+          <img src={asset(wide ? `arena/cyfrowa/${b.arena}.webp` : `arena/${b.arena}.jpg`)} alt="" style={{ position: 'absolute', left: 0, top: 0, width: ART_SIZE.w, height: ART_SIZE.h, ...(scenery ? { maskImage: SCENERY_MIDDLE, WebkitMaskImage: SCENERY_MIDDLE, maskComposite: 'intersect', WebkitMaskComposite: 'source-in' } : {}) }} />
           {/* The ground of the blocked cells darkens under the obstacles, not over them. */}
           {wide && <svg aria-hidden="true" width={CANVAS_W} height={CANVAS_H} style={{ position: 'absolute', left: 0, top: 0, pointerEvents: 'none' }}><Blocked outlines={CELL_POINTS} cells={b.obstacles} /></svg>}
           {/* Digital arena: obstacles are pictures standing on their cells. */}

@@ -154,3 +154,11 @@ Tak powstało dziewięć dzikich jednostek neutralnych (Bazyliszek, Utopiec, Top
 
 ## Ogień smoków (29.12.2026)
 Osobna animacja z wideo zamiast rysunku w kodzie (uwaga autora): `public/assets/efekty/ogien_smoka.webp`, składa ją `scripts/animacje/ogien.py` z dwóch klipów Wan 2.2 na czarnym tle (zapłon i wygasanie oraz ciągły strumień; w `opis.json` pole `raw: true` wysyła sam opis, bez zdań o postaci). Kod (`src/ui/dragonFire.ts`) rozciąga ją od paszczy do celu, dodaje blask na ziemi i iskry. Miejsce paszczy: `FIRE_MOUTH` w `SpriteLayer.tsx`. Ogień namalowany w starych klipach usuwa `scripts/animacje/bez_ognia.py`; nowy klip smoka generuj z otwartą paszczą **bez** ognia.
+
+## Obrazy lokalne: wnioski z 30.12
+- **Szerokie tła aren** (`scripts/assets/arena_szeroka.py <frakcja|all> --seed N [--write]`, 0 CU, ok. 2 min na arenę): boki malowane prawie od zera (`--denoise 0.96`), z zakładką 130 px w głąb starego obrazu, bo węższa zostawiała pionową krawędź. Areny z niebem mają u góry osobny opis samego nieba (`SKY`), inaczej powstaje drugi horyzont. Nowa arena = wpis w `LAND` (i `SKY`), a potem nazwa w `SCENERY` w `ArenaBoard.tsx`.
+- **Postać bez nóg**: słowa „no legs” i „wings forward” dorabiają łapy; działa „snake-bird, limbless, smooth belly without any limbs” i ruch samą szyją. Łapę z gotowego obrazu usuwa się poleceniem „Remove the front leg…” z tym obrazem jako wzorem.
+- **Ta sama postać na karcie**: gdy model na karcie dorabia szczegóły, lepiej złożyć kartę z wyciętej postaci i osobno namalowanego nieba.
+- **Rogi i inne twarde części w pozie leżącej** muszą mieć długość jak na stojąco, inaczej w klipie śmierci rosną; najpewniej przenieść je ze stojącej postaci.
+- **Ogień na niebieskim tle** zostawia fioletowe brzegi: czyścić przed zleceniem klipów, nie po.
+- Karta graficzna: najpierw wszystkie obrazy, potem wszystkie klipy; na zmianę traci się ok. 40 s przy każdym przełączeniu modeli.
