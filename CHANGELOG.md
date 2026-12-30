@@ -6,6 +6,8 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Nowa czcionka w całej grze: teksty mają krój Fondamento, a tytuły Eagle Lake.
+- Nagłówki sekcji są wszędzie pisane rozstrzelonymi wielkimi literami, a nad paskiem poziomu bohatera stoi nagłówek „Doświadczenie”.
 - Dziewięć nowych dzikich istot na mapach: Bazyliszek, Utopiec, Topielica, Leszy, Bies, Kikimora, Raróg, Lawowy Ślimak i Światłożerca. Każda ma własną zdolność, kartę, animacje i głos; opisy są w Zasadach.
 - Każdy strzelec ma własny namalowany pocisk: bełt, kamień, kulę, harpun, sopel, flakon, atrament albo magię w kolorze swojej frakcji. Pocisk wylatuje z broni i obraca się w locie.
 - Wieżyczka osady strzela namalowaną strzałą, a katapulta rzuca głazem z łyżki.

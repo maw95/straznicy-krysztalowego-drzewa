@@ -158,6 +158,7 @@ export function HeroGrowth({ hero, compact = false, onOpenPack }: { hero: HeroSt
   const packCount = hero.pack?.length ?? 0;
   return (
     <div className="well" style={{ padding: '8px 10px', display: 'flex', flexDirection: 'column', gap: 8 }} data-growth>
+      <span className="lbl">Doświadczenie</span>
       <XpBar hero={hero} />
       <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
         <span className="lbl" style={{ minWidth: 108, flex: 'none' }}>Umiejętności</span>
@@ -346,7 +347,7 @@ export function ArtifactFound({ event, faction }: { event: Extract<LogEvent, { t
           <ArtifactMedal art={art} size={100} />
         </div>
         <div className="skill-card-name">{art.name}</div>
-        <div style={{ fontSize: 13, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#8A5A2E' }}>
+        <div style={{ fontFamily: 'var(--caps)', fontSize: 13, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#8A5A2E' }}>
           Artefakt · {SLOT_NAMES[art.slot]} · <span className={`rarity r${art.rarity}`}>{RARITY_NAMES[art.rarity]}</span>
         </div>
         <div className="skill-card-text"><RuleText text={art.text} /></div>

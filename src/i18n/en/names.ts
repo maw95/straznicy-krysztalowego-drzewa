@@ -57,7 +57,7 @@ register({
   'Zapis': 'Save', 'Do walki!': 'To the fight!', 'Ranking: zapisywanie wyniku…': 'Ranking: saving the result…', 'Ranking: wygrana, +{0} pkt.': 'Ranking: win, +{0} pts.',
   'Ranking: przegrana zapisana (0 pkt).': 'Ranking: loss saved (0 pts).', 'Ranking: {0}': 'Ranking: {0}', 'Cofnij ostatni krok (U)': 'Undo the last step (U)', 'Punkty': 'Points',
   'Artefakt!': 'Artifact!', 'Rozumiem': 'Got it', 'Wygrywa: {0}': 'Winner: {0}', 'Remis': 'Draw', 'Ocaleli:': 'Survivors:', 'Czekamy na': 'Waiting for', 'Oddaj botowi': 'Hand over to a bot',
-  'Pomocnicy: {0}': 'Supports: {0}', 'Kolej:': 'Turn:', 'Rezerwa:': 'Reserve:', 'Tarcza zablokuje': 'The Shield will block', 'Zapisano w projekcie: {0}': 'Saved in the project: {0}',
+  'Pomocnicy: {0}': 'Supports: {0}', 'Kolej:': 'Turn:', 'Rezerwa:': 'Reserve:', 'Rezerwa': 'Reserve', 'Tarcza zablokuje': 'The Shield will block', 'Zapisano w projekcie: {0}': 'Saved in the project: {0}',
   'Historia zmian': 'Changelog', 'Wersja {0}': 'Version {0}', 'W przygotowaniu': 'In preparation', 'Po wersji {0} — w przygotowaniu': 'After version {0} — in preparation', 'Twoja wersja': 'Your version',
   'Autorzy': 'Credits', 'Muzyka': 'Music', 'Oprogramowanie': 'Software', 'Poziomy i mechaniki': 'Levels and mechanics', 'Bez rozwoju': 'No growth', 'Remis:': 'Tie:',
   'Horda i komputer': 'The Horde and the computer', 'Same Eliksiry Odrodzenia': 'Only Elixirs of Rebirth', 'Panel testowy': 'Test panel', 'Sceny': 'Scenes', 'Zasoby': 'Resources',

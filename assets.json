@@ -13565,9 +13565,11 @@
       "pliki": [
         "public/assets/fonts/EBGaramond.woff2",
         "public/assets/fonts/EBGaramond-Italic.woff2",
-        "public/assets/fonts/EagleLake-Regular.woff2"
+        "public/assets/fonts/EagleLake-Regular.woff2",
+        "public/assets/fonts/Fondamento.woff2",
+        "public/assets/fonts/Fondamento-ext.woff2"
       ],
-      "typ": "fonty gry: EB Garamond (tekst), Eagle Lake (tytuły); te same co na mapie świata i w PDF z powieścią",
+      "typ": "fonty gry: Fondamento (tekst, od 30.12.2026), Eagle Lake (tytuły), EB Garamond (rozstrzelone wielkie litery i brakujące znaki)",
       "narzedzie": "Google Fonts; podzbiór znaków łacińskich do WOFF2 (pyftsubset) z scripts/assets/fonts/*.ttf",
       "data": "2026-12-23",
       "ai": false,

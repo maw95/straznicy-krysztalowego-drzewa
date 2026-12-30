@@ -1,6 +1,65 @@
 {
  "sections": [
   {
+   "title": "Nowy interfejs: wybór ramki",
+   "items": [
+    {
+     "id": "ramki",
+     "title": "Ramki pola walki i mapy: cztery propozycje",
+     "text": "To makiety na prawdziwych ekranach, w grze nic się jeszcze nie zmieniło. Rogi nie są zaokrąglone, ramka dotyka krawędzi ekranu, a ozdobniki leżą w środku, więc nic nie wystaje. Linie między częściami ekranu mają ten sam wzór co ramka. Polecam Pnącza: najlepiej pasują do Kryształowego Drzewa i są najbardziej misterne, a nie zabierają miejsca. Kolory paneli zostają po frakcji. Po Twoim wyborze wdrożę ramkę razem z nowymi kartami jednostek po bokach.",
+     "media": [
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/ramka-walka-pnacza.jpg",
+       "label": "Walka: Pnącza"
+      },
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/ramka-mapa-pnacza.jpg",
+       "label": "Mapa: Pnącza"
+      },
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/ramka-walka-splot.jpg",
+       "label": "Walka: Splot"
+      },
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/ramka-mapa-splot.jpg",
+       "label": "Mapa: Splot"
+      },
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/ramka-walka-perly.jpg",
+       "label": "Walka: Perły"
+      },
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/ramka-mapa-perly.jpg",
+       "label": "Mapa: Perły"
+      },
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/ramka-walka-koronka.jpg",
+       "label": "Walka: Koronka"
+      },
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/ramka-mapa-koronka.jpg",
+       "label": "Mapa: Koronka"
+      }
+     ],
+     "options": [
+      "Pnącza",
+      "Splot",
+      "Perły",
+      "Koronka",
+      "Jeszcze inne (opisz niżej)"
+     ]
+    }
+   ]
+  },
+  {
    "title": "Do zagrania i obejrzenia",
    "items": [
     {

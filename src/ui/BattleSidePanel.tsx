@@ -50,7 +50,8 @@ export function SidePanel({ s, state, active, onUnit }: Props) {
       <div style={{ flex: 1 }} />
       {s !== 'neutral' && (
         <div style={{ fontSize: 14, color: 'var(--muted)', padding: '0 0 10px 8px' }}>
-          Rezerwa: {reserveOf(state, s).map((id) => UNITS[id].name).join(', ') || '—'}
+          <span className="lbl" style={{ display: 'block' }}>Rezerwa</span>
+          {reserveOf(state, s).map((id) => UNITS[id].name).join(', ') || '—'}
         </div>
       )}
     </Frame>

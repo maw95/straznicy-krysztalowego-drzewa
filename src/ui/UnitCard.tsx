@@ -306,7 +306,7 @@ export function UnitCard({ unitId, width = 300, hp, attack, speed, duel = false,
         ) : (
           <UnitName name={def.name} box={at(L.name)} />
         )}
-        <div style={{ ...at(L.role), ...centered, fontWeight: 800, fontSize: 19, letterSpacing: '0.1em', textTransform: 'uppercase', color: L.roleOnDark ? '#F7EDD2' : '#2B1D10', textShadow: L.roleOnDark ? '0 1px 0 rgba(0,0,0,0.6)' : 'none' }}>
+        <div style={{ ...at(L.role), ...centered, fontFamily: 'var(--caps)', fontWeight: 800, fontSize: 19, letterSpacing: '0.1em', textTransform: 'uppercase', color: L.roleOnDark ? '#F7EDD2' : '#2B1D10', textShadow: L.roleOnDark ? '0 1px 0 rgba(0,0,0,0.6)' : 'none' }}>
           {card ? 'Pojedynek' : (def.side === 'horde' ? HORDE_ROLE : ROLE)[def.kind]}
         </div>
 

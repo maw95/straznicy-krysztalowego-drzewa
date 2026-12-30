@@ -9,7 +9,7 @@ import { sfx } from './sfx';
 import { StatText } from './markers';
 
 const BUTTON = { padding: '4px 12px', fontSize: 16 } as const;
-const HEADING = { fontSize: 14, color: '#6B4A22', letterSpacing: 1 } as const;
+const HEADING = { fontFamily: 'var(--caps)', fontSize: 14, color: '#6B4A22', letterSpacing: 1 } as const;
 const BOX = { padding: '6px 10px', display: 'flex', flexDirection: 'column', gap: 4 } as const;
 
 export function HutPanel({ state, hero, canAct, onAction }: { state: GameState; hero: HeroState; canAct: boolean; onAction: (a: Action) => void }) {

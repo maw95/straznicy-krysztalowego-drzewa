@@ -33,6 +33,7 @@ const LEVEL_COLORS: Record<FightLevel, { bg: string; border: string; text: strin
 
 const PILL: CSSProperties = {
   display: 'inline-block',
+  fontFamily: 'var(--caps)',
   padding: '1px 9px',
   borderRadius: 999,
   fontWeight: 800,
