@@ -84,6 +84,8 @@ export const hasTileArt = (race: FactionId | undefined, name: string) => !!(race
  */
 /** The painted landscape of a faction's land (every faction has its own): the settlement screen and the backdrop of the map. */
 export const landPicture = (race: FactionId): string => `osady/land_${race}.jpg`;
+/** The same land far away in the mist, soft at any size: the background of the world map (scripts/assets/tla_mapy.py). */
+export const mistPicture = (race: FactionId): string => `osady/mgla_${race}.webp`;
 
 export const tileImage = (t: Tile, art?: string, race?: FactionId) => {
   const own = race ? FACTION_TILE_ART[race] : undefined;

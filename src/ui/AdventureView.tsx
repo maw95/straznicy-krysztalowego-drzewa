@@ -34,7 +34,7 @@ import { HutPanel } from './HutPanel';
 import { questPlaces } from '../engine/quests';
 import { RoundTrack } from './RoundTrack';
 import { roundWarning, roundExplained } from './roundWarning';
-import { asset, COMPACT_QUERY, SIDEWAYS_QUERY, FACTION_RING, Frame, landPicture, Modal, Portrait, Ribbon, SIDE_RING, SquarePortrait, tileImage, useMedia, TileFrame, HexMark, GameButton, Seal } from './common';
+import { asset, COMPACT_QUERY, SIDEWAYS_QUERY, FACTION_RING, Frame, mistPicture, Modal, Portrait, Ribbon, SIDE_RING, SquarePortrait, tileImage, useMedia, TileFrame, HexMark, GameButton, Seal } from './common';
 import { ControlFlag, CostTag, CrystalSign, OwnerBanner, placeOwner, placeTitle, showsCrystal, TileDetails, TileStrip, tileArt, tileName, typeBadge, TypeTag } from './mapTileInfo';
 import { StatText } from './markers';
 
@@ -379,9 +379,9 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
     <div className="screen slate screen-enter play">
       <div className="main-row play-row">
         <Frame crest className="grow map-frame" innerClass="" innerStyle={{ background: '#0B1416' }}>
-          {/* The land of the faction at the screen, behind the map. A touch of blur keeps it in the background (and soft on very wide screens). */}
-          <img data-map-backdrop src={asset(landPicture(raceOf(state, viewer ?? 'dawn')))} alt="" style={{ position: 'absolute', inset: -4, width: 'calc(100% + 8px)', height: 'calc(100% + 8px)', objectFit: 'cover', opacity: 0.5, filter: 'blur(1px)' }} />
-          <div style={{ position: 'absolute', inset: 0, boxShadow: 'inset 0 0 140px 50px rgba(4,10,12,0.85)' }} />
+          {/* The land of the faction at the screen, far away in the mist, behind the map. */}
+          <img data-map-backdrop src={asset(mistPicture(raceOf(state, viewer ?? 'dawn')))} alt="" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
+          <div style={{ position: 'absolute', inset: 0, boxShadow: 'inset 0 0 90px 10px rgba(4,10,12,0.6)' }} />
           {/* Phones: the round is in the bar below, so the map gets the whole frame. */}
           {/* The track lies over the map (which takes the whole frame): the board and the plate under it block the pointer, the space around them does not. */}
           <div className="hide-mobile" style={{ position: 'absolute', left: 18, top: 16, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 6, zIndex: 2, pointerEvents: 'none' }}>
