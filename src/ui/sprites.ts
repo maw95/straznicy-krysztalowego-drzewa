@@ -65,7 +65,7 @@ export const SPRITES: Record<string, SpriteSpec> = {
   lightEater: { dir: 'jednostki/swiatlozerca', box: [172, 130] as const, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1.4 } },
   cyclops: { dir: 'jednostki/cyklop', box: LARGE, speed: { chod: 1.4, atak: 2.2, atak_wrecz: 1.5, smierc: 1.5, trafienie: 1.4 } },
   hydra: { dir: 'jednostki/hydra', box: [165, 130] as const, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1.4 } },
-  griffin: { dir: 'jednostki/gryf', box: [172, 140] as const, speed: { lot: 1.25, atak: 1.5, smierc: 1.5, trafienie: 1.4 } },
+  griffin: { dir: 'jednostki/gryf', box: [172, 140] as const, speed: { wzbicie: 1, lot: 1, atak: 1, smierc: 1, trafienie: 1 } },
   moonWolf: { dir: 'jednostki/srebrna_wilczyca', box: [104, 84] as const, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1.4 } },
   duskManticore: { dir: 'jednostki/mantykora_zmierzchu', box: LARGE, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1.4 } },
   braveDuck: { dir: 'jednostki/dzielna_kaczka', box: SMALL, speed: { lot: 1.25, atak: 1.5, smierc: 1.5, trafienie: 1.4 } },
@@ -73,7 +73,7 @@ export const SPRITES: Record<string, SpriteSpec> = {
   // The neutral encounter units (11.11). The two bosses on two hexes use LARGE; the weak ones sit in one-hex boxes.
   shardling: { dir: 'jednostki/kruszyniec', box: [64, 90] as const, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1.4 } },
   burrower: { dir: 'jednostki/podkopnik', box: [94, 66] as const, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1.4 } },
-  skyEagle: { dir: 'jednostki/orzel_skalny', box: [64, 76] as const, speed: { wzbicie: 2, lot: 1.25, atak: 1, smierc: 1.5, trafienie: 1.4 } },
+  skyEagle: { dir: 'jednostki/orzel_skalny', box: [88, 104] as const, speed: { wzbicie: 1, lot: 1, atak: 1, smierc: 1, trafienie: 1 } },
   harpy: { dir: 'jednostki/harpia', box: [100, 96] as const, speed: { lot: 1.25, atak: 1.5, smierc: 1.5, trafienie: 1.4 } },
   pincer: { dir: 'jednostki/szczypiec', box: [98, 72] as const, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1.4 } },
   bogCrawler: { dir: 'jednostki/bagienny_pelzacz', box: [80, 98] as const, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1.4 } },
