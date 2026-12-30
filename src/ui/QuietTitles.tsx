@@ -1,4 +1,4 @@
-// The game never explains by hovering: what its `title` attributes say is shown by the right mouse button (details.tsx). The browser would still show
+// Apart from the keywords (keywords.ts) the game never explains by hovering: what its `title` attributes say is shown by the right mouse button (details.tsx). The browser would still show
 // them in its own grey box after a rest of the pointer, so the attribute is moved to `data-title` the moment the pointer comes over the element (the
 // text, and its English, stay where they were). A touch screen has no browser tooltips, so there is nothing to do there.
 

@@ -153,7 +153,7 @@ function RunPage({ run, battleKept, onFight, onAbandon, onBack }: { run: Run; ba
               {held.map(({ relic, times }) => (
                 <li key={relic.id} data-relic-held={relic.id}>
                   <RelicPicture id={relic.id} />
-                  <div><b>{relic.name}{times > 1 ? ` ×${times}` : ''}</b><span><StatText text={relic.text} /></span></div>
+                  <div><b>{relic.name}{times > 1 ? ` ×${times}` : ''}</b><span><StatText words text={relic.text} /></span></div>
                 </li>
               ))}
             </ul>
@@ -211,7 +211,7 @@ export function ExpeditionOver({ state, onStart, onMenu }: { state: GameState; o
                 <button key={r.id} className="btn plate parch tile-btn relic-offer" data-relic={r.id} aria-pressed={picked === r.id} onClick={() => setPicked(r.id)}>
                   <RelicPicture id={r.id} />
                   <b>{r.name}</b>
-                  <span><StatText text={r.text} /></span>
+                  <span><StatText words text={r.text} /></span>
                 </button>
               ))}
             </div>

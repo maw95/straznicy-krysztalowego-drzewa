@@ -26,7 +26,7 @@ function SpellDetails({ state, id, why }: { state: GameState; id: SpellId; why?:
     <div className="plate parch spell-details" style={{ padding: '8px 12px', maxWidth: 260 }}>
       <div className="fancy-name" style={{ fontSize: 18, lineHeight: 1.1 }}>{SPELLS[id].name}</div>
       <div style={{ fontWeight: 700, fontSize: 14, color: '#5A3A8C' }}>Koszt: {SPELLS[id].mana} many</div>
-      <div style={{ fontSize: 14, lineHeight: 1.2 }}><StatText text={scaleText(SPELLS[id].text, state.rules.statScale ?? 1, state.rules.hpScale)} /></div>
+      <div style={{ fontSize: 14, lineHeight: 1.2 }}><StatText words text={scaleText(SPELLS[id].text, state.rules.statScale ?? 1, state.rules.hpScale)} /></div>
       {why && <div style={{ fontSize: 14, fontStyle: 'italic', color: '#7A2A12' }}>{why}</div>}
     </div>
   );

@@ -2,31 +2,18 @@
 // a map hex shows a window with its details, and letting go hides it. A short right click (a touchpad's
 // two-finger click cannot be held) shows it only for that moment; on a touch screen holding a finger does
 // what holding the right button does. The browser's own menu never opens (main.tsx).
-// Nothing is explained by hovering. An element without details of its own shows what its `title` says (a price, an ability, the reason a button is
+// Only the underlined keywords of the rules are explained by hovering (keywords.ts). An element without details of its own shows what its `title` says (a price, an ability, the reason a button is
 // shut) in the same window; `QuietTitles` keeps the browser's own tooltip of those attributes from appearing.
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { StatText } from './markers';
-import { viewHeight, viewWidth } from './uiScale';
-import { uiScale } from './uiScale';
+import { currentDetails, onDetails, showDetails } from './detailsStore';
+import { uiScale, viewHeight, viewWidth } from './uiScale';
 
 /** A finger held this long (ms) opens the window. */
 const LONG_PRESS_MS = 450;
 /** A finger moving further than this (px) is scrolling, not holding. */
 const TOUCH_SLOP = 10;
-
-interface Shown {
-  content: ReactNode;
-  x: number;
-  y: number;
-}
-
-let shown: Shown | null = null;
-const listeners = new Set<() => void>();
-function show(next: Shown | null) {
-  shown = next;
-  listeners.forEach((fn) => fn());
-}
 
 /**
  * The details of the press under way. Elements nest (a guardian's portrait on a map hex), and the press
@@ -69,20 +56,15 @@ const hintWindow = (text: string) => (
 /** Whether a details window is open. */
 export function useDetailsShown(): boolean {
   const [, tick] = useState(0);
-  useEffect(() => {
-    const fn = () => tick((t) => t + 1);
-    listeners.add(fn);
-    return () => void listeners.delete(fn);
-  }, []);
-  return shown !== null;
+  useEffect(() => onDetails(() => tick((t) => t + 1)), []);
+  return currentDetails() !== null;
 }
 
 /** The window itself, near the pointer and kept inside the screen. Mount once, next to the card preview layer. */
 export function DetailsLayer() {
   const [, tick] = useState(0);
   useEffect(() => {
-    const fn = () => tick((t) => t + 1);
-    listeners.add(fn);
+    const forget = onDetails(() => tick((t) => t + 1));
     let pinned = false;
     let pressTimer = 0;
     let touchStart: { x: number; y: number } | null = null;
@@ -94,8 +76,8 @@ export function DetailsLayer() {
       // A long press on a touch screen often ends without a click: what it left behind must not swallow this tap.
       suppressClick = false;
       // Any press closes a window left open by a short right click.
-      if (shown && pinned) {
-        show(null);
+      if (currentDetails() && pinned) {
+        showDetails(null);
         pinned = false;
         // The tap that closes a card on a touch screen must not also move a hero or attack.
         if (e.pointerType === 'touch') suppressClick = true;
@@ -113,25 +95,25 @@ export function DetailsLayer() {
         window.clearTimeout(pressTimer);
         touchStart = { x: e.clientX, y: e.clientY };
         pressTimer = window.setTimeout(() => {
-          show({ content: c!.render(), x: touchStart!.x, y: touchStart!.y });
+          showDetails({ content: c!.render(), x: touchStart!.x, y: touchStart!.y });
           suppressClick = true;
           pinned = c!.pin;
         }, LONG_PRESS_MS);
         return;
       }
-      show({ content: c.render(), x: e.clientX, y: e.clientY });
+      showDetails({ content: c.render(), x: e.clientX, y: e.clientY });
       if (rightUp) window.removeEventListener('pointerup', rightUp);
       const onUp = (up: PointerEvent) => {
         if (up.button !== 2) return;
         window.removeEventListener('pointerup', onUp);
         rightUp = null;
-        show(null);
+        showDetails(null);
       };
       rightUp = onUp;
       window.addEventListener('pointerup', onUp);
     };
     const onMove = (e: PointerEvent) => {
-      if (touchStart && !shown && Math.hypot(e.clientX - touchStart.x, e.clientY - touchStart.y) > TOUCH_SLOP) {
+      if (touchStart && !currentDetails() && Math.hypot(e.clientX - touchStart.x, e.clientY - touchStart.y) > TOUCH_SLOP) {
         window.clearTimeout(pressTimer);
         touchStart = null;
       }
@@ -140,7 +122,7 @@ export function DetailsLayer() {
       if (e.pointerType !== 'touch') return;
       window.clearTimeout(pressTimer);
       touchStart = null;
-      if (shown && !pinned) show(null);
+      if (currentDetails() && !pinned) showDetails(null);
     };
     // The click that ends a long press must not also move a hero or attack.
     const onClick = (e: MouseEvent) => {
@@ -150,8 +132,8 @@ export function DetailsLayer() {
       e.preventDefault();
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && shown) {
-        show(null);
+      if (e.key === 'Escape' && currentDetails()) {
+        showDetails(null);
         pinned = false;
       }
     };
@@ -169,7 +151,7 @@ export function DetailsLayer() {
     window.addEventListener('click', onClick, true);
     window.addEventListener('keydown', onKey);
     return () => {
-      listeners.delete(fn);
+      forget();
       window.clearTimeout(pressTimer);
       window.removeEventListener('touchstart', onFingers);
       window.removeEventListener('pointerdown', onDown);
@@ -182,6 +164,7 @@ export function DetailsLayer() {
     };
   }, []);
 
+  const shown = currentDetails();
   const box = useRef<HTMLDivElement>(null);
   const [place, setPlace] = useState<{ left: number; top: number } | null>(null);
   useLayoutEffect(() => {

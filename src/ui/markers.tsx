@@ -1,11 +1,14 @@
 // Markers of the board game (docs/grafika/ikony/znaczniki.png and single znacznik_*.png, by scripts/assets/markers.py):
 // the same tokens the players put on the table, shown on the screen.
 
+import { useEffect, useRef } from 'react';
 import { useLang } from '../i18n/lang';
 import { translate } from '../i18n/translate';
 import { scaleText, UNITS } from '../engine/data';
 import type { AttackRoll, BattleState } from '../engine/types';
 import { asset } from './common';
+import { currentDetails, showDetails } from './detailsStore';
+import { keywordsIn } from './keywords';
 import { useScales } from './statScale';
 
 export type MarkerName = 'thorns' | 'renewal' | 'last_stand' | 'ability_used' | 'rooted' | 'slowed' | 'cursed' | 'attack_up' | 'speed_up' | 'shield' | 'vitality' | 'damage_empty' | 'free_mark' | 'frost_chill' | 'mirage' | 'buried' | 'poison' | 'attack_boost'
@@ -113,7 +116,7 @@ export function ThingIcon({ word, size = '1.2em' }: { word: string; size?: strin
  * Text with "+1 A", "−2 S", "Ż 9", "S + 2", "3 zł", "2× drewno", "+1 złota"… written with the stat, gold and resource symbols
  * instead of the words or letters (the pieces of a sentence stay text).
  */
-export function StatText({ text: plain, rule = false }: { text: string; /** A rule text of the board game's numbers: shown as the game being played reads it (`statScale`). */ rule?: boolean }) {
+export function StatText({ text: plain, rule = false, words = false }: { text: string; /** Underline the words of the rules and explain them under the pointer (keywords.ts). */ words?: boolean; /** A rule text of the board game's numbers: shown as the game being played reads it (`statScale`). */ rule?: boolean }) {
   const [k, hpK] = useScales();
   const scaled = rule ? scaleText(plain, k, hpK) : plain;
   // English: the whole text is translated first (the pieces between the symbols are no sentences), and its HP / ATK / SPD become the symbols too.
@@ -126,8 +129,19 @@ export function StatText({ text: plain, rule = false }: { text: string; /** A ru
   const letter = (t: string): StatLetter => ({ HP: 'Ż', ATK: 'A', SPD: 'S' } as Record<string, StatLetter>)[t] ?? (t as StatLetter);
   const out: React.ReactNode[] = [];
   let last = 0;
+  const marks = words ? keywordsIn(text) : [];
+  /** The text between two symbols, with its keywords. */
+  const plainPart = (from: number, to: number) => {
+    let at = from;
+    for (const k of marks) {
+      if (k.at < at || k.end > to) continue;
+      out.push(text.slice(at, k.at), <KeywordMark key={k.keyword.id} text={k.keyword.text}>{text.slice(k.at, k.end)}</KeywordMark>);
+      at = k.end;
+    }
+    out.push(text.slice(at, to));
+  };
   for (const m of text.matchAll(re)) {
-    out.push(text.slice(last, m.index));
+    plainPart(last, m.index);
     out.push(
       <span key={m.index} style={{ whiteSpace: 'nowrap' }}>
         {m[7] || m[8] ? <StatIcon stat={letter(m[7] ?? m[8])} /> : m[1] ? <>{m[1]}<StatIcon stat={letter(m[2])} /></> : m[3] ? <><StatIcon stat={letter(m[3])} /> {m[4]}</> : <>{m[5]}<ThingIcon word={m[6]} /></>}
@@ -135,12 +149,49 @@ export function StatText({ text: plain, rule = false }: { text: string; /** A ru
     );
     last = m.index! + m[0].length;
   }
-  out.push(text.slice(last));
+  plainPart(last, text.length);
   // One inline box, so flex containers (card descriptions) do not split it into columns.
   return <span>{out}</span>;
 }
 
+/** A keyword of the rules: underlined, its explanation opens while the mouse is on it (on a touch screen a long press shows it, as every hint). */
+function KeywordMark({ text, children }: { text: string; children: string }) {
+  const open = useRef(false);
+  const close = () => {
+    if (open.current && currentDetails()?.hover) showDetails(null);
+    open.current = false;
+  };
+  useEffect(() => close, []);
+  return (
+    <span
+      className="keyword"
+      data-keyword
+      title={text}
+      onPointerEnter={(e) => {
+        if (e.pointerType !== 'mouse' || e.buttons) return;
+        open.current = true;
+        showDetails({ hover: true, x: e.clientX, y: e.clientY, content: <div className="plate parch keyword-window" data-hint-window><StatText rule text={text} /></div> });
+      }}
+      onPointerLeave={close}
+    >
+      {children}
+    </span>
+  );
+}
+
+/** The keywords of a rule text with their explanations, for a card that opens under the pointer (nothing in it can be pointed at). */
+export function KeywordNotes({ text }: { text: string }) {
+  const [lang] = useLang();
+  const found = keywordsIn(lang === 'en' ? translate(text) ?? text : text);
+  if (!found.length) return null;
+  return (
+    <div className="plate parch keyword-notes">
+      {found.map((k) => <div key={k.keyword.id}><StatText rule text={k.keyword.text} /></div>)}
+    </div>
+  );
+}
+
 /** A rule text of the board game's numbers as the game being played reads it, with the stat, gold and resource icons. */
 export function RuleText({ text }: { text: string }) {
-  return <StatText rule text={text} />;
+  return <StatText rule words text={text} />;
 }

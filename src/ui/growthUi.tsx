@@ -37,7 +37,7 @@ export function artifactDetails(art: ArtifactDef, scale: [number, number]) {
       <div style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 15, lineHeight: 1.3 }}>
         <b className="fancy-name" style={{ fontSize: 18 }}>{art.name}</b>
         <span style={{ color: '#6B4A22' }}>{SLOT_NAMES[art.slot]} · {RARITY_NAMES[art.rarity]}</span>
-        <StatText text={scaleText(art.text, scale[0], scale[1])} />
+        <StatText words text={scaleText(art.text, scale[0], scale[1])} />
         {set && <span style={{ color: '#6B4A22' }}>Zestaw: <b className="fancy-name">{set.name}</b>. <StatText text={set.bonusText} /></span>}
         {ARTIFACT_QUOTES[art.id] && <i className="lore-quote">{ARTIFACT_QUOTES[art.id]}</i>}
       </div>
