@@ -250,7 +250,7 @@ export const SPRITES: Record<string, SpriteSpec> = {
   firefly: { dir: 'jednostki/swietlik', box: [56, 60] as const, speed: { lot: 1.25, atak: 1.5, smierc: 1.5, trafienie: 1 } },
   rootCaterpillar: { dir: 'jednostki/gasienica_korzenna', box: SMALL, speed: { chod: 1.4, atak: 1.5, smierc: 1, trafienie: 1 } },
   // The Root Caterpillar after its metamorphosis (status `winged`): drawn with these sprites, see spriteIdOf. Its attack clip barely moves forward.
-  rootButterfly: { dir: 'jednostki/motyl_korzenny', box: [68, 70] as const, speed: { lot: 1.25, atak: 1.5, smierc: 1.5, trafienie: 1 } },
+  rootButterfly: { dir: 'jednostki/motyl_korzenny', box: [68, 70] as const, speed: { lot: 1.25, atak: 1.5, smierc: 1, trafienie: 1 } },
   dustMoth: { dir: 'jednostki/cma_pylowa', box: [64, 70] as const, speed: { lot: 1.25, atak: 1.5, smierc: 1.5, trafienie: 1 } },
   mushroomGuard: { dir: 'jednostki/muchomor_gwardzista', box: SMALL, speed: { chod: 1.4, atak: 1.4, smierc: 0.7, trafienie: 1 } },
   bombardier: { dir: 'jednostki/zuk_bombardier', box: SMALL, speed: { chod: 1.4, atak: 1.2, smierc: 1.5, trafienie: 1 } },

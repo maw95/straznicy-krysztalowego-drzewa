@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Motyl Korzenny ginie wyraźnie: spada na ziemię i zostaje z rozłożonymi skrzydłami.": "The Root Butterfly dies clearly: it falls to the ground and lies with its wings spread.",
   "Orzeł Stepowy Łowca, Łamignat Stepowy i Albatros wzbijają się i lądują szybciej, tak jak inne ptaki.": "The Steppe Eagle Hunter, the Steppe Lamignat and the Albatross take off and land faster, like the other birds.",
   "Szronowy Paź pada razem z łukiem, Centaur ma nowe trafienie, a Bezgłowy Jeździec staje dęba i uderza mieczem.": "The Frost Page falls together with his bow, the Centaur has a new reaction to a hit, and the Headless Rider rears up and strikes with his sword.",
   "Nowa, czytelna śmierć Podkopnika i Skolopendry Głębin; Orzeł Stepowy Łowca atakuje szponami.": "A new, clear death of the Burrower and the Deep Centipede; the Steppe Eagle Hunter attacks with its talons.",
