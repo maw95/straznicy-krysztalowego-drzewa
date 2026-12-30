@@ -143,6 +143,38 @@
       "Tak robimy dalej",
       "Mimo to zrób mniejszy trening"
      ]
+    },
+    {
+     "id": "ataki-runda-4",
+     "title": "Ataki po czwartej rundzie uwag",
+     "text": "Hydra: głowy pochylają się po kolei, każda pod innym kątem. Szakalogłowy: włócznia ma stałą długość. Olbrzym: rzuca prawą ręką, nowa kula pojawia się w prawej ręce i wraca do lewej. Lamassu: staje dęba, ciało się nie wydłuża. Mangusta: niski skok całym ciałem i ugryzienie. Jak: staje dęba i uderza, futro rusza się na całym ciele. Wszystkie są już w grze.",
+     "media": [
+      {
+       "kind": "video",
+       "src": "/.tmp/przeglad/media/ataki-runda-4.mp4",
+       "label": "Sześć ataków w rytmie z gry"
+      }
+     ],
+     "options": [
+      "Jest dobrze",
+      "Są uwagi (opisz niżej, która postać i co)"
+     ]
+    },
+    {
+     "id": "trafienia-runda-4",
+     "title": "Trafienia: Armata i Król Burzy",
+     "text": "Armata: oprócz cofnięcia klekocze też w górę. Król Burzy: odchyla się jak w poprzednim trafieniu, a za plecami ma kłębiące się chmury zamiast płaszcza. Oba są już w grze.",
+     "media": [
+      {
+       "kind": "video",
+       "src": "/.tmp/przeglad/media/trafienia-runda-4.mp4",
+       "label": "Dwa trafienia w rytmie z gry"
+      }
+     ],
+     "options": [
+      "Jest dobrze",
+      "Są uwagi (opisz niżej, która postać i co)"
+     ]
     }
    ]
   },
