@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Nowe, pełne ataki: Strażniczka Przełęczy (nie traci już głowy), Ośmiornica Atramentowa (biczuje mackami), Król Burzy, Kret z Brązu, Bastia, Gargulec, Bojowy Nosorożec, Baran Gromu i Wiwerna Cienia. Trafiony Król Burzy porusza się spokojniej.
 - Feniks Świtu i Srebrny Lis nie zmieniają już kolorów w czasie ataku.
 - Nowa karta bohatera: postać na tle swojej krainy między miejscami na artefakty, duże liczby Życia, Ataku, Szybkości i many (takie, z jakimi bohater naprawdę wchodzi do bitwy, z umiejętnościami i artefaktami), a umiejętności jako medaliony z opisem.
 - Słowa z zasad (Trucizna, Pancerz, Unieruchomienie, Zderzenie i inne) są podkreślone w opisach jednostek, skarbów, czarów i budynków. Po najechaniu pokazuje się krótkie objaśnienie, a karta pod prawym przyciskiem ma objaśnienia od razu pod spodem.

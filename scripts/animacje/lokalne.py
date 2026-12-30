@@ -479,6 +479,8 @@ def pack(o):
         return pack_whole(o, w, u, d, ref, {(v[0], int(v[1:])) for v in o.drop.split(',') if v})
     ms = [int(v) for v in o.ms.split(',')]
     drop = {(v[0], int(v[1:])) for v in o.drop.split(',') if v}
+    if o.blow is not None:
+        return pack_blow(o, w, u, d, ref, drop, ms)
     if o.b == '-':
         return pack_hit(o, w, u, d, ref, drop)
     parts = {}
@@ -492,6 +494,19 @@ def pack(o):
     hit = ms[0] + ms[1] - times[len(a) + len(b) - 1]
     times[len(a) + len(b) - 1] += ms[2]
     put_in_game(o, w, u, d, [*a, *b, *c], times, hit)
+
+
+def pack_blow(o, w, u, d, ref, drop, ms):
+    """An attack in one clip from the stance back to the stance (part C); `--blow` is the frame of the blow. --ms: up to the blow, (unused), the hold, the way back."""
+    c = clip(w, u, ref, 'C', o.c)
+    before = thin([f for i, f in enumerate(c[:o.blow + 1]) if ('C', i) not in drop], 17)
+    after = thin([f for i, f in enumerate(c[o.blow:], o.blow) if ('C', i) not in drop], 14)[1:]
+    # The wind-up takes its time, the last third before the blow goes faster and faster.
+    t = np.linspace(0, 1, len(before) + 1) ** .8
+    times = [*np.diff(t) * ms[0], *([ms[3] / len(after)] * len(after))]
+    hit = ms[0] - times[len(before) - 1]
+    times[len(before) - 1] += ms[2]
+    put_in_game(o, w, u, d, [*before, *after], times, hit)
 
 
 def pack_hit(o, w, u, d, ref, drop):
@@ -569,7 +584,7 @@ if __name__ == '__main__':
     c = sub.add_parser('pack')
     for k in ('id', 'a', 'b', 'c'):
         c.add_argument(k)
-    c.add_argument('--ms', default='480,260,90,720'); c.add_argument('--drop', default=''); c.add_argument('--clip', default='atak'); c.add_argument('--alone', action='store_true'); c.add_argument('--wind')
+    c.add_argument('--ms', default='480,260,90,720'); c.add_argument('--drop', default=''); c.add_argument('--clip', default='atak'); c.add_argument('--blow', type=int); c.add_argument('--alone', action='store_true'); c.add_argument('--wind')
     c = sub.add_parser('stand'); c.add_argument('id'); c.add_argument('--lying')
     o = p.parse_args()
     {'frame': frame, 'poses': poses, 'hit': hit, 'queue': queue, 'sheet': sheet, 'pack': pack, 'stand': stand, 'attack': attack, 'death': death, 'free': free, 'take': take}[o.cmd](o)

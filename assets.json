@@ -17206,8 +17206,18 @@
     {
       "id": "jednostki/animacje-lokalne-3012",
       "pliki": [
+        "public/assets/jednostki/baran_gromu/atak.webp",
+        "public/assets/jednostki/bastia_cienista/atak.webp",
         "public/assets/jednostki/feniks_switu/atak.webp",
-        "public/assets/jednostki/srebrny_lis/atak.webp"
+        "public/assets/jednostki/gargulec/atak.webp",
+        "public/assets/jednostki/kret_z_brazu/atak.webp",
+        "public/assets/jednostki/krol_burzy/atak.webp",
+        "public/assets/jednostki/nosorozec_bojowy/atak.webp",
+        "public/assets/jednostki/nosorozec_bojowy/martwy.webp",
+        "public/assets/jednostki/osmiornica_atramentowa/atak.webp",
+        "public/assets/jednostki/srebrny_lis/atak.webp",
+        "public/assets/jednostki/straznniczka_przeleczy/atak.webp",
+        "public/assets/jednostki/wiwerna_cienia/atak.webp"
       ],
       "zrodlo": "lokalnie (ComfyUI)",
       "narzedzie": "scripts/animacje/lokalne.py",
