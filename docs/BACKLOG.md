@@ -41,7 +41,12 @@ Zrobione punkty są usuwane, numery nie są używane ponownie. Zmiana liczb lub 
 
 **121. Animacje: co zostało.** Metoda i narzędzia: `docs/grafika/POTOK_ANIMACJI.md`. Moment ciosu ma własny zapis u 109 z 214 postaci, trafienie u 211.
 - [ ] 121b (M, 0 CU) Chód: najlepszy wycinek pętli na postać (w pomiarze z 24.12 skok na styku miało 48 ze 162), start od tej samej klatki, prędkość (`WALK_SPEED` = 300, wspólna) dobrana do długości kroku, żeby stopy się nie ślizgały.
-- [ ] 121e (0 CU) Postacie do poprawy: przejrzane 214 postaci (30.12), 33 postacie w sześciu grupach czeka w formularzu z filmami (`animacje-do-poprawy`, `animacje-kolory`, `animacje-slabe`, `animacje-powrot`, `animacje-smierc`, `animacje-braki`); robimy te, które wskaże autor.
+- [ ] 121e (0 CU) Postacie wskazane w formularzu 30.12: gotowe klipy są w grze, a lista tych, które czekają na kolejne podejście, jest w `docs/WZNOWIENIE.md`.
+
+**133. Nauka bota na grach ludzi** (zlecenie autora 30.12.2026). Zapis partii działa lokalnie i jest gotowy na serwerze; plan gier: `docs/pomiary/PLAN_GIER.md`.
+- [ ] 133a (autor) Zagrać gry z planu, najlepiej od góry; potem napisać „przeanalizuj gry”.
+- [ ] 133b (autor) `fly auth login` w folderze serwera, potem `make deploy`: bez tego serwer nie zapisuje partii.
+- [ ] 133c (M, zmienia wyniki) Po grach: `make gry`, poprawki bota tam, gdzie człowiek wychodzi z bitew wyraźnie taniej, pomiar bota przed i po na tych samych bitwach, golden `-u` w osobnym commicie, potem ponowne strojenie trudności.
 
 **122a. Dzikie światło: więcej jednostek** (prośba autora, „nie na dzisiaj”). Punkt wyjścia: Zdziczały Korzeń, Szarak z Szarości, Odłamkowy Sobowtór, Zabłąkana Latarnia.
 

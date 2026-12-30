@@ -146,3 +146,14 @@ Pełna lista w `BACKLOG.md`.
 - **Menu:** strona 1 = Nowa gra / Wczytaj grę (+ mały link „Wersja planszowa”); strona 2 = tryb (Rywalizacja, Kooperacja, Arena, Kampania, Ekspedycja); strona 3 = Ten komputer / Przez internet (tylko dla trzech pierwszych trybów); dalej kreator: poziom złożoności (poza areną), cel (od Wyprawy), mapa z wielkością, gracze i trudność. Ekran wyboru „cyfrowa / planszowa” zniknął: planszówka to bonus, wybierany za każdym razem od nowa (nie jest pamiętana jako domyślna).
 - **Zapisy:** Kampania zapisuje się jak zwykła partia (podpis z nazwą scenariusza na liście). Ekspedycja zapisuje się sama między bitwami; w jej bitwie nie ma ręcznego zapisu (jedno życie).
 - **Wyjście z bitwy Ekspedycji:** zwykła wyprawa zachowuje bitwę w stanie, w jakim ją zostawiono („Wróć do bitwy”, osobny klucz `skd-expedition-battle`), więc nie ma darmowej powtórki; wyjście z wyprawy dnia kończy ją (liczą się dotychczasowe etapy, wynik idzie do rankingu).
+
+## Podjęte (30.12.2026): formularz przeglądu
+
+- **Planszówka jest gotowa** i nie wracamy do niej w planach.
+- **Mapa i osady:** osady w panelu jako kafle z obrazem, bez osobnego przycisku; zakryte pola przyciemnione, także w kolorach innych frakcji; wejście na pole z chatką otwiera okno.
+- **Bitwa:** kolejka większa, portrety prostokątne z zaokrąglonymi rogami; boki ekranu zostają puste; ładniejsze paski życia; ikony efektów narysowane od nowa, premia bohatera pokazywana jako zwykła ikona ataku z liczbą; zasięgu wszystkich wrogów naraz nie robimy, wystarczy Ctrl. Macki Krakena zostają w bitwie.
+- **Opcje** podzielone na działy, wielkość interfejsu i większe małe teksty zrobione razem. Słowa kluczowe z objaśnieniem. Znak budynków, które się wykluczają: skrzyżowane deski.
+- **Karty:** poziom jednostki dyskretnie na dole karty, na prawo od klejnotu. Strażnicy też mają poziom, liczony z siły bojowej; silniejsi od pomocników VI poziomu mają VII. Autorowi podoba się, żeby część neutralnych była silniejsza od jednostek frakcji, jak w Heroes III.
+- **Jednostki:** Sroka Złodziejka +1 Życia; strzał Wiewiórki działa też bez Kruka; Król Burzy i Lawowy Ślimak bez zmian; Szronowy Paź strzela z łuku.
+- **Animacje:** orzeł, gryf i harpia stoją na ziemi, wzbijają się i lądują; atak zaczyna się i kończy na ziemi, nie w locie.
+- **Balans:** rozegrane przez ludzi partie zapisujemy (lokalnie i na serwerze), analizujemy i na ich podstawie poprawiamy bota (`docs/pomiary/PLAN_GIER.md`).
