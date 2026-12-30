@@ -287,7 +287,7 @@ W Księstwie budynki kosztują także surowce (na przykład koszary 3 zł i 2 dr
 **Kuźnia** zbroi pomocników całej frakcji: walczą z **+1 do Ataku**, a po rozbudowie do Wielkiej kuźni także z **+1 do Życia**. Liczy się najlepsza kuźnia frakcji, a kto straci osadę z kuźnią, traci premię.
 
 ### Chatki, młyn, składnica i studnia
-- **Chatka:** ktoś w niej mieszka i ma dla bohatera, który tu stanie, **zadanie**. Jest pięć rodzajów, mniej więcej po równo, a każda chatka płaci tylko raz na grę:
+- **Chatka:** ktoś w niej mieszka i ma dla bohatera, który tu stanie, **zadanie**. Po wejściu na jej pole otwiera się okno z zadaniem i nagrodą; zamknięte otworzysz ponownie przyciskiem w panelu bocznym. Jest pięć rodzajów, mniej więcej po równo, a każda chatka płaci tylko raz na grę:
   - **wymiana:** przynieś złoto, surowiec albo artefakt z plecaka, a dostaniesz więcej (mniej więcej półtora raza tyle, w innej walucie);
   - **łowy:** pokonaj wskazaną grupę strażników (chatka pokazuje jej pole), potem wróć po nagrodę; dostaje ją tylko strona, która wygrała tę walkę;
   - **posłaniec:** weź paczkę i zanieś ją do drugiej, wskazanej chatki przed końcem podanej rundy; nagroda przychodzi na miejscu, a spóźnioną paczkę można wziąć od nowa;

@@ -287,7 +287,7 @@ In the Principality buildings also cost resources (for example barracks 3 gold a
 The **Forge** arms the supports of the whole faction: they fight with **+1 Attack**, and after an upgrade to the Great Forge also with **+1 Health**. The best forge of the faction counts, and whoever loses a settlement with a forge loses the bonus.
 
 ### Huts, mill, depot and well
-- **Hut:** someone lives in it and has a **quest** for the hero who stops there. There are five kinds, about equally often, and each hut pays only once per game:
+- **Hut:** someone lives in it and has a **quest** for the hero who stops there. When you enter its hex, a window opens with the quest and the reward; once closed, it opens again with a button in the side panel. There are five kinds, about equally often, and each hut pays only once per game:
   - **trade:** bring gold, a resource or an artifact from the backpack and get more in return (roughly one and a half times as much, in another currency);
   - **hunt:** beat the group of guards the hut points at (it shows their hex), then come back for the reward; only the side that won that fight gets it;
   - **courier:** take a parcel and bring it to the other marked hut before the end of the given round; the reward is paid there, and a late parcel can be taken again;

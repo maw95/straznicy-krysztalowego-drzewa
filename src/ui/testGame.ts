@@ -81,7 +81,8 @@ export function testGameFromUrl(q: URLSearchParams): { state: GameState; actions
     const hero = activeHero(s);
     const prey = Object.values(s.crystals).find((c) => c.encounter);
     if (hex && hero) {
-      if (quest !== 'trade') s.kingdom.huts[hex] = { kind: quest as 'hunt', want: {}, reward: { artifact: true }, done: false, target: quest === 'hunt' ? prey?.at : other, prey: prey?.id, level: 3, heard: [hero.faction] };
+      if (quest === 'trade') s.kingdom.huts[hex] = { want: { gold: 3 }, reward: { dust: 2 }, done: false };
+      else s.kingdom.huts[hex] = { kind: quest as 'hunt', want: {}, reward: { artifact: true }, done: false, target: quest === 'hunt' ? prey?.at : other, prey: prey?.id, level: 3, heard: [hero.faction] };
       hero.pos = hex;
       seeHex(s, hex);
       if (s.kingdom.huts[hex].target) seeHex(s, s.kingdom.huts[hex].target!);

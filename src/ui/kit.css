@@ -141,3 +141,14 @@ html[data-faction='sands'] .slate .log-line.death { color: #8a100a; }
 html[data-faction='sands'] .slate .log-line.item { color: #1d5220; }
 /* Light letters set in the components (inline), except on their own dark discs and on cards. */
 html[data-faction='sands'] .slate :is([style*='color: rgb(243, 210, 122)'], [style*='color: rgb(247, 237, 210)'], [style*='color: rgb(241, 221, 166)'], [style*='color: rgb(234, 219, 180)'], [style*='color: rgb(255, 244, 216)'], [style*='color: rgb(231, 207, 143)'], [style*='color: rgb(232, 213, 168)'], [style*='color: var(--cream)'], .sb-treasury, .sb-treasury b):not(.unit-card *, .treasure-badge *, .xpbar-level *, .prim.r) { color: #2b1804 !important; text-shadow: none !important; }
+
+/* The window of a hut (HutPanel.tsx): who lives there, what they ask for and what they pay. */
+.hut-window { gap: 12px; }
+.hut-picture { width: 132px; height: 152px; object-fit: cover; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.hut-says { font-size: 18px; font-style: italic; line-height: 1.35; }
+.hut-deal { display: grid; gap: 8px; width: 100%; box-sizing: border-box; padding: 10px 14px; border-radius: 8px; font-size: 18px; }
+.hut-deal > div { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.hut-blocked { font-size: 16px; color: #8a1a1a; }
+.hut-levy { display: flex; flex-direction: column; align-items: center; gap: 4px; max-width: 130px; padding: 6px; background: none; border: 0; border-radius: 8px; font: inherit; font-size: 15px; color: inherit; cursor: pointer; }
+.hut-levy:hover, .hut-levy:focus-visible { background: rgba(120, 80, 20, 0.16); }
+@media (max-height: 560px) { .hut-window { gap: 7px; } .hut-picture { display: none; } .hut-says, .hut-deal { font-size: 15.5px; } .hut-deal { grid-template-columns: 1fr 1fr; padding: 6px 10px; } .hut-window .gb-row { gap: 6px 12px; } .hut-levy { flex-direction: row; max-width: none; padding: 2px 4px; } .hut-levy > :first-child { zoom: 0.65; } }

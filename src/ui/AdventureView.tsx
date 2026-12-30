@@ -30,7 +30,7 @@ import { itemArt } from './statScale';
 import { details, useDetailsShown } from './details';
 import { aimedCursor } from './cursors';
 import { figureFor, FigureLayer, type Piece } from './FigureLayer';
-import { HutPanel } from './HutPanel';
+import { HutPanel, HutWindow, useHutWindow } from './HutPanel';
 import { questPlaces } from '../engine/quests';
 import { RoundTrack } from './RoundTrack';
 import { roundWarning, roundExplained } from './roundWarning';
@@ -163,6 +163,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
   }, []);
 
   const hero = activeHero(state);
+  const hutWindow = useHutWindow(hero);
   // Where a hut sends the viewer's hero (the other end of a parcel, the group of a hunt), ringed on the map.
   const questTargets = new Set(viewer && hero?.faction === viewer ? questPlaces(state, hero) : []);
   // The board is as wide and tall as the map is (any shape): x counts hex widths from the leftmost hex, y rows from the top one.
@@ -681,7 +682,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
               </div>
             );
           })()}
-          {viewer && hero && hero.faction === viewer && <HutPanel state={state} hero={hero} canAct={canAct} onAction={onAction} />}
+          {viewer && hero && hero.faction === viewer && <HutPanel state={state} hero={hero} canAct={canAct} onOpen={hutWindow.open} />}
           {hero && viewer && hero.faction === viewer && !hero.alive && awaitsRansom(state, hero) && (() => {
             // Levels Królestwo and Imperium: the fallen main hero's turn, while its side holds a settlement.
             const own = Object.values(state.kingdom?.settlements ?? {}).filter((x) => x.owner === viewer);
@@ -856,6 +857,7 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
           </div>
         )}
       </Modal>
+      {viewer && hero && hero.faction === viewer && <HutWindow state={state} hero={hero} canAct={canAct} closed={hutWindow.closed} onClose={hutWindow.close} onAction={onAction} />}
       <Modal open={sheet} onClose={() => { setSheet(false); setSheetId(null); }}>
         {sheet && hero && (() => {
           const shown = (sheetId && state.heroes[sheetId]) || hero;

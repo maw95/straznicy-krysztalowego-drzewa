@@ -34,7 +34,7 @@ export interface Game {
 /** Starts the test server once, for scripts that open many games at the same time; gives back the function that stops it. */
 export async function startServer(): Promise<() => Promise<void>> {
   if (await fetch(`http://localhost:${PORT}/`).then((r) => r.ok, () => false)) return async () => undefined;
-  const vite = await createServer({ server: { port: PORT, strictPort: true, watch: { ignored: ['**/src/engine/tuningRolesData.ts'] } }, logLevel: 'error' });
+  const vite = await createServer({ server: { port: PORT, strictPort: true, watch: { ignored: ['**/src/engine/tuningRolesData.ts', '**/.tmp/**'] } }, logLevel: 'error' });
   await vite.listen();
   return () => vite.close();
 }
@@ -49,7 +49,7 @@ export async function openGame(query = '', opts: { view?: View; scale?: number; 
   if (!(await fetch(`http://localhost:${PORT}/`).then((r) => r.ok, () => false))) {
     if (opts.serverUrl) process.env.VITE_SERVER_URL = opts.serverUrl;
     // The role tuner rewrites its data file after every table: a page under test must not reload because of it.
-    vite = await createServer({ server: { port: PORT, strictPort: true, watch: { ignored: ['**/src/engine/tuningRolesData.ts'] } }, logLevel: 'error' });
+    vite = await createServer({ server: { port: PORT, strictPort: true, watch: { ignored: ['**/src/engine/tuningRolesData.ts', '**/.tmp/**'] } }, logLevel: 'error' });
     await vite.listen();
   }
   const browser: Browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });

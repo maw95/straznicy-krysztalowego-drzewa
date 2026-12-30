@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Chatka na mapie: gdy bohater na nią wejdzie, od razu otwiera się okno z zadaniem, nagrodą i przyciskami. Zamknięte okno otwiera ponownie przycisk w panelu bocznym.
 - Przyciski muzyki i pełnego ekranu to teraz same cienkie złote znaki, bez ramki i tła. Stoją trochę niżej i bardziej w lewo, więc nie nachodzą na ramkę ekranu.
 - Okna (osada, Turniej, zmiana tury, opcje) mają prostą złotą ramkę bez ozdób w rogach, tak jak mapa i pole walki.
 - Raróg wygląda od nowa: ptak z żaru o wężowym ogonie, bez łap. Zionie ogniem, a pokonany opada na ziemię i gaśnie jak węgiel.
