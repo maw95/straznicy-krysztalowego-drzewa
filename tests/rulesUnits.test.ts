@@ -10,10 +10,10 @@ describe('Zasady i karty → Jednostki', () => {
     expect(sections.map((s) => s.id)).toEqual([...PLAYABLE_IDS, 'neutral']);
   });
 
-  it('shows every unit of the finished factions and every neutral one exactly once (secret heroes left out)', () => {
+  it('shows every unit of the finished factions and every neutral one exactly once (secret heroes and the tentacle, a part of the Kraken, left out)', () => {
     const secret = new Set(Object.values(SECRET_HEROES).flat());
     for (const { id, units } of sections) {
-      const expected = Object.values(UNITS).filter((u) => u.side === id && !secret.has(u.id)).map((u) => u.id);
+      const expected = Object.values(UNITS).filter((u) => u.side === id && !secret.has(u.id) && u.id !== 'tentacle').map((u) => u.id);
       expect([...units].sort()).toEqual(expected.sort());
     }
   });

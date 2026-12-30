@@ -31,6 +31,9 @@ export function encounterUnits(tier: 0 | 1 | 2, motif: EncounterMotif, rng: Rng)
   return motif === 'water' ? [m.boss, ...Array.from({ length: ENCOUNTERS.krakenTentacles }, () => 'tentacle'), ...weak(2)] : [m.boss, ...weak(2)];
 }
 
+/** A group as the player is told about it: the tentacles are a part of the Kraken, not creatures of their own. */
+export const namedFoes = (ids: readonly string[]): string[] => ids.filter((id) => id !== 'tentacle');
+
 export type EncounterTier = 0 | 1 | 2;
 
 /** The finished factions nobody at this table plays: their supports may guard the map. */

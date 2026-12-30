@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Okno pola na mapie pokazuje prawdziwe Życie i Atak strażnika, takie jak w bitwie (dotąd od poziomu Wyprawa były trzy razy za małe). Macka to część Krakena: nie ma jej już na liście jednostek ani wśród strażników.
 - Rada Osady: siedlisko zamknięte przez wybór drugiego ma nowy znaczek, zabite deski zamiast czerwonego krzyżyka.
 - Opisy celów gry są krótkie i proste: najwyżej dwa zdania. Szczegółowe zasady każdego celu są w instrukcji, w rozdziale „Cele gry”.
 - Opis Targu w Radzie Osady mówi, że można tam wymieniać surowce, a opis Dużego targu podaje, o ile lepszy jest kurs wymiany.

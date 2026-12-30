@@ -235,7 +235,7 @@ Od poziomu Wyprawa na mapie stoją też **grupy neutralnych**, nagradzające do�
 
 **Pomocnicy wolnych frakcji:** połowa tych grup (także obrońców neutralnych osad) to nie neutralni, tylko pomocnicy jednej z frakcji, którą w tej partii nikt nie gra (z dziesięciu grywalnych). Grupa jest zawsze z jednej frakcji, mniej więcej tak silna jak neutralni tego samego stopnia, i daje tę samą nagrodę. Legenda frakcji może przewodzić tylko najsilniejszej grupie. Takimi strażnikami steruje komputer; używają swoich zdolności, ale nie mają mechaniki frakcji. Arena zależy od krainy pola, na którym toczy się walka.
 
-**Słabi neutralni:** Kruszyniec, Podkopnik, Orzeł Skalny, Harpia, Szczypiec, Bagienny Pełzacz, Utopiec, Topielica, Kikimora, Raróg. **Strażnicy tylko w tych grupach** (dwuheksowi): Bazyliszek, Bies. **Bossowie** (dwuheksowi): Kamienny Golem, Król Burzy, Kraken (z mackami), Leszy, Lawowy Ślimak, Światłożerca. Każda grupa ma jeden motyw: kamień, powietrze, woda, las, ogień albo dzikie światło. Wszystkie ich zdolności opisują karty w zakładce „Jednostki”. Neutralnymi steruje komputer.
+**Słabi neutralni:** Kruszyniec, Podkopnik, Orzeł Skalny, Harpia, Szczypiec, Bagienny Pełzacz, Utopiec, Topielica, Kikimora, Raróg. **Strażnicy tylko w tych grupach** (dwuheksowi): Bazyliszek, Bies. **Bossowie** (dwuheksowi): Kamienny Golem, Król Burzy, Kraken, Leszy, Lawowy Ślimak, Światłożerca. Każda grupa ma jeden motyw: kamień, powietrze, woda, las, ogień albo dzikie światło. Wszystkie ich zdolności opisują karty w zakładce „Jednostki”. Neutralnymi steruje komputer.
 
 Na co uważać:
 - **Bazyliszek:** kto uderzy go wręcz od przodu, nie ruszy się w swojej następnej aktywacji. Zachodź go z boku i od tyłu albo strzelaj.

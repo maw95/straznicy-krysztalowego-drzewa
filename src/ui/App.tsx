@@ -28,6 +28,7 @@ import { hideOwnTraps, trapSecrecyOn, trapVeilFor } from './trapVeil';
 import { movePath } from '../engine/battle';
 import { type HexKey } from '../engine/hex';
 import { controlCounts, objectiveOf, OBJECTIVES } from '../engine/objectives';
+import { namedFoes } from '../engine/encounters';
 import { isDigital, type Mode, type Action, type GameState, type LogEntry, type LogEvent, type SetupOptions } from '../engine/types';
 import { AdventureView, type LootFloat } from './AdventureView';
 import { GoldBox } from './mapTileInfo';
@@ -613,7 +614,7 @@ export function App() {
     const hero = activeHero(g);
     const defender = hero && defenderAt(g, target, hero.faction);
     const garrison = hero && !defender ? garrisonAt(g, target, hero.faction)?.garrison : undefined;
-    const foes = defender ? [defender.id] : guarded ? guarded.encounter ?? [guarded.guardian!] : garrison ?? [];
+    const foes = defender ? [defender.id] : guarded ? namedFoes(guarded.encounter ?? [guarded.guardian!]) : garrison ?? [];
     const text = defender || (!guarded && !garrison) ? 'Wejście na to pole rozpocznie bitwę z wrogim bohaterem.' : garrison && !guarded ? 'Wejście na to pole rozpocznie bitwę z garnizonem osady.' : foes.length > 1 ? 'Wejście na to pole rozpocznie walkę ze strażnikami.' : 'Wejście na to pole rozpocznie walkę ze strażnikiem.';
     const level = fightLevelAt(g, target);
     setConfirm({ text, foes, level, xp: fightXpAt(g, target), yes: 'Do walki!', onYes: () => { setAgreedLevel(level); setSteps(path); } });

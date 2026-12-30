@@ -62,7 +62,7 @@ import {
   wideLayoutIndex,
 } from './battle';
 import { distance, parseKey, type HexKey } from './hex';
-import { placeEncounters, victoryXp } from './encounters';
+import { namedFoes, placeEncounters, victoryXp } from './encounters';
 import { assignQuests, huntFell } from './quests';
 import { generateMap, homeOf, mapNeighbors, revealAround, seeHex, tileCost, treeOf } from './map';
 import { knowsHex } from './hidden';
@@ -901,7 +901,7 @@ function moveHero(state: GameState, to: HexKey) {
   }
   if (move.kind === 'attackGuardian') {
     const crystal = state.crystals[state.tiles[to].crystalId!];
-    log(state, 'battle', crystal.encounter ? `${name} wyzywa strażników: ${crystal.encounter.map((id) => UNITS[id].name).join(', ')}.` : `${name} wyzywa strażnika kryształu: ${UNITS[crystal.guardian!].name}.`);
+    log(state, 'battle', crystal.encounter ? `${name} wyzywa strażników: ${namedFoes(crystal.encounter).map((id) => UNITS[id].name).join(', ')}.` : `${name} wyzywa strażnika kryształu: ${UNITS[crystal.guardian!].name}.`);
     const from = hero.pos;
     hero.pos = to;
     revealAround(state, to, 1, hero.faction);

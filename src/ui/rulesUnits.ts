@@ -13,6 +13,6 @@ export function ruleUnitSections(): Array<{ id: string; units: string[] }> {
     const tiers = p.tierUnits.flatMap((u, i) => [u, p.altUnits[i]]);
     return { id: id as string, units: [...FACTION_HEROES[id], EXTRA_HEROES[id], ...Object.values(COMMANDERS[id]), ...p.supports, ...tiers, p.legend] };
   });
-  const neutral = [...NEUTRAL_WEAK, ...GUARDIANS, ...WILD_GUARDIANS, ...NEUTRAL_BOSSES, ...WILD_BOSSES, 'tentacle'];
+  const neutral = [...NEUTRAL_WEAK, ...GUARDIANS, ...WILD_GUARDIANS, ...NEUTRAL_BOSSES, ...WILD_BOSSES];
   return [...factions, { id: 'neutral', units: neutral }];
 }

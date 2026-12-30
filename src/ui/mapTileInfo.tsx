@@ -2,10 +2,13 @@
 
 import type { ReactNode } from 'react';
 import { questText } from '../engine/quests';
+import { ruleTier } from '../engine/game';
 import { raceOf } from '../engine/teams';
 import { heroLabel } from '../engine/realm';
 import { shardTotal } from '../engine/empire';
-import { FACTION_NAMES, TERRAIN_COST, TERRAIN_NAMES, UNITS, type FactionId, type TeamId } from '../engine/data';
+import { namedFoes } from '../engine/encounters';
+import { hpScaleOf, scaleOf } from '../engine/battle';
+import { battleStats, boardRangedBonus, BOSS, DIGITAL_RANGED_BONUS, FACTION_NAMES, TERRAIN_COST, TERRAIN_NAMES, UNITS, type FactionId, type TeamId } from '../engine/data';
 import { activeHero, heroesAt, hordeMayFightGuardian } from '../engine/game';
 import { EnemyPill, FightPill, fightLevelAt } from './fightBadges';
 import type { FightLevel } from '../engine/difficulty';
@@ -15,7 +18,7 @@ import { ResourceStrip } from './resources';
 import { isFind, SITE } from '../engine/sites';
 import { controlHolder, controlWeight, objectiveOf } from '../engine/objectives';
 import type { HexKey } from '../engine/hex';
-import type { GameState, Tile } from '../engine/types';
+import { isDigital, type GameState, type Tile } from '../engine/types';
 import { details } from './details';
 import { inkMiddle } from './growthUi';
 import { StatIcon, StatText, ThingIcon } from './markers';
@@ -30,6 +33,15 @@ export function CrystalSign({ ids, size }: { ids: string[]; size: number }) {
   return <img src={asset(artifact ? 'ikony/mapa/artefakt.webp' : 'ui/krysztal_oprawa.webp')} alt="" {...(artifact ? { 'data-artifact-sign': '' } : { 'data-crystal-sign': '' })} width={size} height={size} style={{ display: 'block', objectFit: 'contain', filter: `drop-shadow(0 2px 2px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 7px ${artifact ? 'rgba(255, 214, 110, 0.95)' : 'rgba(158, 228, 255, 0.8)'})` }} />;
 }
 
+/** The first guard's Życie, Atak and Szybkość as the battle has them: in this game's scale, a shooter with its bonus, the Boss with its wounds. */
+export function guardStats(state: GameState, k: HexKey, id: string): { hp: number; attack: number; speed: number } {
+  const s = battleStats(id, false, scaleOf(state), hpScaleOf(state));
+  const boss = state.boss?.at === k ? state.boss : null;
+  const shooter = UNITS[id].attackType === 'ranged' ? (isDigital(state.rules) ? DIGITAL_RANGED_BONUS : boardRangedBonus(id)) : 0;
+  const rivalry = boss && state.setup.mode === 'pvp' ? BOSS.tierAttack[ruleTier(state.rules)] ?? 0 : 0;
+  return { hp: boss?.hp ?? s.hp, attack: s.attack + (shooter + rivalry) * scaleOf(state), speed: s.speed };
+}
+
 /** What a hero carries, in words. */
 const carried = (ids: string[]) => (ids.includes('artifact') ? 'Artefakt' : ids.length === 1 ? 'kryształ' : `${ids.length} kryształy`);
 
@@ -41,6 +53,7 @@ export function TileDetails({ state, k }: { state: GameState; k: HexKey }) {
   const cost = t.revealed ? TERRAIN_COST[t.terrain] : undefined;
   const note = (text: string) => <div style={{ fontSize: 15, lineHeight: 1.3 }}><StatText text={text} /></div>;
   const level = t.revealed ? foeLevelAt(state, k) : null;
+  const guard = crystal?.guardian ? guardStats(state, k, crystal.guardian) : null;
   return (
     <div className="plate parch" style={{ width: 300, padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: 8 }}>
       <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
@@ -62,10 +75,10 @@ export function TileDetails({ state, k }: { state: GameState; k: HexKey }) {
         <div className="well" style={{ padding: '6px 8px', display: 'flex', gap: 10, alignItems: 'center' }}>
           <Portrait unitId={crystal.guardian} size={44} ring={SIDE_RING.neutral} preview={false} />
           <div style={{ fontSize: 15, color: '#F7EDD2' }}>
-            <div style={{ fontWeight: 700 }}>{crystal.encounter ? 'Strażnicy' : crystal.decoy ? 'Strażnik' : 'Kryształ pod strażą'}: {crystal.encounter ? crystal.encounter.map((id) => UNITS[id].name).join(', ') : UNITS[crystal.guardian].name}</div>
+            <div style={{ fontWeight: 700 }}>{crystal.encounter ? 'Strażnicy' : crystal.decoy ? 'Strażnik' : 'Kryształ pod strażą'}: {crystal.encounter ? namedFoes(crystal.encounter).map((id) => UNITS[id].name).join(', ') : UNITS[crystal.guardian].name}</div>
             {crystal.encounter && <div>Nagroda: {['zwykły', 'rzadki', 'legendarny'][crystal.tier ?? 0]} artefakt i skarb.</div>}
             <div>
-              <StatIcon stat="Ż" light /> {UNITS[crystal.guardian].hp} · <StatIcon stat="A" light /> {UNITS[crystal.guardian].attack} · <StatIcon stat="S" light /> {UNITS[crystal.guardian].speed}
+              <StatIcon stat="Ż" light /> {guard!.hp} · <StatIcon stat="A" light /> {guard!.attack} · <StatIcon stat="S" light /> {guard!.speed}
             </div>
           </div>
         </div>
@@ -194,7 +207,7 @@ function foeLevelAt(state: GameState, k: HexKey): FightLevel | null {
 /** What a hex holds that stands against the hero: guardians and enemy heroes (each shown as a red pill when a fight is announced). */
 function foesAt(state: GameState, k: HexKey): string[] {
   const crystal = Object.values(state.crystals).find((c) => c.at === k);
-  const guards = crystal?.guardian ? (crystal.encounter ? crystal.encounter.map((id) => UNITS[id].name) : [UNITS[crystal.guardian].name]) : [];
+  const guards = crystal?.guardian ? (crystal.encounter ? namedFoes(crystal.encounter).map((id) => UNITS[id].name) : [UNITS[crystal.guardian].name]) : [];
   const mine = activeHero(state)?.faction;
   return [...guards, ...heroesAt(state, k).filter((h) => h.faction !== mine).map((h) => UNITS[h.id].name)];
 }
@@ -215,7 +228,7 @@ function tileLines(state: GameState, k: HexKey, reach: { cost: number; hostile: 
       lines.push(cost === null ? 'Nieprzechodnie' : `Koszt ruchu: ${cost}${cost === 2 ? ' (teren trudny)' : ''}`);
     }
     const crystal = Object.values(state.crystals).find((c) => c.at === k);
-    if (crystal?.guardian && !reach?.hostile) lines.push(crystal.encounter ? `Strażnicy: ${crystal.encounter.map((id) => UNITS[id].name).join(', ')}` : `${crystal.decoy ? 'Strażnik' : 'Kryształ pod strażą'}: ${UNITS[crystal.guardian].name}`);
+    if (crystal?.guardian && !reach?.hostile) lines.push(crystal.encounter ? `Strażnicy: ${namedFoes(crystal.encounter).map((id) => UNITS[id].name).join(', ')}` : `${crystal.decoy ? 'Strażnik' : 'Kryształ pod strażą'}: ${UNITS[crystal.guardian].name}`);
     else if (crystal && !crystal.guardian && showsCrystal(crystal)) lines.push(crystal.id === 'artifact' ? 'Leży tu Artefakt' : 'Leży tu kryształ');
     if (t.treasureId) lines.push('Leży tu skarb');
     if (t.site && !t.site.used) lines.push(SITE.names[t.site.kind]);

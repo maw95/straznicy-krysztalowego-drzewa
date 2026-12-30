@@ -235,7 +235,7 @@ From the level Run on, the map also has **groups of neutrals**, rewarding experi
 
 **Supports of the free factions:** half of these groups (the defenders of neutral settlements too) are not neutrals but supports of a faction nobody plays in this game (one of the ten playable ones). A group is always of one faction, about as strong as neutrals of the same rank, and gives the same reward. The faction's legend may lead only the strongest group. The computer controls these guards; they use their abilities, without the faction's mechanic. The arena follows the land of the tile the fight is on.
 
-**Weak neutrals:** Crumbler, Burrower, Rock Eagle, Harpy, Pincer, Swamp Crawler, Drowner, Drowned Maid, Kikimora, Rarog. **Guardians met only in these groups** (two hexes): Basilisk, Bies. **Bosses** (two hexes): Stone Golem, Storm King, Kraken (with tentacles), Leshy, Lava Snail, Light Eater. Every group has one motif: stone, air, water, forest, fire or wild light. All their abilities are described by the cards in the "Units" tab. The neutrals are controlled by the computer.
+**Weak neutrals:** Crumbler, Burrower, Rock Eagle, Harpy, Pincer, Swamp Crawler, Drowner, Drowned Maid, Kikimora, Rarog. **Guardians met only in these groups** (two hexes): Basilisk, Bies. **Bosses** (two hexes): Stone Golem, Storm King, Kraken, Leshy, Lava Snail, Light Eater. Every group has one motif: stone, air, water, forest, fire or wild light. All their abilities are described by the cards in the "Units" tab. The neutrals are controlled by the computer.
 
 What to watch out for:
 - **Basilisk:** whoever strikes it in melee from the front will not move in its next activation. Come at it from the side or from behind, or shoot.
