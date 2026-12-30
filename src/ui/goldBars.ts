@@ -12,7 +12,7 @@ const MIN_THUMB = 72;
 /** Free space at both ends of the groove, and between the groove and an ornament or a button in its way. */
 const END = 4;
 /** Buttons that lie over the edge of a box that scrolls: the groove ends before them. */
-const BUTTONS = '.treasure-btn, .music-btn, .fullscreen-btn, .lang-switch:not(.inline)';
+const BUTTONS = '.modal-x, .close-seal, .treasure-btn, .music-btn, .fullscreen-btn, .lang-switch:not(.inline)';
 /** The map, the arena and the building tree are measured and dragged: there the bar lies over the edge, without room of its own. */
 const NO_ROOM = '.tree-view, .map-view, .map-scroll, .arena-frame .scroll, textarea';
 
