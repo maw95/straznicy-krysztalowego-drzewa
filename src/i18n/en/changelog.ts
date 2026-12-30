@@ -1571,4 +1571,5 @@ register({
   "Etapy Turnieju to teraz malowane medaliony: zielone przed tobą, złote po wygranej i czerwony dla bossa. Wszystkie relikwie mają nowe, bogato zdobione obrazy.": "The stages of the Tournament are now painted medallions: green ahead of you, gold once won and red for the boss. All relics have new, richly ornamented pictures.",
   "Okno Turnieju pokazuje prawdziwe Życie bohaterów (było pięć razy za duże).": "The Tournament window shows the heroes' real Health (it was five times too high).",
   "Pasek osady na laptopie nie ucina już podpowiedzi w połowie zdania, gdy obok stoi bohater z pełnym garnizonem.": "The settlement bar on a laptop no longer cuts the hint in mid-sentence when a hero with a full garrison stands next to it.",
+  "Bies po śmierci kładzie głowę na ziemi i zachowuje róg.": "The Bies lays its head on the ground when it dies and keeps its horn.",
 });

@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Bies po śmierci kładzie głowę na ziemi i zachowuje róg.
 - Pasek osady na laptopie nie ucina już podpowiedzi w połowie zdania, gdy obok stoi bohater z pełnym garnizonem.
 - Nowy pasek przewijania: smukły, skręcany złoty pręt na cienkiej nici zamiast grubego paska w ciemnym rowku.
 - Tło mapy świata nie jest już rozpikselowane: za kafelkami widać krainę twojej frakcji we mgle, miękką na każdym ekranie.
