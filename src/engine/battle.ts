@@ -1501,11 +1501,19 @@ function resolveAttack(state: GameState, att: BattleUnit, target: BattleUnit, us
     delete victim.status.brittle;
     log(state, 'ability', `Lód na ${unitName(victim)} pęka.`);
   }
-  // Kieszonkowiec: the first blow of the Kuna at a hero in this battle takes a coin off it.
-  if (abilityOf(att) === 'pickpocket' && abilityActive(state) && !att.abilityUsed && p.damage > 0 && att.side !== 'neutral' && UNITS[victim.defId].kind === 'hero' && state.kingdom) {
+  // Kieszonkowiec: the first blow of the Sroka in this battle takes a coin off the one it hits (more off a hero) and weakens its next attack.
+  if (abilityOf(att) === 'pickpocket' && abilityActive(state) && !att.abilityUsed && p.damage > 0) {
     att.abilityUsed = true;
-    state.kingdom.gold[att.side] += ABILITY.pickpocketGold;
-    log(state, 'ability', `${unitName(att)} podkrada ${ABILITY.pickpocketGold} zł (${UNITS[att.defId].abilityName}).`, att.side);
+    if (state.kingdom && att.side !== 'neutral') {
+      const gold = UNITS[victim.defId].kind === 'hero' ? ABILITY.pickpocketHeroGold : ABILITY.pickpocketGold;
+      state.kingdom.gold[att.side] += gold;
+      log(state, 'ability', `${unitName(att)} podkrada ${gold} zł (${UNITS[att.defId].abilityName}).`, att.side);
+    }
+    if (victim.alive && !resistsStatus(state, victim, false)) {
+      const minus = ABILITY.pickpocketMinus * scaleOf(state);
+      victim.status.cursedNext += minus;
+      log(state, 'ability', `${unitName(victim)}: −${minus} A przy następnym ataku.`);
+    }
   }
   // Riposta: whoever strikes the Kocur in melee and both live through it takes a counterblow.
   if (abilityOf(victim) === 'riposte' && abilityActive(state) && victim.alive && att.alive && UNITS[att.defId].attackType === 'melee' && unitsAdjacent(att, victim)) dealDamage(state, att, ABILITY.riposteDamage * scaleOf(state), `Riposta (${unitName(victim)})`);

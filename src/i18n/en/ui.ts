@@ -854,7 +854,7 @@ register({
   "Czary": "Spells",
   "· {0} many · na mapie": "· {0} mana · on the map",
   "· {0} many · w bitwie": "· {0} mana · in battle",
-  "−{0} A przy następnym ataku (Złowroga Klątwa)": "−{0} ATK on the next attack (Sinister Curse)",
+  "−{0} A przy następnym ataku": "−{0} ATK on the next attack",
   "+{0} A przy następnym ataku (Słoneczny Blask)": "+{0} ATK on the next attack (Sunlight)",
   "+{0} A przy następnym ataku": "+{0} ATK on the next attack",
   "{0}: neguje następny atak": "{0}: negates the next attack",

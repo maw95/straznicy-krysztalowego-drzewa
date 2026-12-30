@@ -993,3 +993,9 @@ Autor: wybrane jednostki, które wyglądały na duże, a zajmowały 1 heks, są 
 - Leżą wszędzie tam, gdzie dotychczasowe skarby wersji cyfrowej: na mapie, w nagrodach i w talii areny.
 - Turniej ma 20 relikwii zamiast 6. Kryształ Many nie jest już słabszą kopią Źródła Many: daje +1 many i +2 Ż. Zapasowa Księga daje dwa czary, a Skrzynia Mistrza dwa artefakty.
 - Relikwie działają na początku walki (`relicsAtStart` w `battle.ts`), a liczby są w `RELICS` (`expedition.ts`). Pomiary: `docs/ZASADY_CYFROWE.md`, „Nowe skarby i relikwie”.
+
+## 44. Kieszonkowiec Sroki działa na każdego wroga (30.12.2026, zlecenie autora „wzmocnić”, kształt wybrał Claude, tylko wersja cyfrowa)
+- Pierwszy trafiony cios Sroki Złodziejki w bitwie daje frakcji 1 zł, a w bohatera 2 zł (`pickpocketGold`, `pickpocketHeroGold`). Wcześniej: 1 zł i tylko za bohatera.
+- Okradziony, jeśli przeżył i nie jest odporny na klątwy, ma −1 A w następnym ataku (`pickpocketMinus`, mała skala). To działa też tam, gdzie nie ma złota (arena, strażnicy na mapie).
+- Pomiar (30 bitew na parę z 13 znanymi jednostkami): potencjał 1,2 → 1,5 (liczby cyfrowe) i 1,5 → 1,7 (liczby z karty). Sroka nadal jest najsłabsza ze swojej grupy; zysk to głównie złoto. Golden bez zmian.
+- Strzał z Gałęzi Wiewiórki bez zmian: działa tylko z Krukiem Wieszczkiem w drużynie, bo tylko on oznacza cel. Karta mówi to teraz wprost.

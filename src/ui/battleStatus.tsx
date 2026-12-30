@@ -30,7 +30,7 @@ export function statusList(u: BattleUnit): StatusInfo[] {
   if (s.slowNext < 0) out.push({ label: `+${-s.slowNext} S w tej aktywacji (Kacza Furia)`, marker: 'speed_up', buff: true, value: `+${-s.slowNext}` });
   else if (s.slowNext) out.push({ label: `−${s.slowNext} S w następnej aktywacji (Splątane Korzenie)`, marker: 'slowed', buff: false, value: `−${s.slowNext}` });
   if (s.spellSlow) out.push({ label: `−${s.spellSlow.by} S do końca rundy ${s.spellSlow.until} (Spowolnienie)`, marker: 'slowed', buff: false, value: `−${s.spellSlow.by}` });
-  if (s.cursedNext) out.push({ label: `−${s.cursedNext} A przy następnym ataku (Złowroga Klątwa)`, marker: 'cursed', buff: false, value: `−${s.cursedNext}` });
+  if (s.cursedNext) out.push({ label: `−${s.cursedNext} A przy następnym ataku`, marker: 'cursed', buff: false, value: `−${s.cursedNext}` });
   // The Gold Dragon's own Słoneczny Blask bonus has its own marker; everyone else's next-attack bonus is Wzmocnienie Ataku.
   const sunburst = UNITS[u.defId].ability === 'sunburst' && s.nextAttackBonus >= ABILITY.sunburstSelfBonus * (u.scale ?? 1);
   if (sunburst) out.push({ label: `+${s.nextAttackBonus} A przy następnym ataku (Słoneczny Blask)`, marker: 'attack_3', buff: true, value: `+${s.nextAttackBonus}` });

@@ -120,7 +120,7 @@ export type AbilityId =
   | 'ploy' // Fortel (Ruda Atamanka, free action, once): lays one more hidden trap or moves one of her own
   | 'dugIn' // Okop (Borsuk Saper, free action, once): armour and cannot be moved until the end of its next activation
   | 'ravenEye' // Oko Kruka (Kruk Wieszczek, free action, once): marks an enemy until the end of the round and uncovers traps and veiled units within 2 cells
-  | 'pickpocket' // Kieszonkowiec (Sroka Złodziejka, passive): the first blow on a hero in the battle gives the faction gold
+  | 'pickpocket' // Kieszonkowiec (Sroka Złodziejka, passive): the first blow in the battle gives the faction gold (more off a hero) and weakens the robbed one's next attack
   | 'branchShot' // Strzał z Gałęzi (Wiewiórka Łuczniczka, passive): + damage against a marked target
   | 'dam' // Tama (Bóbr Inżynier, free action, once): puts an obstacle on a neighbouring cell
   | 'stinkBomb' // Smrodliwa Mikstura (Tchórz Smrodnik, attack ability, once): the target and its neighbours are poisoned
@@ -399,8 +399,10 @@ export const ABILITY = {
   /** Oko Kruka: how far the Raven sees an enemy to mark, and the radius in which it uncovers traps and veiled units. */
   ravenRange: 5,
   ravenRadius: 2,
-  /** Kieszonkowiec: gold the first blow at a hero gives the faction. */
+  /** Kieszonkowiec: gold the first blow in the battle gives the faction (off a hero), and how much weaker the robbed one's next attack is (small scale). */
   pickpocketGold: 1,
+  pickpocketHeroGold: 2,
+  pickpocketMinus: 1,
   /** Ukryty: bonus of the first attack out of hiding (small scale). */
   veilBonus: 2,
   /** Furia Ran: Życie missing (hp scale) for every +1 A, and the most it adds (small scale). */
@@ -800,8 +802,8 @@ export const UNITS: Record<string, UnitDef> = Object.fromEntries(
     u({ id: 'ravenSeer', name: 'Kruk Wieszczek', side: 'free', kind: 'hero', hp: 4, attack: 2, speed: 5, movement: 'fly', attackType: 'ranged', ability: 'ravenEye', abilityName: 'Oko Kruka', abilityText: `Raz na bitwę: wróg w zasięgu ${ABILITY.ravenRange} pól jest oznaczony do końca rundy (każdy atak Kompanii w niego ma +${ABILITY.markBonus}), a pułapki i ukryci wrogowie w promieniu ${ABILITY.ravenRadius} pól zostają odsłonięci.` }),
     u({ id: 'otterSmuggler', name: 'Wydra Przemytniczka', side: 'free', kind: 'hero', hp: 5, attack: 3, speed: 4, movement: 'walk', attackType: 'ranged', ability: 'airDash', abilityName: 'Odskok', abilityText: `Raz na bitwę: po ataku może odskoczyć o maks. ${ABILITY.airDashRange} pola.` }),
     u({ id: 'otterScout', name: 'Wydra Zwiadowczyni', side: 'free', kind: 'support', hp: 5, attack: 2, speed: 4, movement: 'walk', attackType: 'melee', ability: 'airDash', abilityName: 'Wyślizg', abilityText: `Raz na bitwę: po ataku może odskoczyć o maks. ${ABILITY.airDashRange} pola.` }),
-    u({ id: 'magpieThief', name: 'Sroka Złodziejka', side: 'free', kind: 'support', hp: 4, attack: 2, speed: 4, movement: 'walk', attackType: 'melee', ability: 'pickpocket', abilityName: 'Kieszonkowiec', abilityText: `Stała: pierwszy cios w bohatera w bitwie daje frakcji +${ABILITY.pickpocketGold} zł.` }),
-    u({ id: 'squirrelArcher', name: 'Wiewiórka Łuczniczka', side: 'free', kind: 'support', hp: 4, attack: 2, speed: 3, movement: 'walk', attackType: 'ranged', ability: 'branchShot', abilityName: 'Strzał z Gałęzi', abilityText: `Stała: +${ABILITY.branchBonus} A przeciw oznaczonemu celowi.` }),
+    u({ id: 'magpieThief', name: 'Sroka Złodziejka', side: 'free', kind: 'support', hp: 4, attack: 2, speed: 4, movement: 'walk', attackType: 'melee', ability: 'pickpocket', abilityName: 'Kieszonkowiec', abilityText: `Stała: jej pierwszy cios w bitwie daje frakcji +${ABILITY.pickpocketGold} zł (w bohatera +${ABILITY.pickpocketHeroGold} zł), a okradziony ma −${ABILITY.pickpocketMinus} A w następnym ataku.` }),
+    u({ id: 'squirrelArcher', name: 'Wiewiórka Łuczniczka', side: 'free', kind: 'support', hp: 4, attack: 2, speed: 3, movement: 'walk', attackType: 'ranged', ability: 'branchShot', abilityName: 'Strzał z Gałęzi', abilityText: `Stała: dodatkowe +${ABILITY.branchBonus} A przeciw wrogowi, którego w tej rundzie oznaczył Kruk Wieszczek (Oko Kruka).` }),
     u({ id: 'weaselKnife', name: 'Łasica Nożowniczka', side: 'free', kind: 'support', hp: 5, attack: 3, speed: 4, movement: 'walk', attackType: 'melee', ability: 'backstab', abilityName: 'Cios w Plecy', abilityText: `Stała: +${ABILITY.backstabBonus} A, gdy atakuje od tyłu.` }),
     u({ id: 'polecatPoisoner', name: 'Tchórz Smrodnik', side: 'free', kind: 'support', hp: 5, attack: 2, speed: 3, movement: 'walk', attackType: 'ranged', ability: 'stinkBomb', abilityName: 'Smrodliwa Mikstura', abilityText: `Raz na bitwę: trafiony i jego sąsiedzi są zatruci (tracą ${ABILITY.poisonDamage} Ż na początku ${ABILITY.poisonTicks} następnych aktywacji).` }),
     u({ id: 'wolverine', name: 'Rosomak Zabijaka', side: 'free', kind: 'support', hp: 9, attack: 3, speed: 3, movement: 'walk', attackType: 'melee', ability: 'woundFury', abilityName: 'Furia Ran', abilityText: `Stała: +1 A za każde ${ABILITY.furyStep} brakujące Ż (najwyżej +${ABILITY.furyMax}).` }),

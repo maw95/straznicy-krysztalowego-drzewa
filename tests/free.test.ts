@@ -457,16 +457,19 @@ describe('Oznaczenie, Ukryty, rany, łup', () => {
     expect(attackDamage(s, at(s, 'wolverine'), at(s, 'ancientBear'), false, 0)).toBe(full + ABILITY.furyMax * scaleOf(s));
   });
 
-  it('Kieszonkowiec: the first blow at a hero gives the faction gold, once; a blow at a support gives nothing', () => {
+  it('Kieszonkowiec: the first blow of the battle gives the faction gold, more off a hero, and weakens the next attack of the robbed one', () => {
     let s = fight([['magpieThief', 'dawn', 6, 8], BEAR], 1);
     const gold = s.kingdom!.gold.dawn;
     s = strike(s, 'magpieThief', 'ancientBear');
-    expect(s.kingdom!.gold.dawn).toBe(gold + ABILITY.pickpocketGold);
+    expect(s.kingdom!.gold.dawn).toBe(gold + ABILITY.pickpocketHeroGold);
+    expect(at(s, 'ancientBear').status.cursedNext).toBe(ABILITY.pickpocketMinus * scaleOf(s));
     expect(at(s, 'magpieThief').abilityUsed).toBe(true);
     s = strike(s, 'magpieThief', 'ancientBear');
-    expect(s.kingdom!.gold.dawn).toBe(gold + ABILITY.pickpocketGold);
-    const sup = fight([['magpieThief', 'dawn', 6, 8], ['ratman', 'horde', 7, 9, 99]], 1);
-    expect(strike(sup, 'magpieThief', 'ratman').kingdom!.gold.dawn).toBe(sup.kingdom!.gold.dawn);
+    expect(s.kingdom!.gold.dawn).toBe(gold + ABILITY.pickpocketHeroGold);
+    expect(at(s, 'ancientBear').status.cursedNext).toBe(ABILITY.pickpocketMinus * scaleOf(s));
+    const sup = strike(fight([['magpieThief', 'dawn', 6, 8], ['ratman', 'horde', 7, 9, 99]], 1), 'magpieThief', 'ratman');
+    expect(sup.kingdom!.gold.dawn).toBe(gold + ABILITY.pickpocketGold);
+    expect(at(sup, 'ratman').status.cursedNext).toBe(ABILITY.pickpocketMinus * scaleOf(sup));
   });
 
   it('Riposta: a melee attacker that survives takes a counterblow; a shooter does not', () => {

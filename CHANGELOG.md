@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Sroka Złodziejka okrada teraz każdego: jej pierwszy cios w bitwie daje frakcji 1 zł (w bohatera 2 zł), a okradziony ma −1 Ataku w następnym ataku. Karta Wiewiórki Łuczniczki wyjaśnia, kto oznacza cel: Kruk Wieszczek swoim Okiem Kruka.
 - Umiejętności bohatera w panelu mapy leżą pod swoim nagłówkiem, a karta pomocnika ma obok roli drobną rzymską cyfrę: poziom jednostki (I–VI).
 - Jednostka, której jest tura, świeci lekko pulsującą żółtą poświatą, tak samo pola pod nią; zniknęły żółte kółko i ostra obwódka. Ctrl nad strzelcem pokazuje teraz wszystkie pola, w które trafi z miejsca (wcześniej brakowało tych, na które mógł też wejść), działa na obu polach dużej jednostki i wyjaśnia kolory.
 - Znaczki efektów w bitwie pokazują prawdziwą liczbę: znak dodatkowego życia mówił zawsze „+4”, nawet gdy dodano więcej. Liczba jest teraz drobnym, jasnym napisem przy znaczku, bez ramki.
