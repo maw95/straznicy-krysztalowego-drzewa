@@ -16960,8 +16960,8 @@
         "public/assets/ui/ramka_pnacza_v.webp"
       ],
       "typ": "ramka mapy i pola walki",
-      "opis": "Złota gałązka z listkami: ramka ekranu oraz linie między jego częściami; narysowana kodem (PIL), bez generatora.",
-      "narzedzie": "Python, PIL",
+      "opis": "Złota gałązka z listkami w ciemnym rowku: ramka ekranu oraz linie między jego częściami; policzona jak bryła w świetle, scripts/assets/ramka_pnacza.py, bez generatora.",
+      "narzedzie": "Python, numpy, PIL",
       "model": null,
       "prompt": null,
       "data": "2026-12-30",

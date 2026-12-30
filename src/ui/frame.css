@@ -1,5 +1,5 @@
 /* The frame of the map and the battle (author, 30.12: "Pnącza", without ornaments in the corners): one twig of gold leaves round the whole screen, right at its
-   edge, and the same twig, thinner, between its parts. Pictures: public/assets/ui/ramka_pnacza*.webp (drawn at twice the size). An upright phone, where the page
+   edge, and the same twig, thinner, between its parts. Pictures: public/assets/ui/ramka_pnacza*.webp (scripts/assets/ramka_pnacza.py, three times the size). An upright phone, where the page
    scrolls, keeps the plain golden frames. */
 .screen.play { --frame: 15px; --twig: 9px; }
 @media (max-height: 560px) and (max-width: 1100px) { .screen.play { --frame: 8px; --twig: 5px; } }
@@ -7,7 +7,7 @@
 
 @media (min-width: 901px), (max-height: 560px) and (max-width: 1100px) and (orientation: landscape) {
   .screen.play { gap: 0; padding: var(--frame); }
-  .screen.play::after { content: ''; position: absolute; inset: 0; z-index: 6; pointer-events: none; border: var(--frame) solid transparent; border-image: url('/assets/ui/ramka_pnacza.webp') 30 / var(--frame) round; }
+  .screen.play::after { content: ''; position: absolute; inset: 0; z-index: 6; pointer-events: none; border: var(--frame) solid transparent; border-image: url('/assets/ui/ramka_pnacza.webp') 45 / var(--frame) round; }
   .screen.play > .main-row { gap: 0; }
   .screen.play > .bar, .screen.play > .main-row > .gf, .screen.play > .main-row > .grow .gf { padding: 0; border-radius: 0; background: none; box-shadow: none; }
   .screen.play > .bar > .gi, .screen.play > .main-row > .gf > .gi, .screen.play > .main-row > .grow .gf > .gi { border-radius: 0; box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.5); }
