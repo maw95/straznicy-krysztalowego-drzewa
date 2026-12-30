@@ -9,7 +9,7 @@ SRC, OUT = '.tmp/grafiki', 'public/assets'
 # unit: (file, centre x, centre y, side of the square portrait), shares as in src/ui/cardCrops.ts
 CARDS = {'basilisk': ('karty/basilisk_3', .56, .33, .62), 'drowner': ('karty/drowner_3', .57, .3, .56), 'drownedMaid': ('karty/drownedMaid_4', .5, .27, .52),
          'leshy': ('karty/leshy_3', .53, .32, .62), 'bies': ('karty/bies_3', .64, .4, .72), 'kikimora': ('karty/kikimora_4', .57, .34, .62),
-         'rarog': ('karty/rarog_2', .56, .42, .8), 'lavaSnail': ('slimak/lavaSnail_4', .55, .45, .84), 'lightEater': ('karty/lightEater_2', .6, .42, .76)}
+         'rarog': ('karty5/rarog_zlozona_2', .66, .3, .56), 'lavaSnail': ('slimak/lavaSnail_4', .55, .45, .84), 'lightEater': ('karty/lightEater_2', .6, .42, .76)}
 ABILITIES = {'stoneGaze': 'zdolnosci/stoneGaze_1', 'dragUnder': 'zdolnosci/dragUnder_1', 'lure': 'zdolnosci/lure_1', 'growForest': 'zdolnosci/growForest_1', 'trample': 'strat/trample_1',
              'snatch': 'zdolnosci/snatch_2', 'firstFlame': 'zdolnosci/firstFlame_1', 'lavaTrail': 'zdolnosci/lavaTrail_1', 'lightFeast': 'zdolnosci/lightFeast_3'}
 RELICS = {name: f'relikwie2/{name}_{n}' for name, n in {

@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Raróg wygląda od nowa: ptak z żaru o wężowym ogonie, bez łap. Zionie ogniem, a pokonany opada na ziemię i gaśnie jak węgiel.
 - Król Burzy przy trafieniu rozwiewa się w kłęby chmur i zaraz zbiera z powrotem; nie widać już stóp ani płaszcza.
 - Na szerokim ekranie krajobraz areny ciągnie się dalej po bokach, u góry i u dołu: las z ruinami, rzeki lawy, step, kopalnia. Zniknęły lustrzane odbicia obrazu wokół planszy.
 - Bies po śmierci kładzie głowę na ziemi i zachowuje róg.

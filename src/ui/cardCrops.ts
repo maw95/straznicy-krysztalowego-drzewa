@@ -143,7 +143,7 @@ export const CARD_CROPS: Record<string, [number, number, number]> = {
   polecatPoisoner: [0.38, 0.31, 0.42],
   raccoonDogSpy: [0.33, 0.355, 0.52],
   ramGoat: [0.504, 0.5, 0.854],
-  rarog: [0.56, 0.42, 0.8],
+  rarog: [0.66, 0.3, 0.56],
   ratman: [0.518, 0.5, 0.854],
   ravenSeer: [0.47, 0.28, 0.5],
   reefGolem: [0.529, 0.328, 0.615],
