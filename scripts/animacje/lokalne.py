@@ -465,7 +465,14 @@ def stand(o):
 def pack_whole(o, w, u, d, ref, drop):
     """A clip that is no blow: a walk or `zyje` (a unit that moves while it stands), which are loops, their last frame is the first one again; a take-off; a death (it ends on martwy.webp)."""
     seq = [f for i, f in enumerate(clip(w, u, ref, 'C', o.c)) if ('C', i) not in drop]
-    if o.clip in ('chod', 'lot', 'zyje'):
+    if o.clip == 'skok':  # a leap: the game carries the figure along the arc, so in the sheet it stays on the ground line; only the frames off the ground (--drop takes the rest)
+        ground = box(seq[0], 40)[3]
+        def down(f):
+            g = Image.new('RGBA', f.size, (0, 0, 0, 0))
+            g.paste(f, (0, ground - box(f, 40)[3]))
+            return g
+        put_in_game(o, w, u, d, thin([down(f) for f in seq], 14), None, 0, first=False, last=None)
+    elif o.clip in ('chod', 'lot', 'zyje'):
         put_in_game(o, w, u, d, seq[:-1], None, 0, last=None)
     elif o.clip == 'wzbicie':
         put_in_game(o, w, u, d, seq, [int(o.ms.split(',')[0]) / len(seq)] * len(seq), 0, last=None)
@@ -475,7 +482,7 @@ def pack_whole(o, w, u, d, ref, drop):
 
 def pack(o):
     w, u, d, ref = load(o.id)
-    if o.clip in ('chod', 'lot', 'smierc', 'zyje', 'wzbicie'):
+    if o.clip in ('chod', 'lot', 'smierc', 'zyje', 'wzbicie', 'skok'):
         return pack_whole(o, w, u, d, ref, {(v[0], int(v[1:])) for v in o.drop.split(',') if v})
     ms = [int(v) for v in o.ms.split(',')]
     drop = {(v[0], int(v[1:])) for v in o.drop.split(',') if v}

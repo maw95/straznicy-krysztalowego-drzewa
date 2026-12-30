@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Żbiczka Bajdurka naprawdę skacze w Szalonym Skoku. Nowe śmierci: Bojowy Nosorożec i Herszt Minotaurów. Nowe trafienia: Szronowy Paź i Piekielny Ogar.": "Bajdurka the Wildcat really leaps in the Mad Leap. New deaths: the War Rhino and the Minotaur Chief. New reactions to a hit: the Frost Page and the Hellhound.",
   "Mapa działa płynniej: złote paski przewijania nie obciążają już przeglądarki w każdej klatce, a ruch myszy odświeża tylko te pola, które się zmieniają.": "The map runs more smoothly: the golden scrollbars no longer load the browser in every frame, and moving the pointer redraws only the hexes that change.",
   "Nowe, pełne ataki: Strażniczka Przełęczy (nie traci już głowy), Ośmiornica Atramentowa (biczuje mackami), Król Burzy, Kret z Brązu, Bastia, Gargulec, Bojowy Nosorożec, Baran Gromu i Wiwerna Cienia. Trafiony Król Burzy porusza się spokojniej.": "New, full attacks: the Pass Warden (her head is no longer cut off), the Ink Octopus (whips with its tentacles), the Storm King, the Bronze Mole, Bastia, the Gargoyle, the War Rhino, the Thunder Ram and the Shadow Wyvern. The Storm King moves more calmly when hit.",
   "Feniks Świtu i Srebrny Lis nie zmieniają już kolorów w czasie ataku.": "The Dawn Phoenix and the Silver Fox no longer change colour during the attack.",
