@@ -16951,6 +16951,22 @@
       "data": "2026-12-30",
       "ai": true,
       "licencja": "Apache 2.0"
+    },
+    {
+      "id": "ui/ramka-pnacza",
+      "pliki": [
+        "public/assets/ui/ramka_pnacza.webp",
+        "public/assets/ui/ramka_pnacza_h.webp",
+        "public/assets/ui/ramka_pnacza_v.webp"
+      ],
+      "typ": "ramka mapy i pola walki",
+      "opis": "Złota gałązka z listkami: ramka ekranu oraz linie między jego częściami; narysowana kodem (PIL), bez generatora.",
+      "narzedzie": "Python, PIL",
+      "model": null,
+      "prompt": null,
+      "data": "2026-12-30",
+      "ai": false,
+      "licencja": "własna"
     }
   ]
 }

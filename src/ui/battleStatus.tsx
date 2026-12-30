@@ -105,6 +105,18 @@ export function UnitDetails({ u }: { u: BattleUnit }) {
   );
 }
 
+/** The effects on a unit as signs in a row (the panel beside the arena); what each one does is in its hint. */
+export function StatusSigns({ u, size = 32 }: { u: BattleUnit; size?: number }) {
+  const list = statusList(u);
+  if (!list.length && !u.abilityUsed) return null;
+  return (
+    <div className="unit-row-effects">
+      {list.map((x) => <StatusBadge key={x.label} st={x} size={size} />)}
+      {u.abilityUsed && <Marker name="ability_used" size={size} title="Zdolność zużyta" />}
+    </div>
+  );
+}
+
 export function StatusChips({ u }: { u: BattleUnit }) {
   const list = statusList(u);
   if (!list.length) return null;

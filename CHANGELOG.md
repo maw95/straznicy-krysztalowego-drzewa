@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Mapa świata i pole walki mają nową ramkę: złotą gałązkę z listkami przy samej krawędzi ekranu, bez ozdób w rogach. Jednostki po bokach walki dostały większe karty: z Życiem na pasku, ikonami efektów i portretami rezerwy.
 - Lawowy Ślimak nie ma już oka na głowie: patrzy oczami na czułkach.
 - Trafiona Armata Klanów podrywa lufę, która grzechocze w jarzmie osobno od kół; załoga ucieka jak dotąd.
 - Nowa czcionka w całej grze: teksty mają krój Fondamento, a tytuły Eagle Lake.

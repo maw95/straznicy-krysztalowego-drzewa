@@ -361,12 +361,14 @@ export function SquarePortrait({ unitId, ring, className = '', style, ...rest }:
   );
 }
 
+/** The colour of a bar of life: green, amber from half down, red from a quarter. */
+export const lifeColour = (hp: number, max: number): string => (hp / max > 0.5 ? 'linear-gradient(180deg,#9BE88A,#2E8A3A)' : hp / max > 0.25 ? 'linear-gradient(180deg,#F2D06A,#B8860E)' : 'linear-gradient(180deg,#F07A4A,#A8321E)');
+
 export function HpBar({ hp, max }: { hp: number; max: number }) {
   const pct = Math.max(0, Math.min(1, hp / max));
-  const color = pct > 0.5 ? 'linear-gradient(180deg,#9BE88A,#2E8A3A)' : pct > 0.25 ? 'linear-gradient(180deg,#F2D06A,#B8860E)' : 'linear-gradient(180deg,#F07A4A,#A8321E)';
   return (
     <div className="hpbar">
-      <div style={{ width: `${pct * 100}%`, background: color }} />
+      <div style={{ width: `${pct * 100}%`, background: lifeColour(hp, max) }} />
     </div>
   );
 }

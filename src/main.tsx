@@ -6,6 +6,7 @@ import { SvgDefs } from './ui/common';
 import './ui/styles.css';
 import './ui/kit.css';
 import './ui/phone.css';
+import './ui/frame.css';
 import { installDomTranslator } from './i18n/dom';
 import { getLang, setDictionaryLoader } from './i18n/lang';
 import { installGoldBars } from './ui/goldBars';

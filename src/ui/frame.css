@@ -1,0 +1,38 @@
+/* The frame of the map and the battle (author, 30.12: "Pnącza", without ornaments in the corners): one twig of gold leaves round the whole screen, right at its
+   edge, and the same twig, thinner, between its parts. Pictures: public/assets/ui/ramka_pnacza*.webp (drawn at twice the size). An upright phone, where the page
+   scrolls, keeps the plain golden frames. */
+.screen.play { --frame: 15px; --twig: 9px; }
+@media (max-height: 560px) and (max-width: 1100px) { .screen.play { --frame: 8px; --twig: 5px; } }
+.screen.play > .bar::after, .screen.play > .main-row > .gf::after, .screen.play > .main-row > .grow .gf::after { display: none; }
+
+@media (min-width: 901px), (max-height: 560px) and (max-width: 1100px) and (orientation: landscape) {
+  .screen.play { gap: 0; padding: var(--frame); }
+  .screen.play::after { content: ''; position: absolute; inset: 0; z-index: 6; pointer-events: none; border: var(--frame) solid transparent; border-image: url('/assets/ui/ramka_pnacza.webp') 30 / var(--frame) round; }
+  .screen.play > .main-row { gap: 0; }
+  .screen.play > .bar, .screen.play > .main-row > .gf, .screen.play > .main-row > .grow .gf { padding: 0; border-radius: 0; background: none; box-shadow: none; }
+  .screen.play > .bar > .gi, .screen.play > .main-row > .gf > .gi, .screen.play > .main-row > .grow .gf > .gi { border-radius: 0; box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.5); }
+  .screen.play > .main-row .crest { display: none; }
+  .screen.play > .main-row > * + * { border-left: var(--twig) solid transparent; border-image: url('/assets/ui/ramka_pnacza_v.webp') 0 0 0 100% / 0 0 0 var(--twig) round; }
+  .screen.play > .bar { border-top: var(--twig) solid transparent; border-image: url('/assets/ui/ramka_pnacza_h.webp') 100% 0 0 0 / var(--twig) 0 0 0 round; }
+}
+
+/* A unit in the panel beside the arena: a card with its portrait, the bar of life with the numbers in it, and its effects as signs. */
+.unit-row { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 4px 12px; align-items: center; width: 100%; box-sizing: border-box; padding: 10px; border: 0; border-radius: 10px; font: inherit; color: inherit; text-align: left; background: linear-gradient(180deg, rgba(6, 14, 16, 0.62), rgba(6, 14, 16, 0.38)); box-shadow: 0 0 0 1px rgba(201, 151, 58, 0.5); }
+.unit-row.on { box-shadow: 0 0 0 2px #9ee4ff, 0 0 14px 2px rgba(158, 228, 255, 0.4); }
+.unit-row.dead { opacity: 0.45; filter: grayscale(0.8); }
+.unit-row-name { font-weight: 700; font-size: 17px; line-height: 1.15; color: #f7edd2; overflow-wrap: anywhere; }
+.unit-row-life { position: relative; height: 18px; margin: 5px 0; border-radius: 9px; overflow: hidden; background: #14100a; box-shadow: 0 0 0 1.5px #c9973a; }
+.unit-row-life i { position: absolute; inset: 0 auto 0 0; transition: width 0.35s; }
+.unit-row-life b { position: absolute; inset: 0; font-size: 14px; line-height: 18px; text-align: center; color: #fff; text-shadow: 0 1px 2px #000, 0 0 3px #000; }
+.unit-row-stats { display: flex; flex-wrap: wrap; gap: 2px 14px; align-items: center; font-size: 17px; font-weight: 700; color: #f7edd2; }
+.unit-row-stats > span { display: inline-flex; align-items: center; gap: 4px; }
+.unit-row-effects { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 2px; }
+/* Six on six: smaller cards, so that a side fits without scrolling on most screens. */
+.unit-rows-many .unit-row { grid-template-columns: 52px minmax(0, 1fr); gap: 2px 10px; padding: 6px 8px; }
+.unit-rows-many .unit-row-name { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.unit-rows-many .unit-row-life { height: 15px; margin: 3px 0; }
+.unit-rows-many .unit-row-life b { font-size: 12.5px; line-height: 15px; }
+.unit-rows-many .unit-row-stats { font-size: 15px; gap: 2px 10px; }
+.unit-rows-many .unit-row-effects { margin: 0; gap: 6px; }
+.reserve { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 0 4px 8px; }
+.reserve .lbl { flex-basis: 100%; }
