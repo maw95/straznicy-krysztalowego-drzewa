@@ -14,6 +14,7 @@ import { hoverCard } from './hover';
 import { HeroGrowth, HeroSheet, PackDialog, XpIcon } from './growthUi';
 import { ChestFrame, groupTreasures, TreasureButton, TreasureSlot } from './TreasureButton';
 import { ReviveDialog } from './ReviveDialog';
+import { SettlementTiles } from './SettlementTiles';
 import { SettlementDialog } from './SettlementDialog';
 import { chestPreview, garrisonAt, hasParent, KINGDOM, playerHelp, settlementAt } from '../engine/kingdom';
 import { objectReady, type ResourceId } from '../engine/economy';
@@ -34,7 +35,7 @@ import { HutPanel, HutWindow, useHutWindow } from './HutPanel';
 import { questPlaces } from '../engine/quests';
 import { RoundTrack } from './RoundTrack';
 import { roundWarning, roundExplained } from './roundWarning';
-import { asset, COMPACT_QUERY, SIDEWAYS_QUERY, FACTION_RING, Frame, mistPicture, Modal, Portrait, Ribbon, SIDE_RING, SquarePortrait, tileImage, useMedia, TileFrame, HexMark, GameButton, Seal } from './common';
+import { asset, COMPACT_QUERY, SIDEWAYS_QUERY, FACTION_RING, Frame, mistPicture, Modal, Portrait, Ribbon, SIDE_RING, SquarePortrait, tileImage, useMedia, TileFrame, HexMark, GameButton } from './common';
 import { ControlFlag, CostTag, CrystalSign, OwnerBanner, placeOwner, placeTitle, showsCrystal, TileDetails, TileStrip, tileArt, tileName, typeBadge, TypeTag } from './mapTileInfo';
 import { StatText } from './markers';
 
@@ -111,7 +112,6 @@ export function reachablePaths(state: GameState): Map<HexKey, { cost: number; pa
 }
 
 /** How many settlements the side panel lists before "+N więcej" (author 1.12). */
-const SETTLEMENTS_SHOWN = 3;
 
 export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowCard, footer, hintHex, loot = [], mapFx = [], onSettlementRace, trails }: Props) {
   const sideHint = useScrollHint();
@@ -124,7 +124,6 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
   /** The hexes' board inside the scrolled area. */
   const mapRef = useRef<HTMLDivElement>(null);
   const [box, setBox] = useState({ w: 800, h: 600, measured: false });
-  const [selected, setSelected] = useState<HexKey | null>(null);
   const [hover, setHover] = useState<HexKey | null>(null);
   /** The hex last touched with a finger (a finger has no hover). */
   const [touched, setTouched] = useState<HexKey | null>(null);
@@ -138,8 +137,6 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
   const [treasuresOpen, setTreasuresOpen] = useState(false);
   /** Level 3: the settlement window. */
   const [settlementOpen, setSettlementOpen] = useState<string | null>(null);
-  /** The list of settlements in the side panel shows the first SETTLEMENTS_SHOWN until it is unrolled. */
-  const [allSettlements, setAllSettlements] = useState(false);
   // The music follows the settlement window: the faction whose land the settlement stands on (App picks the theme).
   const openLand = settlementOpen ? state.kingdom?.settlements[settlementOpen]?.land : undefined;
   useEffect(() => {
@@ -323,7 +320,6 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
   const DOUBLE_CLICK_MS = 380;
 
   function clickTile(k: HexKey) {
-    setSelected(k);
     // The viewer's own settlement: a click selects it, a double click opens its window (whatever the hero stands on); a single click
     // goes on to move the hero as for any hex, but only after the double-click time has passed, so the first click of a double one moves nothing.
     const town = state.tiles[k].place?.kind === 'settlement' ? state.kingdom?.settlements[state.tiles[k].place!.id] : undefined;
@@ -708,9 +704,6 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
             if (!mine.length) return null;
             return (
               <>
-                {here && here.owner === viewer && canAct && !childTurn && (
-                  <GameButton kind="main" icon="osada" data-enter-settlement onClick={() => setSettlementOpen(here.id)}>Wejdź do osady {here.name}</GameButton>
-                )}
                 {/* Family mode: in a child's turn the settlement is run for it; say so where the button would stand (author 1.12: it looked like a fault). */}
                 {childTurn && (() => {
                   const adult = hasParent(state, hero!) ? state.players.find((p) => p.faction === hero!.faction && p.controller === 'human' && !playerHelp(p, 'autopilot') && p.id !== hero!.playerId) : undefined;
@@ -722,35 +715,16 @@ export function AdventureView({ state, viewer, canAct, onAction, onPath, onShowC
                   );
                 })()}
               {/* The settlements, a section of their own like the goals (author 1.12). */}
-              <div className="well settlement-list" data-settlements style={{ padding: '8px 10px' }}>
-                <div className="lbl">Osady</div>
-                <div className="settlement-rows" title="Klik: pokaż na mapie, drugi klik: otwórz okno osady">
-                  {(allSettlements || mine.length <= SETTLEMENTS_SHOWN ? mine : mine.slice(0, SETTLEMENTS_SHOWN)).map((x) => (
-                    <button key={x.id} className={`settlement-row ${flash === x.at ? 'flash' : ''}`} data-settlement-link={x.id} onClick={() => {
-                      if (selected === x.at && canAct && !childTurn) return setSettlementOpen(x.id);
-                      setSelected(x.at);
-                      setFlash(x.at);
-                      window.setTimeout(() => setFlash((f) => (f === x.at ? null : f)), 1800);
-                      const el = boardRef.current;
-                      const inner = el?.firstElementChild as HTMLElement | null;
-                      if (el && inner) {
-                        const p = pos(state.tiles[x.at]);
-                        el.scrollTo?.({ left: inner.offsetLeft + p.x + W / 2 - el.clientWidth / 2, top: inner.offsetTop + p.y + H / 2 - el.clientHeight / 2, behavior: 'smooth' });
-                      }
-                    }}>
-                      {/* The crest of the land the settlement stands on: a conquered one keeps its own. */}
-                      <img src={asset(`cards/crests/${raceOf(state, x.land)}.png`)} alt={FACTION_NAMES[raceOf(state, x.land)]} data-settlement-crest={raceOf(state, x.land)} style={{ height: 32, width: 30, objectFit: 'contain' }} />
-                      <span>{x.name}</span>
-                      {(x.garrison?.length ?? 0) > 0 && <span className="settlement-garrison" title={`Garnizon: ${x.garrison!.length}`}><Seal name="battle" size={20} /> {x.garrison!.length}</span>}
-                    </button>
-                  ))}
-                  {mine.length > SETTLEMENTS_SHOWN && (
-                    <button className="settlement-more" data-settlements-more onClick={() => setAllSettlements((v) => !v)}>
-                      {allSettlements ? 'Zwiń listę' : `+${mine.length - SETTLEMENTS_SHOWN} więcej`}
-                    </button>
-                  )}
-                </div>
-              </div>
+              <SettlementTiles state={state} mine={mine} here={here?.id} open={canAct && !childTurn} flash={flash} onOpen={setSettlementOpen} onShow={(at) => {
+                setFlash(at);
+                window.setTimeout(() => setFlash((f) => (f === at ? null : f)), 1800);
+                const el = boardRef.current;
+                const inner = el?.firstElementChild as HTMLElement | null;
+                if (el && inner) {
+                  const p = pos(state.tiles[at]);
+                  el.scrollTo?.({ left: inner.offsetLeft + p.x + W / 2 - el.clientWidth / 2, top: inner.offsetTop + p.y + H / 2 - el.clientHeight / 2, behavior: 'smooth' });
+                }
+              }} />
               </>
             );
           })()}

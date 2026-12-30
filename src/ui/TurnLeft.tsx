@@ -2,8 +2,8 @@
 
 import type { ReactNode } from 'react';
 import { activeHero, legalHeroMoves, switchTargets } from '../engine/game';
-import { buildBlock, buildCost, buildingsFor, canPay, dwellingReady, hasUnit, mayRecruit, recruitsOf, settlementsOf, type Settlement } from '../engine/kingdom';
-import { UNITS, type TeamId } from '../engine/data';
+import { settlementCalls, settlementsOf } from '../engine/kingdom';
+import { UNITS } from '../engine/data';
 import type { GameState } from '../engine/types';
 import { asset } from './common';
 
@@ -13,18 +13,6 @@ export interface TurnLeft {
   build: string[];
   recruit: string[];
 }
-
-const canBuild = (g: GameState, f: TeamId, s: Settlement) =>
-  buildingsFor(g, f).some((b) => {
-    if (b === 'barracks' && s.land !== f) return false;
-    const cost = buildCost(g, s, b);
-    return cost !== null && !buildBlock(s, b) && canPay(g, f, cost);
-  });
-
-const canRecruit = (g: GameState, f: TeamId, s: Settlement) =>
-  mayRecruit(s, f) &&
-  s.buildings.barracks >= 1 &&
-  recruitsOf(g, f).some((r) => (r.tier < 4 || s.buildings.barracks >= 2) && dwellingReady(g, f, r) && !hasUnit(g, f, r.id) && canPay(g, f, { gold: r.cost, ...(r.dust ? { dust: r.dust } : {}) }));
 
 /** What the player whose turn it is can still do (null outside a turn on the map). The rules are those of the end-of-turn question and of kingdomAction. */
 export function turnLeft(g: GameState): TurnLeft | null {
@@ -36,8 +24,8 @@ export function turnLeft(g: GameState): TurnLeft | null {
       ...(g.movePoints > 0 && legalHeroMoves(g).some((m) => m.kind === 'move') ? [{ id: hero.id, moves: g.movePoints }] : []),
       ...switchTargets(g).filter((h) => h.turnMoves !== 0).map((h) => ({ id: h.id, moves: h.turnMoves ?? null })),
     ],
-    build: towns.filter((s) => canBuild(g, hero.faction, s)).map((s) => s.name),
-    recruit: towns.filter((s) => canRecruit(g, hero.faction, s)).map((s) => s.name),
+    build: towns.filter((s) => settlementCalls(g, s, hero.faction).build).map((s) => s.name),
+    recruit: towns.filter((s) => settlementCalls(g, s, hero.faction).recruit).map((s) => s.name),
   };
 }
 

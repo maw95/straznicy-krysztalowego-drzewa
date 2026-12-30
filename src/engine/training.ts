@@ -425,7 +425,7 @@ const OSADA: Training = {
     {
       id: 'koszary',
       title: 'Budowa koszar',
-      text: 'Twój bohater stoi w stolicy. Kliknij „Wejdź do osady” po prawej, potem Radę Osady (budynek pośrodku). W drzewku budynków wybierz Koszary i kliknij „Zbuduj” (3 zł).',
+      text: 'Twój bohater stoi w stolicy. Kliknij po prawej kafel osady (obrazek z jej nazwą), potem Radę Osady (budynek pośrodku). W drzewku budynków wybierz Koszary i kliknij „Zbuduj” (3 zł).',
       allow: (a) => a.type.startsWith('kingdom'),
       hint: (s) => (capital(s) ? { type: 'kingdomBuild', settlementId: capital(s)!.id, building: 'barracks' } : null),
       done: (s) => (capital(s)?.buildings.barracks ?? 1) >= 1 || s.phase === 'over',
@@ -510,7 +510,7 @@ const KSIESTWO: Training = {
     {
       id: 'targ',
       title: 'Targ',
-      text: 'Kliknij „Wejdź do osady”, potem Radę Osady (budynek pośrodku). W drzewku budynków wybierz Targ i kliknij „Zbuduj”: tym razem cena to złoto i drewno (3 zł i 2 drewna).',
+      text: 'Kliknij kafel osady, potem Radę Osady (budynek pośrodku). W drzewku budynków wybierz Targ i kliknij „Zbuduj”: tym razem cena to złoto i drewno (3 zł i 2 drewna).',
       allow: (a) => a.type === 'kingdomBuild' && a.building === 'market',
       hint: (s) => (capital(s) ? { type: 'kingdomBuild', settlementId: capital(s)!.id, building: 'market' } : null),
       done: (s) => built(s, 'market') || s.phase === 'over',
@@ -589,7 +589,7 @@ const KROLESTWO: Training = {
     {
       id: 'targ',
       title: 'Targ',
-      text: 'Dowódcę najmuje się w karczmie, a karczmę stawia się po targu. Kliknij „Wejdź do osady”, potem Radę Osady, wybierz Targ i kliknij „Zbuduj” (3 zł i 2 drewna).',
+      text: 'Dowódcę najmuje się w karczmie, a karczmę stawia się po targu. Kliknij kafel osady, potem Radę Osady, wybierz Targ i kliknij „Zbuduj” (3 zł i 2 drewna).',
       allow: (a) => a.type === 'kingdomBuild' && a.building === 'market',
       hint: (s) => (capital(s) ? { type: 'kingdomBuild', settlementId: capital(s)!.id, building: 'market' } : null),
       done: (s) => built(s, 'market') || built(s, 'tavern') || s.phase === 'over',
@@ -669,7 +669,7 @@ const IMPERIUM: Training = {
     {
       id: 'siedlisko',
       title: 'Siedlisko: wybór jednostki',
-      text: 'Na tym poziomie koszary stoją w stolicy od początku. Kliknij „Wejdź do osady”, potem koszary. Na poziomie 2 są dwie jednostki do wyboru, ale zbudujesz siedlisko tylko jednej: druga będzie wykluczona do końca gry. Porównaj je (prawy klik na karcie) i przy wybranej kliknij przycisk z nazwą jej siedliska (2 zł i 1 drewno).',
+      text: 'Na tym poziomie koszary stoją w stolicy od początku. Kliknij kafel osady, potem koszary. Na poziomie 2 są dwie jednostki do wyboru, ale zbudujesz siedlisko tylko jednej: druga będzie wykluczona do końca gry. Porównaj je (prawy klik na karcie) i przy wybranej kliknij przycisk z nazwą jej siedliska (2 zł i 1 drewno).',
       allow: (a) => a.type === 'kingdomDwelling',
       hint: (s) => {
         const r = recruitsOf(s, 'dawn').find((x) => x.tier === 2);

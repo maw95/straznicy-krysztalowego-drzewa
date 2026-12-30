@@ -1056,6 +1056,18 @@ export const resourceIncomeOf = (state: GameState, f: TeamId): Resources => {
 /** Recruiting, healing and trading are for the land's own faction: a captured foreign settlement gives income, the market and the hospital only. */
 export const mayRecruit = (s: Settlement, f: TeamId) => s.land === f && s.owner === f;
 
+/** What a settlement calls for: a building its owner can pay for now, a unit waiting in its barracks that the owner can pay for and does not have yet. */
+export function settlementCalls(state: GameState, s: Settlement, f: TeamId): { build: boolean; recruit: boolean } {
+  const build = buildingsFor(state, f).some((b) => {
+    if (b === 'barracks' && s.land !== f) return false;
+    const price = buildCost(state, s, b);
+    return price !== null && !buildBlock(s, b) && canPay(state, f, price);
+  });
+  const recruit = mayRecruit(s, f) && s.buildings.barracks >= 1 && recruitsOf(state, f).some((r) =>
+    (r.tier < 4 || s.buildings.barracks >= 2) && dwellingReady(state, f, r) && !hasUnit(state, f, r.id) && canPay(state, f, { gold: r.cost, ...(r.dust ? { dust: r.dust } : {}) }));
+  return { build, recruit };
+}
+
 export function kingdomAction(state: GameState, action: Action): void {
   const k = state.kingdom;
   if (!k) throw new Error('To nie jest poziom Osada.');

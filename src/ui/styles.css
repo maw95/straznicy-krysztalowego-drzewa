@@ -405,7 +405,7 @@ html[data-faction='tides'] .prim:not(.r):not(.b) { background-image: url('/asset
   .fullscreen-btn { right: 60px; }
   .zoom-btn { width: 44px; height: 44px; }
   .btn-bar { min-height: 44px; }
-  .settlement-row { min-height: 44px !important; }
+  .settlement-find { width: 40px; height: 40px; padding: 4px; }
   .backpack-btn { min-width: 44px; min-height: 44px; }
 }
 .map-scroll { touch-action: pan-x pan-y; }
@@ -1468,14 +1468,25 @@ img[src*='_walls']:not(.settlement-pic) { object-fit: cover !important; border-r
 @keyframes book-frames-out { 0% { background-position: 100% 0; } 8.333% { background-position: 90.9091% 0; } 16.667% { background-position: 81.8182% 0; } 25% { background-position: 72.7273% 0; } 33.333% { background-position: 63.6364% 0; } 41.667% { background-position: 54.5455% 0; } 50% { background-position: 45.4545% 0; } 58.333% { background-position: 36.3636% 0; } 66.667% { background-position: 27.2727% 0; } 75% { background-position: 18.1818% 0; } 83.333% { background-position: 9.0909% 0; } 91.667% { background-position: 0% 0; } 100% { background-position: 0% 0; } }
 @media (prefers-reduced-motion: reduce) { .book-art, .book-page, .book-mana, .book-empty, .spellbook .pager, .spellbook .close-seal { animation: none !important; } }
 
-/* The list of own settlements in the side panel of the map: no panel behind it, a thumbnail and the name per row. */
-.settlement-list { display: flex; flex-direction: column; gap: 4px; color: #F6EBD0; text-shadow: 0 1px 3px #000, 0 0 6px rgba(0, 0, 0, 0.6); }
-.settlement-rows { display: flex; flex-direction: column; gap: 2px; }
-.settlement-row { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 2px 6px; background: transparent; border: 0; border-radius: 8px; color: inherit; font: inherit; font-size: 17px; text-align: left; text-shadow: inherit; cursor: pointer; }
-.settlement-row:hover, .settlement-row:focus-visible { background: rgba(255, 255, 255, 0.1); }
-.settlement-row.flash { outline: 2px solid #F3D27A; }
-.settlement-row img { flex: none; filter: drop-shadow(0 1px 2px #000); }
-.settlement-garrison { display: inline-flex; align-items: center; gap: 3px; margin-left: auto; font-size: 14px; color: #F3D27A; }
+/* The own settlements in the side panel of the map: a picture of the town with its crest, name and badges; the whole picture opens it. */
+.settlement-list { display: flex; flex-direction: column; gap: 6px; color: #F6EBD0; text-shadow: 0 1px 3px #000, 0 0 6px rgba(0, 0, 0, 0.6); }
+.settlement-rows { display: flex; flex-direction: column; gap: 6px; }
+.settlement-tile { position: relative; height: 78px; border-radius: 8px; border: 1px solid #A97B2E; background: #1E1204 center 40% / cover no-repeat; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.6), 0 2px 5px rgba(0, 0, 0, 0.5); overflow: hidden; }
+.settlement-tile::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(14, 8, 2, 0.88), rgba(14, 8, 2, 0.35) 42%, transparent 70%); }
+.settlement-tile:hover, .settlement-tile:focus-within { border-color: #F3D27A; filter: brightness(1.1); }
+.settlement-tile.here { border-color: #F3D27A; }
+.settlement-tile.flash { outline: 2px solid #F3D27A; }
+.settlement-open { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 7px; padding: 4px 8px; background: none; border: 0; color: inherit; font: inherit; font-size: 18px; font-weight: 700; text-align: left; text-shadow: inherit; cursor: pointer; }
+.settlement-crest { flex: none; width: 28px; height: 30px; object-fit: contain; filter: drop-shadow(0 1px 2px #000); }
+.settlement-name { padding-bottom: 2px; }
+.settlement-badges { position: absolute; right: 6px; bottom: 5px; display: flex; align-items: center; gap: 5px; pointer-events: none; }
+.settlement-badges > * { pointer-events: auto; }
+.settlement-badges i { display: grid; width: 34px; height: 34px; padding: 3px; border-radius: 50%; border: 1px solid #E0B25C; background: rgba(20, 12, 4, 0.78); box-shadow: 0 0 6px rgba(255, 214, 110, 0.75); }
+.settlement-badges i img { width: 100%; height: 100%; object-fit: contain; }
+.settlement-find { position: absolute; top: 4px; right: 5px; width: 28px; height: 28px; padding: 0; border: 0; background: none; opacity: 0.8; cursor: pointer; filter: drop-shadow(0 1px 2px #000); }
+.settlement-find:hover, .settlement-find:focus-visible { opacity: 1; }
+.settlement-find img { width: 100%; height: 100%; object-fit: contain; }
+.settlement-garrison { display: inline-flex; align-items: center; gap: 3px; font-size: 15px; color: #F3D27A; }
 /* Main-menu cards on a low phone: a smaller medal and tighter text, so the 2x2 grid fits better. */
 @media (max-height: 560px) and (max-width: 1100px) {
   .home-big { gap: 10px; }
