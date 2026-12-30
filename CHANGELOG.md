@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Król Burzy przy trafieniu rozwiewa się w kłęby chmur i zaraz zbiera z powrotem; nie widać już stóp ani płaszcza.
 - Na szerokim ekranie krajobraz areny ciągnie się dalej po bokach, u góry i u dołu: las z ruinami, rzeki lawy, step, kopalnia. Zniknęły lustrzane odbicia obrazu wokół planszy.
 - Bies po śmierci kładzie głowę na ziemi i zachowuje róg.
 - Pasek osady na laptopie nie ucina już podpowiedzi w połowie zdania, gdy obok stoi bohater z pełnym garnizonem.
