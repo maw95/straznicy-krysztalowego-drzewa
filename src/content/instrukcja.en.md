@@ -224,7 +224,7 @@ The target has a "front": the direction of its last move or attack (one standing
 The battle lasts until all units of one side have fallen or the battle's round limit passes. **Survivors regain full Health**, fallen supports drop out of the game, and a fallen hero is restored only by the Elixir of Rebirth. After the last blow the death animation is still visible, then the result window.
 
 ## Guardians, neutrals and bosses
-@words: guardian, cyclops, griffin, hydra, neutrals, crumbler, burrower, rock eagle, harpy, pincer, swamp crawler, stone golem, storm king, kraken, boss, encounters, lair
+@words: guardian, cyclops, griffin, hydra, neutrals, crumbler, burrower, rock eagle, harpy, pincer, swamp crawler, stone golem, storm king, kraken, boss, encounters, lair, basilisk, drowner, drowned maid, kikimora, bies, leshy, rarog, lava snail, light eater, lava
 
 The crystals are watched by **guardians**: the Cyclops, the Griffin and the Hydra. Stepping onto their tile (the Covenant only) starts a fight; the winner takes the crystal, and the guardian leaves a treasure.
 
@@ -235,7 +235,17 @@ From the level Run on, the map also has **groups of neutrals**, rewarding experi
 
 **Supports of the free factions:** half of these groups (the defenders of neutral settlements too) are not neutrals but supports of a faction nobody plays in this game (one of the ten playable ones). A group is always of one faction, about as strong as neutrals of the same rank, and gives the same reward. The faction's legend may lead only the strongest group. The computer controls these guards; they use their abilities, without the faction's mechanic. The arena follows the land of the tile the fight is on.
 
-**Weak neutrals:** Crumbler, Burrower, Rock Eagle, Harpy, Pincer, Swamp Crawler. **Bosses** (two hexes): Stone Golem, Storm King, Kraken (with tentacles). All their abilities are described by the cards in the "Units" tab. The neutrals are controlled by the computer.
+**Weak neutrals:** Crumbler, Burrower, Rock Eagle, Harpy, Pincer, Swamp Crawler, Drowner, Drowned Maid, Kikimora, Rarog. **Guardians met only in these groups** (two hexes): Basilisk, Bies. **Bosses** (two hexes): Stone Golem, Storm King, Kraken (with tentacles), Leshy, Lava Snail, Light Eater. Every group has one motif: stone, air, water, forest, fire or wild light. All their abilities are described by the cards in the "Units" tab. The neutrals are controlled by the computer.
+
+What to watch out for:
+- **Basilisk:** whoever strikes it in melee from the front will not move in its next activation. Come at it from the side or from behind, or shoot.
+- **Drowner and Drowned Maid** move your units: he drags the one he hits onto his own tile, she lures the nearest one 1 tile closer every activation. Units that cannot be moved are safe from both.
+- **Leshy:** in every second round a tree grows beside the nearest enemy and stands to the end of the battle (4 at most). Next to a tree or another obstacle the Leshy has armour, so fight him in the open.
+- **Bies:** only a run in a straight line counts. Stand so that he has to turn.
+- **Kikimora:** a hit takes Attack from your next blow and adds it to hers.
+- **Rarog:** only its first blow at each enemy is stronger.
+- **Lava Snail:** the tiles it leaves burn for 2 rounds and hurt everyone who steps on them or begins an activation there.
+- **Light Eater:** it grows with every spell of yours and every "once per battle" ability (3 times at most). Cast only when it pays.
 
 ## Treasures and the Elixir of Rebirth
 @words: treasure, treasures, cards, elixir, elixir of rebirth, deck, inventory, shared treasures, guardians' horn

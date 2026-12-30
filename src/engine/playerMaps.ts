@@ -2,7 +2,7 @@
 // runs the same checks on a map a room's owner sends, so nothing here trusts its input. The map's text format is described in customMaps.ts.
 
 import { BASE_MARKS, basesOf, cellKey, PLAYER_MAP_ID, THING_OF, thingsOf, type CellProps, type CustomMap, type MapThing, type SideStart } from './customMaps';
-import { FACTION_HEROES, GUARDIANS, ITEMS, NEUTRAL_BOSSES, NEUTRAL_WEAK, type FactionId, type ItemKind, type MapSize, type TeamId } from './data';
+import { FACTION_HEROES, GUARDIANS, ITEMS, NEUTRAL_BOSSES, NEUTRAL_WEAK, WILD_BOSSES, WILD_GUARDIANS, type FactionId, type ItemKind, type MapSize, type TeamId } from './data';
 import { ECONOMY } from './economy';
 import { FACTION_PACKS, PLAYABLE_IDS } from './factions';
 import { createGame } from './game';
@@ -58,7 +58,7 @@ export function thingUsed(kind: MapThing, { tier, objective }: MapPlan): boolean
 
 /** The units a group of guards may be made of: the neutral ones, then the supports of every faction. */
 export const MAP_GUARDS: ReadonlyArray<{ faction: FactionId | null; units: string[] }> = [
-  { faction: null, units: [...NEUTRAL_WEAK, ...GUARDIANS, ...NEUTRAL_BOSSES] },
+  { faction: null, units: [...NEUTRAL_WEAK, ...GUARDIANS, ...WILD_GUARDIANS, ...NEUTRAL_BOSSES, ...WILD_BOSSES] },
   ...PLAYABLE_IDS.map((f) => { const p = FACTION_PACKS[f]; return { faction: f, units: [...p.supports, ...p.tierUnits.flatMap((u, i) => [u, p.altUnits[i]]), p.legend] }; }),
 ];
 const GUARD_IDS = new Set(MAP_GUARDS.flatMap((g) => g.units));

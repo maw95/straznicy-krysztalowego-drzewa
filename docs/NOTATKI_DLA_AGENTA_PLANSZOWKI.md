@@ -982,3 +982,8 @@ Autor: wybrane jednostki, które wyglądały na duże, a zajmowały 1 heks, są 
 
 - **Zasada:** strona, której zostały tylko ukryte jednostki, odsłania je od razu, ale zakopana Królowa dopiero na koniec swojej pierwszej aktywacji (`status.lurked`, `checkBattleEnd`). Gdy sojusznicy zginą później, już po jej turze, wychodzi od razu.
 - **Dlaczego:** wcześniej samotną Królową gra odkrywała zaraz po rozstawieniu, więc jej zdolność nic nie dawała. Jenot Szpieg bez zmian.
+
+## 42. Dziewięciu dzikich neutralnych i trzy nowe motywy (30.12.2026, jednostki wybrał autor 24.12, tylko wersja cyfrowa)
+- Nowi: Bazyliszek, Utopiec, Topielica, Leszy, Bies, Kikimora, Raróg, Lawowy Ślimak, Światłożerca; motywy las, ogień i dzikie światło. Liczby, zdolności i pomiary: `docs/ZASADY_CYFROWE.md`, „Dzicy neutralni”.
+- Zdolność, która powtarzała jednostkę frakcji, dostała własny wariant (Bazyliszek, Bies, Raróg); autor ocenia je w formularzu.
+- Cel „Boss” nadal losuje tylko Kamiennego Golema, Króla Burzy i Krakena.

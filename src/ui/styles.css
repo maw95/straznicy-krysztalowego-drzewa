@@ -1086,6 +1086,8 @@ button.skill-card:hover, button.skill-card:focus-visible { transform: translateY
 /* The field a Storm King leaves behind: lightning flickering over a bluish hex */
 .charged-field { animation: field-glow 1.6s ease-in-out infinite; }
 .fx-field { width: 92px; height: 92px; margin: -46px 0 0 -46px; z-index: 1; background-image: url('/assets/efekty/pole_burzy.webp'); background-size: 2400% 100%; animation: fx-field 2s steps(24, jump-none) infinite; }
+/* The lava behind the Lava Snail: a thing, not light. */
+.fx-field.lava { width: 84px; height: 84px; margin: -42px 0 0 -42px; background-image: url('/assets/efekty/pole_lawa.webp'); background-size: 1600% 100%; animation: fx-field 2.6s steps(16, jump-none) infinite; mix-blend-mode: normal; }
 @keyframes fx-field { from { background-position: 0 0; } to { background-position: 100% 0; } }
 @keyframes field-glow { 0%, 100% { opacity: 0.85; } 50% { opacity: 1; } }
 

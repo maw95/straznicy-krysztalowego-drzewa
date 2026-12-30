@@ -15,11 +15,13 @@ import { pushWithCollision, previewPush, pushedThisRound, taunter, canBeMoved, r
 import { FACTION_MECHANICS, hasSpark, mechanicLevel, SPARK_NAMES } from './empire';
 import { autoTrapCells, bestBlastTrap, damCell, enemyTrapAt, layDeployTraps, layTrap, leapOnlyCells, mayLayTrap, ravenEye, towerFire, trapSlots, trapsOf, triggerTraps, unveil, wildLeapReady } from './battleFree';
 import { bestSporeCell, claimCells, flies, groupMates, metamorphose, myceliumAtStart, myceliumHeal, myceliumLevel, myceliumOnDeath, myceliumPoisons, onOwnMycelium, puffballBurst, sporeArea, sporeCells, swarmPoison } from './battleSwarm';
+import { amongTrees, dragUnder, feedOnLight, growForest, leaveLava, lure, snatch, stoneGaze } from './battleWild';
 import { ebbPartner, ebbTargets, shedStatuses, swapCells, tidePull, tideWave } from './battleTides';
 import { ambushCells, buriesAtDeploy, dispelMirage, fadeMiragesOf, landPassenger, makeMirage, mirageMakeCells, neighboursOf, portalCells, purgeMirages, realUnits, rearrangeDue, setUpMirages, shownStatus, shuffleMirageTurns, steppedUp, swapPlaces, throwTargets, wake, wyrmRises } from './battleSands';
 export * from './battleFree';
 export * from './battleSwarm';
 export * from './battleTides';
+export * from './battleWild';
 export * from './battleSands';
 
 const OBSTACLE_SETS = new WeakMap<HexKey[], Set<HexKey>>();
@@ -487,6 +489,12 @@ const packNearby = (state: GameState, att: BattleUnit, target: BattleUnit) =>
 /** Kamienny Golem: its rune core is bare once it has lost half its Życie. */
 export const coreExposed = (u: BattleUnit) => abilityOf(u) === 'runeGolem' && u.hp * 2 <= u.maxHp;
 
+/** Stratowanie: whether the unit's move in this activation went in one straight line (for a move only considered, not made, it counts as straight). */
+const ranStraight = (state: GameState, u: BattleUnit): boolean => {
+  const act = state.battle?.activation;
+  return act?.unitId !== u.id || !act.moved || act.straight === true;
+};
+
 /** Expected damage of a plain attack, before the defender's reactions. */
 export function attackDamage(state: GameState, att: BattleUnit, target: BattleUnit, useAbility: boolean, movedDistance: number): number {
   let dmg = unitAttackBase(att) + att.status.nextAttackBonus - att.status.cursedNext - (att.status.blinded ?? 0);
@@ -518,6 +526,8 @@ export function attackDamage(state: GameState, att: BattleUnit, target: BattleUn
     if (useAbility && ab === 'nightAmbush') dmg += ABILITY.nightAmbushBonus * scaleOf(state);
     if (ab === 'dive' && movedDistance >= ABILITY.diveMinMove) dmg += ABILITY.diveBonus * scaleOf(state);
     if (ab === 'backstab' && fromBehind(state, att, target)) dmg += ABILITY.backstabBonus * scaleOf(state);
+    if (ab === 'trample' && ranStraight(state, att)) dmg += Math.min(ABILITY.trampleMax, Math.max(0, movedDistance - 1) * ABILITY.trampleStep) * scaleOf(state);
+    if (ab === 'firstFlame' && !target.status.flamedBy?.includes(att.id)) dmg += ABILITY.firstFlameBonus * scaleOf(state);
     if (ab === 'headlong' && fromFront(state, att, target)) dmg += ABILITY.headlongBonus * scaleOf(state);
     if (ab === 'packHunt' && packNearby(state, att, target)) dmg += abilityNum(att, 'packHuntBonus') * scaleOf(state);
     if (ab === 'momentum' && movedDistance >= ABILITY.momentumMinMove) dmg += ABILITY.momentumBonus * scaleOf(state);
@@ -537,7 +547,7 @@ export function attackDamage(state: GameState, att: BattleUnit, target: BattleUn
 /** Abilities that are switched on for a single attack. */
 export const ATTACK_ABILITIES: AbilityId[] = ['entanglingRoots', 'fireBreath', 'curse', 'nightAmbush', 'poisonClaw', 'inferno', 'ancestralHorns', 'dimLight', 'spectralCharge', 'graveBreath', 'stunBlow', 'ramBlow', 'frostSlow', 'frostGrip', 'iceBlow', 'stinkBomb', 'hypnosis', 'daggerThrow', 'sleepSpores', 'harpoon', 'inkCloud', 'whirl'];
 /** Guardian abilities work on every attack, with no once-per-battle limit. */
-export const UNLIMITED_ABILITIES: AbilityId[] = ['duckFury', 'huntDive', 'boulder', 'nestLeap', 'manyHeads', 'stoneSkin', 'thiefClaw', 'regrowth', 'shardBurst', 'burrow', 'dive', 'backstab', 'grab', 'bogRegrowth', 'runeGolem', 'stormKing', 'tentacles', 'quills', 'headlong', 'packHunt', 'bloodRage', 'headbutt', 'mountainLeap', 'momentum', 'unmoved', 'pierce', 'hippoStrike', 'drumBeat', 'ram', 'armorPierce', 'dread', 'hollow', 'manaReap', 'bulwark', 'standShot', 'bronzeQuills', 'giantBane', 'cannonFire', 'crystalArrow', 'thickFur', 'frostArmor', 'hailStones', 'coldLight', 'blizzardTrail', 'pickpocket', 'branchShot', 'veiled', 'woundFury', 'riposte', 'towerShot', 'wildLeap', 'sandAmbush', 'jackalWatch', 'venomImmune', 'coverShot', 'awakening', 'gateWard', 'wyrmBurrow', 'decoy', 'lastCut', 'chitinWall', 'puffball', 'anthill', 'metamorphosis', 'homeGround', 'airHunt', 'coil', 'slimeTrail', 'tuskShove', 'pincers', 'livingReef'];
+export const UNLIMITED_ABILITIES: AbilityId[] = ['stoneGaze', 'dragUnder', 'lure', 'growForest', 'trample', 'snatch', 'firstFlame', 'lavaTrail', 'lightFeast', 'duckFury', 'huntDive', 'boulder', 'nestLeap', 'manyHeads', 'stoneSkin', 'thiefClaw', 'regrowth', 'shardBurst', 'burrow', 'dive', 'backstab', 'grab', 'bogRegrowth', 'runeGolem', 'stormKing', 'tentacles', 'quills', 'headlong', 'packHunt', 'bloodRage', 'headbutt', 'mountainLeap', 'momentum', 'unmoved', 'pierce', 'hippoStrike', 'drumBeat', 'ram', 'armorPierce', 'dread', 'hollow', 'manaReap', 'bulwark', 'standShot', 'bronzeQuills', 'giantBane', 'cannonFire', 'crystalArrow', 'thickFur', 'frostArmor', 'hailStones', 'coldLight', 'blizzardTrail', 'pickpocket', 'branchShot', 'veiled', 'woundFury', 'riposte', 'towerShot', 'wildLeap', 'sandAmbush', 'jackalWatch', 'venomImmune', 'coverShot', 'awakening', 'gateWard', 'wyrmBurrow', 'decoy', 'lastCut', 'chitinWall', 'puffball', 'anthill', 'metamorphosis', 'homeGround', 'airHunt', 'coil', 'slimeTrail', 'tuskShove', 'pincers', 'livingReef'];
 
 /** Whether the attacker may hit a second adjacent enemy with this attack (Paszcze Otchłani). */
 export function canHitTwo(state: GameState, u: BattleUnit): boolean {
@@ -909,6 +919,16 @@ function beginActivation(state: GameState, unitId: string, moveOnly: boolean) {
     u.hp += healed;
     log(state, 'ability', `${unitName(u)} odzyskuje ${healed} Ż (Odrastające Głowy).`);
     (b.heals ??= []).push({ unitId: u.id, amount: healed });
+  }
+  // Lawowy Ślad: whoever begins its activation on lava is burnt.
+  if (b.fields?.some((f) => f.kind === 'lava' && f.until >= b.round && cellsOf(u).includes(f.cell)) && abilityOf(u) !== 'lavaTrail') {
+    dealDamage(state, u, ABILITY.lavaDamage * scaleOf(state), 'Lawa');
+    if (!u.alive) return endActivation(state);
+  }
+  if (abilityOf(u) === 'growForest' && abilityActive(state)) growForest(state, u);
+  if (abilityOf(u) === 'lure' && abilityActive(state)) {
+    lure(state, u);
+    if (checkBattleEnd(state)) return;
   }
   if (abilityOf(u) === 'bogRegrowth' && abilityActive(state) && u.hp < u.maxHp) {
     const healed = Math.min(ABILITY.bogRegrowthHeal * hpScaleOf(state), u.maxHp - u.hp);
@@ -1363,6 +1383,9 @@ export function predictDamage(
   // Chitynowa Ściana, Śluzowy Szlak: the Goliat's chitin and the snail's shell take a bit off every blow that lands.
   if (armour && dmg > 0 && abilityActive(state) && abilityOf(victim) === 'chitinWall') dmg = Math.max(1, dmg - ABILITY.chitinArmor * scaleOf(state));
   if (armour && dmg > 0 && abilityActive(state) && abilityOf(victim) === 'slimeTrail') dmg = Math.max(1, dmg - ABILITY.snailArmor * scaleOf(state));
+  // Lawowy Ślad, Rosnący Las: the snail's shell, and the Leszy's bark while he stands next to an obstacle.
+  if (armour && dmg > 0 && abilityActive(state) && abilityOf(victim) === 'lavaTrail') dmg = Math.max(1, dmg - ABILITY.lavaArmor * scaleOf(state));
+  if (armour && dmg > 0 && abilityActive(state) && abilityOf(victim) === 'growForest' && amongTrees(state, victim)) dmg = Math.max(1, dmg - ABILITY.forestArmor * scaleOf(state));
   // Szczypce: the Homar's shell; Żywa Rafa: a Rafowy Golem next to the victim shields it (several golems do not add up).
   if (armour && dmg > 0 && abilityActive(state) && abilityOf(victim) === 'pincers') dmg = Math.max(1, dmg - ABILITY.pincerArmor * scaleOf(state));
   if (armour && dmg > 0 && abilityActive(state) && livingUnits(b, victim.side).some((x) => x.id !== victim.id && x.pos && !x.status.mirage && abilityOf(x) === 'livingReef' && unitsAdjacent(x, victim))) dmg = Math.max(1, dmg - ABILITY.reefArmor * scaleOf(state));
@@ -1458,6 +1481,10 @@ function resolveAttack(state: GameState, att: BattleUnit, target: BattleUnit, us
   if (abilityOf(victim) === 'riposte' && abilityActive(state) && victim.alive && att.alive && UNITS[att.defId].attackType === 'melee' && unitsAdjacent(att, victim)) dealDamage(state, att, ABILITY.riposteDamage * scaleOf(state), `Riposta (${unitName(victim)})`);
   // Mroźna Zbroja: whoever hits the Rycerz Lodowej Zbroi in melee gets frost.
   if (abilityOf(victim) === 'frostArmor' && abilityActive(state) && p.damage > 0 && att.alive && UNITS[att.defId].attackType === 'melee' && unitsAdjacent(att, victim)) applyFrost(state, victim.side, att);
+  // Kamienne Spojrzenie: whoever strikes the Bazyliszek in melee from the front is held in its next activation.
+  if (abilityOf(victim) === 'stoneGaze' && abilityActive(state) && p.damage > 0 && victim.alive && att.alive && UNITS[att.defId].attackType === 'melee' && unitsAdjacent(att, victim) && fromFront(state, att, victim)) stoneGaze(state, victim, att);
+  // Pierwszy Płomień: the first blow at this enemy is spent.
+  if (abilityOf(att) === 'firstFlame' && abilityActive(state) && victim.alive && p.damage > 0) victim.status.flamedBy = [...(victim.status.flamedBy ?? []), att.id];
   // Wyładowanie: whoever strikes the Król Burzy from close by is shocked.
   if (abilityOf(victim) === 'stormKing' && abilityActive(state) && att.alive && unitsAdjacent(att, victim)) dealDamage(state, att, ABILITY.dischargeDamage * scaleOf(state), 'Wyładowanie');
   // Kolce: whoever hits a Jeżozwierz in melee is pricked.
@@ -1516,6 +1543,16 @@ function uncoveredUnderTail(state: GameState, u: BattleUnit, to: HexKey, open: (
   for (const x of hidden) x.alive = true;
   if (!fits) return false;
   bumpInto(state, u, hidden.reduce((best, x) => (unitDistance(u, x) < unitDistance(u, best) ? x : best)));
+  return true;
+}
+
+/** Whether every step of the path goes the same way. */
+export function inOneLine(path: readonly HexKey[]): boolean {
+  const step = (i: number) => {
+    const [a, c] = [parseKey(path[i - 1]), parseKey(path[i])];
+    return `${c.q - a.q},${c.r - a.r}`;
+  };
+  for (let i = 2; i < path.length; i++) if (step(i) !== step(1)) return false;
   return true;
 }
 
@@ -1585,10 +1622,15 @@ export function battleMove(state: GameState, to: HexKey, tail?: HexKey) {
       log(state, 'ability', `${unitName(u)} wpada na ślad zamieci: −${ABILITY.trailSlow} S w następnej aktywacji.`);
     }
   }
+  // Stratowanie: the run counts only when its cells lie in one line.
+  if (abilityOf(u) === 'trample' && u.pos) act.straight = inOneLine(movePath(state, u, to));
+  // Lawowy Ślad: the cells the snail leaves (its old ones and those on its way) burn.
+  const lava = abilityOf(u) === 'lavaTrail' && abilityActive(state) && !b.duel ? [...cellsOf(u), ...movePath(state, u, to)] : null;
   // Śluzowy Szlak: the snail leaves mycelium on the cells it walks through.
   const trail = abilityOf(u) === 'slimeTrail' && abilityActive(state) && !b.duel ? movePath(state, u, to) : null;
   placeUnit(state, u, to, tail);
   if (trail) claimCells(state, u.side, [...trail, ...cellsOf(u)]);
+  if (lava) leaveLava(state, u, lava);
   if (from) u.facing = { q: parseKey(to).q - from.q, r: parseKey(to).r - from.r };
   act.moved = true;
   act.acted = true;
@@ -1715,9 +1757,12 @@ export function battleAttack(state: GameState, targetId: string, useAbility: boo
     if (u.abilityExtra) u.abilityExtra = false;
     else u.abilityUsed = true;
     log(state, 'ability', `${unitName(u)} używa zdolności: ${UNITS[u.defId].abilityName}${u.abilityExtra ? ' (zostaje jeszcze jeden Oddech)' : ''}.`);
+    feedOnLight(state, u);
   }
   log(state, 'battle', `${unitName(u)} atakuje: ${targets.map(unitName).join(', ')}.`);
   if (u.pos && target.pos) u.facing = { q: parseKey(target.pos).q - parseKey(u.pos).q, r: parseKey(target.pos).r - parseKey(u.pos).r };
+  /** The targets this attack has wounded. */
+  const hurt = new Set<string>();
   for (const t of targets) {
     if (!t.alive || !u.alive) continue;
     const before = t.hp;
@@ -1730,6 +1775,7 @@ export function battleAttack(state: GameState, targetId: string, useAbility: boo
       const other = Object.values(b.units).find((x) => x.alive && x.side !== u.side && x.id !== t.id && !targets.includes(x) && cellsOf(x).some((c) => tCells.some((k) => adjacent(k, c))));
       if (other) dealDamage(state, other, u.gear.cleave, `Fala Ostrza (${unitName(u)})`);
     }
+    if (t.hp < before) hurt.add(t.id);
     // Experimental artifacts: the Sztylet Żmii poisons with every hit, the Młot Gromu stuns with the first one.
     if (u.gear?.poisonHit && u.alive && t.alive && t.hp < before && !resistsPoison(state, t)) t.status.poisoned = Math.max(t.status.poisoned ?? 0, ABILITY.poisonTicks);
     if (u.gear?.stunFirst && u.alive && t.hp < before) {
@@ -1911,6 +1957,8 @@ export function battleAttack(state: GameState, targetId: string, useAbility: boo
     // Dzikie Stado: the blows that push (Byczy Łeb, Taran, Rogi Przodków, and the Kamień Tętentu after a run).
     if (t.alive && u.alive && !b.duel && abilityActive(state)) herdsBlow(state, u, t, canUse, act.movedDistance);
   }
+  // Topiel: the Utopiec steps back and drags the one he hit after him.
+  if (ab === 'dragUnder' && abilityActive(state) && u.alive && target.alive && hurt.has(target.id)) dragUnder(state, u, target);
   // Trzęsienie: the Golem with its rune core bare shakes everything around it after each attack.
   if (ab === 'runeGolem' && abilityActive(state) && u.alive && coreExposed(u)) {
     log(state, 'ability', `${unitName(u)}: Trzęsienie.`);
@@ -1918,6 +1966,8 @@ export function battleAttack(state: GameState, targetId: string, useAbility: boo
   }
   u.status.nextAttackBonus = 0;
   u.status.cursedNext = 0;
+  // Podkradanie: what the Kikimora takes serves her next attack, not this one.
+  if (ab === 'snatch' && abilityActive(state) && u.alive && target.alive && hurt.has(target.id)) snatch(state, u, target);
   if (u.gear?.firstStrike) delete u.gear.firstStrike;
   // Grzybnia (second level of the Serce Grzybni): the cells a unit of the Swarm attacked from become mycelium.
   if (u.alive && u.pos && !b.duel && myceliumLevel(state, u.side) >= FACTION_MECHANICS.myceliumAttackLevel) claimCells(state, u.side, cellsOf(u));
@@ -2045,7 +2095,8 @@ export function stepOnFields(state: GameState, u: BattleUnit) {
   triggerTraps(state, u);
   if (!b.fields?.length || !u.alive) return;
   const here = cellsOf(u);
-  if (b.fields.some((f) => f.until >= b.round && here.includes(f.cell))) dealDamage(state, u, ABILITY.chargedFieldDamage * scaleOf(state), 'Pole Naładowane');
+  const field = b.fields.find((f) => f.until >= b.round && here.includes(f.cell) && (f.kind !== 'lava' || abilityOf(u) !== 'lavaTrail'));
+  if (field) dealDamage(state, u, (field.kind === 'lava' ? ABILITY.lavaDamage : ABILITY.chargedFieldDamage) * scaleOf(state), field.kind === 'lava' ? 'Lawa' : 'Pole Naładowane');
 }
 
 
@@ -2370,6 +2421,7 @@ export function battleAbility(state: GameState, targetId?: string, cell?: HexKey
   }
   u.abilityUsed = true;
   log(state, 'ability', `${unitName(u)} używa zdolności: ${UNITS[u.defId].abilityName}.`);
+  feedOnLight(state, u);
   // Skorupa ends the turtle's activation; a unit that fell on a trap of the enemy by the Wiedźma's swap loses the rest of its turn.
   if ((ab === 'shellUp' || !u.alive) && b.activation?.unitId === u.id) endActivation(state);
 }

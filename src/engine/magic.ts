@@ -3,7 +3,7 @@
 // Spells are the same for both factions; the sage commanders are the better casters. Design: docs/ZASADY_CYFROWE.md ("Poziom 5", "Magia").
 
 import { UNITS, type TeamId } from './data';
-import { battleFx, cellsOf, checkBattleEnd, dealDamage, endActivation, hpScaleOf, livingUnits, resistsStatus, scaleOf, unitAttackBase, unitDistance } from './battle';
+import { battleFx, cellsOf, checkBattleEnd, dealDamage, endActivation, feedOnLight, hpScaleOf, livingUnits, resistsStatus, scaleOf, unitAttackBase, unitDistance } from './battle';
 import { distance, parseKey, type HexKey } from './hex';
 import { levelOf } from './growth';
 import { log } from './log';
@@ -302,6 +302,7 @@ export function battleSpell(state: GameState, spell: SpellId, targetId?: string,
   (b.spells ??= []).push({ spell, casterId: hero.id, targetId: picked.id });
   battleFx(state, spellFx(spell), picked.pos);
   const caster = b.units[hero.id];
+  feedOnLight(state, caster);
   // Experimental artifacts (Strój Łowcy Czarów and the like): every hostile spell angers the wearer; a spell aimed at it may be weakened, stopped or turned back.
   for (const u of livingUnits(b)) if (u.side !== caster.side && u.gear?.spellRage) u.status.battleAttackBonus += u.gear.spellRage;
   let target = picked;

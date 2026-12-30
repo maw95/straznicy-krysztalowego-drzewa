@@ -141,5 +141,16 @@ Zatrzymanie: `systemctl --user stop skd-kolejka skd-comfy`.
 **Nowy ruch bez żadnej pozy (29.12.2026, 0 CU).** `lokalne.py free plan.json` robi film ruszający od postawy, prowadzony samym opisem; `take <folder> <ziarno> <klatka zamachu> <klatka ciosu>` bierze z niego pozy i drogę do ciosu, a powrót powstaje osobno. Postać i skala są wtedy na pewno te same, co w postawie. Nową postawę (`SKD_UNITS`) składa się w kopii folderu i wkłada do gry, gdy gotowe są wszystkie jej ruchy.
 **Karta jest jedna:** przed startem sprawdź `systemctl --user list-units 'skd*'`; dwa zadania naraz wyczerpują RAM i stoją w miejscu.
 
+## Nowa jednostka bez Scenario: obrazy, ruch i dźwięk na komputerze autora (30.12.2026)
+Tak powstało dziewięć dzikich jednostek neutralnych (Bazyliszek, Utopiec, Topielica, Leszy, Bies, Kikimora, Raróg, Lawowy Ślimak, Światłożerca), za 0 CU.
+
+1. **Obrazy:** `scripts/animacje/grafiki.py <plan.json> --seeds 1,2,3` (FLUX.2 klein 4B, Apache 2.0, z naszymi LoRA `styl`, `portrety`, `ikony`), w tej samej usłudze skd-comfy co klipy. Kilka–kilkanaście sekund na obraz. Najpierw karta, potem postać z boku na gładkim niebieskim tle.
+2. **Obraz wzorcowy (`refs`)** trzyma wygląd: z karty robi się postać na pole walki, a z postaci pozę leżącą, zamach i cios. Bez wzorca każdy obraz pokazuje inną istotę. Gdy poza nie chce się zmienić, pomaga drugi wzorzec z samą pozą albo opis bez wzorca. Dwuznaczne słowa model rozumie dosłownie („ring of dew” = pierścionek).
+3. **Wycięcie:** `scripts/animacje/wytnij.py` (tło jako gładkie pole, więc działa też dla fioletowych i niebieskich postaci: `--violet`).
+4. **Założenie jednostki:** wpis w `SPRITES` (`src/ui/sprites.ts`), plan z obrazami i opisami ruchu, `scripts/animacje/nowa_jednostka.py start plan.json` (tworzy folder w grze i zamawia atak w trzech ruchach, trafienie, chód albo lot i śmierć), `lokalne.py queue`, obejrzenie klipów, `nowa_jednostka.py pack plan.json`.
+5. **Dźwięki:** MOSS-SoundEffect v2.0 (OpenMOSS, Apache 2.0, wolno użyć w płatnej grze), `scripts/assets/dzwieki_lokalne.py`, potem `scripts/assets/unit_sounds.py`. Osobne środowisko w `~/lokalne-wideo/dzwieki` (ok. 11 GB). Stable Audio odrzucone: wymaga konta, przyjęcia warunków i rejestracji przy użyciu komercyjnym.
+
+**Kolejność:** obrazy wszystkie naraz, potem klipy, potem dźwięki. Przełączenie między modelem obrazów i wideo trwa kilka minut, a dźwięki potrzebują wolnej karty (ok. 8 GB).
+
 ## Ogień smoków (29.12.2026)
 Osobna animacja z wideo zamiast rysunku w kodzie (uwaga autora): `public/assets/efekty/ogien_smoka.webp`, składa ją `scripts/animacje/ogien.py` z dwóch klipów Wan 2.2 na czarnym tle (zapłon i wygasanie oraz ciągły strumień; w `opis.json` pole `raw: true` wysyła sam opis, bez zdań o postaci). Kod (`src/ui/dragonFire.ts`) rozciąga ją od paszczy do celu, dodaje blask na ziemi i iskry. Miejsce paszczy: `FIRE_MOUTH` w `SpriteLayer.tsx`. Ogień namalowany w starych klipach usuwa `scripts/animacje/bez_ognia.py`; nowy klip smoka generuj z otwartą paszczą **bez** ognia.

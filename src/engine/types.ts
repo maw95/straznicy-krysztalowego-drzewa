@@ -548,6 +548,12 @@ export interface UnitStatus {
   auraSpeed?: number;
   /** Królestwo Umarłych: immune to poison, curses, slows and roots (the Spark, or a unit that is hollow). */
   immune?: true;
+  /** Rosnący Las: how many trees the Leszy has grown in this battle. */
+  treesGrown?: number;
+  /** Pierwszy Płomień: the Raróg that has already struck this unit (its later blows are plain). */
+  flamedBy?: string[];
+  /** Uczta Światła: how many times the Światłożerca has fed in this battle. */
+  lightFed?: number;
   /** Kości Wracają: the unit fell and stands up at the end of the round. */
   reassemble?: true;
   /** The unit has already risen in this battle (the Wieczna Warta, a call, the bones): a Resurrection treasure does not raise it again. */
@@ -730,6 +736,8 @@ export interface Activation {
   firstSpell?: SpellId;
   /** Siege: the unit was already hurt by the moat in this activation (it is hurt once, on entering or at the end of its turn). */
   moat?: boolean;
+  /** Stratowanie: the move of this activation went in one straight line. */
+  straight?: boolean;
   /** Szalony Skok: the unit has leaped in this activation (its blow is harder). */
   leaped?: true;
   /** Widmowa Szarża: the Rider has passed through units in this activation (his blow is the charge). */
@@ -810,7 +818,7 @@ export interface BattleState {
   /** Level 4: the settlement's defences (moat, walls, gate, towers). */
   siege?: SiegeState;
   /** Króla Burzy's charged fields (digital ruleset): a unit that steps on `cell` takes damage while `round` <= `until`. */
-  fields?: Array<{ cell: HexKey; until: number }>;
+  fields?: Array<{ cell: HexKey; until: number; /** The Lawowy Ślimak's lava (missing: a field of the Król Burzy). */ kind?: 'lava' }>;
   /** Arena only: 'draft' (treasures) comes between choosing the supports and deploying. */
   stage: 'gear' | 'spells' | 'select' | 'draft' | 'deploy' | 'fight' | 'over';
   /** Factions still to place their units (attacker first); neutral guardians stay where put. */

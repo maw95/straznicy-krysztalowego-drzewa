@@ -7,7 +7,7 @@ import { encounterUnits } from '../src/engine/encounters';
 import { Rng } from '../src/engine/rng';
 import { neighborKeys } from '../src/engine/hex';
 import { ARTIFACT_BY_ID } from '../src/engine/sites';
-import { UNITS, type Side } from '../src/engine/data';
+import { ENCOUNTER_MOTIFS, GUARDIANS, NEUTRAL_BOSSES, UNITS, WILD_BOSSES, WILD_GUARDIANS, type Side } from '../src/engine/data';
 import type { GameState } from '../src/engine/types';
 import { applyActionInPlace } from '../src/engine/game';
 import { activation, battleFixture, playOut, setup } from './helpers/engine';
@@ -135,7 +135,7 @@ describe('neutral encounters: abilities', () => {
     const units = encounterUnits(2, 'water', new Rng(1));
     expect(units[0]).toBe('kraken');
     expect(units.filter((u) => u === 'tentacle')).toHaveLength(2);
-    expect(units.filter((u) => ['pincer', 'bogCrawler'].includes(u))).toHaveLength(2);
+    expect(units.filter((u) => (ENCOUNTER_MOTIFS.water.weak as readonly string[]).includes(u))).toHaveLength(2);
     expect(encounterUnits(2, 'air', new Rng(1))).toHaveLength(3);
   });
 
@@ -197,8 +197,8 @@ describe('neutral encounters on the map', () => {
       if (c.tier === 0) expect(c.encounter!.length).toBeGreaterThanOrEqual(2);
       // A group of a free faction (tests/guards.test.ts) has no neutral leader.
       if (UNITS[c.encounter![0]].side !== 'neutral') continue;
-      if (c.tier === 1) expect(['cyclops', 'griffin', 'hydra']).toContain(c.encounter![0]);
-      if (c.tier === 2) expect(['stoneGolem', 'stormKing', 'kraken']).toContain(c.encounter![0]);
+      if (c.tier === 1) expect([...GUARDIANS, ...WILD_GUARDIANS]).toContain(c.encounter![0]);
+      if (c.tier === 2) expect([...NEUTRAL_BOSSES, ...WILD_BOSSES]).toContain(c.encounter![0]);
     }
   });
 

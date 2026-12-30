@@ -269,6 +269,7 @@ export function ArenaBoard(p: Props) {
     const lying = (b.ground ?? []).filter((g) => g.cell === k);
     const trap = lying.find((g) => g.kind === 'trap');
     if (trap || (b.stage === 'deploy' && deploy.traps.includes(k))) return !trap || trap.owner === (b.stage === 'deploy' ? deploySide : active?.side) ? 'Twoje sidła: wróg ich nie widzi, dopóki nie zadziałają' : 'Odsłonięte sidła wroga';
+    if ((b.fields ?? []).some((f) => f.cell === k && f.kind === 'lava')) return `Lawa: rani o ${ABILITY.lavaDamage * scaleOf(state)} każdego, kto na nią wejdzie albo zacznie na niej aktywację`;
     if ((b.fields ?? []).some((f) => f.cell === k)) return `Pole Naładowane: rani o ${ABILITY.chargedFieldDamage * scaleOf(state)} każdego, kto na nie wejdzie`;
     return lying.some((g) => g.kind === 'claimed') ? 'Grzybnia Roju: jednostki Roju są na niej silniejsze' : undefined;
   };
@@ -314,7 +315,9 @@ export function ArenaBoard(p: Props) {
             ))}
           {/* Fortyfikacja (Kolos Kuźni): the cells of wall put up in the battle. */}
           {wide && (b.raised ?? []).map((k) => {
-            const art = !(b.ice ?? []).some((i) => i.cell === k) && Object.values(b.units).some((u) => u.defId === 'clanColossus') ? 'clanwall' : 'wall';
+            const has = (id: string) => Object.values(b.units).some((u) => u.defId === id);
+            // Rosnący Las: the Leszy's trees; the Kolos' wall; the wall of ice and any other.
+            const art = (b.ice ?? []).some((i) => i.cell === k) ? 'wall' : has('leshy') ? 'crookedbirch' : has('clanColossus') ? 'clanwall' : 'wall';
             return <img key={`raised${k}`} data-raised-wall={k} src={asset(`arena/cyfrowa/${art}.webp`)} alt="" style={{ position: 'absolute', maxWidth: 'none', pointerEvents: 'none', ...obstacleStyle(art, [cellCenter(k)]) }} />;
           })}
           <svg width={CANVAS_W} height={CANVAS_H} style={{ position: 'absolute', left: 0, top: 0 }}>
@@ -383,9 +386,9 @@ export function ArenaBoard(p: Props) {
             {(b.fields ?? []).map((f) => {
               // Pole Naładowane (Król Burzy): a bluish glow under the lightning sheet (the .fx-field layer below), not a plain yellow hex.
               return (
-                <g key={`cf${f.cell}`} className="charged-field" pointerEvents="none">
-                  <polygon points={hexPoints(f.cell, 3)} fill="rgba(70,130,255,0.26)" stroke="#9EE4FF" strokeWidth="2.5" />
-                  <polygon points={hexPoints(f.cell, 9)} fill="rgba(190,230,255,0.16)" stroke="none" />
+                <g key={`cf${f.cell}`} className="charged-field" data-field={f.kind ?? 'storm'} pointerEvents="none">
+                  <polygon points={hexPoints(f.cell, 3)} fill={f.kind === 'lava' ? 'rgba(255,90,20,0.3)' : 'rgba(70,130,255,0.26)'} stroke={f.kind === 'lava' ? '#FF9A3C' : '#9EE4FF'} strokeWidth="2.5" />
+                  <polygon points={hexPoints(f.cell, 9)} fill={f.kind === 'lava' ? 'rgba(255,190,90,0.16)' : 'rgba(190,230,255,0.16)'} stroke="none" />
                 </g>
               );
             })}
@@ -572,7 +575,7 @@ export function ArenaBoard(p: Props) {
           })}
           {(b.fields ?? []).map((f) => {
             const c = cellCenter(f.cell);
-            return <span key={`fx${f.cell}`} className="fx-sheet fx-field" style={{ left: c.x, top: c.y }} />;
+            return <span key={`fx${f.cell}`} className={`fx-sheet fx-field ${f.kind ?? ''}`} style={{ left: c.x, top: c.y }} />;
           })}
           {bursts.map((e) => {
             const { x, y } = cellPos(e.pos);

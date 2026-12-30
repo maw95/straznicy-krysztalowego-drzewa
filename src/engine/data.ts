@@ -174,7 +174,17 @@ export type AbilityId =
   | 'wingBeat' // Uderzenie Skrzydeł (Albatros, free action, once): every adjacent enemy is pushed 1 away
   | 'livingReef' // Żywa Rafa (Rafowy Golem, passive): the allies next to it have armour 1; it cannot be pushed
   | 'ebbTide' // Odpływ (Morska Wiedźma, free action, once): two units (of any side) within range swap places
-  | 'deepWhirl'; // Wir Głębin (Lewiatan, free action, once): every enemy within a radius is pulled 2 towards it
+  | 'deepWhirl' // Wir Głębin (Lewiatan, free action, once): every enemy within a radius is pulled 2 towards it
+  // Wild neutrals (backlog 122; battleWild.ts), all passive.
+  | 'stoneGaze' // Kamienne Spojrzenie (Bazyliszek): whoever strikes it from the front in melee does not move in its next activation
+  | 'dragUnder' // Topiel (Utopiec): after a hit he steps back and drags the one he hit onto his cell
+  | 'lure' // Zew Topieli (Topielica): at the start of her activation the nearest enemy takes a step towards her
+  | 'growForest' // Rosnący Las (Leszy): every second round a tree grows beside the nearest enemy; armour next to an obstacle
+  | 'trample' // Stratowanie (Bies): the longer his run in a straight line, the harder the blow
+  | 'snatch' // Podkradanie (Kikimora): a hit moves some Atak from the enemy's next attack to hers
+  | 'firstFlame' // Pierwszy Płomień (Raróg): the first blow at each enemy hits harder
+  | 'lavaTrail' // Lawowy Ślad (Lawowy Ślimak): the cells it leaves burn; armour
+  | 'lightFeast'; // Uczta Światła (Światłożerca): every spell and once-a-battle ability of its enemies makes it grow
 
 export interface UnitDef {
   id: string;
@@ -253,6 +263,27 @@ export const ABILITY = {
   chargedFieldRounds: 2,
   chargedFieldDamage: 1,
   dischargeDamage: 1,
+  /** Zew Topieli: how far the Topielica's voice reaches. */
+  lureRange: 4,
+  /** Rosnący Las: a tree in every which round, how many at most, and the Leszy's armour next to an obstacle (small scale). */
+  forestEvery: 2,
+  forestMax: 4,
+  forestArmor: 1,
+  /** Stratowanie: the bonus for every cell of a straight run after the first, and its limit (small scale). */
+  trampleStep: 1,
+  trampleMax: 3,
+  /** Podkradanie: the Atak taken by a hit (small scale). */
+  snatchAttack: 1,
+  /** Pierwszy Płomień: the bonus of the first blow at each enemy (small scale). */
+  firstFlameBonus: 1,
+  /** Lawowy Ślad: how many rounds the lava burns (this one and the next), its damage and the snail's armour (small scale). */
+  lavaRounds: 2,
+  lavaDamage: 1,
+  lavaArmor: 1,
+  /** Uczta Światła: the Atak (small scale) and the Życie (hp scale) of one feast, and how many times in a battle. */
+  feastAttack: 1,
+  feastHeal: 3,
+  feastMax: 3,
   /** Kolce: damage dealt to whoever hits the Jeżozwierz in melee (small scale). */
   quillsDamage: 1,
   /** Strzał i Galop: how far the Centaur may fall back after its shot. */
@@ -632,6 +663,16 @@ export const UNITS: Record<string, UnitDef> = Object.fromEntries(
     u({ id: 'stormKing', name: 'Król Burzy', side: 'neutral', kind: 'neutral', size: 2, hp: 30, attack: 3, speed: 4, movement: 'walk', attackType: 'ranged', ability: 'stormKing', abilityName: 'Burza', abilityText: `Zamiast ruchu teleportuje się do ${ABILITY.stormTeleportRange} pól. Pole, które opuścił, przez ${ABILITY.chargedFieldRounds} rundy rani o ${ABILITY.chargedFieldDamage} każdego, kto na nie wejdzie. Kto uderzy go z bliska, dostaje ${ABILITY.dischargeDamage} obrażenie.` }),
     u({ id: 'kraken', name: 'Kraken', side: 'neutral', kind: 'neutral', size: 2, hp: 30, attack: 1, speed: 0, movement: 'walk', attackType: 'ranged', ability: 'tentacles', abilityName: 'Macki', abilityText: 'Dopóki żyje choć jedna macka, głowa jest nietykalna. Głowa strzela strugą wody w dowolnego wroga w zasięgu wzroku.' }),
     u({ id: 'tentacle', name: 'Macka Krakena', side: 'neutral', kind: 'neutral', hp: 6, attack: 2, speed: 0, movement: 'walk', attackType: 'melee', ability: 'none', abilityName: 'Macka', abilityText: 'Bije sąsiadów, nie rusza się.' }),
+    // Wild neutrals (backlog 122): a second guardian of the mountains, two of the water, and the motifs of the forest, the fire and the wild light.
+    u({ id: 'basilisk', name: 'Bazyliszek', side: 'neutral', kind: 'neutral', size: 2, hp: 21, attack: 3, speed: 3, movement: 'walk', attackType: 'melee', ability: 'stoneGaze', abilityName: 'Kamienne Spojrzenie', abilityText: 'Kto uderzy go wręcz od przodu, nie ruszy się w swojej następnej aktywacji.' }),
+    u({ id: 'drowner', name: 'Utopiec', side: 'neutral', kind: 'neutral', hp: 10, attack: 2, speed: 3, movement: 'walk', attackType: 'melee', ability: 'dragUnder', abilityName: 'Topiel', abilityText: 'Po trafieniu cofa się o 1 pole i wciąga trafionego na pole, na którym stał (nie jednostki dwupolowe).' }),
+    u({ id: 'drownedMaid', name: 'Topielica', side: 'neutral', kind: 'neutral', hp: 9, attack: 2, speed: 3, movement: 'walk', attackType: 'melee', ability: 'lure', abilityName: 'Zew Topieli', abilityText: `Na początku każdej swojej aktywacji zwabia o 1 pole ku sobie najbliższego wroga w zasięgu ${ABILITY.lureRange} pól.` }),
+    u({ id: 'leshy', name: 'Leszy', side: 'neutral', kind: 'neutral', size: 2, hp: 35, attack: 5, speed: 2, movement: 'walk', attackType: 'melee', ability: 'growForest', abilityName: 'Rosnący Las', abilityText: `Co drugą rundę obok najbliższego wroga wyrasta drzewo (przeszkoda, najwyżej ${ABILITY.forestMax}). Obok przeszkody ma pancerz ${ABILITY.forestArmor}.` }),
+    u({ id: 'bies', name: 'Bies', side: 'neutral', kind: 'neutral', size: 2, hp: 20, attack: 3, speed: 5, movement: 'walk', attackType: 'melee', ability: 'trample', abilityName: 'Stratowanie', abilityText: `Po biegu w linii prostej zadaje +${ABILITY.trampleStep} obrażeń za każde pole po pierwszym (najwyżej +${ABILITY.trampleMax}).` }),
+    u({ id: 'kikimora', name: 'Kikimora', side: 'neutral', kind: 'neutral', hp: 8, attack: 2, speed: 4, movement: 'walk', attackType: 'melee', ability: 'snatch', abilityName: 'Podkradanie', abilityText: `Trafienie kradnie ${ABILITY.snatchAttack} A: wróg ma tyle mniej, a ona tyle więcej w następnym ataku. Zabiera też czekającą premię do ataku.` }),
+    u({ id: 'rarog', name: 'Raróg', side: 'neutral', kind: 'neutral', hp: 7, attack: 2, speed: 7, movement: 'fly', attackType: 'melee', ability: 'firstFlame', abilityName: 'Pierwszy Płomień', abilityText: `Pierwszy cios w każdego wroga zadaje +${ABILITY.firstFlameBonus} obrażeń.` }),
+    u({ id: 'lavaSnail', name: 'Lawowy Ślimak', side: 'neutral', kind: 'neutral', size: 2, hp: 35, attack: 4, speed: 2, movement: 'walk', attackType: 'melee', ability: 'lavaTrail', abilityName: 'Lawowy Ślad', abilityText: `Pancerz ${ABILITY.lavaArmor}. Pola, które opuści, płoną przez ${ABILITY.lavaRounds} rundy: ranią o ${ABILITY.lavaDamage} każdego, kto na nie wejdzie albo zacznie na nich aktywację.` }),
+    u({ id: 'lightEater', name: 'Światłożerca', side: 'neutral', kind: 'neutral', size: 2, hp: 34, attack: 3, speed: 4, movement: 'walk', attackType: 'melee', ability: 'lightFeast', abilityName: 'Uczta Światła', abilityText: `Każdy czar wroga i każda jego jednorazowa zdolność karmi go: +${ABILITY.feastAttack} A do końca bitwy i ${ABILITY.feastHeal} Ż (najwyżej ${ABILITY.feastMax} razy).` }),
     u({ id: 'blackDragon', name: 'Czarny Smok', side: 'horde', kind: 'hero', size: 2, hp: 7, attack: 5, speed: 5, movement: 'fly', attackType: 'melee', ability: 'fireBreath', abilityName: 'Ognisty Oddech', abilityText: 'Raz na bitwę: pełny atak w dwóch wrogów stojących w jednej linii.' }),
     u({ id: 'werewolfLord', name: 'Władca Wilkołaków', side: 'horde', kind: 'hero', hp: 8, attack: 5, speed: 7, movement: 'walk', attackType: 'melee', ability: 'bloodCall', abilityName: 'Zew Krwi', abilityText: `+${ABILITY.bloodCallBonus} A do każdego ataku na już rannego wroga.` }),
     u({ id: 'ironFistOgre', name: 'Ogr Żelazna Pięść', side: 'horde', kind: 'hero', size: 2, hp: 10, attack: 4, speed: 5, movement: 'walk', attackType: 'melee', ability: 'hardHead', abilityName: 'Twardogłowy', abilityText: `Raz na bitwę ignoruje do ${ABILITY.hardHeadIgnore} obrażeń z jednego trafienia.` }),
@@ -871,19 +912,27 @@ export const FACTION_SUPPORTS: Record<FactionId, string[]> = byPack((p) => p.sup
 
 export const GUARDIANS = ['cyclops', 'griffin', 'hydra'];
 /** Weak neutral units of the digital encounters, two per motif (stone, air, water). */
-export const NEUTRAL_WEAK = ['shardling', 'burrower', 'skyEagle', 'harpy', 'pincer', 'bogCrawler'];
+export const NEUTRAL_WEAK = ['shardling', 'burrower', 'skyEagle', 'harpy', 'pincer', 'bogCrawler', 'drowner', 'drownedMaid', 'kikimora', 'rarog'];
+/** Guardians met only in the encounters of the digital game (never the guardians of the crystals, which are GUARDIANS). */
+export const WILD_GUARDIANS = ['basilisk', 'bies'];
 /** Neutral bosses of the digital encounters, one per motif. */
 export const NEUTRAL_BOSSES = ['stoneGolem', 'stormKing', 'kraken'];
+/** Bosses met only in the encounters: the goal "Boss" does not draw them (its Życie is tuned for the three above). */
+export const WILD_BOSSES = ['leshy', 'lavaSnail', 'lightEater'];
 
 /**
  * Neutral encounters on the adventure map (digital Expedition, hero growth): groups of neutral units guard a hex; the deeper from the bases, the
  * stronger the group and the rarer the reward (docs/ZASADY_CYFROWE.md, "Neutralni"). Each motif has its guardian, two weak units and a boss.
  */
 export const ENCOUNTER_MOTIFS = {
-  stone: { weak: ['shardling', 'burrower'], guardian: 'cyclops', boss: 'stoneGolem' },
-  air: { weak: ['skyEagle', 'harpy'], guardian: 'griffin', boss: 'stormKing' },
-  water: { weak: ['pincer', 'bogCrawler'], guardian: 'hydra', boss: 'kraken' },
-} as const;
+  stone: { weak: ['shardling', 'burrower'], guardian: ['cyclops', 'basilisk'], boss: 'stoneGolem' },
+  air: { weak: ['skyEagle', 'harpy'], guardian: ['griffin'], boss: 'stormKing' },
+  water: { weak: ['pincer', 'bogCrawler', 'drowner', 'drownedMaid'], guardian: ['hydra'], boss: 'kraken' },
+  // Places without a unit of their own yet are filled with those of the older motifs that fit the land.
+  forest: { weak: ['kikimora', 'burrower'], guardian: ['bies'], boss: 'leshy' },
+  fire: { weak: ['rarog', 'burrower'], guardian: ['basilisk'], boss: 'lavaSnail' },
+  light: { weak: ['rarog', 'harpy'], guardian: ['griffin'], boss: 'lightEater' },
+} as const satisfies Record<string, { weak: readonly string[]; guardian: readonly string[]; boss: string }>;
 export type EncounterMotif = keyof typeof ENCOUNTER_MOTIFS;
 /**
  * Groups of a free faction's supports that guard the map instead of neutrals (see encounters.ts). Per tier of the encounter: the tiers of the

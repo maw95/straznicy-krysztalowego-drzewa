@@ -26,7 +26,7 @@ export function encounterUnits(tier: 0 | 1 | 2, motif: EncounterMotif, rng: Rng)
     const group = weak(2 + rng.int(2));
     return group;
   }
-  if (tier === 1) return [m.guardian, ...weak(2)];
+  if (tier === 1) return [rng.pick([...m.guardian]), ...weak(2)];
   // The Kraken stands with its tentacles and, like every boss, with two weak units of its motif (the crab and the bog creature).
   return motif === 'water' ? [m.boss, ...Array.from({ length: ENCOUNTERS.krakenTentacles }, () => 'tentacle'), ...weak(2)] : [m.boss, ...weak(2)];
 }

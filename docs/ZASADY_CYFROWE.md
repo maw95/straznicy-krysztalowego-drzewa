@@ -435,6 +435,23 @@ Cel ma „front”: kierunek ostatniego ruchu albo ataku jednostki (stojąca w m
 
 Życie bossów liczone jest jak `BOSS.hp` (zależy od długości mapy i liczby bohaterów); liczby wyżej to proporcje względem innych jednostek. Wymaga rozstrzygnięcia przy kodzie: czy Trzęsienie rani też pozostałe jednostki neutralne stojące obok Golema (propozycja: tak, „wszystkich wokół”) i czy Wyładowanie działa na strzały (propozycja: nie, tylko na cios z bliska).
 
+### Dzicy neutralni (backlog 122, wdrożeni w nocy 29/30.12.2026)
+Kod: `src/engine/battleWild.ts`, testy: `tests/wildNeutrals.test.ts`. Liczby w skali bazowej. Autor wybrał jednostki i pomysły 24.12; zdolności, które powtarzały jednostki frakcji, dostały własny wariant (kolumna „Dlaczego inaczej”).
+
+| Motyw, rola | Jednostka | Ż | A | S | Zdolność | Dlaczego inaczej niż w pierwszym pomyśle |
+|---|---|---|---|---|---|---|
+| Kamień, strażnik | Bazyliszek (2 pola) | 21 | 3 | 3 | **Kamienne Spojrzenie:** kto uderzy go wręcz od przodu, nie ruszy się w swojej następnej aktywacji. | „Trafiony traci ruch” ma już Szczypiec, Homar i Skolopendra. |
+| Woda, słaby | Utopiec | 10 | 2 | 3 | **Topiel:** po trafieniu cofa się o 1 pole i wciąga trafionego na swoje pole. | Bez zmian w pomyśle; Harpun przyciąga z daleka i raz na bitwę. |
+| Woda, słaby | Topielica | 9 | 2 | 3 | **Zew Topieli:** na początku każdej aktywacji zwabia najbliższego wroga (do 4 pól) o 1 pole. | Bez zmian; Pieśń Syreny działa raz na bitwę, na wskazanego i o 2 pola. |
+| Las, boss | Leszy (2 pola) | 35 | 5 | 2 | **Rosnący Las:** co drugą rundę obok najbliższego wroga wyrasta drzewo (najwyżej 4); obok przeszkody ma pancerz 1. | Dodany pancerz, żeby drzewa coś mu dawały. |
+| Las, strażnik | Bies (2 pola) | 20 | 3 | 5 | **Stratowanie:** po biegu prosto +1 za każde pole po pierwszym (najwyżej +3). | Stała premia po biegu jest już u Stad i Umarłych; tu rośnie z długością i wymaga linii prostej. |
+| Las, słaby | Kikimora | 8 | 2 | 4 | **Podkradanie:** trafienie przenosi 1 A (albo całą czekającą premię) z następnego ataku wroga do jej następnego ataku. | Bez zmian. |
+| Ogień, słaby | Raróg (lata) | 7 | 2 | 7 | **Pierwszy Płomień:** pierwszy cios w każdego wroga +1. | „Raz na bitwę mocniejszy” ma Nietoperz Cienia. |
+| Ogień, boss | Lawowy Ślimak (2 pola) | 35 | 4 | 2 | **Lawowy Ślad:** pancerz 1; opuszczone pola płoną przez 2 rundy (1 obrażenie za wejście albo początek aktywacji). | Bez zmian. |
+| Dzikie światło, boss | Światłożerca (2 pola) | 34 | 3 | 4 | **Uczta Światła:** każdy czar i każda jednorazowa zdolność wroga daje mu +1 A i 3 Ż (najwyżej 3 razy). | Zdolności dodane, bo na niższych poziomach nie ma czarów. |
+
+Puste miejsca motywów zajmują starsze jednostki: las – Podkopnik; ogień – Podkopnik i Bazyliszek; dzikie światło – Raróg, Harpia i Gryf (Kruszyniec i Cyklop robiły te grupy za trudnymi). Siła grup według motywu: `scripts/sim/motywy.ts`; bohater wygrywa z nowymi motywami 33–47% / 27–45% / 37–51% walk (stopnie 1–3), z dawnymi 25–45% / 23–40% / 31–69%. Cel „Boss” losuje nadal tylko dawnych bossów (jego Życie jest strojone osobno). Siła zmierzona `potencjal.ts` na tle dawnych neutralnych: słabi 2,5–3,7 (dawni 2,1–5,6), strażnicy 5,5–6,5 (5,1–11,3), bossowie 10–14 (8,8–19,2).
+
 ### Spotkania i nagrody (propozycja)
 | Skład | Skarb | Gdzie |
 |---|---|---|

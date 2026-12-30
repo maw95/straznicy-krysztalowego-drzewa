@@ -41,7 +41,7 @@ describe('level 6: shards', () => {
   });
 
   it('a hero that steps on a shard carries it', () => {
-    let s = game();
+    let s = game(rules, 4);
     const hex = Object.keys(s.kingdom!.shards!)[0];
     s = walkOnto(s, hex);
     expect(s.heroes.ancientBear.shards).toBe(1);

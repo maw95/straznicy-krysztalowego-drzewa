@@ -175,6 +175,170 @@
       "Jest dobrze",
       "Są uwagi (opisz niżej, która postać i co)"
      ]
+    },
+    {
+     "id": "pociski-wszystkie",
+     "title": "Pociski wszystkich strzelców",
+     "text": "Każdy strzelec ma teraz własny pocisk zrobiony na Twoim komputerze (0 CU): bełt, kamień, kula armatnia, harpun, sopel, kula gradu, flakon, atrament albo magia w kolorze frakcji (12 odmian z rozbłyskiem). Wieżyczka strzela namalowaną strzałą, katapulta rzuca głazem z łyżki. Na filmie: Klany, Król Burzy, Przypływy, Mroźna Północ i Horda.",
+     "media": [
+      {
+       "kind": "video",
+       "src": "/.tmp/przeglad/media/pociski-wszystkie.mp4",
+       "label": "Pociski w walce"
+      }
+     ],
+     "options": [
+      "Dobre",
+      "Do poprawy (opisz które)"
+     ]
+    },
+    {
+     "id": "czary-zywiolow",
+     "title": "Animacje czarów żywiołów",
+     "text": "Każdy bitewny czar żywiołów ma własną animację. Na filmie dziewięć z nich po kolei: Gniew Słońca, Nawałnica, Żar Odrodzenia, Wielka Zmarzlina, Okrzyk Płomienia, Okowy Lodu, Wicher Natarcia, Drżenie Ziemi, Serce Góry. Resztę obejrzysz w grze: panel testowy (Ctrl+Shift+D), scena „księga czarów w bitwie”.",
+     "media": [
+      {
+       "kind": "video",
+       "src": "/.tmp/przeglad/media/czary-zywiolow.mp4",
+       "label": "Dziewięć czarów"
+      }
+     ],
+     "options": [
+      "Dobre",
+      "Do poprawy (opisz które)"
+     ]
+    },
+    {
+     "id": "nowi-neutralni",
+     "title": "Nowi neutralni: wygląd i zdolności",
+     "text": "Dziewięć nowych neutralnych jest w grze: na mapach, z kartami, animacjami, głosami i opisem w Zasadach (PL i EN). Wszystko powstało na Twoim komputerze, 0 CU.\n\n• Bazyliszek – Kamienne Spojrzenie: kto uderzy go wręcz od przodu, nie ruszy się w następnej aktywacji. (Inaczej niż w pomyśle: „trafiony traci ruch” ma już Szczypiec.)\n• Utopiec – Topiel: po trafieniu cofa się o pole i wciąga trafionego na swoje miejsce.\n• Topielica – Zew Topieli: na początku aktywacji zwabia najbliższego wroga o 1 pole.\n• Leszy (boss) – Rosnący Las: co drugą rundę obok wroga wyrasta drzewo; przy przeszkodzie Leszy ma pancerz. (Pancerz dodałem.)\n• Bies – Stratowanie: po biegu prosto +1 obrażeń za każde pole po pierwszym, najwyżej +3. (Stała premia po biegu jest już u Stad.)\n• Kikimora – Podkradanie: trafienie zabiera wrogowi 1 ataku i daje go jej.\n• Raróg – Pierwszy Płomień: pierwszy cios w każdego wroga jest mocniejszy. (Raz na bitwę ma już Nietoperz Cienia.)\n• Lawowy Ślimak (boss) – Lawowy Ślad: pola, które opuści, płoną przez 2 rundy.\n• Światłożerca (boss) – Uczta Światła: każdy czar i każda jednorazowa zdolność wroga leczy go i wzmacnia.",
+     "media": [
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/neutralni-karty.jpg",
+       "label": "Karty"
+      },
+      {
+       "kind": "video",
+       "src": "/.tmp/przeglad/media/neutralni-ruch.mp4",
+       "label": "Atak, trafienie, chód i śmierć"
+      },
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/neutralni-lawa.jpg",
+       "label": "Ślad lawy w walce"
+      },
+      {
+       "kind": "img",
+       "src": "/.tmp/przeglad/media/neutralni-las.jpg",
+       "label": "Leszy i jego drzewo w walce"
+      }
+     ],
+     "options": [
+      "Dobre",
+      "Do poprawy (opisz które)"
+     ]
+    },
+    {
+     "id": "nowi-neutralni-glosy",
+     "title": "Nowi neutralni: głosy z lokalnego modelu dźwięku",
+     "text": "Dźwięki ataku i śmierci zrobił model MOSS-SoundEffect v2.0 na Twoim komputerze (Apache 2.0, 0 CU). Wybrałem je tylko pomiarem długości i głośności, bo ich nie słyszę, więc posłuchaj każdego. Do każdego są jeszcze dwie zapasowe próby.",
+     "media": [
+      {
+       "kind": "audio",
+       "src": "/public/assets/dzwieki/jednostki/basilisk_atak.mp3",
+       "label": "Bazyliszek: atak"
+      },
+      {
+       "kind": "audio",
+       "src": "/public/assets/dzwieki/jednostki/basilisk_smierc.mp3",
+       "label": "Bazyliszek: śmierć"
+      },
+      {
+       "kind": "audio",
+       "src": "/public/assets/dzwieki/jednostki/drowner_atak.mp3",
+       "label": "Utopiec: atak"
+      },
+      {
+       "kind": "audio",
+       "src": "/public/assets/dzwieki/jednostki/drowner_smierc.mp3",
+       "label": "Utopiec: śmierć"
+      },
+      {
+       "kind": "audio",
+       "src": "/public/assets/dzwieki/jednostki/drownedMaid_atak.mp3",
+       "label": "Topielica: atak"
+      },
+      {
+       "kind": "audio",
+       "src": "/public/assets/dzwieki/jednostki/drownedMaid_smierc.mp3",
+       "label": "Topielica: śmierć"
+      },
+      {
+       "kind": "audio",
+       "src": "/public/assets/dzwieki/jednostki/leshy_atak.mp3",
+       "label": "Leszy: atak"
+      },
+      {
+       "kind": "audio",
+       "src": "/public/assets/dzwieki/jednostki/leshy_smierc.mp3",
+       "label": "Leszy: śmierć"
+      },
+      {
+       "kind": "audio",
+       "src": "/public/assets/dzwieki/jednostki/bies_atak.mp3",
+       "label": "Bies: atak"
+      },
+      {
+       "kind": "audio",
+       "src": "/public/assets/dzwieki/jednostki/bies_smierc.mp3",
+       "label": "Bies: śmierć"
+      },
+      {
+       "kind": "audio",
+       "src": "/public/assets/dzwieki/jednostki/kikimora_atak.mp3",
+       "label": "Kikimora: atak"
+      },
+      {
+       "kind": "audio",
+       "src": "/public/assets/dzwieki/jednostki/kikimora_smierc.mp3",
+       "label": "Kikimora: śmierć"
+      },
+      {
+       "kind": "audio",
+       "src": "/public/assets/dzwieki/jednostki/rarog_atak.mp3",
+       "label": "Raróg: atak"
+      },
+      {
+       "kind": "audio",
+       "src": "/public/assets/dzwieki/jednostki/rarog_smierc.mp3",
+       "label": "Raróg: śmierć"
+      },
+      {
+       "kind": "audio",
+       "src": "/public/assets/dzwieki/jednostki/lavaSnail_atak.mp3",
+       "label": "Lawowy Ślimak: atak"
+      },
+      {
+       "kind": "audio",
+       "src": "/public/assets/dzwieki/jednostki/lavaSnail_smierc.mp3",
+       "label": "Lawowy Ślimak: śmierć"
+      },
+      {
+       "kind": "audio",
+       "src": "/public/assets/dzwieki/jednostki/lightEater_atak.mp3",
+       "label": "Światłożerca: atak"
+      },
+      {
+       "kind": "audio",
+       "src": "/public/assets/dzwieki/jednostki/lightEater_smierc.mp3",
+       "label": "Światłożerca: śmierć"
+      }
+     ],
+     "options": [
+      "Dobre",
+      "Do poprawy (opisz które)"
+     ]
     }
    ]
   },

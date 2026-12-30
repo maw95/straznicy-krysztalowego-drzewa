@@ -224,7 +224,7 @@ Cel ma „front”: kierunek ostatniego ruchu albo ataku (stojący w miejscu pat
 Bitwa trwa, aż polegną wszystkie jednostki jednej strony albo minie limit rund bitwy. **Ocalali odzyskują pełne Życie**, polegli pomocnicy odpadają z gry, a poległego bohatera przywraca tylko Eliksir Odrodzenia. Po ostatnim ciosie widać jeszcze animację śmierci, a potem okno wyniku.
 
 ## Strażnicy, neutralni i bossowie
-@słowa: strażnik, cyklop, gryf, hydra, neutralni, kruszyniec, podkopnik, orzeł skalny, harpia, szczypiec, bagienny pełzacz, kamienny golem, król burzy, kraken, boss, spotkania, legowisko
+@słowa: strażnik, cyklop, gryf, hydra, neutralni, kruszyniec, podkopnik, orzeł skalny, harpia, szczypiec, bagienny pełzacz, kamienny golem, król burzy, kraken, boss, spotkania, legowisko, bazyliszek, utopiec, topielica, kikimora, bies, leszy, raróg, lawowy ślimak, światłożerca, lawa
 
 Kryształów pilnują **strażnicy**: Cyklop, Gryf i Hydra. Wejście na ich pole (tylko Przymierze) rozpoczyna walkę; zwycięzca bierze kryształ, a strażnik zostawia skarb.
 
@@ -235,7 +235,17 @@ Od poziomu Wyprawa na mapie stoją też **grupy neutralnych**, nagradzające do�
 
 **Pomocnicy wolnych frakcji:** połowa tych grup (także obrońców neutralnych osad) to nie neutralni, tylko pomocnicy jednej z frakcji, którą w tej partii nikt nie gra (z dziesięciu grywalnych). Grupa jest zawsze z jednej frakcji, mniej więcej tak silna jak neutralni tego samego stopnia, i daje tę samą nagrodę. Legenda frakcji może przewodzić tylko najsilniejszej grupie. Takimi strażnikami steruje komputer; używają swoich zdolności, ale nie mają mechaniki frakcji. Arena zależy od krainy pola, na którym toczy się walka.
 
-**Słabi neutralni:** Kruszyniec, Podkopnik, Orzeł Skalny, Harpia, Szczypiec, Bagienny Pełzacz. **Bossowie** (dwuheksowi): Kamienny Golem, Król Burzy, Kraken (z mackami). Wszystkie ich zdolności opisują karty w zakładce „Jednostki”. Neutralnymi steruje komputer.
+**Słabi neutralni:** Kruszyniec, Podkopnik, Orzeł Skalny, Harpia, Szczypiec, Bagienny Pełzacz, Utopiec, Topielica, Kikimora, Raróg. **Strażnicy tylko w tych grupach** (dwuheksowi): Bazyliszek, Bies. **Bossowie** (dwuheksowi): Kamienny Golem, Król Burzy, Kraken (z mackami), Leszy, Lawowy Ślimak, Światłożerca. Każda grupa ma jeden motyw: kamień, powietrze, woda, las, ogień albo dzikie światło. Wszystkie ich zdolności opisują karty w zakładce „Jednostki”. Neutralnymi steruje komputer.
+
+Na co uważać:
+- **Bazyliszek:** kto uderzy go wręcz od przodu, nie ruszy się w swojej następnej aktywacji. Zachodź go z boku i od tyłu albo strzelaj.
+- **Utopiec i Topielica** przestawiają twoje jednostki: on wciąga trafionego na swoje pole, ona co aktywację zwabia najbliższego o 1 pole. Jednostek, których nie da się przesunąć, to nie dotyczy.
+- **Leszy:** co drugą rundę obok najbliższego wroga wyrasta drzewo, które zostaje do końca bitwy (najwyżej 4). Obok drzewa lub innej przeszkody Leszy ma pancerz, więc walcz z nim na otwartym polu.
+- **Bies:** liczy się tylko bieg w linii prostej. Stań tak, żeby musiał skręcić.
+- **Kikimora:** trafienie zabiera Atak z twojego następnego ciosu i dodaje go do jej ciosu.
+- **Raróg:** mocniejszy jest tylko jego pierwszy cios w każdego wroga.
+- **Lawowy Ślimak:** pola, które opuści, płoną przez 2 rundy i ranią każdego, kto na nie wejdzie albo zacznie na nich aktywację.
+- **Światłożerca:** rośnie od każdego twojego czaru i każdej zdolności „raz na bitwę” (najwyżej 3 razy). Czaruj tylko wtedy, gdy to się opłaca.
 
 ## Skarby i Eliksir Odrodzenia
 @słowa: skarb, skarby, karty, eliksir, eliksir odrodzenia, talia, ekwipunek, wspólne skarby, róg strażników

@@ -53,7 +53,7 @@ const RULES: Array<[string, string[]]> = [
   ]],
   ['Kryształy, strażnicy i neutralni', [
     'Kryształów pilnują strażnicy (Cyklop, Gryf, Hydra). Wejście na ich pole (tylko Przymierze) rozpoczyna walkę; zwycięzca podnosi kryształ, a strażnik zostawia skarb.',
-    'Na mapie wyprawy stoją też grupy neutralnych: słabi (Kruszyniec, Podkopnik, Orzeł Skalny, Harpia, Szczypiec, Bagienny Pełzacz) i bossowie (Kamienny Golem, Król Burzy, Kraken). Im dalej od baz, tym silniejsza grupa i rzadsza nagroda.',
+    'Na mapie wyprawy stoją też grupy neutralnych: słabi (Kruszyniec, Podkopnik, Orzeł Skalny, Harpia, Szczypiec, Bagienny Pełzacz, Utopiec, Topielica, Kikimora, Raróg) i bossowie (Kamienny Golem, Król Burzy, Kraken, Leszy, Lawowy Ślimak, Światłożerca). Im dalej od baz, tym silniejsza grupa i rzadsza nagroda.',
     'Kryształ oddaje się, wchodząc z nim na pole Drzewa. Jeśli stoi tam bohater Hordy, najpierw trzeba go pokonać. Kryształy poległego bohatera zostają na polu bitwy.',
     'Eliksir Odrodzenia wypity na mapie wskrzesza bohatera na wybranym wolnym polu obok pijącego albo przywraca pomocnika.',
   ]],

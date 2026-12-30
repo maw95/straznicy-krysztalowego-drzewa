@@ -30,6 +30,16 @@ MANUAL = {
     # Free Company: the portraits are cut from the art with the boxes of scripts/assets/free_cards.py (CROP); the card takes the same ones
     # (the matcher missed the re-centred portraits of 26.11 and framed the Tower Monitor's leg).
     'foxCaptain': (0.46, 0.21, 0.42),
+    # The wild neutrals (30.12): framed by hand.
+    'basilisk': (0.56, 0.33, 0.62),
+    'bies': (0.64, 0.4, 0.72),
+    'drownedMaid': (0.5, 0.27, 0.52),
+    'drowner': (0.57, 0.3, 0.56),
+    'kikimora': (0.57, 0.34, 0.62),
+    'lavaSnail': (0.55, 0.45, 0.84),
+    'leshy': (0.53, 0.32, 0.62),
+    'lightEater': (0.6, 0.42, 0.76),
+    'rarog': (0.56, 0.42, 0.8),
     'badgerSapper': (0.5, 0.23, 0.44),
     'ravenSeer': (0.47, 0.28, 0.5),
     'otterSmuggler': (0.36, 0.21, 0.42),

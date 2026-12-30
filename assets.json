@@ -16111,6 +16111,90 @@
       "licencja": "FLUX.2 klein 4B: Apache 2.0; własne LoRA wytrenowane na grafikach gry"
     },
     {
+      "id": "karty/dzicy-neutralni-3012",
+      "pliki": [
+        "public/assets/cards/art/basilisk.jpg",
+        "public/assets/cards/portraits/basilisk.jpg",
+        "public/assets/cards/art/bies.jpg",
+        "public/assets/cards/portraits/bies.jpg",
+        "public/assets/cards/art/drownedMaid.jpg",
+        "public/assets/cards/portraits/drownedMaid.jpg",
+        "public/assets/cards/art/drowner.jpg",
+        "public/assets/cards/portraits/drowner.jpg",
+        "public/assets/cards/art/kikimora.jpg",
+        "public/assets/cards/portraits/kikimora.jpg",
+        "public/assets/cards/art/lavaSnail.jpg",
+        "public/assets/cards/portraits/lavaSnail.jpg",
+        "public/assets/cards/art/leshy.jpg",
+        "public/assets/cards/portraits/leshy.jpg",
+        "public/assets/cards/art/lightEater.jpg",
+        "public/assets/cards/portraits/lightEater.jpg",
+        "public/assets/cards/art/rarog.jpg",
+        "public/assets/cards/portraits/rarog.jpg"
+      ],
+      "typ": "grafiki kart i portrety dziewięciu dzikich jednostek neutralnych",
+      "opis": "Z komputera autora, 0 CU; kadry ręczne w scripts/assets/card_crops.py.",
+      "narzedzie": "ComfyUI lokalnie (scripts/animacje/grafiki.py), Pillow",
+      "model": "FLUX.2 klein 4B (Apache 2.0) + własne LoRA wytrenowane na grafikach gry",
+      "prompt": "gleamroot style, <opis postaci i miejsca>",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; własne LoRA"
+    },
+    {
+      "id": "karty/ikony-zdolnosci-3012",
+      "pliki": [
+        "public/assets/cards/abilities/stoneGaze.png",
+        "public/assets/cards/abilities/stoneGaze_inner.png",
+        "public/assets/cards/abilities/dragUnder.png",
+        "public/assets/cards/abilities/dragUnder_inner.png",
+        "public/assets/cards/abilities/lure.png",
+        "public/assets/cards/abilities/lure_inner.png",
+        "public/assets/cards/abilities/growForest.png",
+        "public/assets/cards/abilities/growForest_inner.png",
+        "public/assets/cards/abilities/trample.png",
+        "public/assets/cards/abilities/trample_inner.png",
+        "public/assets/cards/abilities/snatch.png",
+        "public/assets/cards/abilities/snatch_inner.png",
+        "public/assets/cards/abilities/firstFlame.png",
+        "public/assets/cards/abilities/firstFlame_inner.png",
+        "public/assets/cards/abilities/lavaTrail.png",
+        "public/assets/cards/abilities/lavaTrail_inner.png",
+        "public/assets/cards/abilities/lightFeast.png",
+        "public/assets/cards/abilities/lightFeast_inner.png"
+      ],
+      "typ": "ikony zdolności dzikich jednostek neutralnych",
+      "opis": "Obok lekkie kopie .webp (scripts/assets/lekkie_webp.py).",
+      "narzedzie": "ComfyUI lokalnie (scripts/animacje/grafiki.py), scripts/assets/grafiki_lokalne.py",
+      "model": "FLUX.2 klein 4B (Apache 2.0) + własne LoRA wytrenowane na grafikach gry",
+      "prompt": "gleamroot style, <opis znaku>",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; własne LoRA"
+    },
+    {
+      "id": "jednostki/dzicy-neutralni-3012",
+      "pliki": [
+        "public/assets/jednostki/bazyliszek",
+        "public/assets/jednostki/utopiec",
+        "public/assets/jednostki/topielica",
+        "public/assets/jednostki/leszy",
+        "public/assets/jednostki/bies",
+        "public/assets/jednostki/kikimora",
+        "public/assets/jednostki/rarog",
+        "public/assets/jednostki/lawowy_slimak",
+        "public/assets/jednostki/swiatlozerca"
+      ],
+      "typ": "postacie dziewięciu dzikich jednostek neutralnych ze wszystkimi ruchami",
+      "opis": "Postawa, leżący, atak z trzech ruchów, trafienie, chód albo lot, śmierć (scripts/animacje/nowa_jednostka.py).",
+      "narzedzie": "ComfyUI lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (Apache 2.0) + własne LoRA wytrenowane na grafikach gry; ruch: Wan 2.2 I2V A14B (Apache 2.0)",
+      "prompt": "opisy ruchu: docs/POTOK_ANIMACJI.md, „Nowa jednostka bez Scenario”",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "Apache 2.0 (oba modele); własne LoRA"
+    },
+    {
       "id": "efekty/pocisk_belt",
       "pliki": [
         "public/assets/efekty/pocisk_belt.webp"
@@ -16766,6 +16850,20 @@
       "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
     },
     {
+      "id": "efekty/pole_lawa",
+      "pliki": [
+        "public/assets/efekty/pole_lawa.webp"
+      ],
+      "typ": "pole lawy zostawiane przez Lawowego Ślimaka (pętla 16 klatek)",
+      "opis": "Obraz z grafiki.py, z niego klip na czarnym tle; skrypty: efekty_obrazy.py, efekty_ruch.py, efekty_pakuj.py.",
+      "narzedzie": "ai-toolkit i ComfyUI 0.50 lokalnie, Pillow",
+      "model": "FLUX.2 klein 4B (destylowany) + własna LoRA stylu; Wan 2.2 I2V A14B (GGUF Q5_K_M) + LoRA lightx2v 4 kroki",
+      "prompt": "gleamroot style, a flat round puddle of molten lava, seen from above at a low angle, a dark cooled crust with glowing orange cracks, bright yellow molten spots, small flames at the edges, isolated on a plain pure black background, nothing else. gleamroot style | Locked static camera, pure black background. Painted fantasy game effect, sharp details. A round pool of molten lava lies still. The glow in its cracks pulses, flowing slowly, bright bubbles swell and burst, small flames flicker at the rim. The pool itself stays in its place.",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
+    },
+    {
       "id": "efekty/czar_crystalCitadel",
       "pliki": [
         "public/assets/efekty/czar_crystalCitadel.webp"
@@ -16820,6 +16918,37 @@
       "data": "2026-12-30",
       "ai": true,
       "licencja": "FLUX.2 klein 4B: Apache 2.0; Wan 2.2: Apache 2.0"
+    },
+    {
+      "id": "dzwieki/dzicy-neutralni-3012",
+      "pliki": [
+        "public/assets/dzwieki/jednostki/basilisk_atak.mp3",
+        "public/assets/dzwieki/jednostki/basilisk_smierc.mp3",
+        "public/assets/dzwieki/jednostki/drowner_atak.mp3",
+        "public/assets/dzwieki/jednostki/drowner_smierc.mp3",
+        "public/assets/dzwieki/jednostki/drownedMaid_atak.mp3",
+        "public/assets/dzwieki/jednostki/drownedMaid_smierc.mp3",
+        "public/assets/dzwieki/jednostki/leshy_atak.mp3",
+        "public/assets/dzwieki/jednostki/leshy_smierc.mp3",
+        "public/assets/dzwieki/jednostki/bies_atak.mp3",
+        "public/assets/dzwieki/jednostki/bies_smierc.mp3",
+        "public/assets/dzwieki/jednostki/kikimora_atak.mp3",
+        "public/assets/dzwieki/jednostki/kikimora_smierc.mp3",
+        "public/assets/dzwieki/jednostki/rarog_atak.mp3",
+        "public/assets/dzwieki/jednostki/rarog_smierc.mp3",
+        "public/assets/dzwieki/jednostki/lavaSnail_atak.mp3",
+        "public/assets/dzwieki/jednostki/lavaSnail_smierc.mp3",
+        "public/assets/dzwieki/jednostki/lightEater_atak.mp3",
+        "public/assets/dzwieki/jednostki/lightEater_smierc.mp3"
+      ],
+      "typ": "efekty dźwiękowe: atak i śmierć dziewięciu dzikich neutralnych",
+      "opis": "Po trzy próby na dźwięk, wybrane pomiarem (początek, długość, głośność); scripts/assets/dzwieki_lokalne.py, wyrównanie: unit_sounds.py.",
+      "narzedzie": "MOSS-SoundEffect v2.0 lokalnie, ffmpeg",
+      "model": "OpenMOSS-Team/MOSS-SoundEffect-v2.0",
+      "prompt": "opisy: SOUNDS w scripts/assets/dzwieki_lokalne.py",
+      "data": "2026-12-30",
+      "ai": true,
+      "licencja": "Apache 2.0"
     }
   ]
 }

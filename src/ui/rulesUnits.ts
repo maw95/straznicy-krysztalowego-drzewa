@@ -1,4 +1,4 @@
-import { EXTRA_HEROES, FACTION_HEROES, GUARDIANS, NEUTRAL_BOSSES, NEUTRAL_WEAK } from '../engine/data';
+import { EXTRA_HEROES, FACTION_HEROES, GUARDIANS, NEUTRAL_BOSSES, NEUTRAL_WEAK, WILD_BOSSES, WILD_GUARDIANS } from '../engine/data';
 import { FACTION_PACKS, PLAYABLE_IDS } from '../engine/factions';
 import { COMMANDERS } from '../engine/realm';
 
@@ -13,6 +13,6 @@ export function ruleUnitSections(): Array<{ id: string; units: string[] }> {
     const tiers = p.tierUnits.flatMap((u, i) => [u, p.altUnits[i]]);
     return { id: id as string, units: [...FACTION_HEROES[id], EXTRA_HEROES[id], ...Object.values(COMMANDERS[id]), ...p.supports, ...tiers, p.legend] };
   });
-  const neutral = [...NEUTRAL_WEAK, ...GUARDIANS, ...NEUTRAL_BOSSES, 'tentacle'];
+  const neutral = [...NEUTRAL_WEAK, ...GUARDIANS, ...WILD_GUARDIANS, ...NEUTRAL_BOSSES, ...WILD_BOSSES, 'tentacle'];
   return [...factions, { id: 'neutral', units: neutral }];
 }
