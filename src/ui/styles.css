@@ -1316,7 +1316,10 @@ html[data-faction='tides'] .settlement-bar { border-image-source: url('/assets/u
 button.sb-slot.full { cursor: pointer; }
 button.sb-slot:hover:not(:disabled) { border-color: #F3C24A; box-shadow: inset 0 0 8px #000, 0 0 8px rgba(243, 194, 74, 0.8); }
 button.sb-slot:disabled { cursor: default; }
-.sb-info { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px; max-height: 100px; overflow: hidden; }
+.sb-info { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px; max-height: 100px; overflow: hidden; container-type: inline-size; }
+/* A hero and a full garrison leave little room: the general hint goes as a whole rather than cut off (audit of 30.12). */
+@container (max-width: 230px) { .sb-info > .sb-sub { display: none; } }
+@container (max-width: 90px) { .sb-info > * { display: none; } }
 .sb-treasury { flex: none; display: flex; flex-direction: row; align-items: center; gap: 2px; }
 /* Outside the bar (the tree and the barracks pages) the strip lies on the dark foot of the screen. */
 .settlement-foot .sb-treasury, .settlement-actions .sb-treasury { color: #F4E3B8; text-shadow: 0 1px 3px #000; }
