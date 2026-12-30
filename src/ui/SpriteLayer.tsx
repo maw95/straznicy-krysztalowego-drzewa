@@ -32,6 +32,8 @@ export interface SpritePiece {
   snap?: boolean;
   /** A walker's way over the board (feet positions, the first one where it started): it follows it instead of a straight line. */
   path?: Array<{ x: number; y: number }> | null;
+  /** The move to this place was a jump over whatever stood in the way: one high arc, straight from the old place to the new one. */
+  leap?: boolean;
   /** The move to this place was a teleport: it fades out where it stood and fades in here instead of gliding. */
   blink?: boolean;
   /** Key of the rebirth light effect on this unit's hex (BattleState.fx 'odrodzenie'): a new key plays the `odrodzenie` clip once. */
@@ -52,6 +54,10 @@ const GLOW_FRAME_MS = 33;
 const FLY_SPEED = 420;
 /** Walking speed over the board (canvas pixels per second). */
 const WALK_SPEED = 300;
+/** A jump: speed along the ground (canvas pixels per second), its shortest time, and the height of the arc (a share of the distance, between two bounds). */
+const LEAP_SPEED = 430;
+const MIN_LEAP_MS = 620;
+const leapHeight = (length: number) => Math.min(150, Math.max(70, length * 0.4));
 const MIN_GLIDE_MS = 250;
 const HIT_MS = 320;
 /** A recoil drawn in code (SpriteSpec.recoil): a quick lean back from the blow, then a slow return to the standing pose. */
@@ -67,7 +73,7 @@ type Seg =
   | { kind: 'turn'; to: boolean; ms: number }
   | { kind: 'clip'; clip: string; reverse: boolean; ms: number; then?: 'corpse' | 'stand'; /** An attack clip: announces its blow (once) when it gets there. */ impact?: { unit: string; at: number; done: boolean } }
   | { kind: 'blink'; from: { x: number; y: number }; to: { x: number; y: number }; ms: number }
-  | { kind: 'glide'; from: { x: number; y: number }; to: { x: number; y: number }; ms: number; /** Stops of a walker's way (from first to last), when it is not a straight line. */ path?: Array<{ x: number; y: number }>; walk?: boolean; /** Goes under the ground (Czerw Pustyni): only the mound at the end of this clip is seen on the way. */ under?: string };
+  | { kind: 'glide'; from: { x: number; y: number }; to: { x: number; y: number }; ms: number; /** Stops of a walker's way (from first to last), when it is not a straight line. */ path?: Array<{ x: number; y: number }>; walk?: boolean; /** Goes under the ground (Czerw Pustyni): only the mound at the end of this clip is seen on the way. */ under?: string; /** A jump: how high its arc goes. */ arc?: number };
 
 interface Live {
   piece: SpritePiece;
@@ -172,7 +178,11 @@ class Stage {
         const from = { x: l.endX, y: l.endY };
         const to = { x: p.x, y: p.y };
         if (p.blink) l.queue.push({ kind: 'blink', from, to, ms: BLINK_MS });
-        else {
+        else if (p.leap) {
+          const length = Math.hypot(to.x - from.x, to.y - from.y);
+          if (Math.abs(to.x - from.x) > 4) this.faceTo(l, to.x < from.x);
+          l.queue.push({ kind: 'glide', from, to, ms: Math.max(MIN_LEAP_MS, (length / LEAP_SPEED) * 1000), arc: leapHeight(length) });
+        } else {
           const flies = Boolean(set.frames.wzbicie && set.frames.lot);
           const stops = !flies && p.path && p.path.length >= 2 ? [from, ...p.path.slice(1, -1), to] : undefined;
           const length = stops ? stops.slice(1).reduce((m, q, i) => m + Math.hypot(q.x - stops[i].x, q.y - stops[i].y), 0) : Math.hypot(to.x - from.x, to.y - from.y);
@@ -327,12 +337,19 @@ class Stage {
     /** Horizontal scale of a turn in progress: 1 → 0 → -1 (relative to the way it faced before). */
     let turn = 1;
     let turnLift = 0;
+    /** How far through a jump the unit is (0 to 1), and how high it is now. */
+    let jump: number | null = null;
+    let height = 0;
     let turnLean = 0;
     if (seg) {
       const t = Math.min(1, (now - l.segStart) / seg.ms);
       if (seg.kind === 'glide') {
         // A flyer eases in and out; a walker goes at a steady pace along its way, turned the way it goes.
-        const at = seg.walk ? t : easeInOut(t);
+        const at = seg.walk || seg.arc ? t : easeInOut(t);
+        if (seg.arc) {
+          jump = t;
+          height = seg.arc * 4 * t * (1 - t);
+        }
         const pts = seg.path ?? [seg.from, seg.to];
         const lens = pts.slice(1).map((q, i) => Math.hypot(q.x - pts[i].x, q.y - pts[i].y));
         let d = at * lens.reduce((m, v) => m + v, 0);
@@ -367,14 +384,14 @@ class Stage {
         turnLift = swing * 7;
         turnLean = (t < 0.5 ? 1 : -1) * swing * 0.1 * (l.flip ? -1 : 1);
       }
-      const clip = seg.kind === 'glide' ? seg.under ?? set.moveClip ?? '' : seg.kind === 'turn' || seg.kind === 'blink' ? '' : seg.clip;
+      const clip = seg.kind === 'glide' ? seg.under ?? (seg.arc && set.frames.skok ? 'skok' : set.moveClip ?? '') : seg.kind === 'turn' || seg.kind === 'blink' ? '' : seg.clip;
       const n = set.frames[clip];
       const sheet = set.sheets[clip];
       if (n && sheet) {
         // Glide: the loop repeats for as long as it moves (its phase follows the clock, so a walk path does not restart the stride
         // at every turn); a clip plays once (a reversed one backwards).
-        const looped = seg.kind === 'glide' && !seg.under;
-        const pos = seg.kind === 'glide' && seg.under ? n - 1 : looped ? ((now / 1000) * set.fps * (set.spec.speed[clip] ?? 1)) % n : clipPos(set, clip, t);
+        const looped = seg.kind === 'glide' && !seg.under && jump === null;
+        const pos = seg.kind === 'glide' && seg.under ? n - 1 : jump !== null ? jump * (n - 1) : looped ? ((now / 1000) * set.fps * (set.spec.speed[clip] ?? 1)) % n : clipPos(set, clip, t);
         const frame = Math.floor(pos);
         const fade = pos - frame;
         const at = (f: number) => (seg.kind === 'clip' && seg.reverse ? n - 1 - f : f);
@@ -421,7 +438,15 @@ class Stage {
     let lie = l.rest === 'corpse' && !seg ? 1 : 0;
     if (seg?.kind === 'clip' && seg.clip === 'smierc') lie = seg.reverse ? 1 - Math.min(1, (now - l.segStart) / seg.ms) : Math.min(1, (now - l.segStart) / seg.ms);
     const k = 1 + (set.corpse.scale - 1) * lie;
-    ctx.translate(x, gy - turnLift);
+    if (height > 0) {
+      // The shadow stays on the ground under the jumping unit: the higher it is, the smaller and fainter.
+      const far = height / leapHeight(Infinity);
+      ctx.fillStyle = `rgba(20, 12, 4, ${0.4 - 0.2 * far})`;
+      ctx.beginPath();
+      ctx.ellipse(x, gy, bodyPx * (0.42 - 0.14 * far), bodyPx * (0.13 - 0.04 * far), 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.translate(x, gy - turnLift - height);
     ctx.rotate(turnLean - (l.flip ? -1 : 1) * recoil * 0.12);
     ctx.scale((l.flip ? -1 : 1) * turn * k * shrink, k * shrink * (set.spec.stretchY ?? 1));
     ctx.translate(0, (set.corpse.dy * lie) / k);

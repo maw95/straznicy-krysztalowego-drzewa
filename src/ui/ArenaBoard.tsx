@@ -3,7 +3,7 @@
 
 import { ActiveCells, Area, Blocked, BRIGHT, GridLines, type AreaTone } from './arenaGrid';
 import { memo, useEffect, useState, useMemo, useRef } from 'react';
-import { cellsOf, deployHeads, leapOnlyCells, movePath, scaleOf, unitAt, unitDistance, wideCell, WIDE_ROWS } from '../engine/battle';
+import { cellsOf, deployHeads, leapOnlyCells, movePath, movesByLeap, scaleOf, unitAt, unitDistance, wideCell, WIDE_ROWS } from '../engine/battle';
 import { SIEGE } from '../engine/economy';
 import { ABILITY, UNITS } from '../engine/data';
 import type { HexKey } from '../engine/hex';
@@ -211,16 +211,24 @@ export function ArenaBoard(p: Props) {
   // together with the new position).
   const prevState = useRef(state);
   const movePaths = useRef<Record<string, HexKey[]>>({});
+  /** The units whose last move was a jump. */
+  const jumped = useRef(new Set<string>());
   if (prevState.current !== state) {
     const before = prevState.current;
     const next: Record<string, HexKey[]> = {};
+    const leapt = new Set<string>();
     if (before.battle && before.battle !== b) {
       for (const u of Object.values(b.units)) {
         const was = before.battle.units[u.id];
-        if (was?.pos && u.pos && was.pos !== u.pos && was.alive && u.alive) next[u.id] = movePath(before, was, u.pos);
+        if (was?.pos && u.pos && was.pos !== u.pos && was.alive && u.alive) {
+          next[u.id] = movePath(before, was, u.pos);
+          // Only its own move is a jump: a unit pushed or carried there glides.
+          if (before.battle.activation?.unitId === u.id && !before.battle.activation.moved && movesByLeap(before, was, u.pos)) leapt.add(u.id);
+        }
       }
     }
     movePaths.current = next;
+    jumped.current = leapt;
     prevState.current = state;
   }
   const spriteUnits = isDigital(state.rules) ? Object.values(b.units).filter((u) => hasSprites(u.defId) && !u.swappedOut && (u.alive ? u.pos || posOf(u) : u.corpse)) : [];
@@ -263,7 +271,7 @@ export function ArenaBoard(p: Props) {
     const blink = lastJump?.unitId === u.id && lastJump.to === u.pos && lastJump.kind !== 'burrow';
     // The unit whose turn it is (or the one picked while deploying) glows softly round its whole silhouette; the hexes it stands on glow too (ActiveCells).
     const glow = (deploySide ? picked === u.id || (deploy.mirageMode && deploy.mirageChoice.includes(u.id)) : active?.id === u.id && !p.acting) && u.alive ? ACTIVE_FIGURE_RING : null;
-    return [{ key: u.id, defId: spriteIdOf(u), x: a.x, y: a.y, flip, dead: !u.alive, blink, glow, glowUnder: glow && wide && BRIGHT.has(b.arena) ? '#8A4200' : null, attack: p.attackNow && p.attackNow.unitId === u.id ? { key: p.attackNow.key, melee: b.units[p.attackNow.targetId] ? unitDistance(u, b.units[p.attackNow.targetId]) === 1 : false, towardX: cellCenter(b.units[p.attackNow.targetId]?.pos ?? b.units[p.attackNow.targetId]?.corpse ?? fp.head).x, towardY: cellCenter(b.units[p.attackNow.targetId]?.pos ?? b.units[p.attackNow.targetId]?.corpse ?? fp.head).y } : null, hit: hitIds.includes(u.id), snap: b.stage === 'deploy', path, rebirth: u.pos ? fxs.find((e) => e.kind === 'odrodzenie' && e.cell === u.pos)?.key : undefined }];
+    return [{ key: u.id, defId: spriteIdOf(u), x: a.x, y: a.y, flip, dead: !u.alive, blink, leap: jumped.current.has(u.id), glow, glowUnder: glow && wide && BRIGHT.has(b.arena) ? '#8A4200' : null, attack: p.attackNow && p.attackNow.unitId === u.id ? { key: p.attackNow.key, melee: b.units[p.attackNow.targetId] ? unitDistance(u, b.units[p.attackNow.targetId]) === 1 : false, towardX: cellCenter(b.units[p.attackNow.targetId]?.pos ?? b.units[p.attackNow.targetId]?.corpse ?? fp.head).x, towardY: cellCenter(b.units[p.attackNow.targetId]?.pos ?? b.units[p.attackNow.targetId]?.corpse ?? fp.head).y } : null, hit: hitIds.includes(u.id), snap: b.stage === 'deploy', path, rebirth: u.pos ? fxs.find((e) => e.kind === 'odrodzenie' && e.cell === u.pos)?.key : undefined }];
   });
   /** What lies on a cell, in words: a charged field, the Swarm's mycelium, a trap this screen may know of. */
   const groundHint = (k: HexKey): string | undefined => {

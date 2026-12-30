@@ -355,6 +355,16 @@ export function movePath(state: GameState, u: BattleUnit, to: HexKey): HexKey[] 
   return path;
 }
 
+/** Whether the move to `to` is a jump: Szalony Skok to a cell the walk does not reach, or Skok po Turniach over an obstacle or a unit (the screen shows it as an arc). */
+export function movesByLeap(state: GameState, u: BattleUnit, to: HexKey): boolean {
+  if (!u.pos || u.pos === to) return false;
+  if (leapOnlyCells(state, u).has(to)) return true;
+  if (!canLeap(state, u)) return false;
+  const units = occupancy(state.battle!, u);
+  const obstacles = obstacleSet(state.battle!);
+  return movePath(state, u, to).slice(1, -1).some((k) => units.has(k) || obstacles.has(k));
+}
+
 /** Obstacles block a shot; units standing in the way do not, unless `rules.unitsBlockSight` is on. */
 export function hasLineOfSight(state: GameState, from: HexKey, to: HexKey): boolean {
   const b = state.battle!;

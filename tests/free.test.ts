@@ -11,6 +11,7 @@ import {
   enemiesOf,
   layTrap,
   leapOnlyCells,
+  movesByLeap,
   leapRange,
   moveRange,
   slowedRange,
@@ -559,6 +560,10 @@ describe('free actions and the leap', () => {
     const to = only.find((k) => distance(parseKey(k), parseKey(at(s, 'ancientBear').pos!)) === 1)!;
     expect(to).toBeDefined();
     expect(reachableCells(ready, cat).has(to)).toBe(true);
+    // the screen draws this move as a jump, and an ordinary walk as a walk
+    expect(movesByLeap(ready, at(ready, 'wildcatBajka'), to)).toBe(true);
+    const near = [...reachableCells(ready, at(ready, 'wildcatBajka')).keys()].find((k) => k !== at(ready, 'wildcatBajka').pos && !only.includes(k))!;
+    expect(movesByLeap(ready, at(ready, 'wildcatBajka'), near)).toBe(false);
     const done = applyAction(ready, { type: 'battleMove', to });
     expect(at(done, 'wildcatBajka').pos).toBe(to);
     expect(at(done, 'wildcatBajka').status.leapUsed).toBe(true);

@@ -440,10 +440,12 @@ export function BattleView({ state: liveState, canAct: canActNow, onAction: send
   const reachNote = !reach ? null : reach.from === 'walk' ? 'Niebieskie pola: dokąd dojdzie. Czerwone: w co uderzy po dojściu.' : reach.from === 'stand' ? 'Czerwone pola: w co trafi, strzelając z miejsca. Niebieska linia: dokąd dojdzie zamiast strzału.' : 'Wróg stoi tuż obok, więc strzelec atakuje tylko sąsiednie pola (czerwone).';
 
   /** Predicted result of attacking `t` now (shown on hover). */
-  function attackPreview(t: BattleUnit, moved = act?.movedDistance ?? 0): { text: string; lethal: boolean; parts?: string } {
+  function attackPreview(t: BattleUnit, moved = act?.movedDistance ?? 0, leaped = Boolean(act?.leaped)): { text: string; lethal: boolean; parts?: string } {
     if (!active) return { text: '', lethal: false };
     // The engine's own reckoning (reactions in its order), so the preview and the blow always agree.
-    const p = predictDamage(state, active, t, { useAbility: useAbility && attackAbility, movedDistance: moved });
+    // A blow after a jump that is only planned yet: reckoned as if the unit had already jumped (Szalony Skok hits harder).
+    const then = leaped && act && !act.leaped ? { ...state, battle: { ...b, activation: { ...act, leaped: true as const } } } : state;
+    const p = predictDamage(then, active, t, { useAbility: useAbility && attackAbility, movedDistance: moved });
     if (p.shield) return { text: 'Tarcza zablokuje', lethal: false };
     const note = p.bearGuard === 'ally' ? ` (${UNITS[p.victim.defId].name} przyjmie cios)` : p.bearGuard === 'self' ? ' (Opiekun Gaju)' : p.hardHead !== null ? ' (Twardogłowy)' : '';
     const parts = blowParts(unitAttackBase(active), p.base, p.damage);
@@ -634,7 +636,7 @@ export function BattleView({ state: liveState, canAct: canActNow, onAction: send
     // Aiming a spell: the spell's own result, never the active unit's weapon blow.
     if (spellNow) return spellAims.some((t) => t.id === u.id) ? spellPreview(state, spellNow, u) : null;
     // The approach first: a target already next to the unit can still be hit from its far side (a walk, so a charge counts).
-    if (approaching) return attackPreview(u, movePath(state, active!, approaching).length - 1);
+    if (approaching) return attackPreview(u, moves.get(approaching) ?? movePath(state, active!, approaching).length - 1, leapOnlyCells(state, active!).has(approaching));
     if (targets.some((t) => t.id === u.id)) return attackPreview(u);
     return unitCursor(u) === 'cur-blocked' ? { text: 'Przeszkoda zasłania cel', lethal: false } : null;
   };
