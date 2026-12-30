@@ -110,3 +110,7 @@ Dźwięk 1 CU; obraz Flare `medium` 3 CU (z obrazem odniesienia 4–5), `high` 1
 
 ## 6. Decyzje podjęte przez Claude'a (do akceptacji)
 Nowe wpisy z datą i numerem punktu; po akceptacji autora do archiwum.
+- 30.12.2026, **Sroka Złodziejka:** pierwszy cios w bitwie daje 1 zł za każdego wroga (2 zł za bohatera), a okradziony ma −1 A w następnym ataku. Formularz: `sroka`.
+- 30.12.2026, **macki Krakena:** znikły z listy jednostek i z opisu walki, ale w bitwie dalej walczą obok Krakena (zasady i balans bez zmian). Formularz: `macki`.
+- 30.12.2026, **Król Burzy i Lawowy Ślimak:** liczby na kartach są prawdziwe i zostały; Król jest wyraźnie silniejszy dzięki strzałom i teleportacji. Formularz: `krol-slimak`.
+- 30.12.2026, **wygląd:** skrzyżowane deski zamiast „X” w Radzie Osady, znaczniki efektów bez wydrukowanych liczb, poświata jednostki, której jest tura, cyfra poziomu na karcie pomocnika. Formularz: sekcja „Nowe z tej nocy”.

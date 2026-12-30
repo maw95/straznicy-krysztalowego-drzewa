@@ -1,4 +1,9 @@
-# AKTUALNIE (30.12.2026, wieczór): uwagi z formularza (punkt 131) zrobione; niewypchnięte
+# AKTUALNIE (30.12.2026, noc): nocna lista autora zrobiona; niewypchnięte
+- **Zrobione:** porządek w backlogu, decyzje z raportu UI/UX i przegląd animacji w formularzu, opisy Targu i celów, znak wykluczonego siedliska, prawdziwe liczby strażników na mapie, znaczniki efektów, poświata jednostki, której jest tura, zasięg pod Ctrl, nagłówek Umiejętności, poziom na karcie, Sroka Złodziejka.
+- **Czeka na autora:** formularz (`make przeglad`); decyzja o wydaniu. Autor zaczął już odpowiadać: przeczytaj `.tmp/przeglad/odpowiedzi.json`, gdy powie „gotowe”.
+- Nic nie działa w tle.
+
+# WCZEŚNIEJ (30.12.2026, wieczór): uwagi z formularza (punkt 131) zrobione; niewypchnięte
 
 - **W tle nic nie działa.** 0 CU. Planszówka jest gotowa, temat zamknięty.
 - **Czeka na autora:** formularz (`make przeglad`): Szronowy Paź z łukiem i trafienie Króla Burzy, zadania w chatkach, telefon, Steam w styczniu; decyzja o wydaniu.
