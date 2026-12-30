@@ -157,6 +157,11 @@
   .hero-sheet { max-height: calc(100dvh - 10px); padding: 8px 12px; gap: 8px; }
   /* The equipment on the left, the backpack and its buttons on the right. */
   [data-pack-dialog] { width: min(640px, 96vw) !important; }
+  .hero-figure { width: 270px; height: 216px; padding: 8px; }
+  .hero-figure-body { width: 176px; height: 176px; bottom: 8px; }
+  .hero-figure .gear-doll { grid-template-columns: 50px 1fr 50px !important; grid-template-rows: repeat(3, 50px) !important; }
+  .hero-figure .gear-slot, .hero-figure .gear-slot img { width: 50px; height: 50px; }
+  .hero-sheet-facts { flex-basis: 300px; gap: 8px; }
   [data-pack-dialog] .hero-sheet-col { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; align-items: start; }
   [data-pack-dialog] .hero-sheet-col > * { grid-column: 2; }
   [data-pack-dialog] .hero-sheet-col > .lbl:first-child, [data-pack-dialog] .hero-sheet-doll { grid-column: 1; }

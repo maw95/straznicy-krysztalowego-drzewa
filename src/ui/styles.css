@@ -1133,6 +1133,25 @@ button.skill-card:hover, button.skill-card:focus-visible { transform: translateY
 .milestone-icon { position: relative; display: block; width: 44px; height: 44px; }
 .milestone-num { position: absolute; right: -8px; bottom: -4px; min-width: 18px; padding: 0 3px; box-sizing: border-box; border-radius: 9px; background: #1E1204; color: #F3D27A; font-weight: 800; font-size: 14px; line-height: 18px; text-align: center; }
 .milestone-need { color: #6B4A22; font-weight: 700; }
+/* The figure of the hero in its land, between the gear slots. */
+.hero-figure { position: relative; width: 340px; max-width: calc(88 * var(--vw)); height: 290px; box-sizing: border-box; padding: 14px; background-size: cover; background-position: 50% 78%; overflow: hidden; }
+.hero-figure::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 46% 60% at 50% 55%, #0000 30%, rgba(10, 6, 2, 0.55)); }
+.hero-figure-body { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); width: 250px; height: 250px; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 6px 5px rgba(0, 0, 0, 0.6)); }
+.hero-figure .gear-doll { position: relative; height: 100%; align-content: space-between; pointer-events: none; }
+.hero-figure .gear-doll > * { pointer-events: auto; background: rgba(16, 10, 4, 0.55); }
+.hero-sheet-facts { flex: 1 1 380px; min-width: 0; max-width: 520px; gap: 12px; }
+.hero-numbers { display: flex; gap: 8px; }
+.hero-number { flex: 1 1 0; display: grid; justify-items: center; gap: 1px; padding: 8px 4px 6px; border-radius: 10px; background: rgba(120, 80, 20, 0.14); box-shadow: inset 0 0 0 1px rgba(120, 80, 20, 0.4); color: #2B1808; }
+.hero-number-icon { font-size: 26px; line-height: 1; height: 28px; }
+.hero-number-icon img { height: 28px; display: block; }
+.hero-number b { font-size: 30px; line-height: 1.05; font-variant-numeric: lining-nums; }
+.hero-number .lbl { color: #6B4A22; font-size: 14px; letter-spacing: 0.04em; }
+.hero-kind { font-size: 15px; line-height: 1.3; display: grid; gap: 4px; }
+.skill-medals { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 6px 0; }
+.skill-medal { position: relative; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; line-height: 0; transition: transform 0.12s; }
+.skill-medal.on { box-shadow: 0 0 0 3px #B8862E, 0 0 12px 2px rgba(214, 164, 58, 0.8); transform: scale(1.05); }
+.skill-medal .skill-rank { line-height: 1.2; }
+.skill-medal-text { min-height: 40px; font-size: 15px; line-height: 1.3; }
 .hero-sheet-wide { width: min(980px, calc(96 * var(--vw))); }
 .hero-sheet-wide .milestones { justify-content: center; }
 .hero-sheet-wide .milestone { width: 150px; }

@@ -82,7 +82,7 @@ import { drainMana } from './primitives';
 import { applyGear, ARTIFACT_BY_ID, arenaGearOffer, gearOf, applySupportGear, ARTIFACT_ODDS, ARTIFACTS, captureGear, drawArtifact, manaDrainOf, equipArtifact, gearMoveBonus, gearReveal, giveArtifact, COMPUTER_ARTIFACT_ODDS, heroTileCost, passArtifact, passShards, placeFinds, placeSites, SHARDS_ID, unequipArtifact, visitSite } from './sites';
 import { Rng } from './rng';
 import { digitalRules } from './tuning';
-import { advantagedFaction, bossStartTreasures, computerFaction, isDigital, type Action, type BattleReport, type BattleState, type GameState, type HeroStart, type HeroState, type PlayerHelp, type ItemInstance, type Player, type SetupOptions } from './types';
+import { type BattleUnit, advantagedFaction, bossStartTreasures, computerFaction, isDigital, type Action, type BattleReport, type BattleState, type GameState, type HeroStart, type HeroState, type PlayerHelp, type ItemInstance, type Player, type SetupOptions } from './types';
 import { copyState } from './copy';
 import { simEnterGroup, simGroupEnd, simItemId, simItems } from './simGroups';
 import { simEligible, startSimRound } from './simul';
@@ -1266,6 +1266,18 @@ function useMapItem(state: GameState, itemId: string, targets: HexKey[] | undefi
 
 // ------------------------------------------------------------------ battles
 
+/** The hero as it enters a battle: its numbers with the faction's bonus, its skills, type, milestones and gear (the hero sheet shows the same ones). */
+export function heroBattleUnit(state: GameState, h: HeroState, digital = isDigital(state.rules)): BattleUnit {
+  const unit = makeBattleUnit(h.id, h.faction, digital, scaleOf(state), hpScaleOf(state), withoutBonus(state, h.faction), bonusShare(state, h.faction), bonusTier(state, h.faction));
+  if (state.rules.heroGrowth) {
+    applyHeroSkills(h, unit);
+    applyHeroType(h, unit);
+    applyMilestones(h, unit);
+    applyGear(h, unit);
+  }
+  return unit;
+}
+
 interface BattleStart {
   kind: 'heroes' | 'neutral';
   attackerHero: string;
@@ -1320,14 +1332,9 @@ function startBattle(state: GameState, s: BattleStart) {
   const digital = isDigital(state.rules) && !b.duel;
   const scale = scaleOf(state);
   const hpScale = hpScaleOf(state);
-  b.units[attacker.id] = makeBattleUnit(attacker.id, attacker.faction, digital, scale, hpScale, withoutBonus(state, attacker.faction), bonusShare(state, attacker.faction), bonusTier(state, attacker.faction));
-  if (defenderHero) b.units[defenderHero.id] = makeBattleUnit(defenderHero.id, defenderHero.faction, digital, scale, hpScale, withoutBonus(state, defenderHero.faction), bonusShare(state, defenderHero.faction), bonusTier(state, defenderHero.faction));
-  for (const h of [attacker, defenderHero]) if (h && state.rules.heroGrowth) {
-    applyHeroSkills(h, b.units[h.id]);
-    applyHeroType(h, b.units[h.id]);
-    applyMilestones(h, b.units[h.id]);
-    applyGear(h, b.units[h.id]);
-    if (deployDepthOf(h)) (b.deployDepth ??= {})[h.faction] = deployDepthOf(h);
+  for (const h of [attacker, defenderHero]) if (h) {
+    b.units[h.id] = heroBattleUnit(state, h, digital);
+    if (state.rules.heroGrowth && deployDepthOf(h)) (b.deployDepth ??= {})[h.faction] = deployDepthOf(h);
   }
   // Strój Łowcy Czarów (experimental sets): the enemy hero starts the battle with less mana.
   if (state.rules.experimental && defenderHero) for (const [h, foe] of [[attacker, defenderHero], [defenderHero, attacker]] as const) if (manaDrainOf(h)) drainMana(state, foe.id, manaDrainOf(h));

@@ -157,7 +157,7 @@ Holding the **right mouse button** (on a phone: holding a finger) shows the deta
 @words: hero, experience, XP, hero level, skills, hero card, artifacts, backpack, artifact sets, lore, sets, hood, pilgrim, chest, shrine, mercenary camp, mana, elixir of rebirth, hero death
 
 ### Heroes
-Each faction has three heroes (the Covenant: Golden Dragon, Unicorn King, Ancient Bear; the Horde: Black Dragon, Werewolf Lord and Iron Fist Ogre). A hero walks on the map and fights together with supports. Clicking the portrait opens the **Hero card**: level, skills, artifacts, speciality and backpack.
+Each faction has three heroes (the Covenant: Golden Dragon, Unicorn King, Ancient Bear; the Horde: Black Dragon, Werewolf Lord and Iron Fist Ogre). A hero walks on the map and fights together with supports. Clicking the portrait opens the **Hero card**: the figure between its artifact slots, the numbers it enters a battle with (skills and artifacts included), level, skills, artifacts, speciality and backpack.
 
 ### Development (from the level Run)
 **Experience points (XP)** are given for: a won fight as much as the beaten side was strong (the measured combat strength of all its units: Health and Attack, but also speed, flight, shooting and the ability; a group of weak beasts about 2, a guardian with its escort about 3, a boss 4–6, and an enemy hero by its team; the window before the fight gives the exact number), a lost one that the hero survived 1, a treasure 1, a shrine 2. The second side at the table (by default the Horde) additionally gets 1 XP at the end of a round, except in a two-sided Skirmish and the campaign in the goals Control points, Boss, Artifact, Conquest and Relic. The thresholds of levels 2–10: 3, 7, 12, 18, 26, 38, 56, 84 and 128 XP.

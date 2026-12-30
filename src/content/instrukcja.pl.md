@@ -157,7 +157,7 @@ Przytrzymany **prawy przycisk myszy** (na telefonie przytrzymanie palca) pokazuj
 @słowa: bohater, doświadczenie, PD, poziom bohatera, umiejętności, karta bohatera, artefakty, plecak, zestawy artefaktów, wtajemniczenie, zestawy, kaptur, pielgrzym, skrzynia, kapliczka, obóz najemników, ognisko, porzucony wóz, mana, eliksir odrodzenia, śmierć bohatera
 
 ### Bohaterowie
-Każda frakcja ma trzech bohaterów (Przymierze: Złoty Smok, Król Jednorożców, Prastary Niedźwiedź; Horda: Czarny Smok, Władca Wilkołaków i Ogr Żelazna Pięść). Bohater idzie po mapie i walczy z pomocnikami. Kliknięcie portretu otwiera **Kartę bohatera**: poziom, umiejętności, artefakty, specjalność i plecak.
+Każda frakcja ma trzech bohaterów (Przymierze: Złoty Smok, Król Jednorożców, Prastary Niedźwiedź; Horda: Czarny Smok, Władca Wilkołaków i Ogr Żelazna Pięść). Bohater idzie po mapie i walczy z pomocnikami. Kliknięcie portretu otwiera **Kartę bohatera**: postać między miejscami na artefakty, liczby, z którymi wchodzi do bitwy (z umiejętnościami i artefaktami), poziom, umiejętności, artefakty, specjalność i plecak.
 
 ### Rozwój (od poziomu Wyprawa)
 **Punkty doświadczenia (PD)** dają: wygrana walka tyle, ile siły mieli pokonani (zmierzona siła bojowa wszystkich ich jednostek: Życie, Atak, ale też szybkość, latanie, strzał i zdolność; grupka słabych stworów ok. 2, strażnik z eskortą ok. 3, boss 4–6, a wrogi bohater według swojej drużyny; okno przed walką podaje dokładną liczbę), przegrana, którą bohater przeżył, 1, skarb 1, kapliczka 2. Druga strona przy stole (domyślnie Horda) dostaje dodatkowo 1 PD na koniec rundy, z wyjątkiem Potyczki dwóch stron i kampanii w celach Punkty kontrolne, Boss, Artefakt, Podbój i Relikt. Progi poziomów 2–10: 3, 7, 12, 18, 26, 38, 56, 84 i 128 PD.

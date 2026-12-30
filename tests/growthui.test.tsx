@@ -6,7 +6,8 @@ import { describe, expect, it } from 'vitest';
 import { activeHero, createGame } from '../src/engine/game';
 import { awardXp, GROWTH } from '../src/engine/growth';
 import { giveArtifact, ARTIFACT_BY_ID } from '../src/engine/sites';
-import { ArtifactFound, HeroGrowth, HeroSheet, PackDialog, SkillCard, XpBar } from '../src/ui/growthUi';
+import { ArtifactFound, HeroGrowth, SkillCard, XpBar } from '../src/ui/growthUi';
+import { HeroSheet, PackDialog } from '../src/ui/HeroSheet';
 import { setup } from './helpers/engine';
 
 const grown = () => createGame(setup({}, { ruleset: 'digital', heroGrowth: true }));

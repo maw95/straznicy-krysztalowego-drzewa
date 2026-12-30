@@ -1,18 +1,14 @@
-// Hero growth on the screen (digital ruleset, "Wyprawa"): the level and experience bar, the skills as cards with icons, the five
-// gear slots laid out like a hero's sheet (helmet on top, weapon - armour - shield, boots below), the hero sheet itself, and the notices that tell the player what just happened (experience gained, an artifact found).
+// Hero growth on the screen (digital ruleset, "Wyprawa"): the level and experience bar, the skills as cards with icons, the five gear slots
+// and the notices that tell the player what just happened (experience gained, an artifact found). The hero's windows are in HeroSheet.tsx.
 
 import { ARTIFACT_QUOTES } from '../content/quotes';
 import { RuleText, StatText } from './markers';
-import { heroLabel } from '../engine/realm';
-import { useContext, useState } from 'react';
-import { abilityTextFor, FACTION_NAMES, raceOfHero, scaleText, UNITS, type FactionId } from '../engine/data';
-import { HERO_TYPE_NAMES, specialtyOf, TYPE_TEXTS } from '../engine/heroTypes';
-import { BRANCH_OF, isBranch, GROWTH, levelOf, MILESTONE_LEVELS, milestoneText, skillRank, skillText, SKILL_NAMES, xpToNext, type SkillId } from '../engine/growth';
-import { ARTIFACT_BY_ID, artifactIconId, gearOf, packOf, passTargets, RARITY_NAMES, ALL_SETS as SETS, setCount, type ArtifactDef, type Slot } from '../engine/sites';
-import type { Action, GameState, HeroState, LogEvent } from '../engine/types';
-import { abilityArt, asset, Ribbon, teamFaction } from './common';
-import { DigitalContext, useScales } from './statScale';
-import { UnitCard } from './UnitCard';
+import { FACTION_NAMES, raceOfHero, scaleText, UNITS, type FactionId } from '../engine/data';
+import { BRANCH_OF, isBranch, GROWTH, levelOf, skillRank, skillText, SKILL_NAMES, xpToNext, type SkillId } from '../engine/growth';
+import { ARTIFACT_BY_ID, artifactIconId, gearOf, packOf, RARITY_NAMES, ALL_SETS as SETS, type ArtifactDef, type Slot } from '../engine/sites';
+import type { HeroState, LogEvent } from '../engine/types';
+import { asset } from './common';
+import { useScales } from './statScale';
 import { details } from './details';
 
 /** The painted icon of a skill (public/assets/ikony/umiejetnosci, made with Scenario). */
@@ -46,10 +42,10 @@ export function artifactDetails(art: ArtifactDef, scale: [number, number]) {
 }
 
 const SLOTS_ORDER: Slot[] = ['helmet', 'weapon', 'armor', 'shield', 'boots'];
-const artTitle = (art: ArtifactDef, scale: [number, number]) => `${SLOT_NAMES[art.slot]}: ${art.name} (${RARITY_NAMES[art.rarity]}${art.set ? `, zestaw: ${SETS[art.set].name}` : ''}). ${scaleText(art.text, scale[0], scale[1])}${art.set ? ` ${SETS[art.set].bonusText}` : ''}`;
+export const artTitle = (art: ArtifactDef, scale: [number, number]) => `${SLOT_NAMES[art.slot]}: ${art.name} (${RARITY_NAMES[art.rarity]}${art.set ? `, zestaw: ${SETS[art.set].name}` : ''}). ${scaleText(art.text, scale[0], scale[1])}${art.set ? ` ${SETS[art.set].bonusText}` : ''}`;
 
 /** The five gear slots laid out like a hero's sheet: the helmet on top, weapon - armour - shield in the middle, the boots below. */
-export function GearDoll({ hero, size = 40, picked, onPick, row = false }: { hero: HeroState; size?: number; picked?: string | null; onPick?: (art: ArtifactDef) => void; row?: boolean }) {
+export function GearDoll({ hero, size = 40, picked, onPick, row = false, flank = false }: { hero: HeroState; size?: number; picked?: string | null; onPick?: (art: ArtifactDef) => void; row?: boolean; /** The slots stand on both sides of the hero's figure. */ flank?: boolean }) {
   const scale = useScales();
   const gear = gearOf(hero);
   const cell = (slot: Slot, col: number, rowNo: number) => {
@@ -66,17 +62,17 @@ export function GearDoll({ hero, size = 40, picked, onPick, row = false }: { her
   };
   // `row`: the five slots in one line (a low phone screen has no room for the figure).
   return (
-    <div className="gear-doll" style={row ? { gridTemplateColumns: `repeat(5, ${size}px)`, gridTemplateRows: `${size}px` } : { gridTemplateColumns: `repeat(3, ${size}px)`, gridTemplateRows: `repeat(3, ${size}px)` }} data-gear-doll>
-      {cell('helmet', 2, 1)}
+    <div className="gear-doll" style={row ? { gridTemplateColumns: `repeat(5, ${size}px)`, gridTemplateRows: `${size}px` } : flank ? { gridTemplateColumns: `${size}px 1fr ${size}px`, gridTemplateRows: `repeat(3, ${size}px)` } : { gridTemplateColumns: `repeat(3, ${size}px)`, gridTemplateRows: `repeat(3, ${size}px)` }} data-gear-doll>
+      {cell('helmet', flank ? 1 : 2, 1)}
       {cell('weapon', 1, 2)}
-      {cell('armor', 2, 2)}
+      {cell('armor', flank ? 3 : 2, flank ? 1 : 2)}
       {cell('shield', 3, 2)}
-      {cell('boots', 2, 3)}
+      {cell('boots', flank ? 1 : 2, 3)}
     </div>
   );
 }
 
-const ROMAN = ['', 'I', 'II', 'III'];
+export const ROMAN = ['', 'I', 'II', 'III'];
 
 /** One skill as a card: a big medal, the name (with its rank), what it does. The whole card is the button when `onChoose` is given. */
 export function SkillCard({ faction, skill, rank = 1, raise = false, onChoose, width = 210 }: { faction: FactionId; skill: SkillId; rank?: number; raise?: boolean; onChoose?: (s: SkillId) => void; width?: number }) {
@@ -180,152 +176,6 @@ export function HeroGrowth({ hero, compact = false, onOpenPack }: { hero: HeroSt
           </span>
           {!compact && <span className="lbl">Plecak</span>}
         </button>
-      </div>
-    </div>
-  );
-}
-
-/** The gear on a figure-like layout, the backpack, and the buttons for the clicked artifact (put on, take off, hand to an ally). Buttons only with `onAction` (the hero's own turn). */
-export function GearPanel({ hero, state, onAction }: { hero: HeroState; state?: GameState; onAction?: (a: Action) => void }) {
-  const scale = useScales();
-  const [pickedId, setPicked] = useState<string | null>(null);
-  const pack = packOf(hero);
-  const picked = pickedId ? [...gearOf(hero), ...pack].find((a) => a.id === pickedId) ?? null : null;
-  const pickedWorn = Boolean(picked && hero.gear?.[picked.slot] === picked.id);
-  const allies = state && onAction ? passTargets(state, hero) : [];
-  const act = (a: Action) => {
-    onAction?.(a);
-    setPicked(null);
-  };
-  return (
-    <div className="hero-sheet-col" style={{ alignItems: 'center' }}>
-      <div className="lbl" style={{ color: '#6B4A22' }}>Wyposażenie</div>
-      <div className="hero-sheet-doll">
-        <GearDoll hero={hero} size={68} picked={pickedId} onPick={onAction ? (a) => setPicked(pickedId === a.id ? null : a.id) : undefined} />
-      </div>
-      {Object.values(SETS).filter((d) => setCount(hero, d.id) > 0).map((d) => (
-        <div key={d.id} data-set-progress={d.id} title={d.bonusText} style={{ fontSize: 14, color: setCount(hero, d.id) >= d.pieces.length ? '#2E7A32' : '#6B4A22', fontWeight: setCount(hero, d.id) >= d.pieces.length ? 700 : 400 }}>
-          {setCount(hero, d.id)}/{d.pieces.length} zestawu: <span className="fancy-name">{d.name}</span>
-        </div>
-      ))}
-      <div className="lbl" style={{ color: '#6B4A22' }}>Plecak ({pack.length})</div>
-      <div className="pack-row" data-pack>
-        {(pack.length ? pack : [undefined]).map((a, i) =>
-          a ? (
-            <span key={i} className={`gear-slot ${pickedId === a.id ? 'picked' : ''} ${onAction ? 'pickable' : ''}`} title={artTitle(a, scale)} data-pack-item={a.id} {...details(() => artifactDetails(a, scale), { pin: true })} onClick={onAction ? () => setPicked(pickedId === a.id ? null : a.id) : undefined}>
-              <ArtifactMedal art={a} size={46} />
-            </span>
-          ) : (
-            <span key={i} className="pack-empty" />
-          ),
-        )}
-      </div>
-      {picked && onAction ? (
-        <div className="sheet-actions" data-sheet-actions>
-          <b className="fancy-name">{picked.name}</b>
-          {pickedWorn ? (
-            <button className="btn plate parch" onClick={() => act({ type: 'unequipArtifact', slot: picked.slot })} data-unequip>Zdejmij do plecaka</button>
-          ) : (
-            <button className="btn plate parch" onClick={() => act({ type: 'equipArtifact', artifactId: picked.id })} data-equip>Załóż{hero.gear?.[picked.slot] ? ` (zamiast: ${ARTIFACT_BY_ID[hero.gear[picked.slot]!]?.name})` : ''}</button>
-          )}
-          {allies.map((h) => (
-            <button key={h.id} className="btn plate parch" onClick={() => act({ type: 'passArtifact', artifactId: picked.id, toHeroId: h.id })} data-pass={h.id}>Przekaż: {UNITS[h.id].name}</button>
-          ))}
-          {allies.length === 0 && <span style={{ fontSize: 14, color: '#6B4A22' }}>Przekazać artefakt można sojusznikowi na sąsiednim polu.</span>}
-        </div>
-      ) : (
-        <div style={{ fontSize: 14, color: '#6B4A22', maxWidth: 250, textAlign: 'center', lineHeight: 1.3 }}>
-          Po jednym artefakcie na miejsce; rzadszy sam zastępuje pospolitszy, reszta trafia do plecaka.{onAction ? ' Kliknij artefakt, żeby go założyć, zdjąć albo przekazać sojusznikowi obok.' : ''}
-        </div>
-      )}
-    </div>
-  );
-}
-
-/** The window the backpack icon opens: only the gear and the backpack. */
-export function PackDialog({ hero, state, onAction }: { hero: HeroState; state?: GameState; onAction?: (a: Action) => void }) {
-  return (
-    <div className="sheet paper" data-pack-dialog style={{ width: 'min(520px, calc(94 * var(--vw)))' }}>
-      <div className="paper-in hero-sheet">
-      <Ribbon side={state ? teamFaction(state, hero.faction) : hero.faction} style={{ width: 'min(420px, calc(88 * var(--vw)))', alignSelf: 'center' }}>Wyposażenie i plecak</Ribbon>
-      <GearPanel hero={hero} state={state} onAction={onAction} />
-      </div>
-    </div>
-  );
-}
-
-/** The special ability and its three upgrades (levels 3, 6, 9): the icon (with a Roman numeral on the upgrades), the text, greyed out until the level is reached. */
-function Milestones({ hero }: { hero: HeroState }) {
-  const [k, hp] = useScales();
-  const digital = useContext(DigitalContext);
-  const def = UNITS[hero.id];
-  const level = levelOf(hero);
-  const steps = [
-    { need: 1, tier: 0, label: 'Zdolność' },
-    ...MILESTONE_LEVELS.map((need, i) => ({ need: need as number, tier: i + 1, label: ['II', 'III', 'IV'][i] })),
-  ];
-  return (
-    <div data-milestones>
-      <div className="lbl" style={{ color: '#6B4A22' }}>Kamienie milowe</div>
-      <div className="milestones">
-        {steps.map((st, i) => {
-          const text = st.tier === 0 ? scaleText(abilityTextFor(hero.id, digital), k, hp) : milestoneText(hero.id, st.tier, k);
-          const reached = level >= st.need;
-          return (
-            <div key={st.tier} className="milestones-item">
-              {i > 0 && <span className="milestones-arrow" aria-hidden="true">→</span>}
-              <div className={`milestone ${reached ? 'on' : 'off'}`} data-milestone={st.tier} data-reached={reached ? '1' : '0'}>
-                <span className="milestone-icon">
-                  <img src={asset(`cards/abilities/${abilityArt(def.ability, def.id)}_inner.png`)} alt="" width={44} height={44} />
-                  {st.tier > 0 && <span className="milestone-num">{st.label}</span>}
-                </span>
-                <div className="milestone-text"><b className="fancy-name">{st.tier === 0 ? def.abilityName : ''}</b> <StatText text={text ?? ''} /></div>
-                <div className="milestone-need">{st.tier === 0 ? 'Od początku' : `Wymagany poziom: ${st.need}`}</div>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-      <div style={{ fontSize: 14, color: '#6B4A22', lineHeight: 1.3 }}>Kamienie milowe to ulepszenia umiejętności specjalnej, które odblokowują się wraz z doświadczeniem bohatera.</div>
-    </div>
-  );
-}
-
-/** The hero's sheet: level and experience over the hero's card, the gear and backpack, the skills and the milestones of the special ability. */
-export function HeroSheet({ hero, state, onAction }: { hero: HeroState; state?: GameState; onAction?: (a: Action) => void }) {
-  const skills = [...new Set(hero.skills ?? [])];
-  return (
-    <div className="sheet paper hero-paper" data-hero-sheet>
-      <div className="paper-in hero-sheet hero-sheet-wide">
-      <Ribbon side={state ? teamFaction(state, hero.faction) : hero.faction} style={{ width: 'min(420px, calc(88 * var(--vw)))', alignSelf: 'center' }}>{heroLabel(hero)}</Ribbon>
-      <div className="hero-sheet-body">
-        <div className="hero-sheet-col" style={{ alignItems: 'center' }}>
-          <div style={{ width: 300, maxWidth: 'calc(86 * var(--vw))' }}><XpBar hero={hero} /></div>
-          <UnitCard unitId={hero.id} width={300} />
-        </div>
-        <GearPanel hero={hero} state={state} onAction={onAction} />
-        <div className="hero-sheet-col" style={{ flex: 1, minWidth: 220, maxWidth: 300 }}>
-          {hero.kind && (
-            <div data-hero-kind style={{ fontSize: 15, lineHeight: 1.3, marginBottom: 6 }}>
-              <div className="lbl" style={{ color: '#6B4A22' }}>Typ i specjalność</div>
-              <div><b style={{ textTransform: 'capitalize' }}>{HERO_TYPE_NAMES[hero.kind]}</b>: <RuleText text={TYPE_TEXTS[hero.kind]} /></div>
-              {specialtyOf(hero) && <div><b>{specialtyOf(hero)!.name}</b>: <RuleText text={specialtyOf(hero)!.text} /></div>}
-            </div>
-          )}
-          <div className="lbl" style={{ color: '#6B4A22' }}>Umiejętności</div>
-          {skills.length === 0 && <div style={{ fontSize: 15, color: '#6B4A22' }}>brak</div>}
-          {skills.map((s) => (
-            <div key={s} className="sheet-line">
-              <SkillIcon skill={s} size={38} />
-              <div>
-                <b className="fancy-name">{SKILL_NAMES[raceOfHero(hero.id)][s]} {isBranch(s) ? '' : ROMAN[skillRank(hero, s)]}</b>
-                <div><RuleText text={skillText(s, skillRank(hero, s))} /></div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-      <Milestones hero={hero} />
       </div>
     </div>
   );

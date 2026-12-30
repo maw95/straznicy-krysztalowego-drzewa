@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Nowa karta bohatera: postać na tle swojej krainy między miejscami na artefakty, duże liczby Życia, Ataku, Szybkości i many (takie, z jakimi bohater naprawdę wchodzi do bitwy, z umiejętnościami i artefaktami), a umiejętności jako medaliony z opisem.
 - Słowa z zasad (Trucizna, Pancerz, Unieruchomienie, Zderzenie i inne) są podkreślone w opisach jednostek, skarbów, czarów i budynków. Po najechaniu pokazuje się krótkie objaśnienie, a karta pod prawym przyciskiem ma objaśnienia od razu pod spodem.
 - Poziom jednostki na karcie jest teraz małą rzymską cyfrą na dole ramki. Mają go też strażnicy, według ich prawdziwej siły w walce; VII to strażnik silniejszy od każdego pomocnika (Król Burzy).
 - Strzał z Gałęzi Wiewiórki działa też bez Kruka: +1 Ataku przeciw wrogowi, którego w tej rundzie trafił już ktoś z jej strony. Sroka Złodziejka ma o 1 Życia więcej.

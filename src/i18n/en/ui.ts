@@ -1190,4 +1190,6 @@ register({
   "Strzałki": "Arrows",
   "wybierz pole na mapie albo na arenie": "choose a hex on the map or the arena",
   "zrób to, co kliknięcie w wybrane pole": "do what a click on the chosen hex does",
+  "{0}: liczby na początku bitwy, razem z umiejętnościami i artefaktami": "{0}: the numbers at the start of a battle, skills and artifacts included",
+  "Pierwszą umiejętność wybierzesz na 2. poziomie.": "You choose the first skill at level 2.",
 });

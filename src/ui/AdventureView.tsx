@@ -11,7 +11,8 @@ import { MAGIC, manaOf, maxMana, portalTarget, SPELLS, spellIconId } from '../en
 import { FACTION_NAMES, itemDef, UNITS, type FactionId, type ItemKind, type TeamId } from '../engine/data';
 import { activeHero, heroesAt, hordeMayFightGuardian, heroHelp, legalHeroMoves, moveAllowance, moveBreakdown, reviveSpots, sneakMoves, gateMoves, switchTargets } from '../engine/game';
 import { hoverCard } from './hover';
-import { HeroGrowth, HeroSheet, PackDialog, XpIcon } from './growthUi';
+import { HeroGrowth, XpIcon } from './growthUi';
+import { HeroSheet, PackDialog } from './HeroSheet';
 import { ChestFrame, groupTreasures, TreasureButton, TreasureSlot } from './TreasureButton';
 import { ReviveDialog } from './ReviveDialog';
 import { SettlementTiles } from './SettlementTiles';
