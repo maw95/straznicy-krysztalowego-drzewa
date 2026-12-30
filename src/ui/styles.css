@@ -75,21 +75,7 @@ html[data-faction='frost'] .slate :is(.parch, .sheet, .paper, .unit-card, input,
   overflow: hidden;
   box-shadow: 0 0 0 2px #1e1204, inset 0 0 0 1px rgba(255, 226, 150, 0.45), inset 0 0 46px rgba(0, 0, 0, 0.55);
 }
-/* Corners over the gold frame: a painted gold bracket with a sapphire (Scenario), one file per corner */
-.gf::after { content: ''; position: absolute; inset: -9px; pointer-events: none; z-index: 2; background: url('/assets/ui/corner_gold_tl.webp') left top / 54px 54px no-repeat, url('/assets/ui/corner_gold_tr.webp') right top / 54px 54px no-repeat, url('/assets/ui/corner_gold_bl.webp') left bottom / 54px 54px no-repeat, url('/assets/ui/corner_gold_br.webp') right bottom / 54px 54px no-repeat; }
-/* Sapphires of the corner ornaments in the colour of the faction at the screen (scripts/assets/rogi_frakcji.py) */
-html[data-faction='dawn'] .gf::after { background: url('/assets/ui/corner_dawn_tl.webp') left top / 54px 54px no-repeat, url('/assets/ui/corner_dawn_tr.webp') right top / 54px 54px no-repeat, url('/assets/ui/corner_dawn_bl.webp') left bottom / 54px 54px no-repeat, url('/assets/ui/corner_dawn_br.webp') right bottom / 54px 54px no-repeat; }
-html[data-faction='horde'] .gf::after { background: url('/assets/ui/corner_horde_tl.webp') left top / 54px 54px no-repeat, url('/assets/ui/corner_horde_tr.webp') right top / 54px 54px no-repeat, url('/assets/ui/corner_horde_bl.webp') left bottom / 54px 54px no-repeat, url('/assets/ui/corner_horde_br.webp') right bottom / 54px 54px no-repeat; }
-html[data-faction='herds'] .gf::after { background: url('/assets/ui/corner_herds_tl.webp') left top / 54px 54px no-repeat, url('/assets/ui/corner_herds_tr.webp') right top / 54px 54px no-repeat, url('/assets/ui/corner_herds_bl.webp') left bottom / 54px 54px no-repeat, url('/assets/ui/corner_herds_br.webp') right bottom / 54px 54px no-repeat; }
-html[data-faction='undead'] .gf::after { background: url('/assets/ui/corner_undead_tl.webp') left top / 54px 54px no-repeat, url('/assets/ui/corner_undead_tr.webp') right top / 54px 54px no-repeat, url('/assets/ui/corner_undead_bl.webp') left bottom / 54px 54px no-repeat, url('/assets/ui/corner_undead_br.webp') right bottom / 54px 54px no-repeat; }
-html[data-faction='clans'] .gf::after { background: url('/assets/ui/corner_clans_tl.webp') left top / 54px 54px no-repeat, url('/assets/ui/corner_clans_tr.webp') right top / 54px 54px no-repeat, url('/assets/ui/corner_clans_bl.webp') left bottom / 54px 54px no-repeat, url('/assets/ui/corner_clans_br.webp') right bottom / 54px 54px no-repeat; }
-html[data-faction='frost'] .gf::after { background: url('/assets/ui/corner_frost_tl.webp') left top / 54px 54px no-repeat, url('/assets/ui/corner_frost_tr.webp') right top / 54px 54px no-repeat, url('/assets/ui/corner_frost_bl.webp') left bottom / 54px 54px no-repeat, url('/assets/ui/corner_frost_br.webp') right bottom / 54px 54px no-repeat; }
-html[data-faction='free'] .gf::after { background: url('/assets/ui/corner_free_tl.webp') left top / 54px 54px no-repeat, url('/assets/ui/corner_free_tr.webp') right top / 54px 54px no-repeat, url('/assets/ui/corner_free_bl.webp') left bottom / 54px 54px no-repeat, url('/assets/ui/corner_free_br.webp') right bottom / 54px 54px no-repeat; }
-html[data-faction='sands'] .gf::after { background: url('/assets/ui/corner_sands_tl.webp') left top / 54px 54px no-repeat, url('/assets/ui/corner_sands_tr.webp') right top / 54px 54px no-repeat, url('/assets/ui/corner_sands_bl.webp') left bottom / 54px 54px no-repeat, url('/assets/ui/corner_sands_br.webp') right bottom / 54px 54px no-repeat; }
-html[data-faction='swarm'] .gf::after { background: url('/assets/ui/corner_swarm_tl.webp') left top / 54px 54px no-repeat, url('/assets/ui/corner_swarm_tr.webp') right top / 54px 54px no-repeat, url('/assets/ui/corner_swarm_bl.webp') left bottom / 54px 54px no-repeat, url('/assets/ui/corner_swarm_br.webp') right bottom / 54px 54px no-repeat; }
-html[data-faction='tides'] .gf::after { background: url('/assets/ui/corner_tides_tl.webp') left top / 54px 54px no-repeat, url('/assets/ui/corner_tides_tr.webp') right top / 54px 54px no-repeat, url('/assets/ui/corner_tides_bl.webp') left bottom / 54px 54px no-repeat, url('/assets/ui/corner_tides_br.webp') right bottom / 54px 54px no-repeat; }
-.gf.no-corners::after { display: none; }
-/* The diamond of the crest takes the colour of the corner sapphires (the hues of scripts/assets/rogi_frakcji.py); outside a game it is blue. */
+/* The diamond of the crest takes the colour of the faction (the hues of scripts/assets/rogi_frakcji.py); outside a game it is blue. */
 html[data-faction='dawn'] { --gem-light: #EBFFF1; --gem-mid: #49F281; --gem-dark: #0C752F; --gem-edge: #07451C; }
 html[data-faction='horde'] { --gem-light: #FFE9EA; --gem-mid: #F23847; --gem-dark: #75010B; --gem-edge: #450106; }
 html[data-faction='herds'] { --gem-light: #FBEEE2; --gem-mid: #C98A58; --gem-dark: #5E361A; --gem-edge: #351D0D; }
@@ -1408,7 +1394,7 @@ img[src*='_walls']:not(.settlement-pic) { object-fit: cover !important; border-r
 .slot.off { opacity: 0.5; filter: grayscale(0.85); cursor: help; }
 .slot.off:hover { transform: none; filter: grayscale(0.85); }
 
-/* The cross that closes a window (in its top corner): painted gold, no disc behind it; the gem in its socket takes the colour of the corner sapphires. */
+/* The cross that closes a window (in its top corner): painted gold, no disc behind it; the gem in its socket takes the colour of the faction. */
 .close-seal { position: absolute; top: 4px; right: 6px; z-index: 3; width: 44px; height: 44px; padding: 4px; border: 0; background: none; cursor: pointer; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.75)); transition: transform 0.15s, filter 0.15s; }
 .close-seal:hover { transform: scale(1.12) rotate(90deg); filter: drop-shadow(0 0 6px rgba(243, 210, 122, 0.8)) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.7)); }
 .close-seal:active { transform: scale(0.94); }

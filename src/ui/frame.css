@@ -3,7 +3,6 @@
    scrolls, keeps the plain golden frames. */
 .screen.play { --frame: 15px; --twig: 9px; }
 @media (max-height: 560px) and (max-width: 1100px) { .screen.play { --frame: 8px; --twig: 5px; } }
-.screen.play > .bar::after, .screen.play > .main-row > .gf::after, .screen.play > .main-row > .grow .gf::after { display: none; }
 
 @media (min-width: 901px), (max-height: 560px) and (max-width: 1100px) and (orientation: landscape) {
   .screen.play { gap: 0; padding: var(--frame); }

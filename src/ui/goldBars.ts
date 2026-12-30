@@ -11,7 +11,7 @@ const GAP = 5;
 const MIN_THUMB = 72;
 /** Free space at both ends of the groove, and between the groove and an ornament or a button in its way. */
 const END = 4;
-/** Buttons that lie over the edge of a box that scrolls: the groove ends before them, as before the corners of a frame. */
+/** Buttons that lie over the edge of a box that scrolls: the groove ends before them. */
 const BUTTONS = '.treasure-btn, .music-btn, .fullscreen-btn, .lang-switch:not(.inline)';
 /** The map, the arena and the building tree are measured and dragged: there the bar lies over the edge, without room of its own. */
 const NO_ROOM = '.tree-view, .map-view, .map-scroll, .arena-frame .scroll, textarea';
@@ -93,31 +93,9 @@ export function installGoldBars(): void {
     return !!top && (box.contains(top) || top.contains(box));
   };
 
-  // How far the painted corners reach out of a frame, and their size (`.gf::after`: smaller in small windows, none in some frames).
-  let corners = new WeakMap<Element, { out: number; size: number } | null>();
-  const cornersOf = (frame: Element) => {
-    let c = corners.get(frame);
-    if (c === undefined) {
-      const style = getComputedStyle(frame, '::after');
-      const size = parseFloat(style.backgroundSize);
-      c = style.display === 'none' || style.backgroundImage === 'none' || !(size > 0) ? null : { out: -parseFloat(style.top) || 0, size };
-      corners.set(frame, c);
-    }
-    return c;
-  };
-
-  /** The things on the screen the bars of this box must not cover: the corners of the frames around it and the buttons. */
+  /** The things on the screen the bars of this box must not cover: the buttons. */
   const ornaments = (box: HTMLElement) => {
     const found: { left: number; top: number; right: number; bottom: number }[] = [];
-    for (let frame = box.closest('.gf'); frame; frame = frame.parentElement?.closest('.gf') ?? null) {
-      const c = cornersOf(frame);
-      if (!c) continue;
-      const r = frame.getBoundingClientRect();
-      // `top` is counted from the inside of the frame's border.
-      const out = c.out - (frame as HTMLElement).clientTop;
-      for (const left of [r.left - out, r.right + out - c.size])
-        for (const top of [r.top - out, r.bottom + out - c.size]) found.push({ left, top, right: left + c.size, bottom: top + c.size });
-    }
     for (const button of document.querySelectorAll(BUTTONS)) {
       const r = button.getBoundingClientRect();
       if (r.width && !box.contains(button)) found.push(r);
@@ -204,7 +182,7 @@ export function installGoldBars(): void {
   };
   new MutationObserver((changes) => { if (changes.some((c) => !layer.contains(c.target))) later(); })
     .observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class', 'open'] });
-  window.addEventListener('resize', () => { corners = new WeakMap(); later(); });
+  window.addEventListener('resize', later);
   // Pictures and fonts that arrive late make the content longer.
   document.addEventListener('load', later, true);
   document.fonts?.ready.then(later);

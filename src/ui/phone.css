@@ -5,7 +5,6 @@
 /* ---------------------------------------------------------------- both ways up */
 @media (max-width: 900px), (max-height: 560px) and (max-width: 1100px) {
   .gf { --rim: 4px; --rim-out: 6px; padding: 4px; border-radius: 7px; }
-  .gf::after { inset: -6px; background-size: 30px 30px !important; }
   .rib { height: 40px; border-width: 0 26px; border-image-width: 0 26px; }
   .rib-text, .rib-text.long { font-size: 16px; margin-top: -4px; }
   .close-seal { width: 40px; height: 40px; top: 2px; right: 2px; }
@@ -42,7 +41,6 @@
 /* ---------------------------------------------------------------- held sideways */
 @media (max-height: 560px) and (max-width: 1100px) and (orientation: landscape) {
   .gf { --rim: 3px; --rim-out: 4px; padding: 3px; }
-  .gf::after { inset: -4px; background-size: 24px 24px !important; }
   .crest { display: none; }
   .rib { height: 34px; border-width: 0 22px; border-image-width: 0 22px; }
   .rib-text, .rib-text.long { font-size: 15px; margin-top: -3px; }

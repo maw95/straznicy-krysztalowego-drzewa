@@ -7155,7 +7155,7 @@
         "public/assets/ui/corner_tides_br.webp"
       ],
       "typ": "narożniki ramek z klejnotem w kolorze frakcji",
-      "opis": "Przemalowanie niebieskich pikseli (klejnotu) w corner_gold_*.webp; złoto bez zmian.",
+      "opis": "Od 30.12.2026 nieużywane w grze (decyzja autora). Przemalowanie niebieskich pikseli (klejnotu) w corner_gold_*.webp; złoto bez zmian.",
       "narzedzie": "scripts/assets/rogi_frakcji.py (PIL)",
       "model": "brak (bez Scenario)",
       "data": "2026-11-23",

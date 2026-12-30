@@ -1573,6 +1573,7 @@ register({
   "Pasek osady na laptopie nie ucina już podpowiedzi w połowie zdania, gdy obok stoi bohater z pełnym garnizonem.": "The settlement bar on a laptop no longer cuts the hint in mid-sentence when a hero with a full garrison stands next to it.",
   "Bies po śmierci kładzie głowę na ziemi i zachowuje róg.": "The Bies lays its head on the ground when it dies and keeps its horn.",
   "Na szerokim ekranie krajobraz areny ciągnie się dalej po bokach, u góry i u dołu: las z ruinami, rzeki lawy, step, kopalnia. Zniknęły lustrzane odbicia obrazu wokół planszy.": "On a wide screen the land of the arena goes on to the sides, above and below: a forest with ruins, rivers of lava, steppe, a mine. The mirror copies of the picture round the board are gone.",
+  "Okna (osada, Turniej, zmiana tury, opcje) mają prostą złotą ramkę bez ozdób w rogach, tak jak mapa i pole walki.": "Windows (settlement, Tournament, change of turn, options) have a plain golden frame without ornaments in the corners, like the map and the battlefield.",
   "Król Burzy przy trafieniu rozwiewa się w kłęby chmur i zaraz zbiera z powrotem; nie widać już stóp ani płaszcza.": "When hit, the Storm King is blown apart into puffs of cloud and gathers himself again; no more feet or cloak.",
   "Raróg wygląda od nowa: ptak z żaru o wężowym ogonie, bez łap. Zionie ogniem, a pokonany opada na ziemię i gaśnie jak węgiel.": "The Rarog looks new: a bird of embers with a snake's tail and no paws. It breathes fire, and when beaten it sinks to the ground and goes out like a coal.",
 });
