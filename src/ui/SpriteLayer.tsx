@@ -9,7 +9,7 @@ import { emitRelease } from './impact';
 import { releaseFrame } from './projectiles';
 import { sfx } from './sfx';
 import { drawFire, loadFire } from './dragonFire';
-import { clipCell, clipHitMs, clipMs, clipPos, loadSprites, lungeAt, releaseSpritesExcept, SPRITES, type SpriteSet } from './sprites';
+import { clipCell, corpseCell, clipHitMs, clipMs, clipPos, loadSprites, lungeAt, releaseSpritesExcept, SPRITES, type SpriteSet } from './sprites';
 import { uiScale } from './uiScale';
 
 export interface SpritePiece {
@@ -333,7 +333,7 @@ class Stage {
      *  is smooth at any screen rate (the clips have 12 frames a second, a screen 60 or more). */
     let blend: { sx: number; sy: number; alpha: number } | null = null;
     /** Where the picture goes, from the corner of the standing frame (a clip can have a bigger frame of its own). */
-    let cell = { dx: 0, dy: 0, dw, dh };
+    let cell = l.rest === 'corpse' ? corpseCell(set, dw, dh) : { dx: 0, dy: 0, dw, dh };
     const seg = l.seg;
     /** Horizontal scale of a turn in progress: 1 → 0 → -1 (relative to the way it faced before). */
     let turn = 1;

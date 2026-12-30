@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Nowa, czytelna śmierć Podkopnika i Skolopendry Głębin; Orzeł Stepowy Łowca atakuje szponami.
 - Harpia stoi na ziemi, wzbija się, leci i ląduje; ma nowy atak, trafienie i śmierć. Sowa Świtu ma nowy, żywszy atak szponami.
 - Nazwy bohaterów w kreatorze drużyn nie nachodzą na siebie, a złoty pasek przewijania nie pojawia się, zanim otworzy się okno.
 - Orzeł Skalny i Gryf siedzą na ziemi, wzbijają się, lecą i lądują; atak zaczynają i kończą na ziemi. Mają też nowe trafienie i śmierć.

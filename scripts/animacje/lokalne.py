@@ -464,7 +464,8 @@ def stand(o):
 
 def pack_whole(o, w, u, d, ref, drop):
     """A clip that is no blow: a walk or `zyje` (a unit that moves while it stands), which are loops, their last frame is the first one again; a take-off; a death (it ends on martwy.webp)."""
-    seq = [f for i, f in enumerate(clip(w, u, ref, 'C', o.c)) if ('C', i) not in drop]
+    part = 'C' if (w / 'C').exists() else 'W'  # a death made without a lying pose is the free part, W
+    seq = [f for i, f in enumerate(clip(w, u, ref, part, o.c)) if ('C', i) not in drop]
     if o.clip == 'skok':  # a leap: the game carries the figure along the arc, so in the sheet it stays on the ground line; only the frames off the ground (--drop takes the rest)
         ground = box(seq[0], 40)[3]
         def down(f):
@@ -550,14 +551,18 @@ def put_in_game(o, w, u, d, seq, times, hit, first=True, last='stoi'):
     still = {}
     for name in ('stoi', 'martwy'):
         still[name] = Image.new('RGBA', (fw + left + right, fh + up + down), (0, 0, 0, 0))
-        still[name].paste(Image.open(d / f'{name}.webp').convert('RGBA'), (left, up))
+        own = meta.get('boxes', {}).get(name, {}).get('at', [0, 0])
+        still[name].paste(Image.open(d / f'{name}.webp').convert('RGBA'), (left - own[0], up - own[1]))
     fw, fh, dx, dy = *still['stoi'].size, dx + left, dy + up
     done = []
     for f in seq:
         g = Image.new('RGBA', (fw, fh), (0, 0, 0, 0))
         g.paste(f, (round(dx), round(dy)))
         done.append(g)
-    if last:
+    if o.body:  # the unit lies as the clip leaves it: its last frame is the new lying picture, in a frame as wide as it needs
+        done[-1].save(d / 'martwy.webp', quality=90, method=6)
+        meta.setdefault('boxes', {})['martwy'] = {'frame': [fw, fh], 'at': [left, up]}
+    elif last:
         done[-1] = still[last]
     if first:
         done[0] = still['stoi']
@@ -591,7 +596,7 @@ if __name__ == '__main__':
     c = sub.add_parser('pack')
     for k in ('id', 'a', 'b', 'c'):
         c.add_argument(k)
-    c.add_argument('--ms', default='480,260,90,720'); c.add_argument('--drop', default=''); c.add_argument('--clip', default='atak'); c.add_argument('--blow', type=int); c.add_argument('--alone', action='store_true'); c.add_argument('--wind')
+    c.add_argument('--ms', default='480,260,90,720'); c.add_argument('--drop', default=''); c.add_argument('--clip', default='atak'); c.add_argument('--blow', type=int); c.add_argument('--body', action='store_true'); c.add_argument('--alone', action='store_true'); c.add_argument('--wind')
     c = sub.add_parser('stand'); c.add_argument('id'); c.add_argument('--lying')
     o = p.parse_args()
     {'frame': frame, 'poses': poses, 'hit': hit, 'queue': queue, 'sheet': sheet, 'pack': pack, 'stand': stand, 'attack': attack, 'death': death, 'free': free, 'take': take}[o.cmd](o)

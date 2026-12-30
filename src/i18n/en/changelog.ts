@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Nowa, czytelna śmierć Podkopnika i Skolopendry Głębin; Orzeł Stepowy Łowca atakuje szponami.": "A new, clear death of the Burrower and the Deep Centipede; the Steppe Hunter Eagle attacks with its talons.",
   "Harpia stoi na ziemi, wzbija się, leci i ląduje; ma nowy atak, trafienie i śmierć. Sowa Świtu ma nowy, żywszy atak szponami.": "The Harpy stands on the ground, takes off, flies and lands; it has a new attack, reaction to a hit and death. The Dawn Owl has a new, livelier attack with its talons.",
   "Nazwy bohaterów w kreatorze drużyn nie nachodzą na siebie, a złoty pasek przewijania nie pojawia się, zanim otworzy się okno.": "Hero names in the team wizard no longer overlap, and the golden scrollbar no longer shows before its window opens.",
   "Orzeł Skalny i Gryf siedzą na ziemi, wzbijają się, lecą i lądują; atak zaczynają i kończą na ziemi. Mają też nowe trafienie i śmierć.": "The Sky Eagle and the Griffin stand on the ground, take off, fly and land; an attack begins and ends on the ground. They also have a new reaction to a hit and a new death.",

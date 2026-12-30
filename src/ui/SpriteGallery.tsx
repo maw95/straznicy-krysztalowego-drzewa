@@ -4,7 +4,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { UNITS } from '../engine/data';
-import { SPRITES, clipCell, clipMs, clipPos, loadSprites, type SpriteSet } from './sprites';
+import { SPRITES, clipCell, corpseCell, clipMs, clipPos, loadSprites, type SpriteSet } from './sprites';
 
 /** One clip (or a still) in a canvas: the frame outline, the feet line, the picture cut from its sheet. */
 function ClipView({ set, clip, slow }: { set: SpriteSet; clip: string; slow: number }) {
@@ -33,7 +33,8 @@ function ClipView({ set, clip, slow }: { set: SpriteSet; clip: string; slow: num
         g.save();
         g.translate(dw / 2, set.corpse.dy + dh / 2);
         g.scale(set.corpse.scale, set.corpse.scale);
-        g.drawImage(set.martwy, -dw / 2, -dh / 2, dw, dh);
+        const c = corpseCell(set, dw, dh);
+        g.drawImage(set.martwy, c.dx - dw / 2, c.dy - dh / 2, c.dw, c.dh);
         g.restore();
       } else {
         const sheet = set.sheets[clip];

@@ -72,7 +72,7 @@ export const SPRITES: Record<string, SpriteSpec> = {
   ancientBear: { dir: 'jednostki/prastary_niedzwiedz', box: LARGE, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1.4 } },
   // The neutral encounter units (11.11). The two bosses on two hexes use LARGE; the weak ones sit in one-hex boxes.
   shardling: { dir: 'jednostki/kruszyniec', box: [64, 90] as const, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1.4 } },
-  burrower: { dir: 'jednostki/podkopnik', box: [94, 66] as const, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1.4 } },
+  burrower: { dir: 'jednostki/podkopnik', box: [94, 66] as const, speed: { chod: 1.4, atak: 1.5, smierc: 1, trafienie: 1.4 } },
   skyEagle: { dir: 'jednostki/orzel_skalny', box: [88, 104] as const, speed: { wzbicie: 1, lot: 1, atak: 1, smierc: 1, trafienie: 1 } },
   harpy: { dir: 'jednostki/harpia', box: [100, 96] as const, speed: { wzbicie: 1, lot: 1, atak: 1, smierc: 1, trafienie: 1 } },
   pincer: { dir: 'jednostki/szczypiec', box: [98, 72] as const, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1.4 } },
@@ -106,7 +106,7 @@ export const SPRITES: Record<string, SpriteSpec> = {
   windAntelope: { dir: 'jednostki/antylopa_wiatru', box: [126, 120] as const, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1.4 } },
   thunderRam: { dir: 'jednostki/baran_gromu', box: LARGE, speed: { chod: 1.4, atak: 1, smierc: 1.5, trafienie: 1.4 } },
   aurochsScout: { dir: 'jednostki/tur_zwiadowca', box: [134, 108] as const, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1.4 } },
-  eagleHunter: { dir: 'jednostki/orzel_lowca', box: [100, 88] as const, speed: { lot: 1.25, atak: 1.5, smierc: 1.5, trafienie: 1.4 } },
+  eagleHunter: { dir: 'jednostki/orzel_lowca', box: [100, 88] as const, speed: { lot: 1.25, atak: 1, smierc: 1.5, trafienie: 1.4 } },
   planetnik: { dir: 'jednostki/planetnik', box: [70, 108] as const, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1.4 } },
   satyrPiper: { dir: 'jednostki/satyr_dudziarz', box: [66, 100] as const, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1.4 } },
   youngAurochs: { dir: 'jednostki/mlody_tur', box: [134, 98] as const, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1.4 } },
@@ -256,7 +256,7 @@ export const SPRITES: Record<string, SpriteSpec> = {
   bombardier: { dir: 'jednostki/zuk_bombardier', box: SMALL, speed: { chod: 1.4, atak: 1.2, smierc: 1.5, trafienie: 1 } },
   dragonfly: { dir: 'jednostki/wazka_lowczyni', box: [80, 94] as const, speed: { wzbicie: 2, lot: 1.25, atak: 1.5, smierc: 1.5, trafienie: 1 } },
   mycoMother: { dir: 'jednostki/matka_grzybni', box: SMALL, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1 } },
-  centipede: { dir: 'jednostki/skolopendra_glebin', box: LARGE, speed: { chod: 1.4, atak: 0.8, smierc: 1.1, trafienie: 1 } },
+  centipede: { dir: 'jednostki/skolopendra_glebin', box: LARGE, speed: { chod: 1.4, atak: 0.8, smierc: 1, trafienie: 1 } },
   armoredSnail: { dir: 'jednostki/slimak_pancerny', box: LARGE, speed: { chod: 1.4, atak: 1.1, smierc: 1.5, trafienie: 1 } },
   emperorCicada: { dir: 'jednostki/cykada_cesarska', box: [150, 120] as const, speed: { wzbicie: 2, lot: 1.25, atak: 1.2, smierc: 1, trafienie: 1 } },
   beetleGuard: { dir: 'jednostki/zuk_gwardzista', box: [90, 104] as const, speed: { chod: 1.4, atak: 1.5, smierc: 1.5, trafienie: 1 } },
@@ -323,6 +323,12 @@ export function clipPos(set: ClipSource, clip: string, t: number): number {
   let left = t * clipMs(set, clip);
   for (let i = 0; i < n; i++) if ((left -= own.ms[i] ?? 0) < 0) return i;
   return n - 1;
+}
+
+/** Where the lying picture goes: a long body has a frame of its own (`boxes.martwy`), wider than the standing one. */
+export function corpseCell(set: Parameters<typeof clipCell>[0], dw: number, dh: number) {
+  const { dx, dy, dw: w, dh: h } = clipCell(set, 'martwy', 0, dw, dh);
+  return { dx, dy, dw: w, dh: h };
 }
 
 /** Where a frame of a clip is in its sheet, and where it is drawn when the standing frame takes dw × dh from (0, 0). */
@@ -479,7 +485,7 @@ export function loadSprites(defId: string): Promise<SpriteSet> {
       const scale = 1;
       const dh = (width * meta.frame[1]) / meta.frame[0];
       // The lowest point of the corpse lies on the feet line (a little below it, as the hexes' centres are), whatever the picture's margins.
-      const dy = lying ? 2 - scale * (lying.y1 / meta.frame[1] - feet) * dh : 0;
+      const dy = lying ? 2 - scale * ((lying.y1 - (meta.boxes?.martwy?.at[1] ?? 0)) / meta.frame[1] - feet) * dh : 0;
       // The sheets come in one after another, the ones a fight needs first (a blow, a hit, a death), while the unit already stands on the board.
       const sheets: Record<string, CanvasImageSource> = {};
       const order = ['atak', 'atak_wrecz', 'trafienie', 'smierc', 'wzbicie', 'zanurzenie', 'lot', 'chod', 'zyje'];

@@ -2,6 +2,7 @@
 //   npx tsx scripts/browser/atak.ts caveTroll,boar        -> .tmp/atak.png
 //   FAR=1 npx tsx scripts/browser/atak.ts goldDragon      a target far away (shots, the breath of a dragon)
 //   STEP=80 LEN=1600                                      milliseconds between the pictures and of the whole strip
+//   DIE=1                                                 the death instead of the attack
 import { chromium } from 'playwright';
 import { PORT, startServer } from './game';
 
@@ -17,7 +18,7 @@ const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width, height } });
 const errors: string[] = [];
 page.on('pageerror', (e) => errors.push(e.message));
-await page.goto(`http://localhost:${PORT}/scripts/browser/harness/atak.html?ids=${ids}${far ? '&far=1' : ''}`);
+await page.goto(`http://localhost:${PORT}/scripts/browser/harness/atak.html?ids=${ids}${far ? '&far=1' : ''}${process.env.DIE === '1' ? '&die=1' : ''}`);
 await page.waitForFunction('window.ready');
 await page.addStyleTag({ content: 'body{margin:0;background:#56693f}' });
 await page.clock.install();
