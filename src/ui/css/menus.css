@@ -80,18 +80,7 @@ button:not(:disabled), label, select:not(:disabled), input[type='checkbox']:not(
 /* On a phone the record comes first, the version and the credits underneath. */
 @media (max-width: 900px), (max-height: 560px) and (max-width: 1100px) {
   .home-foot { align-items: stretch; }
-  .home-foot .stats-box { margin-top: 0; min-width: 0; }
-  .stats-box .stats-body { justify-content: space-between; }
-}
-@media (max-width: 640px) {
-  .stats-box .stats-body { flex-wrap: wrap; justify-content: center; gap: 12px; }
-  .stats-box .stats-body .stats-rank { order: -1; padding-left: 0; border-left: 0; width: calc(100% - 124px); min-width: 0; gap: 8px; }
-  .stats-box .stats-rank .rank-emblem { width: 58px; height: 58px; }
-  .stats-box .stats-rank-text { min-width: 0; }
-  .stats-box .stats-rank small { white-space: normal; }
-  .stats-body .win-ring { order: -2; }
-  .stats-box .stats-body .stats-modes { width: 100%; }
-  .stats-box .stats-body .stats-mode { grid-template-columns: 30px 70px 1fr 58px; }
+  .home-foot .stats-box { margin-top: 0; width: 100%; }
 }
 /* The first page's frame is as tall as its content (a big screen shows more of the cover); the space above the cards equals the one under them. */
 @media (min-width: 1101px), (min-width: 901px) and (min-height: 561px) {
@@ -113,7 +102,7 @@ button:not(:disabled), label, select:not(:disabled), input[type='checkbox']:not(
 }
 .app-version:hover, .app-version:focus-visible { opacity: 1; color: #f3d27a; }
 .stats-box {
-  margin-top: 14px; padding: 9px 18px 12px; border-radius: 10px; cursor: pointer;
+  container-type: inline-size; box-sizing: border-box; width: min(100%, 740px); margin-top: 14px; padding: 9px 18px 12px; border-radius: 10px; cursor: pointer;
   background: linear-gradient(180deg, rgba(24, 36, 64, 0.94), rgba(8, 12, 24, 0.94));
   box-shadow: 0 0 0 1.5px #b88a35, 0 0 0 3px #1e1204, inset 0 0 22px rgba(0, 0, 0, 0.6), 0 6px 14px rgba(0, 0, 0, 0.5);
 }
@@ -124,7 +113,7 @@ button:not(:disabled), label, select:not(:disabled), input[type='checkbox']:not(
 }
 .stats-more { font-family: inherit; font-size: 15px; color: #d9c08a; background: none; border: 0; padding: 2px 0; cursor: pointer; text-decoration: underline dotted rgba(217, 192, 138, 0.6); text-underline-offset: 3px; }
 .stats-more:hover, .stats-more:focus-visible { color: #f3d27a; }
-.stats-body { display: flex; align-items: center; gap: 20px; }
+.stats-body { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
 .stats-body .win { color: #9be88a; }
 .stats-body .loss { color: #ff8a70; }
 .win-ring { position: relative; flex: none; }
@@ -150,6 +139,24 @@ button:not(:disabled), label, select:not(:disabled), input[type='checkbox']:not(
 .rank-way { height: 6px; border-radius: 3px; background: #0b1022; box-shadow: 0 0 0 1px #b88a35; overflow: hidden; }
 .rank-way span { display: block; height: 100%; background: linear-gradient(90deg, #b88a35, #ffe08a); }
 .stats-rank small { font-size: 13px; color: #d9c08a; margin-top: 4px; white-space: nowrap; }
+/* The box goes by its own width: tighter on a small phone held sideways, two rows on one held upright. */
+@container (max-width: 690px) {
+  .stats-body { gap: 12px; }
+  .stats-mode { grid-template-columns: 26px 62px 64px 46px; gap: 7px; font-size: 16px; }
+  .stats-mode img { width: 26px; height: 26px; }
+  .stats-rank { padding-left: 10px; gap: 6px; }
+  .rank-emblem { width: 56px; height: 56px; }
+  .stats-rank-text { min-width: 0; }
+  .stats-rank .points { font-size: 27px; }
+}
+@container (max-width: 500px) {
+  .stats-body { flex-wrap: wrap; justify-content: flex-start; }
+  .stats-rank { flex: 1 1 0; min-width: 0; padding-left: 0; border-left: 0; order: -1; }
+  .win-ring { order: -2; }
+  .stats-modes { width: 100%; }
+  .stats-mode { grid-template-columns: 26px 70px 1fr 54px; }
+  .stats-rank small { white-space: normal; }
+}
 /* the higher the rank, the richer the box */
 .stats-box.rank-emerald .rank-name { color: #9dffc0; }
 .stats-box.rank-diamond .rank-name { color: #cfe0ff; }
