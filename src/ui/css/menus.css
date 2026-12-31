@@ -88,13 +88,14 @@ button:not(:disabled), label, select:not(:disabled), input[type='checkbox']:not(
   .setup-screen[data-step="home"] > .main-row > .gf > .gi { padding-top: 24px !important; }
   .setup-screen[data-step="home"] .stats-box { margin-top: 6px; }
 }
-/* Dark glass on every screen before a game: the cover shows faintly through (the opacity is in the picture; no blur: it is dear on phones). The gold is a border here, because the frame's own background would lie under the glass. */
-.setup-screen .gf:not(.overlay .gf):has(> .gi.slate) { padding: 0; background: none; border: var(--rim, 8px) solid transparent; border-radius: calc(var(--rim, 8px) + 8px); }
-/* A ring of gold with round corners (border-image cannot round them): the gradient with the middle cut out by a mask. */
-.setup-screen .gf:not(.overlay .gf):has(> .gi.slate)::before { content: ''; position: absolute; inset: calc(-1 * var(--rim, 8px)); box-sizing: border-box; border: var(--rim, 8px) solid transparent; border-radius: inherit; pointer-events: none;
-  background: linear-gradient(180deg, #fff0b0 0%, #e2b04a 14%, #9a6a18 40%, #e8be5c 66%, #7a520e 100%) border-box; mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0) border-box; }
-.setup-screen .gf:not(.overlay .gf):has(> .gi.slate) > .crest { margin-top: calc(-1 * var(--rim, 8px)); }
-.setup-screen .gf:not(.overlay .gf):has(> .gi.slate) > .gi { border-radius: 8px; background-image: url('/assets/ui/slate_menu_szklo.webp'); }
+/* Dark glass on every screen before a game: the cover shows faintly through (the opacity is in the picture; no blur: it is dear on phones). Round it the twig of gold leaves of the
+   map and the battle (frame.css; the author, 31.12), whose picture has round corners. */
+.setup-screen { --frame: 15px; }
+@media (max-height: 560px), (max-width: 600px) { .setup-screen { --frame: 9px; } }
+.setup-screen .gf:not(.overlay .gf):has(> .gi.slate) { padding: 0; background: none; border: var(--frame) solid transparent; border-radius: calc(var(--frame) * 0.67); }
+.setup-screen .gf:not(.overlay .gf):has(> .gi.slate)::before { content: ''; position: absolute; inset: calc(-1 * var(--frame)); box-sizing: border-box; border: var(--frame) solid transparent; border-image: url('/assets/ui/ramka_pnacza.webp') 45 / var(--frame) round; pointer-events: none; }
+.setup-screen .gf:not(.overlay .gf):has(> .gi.slate) > .crest { margin-top: calc(4px - var(--frame)); }
+.setup-screen .gf:not(.overlay .gf):has(> .gi.slate) > .gi { border-radius: 0; background-image: url('/assets/ui/slate_menu_szklo.webp'); box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.5); }
 .app-version {
   font-size: 15px; letter-spacing: 0.02em; color: #d9c08a; opacity: 0.8; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
   background: none; border: 0; padding: 2px 0; cursor: pointer; text-decoration: underline dotted rgba(217, 192, 138, 0.6); text-underline-offset: 3px;

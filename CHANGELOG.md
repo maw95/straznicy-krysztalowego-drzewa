@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Ramki w menu głównym są takie same jak w rozgrywce (złote pnącza), a ich rogi mają pełną złotą listwę i pęk liści.
 - Ramki w menu głównym i przy tworzeniu gry mają zaokrąglone rogi.
 - Mantykora Zmierzchu nie rośnie już podczas ataku.
 - Oblężenia mają własny marsz.

@@ -1,5 +1,5 @@
 """The "Pnącza" frame of the map and the battle (130c), lit like a real object, as the scrollbar of pasek_nic.py: a twig of gold leaves in a dark groove between two thin
-rails. In the corners the stem only turns (no ornaments: the author, 30.12). Three pixels for one of the screen; src/ui/frame.css cuts it (45 px and 27 px bands).
+rails. In the corners the outer rail bends round and the turn of the stem carries a spray of leaves (the author, 31.12). Three pixels for one of the screen; src/ui/frame.css cuts it (45 px and 27 px bands).
 Usage: ~/lokalne-wideo/venv/bin/python scripts/assets/ramka_pnacza.py -> public/assets/ui/ramka_pnacza{,_h,_v}.webp"""
 import numpy as np
 from PIL import Image, ImageFilter
@@ -30,6 +30,16 @@ def twig(a, c, k):
         leaf = k * (1.45 * np.sqrt(1 - u * u) * (.55 + .45 * np.sin(np.pi * np.clip(s, 0, 1))) - .55 * np.exp(-(q / (.3 * k)) ** 2) * (1 - s) + .35)
         h = np.where(ok & (u < 1), np.maximum(h, leaf), h)
     return h
+
+
+def leaf(x, y, at, ang, long, wide, k=1.):
+    """One leaf from the point `at` in the direction `ang` (degrees, screen axes), for the corners."""
+    t = np.radians(ang); dx, dy = x - at[0], y - at[1]
+    s, q = (dx * np.cos(t) + dy * np.sin(t)) / long, -dx * np.sin(t) + dy * np.cos(t)
+    w = wide * np.sin(np.pi * np.clip(s, 0, 1) ** .72) ** .8 + 1e-6
+    u = np.clip(np.abs(q) / w, 0, 1)
+    v = k * (1.45 * np.sqrt(1 - u * u) * (.55 + .45 * np.sin(np.pi * np.clip(s, 0, 1))) - .55 * np.exp(-(q / .3) ** 2) * (1 - s) + .35)
+    return np.where((s > 0) & (s < 1) & (u < 1), v, 0)
 
 
 def rails(c, half, r):
@@ -74,7 +84,15 @@ for cx in (B, S - B):
     for cy in (B, S - B):
         here = ((x < B) if cx == B else (x > S - B)) & ((y < B) if cy == B else (y > S - B))
         h = np.where(here, rod(np.hypot(x - cx, y - cy) - (m - 1.35), .8), h)
-h = np.maximum(h, rails(np.minimum(np.minimum(x, S - x), np.minimum(y, S - y)) - m, m, .65) * band)
+# The corner: everything is drawn once, in the coordinates of the top left one (cx, cy: the distance from the nearest edges).
+cx, cy = np.minimum(x, S - x), np.minimum(y, S - y)
+R = 10
+edge = np.where((cx < R) & (cy < R), R - np.hypot(R - cx, R - cy), np.minimum(cx, cy))   # how far from the rounded outer edge
+band = band & (edge > 0)
+for px, py, ang, long, wide in ((11., 11., 225, 7.6, 2.3), (9.2, 13.2, 196, 6.4, 1.8), (13.2, 9.2, 254, 6.4, 1.8)):
+    h = np.maximum(h, leaf(cx, cy, (px, py), ang, long, wide) * ((cx < B) & (cy < B)))
+inner = np.minimum(np.minimum(x, S - x), np.minimum(y, S - y))
+h = np.maximum(h, np.maximum(rod(edge - .75, .65), rod(inner - (B - .75), .65)) * band)
 paint(h, band).save('public/assets/ui/ramka_pnacza.webp', lossless=True)
 
 # The lines between the parts of the screen: the same, thinner
