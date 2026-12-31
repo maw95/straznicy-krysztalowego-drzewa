@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Rada osady: przycisk „Zbuduj” pod najniższym budynkiem nie jest już ucięty.
 - Poziom walki i nazwa przeciwnika mają nowe tabliczki: kolorowa emalia w cienkiej złotej ramce.
 - Ramki w menu głównym są takie same jak w rozgrywce (złote pnącza), a ich rogi mają pełną złotą listwę i pęk liści.
 - Ramki w menu głównym i przy tworzeniu gry mają zaokrąglone rogi.

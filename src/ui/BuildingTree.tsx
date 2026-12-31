@@ -18,6 +18,8 @@ import { useZoomPan } from './useZoomPan';
 
 const NODE_W = 272;
 const NODE_H = 120;
+/** The height of the "Zbuduj" button hung on the chosen building (settlement.css), with its shadow. */
+const ACTION_H = 50;
 /** Room above the first and below the last row for the leaves and thorns of the rings. */
 const STAND_OUT = 14;
 const GAP_X = 60;
@@ -139,7 +141,7 @@ export function BuildingTree({ state, s, faction, order, picture, selected, onSe
   };
   const laid = layout(unitOf.get(COUNCIL)!);
   const top = Math.min(...[...laid.con.values()].map(([t]) => t));
-  const height = Math.max(...[...laid.con.values()].map(([, b]) => b)) - top + 2 * STAND_OUT;
+  const height = Math.max(...[...laid.con.values()].map(([, b]) => b)) - top + 2 * STAND_OUT + ACTION_H - 16;
   const pos = new Map<NodeId, { x: number; y: number }>();
   const badges: Array<{ key: string; x: number; y: number }> = [];
   for (const u of units) {
@@ -370,8 +372,9 @@ export function BuildingTree({ state, s, faction, order, picture, selected, onSe
         {sparkAside && renderNode('spark', { x: colX(depth), y: 0 })}
         {action && selected && (pos.has(selected) || (selected === 'spark' && sparkAside)) && (() => {
           const spot = pos.get(selected) ?? { x: colX(depth), y: 0 };
-          // Kept at its drawn size however far the tree is zoomed out.
-          return <div className="tree-action" data-tree-action style={{ left: spot.x + NODE_W / 2, top: spot.y + NODE_H - 16, transform: `translateX(-50%) scale(${1 / Math.min(1, scale)})` }}>{action}</div>;
+          // Kept at its drawn size however far the tree is zoomed out; the tree keeps room for it under the lowest row (`height`), and on a small screen it moves up a little instead of being cut.
+          const shrink = 1 / Math.min(1, scale);
+          return <div className="tree-action" data-tree-action style={{ left: spot.x + NODE_W / 2, top: Math.min(spot.y + NODE_H - 16, height - ACTION_H * shrink), transform: `translateX(-50%) scale(${shrink})` }}>{action}</div>;
         })()}
       </div>
       </div>

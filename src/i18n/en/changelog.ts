@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Rada osady: przycisk „Zbuduj” pod najniższym budynkiem nie jest już ucięty.": "Settlement council: the \"Build\" button under the lowest building is no longer cut off.",
   "Poziom walki i nazwa przeciwnika mają nowe tabliczki: kolorowa emalia w cienkiej złotej ramce.": "The difficulty of a fight and the enemy's name have new plates: coloured enamel in a thin golden frame.",
   "Ramki w menu głównym są takie same jak w rozgrywce (złote pnącza), a ich rogi mają pełną złotą listwę i pęk liści.": "The frames in the main menu are the same as in the game (golden vines), and their corners have a full golden rail and a spray of leaves.",
   "Ramki w menu głównym i przy tworzeniu gry mają zaokrąglone rogi.": "The frames in the main menu and when creating a game have rounded corners.",
