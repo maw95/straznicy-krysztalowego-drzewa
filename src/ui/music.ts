@@ -4,6 +4,7 @@
 //   journey   — Medieval: Exploration: the map of a campaign and of the Tournament, and their screens in the menu
 //   battle    — Fantasy Choir 1 and 2, Crystal Oath and Gambit in turn; guardian — Fantasy Choir 3 and Determined Pursuit
 //   boss      — Epic Boss Battle: a boss of the map, the Boss of the goal and the last stage of the Tournament
+//   siege     — Iron Gate: a battle for a settlement with its walls
 //   ritual    — Defeat (loop version);
 //   victory   — A Legend Will Rise, once, on the end screen; defeat — Medieval: Defeat, once, when the people at this screen lost
 // Distinct tracks hand over with a crossfade a few seconds before the end; a lone track loops
@@ -17,7 +18,7 @@ import type { FactionId } from '../engine/data';
 import { asset } from './common';
 
 /** `faction:<id>`: the theme of a faction's land; it plays instead of the map music in the faction's settlement and while the hero stands on its land. */
-export type Theme = 'menu' | 'adventure' | 'journey' | 'battle' | 'guardian' | 'boss' | 'ritual' | 'victory' | 'defeat' | 'none' | `faction:${FactionId}` | `town:${FactionId}`;
+export type Theme = 'menu' | 'adventure' | 'journey' | 'battle' | 'guardian' | 'boss' | 'siege' | 'ritual' | 'victory' | 'defeat' | 'none' | `faction:${FactionId}` | `town:${FactionId}`;
 
 interface Playlist {
   /** Played once before the loop. */
@@ -38,6 +39,7 @@ const PLAYLISTS: Record<Exclude<Theme, 'none' | `faction:${FactionId}` | `town:$
   battle: { loop: [M('battle-fantasy-choir-1'), M('battle-crystal-oath'), M('battle-fantasy-choir-2'), M('battle-gambit')] },
   guardian: { loop: [M('guardian-fantasy-choir-3'), M('guardian-determined-pursuit')] },
   boss: { loop: [M('boss-epic-battle')] },
+  siege: { loop: [M('siege-iron-gate')] },
   ritual: { loop: [M('ritual-defeat-loop')] },
   victory: { loop: [M('dawn-victory-a-legend-will-rise')], once: true },
   defeat: { loop: [M('defeat-medieval')], once: true },
@@ -83,6 +85,7 @@ const GAIN: Record<string, number> = {
   'music/battle-fantasy-choir-2.mp3': 0.71,
   'music/battle-crystal-oath.mp3': 0.92,
   'music/battle-gambit.mp3': 0.85,
+  'music/siege-iron-gate.mp3': 0.97,
   'music/guardian-fantasy-choir-3.mp3': 0.76,
   'music/guardian-determined-pursuit.mp3': 0.87,
   'music/dawn-victory-a-legend-will-rise.mp3': 0.56,

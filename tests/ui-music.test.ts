@@ -31,6 +31,8 @@ describe('musicTheme', () => {
     expect(musicTheme(s)).toBe('guardian');
     s.battle = fight('kraken');
     expect(musicTheme(s)).toBe('boss');
+    s.battle = { ...fight('hydra'), kind: 'heroes', siege: {} } as unknown as NonNullable<typeof s.battle>;
+    expect(musicTheme(s)).toBe('siege');
     s.phase = 'adventure';
     s.setup.campaign = { id: 'x', scenario: 0 } as unknown as typeof s.setup.campaign;
     expect(musicTheme(s)).toBe('journey');

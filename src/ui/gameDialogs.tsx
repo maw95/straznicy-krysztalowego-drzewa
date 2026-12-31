@@ -47,7 +47,7 @@ export function musicTheme(game: GameState | null, settlementRace: FactionId | n
   if (!game) return 'menu';
   if (game.phase === 'over') return peopleLost(game) ? 'defeat' : 'victory';
   if (game.setup.mode === 'arena') return game.phase === 'battle' ? (bossFight(game) ? 'boss' : 'battle') : game.setup.expedition ? 'journey' : 'none';
-  if (game.phase === 'battle' && (game.battle?.stage === 'fight' || game.battle?.stage === 'deploy')) return bossFight(game) ? 'boss' : game.battle.kind === 'neutral' ? 'guardian' : 'battle';
+  if (game.phase === 'battle' && (game.battle?.stage === 'fight' || game.battle?.stage === 'deploy')) return bossFight(game) ? 'boss' : game.battle.siege ? 'siege' : game.battle.kind === 'neutral' ? 'guardian' : 'battle';
   // The counter only drops at the end of the round, so the ritual music also needs the ritual to still stand (the dragon beaten in the middle of the round silenced it).
   if (game.ritual > 0 && ritualFormed(game)) return 'ritual';
   if (settlementRace) return townTheme(settlementRace);

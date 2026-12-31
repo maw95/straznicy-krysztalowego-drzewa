@@ -17378,6 +17378,20 @@
       "data": "2026-12-31",
       "ai": true,
       "licencja": "Wan 2.2: Apache 2.0; FLUX.2 klein 4B: Apache 2.0"
+    },
+    {
+      "id": "muzyka/siege-iron-gate",
+      "pliki": [
+        "public/assets/music/siege-iron-gate.mp3"
+      ],
+      "typ": "muzyka (oblężenie): marsz, c-moll, 92 BPM, 2:00",
+      "zrodlo": "Scenario",
+      "narzedzie": "Scenario (60 CU) + ffmpeg (wyrównanie głośności, wyjście 2 s, mp3 128 kbps)",
+      "model": "ElevenLabs Music v2.5",
+      "prompt": "Instrumental siege march for a turn-based fantasy strategy game: an army with catapults advances on a walled castle and the defenders stand ready on the towers. Live symphony orchestra and military percussion recorded in a warm concert hall, rich and professional, not synthetic. Grim, heavy and proud, C minor, a steady march in 4/4 at 92 BPM. Starts at full energy from the first second: massive bass drums and timpani on every step, rattling field snares, low brass and double basses in a stomping ostinato. The main melody is a broad, memorable war theme in trombones and French horns, repeated by trumpets and full strings an octave higher. The middle section keeps the march and the loudness while low strings and bassoons creep in tense chromatic lines, with deep wooden drum hits like a battering ram and answering horn calls from the walls. The main theme returns with full brass, tubular bells and crashing cymbals. Steady intensity all the way through, no quiet break, no slow intro, no choir, no electronic sounds, no electric guitar. It loops: the last bars lead back to the opening drums.",
+      "data": "2026-12-31",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
     }
   ]
 }
