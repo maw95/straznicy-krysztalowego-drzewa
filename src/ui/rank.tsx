@@ -1,19 +1,19 @@
-// The player's rank: how many points their won games have brought, in seven steps from bronze to the Crystal Tree. The higher the step, the richer the emblem
+// The player's rank: how many points their won games have brought, in seven steps from bronze to legend. The higher the step, the richer the emblem
 // (laurels from gold up, wings from emerald up, a crown on the last). Drawn in SVG so it is sharp at every size.
 
 import { useId } from 'react';
 
 export interface Rank { id: string; name: string; from: number; /** Light, middle and dark of the metal, then the stone's light and dark. */ tones: [string, string, string, string, string] }
 
-/** A win brings 1 to 40 points (about 12 on a middle-sized map), so silver comes after a few games and the last step after well over a hundred. */
+/** A win brings 1 to 40 points (about 12 on a middle-sized map), so silver comes after about ten wins; every step is longer than the one before. */
 export const RANKS: Rank[] = [
   { id: 'bronze', name: 'Brąz', from: 0, tones: ['#F0B88A', '#A8623A', '#4E2411', '#FFB36B', '#7A2E10'] },
-  { id: 'silver', name: 'Srebro', from: 75, tones: ['#FFFFFF', '#A9B7C6', '#465362', '#CFE6FF', '#3E5F86'] },
-  { id: 'gold', name: 'Złoto', from: 200, tones: ['#FFF2B0', '#D9A02E', '#6E4306', '#FFE07A', '#A3340F'] },
-  { id: 'platinum', name: 'Platyna', from: 400, tones: ['#F2FFFC', '#8FC4C6', '#2B5560', '#B8FFF4', '#116A78'] },
-  { id: 'emerald', name: 'Szmaragd', from: 700, tones: ['#FFF0B4', '#C99A34', '#5C3B08', '#8CFFB8', '#067A3E'] },
-  { id: 'diamond', name: 'Diament', from: 1100, tones: ['#FFFFFF', '#B5C9F2', '#3D4C94', '#FFFFFF', '#5B8DFF'] },
-  { id: 'crystal', name: 'Kryształowe Drzewo', from: 1700, tones: ['#FFF7CF', '#E8B646', '#7A4A08', '#E9FBFF', '#1E8BFF'] },
+  { id: 'silver', name: 'Srebro', from: 150, tones: ['#FFFFFF', '#A9B7C6', '#465362', '#CFE6FF', '#3E5F86'] },
+  { id: 'gold', name: 'Złoto', from: 450, tones: ['#FFF2B0', '#D9A02E', '#6E4306', '#FFE07A', '#A3340F'] },
+  { id: 'platinum', name: 'Platyna', from: 1000, tones: ['#F2FFFC', '#8FC4C6', '#2B5560', '#B8FFF4', '#116A78'] },
+  { id: 'emerald', name: 'Szmaragd', from: 2000, tones: ['#FFF0B4', '#C99A34', '#5C3B08', '#8CFFB8', '#067A3E'] },
+  { id: 'diamond', name: 'Diament', from: 3800, tones: ['#FFFFFF', '#B5C9F2', '#3D4C94', '#FFFFFF', '#5B8DFF'] },
+  { id: 'legend', name: 'Legenda', from: 7000, tones: ['#FFF7CF', '#E8B646', '#7A4A08', '#E9FBFF', '#1E8BFF'] },
 ];
 
 export function rankOf(points: number): { rank: Rank; step: number; next: Rank | null; /** Share of the way to the next step. */ way: number } {
@@ -62,7 +62,7 @@ export function RankEmblem({ step, size = 84 }: { step: number; size?: number })
 /** The ring with the share of won games. */
 export function WinRing({ rate, size = 112 }: { rate: number | null; size?: number }) {
   const id = useId().replace(/:/g, '');
-  const R = 42, len = 2 * Math.PI * R, share = (rate ?? 0) / 100, a = share * 2 * Math.PI - Math.PI / 2;
+  const R = 42, len = 2 * Math.PI * R, share = (rate ?? 0) / 100;
   return (
     <div className="win-ring" data-win-rate={rate ?? undefined} style={{ width: size, height: size }}>
       <svg width={size} height={size} viewBox="0 0 110 110" aria-hidden="true">
@@ -76,7 +76,8 @@ export function WinRing({ rate, size = 112 }: { rate: number | null; size?: numb
         {rate !== null && <circle cx="55" cy="55" r={R} fill="none" stroke={`url(#${id}a)`} strokeWidth="11" strokeDasharray={`${share * len} ${len}`} transform="rotate(-90 55 55)" />}
         {Array.from({ length: 20 }, (_, n) => <line key={n} x1="55" y1="7.500" x2="55" y2="18.500" stroke="#1E1204" strokeWidth="1.2" strokeOpacity="0.55" transform={`rotate(${n * 18} 55 55)`} />)}
         <circle cx="55" cy="55" r="35" fill={`url(#${id}b)`} stroke={`url(#${id}a)`} strokeWidth="1.8" />
-        {rate !== null && rate > 0 && rate < 100 && [-Math.PI / 2, a].map((t) => <path key={t} d="M0 -7.500 L5 0 L0 7.500 L-5 0 Z" transform={`translate(${55 + Math.cos(t) * R} ${55 + Math.sin(t) * R}) rotate(${(t * 180) / Math.PI + 90})`} fill="#BFEAFF" stroke="#1E1204" strokeWidth="1.3" />)}
+        {/* thin gold lines where the won part begins and ends */}
+        {rate !== null && rate > 0 && rate < 100 && [0, share * 360].map((t) => <line key={t} x1="55" y1="6.500" x2="55" y2="19.500" stroke="#FFF2C4" strokeWidth="1.8" transform={`rotate(${t} 55 55)`} />)}
       </svg>
       <span className="win-ring-text"><b>{rate === null ? '—' : `${rate}%`}</b><small>wygranych</small></span>
     </div>

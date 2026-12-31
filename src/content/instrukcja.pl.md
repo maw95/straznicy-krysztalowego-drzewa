@@ -692,7 +692,7 @@ Tę samą relikwię możesz mieć dwa razy i wtedy jej premie się sumują. Wyj�
 Po wyborze trybu w menu („gdzie grasz”) wybierz **online**. Zakładasz **konto** (nick i hasło) albo logujesz się. Dalej:
 - **Graj ze znajomymi:** zakładasz **pokój** (stół). Kod pokoju podajesz znajomym, którzy wybierają w menu „Dołącz do gry”, albo zapraszasz graczy z listy obok. Ustawienia stołu zmienia założyciel i to on rozpoczyna grę. Można zająć kilka miejsc i grać nimi na zmianę przy jednym komputerze, a wolne miejsca zajmie komputer.
 - **Zapisane gry online:** partie zapisane na serwerze można wznowić (ustawień takiej gry nie zmienisz).
-- **Ranga** (menu główne, „Twoje partie”): punkty za wygrane w Potyczce, Arenie i Turnieju dają kolejne rangi: Brąz, Srebro od 75, Złoto od 200, Platyna od 400, Szmaragd od 700, Diament od 1100 i Kryształowe Drzewo od 1700 punktów.
+- **Ranga** (menu główne, „Twoje partie”): punkty za wygrane w Potyczce, Arenie i Turnieju dają kolejne rangi: Brąz, Srebro od 150, Złoto od 450, Platyna od 1000, Szmaragd od 2000, Diament od 3800 i Legenda od 7000 punktów.
 - **Ranking:** punkty za wygrane (patrz [Poziomy trudności](#poziomy-trudnosci)) układają się w tabelę najlepszych graczy; osobny ranking jest dla Areny 6 na 6 i dla Wyprawy dnia. Gry na własnych ustawieniach punktów nie dają.
 - **Moje konto:** zmiana hasła, wylogowanie na wszystkich urządzeniach i usunięcie konta (razem z zapisami online i punktami; tego nie da się cofnąć). Konta nie da się odzyskać bez hasła.
 

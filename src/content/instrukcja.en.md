@@ -692,7 +692,7 @@ The **Tournament of the day** is the same tournament for all players on a given 
 After choosing the mode in the menu ("where you play"), choose **online**. You create an **account** (a nickname and a password) or log in. Then:
 - **Play with friends:** you create a **room** (a table). You give the room code to friends, who choose "Join a game" in the menu, or you invite players from the list next to it. The table's settings are changed by its founder, who also starts the game. You can take several seats and play them in turn at one computer, and the computer fills the free seats.
 - **Saved online games:** games saved on the server can be resumed (you cannot change the settings of such a game).
-- **Rank** (main menu, "Your games"): points for wins in Skirmish, Arena and the Tournament bring the ranks: Bronze, Silver from 75, Gold from 200, Platinum from 400, Emerald from 700, Diamond from 1100 and the Crystal Tree from 1700 points.
+- **Rank** (main menu, "Your games"): points for wins in Skirmish, Arena and the Tournament bring the ranks: Bronze, Silver from 150, Gold from 450, Platinum from 1000, Emerald from 2000, Diamond from 3800 and Legend from 7000 points.
 - **Ranking:** points for wins (see [Difficulty levels](#difficulty-levels)) form a table of the best players; there is a separate ranking for Arena 6 vs 6 and for the Run of the day. Games with custom settings give no points.
 - **My account:** change the password, log out on all devices, and delete the account (with its online saves and points; this cannot be undone). An account cannot be recovered without the password.
 

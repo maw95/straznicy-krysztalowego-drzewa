@@ -80,7 +80,7 @@ button:not(:disabled), label, select:not(:disabled), input[type='checkbox']:not(
 /* On a phone the record comes first, the version and the credits underneath. */
 @media (max-width: 900px), (max-height: 560px) and (max-width: 1100px) {
   .home-foot { align-items: stretch; }
-  .home-foot .stats-box { margin-top: 0; width: 100%; }
+  .home-foot .stats-box { margin: 0 auto; }
 }
 /* The first page's frame is as tall as its content (a big screen shows more of the cover); the space above the cards equals the one under them. */
 @media (min-width: 1101px), (min-width: 901px) and (min-height: 561px) {
@@ -102,11 +102,11 @@ button:not(:disabled), label, select:not(:disabled), input[type='checkbox']:not(
 }
 .app-version:hover, .app-version:focus-visible { opacity: 1; color: #f3d27a; }
 .stats-box {
-  container-type: inline-size; box-sizing: border-box; width: min(100%, 740px); margin-top: 14px; padding: 9px 18px 12px; border-radius: 10px; cursor: pointer;
+  container-type: inline-size; box-sizing: border-box; width: 100%; max-width: 700px; margin-top: 14px; padding: 9px 18px 12px; border-radius: 14px; cursor: pointer;
   background: linear-gradient(180deg, rgba(24, 36, 64, 0.94), rgba(8, 12, 24, 0.94));
-  box-shadow: 0 0 0 1.5px #b88a35, 0 0 0 3px #1e1204, inset 0 0 22px rgba(0, 0, 0, 0.6), 0 6px 14px rgba(0, 0, 0, 0.5);
+  box-shadow: inset 0 0 0 2px #7a5a22, 0 0 0 2px #1e1204, inset 0 0 22px rgba(0, 0, 0, 0.6), 0 6px 14px rgba(0, 0, 0, 0.45);
 }
-.stats-box:hover { box-shadow: 0 0 0 1.5px #e8c46a, 0 0 0 3px #1e1204, inset 0 0 22px rgba(0, 0, 0, 0.5), 0 6px 14px rgba(0, 0, 0, 0.5); }
+.stats-box:hover { box-shadow: inset 0 0 0 2px #e8c46a, 0 0 0 2px #1e1204, inset 0 0 22px rgba(0, 0, 0, 0.5), 0 6px 14px rgba(0, 0, 0, 0.5); }
 .stats-title {
   display: flex; align-items: baseline; justify-content: space-between; gap: 16px; font-family: var(--title); font-weight: 400; font-size: 21px; line-height: 1.25; color: #f3d27a;
   padding-bottom: 5px; margin-bottom: 9px; border-bottom: 1px solid rgba(232, 196, 106, 0.4);
@@ -122,15 +122,15 @@ button:not(:disabled), label, select:not(:disabled), input[type='checkbox']:not(
 .win-ring-text b { font-size: 23px; }
 .win-ring-text small { font-size: 11.5px; color: #d9c08a; margin-top: 3px; }
 .stats-modes { display: grid; gap: 7px; }
-.stats-mode { display: grid; grid-template-columns: 30px 70px 118px 58px; align-items: center; gap: 9px; font-size: 17px; color: #f6ead0; }
+.stats-mode { display: grid; grid-template-columns: 30px 72px 86px 50px; align-items: center; gap: 9px; font-size: 17px; color: #f6ead0; }
 .stats-mode img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1.5px #b88a35, 0 2px 4px rgba(0, 0, 0, 0.6); }
 .stats-mode img.cup { object-fit: contain; padding: 3px; background: radial-gradient(#2c4278, #0d1530); }
 .stats-mode b { text-align: center; font-size: 18px; font-variant-numeric: lining-nums tabular-nums; }
-.win-bar { position: relative; height: 13px; border-radius: 7px; background: linear-gradient(#5a1710, #c0452f 45%, #7a2417); box-shadow: 0 0 0 1.5px #d9a94a, 0 0 0 3px #1e1204, inset 0 1px 3px rgba(0, 0, 0, 0.6); }
-.win-bar.empty { background: linear-gradient(#0b1022, #26304f); }
-.win-bar-won { position: absolute; inset: 0 auto 0 0; border-radius: 7px; background: linear-gradient(#b8f59a, #4fae3e 45%, #1f6a22); }
-.win-bar-won:not(:last-child) { border-radius: 7px 0 0 7px; }
-.win-bar-stone { position: absolute; top: 50%; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; transform: rotate(45deg); background: linear-gradient(135deg, #fff, #8fd0ff); box-shadow: 0 0 0 1.5px #1e1204, 0 0 6px rgba(158, 228, 255, 0.8); }
+/* A flat strip in a dark groove with a hairline of gold, so it stays quiet next to the numbers. */
+.win-bar { position: relative; height: 10px; border-radius: 2px; overflow: hidden; background: linear-gradient(#7d3a3c, #5b2429); border: 1px solid rgba(217, 169, 74, 0.75); box-shadow: 0 0 0 2px #0a1020, inset 0 1px 2px rgba(0, 0, 0, 0.45); }
+.win-bar.empty { background: #0b1226; border-color: rgba(217, 169, 74, 0.4); }
+.win-bar-won { position: absolute; inset: 0 auto 0 0; background: linear-gradient(#5f9f7c, #35694f); }
+.win-bar-line { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #ffe9a8; }
 .stats-rank { display: flex; align-items: center; gap: 10px; padding-left: 18px; border-left: 1px solid rgba(232, 196, 106, 0.35); }
 .rank-emblem { flex: none; overflow: visible; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.65)); }
 .stats-rank-text { display: flex; flex-direction: column; min-width: 112px; line-height: 1.1; }
@@ -140,9 +140,9 @@ button:not(:disabled), label, select:not(:disabled), input[type='checkbox']:not(
 .rank-way span { display: block; height: 100%; background: linear-gradient(90deg, #b88a35, #ffe08a); }
 .stats-rank small { font-size: 13px; color: #d9c08a; margin-top: 4px; white-space: nowrap; }
 /* The box goes by its own width: tighter on a small phone held sideways, two rows on one held upright. */
-@container (max-width: 690px) {
+@container (max-width: 640px) {
   .stats-body { gap: 12px; }
-  .stats-mode { grid-template-columns: 26px 62px 64px 46px; gap: 7px; font-size: 16px; }
+  .stats-mode { grid-template-columns: 26px 68px 60px 46px; gap: 7px; font-size: 16px; }
   .stats-mode img { width: 26px; height: 26px; }
   .stats-rank { padding-left: 10px; gap: 6px; }
   .rank-emblem { width: 56px; height: 56px; }
@@ -160,8 +160,8 @@ button:not(:disabled), label, select:not(:disabled), input[type='checkbox']:not(
 /* the higher the rank, the richer the box */
 .stats-box.rank-emerald .rank-name { color: #9dffc0; }
 .stats-box.rank-diamond .rank-name { color: #cfe0ff; }
-.stats-box.rank-crystal .rank-name { color: #bfeaff; text-shadow: 0 0 9px rgba(120, 200, 255, 0.9); }
-.stats-box:is(.rank-emerald, .rank-diamond, .rank-crystal) .points { background: linear-gradient(#fffbe0, #ffd766 55%, #c98a1c); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 2px 1px #1e1204); }
+.stats-box.rank-legend .rank-name { color: #bfeaff; text-shadow: 0 0 9px rgba(120, 200, 255, 0.9); }
+.stats-box:is(.rank-emerald, .rank-diamond, .rank-legend) .points { background: linear-gradient(#fffbe0, #ffd766 55%, #c98a1c); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 2px 1px #1e1204); }
 /* the ladder in "Dokładne dane" */
 .rank-ladder { display: flex; padding-top: 6px; flex-wrap: wrap; gap: 6px 14px; justify-content: center; }
 .rank-ladder > div { display: flex; flex-direction: column; align-items: center; width: 92px; text-align: center; font-size: 15px; line-height: 1.15; opacity: 0.5; }
