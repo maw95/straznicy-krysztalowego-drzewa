@@ -152,3 +152,11 @@ html[data-faction='sands'] .slate :is([style*='color: rgb(243, 210, 122)'], [sty
 .hut-levy { display: flex; flex-direction: column; align-items: center; gap: 4px; max-width: 130px; padding: 6px; background: none; border: 0; border-radius: 8px; font: inherit; font-size: 15px; color: inherit; cursor: pointer; }
 .hut-levy:hover, .hut-levy:focus-visible { background: rgba(120, 80, 20, 0.16); }
 @media (max-height: 560px) { .hut-window { gap: 7px; } .hut-picture { display: none; } .hut-says, .hut-deal { font-size: 15.5px; } .hut-deal { grid-template-columns: 1fr 1fr; padding: 6px 10px; } .hut-window .gb-row { gap: 6px 12px; } .hut-levy { flex-direction: row; max-width: none; padding: 2px 4px; } .hut-levy > :first-child { zoom: 0.65; } }
+
+/* A fight announced on the map and before a battle (fightBadges.tsx): coloured enamel in a thin gold frame. */
+.fight-pill { --k: #7d2434; --k2: #430d18; display: inline-block; margin: 0.2em 0.25em; padding: 0.2em 0.8em 0.26em; border-radius: 0.4em; font-family: var(--body); font-weight: 400; line-height: 1.2; color: #fff3d2; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+  background: radial-gradient(120% 140% at 50% 0%, rgba(255, 255, 255, 0.2), transparent 55%), linear-gradient(180deg, var(--k), var(--k2)); box-shadow: 0 0 0 1px #2a1a06, 0 0 0 0.17em #d9a848, 0 0 0 calc(0.17em + 1px) #4a2f0c, inset 0 0 8px rgba(0, 0, 0, 0.45), 0 4px 6px rgba(0, 0, 0, 0.4); }
+.fight-pill.easy { --k: #3f7d3c; --k2: #1f4a24; }
+.fight-pill.even { --k: #b5791c; --k2: #6e430c; }
+.fight-pill.dangerous { --k: #a02c22; --k2: #58110d; }
+.fight-pill.impossible { --k: #453a52; --k2: #17121f; }
