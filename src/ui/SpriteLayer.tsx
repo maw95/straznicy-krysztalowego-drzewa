@@ -4,6 +4,7 @@
 // A hit is a shake and a flash in code. Clicks go to the board below.
 
 import { animClock } from './animSpeed';
+import { idleMotion } from './idleMotion';
 import { useEffect, useRef } from 'react';
 import { emitRelease } from './impact';
 import { releaseFrame } from './projectiles';
@@ -96,6 +97,9 @@ interface Live {
   attackKey: number | null;
   rebirthKey: number | null;
 }
+
+/** Where in its loop a standing unit is, so that an army does not breathe in step: from the unit's key, always the same for a unit. */
+const breathPhase = (key: string): number => [...key].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 9973, 7);
 
 class Stage {
   private ctx: CanvasRenderingContext2D | null;
@@ -261,9 +265,9 @@ class Stage {
     else if (this.ctx && (this.glowSince !== null || [...this.live.values()].some((l) => this.living(l)))) this.idle = window.setTimeout(() => this.start(), GLOW_FRAME_MS);
   };
 
-  /** A unit that never stands still (the clouds of Król Burzy): while it stands, its clip `zyje` goes round. */
+  /** A unit that moves while it stands (scripts/animacje/stojace.py): its clip `zyje` goes round. */
   private living(l: Live): boolean {
-    return !l.seg && l.rest === 'stand' && !l.piece.dead && Boolean(this.sets.get(l.piece.defId)?.frames.zyje);
+    return idleMotion() && !l.seg && l.rest === 'stand' && !l.piece.dead && Boolean(this.sets.get(l.piece.defId)?.frames.zyje);
   }
 
   private advance(l: Live, now: number) {
@@ -407,7 +411,8 @@ class Stage {
     }
     if (this.living(l) && set.sheets.zyje) {
       const n = set.frames.zyje;
-      const pos = ((now / 1000) * set.fps) % n;
+      const round = set.timing.zyje?.ms.reduce((a, b) => a + b, 0) ?? (n * 1000) / set.fps;
+      const pos = (((now + breathPhase(l.piece.key)) / round) * n) % n;
       const frame = Math.floor(pos);
       const c = clipCell(set, 'zyje', (frame + 1) % n, dw, dh);
       img = set.sheets.zyje;

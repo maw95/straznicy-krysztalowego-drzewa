@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from 'react';
 import { isDigital, type GameState } from '../engine/types';
 import { BOT_SPEEDS, type BotSpeed, type RoomView } from '../online/api';
+import { idleMotion, setIdleMotion } from './idleMotion';
 import { ANIM_SPEED_NAMES, ANIM_SPEEDS, animSpeedLevel, setAnimSpeedLevel } from './animSpeed';
 import { banterOn, setBanterOn } from './BattleBanter';
 import { Frame, GameButton, Modal, Ribbon } from './common';
@@ -55,6 +56,7 @@ export function OptionsDialog(props: {
   const [banter, setBanter] = useState(banterOn);
   const [sharing, setSharing] = useState(shareGames);
   const [animLevel, setAnimLevel] = useState(animSpeedLevel());
+  const [idle, setIdle] = useState(idleMotion());
   const [scale, setScale] = useState(chosenUiScale());
   const [saveName, setSaveName] = useState('');
   const [saved, setSaved] = useState<string | null>(null);
@@ -85,6 +87,7 @@ export function OptionsDialog(props: {
                 <input type="range" min={0} max={ANIM_SPEEDS.length - 1} step={1} value={animLevel} data-anim-speed onChange={(e) => (setAnimLevel(Number(e.target.value)), setAnimSpeedLevel(Number(e.target.value)))} />
                 <b>{ANIM_SPEED_NAMES[animLevel]}</b>
               </label>
+              <label title="Wyłącz na słabszym komputerze albo żeby oszczędzać baterię"><input type="checkbox" checked={idle} data-idle-switch onChange={(e) => { setIdle(e.target.checked); setIdleMotion(e.target.checked); }} /> Stojące postacie się ruszają</label>
               {!room && <label><input type="checkbox" checked={props.autoplay} onChange={(e) => props.onAutoplay(e.target.checked)} /> Autoplay: boty grają także za ludzi</label>}
               <label title="Krótkie kwestie dwóch bohaterów na początku ich bitwy"><input type="checkbox" checked={banter} data-banter-switch onChange={(e) => { setBanter(e.target.checked); setBanterOn(e.target.checked); }} /> Rozmowy bohaterów przed bitwą</label>
               <label title="Same ustawienia i ruchy, bez nazw graczy: służą do wyrównywania sił i uczenia komputera. Gry online serwer zapisuje zawsze.">
