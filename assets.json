@@ -12940,7 +12940,6 @@
         "public/assets/tiles/sands_obj_studnia.jpg",
         "public/assets/tiles/sands_obj_tartak.jpg",
         "public/assets/tiles/sands_obj_kopalnia.jpg",
-        "public/assets/tiles/sands_obj_kopalnia_ruda.jpg",
         "public/assets/tiles/sands_obj_zrodlo_pylu.jpg",
         "public/assets/tiles/sands_obj_chatka.jpg",
         "public/assets/tiles/sands_obj_skladnica.jpg",
@@ -17444,6 +17443,20 @@
       "data": "wybrane przez autora 2026-12-31",
       "ai": true,
       "licencja": "własne; ACE-Step: patrz docs/technika/INFRASTRUKTURA.md"
+    },
+    {
+      "id": "kafle/sands-kopalnia-rudy",
+      "pliki": [
+        "public/assets/tiles/sands_obj_kopalnia_ruda.jpg"
+      ],
+      "typ": "obiekt mapy: kopalnia rudy na ziemi pustyni (wcześniejszy obraz był kopią źródła Pyłu)",
+      "zrodlo": "lokalnie (ComfyUI)",
+      "narzedzie": "scripts/animacje/grafiki.py, ziarno 3, przycięte do 260x300",
+      "model": "FLUX.2 klein 4B + LoRA styl",
+      "prompt": "Isometric view from above of a desert ore mine: an open pit dug in steps into orange sandstone, a dark timbered mine entrance at the bottom of the pit, two big heaps of dark brown and rust red iron ore lumps in front, a wooden cart full of ore, a small wooden crane, golden sand dunes and a few dry shrubs around. No water, no light beam, no columns, no people. Painted fantasy map tile, warm sunlight. gleamroot style",
+      "data": "2026-12-31",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0"
     }
   ]
 }
