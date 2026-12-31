@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Okno z nowościami po aktualizacji: „X” i tytuł są zawsze widoczne, przewija się tylko lista. Na telefonie „X” leży na pergaminie, a pergaminowe okna mieszczą się równo na ekranie.
 - Nowa muzyka: dwa utwory bitewne, osobny utwór walk z bossami, muzyka osady Przymierza, wędrówki w kampaniach i Turnieju oraz przegranej.
 - Skończone gry bez konta też trafiają na serwer, bez nazw graczy: pomagają wyrównywać siły i uczyć komputer. Informacja jest na ekranie startowym, a wyłącznik na dole menu i w Opcjach.
 - Przycisk „Wprowadzenie” w menu ma swój medalion.

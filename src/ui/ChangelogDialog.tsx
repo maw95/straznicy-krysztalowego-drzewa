@@ -82,23 +82,25 @@ export function ChangelogDialog() {
   const latest = releases.find((r) => r.version)?.version;
   return (
     <div>
-      <Frame paper style={{ width: 'min(760px, calc(96 * var(--vw)))' }} innerClass="scroll" innerStyle={{ padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: 16, fontSize: 17, maxHeight: 'calc(86 * var(--vh))' }}>
+      <Frame paper style={{ width: 'min(760px, calc(96 * var(--vw)))' }} innerStyle={{ padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: 10, fontSize: 17, maxHeight: 'calc(86 * var(--vh))' }}>
         <Ribbon>Historia zmian</Ribbon>
-        {failed && <div style={{ textAlign: 'center' }}>Nie udało się pobrać historii zmian. Sprawdź połączenie z internetem albo odśwież grę.</div>}
-        {releases.map((r) => (
-          <section key={r.version ?? 'next'} className="changelog-release" aria-label={r.version ? `Wersja ${r.version}` : 'W przygotowaniu'}>
-            <h3>
-              {r.version ? `Wersja ${r.version}` : `Po wersji ${latest ?? __APP_VERSION__} — w przygotowaniu`}
-              {r.version === __APP_VERSION__ && <span className="changelog-current">Twoja wersja</span>}
-            </h3>
-            {r.date && <div className="changelog-date">{longDate(r.date, lang)}</div>}
-            <ul>
-              {r.changes.map((c, i) => (
-                <li key={i}>{c}</li>
-              ))}
-            </ul>
-          </section>
-        ))}
+        <div className="scroll news-list">
+          {failed && <div style={{ textAlign: 'center' }}>Nie udało się pobrać historii zmian. Sprawdź połączenie z internetem albo odśwież grę.</div>}
+          {releases.map((r) => (
+            <section key={r.version ?? 'next'} className="changelog-release" aria-label={r.version ? `Wersja ${r.version}` : 'W przygotowaniu'}>
+              <h3>
+                {r.version ? `Wersja ${r.version}` : `Po wersji ${latest ?? __APP_VERSION__} — w przygotowaniu`}
+                {r.version === __APP_VERSION__ && <span className="changelog-current">Twoja wersja</span>}
+              </h3>
+              {r.date && <div className="changelog-date">{longDate(r.date, lang)}</div>}
+              <ul>
+                {r.changes.map((c, i) => (
+                  <li key={i}>{c}</li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
       </Frame>
     </div>
   );

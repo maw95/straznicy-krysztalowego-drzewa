@@ -998,11 +998,10 @@ export function App() {
         <Modal open={showChangelog} onClose={() => setShowChangelog(false)}>
           {showChangelog && <ChangelogDialog />}
         </Modal>
-        <Modal open={Boolean(news) && !showTitle && !showIntro} onClose={closeNews} cross={false}>
+        <Modal open={Boolean(news) && !showTitle && !showIntro} onClose={closeNews}>
           {news && (
             <WhatsNew
               releases={news}
-              onClose={closeNews}
               onHistory={() => {
                 closeNews();
                 setShowChangelog(true);

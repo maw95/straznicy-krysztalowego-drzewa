@@ -10,6 +10,10 @@
   .close-seal { width: 40px; height: 40px; top: 2px; right: 2px; }
   /* A window longer than the screen scrolls under its cross. */
   .modal-body > .modal-x { position: sticky; display: block; top: 8px; width: 38px; height: 38px; margin: 0 10px -38px auto; }
+  /* A sheet of parchment is never taller than the screen: its cross lies on the sheet itself, and the torn edges fit between the sides of the screen. */
+  .modal-body:has(> .sheet.paper, > div > .sheet.paper) > .modal-x { position: absolute; top: 19px; right: 21px; margin: 0; }
+  .sheet.paper { max-width: calc(calc(100 * var(--vw)) - 44px); }
+  .modal-body:has(> .modal-x) .sheet.paper > .paper-in > .rib { margin-left: 40px; margin-right: 40px; max-width: calc(100% - 80px); }
   /* The buttons of the common family: a finger's height, smaller letters. */
   .gb.btn { font-size: 15px; padding-left: 16px; padding-right: 16px; min-height: 40px; }
   .gb.gb-s { font-size: 14px; }

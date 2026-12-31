@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Okno z nowościami po aktualizacji: „X” i tytuł są zawsze widoczne, przewija się tylko lista. Na telefonie „X” leży na pergaminie, a pergaminowe okna mieszczą się równo na ekranie.": "The window with the news after an update: the cross and the title are always in sight, only the list scrolls. On a phone the cross lies on the parchment, and the parchment windows fit evenly on the screen.",
   "Nowa muzyka: dwa utwory bitewne, osobny utwór walk z bossami, muzyka osady Przymierza, wędrówki w kampaniach i Turnieju oraz przegranej.": "New music: two battle tracks, a track of its own for fights with bosses, music for the Dawn Covenant's settlement, for the journey in campaigns and the Tournament, and for a defeat.",
   "Skończone gry bez konta też trafiają na serwer, bez nazw graczy: pomagają wyrównywać siły i uczyć komputer. Informacja jest na ekranie startowym, a wyłącznik na dole menu i w Opcjach.": "Finished games without an account go to the server too, without the players' names: they help to balance the game and to teach the computer. The start screen says so, and the switch is at the bottom of the menu and in Options.",
   "Przycisk „Wprowadzenie” w menu ma swój medalion.": "The \"Introduction\" button in the menu has its medallion.",

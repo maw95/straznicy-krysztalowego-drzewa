@@ -435,7 +435,7 @@ describe('what is new after a release', () => {
     const { container } = render(<App />);
     const doc = container.ownerDocument;
     await waitFor(() => expect(doc.body.textContent).toContain('Nowa wersja — co nowego'));
-    const close = [...doc.querySelectorAll('button')].find((b) => b.textContent === 'Do gry!')!;
+    const close = doc.querySelector<HTMLButtonElement>('[data-modal-x]')!;
     await act(async () => fireEvent.click(close));
     expect(localStorage.getItem('skd-last-version')).toBe(__APP_VERSION__);
     expect(await pendingNews()).toBeNull();
