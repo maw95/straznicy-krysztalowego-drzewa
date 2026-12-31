@@ -4,7 +4,10 @@ Opisuje tylko stan bieżący; starsze wpisy są w historii gita (`git log -p doc
 
 ## Po 31.12.2026
 - **Autor zaczyna nową grę na nowych zasadach** (31.12 wieczorem); po „przeanalizuj gry”: `make gry`, potem BACKLOG 133c. Gry sprzed połączenia zasad liczyć osobno.
-- **Formularz** (`docs/PRZEGLAD.json`): tylko Steam. Poprzednie odpowiedzi: `.tmp/przeglad/odpowiedzi-3112g.json`.
+- **Formularz** (`docs/PRZEGLAD.json`): filmy 213 stojących jednostek i 68 ciosów wręcz po frakcjach (autor zaznacza tylko te do poprawy), Steam. Poprzednie odpowiedzi: `.tmp/przeglad/odpowiedzi-3112g.json`.
 - **Serwer:** zapis partii i `POST /games` wdrożone 31.12 przez workflow `Deploy` (`gh workflow run Deploy -R maw95/straznicy-krysztalowego-drzewa-backend`): logowanie do Fly na komputerze nie jest do tego potrzebne. Potrzebują go `make zgloszenia` i `make gry SERWER=1` (`fly ssh`).
-- **Od wieczora 31.12 liczy się kolejka grafiki** (`systemctl --user start skd-nocny-start.service`, skrypt `.tmp/an5/nocny-start.sh`): pętle stojących jednostek, po dwie wersje ciosu wręcz dla 68 strzelców. Na końcu sama zatrzymuje `skd-comfy` i `skd-kolejka`. Po niej usługa `skd-frakcje` mierzy siłę frakcji na nowych zasadach (wynik: `.tmp/an5/frakcje-3112.txt`, sprawdzić zwłaszcza Klan). Na końcu `skd-wylacz` wyłącza komputer (życzenie autora; ślad w `.tmp/an5/wylaczenie.log`). Po włączeniu: obejrzeć `.tmp/stojace/*.jpg` i klipy `*_w2`, `python3 .tmp/an5/wpis.py`, testy, commit. Po restarcie komputera uruchomić tę samą usługę albo skrypt; gotowe klipy zostają.
+- **Klipy z nocy 31.12 są gotowe i obejrzane; do gry nic jeszcze nie weszło, czekają na decyzję autora w formularzu.** Generator zatrzymany, kolejka pusta. Wynik siły frakcji na nowych zasadach: `.tmp/an5/frakcje-3112.txt` (sprawdzić zwłaszcza Klan). Po odpowiedzi autora:
+  - stojące, niezaznaczone: `stojace.py pack` (klip z najnowszym ziarnem w `<id>_zyje/C`; niektóre dobre klipy miernik nazwie złymi, więc podawać id wprost), potem `python3 .tmp/an5/wpis.py` (assets.json) i testy;
+  - ciosy, niezaznaczone: `lokalne.py pack <id>_w2 … --clip atak_wrecz` (części A, B, C gotowe; wybrane klatki: `.tmp/an5/wybrane_w2.json`; armata, świetlik, ćma i błędny ognik mają szarżę z `.tmp/an5/szarza.py`), obejrzeć w grze;
+  - zaznaczone: nowy opis i ziarno (`.tmp/an5/popraw.py` dla stojących, `.tmp/an5/wrecz_zle.py` i `wrecz_ok.py` dla ciosów), `systemctl --user` z `skd-comfy` i `skd-kolejka`, nowe filmy: `.tmp/an5/filmy.py`.
 - Nic nie jest wypchnięte w repozytorium gry; o wydaniu decyduje autor.

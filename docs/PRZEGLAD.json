@@ -1,6 +1,627 @@
 {
   "sections": [
     {
+      "title": "Stojące jednostki: co poprawić?",
+      "items": [
+        {
+          "id": "klipy-stoi-dawn",
+          "title": "Przymierze Świtu (20)",
+          "text": "Film chodzi w kółko. Zaznacz tylko te, które trzeba jeszcze poprawić, i napisz w uwagach, co jest nie tak. Niezaznaczone wchodzą do gry.",
+          "media": [
+            {
+              "kind": "video",
+              "src": "/.tmp/przeglad/media/klipy3112/stoi-dawn.mp4",
+              "label": "Przymierze Świtu"
+            }
+          ],
+          "multi": true,
+          "options": [
+            "Złoty Smok",
+            "Pegaz",
+            "Król Jednorożców",
+            "Elf Druid",
+            "Nimfa",
+            "Jeżozwierz",
+            "Centaur",
+            "Alabastrowy Odyniec",
+            "Opiekun Drzewa",
+            "Srebrna Wilczyca",
+            "Dzielna Kaczka",
+            "Prastary Niedźwiedź",
+            "Jaromir Setna Próba",
+            "Kalina Cicha Cięciwa",
+            "Arcydruid Sędziwój",
+            "Feniks Świtu",
+            "Srebrny Lis",
+            "Sowa Świtu",
+            "Driada Łuczniczka",
+            "Biały Jeleń"
+          ]
+        },
+        {
+          "id": "klipy-stoi-horde",
+          "title": "Mroczna Horda (19)",
+          "text": "Film chodzi w kółko. Zaznacz tylko te, które trzeba jeszcze poprawić, i napisz w uwagach, co jest nie tak. Niezaznaczone wchodzą do gry.",
+          "media": [
+            {
+              "kind": "video",
+              "src": "/.tmp/przeglad/media/klipy3112/stoi-horde.mp4",
+              "label": "Mroczna Horda"
+            }
+          ],
+          "multi": true,
+          "options": [
+            "Władca Wilkołaków",
+            "Ogr Żelazna Pięść",
+            "Goblin Szaman",
+            "Pająk Jaskiniowy",
+            "Nietoperz Cienia",
+            "Czarny Smok",
+            "Szczurołak",
+            "Piekielny Ogar",
+            "Salamandra Popiołu",
+            "Herszt Minotaurów",
+            "Mantykora Zmierzchu",
+            "Wódz Gniewosz",
+            "Kapitan Zgrzyt",
+            "Szaman Morok",
+            "Behemot Zagłady",
+            "Goblin Procarz",
+            "Gargulec",
+            "Troll Jaskiniowy",
+            "Wiwerna Cienia"
+          ]
+        },
+        {
+          "id": "klipy-stoi-herds",
+          "title": "Dzikie Stado (19)",
+          "text": "Film chodzi w kółko. Zaznacz tylko te, które trzeba jeszcze poprawić, i napisz w uwagach, co jest nie tak. Niezaznaczone wchodzą do gry.",
+          "media": [
+            {
+              "kind": "video",
+              "src": "/.tmp/przeglad/media/klipy3112/stoi-herds.mp4",
+              "label": "Dzikie Stado"
+            }
+          ],
+          "multi": true,
+          "options": [
+            "Wielki Tur, Ojciec Stada",
+            "Satyr Rogogłos",
+            "Pędziwiatr, Wódz Antylop",
+            "Baran Gromowładny",
+            "Turzy Zagończyk",
+            "Orzeł Stepowy Łowca",
+            "Płanetnik",
+            "Satyr Dudziarz",
+            "Młody Tur",
+            "Kulan Stepowy",
+            "Łucznik Stepowy",
+            "Żubr Puszczański",
+            "Łamignat Stepowy",
+            "Nosorożec Bojowy",
+            "Wół Piżmowy",
+            "Arkar",
+            "Słoń z Bębnem",
+            "Łoś Rogacz",
+            "Indrik, Pan Zwierząt"
+          ]
+        },
+        {
+          "id": "klipy-stoi-clans",
+          "title": "Żelazny Klan (18)",
+          "text": "Film chodzi w kółko. Zaznacz tylko te, które trzeba jeszcze poprawić, i napisz w uwagach, co jest nie tak. Niezaznaczone wchodzą do gry.",
+          "media": [
+            {
+              "kind": "video",
+              "src": "/.tmp/przeglad/media/klipy3112/stoi-clans.mp4",
+              "label": "Żelazny Klan"
+            }
+          ],
+          "multi": true,
+          "options": [
+            "Krasnoludzki Tarczownik",
+            "Kret z Brązu",
+            "Mosiężny Pająk",
+            "Opancerzony Niedźwiedź",
+            "Kowal Bitewny",
+            "Wartownik z Brązu",
+            "Kozioł Taranowy",
+            "Pogromca Olbrzymów",
+            "Skarbnik",
+            "Gwardia Młota",
+            "Kolos Kuźni",
+            "Tan Żelaznobrody",
+            "Matka Run",
+            "Strażniczka Przełęczy",
+            "Stary Górmistrz",
+            "Borgar Dwa Topory",
+            "Gundar Zza Tarczy",
+            "Ojciec Popielnik"
+          ]
+        },
+        {
+          "id": "klipy-stoi-tides",
+          "title": "Bractwo Przypływu (19)",
+          "text": "Film chodzi w kółko. Zaznacz tylko te, które trzeba jeszcze poprawić, i napisz w uwagach, co jest nie tak. Niezaznaczone wchodzą do gry.",
+          "media": [
+            {
+              "kind": "video",
+              "src": "/.tmp/przeglad/media/klipy3112/stoi-tides.mp4",
+              "label": "Bractwo Przypływu"
+            }
+          ],
+          "multi": true,
+          "options": [
+            "Żółw Skorupiak",
+            "Trytoński Harpunnik",
+            "Żabi Skoczek",
+            "Krabolud Tarczownik",
+            "Ośmiornica Atramentowa",
+            "Rekinołak",
+            "Kapłanka Pereł",
+            "Homar Pancerny",
+            "Albatros",
+            "Rafowy Golem",
+            "Morska Wiedźma",
+            "Lewiatan",
+            "Król Trytonów",
+            "Syrena Pieśniarka",
+            "Koralowy Żmij",
+            "Stary Mors Kapitan",
+            "Koralin Strażnik Rafy",
+            "Harpunniczka",
+            "Sefiran Plamisty"
+          ]
+        },
+        {
+          "id": "klipy-stoi-free",
+          "title": "Wolna Kompania (19)",
+          "text": "Film chodzi w kółko. Zaznacz tylko te, które trzeba jeszcze poprawić, i napisz w uwagach, co jest nie tak. Niezaznaczone wchodzą do gry.",
+          "media": [
+            {
+              "kind": "video",
+              "src": "/.tmp/przeglad/media/klipy3112/stoi-free.mp4",
+              "label": "Wolna Kompania"
+            }
+          ],
+          "multi": true,
+          "options": [
+            "Ruda Atamanka",
+            "Borsuk Saper",
+            "Kruk Wieszczek",
+            "Wydra Przemytniczka",
+            "Łasica Nożowniczka",
+            "Kuna Rębajło",
+            "Żbiczka Bajdurka",
+            "Zajęczyca Zielarka",
+            "Wydra Zwiadowczyni",
+            "Sroka Złodziejka",
+            "Wiewiórka Łuczniczka",
+            "Bóbr Inżynier",
+            "Tchórz Smrodnik",
+            "Kocur Fechmistrz",
+            "Rosomak Zabijaka",
+            "Świstak Petardnik",
+            "Ropuch z Hakownicą",
+            "Jenot Szpieg",
+            "Waran Wieżowy"
+          ]
+        },
+        {
+          "id": "klipy-stoi-undead",
+          "title": "Królestwo Umarłych (19)",
+          "text": "Film chodzi w kółko. Zaznacz tylko te, które trzeba jeszcze poprawić, i napisz w uwagach, co jest nie tak. Niezaznaczone wchodzą do gry.",
+          "media": [
+            {
+              "kind": "video",
+              "src": "/.tmp/przeglad/media/klipy3112/stoi-undead.mp4",
+              "label": "Królestwo Umarłych"
+            }
+          ],
+          "multi": true,
+          "options": [
+            "Król Kurhanu",
+            "Latarniczka Mgieł",
+            "Bezgłowy Jeździec",
+            "Duch Starego Dzwonnika",
+            "Szkielet Halabardnik",
+            "Błędny Ognik",
+            "Zjawa Pokutnika",
+            "Szkielet Łucznik",
+            "Nawiedzona Zbroja",
+            "Wij Podziemny",
+            "Lisz",
+            "Strach Polny",
+            "Wampir",
+            "Strzyga",
+            "Kostucha",
+            "Kościany Smok",
+            "Kapitan Warty",
+            "Upiorna Łuczniczka",
+            "Pokutny Mnich"
+          ]
+        },
+        {
+          "id": "klipy-stoi-frost",
+          "title": "Dwór Wiecznego Szronu (19)",
+          "text": "Film chodzi w kółko. Zaznacz tylko te, które trzeba jeszcze poprawić, i napisz w uwagach, co jest nie tak. Niezaznaczone wchodzą do gry.",
+          "media": [
+            {
+              "kind": "video",
+              "src": "/.tmp/przeglad/media/klipy3112/stoi-frost.mp4",
+              "label": "Dwór Wiecznego Szronu"
+            }
+          ],
+          "multi": true,
+          "options": [
+            "Marzanna, Pani Zimy",
+            "Jarl Szronu",
+            "Ryś Śnieżny",
+            "Stary Gradowy",
+            "Chochlik Szronu",
+            "Gronostaj Dworski",
+            "Szronowy Paź",
+            "Wiedźma Zamieci",
+            "Jak Lodowcowy",
+            "Rycerz Lodowej Zbroi",
+            "Rusałka Szronu",
+            "Młody Olbrzym Szronu",
+            "Dziad Mróz",
+            "Olbrzym Gradu",
+            "Duch Zorzy",
+            "Mamut Wiecznej Zimy",
+            "Rycerz Lodowej Gwardii",
+            "Tropicielka Mroźnych Puszcz",
+            "Szronowa Wiedźma"
+          ]
+        },
+        {
+          "id": "klipy-stoi-sands",
+          "title": "Pustynne Cesarstwo (19)",
+          "text": "Film chodzi w kółko. Zaznacz tylko te, które trzeba jeszcze poprawić, i napisz w uwagach, co jest nie tak. Niezaznaczone wchodzą do gry.",
+          "media": [
+            {
+              "kind": "video",
+              "src": "/.tmp/przeglad/media/klipy3112/stoi-sands.mp4",
+              "label": "Pustynne Cesarstwo"
+            }
+          ],
+          "multi": true,
+          "options": [
+            "Dżin Wezyr",
+            "Sfinks Strażnik",
+            "Królowa Skorpionów",
+            "Wielbłądzi Książę",
+            "Szakalogłowy Strażnik",
+            "Mangusta Faraona",
+            "Łucznik Wydm",
+            "Beduin Nomada",
+            "Skorpion Piaskowy",
+            "Kobra Królewska",
+            "Tancerka Fata Morgany",
+            "Kamienny Strażnik Grobowca",
+            "Lamassu",
+            "Krokodyl Oazowy",
+            "Ptak Rok",
+            "Czerw Pustyni",
+            "Bastia Cienista",
+            "Łuczniczka Karawany",
+            "Astrolog Pustyni"
+          ]
+        },
+        {
+          "id": "klipy-stoi-swarm",
+          "title": "Rój Puszczy (20)",
+          "text": "Film chodzi w kółko. Zaznacz tylko te, które trzeba jeszcze poprawić, i napisz w uwagach, co jest nie tak. Niezaznaczone wchodzą do gry.",
+          "media": [
+            {
+              "kind": "video",
+              "src": "/.tmp/przeglad/media/klipy3112/stoi-swarm.mp4",
+              "label": "Rój Puszczy"
+            }
+          ],
+          "multi": true,
+          "options": [
+            "Królowa Modliszek",
+            "Śniący Muchomor",
+            "Chrząszcz Goliat",
+            "Pszczoła Królowa",
+            "Purchawka",
+            "Mrówka Wojowniczka",
+            "Świetlik",
+            "Gąsienica Korzenna",
+            "Motyl Korzeni",
+            "Ćma Pyłowa",
+            "Muchomor Gwardzista",
+            "Żuk Bombardier",
+            "Ważka Łowczyni",
+            "Matka Grzybni",
+            "Skolopendra Głębin",
+            "Ślimak Pancerny",
+            "Cesarska Cykada",
+            "Żuk Gwardzista",
+            "Świetlikowa Łuczniczka",
+            "Grzybowy Wróżbita"
+          ]
+        },
+        {
+          "id": "klipy-stoi-neutral",
+          "title": "Neutralni strażnicy (22)",
+          "text": "Film chodzi w kółko. Zaznacz tylko te, które trzeba jeszcze poprawić, i napisz w uwagach, co jest nie tak. Niezaznaczone wchodzą do gry.",
+          "media": [
+            {
+              "kind": "video",
+              "src": "/.tmp/przeglad/media/klipy3112/stoi-neutral.mp4",
+              "label": "Neutralni strażnicy"
+            }
+          ],
+          "multi": true,
+          "options": [
+            "Bazyliszek",
+            "Utopiec",
+            "Topielica",
+            "Leszy",
+            "Bies",
+            "Kikimora",
+            "Raróg",
+            "Lawowy Ślimak",
+            "Światłożerca",
+            "Cyklop Błyskotek",
+            "Hydra z Zatopionych Ruin",
+            "Gryf Złodziej Skarbów",
+            "Kruszyniec",
+            "Podkopnik",
+            "Orzeł Skalny",
+            "Harpia",
+            "Szczypiec",
+            "Bagienny Pełzacz",
+            "Kamienny Golem",
+            "Król Burzy",
+            "Macka Krakena",
+            "Kraken"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Ciosy wręcz strzelców: co poprawić?",
+      "items": [
+        {
+          "id": "klipy-ciosy-dawn",
+          "title": "Przymierze Świtu (4)",
+          "text": "Tak strzelec bije, gdy wróg stoi tuż obok. Zaznacz tylko te, które trzeba jeszcze poprawić, i napisz w uwagach, co jest nie tak. Niezaznaczone wchodzą do gry.",
+          "media": [
+            {
+              "kind": "video",
+              "src": "/.tmp/przeglad/media/klipy3112/ciosy-dawn.mp4",
+              "label": "Przymierze Świtu"
+            }
+          ],
+          "multi": true,
+          "options": [
+            "Centaur",
+            "Kalina Cicha Cięciwa",
+            "Arcydruid Sędziwój",
+            "Driada Łuczniczka"
+          ]
+        },
+        {
+          "id": "klipy-ciosy-horde",
+          "title": "Mroczna Horda (4)",
+          "text": "Tak strzelec bije, gdy wróg stoi tuż obok. Zaznacz tylko te, które trzeba jeszcze poprawić, i napisz w uwagach, co jest nie tak. Niezaznaczone wchodzą do gry.",
+          "media": [
+            {
+              "kind": "video",
+              "src": "/.tmp/przeglad/media/klipy3112/ciosy-horde.mp4",
+              "label": "Mroczna Horda"
+            }
+          ],
+          "multi": true,
+          "options": [
+            "Salamandra Popiołu",
+            "Kapitan Zgrzyt",
+            "Szaman Morok",
+            "Goblin Procarz"
+          ]
+        },
+        {
+          "id": "klipy-ciosy-herds",
+          "title": "Dzikie Stado (4)",
+          "text": "Tak strzelec bije, gdy wróg stoi tuż obok. Zaznacz tylko te, które trzeba jeszcze poprawić, i napisz w uwagach, co jest nie tak. Niezaznaczone wchodzą do gry.",
+          "media": [
+            {
+              "kind": "video",
+              "src": "/.tmp/przeglad/media/klipy3112/ciosy-herds.mp4",
+              "label": "Dzikie Stado"
+            }
+          ],
+          "multi": true,
+          "options": [
+            "Satyr Rogogłos",
+            "Płanetnik",
+            "Satyr Dudziarz",
+            "Łucznik Stepowy"
+          ]
+        },
+        {
+          "id": "klipy-ciosy-clans",
+          "title": "Żelazny Klan (7)",
+          "text": "Tak strzelec bije, gdy wróg stoi tuż obok. Zaznacz tylko te, które trzeba jeszcze poprawić, i napisz w uwagach, co jest nie tak. Niezaznaczone wchodzą do gry.",
+          "media": [
+            {
+              "kind": "video",
+              "src": "/.tmp/przeglad/media/klipy3112/ciosy-clans.mp4",
+              "label": "Żelazny Klan"
+            }
+          ],
+          "multi": true,
+          "options": [
+            "Mosiężny Pająk",
+            "Skarbnik",
+            "Armata Klanów",
+            "Matka Run",
+            "Strażniczka Przełęczy",
+            "Gundar Zza Tarczy",
+            "Ojciec Popielnik"
+          ]
+        },
+        {
+          "id": "klipy-ciosy-tides",
+          "title": "Bractwo Przypływu (7)",
+          "text": "Tak strzelec bije, gdy wróg stoi tuż obok. Zaznacz tylko te, które trzeba jeszcze poprawić, i napisz w uwagach, co jest nie tak. Niezaznaczone wchodzą do gry.",
+          "media": [
+            {
+              "kind": "video",
+              "src": "/.tmp/przeglad/media/klipy3112/ciosy-tides.mp4",
+              "label": "Bractwo Przypływu"
+            }
+          ],
+          "multi": true,
+          "options": [
+            "Trytoński Harpunnik",
+            "Ośmiornica Atramentowa",
+            "Kapłanka Pereł",
+            "Morska Wiedźma",
+            "Syrena Pieśniarka",
+            "Harpunniczka",
+            "Sefiran Plamisty"
+          ]
+        },
+        {
+          "id": "klipy-ciosy-free",
+          "title": "Wolna Kompania (7)",
+          "text": "Tak strzelec bije, gdy wróg stoi tuż obok. Zaznacz tylko te, które trzeba jeszcze poprawić, i napisz w uwagach, co jest nie tak. Niezaznaczone wchodzą do gry.",
+          "media": [
+            {
+              "kind": "video",
+              "src": "/.tmp/przeglad/media/klipy3112/ciosy-free.mp4",
+              "label": "Wolna Kompania"
+            }
+          ],
+          "multi": true,
+          "options": [
+            "Ruda Atamanka",
+            "Kruk Wieszczek",
+            "Wydra Przemytniczka",
+            "Zajęczyca Zielarka",
+            "Wiewiórka Łuczniczka",
+            "Tchórz Smrodnik",
+            "Ropuch z Hakownicą"
+          ]
+        },
+        {
+          "id": "klipy-ciosy-undead",
+          "title": "Królestwo Umarłych (9)",
+          "text": "Tak strzelec bije, gdy wróg stoi tuż obok. Zaznacz tylko te, które trzeba jeszcze poprawić, i napisz w uwagach, co jest nie tak. Niezaznaczone wchodzą do gry.",
+          "media": [
+            {
+              "kind": "video",
+              "src": "/.tmp/przeglad/media/klipy3112/ciosy-undead.mp4",
+              "label": "Królestwo Umarłych"
+            }
+          ],
+          "multi": true,
+          "options": [
+            "Latarniczka Mgieł",
+            "Duch Starego Dzwonnika",
+            "Błędny Ognik",
+            "Szkielet Łucznik",
+            "Lisz",
+            "Wampir",
+            "Strzyga",
+            "Upiorna Łuczniczka",
+            "Pokutny Mnich"
+          ]
+        },
+        {
+          "id": "klipy-ciosy-frost",
+          "title": "Dwór Wiecznego Szronu (10)",
+          "text": "Tak strzelec bije, gdy wróg stoi tuż obok. Zaznacz tylko te, które trzeba jeszcze poprawić, i napisz w uwagach, co jest nie tak. Niezaznaczone wchodzą do gry.",
+          "media": [
+            {
+              "kind": "video",
+              "src": "/.tmp/przeglad/media/klipy3112/ciosy-frost.mp4",
+              "label": "Dwór Wiecznego Szronu"
+            }
+          ],
+          "multi": true,
+          "options": [
+            "Marzanna, Pani Zimy",
+            "Stary Gradowy",
+            "Chochlik Szronu",
+            "Szronowy Paź",
+            "Wiedźma Zamieci",
+            "Rusałka Szronu",
+            "Olbrzym Gradu",
+            "Duch Zorzy",
+            "Tropicielka Mroźnych Puszcz",
+            "Szronowa Wiedźma"
+          ]
+        },
+        {
+          "id": "klipy-ciosy-sands",
+          "title": "Pustynne Cesarstwo (6)",
+          "text": "Tak strzelec bije, gdy wróg stoi tuż obok. Zaznacz tylko te, które trzeba jeszcze poprawić, i napisz w uwagach, co jest nie tak. Niezaznaczone wchodzą do gry.",
+          "media": [
+            {
+              "kind": "video",
+              "src": "/.tmp/przeglad/media/klipy3112/ciosy-sands.mp4",
+              "label": "Pustynne Cesarstwo"
+            }
+          ],
+          "multi": true,
+          "options": [
+            "Dżin Wezyr",
+            "Wielbłądzi Książę",
+            "Łucznik Wydm",
+            "Tancerka Fata Morgany",
+            "Łuczniczka Karawany",
+            "Astrolog Pustyni"
+          ]
+        },
+        {
+          "id": "klipy-ciosy-swarm",
+          "title": "Rój Puszczy (7)",
+          "text": "Tak strzelec bije, gdy wróg stoi tuż obok. Zaznacz tylko te, które trzeba jeszcze poprawić, i napisz w uwagach, co jest nie tak. Niezaznaczone wchodzą do gry.",
+          "media": [
+            {
+              "kind": "video",
+              "src": "/.tmp/przeglad/media/klipy3112/ciosy-swarm.mp4",
+              "label": "Rój Puszczy"
+            }
+          ],
+          "multi": true,
+          "options": [
+            "Śniący Muchomor",
+            "Świetlik",
+            "Ćma Pyłowa",
+            "Żuk Bombardier",
+            "Matka Grzybni",
+            "Świetlikowa Łuczniczka",
+            "Grzybowy Wróżbita"
+          ]
+        },
+        {
+          "id": "klipy-ciosy-neutral",
+          "title": "Neutralni strażnicy (3)",
+          "text": "Tak strzelec bije, gdy wróg stoi tuż obok. Zaznacz tylko te, które trzeba jeszcze poprawić, i napisz w uwagach, co jest nie tak. Niezaznaczone wchodzą do gry.",
+          "media": [
+            {
+              "kind": "video",
+              "src": "/.tmp/przeglad/media/klipy3112/ciosy-neutral.mp4",
+              "label": "Neutralni strażnicy"
+            }
+          ],
+          "multi": true,
+          "options": [
+            "Kruszyniec",
+            "Król Burzy",
+            "Kraken"
+          ]
+        }
+      ]
+    },
+    {
       "title": "Pozostałe decyzje",
       "items": [
         {
