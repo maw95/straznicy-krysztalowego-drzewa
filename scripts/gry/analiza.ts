@@ -16,7 +16,7 @@ import { UNIT_POTENTIAL } from '../../src/engine/unitPotential';
 export interface PlayedGame {
   /** The file (local) or `serwer-<id>`. */
   name: string;
-  source: 'local' | 'offline' | 'online';
+  source: 'local' | 'offline' | 'online' | 'anonymous';
   setup: SetupOptions;
   actions: Action[];
   result: { winner: string; reason: string; round: number } | null;

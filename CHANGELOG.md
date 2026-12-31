@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Skończone gry bez konta też trafiają na serwer, bez nazw graczy: pomagają wyrównywać siły i uczyć komputer. Informacja jest na ekranie startowym, a wyłącznik na dole menu i w Opcjach.
 - Przycisk „Wprowadzenie” w menu ma swój medalion.
 - Mantykora Zmierzchu przysiada, staje dęba i uderza łapą z pazurami. Szronowy Paź stoi pewnie, naciąga cięciwę i strzela, a Salamandra Popiołu nie ma już fioletowych smug przy pysku.
 - Wyrównane siły frakcji: mocniejsi pomocnicy Roju na Osadzie, Stada na Księstwie i Kompanii na Królestwie. W Punktach kontrolnych na dużych mapach komputer na Udręce i w Piekle ma na start więcej skarbów.

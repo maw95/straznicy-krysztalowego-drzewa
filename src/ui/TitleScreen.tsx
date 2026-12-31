@@ -8,6 +8,7 @@ import { Logo, useCoverArt } from './Logo';
 import { asset } from './common';
 import { autoFullscreen, enterFullscreen } from './fullscreen';
 import { firstTrack, music } from './music';
+import { shareGames } from './shareGames';
 import { introSeen, SLIDES } from './Intro';
 
 const KEY = 'skd-title-done';
@@ -82,6 +83,7 @@ export function TitleScreen({ onStart }: { onStart: () => void }) {
         </button>
       </div>
       <div className="title-version">Wersja {__APP_VERSION__}</div>
+      {shareGames() && <div className="title-share">Skończone gry trafiają do twórcy, bez nazw graczy. Wyłączysz to w menu i w Opcjach.</div>}
     </div>
   );
 }

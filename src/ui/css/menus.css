@@ -76,7 +76,7 @@ button:not(:disabled), label, select:not(:disabled), input[type='checkbox']:not(
 .tip { position: relative; display: inline-flex; }
 /* Main menu: the player's record */
 .home-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
-.home-foot-links { display: flex; gap: 14px; align-items: center; }
+.home-foot-links { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
 /* On a phone the record comes first, the version and the credits underneath. */
 @media (max-width: 900px), (max-height: 560px) and (max-width: 1100px) {
   .home-foot { flex-direction: column-reverse; align-items: stretch; }
@@ -196,6 +196,7 @@ button:not(:disabled), label, select:not(:disabled), input[type='checkbox']:not(
   .title-start::after { right: -28px; }
 }
 .title-version { position: absolute; left: 16px; bottom: 12px; font-size: 14px; color: #d9c08a; opacity: 0.75; }
+.title-share { position: absolute; right: 16px; bottom: 12px; max-width: 62%; text-align: right; font-size: 14px; line-height: 1.25; color: #d9c08a; opacity: 0.95; text-shadow: 0 1px 2px #000, 0 0 6px #000, 0 0 10px #000; }
 /* Arena before the fight: both heroes over the painted arena */
 .arena-prep { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: #05090b; }
 .arena-prep-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.55; }

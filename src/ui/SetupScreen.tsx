@@ -20,6 +20,7 @@ import { layerSwitches, resolveTier, withRuleset, type CustomLayer, type Tier } 
 import { blockReason, optionBlock, playersPerSide } from '../engine/blocks';
 import { arenaSetup, DEFAULT_RULES, levelSettings, type BattleMode, type BotLevel, type Level, type MapShape, type Controller, type Mode, type ObjectiveId, type SeatSetup, type SetupOptions } from '../engine/types';
 import { Logo, useCoverArt } from './Logo';
+import { setShareGames, shareGames } from './shareGames';
 import { asset, Frame, Ribbon, GameButton } from './common';
 import { describeSave, parseSave, type SaveFile } from './saves';
 import { journalStats } from './journal';
@@ -88,6 +89,7 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
   const [battleMode, setBattleMode] = useState<BattleMode>('arena');
   // The shuffle seed is no longer a menu choice: every game gets a fresh random one.
   const [seed] = useState(() => Math.floor(Math.random() * 1e6));
+  const [sharing, setSharing] = useState(shareGames);
   const [step, setStepNow] = useState<Step>(start ?? 'home');
   // A new page starts at its title, also when the last one was scrolled down to its "Dalej" (phones).
   useLayoutEffect(() => {
@@ -487,6 +489,9 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
                 <div className="stats-title">Twoje partie</div>
                 <div className="stats-grid">
                   <span>Rozegrane</span>
+                <button className="app-version" data-share-games aria-pressed={sharing} title="Skończone gry trafiają do twórcy bez nazw graczy: służą do wyrównywania sił i uczenia komputera. Kliknij, żeby to zmienić." onClick={() => { setShareGames(!sharing); setSharing(!sharing); }}>
+                  {sharing ? 'Wysyłanie gier: włączone' : 'Wysyłanie gier: wyłączone'}
+                </button>
                   <b>{stats.finished}</b>
                   <span>Kooperacja</span>
                   <b>

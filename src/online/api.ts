@@ -558,12 +558,17 @@ export async function fetchCampaignHall(campaignId: string): Promise<{ top: Camp
 
 /**
  * A finished offline game, for the ranking: the server replays it and scores it itself. A won campaign scenario also goes to the campaign's hall of
- * fame (`campaign`: the scenario's score and the player's points in that campaign now).
+ * fame (`campaign`: the scenario's score and the player's points in that campaign now). `keep` false: the server does not keep the game's moves.
  */
-export async function submitResult(setup: unknown, actions: unknown[]): Promise<{ counted: true; fresh: boolean; won: boolean; points: number; campaign?: { score: number; points: number } } | { counted: false; reason: string }> {
+export async function submitResult(setup: unknown, actions: unknown[], keep = true): Promise<{ counted: true; fresh: boolean; won: boolean; points: number; campaign?: { score: number; points: number } } | { counted: false; reason: string }> {
   const token = savedToken();
   if (!token) throw new ServerError('Nie jesteś zalogowany.');
-  return request('/results', { method: 'POST', headers: { authorization: `Bearer ${token}` }, body: JSON.stringify({ setup, actions, version: __APP_VERSION__ }) });
+  return request('/results', { method: 'POST', headers: { authorization: `Bearer ${token}` }, body: JSON.stringify({ setup, actions, version: __APP_VERSION__, ...(keep ? {} : { keep }) }) });
+}
+
+/** A finished offline game of somebody without an account, for the study of balance (shareGames.ts). */
+export async function submitGame(setup: unknown, actions: unknown[]): Promise<void> {
+  await request('/games', { method: 'POST', body: JSON.stringify({ setup, actions, version: __APP_VERSION__ }) }, 60_000);
 }
 
 /** The Expedition's run of the day: the ranking of a date (`points` = the run's score, `games` = stages cleared). */

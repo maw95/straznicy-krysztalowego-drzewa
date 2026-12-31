@@ -57,6 +57,7 @@ import { runOf } from '../engine/expedition';
 import { readAutosave, replay, saveNamed, writeAutosave, type BugReport, type SaveFile } from './saves';
 import { BugReportDialog } from './BugReportDialog';
 import { TesterDialog } from './TesterDialog';
+import { sendGame, shareGames } from './shareGames';
 import { isTestRun, recordGame, markPlanned } from './journal';
 import { BattleBanter } from './BattleBanter';
 import { TouchHint } from './TouchHint';
@@ -810,12 +811,13 @@ export function App() {
   const scored = useRef<string | null>(null);
   useEffect(() => {
     // A player's own map does not count: its author could draw it in their favour.
-    if (!game || isOnline || game.setup.expedition || game.setup.customMap || game.phase !== 'over' || !savedToken() || isTestRun()) return;
+    if (!game || isOnline || game.setup.expedition || game.setup.customMap || game.phase !== 'over' || isTestRun()) return;
     const key = `${game.setup.seed}:${history.current.length}`;
     if (scored.current === key) return;
     scored.current = key;
     setRankingNote('Ranking: zapisywanie wyniku…');
-    submitResult(game.setup, history.current)
+    submitResult(game.setup, history.current, shareGames())
+    if (!savedToken()) return sendGame(game, history.current);
       .then((r) => setRankingNote(r.counted ? (r.won ? `Ranking: wygrana, +${r.points} pkt.${r.campaign ? ` Kampania: ${r.campaign.points} pkt na tablicy sławy.` : ''}` : 'Ranking: przegrana zapisana (0 pkt).') : `Ranking: ${r.reason}`))
       .catch((e: Error) => setRankingNote(`Ranking: ${e.message}`));
     // eslint-disable-next-line react-hooks/exhaustive-deps

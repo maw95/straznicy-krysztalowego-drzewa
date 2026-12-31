@@ -10,6 +10,7 @@ import { InstallHint } from './InstallHint';
 import { LanguageSwitch } from './LanguageSwitch';
 import { music } from './music';
 import { sfx } from './sfx';
+import { setShareGames, shareGames } from './shareGames';
 import { chosenUiScale, setUiScale, UI_SCALES, uiScalesHere } from './uiScale';
 
 /** The shortcuts of the game: the key and what it does. */
@@ -52,6 +53,7 @@ export function OptionsDialog(props: {
 }) {
   const { room } = props;
   const [banter, setBanter] = useState(banterOn);
+  const [sharing, setSharing] = useState(shareGames);
   const [animLevel, setAnimLevel] = useState(animSpeedLevel());
   const [scale, setScale] = useState(chosenUiScale());
   const [saveName, setSaveName] = useState('');
@@ -85,6 +87,9 @@ export function OptionsDialog(props: {
               </label>
               {!room && <label><input type="checkbox" checked={props.autoplay} onChange={(e) => props.onAutoplay(e.target.checked)} /> Autoplay: boty grają także za ludzi</label>}
               <label title="Krótkie kwestie dwóch bohaterów na początku ich bitwy"><input type="checkbox" checked={banter} data-banter-switch onChange={(e) => { setBanter(e.target.checked); setBanterOn(e.target.checked); }} /> Rozmowy bohaterów przed bitwą</label>
+              <label title="Same ustawienia i ruchy, bez nazw graczy: służą do wyrównywania sił i uczenia komputera. Gry online serwer zapisuje zawsze.">
+                <input type="checkbox" checked={sharing} data-share-switch onChange={(e) => { setSharing(e.target.checked); setShareGames(e.target.checked); }} /> Wysyłaj skończone gry twórcy
+              </label>
             </Section>
             <Section title="Dźwięk">
               <label className="option-row">

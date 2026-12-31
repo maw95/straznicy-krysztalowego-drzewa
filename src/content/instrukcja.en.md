@@ -699,7 +699,7 @@ After choosing the mode in the menu ("where you play"), choose **online**. You c
 
 In the lobby there is a **general chat**, in a room a **room chat** (messages live only as long as the server runs) and a list of online players with an "Invite" button. Online and local play use the same engine, so the rules are identical.
 
-The server keeps finished online games, and the games of logged-in players, whole but without the players' names. The author uses them to check the balance and to teach the computer to play better.
+Finished games go to the server whole but without the players' names, also those played without an account. The author uses them to check the balance and to teach the computer to play better. You can switch it off on the first page of the menu ("Sending games") or in **Options**. The server always keeps online games.
 
 ## Family mode
 @words: help, beginner, child, parent, family, autopilot, walk, children, young player, help for a child, hint
