@@ -33,7 +33,7 @@
       ]
     },
     {
-      "title": "Osady",
+      "title": "Osady i mapa",
       "items": [
         {
           "id": "ui-koszary",
@@ -44,6 +44,22 @@
               "kind": "img",
               "src": "/.tmp/przeglad/media/osady-koszary.jpg",
               "label": "Wszystkie osady z rozbudowanymi koszarami"
+            }
+          ],
+          "options": [
+            "Jest dobrze",
+            "Są uwagi (opisz niżej)"
+          ]
+        },
+        {
+          "id": "graf-kopalnia",
+          "title": "Kopalnia rudy na pustyni",
+          "text": "Nowy obraz jest pierwszy z lewej, już w grze. Obok dla porównania kopalnia cegły, źródło Pyłu, tartak i młyn.",
+          "media": [
+            {
+              "kind": "img",
+              "src": "/.tmp/przeglad/media/kopalnia-pustynia.png",
+              "label": "Obiekty na pustyni"
             }
           ],
           "options": [
