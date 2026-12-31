@@ -67,17 +67,18 @@ export function WinRing({ rate, size = 112 }: { rate: number | null; size?: numb
     <div className="win-ring" data-win-rate={rate ?? undefined} style={{ width: size, height: size }}>
       <svg width={size} height={size} viewBox="0 0 110 110" aria-hidden="true">
         <defs>
-          <linearGradient id={`${id}a`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFF0A8" /><stop offset="0.5" stopColor="#E3A934" /><stop offset="1" stopColor="#9A5F12" /></linearGradient>
+          <linearGradient id={`${id}a`} gradientUnits="userSpaceOnUse" x1="4" y1="4" x2="106" y2="106"><stop offset="0" stopColor="#FFF0A8" /><stop offset="0.5" stopColor="#E3A934" /><stop offset="1" stopColor="#9A5F12" /></linearGradient>
+          <linearGradient id={`${id}w`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#C08A2C" /><stop offset="1" stopColor="#7A4A10" /></linearGradient>
           <radialGradient id={`${id}b`} cx="0.5" cy="0.35"><stop offset="0" stopColor="#25386A" /><stop offset="1" stopColor="#0A1022" /></radialGradient>
         </defs>
         <circle cx="55" cy="55" r="52" fill="#1E1204" />
         <circle cx="55" cy="55" r="50.500" fill="none" stroke={`url(#${id}a)`} strokeWidth="2" />
         <circle cx="55" cy="55" r={R} fill="none" stroke="#3A1712" strokeWidth="11" />
-        {rate !== null && <circle cx="55" cy="55" r={R} fill="none" stroke={`url(#${id}a)`} strokeWidth="11" strokeDasharray={`${share * len} ${len}`} transform="rotate(-90 55 55)" />}
+        {rate !== null && <circle cx="55" cy="55" r={R} fill="none" stroke={`url(#${id}w)`} strokeWidth="11" strokeDasharray={`${share * len} ${len}`} transform="rotate(-90 55 55)" />}
         {Array.from({ length: 20 }, (_, n) => <line key={n} x1="55" y1="7.500" x2="55" y2="18.500" stroke="#1E1204" strokeWidth="1.2" strokeOpacity="0.55" transform={`rotate(${n * 18} 55 55)`} />)}
-        <circle cx="55" cy="55" r="35" fill={`url(#${id}b)`} stroke={`url(#${id}a)`} strokeWidth="1.8" />
-        {/* thin gold lines where the won part begins and ends */}
-        {rate !== null && rate > 0 && rate < 100 && [0, share * 360].map((t) => <line key={t} x1="55" y1="6.500" x2="55" y2="19.500" stroke="#FFF2C4" strokeWidth="1.8" transform={`rotate(${t} 55 55)`} />)}
+        <circle cx="55" cy="55" r="35" fill={`url(#${id}b)`} stroke={`url(#${id}a)`} strokeWidth="2" />
+        {/* The won part begins and ends with a line of the frame's own gold and width. */}
+        {rate !== null && rate > 0 && rate < 100 && [0, share].map((v) => { const c = Math.sin(v * 2 * Math.PI), d = -Math.cos(v * 2 * Math.PI); return <line key={v} x1={55 + c * 35} y1={55 + d * 35} x2={55 + c * 50} y2={55 + d * 50} stroke={`url(#${id}a)`} strokeWidth="2" />; })}
       </svg>
       <span className="win-ring-text"><b>{rate === null ? '—' : `${rate}%`}</b><small>wygranych</small></span>
     </div>
