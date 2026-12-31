@@ -81,6 +81,23 @@ Stan z 30.12.2026, wszystkie poziomy od Wyprawy: 240 gier na parę (błąd pary 
 | **Rój** | 50 | 51 | 52 | 53 | 50 | 53 | 56 | 53 | · | **57** | 52,6 |
 | **Bractwo** | 49 | 48 | 46 | 44 | 48 | **43** | 51 | 50 | **43** | · | 46,9 |
 
+## Imperium na nowych zasadach (pomiar 31.12.2026, 2016 gier na parę)
+
+Błąd średniej ±0,7 pkt. Wiersze i kolumny jak wyżej. Poza celem 47–53%: **Rój 54,9** (za mocny), **Kompania 45,1** (za słaba). Klan 52,7 mieści się przy górnej granicy. Pierwsza strona wygrywa 50,9% gier. Liczb frakcji po tym pomiarze nie zmieniano: decyzja autora.
+
+| | Przymierze | Horda | Stado | Umarli | Klan | Szron | Kompania | Piaski | Rój | Bractwo | średnio |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| **Przymierze** | · | 48 | 53 | 50 | 45 | 55 | 54 | 49 | 45 | 48 | 49,6 |
+| **Horda** | 52 | · | 54 | 51 | 50 | 52 | **57** | 52 | 48 | 52 | 52,0 |
+| **Stado** | 47 | 46 | · | 49 | 47 | 49 | 51 | 47 | 45 | 50 | 47,7 |
+| **Umarli** | 50 | 49 | 51 | · | 48 | 49 | 53 | 50 | 46 | 53 | 49,9 |
+| **Klan** | 55 | 50 | 53 | 52 | · | 52 | **59** | 53 | 47 | 54 | 52,7 |
+| **Szron** | 45 | 48 | 51 | 51 | 48 | · | 54 | 50 | 47 | 52 | 49,7 |
+| **Kompania** | 46 | **43** | 49 | 47 | **41** | 46 | · | 47 | **41** | 46 | 45,1 |
+| **Piaski** | 51 | 48 | 53 | 50 | 47 | 50 | 53 | · | 44 | 50 | 49,7 |
+| **Rój** | 55 | 52 | 55 | 54 | 53 | 53 | **59** | 56 | · | **57** | 54,9 |
+| **Bractwo** | 52 | 48 | 50 | 47 | 46 | 48 | 54 | 50 | **43** | · | 48,8 |
+
 ## Najbardziej jednostronne pary (zwycięzca pierwszy, powyżej 57%)
 
 - Imperium: Piaski – Stado 60%
