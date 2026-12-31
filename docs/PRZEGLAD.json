@@ -1,158 +1,83 @@
 {
   "sections": [
     {
+      "title": "Wygląd",
+      "items": [
+        {
+          "id": "ui-ramki-menu",
+          "title": "Ramki w menu głównym: gładkie złoto czy pnącza z rozgrywki?",
+          "text": "Zaokrąglone rogi są już w grze w gładkiej ramce. Pnącza też mogą mieć zaokrąglone rogi, tak jak na zrzutach. Polecam pnącza: menu i rozgrywka będą wyglądały jak jedna całość.",
+          "media": [
+            {
+              "kind": "img",
+              "src": "/.tmp/przeglad/media/ramki-menu-zlota.jpg",
+              "label": "Gładkie złoto, zaokrąglone rogi"
+            },
+            {
+              "kind": "img",
+              "src": "/.tmp/przeglad/media/ramki-menu-pnacza.jpg",
+              "label": "Pnącza z rozgrywki"
+            },
+            {
+              "kind": "img",
+              "src": "/.tmp/przeglad/media/ramki-kreator-zlota.jpg",
+              "label": "Nowa gra: gładkie złoto"
+            },
+            {
+              "kind": "img",
+              "src": "/.tmp/przeglad/media/ramki-kreator-pnacza.jpg",
+              "label": "Nowa gra: pnącza"
+            },
+            {
+              "kind": "img",
+              "src": "/.tmp/przeglad/media/ramki-menu-obecne.jpg",
+              "label": "Dla porównania: tak było, ostre rogi"
+            }
+          ],
+          "options": [
+            "Pnącza",
+            "Gładkie złoto z zaokrąglonymi rogami",
+            "Są uwagi (opisz niżej)"
+          ]
+        },
+        {
+          "id": "ui-badge-walki",
+          "title": "Poziom walki: ramka, tło i czcionka",
+          "text": "Cztery propozycje na pergaminie (dymek pola, okno przed walką) i na granacie (wybór pomocników). Czerwony napis z nazwą przeciwnika dostanie ten sam styl. Polecam A: złota ramka i spokojniejsze kolory pasują do reszty gry, a poziom widać od razu.",
+          "media": [
+            {
+              "kind": "img",
+              "src": "/.tmp/przeglad/media/badge-walki.png",
+              "label": "Od góry: obecny, A, B, C, D"
+            }
+          ],
+          "options": [
+            "A. Emalia w złocie",
+            "B. Pieczęć lakowa",
+            "C. Tabliczka z klejnotem",
+            "D. Miecze bez ramki",
+            "Zostaje obecny"
+          ]
+        }
+      ]
+    },
+    {
       "title": "Animacje",
       "items": [
         {
-          "id": "an7-mantykora",
-          "title": "Mantykora: atak bez rośnięcia",
-          "text": "Ten sam ruch co poprzednio, ale głowa i tułów mają przez cały atak jedną wielkość. Zniknął też ciemny „róg” przy grzywie. Jest już w grze.",
+          "id": "an8-mantykora",
+          "title": "Mantykora: poprzedni ruch, bez rośnięcia",
+          "text": "Wrócił atak sprzed ostatniej zmiany. Jego klatki są przeskalowane, więc głowa ma cały czas jedną wielkość. Jest już w grze.",
           "media": [
             {
               "kind": "video",
-              "src": "/.tmp/przeglad/media/an7-mantykora.mp4",
+              "src": "/.tmp/przeglad/media/an8-mantykora.mp4",
               "label": "Tempo i wielkość jak w grze"
             }
           ],
           "options": [
             "Jest dobrze",
             "Są uwagi (opisz niżej)"
-          ]
-        }
-      ]
-    },
-    {
-      "title": "Muzyka",
-      "items": [
-        {
-          "id": "muz3-fantasy-choir",
-          "title": "Fantasy Choir 1 i 2: który jest słabszy?",
-          "text": "Oba grają teraz w bitwach na zmianę z nowymi: bohaterskim i mrocznym.",
-          "media": [
-            {
-              "kind": "audio",
-              "src": "/.tmp/przeglad/media/muzyka/battle-fantasy-choir-1.mp3",
-              "label": "Fantasy Choir 1"
-            },
-            {
-              "kind": "audio",
-              "src": "/.tmp/przeglad/media/muzyka/battle-fantasy-choir-2.mp3",
-              "label": "Fantasy Choir 2"
-            }
-          ],
-          "options": [
-            "Usuń nr 1",
-            "Usuń nr 2",
-            "Zostaw oba",
-            "Usuń oba"
-          ]
-        },
-        {
-          "id": "muz3-oblezenie",
-          "title": "Marsz oblężniczy ze Scenario",
-          "text": "Nowy utwór (2:00, 60 CU), już w grze: leci w każdej bitwie z oblężeniem.",
-          "media": [
-            {
-              "kind": "audio",
-              "src": "/.tmp/przeglad/media/muzyka/siege-iron-gate.mp3",
-              "label": "Marsz oblężniczy"
-            }
-          ],
-          "options": [
-            "Jest dobrze",
-            "Są uwagi (opisz niżej)"
-          ]
-        },
-        {
-          "id": "muz3-boss",
-          "title": "Lokalny model: drugi utwór dla bossa",
-          "text": "ACE-Step 1.5 na Twojej karcie, 0 CU. Uczony na orkiestrze z domeny publicznej i fantasy na licencji CC0. Nie słyszę muzyki, wybrałem utwory bez dziur w środku. Zaznacz te, które nadają się do gry.",
-          "media": [
-            {
-              "kind": "audio",
-              "src": "/.tmp/przeglad/media/muzyka/ace-boss-5.mp3",
-              "label": "A: równy i głośny od początku"
-            },
-            {
-              "kind": "audio",
-              "src": "/.tmp/przeglad/media/muzyka/ace-boss-7.mp3",
-              "label": "B: cichy wstęp, potem pełna orkiestra"
-            },
-            {
-              "kind": "audio",
-              "src": "/.tmp/przeglad/media/muzyka/ace-boss-2-po.mp3",
-              "label": "C: spokojniejszy, wyraźna melodia"
-            }
-          ],
-          "multi": true,
-          "options": [
-            "A",
-            "B",
-            "C",
-            "Żaden: próbuj dalej lokalnie",
-            "Żaden: zrób w Scenario (ok. 60 CU)"
-          ]
-        },
-        {
-          "id": "muz3-osada",
-          "title": "Lokalny model: drugi utwór dla osady Przymierza",
-          "text": "Lutnia, flet, skrzypce i ciepłe smyczki. Zaznacz te, które nadają się do gry.",
-          "media": [
-            {
-              "kind": "audio",
-              "src": "/.tmp/przeglad/media/muzyka/ace-osada-5.mp3",
-              "label": "A: pełniejsze brzmienie"
-            },
-            {
-              "kind": "audio",
-              "src": "/.tmp/przeglad/media/muzyka/ace-osada-7.mp3",
-              "label": "B: szybszy, z kulminacją w środku"
-            },
-            {
-              "kind": "audio",
-              "src": "/.tmp/przeglad/media/muzyka/ace-osada-2-po.mp3",
-              "label": "C: kameralny, jedna melodia"
-            }
-          ],
-          "multi": true,
-          "options": [
-            "A",
-            "B",
-            "C",
-            "Żaden: próbuj dalej lokalnie",
-            "Żaden: zrób w Scenario (ok. 60 CU)"
-          ]
-        },
-        {
-          "id": "muz3-nauka",
-          "title": "Czy nauka modelu coś dała?",
-          "text": "Te same utwory z tym samym ziarnem losowym, bez nauki i po niej. W pomiarach różnica jest mała. Od odpowiedzi zależy, której wersji będę używać.",
-          "media": [
-            {
-              "kind": "audio",
-              "src": "/.tmp/przeglad/media/muzyka/ace-boss-2-przed.mp3",
-              "label": "Boss: przed nauką"
-            },
-            {
-              "kind": "audio",
-              "src": "/.tmp/przeglad/media/muzyka/ace-boss-2-po.mp3",
-              "label": "Boss: po nauce"
-            },
-            {
-              "kind": "audio",
-              "src": "/.tmp/przeglad/media/muzyka/ace-osada-2-przed.mp3",
-              "label": "Osada: przed nauką"
-            },
-            {
-              "kind": "audio",
-              "src": "/.tmp/przeglad/media/muzyka/ace-osada-2-po.mp3",
-              "label": "Osada: po nauce"
-            }
-          ],
-          "options": [
-            "Lepiej po nauce",
-            "Lepiej przed nauką",
-            "Nie słyszę różnicy"
           ]
         }
       ]
