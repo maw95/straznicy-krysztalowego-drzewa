@@ -1,330 +1,78 @@
 {
   "sections": [
     {
-      "title": "Gry i nauka bota",
+      "title": "Animacje po uwagach z 31.12",
       "items": [
         {
-          "id": "gry-anonimowe",
-          "title": "Czy zbierać też gry osób niezalogowanych?",
-          "text": "Serwer będzie zapisywał całe partie online i partie zalogowanych graczy, bez nazw graczy. Większość ludzi może jednak grać bez konta i o ich grach nic nie wiemy. Polecam zbierać je też, ze zdaniem na ekranie startowym i wyłącznikiem w Opcjach.",
+          "id": "an6-ataki",
+          "title": "Nowe ataki: Mantykora, Paź, Salamandra",
+          "text": "Mantykora przysiada, staje dęba i uderza łapą. Paź stoi w miejscu, naciąga cięciwę i strzela. Salamandra to ta sama animacja bez fioletowych smug. Wszystko jest już w grze.",
+          "media": [
+            {
+              "kind": "video",
+              "src": "/.tmp/przeglad/media/an6-ataki.mp4",
+              "label": "Tempo i wielkość jak w grze"
+            }
+          ],
           "options": [
-            "Tak, z informacją i wyłącznikiem",
-            "Tylko za zgodą (pytanie przy pierwszej grze)",
-            "Nie, wystarczą zalogowani"
+            "Jest dobrze",
+            "Są uwagi (opisz niżej)"
           ]
         }
       ]
     },
     {
-      "title": "Animacje po Twoich uwagach",
+      "title": "Muzyka",
       "items": [
         {
-          "id": "an-ptaki",
-          "title": "Orzeł, Gryf, Harpia: stoją, wzbijają się, lądują",
-          "text": "Na filmie po kolei: lot, atak, trafienie, śmierć. Orzeł Łowca ma nowy tylko atak.",
-          "media": [
-            {
-              "kind": "video",
-              "src": "/.tmp/przeglad/media/an5-ptaki.mp4",
-              "label": "Tempo i wielkość jak w grze"
-            }
-          ],
-          "options": [
-            "Jest dobrze",
-            "Są uwagi (opisz niżej)"
-          ]
-        },
-        {
-          "id": "an-ataki",
-          "title": "Nowe ataki i trafienia",
-          "text": "Nowy atak: Sowa Świtu, Bezgłowy Jeździec, Orzeł Łowca, Mantykora. Nowe trafienie: Centaur, Salamandra. Film pokazuje najpierw atak, potem trafienie.",
-          "media": [
-            {
-              "kind": "video",
-              "src": "/.tmp/przeglad/media/an5-ataki.mp4",
-              "label": "Tempo i wielkość jak w grze"
-            }
-          ],
-          "options": [
-            "Jest dobrze",
-            "Są uwagi (opisz niżej)"
-          ]
-        },
-        {
-          "id": "an-smierci",
-          "title": "Nowe śmierci",
-          "text": "Paź pada razem z łukiem, Motyl spada na ziemię, Ognik gaśnie.",
-          "media": [
-            {
-              "kind": "video",
-              "src": "/.tmp/przeglad/media/an5-smierci.mp4",
-              "label": "Tempo i wielkość jak w grze"
-            }
-          ],
-          "options": [
-            "Jest dobrze",
-            "Są uwagi (opisz niżej)"
-          ]
-        },
-        {
-          "id": "an-paz-atak",
-          "title": "Szronowy Paź: strzał bez kroku",
-          "text": "Tego jeszcze nie poprawiłem. W trzech próbach stał w miejscu, ale nie naciągał cięciwy, więc w grze został strzał z krokiem. Następny sposób: namalować lokalnie pozę z naciągniętym łukiem i zrobić ruch do niej i z powrotem (bez kredytów).",
-          "media": [
-            {
-              "kind": "video",
-              "src": "/.tmp/przeglad/media/an5-paz.mp4",
-              "label": "Obecny strzał, nowe trafienie i śmierć"
-            }
-          ],
-          "options": [
-            "Zrób z namalowaną pozą",
-            "Zostaw jak jest"
-          ]
-        }
-      ]
-    },
-    {
-      "title": "Muzyka: co dodać?",
-      "items": [
-        {
-          "id": "muz-bitwa",
-          "title": "Bitwa",
-          "text": "Dziś na wszystkie bitwy są 2 utwory. Polecam dodać dwa: War Theme i Medieval: Battle. Zaznacz, co dodać. Utwory z linków są darmowe (CC0), posłuchasz ich na stronie; pobiorę te, które wybierzesz.\nNasz model jest do efektów dźwiękowych i robi najwyżej 30 sekund, więc to próba z ciekawości, w pętli.",
+          "id": "muz2-bitwa",
+          "title": "Dwa nowe utwory bitewne ze Scenario",
+          "text": "Są już w grze, na zmianę z dwoma dotychczasowymi. Zaznacz, które zostają.",
           "media": [
             {
               "kind": "audio",
-              "src": "/.tmp/przeglad/media/muzyka/bitwa_1.mp3",
-              "label": "Nasz model lokalny, próba 1"
+              "src": "/.tmp/przeglad/media/muzyka/battle-crystal-oath.mp3",
+              "label": "Bohaterski, waltornie i dzwony (2:00)"
             },
             {
               "kind": "audio",
-              "src": "/.tmp/przeglad/media/muzyka/bitwa_2.mp3",
-              "label": "Nasz model lokalny, próba 2"
-            },
-            {
-              "kind": "audio",
-              "src": "/.tmp/przeglad/media/muzyka/battle-war-theme.ogg",
-              "label": "War Theme (4:44)"
-            },
-            {
-              "kind": "link",
-              "src": "https://opengameart.org/content/medieval-battle",
-              "label": "Medieval: Battle"
-            },
-            {
-              "kind": "link",
-              "src": "https://opengameart.org/content/battle-theme-a",
-              "label": "Battle Theme A"
-            },
-            {
-              "kind": "link",
-              "src": "https://opengameart.org/content/attack-1",
-              "label": "Attack"
+              "src": "/.tmp/przeglad/media/muzyka/battle-gambit.mp3",
+              "label": "Mroczny i podstępny, wiolonczela (2:00)"
             }
           ],
           "multi": true,
           "options": [
-            "War Theme",
-            "Medieval: Battle",
-            "Battle Theme A",
-            "Attack",
-            "Nasz lokalny, próba 1",
-            "Nasz lokalny, próba 2",
-            "Żaden, zostaw jak jest"
+            "Bohaterski",
+            "Mroczny",
+            "Dotychczasowe Fantasy Choir 1 i 2 też zostają",
+            "Żaden z nowych"
           ]
         },
         {
-          "id": "muz-oblezenie",
-          "title": "Oblężenie osady",
-          "text": "Dziś gra to samo co w zwykłej bitwie.",
+          "id": "muz2-marsz",
+          "title": "Oblężenie: dłuższy Battle March (1:30)",
+          "text": "Oryginał to pętla 11 sekund, więc ułożyłem z niej utwór: stłumiony wstęp, pełny marsz, część wyżej, cichy środek i mocny finał. Nie jest jeszcze w grze. Licencja wymaga linku do Playonloop.com w „Autorach”.",
           "media": [
             {
               "kind": "audio",
-              "src": "/.tmp/przeglad/media/muzyka/oblezenie_1.mp3",
-              "label": "Nasz model lokalny, próba 1"
-            },
-            {
-              "kind": "audio",
-              "src": "/.tmp/przeglad/media/muzyka/oblezenie_2.mp3",
-              "label": "Nasz model lokalny, próba 2"
-            },
-            {
-              "kind": "link",
-              "src": "https://opengameart.org/content/some-militaristic-tune",
-              "label": "Some Militaristic Tune (CC0)"
-            },
-            {
-              "kind": "link",
-              "src": "https://opengameart.org/content/battle-march-epic-orchestral-music-loop",
-              "label": "Battle March (CC-BY 3.0, autor w „Autorach”)"
+              "src": "/.tmp/przeglad/media/muzyka/oblezenie-battle-march-dlugi.mp3",
+              "label": "Battle March, wersja 1:30"
             }
           ],
-          "multi": true,
           "options": [
-            "Some Militaristic Tune",
-            "Battle March",
-            "Nasz lokalny, próba 1",
-            "Nasz lokalny, próba 2",
-            "Żaden, zostaw jak jest"
+            "Dodaj do gry",
+            "Nie, wygeneruj marsz w Scenario (ok. 60 CU)",
+            "Nie, oblężenie bez osobnej muzyki"
           ]
         },
         {
-          "id": "muz-boss",
-          "title": "Boss i legendarni neutralni",
-          "text": "Dziś gra to samo co przy zwykłym strażniku.",
-          "media": [
-            {
-              "kind": "audio",
-              "src": "/.tmp/przeglad/media/muzyka/boss_1.mp3",
-              "label": "Nasz model lokalny, próba 1"
-            },
-            {
-              "kind": "audio",
-              "src": "/.tmp/przeglad/media/muzyka/boss_2.mp3",
-              "label": "Nasz model lokalny, próba 2"
-            },
-            {
-              "kind": "audio",
-              "src": "/.tmp/przeglad/media/muzyka/boss-the-final-battle.ogg",
-              "label": "The Final Battle (2:26, CC0)"
-            },
-            {
-              "kind": "link",
-              "src": "https://opengameart.org/content/boss-battle-theme",
-              "label": "Boss Battle Theme (CC0)"
-            },
-            {
-              "kind": "link",
-              "src": "https://opengameart.org/content/boss-battle-music",
-              "label": "Boss Battle Music (CC0, brzmi bardziej elektronicznie)"
-            }
-          ],
-          "multi": true,
+          "id": "muz2-drugie",
+          "title": "Drugi utwór dla bossa i drugi dla osady Przymierza",
+          "text": "Scenario kosztuje ok. 60 CU za utwór. Model lokalny ACE-Step 1.5 jest darmowy, ale trzeba go pobrać (kilka–kilkanaście GB) i nie wiem, jak wypada w muzyce orkiestrowej. Polecam oba utwory ze Scenario.",
           "options": [
-            "The Final Battle",
-            "Boss Battle Theme",
-            "Boss Battle Music",
-            "Nasz lokalny, próba 1",
-            "Nasz lokalny, próba 2",
-            "Żaden, zostaw jak jest"
-          ]
-        },
-        {
-          "id": "muz-osada",
-          "title": "Osada Przymierza",
-          "text": "Przymierze jako jedyne nie ma swojej muzyki, w osadzie gra ta z mapy.",
-          "media": [
-            {
-              "kind": "audio",
-              "src": "/.tmp/przeglad/media/muzyka/osada_1.mp3",
-              "label": "Nasz model lokalny, próba 1"
-            },
-            {
-              "kind": "audio",
-              "src": "/.tmp/przeglad/media/muzyka/osada_2.mp3",
-              "label": "Nasz model lokalny, próba 2"
-            },
-            {
-              "kind": "audio",
-              "src": "/.tmp/przeglad/media/muzyka/settlement-town-theme-rpg.mp3",
-              "label": "Town Theme RPG (1:37, CC0)"
-            },
-            {
-              "kind": "link",
-              "src": "https://opengameart.org/content/castle-town",
-              "label": "Castle Town (CC0)"
-            },
-            {
-              "kind": "link",
-              "src": "https://opengameart.org/content/medieval-the-old-tower-inn",
-              "label": "Medieval: The Old Tower Inn (CC0)"
-            }
-          ],
-          "multi": true,
-          "options": [
-            "Town Theme RPG",
-            "Castle Town",
-            "The Old Tower Inn",
-            "Nasz lokalny, próba 1",
-            "Nasz lokalny, próba 2",
-            "Żaden, zostaw jak jest"
-          ]
-        },
-        {
-          "id": "muz-wyprawa",
-          "title": "Kampania i Turniej",
-          "text": "Muzyka podróży między bitwami.",
-          "media": [
-            {
-              "kind": "audio",
-              "src": "/.tmp/przeglad/media/muzyka/wyprawa_1.mp3",
-              "label": "Nasz model lokalny, próba 1"
-            },
-            {
-              "kind": "audio",
-              "src": "/.tmp/przeglad/media/muzyka/wyprawa_2.mp3",
-              "label": "Nasz model lokalny, próba 2"
-            },
-            {
-              "kind": "audio",
-              "src": "/.tmp/przeglad/media/muzyka/expedition-medieval-exploration.mp3",
-              "label": "Medieval: Exploration (3:56, CC0)"
-            },
-            {
-              "kind": "link",
-              "src": "https://opengameart.org/content/treasure-hunter",
-              "label": "Treasure Hunter (CC0)"
-            },
-            {
-              "kind": "link",
-              "src": "https://opengameart.org/content/new-sunrise",
-              "label": "New Sunrise (CC0)"
-            }
-          ],
-          "multi": true,
-          "options": [
-            "Medieval: Exploration",
-            "Treasure Hunter",
-            "New Sunrise",
-            "Nasz lokalny, próba 1",
-            "Nasz lokalny, próba 2",
-            "Żaden, zostaw jak jest"
-          ]
-        },
-        {
-          "id": "muz-porazka",
-          "title": "Porażka",
-          "text": "Dziś wygrana i przegrana kończą się tym samym utworem.",
-          "media": [
-            {
-              "kind": "audio",
-              "src": "/.tmp/przeglad/media/muzyka/porazka_1.mp3",
-              "label": "Nasz model lokalny, próba 1"
-            },
-            {
-              "kind": "audio",
-              "src": "/.tmp/przeglad/media/muzyka/porazka_2.mp3",
-              "label": "Nasz model lokalny, próba 2"
-            },
-            {
-              "kind": "audio",
-              "src": "/.tmp/przeglad/media/muzyka/defeat-medieval-defeat.mp3",
-              "label": "Medieval: Defeat (0:45, CC0)"
-            },
-            {
-              "kind": "link",
-              "src": "https://opengameart.org/content/game-over-8",
-              "label": "Game Over (CC0)"
-            }
-          ],
-          "multi": true,
-          "options": [
-            "Medieval: Defeat",
-            "Game Over",
-            "Nasz lokalny, próba 1",
-            "Nasz lokalny, próba 2",
-            "Żaden, zostaw jak jest"
+            "Oba w Scenario (ok. 120 CU)",
+            "Najpierw próba na ACE-Step (zgoda na pobranie)",
+            "Wystarczy po jednym"
           ]
         }
       ]
@@ -332,28 +80,6 @@
     {
       "title": "Pozostałe decyzje",
       "items": [
-        {
-          "id": "ux-przed-bitwa",
-          "title": "Podpowiedź przed walką: wyjaśnienie",
-          "text": "Chodzi o to, żeby przed wejściem na pole z wrogiem było wiadomo, czy warto. Przykład: najeżdżasz na trolla i oprócz jego jednostek widzisz jedno słowo: „łatwa”, „wyrównana” albo „groźna” walka. Bez tego trzeba samemu porównać siły.\nPytanie brzmi tylko, gdzie to słowo pokazać. Polecam dymek po najechaniu, bo nie dokłada kliknięć.",
-          "options": [
-            "W dymku po najechaniu na wroga",
-            "W osobnym oknie, które otwiera się przed walką",
-            "Nie pokazuj tego wcale"
-          ]
-        },
-        {
-          "id": "dysk",
-          "title": "Miejsce na dysku",
-          "text": "Na dysku jest 82 GB wolnego. Nic nie usunąłem, bo to spore zbiory. Zaznacz, co mogę skasować.\nFoldery uczenia stylu to obrazy, na których uczyliśmy lokalny model; gotowe modele leżą gdzie indziej i zostają. Klipy robocze to źródła animacji: gotowe są już w grze, ale bez źródeł poprawka oznacza robienie klipu od nowa.",
-          "multi": true,
-          "options": [
-            "Foldery uczenia stylu (ok. 19 GB)",
-            "Klipy robocze animacji (6 GB)",
-            "Modele 3D planszówki do druku (7 GB, są tylko tutaj)",
-            "Nic nie kasuj"
-          ]
-        },
         {
           "id": "telefon",
           "title": "Gra i instalacja (PWA) na telefonie",

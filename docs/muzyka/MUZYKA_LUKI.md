@@ -2,7 +2,9 @@
 
 **21.12.2026: muzyka nowych frakcji wybrana przez autora** (Umarli: RPG - The Graveyard, Kokopelli's Graveyard Theme; Szron: When Snow Become Ashes, Fantasy: Rising Moon; Cesarstwo: The Eternal Sands, Shifting Sands of Ma-Kali; Rój: Mystery Forest, potem Dark Forest Theme (Rój zawsze zaczyna od pierwszego, `FROM_START` w `src/ui/music.ts`); Kompania: Campfire Lute, Enchanted Festival). Źródła i licencje: `assets.json`, wpis `muzyka/frakcje-oga-2112`. Tabele poniżej to stan wcześniejszy.
 
-**30.12.2026: nowa runda (czeka na wybór w formularzu, pozycje `muz-*`).** Sześć kategorii: bitwa, oblężenie, boss, osada Przymierza, kampania i Turniej, porażka. W każdej: kandydat z grudnia do odsłuchu, linki do OpenGameArt (licencja sprawdzona na stronie, nic nie pobrane) i dwie próby naszego modelu lokalnego (`scripts/assets/muzyka_lokalna.py`, MOSS-SoundEffect: model efektów dźwiękowych, najwyżej 30 s, zapętlone). Pliki prób: `.tmp/muzyka-lokalna/`.
+**31.12.2026: wybór autora jest w `docs/DECYZJE.md`; w grze sześć nowych utworów (bitwa ×2, boss, osada Przymierza, wyprawa, porażka).**
+
+**30.12.2026: nowa runda (rozstrzygnięta 31.12).** Sześć kategorii: bitwa, oblężenie, boss, osada Przymierza, kampania i Turniej, porażka. W każdej: kandydat z grudnia do odsłuchu, linki do OpenGameArt (licencja sprawdzona na stronie, nic nie pobrane) i dwie próby naszego modelu lokalnego (`scripts/assets/muzyka_lokalna.py`, MOSS-SoundEffect: model efektów dźwiękowych, najwyżej 30 s, zapętlone). Pliki prób: `.tmp/muzyka-lokalna/`.
 
 Stan z 4.12.2026. Nic z tego nie trafiło do `public/` ani do gry: kandydaci leżą w `.tmp/muzyka-kandydaci/` (poza gitem), autor odsłuchuje i decyduje.
 

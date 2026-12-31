@@ -141,6 +141,12 @@ Zatrzymanie: `systemctl --user stop skd-kolejka skd-comfy`.
 **Nowy ruch bez żadnej pozy (29.12.2026, 0 CU).** `lokalne.py free plan.json` robi film ruszający od postawy, prowadzony samym opisem; `take <folder> <ziarno> <klatka zamachu> <klatka ciosu>` bierze z niego pozy i drogę do ciosu, a powrót powstaje osobno. Postać i skala są wtedy na pewno te same, co w postawie. Nową postawę (`SKD_UNITS`) składa się w kopii folderu i wkłada do gry, gdy gotowe są wszystkie jej ruchy.
 **Karta jest jedna:** przed startem sprawdź `systemctl --user list-units 'skd*'`; dwa zadania naraz wyczerpują RAM i stoją w miejscu.
 
+### Wnioski z 31.12
+- Namalowana poza musi stać w tym samym miejscu co postawa: wyrównaj ją do tylnych stóp i do ziemi, inaczej postać robi krok.
+- Cienkie linie (cięciwa) model gubi: rysuje je skrypt na gotowych klatkach (`scripts/animacje/cieciwa.py`).
+- Zwierzę maluj w dwóch pozach: zamach (przysiad) i cios (dęba, łapa w przód). Cios najlepiej przemalować z dobrej klatki starego ataku.
+- Fioletowe resztki tła czyści `scripts/animacje/bez_fioletu.py <folder>` na gotowych arkuszach.
+
 ## Nowa jednostka bez Scenario: obrazy, ruch i dźwięk na komputerze autora (30.12.2026)
 Tak powstało dziewięć dzikich jednostek neutralnych (Bazyliszek, Utopiec, Topielica, Leszy, Bies, Kikimora, Raróg, Lawowy Ślimak, Światłożerca), za 0 CU.
 

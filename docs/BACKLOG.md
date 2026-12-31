@@ -41,7 +41,6 @@ Zrobione punkty są usuwane, numery nie są używane ponownie. Zmiana liczb lub 
 
 **121. Animacje: co zostało.** Metoda i narzędzia: `docs/grafika/POTOK_ANIMACJI.md`. Moment ciosu ma własny zapis u 109 z 214 postaci, trafienie u 211.
 - [ ] 121b (M, 0 CU) Chód: najlepszy wycinek pętli na postać (w pomiarze z 24.12 skok na styku miało 48 ze 162), start od tej samej klatki, prędkość (`WALK_SPEED` = 300, wspólna) dobrana do długości kroku, żeby stopy się nie ślizgały.
-- [ ] 121e (0 CU) Szronowy Paź: strzał bez kroku w przód. Trzy próby bez namalowanej pozy nie naciągały cięciwy; następny sposób: poza z naciągniętym łukiem (FLUX lokalnie) i klip do niej i z powrotem. Pytanie w formularzu: `an-paz-atak`. Reszta postaci z formularza 30.12 jest gotowa.
 
 **133. Nauka bota na grach ludzi** (zlecenie autora 30.12.2026). Zapis partii działa lokalnie i jest gotowy na serwerze; plan gier: `docs/pomiary/PLAN_GIER.md`.
 - [ ] 133a (autor) Zagrać gry z planu, najlepiej od góry; potem napisać „przeanalizuj gry”.
@@ -80,7 +79,7 @@ Zrobione punkty są usuwane, numery nie są używane ponownie. Zmiana liczb lub 
 - **Decyzja o wydaniu** wszystkiego, co czeka od 3.16.0.
 - **Telefon (102, 103, 47):** przejść grę na prawdziwym telefonie (Android i iPhone), sprawdzić instalację PWA; jeśli nie działa: model, przeglądarka, objaw. Kod nie wykazuje już przyczyn.
 - **Treningi I–VII (60):** zagrać i poprawić teksty kroków (najmniej pewne: Imperium). Jeśli gra dalej przytłacza: „Szybki start” w kreatorze.
-- **Muzyka (56):** odsłuch kandydatów z `docs/muzyka/MUZYKA_LUKI.md` i decyzja, które momenty dostają własny utwór. Każda frakcja poza Przymierzem ma już 2 utwory.
+- **Muzyka (56):** formularz `muz2-*`: dwa utwory bitewne, dłuższy Battle March na oblężenie (1:30, `scripts/muzyka/marsz.py`, jeszcze nie w grze), drugi utwór bossa i osady Przymierza.
 - **Dźwięki:** odsłuch przy okazji grania; co się nie podoba, Claude zrobi od nowa lokalnie.
 - Steam: punkty 119d, 119e, 119f, 119n, 119o.
 

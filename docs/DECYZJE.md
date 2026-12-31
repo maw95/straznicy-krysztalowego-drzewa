@@ -27,6 +27,14 @@ pyta tylko o rzeczy nieodwracalne albo artystyczne (styl, nazwy, kierunek zasad)
 - **Drabinka złożoności** (Przygoda → Wyprawa → Królestwo → Imperium → Legenda), każdy poziom jako preset przełączników;
   najprostszy poziom jest flagowy, wyższe jako aktualizacje (`docs/archiwum/ROZBUDOWA_CYFROWA.md`).
 
+## Formularz z 31.12.2026
+
+- **Gry niezalogowanych:** zbierane, z informacją na ekranie startowym i wyłącznikiem (dół menu, Opcje). Gry online serwer zapisuje zawsze.
+- **Muzyka:** kandydaci CC0 do bitwy brzmieli amatorsko, więc dwa utwory z ElevenLabs Music (120 CU). Przyjęte: Boss Battle Music (bossowie), The Old Tower Inn (osada Przymierza), Medieval: Exploration (kampanie i Turniej), Medieval: Defeat Theme (przegrana). New Sunrise odrzucony: przez większość czasu za cichy. Battle March tylko w wersji około minuty lub dłuższej.
+- **Siła walki przed bitwą:** wystarczy prawy przycisk i okno po wejściu na pole; bez nowej podpowiedzi.
+- **Dysk:** skasowane foldery uczenia stylu (gotowe pliki LoRA zostają w `~/lokalne-wideo/modele/lora/`) i modele 3D do druku (`docs/wersja_planszowa/druk3d/figurki`). `make modele` i `druk3d/eksport.sh` nie mają już z czego czytać; modele gry w `public/modele/` zostają.
+- **Okno z nowościami:** sam „X”, zawsze widoczny; przewija się tylko lista.
+
 ## Animacje i Rada Osady (29.12.2026)
 
 - Budżet Scenario na poprawki animacji: do 100 CU, tylko na postawy Hydry, Goblina Szamana, Upiornej Łuczniczki i Żuka Gwardzisty (wydane 48 CU). Cała reszta lokalnie, 0 CU, z samego opisu ruchu (`lokalne.py free` i `take`).
