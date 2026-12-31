@@ -17416,6 +17416,34 @@
       "data": "2026-12-31",
       "ai": true,
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+    },
+    {
+      "id": "muzyka/boss-dragon-cathedral",
+      "pliki": [
+        "public/assets/music/boss-dragon-cathedral.mp3"
+      ],
+      "typ": "muzyka (walki z bossami), drugi utwór: cis-moll, 132 BPM, 1:57",
+      "zrodlo": "Scenario",
+      "narzedzie": "Scenario (60 CU) + ffmpeg (ściszenie o 3,9 dB, ucięta cisza na końcu, wyjście 1,5 s, mp3 128 kbps)",
+      "model": "ElevenLabs Music v2.5",
+      "prompt": "Instrumental boss battle music for a turn-based fantasy strategy game: a small band of heroes faces an ancient, enormous dragon in a ruined crystal cathedral. Live symphony orchestra recorded in a warm concert hall, rich, layered and professional, not synthetic. Dark, majestic and dangerous, C sharp minor, 4/4 at 132 BPM with driving syncopated accents. Starts at full energy from the first second: furious staccato violins and cellos in interlocking patterns, thunderous taiko, timpani and bass drum, growling low brass and contrabassoon. The main melody is a grand, menacing, memorable theme in unison trombones and French horns, answered by blazing trumpets and racing woodwind runs. The middle section keeps the pulse and the loudness while the harmony turns to unexpected keys, a pipe organ and swirling strings take a second, tragic and heroic melody with rich counterpoint. Then both melodies are heard together at the climax with full brass, organ, tubular bells and crashing cymbals. Complex orchestration, changing harmonies, steady intensity all the way through, no quiet break, no slow intro, no choir, no electronic sounds, no electric guitar. It loops: the last bars lead back to the opening string pattern.",
+      "scenario_asset": "asset_8MpUnB8SJQa7QZo1WQA9F7RZ",
+      "data": "2026-12-31",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+    },
+    {
+      "id": "muzyka/dawn-crystal-morning",
+      "pliki": [
+        "public/assets/music/dawn-crystal-morning.mp3"
+      ],
+      "typ": "muzyka (osada Przymierza Świtu), drugi utwór, 1:59",
+      "zrodlo": "lokalnie, karta autora (0 CU)",
+      "narzedzie": "scripts/muzyka/graj.py + ffmpeg (ściszenie o 2,9 dB, mp3 128 kbps)",
+      "model": "ACE-Step z własną LoRA uczoną na nagraniach o wolnej licencji",
+      "data": "wybrane przez autora 2026-12-31",
+      "ai": true,
+      "licencja": "własne; ACE-Step: patrz docs/technika/INFRASTRUKTURA.md"
     }
   ]
 }

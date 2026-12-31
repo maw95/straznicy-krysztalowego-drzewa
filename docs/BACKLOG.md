@@ -44,7 +44,7 @@ Zrobione punkty są usuwane, numery nie są używane ponownie. Zmiana liczb lub 
 
 **134. Zgłoszenia z gry 31.12.** Decyzje w formularzu; liczby pomiarów są przy pytaniach.
 - [ ] 134a (M, 0 CU) Stojące jednostki się ruszają: pilotaż w grze, reszta liczy się w nocy (`docs/WZNOWIENIE.md`).
-- [ ] 134b (S) „Twoje partie”: wybrany układ okienka (`ui-twoje-partie`).
+- [ ] 134d (mało pilne, 0 CU) Muzyka robiona lokalnie tak ładna jak ze Scenario. Dziś lokalny model daje utwory zbyt proste (ocena autora 31.12 przy drugim utworze na bossa); wrócić, gdy wyjdzie lepszy otwarty model albo będzie więcej wolnych nagrań do nauki. Narzędzia: `scripts/muzyka/`.
 - [ ] 134c (M, zmienia wyniki, po grach z planu) Kret, pająk i strzelec wręcz (`bal-kret`, `bal-pajak`, `zas-strzelec-wrecz`): golden `-u` osobno, siła Gundara, Łuczniczki Karawany i Świetlikowej Łuczniczki przed zmianą.
 
 **133. Nauka bota na grach ludzi** (zlecenie autora 30.12.2026). Zapis partii działa lokalnie i jest gotowy na serwerze; plan gier: `docs/pomiary/PLAN_GIER.md`.

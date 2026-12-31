@@ -3,7 +3,7 @@
 //   adventure — Sylvan Waltz (map) and Maddie's Mirror in turn
 //   journey   — Medieval: Exploration: the map of a campaign and of the Tournament, and their screens in the menu
 //   battle    — Fantasy Choir 1 and 2, Crystal Oath and Gambit in turn; guardian — Fantasy Choir 3 and Determined Pursuit
-//   boss      — Epic Boss Battle: a boss of the map, the Boss of the goal and the last stage of the Tournament
+//   boss      — Epic Boss Battle and Dragon Cathedral in turn: a boss of the map, the Boss of the goal and the last stage of the Tournament
 //   siege     — Iron Gate: a battle for a settlement with its walls
 //   ritual    — Defeat (loop version);
 //   victory   — A Legend Will Rise, once, on the end screen; defeat — Medieval: Defeat, once, when the people at this screen lost
@@ -38,7 +38,7 @@ const PLAYLISTS: Record<Exclude<Theme, 'none' | `faction:${FactionId}` | `town:$
   journey: { loop: [M('journey-medieval-exploration')] },
   battle: { loop: [M('battle-fantasy-choir-1'), M('battle-crystal-oath'), M('battle-fantasy-choir-2'), M('battle-gambit')] },
   guardian: { loop: [M('guardian-fantasy-choir-3'), M('guardian-determined-pursuit')] },
-  boss: { loop: [M('boss-epic-battle')] },
+  boss: { loop: [M('boss-epic-battle'), M('boss-dragon-cathedral')] },
   siege: { loop: [M('siege-iron-gate')] },
   ritual: { loop: [M('ritual-defeat-loop')] },
   victory: { loop: [M('dawn-victory-a-legend-will-rise')], once: true },
@@ -61,8 +61,8 @@ export const FACTION_MUSIC: Partial<Record<FactionId, string[]>> = {
   clans: [M('clans-anvil-hall'), M('clans-hammer-march')],
   free: [M('free-campfire-lute'), M('free-enchanted-festival')],
 };
-/** The Dawn Covenant's land has the map music (it is its own); only its settlement has a track. */
-export const TOWN_MUSIC: Partial<Record<FactionId, string[]>> = { dawn: [M('dawn-old-tower-inn')] };
+/** The Dawn Covenant's land has the map music (it is its own); only its settlement has tracks. */
+export const TOWN_MUSIC: Partial<Record<FactionId, string[]>> = { dawn: [M('dawn-old-tower-inn'), M('dawn-crystal-morning')] };
 /** The theme of a faction's land, or null when the faction has no music of its own. */
 export const factionTheme = (race: FactionId): Theme | null => (FACTION_MUSIC[race]?.length ? `faction:${race}` : null);
 /** The theme of a faction's settlement window: its land's, or the settlement's own. */
