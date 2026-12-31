@@ -231,8 +231,10 @@ export function App() {
   // The victory music waits for the end screen: not while the last battle is still shown. The battle's music lasts until its result; the fanfare of
   // the result and the sound of a player dropping out are heard alone (with the effects off, the music goes on).
   const keptTheme = useRef<Theme>('menu');
+  /** The pages of the campaigns and of the Tournament in the menu. */
+  const [onJourney, setOnJourney] = useState(false);
   if (!aftermathOn) keptTheme.current = musicTheme(game, townRace);
-  const wantedTheme: Theme = game?.phase === 'over' && (held || reportPending) ? 'none' : eliminationShown || (resultSound && !sfx.muted && sfx.volume > 0) ? 'none' : aftermathOn ? keptTheme.current : musicTheme(game, townRace);
+  const wantedTheme: Theme = game?.phase === 'over' && (held || reportPending) ? 'none' : eliminationShown || (resultSound && !sfx.muted && sfx.volume > 0) ? 'none' : aftermathOn ? keptTheme.current : !game && onJourney ? 'journey' : musicTheme(game, townRace);
   useMusicTheme(wantedTheme);
 
   // Full screen on the first click or key press, unless switched off in the menu (never in ?steps= test games).
@@ -815,9 +817,9 @@ export function App() {
     const key = `${game.setup.seed}:${history.current.length}`;
     if (scored.current === key) return;
     scored.current = key;
+    if (!savedToken()) return sendGame(game, history.current);
     setRankingNote('Ranking: zapisywanie wyniku…');
     submitResult(game.setup, history.current, shareGames())
-    if (!savedToken()) return sendGame(game, history.current);
       .then((r) => setRankingNote(r.counted ? (r.won ? `Ranking: wygrana, +${r.points} pkt.${r.campaign ? ` Kampania: ${r.campaign.points} pkt na tablicy sławy.` : ''}` : 'Ranking: przegrana zapisana (0 pkt).') : `Ranking: ${r.reason}`))
       .catch((e: Error) => setRankingNote(`Ranking: ${e.message}`));
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -965,6 +967,7 @@ export function App() {
           />
         ) : (
         <SetupScreen
+          onJourney={setOnJourney}
           start={menuStart}
           session={Boolean(session)}
           online={session ? { label: '← Menu online', title: 'Wróć do menu gry online' } : { label: 'Zaloguj się, żeby grać ze znajomymi', title: 'Gra online i ranking wymagają konta' }}

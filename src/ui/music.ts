@@ -1,9 +1,11 @@
 // Background music: a playlist per game situation, with crossfades (docs/muzyka/README.txt).
 //   menu      — Sylvan Waltz (menu version) once, then Sylvan Waltz (map version) looping
 //   adventure — Sylvan Waltz (map) and Maddie's Mirror in turn
-//   battle    — Fantasy Choir 1 and 2 in turn; guardian — Fantasy Choir 3 and Determined Pursuit
+//   journey   — Medieval: Exploration: the map of a campaign and of the Tournament, and their screens in the menu
+//   battle    — Fantasy Choir 1 and 2, Crystal Oath and Gambit in turn; guardian — Fantasy Choir 3 and Determined Pursuit
+//   boss      — Epic Boss Battle: a boss of the map, the Boss of the goal and the last stage of the Tournament
 //   ritual    — Defeat (loop version);
-//   victory   — A Legend Will Rise, once, on the end screen whoever won.
+//   victory   — A Legend Will Rise, once, on the end screen; defeat — Medieval: Defeat, once, when the people at this screen lost
 // Distinct tracks hand over with a crossfade a few seconds before the end; a lone track loops
 // natively (its file is cut for that). Going from the menu to the map keeps the Sylvan Waltz
 // playing instead of restarting it. Battles and guardian fights continue the rotation, so the
@@ -15,7 +17,7 @@ import type { FactionId } from '../engine/data';
 import { asset } from './common';
 
 /** `faction:<id>`: the theme of a faction's land; it plays instead of the map music in the faction's settlement and while the hero stands on its land. */
-export type Theme = 'menu' | 'adventure' | 'battle' | 'guardian' | 'ritual' | 'victory' | 'none' | `faction:${FactionId}`;
+export type Theme = 'menu' | 'adventure' | 'journey' | 'battle' | 'guardian' | 'boss' | 'ritual' | 'victory' | 'defeat' | 'none' | `faction:${FactionId}` | `town:${FactionId}`;
 
 interface Playlist {
   /** Played once before the loop. */
@@ -29,13 +31,16 @@ interface Playlist {
 }
 
 const M = (f: string) => `music/${f}.mp3`;
-const PLAYLISTS: Record<Exclude<Theme, 'none' | `faction:${FactionId}`>, Playlist> = {
+const PLAYLISTS: Record<Exclude<Theme, 'none' | `faction:${FactionId}` | `town:${FactionId}`>, Playlist> = {
   menu: { intro: M('menu-sylvan-waltz'), loop: [M('map-sylvan-waltz')] },
   adventure: { loop: [M('map-sylvan-waltz'), M('map-maddies-mirror')] },
-  battle: { loop: [M('battle-fantasy-choir-1'), M('battle-fantasy-choir-2')] },
+  journey: { loop: [M('journey-medieval-exploration')] },
+  battle: { loop: [M('battle-fantasy-choir-1'), M('battle-crystal-oath'), M('battle-fantasy-choir-2'), M('battle-gambit')] },
   guardian: { loop: [M('guardian-fantasy-choir-3'), M('guardian-determined-pursuit')] },
+  boss: { loop: [M('boss-epic-battle')] },
   ritual: { loop: [M('ritual-defeat-loop')] },
   victory: { loop: [M('dawn-victory-a-legend-will-rise')], once: true },
+  defeat: { loop: [M('defeat-medieval')], once: true },
 };
 
 /**
@@ -43,7 +48,6 @@ const PLAYLISTS: Record<Exclude<Theme, 'none' | `faction:${FactionId}`>, Playlis
  * entry here: backlog "G4 for a faction" includes them.
  */
 export const FACTION_MUSIC: Partial<Record<FactionId, string[]>> = {
-  // The Dawn Covenant has no entry: the map music is its music.
   undead: [M('undead-graveyard'), M('undead-kokopelli')],
   frost: [M('frost-snow-ashes'), M('frost-rising-moon')],
   sands: [M('sands-eternal-sands'), M('sands-ma-kali')],
@@ -55,11 +59,15 @@ export const FACTION_MUSIC: Partial<Record<FactionId, string[]>> = {
   clans: [M('clans-anvil-hall'), M('clans-hammer-march')],
   free: [M('free-campfire-lute'), M('free-enchanted-festival')],
 };
+/** The Dawn Covenant's land has the map music (it is its own); only its settlement has a track. */
+export const TOWN_MUSIC: Partial<Record<FactionId, string[]>> = { dawn: [M('dawn-old-tower-inn')] };
 /** The theme of a faction's land, or null when the faction has no music of its own. */
 export const factionTheme = (race: FactionId): Theme | null => (FACTION_MUSIC[race]?.length ? `faction:${race}` : null);
+/** The theme of a faction's settlement window: its land's, or the settlement's own. */
+export const townTheme = (race: FactionId): Theme => (TOWN_MUSIC[race] ? `town:${race}` : (factionTheme(race) ?? 'adventure'));
 /** Factions whose land music always starts with its first track. */
 const FROM_START: ReadonlySet<FactionId> = new Set<FactionId>(['swarm']);
-const playlistOf = (theme: Exclude<Theme, 'none'>): Playlist => (theme.startsWith('faction:') ? { loop: FACTION_MUSIC[theme.slice(8) as FactionId] ?? [], fromStart: FROM_START.has(theme.slice(8) as FactionId) } : PLAYLISTS[theme as keyof typeof PLAYLISTS]);
+const playlistOf = (theme: Exclude<Theme, 'none'>): Playlist => (theme.startsWith('town:') ? { loop: TOWN_MUSIC[theme.slice(5) as FactionId] ?? [] } : theme.startsWith('faction:') ? { loop: FACTION_MUSIC[theme.slice(8) as FactionId] ?? [], fromStart: FROM_START.has(theme.slice(8) as FactionId) } : PLAYLISTS[theme as keyof typeof PLAYLISTS]);
 
 /** The file a theme starts with (for preloading it before it is needed). */
 export function firstTrack(theme: Exclude<Theme, 'none'>): string {
@@ -73,6 +81,8 @@ const CROSSFADE_MS = 3000;
 const GAIN: Record<string, number> = {
   // The battle and guardian tracks brought to the level of the quietest of them (about -14 LUFS, measured 24.12.2026), so the rotation does not jump.
   'music/battle-fantasy-choir-2.mp3': 0.71,
+  'music/battle-crystal-oath.mp3': 0.92,
+  'music/battle-gambit.mp3': 0.85,
   'music/guardian-fantasy-choir-3.mp3': 0.76,
   'music/guardian-determined-pursuit.mp3': 0.87,
   'music/dawn-victory-a-legend-will-rise.mp3': 0.56,

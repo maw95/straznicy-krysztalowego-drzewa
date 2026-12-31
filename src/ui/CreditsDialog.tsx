@@ -30,6 +30,10 @@ export const MUSIC: Track[] = [
   { title: 'Mystery Forest', author: 'Alexandr Zhelanov', where: 'ziemia i osada: Rój Puszczy', licence: 'CC BY 3.0', url: 'https://opengameart.org/content/mystery-forest' },
   { title: 'Dark Forest Theme', author: 'josepharaoh99', where: 'ziemia i osada: Rój Puszczy', licence: 'CC0', url: 'https://opengameart.org/content/dark-forest-theme' },
   { title: 'Enchanted Festival', author: 'Matthew Pablo (www.matthewpablo.com)', where: 'ziemia i osada: Wolna Kompania', licence: 'CC BY 3.0', url: 'https://opengameart.org/content/enchanted-festival' },
+  { title: 'Boss Battle Music', author: 'Juhani Junkala (SubspaceAudio)', where: 'walki z bossami', licence: 'CC0', url: 'https://opengameart.org/content/boss-battle-music' },
+  { title: 'Medieval: The Old Tower Inn', author: 'RandomMind', where: 'osada Przymierza Świtu', licence: 'CC0', url: 'https://opengameart.org/content/medieval-the-old-tower-inn' },
+  { title: 'Medieval: Exploration', author: 'RandomMind', where: 'kampanie i Turniej', licence: 'CC0', url: 'https://opengameart.org/content/medieval-exploration' },
+  { title: 'Medieval: Defeat Theme', author: 'RandomMind', where: 'przegrana', licence: 'CC0', url: 'https://opengameart.org/content/medieval-defeat-theme' },
 ];
 
 export function CreditsDialog() {
@@ -61,7 +65,7 @@ export function CreditsDialog() {
         <section data-credits="ai">
           <h3 className="credits-h">Grafika, animacje i dźwięki</h3>
           <p>
-            Obrazy jednostek, animacje, ikony, znaczniki, kursory, efekty dźwiękowe i muzyka Dzikiego Stada, Bractwa Przypływu, Żelaznego Klanu i utwór Campfire Lute Wolnej Kompanii zostały wygenerowane z użyciem narzędzi sztucznej inteligencji (platforma Scenario: GPT Image 2.5, P-Video 2, ElevenLabs Sound Effects i Music),
+            Obrazy jednostek, animacje, ikony, znaczniki, kursory, efekty dźwiękowe, dwa utwory bitewne i muzyka Dzikiego Stada, Bractwa Przypływu, Żelaznego Klanu i utwór Campfire Lute Wolnej Kompanii zostały wygenerowane z użyciem narzędzi sztucznej inteligencji (platforma Scenario: GPT Image 2.5, P-Video 2, ElevenLabs Sound Effects i Music),
             pod kierunkiem autora i z ręczną obróbką. Pełny wykaz plików wraz z narzędziem, modelem i opisem użytym do wygenerowania każdego z nich jest w pliku <code>assets.json</code> w repozytorium gry.
           </p>
         </section>

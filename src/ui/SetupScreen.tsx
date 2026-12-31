@@ -10,7 +10,7 @@ import { saveMap, type StoredMap } from './playerMapStore';
 import { basesOf, PLAYER_MAP_ID } from '../engine/customMaps';
 import { sizeOfMap, trialSides, withPlayerMap, type PlayerMap } from '../engine/playerMaps';
 import { createGame } from '../engine/game';
-import { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { FACTION_HEROES, FACTION_NAMES, heroPool, MAP_SIZE_ORDER, MAX_PVP_PLAYERS, SECRET_HEROES, UNITS, type FactionId, type MapSize } from '../engine/data';
 import { FACTION_PACKS } from '../engine/factions';
 import { COMMANDERS } from '../engine/realm';
@@ -62,7 +62,7 @@ const TIER_NAMES: Record<TableConfig['tier'], string> = { adventure: 'Przygoda',
 /** What the last table was, in a few words. */
 const againLabel = (t: TableConfig): string => (t.mode === 'arena' ? 'Arena' : `${t.level === 'zero' ? 'Spacer' : TIER_NAMES[t.tier]} · ${OBJECTIVES[t.objective].name}`);
 
-export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosave, onRules, onTesters, onStats, onIntro, onChangelog, onCredits, onNovel, onChronicle, chronicleNews = 0, start }: { /** The page the menu opens on (the list of trainings, after one of them); missing = the first page. */ start?: 'training'; session: boolean; online: { label: string; title: string }; onOnline: (intent: 'new' | 'load', table?: { mode: Mode; digital: boolean }) => void; onStart: (s: SetupOptions) => void; onLoad: (s: SaveFile) => void; autosave: SaveFile | null; onRules: () => void; onTesters: () => void; onStats: () => void; onIntro: () => void; onChangelog: () => void; onCredits: () => void; onNovel: () => void; onChronicle: () => void; /** Chronicle entries opened and not read yet. */ chronicleNews?: number }) {
+export function SetupScreen({ onJourney, session, online, onOnline, onStart, onLoad, autosave, onRules, onTesters, onStats, onIntro, onChangelog, onCredits, onNovel, onChronicle, chronicleNews = 0, start }: { /** The page the menu opens on (the list of trainings, after one of them); missing = the first page. */ start?: 'training'; /** The page of the campaigns or of the Tournament came up or went away (its music). */ onJourney?: (on: boolean) => void; session: boolean; online: { label: string; title: string }; onOnline: (intent: 'new' | 'load', table?: { mode: Mode; digital: boolean }) => void; onStart: (s: SetupOptions) => void; onLoad: (s: SaveFile) => void; autosave: SaveFile | null; onRules: () => void; onTesters: () => void; onStats: () => void; onIntro: () => void; onChangelog: () => void; onCredits: () => void; onNovel: () => void; onChronicle: () => void; /** Chronicle entries opened and not read yet. */ chronicleNews?: number }) {
   const cover = useCoverArt();
   // Both read and replay saved games: once per visit to the menu, not on every hover and keystroke.
   const stats = useMemo(journalStats, []);
@@ -91,6 +91,11 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
   const [seed] = useState(() => Math.floor(Math.random() * 1e6));
   const [sharing, setSharing] = useState(shareGames);
   const [step, setStepNow] = useState<Step>(start ?? 'home');
+  const journey = step === 'campaign' || step === 'expedition';
+  useEffect(() => {
+    onJourney?.(journey);
+    return () => onJourney?.(false);
+  }, [journey, onJourney]);
   // A new page starts at its title, also when the last one was scrolled down to its "Dalej" (phones).
   useLayoutEffect(() => {
     if (!screenRef.current) return;
@@ -484,14 +489,14 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
                 <button className="app-version" data-board-open title="Wierna planszówka: zasady bez zmian, malowana arena i figurki 3D" onClick={() => { setIntent('new'); setDigitalState(false); setLastTable(null); setStep('mode'); }}>
                   Wersja planszowa
                 </button>
+                <button className="app-version" data-share-games aria-pressed={sharing} title="Skończone gry trafiają do twórcy bez nazw graczy: służą do wyrównywania sił i uczenia komputera. Kliknij, żeby to zmienić." onClick={() => { setShareGames(!sharing); setSharing(!sharing); }}>
+                  {sharing ? 'Wysyłanie gier: włączone' : 'Wysyłanie gier: wyłączone'}
+                </button>
               </div>
               <div className="stats-box" aria-label="Twoje partie">
                 <div className="stats-title">Twoje partie</div>
                 <div className="stats-grid">
                   <span>Rozegrane</span>
-                <button className="app-version" data-share-games aria-pressed={sharing} title="Skończone gry trafiają do twórcy bez nazw graczy: służą do wyrównywania sił i uczenia komputera. Kliknij, żeby to zmienić." onClick={() => { setShareGames(!sharing); setSharing(!sharing); }}>
-                  {sharing ? 'Wysyłanie gier: włączone' : 'Wysyłanie gier: wyłączone'}
-                </button>
                   <b>{stats.finished}</b>
                   <span>Kooperacja</span>
                   <b>

@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Nowa muzyka: dwa utwory bitewne, osobny utwór walk z bossami, muzyka osady Przymierza, wędrówki w kampaniach i Turnieju oraz przegranej.
 - Skończone gry bez konta też trafiają na serwer, bez nazw graczy: pomagają wyrównywać siły i uczyć komputer. Informacja jest na ekranie startowym, a wyłącznik na dole menu i w Opcjach.
 - Przycisk „Wprowadzenie” w menu ma swój medalion.
 - Mantykora Zmierzchu przysiada, staje dęba i uderza łapą z pazurami. Szronowy Paź stoi pewnie, naciąga cięciwę i strzela, a Salamandra Popiołu nie ma już fioletowych smug przy pysku.

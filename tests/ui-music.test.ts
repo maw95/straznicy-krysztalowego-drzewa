@@ -22,4 +22,22 @@ describe('musicTheme', () => {
     const s = createGame(setup({ mode: 'pvp', seats: pvpSeats('goldDragon', 'werewolfLord') }));
     expect(musicTheme(s)).toBe('adventure');
   });
+
+  it('a boss, a campaign and a lost game have music of their own', () => {
+    const s = createGame(setup({ mode: 'pvp', seats: pvpSeats('goldDragon', 'werewolfLord').map((x, i) => ({ ...x, controller: i ? 'bot' as const : 'human' as const })) }));
+    s.phase = 'battle';
+    const fight = (defId: string) => ({ kind: 'neutral', stage: 'fight', mapHex: '0,0', units: { a: { defId } } }) as unknown as NonNullable<typeof s.battle>;
+    s.battle = fight('hydra');
+    expect(musicTheme(s)).toBe('guardian');
+    s.battle = fight('kraken');
+    expect(musicTheme(s)).toBe('boss');
+    s.phase = 'adventure';
+    s.setup.campaign = { id: 'x', scenario: 0 } as unknown as typeof s.setup.campaign;
+    expect(musicTheme(s)).toBe('journey');
+    s.phase = 'over';
+    s.winner = 'horde';
+    expect(musicTheme(s)).toBe('defeat');
+    s.winner = 'dawn';
+    expect(musicTheme(s)).toBe('victory');
+  });
 });

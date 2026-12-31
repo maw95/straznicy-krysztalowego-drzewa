@@ -7,7 +7,7 @@ import { StatText } from './markers';
 import { LanguageSwitch } from './LanguageSwitch';
 import { QuietTitles } from './QuietTitles';
 import { useEffect, useState } from 'react';
-import { ITEMS, raceOfHero, UNITS, type FactionId, type ItemKind } from '../engine/data';
+import { ENCOUNTER_MOTIFS, ITEMS, raceOfHero, UNITS, type FactionId, type ItemKind } from '../engine/data';
 import { activeHero, ritualFormed } from '../engine/game';
 import { raceOf } from '../engine/teams';
 import { GROWTH, levelOf, skillRank, type SkillId } from '../engine/growth';
@@ -17,7 +17,8 @@ import { CardFor, hoverCard } from './hover';
 import { DetailsLayer } from './details';
 import { FullscreenButton } from './fullscreen';
 import { SkillCard, XpBar, XpIcon } from './growthUi';
-import { factionTheme, music, type Theme } from './music';
+import { factionTheme, music, townTheme, type Theme } from './music';
+import { STAGES } from '../engine/expedition';
 import { RulesDialog } from './RulesDialog';
 import { TreasureCard } from './TreasureCard';
 import { TreasureReveal } from './CardBack';
@@ -26,22 +27,35 @@ import { FightPill } from './fightBadges';
 import type { FightLevel } from '../engine/difficulty';
 import { viewWidth } from './uiScale';
 
+const BOSS_UNITS: ReadonlySet<string> = new Set(Object.values(ENCOUNTER_MOTIFS).map((m) => m.boss));
+/** A boss is on the arena: one of the map's groups, the Boss of the goal, or the last opponent of the Tournament. */
+function bossFight(game: GameState): boolean {
+  const b = game.battle;
+  if (game.setup.expedition) return game.setup.expedition.stage === STAGES - 1;
+  return b?.kind === 'neutral' && ((game.boss !== undefined && game.boss.at === b.mapHex) || Object.values(b.units).some((u) => BOSS_UNITS.has(u.defId)));
+}
+const peopleLost = (game: GameState): boolean => {
+  const people = game.setup.seats.filter((s) => s.controller === 'human');
+  return game.winner !== null && people.length > 0 && !people.some((s) => s.faction === game.winner);
+};
+
 /**
- * The music for what is on screen: menu, map, battle, a guardian fight or the ritual (the victory music at the end of the game, whoever won). On the map a faction with music of its
+ * The music for what is on screen: menu, map, battle, a guardian fight or the ritual (at the end of the game the victory music, or the defeat's when every person at the table lost). On the map a faction with music of its
  * own plays it in its settlement (`settlementRace`, while the settlement window is open) and while the active hero stands on a tile of its land.
  */
 export function musicTheme(game: GameState | null, settlementRace: FactionId | null = null): Theme {
   if (!game) return 'menu';
-  if (game.phase === 'over') return 'victory';
-  if (game.setup.mode === 'arena') return game.phase === 'battle' ? 'battle' : 'none';
-  if (game.phase === 'battle' && (game.battle?.stage === 'fight' || game.battle?.stage === 'deploy')) return game.battle.kind === 'neutral' ? 'guardian' : 'battle';
+  if (game.phase === 'over') return peopleLost(game) ? 'defeat' : 'victory';
+  if (game.setup.mode === 'arena') return game.phase === 'battle' ? (bossFight(game) ? 'boss' : 'battle') : game.setup.expedition ? 'journey' : 'none';
+  if (game.phase === 'battle' && (game.battle?.stage === 'fight' || game.battle?.stage === 'deploy')) return bossFight(game) ? 'boss' : game.battle.kind === 'neutral' ? 'guardian' : 'battle';
   // The counter only drops at the end of the round, so the ritual music also needs the ritual to still stand (the dragon beaten in the middle of the round silenced it).
   if (game.ritual > 0 && ritualFormed(game)) return 'ritual';
-  if (settlementRace) return factionTheme(settlementRace) ?? 'adventure';
+  if (settlementRace) return townTheme(settlementRace);
   const hero = activeHero(game);
   const land = hero && game.tiles[hero.pos]?.side;
-  return (land && factionTheme(raceOf(game, land))) || 'adventure';
+  return (land && factionTheme(raceOf(game, land))) || (game.setup.campaign ? 'journey' : 'adventure');
 }
+
 
 /** What every screen has: the music and full-screen buttons, an error note, the rules and the card/details layers. */
 export function AppChrome({ error, onDismissError, showRules, onCloseRules, showLang = false }: { error: string | null; onDismissError: () => void; showRules: boolean; onCloseRules: () => void; showLang?: boolean }) {

@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Nowa muzyka: dwa utwory bitewne, osobny utwór walk z bossami, muzyka osady Przymierza, wędrówki w kampaniach i Turnieju oraz przegranej.": "New music: two battle tracks, a track of its own for fights with bosses, music for the Dawn Covenant's settlement, for the journey in campaigns and the Tournament, and for a defeat.",
   "Skończone gry bez konta też trafiają na serwer, bez nazw graczy: pomagają wyrównywać siły i uczyć komputer. Informacja jest na ekranie startowym, a wyłącznik na dole menu i w Opcjach.": "Finished games without an account go to the server too, without the players' names: they help to balance the game and to teach the computer. The start screen says so, and the switch is at the bottom of the menu and in Options.",
   "Przycisk „Wprowadzenie” w menu ma swój medalion.": "The \"Introduction\" button in the menu has its medallion.",
   "Mantykora Zmierzchu przysiada, staje dęba i uderza łapą z pazurami. Szronowy Paź stoi pewnie, naciąga cięciwę i strzela, a Salamandra Popiołu nie ma już fioletowych smug przy pysku.": "The Dusk Manticore crouches, rears up and strikes with its claws. The Frost Page stands firm, draws the bowstring and shoots, and the Ash Salamander has no more violet streaks at its mouth.",

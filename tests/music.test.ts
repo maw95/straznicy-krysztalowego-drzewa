@@ -63,16 +63,16 @@ describe('music playlists', () => {
     expect(playing()).toEqual(['map-sylvan-waltz.mp3']);
   });
 
-  it('battles and guardian fights alternate their two tracks, also from one fight to the next', async () => {
+  it('battles and guardian fights go through their tracks, also from one fight to the next', async () => {
     const { music } = await import('../src/ui/music');
     music.unlock();
     music.play('battle');
     expect(playing()).toEqual(['battle-fantasy-choir-1.mp3']);
     latest().nearEnd();
-    expect(playing()).toEqual(['battle-fantasy-choir-2.mp3']);
+    expect(playing()).toEqual(['battle-crystal-oath.mp3']);
     music.play('adventure');
     music.play('battle');
-    expect(playing().at(-1)).toBe('battle-fantasy-choir-1.mp3');
+    expect(playing().at(-1)).toBe('battle-fantasy-choir-2.mp3');
 
     music.play('guardian');
     expect(playing()).toEqual(['guardian-fantasy-choir-3.mp3']);

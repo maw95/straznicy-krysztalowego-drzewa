@@ -39,13 +39,13 @@ describe('faction music: the theme of a faction plays in its town and while the 
     const g = game();
     expect(musicTheme(g, 'herds')).toBe('faction:herds');
     expect(musicTheme(g, 'horde')).toBe('faction:horde');
-    expect(musicTheme(g, 'dawn')).toBe('adventure');
+    expect(musicTheme(g, 'dawn')).toBe('town:dawn');
   });
 
   it('battles and the ritual keep their own music', () => {
     const g = game();
     g.phase = 'battle';
-    g.battle = { stage: 'fight', kind: 'neutral' } as GameState['battle'];
+    g.battle = { stage: 'fight', kind: 'neutral', units: {} } as unknown as GameState['battle'];
     expect(musicTheme(g, 'herds')).toBe('guardian');
   });
 });
