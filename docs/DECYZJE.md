@@ -177,3 +177,12 @@ Pełna lista w `BACKLOG.md`.
 - **Harpia:** postać na arenie dopasowana do portretu, nie odwrotnie.
 - **Stojące jednostki się ruszają** (oddech, skrzydła); w Opcjach wyłącznik.
 - **Strzelec** wybiera atak albo ruch: to zasada, nie błąd. Kret, pająk i ewentualny cios strzelca po ruchu: propozycje w formularzu (`bal-kret`, `bal-pajak`, `zas-strzelec-wrecz`), silnik bez zmian do końca gier z planu.
+
+## Podjęte (31.12.2026, formularz po południu i 13 zgłoszeń z gry)
+
+- **„Twoje partie”:** paski zwycięstw z ikonami trybów, pierścień z procentem, punkty z rangą; bez liczby rozegranych gier. Progi rang: 0, 75, 200, 400, 700, 1100, 1700 (`src/ui/rank.tsx`).
+- **Harpia** przyjęta. **Stojące jednostki** przyjęte w pilotażu. **Animacje generujemy tylko w nocy**, chyba że autor powie inaczej (31.12 kazał ruszyć od razu po formularzu).
+- **Muzyka:** osada Przymierza A z lokalnego modelu; drugi boss ze Scenario (lokalny wychodził zbyt prosty).
+- **Kret:** podkop na 7 pól, cios po wynurzeniu, 3 Ataku, 5 Życia. **Premia za stanie** (`standShot`) od drugiej aktywacji bez ruchu, także u Gundara, Łuczniczki Karawany i Świetlikowej Łuczniczki (zmierzone: bohaterowie słabną o 0,02–0,05, nadal są w górnej części swoich frakcji).
+- **Strzelec może podejść i uderzyć wręcz** w jednej aktywacji (zmienia wcześniejsze „atak albo ruch”). Kara 1/2 lub 1/3 tylko wtedy, gdyby strzelcy byli za mocni: pomiar mówi, że nie są (−0,003), więc cios jest pełny.
+- Te zasady i mapa bez odciętych pól są na gałęzi `zasady-po-grach`; do głównej trafią, gdy autor to potwierdzi (`zas-kiedy`).

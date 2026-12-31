@@ -4,199 +4,103 @@
       "title": "Menu główne",
       "items": [
         {
-          "id": "ui-twoje-partie",
-          "title": "„Twoje partie”: który układ?",
-          "text": "Tryby są już poprawione: Potyczka, Arena i Turniej, bez zgłoszonych błędów. Liczby na zrzutach są przykładowe (wygrane : przegrane). W każdej propozycji przycisk „Dokładne dane” znika, a szczegóły otwiera kliknięcie w całe okienko. Polecam A: używa tych samych medalionów co wybór trybu i od razu widać, o czym jest okienko. D jest najskromniejsza: jeden pasek nad linkami, najwięcej miejsca na tło.",
+          "id": "ui-rangi",
+          "title": "„Twoje partie” i rangi za punkty",
+          "text": "Paski z ikonami trybów, pierścień z procentem wygranych i duże punkty z godłem. Progi: Brąz od 0, Srebro 75, Złoto 200, Platyna 400, Szmaragd 700, Diament 1100, Kryształowe Drzewo 1700. Jedna wygrana daje od 1 do 40 punktów, więc Srebro przychodzi po kilku grach, a ostatnia ranga to długi cel. Liczby na obrazkach są przykładowe.",
           "media": [
             {
               "kind": "img",
-              "src": "/.tmp/przeglad/media/partie/desktop_dzis.png",
-              "label": "Dziś (poprawione tryby)"
+              "src": "/.tmp/przeglad/media/rangi-komputer.jpg",
+              "label": "Komputer"
             },
             {
               "kind": "img",
-              "src": "/.tmp/przeglad/media/partie/desktop_a.png",
-              "label": "A. Trzy medaliony"
+              "src": "/.tmp/przeglad/media/rangi-progi.jpg",
+              "label": "Trzy rangi i wszystkie godła z „Dokładnych danych”"
             },
             {
               "kind": "img",
-              "src": "/.tmp/przeglad/media/partie/poziomo_a.png",
-              "label": "A. Trzy medaliony (telefon)"
-            },
-            {
-              "kind": "img",
-              "src": "/.tmp/przeglad/media/partie/desktop_b.png",
-              "label": "B. Paski wygranych"
-            },
-            {
-              "kind": "img",
-              "src": "/.tmp/przeglad/media/partie/poziomo_b.png",
-              "label": "B. Paski wygranych (telefon)"
-            },
-            {
-              "kind": "img",
-              "src": "/.tmp/przeglad/media/partie/desktop_c.png",
-              "label": "C. Pierścień z procentem"
-            },
-            {
-              "kind": "img",
-              "src": "/.tmp/przeglad/media/partie/poziomo_c.png",
-              "label": "C. Pierścień z procentem (telefon)"
-            },
-            {
-              "kind": "img",
-              "src": "/.tmp/przeglad/media/partie/desktop_d.png",
-              "label": "D. Jeden pasek"
-            },
-            {
-              "kind": "img",
-              "src": "/.tmp/przeglad/media/partie/poziomo_d.png",
-              "label": "D. Jeden pasek (telefon)"
+              "src": "/.tmp/przeglad/media/rangi-telefon.jpg",
+              "label": "Telefon"
             }
           ],
           "options": [
-            "A. Trzy medaliony",
-            "B. Paski wygranych",
-            "C. Pierścień z procentem",
-            "D. Jeden pasek",
-            "Zostaje obecny",
+            "Jest dobrze",
+            "Wygląd dobry, zmień progi (napisz jak)",
             "Są uwagi (opisz niżej)"
           ]
         }
       ]
     },
     {
-      "title": "Animacje",
+      "title": "Osady",
       "items": [
         {
-          "id": "an9-harpia",
-          "title": "Harpia jak na portrecie",
-          "text": "Od lewej: portret, dawna postać, nowa. Skrzydła zamiast rąk, żadnej skórzanej zbroi, rozwiane włosy, ptasie nogi. Nowe są też wszystkie ruchy: wzbicie, lot, kopnięcie szponem, trafienie i śmierć. Jest już w grze.",
+          "id": "ui-koszary",
+          "title": "Rozbudowane koszary i mury",
+          "text": "Ucięte linie wokół koszar zniknęły u wszystkich dziesięciu frakcji. Przy okazji zeszły brązowe plamy i skrawki trawy nad murami.",
           "media": [
             {
               "kind": "img",
-              "src": "/.tmp/przeglad/media/harpia/porownanie.png",
-              "label": "Portret, było, jest"
-            },
-            {
-              "kind": "video",
-              "src": "/.tmp/przeglad/media/harpia/nowa.mp4",
-              "label": "Ruchy na arenie"
+              "src": "/.tmp/przeglad/media/osady-koszary.jpg",
+              "label": "Wszystkie osady z rozbudowanymi koszarami"
             }
           ],
           "options": [
             "Jest dobrze",
             "Są uwagi (opisz niżej)"
           ]
-        },
+        }
+      ]
+    },
+    {
+      "title": "Muzyka",
+      "items": [
         {
-          "id": "an9-stojace",
-          "title": "Stojące jednostki się ruszają",
-          "text": "Pierwszych sześć postaci: Raróg macha skrzydłami, Mosiężny Pająk unosi się na nogach, Błędny Ognik płonie, ludzie i krasnoludy oddychają. Reszta (ponad 200) liczy się w nocy na Twojej karcie. Ruch można wyłączyć w Opcjach („Stojące postacie się ruszają”). W bitwie gra trzyma 60 klatek na sekundę.",
+          "id": "muz6-boss",
+          "title": "Drugi utwór do walk z bossami (Scenario, 60 CU)",
+          "text": "Już jest w grze i gra na zmianę z pierwszym. Kolejna próba kosztowałaby następne 60 CU.",
           "media": [
             {
-              "kind": "video",
-              "src": "/.tmp/przeglad/media/harpia/stojace.mp4",
-              "label": "Sześć postaci na arenie"
+              "kind": "audio",
+              "src": "/.tmp/przeglad/media/muzyka/boss-dragon-cathedral.mp3",
+              "label": "Nowy"
+            },
+            {
+              "kind": "audio",
+              "src": "/.tmp/przeglad/media/muzyka/boss-epic-battle.mp3",
+              "label": "Dotychczasowy"
             }
           ],
           "options": [
-            "Jest dobrze",
-            "Ruch ma być mniejszy",
-            "Ruch ma być większy",
-            "Są uwagi (opisz niżej)"
+            "Zostaje",
+            "Usuń, wystarczy dotychczasowy",
+            "Spróbuj jeszcze raz (60 CU, opisz, czego brakuje)"
           ]
         }
       ]
     },
     {
-      "title": "Muzyka (lokalna, po poprawkach)",
+      "title": "Zasady",
       "items": [
         {
-          "id": "muz5-boss",
-          "title": "Boss: drugi utwór, nowe próby",
-          "text": "Skąd brała się różnica: gdy gra wiele instrumentów naraz, lokalny model rozmywa ich wysokie tony, a najbardziej słychać to w chórach. Dlatego nowe wersje są bez chóru, z mniejszą liczbą instrumentów i najpierw rozplanowane, dopiero potem zagrane. Z 11 prób wybrałem dwie bez przerw w środku i z najostrzejszym początkiem dźwięków. Nie potrafię ocenić ze słuchu, więc decyduje Twoje ucho.",
-          "media": [
-            {
-              "kind": "audio",
-              "src": "/.tmp/przeglad/media/muzyka/boss_4.mp3",
-              "label": "A"
-            },
-            {
-              "kind": "audio",
-              "src": "/.tmp/przeglad/media/muzyka/boss_5.mp3",
-              "label": "B"
-            }
-          ],
+          "id": "zas-kiedy",
+          "title": "Kiedy włączyć nowe zasady?",
+          "text": "Gotowe i sprawdzone, ale odłożone na bok, bo po ich włączeniu Twoja rozpoczęta gra mogłaby się nie wczytać. Zmiany: strzelec może podejść i uderzyć wręcz za pełny Atak; kret (5 Życia, 3 Ataku, podkop na 7 pól i cios po wynurzeniu); premia za stanie od drugiej aktywacji bez ruchu (Mosiężny Pająk, Gundar, Łuczniczka Karawany, Świetlikowa Łuczniczka); żadna skrzynia nie jest już odcięta górami. Strzelcy nie wyszli za mocni: ich wkład w walkę zmienił się o −0,003, czyli wcale, więc cios wręcz zostaje bez kary.",
           "options": [
-            "Biorę A",
-            "Biorę B",
-            "Obie do gry",
-            "Żaden: zrób w Scenario (ok. 60 CU)",
+            "Po moich grach z planu",
+            "Teraz, zacznę nową grę",
             "Są uwagi (opisz niżej)"
           ]
         },
         {
-          "id": "muz5-osada",
-          "title": "Osada Przymierza: drugi utwór, nowe próby",
-          "text": "Te same poprawki co u bossa. W pomiarach czystości osada wypada wyraźnie lepiej niż boss. A ma mocniejsze kontrasty między cichymi a głośnymi częściami, B płynie spokojniej.",
-          "media": [
-            {
-              "kind": "audio",
-              "src": "/.tmp/przeglad/media/muzyka/osada_4.mp3",
-              "label": "A"
-            },
-            {
-              "kind": "audio",
-              "src": "/.tmp/przeglad/media/muzyka/osada_5.mp3",
-              "label": "B"
-            }
-          ],
+          "id": "bal-wartownik",
+          "title": "Opancerzony Niedźwiedź i Wartownik z Brązu",
+          "text": "Masz rację. Wartownik jest jednostką 3 poziomu, a niedźwiedź 2, mimo to niedźwiedź ma więcej Życia (9 do 8), jest szybszy (4 do 3) i ma pancerz. Wkład w drużynie: niedźwiedź −0,006, Wartownik −0,021. Przy A Wartownik wychodzi na +0,015, przy B na −0,001 (dokładność ok. ±0,01). Polecam A, bo wtedy wyższy poziom naprawdę coś daje.",
           "options": [
-            "Biorę A",
-            "Biorę B",
-            "Obie do gry",
-            "Żaden: zrób w Scenario (ok. 60 CU)",
-            "Są uwagi (opisz niżej)"
-          ]
-        }
-      ]
-    },
-    {
-      "title": "Zgłoszenia z gry (31.12)",
-      "items": [
-        {
-          "id": "bal-kret",
-          "title": "Kret z Brązu: po co go brać?",
-          "text": "Masz rację, jest najsłabszy wśród pomocników 1 poziomu Klanu. Podkop sięga 4 pól, czyli tyle, ile kret i tak przejdzie na nogach, więc prawie nic nie daje. Wkład w drużynie bohatera (600 bitew na wariant, dokładność ±0,015): Pająk +0,076, Tarczownik −0,064, Kret −0,087. Polecam A: kret staje się nurkiem na strzelców i dorównuje Tarczownikowi (−0,056). B zmienia mniej (−0,080). Ciosy we wszystkich sąsiadów po wynurzeniu wyszły gorzej niż dziś, więc ich nie proponuję. Zmianę wprowadzę po Twoich grach z planu, żeby wyniki były porównywalne.",
-          "media": [],
-          "options": [
-            "A. Podkop na 7 pól, cios po wynurzeniu, 3 Ataku i 5 Życia",
-            "B. Podkop na 7 pól i cios po wynurzeniu, liczby bez zmian",
+            "A. Wartownik: 10 Życia i 4 Ataku",
+            "B. Wartownik: 10 Życia, Atak bez zmian",
             "Zostaje bez zmian",
-            "Są uwagi (opisz niżej)"
-          ]
-        },
-        {
-          "id": "bal-pajak",
-          "title": "Mosiężny Pająk: premia prawie zawsze",
-          "text": "Też się zgadza: strzelec po ruchu nie strzela, więc warunek „nie ruszał się” jest spełniony przy każdym strzale. To po prostu 4 Ataku zamiast 2. Oba warianty zbliżają pająka do reszty: A daje wkład +0,049, B +0,047 (dziś +0,076). Polecam A, bo zdolność zaczyna coś znaczyć: pierwszy strzał po każdej zmianie miejsca jest słabszy. Tę samą zdolność mają Gundar, Łucznik Karawany i Świetlikowa Łuczniczka, więc zmieni się także u nich; ich siłę zmierzę przed wprowadzeniem.",
-          "media": [],
-          "options": [
-            "A. Premia dopiero od drugiej aktywacji bez ruchu",
-            "B. Premia +1 zamiast +2",
-            "Zostaje bez zmian",
-            "Są uwagi (opisz niżej)"
-          ]
-        },
-        {
-          "id": "zas-strzelec-wrecz",
-          "title": "Strzelec obok wroga: czy po ruchu może uderzyć?",
-          "text": "Elf nie zaatakował ogara, bo jest strzelcem, a strzelec wybiera atak albo ruch. Gra pisze to teraz przy aktywacji. Można dopuścić słabszy cios wręcz po podejściu, ale strzelcy staliby się silniejsi i trzeba by od nowa stroić poziomy trudności. Polecam zostawić.",
-          "media": [],
-          "options": [
-            "Zostaje: atak albo ruch",
-            "Strzelec może podejść i uderzyć wręcz za połowę Ataku",
             "Są uwagi (opisz niżej)"
           ]
         }
