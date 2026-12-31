@@ -2,6 +2,7 @@
 
 import { FACTION_NAMES, MAP_SIZE_NAMES } from '../engine/data';
 import { Frame, Ribbon } from './common';
+import { RankEmblem, rankOf, RANKS } from './rank';
 import { STAGES } from '../engine/expedition';
 import { journalBreakdown, journalFactions, levelName, playerRecord, recordedGames } from './journal';
 import { ARENA_POINTS, MAX_POINTS } from '../engine/scoring';
@@ -15,6 +16,7 @@ export function StatsDialog() {
   const total = playerRecord();
   const factions = journalFactions(games);
   const cup = total.tournament;
+  const { step } = rankOf(total.points);
   const cups = cup.won + cup.lost;
 
   return (
@@ -76,6 +78,11 @@ export function StatsDialog() {
             </table>
           </div>
         )}
+        <div className="rank-ladder" data-rank-ladder aria-label="Rangi">
+          {RANKS.map((r, i) => (
+            <div key={r.id} className={i < step ? 'got' : i === step ? 'got now' : ''}><RankEmblem step={i} size={58} /><span>{r.name}</span><small>{`od ${r.from}`}</small></div>
+          ))}
+        </div>
         {factions.length > 0 && (
           <div style={{ overflowX: 'auto' }}>
             <table className="stats-table" aria-label="Według frakcji" data-stats-factions>
@@ -107,7 +114,7 @@ export function StatsDialog() {
             Liczą się tylko dokończone partie z trybów Potyczka, Arena i Turniej, bez kampanii i treningów. Turniej jest wygrany, gdy przejdziesz wszystkie etapy. Wygrane i przegrane to partie przeciwko automatowi albo botom — rywalizacja, w której ludzie grają po obu stronach, liczy się tylko do rozegranych.
           </div>
           <div>
-            <b>Punkty</b> dostaje się za każdą wygraną: im dłuższa mapa i im trudniej było wygrać Twoją stroną (według tysięcy partii rozegranych przez komputer, rozdział 13 instrukcji), tym więcej. Najwięcej, {MAX_POINTS}, daje bardzo długa mapa na poziomie Wyzwanie. Wygrana na Arenie z komputerem daje {ARENA_POINTS.kids} / {ARENA_POINTS.normal} / {ARENA_POINTS.hard} / {ARENA_POINTS.veryHard} / {ARENA_POINTS.hell} pkt (Sielanka / Równy bój / Wyzwanie / Udręka / Piekło), bo to tylko jedna bitwa.
+            <b>Punkty</b> (i ranga, od Brązu po Kryształowe Drzewo) rosną z każdą wygraną: im dłuższa mapa i im trudniej było wygrać Twoją stroną (według tysięcy partii rozegranych przez komputer, rozdział 13 instrukcji), tym więcej. Najwięcej, {MAX_POINTS}, daje bardzo długa mapa na poziomie Wyzwanie. Wygrana na Arenie z komputerem daje {ARENA_POINTS.kids} / {ARENA_POINTS.normal} / {ARENA_POINTS.hard} / {ARENA_POINTS.veryHard} / {ARENA_POINTS.hell} pkt (Sielanka / Równy bój / Wyzwanie / Udręka / Piekło), bo to tylko jedna bitwa.
           </div>
         </div>
       </Frame>

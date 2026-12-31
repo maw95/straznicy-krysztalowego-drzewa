@@ -10,7 +10,7 @@ import { saveMap, type StoredMap } from './playerMapStore';
 import { basesOf, PLAYER_MAP_ID } from '../engine/customMaps';
 import { sizeOfMap, trialSides, withPlayerMap, type PlayerMap } from '../engine/playerMaps';
 import { createGame } from '../engine/game';
-import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { FACTION_HEROES, FACTION_NAMES, heroPool, MAP_SIZE_ORDER, MAX_PVP_PLAYERS, SECRET_HEROES, UNITS, type FactionId, type MapSize } from '../engine/data';
 import { FACTION_PACKS } from '../engine/factions';
 import { COMMANDERS } from '../engine/realm';
@@ -24,6 +24,7 @@ import { setShareGames, shareGames } from './shareGames';
 import { asset, Frame, Ribbon, GameButton } from './common';
 import { describeSave, parseSave, type SaveFile } from './saves';
 import { playerRecord } from './journal';
+import { StatsBox } from './StatsBox';
 import { tutorialEnabled, setTutorialEnabled } from './Tutorial';
 import { autoFullscreen, fullscreenSupported, setAutoFullscreen } from './fullscreen';
 import { withTransition } from './motion';
@@ -493,28 +494,7 @@ export function SetupScreen({ onJourney, session, online, onOnline, onStart, onL
                   {sharing ? 'Wysyłanie gier: włączone' : 'Wysyłanie gier: wyłączone'}
                 </button>
               </div>
-              <div className="stats-box" aria-label="Twoje partie">
-                <div className="stats-title">Twoje partie</div>
-                <div className="stats-grid">
-                  <span>Rozegrane</span>
-                  <b>{stats.finished}</b>
-                  {([['Potyczka', stats.skirmish], ['Arena', stats.arena], ['Turniej', stats.tournament]] as const).map(([name, t]) => (
-                    <Fragment key={name}>
-                      <span>{name}</span>
-                      <b>
-                        <span className="win">{t.won} wygr.</span> · <span className="loss">{t.lost} przegr.</span>
-                      </b>
-                    </Fragment>
-                  ))}
-                  <span>Procent wygranych</span>
-                  <b>{stats.winRate === null ? '—' : `${stats.winRate}%`}</b>
-                  <span>Punkty</span>
-                  <b className="points">{stats.points}</b>
-                </div>
-                <button className="btn plate parch stats-more" onClick={onStats}>
-                  Dokładne dane
-                </button>
-              </div>
+              <StatsBox stats={stats} onStats={onStats} />
             </div>
           </Frame>
         </div>

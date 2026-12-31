@@ -190,10 +190,9 @@ describe('tester journal', () => {
     const doc = container.ownerDocument;
     const box = doc.querySelector('[aria-label="Twoje partie"]')!.textContent;
     // The unfinished game is not part of the record.
-    expect(box).toContain('Rozegrane1');
-    expect(box).toContain('1 wygr. · 0 przegr.');
-    expect(box).toContain('Procent wygranych100%');
-    expect(box).toContain('Punkty9');
+    expect(box).toContain('Potyczka1:0');
+    expect(box).toContain('100%wygranych');
+    expect(box).toContain('9Brąz');
     const btn = (t: string) => button(doc, t)!;
     await act(async () => fireEvent.click(btn('Dla testerów')));
     expect(doc.body.textContent).toContain('Zgłoszone błędy: 1');
