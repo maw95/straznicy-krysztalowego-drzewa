@@ -190,5 +190,5 @@ Pełna lista w `BACKLOG.md`.
 
 - **Nowe zasady i mapa bez odciętych pól włączone od razu** (gałąź `zasady-po-grach` połączona); autor zaczyna nową grę, więc partia z ziarnem 939362 nie jest już wiążąca.
 - **Wartownik z Brązu:** 10 Życia, 4 Ataku.
-- **Rangi:** wyższe i coraz dłuższe progi (0, 150, 450, 1000, 2000, 3800, 7000); ostatnia to „Legenda”, nie „Kryształowe Drzewo”. „Twoje partie” tej samej szerokości co przyciski; bez kryształków i rombów, płaskie paski.
+- **Rangi:** wyższe i coraz dłuższe progi (0, 150, 450, 1000, 2000, 3800, 7000); ostatnia to „Legenda”, nie „Kryształowe Drzewo”. „Twoje partie” tej samej szerokości co przyciski; bez kryształków i rombów, płaskie paski z przegrodą taką jak ich obramowanie. Przyjęte.
 - **Koszary, kopalnia rudy na pustyni, drugi boss:** przyjęte.

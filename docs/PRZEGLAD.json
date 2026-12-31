@@ -1,39 +1,6 @@
 {
   "sections": [
     {
-      "title": "Menu główne",
-      "items": [
-        {
-          "id": "ui-rangi2",
-          "title": "„Twoje partie” po poprawkach",
-          "text": "Pole ma tę samą szerokość i ramkę co przyciski. Paski są płaskie, prawie bez zaokrągleń, w spokojniejszej zieleni i bordo. Zamiast rombów cienka złota kreska, także w pierścieniu. Progi: Srebro 150, Złoto 450, Platyna 1000, Szmaragd 2000, Diament 3800, Legenda 7000 (było 75, 200, 400, 700, 1100, 1700). Każdy krok jest dłuższy od poprzedniego: wygrana daje od 1 do 40 punktów, na średniej mapie ok. 12. Liczby na obrazkach są przykładowe.",
-          "media": [
-            {
-              "kind": "img",
-              "src": "/.tmp/przeglad/media/rangi2-komputer.jpg",
-              "label": "Komputer"
-            },
-            {
-              "kind": "img",
-              "src": "/.tmp/przeglad/media/rangi2-progi.jpg",
-              "label": "Złoto, Legenda i wszystkie progi"
-            },
-            {
-              "kind": "img",
-              "src": "/.tmp/przeglad/media/rangi2-telefon.jpg",
-              "label": "Telefon"
-            }
-          ],
-          "options": [
-            "Jest dobrze",
-            "Inna nazwa ostatniej rangi: Kryształ",
-            "Inna nazwa ostatniej rangi: Strażnik",
-            "Są uwagi (opisz niżej)"
-          ]
-        }
-      ]
-    },
-    {
       "title": "Pozostałe decyzje",
       "items": [
         {
