@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { createGame } from '../src/engine/game';
 import { FACTION_HEROES, type MapSize } from '../src/engine/data';
 import { distance, parseKey } from '../src/engine/hex';
-import { tileCost } from '../src/engine/map';
+import { reachableFrom, tileCost } from '../src/engine/map';
 import { assignSlots } from '../src/engine/teams';
 import { DEFAULT_RULES } from '../src/engine/types';
 
@@ -25,6 +25,17 @@ describe('map generator', () => {
           const neutral = Object.values(s.kingdom!.settlements).filter((x) => x.id.startsWith('set'));
           expect(neutral.length, `${races.length} sides ${size} seed ${seed}`).toBeGreaterThanOrEqual(races.length * 2);
         }
+      }
+    }
+  });
+
+  it('leaves no land closed in by mountains and chasms: every chest and mine can be reached (report of 31.12)', () => {
+    for (const size of ['short', 'medium', 'long', 'veryLong', 'huge'] as const) {
+      for (let seed = 1; seed <= 20; seed++) {
+        const s = game(['dawn', 'horde'], size, seed);
+        const reach = reachableFrom(s.tiles, Object.values(s.tiles).find((t) => t.home)!.key);
+        const cut = Object.values(s.tiles).filter((t) => tileCost(t) !== null && !reach.has(t.key));
+        expect(cut.map((t) => t.key), `${size} seed ${seed}`).toEqual([]);
       }
     }
   });

@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Mapa: żadne pole nie jest już odcięte górami i przepaściami. Skrzynie, kopalnie i inne miejsca zawsze da się odwiedzić (wcześniej zdarzało się to na co dwudziestej piątej mapie).": "Map: no hex is cut off by mountains and chasms any more. Chests, mines and other places can always be visited (it used to happen on one map in twenty-five).",
   "Muzyka: drugi utwór do walk z bossami i drugi utwór w osadzie Przymierza Świtu.": "Music: a second track for boss fights and a second one in the Dawn Covenant's settlement.",
   "Menu, „Twoje partie”: nowy wygląd. Paski zwycięstw i przegranych z ikonami trybów, pierścień z procentem wygranych i rangi za punkty: od Brązu po Kryształowe Drzewo.": "Menu, “Your games”: a new look. Bars of wins and losses with the icons of the modes, a ring with the share of wins, and ranks for points: from Bronze to the Crystal Tree.",
   "Osady: rozbudowane koszary wszystkich frakcji są całe (wcześniej miały uciętą wieżę i zasłaniały kuźnię), a nad murami nie wiszą już skrawki trawy i brązowe plamy.": "Settlements: the upgraded barracks of every faction are whole (they had a cut-off tower and covered the forge), and no scraps of grass or brown stains hang over the walls.",

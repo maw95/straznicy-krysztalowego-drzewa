@@ -532,6 +532,14 @@ export function generateMap(size: MapSize, rng: Rng, treasureCount: number, crys
     if (rest.length < treasureCount) continue;
     const treasureHexes = rest.slice(0, treasureCount);
     for (const k of treasureHexes) setTerrain(tiles[k], land(tiles[k].side).treasure, rng);
+    // No pocket of land closed by mountains and chasms: what stands there later (a chest, a mine) could never be reached. A wall beside it opens.
+    for (const k of Object.keys(tiles)) {
+      if (tileCost(tiles[k]) === null || reach.has(k)) continue;
+      const gate = mapNeighbors(tiles, k).find((n) => tileCost(tiles[n]) === null && tiles[n].terrain !== 'water' && !layout.forced?.[n] && mapNeighbors(tiles, n).some((m) => reach.has(m)));
+      if (!gate) continue;
+      setTerrain(tiles[gate], land(tiles[gate].side).land, rng);
+      for (const x of reachableFrom(tiles, homes.dawn)) reach.add(x);
+    }
     return { rows, tiles, crystals, treasureHexes, tree, homes: byTeam(teams, (t) => homes[t]) };
   }
   throw new Error('Nie udało się wygenerować poprawnej mapy');
