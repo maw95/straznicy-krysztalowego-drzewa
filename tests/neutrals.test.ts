@@ -1,6 +1,6 @@
 // Digital ruleset: the weak units and bosses of the neutral encounters (docs/zasady/ZASADY_CYFROWE.md, "Neutralni").
 import { describe, expect, it } from 'vitest';
-import { arenaCell, attackTargets, battleAttack, battleItem, battleMove, battleTeleport, dealDamage, fromBehind, makeBattleUnit, predictDamage, teleportCells, endActivation } from '../src/engine/battle';
+import { arenaCell, attackTargets, battleAttack, battleItem, battleMove, battleTeleport, dealDamage, fromBehind, makeBattleUnit, predictDamage, teleportCells, endActivation, unitDistance } from '../src/engine/battle';
 import { chooseAction } from '../src/engine/ai';
 import { createGame } from '../src/engine/game';
 import { encounterUnits } from '../src/engine/encounters';
@@ -169,6 +169,24 @@ describe('neutral encounters: abilities', () => {
     const dhp = d.hp;
     battleAttack(s, 'k', false);
     expect(d.hp).toBe(dhp - 1);
+  });
+});
+
+describe('the bot leads a shooter', () => {
+  // A shot needs a still stand, so a jump right beside the enemy only trades places with it: the King hopped round it to his death and never shot.
+  it.each(['neutral', 'horde'] as const)('Król Burzy (%s) jumps far away from an enemy next to him, to a cell he can shoot from', (side) => {
+    for (const i of [0, 1, 2, 3, 4, 5]) {
+      const s = fight([{ id: 'k', defId: 'stormKing', side, cell: here }, { id: 'w', defId: 'werewolfLord', side: 'dawn', cell: near(here, i) }]);
+      s.battle!.units.k.hp = 26;
+      s.battle!.defender = 'dawn';
+      const a = chooseAction(s)!;
+      if (a.type !== 'battleTeleport') {
+        expect(a.type).toBe('battleAttack');
+        continue;
+      }
+      applyActionInPlace(s, a);
+      expect(unitDistance(s.battle!.units.k, s.battle!.units.w)).toBeGreaterThan(2);
+    }
   });
 });
 

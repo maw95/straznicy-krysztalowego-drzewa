@@ -19,6 +19,7 @@ import {
   breathSecondTarget,
   canAttackAfterMove,
   strikesFromBurrow,
+  targetsFrom,
   canHitTwo,
   canUseBattleItem,
   catapultTargets,
@@ -484,6 +485,9 @@ function planActivation(state: GameState, u: BattleUnit): Plan {
       (pollen && abilityOf(u) === 'puffball' && danger(threats, mine) >= u.hp ? exposedMates(mine) : 0)) * AI_TUNING.pollenAlly;
   const groundValue = (mine: readonly HexKey[]): number =>
     (swarm && mine.some((k) => myceliumAt(b, u.side, k)) ? 0.8 : 0) - (enemySpores.some((x) => mine.some((k) => myceliumAt(b, x, k))) ? 0.7 : 0);
+  // A shooter walks up to strike only when it has nobody to shoot at: a shot from the stand is as strong and keeps it out of the melee.
+  let shotHere: boolean | undefined;
+  const shotNow = () => (shotHere ??= attackTargets(state, u, u.pos).length > 0);
   for (const [cell, steps] of options) {
     const moved = act.movedDistance + steps;
     // A large unit standing on `cell` also lies on the cell of its tail.
@@ -495,7 +499,7 @@ function planActivation(state: GameState, u: BattleUnit): Plan {
     // The side's hero weighs the danger of the enemies that can really get to it, and its caution does not fade while it is hurt (HERO_GUARD).
     const risk = isLeader ? (reachDanger(leaderReach!, mine) / Math.max(1, u.hp)) * (u.hp <= u.maxHp * HERO_GUARD.hurt ? 1 : caution) : (danger(threats, mine) / Math.max(1, u.hp)) * caution;
     // A shooter does not shoot after moving: from another cell it only strikes a neighbour (attackTargets), or takes a position (the board edition).
-    const targets = act.attacked || act.moveOnly || (cell !== u.pos && !canAttackAfterMove(state, u)) ? [] : attackTargets(state, u, cell);
+    const targets = act.attacked || act.moveOnly || (cell !== u.pos && !canAttackAfterMove(state, u)) ? [] : ranged && cell !== u.pos && shotNow() ? [] : attackTargets(state, u, cell);
     // Rzut Sztyletem: the Beduin throws from where it stands (before its move), at a target it cannot reach with a blow.
     if (cell === u.pos && !act.attacked && !act.moveOnly) {
       for (const t of throwTargets(state, u, cell)) {
@@ -1301,7 +1305,7 @@ function rulebookTeleport(state: GameState, u: BattleUnit, hereTargets: BattleUn
   const gap = (cell: HexKey) => Math.min(...enemies.map((e) => dist2(cellsOf(e), plannedFootprint(state, u, cell))));
   if (ab === 'stormKing') {
     if (!enemies.some((e) => unitDistance(e, u) === 1)) return null;
-    const good = cells.filter((c) => gap(c) > 1 && attackTargets(state, u, c).length > 0).sort((x, y) => gap(y) - gap(x) || (x < y ? -1 : 1));
+    const good = cells.filter((c) => gap(c) > 1 && targetsFrom(state, u, c).length > 0).sort((x, y) => gap(y) - gap(x) || (x < y ? -1 : 1));
     return good.length ? { type: 'battleTeleport', to: good[0] } : null;
   }
   if (ab === 'burrow') {

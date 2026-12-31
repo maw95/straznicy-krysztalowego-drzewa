@@ -394,8 +394,14 @@ export const unitsAdjacent = (a: BattleUnit, b: BattleUnit) => unitDistance(a, b
 export const headCovered = (state: GameState, u: BattleUnit) =>
   abilityOf(u) === 'tentacles' && abilityActive(state) && livingUnits(state.battle!, u.side).some((x) => x.defId === 'tentacle');
 
-/** Legal attack targets from the unit's current position. */
+/** Legal attack targets from a cell in this activation. A shooter that moved only strikes its neighbours: its shot needs a still stand. */
 export function attackTargets(state: GameState, u: BattleUnit, from: HexKey | null = u.pos): BattleUnit[] {
+  const act = state.battle!.activation;
+  return targetsFrom(state, u, from, from !== u.pos || (act?.unitId === u.id && act.moved));
+}
+
+/** Whom the unit could attack standing on the cell; `walked`: right after a move there. */
+export function targetsFrom(state: GameState, u: BattleUnit, from: HexKey | null, walked = false): BattleUnit[] {
   const b = state.battle!;
   if (!from || u.status.mirage || u.status.riddled) return [];
   // Kraken: the head cannot be hit while a tentacle lives.
@@ -407,9 +413,7 @@ export function attackTargets(state: GameState, u: BattleUnit, from: HexKey | nu
   const only = (list: BattleUnit[]) => (challenger ? list.filter((e) => e.id === challenger.id) : list);
   if (UNITS[u.defId].attackType === 'melee') return only(near);
   if (near.length) return only(near);
-  // A shooter that moved only strikes: its shot needs a still stand.
-  const act = b.activation;
-  if (from !== u.pos || (act?.unitId === u.id && act.moved)) return [];
+  if (walked) return [];
   return only(enemies.filter((e) => cellsOf(e).some((c) => hasLineOfSight(state, from, c))));
 }
 
