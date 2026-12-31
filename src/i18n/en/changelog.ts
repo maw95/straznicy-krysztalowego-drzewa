@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Ramki w menu głównym i przy tworzeniu gry mają zaokrąglone rogi.": "The frames in the main menu and when creating a game have rounded corners.",
   "Mantykora Zmierzchu nie rośnie już podczas ataku.": "The Dusk Manticore no longer grows during its attack.",
   "Oblężenia mają własny marsz.": "Sieges have a march of their own.",
   "Okno z nowościami po aktualizacji: „X” i tytuł są zawsze widoczne, przewija się tylko lista. Na telefonie „X” leży na pergaminie, a pergaminowe okna mieszczą się równo na ekranie.": "The window with the news after an update: the cross and the title are always in sight, only the list scrolls. On a phone the cross lies on the parchment, and the parchment windows fit evenly on the screen.",

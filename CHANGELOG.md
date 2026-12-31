@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Ramki w menu głównym i przy tworzeniu gry mają zaokrąglone rogi.
 - Mantykora Zmierzchu nie rośnie już podczas ataku.
 - Oblężenia mają własny marsz.
 - Okno z nowościami po aktualizacji: „X” i tytuł są zawsze widoczne, przewija się tylko lista. Na telefonie „X” leży na pergaminie, a pergaminowe okna mieszczą się równo na ekranie.
