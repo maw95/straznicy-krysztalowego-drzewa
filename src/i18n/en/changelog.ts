@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Osady: rozbudowane koszary wszystkich frakcji są całe (wcześniej miały uciętą wieżę i zasłaniały kuźnię), a nad murami nie wiszą już skrawki trawy i brązowe plamy.": "Settlements: the upgraded barracks of every faction are whole (they had a cut-off tower and covered the forge), and no scraps of grass or brown stains hang over the walls.",
   "Wybór pomocników przed bitwą mówi, skąd się biorą miejsca w drużynie.": "Choosing supports before a battle tells where the team's places come from.",
   "Karta bohatera: typ i specjalność mają ikony, podpisy i objaśnienia.": "Hero sheet: the type and the speciality have icons, labels and explanations.",
   "Targ i Paserka pokazują, który bohater handluje, i pozwalają go zmienić. Podgląd wymiany to teraz duże symbole surowców.": "The market and the Fence show which hero trades and let you switch. The exchange preview uses big resource symbols.",

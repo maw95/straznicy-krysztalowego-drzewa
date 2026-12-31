@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Osady: rozbudowane koszary wszystkich frakcji są całe (wcześniej miały uciętą wieżę i zasłaniały kuźnię), a nad murami nie wiszą już skrawki trawy i brązowe plamy.
 - Wybór pomocników przed bitwą mówi, skąd się biorą miejsca w drużynie.
 - Karta bohatera: typ i specjalność mają ikony, podpisy i objaśnienia.
 - Targ i Paserka pokazują, który bohater handluje, i pozwalają go zmienić. Podgląd wymiany to teraz duże symbole surowców.

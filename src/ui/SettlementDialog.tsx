@@ -29,7 +29,7 @@ import { sfx } from './sfx';
 import { BarracksScreen, UnitControl } from './BarracksScreen';
 import { DWELLING_LORE } from '../content/dwellingLore';
 import { UnitCard } from './UnitCard';
-import { slotStyle, tallWallStyle, uniqueSlot, type TownSlot } from './townArt';
+import { pointerArea, slotStyle, tallWallStyle, uniqueSlot, type TownSlot } from './townArt';
 import { BuildingTree, COUNCIL, type ExtraNode } from './BuildingTree';
 
 /** Whose picture a building of one faction has (level 6: Kapliczka, Szkółka, Krąg for the Przymierze; Jama, Szabrownia, Legowisko for the Horde). */
@@ -650,7 +650,12 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
   );
   // The town is one painting: each building is its own layer in a fixed slot; a building painted for another land (a conqueror's own) stands there as a picture.
   const layer = (name: string) => `osady/town/${landRace}/${name}.webp`;
-  const placed = (slot: TownSlot, own: string | null, picture: string, level = 1) => ({ className: `settlement-bld${own ? '' : ' loose'}`, style: slotStyle(slot, landRace), img: <img src={asset(own ?? picture)} alt="" className="settlement-pic" style={own && slot === 'walls' ? tallWallStyle(landRace, level) : undefined} /> });
+  const placed = (slot: TownSlot, own: string | null, picture: string, level = 1) => ({ className: `settlement-bld${own ? '' : ' loose'}`, style: { ...slotStyle(slot, landRace), ...(pointerArea(slot) ? { pointerEvents: 'none' as const } : {}) }, img: (
+    <>
+      <img src={asset(own ?? picture)} alt="" className="settlement-pic" style={own && slot === 'walls' ? tallWallStyle(landRace, level) : undefined} />
+      {pointerArea(slot) && <span className="settlement-hit" style={{ clipPath: pointerArea(slot) }} />}
+    </>
+  ) });
   const buildingPlace = (b: BuildingId, level: number) => {
     const owner = UNIQUE_OWNER[b];
     const slot: TownSlot = owner ? uniqueSlot(owner, b) : (b as TownSlot);

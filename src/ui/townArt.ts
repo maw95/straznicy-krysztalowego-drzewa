@@ -34,10 +34,12 @@ export const tallWallStyle = (land: FactionId, level: number) => {
 /** Where a slot lies on the stage, in percent. */
 export const slotStyle = (slot: TownSlot, land?: FactionId) => {
   const [x0, y0, x1, y1] = (land && LAND_SLOTS[land]?.[slot]) || SLOTS[slot];
-  // the forge stands over the barracks' upper right corner: the barracks give that corner up, so a click there reaches the forge
-  const clipPath = slot === 'barracks' ? 'polygon(0 0, 66% 0, 66% 24%, 100% 24%, 100% 100%, 0 100%)' : undefined;
-  return { clipPath, left: `${x0 / 20.48}%`, top: `${y0 / 9.6}%`, width: `${(x1 - x0) / 20.48}%`, height: `${(y1 - y0) / 9.6}%`, zIndex: y1 };
+  return { left: `${x0 / 20.48}%`, top: `${y0 / 9.6}%`, width: `${(x1 - x0) / 20.48}%`, height: `${(y1 - y0) / 9.6}%`, zIndex: y1 };
 };
+
+/** Where a building takes the pointer when that is not its whole slot: the tower of the barracks stands in front of the forge, so the barracks give
+ *  their upper right corner up and a click there reaches the forge (the picture itself stays whole). */
+export const pointerArea = (slot: TownSlot): string | undefined => (slot === 'barracks' ? 'polygon(0 0, 66% 0, 66% 24%, 100% 24%, 100% 100%, 0 100%)' : undefined);
 
 /** The slot of a faction's own building: its three stand in the same three places in every town. */
 export const uniqueSlot = (owner: FactionId, building: string): TownSlot => `unique${FACTION_BUILDINGS[owner].indexOf(building as never) + 1}` as TownSlot;

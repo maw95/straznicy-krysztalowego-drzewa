@@ -5,6 +5,7 @@
 
 /* A building is a piece of the landscape: just its picture, no frame and no caption; hovering lights its silhouette with a golden glow. */
 .settlement-bld { position: absolute; display: block; padding: 0; border: 0; background: none; line-height: 0; cursor: pointer; }
+.settlement-hit { position: absolute; inset: 0; pointer-events: auto; }
 .settlement-pic { display: block; width: 100%; height: 100%; transition: filter 0.15s; }
 /* A painted layer lights up without an outline glow: a glow would trace the patch of ground cut out with the building. */
 .settlement-bld:hover > .settlement-pic, .settlement-bld:focus-visible > .settlement-pic { filter: brightness(1.28) saturate(1.12); }
