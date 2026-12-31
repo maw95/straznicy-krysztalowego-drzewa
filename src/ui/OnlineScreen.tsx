@@ -61,7 +61,7 @@ export function OnlineScreen({ intent, preset, session, onSession, onLocalGame, 
       </h1>
       <div className="menu-links" data-menu-links style={{ position: 'relative' }}>
         <GameButton icon="zasady" small onClick={links.onRules}>Zasady i karty</GameButton>
-        <button className="btn plate parch" style={{ padding: '6px 14px', fontSize: 16 }} onClick={links.onIntro}>Wprowadzenie</button>
+        <GameButton icon="kurtyna" small onClick={links.onIntro}>Wprowadzenie</GameButton>
         <button className="btn plate parch btn-testers" style={{ padding: '6px 14px', fontSize: 16 }} onClick={links.onTesters} title="Uwagi o grze i zgłoszone błędy — prosto do twórcy">Dla testerów</button>
       </div>
       {session ? (

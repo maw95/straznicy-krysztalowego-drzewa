@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Przycisk „Wprowadzenie” w menu ma swój medalion.": "The \"Introduction\" button in the menu has its medallion.",
   "Mantykora Zmierzchu przysiada, staje dęba i uderza łapą z pazurami. Szronowy Paź stoi pewnie, naciąga cięciwę i strzela, a Salamandra Popiołu nie ma już fioletowych smug przy pysku.": "The Dusk Manticore crouches, rears up and strikes with its claws. The Frost Page stands firm, draws the bowstring and shoots, and the Ash Salamander has no more violet streaks at its mouth.",
   "Wyrównane siły frakcji: mocniejsi pomocnicy Roju na Osadzie, Stada na Księstwie i Kompanii na Królestwie. W Punktach kontrolnych na dużych mapach komputer na Udręce i w Piekle ma na start więcej skarbów.": "Factions evened out: stronger supports of the Swarm on Settlement, of the Herd on Principality and of the Company on Kingdom. With Control points on large maps the computer starts with more treasures on Torment and in Hell.",
   "Błędny Ognik po śmierci gaśnie i blednie, bez fioletowej plamy na ziemi.": "The Will-o-the-Wisp goes out and turns pale when it dies, with no purple patch on the ground.",

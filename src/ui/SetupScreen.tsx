@@ -345,7 +345,7 @@ export function SetupScreen({ session, online, onOnline, onStart, onLoad, autosa
   const menuLinks = (
     <div className="menu-links" data-menu-links>
       <GameButton icon="zasady" small onClick={onRules}>Zasady i karty</GameButton>
-      <button className="btn plate parch" style={{ padding: '6px 14px', fontSize: 16 }} onClick={onIntro}>Wprowadzenie</button>
+      <GameButton icon="kurtyna" small onClick={onIntro}>Wprowadzenie</GameButton>
       <GameButton icon="pioro" small onClick={onNovel} data-novel-open>Powieść</GameButton>
       <GameButton icon="dziennik" small onClick={onChronicle} data-chronicle-open title={chronicleNews ? `Nowe wpisy: ${chronicleNews}` : 'Ludy, postacie i miejsca, które już znasz'}>
         <span>Kronika</span>{chronicleNews > 0 && <b className={`chron-count ${chronicleNews > 9 ? 'wide' : ''}`}><span style={{ transform: `translateY(${inkShift(chronicleNews).toFixed(3)}em)` }}>{chronicleNews}</span></b>}
