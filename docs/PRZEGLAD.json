@@ -66,6 +66,85 @@
       ]
     },
     {
+      "title": "Animacje",
+      "items": [
+        {
+          "id": "an9-harpia",
+          "title": "Harpia jak na portrecie",
+          "text": "Od lewej: portret, dawna postać, nowa. Skrzydła zamiast rąk, żadnej skórzanej zbroi, rozwiane włosy, ptasie nogi. Nowe są też wszystkie ruchy: wzbicie, lot, kopnięcie szponem, trafienie i śmierć. Jest już w grze.",
+          "media": [
+            {
+              "kind": "img",
+              "src": "/.tmp/przeglad/media/harpia/porownanie.png",
+              "label": "Portret, było, jest"
+            },
+            {
+              "kind": "video",
+              "src": "/.tmp/przeglad/media/harpia/nowa.mp4",
+              "label": "Ruchy na arenie"
+            }
+          ],
+          "options": [
+            "Jest dobrze",
+            "Są uwagi (opisz niżej)"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Muzyka (lokalna, po poprawkach)",
+      "items": [
+        {
+          "id": "muz5-boss",
+          "title": "Boss: drugi utwór, nowe próby",
+          "text": "Skąd brała się różnica: gdy gra wiele instrumentów naraz, lokalny model rozmywa ich wysokie tony, a najbardziej słychać to w chórach. Dlatego nowe wersje są bez chóru, z mniejszą liczbą instrumentów i najpierw rozplanowane, dopiero potem zagrane. Z 11 prób wybrałem dwie bez przerw w środku i z najostrzejszym początkiem dźwięków. Nie potrafię ocenić ze słuchu, więc decyduje Twoje ucho.",
+          "media": [
+            {
+              "kind": "audio",
+              "src": "/.tmp/przeglad/media/muzyka/boss_4.mp3",
+              "label": "A"
+            },
+            {
+              "kind": "audio",
+              "src": "/.tmp/przeglad/media/muzyka/boss_5.mp3",
+              "label": "B"
+            }
+          ],
+          "options": [
+            "Biorę A",
+            "Biorę B",
+            "Obie do gry",
+            "Żaden: zrób w Scenario (ok. 60 CU)",
+            "Są uwagi (opisz niżej)"
+          ]
+        },
+        {
+          "id": "muz5-osada",
+          "title": "Osada Przymierza: drugi utwór, nowe próby",
+          "text": "Te same poprawki co u bossa. W pomiarach czystości osada wypada wyraźnie lepiej niż boss. A ma mocniejsze kontrasty między cichymi a głośnymi częściami, B płynie spokojniej.",
+          "media": [
+            {
+              "kind": "audio",
+              "src": "/.tmp/przeglad/media/muzyka/osada_4.mp3",
+              "label": "A"
+            },
+            {
+              "kind": "audio",
+              "src": "/.tmp/przeglad/media/muzyka/osada_5.mp3",
+              "label": "B"
+            }
+          ],
+          "options": [
+            "Biorę A",
+            "Biorę B",
+            "Obie do gry",
+            "Żaden: zrób w Scenario (ok. 60 CU)",
+            "Są uwagi (opisz niżej)"
+          ]
+        }
+      ]
+    },
+    {
       "title": "Zgłoszenia z gry (31.12)",
       "items": [
         {

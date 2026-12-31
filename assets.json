@@ -2109,23 +2109,16 @@
         "public/assets/jednostki/harpia/martwy.webp",
         "public/assets/jednostki/harpia/smierc.webp",
         "public/assets/jednostki/harpia/stoi.webp",
-        "public/assets/jednostki/harpia/trafienie.webp"
+        "public/assets/jednostki/harpia/trafienie.webp",
+        "public/assets/jednostki/harpia/wzbicie.webp"
       ],
       "typ": "figurka 2D z animacjami (stoi, martwy, ruch, atak, trafienie, śmierć)",
-      "model": "GPT Image 2.5 Flare 1024 px (stoi high, martwy medium, z ilustracją karty i obrazem stojącym jako odniesieniem) + P-Video 2 720p (chód/lot 3 s, atak 3 s, trafienie 2 s, śmierć 3 s: stoi → martwy), bez dźwięku",
-      "scenario_assets": {
-        "stoi": "asset_U7DC6xTWuBQG7HawbdKEUjPc",
-        "martwy": "asset_cozsF4bai8UWm5RrueQk5po2",
-        "lot": "asset_WJmtF6dYdPpdo3kYBG4tYVur",
-        "atak": "asset_wzzXmfXK87gg1pV5r3RFBAkk",
-        "trafienie": "asset_JfHaRKbGWHNDhCMiSrF7zJxZ",
-        "smierc": "asset_E17LjQzgqP3buur6Ywp2zrhw"
-      },
-      "opis": "Potok jak w docs/grafika/POTOK_ANIMACJI.md: niebieskie tło #0000FF, wycięcie chromakey, pack_unit.py (512 px) i shrink_unit.py. Obrazy źródłowe: docs/grafika/jednostki/harpia",
-      "narzedzie": "Scenario (plan płatny)",
-      "data": "2026-11-11",
+      "model": "FLUX.2 klein 4B z własną LoRA portrety (postać na wzór ilustracji karty) + Wan 2.2 I2V 14B z LoRA lightx2v (klipy), na komputerze autora",
+      "opis": "Postać dopasowana do portretu na karcie (zgłoszenie autora 31.12.2026): skrzydła zamiast rąk, bez zbroi. Prompty: „The same harpy… wings instead of arms, no hands, yellow bird legs with black talons… gleamroot style”. scripts/animacje/grafiki.py i lokalne.py; dawna wersja jest w historii gita.",
+      "narzedzie": "ComfyUI 0.50 lokalnie, Pillow",
+      "data": "2026-12-31",
       "ai": true,
-      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+      "licencja": "FLUX.2 klein 4B i Wan 2.2: Apache 2.0"
     },
     {
       "id": "jednostki/szczypiec",
