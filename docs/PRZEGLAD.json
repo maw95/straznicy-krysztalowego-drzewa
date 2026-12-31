@@ -4,119 +4,30 @@
       "title": "Menu główne",
       "items": [
         {
-          "id": "ui-rangi",
-          "title": "„Twoje partie” i rangi za punkty",
-          "text": "Paski z ikonami trybów, pierścień z procentem wygranych i duże punkty z godłem. Progi: Brąz od 0, Srebro 75, Złoto 200, Platyna 400, Szmaragd 700, Diament 1100, Kryształowe Drzewo 1700. Jedna wygrana daje od 1 do 40 punktów, więc Srebro przychodzi po kilku grach, a ostatnia ranga to długi cel. Liczby na obrazkach są przykładowe.",
+          "id": "ui-rangi2",
+          "title": "„Twoje partie” po poprawkach",
+          "text": "Pole ma tę samą szerokość i ramkę co przyciski. Paski są płaskie, prawie bez zaokrągleń, w spokojniejszej zieleni i bordo. Zamiast rombów cienka złota kreska, także w pierścieniu. Progi: Srebro 150, Złoto 450, Platyna 1000, Szmaragd 2000, Diament 3800, Legenda 7000 (było 75, 200, 400, 700, 1100, 1700). Każdy krok jest dłuższy od poprzedniego: wygrana daje od 1 do 40 punktów, na średniej mapie ok. 12. Liczby na obrazkach są przykładowe.",
           "media": [
             {
               "kind": "img",
-              "src": "/.tmp/przeglad/media/rangi-komputer.jpg",
+              "src": "/.tmp/przeglad/media/rangi2-komputer.jpg",
               "label": "Komputer"
             },
             {
               "kind": "img",
-              "src": "/.tmp/przeglad/media/rangi-progi.jpg",
-              "label": "Trzy rangi i wszystkie godła z „Dokładnych danych”"
+              "src": "/.tmp/przeglad/media/rangi2-progi.jpg",
+              "label": "Złoto, Legenda i wszystkie progi"
             },
             {
               "kind": "img",
-              "src": "/.tmp/przeglad/media/rangi-telefon.jpg",
+              "src": "/.tmp/przeglad/media/rangi2-telefon.jpg",
               "label": "Telefon"
             }
           ],
           "options": [
             "Jest dobrze",
-            "Wygląd dobry, zmień progi (napisz jak)",
-            "Są uwagi (opisz niżej)"
-          ]
-        }
-      ]
-    },
-    {
-      "title": "Osady i mapa",
-      "items": [
-        {
-          "id": "ui-koszary",
-          "title": "Rozbudowane koszary i mury",
-          "text": "Ucięte linie wokół koszar zniknęły u wszystkich dziesięciu frakcji. Przy okazji zeszły brązowe plamy i skrawki trawy nad murami.",
-          "media": [
-            {
-              "kind": "img",
-              "src": "/.tmp/przeglad/media/osady-koszary.jpg",
-              "label": "Wszystkie osady z rozbudowanymi koszarami"
-            }
-          ],
-          "options": [
-            "Jest dobrze",
-            "Są uwagi (opisz niżej)"
-          ]
-        },
-        {
-          "id": "graf-kopalnia",
-          "title": "Kopalnia rudy na pustyni",
-          "text": "Nowy obraz jest pierwszy z lewej, już w grze. Obok dla porównania kopalnia cegły, źródło Pyłu, tartak i młyn.",
-          "media": [
-            {
-              "kind": "img",
-              "src": "/.tmp/przeglad/media/kopalnia-pustynia.png",
-              "label": "Obiekty na pustyni"
-            }
-          ],
-          "options": [
-            "Jest dobrze",
-            "Są uwagi (opisz niżej)"
-          ]
-        }
-      ]
-    },
-    {
-      "title": "Muzyka",
-      "items": [
-        {
-          "id": "muz6-boss",
-          "title": "Drugi utwór do walk z bossami (Scenario, 60 CU)",
-          "text": "Już jest w grze i gra na zmianę z pierwszym. Kolejna próba kosztowałaby następne 60 CU.",
-          "media": [
-            {
-              "kind": "audio",
-              "src": "/.tmp/przeglad/media/muzyka/boss-dragon-cathedral.mp3",
-              "label": "Nowy"
-            },
-            {
-              "kind": "audio",
-              "src": "/.tmp/przeglad/media/muzyka/boss-epic-battle.mp3",
-              "label": "Dotychczasowy"
-            }
-          ],
-          "options": [
-            "Zostaje",
-            "Usuń, wystarczy dotychczasowy",
-            "Spróbuj jeszcze raz (60 CU, opisz, czego brakuje)"
-          ]
-        }
-      ]
-    },
-    {
-      "title": "Zasady",
-      "items": [
-        {
-          "id": "zas-kiedy",
-          "title": "Kiedy włączyć nowe zasady?",
-          "text": "Gotowe i sprawdzone, ale odłożone na bok, bo po ich włączeniu Twoja rozpoczęta gra mogłaby się nie wczytać. Zmiany: strzelec może podejść i uderzyć wręcz za pełny Atak; kret (5 Życia, 3 Ataku, podkop na 7 pól i cios po wynurzeniu); premia za stanie od drugiej aktywacji bez ruchu (Mosiężny Pająk, Gundar, Łuczniczka Karawany, Świetlikowa Łuczniczka); żadna skrzynia nie jest już odcięta górami. Strzelcy nie wyszli za mocni: ich wkład w walkę zmienił się o −0,003, czyli wcale, więc cios wręcz zostaje bez kary.",
-          "options": [
-            "Po moich grach z planu",
-            "Teraz, zacznę nową grę",
-            "Są uwagi (opisz niżej)"
-          ]
-        },
-        {
-          "id": "bal-wartownik",
-          "title": "Opancerzony Niedźwiedź i Wartownik z Brązu",
-          "text": "Masz rację. Wartownik jest jednostką 3 poziomu, a niedźwiedź 2, mimo to niedźwiedź ma więcej Życia (9 do 8), jest szybszy (4 do 3) i ma pancerz. Wkład w drużynie: niedźwiedź −0,006, Wartownik −0,021. Przy A Wartownik wychodzi na +0,015, przy B na −0,001 (dokładność ok. ±0,01). Polecam A, bo wtedy wyższy poziom naprawdę coś daje.",
-          "options": [
-            "A. Wartownik: 10 Życia i 4 Ataku",
-            "B. Wartownik: 10 Życia, Atak bez zmian",
-            "Zostaje bez zmian",
+            "Inna nazwa ostatniej rangi: Kryształ",
+            "Inna nazwa ostatniej rangi: Strażnik",
             "Są uwagi (opisz niżej)"
           ]
         }

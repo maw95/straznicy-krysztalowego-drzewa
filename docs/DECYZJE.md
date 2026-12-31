@@ -185,4 +185,10 @@ Pełna lista w `BACKLOG.md`.
 - **Muzyka:** osada Przymierza A z lokalnego modelu; drugi boss ze Scenario (lokalny wychodził zbyt prosty).
 - **Kret:** podkop na 7 pól, cios po wynurzeniu, 3 Ataku, 5 Życia. **Premia za stanie** (`standShot`) od drugiej aktywacji bez ruchu, także u Gundara, Łuczniczki Karawany i Świetlikowej Łuczniczki (zmierzone: bohaterowie słabną o 0,02–0,05, nadal są w górnej części swoich frakcji).
 - **Strzelec może podejść i uderzyć wręcz** w jednej aktywacji (zmienia wcześniejsze „atak albo ruch”). Kara 1/2 lub 1/3 tylko wtedy, gdyby strzelcy byli za mocni: pomiar mówi, że nie są (−0,003), więc cios jest pełny. Bot podchodzi do wroga tylko wtedy, gdy ze swojego miejsca nie ma do kogo strzelić; Król Burzy przed wrogiem odskakuje daleko i strzela.
-- Te zasady i mapa bez odciętych pól są na gałęzi `zasady-po-grach`; do głównej trafią, gdy autor to potwierdzi (`zas-kiedy`).
+
+## Podjęte (31.12.2026, wieczorny formularz)
+
+- **Nowe zasady i mapa bez odciętych pól włączone od razu** (gałąź `zasady-po-grach` połączona); autor zaczyna nową grę, więc partia z ziarnem 939362 nie jest już wiążąca.
+- **Wartownik z Brązu:** 10 Życia, 4 Ataku.
+- **Rangi:** wyższe i coraz dłuższe progi (0, 150, 450, 1000, 2000, 3800, 7000); ostatnia to „Legenda”, nie „Kryształowe Drzewo”. „Twoje partie” tej samej szerokości co przyciski; bez kryształków i rombów, płaskie paski.
+- **Koszary, kopalnia rudy na pustyni, drugi boss:** przyjęte.
