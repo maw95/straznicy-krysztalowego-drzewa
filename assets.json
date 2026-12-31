@@ -17374,7 +17374,7 @@
       "zrodlo": "lokalnie (ComfyUI)",
       "narzedzie": "scripts/animacje/lokalne.py",
       "model": "Wan 2.2 I2V A14B + FLUX.2 klein 4B (pozy)",
-      "prompt": "opisy ruchu w .tmp/lokalne-wideo/{courtPage_a6,duskManticore_a8}/opis.json, zasady w docs/grafika/POTOK_ANIMACJI.md",
+      "prompt": "opisy ruchu w .tmp/lokalne-wideo/{courtPage_a6,duskManticore_a7}/opis.json, zasady w docs/grafika/POTOK_ANIMACJI.md",
       "data": "2026-12-31",
       "ai": true,
       "licencja": "Wan 2.2: Apache 2.0; FLUX.2 klein 4B: Apache 2.0"
