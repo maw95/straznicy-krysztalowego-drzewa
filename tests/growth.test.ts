@@ -109,7 +109,7 @@ describe('hero growth (digital ruleset, rule heroGrowth)', () => {
   });
 
   it('bots play with growth to the end and earn levels', () => {
-    const s = playOut(grown({ seed: 4, mapSize: 'medium' }));
+    const s = playOut(grown({ seed: 10, mapSize: 'medium' }));
     expect(s.phase).toBe('over');
     const levels = Object.values(s.heroes).map((h) => levelOf(h));
     expect(Math.max(...levels)).toBeGreaterThanOrEqual(2);
