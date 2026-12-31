@@ -21,7 +21,7 @@ export const SLOT_NAMES: Record<Slot, string> = { helmet: 'He≈Çm', weapon: 'Bro≈
 
 /** The painted icon of an artifact (public/assets/ikony/artefakty); the rim tells the rarity: iron common, silver and sapphire rare, gold and purple legendary. */
 export function ArtifactMedal({ art, size = 40 }: { art: ArtifactDef; size?: number }) {
-  return <img className={`gear-medal r${art.rarity}`} src={asset(`ikony/artefakty/${artifactIconId(art)}.webp`)} alt="" width={size} height={size} style={{ flex: 'none', display: 'block' }} />;
+  return <img className={`gear-medal r${art.rarity}`} src={asset(`ikony/artefakty/${artifactIconId(art)}.webp`)} alt="" draggable={false} width={size} height={size} style={{ flex: 'none', display: 'block' }} />;
 }
 
 /** The window an artifact opens under the right mouse button (or a long touch): name, slot, rarity, set and the full text. No hooks: the details layer renders it outside the contexts. */

@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Artefakty można przeciągać między plecakiem a ekwipunkiem bohatera, myszą albo palcem.": "Artifacts can be dragged between the backpack and the hero's gear, with the mouse or a finger.",
   "W bitwie przy strzelcu widać podpowiedź, że w jednej aktywacji może się ruszyć albo zaatakować, ale nie jedno i drugie.": "In a battle a shooter's hint says that in one activation it can move or attack, but not both.",
   "Poprawka: opisy pancerza i run podają prawdziwe liczby (Runa Kamienia daje pancerz 3, a nie 1).": "Fix: the texts of armour and runes give the true numbers (the Stone Rune gives armour 3, not 1).",
   "Pancerz ma własny symbol (tarcza) w opisach i przy jednostkach w bitwie, gdzie widać jego aktualną wartość.": "Armour has its own symbol (a shield) in the texts and beside the units in a battle, where its present value is shown.",

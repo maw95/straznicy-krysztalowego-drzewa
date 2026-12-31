@@ -1,7 +1,8 @@
 // The windows of a hero: the hero's sheet (the figure between its gear slots, the numbers it fights with, the skills as medallions, the milestones of the special
 // ability) and the smaller window of the gear and the backpack.
 
-import { useContext, useState } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { abilityTextFor, raceOfHero, scaleText, UNITS } from '../engine/data';
 import { unitAttackBase, unitSpeed } from '../engine/battle';
 import { heroBattleUnit } from '../engine/game';
@@ -19,6 +20,52 @@ import { RuleText, StatIcon, StatText } from './markers';
 import { hasSprites, SPRITES } from './sprites';
 import { DigitalContext, useScales } from './statScale';
 
+/**
+ * Dragging an artifact between the backpack and the hero, with the mouse or a finger: from the backpack anywhere onto the hero it is put on (its slot is known), from
+ * a slot onto the backpack it is taken off. A press that does not move stays a click.
+ */
+function useGearDrag(hero: HeroState, act?: (a: Action) => void) {
+  const [held, setHeld] = useState<{ id: string; from: 'worn' | 'pack'; x: number; y: number } | null>(null);
+  const stop = useRef<(() => void) | null>(null);
+  useEffect(() => () => stop.current?.(), []);
+  const onPointerDown = act && ((e: React.PointerEvent) => {
+    const item = (e.target as Element).closest<HTMLElement>('[data-gear], [data-pack-item]');
+    if (!item || e.button !== 0) return;
+    const from = item.dataset.packItem ? 'pack' : 'worn';
+    const id = (item.dataset.packItem ?? item.dataset.gear)!;
+    const start = { x: e.clientX, y: e.clientY };
+    const panel = item.closest('[data-gear-panel]');
+    let moving = false;
+    const move = (ev: PointerEvent) => {
+      if (ev.pointerId !== e.pointerId || (!moving && Math.hypot(ev.clientX - start.x, ev.clientY - start.y) < 7)) return;
+      moving = true;
+      setHeld({ id, from, x: ev.clientX, y: ev.clientY });
+    };
+    const end = (ev: PointerEvent) => {
+      if (ev.pointerId !== e.pointerId) return;
+      stop.current?.();
+      if (!moving || ev.type === 'pointercancel') return;
+      const drop = document.elementFromPoint(ev.clientX, ev.clientY)?.closest<HTMLElement>('[data-drop]');
+      if (!drop || !panel?.contains(drop) || drop.dataset.drop === from) return;
+      act(from === 'pack' ? { type: 'equipArtifact', artifactId: id } : { type: 'unequipArtifact', slot: ARTIFACT_BY_ID[id].slot });
+    };
+    stop.current?.();
+    stop.current = () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', end);
+      window.removeEventListener('pointercancel', end);
+      stop.current = null;
+      setHeld(null);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', end);
+    window.addEventListener('pointercancel', end);
+  });
+  const art = held && [...gearOf(hero), ...packOf(hero)].find((a) => a.id === held.id);
+  const ghost = art && createPortal(<span className="gear-ghost" data-gear-ghost style={{ left: held.x, top: held.y }}><ArtifactMedal art={art} size={58} /></span>, document.body);
+  return { from: held?.from, onPointerDown, ghost };
+}
+
 /** The gear on a figure-like layout, the backpack, and the buttons for the clicked artifact (put on, take off, hand to an ally). Buttons only with `onAction` (the hero's own turn). */
 export function GearPanel({ hero, state, onAction, figure = false }: { hero: HeroState; state?: GameState; onAction?: (a: Action) => void; /** The hero stands between its slots (the hero's sheet). */ figure?: boolean }) {
   const scale = useScales();
@@ -31,10 +78,12 @@ export function GearPanel({ hero, state, onAction, figure = false }: { hero: Her
     onAction?.(a);
     setPicked(null);
   };
+  const drag = useGearDrag(hero, onAction ? act : undefined);
   return (
-    <div className="hero-sheet-col" style={{ alignItems: 'center' }}>
+    <div className={`hero-sheet-col ${drag.from ? `dragging-${drag.from}` : ''}`} data-gear-panel onPointerDown={drag.onPointerDown} style={{ alignItems: 'center' }}>
+      {drag.ghost}
       {!figure && <div className="lbl" style={{ color: '#6B4A22' }}>Wyposażenie</div>}
-      <div className={`hero-sheet-doll ${figure ? 'hero-figure' : ''}`} style={figure ? { backgroundImage: `url(${asset(`arena/cyfrowa/${raceOfHero(hero.id)}.webp`)})` } : undefined}>
+      <div data-drop="worn" className={`hero-sheet-doll ${figure ? 'hero-figure' : ''}`} style={figure ? { backgroundImage: `url(${asset(`arena/cyfrowa/${raceOfHero(hero.id)}.webp`)})` } : undefined}>
         {figure && hasSprites(hero.id) && <img className="hero-figure-body" src={asset(`${SPRITES[hero.id].dir}/stoi.webp`)} alt={UNITS[hero.id].name} {...hoverCard(hero.id)} />}
         <GearDoll hero={hero} flank={figure} size={figure ? 62 : 68} picked={pickedId} onPick={onAction ? (a) => setPicked(pickedId === a.id ? null : a.id) : undefined} />
       </div>
@@ -44,7 +93,7 @@ export function GearPanel({ hero, state, onAction, figure = false }: { hero: Her
         </div>
       ))}
       <div className="lbl" style={{ color: '#6B4A22' }}>Plecak ({pack.length})</div>
-      <div className="pack-row" data-pack>
+      <div className="pack-row" data-pack data-drop="pack">
         {(pack.length ? pack : [undefined]).map((a, i) =>
           a ? (
             <span key={i} className={`gear-slot ${pickedId === a.id ? 'picked' : ''} ${onAction ? 'pickable' : ''}`} title={artTitle(a, scale)} data-pack-item={a.id} {...details(() => artifactDetails(a, scale), { pin: true })} onClick={onAction ? () => setPicked(pickedId === a.id ? null : a.id) : undefined}>
@@ -70,7 +119,7 @@ export function GearPanel({ hero, state, onAction, figure = false }: { hero: Her
         </div>
       ) : (
         <div style={{ fontSize: 14, color: '#6B4A22', maxWidth: 250, textAlign: 'center', lineHeight: 1.3 }}>
-          Po jednym artefakcie na miejsce; rzadszy sam zastępuje pospolitszy, reszta trafia do plecaka.{onAction ? ' Kliknij artefakt, żeby go założyć, zdjąć albo przekazać sojusznikowi obok.' : ''}
+          Po jednym artefakcie na miejsce; rzadszy sam zastępuje pospolitszy, reszta trafia do plecaka.{onAction ? ' Przeciągnij artefakt między plecakiem a bohaterem albo kliknij go: założysz go, zdejmiesz lub przekażesz sojusznikowi obok.' : ''}
         </div>
       )}
     </div>

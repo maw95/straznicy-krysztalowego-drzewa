@@ -961,7 +961,7 @@ register({
   "Przekaż:": "Pass:",
   "Przekazać artefakt można sojusznikowi na sąsiednim polu.": "An artifact can be passed to an ally on an adjacent hex.",
   "Po jednym artefakcie na miejsce; rzadszy sam zastępuje pospolitszy, reszta trafia do plecaka.": "One artifact per slot; a rarer one replaces a more common one by itself, the rest go to the backpack.",
-  "Kliknij artefakt, żeby go założyć, zdjąć albo przekazać sojusznikowi obok.": "Click an artifact to put it on, take it off or pass it to an ally next to you.",
+  "Przeciągnij artefakt między plecakiem a bohaterem albo kliknij go: założysz go, zdejmiesz lub przekażesz sojusznikowi obok.": "Drag an artifact between the backpack and the hero, or click it: you can put it on, take it off or pass it to an ally next to you.",
   "Zdolność": "Ability",
   "Od początku": "From the start",
   "Wymagany poziom: {0}": "Required level: {0}",
