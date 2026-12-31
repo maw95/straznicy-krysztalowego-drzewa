@@ -432,13 +432,6 @@ export function BattleView({ state: liveState, canAct: canActNow, onAction: send
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [onAction]);
 
-  /** The reach of the unit under the cursor while Ctrl is held: the cells it can walk to, and the ones it can
-   *  hit (melee: from any of those; shooters: only from where they stand, see unitReach). */
-  const reachOf = ctrlHeld && hover ? livingUnits(b).find((u) => cellsOf(u).includes(hover)) ?? null : null;
-  const reach = useMemo(() => (reachOf?.pos ? unitReach(state, reachOf) : null), [reachOf, state]);
-  /** What the two colours mean for this unit: a shooter that walks does not shoot, so its red cells are counted from where it stands. */
-  const reachNote = !reach ? null : reach.from === 'walk' ? 'Niebieskie pola: dokąd dojdzie. Czerwone: w co uderzy po dojściu.' : reach.from === 'stand' ? 'Czerwone pola: w co trafi, strzelając z miejsca. Niebieska linia: dokąd dojdzie zamiast strzału.' : 'Wróg stoi tuż obok, więc strzelec atakuje tylko sąsiednie pola (czerwone).';
-
   /** Predicted result of attacking `t` now (shown on hover). */
   function attackPreview(t: BattleUnit, moved = act?.movedDistance ?? 0, leaped = Boolean(act?.leaped)): { text: string; lethal: boolean; parts?: string } {
     if (!active) return { text: '', lethal: false };
@@ -457,6 +450,15 @@ export function BattleView({ state: liveState, canAct: canActNow, onAction: send
   // ---------------------------------------------------------------- deployment
   const deploy = useDeployment(b, canAct, anim.walk, b.stage === 'deploy' && canAct && b.needsDeploy[0] && !b.rearrange ? trapSlots(state, b.needsDeploy[0]) : 0, state);
   const { deploySide, picked, setPicked, posOf, placeAt } = deploy;
+
+  /** The reach of the unit under the cursor while Ctrl is held: the cells it can walk to, and the ones it can
+   *  hit (melee: from any of those; shooters: only from where they stand, see unitReach). While units
+   *  are being set up it is counted from where the player has just put them. */
+  const setUp = useMemo(() => (ctrlHeld ? deploy.setUp(state) : state), [ctrlHeld, deploy.placing, deploySide, state]); // eslint-disable-line react-hooks/exhaustive-deps
+  const reachOf = ctrlHeld && hover ? livingUnits(setUp.battle!).find((u) => cellsOf(u).includes(hover)) ?? null : null;
+  const reach = useMemo(() => (reachOf?.pos ? unitReach(setUp, reachOf) : null), [reachOf, setUp]);
+  /** What the two colours mean for this unit: a shooter that walks does not shoot, so its red cells are counted from where it stands. */
+  const reachNote = !reach ? null : reach.from === 'walk' ? 'Niebieskie pola: dokąd dojdzie. Czerwone: w co uderzy po dojściu.' : reach.from === 'stand' ? 'Czerwone pola: w co trafi, strzelając z miejsca. Niebieska linia: dokąd dojdzie zamiast strzału.' : 'Wróg stoi tuż obok, więc strzelec atakuje tylko sąsiednie pola (czerwone).';
 
   function clickUnit(u: BattleUnit): void {
     if (deploySide) {

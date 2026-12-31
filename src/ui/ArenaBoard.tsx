@@ -528,7 +528,7 @@ export function ArenaBoard(p: Props) {
                 data-unit={u.id}
                 onClick={(e) => p.onUnit(behind(e, u))}
                 {...details(() => <UnitDetails u={u} />, { pin: true })}
-                onMouseEnter={() => setHover(u.pos)}
+                onMouseEnter={() => setHover(deploy.deploySide ? deploy.posOf(u) : u.pos)}
                 onPointerMove={(e) => {
                   if (e.pointerType === 'touch') return;
                   // Over the hex of a target hidden behind this box: the cursor and the aim belong to that target.

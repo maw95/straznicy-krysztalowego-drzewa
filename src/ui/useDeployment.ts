@@ -74,6 +74,19 @@ export function useDeployment(b: BattleState, canAct: boolean, walk: Record<stri
   /** The own unit shown on a cell while deploying (a large unit on either of its hexes). */
   const unitOnCell = (k: HexKey): string | undefined => Object.keys(placing).find((id) => coverOf(placing, id).includes(k));
 
+  /** The game as it would be with the units where they are being put now (the state itself keeps the old places until the setup is confirmed). */
+  function setUp(s: GameState): GameState {
+    if (!deploySide || !s.battle) return s;
+    const units = { ...s.battle.units };
+    for (const id of Object.keys(placing)) {
+      const [cell, head] = coverOf(placing, id);
+      if (!units[id] || !cell) continue;
+      // A large unit's deploy cell is its tail.
+      units[id] = head ? { ...units[id], pos: head, tail: cell } : { ...units[id], pos: cell };
+    }
+    return { ...s, battle: { ...s.battle, units } };
+  }
+
   function placeAt(k: HexKey) {
     if (!picked || !deployable.has(k)) return;
     // A large unit lies on two hexes of the start columns: a click on the inner column puts its head there and its tail one column back.
@@ -107,5 +120,5 @@ export function useDeployment(b: BattleState, canAct: boolean, walk: Record<stri
     setMirageChoice((c) => (c.includes(id) ? c.filter((x) => x !== id) : [...c, id].slice(-mirageSlotsNow)));
   }
 
-  return { mirageSlots: mirageSlotsNow, mirageChoice, mirageMode, setMirageMode, mirageAt, mirageChanged: mirageChoice.slice().sort().join() !== mirageNow.slice().sort().join(), deploySide, placing, picked, setPicked, deployable, posOf, placeAt, unitOnCell, slots, traps, trapMode, setTrapMode, trapCells, trapAt };
+  return { mirageSlots: mirageSlotsNow, mirageChoice, mirageMode, setMirageMode, mirageAt, mirageChanged: mirageChoice.slice().sort().join() !== mirageNow.slice().sort().join(), deploySide, placing, picked, setPicked, deployable, posOf, setUp, placeAt, unitOnCell, slots, traps, trapMode, setTrapMode, trapCells, trapAt };
 }

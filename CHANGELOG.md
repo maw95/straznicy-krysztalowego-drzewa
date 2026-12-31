@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Przy rozstawianiu jednostek zasięg pod klawiszem Ctrl liczy się z miejsca, na którym jednostka właśnie stoi.
 - Dźwięk ataku Mosiężnego Pająka nie spóźnia się już względem strzału.
 - Stojące jednostki zaczynają się ruszać: oddychają, a wiszące w powietrzu machają skrzydłami. Na razie sześć postaci, reszta w drodze. Ruch można wyłączyć w Opcjach.
 - Harpia na arenie wygląda jak na swoim portrecie: skrzydła zamiast rąk, bez zbroi, nowe ruchy (wzbicie, lot, kopnięcie szponem, trafienie, śmierć).
