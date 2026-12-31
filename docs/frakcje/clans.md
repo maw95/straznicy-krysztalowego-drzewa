@@ -29,7 +29,7 @@ Dowódcy z karczmy: Borgar Dwa Topory (`clanWarrior`, wojownik, Twardy Łeb jak 
 | 1 | `brassSpider` | Mosiężny Pająk | 1 | 4 | 2 | 3 | chód | dyst. | Ostrzał z Miejsca: +2 A, gdy nie ruszał się w tej ani w poprzedniej aktywacji (pająk strzela z kusz na odnóżach) | — |
 | 2A | `armoredBear` | Opancerzony Niedźwiedź | 2 | 9 | 3 | 4 | chód | wręcz | Kolczuga: pancerz 1 (bez osłaniania, tego nie robi Prastary Niedźwiedź) | Gawra Zbrojna |
 | 2B | `battleSmith` | Kowal Bitewny | 1 | 6 | 2 | 3 | chód | wręcz | Hartowanie: raz na bitwę sąsiad +1 A do końca bitwy | Polowa Kuźnia |
-| 3A | `bronzeSentinel` | Wartownik z Brązu | 1 | 8 | 3 | 3 | chód | wręcz | Kolce Mechanizmu: atakujący wręcz traci 1 Ż; odporny na truciznę | Warsztat Mechanizmów |
+| 3A | `bronzeSentinel` | Wartownik z Brązu | 1 | 10 | 4 | 3 | chód | wręcz | Kolce Mechanizmu: atakujący wręcz traci 1 Ż; odporny na truciznę | Warsztat Mechanizmów |
 | 3B | `ramGoat` | Kozioł Taranowy | 1 | 7 | 3 | 5 | chód | wręcz | Taran (zatwierdzone 20.11; dawny Skok po Turniach to zdolność jeźdźca, usunięta): raz na bitwę, jeśli w tej aktywacji ruszył się o co najmniej 2 pola, cios wręcz zadaje +2 A, a trafiony traci następną aktywację (ogłuszenie jak Młot Przodków); bez odepchnięcia | Koźla Zagroda |
 | 4A | `giantSlayer` | Pogromca Olbrzymów | 1 | 9 | 4 | 3 | chód | wręcz | Na Duże Cele: +2 A przeciw dużym (dwupolowym) | Sala Pogromców |
 | 4B | `skarbnik` | Skarbnik | 1 | 7 | 3 | 4 | chód | dyst. | Błędne Światło: raz na bitwę wróg w zasięgu 4 przestawiony o 2 pola od Skarbnika | Stary Szyb |

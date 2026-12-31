@@ -6,12 +6,13 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Klan: Wartownik z Brązu ma 10 Życia i 4 Ataku (było 8 i 3), więc nie jest już słabszy od Opancerzonego Niedźwiedzia.
 - Mapa: kopalnia rudy na pustyni ma własny obraz, wcześniej wyglądała jak źródło Pyłu.
 - Klan: Kret z Brązu ma 5 Życia i 3 Ataku, kopie na 7 pól i może uderzyć po wynurzeniu. Mosiężny Pająk, Gundar, Łuczniczka Karawany i Świetlikowa Łuczniczka mają premię za stanie dopiero od drugiej aktywacji bez ruchu.
 - Zasady: strzelec może podejść do wroga i uderzyć go wręcz w tej samej aktywacji. Strzał nadal wymaga stania w miejscu.
 - Mapa: żadne pole nie jest już odcięte górami i przepaściami. Skrzynie, kopalnie i inne miejsca zawsze da się odwiedzić (wcześniej zdarzało się to na co dwudziestej piątej mapie).
 - Muzyka: drugi utwór do walk z bossami i drugi utwór w osadzie Przymierza Świtu.
-- Menu, „Twoje partie”: nowy wygląd. Paski zwycięstw i przegranych z ikonami trybów, pierścień z procentem wygranych i rangi za punkty: od Brązu po Kryształowe Drzewo.
+- Menu, „Twoje partie”: nowy wygląd. Paski zwycięstw i przegranych z ikonami trybów, pierścień z procentem wygranych i rangi za punkty: od Brązu po Legendę.
 - Osady: rozbudowane koszary wszystkich frakcji są całe (wcześniej miały uciętą wieżę i zasłaniały kuźnię), a nad murami nie wiszą już skrawki trawy i brązowe plamy.
 - Wybór pomocników przed bitwą mówi, skąd się biorą miejsca w drużynie.
 - Karta bohatera: typ i specjalność mają ikony, podpisy i objaśnienia.
