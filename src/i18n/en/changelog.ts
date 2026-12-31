@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Ocena walki: „niemożliwa” nie pojawia się już przy walce, którą drużyna wygrywa, choć ginie w niej bohater. Teraz to walka „groźna”.": "Fight estimate: a fight the team wins at the cost of its hero is no longer called “impossible”. It is “dangerous” now.",
   "Wybór pomocników przed bitwą: karty są ułożone od najsłabszej do najsilniejszej jednostki.": "Choosing supports before a battle: the cards go from the weakest unit to the strongest.",
   "Przy rozstawianiu jednostek zasięg pod klawiszem Ctrl liczy się z miejsca, na którym jednostka właśnie stoi.": "While units are being set up, the Ctrl reach is counted from where the unit has just been put.",
   "Dźwięk ataku Mosiężnego Pająka nie spóźnia się już względem strzału.": "The Brass Spider's attack sound no longer lags behind its shot.",

@@ -133,7 +133,7 @@ export function fightJudge(state: GameState, to: HexKey): Outcome | null {
   if (edge >= OUTLOOK.sureWin || edge <= OUTLOOK.sureLoss) {
     OUTLOOK_STATS.clear++;
     const won = edge >= OUTLOOK.sureWin;
-    return { won, kept: won ? 1 : 0, heroKept: won ? 1 : 0, theirs: won ? 0 : OUTLOOK.lostTheirs };
+    return { won, sideWon: won, kept: won ? 1 : 0, heroKept: won ? 1 : 0, theirs: won ? 0 : OUTLOOK.lostTheirs };
   }
   return fightOutlook(state, to);
 }

@@ -875,7 +875,7 @@ register({
   "Wyrównana walka": "An even fight",
   "Groźna walka": "A dangerous fight",
   "Niemożliwa walka": "An impossible fight",
-  "Trudność walki: {0}. Ocena zakłada walkę bez skarbów; walka, w której ginie bohater, to przegrana.": "Fight difficulty: {0}. The estimate assumes a fight without treasures; a fight that costs your hero's life is a defeat.",
+  "Trudność walki: {0}. Ocena zakłada walkę bez skarbów; walka, w której ginie bohater, liczy się jak przegrana, dlatego silna drużyna ze słabym bohaterem też może dostać ocenę „groźna”.": "Fight difficulty: {0}. The estimate assumes a fight without treasures; a fight that costs your hero's life counts as a defeat, so a strong team with a weak hero may still be rated “dangerous”.",
   "Zamknij pełny ekran": "Exit full screen",
   "Pełny ekran": "Full screen",
   "Włącz muzykę": "Turn the music on",

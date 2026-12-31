@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Ocena walki: „niemożliwa” nie pojawia się już przy walce, którą drużyna wygrywa, choć ginie w niej bohater. Teraz to walka „groźna”.
 - Wybór pomocników przed bitwą: karty są ułożone od najsłabszej do najsilniejszej jednostki.
 - Przy rozstawianiu jednostek zasięg pod klawiszem Ctrl liczy się z miejsca, na którym jednostka właśnie stoi.
 - Dźwięk ataku Mosiężnego Pająka nie spóźnia się już względem strzału.

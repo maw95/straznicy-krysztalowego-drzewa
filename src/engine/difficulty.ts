@@ -1,7 +1,7 @@
 // How hard a fight on the map would be for the active hero. The fight is played out by the bots on copies of the game: once with the hero's side
 // playing its best and several times with it making the odd mistake, as a person does (the Normal bot's slips, ai/slips.ts), each time with other
 // luck. The hero's side uses no treasures (spending them is the player's choice; the enemy uses its own), and a fight that costs the hero's life is
-// not won. The result is put into four words; the tries stop as soon as the ones left could not change it.
+// not won, though it is never called impossible when the side itself wins. The result is put into four words; the tries stop as soon as the ones left could not change it.
 
 import { chooseAction } from './ai';
 import { applyActionInPlace, fightAt } from './game';
@@ -32,6 +32,8 @@ export const FIGHT_JUDGE = {
 export interface Outcome {
   /** Won with the hero alive. */
   won: boolean;
+  /** Won by the side, whatever became of its hero. */
+  sideWon: boolean;
   /** Share of the side's and of the hero's Życie left. */
   kept: number;
   heroKept: number;
@@ -49,7 +51,8 @@ function share(b: BattleState, side: string): number {
 export function outcomeOf(b: BattleState): Outcome {
   const hero = Object.values(b.units).find((u) => u.side === b.attacker && u.defId === b.attackerHero);
   const heroKept = hero?.alive ? Math.max(0, hero.hp) / hero.maxHp : 0;
-  return { won: b.winner === b.attacker && heroKept > 0, kept: share(b, b.attacker), heroKept, theirs: share(b, b.defender) };
+  const sideWon = b.winner === b.attacker;
+  return { won: sideWon && heroKept > 0, sideWon, kept: share(b, b.attacker), heroKept, theirs: share(b, b.defender) };
 }
 
 /** Puts the careful try and the careless ones into a level. */
@@ -58,12 +61,13 @@ export function judgeFight(careful: Outcome, careless: Outcome[]): FightLevel {
   const mean = (pick: (o: Outcome) => number) => all.reduce((a, o) => a + pick(o), 0) / all.length;
   if (all.every((o) => o.won) && mean((o) => o.kept) >= FIGHT_JUDGE.easyKept && mean((o) => o.heroKept) >= FIGHT_JUDGE.easyHeroKept) return 'easy';
   if (careful.won && careless.filter((o) => o.won).length >= careless.length * FIGHT_JUDGE.evenWins) return 'even';
-  if (all.some((o) => o.won) || careful.theirs <= FIGHT_JUDGE.closeLoss) return 'dangerous';
+  // A victory that costs the hero is a risk to take, not a fight beyond the side's strength.
+  if (all.some((o) => o.sideWon) || careful.theirs <= FIGHT_JUDGE.closeLoss) return 'dangerous';
   return 'impossible';
 }
 
-const PERFECT: Outcome = { won: true, kept: 1, heroKept: 1, theirs: 0 };
-const ROUT: Outcome = { won: false, kept: 0, heroKept: 0, theirs: 1 };
+const PERFECT: Outcome = { won: true, sideWon: true, kept: 1, heroKept: 1, theirs: 0 };
+const ROUT: Outcome = { won: false, sideWon: false, kept: 0, heroKept: 0, theirs: 1 };
 
 /**
  * The level when it no longer depends on the `left` careless tries still to be played, else null. A better try never makes the level worse, so it

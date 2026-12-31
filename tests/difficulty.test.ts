@@ -41,6 +41,11 @@ describe('judgeFight', () => {
     expect(judgeFight(pyrrhic, six(pyrrhic))).toBe('dangerous');
   });
 
+  it('dangerous, not impossible: the side wins some of the tries, but its hero falls in each', () => {
+    const pyrrhic = outcomeOf(finished('dawn', 0, 0.9, 0));
+    expect(judgeFight(outcomeOf(finished('horde', 0, 0, 0.6)), [...six(lost).slice(1), pyrrhic])).toBe('dangerous');
+  });
+
   it('dangerous: mostly lost, or lost narrowly; impossible: never won and far from it', () => {
     expect(judgeFight(clean, [...six(lost).slice(3), ...six(clean).slice(3)])).toBe('dangerous');
     expect(judgeFight(outcomeOf(finished('horde', 0, 0, 0.2)), six(lost))).toBe('dangerous');
@@ -50,10 +55,11 @@ describe('judgeFight', () => {
 
 describe('settledFight', () => {
   const tries: Outcome[] = [
-    { won: true, kept: 0.9, heroKept: 0.9, theirs: 0 },
-    { won: true, kept: 0.1, heroKept: 0.1, theirs: 0 },
-    { won: false, kept: 0, heroKept: 0, theirs: 0.2 },
-    { won: false, kept: 0, heroKept: 0, theirs: 0.5 },
+    { won: true, sideWon: true, kept: 0.9, heroKept: 0.9, theirs: 0 },
+    { won: true, sideWon: true, kept: 0.1, heroKept: 0.1, theirs: 0 },
+    { won: false, sideWon: false, kept: 0, heroKept: 0, theirs: 0.2 },
+    { won: false, sideWon: false, kept: 0, heroKept: 0, theirs: 0.5 },
+    { won: false, sideWon: true, kept: 0.5, heroKept: 0, theirs: 0 },
   ];
   const n = FIGHT_JUDGE.careless;
 

@@ -32,5 +32,5 @@ export function EnemyPill({ name, size = 13 }: { name: string; size?: number }) 
 
 /** How the fight would go: green easy, amber even, red dangerous, near black impossible. */
 export function FightPill({ level, size = 13 }: { level: FightLevel; size?: number }) {
-  return <span data-pill="fight" data-level={level} className={`fight-pill ${level}`} title={`Trudność walki: ${FIGHT_LEVEL_NAMES[level]}. Ocena zakłada walkę bez skarbów; walka, w której ginie bohater, to przegrana.`} style={{ fontSize: size + 1 }}>{LEVEL_TEXT[level]}</span>;
+  return <span data-pill="fight" data-level={level} className={`fight-pill ${level}`} title={`Trudność walki: ${FIGHT_LEVEL_NAMES[level]}. Ocena zakłada walkę bez skarbów; walka, w której ginie bohater, liczy się jak przegrana, dlatego silna drużyna ze słabym bohaterem też może dostać ocenę „groźna”.`} style={{ fontSize: size + 1 }}>{LEVEL_TEXT[level]}</span>;
 }
