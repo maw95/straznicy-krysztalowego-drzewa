@@ -168,3 +168,12 @@ Pełna lista w `BACKLOG.md`.
 - **Jednostki:** Sroka Złodziejka +1 Życia; strzał Wiewiórki działa też bez Kruka; Król Burzy i Lawowy Ślimak bez zmian; Szronowy Paź strzela z łuku.
 - **Animacje:** orzeł, gryf i harpia stoją na ziemi, wzbijają się i lądują; atak zaczyna się i kończy na ziemi, nie w locie.
 - **Balans:** rozegrane przez ludzi partie zapisujemy (lokalnie i na serwerze), analizujemy i na ich podstawie poprawiamy bota (`docs/pomiary/PLAN_GIER.md`).
+
+## Podjęte (31.12.2026, wieczorny formularz i zgłoszenia z gry)
+
+- **Ramki:** pnącza także w menu głównym; złota krawędź zaokrąglona i ciągła na rogach, na samym rogu gałązka z liśćmi (menu i rozgrywka).
+- **Poziom walki:** emalia w cienkiej złotej ramce.
+- **Mantykora** przyjęta. **Fantasy Choir:** zostają oba utwory. **Marsz oblężniczy** z lokalnego modelu przyjęty. Boss i osada Przymierza: próbować dalej lokalnie, a gdy się nie uda, wolno użyć Scenario (ok. 60 CU za utwór).
+- **Harpia:** postać na arenie dopasowana do portretu, nie odwrotnie.
+- **Stojące jednostki się ruszają** (oddech, skrzydła); w Opcjach wyłącznik.
+- **Strzelec** wybiera atak albo ruch: to zasada, nie błąd. Kret, pająk i ewentualny cios strzelca po ruchu: propozycje w formularzu (`bal-kret`, `bal-pajak`, `zas-strzelec-wrecz`), silnik bez zmian do końca gier z planu.
