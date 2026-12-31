@@ -77,12 +77,12 @@ export function LastAttack({ roll, units, size = 22 }: { roll: AttackRoll; units
   );
 }
 
-const STAT_ICONS = { Ż: 'hp', A: 'attack', S: 'speed' } as const;
-const STAT_NAMES = { Ż: 'Życie', A: 'Atak', S: 'Szybkość' } as const;
+const STAT_ICONS = { Ż: 'hp', A: 'attack', S: 'speed', P: 'armor' } as const;
+const STAT_NAMES = { Ż: 'Życie', A: 'Atak', S: 'Szybkość', P: 'Pancerz' } as const;
 type StatLetter = keyof typeof STAT_ICONS;
 
 /**
- * A stat symbol (heart, swords, bolt), sized to the surrounding text and drawn in its colour: the picture is only the shape (a mask), filled with `currentColor`,
+ * A stat symbol (heart, swords, bolt, shield), sized to the surrounding text and drawn in its colour: the picture is only the shape (a mask), filled with `currentColor`,
  * so it is dark in dark text and light in light text. (`light` is kept for old callers; the colour of the text decides now.)
  */
 export function StatIcon({ stat, size = '1.05em' }: { stat: StatLetter; size?: string | number; light?: boolean }) {
@@ -91,7 +91,7 @@ export function StatIcon({ stat, size = '1.05em' }: { stat: StatLetter; size?: s
     <span
       role="img"
       aria-label={STAT_NAMES[stat]}
-      title={STAT_NAMES[stat]}
+      title={stat === 'P' ? 'Pancerz: każdy cios zadaje jednostce mniej obrażeń, o tyle, ile wynosi pancerz.' : STAT_NAMES[stat]}
       style={{ display: 'inline-block', width: size, height: size, verticalAlign: '-0.18em', margin: '0 0.06em', backgroundColor: 'currentColor', WebkitMask: `${url} center / contain no-repeat`, mask: `${url} center / contain no-repeat` }}
     />
   );
@@ -125,7 +125,7 @@ export function StatText({ text: plain, rule = false, words = false }: { text: s
   // "+1 A" (number, symbol) or "Ż 9" (symbol, number); each pair stays on one line.
   // Życie is a heart also with no number beside it ("z pełnym Ż", "maksimum Ż").
   // "3 zł", "2× drewno", "1 Pył", "+1 gold": a number, an optional ×, a gold or resource word.
-  const re = /([+−-]?\d+) ?(Ż|A|S|HP|ATK|SPD)(?=[\s.,;:)/]|$)|(?<![\p{L}\d])(Ż|A|S|HP|ATK|SPD) (\d+)|(?<![\p{L}\d])([+−-]?\d+) ?[×x]? ?(Gwiezdn\p{L}* [Pp]ył\p{L}*|Star Dust|zł|złot[ao]|drewn\p{L}*|rud(?:a|y|ę|ą|zie|ami)?|[Pp]ył\p{L}*|gold|wood|ore|Dust)(?![\p{L}\d])|(?<![\p{L}\d])(S|SPD)(?= \+ \d)|(?<![\p{L}\d])(Ż|HP)(?![\p{L}\d])/gu;
+  const re = /([+−-]?\d+) ?(Ż|A|S|HP|ATK|SPD)(?=[\s.,;:)/]|$)|(?<![\p{L}\d])(Ż|A|S|HP|ATK|SPD) (\d+)|(?<![\p{L}\d])([+−-]?\d+) ?[×x]? ?(Gwiezdn\p{L}* [Pp]ył\p{L}*|Star Dust|zł|złot[ao]|drewn\p{L}*|rud(?:a|y|ę|ą|zie|ami)?|[Pp]ył\p{L}*|gold|wood|ore|Dust)(?![\p{L}\d])|(?<![\p{L}\d])(S|SPD)(?= \+ \d)|(?<![\p{L}\d])(Ż|HP)(?![\p{L}\d])|(?<![\p{L}])(?:[Pp]ancerz|[Aa]rmou?r|Obrona|Defen[cs]e) (\d+)/gu;
   const letter = (t: string): StatLetter => ({ HP: 'Ż', ATK: 'A', SPD: 'S' } as Record<string, StatLetter>)[t] ?? (t as StatLetter);
   const out: React.ReactNode[] = [];
   let last = 0;
@@ -144,7 +144,7 @@ export function StatText({ text: plain, rule = false, words = false }: { text: s
     plainPart(last, m.index);
     out.push(
       <span key={m.index} style={{ whiteSpace: 'nowrap' }}>
-        {m[7] || m[8] ? <StatIcon stat={letter(m[7] ?? m[8])} /> : m[1] ? <>{m[1]}<StatIcon stat={letter(m[2])} /></> : m[3] ? <><StatIcon stat={letter(m[3])} /> {m[4]}</> : <>{m[5]}<ThingIcon word={m[6]} /></>}
+        {m[9] ? <><StatIcon stat="P" /> {m[9]}</> : m[7] || m[8] ? <StatIcon stat={letter(m[7] ?? m[8])} /> : m[1] ? <>{m[1]}<StatIcon stat={letter(m[2])} /></> : m[3] ? <><StatIcon stat={letter(m[3])} /> {m[4]}</> : <>{m[5]}<ThingIcon word={m[6]} /></>}
       </span>,
     );
     last = m.index! + m[0].length;

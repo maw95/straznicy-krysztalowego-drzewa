@@ -1,7 +1,7 @@
 // A side of the battle next to the arena: its units with Życie, Atak, Szybkość and effects, and its reserve.
 
 import { UNITS, type TeamId, type Side } from '../engine/data';
-import { unitAttackBase, unitSpeed } from '../engine/battle';
+import { armorOf, unitAttackBase, unitSpeed } from '../engine/battle';
 import type { BattleUnit, GameState } from '../engine/types';
 import { raceOf, sideName } from '../engine/teams';
 import { asset, Frame, HpBar, Portrait, sideRing } from './common';
@@ -36,6 +36,7 @@ export function SidePanel({ s, state, active, onUnit }: Props) {
             <div className="unit-row-stats">
               <span><StatIcon stat="A" light /> {unitAttackBase(u)}</span>
               <span><StatIcon stat="S" light /> {unitSpeed(u)}</span>
+              {u.alive && armorOf(state, u) > 0 && <span data-armor><StatIcon stat="P" light /> {armorOf(state, u)}</span>}
               {many && <StatusSigns u={u} size={22} />}
             </div>
           </div>

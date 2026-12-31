@@ -16936,6 +16936,18 @@
       "licencja": "Apache 2.0"
     },
     {
+      "id": "karty/symbol-pancerza",
+      "pliki": ["public/assets/cards/stats/armor.png"],
+      "typ": "symbol cechy",
+      "opis": "Tarcza: symbol pancerza obok mieczy, serca i błyskawicy; sam kształt, wypełniany kolorem tekstu. scripts/assets/ikona_pancerza.py, bez generatora.",
+      "narzedzie": "Python, PIL",
+      "model": null,
+      "prompt": null,
+      "data": "2026-12-31",
+      "ai": false,
+      "licencja": "własna"
+    },
+    {
       "id": "ui/ramka-pnacza",
       "pliki": [
         "public/assets/ui/ramka_pnacza.webp",

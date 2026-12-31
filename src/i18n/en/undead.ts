@@ -28,7 +28,7 @@ register({
   'Zwodzenie': 'Misleading', 'Zwodnicza Strzała': 'Deceptive Arrow',
   'Bezcielesna': 'Incorporeal', 'Raz na bitwę: pierwszy cios dystansowy w nią zadaje 0 obrażeń.': 'Once per battle: the first ranged blow against it deals 0 damage.',
   'Grot Przez Zbroję': 'Arrowhead Through Armour', 'Stała: jego trafienia ignorują pancerz.': 'Passive: its hits ignore armour.',
-  'Pusta w Środku': 'Hollow Inside', 'Stała: pancerz (−{0} obrażeń z każdego ciosu); trucizna, klątwy, spowolnienia i unieruchomienia na nią nie działają.': 'Passive: armour (−{0} damage from every blow); poison, curses, slows and roots have no effect on it.',
+  'Pusta w Środku': 'Hollow Inside', 'Stała: pancerz {0}; trucizna, klątwy, spowolnienia i unieruchomienia na nią nie działają.': 'Passive: armour {0}; poison, curses, slows and roots have no effect on it.',
   'Podnieście Mi Powieki': 'Lift My Eyelids', 'Raz na bitwę: wróg w zasięgu {0} pól nie ruszy się w swojej następnej aktywacji.': 'Once per battle: an enemy within {0} cells cannot move in its next activation.',
   'Żniwo Many': 'Mana Harvest', 'Stała: każde trafienie zabiera bohaterowi wroga {0} many i leczy Lisza o {1} Ż.': 'Passive: every hit takes {0} mana from the enemy hero and heals the Lich for {1} HP.',
   'Postrach': 'Dread', 'Stała: sąsiedni wrogowie mają −{0} A (nie sumuje się).': 'Passive: neighbouring enemies have −{0} ATK (does not stack).',

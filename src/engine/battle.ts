@@ -1358,6 +1358,37 @@ export interface DamagePrediction {
 }
 
 /**
+ * How much less every blow does to the unit now, for the screen (the blow itself: `predictDamage`, the same rules in its order; `tests/armor.test.ts` compares the two).
+ * Left out: what works only against arrows, and one-off shields.
+ */
+export function armorOf(state: GameState, u: BattleUnit): number {
+  const k = scaleOf(state);
+  const ab = abilityActive(state) ? abilityOf(u) : null;
+  const allies = livingUnits(state.battle!, u.side).filter((x) => x.id !== u.id && x.pos && !x.status.mirage && unitsAdjacent(x, u));
+  let n = 0;
+  if (ab === 'runeGolem' && !coreExposed(u)) n += ABILITY.runeSkinIgnore;
+  if (ab === 'bloodRage') n += ABILITY.bloodRageArmor;
+  if (ab === 'unmoved') n += ABILITY.unmovedArmor;
+  if (ab === 'hollow') n += ABILITY.hollowArmor;
+  if (ab === 'bulwark' || ab === 'fortify') n += ABILITY.bulwarkArmor;
+  if (ab === 'awakening') n += ABILITY.awakeningArmor;
+  if (ab === 'gateWard') n += ABILITY.gateWardArmor;
+  if (ab === 'chitinWall') n += ABILITY.chitinArmor;
+  if (ab === 'slimeTrail') n += ABILITY.snailArmor;
+  if (ab === 'lavaTrail') n += ABILITY.lavaArmor;
+  if (ab === 'growForest' && amongTrees(state, u)) n += ABILITY.forestArmor;
+  if (ab === 'pincers') n += ABILITY.pincerArmor;
+  if (u.status.dugIn) n += ABILITY.dugInArmor;
+  if (abilityActive(state)) {
+    if (u.status.oathRound === state.battle!.round) n += ABILITY.oathArmor;
+    n += formationArmor(state, u);
+    if (allies.some((x) => abilityOf(x) === 'livingReef')) n += ABILITY.reefArmor;
+  }
+  const guard = UNITS[u.defId].kind === 'support' ? allies.find((x) => x.gear?.guardAura)?.gear?.guardAura ?? 0 : 0;
+  return n * k + u.status.damageReduction + (u.gear?.defense ?? 0) + guard + (u.status.anchored ? Math.max(1, Math.round(k / STAT_SCALE)) : 0);
+}
+
+/**
  * What an attack of `att` on `target` does, with the defender's reactions in the engine's order:
  * Opiekun Gaju (for an ally), Tarcza Strażnika, Opiekun Gaju (the bear itself), Twardogłowy, then
  * Kamień Ochrony. Pure: the battle uses it to resolve the blow and the screen to preview it.

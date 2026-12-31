@@ -23,7 +23,7 @@ register({
   'Skoczny Rytm': 'Bouncy Rhythm', 'Raz na bitwę: sojusznik ma +{0} S w swojej następnej aktywacji.': 'Once per battle: an ally has +{0} SPD in its next activation.',
   'Byczy Łeb': 'Bull Head', 'Stała: po każdym ataku odpycha cel o {0} pole (jednostek dwupolowych nie da się odepchnąć); zderzenie rani.': 'Passive: after every attack it pushes the target {0} cell (two-hex units cannot be pushed); the collision hurts.',
   'Skok po Turniach': 'Crag Leap', 'Stała: porusza się przez przeszkody i jednostki (nie może na nich stanąć).': 'Passive: it moves through obstacles and units (it cannot stop on them).',
-  'Strzała w Kolano': 'Arrow to the Knee', 'Niewzruszony': 'Unmoved', 'Stała: pancerz (−{0} obrażeń z każdego ciosu); nie da się go odepchnąć.': 'Passive: armour (−{0} damage from every blow); it cannot be pushed.',
+  'Strzała w Kolano': 'Arrow to the Knee', 'Niewzruszony': 'Unmoved', 'Stała: pancerz {0}; nie da się go odepchnąć.': 'Passive: armour {0}; it cannot be pushed.',
   'Lot na Strzelców': 'Swoop on the Shooters', 'Stała: +{0} A przeciw celowi odepchniętemu w tej samej rundzie.': 'Passive: +{0} ATK against a target pushed in the same round.',
   'Taran': 'Battering Ram', 'Stratowanie': 'Trample', 'Stała: po biegu o co najmniej {0} pola cios odpycha cel o {1} pola, a zderzenie zadaje {2} obrażenia. Oblężona brama pęka od jednego trafienia katapulty.': 'Passive: after a run of at least {0} cells the blow pushes the target {1} cells, and the collision deals {2} damage. A besieged gate breaks with a single catapult hit.',
   'Rozpęd': 'Momentum', 'Stała: +{0} A do ataku po biegu o co najmniej {1} pola.': 'Passive: +{0} ATK to an attack after a run of at least {1} cells.',

@@ -424,12 +424,12 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
           {pool.map((id) => (
             <div key={id} data-rune-unit={id} style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
               <Portrait unitId={id} size={44} dim={fs.supportsDead.includes(id)} />
-              <div style={{ flex: 1 }}><b>{UNITS[id].name}</b> <span style={{ fontSize: 14, color: '#6B4A22' }}>{runesOf(state, faction, id).map((r) => RUNE_NAMES[r]).join(', ') || 'bez run'}</span></div>
+              <div style={{ flex: 1 }}><b>{UNITS[id].name}</b> <span style={{ fontSize: 14, color: '#6B4A22' }}><StatText rule text={runesOf(state, faction, id).map((r) => RUNE_NAMES[r]).join(', ') || 'bez run'} /></span></div>
               {RUNES.map((r) => {
                 const why = runeBlock(state, faction, s, id, r);
                 return (
                   <button key={r} className="btn prim" disabled={Boolean(why)} title={why ?? `Wybij runę: ${RUNE_NAMES[r]}`} data-rune-forge={`${id}:${r}`} onClick={() => act({ type: 'kingdomForgeRune', settlementId: s.id, unitId: id, rune: r })} style={{ padding: '3px 10px', fontSize: 15, display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-                    <img src={asset(`ikony/runy/${r}.webp`)} alt="" width={22} height={22} style={{ borderRadius: '50%' }} /><StatText text={RUNE_NAMES[r]} />
+                    <img src={asset(`ikony/runy/${r}.webp`)} alt="" width={22} height={22} style={{ borderRadius: '50%' }} /><StatText rule text={RUNE_NAMES[r]} />
                   </button>
                 );
               })}

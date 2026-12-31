@@ -4,6 +4,9 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "W bitwie przy strzelcu widać podpowiedź, że w jednej aktywacji może się ruszyć albo zaatakować, ale nie jedno i drugie.": "In a battle a shooter's hint says that in one activation it can move or attack, but not both.",
+  "Poprawka: opisy pancerza i run podają prawdziwe liczby (Runa Kamienia daje pancerz 3, a nie 1).": "Fix: the texts of armour and runes give the true numbers (the Stone Rune gives armour 3, not 1).",
+  "Pancerz ma własny symbol (tarcza) w opisach i przy jednostkach w bitwie, gdzie widać jego aktualną wartość.": "Armour has its own symbol (a shield) in the texts and beside the units in a battle, where its present value is shown.",
   "Rada osady: przycisk „Zbuduj” pod najniższym budynkiem nie jest już ucięty.": "Settlement council: the \"Build\" button under the lowest building is no longer cut off.",
   "Poziom walki i nazwa przeciwnika mają nowe tabliczki: kolorowa emalia w cienkiej złotej ramce.": "The difficulty of a fight and the enemy's name have new plates: coloured enamel in a thin golden frame.",
   "Ramki w menu głównym są takie same jak w rozgrywce (złote pnącza), a ich rogi mają pełną złotą listwę i pęk liści.": "The frames in the main menu are the same as in the game (golden vines), and their corners have a full golden rail and a spray of leaves.",

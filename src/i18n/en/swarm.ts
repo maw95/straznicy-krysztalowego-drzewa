@@ -153,5 +153,5 @@ register({
   '{0} jest odporny na spowolnienie.': '{0} is immune to slowing.',
   '{0} traci następną aktywację ({1}).': '{0} loses its next activation ({1}).',
   'Stała: jego trafienia ignorują pancerz.': 'Passive: its hits ignore armour.',
-  'Stała: pancerz (−{0} obrażeń z każdego ciosu).': 'Passive: armour (−{0} damage from every blow).',
+  'Stała: pancerz {0}.': 'Passive: armour {0}.',
 });
