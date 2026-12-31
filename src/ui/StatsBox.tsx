@@ -10,13 +10,12 @@ const MODES: [name: string, key: 'skirmish' | 'arena' | 'tournament', icon: stri
   ['Turniej', 'tournament', 'ui/puchar_zloty.png'],
 ];
 
-/** Wins against losses: green up to a thin gold line, red behind it (an empty groove before the first game). */
+/** Wins against losses: green, then red, with a line like the frame's between them (an empty groove before the first game). */
 function WinBar({ won, lost }: Tally) {
   const all = won + lost;
   return (
     <span className={`win-bar${all ? '' : ' empty'}`}>
-      {all > 0 && <span className="win-bar-won" style={{ width: `${(100 * won) / all}%` }} />}
-      {won > 0 && lost > 0 && <span className="win-bar-line" style={{ left: `${(100 * won) / all}%` }} />}
+      {won > 0 && <span className={`win-bar-won${lost ? ' split' : ''}`} style={{ width: `${(100 * won) / all}%` }} />}
     </span>
   );
 }

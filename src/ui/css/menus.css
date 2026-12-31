@@ -127,10 +127,10 @@ button:not(:disabled), label, select:not(:disabled), input[type='checkbox']:not(
 .stats-mode img.cup { object-fit: contain; padding: 3px; background: radial-gradient(#2c4278, #0d1530); }
 .stats-mode b { text-align: center; font-size: 18px; font-variant-numeric: lining-nums tabular-nums; }
 /* A flat strip in a dark groove with a hairline of gold, so it stays quiet next to the numbers. */
-.win-bar { position: relative; height: 10px; border-radius: 2px; overflow: hidden; background: linear-gradient(#7d3a3c, #5b2429); border: 1px solid rgba(217, 169, 74, 0.75); box-shadow: 0 0 0 2px #0a1020, inset 0 1px 2px rgba(0, 0, 0, 0.45); }
+.win-bar { position: relative; height: 10px; border-radius: 2px; overflow: hidden; background: linear-gradient(#7d3a3c, #5b2429); border: 1px solid var(--bar-line); --bar-line: #b48d42; box-shadow: 0 0 0 2px #0a1020, inset 0 1px 2px rgba(0, 0, 0, 0.45); }
 .win-bar.empty { background: #0b1226; border-color: rgba(217, 169, 74, 0.4); }
 .win-bar-won { position: absolute; inset: 0 auto 0 0; background: linear-gradient(#5f9f7c, #35694f); }
-.win-bar-line { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #ffe9a8; }
+.win-bar-won.split { box-sizing: border-box; border-right: 1px solid var(--bar-line); }
 .stats-rank { display: flex; align-items: center; gap: 10px; padding-left: 18px; border-left: 1px solid rgba(232, 196, 106, 0.35); }
 .rank-emblem { flex: none; overflow: visible; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.65)); }
 .stats-rank-text { display: flex; flex-direction: column; min-width: 112px; line-height: 1.1; }
