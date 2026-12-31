@@ -43,6 +43,7 @@ Oba repozytoria muszą leżeć **obok siebie** w tym samym katalogu — lokalnie
 | `fly` (flyctl) | `~/.fly/bin/fly`, zalogowany kontem `mwozniak95@gmail.com` | wdrożenia serwera, logi |
 
 Sprawdzenie: `gh auth status`, `~/.fly/bin/fly auth whoami`. Gdy wygasną: `gh auth login`, `fly auth login`.
+**Wdrożenie nie wymaga logowania do Fly:** `gh workflow run Deploy -R maw95/straznicy-krysztalowego-drzewa-backend` (token jest w sekretach GitHuba). Logowanie jest potrzebne tylko do logów i pobierania zgłoszeń oraz gier (`fly ssh`).
 
 **Sekrety** (nigdzie w kodzie):
 

@@ -44,7 +44,6 @@ Zrobione punkty są usuwane, numery nie są używane ponownie. Zmiana liczb lub 
 
 **133. Nauka bota na grach ludzi** (zlecenie autora 30.12.2026). Zapis partii działa lokalnie i jest gotowy na serwerze; plan gier: `docs/pomiary/PLAN_GIER.md`.
 - [ ] 133a (autor) Zagrać gry z planu, najlepiej od góry; potem napisać „przeanalizuj gry”.
-- [ ] 133b (autor) `fly auth login` w folderze serwera, potem `make deploy`: bez tego serwer nie zapisuje partii.
 - [ ] 133c (M, zmienia wyniki) Po grach: `make gry`, poprawki bota tam, gdzie człowiek wychodzi z bitew wyraźnie taniej, pomiar bota przed i po na tych samych bitwach, golden `-u` w osobnym commicie, potem ponowne strojenie trudności.
 
 **122a. Dzikie światło: więcej jednostek** (prośba autora, „nie na dzisiaj”). Punkt wyjścia: Zdziczały Korzeń, Szarak z Szarości, Odłamkowy Sobowtór, Zabłąkana Latarnia.
