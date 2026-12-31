@@ -1,11 +1,11 @@
 // A film of units as the arena draws them, for the review form: moves, blows, hits, deaths, one after another (a clock of its own, so a slow computer shows the same).
-//   npx tsx scripts/browser/pokaz.ts skyEagle,griffin .tmp/przeglad/media/ptaki.mp4 move,attack,hit,die [columns = 2]
+//   npx tsx scripts/browser/pokaz.ts skyEagle,griffin .tmp/przeglad/media/ptaki.mp4 stand,move,attack,hit,die [columns = 2]
 import { spawn } from 'node:child_process';
 import { chromium } from 'playwright';
 import { PORT, startServer } from './game';
 
 const [ids, out, acts = 'attack', cols = '2'] = process.argv.slice(2);
-const MS: Record<string, number> = { move: 2400, attack: 2100, hit: 1300, die: 2600 };
+const MS: Record<string, number> = { move: 2400, attack: 2100, hit: 1300, die: 2600, stand: 3200 };
 const FPS = 25;
 const stop = await startServer();
 const browser = await chromium.launch();

@@ -42,6 +42,11 @@ Zrobione punkty są usuwane, numery nie są używane ponownie. Zmiana liczb lub 
 **121. Animacje: co zostało.** Metoda i narzędzia: `docs/grafika/POTOK_ANIMACJI.md`. Moment ciosu ma własny zapis u 109 z 214 postaci, trafienie u 211.
 - [ ] 121b (M, 0 CU) Chód: najlepszy wycinek pętli na postać (w pomiarze z 24.12 skok na styku miało 48 ze 162), start od tej samej klatki, prędkość (`WALK_SPEED` = 300, wspólna) dobrana do długości kroku, żeby stopy się nie ślizgały.
 
+**134. Zgłoszenia z gry 31.12.** Decyzje w formularzu; liczby pomiarów są przy pytaniach.
+- [ ] 134a (M, 0 CU) Stojące jednostki się ruszają: pilotaż w grze, reszta liczy się w nocy (`docs/WZNOWIENIE.md`).
+- [ ] 134b (S) „Twoje partie”: wybrany układ okienka (`ui-twoje-partie`).
+- [ ] 134c (M, zmienia wyniki, po grach z planu) Kret, pająk i strzelec wręcz (`bal-kret`, `bal-pajak`, `zas-strzelec-wrecz`): golden `-u` osobno, siła Gundara, Łuczniczki Karawany i Świetlikowej Łuczniczki przed zmianą.
+
 **133. Nauka bota na grach ludzi** (zlecenie autora 30.12.2026). Zapis partii działa lokalnie i jest gotowy na serwerze; plan gier: `docs/pomiary/PLAN_GIER.md`.
 - [ ] 133a (autor) Zagrać gry z planu, najlepiej od góry; potem napisać „przeanalizuj gry”.
 - [ ] 133c (M, zmienia wyniki) Po grach: `make gry`, poprawki bota tam, gdzie człowiek wychodzi z bitew wyraźnie taniej, pomiar bota przed i po na tych samych bitwach, golden `-u` w osobnym commicie, potem ponowne strojenie trudności.
@@ -77,7 +82,7 @@ Zrobione punkty są usuwane, numery nie są używane ponownie. Zmiana liczb lub 
 ## 2. Tylko autor (Claude tego nie bierze)
 - **Decyzja o wydaniu** wszystkiego, co czeka od 3.16.0.
 - **Treningi I–VII (60):** zagrać i poprawić teksty kroków (najmniej pewne: Imperium). Jeśli gra dalej przytłacza: „Szybki start” w kreatorze.
-- **Muzyka (56):** formularz `muz3-*`: który Fantasy Choir usunąć, marsz oblężniczy, próbki lokalnego modelu ACE-Step (drugi utwór bossa i osady Przymierza).
+- **Muzyka (56):** formularz `muz5-*`: drugi utwór bossa i osady Przymierza (lokalne po poprawkach albo Scenario, ok. 60 CU za utwór).
 - **Dźwięki:** odsłuch przy okazji grania; co się nie podoba, Claude zrobi od nowa lokalnie.
 - Steam: punkty 119d, 119e, 119f, 119n, 119o.
 

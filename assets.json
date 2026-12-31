@@ -2101,6 +2101,25 @@
       "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
     },
     {
+      "id": "jednostki/zyje",
+      "pliki": [
+        "public/assets/jednostki/bledny_ognik/zyje.webp",
+        "public/assets/jednostki/harpunniczka/zyje.webp",
+        "public/assets/jednostki/krol_burzy/zyje.webp",
+        "public/assets/jednostki/mosiezny_pajak/zyje.webp",
+        "public/assets/jednostki/rarog/zyje.webp",
+        "public/assets/jednostki/rycerz_switu/zyje.webp",
+        "public/assets/jednostki/tan_zelaznobrody/zyje.webp"
+      ],
+      "typ": "pętle stojących jednostek (oddech, skrzydła)",
+      "model": "Wan 2.2 I2V 14B z LoRA lightx2v, na komputerze autora",
+      "opis": "Od postawy do postawy, z gotowych obrazów stoi.webp; prompty w scripts/animacje/stojace.py. Król Burzy ma własną pętlę z 29.12.",
+      "narzedzie": "ComfyUI 0.50 lokalnie, Pillow",
+      "data": "2026-12-31",
+      "ai": true,
+      "licencja": "Wan 2.2: Apache 2.0; obrazy: jak pozostałe grafiki jednostek"
+    },
+    {
       "id": "jednostki/harpia",
       "pliki": [
         "public/assets/jednostki/harpia/anim.json",

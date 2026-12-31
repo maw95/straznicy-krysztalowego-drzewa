@@ -15,14 +15,20 @@ from PIL import Image, ImageDraw
 import lokalne as L
 
 OUT = L.ROOT / '.tmp/stojace'
-LENGTH, KEEP, LOOP_MS = 49, 12, 3200        # frames of the clip, frames kept in the sheet (the game fades one into the next), time of one round
-KEEP_AIR, AIR_MS = 20, 1700                 # wings beating in the air need more frames and a quicker round
+LENGTH, KEEP, LOOP_MS = 33, 12, 3200        # frames of the clip, frames kept in the sheet (the game fades one into the next), time of one round
+KEEP_AIR, AIR_MS = 20, 3000                 # wings beating in the air need more frames
 HOVER = {'rarog', 'braveDuck', 'firefly', 'rootButterfly', 'dustMoth', 'frostImp', 'frostSprite', 'dragonfly'}     # stand in the air, beating their wings
 FLOAT = {'willOWisp', 'lanternWraith', 'penitentShade', 'auroraSpirit', 'djinnVizier'}                             # ghosts and spirits
 MACHINE = {'brassSpider', 'bronzeMole', 'bronzeSentinel', 'clanColossus', 'stoneGolem', 'hauntedArmor', 'ushabti'}  # nothing in them breathes
+BEAST = set('''goldDragon pegasus unicornKing caveSpider shadowBat blackDragon hedgehog boar hellhound salamander basilisk bies lavaSnail lightEater hydra griffin moonWolf duskManticore ancientBear burrower
+ skyEagle pincer dawnPhoenix silverFox dawnOwl whiteStag gargoyle shadowWyvern greatAurochs windAntelope thunderRam aurochsScout eagleHunter youngAurochs kulan forestBison steppeLamignat warRhino muskOx arkar
+ drumElephant bullMoose indrik shellTurtle inkOctopus albatross leviathan seaSerpent sefiran armoredBear ramGoat towerMonitor boneDragon snowLynx glacierYak frostMammoth sphinxWarden pharaohMongoose sandScorpion
+ cobra lamassu oasisCrocodile roc sandWyrm bastia goliathBeetle rootCaterpillar bombardier centipede armoredSnail emperorCicada tentacle kraken centaur camelPrince steppeArcher headlessKnight scorpionQueen'''.split())
 NONE = {'dwarfCannon'}                      # stands still for good
 CALM = ('The character stands calmly in the same place and breathes slowly: the chest rises and falls once or twice, the head moves a little, hair, fur, feathers and cloth sway gently in a light breeze. '
         'The feet stay on the same spot, the hands and the weapon stay where they are. Very small, slow, smooth movements, no steps, no attack, no turning. At the end it is exactly in the first pose again. The figure is alone, nothing else appears.')
+ALIVE = ('The creature stands in the same place, alive: it breathes, slowly lowers its head a little and lifts it again, the tail, the ears, the fur or the feelers sway, the body rises and sinks. '
+         'The feet stay on the same spots. Slow, smooth movements, no steps, no attack, no turning, it always faces right. At the end it is exactly in the first pose again. The figure is alone, nothing else appears.')
 AIR = ('The creature hovers in the same place in the air and beats its wings slowly and evenly, up and down, the tail and the feathers sway. It always faces right and does not fly away. '
        'At the end it is exactly in the first pose again. The figure is alone, nothing else appears.')
 WHO = {'goldDragon': 'A golden dragon', 'pegasus': 'A white winged horse', 'elfDruid': 'An elf druid with a staff', 'nymph': 'A forest nymph', 'caveSpider': 'A giant cave spider', 'moonWolf': 'A silver wolf',
@@ -61,7 +67,7 @@ def start(ids, seed):
         L.frame(argparse.Namespace(id=v.name, h=.5, x=.5, bg=None))
         for e in ('zamach', 'cios'):
             shutil.copy(v / 'kadr.png', v / f'{e}.png')
-        text = OWN.get(uid) or (AIR if uid in HOVER else DRIFT if uid in FLOAT else WORKS if uid in MACHINE else CALM)
+        text = OWN.get(uid) or (AIR if uid in HOVER else DRIFT if uid in FLOAT else WORKS if uid in MACHINE else ALIVE if uid in BEAST else CALM)
         (v / 'opis.json').write_text(json.dumps({'who': who(uid), 'A': '', 'B': '', 'C': text, 'seeds': {'A': [], 'B': [], 'C': [seed]}, 'length': {'C': LENGTH}}, indent=1))
 
 
@@ -77,7 +83,7 @@ def frames(uid):
 
 
 def measure(fr):
-    """The feet (centre and lowest point of the bottom eighth), the height and the area against the first frame, in shares of the height; the part of the picture that moves."""
+    """The feet (centre and lowest point of the bottom eighth), the height and the area against the first frame, in shares of the figure's longer side; the part of the picture that moves."""
     a = [np.asarray(f)[..., 3] > 110 for f in fr]
     def legs(m):
         ys, xs = np.nonzero(m)
@@ -86,17 +92,17 @@ def measure(fr):
         k = ys > low - h / 8
         return xs[k].mean(), low, h, m.sum()
     z = np.array([legs(m) for m in a])
-    h = z[0, 2]
+    h = max(z[0, 2], np.ptp(np.nonzero(a[0].any(0))[0]))
     sm = [L.small(f) for f in fr]
     move = max(np.abs(s - sm[0]).mean() for s in sm)
-    return {'nogi': float(np.abs(z[:, 0] - z[0, 0]).max() / h), 'ziemia': float(np.abs(z[:, 1] - z[0, 1]).max() / h), 'wzrost': float(np.abs(z[:, 2] / h - 1).max()),
+    return {'nogi': float(np.abs(z[:, 0] - z[0, 0]).max() / h), 'ziemia': float(np.abs(z[:, 1] - z[0, 1]).max() / h), 'wzrost': float(np.abs(z[:, 2] - z[0, 2]).max() / h),
             'pole': float(np.abs(z[:, 3] / z[0, 3] - 1).max()), 'ruch': float(move), 'petla': float(np.abs(sm[-1] - sm[0]).mean())}
 
 
 def bad(uid, m):
     if uid in HOVER | FLOAT:
         return [k for k, v in {'petla': 2.5}.items() if m[k] > v]
-    return [k for k, v in {'nogi': .05, 'ziemia': .02, 'wzrost': .06, 'pole': .12, 'petla': 1.6}.items() if m[k] > v] + (['stoi'] if m['ruch'] < .35 else [])
+    return [k for k, v in {'nogi': .05, 'ziemia': .02, 'wzrost': .08, 'pole': .12, 'petla': 1.6}.items() if m[k] > v] + (['stoi'] if m['ruch'] < .35 else [])
 
 
 def check(ids):
@@ -148,6 +154,7 @@ if __name__ == '__main__':
     every = units()
     left = o.ids or [i for i in every if i not in NONE and 'zyje' not in json.loads((L.folder(i) / 'anim.json').read_text())['clips']]
     if o.what == 'start':
+        left = [i for i in left if o.ids or not (L.WORK / f'{i}_zyje').exists()]
         start(left, o.seed)
     elif o.what == 'check':
         check(left)

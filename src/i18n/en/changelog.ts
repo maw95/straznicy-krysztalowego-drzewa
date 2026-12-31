@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Stojące jednostki zaczynają się ruszać: oddychają, a wiszące w powietrzu machają skrzydłami. Na razie sześć postaci, reszta w drodze. Ruch można wyłączyć w Opcjach.": "Standing units begin to move: they breathe, and those hanging in the air beat their wings. Six characters so far, the rest is on the way. The motion can be turned off in the options.",
   "Harpia na arenie wygląda jak na swoim portrecie: skrzydła zamiast rąk, bez zbroi, nowe ruchy (wzbicie, lot, kopnięcie szponem, trafienie, śmierć).": "The Harpy in the arena looks like her portrait: wings instead of arms, no armour, new moves (take-off, flight, a kick with the talons, hit, death).",
   "Menu, „Twoje partie”: liczą się Potyczka, Arena i Turniej, bez kampanii i treningów. Zniknął licznik zgłoszonych błędów, a „Dokładne dane” pokazują też turnieje i najdalszy etap.": "Menu, \"Your games\": Skirmish, Arena and Tournament count, without campaigns and trainings. The counter of reported bugs is gone, and \"Detailed data\" also shows tournaments and the furthest stage.",
   "Artefakty można przeciągać między plecakiem a ekwipunkiem bohatera, myszą albo palcem.": "Artifacts can be dragged between the backpack and the hero's gear, with the mouse or a finger.",

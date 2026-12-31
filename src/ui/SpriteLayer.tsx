@@ -98,7 +98,7 @@ interface Live {
   rebirthKey: number | null;
 }
 
-/** Where in its loop a standing unit is, so that an army does not breathe in step: from the unit's key, always the same for a unit. */
+/** How far in its loop a unit is when it appears, so that an army does not breathe in step (from its key, always the same). After every move or blow the loop starts anew from the stance. */
 const breathPhase = (key: string): number => [...key].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 9973, 7);
 
 class Stage {
@@ -156,7 +156,7 @@ class Stage {
       let l = this.live.get(p.key);
       if (!l) {
         // A unit that appears with an attack to play (the arena is rebuilt for the last blow of a battle) plays it: the blow must not be skipped.
-        l = { piece: p, x: p.x, y: p.y, flip: p.flip, endFlip: p.flip, endX: p.x, endY: p.y, queue: [], seg: null, segStart: now, rest: p.dead ? 'corpse' : 'stand', hitStart: -1e9, attackKey: null, rebirthKey: null };
+        l = { piece: p, x: p.x, y: p.y, flip: p.flip, endFlip: p.flip, endX: p.x, endY: p.y, queue: [], seg: null, segStart: now - breathPhase(p.key), rest: p.dead ? 'corpse' : 'stand', hitStart: -1e9, attackKey: null, rebirthKey: null };
         this.live.set(p.key, l);
         if (!p.attack) continue;
       }
@@ -412,7 +412,7 @@ class Stage {
     if (this.living(l) && set.sheets.zyje) {
       const n = set.frames.zyje;
       const round = set.timing.zyje?.ms.reduce((a, b) => a + b, 0) ?? (n * 1000) / set.fps;
-      const pos = (((now + breathPhase(l.piece.key)) / round) * n) % n;
+      const pos = (((now - l.segStart) / round) * n) % n;
       const frame = Math.floor(pos);
       const c = clipCell(set, 'zyje', (frame + 1) % n, dw, dh);
       img = set.sheets.zyje;

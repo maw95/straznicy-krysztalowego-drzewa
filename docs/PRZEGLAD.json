@@ -88,6 +88,24 @@
             "Jest dobrze",
             "Są uwagi (opisz niżej)"
           ]
+        },
+        {
+          "id": "an9-stojace",
+          "title": "Stojące jednostki się ruszają",
+          "text": "Pierwszych sześć postaci: Raróg macha skrzydłami, Mosiężny Pająk unosi się na nogach, Błędny Ognik płonie, ludzie i krasnoludy oddychają. Reszta (ponad 200) liczy się w nocy na Twojej karcie. Ruch można wyłączyć w Opcjach („Stojące postacie się ruszają”). W bitwie gra trzyma 60 klatek na sekundę.",
+          "media": [
+            {
+              "kind": "video",
+              "src": "/.tmp/przeglad/media/harpia/stojace.mp4",
+              "label": "Sześć postaci na arenie"
+            }
+          ],
+          "options": [
+            "Jest dobrze",
+            "Ruch ma być mniejszy",
+            "Ruch ma być większy",
+            "Są uwagi (opisz niżej)"
+          ]
         }
       ]
     },

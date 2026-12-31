@@ -173,3 +173,13 @@ Osobna animacja z wideo zamiast rysunku w kodzie (uwaga autora): `public/assets/
 - **Śmierć psuje się pod koniec**, gdy leżąca poza za bardzo różni się od tego, co klip sam wymyślił (martwy ptak podnosił skrzydło): utnij klip na dobrej klatce i z niej zrób `martwy.webp`. Żar gaśnie w numpy, bez generatora.
 - **Barwy uciekają w złoto** przy ogniu: dopisz do opisu „feathers stay black like charcoal in every frame, never golden, never bright”.
 - **Trafienie postaci bez nóg:** nie blokować dołu ciała (`lock`), bo góra się od niego odrywa (uwaga autora do Króla Burzy); słowa „without legs” w opisie ruchu dorabiają nogi, lepiej „one thick whirling column of cloud, like a genie made of smoke”. „A gust hits him” dorabia obcą chmurę.
+
+## Stojące jednostki (klip `zyje`)
+
+Od 31.12.2026 każda stojąca jednostka się rusza: oddech, włosy, płaszcz, a u wiszących w powietrzu machanie skrzydłami. Jeden klip na postać, od postawy do postawy, 33 klatki z Wan 2.2 (ok. 1,5 minuty na karcie autora, 0 CU).
+
+1. `P=~/lokalne-wideo/venv/bin/python; $P scripts/animacje/stojace.py start [id ...]` zapisuje zlecenia (bez nazw: wszystkie, które klipu nie mają), a `lokalne.py queue` je liczy.
+2. `$P scripts/animacje/stojace.py check` mierzy każdy gotowy klip: czy stopy stoją w miejscu, czy postać nie rośnie, czy koniec pasuje do początku, czy w ogóle coś się rusza; arkusze w `.tmp/stojace/`.
+3. `$P scripts/animacje/stojace.py pack` wkłada do gry tylko klipy bez zarzutu. Zły klip: inne ziarno (`start <id> --seed 2`) albo własne słowa w `.tmp/stojace/slowa.json` (`{"id": "tekst"}`).
+
+W arkuszu jest 12 klatek (u latających 20), a gra przenika jedną w drugą, więc ruch jest płynny. Po każdym ruchu lub ciosie pętla zaczyna się od postawy, a na początku bitwy każda jednostka jest w innym miejscu pętli. Wyłącznik: Opcje, „Stojące postacie się ruszają” (`src/ui/idleMotion.ts`); domyślnie wyłączone, gdy system prosi o ograniczenie ruchu. Armata krasnoludów stoi bez ruchu.
