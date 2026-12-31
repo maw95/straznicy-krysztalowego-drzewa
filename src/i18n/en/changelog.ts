@@ -4,6 +4,10 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Wybór pomocników przed bitwą mówi, skąd się biorą miejsca w drużynie.": "Choosing supports before a battle tells where the team's places come from.",
+  "Karta bohatera: typ i specjalność mają ikony, podpisy i objaśnienia.": "Hero sheet: the type and the speciality have icons, labels and explanations.",
+  "Targ i Paserka pokazują, który bohater handluje, i pozwalają go zmienić. Podgląd wymiany to teraz duże symbole surowców.": "The market and the Fence show which hero trades and let you switch. The exchange preview uses big resource symbols.",
+  "Wieża maga: wybierasz, który bohater się uczy (główny czy dowódca), czary są ułożone kręgami, a przy każdym stoi znak jego żywiołu.": "Mage tower: you choose which hero learns (the main one or the commander), spells are laid out by circle and each carries the mark of its element.",
   "Ocena walki: „niemożliwa” nie pojawia się już przy walce, którą drużyna wygrywa, choć ginie w niej bohater. Teraz to walka „groźna”.": "Fight estimate: a fight the team wins at the cost of its hero is no longer called “impossible”. It is “dangerous” now.",
   "Wybór pomocników przed bitwą: karty są ułożone od najsłabszej do najsilniejszej jednostki.": "Choosing supports before a battle: the cards go from the weakest unit to the strongest.",
   "Przy rozstawianiu jednostek zasięg pod klawiszem Ctrl liczy się z miejsca, na którym jednostka właśnie stoi.": "While units are being set up, the Ctrl reach is counted from where the unit has just been put.",

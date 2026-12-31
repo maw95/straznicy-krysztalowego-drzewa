@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { chooseAction } from '../src/engine/ai';
 import { activeHero, applyAction, createGame } from '../src/engine/game';
-import { buildingsOf, settlementAt, spellPrice } from '../src/engine/kingdom';
+import { buildingsOf, settlementAt, spellPrice, shoppersOf } from '../src/engine/kingdom';
 import { unitAttackBase, unitSpeed } from '../src/engine/battle';
 import { botSpell, castableInBattle, circleSpells, MAGIC, manaOf, maxMana, SPELL_CIRCLES, SPELLS, spellPower, spellPreview, towerSpells } from '../src/engine/magic';
 import { mapNeighbors, tileCost } from '../src/engine/map';
@@ -58,6 +58,19 @@ describe('level 5: mana and the mage tower', () => {
     home(s).buildings.magic = 2;
     s = applyAction(s, { type: 'kingdomLearn', settlementId: home(s).id, spell: 'fireball' });
     expect(s.kingdom!.res!.dawn.dust).toBe(9 - 1);
+  });
+
+  it("teaches the player's other hero when the action names it, and nobody else's", () => {
+    let s = game();
+    home(s).buildings.magic = 1;
+    home(s).buildings.tavern = 1;
+    const main = activeHero(s)!;
+    s = applyAction(s, { type: 'kingdomHire', settlementId: home(s).id, unitId: 'dawnKnight' });
+    s = applyAction(s, { type: 'kingdomLearn', settlementId: home(s).id, spell: 'mend', heroId: 'dawnKnight' });
+    expect(s.heroes.dawnKnight.spells).toContain('mend');
+    expect(s.heroes[main.id].spells).toEqual(['bolt']);
+    expect(shoppersOf(s, activeHero(s)!).map((h) => h.id)).toEqual([main.id, 'dawnKnight']);
+    expect(() => applyAction(s, { type: 'kingdomLearn', settlementId: home(s).id, spell: 'slow', heroId: 'werewolfLord' })).toThrow(/twój bohater/);
   });
 
   it('gives a hero mana by its level, more to a sage, and a sage casts stronger', () => {

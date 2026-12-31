@@ -13,7 +13,7 @@ import { Frame, Seal, FACTION_RING, Portrait, Ribbon, asset, landPicture, teamFa
 import { FightPill } from './fightBadges';
 import type { FightLevel } from '../engine/difficulty';
 import { UnitCard } from './UnitCard';
-import { supportSlots } from '../engine/kingdom';
+import { supportSlots, teamSlotParts } from '../engine/kingdom';
 import { type OnlineState } from '../online/api';
 import { viewHeight, viewWidth } from './uiScale';
 
@@ -23,6 +23,9 @@ export function SupportSelect({ state, faction, level, onPick }: { state: GameSt
   const [picked, setPicked] = useState<string[]>([]);
   // Two supports in the other levels; the team's places in level 3.
   const n = Math.min(supportSlots(state, faction), pool.length);
+  // The places are the faction's, not the fighting hero's own: a commander at level 1 leads as many supports as the main hero.
+  const parts = state.kingdom && state.rules.arenaSize !== 6 ? teamSlotParts(state, faction) : null;
+  const places = parts && [`${parts.base} na start`, ...parts.levels.map((l) => `+1 za bohatera na ${l}. poziomie`), ...(parts.barracks ? ['+1 za rozbudowane koszary'] : [])];
   const toggle = (id: string) => setPicked(picked.includes(id) ? picked.filter((x) => x !== id) : [...picked, id].slice(-n));
   // A phone held sideways is lower than the cards: they shrink to the height that is left under the title and above the button (a card is about 1.5 times as tall as wide).
   const low = useMedia('(max-height: 560px)');
@@ -32,6 +35,7 @@ export function SupportSelect({ state, faction, level, onPick }: { state: GameSt
       <Frame crest={!low} style={{ width: 'min(760px, calc(94 * var(--vw)))' }} innerStyle={{ padding: low ? '8px 18px' : 22, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: low ? 8 : 14 }}>
         <Ribbon side={teamFaction(state, faction)} style={{ width: 'min(420px, calc(94 * var(--vw)))' }}>{n === 2 ? 'Wybierz dwóch pomocników' : `Wybierz pomocników do bitwy (${n})`}</Ribbon>
         {level && <FightPill level={level} size={17} />}
+        {places && places.length > 1 && !low && <div data-team-places style={{ fontSize: 15, color: 'var(--muted)', textAlign: 'center' }}><span>Miejsca w drużynie:</span>{places.map((t) => <span key={t}>{' '}<span className="team-place">{t}</span></span>)}</div>}
         <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', justifyContent: 'center' }}>
           {pool.map((id) => (
             <button key={id} className="btn" onClick={() => toggle(id)} style={{ background: 'none', border: 0, padding: 4, borderRadius: 12, boxShadow: picked.includes(id) ? '0 0 0 3px #9EE4FF, 0 0 16px 4px rgba(158,228,255,0.6)' : 'none' }}>

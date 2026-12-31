@@ -470,13 +470,17 @@ export const supportSlots = (state: GameState, f: TeamId): number => (state.rule
 export const ARENA_SUPPORTS = 5;
 export const ARENA_POOL: Record<FactionId, string[]> = byPack((p) => [...p.tierUnits, ...p.altUnits]);
 
-/** Places in the team: a hero of this faction at level 3 and 6, and upgraded barracks, each add one. */
+/** Where the places in the team come from: the base, a hero of this faction at level 3 and 6 (any of its heroes), and upgraded barracks. */
+export function teamSlotParts(state: GameState, f: TeamId): { base: number; levels: number[]; barracks: boolean } {
+  const level = Math.max(1, ...Object.values(state.heroes).filter((h) => h.faction === f).map((h) => levelOf(h)));
+  return { base: KINGDOM.slotsBase, levels: [3, 6].filter((l) => level >= l), barracks: settlementsOf(state, f).some((s) => s.buildings.barracks >= 2) };
+}
+
+/** Places in the team (`teamSlotParts` summed up). */
 export function teamSlots(state: GameState, f: TeamId): number {
   if (!state.kingdom) return 2;
-  const heroes = Object.values(state.heroes).filter((h) => h.faction === f);
-  const level = Math.max(1, ...heroes.map((h) => levelOf(h)));
-  const barracks = settlementsOf(state, f).some((s) => s.buildings.barracks >= 2) ? 1 : 0;
-  return Math.min(KINGDOM.slotsMax, KINGDOM.slotsBase + (level >= 3 ? 1 : 0) + (level >= 6 ? 1 : 0) + barracks);
+  const p = teamSlotParts(state, f);
+  return Math.min(KINGDOM.slotsMax, p.base + p.levels.length + (p.barracks ? 1 : 0));
 }
 
 // ------------------------------------------------------------------ the map
@@ -850,6 +854,19 @@ function serviceSettlement(state: GameState, id: string): { s: Settlement; hero:
   return { s, hero };
 }
 
+/** The heroes the player of the active hero may teach and shop for in a settlement: the active one first, then the player's other living hero. */
+export function shoppersOf(state: GameState, hero: HeroState): HeroState[] {
+  return [hero, ...Object.values(state.heroes).filter((h) => h.id !== hero.id && h.alive && hero.playerId && h.playerId === hero.playerId && h.faction === hero.faction)];
+}
+
+/** serviceSettlement with the hero that shops: the active one, or the player's other hero when the action names it. */
+function shopperIn(state: GameState, id: string, heroId?: string): { s: Settlement; hero: HeroState } {
+  const { s, hero } = serviceSettlement(state, id);
+  const shopper = heroId === undefined ? hero : shoppersOf(state, hero).find((h) => h.id === heroId);
+  if (!shopper) throw new Error('To nie jest twój bohater.');
+  return { s, hero: shopper };
+}
+
 /** What learning a spell costs. */
 export const spellPrice = (spell: SpellId): Cost => MAGIC.price[SPELLS[spell].circle - 1];
 
@@ -1124,7 +1141,7 @@ export function kingdomAction(state: GameState, action: Action): void {
       break;
     }
     case 'kingdomBuyArtifact': {
-      const { s, hero } = serviceSettlement(state, action.settlementId);
+      const { s, hero } = shopperIn(state, action.settlementId, action.heroId);
       if (s.buildings.market < 1) throw new Error('W tej osadzie nie ma targu.');
       const stock = marketStock(state, s);
       if (!stock.includes(action.artifactId)) throw new Error('Tego artefaktu nie ma dziś w ofercie.');
@@ -1138,7 +1155,7 @@ export function kingdomAction(state: GameState, action: Action): void {
       break;
     }
     case 'kingdomSellArtifact': {
-      const { s, hero } = serviceSettlement(state, action.settlementId);
+      const { s, hero } = shopperIn(state, action.settlementId, action.heroId);
       const art = ARTIFACT_BY_ID[action.artifactId];
       const at = (hero.pack ?? []).indexOf(action.artifactId);
       if (!art || at < 0) throw new Error('Tego artefaktu nie ma w plecaku bohatera.');
@@ -1219,7 +1236,7 @@ export function kingdomAction(state: GameState, action: Action): void {
       break;
     }
     case 'kingdomLearn': {
-      const { s, hero } = serviceSettlement(state, action.settlementId);
+      const { s, hero } = shopperIn(state, action.settlementId, action.heroId);
       if (!state.rules.realm) throw new Error('Czary są dopiero na poziomie Królestwo.');
       if (!teachableSpells(state, s).includes(action.spell)) throw new Error('Tego czaru nie uczy wieża maga tej osady.');
       if (hero.spells?.includes(action.spell)) throw new Error('Bohater zna już ten czar.');

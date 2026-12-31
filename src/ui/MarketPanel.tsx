@@ -29,9 +29,11 @@ export function MarketExchange({ state, s, faction, act }: { state: GameState; s
   const step = (from: Tradable, to: Tradable) => (from === 'gold' ? price(to) : lot(from, to));
   const least = (from: Tradable, to: Tradable) => (from === 'gold' ? price(to) : to !== 'gold' ? lot(from, to) : Math.ceil(price(to) / worth(from)));
   const most = (from: Tradable, to: Tradable) => Math.floor(have(from) / step(from, to)) * step(from, to);
+  /** An amount with its symbol: "6 (gold)". */
+  const lotOf = (n: number, t: Tradable, size = 22) => <span className="mx-lot" title={TITLE[t]} data-lot={`${n} ${t}`}>{n}<img src={asset(ICON[t])} alt={TITLE[t]} width={size} height={size} /></span>;
   const rate = (from: Tradable, to: Tradable) => {
-    if (from !== 'gold' && to !== 'gold') { const [g, t] = barterRate(s, from, to); return `${g} × ${TITLE[from]} = ${t} × ${TITLE[to]}`; }
-    return from === 'gold' ? `${price(to)} zł = 1 × ${TITLE[to]}` : `1 × ${TITLE[from]} = ${worth(from)} zł`;
+    const [g, t] = from !== 'gold' && to !== 'gold' ? barterRate(s, from, to) : from === 'gold' ? [price(to), 1] : [1, worth(from)];
+    return <>{lotOf(g, from)}<span className="mx-arrow">→</span>{lotOf(t, to)}</>;
   };
   const [from, setFrom] = useState<Tradable>(() => KINDS.find((t) => t !== 'gold' && have(t) > 0) ?? 'gold');
   const [to, setTo] = useState<Tradable>(() => (from === 'ore' ? 'wood' : from === 'gold' ? 'wood' : 'ore'));
@@ -67,11 +69,11 @@ export function MarketExchange({ state, s, faction, act }: { state: GameState; s
       </div>
       <div className="mx-sum" data-exchange-sum>
         {g > have(from) ? <span className="bad">{`Masz tylko ${have(from)} × ${TITLE[from]}.`}</span> : q.get < 1 ? <span className="bad">{`Za mało na choćby 1 × ${TITLE[to]}: oddaj co najmniej ${least(from, to)}.`}</span> : (
-          <span>{q.change > 0 ? `Oddajesz ${q.spent} × ${TITLE[from]}, dostajesz ${q.get} × ${TITLE[to]} i ${q.change} zł reszty.` : `Oddajesz ${q.spent} × ${TITLE[from]}, dostajesz ${q.get} × ${TITLE[to]}.`}</span>
+          <span className="mx-deal">{lotOf(q.spent, from, 38)}<span className="mx-arrow">→</span>{lotOf(q.get, to, 38)}{q.change > 0 && <span className="mx-change">{lotOf(q.change, 'gold', 22)} reszty</span>}</span>
         )}
         <GameButton kind="main" icon="wymiana" data-exchange-go disabled={!ok} onClick={() => { act({ type: 'kingdomExchange', settlementId: s.id, from, to, give: g }); setGive(least(from, to)); }}>Wymień</GameButton>
       </div>
-      <div className="mx-rate">{buildingLevel(s, 'market') >= 2 ? `Kurs: ${rate(from, to)}.` : `Kurs: ${rate(from, to)}. Duży targ daje lepsze kursy.`}</div>
+      <div className="mx-rate"><span>Kurs</span>{rate(from, to)}{buildingLevel(s, 'market') < 2 && <span>Duży targ daje lepsze kursy.</span>}</div>
     </div>
   );
 }

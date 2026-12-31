@@ -6,6 +6,10 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Wybór pomocników przed bitwą mówi, skąd się biorą miejsca w drużynie.
+- Karta bohatera: typ i specjalność mają ikony, podpisy i objaśnienia.
+- Targ i Paserka pokazują, który bohater handluje, i pozwalają go zmienić. Podgląd wymiany to teraz duże symbole surowców.
+- Wieża maga: wybierasz, który bohater się uczy (główny czy dowódca), czary są ułożone kręgami, a przy każdym stoi znak jego żywiołu.
 - Ocena walki: „niemożliwa” nie pojawia się już przy walce, którą drużyna wygrywa, choć ginie w niej bohater. Teraz to walka „groźna”.
 - Wybór pomocników przed bitwą: karty są ułożone od najsłabszej do najsilniejszej jednostki.
 - Przy rozstawianiu jednostek zasięg pod klawiszem Ctrl liczy się z miejsca, na którym jednostka właśnie stoi.

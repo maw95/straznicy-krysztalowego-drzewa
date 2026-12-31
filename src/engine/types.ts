@@ -1031,9 +1031,10 @@ export type Action =
   | { type: 'kingdomRefuge'; settlementId: string }
   /** Level 6, the Iron Clans' Runiczna Kuźnia: a rune forged on a support of the faction's pool (in a settlement with the forge). */
   | { type: 'kingdomForgeRune'; settlementId: string; unitId: string; rune: Rune }
-  | { type: 'kingdomBuyArtifact'; settlementId: string; artifactId: string }
+  /** `heroId` (here, in a sale and at the mage tower): another hero of the same player than the active one, to buy, sell or learn. */
+  | { type: 'kingdomBuyArtifact'; settlementId: string; artifactId: string; heroId?: string }
   /** An artifact from the active hero's backpack sold: on a market for half its price, in the Free Companies' Paserka for the full price. */
-  | { type: 'kingdomSellArtifact'; settlementId: string; artifactId: string }
+  | { type: 'kingdomSellArtifact'; settlementId: string; artifactId: string; heroId?: string }
   /** Level 4: one unit of a resource bought for gold or sold on an own settlement's market (the bots' purchases). */
   | { type: 'kingdomTrade'; settlementId: string; res: 'wood' | 'ore' | 'dust'; dir: 'buy' | 'sell' }
   /** Level 4: one unit of a resource swapped for one of another on the market (sold and bought at the market's prices, one action). */
@@ -1044,7 +1045,7 @@ export type Action =
   /** Level 6: the dwelling of one of the two units of a tier (it shuts the other out). */
   | { type: 'kingdomDwelling'; settlementId: string; unitId: string }
   /** Level 5: a spell learnt in the mage tower of an own settlement, cast in a battle by the active hero, cast on the map in the hero's turn. */
-  | { type: 'kingdomLearn'; settlementId: string; spell: SpellId }
+  | { type: 'kingdomLearn'; settlementId: string; spell: SpellId; heroId?: string }
   | { type: 'battleSpell'; spell: SpellId; targetId?: string; /** Zew Wiatru: where the ally lands (optional: without it the engine chooses). */ cell?: HexKey }
   | { type: 'mapSpell'; spell: SpellId }
   /** Level 5: a commander hired in the tavern of an own settlement, and a fallen commander bought back there. */

@@ -95,6 +95,31 @@
 .mx-sum .bad { color: #8A2A1A; }
 .mx-sum .btn { padding: 4px 22px; font-size: 17px; }
 .mx-rate { font-size: 14px; color: #6B4A22; }
+.mx-lot { display: inline-flex; align-items: center; gap: 3px; font-weight: 700; }
+.mx-arrow { font-size: 1.15em; color: #8A5A3A; line-height: 1; }
+.mx-deal { display: inline-flex; align-items: center; gap: 12px; font-size: 27px; color: #3A2508; }
+.mx-deal .mx-lot img { filter: drop-shadow(0 2px 2px rgba(58, 37, 8, 0.45)); }
+.mx-change { display: inline-flex; align-items: center; gap: 5px; font-size: 16px; color: #6B4A22; }
+.mx-rate { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+/* Whom the settlement serves (ShopperBar.tsx) and the mage tower's spells. */
+.shopper { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.shopper-heroes { display: flex; gap: 8px; flex-wrap: wrap; }
+.shopper-hero { display: inline-flex; align-items: center; gap: 9px; padding: 4px 14px 4px 5px; border-radius: 28px 10px 10px 28px; border: 2px solid rgba(107, 74, 34, 0.45); background: rgba(255, 246, 220, 0.55); color: #3A2508; font: inherit; text-align: left; cursor: pointer; opacity: 0.78; }
+.shopper-hero:hover { border-color: #B8862E; opacity: 1; }
+.shopper-hero.on { border-color: #C9962F; background: linear-gradient(#FFE9A8, #E9C46A); box-shadow: 0 0 0 1.5px #6B4A22; opacity: 1; }
+.shopper-hero:disabled { cursor: default; }
+.shopper-text { display: flex; flex-direction: column; line-height: 1.2; font-size: 16px; }
+.shopper-note { display: flex; gap: 10px; font-size: 14px; color: #5A3C16; }
+.shopper-mana { display: inline-flex; align-items: center; gap: 3px; }
+.tower-schools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 15px; }
+.tower-circle { display: flex; flex-direction: column; gap: 8px; }
+.tower-circle .market-head { display: flex; align-items: center; justify-content: space-between; }
+.tower-spell { display: flex; gap: 10px; align-items: center; }
+.tower-spell > img { flex: none; border-radius: 50%; }
+.tower-spell.known > img, .tower-spell.known .tower-spell-text { opacity: 0.62; }
+.tower-known { color: #2E7A32; font-size: 16px; }
+.tower-spell-text { flex: 1; font-size: 15px; line-height: 1.3; }
+.tower-spell-meta { display: inline-flex; align-items: center; gap: 3px; font-size: 14px; color: #6B4A22; }
 @media (max-width: 560px) { .mx-label { min-width: 0; width: 100%; } .mx-name { display: none; } .mx-chip { padding-right: 6px; } }
 /* A dwelling's window: the story, the card and the recruiting side by side; on a narrow screen they stack. */
 .td-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 22px; width: 100%; }

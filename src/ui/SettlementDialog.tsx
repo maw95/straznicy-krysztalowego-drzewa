@@ -5,7 +5,7 @@
 import { raceOf } from '../engine/teams';
 import { cloneElement, useEffect, useRef, useState, type ReactNode } from 'react';
 import { UNITS, type FactionId, type TeamId } from '../engine/data';
-import { artifactBill, fenceSellPrice, BUILDING_NAMES, BUILDING_TEXTS, buildingNames, buildingTexts, buildBlock, buildCost, buildingLevel, buildingsFor, canPay, forgeLevel, goldOf, hasUnit, healPrice, incomeOf, refugeHere, refugeTargets, RUNE_NAMES, RUNES, runeBlock, runesOf, KINGDOM, marketStock, mayRecruit, RECRUITS, recruitsOf, needsDwelling, dwellingOf, dwellingReady, DWELLING_COST, DWELLING_NAMES, DWELLING_TEXTS, resOf, spellPrice, type BuildingId } from '../engine/kingdom';
+import { artifactBill, shoppersOf, fenceSellPrice, BUILDING_NAMES, BUILDING_TEXTS, buildingNames, buildingTexts, buildBlock, buildCost, buildingLevel, buildingsFor, canPay, forgeLevel, goldOf, hasUnit, healPrice, incomeOf, refugeHere, refugeTargets, RUNE_NAMES, RUNES, runeBlock, runesOf, KINGDOM, marketStock, mayRecruit, RECRUITS, recruitsOf, needsDwelling, dwellingOf, dwellingReady, DWELLING_COST, DWELLING_NAMES, DWELLING_TEXTS, resOf, spellPrice, type BuildingId } from '../engine/kingdom';
 import { costText, ECONOMY, SIEGE, type Cost } from '../engine/economy';
 import { ARTIFACT_BY_ID, packOf, RARITY_NAMES, ALL_SETS as SETS } from '../engine/sites';
 import { ARCHETYPE_NAMES, archetypeOf, commanderOf, fallenOf, freeCommanders, heroLabel, mayRansom, ransomPrice, REALM } from '../engine/realm';
@@ -13,10 +13,12 @@ import { levelOf } from '../engine/growth';
 import { FACTION_MECHANICS, mayBuildSpark, shardsOf, shardTotal, SPARK_NAMES, SPARK_TEXTS } from '../engine/empire';
 import { MAGIC, manaOf, maxMana, SPELLS, teachableSpells, spellIconId, towerSchools } from '../engine/magic';
 import { SCHOOL_NAMES } from '../engine/spellsElemental';
-import type { Action, GameState } from '../engine/types';
+import { SpellSchoolIcon, SpellSchoolTag } from './spellSchool';
+import { ShopperBar } from './ShopperBar';
+import type { Action, GameState, HeroState } from '../engine/types';
 import { asset, COMPACT_QUERY, Modal, Portrait, Ribbon, teamFaction, useMedia, GameButton } from './common';
 import { CloseSeal } from './TreasureButton';
-import { ArtifactMedal } from './growthUi';
+import { ArtifactMedal, ROMAN } from './growthUi';
 import { StatIcon, StatText, RuleText } from './markers';
 import { CostIcons, ResourceStrip } from './resources';
 import { MarketExchange, MarketHead, MarketSale } from './MarketPanel';
@@ -122,6 +124,13 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
   const landRace = raceOf(state, s.land);
   const fs = state.factions[faction];
   const buyer = Object.values(state.heroes).find((h) => h.id === state.turnOrder[state.turnIndex] && h.faction === faction);
+  /** The hero that learns and trades here: the active one, unless the player picks their other hero. */
+  const [shopperId, setShopperId] = useState<string | null>(null);
+  const shoppers = buyer ? shoppersOf(state, buyer) : [];
+  const shopper = shoppers.find((h) => h.id === shopperId) ?? buyer;
+  /** For the actions: the hero is named only when it is not the active one. */
+  const forHero = shopper && shopper.id !== buyer?.id ? { heroId: shopper.id } : {};
+  const packNote = (h: HeroState) => <span title="Artefakty w plecaku">{`w plecaku: ${packOf(h).length}`}</span>;
   const price = (b: BuildingId) => buildCost(state, s, b);
   const ORDER = buildingsFor(state, faction);
   const act = (a: Action) => {
@@ -232,11 +241,12 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
       return (
         <div data-panel="market" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           {trade}
+          {shopper && <ShopperBar label="Handluje" heroes={shoppers} picked={shopper} onPick={setShopperId} note={packNote} />}
           <MarketHead>Kupno artefaktów</MarketHead>
           {stock.length === 0 && <i>Wyprzedane do następnej oferty (co {KINGDOM.stockRounds} rundy).</i>}
           {stock.map((id) => {
             const art = ARTIFACT_BY_ID[id];
-            const cost: Cost = buyer ? artifactBill(state, buyer, art) : { gold: KINGDOM.artifactPrice[art.rarity - 1] };
+            const cost: Cost = shopper ? artifactBill(state, shopper, art) : { gold: KINGDOM.artifactPrice[art.rarity - 1] };
             return (
               <div key={id} style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
                 <ArtifactMedal art={art} size={46} />
@@ -244,14 +254,14 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
                   <b className="fancy-name">{art.name}</b> <span className={`rarity r${art.rarity}`}>{RARITY_NAMES[art.rarity]}</span>{art.set && <span style={{ marginLeft: 6, color: '#7A4EA0' }}>zestaw: <span className="fancy-name">{SETS[art.set].name}</span></span>}
                   <div><RuleText text={art.text} /></div>
                 </div>
-                <button className="btn prim" disabled={!canPay(state, faction, cost)} data-buy={id} onClick={() => act({ type: 'kingdomBuyArtifact', settlementId: s.id, artifactId: id })} style={{ padding: '3px 14px', fontSize: 16 }}>
+                <button className="btn prim" disabled={!canPay(state, faction, cost)} data-buy={id} onClick={() => act({ type: 'kingdomBuyArtifact', settlementId: s.id, artifactId: id, ...forHero })} style={{ padding: '3px 14px', fontSize: 16 }}>
                   Kup (<StatText text={costText(cost)} />)
                 </button>
               </div>
             );
           })}
           <MarketHead>{buildingLevel(s, 'fence') >= 1 ? 'Sprzedaż artefaktów (w Paserce, pełna cena)' : 'Sprzedaż artefaktów'}</MarketHead>
-          <MarketSale s={s} buyer={buyer} act={act} />
+          <MarketSale s={s} buyer={shopper} act={(a) => act(a.type === 'kingdomSellArtifact' ? { ...a, ...forHero } : a)} />
           {upgrade}
         </div>
       );
@@ -290,29 +300,34 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
       const learnWhy = (cost: Cost): string | undefined => (!buyer ? 'Czarów uczy się bohater w swojej turze.' : !canPay(state, faction, cost) ? 'Za mało surowców na ten czar.' : undefined);
       return (
         <div data-panel="magic" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          {shopper ? <ShopperBar label="Uczy się" heroes={shoppers} picked={shopper} onPick={setShopperId} note={(h) => <><span className="shopper-mana" title={`Mana, wraca po ${MAGIC.regen} na rundę`}><img src={asset('ikony/mapa/mana.webp')} alt="mana" width={16} height={16} /><b data-mana>{manaOf(h)}</b> / {maxMana(h)}</span><span>{`czary: ${h.spells?.length ?? 0}`}</span></>} /> : <i>Czarów uczy się bohater w swojej turze.</i>}
+          {state.rules.experimental && <div data-tower-schools className="tower-schools"><span className="mx-label">Szkoły wieży</span>{towerSchools(state, s.id).map((x) => <span key={x} className={`spell-school ${x}`}><SpellSchoolIcon school={x} size={20} /><span>{SCHOOL_NAMES[x]}</span></span>)}<span>i czary ogólne</span></div>}
+          {[...new Set(teach.map((id) => SPELLS[id].circle))].sort((a, b) => a - b).map((circle) => (
+            <div key={circle} className="tower-circle" data-tower-circle={circle}>
+              <div className="market-head"><span>{`Krąg ${ROMAN[circle]}`}</span><CostIcons cost={spellPrice(teach.find((id) => SPELLS[id].circle === circle)!)} have={{ gold, res }} size={20} /></div>
+              {teach.filter((id) => SPELLS[id].circle === circle).map((id) => {
+                const known = Boolean(shopper?.spells?.includes(id));
+                const cost = spellPrice(id);
+                return (
+                  <div key={id} className={`tower-spell${known ? ' known' : ''}`} data-tower-spell={id}>
+                    <img src={asset(`ikony/czary/${spellIconId(id)}.webp`)} alt="" width={50} height={50} />
+                    <div className="tower-spell-text">
+                      <b className="fancy-name">{SPELLS[id].name}</b> {state.rules.experimental && <SpellSchoolTag spell={id} />} <span className="tower-spell-meta"><img src={asset('ikony/mapa/mana.webp')} alt="mana" width={16} height={16} />{SPELLS[id].mana} · {SPELLS[id].where === 'map' ? 'na mapie' : 'w bitwie'}</span>
+                      <div><RuleText text={SPELLS[id].text} /></div>
+                    </div>
+                    {known ? <b className="tower-known">Znany</b> : (
+                      <button className="btn prim" data-learn={id} disabled={!shopper || !canPay(state, faction, cost)} title={learnWhy(cost)} onClick={() => { sfx.play('magic_cast'); onAction({ type: 'kingdomLearn', settlementId: s.id, spell: id, ...forHero }); }} style={{ padding: '3px 14px', fontSize: 16 }}>
+                        Naucz się
+                      </button>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          ))}
           <span data-tower-help style={{ fontSize: 14, color: '#6B4A22' }}>
             Czary nie przychodzą same: kupujesz je tu przyciskiem „Naucz się”. Bohater nie musi stać w osadzie, ale wieża musi być w osadzie Twojej frakcji (wieże wroga i neutralne niczego nie uczą). {towerLevel < buildingNames(state, 'magic').length ? `Ta wieża uczy czarów do kręgu ${towerLevel}; wyższe kręgi otwiera jej ulepszenie.` : state.rules.experimental ? 'Ta wieża uczy czarów wszystkich czterech kręgów.' : 'Ta wieża uczy czarów wszystkich trzech kręgów.'} Kupiony czar trafia do księgi czarów bohatera i rzucasz go w bitwie za manę.
           </span>
-          {state.rules.experimental && <span data-tower-schools style={{ fontSize: 14, color: '#6B4A22' }}>Szkoły tej wieży: <b>{towerSchools(state, s.id).map((x) => SCHOOL_NAMES[x]).join(', ')}</b> (i czary ogólne).</span>}
-          {buyer ? <span style={{ fontSize: 14, color: '#6B4A22' }}>Uczy się {heroLabel(buyer)} (bohater, którego jest tura). Mana: <b data-mana>{manaOf(buyer)}</b> / {maxMana(buyer)}, wraca po {MAGIC.regen} na rundę.</span> : <i>Czarów uczy się bohater w swojej turze.</i>}
-          {teach.map((id) => {
-            const known = Boolean(buyer?.spells?.includes(id));
-            const cost = spellPrice(id);
-            return (
-              <div key={id} style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
-                <img src={asset(`ikony/czary/${spellIconId(id)}.webp`)} alt="" width={46} height={46} />
-                <div style={{ flex: 1, fontSize: 15, lineHeight: 1.25 }}>
-                  <b className="fancy-name">{SPELLS[id].name}</b> <span style={{ fontSize: 14, color: '#6B4A22' }}>krąg {SPELLS[id].circle} · mana {SPELLS[id].mana} · {SPELLS[id].where === 'map' ? 'na mapie' : 'w bitwie'}</span>
-                  <div><RuleText text={SPELLS[id].text} /></div>
-                </div>
-                {known ? <b style={{ color: '#2E7A32' }}>Znany</b> : (
-                  <button className="btn prim" data-learn={id} disabled={!buyer || !canPay(state, faction, cost)} title={learnWhy(cost)} onClick={() => { sfx.play('magic_cast'); onAction({ type: 'kingdomLearn', settlementId: s.id, spell: id }); }} style={{ padding: '3px 14px', fontSize: 16 }}>
-                    Naucz się (<StatText text={costText(cost)} />)
-                  </button>
-                )}
-              </div>
-            );
-          })}
           {upgrade}
         </div>
       );
@@ -442,13 +457,13 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
     }
     if (b === 'fence') {
       const lvl = buildingLevel(s, 'fence');
-      const pack = buyer ? packOf(buyer) : [];
+      const pack = shopper ? packOf(shopper) : [];
       return (
         <div data-panel="fence" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           {BUILDING_TEXTS.fence.slice(0, lvl).map((t, i) => (
             <div key={i} data-effect-level={i + 1} style={{ display: 'flex', gap: 8 }}><b style={{ color: '#2E7A32' }}>{i + 1}.</b><RuleText text={t} /></div>
           ))}
-          {!buyer && <i>Artefakty sprzedaje bohater w swojej turze.</i>}
+          {shopper ? <ShopperBar label="Sprzedaje" heroes={shoppers} picked={shopper} onPick={setShopperId} note={packNote} /> : <i>Artefakty sprzedaje bohater w swojej turze.</i>}
           {buyer && pack.length === 0 && <i data-fence-empty>Plecak bohatera jest pusty.</i>}
           {pack.map((art, i) => (
             <div key={`${art.id}-${i}`} style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
@@ -457,7 +472,7 @@ export function SettlementDialog({ state, settlementId, faction, onAction, onClo
                 <b className="fancy-name">{art.name}</b> <span className={`rarity r${art.rarity}`}>{RARITY_NAMES[art.rarity]}</span>
                 <div><RuleText text={art.text} /></div>
               </div>
-              <button className="btn prim" data-sell={art.id} onClick={() => act({ type: 'kingdomSellArtifact', settlementId: s.id, artifactId: art.id })} style={{ padding: '3px 14px', fontSize: 16 }}>
+              <button className="btn prim" data-sell={art.id} onClick={() => act({ type: 'kingdomSellArtifact', settlementId: s.id, artifactId: art.id, ...forHero })} style={{ padding: '3px 14px', fontSize: 16 }}>
                 Sprzedaj (<StatText text={`+${fenceSellPrice(art)} zł`} />)
               </button>
             </div>

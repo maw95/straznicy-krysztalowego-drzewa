@@ -423,7 +423,13 @@ button.skill-card:hover, button.skill-card:focus-visible { transform: translateY
 .hero-number-icon img { height: 28px; display: block; }
 .hero-number b { font-size: 30px; line-height: 1.05; font-variant-numeric: lining-nums; }
 .hero-number .lbl { color: #6B4A22; font-size: 14px; letter-spacing: 0.04em; }
-.hero-kind { font-size: 15px; line-height: 1.3; display: grid; gap: 4px; }
+.hero-kind { font-size: 15px; line-height: 1.3; display: grid; gap: 8px; }
+.hero-kind-row { display: flex; gap: 10px; align-items: flex-start; cursor: help; }
+.hero-kind-row > img { flex: none; object-fit: contain; }
+.hero-kind-label { display: block; font-family: var(--caps); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; color: #7A5426; }
+.hero-kind-name { font-size: 17px; }
+.hero-kind-name::first-letter { text-transform: uppercase; }
+.hero-kind-name { display: inline-block; }
 .skill-medals { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 6px 0; }
 .skill-medal { position: relative; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; line-height: 0; transition: transform 0.12s; }
 .skill-medal.on { box-shadow: 0 0 0 3px #B8862E, 0 0 12px 2px rgba(214, 164, 58, 0.8); transform: scale(1.05); }
@@ -495,3 +501,6 @@ button.skill-card:hover, button.skill-card:focus-visible { transform: translateY
   .play-row .xpbar-text { font-size: 14px; }
 }
 
+
+/* Where the places for supports come from (the window before a battle). */
+.team-place { display: inline-block; padding: 1px 9px; margin: 2px; border-radius: 10px; background: rgba(243, 210, 122, 0.14); color: #F3D27A; }

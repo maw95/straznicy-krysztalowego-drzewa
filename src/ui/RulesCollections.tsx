@@ -4,12 +4,12 @@
 import { useState, type ReactNode } from 'react';
 import { ARTIFACT_QUOTES } from '../content/quotes';
 import { KINGDOM } from '../engine/kingdom';
-import { ALL_SPELL_IDS, LORE_OF, MAGIC, schoolOf, SPELLS, spellIconId, type SpellId } from '../engine/magic';
+import { ALL_SPELL_IDS, MAGIC, SPELLS, spellIconId } from '../engine/magic';
 import { ALL_ARTIFACTS, ALL_SETS, ARTIFACT_BY_ID, RARITY_NAMES, type Rarity, type SetDef, type Slot } from '../engine/sites';
-import { SCHOOL_NAMES, SCHOOLS, type School } from '../engine/spellsElemental';
+import { SCHOOL_KEYS, SCHOOL_LABELS, schoolKey, SpellSchoolIcon, SpellSchoolTag, type SchoolKey } from './spellSchool';
 import { asset } from './common';
 import { details } from './details';
-import { artifactDetails, ArtifactMedal, SkillIcon, SLOT_NAMES } from './growthUi';
+import { artifactDetails, ArtifactMedal, SLOT_NAMES } from './growthUi';
 import { RuleText, StatText } from './markers';
 import { useScales } from './statScale';
 
@@ -102,13 +102,6 @@ export function RulesArtifacts() {
   );
 }
 
-/** A general spell belongs to no school. */
-type SchoolKey = School | 'general';
-const schoolKey = (id: SpellId): SchoolKey => schoolOf(id) ?? 'general';
-const SCHOOL_KEYS: SchoolKey[] = [...SCHOOLS, 'general'];
-const SCHOOL_LABELS: Record<SchoolKey, string> = { ...SCHOOL_NAMES, general: 'Czary ogólne' };
-const SpellSchoolIcon = ({ school, size }: { school: SchoolKey; size: number }) => (school === 'general' ? null : <SkillIcon skill={LORE_OF[school]} size={size} />);
-
 export function RulesSpells() {
   const [circle, setCircle] = useState<number | null>(null);
   const [school, setSchool] = useState<SchoolKey | null>(null);
@@ -141,7 +134,7 @@ export function RulesSpells() {
               <img src={asset(`ikony/czary/${spellIconId(id)}.webp`)} alt="" width={46} height={46} style={{ flex: 'none', borderRadius: '50%' }} />
               <div>
                 <b className="fancy-name">{SPELLS[id].name}</b>{' '}
-                <span className={`spell-school ${schoolKey(id)}`} data-spell-school={schoolKey(id)}><SpellSchoolIcon school={schoolKey(id)} size={20} /><span>{SCHOOL_LABELS[schoolKey(id)]}</span></span>{' '}
+                <SpellSchoolTag spell={id} />{' '}
                 <span style={{ color: '#6B4A22' }}>{SPELLS[id].where === 'map' ? `· ${SPELLS[id].mana} many · na mapie` : `· ${SPELLS[id].mana} many · w bitwie`}</span>
                 <div><RuleText text={SPELLS[id].text} /></div>
               </div>

@@ -7,7 +7,7 @@ import { abilityTextFor, raceOfHero, scaleText, UNITS } from '../engine/data';
 import { unitAttackBase, unitSpeed } from '../engine/battle';
 import { heroBattleUnit } from '../engine/game';
 import { levelOf, MILESTONE_LEVELS, milestoneText, skillRank, skillText, SKILL_NAMES, isBranch, type SkillId } from '../engine/growth';
-import { HERO_TYPE_NAMES, specialtyOf, TYPE_TEXTS } from '../engine/heroTypes';
+import { HERO_TYPE_NAMES, specialtyOf, TYPE_TEXTS, type HeroType, type Specialty } from '../engine/heroTypes';
 import { manaOf, maxMana } from '../engine/magic';
 import { heroLabel } from '../engine/realm';
 import { ARTIFACT_BY_ID, gearOf, packOf, passTargets, ALL_SETS as SETS, setCount } from '../engine/sites';
@@ -222,6 +222,19 @@ function SkillMedals({ hero }: { hero: HeroState }) {
   );
 }
 
+const TYPE_ICON: Record<HeroType, string> = { warrior: 'ikony/przyciski/miecze.webp', hunter: 'ikony/przyciski/rog.webp', sage: 'ikony/przyciski/czary.webp' };
+/** The picture of what a speciality gives. */
+const specialtyIcon = (s: Specialty): string =>
+  s.spellPower ? 'ikony/mapa/ksiega.webp' : s.supportHp ? 'ikony/umiejetnosci/leader.webp' : s.xp ? 'ikony/mapa/doswiadczenie.webp' : s.gold ? 'ikony/mapa/zloto.webp' : s.move ? 'ikony/mapa/ruch.webp' : s.marksman ? 'ikony/umiejetnosci/marksman.webp' : s.airborne ? 'ikony/umiejetnosci/swift.webp' : 'ikony/mapa/mana.webp';
+
+/** One fact of a hero's nature: what kind of fact it is, its name and what it gives. */
+const KindRow = ({ icon, label, name, text, help }: { icon: string; label: string; name: string; text: string; help: string }) => (
+  <div className="hero-kind-row" title={help}>
+    <img src={asset(icon)} alt="" width={42} height={42} />
+    <div><span className="hero-kind-label">{label}</span><b className="hero-kind-name">{name}</b><div><RuleText text={text} /></div></div>
+  </div>
+);
+
 /** The hero's sheet. Without `state` (a hero outside a game) the numbers are left out. */
 export function HeroSheet({ hero, state, onAction }: { hero: HeroState; state?: GameState; onAction?: (a: Action) => void }) {
   const specialty = hero.kind ? specialtyOf(hero) : undefined;
@@ -236,8 +249,8 @@ export function HeroSheet({ hero, state, onAction }: { hero: HeroState; state?: 
             {state && <HeroNumbers hero={hero} state={state} />}
             {hero.kind && (
               <div data-hero-kind className="hero-kind">
-                <div><b style={{ textTransform: 'capitalize' }}>{HERO_TYPE_NAMES[hero.kind]}</b>: <RuleText text={TYPE_TEXTS[hero.kind]} /></div>
-                {specialty && <div><b>{specialty.name}</b>: <RuleText text={specialty.text} /></div>}
+                <KindRow icon={TYPE_ICON[hero.kind]} label="Typ bohatera" name={HERO_TYPE_NAMES[hero.kind]} text={TYPE_TEXTS[hero.kind]} help="Typ mówi, w czym bohater rośnie sam, z każdym poziomem, bez względu na wybrane umiejętności." />
+                {specialty && <KindRow icon={specialtyIcon(specialty)} label="Specjalność" name={specialty.name} text={specialty.text} help="Specjalność to stała premia, którą ma tylko ten bohater. Działa od pierwszego poziomu." />}
               </div>
             )}
             <SkillMedals hero={hero} />
