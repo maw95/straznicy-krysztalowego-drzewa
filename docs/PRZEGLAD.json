@@ -62,6 +62,98 @@
             "Jest dobrze",
             "Są uwagi (opisz niżej)"
           ]
+        },
+        {
+          "id": "muz3-boss",
+          "title": "Lokalny model: drugi utwór dla bossa",
+          "text": "ACE-Step 1.5 na Twojej karcie, 0 CU. Uczony na orkiestrze z domeny publicznej i fantasy na licencji CC0. Nie słyszę muzyki, wybrałem utwory bez dziur w środku. Zaznacz te, które nadają się do gry.",
+          "media": [
+            {
+              "kind": "audio",
+              "src": "/.tmp/przeglad/media/muzyka/ace-boss-5.mp3",
+              "label": "A: równy i głośny od początku"
+            },
+            {
+              "kind": "audio",
+              "src": "/.tmp/przeglad/media/muzyka/ace-boss-7.mp3",
+              "label": "B: cichy wstęp, potem pełna orkiestra"
+            },
+            {
+              "kind": "audio",
+              "src": "/.tmp/przeglad/media/muzyka/ace-boss-2-po.mp3",
+              "label": "C: spokojniejszy, wyraźna melodia"
+            }
+          ],
+          "multi": true,
+          "options": [
+            "A",
+            "B",
+            "C",
+            "Żaden: próbuj dalej lokalnie",
+            "Żaden: zrób w Scenario (ok. 60 CU)"
+          ]
+        },
+        {
+          "id": "muz3-osada",
+          "title": "Lokalny model: drugi utwór dla osady Przymierza",
+          "text": "Lutnia, flet, skrzypce i ciepłe smyczki. Zaznacz te, które nadają się do gry.",
+          "media": [
+            {
+              "kind": "audio",
+              "src": "/.tmp/przeglad/media/muzyka/ace-osada-5.mp3",
+              "label": "A: pełniejsze brzmienie"
+            },
+            {
+              "kind": "audio",
+              "src": "/.tmp/przeglad/media/muzyka/ace-osada-7.mp3",
+              "label": "B: szybszy, z kulminacją w środku"
+            },
+            {
+              "kind": "audio",
+              "src": "/.tmp/przeglad/media/muzyka/ace-osada-2-po.mp3",
+              "label": "C: kameralny, jedna melodia"
+            }
+          ],
+          "multi": true,
+          "options": [
+            "A",
+            "B",
+            "C",
+            "Żaden: próbuj dalej lokalnie",
+            "Żaden: zrób w Scenario (ok. 60 CU)"
+          ]
+        },
+        {
+          "id": "muz3-nauka",
+          "title": "Czy nauka modelu coś dała?",
+          "text": "Te same utwory z tym samym ziarnem losowym, bez nauki i po niej. W pomiarach różnica jest mała. Od odpowiedzi zależy, której wersji będę używać.",
+          "media": [
+            {
+              "kind": "audio",
+              "src": "/.tmp/przeglad/media/muzyka/ace-boss-2-przed.mp3",
+              "label": "Boss: przed nauką"
+            },
+            {
+              "kind": "audio",
+              "src": "/.tmp/przeglad/media/muzyka/ace-boss-2-po.mp3",
+              "label": "Boss: po nauce"
+            },
+            {
+              "kind": "audio",
+              "src": "/.tmp/przeglad/media/muzyka/ace-osada-2-przed.mp3",
+              "label": "Osada: przed nauką"
+            },
+            {
+              "kind": "audio",
+              "src": "/.tmp/przeglad/media/muzyka/ace-osada-2-po.mp3",
+              "label": "Osada: po nauce"
+            }
+          ],
+          "options": [
+            "Lepiej po nauce",
+            "Lepiej przed nauką",
+            "Nie słyszę różnicy"
+          ]
         }
       ]
     },

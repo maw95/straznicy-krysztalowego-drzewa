@@ -225,3 +225,10 @@ Z czego to się składa: **dziennik gry** (`log`) rośnie do 18–29 KB, **pola 
 ## Ruch klient–serwer: przegląd (15.11.2026)
 
 Klient wysyła do serwera tylko akcję (ok. 30 B). Serwer odsyła **pełny stan gry** każdemu graczowi po każdym ruchu. Pomiar na grze z poziomem Osada (botowa partia, 2 na 2): start 7 kB (krótka mapa) do 17 kB (długa), w środku partii na długiej mapie 56 kB, w bitwie 26 kB; po kompresji `permessage-deflate` (włączona w `server.ts` backendu) 2–8 kB na wiadomość. Wniosek: różnice zamiast pełnego stanu nie są potrzebne (ruch jest rzędu kilku kB na ruch), a stan poziomu 4 (surowce, flagi właścicieli kopalń, budynki) doda najwyżej kilka kB. Oferta targu jest już liczona z ziarna. Do ponownego pomiaru po poziomie 5 (drugi bohater podwaja dane bohaterów).
+
+## Lokalny model muzyki (ACE-Step 1.5, licencja MIT, 0 CU)
+
+- Folder `~/lokalna-muzyka` (ok. 30 GB): `ACE-Step/` (program i modele `acestep-v15-xl-sft`), `dane/` (89 fragmentów do nauki), `ucz.sh`, `ACE-Step/dane_nauki/lora2/final` (dostrojenie „gleamroot orchestra”).
+- Utwór: `~/lokalna-muzyka/ACE-Step/.venv/bin/python scripts/muzyka/graj.py plan.json folder --seeds 1,2 --lora ~/lokalna-muzyka/ACE-Step/dane_nauki/lora2/final` (ok. 50 s za 2 minuty muzyki; bez `--lora` wersja nieuczona). Najpierw zatrzymaj ComfyUI (`systemctl --user stop skd-comfy`): karta ma 12 GB.
+- Ocena bez słuchania: `scripts/muzyka/miary.py` (tonacja, tempo, ciche miejsca, obraz widma). Z siedmiu wariantów na temat trzy były bez przerw w środku.
+- Nauka: `dane.py get|cut` (Musopen), `fantasy_pobierz.py` i `fantasy_dane.py` (CC0 z OpenGameArt), potem `ucz.sh`. Fragmenty po 60 s: przy 95 s brakuje pamięci karty. Błąd przestaje spadać po ok. 10 przejściach z 40 (całość 40 minut). Tylko nagrania wolne od praw: żadnych ścieżek z filmów i cudzych gier.
