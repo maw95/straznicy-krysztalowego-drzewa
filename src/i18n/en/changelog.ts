@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Wybór pomocników przed bitwą: karty są ułożone od najsłabszej do najsilniejszej jednostki.": "Choosing supports before a battle: the cards go from the weakest unit to the strongest.",
   "Przy rozstawianiu jednostek zasięg pod klawiszem Ctrl liczy się z miejsca, na którym jednostka właśnie stoi.": "While units are being set up, the Ctrl reach is counted from where the unit has just been put.",
   "Dźwięk ataku Mosiężnego Pająka nie spóźnia się już względem strzału.": "The Brass Spider's attack sound no longer lags behind its shot.",
   "Stojące jednostki zaczynają się ruszać: oddychają, a wiszące w powietrzu machają skrzydłami. Na razie sześć postaci, reszta w drodze. Ruch można wyłączyć w Opcjach.": "Standing units begin to move: they breathe, and those hanging in the air beat their wings. Six characters so far, the rest is on the way. The motion can be turned off in the options.",

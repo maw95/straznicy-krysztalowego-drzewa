@@ -5,7 +5,8 @@ import { raceOf, teamsOf } from '../engine/teams';
 import { StatText } from './markers';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { heroLabel } from '../engine/realm';
-import { FACTION_NAMES, UNITS, type TeamId } from '../engine/data';
+import { FACTION_NAMES, supportTier, UNITS, type TeamId } from '../engine/data';
+import { UNIT_POTENTIAL } from '../engine/unitPotential';
 import { controlCounts, objectiveOf, OBJECTIVES } from '../engine/objectives';
 import { type GameState, type LogEntry } from '../engine/types';
 import { Frame, Seal, FACTION_RING, Portrait, Ribbon, asset, landPicture, teamFaction, useMedia, GameButton, type SealName } from './common';
@@ -17,7 +18,8 @@ import { type OnlineState } from '../online/api';
 import { viewHeight, viewWidth } from './uiScale';
 
 export function SupportSelect({ state, faction, level, onPick }: { state: GameState; faction: TeamId; /** How hard the fight looks (only for the side that started it). */ level: FightLevel | null; onPick: (ids: string[]) => void }) {
-  const pool = state.factions[faction].supportsAlive;
+  // From the weakest to the strongest: by level, then by strength in battle.
+  const pool = [...state.factions[faction].supportsAlive].sort((a, b) => supportTier(a) - supportTier(b) || (UNIT_POTENTIAL[a] ?? 0) - (UNIT_POTENTIAL[b] ?? 0));
   const [picked, setPicked] = useState<string[]>([]);
   // Two supports in the other levels; the team's places in level 3.
   const n = Math.min(supportSlots(state, faction), pool.length);
