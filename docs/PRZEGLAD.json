@@ -1,6 +1,71 @@
 {
   "sections": [
     {
+      "title": "Menu główne",
+      "items": [
+        {
+          "id": "ui-twoje-partie",
+          "title": "„Twoje partie”: który układ?",
+          "text": "Tryby są już poprawione: Potyczka, Arena i Turniej, bez zgłoszonych błędów. Liczby na zrzutach są przykładowe (wygrane : przegrane). W każdej propozycji przycisk „Dokładne dane” znika, a szczegóły otwiera kliknięcie w całe okienko. Polecam A: używa tych samych medalionów co wybór trybu i od razu widać, o czym jest okienko. D jest najskromniejsza: jeden pasek nad linkami, najwięcej miejsca na tło.",
+          "media": [
+            {
+              "kind": "img",
+              "src": "/.tmp/przeglad/media/partie/desktop_dzis.png",
+              "label": "Dziś (poprawione tryby)"
+            },
+            {
+              "kind": "img",
+              "src": "/.tmp/przeglad/media/partie/desktop_a.png",
+              "label": "A. Trzy medaliony"
+            },
+            {
+              "kind": "img",
+              "src": "/.tmp/przeglad/media/partie/poziomo_a.png",
+              "label": "A. Trzy medaliony (telefon)"
+            },
+            {
+              "kind": "img",
+              "src": "/.tmp/przeglad/media/partie/desktop_b.png",
+              "label": "B. Paski wygranych"
+            },
+            {
+              "kind": "img",
+              "src": "/.tmp/przeglad/media/partie/poziomo_b.png",
+              "label": "B. Paski wygranych (telefon)"
+            },
+            {
+              "kind": "img",
+              "src": "/.tmp/przeglad/media/partie/desktop_c.png",
+              "label": "C. Pierścień z procentem"
+            },
+            {
+              "kind": "img",
+              "src": "/.tmp/przeglad/media/partie/poziomo_c.png",
+              "label": "C. Pierścień z procentem (telefon)"
+            },
+            {
+              "kind": "img",
+              "src": "/.tmp/przeglad/media/partie/desktop_d.png",
+              "label": "D. Jeden pasek"
+            },
+            {
+              "kind": "img",
+              "src": "/.tmp/przeglad/media/partie/poziomo_d.png",
+              "label": "D. Jeden pasek (telefon)"
+            }
+          ],
+          "options": [
+            "A. Trzy medaliony",
+            "B. Paski wygranych",
+            "C. Pierścień z procentem",
+            "D. Jeden pasek",
+            "Zostaje obecny",
+            "Są uwagi (opisz niżej)"
+          ]
+        }
+      ]
+    },
+    {
       "title": "Zgłoszenia z gry (31.12)",
       "items": [
         {

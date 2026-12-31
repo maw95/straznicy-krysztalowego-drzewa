@@ -4,6 +4,7 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Menu, „Twoje partie”: liczą się Potyczka, Arena i Turniej, bez kampanii i treningów. Zniknął licznik zgłoszonych błędów, a „Dokładne dane” pokazują też turnieje i najdalszy etap.": "Menu, \"Your games\": Skirmish, Arena and Tournament count, without campaigns and trainings. The counter of reported bugs is gone, and \"Detailed data\" also shows tournaments and the furthest stage.",
   "Artefakty można przeciągać między plecakiem a ekwipunkiem bohatera, myszą albo palcem.": "Artifacts can be dragged between the backpack and the hero's gear, with the mouse or a finger.",
   "W bitwie przy strzelcu widać podpowiedź, że w jednej aktywacji może się ruszyć albo zaatakować, ale nie jedno i drugie.": "In a battle a shooter's hint says that in one activation it can move or attack, but not both.",
   "Poprawka: opisy pancerza i run podają prawdziwe liczby (Runa Kamienia daje pancerz 3, a nie 1).": "Fix: the texts of armour and runes give the true numbers (the Stone Rune gives armour 3, not 1).",

@@ -6,6 +6,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+- Menu, „Twoje partie”: liczą się Potyczka, Arena i Turniej, bez kampanii i treningów. Zniknął licznik zgłoszonych błędów, a „Dokładne dane” pokazują też turnieje i najdalszy etap.
 - Artefakty można przeciągać między plecakiem a ekwipunkiem bohatera, myszą albo palcem.
 - W bitwie przy strzelcu widać podpowiedź, że w jednej aktywacji może się ruszyć albo zaatakować, ale nie jedno i drugie.
 - Poprawka: opisy pancerza i run podają prawdziwe liczby (Runa Kamienia daje pancerz 3, a nie 1).

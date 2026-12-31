@@ -5,6 +5,7 @@
 import { MAP_SIZE_ORDER, type FactionId, type TeamId, type MapSize } from '../engine/data';
 import { levelOf, pointsFor, type LevelName } from '../engine/scoring';
 import { BOT_LEVEL_NAMES, BOT_LEVELS, type GameState, type SetupOptions } from '../engine/types';
+import { readProfile } from './expeditionRun';
 import type { SaveFile } from './saves';
 import { JOURNAL_KEY as KEY, trimJournal } from './storage';
 
@@ -226,6 +227,25 @@ export function journalFactions(j: Journal = readJournal()): FactionRow[] {
     }
   }
   return [...rows.values()].map((r) => ({ ...r, winRate: rate(r.won, r.lost) })).sort((a, b) => b.played - a.played);
+}
+
+/** The games of the player's record in the menu: skirmishes and arena matches (no campaigns, trainings or cooperation; the battles of a tournament count as its run). */
+export function recordedGames(j: Journal = readJournal()): Journal {
+  return { ...j, games: j.games.filter(({ save: { setup: s } }) => s.mode !== 'coop' && !s.campaign && !s.training && !s.expedition) };
+}
+
+export interface Tally { won: number; lost: number }
+export interface PlayerRecord { skirmish: Tally; arena: Tally; tournament: Tally & { best: number; points: number }; finished: number; won: number; lost: number; winRate: number | null; points: number }
+
+/** "Twoje partie": the three modes of the menu. A tournament is won when every stage is cleared; each of its won battles still gives points. */
+export function playerRecord(j: Journal = readJournal()): PlayerRecord {
+  const s = journalStats(recordedGames(j));
+  const runs = readProfile();
+  const points = j.games.filter((g) => g.save.setup.expedition).reduce((n, g) => n + gamePoints(g), 0);
+  const tournament = { won: runs.finished, lost: runs.runs - runs.finished, best: runs.bestCleared, points };
+  const won = s.won + tournament.won;
+  const lost = s.lost + tournament.lost;
+  return { skirmish: s.skirmish, arena: s.arena, tournament, finished: s.finished + runs.runs, won, lost, winRate: rate(won, lost), points: s.points + points };
 }
 
 export function buildExport(name: string, feedback: string): TesterExport {

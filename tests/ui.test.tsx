@@ -176,8 +176,8 @@ describe('bug reports', () => {
 
 describe('tester journal', () => {
   it('keeps games in the browser and exports them with feedback from "Dla testerów"', async () => {
-    // A finished coop game and one still running, as the game itself records them.
-    const setup = (seed: number) => ({ mode: 'coop' as const, mapSize: 'short' as const, battleMode: 'arena' as const, seed, seats: [{ name: 'Ala', faction: 'dawn' as const, controller: 'human' as const, heroId: 'goldDragon' }], rules: { ...DEFAULT_RULES } });
+    // A finished skirmish and one still running, as the game itself records them.
+    const setup = (seed: number) => ({ mode: 'pvp' as const, mapSize: 'short' as const, battleMode: 'arena' as const, seed, seats: [{ name: 'Ala', faction: 'dawn' as const, controller: 'human' as const, heroId: 'goldDragon' }], rules: { ...DEFAULT_RULES } });
     const won = { ...createGame(setup(1)), phase: 'over' as const, winner: 'dawn' as const, endReason: 'test' };
     window.history.replaceState(null, '', '/');
     recordGame({ setup: setup(1), actions: [], reports: [{ createdAt: 'x', actionIndex: 0, round: 1, screen: 'adventure', text: 'błąd', recentLog: [], viewport: '', userAgent: '' }] }, won);
@@ -261,8 +261,13 @@ describe('win rate and points', () => {
 
   it('opens the detailed table from the menu', async () => {
     window.history.replaceState(null, '', '/');
-    finish(coop(1, 'short', 'normal'), 'dawn');
-    finish(coop(2, 'short', 'zero'), 'horde');
+    const pvp = (seed: number, level: 'zero' | 'normal') => ({ ...coop(seed, 'short', level), mode: 'pvp' as const });
+    finish(pvp(1, 'normal') as never, 'dawn');
+    finish(pvp(2, 'zero') as never, 'horde');
+    // Neither a cooperation nor a campaign belongs to the record; a tournament counts by its runs.
+    finish(coop(4, 'short', 'normal'), 'dawn');
+    finish({ ...pvp(5, 'normal'), campaign: { id: 'dawn', scenario: 'x' } } as never, 'dawn');
+    localStorage.setItem('skd-expedition-profile', JSON.stringify({ runs: 3, finished: 1, bestCleared: 8, daily: {} }));
     recordGame({ setup: coop(3, 'long', 'hard'), actions: [] }, createGame(coop(3, 'long', 'hard')));
     const { container } = render(<App />);
     const doc = container.ownerDocument;
@@ -271,9 +276,10 @@ describe('win rate and points', () => {
     const rows = [...doc.querySelectorAll('table[aria-label="Dokładne dane"] tr')].map((tr) => [...tr.children].map((c) => c.textContent));
     expect(rows).toEqual([
       ['Tryb', 'Mapa', 'Poziom', 'Rozegrane', 'Wygrane', 'Przegrane', '% zwycięstw', 'Punkty'],
-      ['Kooperacja', 'Najmniejsza', 'Poziom I', '1', '0', '1', '0%', '0'],
-      ['', 'Najmniejsza', 'Normalny', '1', '1', '0', '100%', '9'],
-      ['Razem', '2', '1', '1', '50%', '9'],
+      ['Potyczka', 'Najmniejsza', 'Poziom I', '1', '0', '1', '0%', '0'],
+      ['', 'Najmniejsza', 'Równy bój', '1', '1', '0', '100%', '9'],
+      ['Turniej', 'najdalej: etap 8 z 8', '3', '1', '2', '33%', '0'],
+      ['Razem', '5', '2', '3', '40%', '9'],
     ]);
   });
 });

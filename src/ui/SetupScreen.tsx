@@ -10,7 +10,7 @@ import { saveMap, type StoredMap } from './playerMapStore';
 import { basesOf, PLAYER_MAP_ID } from '../engine/customMaps';
 import { sizeOfMap, trialSides, withPlayerMap, type PlayerMap } from '../engine/playerMaps';
 import { createGame } from '../engine/game';
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { FACTION_HEROES, FACTION_NAMES, heroPool, MAP_SIZE_ORDER, MAX_PVP_PLAYERS, SECRET_HEROES, UNITS, type FactionId, type MapSize } from '../engine/data';
 import { FACTION_PACKS } from '../engine/factions';
 import { COMMANDERS } from '../engine/realm';
@@ -23,7 +23,7 @@ import { Logo, useCoverArt } from './Logo';
 import { setShareGames, shareGames } from './shareGames';
 import { asset, Frame, Ribbon, GameButton } from './common';
 import { describeSave, parseSave, type SaveFile } from './saves';
-import { journalStats } from './journal';
+import { playerRecord } from './journal';
 import { tutorialEnabled, setTutorialEnabled } from './Tutorial';
 import { autoFullscreen, fullscreenSupported, setAutoFullscreen } from './fullscreen';
 import { withTransition } from './motion';
@@ -65,7 +65,7 @@ const againLabel = (t: TableConfig): string => (t.mode === 'arena' ? 'Arena' : `
 export function SetupScreen({ onJourney, session, online, onOnline, onStart, onLoad, autosave, onRules, onTesters, onStats, onIntro, onChangelog, onCredits, onNovel, onChronicle, chronicleNews = 0, start }: { /** The page the menu opens on (the list of trainings, after one of them); missing = the first page. */ start?: 'training'; /** The page of the campaigns or of the Tournament came up or went away (its music). */ onJourney?: (on: boolean) => void; session: boolean; online: { label: string; title: string }; onOnline: (intent: 'new' | 'load', table?: { mode: Mode; digital: boolean }) => void; onStart: (s: SetupOptions) => void; onLoad: (s: SaveFile) => void; autosave: SaveFile | null; onRules: () => void; onTesters: () => void; onStats: () => void; onIntro: () => void; onChangelog: () => void; onCredits: () => void; onNovel: () => void; onChronicle: () => void; /** Chronicle entries opened and not read yet. */ chronicleNews?: number }) {
   const cover = useCoverArt();
   // Both read and replay saved games: once per visit to the menu, not on every hover and keystroke.
-  const stats = useMemo(journalStats, []);
+  const stats = useMemo(() => playerRecord(), []);
   const saveLabel = useMemo(() => autosave && describeSave(autosave), [autosave]);
   /** The Expedition run in progress (it keeps itself between battles; "Wczytaj grę" only leads back to it). */
   const expeditionRun = useMemo(() => { const r = readRun(); return r && !r.lost ? r : null; }, []);
@@ -498,32 +498,18 @@ export function SetupScreen({ onJourney, session, online, onOnline, onStart, onL
                 <div className="stats-grid">
                   <span>Rozegrane</span>
                   <b>{stats.finished}</b>
-                  <span>Kooperacja</span>
-                  <b>
-                    <span className="win">{stats.coop.won} wygr.</span> · <span className="loss">{stats.coop.lost} przegr.</span>
-                  </b>
-                  <span>Potyczka</span>
-                  <b>
-                    <span className="win">{stats.skirmish.won} wygr.</span> · <span className="loss">{stats.skirmish.lost} przegr.</span>
-                  </b>
-                  {stats.arena.won + stats.arena.lost > 0 && (
-                    <>
-                      <span>Arena</span>
+                  {([['Potyczka', stats.skirmish], ['Arena', stats.arena], ['Turniej', stats.tournament]] as const).map(([name, t]) => (
+                    <Fragment key={name}>
+                      <span>{name}</span>
                       <b>
-                        <span className="win">{stats.arena.won} wygr.</span> · <span className="loss">{stats.arena.lost} przegr.</span>
+                        <span className="win">{t.won} wygr.</span> · <span className="loss">{t.lost} przegr.</span>
                       </b>
-                    </>
-                  )}
+                    </Fragment>
+                  ))}
                   <span>Procent wygranych</span>
                   <b>{stats.winRate === null ? '—' : `${stats.winRate}%`}</b>
                   <span>Punkty</span>
                   <b className="points">{stats.points}</b>
-                  {stats.reports > 0 && (
-                    <>
-                      <span>Zgłoszone błędy</span>
-                      <b>{stats.reports}</b>
-                    </>
-                  )}
                 </div>
                 <button className="btn plate parch stats-more" onClick={onStats}>
                   Dokładne dane
