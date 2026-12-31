@@ -407,6 +407,9 @@ export function attackTargets(state: GameState, u: BattleUnit, from: HexKey | nu
   const only = (list: BattleUnit[]) => (challenger ? list.filter((e) => e.id === challenger.id) : list);
   if (UNITS[u.defId].attackType === 'melee') return only(near);
   if (near.length) return only(near);
+  // A shooter that moved only strikes: its shot needs a still stand.
+  const act = b.activation;
+  if (from !== u.pos || (act?.unitId === u.id && act.moved)) return [];
   return only(enemies.filter((e) => cellsOf(e).some((c) => hasLineOfSight(state, from, c))));
 }
 
@@ -426,18 +429,18 @@ export function unitReach(state: GameState, u: BattleUnit): { walk: Set<HexKey>;
   const footprints = heads.flatMap((k) => (large ? tailOptions(b, u, k).map((t) => ({ head: k, cells: [k, t] })) : [{ head: k, cells: [k] }]));
   const own0 = new Set(cellsOf(u));
   const walk = new Set<HexKey>([...heads, ...footprints.flatMap((f) => f.cells).filter((c) => !own0.has(c))]);
-  const moves = canAttackAfterMove(state, u);
-  const stands = [{ head: u.pos, cells: cellsOf(u) }, ...(moves ? footprints : [])];
-  const ranged = !moves;
+  // A shooter: only from where it stands (after a move it may only strike a neighbour of the cell it walked to).
+  const ranged = UNITS[u.defId].attackType === 'ranged';
+  const stands = [{ head: u.pos, cells: cellsOf(u) }, ...(ranged ? [] : footprints)];
   const engaged = ranged && enemiesOf(b, u).some((e) => cellsOf(e).some((c) => cellsOf(u).some((m) => adjacent(m, c))));
   const obstacles = obstacleSet(b);
   const own = new Set(cellsOf(u));
   // Blue: where the unit can walk. Red: the other cells it could hit something on (a shooter: its whole line of fire from where it stands).
   for (const c of layoutCells(b)) {
-    if (obstacles.has(c) || own.has(c) || (moves && walk.has(c))) continue;
+    if (obstacles.has(c) || own.has(c) || (!ranged && walk.has(c))) continue;
     if (stands.some((s) => s.cells.some((m) => adjacent(m, c)) || (ranged && !engaged && hasLineOfSight(state, s.head, c)))) hit.add(c);
   }
-  return { walk, hit, from: moves ? 'walk' : engaged ? 'engaged' : 'stand' };
+  return { walk, hit, from: !ranged ? 'walk' : engaged ? 'engaged' : 'stand' };
 }
 
 /**
@@ -520,7 +523,7 @@ export function attackDamage(state: GameState, att: BattleUnit, target: BattleUn
     if (ab === 'bloodCall' && target.hp < target.maxHp) dmg += abilityNum(att, 'bloodCallBonus') * scaleOf(state);
     if (useAbility && ab === 'fireBreath') dmg += abilityNum(att, 'breathBonus') * scaleOf(state);
     if (useAbility && ab === 'ramBlow' && movedDistance >= ABILITY.ramBlowMinMove) dmg += ABILITY.ramBlowBonus * scaleOf(state);
-    if (ab === 'standShot' && movedDistance === 0) dmg += ABILITY.standShotBonus * scaleOf(state);
+    if (ab === 'standShot' && movedDistance === 0 && att.status.stood) dmg += ABILITY.standShotBonus * scaleOf(state);
     if (ab === 'giantBane' && isLarge(state, target)) dmg += ABILITY.giantBonus * scaleOf(state);
     // Strzał zza Wydmy: the archer next to an obstacle shoots harder.
     if (ab === 'coverShot' && att.pos && cellsOf(att).some((c) => neighborKeys(c).some((k) => obstacleSet(state.battle!).has(k)))) dmg += ABILITY.coverBonus * scaleOf(state);
@@ -985,6 +988,7 @@ function beginActivation(state: GameState, unitId: string, moveOnly: boolean) {
 export function endActivation(state: GameState) {
   const b = state.battle!;
   const act = b.activation;
+  if (act && b.units[act.unitId]) b.units[act.unitId].status.stood = !act.moved;
   // A mirage that vanished in its own activation (it stepped up to a watching Jackal) is no longer on the list of units.
   if (act && b.units[act.unitId]) {
     const u = b.units[act.unitId];
@@ -1737,9 +1741,9 @@ export function battleMove(state: GameState, to: HexKey, tail?: HexKey) {
 }
 
 /** Whether the unit may still attack after moving: never for a shooter (both editions since backlog 95). */
-export function canAttackAfterMove(_state: GameState, u: BattleUnit): boolean {
-  // Both editions (the board one since backlog 95): a shooter that moved does not shoot in that activation.
-  return UNITS[u.defId].attackType !== 'ranged';
+export function canAttackAfterMove(state: GameState, u: BattleUnit): boolean {
+  // A shooter that moved never shoots in that activation; in the digital edition it may still strike an enemy next to it (attackTargets).
+  return UNITS[u.defId].attackType !== 'ranged' || isDigital(state.rules);
 }
 
 /** The level of the Herds' mechanic building (Kamień Tętentu) a side has: 0 for any other faction or without the building. */
@@ -2127,11 +2131,14 @@ export function battleHop(state: GameState, to: HexKey) {
   endActivation(state);
 }
 
+/** The bronze mole of the Clans digs further than the others and may strike in the activation it comes up in. */
+export const strikesFromBurrow = (u: BattleUnit): boolean => u.defId === 'bronzeMole';
+
 /** How far the unit may teleport instead of moving (Podkop, Król Burzy); 0 when it cannot. */
 export function teleportRange(state: GameState, u: BattleUnit): number {
   if (!abilityActive(state) || !isDigital(state.rules)) return 0;
   const ab = abilityOf(u);
-  return slowedRange(u, ab === 'burrow' ? ABILITY.burrowRange : ab === 'stormKing' ? ABILITY.stormTeleportRange : ab === 'wyrmBurrow' ? ABILITY.wyrmRange : 0);
+  return slowedRange(u, ab === 'burrow' ? (strikesFromBurrow(u) ? ABILITY.moleRange : ABILITY.burrowRange) : ab === 'stormKing' ? ABILITY.stormTeleportRange : ab === 'wyrmBurrow' ? ABILITY.wyrmRange : 0);
 }
 
 /** Cells the active unit may teleport to (empty when it has already moved or attacked, or in a duel). */
@@ -2169,7 +2176,9 @@ export function battleTeleport(state: GameState, to: HexKey) {
     log(state, 'ability', 'Opuszczone pole zostaje naładowane.');
   }
   stepOnFields(state, u);
-  endActivation(state);
+  // The bronze mole may strike an enemy it comes up beside; the other diggers only change their place.
+  if (strikesFromBurrow(u) && u.alive && b.activation === act && attackTargets(state, u).length) return;
+  if (b.activation === act && !b.winner) endActivation(state);
 }
 
 /** Pola Naładowane: a unit that has stepped on a charged field takes damage. */

@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { applyAction, createGame, runeBonus, sparkBonus } from '../src/engine/game';
 import { ABILITY, FACTION_HEROES, supportTier } from '../src/engine/data';
-import { arenaCell, attackDamage, formationArmor, fortifyCells, inFormation, makeBattleUnit, predictDamage, reachableCells, scaleOf, hpScaleOf } from '../src/engine/battle';
+import { arenaCell, attackDamage, attackTargets, battleAttack, battleTeleport, endActivation, teleportCells, teleportRange, formationArmor, fortifyCells, inFormation, makeBattleUnit, predictDamage, reachableCells, scaleOf, hpScaleOf } from '../src/engine/battle';
 import { assignSlots, teamsOf } from '../src/engine/teams';
 import { canBeMoved, pushWithCollision } from '../src/engine/primitives';
 import { botPurchase, botRune, resourceIncomeOf, runeBlock } from '../src/engine/kingdom';
@@ -139,11 +139,34 @@ describe('Mur Tarcz (Sala Tarcz)', () => {
 });
 
 describe('abilities of the units', () => {
-  it('Ostrzał z Miejsca (Mosiężny Pająk): + A only when it has not moved', () => {
+  it('Ostrzał z Miejsca (Mosiężny Pająk): + A from the second still activation on, none after a move', () => {
     const s = fight([['brassSpider', 'dawn', 4, 8], ['ancientBear', 'horde', 8, 8, 99]]);
-    const still = attackDamage(s, at(s, 'brassSpider'), at(s, 'ancientBear'), false, 0);
-    const moved = attackDamage(s, at(s, 'brassSpider'), at(s, 'ancientBear'), false, 2);
-    expect(still - moved).toBe(ABILITY.standShotBonus * scaleOf(s));
+    const spider = at(s, 'brassSpider');
+    const damage = (moved: number) => attackDamage(s, spider, at(s, 'ancientBear'), false, moved);
+    const first = damage(0);
+    endActivation(s);
+    expect(spider.status.stood).toBe(true);
+    expect(damage(0) - first).toBe(ABILITY.standShotBonus * scaleOf(s));
+    expect(damage(2)).toBe(first);
+  });
+
+  it('Podkop (Kret z Brązu): comes up to 7 cells away and may strike there; another digger ends its turn', () => {
+    const dig = (id: string) => {
+      const s = fightClans([[id, 'dawn', 2, 4], ['ancientBear', 'horde', 6, 8, 99]]);
+      const u = at(s, id), bear = at(s, 'ancientBear');
+      const to = teleportCells(s, u).find((k) => attackTargets(s, u, k).length > 0);
+      return { s, u, bear, to };
+    };
+    const { s, u, bear, to } = dig('bronzeMole');
+    expect(to).toBeDefined();
+    expect(teleportRange(s, u)).toBe(ABILITY.moleRange);
+    battleTeleport(s, to!);
+    expect(s.battle!.activation?.unitId).toBe(u.id);
+    const hp = bear.hp;
+    battleAttack(s, bear.id, false);
+    expect(bear.hp).toBeLessThan(hp);
+    const old = dig('oldMiner');
+    expect(teleportRange(old.s, old.u)).toBe(ABILITY.burrowRange);
   });
 
   it('Na Duże Cele (Pogromca): + A against large units only', () => {

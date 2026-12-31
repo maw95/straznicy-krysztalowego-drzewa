@@ -83,7 +83,7 @@ register({
   'Raz na bitwę: wskazany sąsiedni sojusznik leci z Rokiem do jego następnego ruchu i ląduje obok niego.': 'Once per battle: a chosen neighbouring ally flies with the Roc on its next move and lands next to it.',
   'Zamiast ruchu zakopuje się i wynurza na wolnym polu w odległości do {0}, odpychając sąsiednich wrogów o 1 pole.': 'Instead of moving it burrows and comes up on a free cell within {0}, pushing the enemies next to it 1 cell away.',
   'Raz na bitwę: zamiast ruchu kładzie się. Do końca swojej następnej aktywacji ma pancerz {0} i nie da się jej odepchnąć, a pierwszy wróg, który stanie obok, dostaje od razu cios ({1} obrażenia).': 'Once per battle: lies down instead of moving. Until the end of her next activation she has armour {0} and cannot be pushed, and the first enemy that steps up next to her is struck at once ({1} damage).',
-  'Stała: +{0} A, gdy w tej aktywacji się nie ruszała.': 'Passive: +{0} ATK when she has not moved in this activation.',
+  'Stała: +{0} A, gdy nie ruszała się w tej ani w poprzedniej aktywacji.': 'Passive: +{0} ATK when she has not moved in this activation or the one before.',
   'Raz na bitwę: sojusznik odzyskuje {0} Ż.': 'Once per battle: an ally regains {0} HP.',
   // mechanic and the Spark
   'Na początku bitwy Cesarstwo stawia na swojej połowie {0} miraż: atrapę jednej ze swoich jednostek (nie bohatera), której wróg nie odróżni od prawdziwej. Atak w miraż przepada, a miraż znika; nie atakuje. Kolejne poziomy Pałacu Mirażu dają drugi miraż, zamianę miejsc jednostki z jej mirażem (raz na bitwę) i oślepianie tego, kto rozbił miraż.':

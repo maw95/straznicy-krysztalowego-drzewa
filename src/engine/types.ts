@@ -534,6 +534,8 @@ export interface UnitStatus {
   rootedNext: boolean;
   cursedNext: number;
   nextAttackBonus: number;
+  /** The unit did not move in its last activation (standShot: the bonus comes from the second still activation on). */
+  stood?: boolean;
   battleAttackBonus: number;
   battleSpeedBonus: number;
   damageReduction: number;

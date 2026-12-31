@@ -18,6 +18,7 @@ import {
   ramCharged,
   breathSecondTarget,
   canAttackAfterMove,
+  strikesFromBurrow,
   canHitTwo,
   canUseBattleItem,
   catapultTargets,
@@ -493,7 +494,7 @@ function planActivation(state: GameState, u: BattleUnit): Plan {
     const pollenAt = () => (pollenHere ??= pollenCost(mine));
     // The side's hero weighs the danger of the enemies that can really get to it, and its caution does not fade while it is hurt (HERO_GUARD).
     const risk = isLeader ? (reachDanger(leaderReach!, mine) / Math.max(1, u.hp)) * (u.hp <= u.maxHp * HERO_GUARD.hurt ? 1 : caution) : (danger(threats, mine) / Math.max(1, u.hp)) * caution;
-    // A shooter of the digital ruleset cannot shoot after moving: from another cell it only takes a position.
+    // A shooter does not shoot after moving: from another cell it only strikes a neighbour (attackTargets), or takes a position (the board edition).
     const targets = act.attacked || act.moveOnly || (cell !== u.pos && !canAttackAfterMove(state, u)) ? [] : attackTargets(state, u, cell);
     // Rzut Sztyletem: the Beduin throws from where it stands (before its move), at a target it cannot reach with a blow.
     if (cell === u.pos && !act.attacked && !act.moveOnly) {
@@ -1322,10 +1323,17 @@ function digUp(state: GameState, u: BattleUnit): Action | null {
   if (!cells.length) return null;
   const shooters = enemiesOf(state.battle!, u).filter((e) => UNITS[e.defId].attackType === 'ranged');
   const threats = threatsTo(state, u);
-  const besides = (k: HexKey) => shooters.some((e) => dist2(cellsOf(e), plannedFootprint(state, u, k)) === 1);
+  const strikes = strikesFromBurrow(u);
+  const besides = (k: HexKey) => (strikes ? enemiesOf(state.battle!, u) : shooters).some((e) => dist2(cellsOf(e), plannedFootprint(state, u, k)) === 1);
   if ([u.pos!, ...reachableCells(state, u).keys()].some(besides)) return null;
   const risk = (k: HexKey) => danger(threats, plannedFootprint(state, u, k));
   const best = cells.filter(besides).sort((x, y) => risk(x) - risk(y) || (x < y ? -1 : 1))[0];
+  // A digger that may strike comes up beside a shooter first, then beside anyone.
+  if (strikes) {
+    const far = (k: HexKey) => shooters.some((e) => dist2(cellsOf(e), plannedFootprint(state, u, k)) === 1) ? 0 : 1;
+    const go = cells.filter(besides).sort((x, y) => far(x) - far(y) || risk(x) - risk(y) || (x < y ? -1 : 1))[0];
+    return go ? { type: 'battleTeleport', to: go } : null;
+  }
   return best && risk(best) < u.hp ? { type: 'battleTeleport', to: best } : null;
 }
 

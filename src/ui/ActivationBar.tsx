@@ -29,7 +29,7 @@ export function activationHint(b: BattleState, o: { deploySide: TeamId | null; p
   if (act.attacked) return 'Atak wykonany';
   if (act.moved) return o.targets ? 'Wybierz cel ataku' : 'Brak celu — zakończ';
   if (o.leap) return 'Ruch, potem atak. Fioletowe pola: Szalony Skok (raz na bitwę)';
-  if (UNITS[active.defId].attackType === 'ranged') return o.targets ? 'Atak albo ruch, nie oba' : 'Brak celu (po ruchu nie zaatakuje)';
+  if (UNITS[active.defId].attackType === 'ranged') return o.targets ? 'Strzał albo ruch i cios wręcz' : 'Brak celu strzału: ruch i cios wręcz';
   return 'Ruch, potem atak';
 }
 

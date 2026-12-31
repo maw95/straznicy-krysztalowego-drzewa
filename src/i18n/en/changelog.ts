@@ -4,6 +4,8 @@ import { register } from '../translate';
 
 // in preparation
 register({
+  "Klan: Kret z Brązu ma 5 Życia i 3 Ataku, kopie na 7 pól i może uderzyć po wynurzeniu. Mosiężny Pająk, Gundar, Łuczniczka Karawany i Świetlikowa Łuczniczka mają premię za stanie dopiero od drugiej aktywacji bez ruchu.": "Clan: the Bronze Mole has 5 Health and 3 Attack, digs up to 7 cells and may strike when it surfaces. The Brass Spider, Gundar, the Caravan Archer and the Firefly Archer get their bonus for standing still from the second activation without a move.",
+  "Zasady: strzelec może podejść do wroga i uderzyć go wręcz w tej samej aktywacji. Strzał nadal wymaga stania w miejscu.": "Rules: a shooter may walk up to an enemy and strike it hand to hand in the same activation. A shot still needs a still stand.",
   "Mapa: żadne pole nie jest już odcięte górami i przepaściami. Skrzynie, kopalnie i inne miejsca zawsze da się odwiedzić (wcześniej zdarzało się to na co dwudziestej piątej mapie).": "Map: no hex is cut off by mountains and chasms any more. Chests, mines and other places can always be visited (it used to happen on one map in twenty-five).",
   "Muzyka: drugi utwór do walk z bossami i drugi utwór w osadzie Przymierza Świtu.": "Music: a second track for boss fights and a second one in the Dawn Covenant's settlement.",
   "Menu, „Twoje partie”: nowy wygląd. Paski zwycięstw i przegranych z ikonami trybów, pierścień z procentem wygranych i rangi za punkty: od Brązu po Kryształowe Drzewo.": "Menu, “Your games”: a new look. Bars of wins and losses with the icons of the modes, a ring with the share of wins, and ranks for points: from Bronze to the Crystal Tree.",
