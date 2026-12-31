@@ -17269,6 +17269,115 @@
       "data": "2026-12-30",
       "ai": true,
       "licencja": "Wan 2.2: Apache 2.0; FLUX.2 klein 4B: Apache 2.0"
+    },
+    {
+      "id": "ikony/przyciski-kurtyna",
+      "pliki": [
+        "public/assets/ikony/przyciski/kurtyna.webp"
+      ],
+      "typ": "ikona przycisku „Wprowadzenie” (kurtyna teatru z kryształem), 96 px",
+      "zrodlo": "lokalnie (ComfyUI)",
+      "narzedzie": "scripts/animacje/grafiki.py",
+      "model": "FLUX.2 klein 4B + LoRA gleamroot_ikony_v1",
+      "prompt": "gleamroot style, a fantasy game icon of one single object: a small theatre stage opening, heavy deep red velvet curtains with golden fringe drawn apart to both sides and tied with golden tassels, a carved golden arch above them, between the curtains a deep blue starry night with one glowing blue crystal. Bold simple silhouette, thick outline, painted, centred, the whole object in the picture, plain black background, no text, no ring, no frame around it",
+      "data": "2026-12-31",
+      "ai": true,
+      "licencja": "FLUX.2 klein 4B: Apache 2.0"
+    },
+    {
+      "id": "muzyka/battle-crystal-oath",
+      "pliki": [
+        "public/assets/music/battle-crystal-oath.mp3"
+      ],
+      "typ": "muzyka (bitwa): bohaterski, d-moll, 116 BPM, 2:00",
+      "zrodlo": "Scenario",
+      "narzedzie": "Scenario (60 CU) + ffmpeg (wyrównanie głośności, wyjście 2 s, mp3 128 kbps)",
+      "model": "ElevenLabs Music v2.5",
+      "prompt": "Instrumental battle music for a turn-based fantasy strategy game set in an old storybook world of enchanted forests, crystal trees and knights. Live symphony orchestra recorded in a warm concert hall, rich and professional, not synthetic. Heroic and determined, D minor turning to F major, 116 BPM, 4/4. Starts at full energy from the first second: driving staccato low strings and timpani set a galloping pulse, field snare and big frame drums underneath. A bold, singable main melody in four French horns, answered by trumpets, then taken over by soaring violins. The middle section keeps the pulse and the same loudness while a folk fiddle and wooden flute vary the melody over plucked strings and hand drums. The main melody returns with full brass and glittering tubular bells and glockenspiel like ringing crystal. Steady intensity all the way through, no quiet break, no slow intro, no drop, no electronic sounds, no electric guitar. It loops: the last bars lead back to the opening pulse.",
+      "data": "2026-12-31",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+    },
+    {
+      "id": "muzyka/battle-gambit",
+      "pliki": [
+        "public/assets/music/battle-gambit.mp3"
+      ],
+      "typ": "muzyka (bitwa): mroczny i podstępny, e-moll, 6/8, 100 BPM, 2:00",
+      "zrodlo": "Scenario",
+      "narzedzie": "Scenario (60 CU) + ffmpeg (wyrównanie głośności, wyjście 2 s, mp3 128 kbps)",
+      "model": "ElevenLabs Music v2.5",
+      "prompt": "Instrumental battle music for a turn-based fantasy strategy game, a tense clash of two armies where every move counts. Live symphony orchestra recorded in a warm concert hall, rich and professional, not synthetic. Dark, cunning and suspenseful but still adventurous, E minor with a phrygian colour, 6/8 at 100 BPM. Starts at full energy from the first second: a rolling ostinato in cellos and violas with col legno bows, deep taiko and low tom drums, short stabs of trombones and tuba. The main melody is carried by a solo cello and a low clarinet, then by the whole string section with French horns in counterpoint. Hammered dulcimer and harp add an old medieval colour. The second half raises the stakes: trumpets answer the horns, rhythm in the full percussion, a proud melodic climax, then back to the opening ostinato. Clear memorable melody, steady intensity all the way through, no quiet break, no slow intro, no electronic sounds, no electric guitar. It loops: the last bars lead back to the opening ostinato.",
+      "data": "2026-12-31",
+      "ai": true,
+      "licencja": "Scenario, plan płatny: pełna licencja komercyjna bez tantiem"
+    },
+    {
+      "id": "muzyka/boss-epic-battle",
+      "pliki": [
+        "public/assets/music/boss-epic-battle.mp3"
+      ],
+      "typ": "muzyka (walki z bossami)",
+      "tytul": "Boss Battle Music",
+      "narzedzie": "gotowy utwór, wyrównana głośność (ffmpeg), mp3 128 kbps",
+      "zrodlo": "Juhani Junkala (SubspaceAudio) – https://opengameart.org/content/boss-battle-music",
+      "data": "wybrane przez autora 2026-12-31",
+      "ai": "nie",
+      "licencja": "CC0"
+    },
+    {
+      "id": "muzyka/dawn-old-tower-inn",
+      "pliki": [
+        "public/assets/music/dawn-old-tower-inn.mp3"
+      ],
+      "typ": "muzyka (osada Przymierza Świtu)",
+      "tytul": "Medieval: The Old Tower Inn",
+      "narzedzie": "gotowy utwór, wyrównana głośność (ffmpeg), mp3 128 kbps",
+      "zrodlo": "RandomMind – https://opengameart.org/content/medieval-the-old-tower-inn",
+      "data": "wybrane przez autora 2026-12-31",
+      "ai": "nie",
+      "licencja": "CC0"
+    },
+    {
+      "id": "muzyka/journey-medieval-exploration",
+      "pliki": [
+        "public/assets/music/journey-medieval-exploration.mp3"
+      ],
+      "typ": "muzyka (kampanie i Turniej)",
+      "tytul": "Medieval: Exploration",
+      "narzedzie": "gotowy utwór, wyrównana głośność (ffmpeg), mp3 128 kbps",
+      "zrodlo": "RandomMind – https://opengameart.org/content/medieval-exploration",
+      "data": "wybrane przez autora 2026-12-31",
+      "ai": "nie",
+      "licencja": "CC0"
+    },
+    {
+      "id": "muzyka/defeat-medieval",
+      "pliki": [
+        "public/assets/music/defeat-medieval.mp3"
+      ],
+      "typ": "muzyka (przegrana)",
+      "tytul": "Medieval: Defeat Theme",
+      "narzedzie": "gotowy utwór, wyrównana głośność (ffmpeg), mp3 128 kbps",
+      "zrodlo": "RandomMind – https://opengameart.org/content/medieval-defeat-theme",
+      "data": "wybrane przez autora 2026-12-31",
+      "ai": "nie",
+      "licencja": "CC0"
+    },
+    {
+      "id": "jednostki/ataki-3112",
+      "pliki": [
+        "public/assets/jednostki/szronowy_paz/atak.webp",
+        "public/assets/jednostki/mantykora_zmierzchu/atak.webp"
+      ],
+      "typ": "nowe ataki z namalowanych poz (zamach, cios); cięciwa łuku pazia narysowana skryptem scripts/animacje/cieciwa.py",
+      "zrodlo": "lokalnie (ComfyUI)",
+      "narzedzie": "scripts/animacje/lokalne.py",
+      "model": "Wan 2.2 I2V A14B + FLUX.2 klein 4B (pozy)",
+      "prompt": "opisy ruchu w .tmp/lokalne-wideo/{courtPage_a6,duskManticore_a7}/opis.json, zasady w docs/grafika/POTOK_ANIMACJI.md",
+      "data": "2026-12-31",
+      "ai": true,
+      "licencja": "Wan 2.2: Apache 2.0; FLUX.2 klein 4B: Apache 2.0"
     }
   ]
 }
