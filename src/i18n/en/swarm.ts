@@ -85,7 +85,7 @@ register({
     'Passive: the enemy hit cannot move in its next activation and is poisoned (it loses {0} HP at the start of its next {1} activations).',
   'Stała: pancerz {0}; pola, przez które przejdzie, porasta grzybnia.': 'Passive: armour {0}; the cells it walks through are covered by the mycelium.',
   'Raz na bitwę: wszyscy wrogowie w promieniu {0} pól tracą swoją następną aktywację.': 'Once per battle: every enemy within {0} cells loses its next activation.',
-  'Stała: +{0} A, gdy w tej aktywacji się nie ruszała.': 'Passive: +{0} ATK when she has not moved in this activation.',
+  'Stała: +{0} A, gdy nie ruszała się w tej ani w poprzedniej aktywacji.': 'Passive: +{0} ATK when she has not moved in this activation or the one before.',
   // mechanic and the Spark
   'Pola rozstawienia Roju i pola, na których zginęła jakakolwiek jednostka, porasta grzybnia; jednostka Roju na grzybni ma +{0} A. Kolejne poziomy Serca Grzybni: grzybnia także na polach, z których Rój atakował, trucizna dla wroga, który skończy ruch na grzybni, i +{1} Ż dla jednostki Roju na grzybni na początku jej aktywacji.':
     'The deploy cells of the Swarm and the cells where any unit fell are covered by the mycelium; a unit of the Swarm on the mycelium has +{0} ATK. The next levels of the Mycelium Heart: mycelium also on the cells the Swarm attacked from, poison for an enemy that ends its move on the mycelium, and +{1} HP for a unit of the Swarm on the mycelium at the start of its activation.',

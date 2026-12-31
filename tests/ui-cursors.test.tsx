@@ -51,6 +51,19 @@ function cursors(state: GameState): Record<string, string> {
 }
 
 describe('cursors over units in battle', () => {
+  it('a shooter of the digital game walks up to an enemy it cannot shoot and strikes it; one in its sights it shoots from where it stands', async () => {
+    const digital = (units: Parameters<typeof fight>[0], obstacles: Parameters<typeof fight>[1] = []) => { const s = fight(units, obstacles); s.rules.ruleset = 'digital'; return s; };
+    const behind = () => digital([['elfDruid', 'dawn', 4, 4], ['caveSpider', 'horde', 4, 8]], [[4, 6]]);
+    const cursor = (s: GameState, id: string) => { const r = render(<BattleView state={s} canAct onAction={() => {}} onShowCard={() => {}} footer={null} />); const c = r.container.querySelector(`button.token[data-unit="${id}"]`)!.className.match(/cur-\w+/)?.[0]; r.unmount(); return c; };
+    expect(cursor(behind(), 'caveSpider')).toBe('cur-melee');
+    expect(cursor(digital([['elfDruid', 'dawn', 4, 4], ['goblinShaman', 'horde', 4, 8]]), 'goblinShaman')).toBe('cur-ranged');
+    const actions: Action[] = [];
+    const { container } = render(<BattleView state={behind()} canAct onAction={(a) => actions.push(a)} onShowCard={() => {}} footer={null} />);
+    // Without a pointer the first tap aims, the second attacks.
+    for (let tap = 0; tap < 2; tap++) await act(async () => fireEvent.click(container.querySelector('button.token[data-unit="caveSpider"]')!));
+    expect(actions[0]?.type).toBe('battleMove');
+  });
+
   it('a ranged unit: an arrow over a clear shot, a crossed-out arrow when an obstacle is in the way', () => {
     const c = cursors(fight([['elfDruid', 'dawn', 4, 4], ['goblinShaman', 'horde', 4, 8], ['caveSpider', 'horde', 8, 4]], [[4, 6]]));
     expect(c.goblinShaman).toBe('cur-blocked');

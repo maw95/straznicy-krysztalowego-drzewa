@@ -7,7 +7,7 @@
 // The report compares the contributions with groupPower (today's formula) and with the potential of single units (unitPotential.ts):
 // each is fitted as a line over ln(power); R² says how much of the contributions it explains, the residual where it errs most.
 // Usage: npx tsx scripts/sim/grupa.ts [battles per unit = 150] [contexts comma separated = all] [--all]
-//   --all prints every unit; without it the ones each formula misses most. SIM_WORKERS=n: processes. Writes .tmp/grupa.json.
+//   --all prints every unit; without it the ones each formula misses most. SIM_WORKERS=n: processes; ONLY=id,id: these units only. Writes .tmp/grupa.json.
 
 import './override';
 import { execFile } from 'node:child_process';
@@ -130,7 +130,7 @@ async function main() {
   const per = Number(args[0] ?? 150);
   const contexts = (args[1] ? args[1].split(',') : [...CONTEXTS]) as Context[];
   for (const c of contexts) if (!CONTEXTS.includes(c)) throw new Error(`Nie ma kontekstu ${c} (są: ${CONTEXTS.join(', ')})`);
-  const jobs = contexts.flatMap((c) => unitsOf(c).map((id) => `${c}:${id}`));
+  const jobs = contexts.flatMap((c) => unitsOf(c).filter((id) => !process.env.ONLY || process.env.ONLY.split(',').includes(id)).map((id) => `${c}:${id}`));
   const t0 = Date.now();
   const workers = Number(process.env.SIM_WORKERS) || Math.max(1, Math.round(cpus().length * 0.8));
   const CHUNK = 3;

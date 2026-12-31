@@ -76,11 +76,11 @@ Ostatni cios kończy bitwę natychmiast, więc interfejs przytrzymuje ostatni st
 ### Ruch kończy turę (digital, 5.11.2026)
 
 Jednostka, która ruszyła się bez ataku, kończy aktywację automatycznie (nie ma osobnego „potem wybierz cel albo zakończ”).
-- **Strzelec** po ruchu nie strzela: ruch zastępuje strzał (strzela, stojąc w miejscu).
+- **Strzelec** po ruchu nie strzela, ale może uderzyć wręcz wroga, do którego doszedł, za pełny Atak (decyzja autora 31.12.2026; pomiar: siła strzelców bez zmian, więc bez kary).
 - **Jednostka wręcz** zachowuje aktywację po ruchu tylko wtedy, gdy ruch doprowadził ją do wroga w zasięgu ataku (klik w wroga to ruch i
   atak w jednym geście, jak dotąd); gdy nikogo nie dosięga, tura kończy się sama.
 - **Wyrównanie:** strzelcy mają `DIGITAL_RANGED_BONUS` (+1 do ataku, `data.ts`). Wartość tymczasowa do strojenia symulacjami.
-- Roboty (`ai/battleAi.ts`) stosują tę samą regułę: strzelec ocenia strzał tylko z miejsca, w którym stoi.
+- Roboty (`ai/battleAi.ts`) stosują tę samą regułę: strzelec ocenia strzał z miejsca, w którym stoi, i cios wręcz po dojściu.
 
 ### Zasłanianie strzału jednostkami (6.11.2026)
 

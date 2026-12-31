@@ -7,6 +7,9 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 ## W przygotowaniu
 
 - Mapa: kopalnia rudy na pustyni ma własny obraz, wcześniej wyglądała jak źródło Pyłu.
+- Klan: Kret z Brązu ma 5 Życia i 3 Ataku, kopie na 7 pól i może uderzyć po wynurzeniu. Mosiężny Pająk, Gundar, Łuczniczka Karawany i Świetlikowa Łuczniczka mają premię za stanie dopiero od drugiej aktywacji bez ruchu.
+- Zasady: strzelec może podejść do wroga i uderzyć go wręcz w tej samej aktywacji. Strzał nadal wymaga stania w miejscu.
+- Mapa: żadne pole nie jest już odcięte górami i przepaściami. Skrzynie, kopalnie i inne miejsca zawsze da się odwiedzić (wcześniej zdarzało się to na co dwudziestej piątej mapie).
 - Muzyka: drugi utwór do walk z bossami i drugi utwór w osadzie Przymierza Świtu.
 - Menu, „Twoje partie”: nowy wygląd. Paski zwycięstw i przegranych z ikonami trybów, pierścień z procentem wygranych i rangi za punkty: od Brązu po Kryształowe Drzewo.
 - Osady: rozbudowane koszary wszystkich frakcji są całe (wcześniej miały uciętą wieżę i zasłaniały kuźnię), a nad murami nie wiszą już skrawki trawy i brązowe plamy.
@@ -22,7 +25,7 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 - Harpia na arenie wygląda jak na swoim portrecie: skrzydła zamiast rąk, bez zbroi, nowe ruchy (wzbicie, lot, kopnięcie szponem, trafienie, śmierć).
 - Menu, „Twoje partie”: liczą się Potyczka, Arena i Turniej, bez kampanii i treningów. Zniknął licznik zgłoszonych błędów, a „Dokładne dane” pokazują też turnieje i najdalszy etap.
 - Artefakty można przeciągać między plecakiem a ekwipunkiem bohatera, myszą albo palcem.
-- W bitwie przy strzelcu widać podpowiedź, że w jednej aktywacji może się ruszyć albo zaatakować, ale nie jedno i drugie.
+- W bitwie przy strzelcu widać podpowiedź, że w jednej aktywacji może się ruszyć albo strzelić, ale nie jedno i drugie.
 - Poprawka: opisy pancerza i run podają prawdziwe liczby (Runa Kamienia daje pancerz 3, a nie 1).
 - Pancerz ma własny symbol (tarcza) w opisach i przy jednostkach w bitwie, gdzie widać jego aktualną wartość.
 - Rada osady: przycisk „Zbuduj” pod najniższym budynkiem nie jest już ucięty.

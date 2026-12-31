@@ -21,6 +21,7 @@ import {
   movePath,
   isLarge,
   leapOnlyCells, reachableCells,
+  canAttackAfterMove,
   unitReach,
   tailOptions,
   unitAt,
@@ -217,7 +218,8 @@ export function BattleView({ state: liveState, canAct: canActNow, onAction: send
   const approachCellsOf = (u: BattleUnit): HexKey[] => {
     if (!myTurn || !active?.pos || !u.pos || u.side === active.side || act!.moved || act!.attacked || act!.moveOnly || act!.hop || targeting || freeAbility || throwing) return [];
     // An enemy already in reach is attacked from where the unit stands, unless the pointer aims at another side it can walk to (see aimApproach).
-    if (UNITS[active.defId].attackType !== 'melee') return [];
+    // A shooter with the enemy in its sights shoots; it walks up and strikes only one it cannot hit from where it stands.
+    if (UNITS[active.defId].attackType !== 'melee' && (!canAttackAfterMove(state, active) || targets.some((t) => t.id === u.id))) return [];
     // A large unit (target or attacker) lies on two cells: any cell of the attacker's footprint beside any cell of the target counts.
     const theirs = cellsOf(u);
     return [...moves.keys()].filter((k) => approachTailAt(k, theirs) !== undefined);
@@ -458,7 +460,7 @@ export function BattleView({ state: liveState, canAct: canActNow, onAction: send
   const reachOf = ctrlHeld && hover ? livingUnits(setUp.battle!).find((u) => cellsOf(u).includes(hover)) ?? null : null;
   const reach = useMemo(() => (reachOf?.pos ? unitReach(setUp, reachOf) : null), [reachOf, setUp]);
   /** What the two colours mean for this unit: a shooter that walks does not shoot, so its red cells are counted from where it stands. */
-  const reachNote = !reach ? null : reach.from === 'walk' ? 'Niebieskie pola: dokąd dojdzie. Czerwone: w co uderzy po dojściu.' : reach.from === 'stand' ? 'Czerwone pola: w co trafi, strzelając z miejsca. Niebieska linia: dokąd dojdzie zamiast strzału.' : 'Wróg stoi tuż obok, więc strzelec atakuje tylko sąsiednie pola (czerwone).';
+  const reachNote = !reach ? null : reach.from === 'walk' ? 'Niebieskie pola: dokąd dojdzie. Czerwone: w co uderzy po dojściu.' : reach.from === 'stand' ? 'Czerwone pola: w co trafi, strzelając z miejsca. Niebieska linia: dokąd dojdzie zamiast strzału (po ruchu może uderzyć wręcz).' : 'Wróg stoi tuż obok, więc strzelec atakuje tylko sąsiednie pola (czerwone). Może też odejść i uderzyć wręcz kogoś innego.';
 
   function clickUnit(u: BattleUnit): void {
     if (deploySide) {
