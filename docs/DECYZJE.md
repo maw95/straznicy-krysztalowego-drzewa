@@ -33,6 +33,9 @@ pyta tylko o rzeczy nieodwracalne albo artystyczne (styl, nazwy, kierunek zasad)
 - **Muzyka:** kandydaci CC0 do bitwy brzmieli amatorsko, więc dwa utwory z ElevenLabs Music (120 CU). Przyjęte: Boss Battle Music (bossowie), The Old Tower Inn (osada Przymierza), Medieval: Exploration (kampanie i Turniej), Medieval: Defeat Theme (przegrana). New Sunrise odrzucony: przez większość czasu za cichy. Battle March tylko w wersji około minuty lub dłuższej.
 - **Siła walki przed bitwą:** wystarczy prawy przycisk i okno po wejściu na pole; bez nowej podpowiedzi.
 - **Dysk:** skasowane foldery uczenia stylu (gotowe pliki LoRA zostają w `~/lokalne-wideo/modele/lora/`) i modele 3D do druku (`docs/wersja_planszowa/druk3d/figurki`). `make modele` i `druk3d/eksport.sh` nie mają już z czego czytać; modele gry w `public/modele/` zostają.
+- **Muzyka, druga runda:** oba nowe utwory bitewne zostają; z Fantasy Choir 1 i 2 jeden ma odpaść (do wskazania po odsłuchu). Battle March odrzucony: marsz oblężniczy ze Scenario (60 CU). Drugi utwór bossa i osady Przymierza: najpierw lokalny ACE-Step 1.5 po dostrojeniu, dopiero potem ewentualnie Scenario.
+- **Nauka modelu muzyki:** nagrania orkiestry z domeny publicznej (Musopen) i fantasy na licencji CC0 (OpenGameArt). Autor chciał też Władcę Pierścieni, Heroes III i Olden Era; pominięte, bo są chronione prawem autorskim, a gra idzie na Steam.
+- **Telefon:** gra i instalacja działają (temat zamknięty).
 - **Okno z nowościami:** sam „X”, zawsze widoczny; przewija się tylko lista.
 
 ## Animacje i Rada Osady (29.12.2026)

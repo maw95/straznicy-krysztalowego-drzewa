@@ -1,16 +1,16 @@
 {
   "sections": [
     {
-      "title": "Animacje po uwagach z 31.12",
+      "title": "Animacje",
       "items": [
         {
-          "id": "an6-ataki",
-          "title": "Nowe ataki: Mantykora, Paź, Salamandra",
-          "text": "Mantykora przysiada, staje dęba i uderza łapą. Paź stoi w miejscu, naciąga cięciwę i strzela. Salamandra to ta sama animacja bez fioletowych smug. Wszystko jest już w grze.",
+          "id": "an7-mantykora",
+          "title": "Mantykora: atak bez rośnięcia",
+          "text": "Ten sam ruch co poprzednio, ale głowa i tułów mają przez cały atak jedną wielkość. Zniknął też ciemny „róg” przy grzywie. Jest już w grze.",
           "media": [
             {
               "kind": "video",
-              "src": "/.tmp/przeglad/media/an6-ataki.mp4",
+              "src": "/.tmp/przeglad/media/an7-mantykora.mp4",
               "label": "Tempo i wielkość jak w grze"
             }
           ],
@@ -25,54 +25,42 @@
       "title": "Muzyka",
       "items": [
         {
-          "id": "muz2-bitwa",
-          "title": "Dwa nowe utwory bitewne ze Scenario",
-          "text": "Są już w grze, na zmianę z dwoma dotychczasowymi. Zaznacz, które zostają.",
+          "id": "muz3-fantasy-choir",
+          "title": "Fantasy Choir 1 i 2: który jest słabszy?",
+          "text": "Oba grają teraz w bitwach na zmianę z nowymi: bohaterskim i mrocznym.",
           "media": [
             {
               "kind": "audio",
-              "src": "/.tmp/przeglad/media/muzyka/battle-crystal-oath.mp3",
-              "label": "Bohaterski, waltornie i dzwony (2:00)"
+              "src": "/.tmp/przeglad/media/muzyka/battle-fantasy-choir-1.mp3",
+              "label": "Fantasy Choir 1"
             },
             {
               "kind": "audio",
-              "src": "/.tmp/przeglad/media/muzyka/battle-gambit.mp3",
-              "label": "Mroczny i podstępny, wiolonczela (2:00)"
+              "src": "/.tmp/przeglad/media/muzyka/battle-fantasy-choir-2.mp3",
+              "label": "Fantasy Choir 2"
             }
           ],
-          "multi": true,
           "options": [
-            "Bohaterski",
-            "Mroczny",
-            "Dotychczasowe Fantasy Choir 1 i 2 też zostają",
-            "Żaden z nowych"
+            "Usuń nr 1",
+            "Usuń nr 2",
+            "Zostaw oba",
+            "Usuń oba"
           ]
         },
         {
-          "id": "muz2-marsz",
-          "title": "Oblężenie: dłuższy Battle March (1:30)",
-          "text": "Oryginał to pętla 11 sekund, więc ułożyłem z niej utwór: stłumiony wstęp, pełny marsz, część wyżej, cichy środek i mocny finał. Nie jest jeszcze w grze. Licencja wymaga linku do Playonloop.com w „Autorach”.",
+          "id": "muz3-oblezenie",
+          "title": "Marsz oblężniczy ze Scenario",
+          "text": "Nowy utwór (2:00, 60 CU), już w grze: leci w każdej bitwie z oblężeniem.",
           "media": [
             {
               "kind": "audio",
-              "src": "/.tmp/przeglad/media/muzyka/oblezenie-battle-march-dlugi.mp3",
-              "label": "Battle March, wersja 1:30"
+              "src": "/.tmp/przeglad/media/muzyka/siege-iron-gate.mp3",
+              "label": "Marsz oblężniczy"
             }
           ],
           "options": [
-            "Dodaj do gry",
-            "Nie, wygeneruj marsz w Scenario (ok. 60 CU)",
-            "Nie, oblężenie bez osobnej muzyki"
-          ]
-        },
-        {
-          "id": "muz2-drugie",
-          "title": "Drugi utwór dla bossa i drugi dla osady Przymierza",
-          "text": "Scenario kosztuje ok. 60 CU za utwór. Model lokalny ACE-Step 1.5 jest darmowy, ale trzeba go pobrać (kilka–kilkanaście GB) i nie wiem, jak wypada w muzyce orkiestrowej. Polecam oba utwory ze Scenario.",
-          "options": [
-            "Oba w Scenario (ok. 120 CU)",
-            "Najpierw próba na ACE-Step (zgoda na pobranie)",
-            "Wystarczy po jednym"
+            "Jest dobrze",
+            "Są uwagi (opisz niżej)"
           ]
         }
       ]
@@ -80,15 +68,6 @@
     {
       "title": "Pozostałe decyzje",
       "items": [
-        {
-          "id": "telefon",
-          "title": "Gra i instalacja (PWA) na telefonie",
-          "text": "Poprawka jest już w wydaniu 3.16.0. Jeśli nie działa, napisz model telefonu, przeglądarkę i co się dzieje.",
-          "options": [
-            "Działa",
-            "Nie działa (opisz niżej)"
-          ]
-        },
         {
           "id": "steam-styczen",
           "title": "Steam, styczeń: Twoje zadania",

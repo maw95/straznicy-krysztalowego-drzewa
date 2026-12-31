@@ -76,9 +76,8 @@ Zrobione punkty są usuwane, numery nie są używane ponownie. Zmiana liczb lub 
 
 ## 2. Tylko autor (Claude tego nie bierze)
 - **Decyzja o wydaniu** wszystkiego, co czeka od 3.16.0.
-- **Telefon (102, 103, 47):** przejść grę na prawdziwym telefonie (Android i iPhone), sprawdzić instalację PWA; jeśli nie działa: model, przeglądarka, objaw. Kod nie wykazuje już przyczyn.
 - **Treningi I–VII (60):** zagrać i poprawić teksty kroków (najmniej pewne: Imperium). Jeśli gra dalej przytłacza: „Szybki start” w kreatorze.
-- **Muzyka (56):** formularz `muz2-*`: dwa utwory bitewne, dłuższy Battle March na oblężenie (1:30, `scripts/muzyka/marsz.py`, jeszcze nie w grze), drugi utwór bossa i osady Przymierza.
+- **Muzyka (56):** formularz `muz3-*`: który Fantasy Choir usunąć, marsz oblężniczy, próbki lokalnego modelu ACE-Step (drugi utwór bossa i osady Przymierza).
 - **Dźwięki:** odsłuch przy okazji grania; co się nie podoba, Claude zrobi od nowa lokalnie.
 - Steam: punkty 119d, 119e, 119f, 119n, 119o.
 
