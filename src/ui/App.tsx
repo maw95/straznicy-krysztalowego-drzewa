@@ -40,7 +40,7 @@ import { withTransition } from './motion';
 import { animationWait, ATTACK_SHOW_MS, holdFor, resetAnimLock } from './animLock';
 import { scaledMs } from './animSpeed';
 import { DuelView } from './DuelView';
-import { Frame, Modal, Ribbon, asset, teamFaction, GameButton } from './common';
+import { Frame, Modal, Ribbon, asset, assetVar, teamFaction, GameButton } from './common';
 import { SetupScreen } from './SetupScreen';
 import { OBJECTIVE_ICON } from './setupShared';
 import { TurnLeftBar } from './TurnLeft';
@@ -338,8 +338,7 @@ export function App() {
     // The colours of the interface melt into the next faction's (or the menu's) instead of jumping.
     const apply = () => {
       if (slateRace) {
-        // Absolute: a relative url() in a custom property is resolved against the stylesheet that uses it, which in the build lives in assets/.
-        root.style.setProperty('--slate-img', `url('${new URL(asset(`ui/slate_${slateRace}.jpg`), document.baseURI).href}')`);
+        root.style.setProperty('--slate-img', assetVar(`ui/slate_${slateRace}.jpg`));
         root.dataset.faction = slateRace;
       } else {
         root.style.removeProperty('--slate-img');

@@ -9,7 +9,7 @@ import { ABILITY, UNITS } from '../engine/data';
 import type { HexKey } from '../engine/hex';
 import { SPELLS, spellFx, type SpellId } from '../engine/magic';
 import { isDigital, type BattleState, type BattleUnit, type GameState } from '../engine/types';
-import { abilityArt, asset, Frame, HpBar, Portrait, ACTIVE_FIGURE_RING, sideRing } from './common';
+import { abilityArt, asset, assetVar, Frame, HpBar, Portrait, ACTIVE_FIGURE_RING, sideRing } from './common';
 import { geometryOf, TOKEN_H as H, TOKEN_W as W } from './arenaGeometry';
 import { wideObstacleGroups } from '../engine/battle';
 import { obstacleStyle } from './obstacleFit';
@@ -186,7 +186,8 @@ export function ArenaBoard(p: Props) {
   const area = (id: string, tone: AreaTone, cells: Iterable<HexKey>, strong = false) => wide && <Area key={id} id={id} tone={tone} strong={strong} arena={b.arena} outlines={CELL_POINTS} cells={[...cells]} />;
   const { cellCenter, cellPos, hexPoints, cells: CELLS, cellPoints: CELL_POINTS, canvasW: CANVAS_W, canvasH: CANVAS_H, art: ART_SIZE } = geo;
   const { deployable, picked, deploySide, posOf } = deploy;
-  const artSrc = asset(wide ? `arena/cyfrowa/${b.arena}.webp` : `arena/${b.arena}.jpg`);
+  const artPath = wide ? `arena/cyfrowa/${b.arena}.webp` : `arena/${b.arena}.jpg`;
+  const artSrc = asset(artPath);
   /** Phones show only the cells and a little of the painting (see arenaGeometry), and the rest of the frame gets a soft backdrop. */
   const phone = view !== geo.fullView;
   const { walk, hitIds, strikes, seals, shards, bursts, fxs, flights, standing, ghosts, rollPops, floaters, lastStrike } = anim;
@@ -318,7 +319,7 @@ export function ArenaBoard(p: Props) {
             )}
           </>
         ) : wide ? (
-          <div className="arena-ground" data-ground style={{ '--ground': `url('${artSrc}')`, '--ground-wide': `url('${asset(`arena/cyfrowa/${b.arena}_szeroka.webp`)}')` } as React.CSSProperties}><i /><i /></div>
+          <div className="arena-ground" data-ground style={{ '--ground': assetVar(artPath), '--ground-wide': assetVar(`arena/cyfrowa/${b.arena}_szeroka.webp`) } as React.CSSProperties}><i /><i /></div>
         ) : (
           <div style={{ position: 'absolute', left: '50%', top: '50%', width: CANVAS_W, height: CANVAS_H, transformOrigin: '0 0', transform: `translate(${-(view.w * scale) / 2 - view.x * scale}px, ${-(view.h * scale) / 2 - view.y * scale}px) scale(${scale})` }}>
             {MIRRORS.map(([dx, dy]) => (

@@ -2,6 +2,11 @@
 // (commit hashes and Markdown marks dropped). Newest first. A new line in CHANGELOG.md needs its English here (tests/changelogEn.test.ts checks every line).
 import { register } from '../translate';
 
+// 3.17.1
+register({
+  "Poprawka: w wersji 3.17.0 pole bitwy na stronie gry było czarne; tło areny znowu widać.": "Fix: in version 3.17.0 the battlefield on the game's page was black; the arena's background is back.",
+});
+
 // 3.17.0
 register({
   "Klan: Wartownik z Brązu ma 10 Życia i 4 Ataku (było 8 i 3), więc nie jest już słabszy od Opancerzonego Niedźwiedzia.": "Clans: the Bronze Sentinel has 10 Health and 4 Attack (was 8 and 3), so it is no longer weaker than the Armoured Bear.",

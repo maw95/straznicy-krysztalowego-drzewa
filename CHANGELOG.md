@@ -6,6 +6,10 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
+## 3.17.1 — 2027-01-01
+
+- Poprawka: w wersji 3.17.0 pole bitwy na stronie gry było czarne; tło areny znowu widać.
+
 ## 3.17.0 — 2027-01-01
 
 - Klan: Wartownik z Brązu ma 10 Życia i 4 Ataku (było 8 i 3), więc nie jest już słabszy od Opancerzonego Niedźwiedzia. (`3a04641f`)

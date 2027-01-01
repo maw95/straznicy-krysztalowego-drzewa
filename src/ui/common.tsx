@@ -7,6 +7,11 @@ import { hoverCard } from './hover';
 
 const BASE = import.meta.env?.BASE_URL ?? '/';
 export const asset = (path: string) => `${BASE}assets/${LIGHT.test(path) ? path.replace(/\.png$/, '.webp') : path}`;
+/**
+ * A picture for a CSS variable: the whole address. A relative `url()` in a variable is read from the style sheet that uses it (assets/ in the published
+ * game), not from the page, so it works on the development server only.
+ */
+export const assetVar = (path: string) => `url('${new URL(asset(path), document.baseURI).href}')`;
 /** Pictures drawn from a WebP copy a third of the PNG's size; the PNG next to it is the source the scripts work on (scripts/assets/lekkie_webp.py makes the copies). */
 export const LIGHT = /^(cards\/(abilities|crests|frames)\/[^/]+|ui\/(logo|logo_en))\.png$/;
 /** Id of the files (portrait, card art) a unit is drawn from: its own id. */
