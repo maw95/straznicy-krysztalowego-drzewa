@@ -2,7 +2,7 @@
 // (commit hashes and Markdown marks dropped). Newest first. A new line in CHANGELOG.md needs its English here (tests/changelogEn.test.ts checks every line).
 import { register } from '../translate';
 
-// in preparation
+// 3.17.0
 register({
   "Klan: Wartownik z Brązu ma 10 Życia i 4 Ataku (było 8 i 3), więc nie jest już słabszy od Opancerzonego Niedźwiedzia.": "Clans: the Bronze Sentinel has 10 Health and 4 Attack (was 8 and 3), so it is no longer weaker than the Armoured Bear.",
   "Mapa: kopalnia rudy na pustyni ma własny obraz, wcześniej wyglądała jak źródło Pyłu.": "Map: the desert ore mine has its own picture; it used to look like the Dust spring.",

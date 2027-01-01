@@ -6,191 +6,193 @@ Każdy wpis to jeden commit, a skrót commita stoi w nawiasie na końcu wpisu (c
 
 ## W przygotowaniu
 
-- Klan: Wartownik z Brązu ma 10 Życia i 4 Ataku (było 8 i 3), więc nie jest już słabszy od Opancerzonego Niedźwiedzia.
-- Mapa: kopalnia rudy na pustyni ma własny obraz, wcześniej wyglądała jak źródło Pyłu.
-- Klan: Kret z Brązu ma 5 Życia i 3 Ataku, kopie na 7 pól i może uderzyć po wynurzeniu. Mosiężny Pająk, Gundar, Łuczniczka Karawany i Świetlikowa Łuczniczka mają premię za stanie dopiero od drugiej aktywacji bez ruchu.
-- Zasady: strzelec może podejść do wroga i uderzyć go wręcz w tej samej aktywacji. Strzał nadal wymaga stania w miejscu.
-- Mapa: żadne pole nie jest już odcięte górami i przepaściami. Skrzynie, kopalnie i inne miejsca zawsze da się odwiedzić (wcześniej zdarzało się to na co dwudziestej piątej mapie).
-- Muzyka: drugi utwór do walk z bossami i drugi utwór w osadzie Przymierza Świtu.
-- Menu, „Twoje partie”: nowy wygląd. Paski zwycięstw i przegranych z ikonami trybów, pierścień z procentem wygranych i rangi za punkty: od Brązu po Legendę.
-- Osady: rozbudowane koszary wszystkich frakcji są całe (wcześniej miały uciętą wieżę i zasłaniały kuźnię), a nad murami nie wiszą już skrawki trawy i brązowe plamy.
-- Wybór pomocników przed bitwą mówi, skąd się biorą miejsca w drużynie.
-- Karta bohatera: typ i specjalność mają ikony, podpisy i objaśnienia.
-- Targ i Paserka pokazują, który bohater handluje, i pozwalają go zmienić. Podgląd wymiany to teraz duże symbole surowców.
-- Wieża maga: wybierasz, który bohater się uczy (główny czy dowódca), czary są ułożone kręgami, a przy każdym stoi znak jego żywiołu.
-- Ocena walki: „niemożliwa” nie pojawia się już przy walce, którą drużyna wygrywa, choć ginie w niej bohater. Teraz to walka „groźna”.
-- Wybór pomocników przed bitwą: karty są ułożone od najsłabszej do najsilniejszej jednostki.
-- Przy rozstawianiu jednostek zasięg pod klawiszem Ctrl liczy się z miejsca, na którym jednostka właśnie stoi.
-- Dźwięk ataku Mosiężnego Pająka nie spóźnia się już względem strzału.
-- Stojące jednostki zaczynają się ruszać: oddychają, a wiszące w powietrzu machają skrzydłami. Na razie sześć postaci, reszta w drodze. Ruch można wyłączyć w Opcjach.
-- Harpia na arenie wygląda jak na swoim portrecie: skrzydła zamiast rąk, bez zbroi, nowe ruchy (wzbicie, lot, kopnięcie szponem, trafienie, śmierć).
-- Menu, „Twoje partie”: liczą się Potyczka, Arena i Turniej, bez kampanii i treningów. Zniknął licznik zgłoszonych błędów, a „Dokładne dane” pokazują też turnieje i najdalszy etap.
-- Artefakty można przeciągać między plecakiem a ekwipunkiem bohatera, myszą albo palcem.
-- W bitwie przy strzelcu widać podpowiedź, że w jednej aktywacji może się ruszyć albo strzelić, ale nie jedno i drugie.
-- Poprawka: opisy pancerza i run podają prawdziwe liczby (Runa Kamienia daje pancerz 3, a nie 1).
-- Pancerz ma własny symbol (tarcza) w opisach i przy jednostkach w bitwie, gdzie widać jego aktualną wartość.
-- Rada osady: przycisk „Zbuduj” pod najniższym budynkiem nie jest już ucięty.
-- Poziom walki i nazwa przeciwnika mają nowe tabliczki: kolorowa emalia w cienkiej złotej ramce.
-- Ramki w menu głównym są takie same jak w rozgrywce (złote pnącza), a ich rogi mają pełną złotą listwę i pęk liści.
-- Ramki w menu głównym i przy tworzeniu gry mają zaokrąglone rogi.
-- Mantykora Zmierzchu nie rośnie już podczas ataku.
-- Oblężenia mają własny marsz.
-- Okno z nowościami po aktualizacji: „X” i tytuł są zawsze widoczne, przewija się tylko lista. Na telefonie „X” leży na pergaminie, a pergaminowe okna mieszczą się równo na ekranie.
-- Nowa muzyka: dwa utwory bitewne, osobny utwór walk z bossami, muzyka osady Przymierza, wędrówki w kampaniach i Turnieju oraz przegranej.
-- Skończone gry bez konta też trafiają na serwer, bez nazw graczy: pomagają wyrównywać siły i uczyć komputer. Informacja jest na ekranie startowym, a wyłącznik na dole menu i w Opcjach.
-- Przycisk „Wprowadzenie” w menu ma swój medalion.
-- Mantykora Zmierzchu przysiada, staje dęba i uderza łapą z pazurami. Szronowy Paź stoi pewnie, naciąga cięciwę i strzela, a Salamandra Popiołu nie ma już fioletowych smug przy pysku.
-- Wyrównane siły frakcji: mocniejsi pomocnicy Roju na Osadzie, Stada na Księstwie i Kompanii na Królestwie. W Punktach kontrolnych na dużych mapach komputer na Udręce i w Piekle ma na start więcej skarbów.
-- Błędny Ognik po śmierci gaśnie i blednie, bez fioletowej plamy na ziemi.
-- Mantykora Zmierzchu uderza łapą i wraca do tej samej pozy, a Salamandra Popiołu kuli się po ciosie.
-- Motyl Korzenny ginie wyraźnie: spada na ziemię i zostaje z rozłożonymi skrzydłami.
-- Orzeł Stepowy Łowca, Łamignat Stepowy i Albatros wzbijają się i lądują szybciej, tak jak inne ptaki.
-- Szronowy Paź pada razem z łukiem, Centaur ma nowe trafienie, a Bezgłowy Jeździec staje dęba i uderza mieczem.
-- Nowa, czytelna śmierć Podkopnika i Skolopendry Głębin; Orzeł Stepowy Łowca atakuje szponami.
-- Harpia stoi na ziemi, wzbija się, leci i ląduje; ma nowy atak, trafienie i śmierć. Sowa Świtu ma nowy, żywszy atak szponami.
-- Nazwy bohaterów w kreatorze drużyn nie nachodzą na siebie, a złoty pasek przewijania nie pojawia się, zanim otworzy się okno.
-- Orzeł Skalny i Gryf siedzą na ziemi, wzbijają się, lecą i lądują; atak zaczynają i kończą na ziemi. Mają też nowe trafienie i śmierć.
-- Każda gra na komputerze autora i każda ukończona gra na serwerze (bez nazw graczy) jest zapisywana w całości, żeby sprawdzać na niej balans i uczyć komputer lepszej gry.
-- Żbiczka Bajdurka naprawdę skacze w Szalonym Skoku. Nowe śmierci: Bojowy Nosorożec i Herszt Minotaurów. Nowe trafienia: Szronowy Paź i Piekielny Ogar.
-- Mapa działa płynniej: złote paski przewijania nie obciążają już przeglądarki w każdej klatce, a ruch myszy odświeża tylko te pola, które się zmieniają.
-- Nowe, pełne ataki: Strażniczka Przełęczy (nie traci już głowy), Ośmiornica Atramentowa (biczuje mackami), Król Burzy, Kret z Brązu, Bastia, Gargulec, Bojowy Nosorożec, Baran Gromu i Wiwerna Cienia. Trafiony Król Burzy porusza się spokojniej.
-- Feniks Świtu i Srebrny Lis nie zmieniają już kolorów w czasie ataku.
-- Nowa karta bohatera: postać na tle swojej krainy między miejscami na artefakty, duże liczby Życia, Ataku, Szybkości i many (takie, z jakimi bohater naprawdę wchodzi do bitwy, z umiejętnościami i artefaktami), a umiejętności jako medaliony z opisem.
-- Słowa z zasad (Trucizna, Pancerz, Unieruchomienie, Zderzenie i inne) są podkreślone w opisach jednostek, skarbów, czarów i budynków. Po najechaniu pokazuje się krótkie objaśnienie, a karta pod prawym przyciskiem ma objaśnienia od razu pod spodem.
-- Poziom jednostki na karcie jest teraz małą rzymską cyfrą na dole ramki. Mają go też strażnicy, według ich prawdziwej siły w walce; VII to strażnik silniejszy od każdego pomocnika (Król Burzy).
-- Strzał z Gałęzi Wiewiórki działa też bez Kruka: +1 Ataku przeciw wrogowi, którego w tej rundzie trafił już ktoś z jej strony. Sroka Złodziejka ma o 1 Życia więcej.
-- Bitwa jest czytelniejsza: znaczniki efektów są mniejsze i stoją za plecami jednostki, zamiast zasłaniać jej głowę. Smuklejszy pasek życia odsuwa się na bok, gdy ktoś stoi pod nim. Kolejka ma większe, prostokątne portrety w kolorze strony i wyraźny znak następnej rundy.
-- Nowe, wyraźniejsze ikony ośmiu znaczników w bitwie: Życie, Atak, Prędkość, spowolnienie, klątwa, pajęczyna, zużyta zdolność i tarcza. Premia Złotego Smoka ma ten sam znak co każda premia ataku.
-- Opcje są podzielone na działy: Gra, Dźwięk, Wygląd i język, Zapis i osobno skróty klawiszowe. Doszła wielkość interfejsu: 100, 115 albo 130% (na komputerze). Najmniejsze napisy w grze mają teraz co najmniej 14 pikseli.
-- Zakryte pola mapy są ciemniejsze niż odkryte; jasne rewersy (Szron, Cesarstwo, Klan) przyciemniono mocniej, żeby każda frakcja wyglądała równo.
-- Osady w panelu mapy są kaflami z obrazkiem miasta: klik otwiera osadę, kowadło mówi, że stać Cię na budowę, hełm, że czekają rekruci, a kompas pokazuje osadę na mapie. Osobny przycisk „Wejdź do osady” zniknął.
-- Szalony Skok Żbiczki Bajdurki wygląda jak skok: przelatuje łukiem nad jednostkami i przeszkodami (tak samo Kulan Stepowy). Podgląd ciosu z fioletowego pola pokazuje już premię +1 do ataku (sam cios zawsze ją miał).
-- Sroka Złodziejka okrada teraz każdego: jej pierwszy cios w bitwie daje frakcji 1 zł (w bohatera 2 zł), a okradziony ma −1 Ataku w następnym ataku. Karta Wiewiórki Łuczniczki wyjaśnia, kto oznacza cel: Kruk Wieszczek swoim Okiem Kruka.
-- Umiejętności bohatera w panelu mapy leżą pod swoim nagłówkiem, a karta pomocnika ma obok roli drobną rzymską cyfrę: poziom jednostki (I–VI).
-- Jednostka, której jest tura, świeci lekko pulsującą żółtą poświatą, tak samo pola pod nią; zniknęły żółte kółko i ostra obwódka. Ctrl nad strzelcem pokazuje teraz wszystkie pola, w które trafi z miejsca (wcześniej brakowało tych, na które mógł też wejść), działa na obu polach dużej jednostki i wyjaśnia kolory.
-- Znaczki efektów w bitwie pokazują prawdziwą liczbę: znak dodatkowego życia mówił zawsze „+4”, nawet gdy dodano więcej. Liczba jest teraz drobnym, jasnym napisem przy znaczku, bez ramki.
-- Okno pola na mapie pokazuje prawdziwe Życie i Atak strażnika, takie jak w bitwie (dotąd od poziomu Wyprawa były trzy razy za małe). Macka to część Krakena: nie ma jej już na liście jednostek ani wśród strażników.
-- Rada Osady: siedlisko zamknięte przez wybór drugiego ma nowy znaczek, zabite deski zamiast czerwonego krzyżyka.
-- Opisy celów gry są krótkie i proste: najwyżej dwa zdania. Szczegółowe zasady każdego celu są w instrukcji, w rozdziale „Cele gry”.
-- Opis Targu w Radzie Osady mówi, że można tam wymieniać surowce, a opis Dużego targu podaje, o ile lepszy jest kurs wymiany.
-- Szronowy Paź strzela z łuku: ma lodowy łuk i kołczan zamiast włóczni i latarni, na karcie i na polu walki, z nowymi animacjami i dźwiękiem.
-- Chatka na mapie: gdy bohater na nią wejdzie, od razu otwiera się okno z zadaniem, nagrodą i przyciskami. Zamknięte okno otwiera ponownie przycisk w panelu bocznym.
-- Przyciski muzyki i pełnego ekranu to teraz same cienkie złote znaki, bez ramki i tła. Stoją trochę niżej i bardziej w lewo, więc nie nachodzą na ramkę ekranu.
-- Okna (osada, Turniej, zmiana tury, opcje) mają prostą złotą ramkę bez ozdób w rogach, tak jak mapa i pole walki.
-- Raróg wygląda od nowa: ptak z żaru o wężowym ogonie, bez łap. Zionie ogniem, a pokonany opada na ziemię i gaśnie jak węgiel.
-- Król Burzy przy trafieniu cały odchyla się do tyłu, jego chmury rozrywają się i zaraz zbierają z powrotem; nie widać już stóp ani płaszcza.
-- Pole walki wypełnia cały ekran: na szerszym ekranie arena ma po prostu więcej wolnej ziemi, a drzewa i skały stoją przy jego brzegach. Zniknęły lustrzane odbicia obrazu wokół planszy.
-- Bies po śmierci kładzie głowę na ziemi i zachowuje róg.
-- Pasek osady na laptopie nie ucina już podpowiedzi w połowie zdania, gdy obok stoi bohater z pełnym garnizonem.
-- Nowy pasek przewijania: smukły, skręcany złoty pręt na cienkiej nici zamiast grubego paska w ciemnym rowku.
-- Tło mapy świata nie jest już rozpikselowane: za kafelkami widać krainę twojej frakcji we mgle, miękką na każdym ekranie.
-- Mapa świata i pole walki mają nową ramkę: złotą gałązkę z listkami przy samej krawędzi ekranu, bez ozdób w rogach. Jednostki po bokach walki dostały większe karty: z Życiem na pasku, ikonami efektów i portretami rezerwy.
-- Lawowy Ślimak nie ma już oka na głowie: patrzy oczami na czułkach.
-- Trafiona Armata Klanów podrywa lufę, która grzechocze w jarzmie osobno od kół; załoga ucieka jak dotąd.
-- Nowa czcionka w całej grze: teksty mają krój Fondamento, a tytuły Eagle Lake.
-- Nagłówki sekcji są wszędzie pisane rozstrzelonymi wielkimi literami, a nad paskiem poziomu bohatera stoi nagłówek „Doświadczenie”.
-- Koszary na niskim laptopie: pasek surowców nie zasłania już przycisku „Rekrutuj”.
-- Dziesięć nowych skarbów w wersji cyfrowej: Fiolka Mrozu, Ognista Fiolka, Zwój Słabości, Sieć Łowcy, Krople Rosy, Eliksir Szału, Dzwon Jedności, Runa Cierni, Runa Odnowy i Pióro Feniksa.
-- W Turnieju jest 20 relikwii zamiast 6. Nowe wzmacniają bohatera, drużynę albo osłabiają wroga, a dwie dają skarb w każdej bitwie. Kryształ Many daje teraz także 2 Ż.
-- Etapy Turnieju to teraz malowane medaliony: zielone przed tobą, złote po wygranej i czerwony dla bossa. Wszystkie relikwie mają nowe, bogato zdobione obrazy.
-- Okno Turnieju pokazuje prawdziwe Życie bohaterów (było pięć razy za duże).
-- Dziewięć nowych dzikich istot na mapach: Bazyliszek, Utopiec, Topielica, Leszy, Bies, Kikimora, Raróg, Lawowy Ślimak i Światłożerca. Każda ma własną zdolność, kartę, animacje i głos; opisy są w Zasadach.
-- Każdy strzelec ma własny namalowany pocisk: bełt, kamień, kulę, harpun, sopel, flakon, atrament albo magię w kolorze swojej frakcji. Pocisk wylatuje z broni i obraca się w locie.
-- Wieżyczka osady strzela namalowaną strzałą, a katapulta rzuca głazem z łyżki.
-- Każdy bitewny czar żywiołów ma własną animację: na przykład burzową chmurę, ogniste skrzydła, falę dusz albo lodowe łańcuchy.
-- Mangusta Faraona w ataku rzuca się nisko do przodu całym ciałem i gryzie; szyja już się nie wydłuża.
-- Król Burzy trafiony odchyla się do tyłu, a za jego plecami kłębią się chmury zamiast płaszcza.
-- Olbrzym Gradu przekłada kulę do prawej ręki i nią rzuca, a nowa kula pojawia się w prawej ręce i wraca do lewej.
-- Jak Lodowcowy w ataku staje dęba i spada na wroga z opuszczonymi rogami; futro porusza się na całym ciele.
-- Lamassu w ataku staje dęba, bije skrzydłami i uderza kopytami; ciało już się nie wydłuża.
-- Hydra atakuje trzema głowami po kolei: każda pochyla się do przodu w innej chwili i pod innym kątem.
-- Okno etapu Turnieju wygląda zupełnie inaczej: droga z rzymskimi numerami, karty obu bohaterów naprzeciw siebie i relikwie z własnymi obrazami.
-- Turniej ma w menu nową ikonę: złoty puchar na arenie.
-- Ekspedycja nazywa się teraz Turniej, a wyprawa dnia to turniej dnia. Rozpoczęte wyprawy grają dalej.
-- Nowa kolejność trybów w menu: Potyczka, Kampania, Arena, Turniej, Moje mapy, Trening.
-- Muzyka z menu nie gra już w tle, gdy zaczyna się walka: zawsze słychać tylko jeden utwór.
-- Trafiona Armata Klanów podskakuje i klekocze na kołach, a załoga ucieka jak dotąd.
-- Włócznia Szakalogłowego Strażnika nie wydłuża się już podczas ataku.
-- Strzały łuczników to teraz namalowane pociski: wylatują z łuku w chwili puszczenia cięciwy, lecą lekkim łukiem i obracają się do celu.
-- Elf Druid, Nimfa i Arcydruid Sędziwój rzucają pociskiem z zielonego światła i liści, który rozbłyskuje na celu.
-- Obrażenia, trafienie i śmierć widać dopiero wtedy, gdy pocisk doleci do celu.
-- Uścisk Korzeni ma własną animację: z pękniętej ziemi wyrastają cierniste korzenie.
-- Cesarska Cykada tnie przednimi nogami i nie rośnie już podczas ataku.
-- Mangusta Faraona gryzie, wyciągając szyję; łapy stoją w miejscu.
-- Lamassu uderza przednimi kopytami, nie robiąc przy tym kroków.
-- Ptak Rok atakuje, bijąc potężnymi skrzydłami.
-- Kostucha kosi na ukos: bierze zamach znad ramienia i prowadzi ostrze łukiem aż do ziemi.
-- Hydra z Zatopionych Ruin atakuje, stojąc w miejscu: każda z trzech głów rusza się inaczej, a sylwetka już nie rośnie.
-- Szakalogłowy Strażnik pcha włócznią poziomo, jedną ręką; w drugiej trzyma tarczę.
-- Olbrzym Gradu i Cyklop rzucają wolniej, z cięższym zamachem.
-- Trafiony Król Burzy wygina się do tyłu i nie wyrasta mu już płaszcz.
-- Trafiona Armata Klanów podskakuje na kołach razem z przestraszoną załogą.
-- Jak Lodowcowy atakuje rogami, nie przestępując z nogi na nogę.
-- Poprawiona reakcja na trafienie: Armata Klanów.
-- Poprawiona animacja ataku: Cyklop Błyskotek.
-- Głowy ruszają się niezależnie w czasie chodu: Hydra z Zatopionych Ruin.
-- Poprawiona reakcja na trafienie: Cesarska Cykada.
-- Poprawione animacje ataku: Olbrzym Gradu i Szakalogłowy Strażnik.
-- Żuk Gwardzista stoi prosto z włócznią i tarczą i ma nowe animacje: pchnięcie włócznią, trafienie, chód i śmierć.
-- Poprawione reakcje na trafienie: Hydra z Zatopionych Ruin, Ważka Łowczyni, Lamassu i Król Burzy.
-- Poprawione animacje ataku: Hydra z Zatopionych Ruin, Cesarska Cykada, Kostucha i Ptak Rok.
-- Lot w takim samym rozmiarze jak na ziemi: Ważka Łowczyni.
-- Błyskawice przebiegają przez chmury całego ciała, gdy jednostka stoi: Król Burzy.
-- Nowy lot: pełny rozmiar i mocne uderzenia skrzydeł: Ważka Łowczyni i Cesarska Cykada.
-- Poprawione animacje ataku: Jak Lodowcowy, Harpia, Lamassu i Mangusta Faraona.
-- Wolniejsze trafienia: Indrik i Jak Lodowcowy.
-- Wyraźniejsze animacje trafienia: Krabolud Tarczownik i Ślimak Pancerny.
-- Nowe animacje wzbicia się do lotu: Ważka Łowczyni i Cesarska Cykada.
-- Jednostka, która żyje także wtedy, gdy stoi (ruszają się chmury i błyskawice): Król Burzy.
-- Goblin Szaman wygląda teraz jak goblin z tego samego plemienia co Procarz i ma nowe animacje.
-- Upiorna Łuczniczka stoi spokojnie z opuszczonym łukiem i napina go dopiero do strzału.
-- Hydra ma nową postać, podobną do tej z karty, i nowe animacje.
-- Wyraźniejsze animacje trafienia: Koralowy Żmij i Ośmiornica Atramentowa.
-- Poprawione animacje ataku (broń nie zmienia ręki, Królowa Skorpionów kłuje ogonem): Kocur Fechmistrz, Gronostaj Dworski, Szakalogłowy Strażnik i Królowa Skorpionów.
-- Wyraźniejsze animacje trafienia: Waran Wieżowy, Indrik, Pan Zwierząt, Jak Lodowcowy, Król Burzy, Marzanna, Pani Zimy, Ogr Żelazna Pięść, Pogromca Olbrzymów, Satyr Rogogłos, Sfinks Strażnik, Sefiran Plamisty, Skolopendra Głębin, Szronowy Paź i Troll Jaskiniowy.
-- Poprawione animacje ataku (postać nie rośnie, broń nie zmienia ręki): Troll Jaskiniowy, Władca Wilkołaków, Ryś Śnieżny, Rycerz Lodowej Gwardii, Chrząszcz Goliat, Ważka Łowczyni i Olbrzym Gradu.
-- Tła okien są gładkie i ostre także na dużych ekranach. Okna Wolnej Kompanii mają burgund zamiast brązu, a Pustynne Cesarstwo ma ciemne, czytelne litery na złotych oknach, wstęgach i przyciskach.
-- Złoty Smok, Czarny Smok i Feniks Świtu zieją teraz prawdziwie wyglądającym ogniem: strumień się zapala, bije w cel i gaśnie w iskrach.
-- Goblin Procarz ma spokojniejsze kolory, pasujące do reszty Hordy, a skrzydła Ważki Łowczyni i Cesarskiej Cykady nie mają już fioletowych obwódek w locie.
-- Kapitan Zgrzyt ma nowy dźwięk śmierci: słychać w nim głos, a nie pisk.
-- Rada Osady: każda frakcja ma własne, smukłe obręcze wokół budynków (wieniec dębu Przymierza, ciernie Umarłych, stalowa plecionka Klanu, oszronione gałązki Szronu, perły i wodorosty Przypływu, czerwony pierścień z kłami Hordy). Budynki łączy cienka złota nić z cieniem, a przy wybranym budynku płynnie rozświetla się kolorem frakcji.
-- Bitwa: trafienia wszystkich postaci są spokojniejsze (ok. 0,9 s zamiast 0,6 s), więc widać, co się dzieje.
-- Nowe animacje otrzymania trafienia (wyraźne szarpnięcie i spokojny powrót): Armata Klanów, Ślimak Pancerny, Sefiran Plamisty, Lamassu i Indrik, Pan Zwierząt.
-- Nowe animacje otrzymania trafienia (wyraźne szarpnięcie i spokojny powrót): Satyr Rogogłos, Sfinks Strażnik, Skolopendra Głębin, Skorpion Piaskowy, Słoń z Bębnem, Srebrny Lis, Stary Gradowy, Strażniczka Przełęczy, Szaman Morok, Szczypiec, Szkielet Łucznik, Szronowy Paź, Trytoński Harpunnik, Wielki Tur, Ojciec Stada, Turzy Zagończyk, Upiorna Łuczniczka, Koralowy Żmij, Władca Wilkołaków, Borgar Dwa Topory, Wół Piżmowy, Żółw Skorupiak, Żubr Puszczański i Żuk Bombardier.
-- Nowe animacje otrzymania trafienia (wyraźne szarpnięcie i spokojny powrót): Macka Krakena, Mamut Wiecznej Zimy, Mangusta Faraona, Mantykora Zmierzchu, Marzanna, Pani Zimy, Matka Grzybni, Matka Run, Arcydruid Sędziwój, Młody Tur, Morska Wiedźma, Mosiężny Pająk, Mrówka Wojowniczka, Nietoperz Cienia, Nosorożec Bojowy, Ogr Żelazna Pięść, Opiekun Drzewa, Orzeł Skalny, Płanetnik, Podkopnik, Pogromca Olbrzymów, Pokutny Mnich, Prastary Niedźwiedź, Ptak Rok, Purchawka, Rusałka Szronu i Ryś Śnieżny.
-- Nowe animacje otrzymania trafienia (wyraźne szarpnięcie i spokojny powrót): Harpia, Harpunniczka, Homar Pancerny, Hydra z Zatopionych Ruin, Jak Lodowcowy, Jarl Szronu, Jeżozwierz, Kamienny Golem, Kapitan Zgrzyt, Ojciec Popielnik, Kobra Królewska, Kościany Smok, Kozioł Taranowy, Krabolud Tarczownik, Król Burzy, Król Jednorożców, Król Trytonów, Królowa Modliszek, Kruszyniec, Kulan Stepowy, Gundar Zza Tarczy, Latarniczka Mgieł, Lisz, Łoś Rogacz, Łuczniczka Karawany i Łucznik Wydm.
-- Nowe animacje otrzymania trafienia (wyraźne szarpnięcie i spokojny powrót): Żbiczka Bajdurka, Zajęczyca Zielarka, Sroka Złodziejka, Wiewiórka Łuczniczka, Tchórz Smrodnik, Ropuch z Hakownicą, Kocur Fechmistrz, Waran Wieżowy, Król Kurhanu, Albatros, Pędziwiatr, Wódz Antylop, Arkar, Astrolog Pustyni, Bagienny Pełzacz, Baran Gromowładny, Behemot Zagłady, Bezgłowy Jeździec, Biały Jeleń, Błędny Ognik, Czarny Smok, Duch Zorzy, Dzielna Kaczka, Dżin Wezyr, Goblin Szaman, Gronostaj Dworski i Gryf Złodziej Skarbów.
-- Nowa, płynna animacja ataku: Strzyga.
-- Nowe animacje śmierci (postać powoli upada, zamiast od razu leżeć): Szronowy Paź, Szakalogłowy Strażnik, Śniący Muchomor i Muchomor Gwardzista.
-- Nowe, płynne animacje ataku (szybki cios i spokojny powrót), kolejne postacie: Szkielet Łucznik, Skolopendra Głębin, Jarl Szronu, Krokodyl Oazowy, Ślimak Pancerny, Śniący Muchomor, Gronostaj Dworski, Kostucha, Pszczoła Królowa, Nawiedzona Zbroja, Strach Polny, Ryś Śnieżny, Mrówka Wojowniczka, Kamienny Strażnik Grobowca, Jak Lodowcowy, Chochlik Szronu, Zjawa Pokutnika, Muchomor Gwardzista i Olbrzym Gradu.
-- Nowe, płynne animacje ataku (szybki cios i spokojny powrót), dalsze postacie: Skorpion Piaskowy, Chrząszcz Goliat, Szakalogłowy Strażnik, Mangusta Faraona, Szkielet Halabardnik, Ptak Rok, Grzybowy Wróżbita, Wielbłądzi Książę, Beduin Nomada, Tancerka Fata Morgany, Stary Gradowy, Żuk Gwardzista, Wij Podziemny, Rycerz Lodowej Gwardii, Ważka Łowczyni, Świetlik i Królowa Skorpionów.
-- Nowe, płynne animacje ataku (szybki cios i spokojny powrót zamiast ruchu puszczonego od tyłu): Kuna Rębajło, Żbiczka Bajdurka, Zajęczyca Zielarka, Wydra Przemytniczka, Sroka Złodziejka, Łasica Nożowniczka, Bóbr Inżynier, Waran Wieżowy i Król Kurhanu.
-- Nowe animacje trafienia (szarpnięcie do tyłu od ciosu z przodu i spokojny powrót): Kuna Rębajło, Bóbr Inżynier, Alabastrowy Odyniec, Troll Jaskiniowy, Herszt Minotaurów i Goblin Procarz.
-- Cyklop Błyskotek trzyma głaz przez cały czas: nowa postawa, rzut, cios wręcz, trafienie, chód i śmierć.
-- Poprawione ataki (zwierzęta atakują w miejscu, postacie nie rosną w zamachu): Homar Pancerny, Alabastrowy Odyniec, Wół Piżmowy, Młody Tur, Żółw Skorupiak i Bagienny Pełzacz.
-- Poprawione ataki (stały rozmiar postaci, ta sama ręka od zamachu do ciosu, spokojny powrót): Władca Wilkołaków, Szczurołak, Rafowy Golem, Dzielna Kaczka, Krabolud Tarczownik, Jeżozwierz, Rekinołak, Kamienny Golem, Goblin Procarz, Rosomak Zabijaka, Tchórz Smrodnik, Kocur Fechmistrz i Świstak Petardnik.
-- Poprawione ataki (stały rozmiar postaci, broń cały czas w tej samej ręce, spokojny powrót): Troll Jaskiniowy, Ogr Żelazna Pięść, Herszt Minotaurów, Wódz Gniewosz, Młody Olbrzym Szronu, Borsuk Saper, Krasnoludzki Tarczownik, Kowal Bitewny, Tan Żelaznobrody, Stary Górmistrz, Gwardia Młota, Borgar Dwa Topory i Behemot Zagłady.
-- Bitwa: trafiona postać odskakuje teraz szybkim szarpnięciem i spokojnie wraca do postawy. Wcześniej każde trafienie wyglądało jak powolny ukłon. Nowe tempo mają prawie wszystkie postacie.
-- Bitwa: skarby i czary brzmią tak, jak działają. Błyskawica w Butelce i Grom trzaskają piorunem, ogień bucha, lód trzeszczy, wiatr świszczy, eliksiry bulgoczą, a rogi grają. Wcześniej przy skarbie lub czarze, który ranił wroga, słychać było cios albo strzał jednostki mającej turę (strzelcowi wylatywała nawet strzała). Czary komputera i graczy online też teraz słychać.
-- Dziennik zdarzeń ma nowe, malowane pieczęcie przy wpisach (ruch, walka, śmierć, skarb, kryształ, zwycięstwo, zdolność), a znak garnizonu przy osadzie to teraz malowane skrzyżowane miecze. Nowe obrazki dostały też Kacza Furia Dzielnej Kaczki oraz znaczniki mirażu i szronu w bitwie.
-- Królowa Skorpionów, która walczy sama, zostaje zakopana do końca swojej pierwszej tury. Wcześniej gra odkrywała ją zaraz po rozstawieniu, więc nie miała szans na zasadzkę.
-- Bitwa: znaczniki stanów nad jednostkami (ogłuszenie, płonięcie, okop, ukrycie, sidła, zagadka, oślepienie, skorupa, perłowa tarcza i inne) to teraz malowane medaliony zamiast prostych rysunków, a zakopana Królowa Skorpionów ma nowy znacznik. Dwadzieścia zdolności ma nowe, malowane ikony, między innymi Podkop, Nurkowanie, Pajęcze Sidła, Runiczny Rdzeń i Lisi Uskok, a Ropuch z Hakownicą dostał własną ikonę Huku Hakownicy.
-- Kto na arenie wpadnie na ukrytego wroga (zakopaną Królową Skorpionów, Jenota Szpiega), odkrywa go i kończy turę. Wcześniej mógł jeszcze w tej samej turze podejść i go zaatakować.
-- Władca Wilkołaków ma na polu bitwy te same stonowane barwy co na portrecie, a Kruk Wieszczek nie góruje już nad innymi postaciami.
-- Nowe, płynne animacje ataku (zamach, cios, powrót do postawy): Kocur Fechmistrz i Mosiężny Pająk.
-- Nowe, płynne animacje ataku (zamach, cios, powrót do postawy): Ćma Pyłowa, Motyl Korzenny, Dzielna Kaczka, Młody Olbrzym Szronu, Tchórz Smrodnik, Świstak Petardnik, Szczypiec, Młody Tur, Goblin Procarz, Cyklop Błyskotek, Żabi Skoczek i Borgar Dwa Topory.
-- Zwykły kryształ ma nowy symbol: błękitny kryształ w złotej, zdobionej oprawie. Widać go na mapie, przy bohaterze, który go niesie, i w „Lokacjach na mapie”.
-- Nowe, płynne animacje ataku (zamach, cios, powrót do postawy): Kamienny Golem, Rafowy Golem, Krabolud Tarczownik, Homar Pancerny, Alabastrowy Odyniec, Wół Piżmowy, Jeżozwierz, Żółw Skorupiak i Albatros.
-- Mapa świata: pola zaznaczone przez grę rozświetla teraz miękkie, złote światło od krawędzi do środka zamiast bladoniebieskiej obwódki. Tak wygląda osada wybrana z listy i pole wskazane strzałkami, a pola wybrane Magiczną Mapą świecą na fioletowo i mają znak mapy.
-- Cel Artefakt: na mapie leży teraz złota korona z fioletowym klejnotem, ta sama co na karcie wyboru celu, zamiast starego symbolu kryształu. Koronę widać też przy bohaterze, który ją niesie, i w „Lokacjach na mapie”, a opisy pól mówią o Artefakcie, nie o krysztale.
-- Mapa świata: kliknięte pole nie dostaje już grubej, bladoniebieskiej obwódki. Pole osady wybranej z listy „Osady” rozświetla się na chwilę, żeby było widać, gdzie ona leży.
-- Nowe, płynne animacje ataku (zamach, cios, powrót do postawy): Morska Wiedźma, Szaman Morok, Kruk Wieszczek, Płanetnik, Goblin Szaman, Władca Wilkołaków, Szczurołak, Behemot Zagłady i Bagienny Pełzacz.
-- Nowe, płynne animacje ataku (zamach, cios, powrót do postawy): Rycerz Lodowej Zbroi.
-- Nowe, płynne animacje ataku (zamach, cios, powrót do postawy): Krasnoludzki Tarczownik, Kowal Bitewny, Rosomak Zabijaka, Borsuk Saper, Rekinołak, Stary Mors Kapitan i Król Trytonów.
-- Nowe, płynne animacje ataku (zamach, cios, powrót do postawy): Ogr Żelazna Pięść, Gwardia Młota, Stary Górmistrz i Tan Żelaznobrody.
-- Herszt Minotaurów, Jaromir Setna Próba i Wódz Gniewosz mają nowe, płynne animacje ataku: pełny zamach, mocny cios i spokojny powrót do postawy.
-- Złoty Smok, Czarny Smok i Feniks Świtu zieją prawdziwym ogniem: szeroki strumień płomieni z iskrami i dymem rozlewa się na celu. Zniknęły różowe i białe plamy przy paszczach smoków.
-- Troll Jaskiniowy ma nową, płynną animację ataku: bierze zamach maczugą zza głowy, uderza z rozmachem i osobnym ruchem wraca do postawy. Cios trafia dokładnie wtedy, gdy maczuga ląduje przed nim.
+## 3.17.0 — 2027-01-01
+
+- Klan: Wartownik z Brązu ma 10 Życia i 4 Ataku (było 8 i 3), więc nie jest już słabszy od Opancerzonego Niedźwiedzia. (`3a04641f`)
+- Mapa: kopalnia rudy na pustyni ma własny obraz, wcześniej wyglądała jak źródło Pyłu. (`fa8180fc`)
+- Klan: Kret z Brązu ma 5 Życia i 3 Ataku, kopie na 7 pól i może uderzyć po wynurzeniu. Mosiężny Pająk, Gundar, Łuczniczka Karawany i Świetlikowa Łuczniczka mają premię za stanie dopiero od drugiej aktywacji bez ruchu. (`f14ae447`)
+- Zasady: strzelec może podejść do wroga i uderzyć go wręcz w tej samej aktywacji. Strzał nadal wymaga stania w miejscu. (`f14ae447`)
+- Mapa: żadne pole nie jest już odcięte górami i przepaściami. Skrzynie, kopalnie i inne miejsca zawsze da się odwiedzić (wcześniej zdarzało się to na co dwudziestej piątej mapie). (`a920b9b1`)
+- Muzyka: drugi utwór do walk z bossami i drugi utwór w osadzie Przymierza Świtu. (`561969ad`)
+- Menu, „Twoje partie”: nowy wygląd. Paski zwycięstw i przegranych z ikonami trybów, pierścień z procentem wygranych i rangi za punkty: od Brązu po Legendę. (`3a04641f`)
+- Osady: rozbudowane koszary wszystkich frakcji są całe (wcześniej miały uciętą wieżę i zasłaniały kuźnię), a nad murami nie wiszą już skrawki trawy i brązowe plamy. (`5e226dbf`)
+- Wybór pomocników przed bitwą mówi, skąd się biorą miejsca w drużynie. (`cf04af60`)
+- Karta bohatera: typ i specjalność mają ikony, podpisy i objaśnienia. (`cf04af60`)
+- Targ i Paserka pokazują, który bohater handluje, i pozwalają go zmienić. Podgląd wymiany to teraz duże symbole surowców. (`cf04af60`)
+- Wieża maga: wybierasz, który bohater się uczy (główny czy dowódca), czary są ułożone kręgami, a przy każdym stoi znak jego żywiołu. (`cf04af60`)
+- Ocena walki: „niemożliwa” nie pojawia się już przy walce, którą drużyna wygrywa, choć ginie w niej bohater. Teraz to walka „groźna”. (`a62c232e`)
+- Wybór pomocników przed bitwą: karty są ułożone od najsłabszej do najsilniejszej jednostki. (`ee6f9a5e`)
+- Przy rozstawianiu jednostek zasięg pod klawiszem Ctrl liczy się z miejsca, na którym jednostka właśnie stoi. (`1253243d`)
+- Dźwięk ataku Mosiężnego Pająka nie spóźnia się już względem strzału. (`ca105996`)
+- Stojące jednostki zaczynają się ruszać: oddychają, a wiszące w powietrzu machają skrzydłami. Na razie sześć postaci, reszta w drodze. Ruch można wyłączyć w Opcjach. (`eddca878`)
+- Harpia na arenie wygląda jak na swoim portrecie: skrzydła zamiast rąk, bez zbroi, nowe ruchy (wzbicie, lot, kopnięcie szponem, trafienie, śmierć). (`aa4bf872`)
+- Menu, „Twoje partie”: liczą się Potyczka, Arena i Turniej, bez kampanii i treningów. Zniknął licznik zgłoszonych błędów, a „Dokładne dane” pokazują też turnieje i najdalszy etap. (`c274b4a2`)
+- Artefakty można przeciągać między plecakiem a ekwipunkiem bohatera, myszą albo palcem. (`11c96a92`)
+- W bitwie przy strzelcu widać podpowiedź, że w jednej aktywacji może się ruszyć albo strzelić, ale nie jedno i drugie. (`1553cfdf`)
+- Poprawka: opisy pancerza i run podają prawdziwe liczby (Runa Kamienia daje pancerz 3, a nie 1). (`c402b1a0`)
+- Pancerz ma własny symbol (tarcza) w opisach i przy jednostkach w bitwie, gdzie widać jego aktualną wartość. (`c402b1a0`)
+- Rada osady: przycisk „Zbuduj” pod najniższym budynkiem nie jest już ucięty. (`fd2ff059`)
+- Poziom walki i nazwa przeciwnika mają nowe tabliczki: kolorowa emalia w cienkiej złotej ramce. (`21f96c0b`)
+- Ramki w menu głównym są takie same jak w rozgrywce (złote pnącza), a ich rogi mają pełną złotą listwę i pęk liści. (`0cecadc4`)
+- Ramki w menu głównym i przy tworzeniu gry mają zaokrąglone rogi. (`e6fcc8f9`)
+- Mantykora Zmierzchu nie rośnie już podczas ataku. (`e324681a`)
+- Oblężenia mają własny marsz. (`50c76f5e`)
+- Okno z nowościami po aktualizacji: „X” i tytuł są zawsze widoczne, przewija się tylko lista. Na telefonie „X” leży na pergaminie, a pergaminowe okna mieszczą się równo na ekranie. (`9472fd01`)
+- Nowa muzyka: dwa utwory bitewne, osobny utwór walk z bossami, muzyka osady Przymierza, wędrówki w kampaniach i Turnieju oraz przegranej. (`419a244e`)
+- Skończone gry bez konta też trafiają na serwer, bez nazw graczy: pomagają wyrównywać siły i uczyć komputer. Informacja jest na ekranie startowym, a wyłącznik na dole menu i w Opcjach. (`a99d1836`)
+- Przycisk „Wprowadzenie” w menu ma swój medalion. (`05be84d1`)
+- Mantykora Zmierzchu przysiada, staje dęba i uderza łapą z pazurami. Szronowy Paź stoi pewnie, naciąga cięciwę i strzela, a Salamandra Popiołu nie ma już fioletowych smug przy pysku. (`796a0d5c`)
+- Wyrównane siły frakcji: mocniejsi pomocnicy Roju na Osadzie, Stada na Księstwie i Kompanii na Królestwie. W Punktach kontrolnych na dużych mapach komputer na Udręce i w Piekle ma na start więcej skarbów. (`94351236`)
+- Błędny Ognik po śmierci gaśnie i blednie, bez fioletowej plamy na ziemi. (`4c550110`)
+- Mantykora Zmierzchu uderza łapą i wraca do tej samej pozy, a Salamandra Popiołu kuli się po ciosie. (`2b65e877`)
+- Motyl Korzenny ginie wyraźnie: spada na ziemię i zostaje z rozłożonymi skrzydłami. (`d7e72cec`)
+- Orzeł Stepowy Łowca, Łamignat Stepowy i Albatros wzbijają się i lądują szybciej, tak jak inne ptaki. (`edc46f92`)
+- Szronowy Paź pada razem z łukiem, Centaur ma nowe trafienie, a Bezgłowy Jeździec staje dęba i uderza mieczem. (`6b621c49`)
+- Nowa, czytelna śmierć Podkopnika i Skolopendry Głębin; Orzeł Stepowy Łowca atakuje szponami. (`72bcdc49`)
+- Harpia stoi na ziemi, wzbija się, leci i ląduje; ma nowy atak, trafienie i śmierć. Sowa Świtu ma nowy, żywszy atak szponami. (`b203b224`)
+- Nazwy bohaterów w kreatorze drużyn nie nachodzą na siebie, a złoty pasek przewijania nie pojawia się, zanim otworzy się okno. (`ae9fa3fc`)
+- Orzeł Skalny i Gryf siedzą na ziemi, wzbijają się, lecą i lądują; atak zaczynają i kończą na ziemi. Mają też nowe trafienie i śmierć. (`aab57c41`)
+- Każda gra na komputerze autora i każda ukończona gra na serwerze (bez nazw graczy) jest zapisywana w całości, żeby sprawdzać na niej balans i uczyć komputer lepszej gry. (`75f675ad`)
+- Żbiczka Bajdurka naprawdę skacze w Szalonym Skoku. Nowe śmierci: Bojowy Nosorożec i Herszt Minotaurów. Nowe trafienia: Szronowy Paź i Piekielny Ogar. (`b91ba9cc`)
+- Mapa działa płynniej: złote paski przewijania nie obciążają już przeglądarki w każdej klatce, a ruch myszy odświeża tylko te pola, które się zmieniają. (`ae1cbe0b`)
+- Nowe, pełne ataki: Strażniczka Przełęczy (nie traci już głowy), Ośmiornica Atramentowa (biczuje mackami), Król Burzy, Kret z Brązu, Bastia, Gargulec, Bojowy Nosorożec, Baran Gromu i Wiwerna Cienia. Trafiony Król Burzy porusza się spokojniej. (`0bf2b1d2`)
+- Feniks Świtu i Srebrny Lis nie zmieniają już kolorów w czasie ataku. (`783ed551`)
+- Nowa karta bohatera: postać na tle swojej krainy między miejscami na artefakty, duże liczby Życia, Ataku, Szybkości i many (takie, z jakimi bohater naprawdę wchodzi do bitwy, z umiejętnościami i artefaktami), a umiejętności jako medaliony z opisem. (`81ac376e`)
+- Słowa z zasad (Trucizna, Pancerz, Unieruchomienie, Zderzenie i inne) są podkreślone w opisach jednostek, skarbów, czarów i budynków. Po najechaniu pokazuje się krótkie objaśnienie, a karta pod prawym przyciskiem ma objaśnienia od razu pod spodem. (`03627e22`)
+- Poziom jednostki na karcie jest teraz małą rzymską cyfrą na dole ramki. Mają go też strażnicy, według ich prawdziwej siły w walce; VII to strażnik silniejszy od każdego pomocnika (Król Burzy). (`89776f77`)
+- Strzał z Gałęzi Wiewiórki działa też bez Kruka: +1 Ataku przeciw wrogowi, którego w tej rundzie trafił już ktoś z jej strony. Sroka Złodziejka ma o 1 Życia więcej. (`89776f77`)
+- Bitwa jest czytelniejsza: znaczniki efektów są mniejsze i stoją za plecami jednostki, zamiast zasłaniać jej głowę. Smuklejszy pasek życia odsuwa się na bok, gdy ktoś stoi pod nim. Kolejka ma większe, prostokątne portrety w kolorze strony i wyraźny znak następnej rundy. (`509bef8a`)
+- Nowe, wyraźniejsze ikony ośmiu znaczników w bitwie: Życie, Atak, Prędkość, spowolnienie, klątwa, pajęczyna, zużyta zdolność i tarcza. Premia Złotego Smoka ma ten sam znak co każda premia ataku. (`1dcba6a9`)
+- Opcje są podzielone na działy: Gra, Dźwięk, Wygląd i język, Zapis i osobno skróty klawiszowe. Doszła wielkość interfejsu: 100, 115 albo 130% (na komputerze). Najmniejsze napisy w grze mają teraz co najmniej 14 pikseli. (`5e46c9b8`)
+- Zakryte pola mapy są ciemniejsze niż odkryte; jasne rewersy (Szron, Cesarstwo, Klan) przyciemniono mocniej, żeby każda frakcja wyglądała równo. (`8cc6e0d9`)
+- Osady w panelu mapy są kaflami z obrazkiem miasta: klik otwiera osadę, kowadło mówi, że stać Cię na budowę, hełm, że czekają rekruci, a kompas pokazuje osadę na mapie. Osobny przycisk „Wejdź do osady” zniknął. (`bc02ea80`)
+- Szalony Skok Żbiczki Bajdurki wygląda jak skok: przelatuje łukiem nad jednostkami i przeszkodami (tak samo Kulan Stepowy). Podgląd ciosu z fioletowego pola pokazuje już premię +1 do ataku (sam cios zawsze ją miał). (`bd8a551b`)
+- Sroka Złodziejka okrada teraz każdego: jej pierwszy cios w bitwie daje frakcji 1 zł (w bohatera 2 zł), a okradziony ma −1 Ataku w następnym ataku. Karta Wiewiórki Łuczniczki wyjaśnia, kto oznacza cel: Kruk Wieszczek swoim Okiem Kruka. (`20734415`)
+- Umiejętności bohatera w panelu mapy leżą pod swoim nagłówkiem, a karta pomocnika ma obok roli drobną rzymską cyfrę: poziom jednostki (I–VI). (`46fe6bc5`)
+- Jednostka, której jest tura, świeci lekko pulsującą żółtą poświatą, tak samo pola pod nią; zniknęły żółte kółko i ostra obwódka. Ctrl nad strzelcem pokazuje teraz wszystkie pola, w które trafi z miejsca (wcześniej brakowało tych, na które mógł też wejść), działa na obu polach dużej jednostki i wyjaśnia kolory. (`e6824f7c`)
+- Znaczki efektów w bitwie pokazują prawdziwą liczbę: znak dodatkowego życia mówił zawsze „+4”, nawet gdy dodano więcej. Liczba jest teraz drobnym, jasnym napisem przy znaczku, bez ramki. (`9fa4c6e8`)
+- Okno pola na mapie pokazuje prawdziwe Życie i Atak strażnika, takie jak w bitwie (dotąd od poziomu Wyprawa były trzy razy za małe). Macka to część Krakena: nie ma jej już na liście jednostek ani wśród strażników. (`fde6b6d7`)
+- Rada Osady: siedlisko zamknięte przez wybór drugiego ma nowy znaczek, zabite deski zamiast czerwonego krzyżyka. (`f0827460`)
+- Opisy celów gry są krótkie i proste: najwyżej dwa zdania. Szczegółowe zasady każdego celu są w instrukcji, w rozdziale „Cele gry”. (`c70f06ec`)
+- Opis Targu w Radzie Osady mówi, że można tam wymieniać surowce, a opis Dużego targu podaje, o ile lepszy jest kurs wymiany. (`f73e4145`)
+- Szronowy Paź strzela z łuku: ma lodowy łuk i kołczan zamiast włóczni i latarni, na karcie i na polu walki, z nowymi animacjami i dźwiękiem. (`8a393dfe`)
+- Chatka na mapie: gdy bohater na nią wejdzie, od razu otwiera się okno z zadaniem, nagrodą i przyciskami. Zamknięte okno otwiera ponownie przycisk w panelu bocznym. (`1c4e1224`)
+- Przyciski muzyki i pełnego ekranu to teraz same cienkie złote znaki, bez ramki i tła. Stoją trochę niżej i bardziej w lewo, więc nie nachodzą na ramkę ekranu. (`727b8716`)
+- Okna (osada, Turniej, zmiana tury, opcje) mają prostą złotą ramkę bez ozdób w rogach, tak jak mapa i pole walki. (`5c6a1f68`)
+- Raróg wygląda od nowa: ptak z żaru o wężowym ogonie, bez łap. Zionie ogniem, a pokonany opada na ziemię i gaśnie jak węgiel. (`83ee46b6`)
+- Król Burzy przy trafieniu cały odchyla się do tyłu, jego chmury rozrywają się i zaraz zbierają z powrotem; nie widać już stóp ani płaszcza. (`ed677257`)
+- Pole walki wypełnia cały ekran: na szerszym ekranie arena ma po prostu więcej wolnej ziemi, a drzewa i skały stoją przy jego brzegach. Zniknęły lustrzane odbicia obrazu wokół planszy. (`c687b45f`)
+- Bies po śmierci kładzie głowę na ziemi i zachowuje róg. (`237d2365`)
+- Pasek osady na laptopie nie ucina już podpowiedzi w połowie zdania, gdy obok stoi bohater z pełnym garnizonem. (`cd0a0d67`)
+- Nowy pasek przewijania: smukły, skręcany złoty pręt na cienkiej nici zamiast grubego paska w ciemnym rowku. (`7ad61d17`)
+- Tło mapy świata nie jest już rozpikselowane: za kafelkami widać krainę twojej frakcji we mgle, miękką na każdym ekranie. (`aa895110`)
+- Mapa świata i pole walki mają nową ramkę: złotą gałązkę z listkami przy samej krawędzi ekranu, bez ozdób w rogach. Jednostki po bokach walki dostały większe karty: z Życiem na pasku, ikonami efektów i portretami rezerwy. (`8cf4f119`)
+- Lawowy Ślimak nie ma już oka na głowie: patrzy oczami na czułkach. (`f72c7352`)
+- Trafiona Armata Klanów podrywa lufę, która grzechocze w jarzmie osobno od kół; załoga ucieka jak dotąd. (`50a07834`)
+- Nowa czcionka w całej grze: teksty mają krój Fondamento, a tytuły Eagle Lake. (`578dd5a5`)
+- Nagłówki sekcji są wszędzie pisane rozstrzelonymi wielkimi literami, a nad paskiem poziomu bohatera stoi nagłówek „Doświadczenie”. (`578dd5a5`)
+- Koszary na niskim laptopie: pasek surowców nie zasłania już przycisku „Rekrutuj”. (`ffe8f518`)
+- Dziesięć nowych skarbów w wersji cyfrowej: Fiolka Mrozu, Ognista Fiolka, Zwój Słabości, Sieć Łowcy, Krople Rosy, Eliksir Szału, Dzwon Jedności, Runa Cierni, Runa Odnowy i Pióro Feniksa. (`e5359949`)
+- W Turnieju jest 20 relikwii zamiast 6. Nowe wzmacniają bohatera, drużynę albo osłabiają wroga, a dwie dają skarb w każdej bitwie. Kryształ Many daje teraz także 2 Ż. (`e5359949`)
+- Etapy Turnieju to teraz malowane medaliony: zielone przed tobą, złote po wygranej i czerwony dla bossa. Wszystkie relikwie mają nowe, bogato zdobione obrazy. (`a847f383`)
+- Okno Turnieju pokazuje prawdziwe Życie bohaterów (było pięć razy za duże). (`e5359949`)
+- Dziewięć nowych dzikich istot na mapach: Bazyliszek, Utopiec, Topielica, Leszy, Bies, Kikimora, Raróg, Lawowy Ślimak i Światłożerca. Każda ma własną zdolność, kartę, animacje i głos; opisy są w Zasadach. (`4517f3b6`)
+- Każdy strzelec ma własny namalowany pocisk: bełt, kamień, kulę, harpun, sopel, flakon, atrament albo magię w kolorze swojej frakcji. Pocisk wylatuje z broni i obraca się w locie. (`a234099e`)
+- Wieżyczka osady strzela namalowaną strzałą, a katapulta rzuca głazem z łyżki. (`a234099e`)
+- Każdy bitewny czar żywiołów ma własną animację: na przykład burzową chmurę, ogniste skrzydła, falę dusz albo lodowe łańcuchy. (`a234099e`)
+- Mangusta Faraona w ataku rzuca się nisko do przodu całym ciałem i gryzie; szyja już się nie wydłuża. (`42f70bf1`)
+- Król Burzy trafiony odchyla się do tyłu, a za jego plecami kłębią się chmury zamiast płaszcza. (`1ef8083c`)
+- Olbrzym Gradu przekłada kulę do prawej ręki i nią rzuca, a nowa kula pojawia się w prawej ręce i wraca do lewej. (`4321a87a`)
+- Jak Lodowcowy w ataku staje dęba i spada na wroga z opuszczonymi rogami; futro porusza się na całym ciele. (`b1d0e804`)
+- Lamassu w ataku staje dęba, bije skrzydłami i uderza kopytami; ciało już się nie wydłuża. (`1c927d3e`)
+- Hydra atakuje trzema głowami po kolei: każda pochyla się do przodu w innej chwili i pod innym kątem. (`7f933fe5`)
+- Okno etapu Turnieju wygląda zupełnie inaczej: droga z rzymskimi numerami, karty obu bohaterów naprzeciw siebie i relikwie z własnymi obrazami. (`489a4d15`)
+- Turniej ma w menu nową ikonę: złoty puchar na arenie. (`489a4d15`)
+- Ekspedycja nazywa się teraz Turniej, a wyprawa dnia to turniej dnia. Rozpoczęte wyprawy grają dalej. (`600e3757`)
+- Nowa kolejność trybów w menu: Potyczka, Kampania, Arena, Turniej, Moje mapy, Trening. (`600e3757`)
+- Muzyka z menu nie gra już w tle, gdy zaczyna się walka: zawsze słychać tylko jeden utwór. (`00afcd24`)
+- Trafiona Armata Klanów podskakuje i klekocze na kołach, a załoga ucieka jak dotąd. (`0c641c97`)
+- Włócznia Szakalogłowego Strażnika nie wydłuża się już podczas ataku. (`d143937a`)
+- Strzały łuczników to teraz namalowane pociski: wylatują z łuku w chwili puszczenia cięciwy, lecą lekkim łukiem i obracają się do celu. (`ed5d4590`)
+- Elf Druid, Nimfa i Arcydruid Sędziwój rzucają pociskiem z zielonego światła i liści, który rozbłyskuje na celu. (`04957dd5`)
+- Obrażenia, trafienie i śmierć widać dopiero wtedy, gdy pocisk doleci do celu. (`04957dd5`)
+- Uścisk Korzeni ma własną animację: z pękniętej ziemi wyrastają cierniste korzenie. (`04957dd5`)
+- Cesarska Cykada tnie przednimi nogami i nie rośnie już podczas ataku. (`b49c18dc`)
+- Mangusta Faraona gryzie, wyciągając szyję; łapy stoją w miejscu. (`0dbb24f5`)
+- Lamassu uderza przednimi kopytami, nie robiąc przy tym kroków. (`9d1a1e68`)
+- Ptak Rok atakuje, bijąc potężnymi skrzydłami. (`9e2b5465`)
+- Kostucha kosi na ukos: bierze zamach znad ramienia i prowadzi ostrze łukiem aż do ziemi. (`031515e0`)
+- Hydra z Zatopionych Ruin atakuje, stojąc w miejscu: każda z trzech głów rusza się inaczej, a sylwetka już nie rośnie. (`e5eb33d1`)
+- Szakalogłowy Strażnik pcha włócznią poziomo, jedną ręką; w drugiej trzyma tarczę. (`fa4a0e18`)
+- Olbrzym Gradu i Cyklop rzucają wolniej, z cięższym zamachem. (`8f0036bf`)
+- Trafiony Król Burzy wygina się do tyłu i nie wyrasta mu już płaszcz. (`7037f26f`)
+- Trafiona Armata Klanów podskakuje na kołach razem z przestraszoną załogą. (`eee5aa86`)
+- Jak Lodowcowy atakuje rogami, nie przestępując z nogi na nogę. (`d09eca3a`)
+- Poprawiona reakcja na trafienie: Armata Klanów. (`d18acd28`)
+- Poprawiona animacja ataku: Cyklop Błyskotek. (`be6e4b46`)
+- Głowy ruszają się niezależnie w czasie chodu: Hydra z Zatopionych Ruin. (`65ea15d1`)
+- Poprawiona reakcja na trafienie: Cesarska Cykada. (`bdc2b227`)
+- Poprawione animacje ataku: Olbrzym Gradu i Szakalogłowy Strażnik. (`67f31541`)
+- Żuk Gwardzista stoi prosto z włócznią i tarczą i ma nowe animacje: pchnięcie włócznią, trafienie, chód i śmierć. (`2fcb4954`)
+- Poprawione reakcje na trafienie: Hydra z Zatopionych Ruin, Ważka Łowczyni, Lamassu i Król Burzy. (`4c52b5a1`)
+- Poprawione animacje ataku: Hydra z Zatopionych Ruin, Cesarska Cykada, Kostucha i Ptak Rok. (`f0f5dac4`)
+- Lot w takim samym rozmiarze jak na ziemi: Ważka Łowczyni. (`e347ed27`)
+- Błyskawice przebiegają przez chmury całego ciała, gdy jednostka stoi: Król Burzy. (`9aefbb2f`)
+- Nowy lot: pełny rozmiar i mocne uderzenia skrzydeł: Ważka Łowczyni i Cesarska Cykada. (`ab8d75e3`)
+- Poprawione animacje ataku: Jak Lodowcowy, Harpia, Lamassu i Mangusta Faraona. (`19c260d9`)
+- Wolniejsze trafienia: Indrik i Jak Lodowcowy. (`ada48522`)
+- Wyraźniejsze animacje trafienia: Krabolud Tarczownik i Ślimak Pancerny. (`a2889df5`)
+- Nowe animacje wzbicia się do lotu: Ważka Łowczyni i Cesarska Cykada. (`9fe83e65`)
+- Jednostka, która żyje także wtedy, gdy stoi (ruszają się chmury i błyskawice): Król Burzy. (`448d5237`)
+- Goblin Szaman wygląda teraz jak goblin z tego samego plemienia co Procarz i ma nowe animacje. (`cce068b8`)
+- Upiorna Łuczniczka stoi spokojnie z opuszczonym łukiem i napina go dopiero do strzału. (`890ce9ef`)
+- Hydra ma nową postać, podobną do tej z karty, i nowe animacje. (`36592eb9`)
+- Wyraźniejsze animacje trafienia: Koralowy Żmij i Ośmiornica Atramentowa. (`dfe4d52e`)
+- Poprawione animacje ataku (broń nie zmienia ręki, Królowa Skorpionów kłuje ogonem): Kocur Fechmistrz, Gronostaj Dworski, Szakalogłowy Strażnik i Królowa Skorpionów. (`d65938b5`)
+- Wyraźniejsze animacje trafienia: Waran Wieżowy, Indrik, Pan Zwierząt, Jak Lodowcowy, Król Burzy, Marzanna, Pani Zimy, Ogr Żelazna Pięść, Pogromca Olbrzymów, Satyr Rogogłos, Sfinks Strażnik, Sefiran Plamisty, Skolopendra Głębin, Szronowy Paź i Troll Jaskiniowy. (`7fda445f`)
+- Poprawione animacje ataku (postać nie rośnie, broń nie zmienia ręki): Troll Jaskiniowy, Władca Wilkołaków, Ryś Śnieżny, Rycerz Lodowej Gwardii, Chrząszcz Goliat, Ważka Łowczyni i Olbrzym Gradu. (`997fa6be`)
+- Tła okien są gładkie i ostre także na dużych ekranach. Okna Wolnej Kompanii mają burgund zamiast brązu, a Pustynne Cesarstwo ma ciemne, czytelne litery na złotych oknach, wstęgach i przyciskach. (`9ff4548c`)
+- Złoty Smok, Czarny Smok i Feniks Świtu zieją teraz prawdziwie wyglądającym ogniem: strumień się zapala, bije w cel i gaśnie w iskrach. (`94b97f62`)
+- Goblin Procarz ma spokojniejsze kolory, pasujące do reszty Hordy, a skrzydła Ważki Łowczyni i Cesarskiej Cykady nie mają już fioletowych obwódek w locie. (`81ee733e`)
+- Kapitan Zgrzyt ma nowy dźwięk śmierci: słychać w nim głos, a nie pisk. (`ff2fdb77`)
+- Rada Osady: każda frakcja ma własne, smukłe obręcze wokół budynków (wieniec dębu Przymierza, ciernie Umarłych, stalowa plecionka Klanu, oszronione gałązki Szronu, perły i wodorosty Przypływu, czerwony pierścień z kłami Hordy). Budynki łączy cienka złota nić z cieniem, a przy wybranym budynku płynnie rozświetla się kolorem frakcji. (`c147da6f`)
+- Bitwa: trafienia wszystkich postaci są spokojniejsze (ok. 0,9 s zamiast 0,6 s), więc widać, co się dzieje. (`feb894aa`)
+- Nowe animacje otrzymania trafienia (wyraźne szarpnięcie i spokojny powrót): Armata Klanów, Ślimak Pancerny, Sefiran Plamisty, Lamassu i Indrik, Pan Zwierząt. (`950138f8`)
+- Nowe animacje otrzymania trafienia (wyraźne szarpnięcie i spokojny powrót): Satyr Rogogłos, Sfinks Strażnik, Skolopendra Głębin, Skorpion Piaskowy, Słoń z Bębnem, Srebrny Lis, Stary Gradowy, Strażniczka Przełęczy, Szaman Morok, Szczypiec, Szkielet Łucznik, Szronowy Paź, Trytoński Harpunnik, Wielki Tur, Ojciec Stada, Turzy Zagończyk, Upiorna Łuczniczka, Koralowy Żmij, Władca Wilkołaków, Borgar Dwa Topory, Wół Piżmowy, Żółw Skorupiak, Żubr Puszczański i Żuk Bombardier. (`ae9a35c4`)
+- Nowe animacje otrzymania trafienia (wyraźne szarpnięcie i spokojny powrót): Macka Krakena, Mamut Wiecznej Zimy, Mangusta Faraona, Mantykora Zmierzchu, Marzanna, Pani Zimy, Matka Grzybni, Matka Run, Arcydruid Sędziwój, Młody Tur, Morska Wiedźma, Mosiężny Pająk, Mrówka Wojowniczka, Nietoperz Cienia, Nosorożec Bojowy, Ogr Żelazna Pięść, Opiekun Drzewa, Orzeł Skalny, Płanetnik, Podkopnik, Pogromca Olbrzymów, Pokutny Mnich, Prastary Niedźwiedź, Ptak Rok, Purchawka, Rusałka Szronu i Ryś Śnieżny. (`1ceb071a`)
+- Nowe animacje otrzymania trafienia (wyraźne szarpnięcie i spokojny powrót): Harpia, Harpunniczka, Homar Pancerny, Hydra z Zatopionych Ruin, Jak Lodowcowy, Jarl Szronu, Jeżozwierz, Kamienny Golem, Kapitan Zgrzyt, Ojciec Popielnik, Kobra Królewska, Kościany Smok, Kozioł Taranowy, Krabolud Tarczownik, Król Burzy, Król Jednorożców, Król Trytonów, Królowa Modliszek, Kruszyniec, Kulan Stepowy, Gundar Zza Tarczy, Latarniczka Mgieł, Lisz, Łoś Rogacz, Łuczniczka Karawany i Łucznik Wydm. (`4ba42f16`)
+- Nowe animacje otrzymania trafienia (wyraźne szarpnięcie i spokojny powrót): Żbiczka Bajdurka, Zajęczyca Zielarka, Sroka Złodziejka, Wiewiórka Łuczniczka, Tchórz Smrodnik, Ropuch z Hakownicą, Kocur Fechmistrz, Waran Wieżowy, Król Kurhanu, Albatros, Pędziwiatr, Wódz Antylop, Arkar, Astrolog Pustyni, Bagienny Pełzacz, Baran Gromowładny, Behemot Zagłady, Bezgłowy Jeździec, Biały Jeleń, Błędny Ognik, Czarny Smok, Duch Zorzy, Dzielna Kaczka, Dżin Wezyr, Goblin Szaman, Gronostaj Dworski i Gryf Złodziej Skarbów. (`fba660f8`)
+- Nowa, płynna animacja ataku: Strzyga. (`2f0b13c0`)
+- Nowe animacje śmierci (postać powoli upada, zamiast od razu leżeć): Szronowy Paź, Szakalogłowy Strażnik, Śniący Muchomor i Muchomor Gwardzista. (`e1fcba51`)
+- Nowe, płynne animacje ataku (szybki cios i spokojny powrót), kolejne postacie: Szkielet Łucznik, Skolopendra Głębin, Jarl Szronu, Krokodyl Oazowy, Ślimak Pancerny, Śniący Muchomor, Gronostaj Dworski, Kostucha, Pszczoła Królowa, Nawiedzona Zbroja, Strach Polny, Ryś Śnieżny, Mrówka Wojowniczka, Kamienny Strażnik Grobowca, Jak Lodowcowy, Chochlik Szronu, Zjawa Pokutnika, Muchomor Gwardzista i Olbrzym Gradu. (`8462bb48`)
+- Nowe, płynne animacje ataku (szybki cios i spokojny powrót), dalsze postacie: Skorpion Piaskowy, Chrząszcz Goliat, Szakalogłowy Strażnik, Mangusta Faraona, Szkielet Halabardnik, Ptak Rok, Grzybowy Wróżbita, Wielbłądzi Książę, Beduin Nomada, Tancerka Fata Morgany, Stary Gradowy, Żuk Gwardzista, Wij Podziemny, Rycerz Lodowej Gwardii, Ważka Łowczyni, Świetlik i Królowa Skorpionów. (`62803409`)
+- Nowe, płynne animacje ataku (szybki cios i spokojny powrót zamiast ruchu puszczonego od tyłu): Kuna Rębajło, Żbiczka Bajdurka, Zajęczyca Zielarka, Wydra Przemytniczka, Sroka Złodziejka, Łasica Nożowniczka, Bóbr Inżynier, Waran Wieżowy i Król Kurhanu. (`24b806b3`)
+- Nowe animacje trafienia (szarpnięcie do tyłu od ciosu z przodu i spokojny powrót): Kuna Rębajło, Bóbr Inżynier, Alabastrowy Odyniec, Troll Jaskiniowy, Herszt Minotaurów i Goblin Procarz. (`2e0e2f79`)
+- Cyklop Błyskotek trzyma głaz przez cały czas: nowa postawa, rzut, cios wręcz, trafienie, chód i śmierć. (`9b6c733e`)
+- Poprawione ataki (zwierzęta atakują w miejscu, postacie nie rosną w zamachu): Homar Pancerny, Alabastrowy Odyniec, Wół Piżmowy, Młody Tur, Żółw Skorupiak i Bagienny Pełzacz. (`2b644a19`)
+- Poprawione ataki (stały rozmiar postaci, ta sama ręka od zamachu do ciosu, spokojny powrót): Władca Wilkołaków, Szczurołak, Rafowy Golem, Dzielna Kaczka, Krabolud Tarczownik, Jeżozwierz, Rekinołak, Kamienny Golem, Goblin Procarz, Rosomak Zabijaka, Tchórz Smrodnik, Kocur Fechmistrz i Świstak Petardnik. (`dd4dd996`)
+- Poprawione ataki (stały rozmiar postaci, broń cały czas w tej samej ręce, spokojny powrót): Troll Jaskiniowy, Ogr Żelazna Pięść, Herszt Minotaurów, Wódz Gniewosz, Młody Olbrzym Szronu, Borsuk Saper, Krasnoludzki Tarczownik, Kowal Bitewny, Tan Żelaznobrody, Stary Górmistrz, Gwardia Młota, Borgar Dwa Topory i Behemot Zagłady. (`a1420e07`)
+- Bitwa: trafiona postać odskakuje teraz szybkim szarpnięciem i spokojnie wraca do postawy. Wcześniej każde trafienie wyglądało jak powolny ukłon. Nowe tempo mają prawie wszystkie postacie. (`3f47772b`)
+- Bitwa: skarby i czary brzmią tak, jak działają. Błyskawica w Butelce i Grom trzaskają piorunem, ogień bucha, lód trzeszczy, wiatr świszczy, eliksiry bulgoczą, a rogi grają. Wcześniej przy skarbie lub czarze, który ranił wroga, słychać było cios albo strzał jednostki mającej turę (strzelcowi wylatywała nawet strzała). Czary komputera i graczy online też teraz słychać. (`12f917f8`)
+- Dziennik zdarzeń ma nowe, malowane pieczęcie przy wpisach (ruch, walka, śmierć, skarb, kryształ, zwycięstwo, zdolność), a znak garnizonu przy osadzie to teraz malowane skrzyżowane miecze. Nowe obrazki dostały też Kacza Furia Dzielnej Kaczki oraz znaczniki mirażu i szronu w bitwie. (`db540c86`)
+- Królowa Skorpionów, która walczy sama, zostaje zakopana do końca swojej pierwszej tury. Wcześniej gra odkrywała ją zaraz po rozstawieniu, więc nie miała szans na zasadzkę. (`25129fa2`)
+- Bitwa: znaczniki stanów nad jednostkami (ogłuszenie, płonięcie, okop, ukrycie, sidła, zagadka, oślepienie, skorupa, perłowa tarcza i inne) to teraz malowane medaliony zamiast prostych rysunków, a zakopana Królowa Skorpionów ma nowy znacznik. Dwadzieścia zdolności ma nowe, malowane ikony, między innymi Podkop, Nurkowanie, Pajęcze Sidła, Runiczny Rdzeń i Lisi Uskok, a Ropuch z Hakownicą dostał własną ikonę Huku Hakownicy. (`d48996c8`)
+- Kto na arenie wpadnie na ukrytego wroga (zakopaną Królową Skorpionów, Jenota Szpiega), odkrywa go i kończy turę. Wcześniej mógł jeszcze w tej samej turze podejść i go zaatakować. (`ec569fd1`)
+- Władca Wilkołaków ma na polu bitwy te same stonowane barwy co na portrecie, a Kruk Wieszczek nie góruje już nad innymi postaciami. (`21d9e809`)
+- Nowe, płynne animacje ataku (zamach, cios, powrót do postawy): Kocur Fechmistrz i Mosiężny Pająk. (`beb2cf5b`)
+- Nowe, płynne animacje ataku (zamach, cios, powrót do postawy): Ćma Pyłowa, Motyl Korzenny, Dzielna Kaczka, Młody Olbrzym Szronu, Tchórz Smrodnik, Świstak Petardnik, Szczypiec, Młody Tur, Goblin Procarz, Cyklop Błyskotek, Żabi Skoczek i Borgar Dwa Topory. (`8bd6d83e`)
+- Zwykły kryształ ma nowy symbol: błękitny kryształ w złotej, zdobionej oprawie. Widać go na mapie, przy bohaterze, który go niesie, i w „Lokacjach na mapie”. (`9d93f559`)
+- Nowe, płynne animacje ataku (zamach, cios, powrót do postawy): Kamienny Golem, Rafowy Golem, Krabolud Tarczownik, Homar Pancerny, Alabastrowy Odyniec, Wół Piżmowy, Jeżozwierz, Żółw Skorupiak i Albatros. (`d8b07806`)
+- Mapa świata: pola zaznaczone przez grę rozświetla teraz miękkie, złote światło od krawędzi do środka zamiast bladoniebieskiej obwódki. Tak wygląda osada wybrana z listy i pole wskazane strzałkami, a pola wybrane Magiczną Mapą świecą na fioletowo i mają znak mapy. (`8bd6d83e`)
+- Cel Artefakt: na mapie leży teraz złota korona z fioletowym klejnotem, ta sama co na karcie wyboru celu, zamiast starego symbolu kryształu. Koronę widać też przy bohaterze, który ją niesie, i w „Lokacjach na mapie”, a opisy pól mówią o Artefakcie, nie o krysztale. (`124bbb2e`)
+- Mapa świata: kliknięte pole nie dostaje już grubej, bladoniebieskiej obwódki. Pole osady wybranej z listy „Osady” rozświetla się na chwilę, żeby było widać, gdzie ona leży. (`173a2920`)
+- Nowe, płynne animacje ataku (zamach, cios, powrót do postawy): Morska Wiedźma, Szaman Morok, Kruk Wieszczek, Płanetnik, Goblin Szaman, Władca Wilkołaków, Szczurołak, Behemot Zagłady i Bagienny Pełzacz. (`f13cc7ce`)
+- Nowe, płynne animacje ataku (zamach, cios, powrót do postawy): Rycerz Lodowej Zbroi. (`608429de`)
+- Nowe, płynne animacje ataku (zamach, cios, powrót do postawy): Krasnoludzki Tarczownik, Kowal Bitewny, Rosomak Zabijaka, Borsuk Saper, Rekinołak, Stary Mors Kapitan i Król Trytonów. (`2a18cf0b`)
+- Nowe, płynne animacje ataku (zamach, cios, powrót do postawy): Ogr Żelazna Pięść, Gwardia Młota, Stary Górmistrz i Tan Żelaznobrody. (`63e343a7`)
+- Herszt Minotaurów, Jaromir Setna Próba i Wódz Gniewosz mają nowe, płynne animacje ataku: pełny zamach, mocny cios i spokojny powrót do postawy. (`e5a3f722`)
+- Złoty Smok, Czarny Smok i Feniks Świtu zieją prawdziwym ogniem: szeroki strumień płomieni z iskrami i dymem rozlewa się na celu. Zniknęły różowe i białe plamy przy paszczach smoków. (`d5bd787e`)
+- Troll Jaskiniowy ma nową, płynną animację ataku: bierze zamach maczugą zza głowy, uderza z rozmachem i osobnym ruchem wraca do postawy. Cios trafia dokładnie wtedy, gdy maczuga ląduje przed nim. (`a6abcded`)
 
 ## 3.16.0 — 2026-12-28
 
