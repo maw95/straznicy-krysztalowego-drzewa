@@ -52,6 +52,20 @@ Graj od góry. **Pierwsze 5** dotyka dziesięciu frakcji, pięciu celów i pięc
 | [19](http://localhost:5173/?plan=19) | Wyprawa | Boss | **Pustynne Cesarstwo** (Dżin Wezyr) | Przymierze Świtu (Złoty Smok) | Udręka | duża, prostokąt | 17% | 6 | Boss bez osad |
 | [20](http://localhost:5173/?plan=20) | Księstwo | Podbój | **Dwór Wiecznego Szronu** (Marzanna, Pani Zimy) | Dzikie Stado (Pędziwiatr, Wódz Antylop) | Równy bój | duża, prostokąt | 78% | 9 | kontrola: tu powinno być łatwo |
 
+### Gry z żywym graczem (1.01.2027)
+
+Online, „Potyczka”, dwie osoby, bez komputera, bez Autoplay, tury jednoczesne jak domyślnie. Każdy gra zalogowany albo nie: serwer zapisuje grę online sam, po zakończeniu.
+
+| gra | zasady | cel | Ty | drugi gracz | mapa | czego się z niej dowiem |
+|---|---|---|---|---|---|---|
+| L1 | Osada | Kontrola | Przymierze Świtu (Złoty Smok) | Mroczna Horda (Władca Wilkołaków) | średnia, prostokąt | to samo co gra 1, ale z człowiekiem; dobra na rozgrzewkę |
+| L2 | Królestwo | Podbój | Rój Puszczy (Chrząszcz Goliat) | Wolna Kompania (Kruk Wieszczek) | średnia, prostokąt | u botów najsilniejszy bohater na jednego z najsłabszych |
+| L3 | Królestwo | Podbój | Wolna Kompania (Kruk Wieszczek) | Rój Puszczy (Chrząszcz Goliat) | średnia, prostokąt | L2 z zamianą stron: oddziela siłę bohatera od umiejętności gracza |
+| L4 | Imperium | Kontrola | Żelazny Klan (Strażniczka Przełęczy) | Królestwo Umarłych (Król Kurhanu) | średnia, pierścień | wszystkie warstwy zasad przy wyrównanych frakcjach |
+| L5 | Księstwo | Boss | Dwór Wiecznego Szronu (Jarl Szronu) | Bractwo Przypływu (Sefiran Plamisty) | średnia, prostokąt | wyścig do Bossa między ludźmi |
+
+Gdy starczy czasu tylko na dwie: L2 i L3.
+
 ### Areny, gdy jest mało czasu
 
 Same bitwy, sześć na sześć. Najszybszy sposób, żeby nauczyć bota walki.
