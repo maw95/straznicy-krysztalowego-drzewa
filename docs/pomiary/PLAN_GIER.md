@@ -13,6 +13,8 @@ Powstał 30.12.2026. Balans mierzymy dotąd tylko grami botów. Te partie pokaż
 
 Gry spoza planu też się zapisują i też się przydadzą.
 
+**Ręczne ustawianie (1.01.2027, np. na opublikowanej stronie, gdzie linki `?plan=` nie działają):** kolumna „mapa” używa starych nazw wielkości: „średnia” to dziś w grze „Bardzo mała”, a „duża” to „Mała”. Gry 1 i 2 autor zagrał na dzisiejszej „Średniej”, więc ręcznie ustawiane gry (także L1–L5) gramy wszystkie na „Średniej”. Raport i tak rozgrywa bota na ustawieniach z zapisu; tylko kolumna „bot wygrywa” dotyczy mniejszych map. „Kontrola” nazywa się w grze „Punkty kontrolne”. **Na stronie trzeba być zalogowanym**, inaczej wersja 3.16.0 nie wyśle partii na serwer. Gry 1 i 2 są zagrane (31.12, obie wygrane).
+
 ## Kolejność
 
 Graj od góry. **Pierwsze 5** dotyka dziesięciu frakcji, pięciu celów i pięciu poziomów zasad. **Pierwsze 10** daje Ci każdą frakcję po razie. **Całe 20** daje każdą frakcję dwa razy po Twojej stronie i dwa razy po stronie komputera.
